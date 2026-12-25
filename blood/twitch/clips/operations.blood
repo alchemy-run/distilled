@@ -38,6 +38,7 @@ pub fn create_clip(req: CreateClipRequest) -> CreateClipResponse
     }
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Twitch.CreateClip", method: "Clips/CreateClip", system: "twitch-api", attributes: [("url.template", .Str("/clips"))] })
+    if distilled.Telemetry.verbose() { op.tell([("broadcaster_id", distilled.to_value(req.broadcaster_id)), ("title", distilled.told(req.title)), ("duration", distilled.told(req.duration))], [], [], []) }
     match move distilled.execute(op, to, call, { f => twitch.api_match(f) }, { res, mode => distilled.json_body<CreateClipResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail twitch.api_error(found.id, failure)
@@ -75,6 +76,7 @@ pub fn create_clip_from_vod(req: CreateClipFromVodRequest) -> CreateClipFromVodR
     distilled.push_query(mut target, "title", req.title)
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Twitch.CreateClipFromVod", method: "Clips/CreateClipFromVod", system: "twitch-api", attributes: [("url.template", .Str("/videos/clips"))] })
+    if distilled.Telemetry.verbose() { op.tell([("editor_id", distilled.to_value(req.editor_id)), ("broadcaster_id", distilled.to_value(req.broadcaster_id)), ("vod_id", distilled.to_value(req.vod_id)), ("vod_offset", distilled.to_value(req.vod_offset)), ("duration", distilled.told(req.duration)), ("title", distilled.to_value(req.title))], [], [], []) }
     match move distilled.execute(op, to, call, { f => twitch.api_match(f) }, { res, mode => distilled.json_body<CreateClipFromVodResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail twitch.api_error(found.id, failure)
@@ -123,6 +125,7 @@ pub fn get_clips(req: GetClipsRequest) -> GetClipsResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Twitch.GetClips", method: "Clips/GetClips", system: "twitch-api", attributes: [("url.template", .Str("/clips"))] })
+    if distilled.Telemetry.verbose() { op.tell([("broadcaster_id", distilled.told(req.broadcaster_id)), ("game_id", distilled.told(req.game_id)), ("id", distilled.told(req.id)), ("started_at", distilled.told(req.started_at)), ("ended_at", distilled.told(req.ended_at)), ("first", distilled.told(req.first)), ("after", distilled.told(req.after)), ("is_featured", distilled.told(req.is_featured))], [], [], []) }
     match move distilled.execute(op, to, call, { f => twitch.api_match(f) }, { res, mode => distilled.json_body<GetClipsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail twitch.api_error(found.id, failure)
@@ -184,6 +187,7 @@ pub fn get_clips_download(req: GetClipsDownloadRequest) -> GetClipsDownloadRespo
     for item in req.clip_id { distilled.push_query(mut target, "clip_id", item) }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Twitch.GetClipsDownload", method: "Clips/GetClipsDownload", system: "twitch-api", attributes: [("url.template", .Str("/clips/downloads"))] })
+    if distilled.Telemetry.verbose() { op.tell([("editor_id", distilled.to_value(req.editor_id)), ("broadcaster_id", distilled.to_value(req.broadcaster_id)), ("clip_id", distilled.to_value(req.clip_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => twitch.api_match(f) }, { res, mode => distilled.json_body<GetClipsDownloadResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail twitch.api_error(found.id, failure)

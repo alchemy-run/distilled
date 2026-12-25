@@ -57,6 +57,7 @@ pub fn add_tags_to_certificate(req: AddTagsToCertificateRequest) -> ()
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ACM.AddTagsToCertificate", method: "ACM/AddTagsToCertificate", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => add_tags_to_certificate_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -113,6 +114,7 @@ pub fn create_acme_domain_validation(req: CreateAcmeDomainValidationRequest) -> 
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ACM.CreateAcmeDomainValidation", method: "ACM/CreateAcmeDomainValidation", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_acme_domain_validation_match(f) }, { res, mode => distilled.json_body<CreateAcmeDomainValidationResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -168,6 +170,7 @@ pub fn create_acme_endpoint(req: CreateAcmeEndpointRequest) -> CreateAcmeEndpoin
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ACM.CreateAcmeEndpoint", method: "ACM/CreateAcmeEndpoint", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_acme_endpoint_match(f) }, { res, mode => distilled.json_body<CreateAcmeEndpointResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -222,6 +225,7 @@ pub fn create_acme_external_account_binding(req: CreateAcmeExternalAccountBindin
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ACM.CreateAcmeExternalAccountBinding", method: "ACM/CreateAcmeExternalAccountBinding", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_acme_external_account_binding_match(f) }, { res, mode => distilled.json_body<CreateAcmeExternalAccountBindingResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -269,6 +273,7 @@ pub fn delete_acme_domain_validation(req: DeleteAcmeDomainValidationRequest) -> 
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ACM.DeleteAcmeDomainValidation", method: "ACM/DeleteAcmeDomainValidation", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_acme_domain_validation_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -315,6 +320,7 @@ pub fn delete_acme_endpoint(req: DeleteAcmeEndpointRequest) -> ()
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ACM.DeleteAcmeEndpoint", method: "ACM/DeleteAcmeEndpoint", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_acme_endpoint_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -359,6 +365,7 @@ pub fn delete_acme_external_account_binding(req: DeleteAcmeExternalAccountBindin
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ACM.DeleteAcmeExternalAccountBinding", method: "ACM/DeleteAcmeExternalAccountBinding", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_acme_external_account_binding_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -421,6 +428,7 @@ pub fn delete_certificate(req: DeleteCertificateRequest) -> ()
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ACM.DeleteCertificate", method: "ACM/DeleteCertificate", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_certificate_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -473,6 +481,7 @@ pub fn delete_member_certificate(req: DeleteMemberCertificateInput) -> ()
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ACM.DeleteMemberCertificate", method: "ACM/DeleteMemberCertificate", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_member_certificate_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -526,6 +535,7 @@ pub fn delete_member_certificate_authority(req: DeleteMemberCertificateAuthority
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ACM.DeleteMemberCertificateAuthority", method: "ACM/DeleteMemberCertificateAuthority", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_member_certificate_authority_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -573,6 +583,7 @@ pub fn describe_acme_account(req: DescribeAcmeAccountRequest) -> DescribeAcmeAcc
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ACM.DescribeAcmeAccount", method: "ACM/DescribeAcmeAccount", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], ["Contacts"], []) }
     match move distilled.execute(op, to, call, { f => describe_acme_account_match(f) }, { res, mode => distilled.json_body<DescribeAcmeAccountResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -618,6 +629,7 @@ pub fn describe_acme_domain_validation(req: DescribeAcmeDomainValidationRequest)
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ACM.DescribeAcmeDomainValidation", method: "ACM/DescribeAcmeDomainValidation", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_acme_domain_validation_match(f) }, { res, mode => distilled.json_body<DescribeAcmeDomainValidationResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -663,6 +675,7 @@ pub fn describe_acme_endpoint(req: DescribeAcmeEndpointRequest) -> DescribeAcmeE
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ACM.DescribeAcmeEndpoint", method: "ACM/DescribeAcmeEndpoint", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_acme_endpoint_match(f) }, { res, mode => distilled.json_body<DescribeAcmeEndpointResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -708,6 +721,7 @@ pub fn describe_acme_external_account_binding(req: DescribeAcmeExternalAccountBi
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ACM.DescribeAcmeExternalAccountBinding", method: "ACM/DescribeAcmeExternalAccountBinding", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_acme_external_account_binding_match(f) }, { res, mode => distilled.json_body<DescribeAcmeExternalAccountBindingResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -750,6 +764,7 @@ pub fn describe_certificate(req: DescribeCertificateRequest) -> DescribeCertific
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ACM.DescribeCertificate", method: "ACM/DescribeCertificate", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_certificate_match(f) }, { res, mode => distilled.json_body<DescribeCertificateResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -801,6 +816,7 @@ pub fn export_certificate(req: ExportCertificateRequest) -> ExportCertificateRes
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ACM.ExportCertificate", method: "ACM/ExportCertificate", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], ["Passphrase"], ["PrivateKey"], []) }
     match move distilled.execute(op, to, call, { f => export_certificate_match(f) }, { res, mode => distilled.json_body<ExportCertificateResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -836,6 +852,7 @@ pub fn get_account_configuration(req: GetAccountConfigurationRequest) -> GetAcco
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ACM.GetAccountConfiguration", method: "ACM/GetAccountConfiguration", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_account_configuration_match(f) }, { res, mode => distilled.json_body<GetAccountConfigurationResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -878,6 +895,7 @@ pub fn get_acme_external_account_binding_credentials(req: GetAcmeExternalAccount
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ACM.GetAcmeExternalAccountBindingCredentials", method: "ACM/GetAcmeExternalAccountBindingCredentials", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], ["MacKey"], []) }
     match move distilled.execute(op, to, call, { f => get_acme_external_account_binding_credentials_match(f) }, { res, mode => distilled.json_body<GetAcmeExternalAccountBindingCredentialsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -925,6 +943,7 @@ pub fn get_certificate(req: GetCertificateRequest) -> GetCertificateResponse
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ACM.GetCertificate", method: "ACM/GetCertificate", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_certificate_match(f) }, { res, mode => distilled.json_body<GetCertificateResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -971,6 +990,7 @@ pub fn get_inventory_configuration(req: GetInventoryConfigurationInput) -> GetIn
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ACM.GetInventoryConfiguration", method: "ACM/GetInventoryConfiguration", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_inventory_configuration_match(f) }, { res, mode => distilled.json_body<GetInventoryConfigurationOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1031,6 +1051,7 @@ pub fn get_inventory_insights(req: GetInventoryInsightsInput) -> GetInventoryIns
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ACM.GetInventoryInsights", method: "ACM/GetInventoryInsights", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_inventory_insights_match(f) }, { res, mode => distilled.json_body<GetInventoryInsightsOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1112,6 +1133,7 @@ pub fn import_certificate(req: ImportCertificateRequest) -> ImportCertificateRes
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ACM.ImportCertificate", method: "ACM/ImportCertificate", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], ["PrivateKey"], [], []) }
     match move distilled.execute(op, to, call, { f => import_certificate_match(f) }, { res, mode => distilled.json_body<ImportCertificateResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1163,6 +1185,7 @@ pub fn list_acme_accounts(req: ListAcmeAccountsRequest) -> ListAcmeAccountsRespo
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ACM.ListAcmeAccounts", method: "ACM/ListAcmeAccounts", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], ["Contacts"], []) }
     match move distilled.execute(op, to, call, { f => list_acme_accounts_match(f) }, { res, mode => distilled.json_body<ListAcmeAccountsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1243,6 +1266,7 @@ pub fn list_acme_domain_validations(req: ListAcmeDomainValidationsRequest) -> Li
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ACM.ListAcmeDomainValidations", method: "ACM/ListAcmeDomainValidations", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_acme_domain_validations_match(f) }, { res, mode => distilled.json_body<ListAcmeDomainValidationsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1322,6 +1346,7 @@ pub fn list_acme_endpoints(req: ListAcmeEndpointsRequest) -> ListAcmeEndpointsRe
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ACM.ListAcmeEndpoints", method: "ACM/ListAcmeEndpoints", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_acme_endpoints_match(f) }, { res, mode => distilled.json_body<ListAcmeEndpointsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1401,6 +1426,7 @@ pub fn list_acme_external_account_bindings(req: ListAcmeExternalAccountBindingsR
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ACM.ListAcmeExternalAccountBindings", method: "ACM/ListAcmeExternalAccountBindings", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_acme_external_account_bindings_match(f) }, { res, mode => distilled.json_body<ListAcmeExternalAccountBindingsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1483,6 +1509,7 @@ pub fn list_certificate_domain_validations(req: ListCertificateDomainValidations
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ACM.ListCertificateDomainValidations", method: "ACM/ListCertificateDomainValidations", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_certificate_domain_validations_match(f) }, { res, mode => distilled.json_body<ListCertificateDomainValidationsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1571,6 +1598,7 @@ pub fn list_certificates(req: ListCertificatesRequest) -> ListCertificatesRespon
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ACM.ListCertificates", method: "ACM/ListCertificates", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_certificates_match(f) }, { res, mode => distilled.json_body<ListCertificatesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1671,6 +1699,7 @@ pub fn list_inventory_findings(req: ListInventoryFindingsInput) -> ListInventory
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ACM.ListInventoryFindings", method: "ACM/ListInventoryFindings", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_inventory_findings_match(f) }, { res, mode => distilled.json_body<ListInventoryFindingsOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1763,6 +1792,7 @@ pub fn list_inventory_related_resources(req: ListInventoryRelatedResourcesInput)
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ACM.ListInventoryRelatedResources", method: "ACM/ListInventoryRelatedResources", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_inventory_related_resources_match(f) }, { res, mode => distilled.json_body<ListInventoryRelatedResourcesOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1854,6 +1884,7 @@ pub fn list_inventory_usages(req: ListInventoryUsagesInput) -> ListInventoryUsag
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ACM.ListInventoryUsages", method: "ACM/ListInventoryUsages", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_inventory_usages_match(f) }, { res, mode => distilled.json_body<ListInventoryUsagesOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1932,6 +1963,7 @@ pub fn list_tags_for_certificate(req: ListTagsForCertificateRequest) -> ListTags
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ACM.ListTagsForCertificate", method: "ACM/ListTagsForCertificate", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_tags_for_certificate_match(f) }, { res, mode => distilled.json_body<ListTagsForCertificateResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1972,6 +2004,7 @@ pub fn list_tags_for_resource(req: ListTagsForResourceRequest) -> ListTagsForRes
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ACM.ListTagsForResource", method: "ACM/ListTagsForResource", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_tags_for_resource_match(f) }, { res, mode => distilled.json_body<ListTagsForResourceResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2017,6 +2050,7 @@ pub fn put_account_configuration(req: PutAccountConfigurationRequest) -> ()
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ACM.PutAccountConfiguration", method: "ACM/PutAccountConfiguration", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => put_account_configuration_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2118,6 +2152,7 @@ pub fn put_inventory_configuration(req: PutInventoryConfigurationInput) -> PutIn
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ACM.PutInventoryConfiguration", method: "ACM/PutInventoryConfiguration", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => put_inventory_configuration_match(f) }, { res, mode => distilled.json_body<PutInventoryConfigurationOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2171,6 +2206,7 @@ pub fn remove_tags_from_certificate(req: RemoveTagsFromCertificateRequest) -> ()
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ACM.RemoveTagsFromCertificate", method: "ACM/RemoveTagsFromCertificate", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => remove_tags_from_certificate_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2221,6 +2257,7 @@ pub fn renew_certificate(req: RenewCertificateRequest) -> ()
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ACM.RenewCertificate", method: "ACM/RenewCertificate", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => renew_certificate_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2294,6 +2331,7 @@ pub fn renew_member_certificate(req: RenewMemberCertificateInput) -> ()
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ACM.RenewMemberCertificate", method: "ACM/RenewMemberCertificate", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => renew_member_certificate_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2363,6 +2401,7 @@ pub fn request_certificate(req: RequestCertificateRequest) -> RequestCertificate
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ACM.RequestCertificate", method: "ACM/RequestCertificate", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => request_certificate_match(f) }, { res, mode => distilled.json_body<RequestCertificateResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2419,6 +2458,7 @@ pub fn resend_validation_email(req: ResendValidationEmailRequest) -> ()
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ACM.ResendValidationEmail", method: "ACM/ResendValidationEmail", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => resend_validation_email_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2470,6 +2510,7 @@ pub fn restore_member_certificate_authority(req: RestoreMemberCertificateAuthori
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ACM.RestoreMemberCertificateAuthority", method: "ACM/RestoreMemberCertificateAuthority", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => restore_member_certificate_authority_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2518,6 +2559,7 @@ pub fn revoke_acme_account(req: RevokeAcmeAccountRequest) -> ()
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ACM.RevokeAcmeAccount", method: "ACM/RevokeAcmeAccount", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => revoke_acme_account_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2566,6 +2608,7 @@ pub fn revoke_acme_external_account_binding(req: RevokeAcmeExternalAccountBindin
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ACM.RevokeAcmeExternalAccountBinding", method: "ACM/RevokeAcmeExternalAccountBinding", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => revoke_acme_external_account_binding_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2616,6 +2659,7 @@ pub fn revoke_certificate(req: RevokeCertificateRequest) -> RevokeCertificateRes
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ACM.RevokeCertificate", method: "ACM/RevokeCertificate", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => revoke_certificate_match(f) }, { res, mode => distilled.json_body<RevokeCertificateResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2670,6 +2714,7 @@ pub fn revoke_member_certificate(req: RevokeMemberCertificateInput) -> RevokeMem
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ACM.RevokeMemberCertificate", method: "ACM/RevokeMemberCertificate", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => revoke_member_certificate_match(f) }, { res, mode => distilled.json_body<RevokeMemberCertificateOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2724,6 +2769,7 @@ pub fn revoke_member_issued_certificate(req: RevokeMemberIssuedCertificateInput)
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ACM.RevokeMemberIssuedCertificate", method: "ACM/RevokeMemberIssuedCertificate", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => revoke_member_issued_certificate_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2774,6 +2820,7 @@ pub fn search_certificates(req: SearchCertificatesRequest) -> SearchCertificates
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ACM.SearchCertificates", method: "ACM/SearchCertificates", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => search_certificates_match(f) }, { res, mode => distilled.json_body<SearchCertificatesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2869,6 +2916,7 @@ pub fn search_inventory(req: SearchInventoryInput) -> SearchInventoryOutput
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ACM.SearchInventory", method: "ACM/SearchInventory", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => search_inventory_match(f) }, { res, mode => distilled.json_body<SearchInventoryOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2950,6 +2998,7 @@ pub fn tag_resource(req: TagResourceRequest) -> ()
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ACM.TagResource", method: "ACM/TagResource", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => tag_resource_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2992,6 +3041,7 @@ pub fn untag_resource(req: UntagResourceRequest) -> ()
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ACM.UntagResource", method: "ACM/UntagResource", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => untag_resource_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3035,6 +3085,7 @@ pub fn update_acme_domain_validation(req: UpdateAcmeDomainValidationRequest) -> 
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ACM.UpdateAcmeDomainValidation", method: "ACM/UpdateAcmeDomainValidation", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_acme_domain_validation_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3085,6 +3136,7 @@ pub fn update_acme_endpoint(req: UpdateAcmeEndpointRequest) -> ()
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ACM.UpdateAcmeEndpoint", method: "ACM/UpdateAcmeEndpoint", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_acme_endpoint_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3135,6 +3187,7 @@ pub fn update_certificate_options(req: UpdateCertificateOptionsRequest) -> ()
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ACM.UpdateCertificateOptions", method: "ACM/UpdateCertificateOptions", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_certificate_options_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3218,6 +3271,7 @@ pub fn update_member_certificate_authority(req: UpdateMemberCertificateAuthority
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ACM.UpdateMemberCertificateAuthority", method: "ACM/UpdateMemberCertificateAuthority", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_member_certificate_authority_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3272,6 +3326,7 @@ pub fn update_member_certificate_options(req: UpdateMemberCertificateOptionsInpu
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ACM.UpdateMemberCertificateOptions", method: "ACM/UpdateMemberCertificateOptions", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_member_certificate_options_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

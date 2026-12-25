@@ -27,6 +27,7 @@ pub fn search_packages(req: SearchPackagesRequest) -> SearchPackagesResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Npm.SearchPackages", method: "Search/SearchPackages", system: "npm-api", attributes: [("url.template", .Str("/-/v1/search"))] })
+    if distilled.Telemetry.verbose() { op.tell([("text", distilled.to_value(req.text)), ("size", distilled.told(req.size)), ("from", distilled.told(req.r#from))], [], [], []) }
     match move distilled.execute(op, to, call, { f => search_packages_match(f) }, { res, mode => distilled.json_body<SearchPackagesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

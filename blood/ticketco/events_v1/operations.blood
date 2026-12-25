@@ -30,6 +30,7 @@ pub fn copy_event(req: CopyEventRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Ticketco.CopyEvent", method: "EventsV1/CopyEvent", system: "ticketco-api", attributes: [("url.template", .Str("/events/v1/{account_id}/{event_id}/copy")), ("ticketco.account_id", .Str(req.account_id.clone())), ("ticketco.event_id", .Str(req.event_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("event_id", distilled.to_value(req.event_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => copy_event_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -59,6 +60,7 @@ pub fn create_event(req: CreateEventRequest) -> Event
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Ticketco.CreateEvent", method: "EventsV1/CreateEvent", system: "ticketco-api", attributes: [("url.template", .Str("/events/v1/{account_uuid}")), ("ticketco.account_uuid", .Str(req.account_uuid.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_uuid", distilled.to_value(req.account_uuid))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_event_match(f) }, { res, mode => distilled.json_body<Event>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -91,6 +93,7 @@ pub fn free_season_pass_ticket(req: FreeSeasonPassTicketRequest) -> SeasonPassFr
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Ticketco.FreeSeasonPassTicket", method: "EventsV1/FreeSeasonPassTicket", system: "ticketco-api", attributes: [("url.template", .Str("/events/v1/{account_id}/season_passes/{season_pass_id}")), ("ticketco.account_id", .Str(req.account_id.clone())), ("ticketco.season_pass_id", .Str(req.season_pass_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("season_pass_id", distilled.to_value(req.season_pass_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => free_season_pass_ticket_match(f) }, { res, mode => distilled.json_body<SeasonPassFreeTicket>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -117,6 +120,7 @@ pub fn get_event(req: GetEventRequest) -> Event
     distilled.push_label(mut target, "event_uuid", req.event_uuid)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Ticketco.GetEvent", method: "EventsV1/GetEvent", system: "ticketco-api", attributes: [("url.template", .Str("/events/v1/{account_uuid}/{event_uuid}")), ("ticketco.account_uuid", .Str(req.account_uuid.clone())), ("ticketco.event_uuid", .Str(req.event_uuid.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_uuid", distilled.to_value(req.account_uuid)), ("event_uuid", distilled.to_value(req.event_uuid))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_event_match(f) }, { res, mode => distilled.json_body<Event>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -137,6 +141,7 @@ pub fn get_subscription_event(req: GetSubscriptionEventRequest) -> ()
     distilled.push_label(mut target, "event_uuid", req.event_uuid)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Ticketco.GetSubscriptionEvent", method: "EventsV1/GetSubscriptionEvent", system: "ticketco-api", attributes: [("url.template", .Str("/events/v1/{account_uuid}/subscriptions/{event_uuid}")), ("ticketco.account_uuid", .Str(req.account_uuid.clone())), ("ticketco.event_uuid", .Str(req.event_uuid.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_uuid", distilled.to_value(req.account_uuid)), ("event_uuid", distilled.to_value(req.event_uuid))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ticketco.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ticketco.api_error(found.id, failure)
@@ -152,6 +157,7 @@ pub fn list_events(req: ListEventsRequest) -> Events
     distilled.push_label(mut target, "account_uuid", req.account_uuid)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Ticketco.ListEvents", method: "EventsV1/ListEvents", system: "ticketco-api", attributes: [("url.template", .Str("/events/v1/{account_uuid}")), ("ticketco.account_uuid", .Str(req.account_uuid.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_uuid", distilled.to_value(req.account_uuid))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ticketco.api_match(f) }, { res, mode => distilled.json_body<Events>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ticketco.api_error(found.id, failure)
@@ -174,6 +180,7 @@ pub fn list_event_templates(req: ListEventTemplatesRequest) -> Templates
     target.push("/templates")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Ticketco.ListEventTemplates", method: "EventsV1/ListEventTemplates", system: "ticketco-api", attributes: [("url.template", .Str("/events/v1/{account_uuid}/templates")), ("ticketco.account_uuid", .Str(req.account_uuid.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_uuid", distilled.to_value(req.account_uuid))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_event_templates_match(f) }, { res, mode => distilled.json_body<Templates>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -200,6 +207,7 @@ pub fn list_subscription_events(req: ListSubscriptionEventsRequest) -> ()
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Ticketco.ListSubscriptionEvents", method: "EventsV1/ListSubscriptionEvents", system: "ticketco-api", attributes: [("url.template", .Str("/events/v1/{account_id}/subscriptions")), ("ticketco.account_id", .Str(req.account_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("page", distilled.told(req.page)), ("per_page", distilled.told(req.per_page))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ticketco.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ticketco.api_error(found.id, failure)
@@ -224,6 +232,7 @@ pub fn publish_event(req: PublishEventRequest) -> Event
     target.push("/publish")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Ticketco.PublishEvent", method: "EventsV1/PublishEvent", system: "ticketco-api", attributes: [("url.template", .Str("/events/v1/{account_uuid}/{event_uuid}/publish")), ("ticketco.account_uuid", .Str(req.account_uuid.clone())), ("ticketco.event_uuid", .Str(req.event_uuid.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_uuid", distilled.to_value(req.account_uuid)), ("event_uuid", distilled.to_value(req.event_uuid))], [], [], []) }
     match move distilled.execute(op, to, call, { f => publish_event_match(f) }, { res, mode => distilled.json_body<Event>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -257,6 +266,7 @@ pub fn update_event(req: UpdateEventRequest) -> V2Event
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Ticketco.UpdateEvent", method: "EventsV1/UpdateEvent", system: "ticketco-api", attributes: [("url.template", .Str("/events/v1/{account_uuid}/{event_uuid}")), ("ticketco.account_uuid", .Str(req.account_uuid.clone())), ("ticketco.event_uuid", .Str(req.event_uuid.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_uuid", distilled.to_value(req.account_uuid)), ("event_uuid", distilled.to_value(req.event_uuid))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_event_match(f) }, { res, mode => distilled.json_body<V2Event>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -292,6 +302,7 @@ pub fn update_event_capacity(req: UpdateEventCapacityRequest) -> Section
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Ticketco.UpdateEventCapacity", method: "EventsV1/UpdateEventCapacity", system: "ticketco-api", attributes: [("url.template", .Str("/events/v1/{account_id}/{event_id}/update_capacity")), ("ticketco.account_id", .Str(req.account_id.clone())), ("ticketco.event_id", .Str(req.event_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("event_id", distilled.to_value(req.event_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_event_capacity_match(f) }, { res, mode => distilled.json_body<Section>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -320,6 +331,7 @@ pub fn update_subscription_event(req: UpdateSubscriptionEventRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Ticketco.UpdateSubscriptionEvent", method: "EventsV1/UpdateSubscriptionEvent", system: "ticketco-api", attributes: [("url.template", .Str("/events/v1/{account_uuid}/subscriptions/{event_uuid}")), ("ticketco.account_uuid", .Str(req.account_uuid.clone())), ("ticketco.event_uuid", .Str(req.event_uuid.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_uuid", distilled.to_value(req.account_uuid)), ("event_uuid", distilled.to_value(req.event_uuid))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ticketco.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ticketco.api_error(found.id, failure)

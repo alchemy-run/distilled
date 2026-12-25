@@ -26,6 +26,7 @@ pub fn clean_patch_repos(req: CleanPatchReposRequest) -> std.json.Value
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Dokploy.CleanPatchRepos", method: "Patch/CleanPatchRepos", system: "dokploy-api", attributes: [("url.template", .Str("/patch.cleanPatchRepos"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => clean_patch_repos_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -60,6 +61,7 @@ pub fn create_patch(req: CreatePatchRequest) -> std.json.Value
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Dokploy.CreatePatch", method: "Patch/CreatePatch", system: "dokploy-api", attributes: [("url.template", .Str("/patch.create"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_patch_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -89,6 +91,7 @@ pub fn delete_patch(req: DeletePatchRequest) -> std.json.Value
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Dokploy.DeletePatch", method: "Patch/DeletePatch", system: "dokploy-api", attributes: [("url.template", .Str("/patch.delete"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_patch_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -119,6 +122,7 @@ pub fn ensure_patch_repo(req: EnsurePatchRepoRequest) -> std.json.Value
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Dokploy.EnsurePatchRepo", method: "Patch/EnsurePatchRepo", system: "dokploy-api", attributes: [("url.template", .Str("/patch.ensureRepo"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => ensure_patch_repo_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -144,6 +148,7 @@ pub fn get_patch(req: GetPatchRequest) -> std.json.Value
     distilled.push_query(mut target, "patchId", req.patch_id)
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Dokploy.GetPatch", method: "Patch/GetPatch", system: "dokploy-api", attributes: [("url.template", .Str("/patch.one"))] })
+    if distilled.Telemetry.verbose() { op.tell([("patchId", distilled.to_value(req.patch_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_patch_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -171,6 +176,7 @@ pub fn list_patches_by_entity_id(req: ListPatchesByEntityIdRequest) -> std.json.
     distilled.push_query(mut target, "type", req.r#type.to_str())
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Dokploy.ListPatchesByEntityId", method: "Patch/ListPatchesByEntityId", system: "dokploy-api", attributes: [("url.template", .Str("/patch.byEntityId"))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("type", distilled.to_value(req.r#type))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_patches_by_entity_id_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -203,6 +209,7 @@ pub fn mark_patch_file_for_deletion(req: MarkPatchFileForDeletionRequest) -> std
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Dokploy.MarkPatchFileForDeletion", method: "Patch/MarkPatchFileForDeletion", system: "dokploy-api", attributes: [("url.template", .Str("/patch.markFileForDeletion"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => mark_patch_file_for_deletion_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -230,6 +237,7 @@ pub fn read_patch_repo_directories(req: ReadPatchRepoDirectoriesRequest) -> std.
     distilled.push_query(mut target, "repoPath", req.repo_path)
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Dokploy.ReadPatchRepoDirectories", method: "Patch/ReadPatchRepoDirectories", system: "dokploy-api", attributes: [("url.template", .Str("/patch.readRepoDirectories"))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("type", distilled.to_value(req.r#type)), ("repoPath", distilled.to_value(req.repo_path))], [], [], []) }
     match move distilled.execute(op, to, call, { f => read_patch_repo_directories_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -258,6 +266,7 @@ pub fn read_patch_repo_file(req: ReadPatchRepoFileRequest) -> std.json.Value
     distilled.push_query(mut target, "filePath", req.file_path)
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Dokploy.ReadPatchRepoFile", method: "Patch/ReadPatchRepoFile", system: "dokploy-api", attributes: [("url.template", .Str("/patch.readRepoFile"))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("type", distilled.to_value(req.r#type)), ("filePath", distilled.to_value(req.file_path))], [], [], []) }
     match move distilled.execute(op, to, call, { f => read_patch_repo_file_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -292,6 +301,7 @@ pub fn save_file_as_patch(req: SaveFileAsPatchRequest) -> std.json.Value
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Dokploy.SaveFileAsPatch", method: "Patch/SaveFileAsPatch", system: "dokploy-api", attributes: [("url.template", .Str("/patch.saveFileAsPatch"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => save_file_as_patch_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -322,6 +332,7 @@ pub fn toggle_patch_enabled(req: TogglePatchEnabledRequest) -> std.json.Value
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Dokploy.TogglePatchEnabled", method: "Patch/TogglePatchEnabled", system: "dokploy-api", attributes: [("url.template", .Str("/patch.toggleEnabled"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => toggle_patch_enabled_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -357,6 +368,7 @@ pub fn update_patch(req: UpdatePatchRequest) -> std.json.Value
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Dokploy.UpdatePatch", method: "Patch/UpdatePatch", system: "dokploy-api", attributes: [("url.template", .Str("/patch.update"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_patch_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

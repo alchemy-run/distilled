@@ -30,6 +30,7 @@ pub fn add_source_identifier_to_subscription(req: AddSourceIdentifierToSubscript
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "DocDB.AddSourceIdentifierToSubscription", method: "DocDB/AddSourceIdentifierToSubscription", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => add_source_identifier_to_subscription_match(f) }, { res, mode => aws.xml_body<AddSourceIdentifierToSubscriptionResult>(res, ["AddSourceIdentifierToSubscriptionResult"]) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -66,6 +67,7 @@ pub fn add_tags_to_resource(req: AddTagsToResourceMessage) -> ()
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "DocDB.AddTagsToResource", method: "DocDB/AddTagsToResource", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => add_tags_to_resource_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -101,6 +103,7 @@ pub fn apply_pending_maintenance_action(req: ApplyPendingMaintenanceActionMessag
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "DocDB.ApplyPendingMaintenanceAction", method: "DocDB/ApplyPendingMaintenanceAction", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => apply_pending_maintenance_action_match(f) }, { res, mode => aws.xml_body<ApplyPendingMaintenanceActionResult>(res, ["ApplyPendingMaintenanceActionResult"]) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -138,6 +141,7 @@ pub fn copy_db_cluster_parameter_group(req: CopyDBClusterParameterGroupMessage) 
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "DocDB.CopyDBClusterParameterGroup", method: "DocDB/CopyDBClusterParameterGroup", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => copy_db_cluster_parameter_group_match(f) }, { res, mode => aws.xml_body<CopyDBClusterParameterGroupResult>(res, ["CopyDBClusterParameterGroupResult"]) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -184,6 +188,7 @@ pub fn copy_db_cluster_snapshot(req: CopyDBClusterSnapshotMessage) -> CopyDBClus
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "DocDB.CopyDBClusterSnapshot", method: "DocDB/CopyDBClusterSnapshot", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => copy_db_cluster_snapshot_match(f) }, { res, mode => aws.xml_body<CopyDBClusterSnapshotResult>(res, ["CopyDBClusterSnapshotResult"]) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -263,6 +268,7 @@ pub fn create_db_cluster(req: CreateDBClusterMessage) -> CreateDBClusterResult
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "DocDB.CreateDBCluster", method: "DocDB/CreateDBCluster", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], ["MasterUserPassword"], [], []) }
     match move distilled.execute(op, to, call, { f => create_db_cluster_match(f) }, { res, mode => aws.xml_body<CreateDBClusterResult>(res, ["CreateDBClusterResult"]) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -326,6 +332,7 @@ pub fn create_db_cluster_parameter_group(req: CreateDBClusterParameterGroupMessa
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "DocDB.CreateDBClusterParameterGroup", method: "DocDB/CreateDBClusterParameterGroup", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_db_cluster_parameter_group_match(f) }, { res, mode => aws.xml_body<CreateDBClusterParameterGroupResult>(res, ["CreateDBClusterParameterGroupResult"]) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -361,6 +368,7 @@ pub fn create_db_cluster_snapshot(req: CreateDBClusterSnapshotMessage) -> Create
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "DocDB.CreateDBClusterSnapshot", method: "DocDB/CreateDBClusterSnapshot", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_db_cluster_snapshot_match(f) }, { res, mode => aws.xml_body<CreateDBClusterSnapshotResult>(res, ["CreateDBClusterSnapshotResult"]) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -426,6 +434,7 @@ pub fn create_db_instance(req: CreateDBInstanceMessage) -> CreateDBInstanceResul
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "DocDB.CreateDBInstance", method: "DocDB/CreateDBInstance", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], ["MasterUserPassword"], []) }
     match move distilled.execute(op, to, call, { f => create_db_instance_match(f) }, { res, mode => aws.xml_body<CreateDBInstanceResult>(res, ["CreateDBInstanceResult"]) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -477,6 +486,7 @@ pub fn create_db_subnet_group(req: CreateDBSubnetGroupMessage) -> CreateDBSubnet
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "DocDB.CreateDBSubnetGroup", method: "DocDB/CreateDBSubnetGroup", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_db_subnet_group_match(f) }, { res, mode => aws.xml_body<CreateDBSubnetGroupResult>(res, ["CreateDBSubnetGroupResult"]) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -543,6 +553,7 @@ pub fn create_event_subscription(req: CreateEventSubscriptionMessage) -> CreateE
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "DocDB.CreateEventSubscription", method: "DocDB/CreateEventSubscription", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_event_subscription_match(f) }, { res, mode => aws.xml_body<CreateEventSubscriptionResult>(res, ["CreateEventSubscriptionResult"]) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -592,6 +603,7 @@ pub fn create_global_cluster(req: CreateGlobalClusterMessage) -> CreateGlobalClu
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "DocDB.CreateGlobalCluster", method: "DocDB/CreateGlobalCluster", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_global_cluster_match(f) }, { res, mode => aws.xml_body<CreateGlobalClusterResult>(res, ["CreateGlobalClusterResult"]) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -632,6 +644,7 @@ pub fn delete_db_cluster(req: DeleteDBClusterMessage) -> DeleteDBClusterResult
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "DocDB.DeleteDBCluster", method: "DocDB/DeleteDBCluster", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_db_cluster_match(f) }, { res, mode => aws.xml_body<DeleteDBClusterResult>(res, ["DeleteDBClusterResult"]) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -668,6 +681,7 @@ pub fn delete_db_cluster_parameter_group(req: DeleteDBClusterParameterGroupMessa
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "DocDB.DeleteDBClusterParameterGroup", method: "DocDB/DeleteDBClusterParameterGroup", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_db_cluster_parameter_group_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -699,6 +713,7 @@ pub fn delete_db_cluster_snapshot(req: DeleteDBClusterSnapshotMessage) -> Delete
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "DocDB.DeleteDBClusterSnapshot", method: "DocDB/DeleteDBClusterSnapshot", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_db_cluster_snapshot_match(f) }, { res, mode => aws.xml_body<DeleteDBClusterSnapshotResult>(res, ["DeleteDBClusterSnapshotResult"]) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -735,6 +750,7 @@ pub fn delete_db_instance(req: DeleteDBInstanceMessage) -> DeleteDBInstanceResul
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "DocDB.DeleteDBInstance", method: "DocDB/DeleteDBInstance", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], ["MasterUserPassword"], []) }
     match move distilled.execute(op, to, call, { f => delete_db_instance_match(f) }, { res, mode => aws.xml_body<DeleteDBInstanceResult>(res, ["DeleteDBInstanceResult"]) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -769,6 +785,7 @@ pub fn delete_db_subnet_group(req: DeleteDBSubnetGroupMessage) -> ()
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "DocDB.DeleteDBSubnetGroup", method: "DocDB/DeleteDBSubnetGroup", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_db_subnet_group_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -801,6 +818,7 @@ pub fn delete_event_subscription(req: DeleteEventSubscriptionMessage) -> DeleteE
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "DocDB.DeleteEventSubscription", method: "DocDB/DeleteEventSubscription", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_event_subscription_match(f) }, { res, mode => aws.xml_body<DeleteEventSubscriptionResult>(res, ["DeleteEventSubscriptionResult"]) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -832,6 +850,7 @@ pub fn delete_global_cluster(req: DeleteGlobalClusterMessage) -> DeleteGlobalClu
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "DocDB.DeleteGlobalCluster", method: "DocDB/DeleteGlobalCluster", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_global_cluster_match(f) }, { res, mode => aws.xml_body<DeleteGlobalClusterResult>(res, ["DeleteGlobalClusterResult"]) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -865,6 +884,7 @@ pub fn describe_certificates(req: DescribeCertificatesMessage) -> CertificateMes
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "DocDB.DescribeCertificates", method: "DocDB/DescribeCertificates", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_certificates_match(f) }, { res, mode => aws.xml_body<CertificateMessage>(res, ["DescribeCertificatesResult"]) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -936,6 +956,7 @@ pub fn describe_db_cluster_parameter_groups(req: DescribeDBClusterParameterGroup
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "DocDB.DescribeDBClusterParameterGroups", method: "DocDB/DescribeDBClusterParameterGroups", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_db_cluster_parameter_groups_match(f) }, { res, mode => aws.xml_body<DBClusterParameterGroupsMessage>(res, ["DescribeDBClusterParameterGroupsResult"]) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1006,6 +1027,7 @@ pub fn describe_db_cluster_parameters(req: DescribeDBClusterParametersMessage) -
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "DocDB.DescribeDBClusterParameters", method: "DocDB/DescribeDBClusterParameters", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_db_cluster_parameters_match(f) }, { res, mode => aws.xml_body<DBClusterParameterGroupDetails>(res, ["DescribeDBClusterParametersResult"]) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1078,6 +1100,7 @@ pub fn describe_db_clusters(req: DescribeDBClustersMessage) -> DBClusterMessage
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "DocDB.DescribeDBClusters", method: "DocDB/DescribeDBClusters", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_db_clusters_match(f) }, { res, mode => aws.xml_body<DBClusterMessage>(res, ["DescribeDBClustersResult"]) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1149,6 +1172,7 @@ pub fn describe_db_cluster_snapshot_attributes(req: DescribeDBClusterSnapshotAtt
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "DocDB.DescribeDBClusterSnapshotAttributes", method: "DocDB/DescribeDBClusterSnapshotAttributes", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_db_cluster_snapshot_attributes_match(f) }, { res, mode => aws.xml_body<DescribeDBClusterSnapshotAttributesResult>(res, ["DescribeDBClusterSnapshotAttributesResult"]) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1183,6 +1207,7 @@ pub fn describe_db_cluster_snapshots(req: DescribeDBClusterSnapshotsMessage) -> 
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "DocDB.DescribeDBClusterSnapshots", method: "DocDB/DescribeDBClusterSnapshots", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_db_cluster_snapshots_match(f) }, { res, mode => aws.xml_body<DBClusterSnapshotMessage>(res, ["DescribeDBClusterSnapshotsResult"]) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1251,6 +1276,7 @@ pub fn describe_db_engine_versions(req: DescribeDBEngineVersionsMessage) -> DBEn
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "DocDB.DescribeDBEngineVersions", method: "DocDB/DescribeDBEngineVersions", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => aws.api_match(f) }, { res, mode => aws.xml_body<DBEngineVersionMessage>(res, ["DescribeDBEngineVersionsResult"]) })? {
         .Done(value) => value
         .Failed { failure, found } => fail aws.api_error(found.id, failure)
@@ -1318,6 +1344,7 @@ pub fn describe_db_instances(req: DescribeDBInstancesMessage) -> DBInstanceMessa
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "DocDB.DescribeDBInstances", method: "DocDB/DescribeDBInstances", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], ["MasterUserPassword"], []) }
     match move distilled.execute(op, to, call, { f => describe_db_instances_match(f) }, { res, mode => aws.xml_body<DBInstanceMessage>(res, ["DescribeDBInstancesResult"]) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1388,6 +1415,7 @@ pub fn describe_db_subnet_groups(req: DescribeDBSubnetGroupsMessage) -> DBSubnet
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "DocDB.DescribeDBSubnetGroups", method: "DocDB/DescribeDBSubnetGroups", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_db_subnet_groups_match(f) }, { res, mode => aws.xml_body<DBSubnetGroupMessage>(res, ["DescribeDBSubnetGroupsResult"]) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1452,6 +1480,7 @@ pub fn describe_engine_default_cluster_parameters(req: DescribeEngineDefaultClus
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "DocDB.DescribeEngineDefaultClusterParameters", method: "DocDB/DescribeEngineDefaultClusterParameters", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => aws.api_match(f) }, { res, mode => aws.xml_body<DescribeEngineDefaultClusterParametersResult>(res, ["DescribeEngineDefaultClusterParametersResult"]) })? {
         .Done(value) => value
         .Failed { failure, found } => fail aws.api_error(found.id, failure)
@@ -1473,6 +1502,7 @@ pub fn describe_event_categories(req: DescribeEventCategoriesMessage) -> EventCa
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "DocDB.DescribeEventCategories", method: "DocDB/DescribeEventCategories", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => aws.api_match(f) }, { res, mode => aws.xml_body<EventCategoriesMessage>(res, ["DescribeEventCategoriesResult"]) })? {
         .Done(value) => value
         .Failed { failure, found } => fail aws.api_error(found.id, failure)
@@ -1503,6 +1533,7 @@ pub fn describe_events(req: DescribeEventsMessage) -> EventsMessage
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "DocDB.DescribeEvents", method: "DocDB/DescribeEvents", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => aws.api_match(f) }, { res, mode => aws.xml_body<EventsMessage>(res, ["DescribeEventsResult"]) })? {
         .Done(value) => value
         .Failed { failure, found } => fail aws.api_error(found.id, failure)
@@ -1573,6 +1604,7 @@ pub fn describe_event_subscriptions(req: DescribeEventSubscriptionsMessage) -> E
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "DocDB.DescribeEventSubscriptions", method: "DocDB/DescribeEventSubscriptions", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_event_subscriptions_match(f) }, { res, mode => aws.xml_body<EventSubscriptionsMessage>(res, ["DescribeEventSubscriptionsResult"]) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1642,6 +1674,7 @@ pub fn describe_global_clusters(req: DescribeGlobalClustersMessage) -> GlobalClu
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "DocDB.DescribeGlobalClusters", method: "DocDB/DescribeGlobalClusters", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_global_clusters_match(f) }, { res, mode => aws.xml_body<GlobalClustersMessage>(res, ["DescribeGlobalClustersResult"]) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1709,6 +1742,7 @@ pub fn describe_orderable_db_instance_options(req: DescribeOrderableDBInstanceOp
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "DocDB.DescribeOrderableDBInstanceOptions", method: "DocDB/DescribeOrderableDBInstanceOptions", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => aws.api_match(f) }, { res, mode => aws.xml_body<OrderableDBInstanceOptionsMessage>(res, ["DescribeOrderableDBInstanceOptionsResult"]) })? {
         .Done(value) => value
         .Failed { failure, found } => fail aws.api_error(found.id, failure)
@@ -1775,6 +1809,7 @@ pub fn describe_pending_maintenance_actions(req: DescribePendingMaintenanceActio
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "DocDB.DescribePendingMaintenanceActions", method: "DocDB/DescribePendingMaintenanceActions", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_pending_maintenance_actions_match(f) }, { res, mode => aws.xml_body<PendingMaintenanceActionsMessage>(res, ["DescribePendingMaintenanceActionsResult"]) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1842,6 +1877,7 @@ pub fn describe_serverless_v2_platform_versions(req: DescribeServerlessV2Platfor
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "DocDB.DescribeServerlessV2PlatformVersions", method: "DocDB/DescribeServerlessV2PlatformVersions", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => aws.api_match(f) }, { res, mode => aws.xml_body<ServerlessV2PlatformVersionsMessage>(res, ["DescribeServerlessV2PlatformVersionsResult"]) })? {
         .Done(value) => value
         .Failed { failure, found } => fail aws.api_error(found.id, failure)
@@ -1912,6 +1948,7 @@ pub fn failover_db_cluster(req: FailoverDBClusterMessage) -> FailoverDBClusterRe
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "DocDB.FailoverDBCluster", method: "DocDB/FailoverDBCluster", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => failover_db_cluster_match(f) }, { res, mode => aws.xml_body<FailoverDBClusterResult>(res, ["FailoverDBClusterResult"]) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1953,6 +1990,7 @@ pub fn failover_global_cluster(req: FailoverGlobalClusterMessage) -> FailoverGlo
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "DocDB.FailoverGlobalCluster", method: "DocDB/FailoverGlobalCluster", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => failover_global_cluster_match(f) }, { res, mode => aws.xml_body<FailoverGlobalClusterResult>(res, ["FailoverGlobalClusterResult"]) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1988,6 +2026,7 @@ pub fn list_tags_for_resource(req: ListTagsForResourceMessage) -> TagListMessage
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "DocDB.ListTagsForResource", method: "DocDB/ListTagsForResource", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_tags_for_resource_match(f) }, { res, mode => aws.xml_body<TagListMessage>(res, ["ListTagsForResourceResult"]) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2053,6 +2092,7 @@ pub fn modify_db_cluster(req: ModifyDBClusterMessage) -> ModifyDBClusterResult
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "DocDB.ModifyDBCluster", method: "DocDB/ModifyDBCluster", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], ["MasterUserPassword"], [], []) }
     match move distilled.execute(op, to, call, { f => modify_db_cluster_match(f) }, { res, mode => aws.xml_body<ModifyDBClusterResult>(res, ["ModifyDBClusterResult"]) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2106,6 +2146,7 @@ pub fn modify_db_cluster_parameter_group(req: ModifyDBClusterParameterGroupMessa
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "DocDB.ModifyDBClusterParameterGroup", method: "DocDB/ModifyDBClusterParameterGroup", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => modify_db_cluster_parameter_group_match(f) }, { res, mode => aws.xml_body<DBClusterParameterGroupNameMessage>(res, ["ModifyDBClusterParameterGroupResult"]) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2150,6 +2191,7 @@ pub fn modify_db_cluster_snapshot_attribute(req: ModifyDBClusterSnapshotAttribut
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "DocDB.ModifyDBClusterSnapshotAttribute", method: "DocDB/ModifyDBClusterSnapshotAttribute", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => modify_db_cluster_snapshot_attribute_match(f) }, { res, mode => aws.xml_body<ModifyDBClusterSnapshotAttributeResult>(res, ["ModifyDBClusterSnapshotAttributeResult"]) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2215,6 +2257,7 @@ pub fn modify_db_instance(req: ModifyDBInstanceMessage) -> ModifyDBInstanceResul
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "DocDB.ModifyDBInstance", method: "DocDB/ModifyDBInstance", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], ["MasterUserPassword"], []) }
     match move distilled.execute(op, to, call, { f => modify_db_instance_match(f) }, { res, mode => aws.xml_body<ModifyDBInstanceResult>(res, ["ModifyDBInstanceResult"]) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2261,6 +2304,7 @@ pub fn modify_db_subnet_group(req: ModifyDBSubnetGroupMessage) -> ModifyDBSubnet
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "DocDB.ModifyDBSubnetGroup", method: "DocDB/ModifyDBSubnetGroup", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => modify_db_subnet_group_match(f) }, { res, mode => aws.xml_body<ModifyDBSubnetGroupResult>(res, ["ModifyDBSubnetGroupResult"]) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2307,6 +2351,7 @@ pub fn modify_event_subscription(req: ModifyEventSubscriptionMessage) -> ModifyE
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "DocDB.ModifyEventSubscription", method: "DocDB/ModifyEventSubscription", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => modify_event_subscription_match(f) }, { res, mode => aws.xml_body<ModifyEventSubscriptionResult>(res, ["ModifyEventSubscriptionResult"]) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2345,6 +2390,7 @@ pub fn modify_global_cluster(req: ModifyGlobalClusterMessage) -> ModifyGlobalClu
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "DocDB.ModifyGlobalCluster", method: "DocDB/ModifyGlobalCluster", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => modify_global_cluster_match(f) }, { res, mode => aws.xml_body<ModifyGlobalClusterResult>(res, ["ModifyGlobalClusterResult"]) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2381,6 +2427,7 @@ pub fn reboot_db_instance(req: RebootDBInstanceMessage) -> RebootDBInstanceResul
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "DocDB.RebootDBInstance", method: "DocDB/RebootDBInstance", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], ["MasterUserPassword"], []) }
     match move distilled.execute(op, to, call, { f => reboot_db_instance_match(f) }, { res, mode => aws.xml_body<RebootDBInstanceResult>(res, ["RebootDBInstanceResult"]) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2415,6 +2462,7 @@ pub fn remove_from_global_cluster(req: RemoveFromGlobalClusterMessage) -> Remove
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "DocDB.RemoveFromGlobalCluster", method: "DocDB/RemoveFromGlobalCluster", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => remove_from_global_cluster_match(f) }, { res, mode => aws.xml_body<RemoveFromGlobalClusterResult>(res, ["RemoveFromGlobalClusterResult"]) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2449,6 +2497,7 @@ pub fn remove_source_identifier_from_subscription(req: RemoveSourceIdentifierFro
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "DocDB.RemoveSourceIdentifierFromSubscription", method: "DocDB/RemoveSourceIdentifierFromSubscription", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => remove_source_identifier_from_subscription_match(f) }, { res, mode => aws.xml_body<RemoveSourceIdentifierFromSubscriptionResult>(res, ["RemoveSourceIdentifierFromSubscriptionResult"]) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2482,6 +2531,7 @@ pub fn remove_tags_from_resource(req: RemoveTagsFromResourceMessage) -> ()
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "DocDB.RemoveTagsFromResource", method: "DocDB/RemoveTagsFromResource", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => remove_tags_from_resource_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2522,6 +2572,7 @@ pub fn reset_db_cluster_parameter_group(req: ResetDBClusterParameterGroupMessage
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "DocDB.ResetDBClusterParameterGroup", method: "DocDB/ResetDBClusterParameterGroup", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => reset_db_cluster_parameter_group_match(f) }, { res, mode => aws.xml_body<DBClusterParameterGroupNameMessage>(res, ["ResetDBClusterParameterGroupResult"]) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2588,6 +2639,7 @@ pub fn restore_db_cluster_from_snapshot(req: RestoreDBClusterFromSnapshotMessage
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "DocDB.RestoreDBClusterFromSnapshot", method: "DocDB/RestoreDBClusterFromSnapshot", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => restore_db_cluster_from_snapshot_match(f) }, { res, mode => aws.xml_body<RestoreDBClusterFromSnapshotResult>(res, ["RestoreDBClusterFromSnapshotResult"]) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2665,6 +2717,7 @@ pub fn restore_db_cluster_to_point_in_time(req: RestoreDBClusterToPointInTimeMes
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "DocDB.RestoreDBClusterToPointInTime", method: "DocDB/RestoreDBClusterToPointInTime", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => restore_db_cluster_to_point_in_time_match(f) }, { res, mode => aws.xml_body<RestoreDBClusterToPointInTimeResult>(res, ["RestoreDBClusterToPointInTimeResult"]) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2713,6 +2766,7 @@ pub fn start_db_cluster(req: StartDBClusterMessage) -> StartDBClusterResult
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "DocDB.StartDBCluster", method: "DocDB/StartDBCluster", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => start_db_cluster_match(f) }, { res, mode => aws.xml_body<StartDBClusterResult>(res, ["StartDBClusterResult"]) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2748,6 +2802,7 @@ pub fn stop_db_cluster(req: StopDBClusterMessage) -> StopDBClusterResult
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "DocDB.StopDBCluster", method: "DocDB/StopDBCluster", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => stop_db_cluster_match(f) }, { res, mode => aws.xml_body<StopDBClusterResult>(res, ["StopDBClusterResult"]) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2782,6 +2837,7 @@ pub fn switchover_global_cluster(req: SwitchoverGlobalClusterMessage) -> Switcho
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "DocDB.SwitchoverGlobalCluster", method: "DocDB/SwitchoverGlobalCluster", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => switchover_global_cluster_match(f) }, { res, mode => aws.xml_body<SwitchoverGlobalClusterResult>(res, ["SwitchoverGlobalClusterResult"]) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

@@ -37,6 +37,7 @@ pub fn create_dremio_instance(req: CreateDremioInstanceRequest) -> DremioRespons
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/v1beta/projects/{projectId}/regions/{regionId}/dremios")), ("stackit.project_id", .Str(req.project_id.clone()))]
     distilled.set_fact(mut facts, "stackit.region_id", .Str(req.region_id.to_str()))
     let op = described(distilled.Operation { name: "STACKIT.CreateDremioInstance", method: "Dremio/CreateDremioInstance", system: "stackit-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("projectId", distilled.to_value(req.project_id)), ("regionId", distilled.to_value(req.region_id))], ["clientSecret"], [], []) }
     match move distilled.execute(op, to, call, { f => create_dremio_instance_match(f) }, { res, mode => distilled.json_body<DremioResponseOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -82,6 +83,7 @@ pub fn create_dremio_user(req: CreateDremioUserRequest) -> DremioUserResponse
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/v1beta/projects/{projectId}/regions/{regionId}/dremios/{dremioId}/users")), ("stackit.project_id", .Str(req.project_id.clone())), ("stackit.dremio_id", .Str(req.dremio_id.clone()))]
     distilled.set_fact(mut facts, "stackit.region_id", .Str(req.region_id.to_str()))
     let op = described(distilled.Operation { name: "STACKIT.CreateDremioUser", method: "Dremio/CreateDremioUser", system: "stackit-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("projectId", distilled.to_value(req.project_id)), ("regionId", distilled.to_value(req.region_id)), ("dremioId", distilled.to_value(req.dremio_id))], ["password"], [], []) }
     match move distilled.execute(op, to, call, { f => create_dremio_user_match(f) }, { res, mode => distilled.json_body<DremioUserResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -116,6 +118,7 @@ pub fn delete_dremio_instance(req: DeleteDremioInstanceRequest) -> ()
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/v1beta/projects/{projectId}/regions/{regionId}/dremios/{dremioId}")), ("stackit.project_id", .Str(req.project_id.clone())), ("stackit.dremio_id", .Str(req.dremio_id.clone()))]
     distilled.set_fact(mut facts, "stackit.region_id", .Str(req.region_id.to_str()))
     let op = described(distilled.Operation { name: "STACKIT.DeleteDremioInstance", method: "Dremio/DeleteDremioInstance", system: "stackit-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("projectId", distilled.to_value(req.project_id)), ("regionId", distilled.to_value(req.region_id)), ("dremioId", distilled.to_value(req.dremio_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_dremio_instance_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -153,6 +156,7 @@ pub fn delete_dremio_user(req: DeleteDremioUserRequest) -> ()
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/v1beta/projects/{projectId}/regions/{regionId}/dremios/{dremioId}/users/{dremioUserId}")), ("stackit.project_id", .Str(req.project_id.clone())), ("stackit.dremio_id", .Str(req.dremio_id.clone())), ("stackit.dremio_user_id", .Str(req.dremio_user_id.clone()))]
     distilled.set_fact(mut facts, "stackit.region_id", .Str(req.region_id.to_str()))
     let op = described(distilled.Operation { name: "STACKIT.DeleteDremioUser", method: "Dremio/DeleteDremioUser", system: "stackit-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("projectId", distilled.to_value(req.project_id)), ("regionId", distilled.to_value(req.region_id)), ("dremioId", distilled.to_value(req.dremio_id)), ("dremioUserId", distilled.to_value(req.dremio_user_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_dremio_user_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -187,6 +191,7 @@ pub fn get_dremio_instance(req: GetDremioInstanceRequest) -> DremioResponseOutpu
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/v1beta/projects/{projectId}/regions/{regionId}/dremios/{dremioId}")), ("stackit.project_id", .Str(req.project_id.clone())), ("stackit.dremio_id", .Str(req.dremio_id.clone()))]
     distilled.set_fact(mut facts, "stackit.region_id", .Str(req.region_id.to_str()))
     let op = described(distilled.Operation { name: "STACKIT.GetDremioInstance", method: "Dremio/GetDremioInstance", system: "stackit-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("projectId", distilled.to_value(req.project_id)), ("regionId", distilled.to_value(req.region_id)), ("dremioId", distilled.to_value(req.dremio_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_dremio_instance_match(f) }, { res, mode => distilled.json_body<DremioResponseOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -222,6 +227,7 @@ pub fn get_dremio_user(req: GetDremioUserRequest) -> DremioUserResponse
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/v1beta/projects/{projectId}/regions/{regionId}/dremios/{dremioId}/users/{dremioUserId}")), ("stackit.project_id", .Str(req.project_id.clone())), ("stackit.dremio_id", .Str(req.dremio_id.clone())), ("stackit.dremio_user_id", .Str(req.dremio_user_id.clone()))]
     distilled.set_fact(mut facts, "stackit.region_id", .Str(req.region_id.to_str()))
     let op = described(distilled.Operation { name: "STACKIT.GetDremioUser", method: "Dremio/GetDremioUser", system: "stackit-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("projectId", distilled.to_value(req.project_id)), ("regionId", distilled.to_value(req.region_id)), ("dremioId", distilled.to_value(req.dremio_id)), ("dremioUserId", distilled.to_value(req.dremio_user_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_dremio_user_match(f) }, { res, mode => distilled.json_body<DremioUserResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -259,6 +265,7 @@ pub fn list_dremio_instances(req: ListDremioInstancesRequest) -> ListDremiosResp
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/v1beta/projects/{projectId}/regions/{regionId}/dremios")), ("stackit.project_id", .Str(req.project_id.clone()))]
     distilled.set_fact(mut facts, "stackit.region_id", .Str(req.region_id.to_str()))
     let op = described(distilled.Operation { name: "STACKIT.ListDremioInstances", method: "Dremio/ListDremioInstances", system: "stackit-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("projectId", distilled.to_value(req.project_id)), ("regionId", distilled.to_value(req.region_id)), ("pageToken", distilled.told(req.page_token)), ("pageSize", distilled.told(req.page_size))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_dremio_instances_match(f) }, { res, mode => distilled.json_body<ListDremiosResponseOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -297,6 +304,7 @@ pub fn list_dremio_users(req: ListDremioUsersRequest) -> ListDremioUsersResponse
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/v1beta/projects/{projectId}/regions/{regionId}/dremios/{dremioId}/users")), ("stackit.project_id", .Str(req.project_id.clone())), ("stackit.dremio_id", .Str(req.dremio_id.clone()))]
     distilled.set_fact(mut facts, "stackit.region_id", .Str(req.region_id.to_str()))
     let op = described(distilled.Operation { name: "STACKIT.ListDremioUsers", method: "Dremio/ListDremioUsers", system: "stackit-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("projectId", distilled.to_value(req.project_id)), ("regionId", distilled.to_value(req.region_id)), ("dremioId", distilled.to_value(req.dremio_id)), ("pageToken", distilled.told(req.page_token)), ("pageSize", distilled.told(req.page_size))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_dremio_users_match(f) }, { res, mode => distilled.json_body<ListDremioUsersResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -340,6 +348,7 @@ pub fn update_dremio_instance(req: UpdateDremioInstanceRequest) -> DremioRespons
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/v1beta/projects/{projectId}/regions/{regionId}/dremios/{dremioId}")), ("stackit.project_id", .Str(req.project_id.clone())), ("stackit.dremio_id", .Str(req.dremio_id.clone()))]
     distilled.set_fact(mut facts, "stackit.region_id", .Str(req.region_id.to_str()))
     let op = described(distilled.Operation { name: "STACKIT.UpdateDremioInstance", method: "Dremio/UpdateDremioInstance", system: "stackit-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("projectId", distilled.to_value(req.project_id)), ("regionId", distilled.to_value(req.region_id)), ("dremioId", distilled.to_value(req.dremio_id))], ["clientSecret"], [], []) }
     match move distilled.execute(op, to, call, { f => update_dremio_instance_match(f) }, { res, mode => distilled.json_body<DremioResponseOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

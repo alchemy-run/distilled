@@ -29,6 +29,7 @@ pub fn couponize_ticket(req: CouponizeTicketRequest) -> TicketV2
     }
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Ticketco.CouponizeTicket", method: "TicketsV2/CouponizeTicket", system: "ticketco-api", attributes: [("url.template", .Str("/tickets/v2/{account_id}/{ticket_id}/couponize")), ("ticketco.account_id", .Str(req.account_id.clone())), ("ticketco.ticket_id", .Str(req.ticket_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("ticket_id", distilled.to_value(req.ticket_id)), ("include", distilled.told(req.include))], [], [], []) }
     match move distilled.execute(op, to, call, { f => couponize_ticket_match(f) }, { res, mode => distilled.json_body<TicketV2>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -80,6 +81,7 @@ pub fn get_ticket(req: GetTicketRequest) -> TicketV2
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Ticketco.GetTicket", method: "TicketsV2/GetTicket", system: "ticketco-api", attributes: [("url.template", .Str("/tickets/v2/{account_id}/{ticket_id}")), ("ticketco.account_id", .Str(req.account_id.clone())), ("ticketco.ticket_id", .Str(req.ticket_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("ticket_id", distilled.to_value(req.ticket_id)), ("include", distilled.told(req.include)), ("fields", distilled.told(req.fields)), ("fields[holder]", distilled.told(req.fields_holder_)), ("fields[buyer]", distilled.told(req.fields_buyer_)), ("fields[product]", distilled.told(req.fields_product_)), ("fields[inventory]", distilled.told(req.fields_inventory_)), ("fields[event_tickets]", distilled.told(req.fields_event_tickets_)), ("fields[item_grosses]", distilled.told(req.fields_item_grosses_))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_ticket_match(f) }, { res, mode => distilled.json_body<TicketV2>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

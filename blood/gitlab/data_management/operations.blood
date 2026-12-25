@@ -19,6 +19,7 @@ pub fn get_admin_data_management(req: GetAdminDataManagementRequest) -> APIEntit
     distilled.push_label(mut target, "record_identifier", req.record_identifier)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Gitlab.GetAdminDataManagement", method: "GitLabDataManagement/GetAdminDataManagement", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/admin/data_management/{model_name}/{record_identifier}")), ("gitlab.model_name", .Str(req.model_name.clone())), ("gitlab.record_identifier", .Str(req.record_identifier.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("model_name", distilled.to_value(req.model_name)), ("record_identifier", distilled.to_value(req.record_identifier))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => distilled.json_body<APIEntitiesAdminModel>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -56,6 +57,7 @@ priv fn get_admin_data_management_by_model_name_linked(req: GetAdminDataManageme
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Gitlab.GetAdminDataManagementByModelName", method: "GitLabDataManagement/GetAdminDataManagementByModelName", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/admin/data_management/{model_name}")), ("gitlab.model_name", .Str(req.model_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("model_name", distilled.to_value(req.model_name)), ("page", distilled.told(req.page)), ("per_page", distilled.told(req.per_page)), ("identifiers", distilled.told(req.identifiers)), ("checksum_state", distilled.told(req.checksum_state)), ("cursor", distilled.told(req.cursor)), ("sort", distilled.told(req.sort))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => get_admin_data_management_by_model_name_link(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -123,6 +125,7 @@ pub fn put_admin_data_management_checksum(req: PutAdminDataManagementChecksumReq
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/api/v4/admin/data_management/{model_name}/{record_identifier}/checksum")), ("gitlab.model_name", .Str(req.model_name.clone()))]
     distilled.set_fact(mut facts, "gitlab.record_identifier", .Int(req.record_identifier))
     let op = described(distilled.Operation { name: "Gitlab.PutAdminDataManagementChecksum", method: "GitLabDataManagement/PutAdminDataManagementChecksum", system: "gitlab-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("model_name", distilled.to_value(req.model_name)), ("record_identifier", distilled.to_value(req.record_identifier))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => distilled.json_body<APIEntitiesAdminModel>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -150,6 +153,7 @@ pub fn put_admin_data_management_checksum2(req: PutAdminDataManagementChecksumRe
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Gitlab.PutAdminDataManagementChecksum2", method: "GitLabDataManagement/PutAdminDataManagementChecksum2", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/admin/data_management/{model_name}/checksum")), ("gitlab.model_name", .Str(req.model_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("model_name", distilled.to_value(req.model_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => distilled.json_body<APIEntitiesAdminModel>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)

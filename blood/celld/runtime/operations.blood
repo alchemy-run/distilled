@@ -41,6 +41,7 @@ pub fn delete_kv(req: DeleteKvInput) -> DeleteKvOutput
     headers.push(("x-cells-peer-signature", req.peer_signature.clone()))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "Celld.DeleteKv", method: "Runtime/DeleteKv", system: "celld-api", attributes: [("url.template", .Str("/runtime/{scope}")), ("celld.scope", .Str(req.r#scope.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("scope", distilled.to_value(req.r#scope)), ("name", distilled.told(req.name)), ("x-cells-peer-version", distilled.to_value(req.peer_version)), ("x-cells-peer-source", distilled.to_value(req.peer_source)), ("x-cells-peer-target", distilled.to_value(req.peer_target)), ("x-cells-peer-timestamp", distilled.to_value(req.peer_timestamp)), ("x-cells-peer-nonce", distilled.to_value(req.peer_nonce)), ("x-cells-peer-body-sha256", distilled.to_value(req.peer_body_sha256)), ("x-cells-peer-signature", distilled.to_value(req.peer_signature))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_kv_match(f) }, { res, mode => distilled.json_body<DeleteKvOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -86,6 +87,7 @@ pub fn exec_d1(req: ExecD1Input) -> ExecD1Output
     headers.push(("x-cells-peer-signature", req.peer_signature.clone()))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "Celld.ExecD1", method: "Runtime/ExecD1", system: "celld-api", attributes: [("url.template", .Str("/runtime/{scope}")), ("celld.scope", .Str(req.r#scope.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("scope", distilled.to_value(req.r#scope)), ("name", distilled.told(req.name)), ("x-cells-peer-version", distilled.to_value(req.peer_version)), ("x-cells-peer-source", distilled.to_value(req.peer_source)), ("x-cells-peer-target", distilled.to_value(req.peer_target)), ("x-cells-peer-timestamp", distilled.to_value(req.peer_timestamp)), ("x-cells-peer-nonce", distilled.to_value(req.peer_nonce)), ("x-cells-peer-body-sha256", distilled.to_value(req.peer_body_sha256)), ("x-cells-peer-signature", distilled.to_value(req.peer_signature))], [], [], []) }
     match move distilled.execute(op, to, call, { f => exec_d1_match(f) }, { res, mode => distilled.json_body<ExecD1Output>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -133,6 +135,7 @@ pub fn execute_d1_statements(req: ExecuteD1StatementsInput) -> ExecuteD1Statemen
     headers.push(("x-cells-peer-signature", req.peer_signature.clone()))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "Celld.ExecuteD1Statements", method: "Runtime/ExecuteD1Statements", system: "celld-api", attributes: [("url.template", .Str("/runtime/{scope}")), ("celld.scope", .Str(req.r#scope.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("scope", distilled.to_value(req.r#scope)), ("name", distilled.told(req.name)), ("x-cells-peer-version", distilled.to_value(req.peer_version)), ("x-cells-peer-source", distilled.to_value(req.peer_source)), ("x-cells-peer-target", distilled.to_value(req.peer_target)), ("x-cells-peer-timestamp", distilled.to_value(req.peer_timestamp)), ("x-cells-peer-nonce", distilled.to_value(req.peer_nonce)), ("x-cells-peer-body-sha256", distilled.to_value(req.peer_body_sha256)), ("x-cells-peer-signature", distilled.to_value(req.peer_signature))], [], [], []) }
     match move distilled.execute(op, to, call, { f => execute_d1_statements_match(f) }, { res, mode => distilled.json_body<ExecuteD1StatementsOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -179,6 +182,7 @@ pub fn get_kv(req: GetKvInput) -> GetKvOutput
     headers.push(("x-cells-peer-signature", req.peer_signature.clone()))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "Celld.GetKv", method: "Runtime/GetKv", system: "celld-api", attributes: [("url.template", .Str("/runtime/{scope}")), ("celld.scope", .Str(req.r#scope.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("scope", distilled.to_value(req.r#scope)), ("name", distilled.told(req.name)), ("x-cells-peer-version", distilled.to_value(req.peer_version)), ("x-cells-peer-source", distilled.to_value(req.peer_source)), ("x-cells-peer-target", distilled.to_value(req.peer_target)), ("x-cells-peer-timestamp", distilled.to_value(req.peer_timestamp)), ("x-cells-peer-nonce", distilled.to_value(req.peer_nonce)), ("x-cells-peer-body-sha256", distilled.to_value(req.peer_body_sha256)), ("x-cells-peer-signature", distilled.to_value(req.peer_signature))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_kv_match(f) }, { res, mode => distilled.json_body<GetKvOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -223,6 +227,7 @@ pub fn get_kv_info(req: GetKvInfoInput) -> GetKvInfoOutput
     headers.push(("x-cells-peer-signature", req.peer_signature.clone()))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "Celld.GetKvInfo", method: "Runtime/GetKvInfo", system: "celld-api", attributes: [("url.template", .Str("/runtime/{scope}")), ("celld.scope", .Str(req.r#scope.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("scope", distilled.to_value(req.r#scope)), ("name", distilled.told(req.name)), ("x-cells-peer-version", distilled.to_value(req.peer_version)), ("x-cells-peer-source", distilled.to_value(req.peer_source)), ("x-cells-peer-target", distilled.to_value(req.peer_target)), ("x-cells-peer-timestamp", distilled.to_value(req.peer_timestamp)), ("x-cells-peer-nonce", distilled.to_value(req.peer_nonce)), ("x-cells-peer-body-sha256", distilled.to_value(req.peer_body_sha256)), ("x-cells-peer-signature", distilled.to_value(req.peer_signature))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_kv_info_match(f) }, { res, mode => distilled.json_body<GetKvInfoOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -268,6 +273,7 @@ pub fn get_queue_info(req: GetQueueInfoInput) -> GetQueueInfoOutput
     headers.push(("x-cells-peer-signature", req.peer_signature.clone()))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "Celld.GetQueueInfo", method: "Runtime/GetQueueInfo", system: "celld-api", attributes: [("url.template", .Str("/runtime/{scope}")), ("celld.scope", .Str(req.r#scope.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("scope", distilled.to_value(req.r#scope)), ("name", distilled.told(req.name)), ("x-cells-peer-version", distilled.to_value(req.peer_version)), ("x-cells-peer-source", distilled.to_value(req.peer_source)), ("x-cells-peer-target", distilled.to_value(req.peer_target)), ("x-cells-peer-timestamp", distilled.to_value(req.peer_timestamp)), ("x-cells-peer-nonce", distilled.to_value(req.peer_nonce)), ("x-cells-peer-body-sha256", distilled.to_value(req.peer_body_sha256)), ("x-cells-peer-signature", distilled.to_value(req.peer_signature))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_queue_info_match(f) }, { res, mode => distilled.json_body<GetQueueInfoOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -316,6 +322,7 @@ pub fn list_kv(req: ListKvInput) -> ListKvOutput
     headers.push(("x-cells-peer-signature", req.peer_signature.clone()))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "Celld.ListKv", method: "Runtime/ListKv", system: "celld-api", attributes: [("url.template", .Str("/runtime/{scope}")), ("celld.scope", .Str(req.r#scope.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("scope", distilled.to_value(req.r#scope)), ("name", distilled.told(req.name)), ("x-cells-peer-version", distilled.to_value(req.peer_version)), ("x-cells-peer-source", distilled.to_value(req.peer_source)), ("x-cells-peer-target", distilled.to_value(req.peer_target)), ("x-cells-peer-timestamp", distilled.to_value(req.peer_timestamp)), ("x-cells-peer-nonce", distilled.to_value(req.peer_nonce)), ("x-cells-peer-body-sha256", distilled.to_value(req.peer_body_sha256)), ("x-cells-peer-signature", distilled.to_value(req.peer_signature))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_kv_match(f) }, { res, mode => distilled.json_body<ListKvOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -362,6 +369,7 @@ pub fn migrate_d1(req: MigrateD1Input) -> MigrateD1Output
     headers.push(("x-cells-peer-signature", req.peer_signature.clone()))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "Celld.MigrateD1", method: "Runtime/MigrateD1", system: "celld-api", attributes: [("url.template", .Str("/runtime/{scope}")), ("celld.scope", .Str(req.r#scope.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("scope", distilled.to_value(req.r#scope)), ("name", distilled.told(req.name)), ("x-cells-peer-version", distilled.to_value(req.peer_version)), ("x-cells-peer-source", distilled.to_value(req.peer_source)), ("x-cells-peer-target", distilled.to_value(req.peer_target)), ("x-cells-peer-timestamp", distilled.to_value(req.peer_timestamp)), ("x-cells-peer-nonce", distilled.to_value(req.peer_nonce)), ("x-cells-peer-body-sha256", distilled.to_value(req.peer_body_sha256)), ("x-cells-peer-signature", distilled.to_value(req.peer_signature))], [], [], []) }
     match move distilled.execute(op, to, call, { f => migrate_d1_match(f) }, { res, mode => distilled.json_body<MigrateD1Output>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -408,6 +416,7 @@ pub fn pause_queue(req: PauseQueueInput) -> PauseQueueOutput
     headers.push(("x-cells-peer-signature", req.peer_signature.clone()))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "Celld.PauseQueue", method: "Runtime/PauseQueue", system: "celld-api", attributes: [("url.template", .Str("/runtime/{scope}")), ("celld.scope", .Str(req.r#scope.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("scope", distilled.to_value(req.r#scope)), ("name", distilled.told(req.name)), ("x-cells-peer-version", distilled.to_value(req.peer_version)), ("x-cells-peer-source", distilled.to_value(req.peer_source)), ("x-cells-peer-target", distilled.to_value(req.peer_target)), ("x-cells-peer-timestamp", distilled.to_value(req.peer_timestamp)), ("x-cells-peer-nonce", distilled.to_value(req.peer_nonce)), ("x-cells-peer-body-sha256", distilled.to_value(req.peer_body_sha256)), ("x-cells-peer-signature", distilled.to_value(req.peer_signature))], [], [], []) }
     match move distilled.execute(op, to, call, { f => pause_queue_match(f) }, { res, mode => distilled.json_body<PauseQueueOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -454,6 +463,7 @@ pub fn peek_queue(req: PeekQueueInput) -> PeekQueueOutput
     headers.push(("x-cells-peer-signature", req.peer_signature.clone()))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "Celld.PeekQueue", method: "Runtime/PeekQueue", system: "celld-api", attributes: [("url.template", .Str("/runtime/{scope}")), ("celld.scope", .Str(req.r#scope.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("scope", distilled.to_value(req.r#scope)), ("name", distilled.told(req.name)), ("x-cells-peer-version", distilled.to_value(req.peer_version)), ("x-cells-peer-source", distilled.to_value(req.peer_source)), ("x-cells-peer-target", distilled.to_value(req.peer_target)), ("x-cells-peer-timestamp", distilled.to_value(req.peer_timestamp)), ("x-cells-peer-nonce", distilled.to_value(req.peer_nonce)), ("x-cells-peer-body-sha256", distilled.to_value(req.peer_body_sha256)), ("x-cells-peer-signature", distilled.to_value(req.peer_signature))], [], [], []) }
     match move distilled.execute(op, to, call, { f => peek_queue_match(f) }, { res, mode => distilled.json_body<PeekQueueOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -499,6 +509,7 @@ pub fn purge_queue(req: PurgeQueueInput) -> PurgeQueueOutput
     headers.push(("x-cells-peer-signature", req.peer_signature.clone()))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "Celld.PurgeQueue", method: "Runtime/PurgeQueue", system: "celld-api", attributes: [("url.template", .Str("/runtime/{scope}")), ("celld.scope", .Str(req.r#scope.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("scope", distilled.to_value(req.r#scope)), ("name", distilled.told(req.name)), ("x-cells-peer-version", distilled.to_value(req.peer_version)), ("x-cells-peer-source", distilled.to_value(req.peer_source)), ("x-cells-peer-target", distilled.to_value(req.peer_target)), ("x-cells-peer-timestamp", distilled.to_value(req.peer_timestamp)), ("x-cells-peer-nonce", distilled.to_value(req.peer_nonce)), ("x-cells-peer-body-sha256", distilled.to_value(req.peer_body_sha256)), ("x-cells-peer-signature", distilled.to_value(req.peer_signature))], [], [], []) }
     match move distilled.execute(op, to, call, { f => purge_queue_match(f) }, { res, mode => distilled.json_body<PurgeQueueOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -549,6 +560,7 @@ pub fn put_kv(req: PutKvInput) -> PutKvOutput
     headers.push(("x-cells-peer-signature", req.peer_signature.clone()))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "Celld.PutKv", method: "Runtime/PutKv", system: "celld-api", attributes: [("url.template", .Str("/runtime/{scope}")), ("celld.scope", .Str(req.r#scope.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("scope", distilled.to_value(req.r#scope)), ("name", distilled.told(req.name)), ("x-cells-peer-version", distilled.to_value(req.peer_version)), ("x-cells-peer-source", distilled.to_value(req.peer_source)), ("x-cells-peer-target", distilled.to_value(req.peer_target)), ("x-cells-peer-timestamp", distilled.to_value(req.peer_timestamp)), ("x-cells-peer-nonce", distilled.to_value(req.peer_nonce)), ("x-cells-peer-body-sha256", distilled.to_value(req.peer_body_sha256)), ("x-cells-peer-signature", distilled.to_value(req.peer_signature))], [], [], []) }
     match move distilled.execute(op, to, call, { f => put_kv_match(f) }, { res, mode => distilled.json_body<PutKvOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -599,6 +611,7 @@ pub fn put_kv_base64(req: PutKvBase64Input) -> PutKvBase64Output
     headers.push(("x-cells-peer-signature", req.peer_signature.clone()))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "Celld.PutKvBase64", method: "Runtime/PutKvBase64", system: "celld-api", attributes: [("url.template", .Str("/runtime/{scope}")), ("celld.scope", .Str(req.r#scope.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("scope", distilled.to_value(req.r#scope)), ("name", distilled.told(req.name)), ("x-cells-peer-version", distilled.to_value(req.peer_version)), ("x-cells-peer-source", distilled.to_value(req.peer_source)), ("x-cells-peer-target", distilled.to_value(req.peer_target)), ("x-cells-peer-timestamp", distilled.to_value(req.peer_timestamp)), ("x-cells-peer-nonce", distilled.to_value(req.peer_nonce)), ("x-cells-peer-body-sha256", distilled.to_value(req.peer_body_sha256)), ("x-cells-peer-signature", distilled.to_value(req.peer_signature))], [], [], []) }
     match move distilled.execute(op, to, call, { f => put_kv_base64_match(f) }, { res, mode => distilled.json_body<PutKvBase64Output>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -645,6 +658,7 @@ pub fn redrive_queue(req: RedriveQueueInput) -> RedriveQueueOutput
     headers.push(("x-cells-peer-signature", req.peer_signature.clone()))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "Celld.RedriveQueue", method: "Runtime/RedriveQueue", system: "celld-api", attributes: [("url.template", .Str("/runtime/{scope}")), ("celld.scope", .Str(req.r#scope.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("scope", distilled.to_value(req.r#scope)), ("name", distilled.told(req.name)), ("x-cells-peer-version", distilled.to_value(req.peer_version)), ("x-cells-peer-source", distilled.to_value(req.peer_source)), ("x-cells-peer-target", distilled.to_value(req.peer_target)), ("x-cells-peer-timestamp", distilled.to_value(req.peer_timestamp)), ("x-cells-peer-nonce", distilled.to_value(req.peer_nonce)), ("x-cells-peer-body-sha256", distilled.to_value(req.peer_body_sha256)), ("x-cells-peer-signature", distilled.to_value(req.peer_signature))], [], [], []) }
     match move distilled.execute(op, to, call, { f => redrive_queue_match(f) }, { res, mode => distilled.json_body<RedriveQueueOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -690,6 +704,7 @@ pub fn resume_queue(req: ResumeQueueInput) -> ResumeQueueOutput
     headers.push(("x-cells-peer-signature", req.peer_signature.clone()))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "Celld.ResumeQueue", method: "Runtime/ResumeQueue", system: "celld-api", attributes: [("url.template", .Str("/runtime/{scope}")), ("celld.scope", .Str(req.r#scope.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("scope", distilled.to_value(req.r#scope)), ("name", distilled.told(req.name)), ("x-cells-peer-version", distilled.to_value(req.peer_version)), ("x-cells-peer-source", distilled.to_value(req.peer_source)), ("x-cells-peer-target", distilled.to_value(req.peer_target)), ("x-cells-peer-timestamp", distilled.to_value(req.peer_timestamp)), ("x-cells-peer-nonce", distilled.to_value(req.peer_nonce)), ("x-cells-peer-body-sha256", distilled.to_value(req.peer_body_sha256)), ("x-cells-peer-signature", distilled.to_value(req.peer_signature))], [], [], []) }
     match move distilled.execute(op, to, call, { f => resume_queue_match(f) }, { res, mode => distilled.json_body<ResumeQueueOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

@@ -20,6 +20,7 @@ pub fn get_group_notification_settings(req: GetGroupNotificationSettingsRequest)
     target.push("/notification_settings")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Gitlab.GetGroupNotificationSettings", method: "GitLabNotificationSettings/GetGroupNotificationSettings", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/groups/{id}/notification_settings")), ("gitlab.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => distilled.json_body<APIEntitiesNotificationSetting>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -34,6 +35,7 @@ pub fn get_notification_settings(req: GetNotificationSettingsRequest) -> APIEnti
     let target: str = "/api/v4/notification_settings"
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Gitlab.GetNotificationSettings", method: "GitLabNotificationSettings/GetNotificationSettings", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/notification_settings"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => distilled.json_body<APIEntitiesGlobalNotificationSetting>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -53,6 +55,7 @@ pub fn get_project_notification_settings(req: GetProjectNotificationSettingsRequ
     target.push("/notification_settings")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Gitlab.GetProjectNotificationSettings", method: "GitLabNotificationSettings/GetProjectNotificationSettings", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/projects/{id}/notification_settings")), ("gitlab.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => distilled.json_body<APIEntitiesNotificationSetting>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -102,6 +105,7 @@ pub fn put_group_notification_settings(req: PutGroupNotificationSettingsRequest)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Gitlab.PutGroupNotificationSettings", method: "GitLabNotificationSettings/PutGroupNotificationSettings", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/groups/{id}/notification_settings")), ("gitlab.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => distilled.json_body<APIEntitiesNotificationSetting>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -147,6 +151,7 @@ pub fn put_notification_settings(req: PutNotificationSettingsRequest) -> APIEnti
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Gitlab.PutNotificationSettings", method: "GitLabNotificationSettings/PutNotificationSettings", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/notification_settings"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => distilled.json_body<APIEntitiesGlobalNotificationSetting>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -196,6 +201,7 @@ pub fn put_project_notification_settings(req: PutProjectNotificationSettingsRequ
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Gitlab.PutProjectNotificationSettings", method: "GitLabNotificationSettings/PutProjectNotificationSettings", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/projects/{id}/notification_settings")), ("gitlab.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => distilled.json_body<APIEntitiesNotificationSetting>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)

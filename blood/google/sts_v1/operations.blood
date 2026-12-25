@@ -32,6 +32,7 @@ pub fn get_jwks_organizations_locations_workload_identity_pools_openid(req: GetJ
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Sts.GetJwksOrganizationsLocationsWorkloadIdentityPoolsOpenid", method: "sts/GetJwksOrganizationsLocationsWorkloadIdentityPoolsOpenid", system: "gcp-api", attributes: [("gcp.client.service", .Str("sts")), ("url.template", .Str("v1/{+name}/openid/jwks")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_jwks_organizations_locations_workload_identity_pools_openid_match(f) }, { res, mode => distilled.json_body<GoogleIdentityStsV1Jwks>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -67,6 +68,7 @@ pub fn get_jwks_projects_locations_workload_identity_pools_openid(req: GetJwksPr
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Sts.GetJwksProjectsLocationsWorkloadIdentityPoolsOpenid", method: "sts/GetJwksProjectsLocationsWorkloadIdentityPoolsOpenid", system: "gcp-api", attributes: [("gcp.client.service", .Str("sts")), ("url.template", .Str("v1/{+name}/openid/jwks")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_jwks_projects_locations_workload_identity_pools_openid_match(f) }, { res, mode => distilled.json_body<GoogleIdentityStsV1Jwks>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -103,6 +105,7 @@ pub fn get_openid_configuration_organizations_locations_workload_identity_pools_
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Sts.GetOpenid_configurationOrganizationsLocationsWorkloadIdentityPoolsWell_known", method: "sts/GetOpenid_configurationOrganizationsLocationsWorkloadIdentityPoolsWell_known", system: "gcp-api", attributes: [("gcp.client.service", .Str("sts")), ("url.template", .Str("v1/{+name}/.well-known/openid-configuration")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_openid_configuration_organizations_locations_workload_identity_pools_well_known_match(f) }, { res, mode => distilled.json_body<GoogleIdentityStsV1OpenIdProviderConfig>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -139,6 +142,7 @@ pub fn get_openid_configuration_projects_locations_workload_identity_pools_well_
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Sts.GetOpenid_configurationProjectsLocationsWorkloadIdentityPoolsWell_known", method: "sts/GetOpenid_configurationProjectsLocationsWorkloadIdentityPoolsWell_known", system: "gcp-api", attributes: [("gcp.client.service", .Str("sts")), ("url.template", .Str("v1/{+name}/.well-known/openid-configuration")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_openid_configuration_projects_locations_workload_identity_pools_well_known_match(f) }, { res, mode => distilled.json_body<GoogleIdentityStsV1OpenIdProviderConfig>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -186,6 +190,7 @@ pub fn token_v1(req: TokenV1Request) -> GoogleIdentityStsV1ExchangeTokenResponse
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Sts.TokenV1", method: "sts/TokenV1", system: "gcp-api", attributes: [("gcp.client.service", .Str("sts")), ("url.template", .Str("v1/token"))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields))], ["actorToken", "subjectToken"], ["access_token"], []) }
     match move distilled.execute(op, to, call, { f => token_v1_match(f) }, { res, mode => distilled.json_body<GoogleIdentityStsV1ExchangeTokenResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

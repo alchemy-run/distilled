@@ -21,6 +21,7 @@ pub fn cancel_order(req: CancelOrderRequest) -> CancelOrderResponse
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/v1/accounts/{id}/orders/{orderId}")), ("questrade.id", .Str(req.id.clone()))]
     distilled.set_fact(mut facts, "questrade.order_id", .Int(req.order_id))
     let op = described(distilled.Operation { name: "Questrade.CancelOrder", method: "Questrade/CancelOrder", system: "questrade-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("orderId", distilled.to_value(req.order_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => questrade.api_match(f) }, { res, mode => distilled.json_body<CancelOrderResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail questrade.api_error(found.id, failure)
@@ -46,6 +47,7 @@ pub fn create_access_token(req: CreateAccessTokenRequest) -> CreateAccessTokenRe
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "Questrade.CreateAccessToken", method: "Questrade/CreateAccessToken", system: "questrade-api", attributes: [("url.template", .Str("/oauth2/token"))] })
+    if distilled.Telemetry.verbose() { op.tell([], ["refresh_token"], ["access_token", "refresh_token"], []) }
     match move distilled.execute(op, to, call, { f => questrade.api_match(f) }, { res, mode => distilled.json_body<CreateAccessTokenResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail questrade.api_error(found.id, failure)
@@ -63,6 +65,7 @@ pub fn get_balances(req: GetBalancesRequest) -> GetBalancesResponse
     target.push("/balances")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Questrade.GetBalances", method: "Questrade/GetBalances", system: "questrade-api", attributes: [("url.template", .Str("/v1/accounts/{id}/balances")), ("questrade.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => questrade.api_match(f) }, { res, mode => distilled.json_body<GetBalancesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail questrade.api_error(found.id, failure)
@@ -94,6 +97,7 @@ pub fn get_bracket_order_impact(req: GetBracketOrderImpactRequest) -> GetBracket
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Questrade.GetBracketOrderImpact", method: "Questrade/GetBracketOrderImpact", system: "questrade-api", attributes: [("url.template", .Str("/v1/accounts/{id}/orders/bracket/impact")), ("questrade.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => questrade.api_match(f) }, { res, mode => distilled.json_body<GetBracketOrderImpactResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail questrade.api_error(found.id, failure)
@@ -113,6 +117,7 @@ pub fn get_option_chain(req: GetOptionChainRequest) -> GetOptionChainResponse
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/v1/symbols/{id}/options"))]
     distilled.set_fact(mut facts, "questrade.id", .Int(req.id))
     let op = described(distilled.Operation { name: "Questrade.GetOptionChain", method: "Questrade/GetOptionChain", system: "questrade-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => questrade.api_match(f) }, { res, mode => distilled.json_body<GetOptionChainResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail questrade.api_error(found.id, failure)
@@ -139,6 +144,7 @@ pub fn get_option_quotes(req: GetOptionQuotesRequest) -> GetOptionQuotesResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Questrade.GetOptionQuotes", method: "Questrade/GetOptionQuotes", system: "questrade-api", attributes: [("url.template", .Str("/v1/markets/quotes/options"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => questrade.api_match(f) }, { res, mode => distilled.json_body<GetOptionQuotesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail questrade.api_error(found.id, failure)
@@ -168,6 +174,7 @@ pub fn get_order(req: GetOrderRequest) -> GetOrderResponse
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/v1/accounts/{id}/orders/{orderId}")), ("questrade.id", .Str(req.id.clone()))]
     distilled.set_fact(mut facts, "questrade.order_id", .Int(req.order_id))
     let op = described(distilled.Operation { name: "Questrade.GetOrder", method: "Questrade/GetOrder", system: "questrade-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("orderId", distilled.to_value(req.order_id)), ("startTime", distilled.told(req.start_time)), ("endTime", distilled.told(req.end_time)), ("stateFilter", distilled.told(req.state_filter))], [], [], []) }
     match move distilled.execute(op, to, call, { f => questrade.api_match(f) }, { res, mode => distilled.json_body<GetOrderResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail questrade.api_error(found.id, failure)
@@ -206,6 +213,7 @@ pub fn get_order_impact(req: GetOrderImpactRequest) -> GetOrderImpactResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Questrade.GetOrderImpact", method: "Questrade/GetOrderImpact", system: "questrade-api", attributes: [("url.template", .Str("/v1/accounts/{id}/orders/impact")), ("questrade.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => questrade.api_match(f) }, { res, mode => distilled.json_body<GetOrderImpactResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail questrade.api_error(found.id, failure)
@@ -228,6 +236,7 @@ pub fn get_quote(req: GetQuoteRequest) -> GetQuoteResponse
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/v1/markets/quotes/{id}"))]
     distilled.set_fact(mut facts, "questrade.id", .Int(req.id))
     let op = described(distilled.Operation { name: "Questrade.GetQuote", method: "Questrade/GetQuote", system: "questrade-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => questrade.api_match(f) }, { res, mode => distilled.json_body<GetQuoteResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail questrade.api_error(found.id, failure)
@@ -265,6 +274,7 @@ pub fn get_strategy_order_impact(req: GetStrategyOrderImpactRequest) -> GetStrat
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Questrade.GetStrategyOrderImpact", method: "Questrade/GetStrategyOrderImpact", system: "questrade-api", attributes: [("url.template", .Str("/v1/accounts/{id}/orders/strategy/impact")), ("questrade.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => questrade.api_match(f) }, { res, mode => distilled.json_body<GetStrategyOrderImpactResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail questrade.api_error(found.id, failure)
@@ -292,6 +302,7 @@ pub fn get_strategy_quotes(req: GetStrategyQuotesRequest) -> GetStrategyQuotesRe
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Questrade.GetStrategyQuotes", method: "Questrade/GetStrategyQuotes", system: "questrade-api", attributes: [("url.template", .Str("/v1/markets/quotes/strategies"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => questrade.api_match(f) }, { res, mode => distilled.json_body<GetStrategyQuotesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail questrade.api_error(found.id, failure)
@@ -311,6 +322,7 @@ pub fn get_symbol(req: GetSymbolRequest) -> GetSymbolResponse
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/v1/symbols/{id}"))]
     distilled.set_fact(mut facts, "questrade.id", .Int(req.id))
     let op = described(distilled.Operation { name: "Questrade.GetSymbol", method: "Questrade/GetSymbol", system: "questrade-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => questrade.api_match(f) }, { res, mode => distilled.json_body<GetSymbolResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail questrade.api_error(found.id, failure)
@@ -326,6 +338,7 @@ pub fn get_time(req: GetTimeRequest) -> GetTimeResponse
     let target: str = "/v1/time"
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Questrade.GetTime", method: "Questrade/GetTime", system: "questrade-api", attributes: [("url.template", .Str("/v1/time"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => questrade.api_match(f) }, { res, mode => distilled.json_body<GetTimeResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail questrade.api_error(found.id, failure)
@@ -342,6 +355,7 @@ pub fn list_accounts(req: ListAccountsRequest) -> ListAccountsResponse
     let target: str = "/v1/accounts"
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Questrade.ListAccounts", method: "Questrade/ListAccounts", system: "questrade-api", attributes: [("url.template", .Str("/v1/accounts"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => questrade.api_match(f) }, { res, mode => distilled.json_body<ListAccountsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail questrade.api_error(found.id, failure)
@@ -366,6 +380,7 @@ pub fn list_activities(req: ListActivitiesRequest) -> ListActivitiesResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Questrade.ListActivities", method: "Questrade/ListActivities", system: "questrade-api", attributes: [("url.template", .Str("/v1/accounts/{id}/activities")), ("questrade.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("startTime", distilled.told(req.start_time)), ("endTime", distilled.told(req.end_time))], [], [], []) }
     match move distilled.execute(op, to, call, { f => questrade.api_match(f) }, { res, mode => distilled.json_body<ListActivitiesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail questrade.api_error(found.id, failure)
@@ -394,6 +409,7 @@ pub fn list_candles(req: ListCandlesRequest) -> ListCandlesResponse
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/v1/markets/candles/{id}"))]
     distilled.set_fact(mut facts, "questrade.id", .Int(req.id))
     let op = described(distilled.Operation { name: "Questrade.ListCandles", method: "Questrade/ListCandles", system: "questrade-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("startTime", distilled.told(req.start_time)), ("endTime", distilled.told(req.end_time)), ("interval", distilled.told(req.interval))], [], [], []) }
     match move distilled.execute(op, to, call, { f => questrade.api_match(f) }, { res, mode => distilled.json_body<ListCandlesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail questrade.api_error(found.id, failure)
@@ -417,6 +433,7 @@ pub fn list_executions(req: ListExecutionsRequest) -> ListExecutionsResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Questrade.ListExecutions", method: "Questrade/ListExecutions", system: "questrade-api", attributes: [("url.template", .Str("/v1/accounts/{id}/executions")), ("questrade.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("startTime", distilled.told(req.start_time)), ("endTime", distilled.told(req.end_time))], [], [], []) }
     match move distilled.execute(op, to, call, { f => questrade.api_match(f) }, { res, mode => distilled.json_body<ListExecutionsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail questrade.api_error(found.id, failure)
@@ -432,6 +449,7 @@ pub fn list_markets(req: ListMarketsRequest) -> ListMarketsResponse
     let target: str = "/v1/markets"
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Questrade.ListMarkets", method: "Questrade/ListMarkets", system: "questrade-api", attributes: [("url.template", .Str("/v1/markets"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => questrade.api_match(f) }, { res, mode => distilled.json_body<ListMarketsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail questrade.api_error(found.id, failure)
@@ -458,6 +476,7 @@ pub fn list_orders(req: ListOrdersRequest) -> ListOrdersResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Questrade.ListOrders", method: "Questrade/ListOrders", system: "questrade-api", attributes: [("url.template", .Str("/v1/accounts/{id}/orders")), ("questrade.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("startTime", distilled.told(req.start_time)), ("endTime", distilled.told(req.end_time)), ("stateFilter", distilled.told(req.state_filter))], [], [], []) }
     match move distilled.execute(op, to, call, { f => questrade.api_match(f) }, { res, mode => distilled.json_body<ListOrdersResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail questrade.api_error(found.id, failure)
@@ -475,6 +494,7 @@ pub fn list_positions(req: ListPositionsRequest) -> ListPositionsResponse
     target.push("/positions")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Questrade.ListPositions", method: "Questrade/ListPositions", system: "questrade-api", attributes: [("url.template", .Str("/v1/accounts/{id}/positions")), ("questrade.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => questrade.api_match(f) }, { res, mode => distilled.json_body<ListPositionsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail questrade.api_error(found.id, failure)
@@ -497,6 +517,7 @@ pub fn list_quotes(req: ListQuotesRequest) -> ListQuotesResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Questrade.ListQuotes", method: "Questrade/ListQuotes", system: "questrade-api", attributes: [("url.template", .Str("/v1/markets/quotes"))] })
+    if distilled.Telemetry.verbose() { op.tell([("ids", distilled.told(req.ids))], [], [], []) }
     match move distilled.execute(op, to, call, { f => questrade.api_match(f) }, { res, mode => distilled.json_body<ListQuotesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail questrade.api_error(found.id, failure)
@@ -519,6 +540,7 @@ pub fn list_symbols(req: ListSymbolsRequest) -> ListSymbolsResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Questrade.ListSymbols", method: "Questrade/ListSymbols", system: "questrade-api", attributes: [("url.template", .Str("/v1/symbols"))] })
+    if distilled.Telemetry.verbose() { op.tell([("ids", distilled.told(req.ids)), ("names", distilled.told(req.names))], [], [], []) }
     match move distilled.execute(op, to, call, { f => questrade.api_match(f) }, { res, mode => distilled.json_body<ListSymbolsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail questrade.api_error(found.id, failure)
@@ -550,6 +572,7 @@ pub fn place_bracket_order(req: PlaceBracketOrderRequest) -> PlaceBracketOrderRe
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Questrade.PlaceBracketOrder", method: "Questrade/PlaceBracketOrder", system: "questrade-api", attributes: [("url.template", .Str("/v1/accounts/{id}/orders/bracket")), ("questrade.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => questrade.api_match(f) }, { res, mode => distilled.json_body<PlaceBracketOrderResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail questrade.api_error(found.id, failure)
@@ -586,6 +609,7 @@ pub fn place_order(req: PlaceOrderRequest) -> PlaceOrderResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Questrade.PlaceOrder", method: "Questrade/PlaceOrder", system: "questrade-api", attributes: [("url.template", .Str("/v1/accounts/{id}/orders")), ("questrade.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => questrade.api_match(f) }, { res, mode => distilled.json_body<PlaceOrderResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail questrade.api_error(found.id, failure)
@@ -623,6 +647,7 @@ pub fn place_strategy_order(req: PlaceStrategyOrderRequest) -> PlaceStrategyOrde
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Questrade.PlaceStrategyOrder", method: "Questrade/PlaceStrategyOrder", system: "questrade-api", attributes: [("url.template", .Str("/v1/accounts/{id}/orders/strategy")), ("questrade.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => questrade.api_match(f) }, { res, mode => distilled.json_body<PlaceStrategyOrderResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail questrade.api_error(found.id, failure)
@@ -644,6 +669,7 @@ pub fn search_symbols(req: SearchSymbolsRequest) -> SearchSymbolsResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Questrade.SearchSymbols", method: "Questrade/SearchSymbols", system: "questrade-api", attributes: [("url.template", .Str("/v1/symbols/search"))] })
+    if distilled.Telemetry.verbose() { op.tell([("prefix", distilled.told(req.prefix)), ("offset", distilled.told(req.offset))], [], [], []) }
     match move distilled.execute(op, to, call, { f => questrade.api_match(f) }, { res, mode => distilled.json_body<SearchSymbolsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail questrade.api_error(found.id, failure)

@@ -18,6 +18,7 @@ pub fn get_action(req: GetActionRequest) -> GetActionResponse
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/actions/{id}"))]
     distilled.set_fact(mut facts, "hetzner.id", .Int(req.id))
     let op = described(distilled.Operation { name: "Hetzner.GetAction", method: "Actions/GetAction", system: "hetzner-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => hetzner.api_match(f) }, { res, mode => distilled.json_body<GetActionResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail hetzner.api_error(found.id, failure)
@@ -37,6 +38,7 @@ pub fn get_actions(req: GetActionsRequest) -> GetActionsResponse
     for item in req.id { distilled.push_query(mut target, "id", "${item}") }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Hetzner.GetActions", method: "Actions/GetActions", system: "hetzner-api", attributes: [("url.template", .Str("/actions"))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => hetzner.api_match(f) }, { res, mode => distilled.json_body<GetActionsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail hetzner.api_error(found.id, failure)

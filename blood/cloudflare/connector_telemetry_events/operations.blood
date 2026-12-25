@@ -25,6 +25,7 @@ pub fn get_connector_telemetry_event(req: GetConnectorTelemetryEventRequest) -> 
     distilled.push_fact(mut facts, "cloudflare.event_t", distilled.to_value(req.event_t), "", .Plain)
     distilled.push_fact(mut facts, "cloudflare.event_n", distilled.to_value(req.event_n), "", .Plain)
     let op = described(distilled.Operation { name: "Cloudflare.GetConnectorTelemetryEvent", method: "ConnectorTelemetryEvents/GetConnectorTelemetryEvent", system: "cloudflare-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("connector_id", distilled.to_value(req.connector_id)), ("event_t", distilled.to_value(req.event_t)), ("event_n", distilled.to_value(req.event_n))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<GetConnectorTelemetryEventResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -54,6 +55,7 @@ pub fn list_connector_telemetry_events(req: ListConnectorTelemetryEventsRequest)
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudflare.ListConnectorTelemetryEvents", method: "ConnectorTelemetryEvents/ListConnectorTelemetryEvents", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/magic/connectors/{connector_id}/telemetry/events")), ("cloudflare.account_id", .Str(req.account_id.clone())), ("cloudflare.connector_id", .Str(req.connector_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("connector_id", distilled.to_value(req.connector_id)), ("from", distilled.to_value(req.r#from)), ("to", distilled.to_value(req.to)), ("limit", distilled.told(req.limit)), ("cursor", distilled.told(req.cursor)), ("k", distilled.told(req.k))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<ListConnectorTelemetryEventsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)

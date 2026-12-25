@@ -36,6 +36,7 @@ pub fn get_refunds(req: GetRefundsRequest) -> Vec<RefundInfo>
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Coinflow.GetRefunds", method: "Refund/GetRefunds", system: "coinflow-api", attributes: [("url.template", .Str("/refunds"))] })
+    if distilled.Telemetry.verbose() { op.tell([("since", distilled.told(req.since)), ("until", distilled.told(req.until)), ("status", distilled.told(req.status)), ("source", distilled.told(req.source)), ("method", distilled.told(req.method)), ("merchantId", distilled.told(req.merchant_id)), ("search", distilled.told(req.search))], [], [], []) }
     match move distilled.execute(op, to, call, { f => coinflow.api_match(f) }, { res, mode => distilled.json_body<Vec<RefundInfo>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail coinflow.api_error(found.id, failure)
@@ -52,6 +53,7 @@ pub fn get_refunds_via_payment_id(req: GetRefundsViaPaymentIdRequest) -> Vec<IRe
     target.push("/all")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Coinflow.GetRefundsViaPaymentId", method: "Refund/GetRefundsViaPaymentId", system: "coinflow-api", attributes: [("url.template", .Str("/refunds/payment/{paymentId}/all")), ("coinflow.payment_id", .Str(req.payment_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("paymentId", distilled.to_value(req.payment_id))], [], ["apiKey", "credentialValue", "destinationSettlementToken", "nmiApiKey", "password", "paymentToken", "plaidAccessToken", "secret", "sessionToken", "shareToken", "token"], []) }
     match move distilled.execute(op, to, call, { f => coinflow.api_match(f) }, { res, mode => distilled.json_body<Vec<IRefund>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail coinflow.api_error(found.id, failure)
@@ -67,6 +69,7 @@ pub fn get_refund_via_payment_id(req: GetRefundViaPaymentIdRequest) -> RefundGet
     distilled.push_label(mut target, "paymentId", req.payment_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Coinflow.GetRefundViaPaymentId", method: "Refund/GetRefundViaPaymentId", system: "coinflow-api", attributes: [("url.template", .Str("/refunds/payment/{paymentId}")), ("coinflow.payment_id", .Str(req.payment_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("paymentId", distilled.to_value(req.payment_id))], [], ["apiKey", "credentialValue", "destinationSettlementToken", "nmiApiKey", "password", "paymentToken", "plaidAccessToken", "secret", "sessionToken", "shareToken", "token"], []) }
     match move distilled.execute(op, to, call, { f => coinflow.api_match(f) }, { res, mode => distilled.json_body<RefundGetRefundViaPaymentIdResponse200>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail coinflow.api_error(found.id, failure)
@@ -83,6 +86,7 @@ pub fn retry_refund(req: RetryRefundRequest) -> RefundRetryRefundResponse200
     target.push("/retry")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Coinflow.RetryRefund", method: "Refund/RetryRefund", system: "coinflow-api", attributes: [("url.template", .Str("/refunds/{refundId}/retry")), ("coinflow.refund_id", .Str(req.refund_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("refundId", distilled.to_value(req.refund_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => coinflow.api_match(f) }, { res, mode => distilled.json_body<RefundRetryRefundResponse200>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail coinflow.api_error(found.id, failure)

@@ -38,6 +38,7 @@ pub fn create_live_table(req: CreateLiveTableRequest) -> LiveTable
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "StarburstGalaxy.CreateLiveTable", method: "LiveTableService/CreateLiveTable", system: "starburst-galaxy-api", attributes: [("url.template", .Str("/public/api/v1/liveTable"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_live_table_match(f) }, { res, mode => distilled.json_body<LiveTable>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -67,6 +68,7 @@ pub fn delete_live_table(req: DeleteLiveTableRequest) -> ()
     distilled.push_label(mut target, "liveTableId", req.live_table_id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "StarburstGalaxy.DeleteLiveTable", method: "LiveTableService/DeleteLiveTable", system: "starburst-galaxy-api", attributes: [("url.template", .Str("/public/api/v1/liveTable/{liveTableId}")), ("starburst_galaxy.live_table_id", .Str(req.live_table_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("liveTableId", distilled.to_value(req.live_table_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_live_table_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -95,6 +97,7 @@ pub fn get_live_table(req: GetLiveTableRequest) -> LiveTable
     distilled.push_label(mut target, "liveTableId", req.live_table_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "StarburstGalaxy.GetLiveTable", method: "LiveTableService/GetLiveTable", system: "starburst-galaxy-api", attributes: [("url.template", .Str("/public/api/v1/liveTable/{liveTableId}")), ("starburst_galaxy.live_table_id", .Str(req.live_table_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("liveTableId", distilled.to_value(req.live_table_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_live_table_match(f) }, { res, mode => distilled.json_body<LiveTable>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -128,6 +131,7 @@ pub fn list_brief_live_tables(req: ListBriefLiveTablesRequest) -> PaginatedLiveT
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "StarburstGalaxy.ListBriefLiveTables", method: "LiveTableService/ListBriefLiveTables", system: "starburst-galaxy-api", attributes: [("url.template", .Str("/public/api/v1/liveTable:brieflist"))] })
+    if distilled.Telemetry.verbose() { op.tell([("pageToken", distilled.told(req.page_token)), ("pageSize", distilled.told(req.page_size))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_brief_live_tables_match(f) }, { res, mode => distilled.json_body<PaginatedLiveTable>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -195,6 +199,7 @@ pub fn list_live_tables(req: ListLiveTablesRequest) -> PaginatedLiveTable
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "StarburstGalaxy.ListLiveTables", method: "LiveTableService/ListLiveTables", system: "starburst-galaxy-api", attributes: [("url.template", .Str("/public/api/v1/liveTable"))] })
+    if distilled.Telemetry.verbose() { op.tell([("pageToken", distilled.told(req.page_token)), ("pageSize", distilled.told(req.page_size))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_live_tables_match(f) }, { res, mode => distilled.json_body<PaginatedLiveTable>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -265,6 +270,7 @@ pub fn update_live_table_schema(req: UpdateLiveTableSchemaRequest) -> LiveTable
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "StarburstGalaxy.UpdateLiveTableSchema", method: "LiveTableService/UpdateLiveTableSchema", system: "starburst-galaxy-api", attributes: [("url.template", .Str("/public/api/v1/liveTable:schema"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_live_table_schema_match(f) }, { res, mode => distilled.json_body<LiveTable>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

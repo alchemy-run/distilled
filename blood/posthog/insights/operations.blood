@@ -44,6 +44,7 @@ pub fn create_insight(req: CreateInsightRequest) -> InsightOutput
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "PostHog.CreateInsight", method: "Insights/CreateInsight", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/insights/")), ("posthog.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("format", distilled.told(req.format)), ("include_dashboards", distilled.told(req.include_dashboards))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_insight_match(f) }, { res, mode => distilled.json_body<InsightOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -84,6 +85,7 @@ pub fn create_insights_data_check(req: CreateInsightsDataCheckRequest) -> Insigh
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "PostHog.CreateInsightsDataCheck", method: "Insights/CreateInsightsDataCheck", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/insights/data_checks/")), ("posthog.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("format", distilled.told(req.format))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { res, mode => distilled.json_body<InsightDataChecks>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -109,6 +111,7 @@ pub fn create_insights_explanation(req: CreateInsightsExplanationRequest) -> Cha
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/api/projects/{project_id}/insights/{insight_id}/explanations/")), ("posthog.project_id", .Str(req.project_id.clone()))]
     distilled.set_fact(mut facts, "posthog.insight_id", .Int(req.insight_id))
     let op = described(distilled.Operation { name: "PostHog.CreateInsightsExplanation", method: "Insights/CreateInsightsExplanation", system: "posthog-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("insight_id", distilled.to_value(req.insight_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { res, mode => distilled.json_body<ChartExplanation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -145,6 +148,7 @@ pub fn create_insights_sharing_password(req: CreateInsightsSharingPasswordReques
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/api/projects/{project_id}/insights/{insight_id}/sharing/passwords/")), ("posthog.project_id", .Str(req.project_id.clone()))]
     distilled.set_fact(mut facts, "posthog.insight_id", .Int(req.insight_id))
     let op = described(distilled.Operation { name: "PostHog.CreateInsightsSharingPassword", method: "Insights/CreateInsightsSharingPassword", system: "posthog-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("insight_id", distilled.to_value(req.insight_id))], [], ["access_token"], []) }
     match move distilled.execute(op, to, call, { f => create_insights_sharing_password_match(f) }, { res, mode => distilled.json_body<SharingConfiguration>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -185,6 +189,7 @@ pub fn create_insights_viewed(req: CreateInsightsViewedRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "PostHog.CreateInsightsViewed", method: "Insights/CreateInsightsViewed", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/insights/viewed/")), ("posthog.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("format", distilled.told(req.format))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_insights_viewed_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -232,6 +237,7 @@ pub fn get_insight(req: GetInsightRequest) -> InsightOutput
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "PostHog.GetInsight", method: "Insights/GetInsight", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/insights/{id}/")), ("posthog.project_id", .Str(req.project_id.clone())), ("posthog.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("id", distilled.to_value(req.id)), ("filters_override", distilled.told(req.filters_override)), ("format", distilled.told(req.format)), ("from_dashboard", distilled.told(req.from_dashboard)), ("include_dashboards", distilled.told(req.include_dashboards)), ("refresh", distilled.told(req.refresh)), ("variables_override", distilled.told(req.variables_override))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_insight_match(f) }, { res, mode => distilled.json_body<InsightOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -275,6 +281,7 @@ pub fn get_insights_activity(req: GetInsightsActivityRequest) -> ActivityLogPagi
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/api/projects/{project_id}/insights/{id}/activity/")), ("posthog.project_id", .Str(req.project_id.clone()))]
     distilled.set_fact(mut facts, "posthog.id", .Int(req.id))
     let op = described(distilled.Operation { name: "PostHog.GetInsightsActivity", method: "Insights/GetInsightsActivity", system: "posthog-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("id", distilled.to_value(req.id)), ("format", distilled.told(req.format)), ("limit", distilled.told(req.limit)), ("page", distilled.told(req.page))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_insights_activity_match(f) }, { res, mode => distilled.json_body<ActivityLogPaginatedResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -314,6 +321,7 @@ pub fn get_insights_all_activity(req: GetInsightsAllActivityRequest) -> Activity
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "PostHog.GetInsightsAllActivity", method: "Insights/GetInsightsAllActivity", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/insights/activity/")), ("posthog.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("format", distilled.told(req.format)), ("limit", distilled.told(req.limit)), ("page", distilled.told(req.page))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_insights_all_activity_match(f) }, { res, mode => distilled.json_body<ActivityLogPaginatedResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -346,6 +354,7 @@ pub fn get_insights_data_check(req: GetInsightsDataCheckRequest) -> InsightDataC
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "PostHog.GetInsightsDataCheck", method: "Insights/GetInsightsDataCheck", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/insights/{id}/data_checks/")), ("posthog.project_id", .Str(req.project_id.clone())), ("posthog.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("id", distilled.to_value(req.id)), ("depth", distilled.told(req.depth)), ("format", distilled.told(req.format))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { res, mode => distilled.json_body<InsightDataChecks>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -367,6 +376,7 @@ pub fn get_insights_explanation(req: GetInsightsExplanationRequest) -> ChartExpl
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/api/projects/{project_id}/insights/{insight_id}/explanations/{id}/")), ("posthog.project_id", .Str(req.project_id.clone())), ("posthog.id", .Str(req.id.clone()))]
     distilled.set_fact(mut facts, "posthog.insight_id", .Int(req.insight_id))
     let op = described(distilled.Operation { name: "PostHog.GetInsightsExplanation", method: "Insights/GetInsightsExplanation", system: "posthog-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("insight_id", distilled.to_value(req.insight_id)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { res, mode => distilled.json_body<ChartExplanation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -393,6 +403,7 @@ pub fn get_insights_my_last_viewed(req: GetInsightsMyLastViewedRequest) -> ()
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "PostHog.GetInsightsMyLastViewed", method: "Insights/GetInsightsMyLastViewed", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/insights/my_last_viewed/")), ("posthog.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("format", distilled.told(req.format))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_insights_my_last_viewed_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -426,6 +437,7 @@ pub fn get_insights_threshold(req: GetInsightsThresholdRequest) -> ThresholdWith
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/api/projects/{project_id}/insights/{insight_id}/thresholds/{id}/")), ("posthog.project_id", .Str(req.project_id.clone())), ("posthog.id", .Str(req.id.clone()))]
     distilled.set_fact(mut facts, "posthog.insight_id", .Int(req.insight_id))
     let op = described(distilled.Operation { name: "PostHog.GetInsightsThreshold", method: "Insights/GetInsightsThreshold", system: "posthog-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("insight_id", distilled.to_value(req.insight_id)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_insights_threshold_match(f) }, { res, mode => distilled.json_body<ThresholdWithAlert>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -470,6 +482,7 @@ pub fn get_insights_trending(req: GetInsightsTrendingRequest) -> PaginatedTrendi
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "PostHog.GetInsightsTrending", method: "Insights/GetInsightsTrending", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/insights/trending/")), ("posthog.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("days", distilled.told(req.days)), ("format", distilled.told(req.format)), ("include_dashboards", distilled.told(req.include_dashboards)), ("limit", distilled.told(req.limit)), ("offset", distilled.told(req.offset))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_insights_trending_match(f) }, { res, mode => distilled.json_body<PaginatedTrendingInsightList>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -503,6 +516,7 @@ pub fn insights_bulk_delete_create(req: InsightsBulkDeleteCreateRequest) -> Insi
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "PostHog.InsightsBulkDeleteCreate", method: "Insights/InsightsBulkDeleteCreate", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/insights/bulk_delete/")), ("posthog.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("format", distilled.told(req.format))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { res, mode => distilled.json_body<InsightBulkDeleteResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -531,6 +545,7 @@ pub fn insights_bulk_restore_create(req: InsightsBulkRestoreCreateRequest) -> In
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "PostHog.InsightsBulkRestoreCreate", method: "Insights/InsightsBulkRestoreCreate", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/insights/bulk_restore/")), ("posthog.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("format", distilled.told(req.format))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { res, mode => distilled.json_body<InsightBulkRestoreResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -564,6 +579,7 @@ pub fn insights_bulk_set_test_account_filter_create(req: InsightsBulkSetTestAcco
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "PostHog.InsightsBulkSetTestAccountFilterCreate", method: "Insights/InsightsBulkSetTestAccountFilterCreate", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/insights/bulk_set_test_account_filter/")), ("posthog.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("format", distilled.told(req.format))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { res, mode => distilled.json_body<InsightBulkSetTestAccountFilterResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -606,6 +622,7 @@ pub fn insights_bulk_update_tags_create(req: InsightsBulkUpdateTagsCreateRequest
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "PostHog.InsightsBulkUpdateTagsCreate", method: "Insights/InsightsBulkUpdateTagsCreate", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/insights/bulk_update_tags/")), ("posthog.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("format", distilled.told(req.format))], [], [], []) }
     match move distilled.execute(op, to, call, { f => insights_bulk_update_tags_create_match(f) }, { res, mode => distilled.json_body<BulkUpdateTagsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -651,6 +668,7 @@ pub fn insights_cancel_create(req: InsightsCancelCreateRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "PostHog.InsightsCancelCreate", method: "Insights/InsightsCancelCreate", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/insights/cancel/")), ("posthog.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("format", distilled.told(req.format))], [], [], []) }
     match move distilled.execute(op, to, call, { f => insights_cancel_create_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -684,6 +702,7 @@ pub fn insights_destroy(req: InsightsDestroyRequest) -> ()
     }
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "PostHog.InsightsDestroy", method: "Insights/InsightsDestroy", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/insights/{id}/")), ("posthog.project_id", .Str(req.project_id.clone())), ("posthog.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("id", distilled.to_value(req.id)), ("format", distilled.told(req.format))], [], [], []) }
     match move distilled.execute(op, to, call, { f => insights_destroy_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -730,6 +749,7 @@ pub fn insights_generate_metadata_create(req: InsightsGenerateMetadataCreateRequ
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "PostHog.InsightsGenerateMetadataCreate", method: "Insights/InsightsGenerateMetadataCreate", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/insights/generate_metadata/")), ("posthog.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("format", distilled.told(req.format))], [], [], []) }
     match move distilled.execute(op, to, call, { f => insights_generate_metadata_create_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -763,6 +783,7 @@ pub fn insights_sharing_passwords_destroy(req: InsightsSharingPasswordsDestroyRe
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/api/projects/{project_id}/insights/{insight_id}/sharing/passwords/{password_id}/")), ("posthog.project_id", .Str(req.project_id.clone())), ("posthog.password_id", .Str(req.password_id.clone()))]
     distilled.set_fact(mut facts, "posthog.insight_id", .Int(req.insight_id))
     let op = described(distilled.Operation { name: "PostHog.InsightsSharingPasswordsDestroy", method: "Insights/InsightsSharingPasswordsDestroy", system: "posthog-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("insight_id", distilled.to_value(req.insight_id)), ("password_id", distilled.to_value(req.password_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => insights_sharing_passwords_destroy_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -802,6 +823,7 @@ pub fn insights_sharing_refresh_create(req: InsightsSharingRefreshCreateRequest)
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/api/projects/{project_id}/insights/{insight_id}/sharing/refresh/")), ("posthog.project_id", .Str(req.project_id.clone()))]
     distilled.set_fact(mut facts, "posthog.insight_id", .Int(req.insight_id))
     let op = described(distilled.Operation { name: "PostHog.InsightsSharingRefreshCreate", method: "Insights/InsightsSharingRefreshCreate", system: "posthog-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("insight_id", distilled.to_value(req.insight_id))], [], ["access_token"], []) }
     match move distilled.execute(op, to, call, { f => insights_sharing_refresh_create_match(f) }, { res, mode => distilled.json_body<SharingConfiguration>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -901,6 +923,7 @@ pub fn list_insights(req: ListInsightsRequest) -> PaginatedInsightListOutput
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "PostHog.ListInsights", method: "Insights/ListInsights", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/insights/")), ("posthog.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("basic", distilled.told(req.basic)), ("created_by", distilled.told(req.created_by)), ("created_date_from", distilled.told(req.created_date_from)), ("created_date_to", distilled.told(req.created_date_to)), ("dashboards", distilled.told(req.dashboards)), ("date_from", distilled.told(req.date_from)), ("date_to", distilled.told(req.date_to)), ("display", distilled.told(req.display)), ("exclude_bi", distilled.told(req.exclude_bi)), ("favorited", distilled.told(req.favorited)), ("format", distilled.told(req.format)), ("include_dashboards", distilled.told(req.include_dashboards)), ("insight", distilled.told(req.insight)), ("last_viewed_date_from", distilled.told(req.last_viewed_date_from)), ("last_viewed_date_to", distilled.told(req.last_viewed_date_to)), ("limit", distilled.told(req.limit)), ("offset", distilled.told(req.offset)), ("order", distilled.told(req.order)), ("refresh", distilled.told(req.refresh)), ("saved", distilled.told(req.saved)), ("search", distilled.told(req.search)), ("short_id", distilled.told(req.short_id)), ("tags", distilled.told(req.tags)), ("user", distilled.told(req.user))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_insights_match(f) }, { res, mode => distilled.json_body<PaginatedInsightListOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -931,6 +954,7 @@ pub fn list_insights_sharing(req: ListInsightsSharingRequest) -> Vec<SharingConf
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/api/projects/{project_id}/insights/{insight_id}/sharing/")), ("posthog.project_id", .Str(req.project_id.clone()))]
     distilled.set_fact(mut facts, "posthog.insight_id", .Int(req.insight_id))
     let op = described(distilled.Operation { name: "PostHog.ListInsightsSharing", method: "Insights/ListInsightsSharing", system: "posthog-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("insight_id", distilled.to_value(req.insight_id))], [], ["access_token"], []) }
     match move distilled.execute(op, to, call, { f => list_insights_sharing_match(f) }, { res, mode => distilled.json_body<Vec<SharingConfiguration>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -968,6 +992,7 @@ pub fn list_insights_thresholds(req: ListInsightsThresholdsRequest) -> Paginated
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/api/projects/{project_id}/insights/{insight_id}/thresholds/")), ("posthog.project_id", .Str(req.project_id.clone()))]
     distilled.set_fact(mut facts, "posthog.insight_id", .Int(req.insight_id))
     let op = described(distilled.Operation { name: "PostHog.ListInsightsThresholds", method: "Insights/ListInsightsThresholds", system: "posthog-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("insight_id", distilled.to_value(req.insight_id)), ("limit", distilled.told(req.limit)), ("offset", distilled.told(req.offset))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_insights_thresholds_match(f) }, { res, mode => distilled.json_body<PaginatedThresholdWithAlertList>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1018,6 +1043,7 @@ pub fn update_insight(req: UpdateInsightRequest) -> InsightOutput
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "PostHog.UpdateInsight", method: "Insights/UpdateInsight", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/insights/{id}/")), ("posthog.project_id", .Str(req.project_id.clone())), ("posthog.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("id", distilled.to_value(req.id)), ("format", distilled.told(req.format)), ("include_dashboards", distilled.told(req.include_dashboards))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_insight_match(f) }, { res, mode => distilled.json_body<InsightOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1050,6 +1076,7 @@ pub fn update_insights_explanation(req: UpdateInsightsExplanationRequest) -> Cha
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/api/projects/{project_id}/insights/{insight_id}/explanations/{id}/")), ("posthog.project_id", .Str(req.project_id.clone())), ("posthog.id", .Str(req.id.clone()))]
     distilled.set_fact(mut facts, "posthog.insight_id", .Int(req.insight_id))
     let op = described(distilled.Operation { name: "PostHog.UpdateInsightsExplanation", method: "Insights/UpdateInsightsExplanation", system: "posthog-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("insight_id", distilled.to_value(req.insight_id)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { res, mode => distilled.json_body<ChartExplanation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -1095,6 +1122,7 @@ pub fn update_insights_partial(req: UpdateInsightsPartialRequest) -> InsightOutp
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "PostHog.UpdateInsightsPartial", method: "Insights/UpdateInsightsPartial", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/insights/{id}/")), ("posthog.project_id", .Str(req.project_id.clone())), ("posthog.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("id", distilled.to_value(req.id)), ("format", distilled.told(req.format)), ("include_dashboards", distilled.told(req.include_dashboards))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_insights_partial_match(f) }, { res, mode => distilled.json_body<InsightOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

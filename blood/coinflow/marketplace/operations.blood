@@ -28,6 +28,7 @@ pub fn create_seller(req: CreateSellerRequest2) -> ()
     let content = if data.len() == 0 { http.ClientBody.Json { data: "{}" } } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Coinflow.CreateSeller", method: "Marketplace/CreateSeller", system: "coinflow-api", attributes: [("url.template", .Str("/seller"))] })
+    if distilled.Telemetry.verbose() { op.tell([], ["onboardingToken"], [], []) }
     match move distilled.execute(op, to, call, { f => create_seller_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -46,6 +47,7 @@ pub fn download_kyc(req: DownloadKycRequest) -> ()
     distilled.push_label(mut target, "verificationId", req.verification_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Coinflow.DownloadKyc", method: "Marketplace/DownloadKyc", system: "coinflow-api", attributes: [("url.template", .Str("/marketplace/kyc/download/{verificationId}")), ("coinflow.verification_id", .Str(req.verification_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("verificationId", distilled.to_value(req.verification_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => coinflow.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail coinflow.api_error(found.id, failure)
@@ -66,6 +68,7 @@ pub fn get_seller_login_link(req: GetSellerLoginLinkRequest) -> GetMarketplaceLi
     let content = if data.len() == 0 { http.ClientBody.Json { data: "{}" } } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Coinflow.GetSellerLoginLink", method: "Marketplace/GetSellerLoginLink", system: "coinflow-api", attributes: [("url.template", .Str("/marketplace/link/seller/login"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => coinflow.api_match(f) }, { res, mode => distilled.json_body<GetMarketplaceLinkResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail coinflow.api_error(found.id, failure)
@@ -90,6 +93,7 @@ pub fn get_seller_register_link(req: GetSellerRegisterLinkRequest) -> GetMarketp
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Coinflow.GetSellerRegisterLink", method: "Marketplace/GetSellerRegisterLink", system: "coinflow-api", attributes: [("url.template", .Str("/marketplace/link/seller/registration"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => coinflow.api_match(f) }, { res, mode => distilled.json_body<GetMarketplaceLinkResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail coinflow.api_error(found.id, failure)
@@ -111,6 +115,7 @@ pub fn get_verify_transaction(req: GetVerifyTransactionRequest) -> str
     headers.push(("x-coinflow-auth-session-key", "${req.auth_session_key.expose()}".clone()))
     let call = distilled.Call { method: http.Method.Get, target, headers, accept: "*/*" }
     let op = described(distilled.Operation { name: "Coinflow.GetVerifyTransaction", method: "Marketplace/GetVerifyTransaction", system: "coinflow-api", attributes: [("url.template", .Str("/seller/verifyTransaction"))] })
+    if distilled.Telemetry.verbose() { op.tell([("onboardingToken", distilled.told_secret(req.onboarding_token is .Some(_))), ("x-coinflow-auth-session-key", distilled.told_secret(true))], ["onboardingToken", "x-coinflow-auth-session-key"], [], []) }
     match move distilled.execute(op, to, call, { f => coinflow.api_match(f) }, { res, mode => distilled.text_body(res) })? {
         .Done(value) => value
         .Failed { failure, found } => fail coinflow.api_error(found.id, failure)
@@ -132,6 +137,7 @@ pub fn remove_usdc_withdraw_recipient(req: RemoveUsdcWithdrawRecipientRequest) -
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Delete, target, body: content }
     let op = described(distilled.Operation { name: "Coinflow.RemoveUsdcWithdrawRecipient", method: "Marketplace/RemoveUsdcWithdrawRecipient", system: "coinflow-api", attributes: [("url.template", .Str("/seller/usdc-withdraw/recipient"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => coinflow.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail coinflow.api_error(found.id, failure)

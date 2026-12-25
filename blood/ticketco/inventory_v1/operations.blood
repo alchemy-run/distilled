@@ -31,6 +31,7 @@ pub fn create_category(req: CreateCategoryRequest) -> InventoryCategory
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Ticketco.CreateCategory", method: "InventoryV1/CreateCategory", system: "ticketco-api", attributes: [("url.template", .Str("/inventory/v1/{account_id}/categories")), ("ticketco.account_id", .Str(req.account_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_category_match(f) }, { res, mode => distilled.json_body<InventoryCategory>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -60,6 +61,7 @@ pub fn delete_category(req: DeleteCategoryRequest) -> ()
     distilled.push_label(mut target, "category_id", req.category_id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Ticketco.DeleteCategory", method: "InventoryV1/DeleteCategory", system: "ticketco-api", attributes: [("url.template", .Str("/inventory/v1/{account_id}/categories/{category_id}")), ("ticketco.account_id", .Str(req.account_id.clone())), ("ticketco.category_id", .Str(req.category_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("category_id", distilled.to_value(req.category_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_category_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -87,6 +89,7 @@ pub fn get_category(req: GetCategoryRequest) -> InventoryCategory
     distilled.push_label(mut target, "category_id", req.category_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Ticketco.GetCategory", method: "InventoryV1/GetCategory", system: "ticketco-api", attributes: [("url.template", .Str("/inventory/v1/{account_id}/categories/{category_id}")), ("ticketco.account_id", .Str(req.account_id.clone())), ("ticketco.category_id", .Str(req.category_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("category_id", distilled.to_value(req.category_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_category_match(f) }, { res, mode => distilled.json_body<InventoryCategory>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -114,6 +117,7 @@ pub fn get_inventory(req: GetInventoryRequest) -> EventsInventory
     distilled.push_label(mut target, "inventory_id", req.inventory_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Ticketco.GetInventory", method: "InventoryV1/GetInventory", system: "ticketco-api", attributes: [("url.template", .Str("/inventory/v1/{account_id}/{inventory_id}")), ("ticketco.account_id", .Str(req.account_id.clone())), ("ticketco.inventory_id", .Str(req.inventory_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("inventory_id", distilled.to_value(req.inventory_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_inventory_match(f) }, { res, mode => distilled.json_body<EventsInventory>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -146,6 +150,7 @@ pub fn list_categories(req: ListCategoriesRequest) -> InventoryCategories
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Ticketco.ListCategories", method: "InventoryV1/ListCategories", system: "ticketco-api", attributes: [("url.template", .Str("/inventory/v1/{account_id}/categories")), ("ticketco.account_id", .Str(req.account_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("page", distilled.told(req.page)), ("per_page", distilled.told(req.per_page))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_categories_match(f) }, { res, mode => distilled.json_body<InventoryCategories>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -188,6 +193,7 @@ pub fn list_inventories(req: ListInventoriesRequest) -> EventsInventories
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Ticketco.ListInventories", method: "InventoryV1/ListInventories", system: "ticketco-api", attributes: [("url.template", .Str("/inventory/v1/{account_id}")), ("ticketco.account_id", .Str(req.account_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("filter[type][]", distilled.told(req.filter_type_)), ("filter[tags][]", distilled.told(req.filter_tags_)), ("filter[availability]", distilled.told(req.filter_availability_)), ("sort", distilled.told(req.sort)), ("page", distilled.told(req.page)), ("per_page", distilled.told(req.per_page))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_inventories_match(f) }, { res, mode => distilled.json_body<EventsInventories>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -237,6 +243,7 @@ pub fn list_inventory_categories(req: ListInventoryCategoriesRequest) -> Invento
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Ticketco.ListInventoryCategories", method: "InventoryV1/ListInventoryCategories", system: "ticketco-api", attributes: [("url.template", .Str("/inventory/v1/{account_id}/{inventory_id}/categories")), ("ticketco.account_id", .Str(req.account_id.clone())), ("ticketco.inventory_id", .Str(req.inventory_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("inventory_id", distilled.to_value(req.inventory_id)), ("page", distilled.told(req.page)), ("per_page", distilled.told(req.per_page)), ("access_code", distilled.told(req.access_code)), ("profile_id", distilled.told(req.profile_id)), ("filter[purchasable]", distilled.told(req.filter_purchasable_)), ("offer_link", distilled.told(req.offer_link)), ("filter[on_sale]", distilled.told(req.filter_on_sale_))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_inventory_categories_match(f) }, { res, mode => distilled.json_body<InventoryEventsCategories>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -280,6 +287,7 @@ pub fn list_inventory_groups(req: ListInventoryGroupsRequest) -> InventoryGroups
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Ticketco.ListInventoryGroups", method: "InventoryV1/ListInventoryGroups", system: "ticketco-api", attributes: [("url.template", .Str("/inventory/v1/{account_id}/{inventory_id}/groups")), ("ticketco.account_id", .Str(req.account_id.clone())), ("ticketco.inventory_id", .Str(req.inventory_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("inventory_id", distilled.to_value(req.inventory_id)), ("start_after", distilled.told(req.start_after)), ("end_before", distilled.told(req.end_before)), ("private", distilled.told(req.private)), ("page", distilled.told(req.page)), ("per_page", distilled.told(req.per_page))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_inventory_groups_match(f) }, { res, mode => distilled.json_body<InventoryGroups>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -338,6 +346,7 @@ pub fn list_products(req: ListProductsRequest) -> InventoryProducts
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Ticketco.ListProducts", method: "InventoryV1/ListProducts", system: "ticketco-api", attributes: [("url.template", .Str("/inventory/v1/{account_id}/{inventory_id}/products")), ("ticketco.account_id", .Str(req.account_id.clone())), ("ticketco.inventory_id", .Str(req.inventory_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("inventory_id", distilled.to_value(req.inventory_id)), ("page", distilled.told(req.page)), ("per_page", distilled.told(req.per_page)), ("filter[sales_channels][]", distilled.told(req.filter_sales_channels_)), ("filter[product_type][]", distilled.told(req.filter_product_type_)), ("access_code", distilled.told(req.access_code)), ("filter[up_selling]", distilled.told(req.filter_up_selling_)), ("filter[requires_code]", distilled.told(req.filter_requires_code_)), ("profile_id", distilled.told(req.profile_id)), ("filter[purchasable]", distilled.told(req.filter_purchasable_)), ("offer_link", distilled.told(req.offer_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_products_match(f) }, { res, mode => distilled.json_body<InventoryProducts>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -374,6 +383,7 @@ pub fn replace_category(req: ReplaceCategoryRequest) -> InventoryCategory
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Ticketco.ReplaceCategory", method: "InventoryV1/ReplaceCategory", system: "ticketco-api", attributes: [("url.template", .Str("/inventory/v1/{account_id}/categories/{category_id}")), ("ticketco.account_id", .Str(req.account_id.clone())), ("ticketco.category_id", .Str(req.category_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("category_id", distilled.to_value(req.category_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => replace_category_match(f) }, { res, mode => distilled.json_body<InventoryCategory>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -413,6 +423,7 @@ pub fn replace_product(req: ReplaceProductRequest) -> InventoryProduct
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Ticketco.ReplaceProduct", method: "InventoryV1/ReplaceProduct", system: "ticketco-api", attributes: [("url.template", .Str("/inventory/v1/{account_id}/{inventory_id}/products/{product_id}")), ("ticketco.account_id", .Str(req.account_id.clone())), ("ticketco.inventory_id", .Str(req.inventory_id.clone())), ("ticketco.product_id", .Str(req.product_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("inventory_id", distilled.to_value(req.inventory_id)), ("product_id", distilled.to_value(req.product_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => replace_product_match(f) }, { res, mode => distilled.json_body<InventoryProduct>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -450,6 +461,7 @@ pub fn update_category(req: UpdateCategoryRequest) -> InventoryCategory
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Ticketco.UpdateCategory", method: "InventoryV1/UpdateCategory", system: "ticketco-api", attributes: [("url.template", .Str("/inventory/v1/{account_id}/categories/{category_id}")), ("ticketco.account_id", .Str(req.account_id.clone())), ("ticketco.category_id", .Str(req.category_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("category_id", distilled.to_value(req.category_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_category_match(f) }, { res, mode => distilled.json_body<InventoryCategory>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -489,6 +501,7 @@ pub fn update_product(req: UpdateProductRequest) -> InventoryProduct
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Ticketco.UpdateProduct", method: "InventoryV1/UpdateProduct", system: "ticketco-api", attributes: [("url.template", .Str("/inventory/v1/{account_id}/{inventory_id}/products/{product_id}")), ("ticketco.account_id", .Str(req.account_id.clone())), ("ticketco.inventory_id", .Str(req.inventory_id.clone())), ("ticketco.product_id", .Str(req.product_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("inventory_id", distilled.to_value(req.inventory_id)), ("product_id", distilled.to_value(req.product_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_product_match(f) }, { res, mode => distilled.json_body<InventoryProduct>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

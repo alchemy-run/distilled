@@ -41,6 +41,7 @@ pub fn associate_entities_to_experience(req: AssociateEntitiesToExperienceReques
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "kendra.AssociateEntitiesToExperience", method: "kendra/AssociateEntitiesToExperience", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => associate_entities_to_experience_match(f) }, { res, mode => distilled.json_body<AssociateEntitiesToExperienceResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -89,6 +90,7 @@ pub fn associate_personas_to_entities(req: AssociatePersonasToEntitiesRequest) -
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "kendra.AssociatePersonasToEntities", method: "kendra/AssociatePersonasToEntities", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => associate_personas_to_entities_match(f) }, { res, mode => distilled.json_body<AssociatePersonasToEntitiesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -138,6 +140,7 @@ pub fn batch_delete_document(req: BatchDeleteDocumentRequest) -> BatchDeleteDocu
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "kendra.BatchDeleteDocument", method: "kendra/BatchDeleteDocument", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => batch_delete_document_match(f) }, { res, mode => distilled.json_body<BatchDeleteDocumentResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -181,6 +184,7 @@ pub fn batch_delete_featured_results_set(req: BatchDeleteFeaturedResultsSetReque
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "kendra.BatchDeleteFeaturedResultsSet", method: "kendra/BatchDeleteFeaturedResultsSet", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => batch_delete_featured_results_set_match(f) }, { res, mode => distilled.json_body<BatchDeleteFeaturedResultsSetResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -230,6 +234,7 @@ pub fn batch_get_document_status(req: BatchGetDocumentStatusRequest) -> BatchGet
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "kendra.BatchGetDocumentStatus", method: "kendra/BatchGetDocumentStatus", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => batch_get_document_status_match(f) }, { res, mode => distilled.json_body<BatchGetDocumentStatusResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -285,6 +290,7 @@ pub fn batch_put_document(req: BatchPutDocumentRequest) -> BatchPutDocumentRespo
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "kendra.BatchPutDocument", method: "kendra/BatchPutDocument", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => batch_put_document_match(f) }, { res, mode => distilled.json_body<BatchPutDocumentResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -332,6 +338,7 @@ pub fn clear_query_suggestions(req: ClearQuerySuggestionsRequest) -> ()
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "kendra.ClearQuerySuggestions", method: "kendra/ClearQuerySuggestions", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => clear_query_suggestions_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -402,6 +409,7 @@ pub fn create_access_control_configuration(req: CreateAccessControlConfiguration
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "kendra.CreateAccessControlConfiguration", method: "kendra/CreateAccessControlConfiguration", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_access_control_configuration_match(f) }, { res, mode => distilled.json_body<CreateAccessControlConfigurationResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -467,6 +475,7 @@ pub fn create_data_source(req: CreateDataSourceRequest) -> CreateDataSourceRespo
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "kendra.CreateDataSource", method: "kendra/CreateDataSource", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_data_source_match(f) }, { res, mode => distilled.json_body<CreateDataSourceResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -520,6 +529,7 @@ pub fn create_experience(req: CreateExperienceRequest) -> CreateExperienceRespon
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "kendra.CreateExperience", method: "kendra/CreateExperience", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_experience_match(f) }, { res, mode => distilled.json_body<CreateExperienceResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -576,6 +586,7 @@ pub fn create_faq(req: CreateFaqRequest) -> CreateFaqResponse
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "kendra.CreateFaq", method: "kendra/CreateFaq", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_faq_match(f) }, { res, mode => distilled.json_body<CreateFaqResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -631,6 +642,7 @@ pub fn create_featured_results_set(req: CreateFeaturedResultsSetRequest) -> Crea
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "kendra.CreateFeaturedResultsSet", method: "kendra/CreateFeaturedResultsSet", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_featured_results_set_match(f) }, { res, mode => distilled.json_body<CreateFeaturedResultsSetResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -696,6 +708,7 @@ pub fn create_index(req: CreateIndexRequest) -> CreateIndexResponse
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "kendra.CreateIndex", method: "kendra/CreateIndex", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], ["KmsKeyId"], [], []) }
     match move distilled.execute(op, to, call, { f => create_index_match(f) }, { res, mode => distilled.json_body<CreateIndexResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -758,6 +771,7 @@ pub fn create_query_suggestions_block_list(req: CreateQuerySuggestionsBlockListR
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "kendra.CreateQuerySuggestionsBlockList", method: "kendra/CreateQuerySuggestionsBlockList", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_query_suggestions_block_list_match(f) }, { res, mode => distilled.json_body<CreateQuerySuggestionsBlockListResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -811,6 +825,7 @@ pub fn create_thesaurus(req: CreateThesaurusRequest) -> CreateThesaurusResponse
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "kendra.CreateThesaurus", method: "kendra/CreateThesaurus", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_thesaurus_match(f) }, { res, mode => distilled.json_body<CreateThesaurusResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -857,6 +872,7 @@ pub fn delete_access_control_configuration(req: DeleteAccessControlConfiguration
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "kendra.DeleteAccessControlConfiguration", method: "kendra/DeleteAccessControlConfiguration", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_access_control_configuration_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -906,6 +922,7 @@ pub fn delete_data_source(req: DeleteDataSourceRequest) -> ()
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "kendra.DeleteDataSource", method: "kendra/DeleteDataSource", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_data_source_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -951,6 +968,7 @@ pub fn delete_experience(req: DeleteExperienceRequest) -> ()
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "kendra.DeleteExperience", method: "kendra/DeleteExperience", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_experience_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -993,6 +1011,7 @@ pub fn delete_faq(req: DeleteFaqRequest) -> ()
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "kendra.DeleteFaq", method: "kendra/DeleteFaq", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_faq_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1036,6 +1055,7 @@ pub fn delete_index(req: DeleteIndexRequest) -> ()
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "kendra.DeleteIndex", method: "kendra/DeleteIndex", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_index_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1090,6 +1110,7 @@ pub fn delete_principal_mapping(req: DeletePrincipalMappingRequest) -> ()
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "kendra.DeletePrincipalMapping", method: "kendra/DeletePrincipalMapping", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_principal_mapping_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1136,6 +1157,7 @@ pub fn delete_query_suggestions_block_list(req: DeleteQuerySuggestionsBlockListR
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "kendra.DeleteQuerySuggestionsBlockList", method: "kendra/DeleteQuerySuggestionsBlockList", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_query_suggestions_block_list_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1178,6 +1200,7 @@ pub fn delete_thesaurus(req: DeleteThesaurusRequest) -> ()
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "kendra.DeleteThesaurus", method: "kendra/DeleteThesaurus", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_thesaurus_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1222,6 +1245,7 @@ pub fn describe_access_control_configuration(req: DescribeAccessControlConfigura
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "kendra.DescribeAccessControlConfiguration", method: "kendra/DescribeAccessControlConfiguration", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_access_control_configuration_match(f) }, { res, mode => distilled.json_body<DescribeAccessControlConfigurationResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1262,6 +1286,7 @@ pub fn describe_data_source(req: DescribeDataSourceRequest) -> DescribeDataSourc
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "kendra.DescribeDataSource", method: "kendra/DescribeDataSource", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_data_source_match(f) }, { res, mode => distilled.json_body<DescribeDataSourceResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1305,6 +1330,7 @@ pub fn describe_experience(req: DescribeExperienceRequest) -> DescribeExperience
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "kendra.DescribeExperience", method: "kendra/DescribeExperience", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_experience_match(f) }, { res, mode => distilled.json_body<DescribeExperienceResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1345,6 +1371,7 @@ pub fn describe_faq(req: DescribeFaqRequest) -> DescribeFaqResponse
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "kendra.DescribeFaq", method: "kendra/DescribeFaq", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_faq_match(f) }, { res, mode => distilled.json_body<DescribeFaqResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1387,6 +1414,7 @@ pub fn describe_featured_results_set(req: DescribeFeaturedResultsSetRequest) -> 
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "kendra.DescribeFeaturedResultsSet", method: "kendra/DescribeFeaturedResultsSet", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_featured_results_set_match(f) }, { res, mode => distilled.json_body<DescribeFeaturedResultsSetResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1426,6 +1454,7 @@ pub fn describe_index(req: DescribeIndexRequest) -> DescribeIndexResponse
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "kendra.DescribeIndex", method: "kendra/DescribeIndex", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], ["KmsKeyId"], []) }
     match move distilled.execute(op, to, call, { f => describe_index_match(f) }, { res, mode => distilled.json_body<DescribeIndexResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1472,6 +1501,7 @@ pub fn describe_principal_mapping(req: DescribePrincipalMappingRequest) -> Descr
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "kendra.DescribePrincipalMapping", method: "kendra/DescribePrincipalMapping", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_principal_mapping_match(f) }, { res, mode => distilled.json_body<DescribePrincipalMappingResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1515,6 +1545,7 @@ pub fn describe_query_suggestions_block_list(req: DescribeQuerySuggestionsBlockL
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "kendra.DescribeQuerySuggestionsBlockList", method: "kendra/DescribeQuerySuggestionsBlockList", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_query_suggestions_block_list_match(f) }, { res, mode => distilled.json_body<DescribeQuerySuggestionsBlockListResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1557,6 +1588,7 @@ pub fn describe_query_suggestions_config(req: DescribeQuerySuggestionsConfigRequ
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "kendra.DescribeQuerySuggestionsConfig", method: "kendra/DescribeQuerySuggestionsConfig", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_query_suggestions_config_match(f) }, { res, mode => distilled.json_body<DescribeQuerySuggestionsConfigResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1597,6 +1629,7 @@ pub fn describe_thesaurus(req: DescribeThesaurusRequest) -> DescribeThesaurusRes
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "kendra.DescribeThesaurus", method: "kendra/DescribeThesaurus", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_thesaurus_match(f) }, { res, mode => distilled.json_body<DescribeThesaurusResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1642,6 +1675,7 @@ pub fn disassociate_entities_from_experience(req: DisassociateEntitiesFromExperi
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "kendra.DisassociateEntitiesFromExperience", method: "kendra/DisassociateEntitiesFromExperience", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => disassociate_entities_from_experience_match(f) }, { res, mode => distilled.json_body<DisassociateEntitiesFromExperienceResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1688,6 +1722,7 @@ pub fn disassociate_personas_from_entities(req: DisassociatePersonasFromEntities
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "kendra.DisassociatePersonasFromEntities", method: "kendra/DisassociatePersonasFromEntities", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => disassociate_personas_from_entities_match(f) }, { res, mode => distilled.json_body<DisassociatePersonasFromEntitiesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1735,6 +1770,7 @@ pub fn get_query_suggestions(req: GetQuerySuggestionsRequest) -> GetQuerySuggest
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "kendra.GetQuerySuggestions", method: "kendra/GetQuerySuggestions", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], ["Token"], [], []) }
     match move distilled.execute(op, to, call, { f => get_query_suggestions_match(f) }, { res, mode => distilled.json_body<GetQuerySuggestionsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1780,6 +1816,7 @@ pub fn get_snapshots(req: GetSnapshotsRequest) -> GetSnapshotsResponse
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "kendra.GetSnapshots", method: "kendra/GetSnapshots", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_snapshots_match(f) }, { res, mode => distilled.json_body<GetSnapshotsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1838,6 +1875,7 @@ pub fn list_access_control_configurations(req: ListAccessControlConfigurationsRe
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "kendra.ListAccessControlConfigurations", method: "kendra/ListAccessControlConfigurations", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_access_control_configurations_match(f) }, { res, mode => distilled.json_body<ListAccessControlConfigurationsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1895,6 +1933,7 @@ pub fn list_data_sources(req: ListDataSourcesRequest) -> ListDataSourcesResponse
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "kendra.ListDataSources", method: "kendra/ListDataSources", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_data_sources_match(f) }, { res, mode => distilled.json_body<ListDataSourcesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1956,6 +1995,7 @@ pub fn list_data_source_sync_jobs(req: ListDataSourceSyncJobsRequest) -> ListDat
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "kendra.ListDataSourceSyncJobs", method: "kendra/ListDataSourceSyncJobs", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_data_source_sync_jobs_match(f) }, { res, mode => distilled.json_body<ListDataSourceSyncJobsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2016,6 +2056,7 @@ pub fn list_entity_personas(req: ListEntityPersonasRequest) -> ListEntityPersona
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "kendra.ListEntityPersonas", method: "kendra/ListEntityPersonas", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_entity_personas_match(f) }, { res, mode => distilled.json_body<ListEntityPersonasResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2077,6 +2118,7 @@ pub fn list_experience_entities(req: ListExperienceEntitiesRequest) -> ListExper
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "kendra.ListExperienceEntities", method: "kendra/ListExperienceEntities", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], ["FirstName", "GroupName", "IdentifiedUserName", "LastName", "UserName"], []) }
     match move distilled.execute(op, to, call, { f => list_experience_entities_match(f) }, { res, mode => distilled.json_body<ListExperienceEntitiesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2138,6 +2180,7 @@ pub fn list_experiences(req: ListExperiencesRequest) -> ListExperiencesResponse
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "kendra.ListExperiences", method: "kendra/ListExperiences", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_experiences_match(f) }, { res, mode => distilled.json_body<ListExperiencesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2195,6 +2238,7 @@ pub fn list_faqs(req: ListFaqsRequest) -> ListFaqsResponse
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "kendra.ListFaqs", method: "kendra/ListFaqs", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_faqs_match(f) }, { res, mode => distilled.json_body<ListFaqsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2254,6 +2298,7 @@ pub fn list_featured_results_sets(req: ListFeaturedResultsSetsRequest) -> ListFe
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "kendra.ListFeaturedResultsSets", method: "kendra/ListFeaturedResultsSets", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_featured_results_sets_match(f) }, { res, mode => distilled.json_body<ListFeaturedResultsSetsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2300,6 +2345,7 @@ pub fn list_groups_older_than_ordering_id(req: ListGroupsOlderThanOrderingIdRequ
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "kendra.ListGroupsOlderThanOrderingId", method: "kendra/ListGroupsOlderThanOrderingId", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_groups_older_than_ordering_id_match(f) }, { res, mode => distilled.json_body<ListGroupsOlderThanOrderingIdResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2356,6 +2402,7 @@ pub fn list_indices(req: ListIndicesRequest) -> ListIndicesResponse
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "kendra.ListIndices", method: "kendra/ListIndices", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_indices_match(f) }, { res, mode => distilled.json_body<ListIndicesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2416,6 +2463,7 @@ pub fn list_query_suggestions_block_lists(req: ListQuerySuggestionsBlockListsReq
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "kendra.ListQuerySuggestionsBlockLists", method: "kendra/ListQuerySuggestionsBlockLists", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_query_suggestions_block_lists_match(f) }, { res, mode => distilled.json_body<ListQuerySuggestionsBlockListsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2473,6 +2521,7 @@ pub fn list_tags_for_resource(req: ListTagsForResourceRequest) -> ListTagsForRes
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "kendra.ListTagsForResource", method: "kendra/ListTagsForResource", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_tags_for_resource_match(f) }, { res, mode => distilled.json_body<ListTagsForResourceResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2515,6 +2564,7 @@ pub fn list_thesauri(req: ListThesauriRequest) -> ListThesauriResponse
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "kendra.ListThesauri", method: "kendra/ListThesauri", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_thesauri_match(f) }, { res, mode => distilled.json_body<ListThesauriResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2587,6 +2637,7 @@ pub fn put_principal_mapping(req: PutPrincipalMappingRequest) -> ()
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "kendra.PutPrincipalMapping", method: "kendra/PutPrincipalMapping", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => put_principal_mapping_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2667,6 +2718,7 @@ pub fn query(req: QueryRequest) -> QueryResult
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "kendra.Query", method: "kendra/Query", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], ["Token"], [], []) }
     match move distilled.execute(op, to, call, { f => query_match(f) }, { res, mode => distilled.json_body<QueryResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2742,6 +2794,7 @@ pub fn retrieve(req: RetrieveRequest) -> RetrieveResult
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "kendra.Retrieve", method: "kendra/Retrieve", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], ["Token"], [], []) }
     match move distilled.execute(op, to, call, { f => retrieve_match(f) }, { res, mode => distilled.json_body<RetrieveResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2790,6 +2843,7 @@ pub fn start_data_source_sync_job(req: StartDataSourceSyncJobRequest) -> StartDa
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "kendra.StartDataSourceSyncJob", method: "kendra/StartDataSourceSyncJob", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => start_data_source_sync_job_match(f) }, { res, mode => distilled.json_body<StartDataSourceSyncJobResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2833,6 +2887,7 @@ pub fn stop_data_source_sync_job(req: StopDataSourceSyncJobRequest) -> ()
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "kendra.StopDataSourceSyncJob", method: "kendra/StopDataSourceSyncJob", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => stop_data_source_sync_job_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2878,6 +2933,7 @@ pub fn submit_feedback(req: SubmitFeedbackRequest) -> ()
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "kendra.SubmitFeedback", method: "kendra/SubmitFeedback", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => submit_feedback_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2920,6 +2976,7 @@ pub fn tag_resource(req: TagResourceRequest) -> ()
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "kendra.TagResource", method: "kendra/TagResource", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => tag_resource_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2960,6 +3017,7 @@ pub fn untag_resource(req: UntagResourceRequest) -> ()
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "kendra.UntagResource", method: "kendra/UntagResource", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => untag_resource_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3026,6 +3084,7 @@ pub fn update_access_control_configuration(req: UpdateAccessControlConfiguration
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "kendra.UpdateAccessControlConfiguration", method: "kendra/UpdateAccessControlConfiguration", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_access_control_configuration_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3077,6 +3136,7 @@ pub fn update_data_source(req: UpdateDataSourceRequest) -> ()
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "kendra.UpdateDataSource", method: "kendra/UpdateDataSource", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_data_source_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3126,6 +3186,7 @@ pub fn update_experience(req: UpdateExperienceRequest) -> ()
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "kendra.UpdateExperience", method: "kendra/UpdateExperience", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_experience_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3176,6 +3237,7 @@ pub fn update_featured_results_set(req: UpdateFeaturedResultsSetRequest) -> Upda
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "kendra.UpdateFeaturedResultsSet", method: "kendra/UpdateFeaturedResultsSet", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_featured_results_set_match(f) }, { res, mode => distilled.json_body<UpdateFeaturedResultsSetResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3226,6 +3288,7 @@ pub fn update_index(req: UpdateIndexRequest) -> ()
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "kendra.UpdateIndex", method: "kendra/UpdateIndex", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_index_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3280,6 +3343,7 @@ pub fn update_query_suggestions_block_list(req: UpdateQuerySuggestionsBlockListR
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "kendra.UpdateQuerySuggestionsBlockList", method: "kendra/UpdateQuerySuggestionsBlockList", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_query_suggestions_block_list_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3334,6 +3398,7 @@ pub fn update_query_suggestions_config(req: UpdateQuerySuggestionsConfigRequest)
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "kendra.UpdateQuerySuggestionsConfig", method: "kendra/UpdateQuerySuggestionsConfig", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_query_suggestions_config_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3380,6 +3445,7 @@ pub fn update_thesaurus(req: UpdateThesaurusRequest) -> ()
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "kendra.UpdateThesaurus", method: "kendra/UpdateThesaurus", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_thesaurus_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

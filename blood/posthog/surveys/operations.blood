@@ -65,6 +65,7 @@ pub fn create_survey(req: CreateSurveyRequest) -> SurveySerializerCreateUpdateOn
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "PostHog.CreateSurvey", method: "Surveys/CreateSurvey", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/surveys/")), ("posthog.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_survey_match(f) }, { res, mode => distilled.json_body<SurveySerializerCreateUpdateOnlyOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -110,6 +111,7 @@ pub fn create_surveys_summarize_response(req: CreateSurveysSummarizeResponseRequ
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "PostHog.CreateSurveysSummarizeResponse", method: "Surveys/CreateSurveysSummarizeResponse", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/surveys/{id}/summarize_responses/")), ("posthog.project_id", .Str(req.project_id.clone())), ("posthog.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("id", distilled.to_value(req.id)), ("question_id", distilled.told(req.question_id)), ("question_index", distilled.told(req.question_index))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_surveys_summarize_response_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -181,6 +183,7 @@ pub fn create_surveys_summary_headline(req: CreateSurveysSummaryHeadlineRequest)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "PostHog.CreateSurveysSummaryHeadline", method: "Surveys/CreateSurveysSummaryHeadline", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/surveys/{id}/summary_headline/")), ("posthog.project_id", .Str(req.project_id.clone())), ("posthog.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_surveys_summary_headline_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -213,6 +216,7 @@ pub fn get_survey(req: GetSurveyRequest) -> Survey
     target.push("/")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "PostHog.GetSurvey", method: "Surveys/GetSurvey", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/surveys/{id}/")), ("posthog.project_id", .Str(req.project_id.clone())), ("posthog.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_survey_match(f) }, { res, mode => distilled.json_body<Survey>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -250,6 +254,7 @@ pub fn get_surveys_activity(req: GetSurveysActivityRequest) -> ActivityLogPagina
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "PostHog.GetSurveysActivity", method: "Surveys/GetSurveysActivity", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/surveys/{id}/activity/")), ("posthog.project_id", .Str(req.project_id.clone())), ("posthog.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("id", distilled.to_value(req.id)), ("limit", distilled.told(req.limit)), ("page", distilled.told(req.page))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_surveys_activity_match(f) }, { res, mode => distilled.json_body<ActivityLogPaginatedResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -279,6 +284,7 @@ pub fn get_surveys_all_activity(req: GetSurveysAllActivityRequest) -> ()
     target.push("/surveys/activity/")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "PostHog.GetSurveysAllActivity", method: "Surveys/GetSurveysAllActivity", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/surveys/activity/")), ("posthog.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_surveys_all_activity_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -308,6 +314,7 @@ pub fn get_surveys_archived_response_uuid(req: GetSurveysArchivedResponseUuidReq
     target.push("/archived-response-uuids/")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "PostHog.GetSurveysArchivedResponseUuid", method: "Surveys/GetSurveysArchivedResponseUuid", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/surveys/{id}/archived-response-uuids/")), ("posthog.project_id", .Str(req.project_id.clone())), ("posthog.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_surveys_archived_response_uuid_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -344,6 +351,7 @@ pub fn get_surveys_global_stat(req: GetSurveysGlobalStatRequest) -> SurveyGlobal
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "PostHog.GetSurveysGlobalStat", method: "Surveys/GetSurveysGlobalStat", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/surveys/stats/")), ("posthog.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("date_from", distilled.told(req.date_from)), ("date_to", distilled.told(req.date_to))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_surveys_global_stat_match(f) }, { res, mode => distilled.json_body<SurveyGlobalStatsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -373,6 +381,7 @@ pub fn get_surveys_responses_count(req: GetSurveysResponsesCountRequest) -> ()
     target.push("/surveys/responses_count/")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "PostHog.GetSurveysResponsesCount", method: "Surveys/GetSurveysResponsesCount", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/surveys/responses_count/")), ("posthog.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_surveys_responses_count_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -405,6 +414,7 @@ pub fn get_surveys_site_snapshot(req: GetSurveysSiteSnapshotRequest) -> SiteSnap
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "PostHog.GetSurveysSiteSnapshot", method: "Surveys/GetSurveysSiteSnapshot", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/surveys/{id}/site_snapshot/")), ("posthog.project_id", .Str(req.project_id.clone())), ("posthog.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("id", distilled.to_value(req.id)), ("device", distilled.to_value(req.device)), ("url", distilled.told(req.url)), ("url_match_type", distilled.told(req.url_match_type))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { res, mode => distilled.json_body<SiteSnapshot>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -445,6 +455,7 @@ pub fn get_surveys_stat(req: GetSurveysStatRequest) -> SurveyStatsResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "PostHog.GetSurveysStat", method: "Surveys/GetSurveysStat", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/surveys/{id}/stats/")), ("posthog.project_id", .Str(req.project_id.clone())), ("posthog.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("id", distilled.to_value(req.id)), ("date_from", distilled.told(req.date_from)), ("date_to", distilled.told(req.date_to)), ("include_per_question_stats", distilled.told(req.include_per_question_stats))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_surveys_stat_match(f) }, { res, mode => distilled.json_body<SurveyStatsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -505,6 +516,7 @@ pub fn list_surveys(req: ListSurveysRequest) -> PaginatedSurveyList
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "PostHog.ListSurveys", method: "Surveys/ListSurveys", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/surveys/")), ("posthog.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("archived", distilled.told(req.archived)), ("created_by", distilled.told(req.created_by)), ("ids", distilled.told(req.ids)), ("limit", distilled.told(req.limit)), ("linked_flag_id", distilled.told(req.linked_flag_id)), ("offset", distilled.told(req.offset)), ("search", distilled.told(req.search)), ("status", distilled.told(req.status)), ("type", distilled.told(req.r#type))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_surveys_match(f) }, { res, mode => distilled.json_body<PaginatedSurveyList>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -558,6 +570,7 @@ pub fn list_surveys_responses(req: ListSurveysResponsesRequest) -> SurveyRespons
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "PostHog.ListSurveysResponses", method: "Surveys/ListSurveysResponses", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/surveys/{id}/responses/")), ("posthog.project_id", .Str(req.project_id.clone())), ("posthog.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("id", distilled.to_value(req.id)), ("exclude_archived", distilled.told(req.exclude_archived)), ("limit", distilled.told(req.limit)), ("offset", distilled.told(req.offset)), ("question_id", distilled.told(req.question_id)), ("score_gte", distilled.told(req.score_gte)), ("score_lte", distilled.told(req.score_lte)), ("since", distilled.told(req.since)), ("until", distilled.told(req.until))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { res, mode => distilled.json_body<SurveyResponsesList>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -578,6 +591,7 @@ pub fn stop_survey(req: StopSurveyRequest) -> Survey
     target.push("/stop/")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "PostHog.StopSurvey", method: "Surveys/StopSurvey", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/surveys/{id}/stop/")), ("posthog.project_id", .Str(req.project_id.clone())), ("posthog.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { res, mode => distilled.json_body<Survey>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -605,6 +619,7 @@ pub fn surveys_destroy(req: SurveysDestroyRequest) -> ()
     target.push("/")
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "PostHog.SurveysDestroy", method: "Surveys/SurveysDestroy", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/surveys/{id}/")), ("posthog.project_id", .Str(req.project_id.clone())), ("posthog.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => surveys_destroy_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -675,6 +690,7 @@ pub fn surveys_duplicate_to_projects_create(req: SurveysDuplicateToProjectsCreat
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "PostHog.SurveysDuplicateToProjectsCreate", method: "Surveys/SurveysDuplicateToProjectsCreate", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/surveys/{id}/duplicate_to_projects/")), ("posthog.project_id", .Str(req.project_id.clone())), ("posthog.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => surveys_duplicate_to_projects_create_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -710,6 +726,7 @@ pub fn surveys_generate_translations_create(req: SurveysGenerateTranslationsCrea
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "PostHog.SurveysGenerateTranslationsCreate", method: "Surveys/SurveysGenerateTranslationsCreate", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/surveys/{id}/generate_translations/")), ("posthog.project_id", .Str(req.project_id.clone())), ("posthog.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { res, mode => distilled.json_body<GenerateSurveyTranslationsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -731,6 +748,7 @@ pub fn surveys_launch(req: SurveysLaunchRequest) -> Survey
     target.push("/launch/")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "PostHog.SurveysLaunch", method: "Surveys/SurveysLaunch", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/surveys/{id}/launch/")), ("posthog.project_id", .Str(req.project_id.clone())), ("posthog.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { res, mode => distilled.json_body<Survey>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -749,6 +767,7 @@ pub fn surveys_question_labels(req: SurveysQuestionLabelsRequest) -> SurveyQuest
     target.push("/surveys/question_labels/")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "PostHog.SurveysQuestionLabels", method: "Surveys/SurveysQuestionLabels", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/surveys/question_labels/")), ("posthog.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { res, mode => distilled.json_body<SurveyQuestionLabelsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -814,6 +833,7 @@ pub fn surveys_responses_archive_create(req: SurveysResponsesArchiveCreateReques
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "PostHog.SurveysResponsesArchiveCreate", method: "Surveys/SurveysResponsesArchiveCreate", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/surveys/{id}/responses/{response_uuid}/archive/")), ("posthog.project_id", .Str(req.project_id.clone())), ("posthog.id", .Str(req.id.clone())), ("posthog.response_uuid", .Str(req.response_uuid.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("id", distilled.to_value(req.id)), ("response_uuid", distilled.to_value(req.response_uuid))], [], [], []) }
     match move distilled.execute(op, to, call, { f => surveys_responses_archive_create_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -884,6 +904,7 @@ pub fn surveys_responses_unarchive_create(req: SurveysResponsesUnarchiveCreateRe
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "PostHog.SurveysResponsesUnarchiveCreate", method: "Surveys/SurveysResponsesUnarchiveCreate", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/surveys/{id}/responses/{response_uuid}/unarchive/")), ("posthog.project_id", .Str(req.project_id.clone())), ("posthog.id", .Str(req.id.clone())), ("posthog.response_uuid", .Str(req.response_uuid.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("id", distilled.to_value(req.id)), ("response_uuid", distilled.to_value(req.response_uuid))], [], [], []) }
     match move distilled.execute(op, to, call, { f => surveys_responses_unarchive_create_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -955,6 +976,7 @@ pub fn update_survey(req: UpdateSurveyRequest) -> SurveySerializerCreateUpdateOn
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "PostHog.UpdateSurvey", method: "Surveys/UpdateSurvey", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/surveys/{id}/")), ("posthog.project_id", .Str(req.project_id.clone())), ("posthog.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_survey_match(f) }, { res, mode => distilled.json_body<SurveySerializerCreateUpdateOnlyOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1026,6 +1048,7 @@ pub fn update_surveys_partial(req: UpdateSurveysPartialRequest) -> SurveySeriali
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "PostHog.UpdateSurveysPartial", method: "Surveys/UpdateSurveysPartial", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/surveys/{id}/")), ("posthog.project_id", .Str(req.project_id.clone())), ("posthog.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_surveys_partial_match(f) }, { res, mode => distilled.json_body<SurveySerializerCreateUpdateOnlyOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

@@ -24,6 +24,7 @@ pub fn cancel_workflow_run(req: CancelWorkflowRunRequest) -> ()
     distilled.push_query(mut target, "api-version", "2019-05-01")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Logic.CancelWorkflowRun", method: "Logic/CancelWorkflowRun", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Logic/workflows/{workflowName}/runs/{runName}/cancel")), ("azure.resource_provider.namespace", .Str("Microsoft.Logic")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.workflow_name", .Str(req.workflow_name.clone())), ("azure.run_name", .Str(req.run_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("workflowName", distilled.to_value(req.workflow_name)), ("runName", distilled.to_value(req.run_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -44,6 +45,7 @@ pub fn delete_integration_account(req: DeleteIntegrationAccountRequest) -> ()
     distilled.push_query(mut target, "api-version", "2019-05-01")
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Logic.DeleteIntegrationAccount", method: "Logic/DeleteIntegrationAccount", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Logic/integrationAccounts/{integrationAccountName}")), ("azure.resource_provider.namespace", .Str("Microsoft.Logic")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.integration_account_name", .Str(req.integration_account_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("integrationAccountName", distilled.to_value(req.integration_account_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -66,6 +68,7 @@ pub fn delete_integration_account_agreement(req: DeleteIntegrationAccountAgreeme
     distilled.push_query(mut target, "api-version", "2019-05-01")
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Logic.DeleteIntegrationAccountAgreement", method: "Logic/DeleteIntegrationAccountAgreement", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Logic/integrationAccounts/{integrationAccountName}/agreements/{agreementName}")), ("azure.resource_provider.namespace", .Str("Microsoft.Logic")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.integration_account_name", .Str(req.integration_account_name.clone())), ("azure.agreement_name", .Str(req.agreement_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("integrationAccountName", distilled.to_value(req.integration_account_name)), ("agreementName", distilled.to_value(req.agreement_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -88,6 +91,7 @@ pub fn delete_integration_account_assembly(req: DeleteIntegrationAccountAssembly
     distilled.push_query(mut target, "api-version", "2019-05-01")
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Logic.DeleteIntegrationAccountAssembly", method: "Logic/DeleteIntegrationAccountAssembly", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Logic/integrationAccounts/{integrationAccountName}/assemblies/{assemblyArtifactName}")), ("azure.resource_provider.namespace", .Str("Microsoft.Logic")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.integration_account_name", .Str(req.integration_account_name.clone())), ("azure.assembly_artifact_name", .Str(req.assembly_artifact_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("integrationAccountName", distilled.to_value(req.integration_account_name)), ("assemblyArtifactName", distilled.to_value(req.assembly_artifact_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -110,6 +114,7 @@ pub fn delete_integration_account_batch_configuration(req: DeleteIntegrationAcco
     distilled.push_query(mut target, "api-version", "2019-05-01")
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Logic.DeleteIntegrationAccountBatchConfiguration", method: "Logic/DeleteIntegrationAccountBatchConfiguration", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Logic/integrationAccounts/{integrationAccountName}/batchConfigurations/{batchConfigurationName}")), ("azure.resource_provider.namespace", .Str("Microsoft.Logic")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.integration_account_name", .Str(req.integration_account_name.clone())), ("azure.batch_configuration_name", .Str(req.batch_configuration_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("integrationAccountName", distilled.to_value(req.integration_account_name)), ("batchConfigurationName", distilled.to_value(req.batch_configuration_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -132,6 +137,7 @@ pub fn delete_integration_account_certificate(req: DeleteIntegrationAccountCerti
     distilled.push_query(mut target, "api-version", "2019-05-01")
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Logic.DeleteIntegrationAccountCertificate", method: "Logic/DeleteIntegrationAccountCertificate", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Logic/integrationAccounts/{integrationAccountName}/certificates/{certificateName}")), ("azure.resource_provider.namespace", .Str("Microsoft.Logic")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.integration_account_name", .Str(req.integration_account_name.clone())), ("azure.certificate_name", .Str(req.certificate_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("integrationAccountName", distilled.to_value(req.integration_account_name)), ("certificateName", distilled.to_value(req.certificate_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -154,6 +160,7 @@ pub fn delete_integration_account_map(req: DeleteIntegrationAccountMapRequest) -
     distilled.push_query(mut target, "api-version", "2019-05-01")
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Logic.DeleteIntegrationAccountMap", method: "Logic/DeleteIntegrationAccountMap", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Logic/integrationAccounts/{integrationAccountName}/maps/{mapName}")), ("azure.resource_provider.namespace", .Str("Microsoft.Logic")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.integration_account_name", .Str(req.integration_account_name.clone())), ("azure.map_name", .Str(req.map_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("integrationAccountName", distilled.to_value(req.integration_account_name)), ("mapName", distilled.to_value(req.map_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -176,6 +183,7 @@ pub fn delete_integration_account_partner(req: DeleteIntegrationAccountPartnerRe
     distilled.push_query(mut target, "api-version", "2019-05-01")
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Logic.DeleteIntegrationAccountPartner", method: "Logic/DeleteIntegrationAccountPartner", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Logic/integrationAccounts/{integrationAccountName}/partners/{partnerName}")), ("azure.resource_provider.namespace", .Str("Microsoft.Logic")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.integration_account_name", .Str(req.integration_account_name.clone())), ("azure.partner_name", .Str(req.partner_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("integrationAccountName", distilled.to_value(req.integration_account_name)), ("partnerName", distilled.to_value(req.partner_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -198,6 +206,7 @@ pub fn delete_integration_account_schema(req: DeleteIntegrationAccountSchemaRequ
     distilled.push_query(mut target, "api-version", "2019-05-01")
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Logic.DeleteIntegrationAccountSchema", method: "Logic/DeleteIntegrationAccountSchema", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Logic/integrationAccounts/{integrationAccountName}/schemas/{schemaName}")), ("azure.resource_provider.namespace", .Str("Microsoft.Logic")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.integration_account_name", .Str(req.integration_account_name.clone())), ("azure.schema_name", .Str(req.schema_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("integrationAccountName", distilled.to_value(req.integration_account_name)), ("schemaName", distilled.to_value(req.schema_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -220,6 +229,7 @@ pub fn delete_integration_account_session(req: DeleteIntegrationAccountSessionRe
     distilled.push_query(mut target, "api-version", "2019-05-01")
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Logic.DeleteIntegrationAccountSession", method: "Logic/DeleteIntegrationAccountSession", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Logic/integrationAccounts/{integrationAccountName}/sessions/{sessionName}")), ("azure.resource_provider.namespace", .Str("Microsoft.Logic")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.integration_account_name", .Str(req.integration_account_name.clone())), ("azure.session_name", .Str(req.session_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("integrationAccountName", distilled.to_value(req.integration_account_name)), ("sessionName", distilled.to_value(req.session_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -240,6 +250,7 @@ pub fn delete_integration_service_environment(req: DeleteIntegrationServiceEnvir
     distilled.push_query(mut target, "api-version", "2019-05-01")
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Logic.DeleteIntegrationServiceEnvironment", method: "Logic/DeleteIntegrationServiceEnvironment", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroup}/providers/Microsoft.Logic/integrationServiceEnvironments/{integrationServiceEnvironmentName}")), ("azure.resource_provider.namespace", .Str("Microsoft.Logic")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group", .Str(req.resource_group.clone())), ("azure.integration_service_environment_name", .Str(req.integration_service_environment_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroup", distilled.to_value(req.resource_group)), ("integrationServiceEnvironmentName", distilled.to_value(req.integration_service_environment_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -262,6 +273,7 @@ pub fn delete_integration_service_environment_managed_apis(req: DeleteIntegratio
     distilled.push_query(mut target, "api-version", "2019-05-01")
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Logic.DeleteIntegrationServiceEnvironmentManagedApis", method: "Logic/DeleteIntegrationServiceEnvironmentManagedApis", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroup}/providers/Microsoft.Logic/integrationServiceEnvironments/{integrationServiceEnvironmentName}/managedApis/{apiName}")), ("azure.resource_provider.namespace", .Str("Microsoft.Logic")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group", .Str(req.resource_group.clone())), ("azure.integration_service_environment_name", .Str(req.integration_service_environment_name.clone())), ("azure.api_name", .Str(req.api_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroup", distilled.to_value(req.resource_group)), ("integrationServiceEnvironmentName", distilled.to_value(req.integration_service_environment_name)), ("apiName", distilled.to_value(req.api_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -282,6 +294,7 @@ pub fn delete_workflow(req: DeleteWorkflowRequest) -> ()
     distilled.push_query(mut target, "api-version", "2019-05-01")
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Logic.DeleteWorkflow", method: "Logic/DeleteWorkflow", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Logic/workflows/{workflowName}")), ("azure.resource_provider.namespace", .Str("Microsoft.Logic")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.workflow_name", .Str(req.workflow_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("workflowName", distilled.to_value(req.workflow_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -303,6 +316,7 @@ pub fn disable_workflow(req: DisableWorkflowRequest) -> ()
     distilled.push_query(mut target, "api-version", "2019-05-01")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Logic.DisableWorkflow", method: "Logic/DisableWorkflow", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Logic/workflows/{workflowName}/disable")), ("azure.resource_provider.namespace", .Str("Microsoft.Logic")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.workflow_name", .Str(req.workflow_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("workflowName", distilled.to_value(req.workflow_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -324,6 +338,7 @@ pub fn enable_workflow(req: EnableWorkflowRequest) -> ()
     distilled.push_query(mut target, "api-version", "2019-05-01")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Logic.EnableWorkflow", method: "Logic/EnableWorkflow", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Logic/workflows/{workflowName}/enable")), ("azure.resource_provider.namespace", .Str("Microsoft.Logic")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.workflow_name", .Str(req.workflow_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("workflowName", distilled.to_value(req.workflow_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -351,6 +366,7 @@ pub fn generate_workflow_upgraded_definition(req: GenerateWorkflowUpgradedDefini
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Logic.GenerateWorkflowUpgradedDefinition", method: "Logic/GenerateWorkflowUpgradedDefinition", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Logic/workflows/{workflowName}/generateUpgradedDefinition")), ("azure.resource_provider.namespace", .Str("Microsoft.Logic")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.workflow_name", .Str(req.workflow_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("workflowName", distilled.to_value(req.workflow_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -371,6 +387,7 @@ pub fn get_integration_account(req: GetIntegrationAccountRequest) -> GetIntegrat
     distilled.push_query(mut target, "api-version", "2019-05-01")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Logic.GetIntegrationAccount", method: "Logic/GetIntegrationAccount", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Logic/integrationAccounts/{integrationAccountName}")), ("azure.resource_provider.namespace", .Str("Microsoft.Logic")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.integration_account_name", .Str(req.integration_account_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("integrationAccountName", distilled.to_value(req.integration_account_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<GetIntegrationAccountResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -393,6 +410,7 @@ pub fn get_integration_account_agreement(req: GetIntegrationAccountAgreementRequ
     distilled.push_query(mut target, "api-version", "2019-05-01")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Logic.GetIntegrationAccountAgreement", method: "Logic/GetIntegrationAccountAgreement", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Logic/integrationAccounts/{integrationAccountName}/agreements/{agreementName}")), ("azure.resource_provider.namespace", .Str("Microsoft.Logic")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.integration_account_name", .Str(req.integration_account_name.clone())), ("azure.agreement_name", .Str(req.agreement_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("integrationAccountName", distilled.to_value(req.integration_account_name)), ("agreementName", distilled.to_value(req.agreement_name))], [], ["applicationPassword", "groupApplicationPassword", "passwordValue", "recipientReferencePasswordQualifier", "recipientReferencePasswordValue"], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<GetIntegrationAccountAgreementResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -415,6 +433,7 @@ pub fn get_integration_account_assembly(req: GetIntegrationAccountAssemblyReques
     distilled.push_query(mut target, "api-version", "2019-05-01")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Logic.GetIntegrationAccountAssembly", method: "Logic/GetIntegrationAccountAssembly", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Logic/integrationAccounts/{integrationAccountName}/assemblies/{assemblyArtifactName}")), ("azure.resource_provider.namespace", .Str("Microsoft.Logic")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.integration_account_name", .Str(req.integration_account_name.clone())), ("azure.assembly_artifact_name", .Str(req.assembly_artifact_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("integrationAccountName", distilled.to_value(req.integration_account_name)), ("assemblyArtifactName", distilled.to_value(req.assembly_artifact_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<GetIntegrationAccountAssemblyResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -437,6 +456,7 @@ pub fn get_integration_account_batch_configuration(req: GetIntegrationAccountBat
     distilled.push_query(mut target, "api-version", "2019-05-01")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Logic.GetIntegrationAccountBatchConfiguration", method: "Logic/GetIntegrationAccountBatchConfiguration", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Logic/integrationAccounts/{integrationAccountName}/batchConfigurations/{batchConfigurationName}")), ("azure.resource_provider.namespace", .Str("Microsoft.Logic")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.integration_account_name", .Str(req.integration_account_name.clone())), ("azure.batch_configuration_name", .Str(req.batch_configuration_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("integrationAccountName", distilled.to_value(req.integration_account_name)), ("batchConfigurationName", distilled.to_value(req.batch_configuration_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<GetIntegrationAccountBatchConfigurationResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -459,6 +479,7 @@ pub fn get_integration_account_certificate(req: GetIntegrationAccountCertificate
     distilled.push_query(mut target, "api-version", "2019-05-01")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Logic.GetIntegrationAccountCertificate", method: "Logic/GetIntegrationAccountCertificate", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Logic/integrationAccounts/{integrationAccountName}/certificates/{certificateName}")), ("azure.resource_provider.namespace", .Str("Microsoft.Logic")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.integration_account_name", .Str(req.integration_account_name.clone())), ("azure.certificate_name", .Str(req.certificate_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("integrationAccountName", distilled.to_value(req.integration_account_name)), ("certificateName", distilled.to_value(req.certificate_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<GetIntegrationAccountCertificateResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -481,6 +502,7 @@ pub fn get_integration_account_map(req: GetIntegrationAccountMapRequest) -> GetI
     distilled.push_query(mut target, "api-version", "2019-05-01")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Logic.GetIntegrationAccountMap", method: "Logic/GetIntegrationAccountMap", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Logic/integrationAccounts/{integrationAccountName}/maps/{mapName}")), ("azure.resource_provider.namespace", .Str("Microsoft.Logic")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.integration_account_name", .Str(req.integration_account_name.clone())), ("azure.map_name", .Str(req.map_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("integrationAccountName", distilled.to_value(req.integration_account_name)), ("mapName", distilled.to_value(req.map_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<GetIntegrationAccountMapResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -503,6 +525,7 @@ pub fn get_integration_account_partner(req: GetIntegrationAccountPartnerRequest)
     distilled.push_query(mut target, "api-version", "2019-05-01")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Logic.GetIntegrationAccountPartner", method: "Logic/GetIntegrationAccountPartner", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Logic/integrationAccounts/{integrationAccountName}/partners/{partnerName}")), ("azure.resource_provider.namespace", .Str("Microsoft.Logic")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.integration_account_name", .Str(req.integration_account_name.clone())), ("azure.partner_name", .Str(req.partner_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("integrationAccountName", distilled.to_value(req.integration_account_name)), ("partnerName", distilled.to_value(req.partner_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<GetIntegrationAccountPartnerResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -525,6 +548,7 @@ pub fn get_integration_account_schema(req: GetIntegrationAccountSchemaRequest) -
     distilled.push_query(mut target, "api-version", "2019-05-01")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Logic.GetIntegrationAccountSchema", method: "Logic/GetIntegrationAccountSchema", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Logic/integrationAccounts/{integrationAccountName}/schemas/{schemaName}")), ("azure.resource_provider.namespace", .Str("Microsoft.Logic")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.integration_account_name", .Str(req.integration_account_name.clone())), ("azure.schema_name", .Str(req.schema_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("integrationAccountName", distilled.to_value(req.integration_account_name)), ("schemaName", distilled.to_value(req.schema_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<GetIntegrationAccountSchemaResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -547,6 +571,7 @@ pub fn get_integration_account_session(req: GetIntegrationAccountSessionRequest)
     distilled.push_query(mut target, "api-version", "2019-05-01")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Logic.GetIntegrationAccountSession", method: "Logic/GetIntegrationAccountSession", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Logic/integrationAccounts/{integrationAccountName}/sessions/{sessionName}")), ("azure.resource_provider.namespace", .Str("Microsoft.Logic")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.integration_account_name", .Str(req.integration_account_name.clone())), ("azure.session_name", .Str(req.session_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("integrationAccountName", distilled.to_value(req.integration_account_name)), ("sessionName", distilled.to_value(req.session_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<GetIntegrationAccountSessionResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -567,6 +592,7 @@ pub fn get_integration_service_environment(req: GetIntegrationServiceEnvironment
     distilled.push_query(mut target, "api-version", "2019-05-01")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Logic.GetIntegrationServiceEnvironment", method: "Logic/GetIntegrationServiceEnvironment", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroup}/providers/Microsoft.Logic/integrationServiceEnvironments/{integrationServiceEnvironmentName}")), ("azure.resource_provider.namespace", .Str("Microsoft.Logic")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group", .Str(req.resource_group.clone())), ("azure.integration_service_environment_name", .Str(req.integration_service_environment_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroup", distilled.to_value(req.resource_group)), ("integrationServiceEnvironmentName", distilled.to_value(req.integration_service_environment_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<GetIntegrationServiceEnvironmentResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -589,6 +615,7 @@ pub fn get_integration_service_environment_managed_apis(req: GetIntegrationServi
     distilled.push_query(mut target, "api-version", "2019-05-01")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Logic.GetIntegrationServiceEnvironmentManagedApis", method: "Logic/GetIntegrationServiceEnvironmentManagedApis", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroup}/providers/Microsoft.Logic/integrationServiceEnvironments/{integrationServiceEnvironmentName}/managedApis/{apiName}")), ("azure.resource_provider.namespace", .Str("Microsoft.Logic")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group", .Str(req.resource_group.clone())), ("azure.integration_service_environment_name", .Str(req.integration_service_environment_name.clone())), ("azure.api_name", .Str(req.api_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroup", distilled.to_value(req.resource_group)), ("integrationServiceEnvironmentName", distilled.to_value(req.integration_service_environment_name)), ("apiName", distilled.to_value(req.api_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<GetIntegrationServiceEnvironmentManagedApisResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -610,6 +637,7 @@ pub fn get_integration_service_environment_network_health(req: GetIntegrationSer
     distilled.push_query(mut target, "api-version", "2019-05-01")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Logic.GetIntegrationServiceEnvironmentNetworkHealth", method: "Logic/GetIntegrationServiceEnvironmentNetworkHealth", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroup}/providers/Microsoft.Logic/integrationServiceEnvironments/{integrationServiceEnvironmentName}/health/network")), ("azure.resource_provider.namespace", .Str("Microsoft.Logic")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group", .Str(req.resource_group.clone())), ("azure.integration_service_environment_name", .Str(req.integration_service_environment_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroup", distilled.to_value(req.resource_group)), ("integrationServiceEnvironmentName", distilled.to_value(req.integration_service_environment_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<Map<str, IntegrationServiceEnvironmentSubnetNetworkHealth>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -630,6 +658,7 @@ pub fn get_workflow(req: GetWorkflowRequest) -> GetWorkflowResponse
     distilled.push_query(mut target, "api-version", "2019-05-01")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Logic.GetWorkflow", method: "Logic/GetWorkflow", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Logic/workflows/{workflowName}")), ("azure.resource_provider.namespace", .Str("Microsoft.Logic")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.workflow_name", .Str(req.workflow_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("workflowName", distilled.to_value(req.workflow_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<GetWorkflowResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -652,6 +681,7 @@ pub fn get_workflow_run(req: GetWorkflowRunRequest) -> GetWorkflowRunResponse
     distilled.push_query(mut target, "api-version", "2019-05-01")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Logic.GetWorkflowRun", method: "Logic/GetWorkflowRun", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Logic/workflows/{workflowName}/runs/{runName}")), ("azure.resource_provider.namespace", .Str("Microsoft.Logic")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.workflow_name", .Str(req.workflow_name.clone())), ("azure.run_name", .Str(req.run_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("workflowName", distilled.to_value(req.workflow_name)), ("runName", distilled.to_value(req.run_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<GetWorkflowRunResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -676,6 +706,7 @@ pub fn get_workflow_run_action(req: GetWorkflowRunActionRequest) -> GetWorkflowR
     distilled.push_query(mut target, "api-version", "2019-05-01")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Logic.GetWorkflowRunAction", method: "Logic/GetWorkflowRunAction", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Logic/workflows/{workflowName}/runs/{runName}/actions/{actionName}")), ("azure.resource_provider.namespace", .Str("Microsoft.Logic")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.workflow_name", .Str(req.workflow_name.clone())), ("azure.run_name", .Str(req.run_name.clone())), ("azure.action_name", .Str(req.action_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("workflowName", distilled.to_value(req.workflow_name)), ("runName", distilled.to_value(req.run_name)), ("actionName", distilled.to_value(req.action_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<GetWorkflowRunActionResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -702,6 +733,7 @@ pub fn get_workflow_run_action_repetition(req: GetWorkflowRunActionRepetitionReq
     distilled.push_query(mut target, "api-version", "2019-05-01")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Logic.GetWorkflowRunActionRepetition", method: "Logic/GetWorkflowRunActionRepetition", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Logic/workflows/{workflowName}/runs/{runName}/actions/{actionName}/repetitions/{repetitionName}")), ("azure.resource_provider.namespace", .Str("Microsoft.Logic")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.workflow_name", .Str(req.workflow_name.clone())), ("azure.run_name", .Str(req.run_name.clone())), ("azure.action_name", .Str(req.action_name.clone())), ("azure.repetition_name", .Str(req.repetition_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("workflowName", distilled.to_value(req.workflow_name)), ("runName", distilled.to_value(req.run_name)), ("actionName", distilled.to_value(req.action_name)), ("repetitionName", distilled.to_value(req.repetition_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<GetWorkflowRunActionRepetitionResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -730,6 +762,7 @@ pub fn get_workflow_run_action_repetitions_request_history(req: GetWorkflowRunAc
     distilled.push_query(mut target, "api-version", "2019-05-01")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Logic.GetWorkflowRunActionRepetitionsRequestHistory", method: "Logic/GetWorkflowRunActionRepetitionsRequestHistory", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Logic/workflows/{workflowName}/runs/{runName}/actions/{actionName}/repetitions/{repetitionName}/requestHistories/{requestHistoryName}")), ("azure.resource_provider.namespace", .Str("Microsoft.Logic")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.workflow_name", .Str(req.workflow_name.clone())), ("azure.run_name", .Str(req.run_name.clone())), ("azure.action_name", .Str(req.action_name.clone())), ("azure.repetition_name", .Str(req.repetition_name.clone())), ("azure.request_history_name", .Str(req.request_history_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("workflowName", distilled.to_value(req.workflow_name)), ("runName", distilled.to_value(req.run_name)), ("actionName", distilled.to_value(req.action_name)), ("repetitionName", distilled.to_value(req.repetition_name)), ("requestHistoryName", distilled.to_value(req.request_history_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<GetWorkflowRunActionRepetitionsRequestHistoryResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -756,6 +789,7 @@ pub fn get_workflow_run_action_request_history(req: GetWorkflowRunActionRequestH
     distilled.push_query(mut target, "api-version", "2019-05-01")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Logic.GetWorkflowRunActionRequestHistory", method: "Logic/GetWorkflowRunActionRequestHistory", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Logic/workflows/{workflowName}/runs/{runName}/actions/{actionName}/requestHistories/{requestHistoryName}")), ("azure.resource_provider.namespace", .Str("Microsoft.Logic")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.workflow_name", .Str(req.workflow_name.clone())), ("azure.run_name", .Str(req.run_name.clone())), ("azure.action_name", .Str(req.action_name.clone())), ("azure.request_history_name", .Str(req.request_history_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("workflowName", distilled.to_value(req.workflow_name)), ("runName", distilled.to_value(req.run_name)), ("actionName", distilled.to_value(req.action_name)), ("requestHistoryName", distilled.to_value(req.request_history_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<GetWorkflowRunActionRequestHistoryResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -782,6 +816,7 @@ pub fn get_workflow_run_action_scope_repetition(req: GetWorkflowRunActionScopeRe
     distilled.push_query(mut target, "api-version", "2019-05-01")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Logic.GetWorkflowRunActionScopeRepetition", method: "Logic/GetWorkflowRunActionScopeRepetition", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Logic/workflows/{workflowName}/runs/{runName}/actions/{actionName}/scopeRepetitions/{repetitionName}")), ("azure.resource_provider.namespace", .Str("Microsoft.Logic")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.workflow_name", .Str(req.workflow_name.clone())), ("azure.run_name", .Str(req.run_name.clone())), ("azure.action_name", .Str(req.action_name.clone())), ("azure.repetition_name", .Str(req.repetition_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("workflowName", distilled.to_value(req.workflow_name)), ("runName", distilled.to_value(req.run_name)), ("actionName", distilled.to_value(req.action_name)), ("repetitionName", distilled.to_value(req.repetition_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<GetWorkflowRunActionScopeRepetitionResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -806,6 +841,7 @@ pub fn get_workflow_run_operation(req: GetWorkflowRunOperationRequest) -> GetWor
     distilled.push_query(mut target, "api-version", "2019-05-01")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Logic.GetWorkflowRunOperation", method: "Logic/GetWorkflowRunOperation", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Logic/workflows/{workflowName}/runs/{runName}/operations/{operationId}")), ("azure.resource_provider.namespace", .Str("Microsoft.Logic")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.workflow_name", .Str(req.workflow_name.clone())), ("azure.run_name", .Str(req.run_name.clone())), ("azure.operation_id", .Str(req.operation_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("workflowName", distilled.to_value(req.workflow_name)), ("runName", distilled.to_value(req.run_name)), ("operationId", distilled.to_value(req.operation_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<GetWorkflowRunOperationResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -828,6 +864,7 @@ pub fn get_workflow_trigger(req: GetWorkflowTriggerRequest) -> GetWorkflowTrigge
     distilled.push_query(mut target, "api-version", "2019-05-01")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Logic.GetWorkflowTrigger", method: "Logic/GetWorkflowTrigger", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Logic/workflows/{workflowName}/triggers/{triggerName}")), ("azure.resource_provider.namespace", .Str("Microsoft.Logic")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.workflow_name", .Str(req.workflow_name.clone())), ("azure.trigger_name", .Str(req.trigger_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("workflowName", distilled.to_value(req.workflow_name)), ("triggerName", distilled.to_value(req.trigger_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<GetWorkflowTriggerResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -852,6 +889,7 @@ pub fn get_workflow_trigger_history(req: GetWorkflowTriggerHistoryRequest) -> Ge
     distilled.push_query(mut target, "api-version", "2019-05-01")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Logic.GetWorkflowTriggerHistory", method: "Logic/GetWorkflowTriggerHistory", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Logic/workflows/{workflowName}/triggers/{triggerName}/histories/{historyName}")), ("azure.resource_provider.namespace", .Str("Microsoft.Logic")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.workflow_name", .Str(req.workflow_name.clone())), ("azure.trigger_name", .Str(req.trigger_name.clone())), ("azure.history_name", .Str(req.history_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("workflowName", distilled.to_value(req.workflow_name)), ("triggerName", distilled.to_value(req.trigger_name)), ("historyName", distilled.to_value(req.history_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<GetWorkflowTriggerHistoryResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -875,6 +913,7 @@ pub fn get_workflow_trigger_schema_json(req: GetWorkflowTriggerSchemaJsonRequest
     distilled.push_query(mut target, "api-version", "2019-05-01")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Logic.GetWorkflowTriggerSchemaJson", method: "Logic/GetWorkflowTriggerSchemaJson", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Logic/workflows/{workflowName}/triggers/{triggerName}/schemas/json")), ("azure.resource_provider.namespace", .Str("Microsoft.Logic")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.workflow_name", .Str(req.workflow_name.clone())), ("azure.trigger_name", .Str(req.trigger_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("workflowName", distilled.to_value(req.workflow_name)), ("triggerName", distilled.to_value(req.trigger_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<JsonSchema>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -897,6 +936,7 @@ pub fn get_workflow_version(req: GetWorkflowVersionRequest) -> GetWorkflowVersio
     distilled.push_query(mut target, "api-version", "2019-05-01")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Logic.GetWorkflowVersion", method: "Logic/GetWorkflowVersion", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Logic/workflows/{workflowName}/versions/{versionId}")), ("azure.resource_provider.namespace", .Str("Microsoft.Logic")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.workflow_name", .Str(req.workflow_name.clone())), ("azure.version_id", .Str(req.version_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("workflowName", distilled.to_value(req.workflow_name)), ("versionId", distilled.to_value(req.version_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<GetWorkflowVersionResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -927,6 +967,7 @@ pub fn integration_account_agreements_create_or_update(req: IntegrationAccountAg
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Logic.IntegrationAccountAgreementsCreateOrUpdate", method: "Logic/IntegrationAccountAgreementsCreateOrUpdate", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Logic/integrationAccounts/{integrationAccountName}/agreements/{agreementName}")), ("azure.resource_provider.namespace", .Str("Microsoft.Logic")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.integration_account_name", .Str(req.integration_account_name.clone())), ("azure.agreement_name", .Str(req.agreement_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("integrationAccountName", distilled.to_value(req.integration_account_name)), ("agreementName", distilled.to_value(req.agreement_name))], ["applicationPassword", "groupApplicationPassword", "passwordValue", "recipientReferencePasswordQualifier", "recipientReferencePasswordValue"], ["applicationPassword", "groupApplicationPassword", "passwordValue", "recipientReferencePasswordQualifier", "recipientReferencePasswordValue"], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<IntegrationAccountAgreementsCreateOrUpdateResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -957,6 +998,7 @@ pub fn integration_account_assemblies_create_or_update(req: IntegrationAccountAs
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Logic.IntegrationAccountAssembliesCreateOrUpdate", method: "Logic/IntegrationAccountAssembliesCreateOrUpdate", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Logic/integrationAccounts/{integrationAccountName}/assemblies/{assemblyArtifactName}")), ("azure.resource_provider.namespace", .Str("Microsoft.Logic")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.integration_account_name", .Str(req.integration_account_name.clone())), ("azure.assembly_artifact_name", .Str(req.assembly_artifact_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("integrationAccountName", distilled.to_value(req.integration_account_name)), ("assemblyArtifactName", distilled.to_value(req.assembly_artifact_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<IntegrationAccountAssembliesCreateOrUpdateResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -987,6 +1029,7 @@ pub fn integration_account_batch_configurations_create_or_update(req: Integratio
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Logic.IntegrationAccountBatchConfigurationsCreateOrUpdate", method: "Logic/IntegrationAccountBatchConfigurationsCreateOrUpdate", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Logic/integrationAccounts/{integrationAccountName}/batchConfigurations/{batchConfigurationName}")), ("azure.resource_provider.namespace", .Str("Microsoft.Logic")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.integration_account_name", .Str(req.integration_account_name.clone())), ("azure.batch_configuration_name", .Str(req.batch_configuration_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("integrationAccountName", distilled.to_value(req.integration_account_name)), ("batchConfigurationName", distilled.to_value(req.batch_configuration_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<IntegrationAccountBatchConfigurationsCreateOrUpdateResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1017,6 +1060,7 @@ pub fn integration_account_certificates_create_or_update(req: IntegrationAccount
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Logic.IntegrationAccountCertificatesCreateOrUpdate", method: "Logic/IntegrationAccountCertificatesCreateOrUpdate", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Logic/integrationAccounts/{integrationAccountName}/certificates/{certificateName}")), ("azure.resource_provider.namespace", .Str("Microsoft.Logic")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.integration_account_name", .Str(req.integration_account_name.clone())), ("azure.certificate_name", .Str(req.certificate_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("integrationAccountName", distilled.to_value(req.integration_account_name)), ("certificateName", distilled.to_value(req.certificate_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<IntegrationAccountCertificatesCreateOrUpdateResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1049,6 +1093,7 @@ pub fn integration_account_maps_create_or_update(req: IntegrationAccountMapsCrea
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Logic.IntegrationAccountMapsCreateOrUpdate", method: "Logic/IntegrationAccountMapsCreateOrUpdate", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Logic/integrationAccounts/{integrationAccountName}/maps/{mapName}")), ("azure.resource_provider.namespace", .Str("Microsoft.Logic")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.integration_account_name", .Str(req.integration_account_name.clone())), ("azure.map_name", .Str(req.map_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("integrationAccountName", distilled.to_value(req.integration_account_name)), ("mapName", distilled.to_value(req.map_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<IntegrationAccountMapsCreateOrUpdateResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1079,6 +1124,7 @@ pub fn integration_account_partners_create_or_update(req: IntegrationAccountPart
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Logic.IntegrationAccountPartnersCreateOrUpdate", method: "Logic/IntegrationAccountPartnersCreateOrUpdate", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Logic/integrationAccounts/{integrationAccountName}/partners/{partnerName}")), ("azure.resource_provider.namespace", .Str("Microsoft.Logic")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.integration_account_name", .Str(req.integration_account_name.clone())), ("azure.partner_name", .Str(req.partner_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("integrationAccountName", distilled.to_value(req.integration_account_name)), ("partnerName", distilled.to_value(req.partner_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<IntegrationAccountPartnersCreateOrUpdateResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1109,6 +1155,7 @@ pub fn integration_account_schemas_create_or_update(req: IntegrationAccountSchem
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Logic.IntegrationAccountSchemasCreateOrUpdate", method: "Logic/IntegrationAccountSchemasCreateOrUpdate", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Logic/integrationAccounts/{integrationAccountName}/schemas/{schemaName}")), ("azure.resource_provider.namespace", .Str("Microsoft.Logic")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.integration_account_name", .Str(req.integration_account_name.clone())), ("azure.schema_name", .Str(req.schema_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("integrationAccountName", distilled.to_value(req.integration_account_name)), ("schemaName", distilled.to_value(req.schema_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<IntegrationAccountSchemasCreateOrUpdateResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1138,6 +1185,7 @@ pub fn integration_accounts_create_or_update(req: IntegrationAccountsCreateOrUpd
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Logic.IntegrationAccountsCreateOrUpdate", method: "Logic/IntegrationAccountsCreateOrUpdate", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Logic/integrationAccounts/{integrationAccountName}")), ("azure.resource_provider.namespace", .Str("Microsoft.Logic")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.integration_account_name", .Str(req.integration_account_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("integrationAccountName", distilled.to_value(req.integration_account_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<IntegrationAccountsCreateOrUpdateResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1168,6 +1216,7 @@ pub fn integration_account_sessions_create_or_update(req: IntegrationAccountSess
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Logic.IntegrationAccountSessionsCreateOrUpdate", method: "Logic/IntegrationAccountSessionsCreateOrUpdate", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Logic/integrationAccounts/{integrationAccountName}/sessions/{sessionName}")), ("azure.resource_provider.namespace", .Str("Microsoft.Logic")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.integration_account_name", .Str(req.integration_account_name.clone())), ("azure.session_name", .Str(req.session_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("integrationAccountName", distilled.to_value(req.integration_account_name)), ("sessionName", distilled.to_value(req.session_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<IntegrationAccountSessionsCreateOrUpdateResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1197,6 +1246,7 @@ pub fn integration_accounts_log_tracking_events(req: IntegrationAccountsLogTrack
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Logic.IntegrationAccountsLogTrackingEvents", method: "Logic/IntegrationAccountsLogTrackingEvents", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Logic/integrationAccounts/{integrationAccountName}/logTrackingEvents")), ("azure.resource_provider.namespace", .Str("Microsoft.Logic")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.integration_account_name", .Str(req.integration_account_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("integrationAccountName", distilled.to_value(req.integration_account_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1227,6 +1277,7 @@ pub fn integration_service_environments_create_or_update(req: IntegrationService
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Logic.IntegrationServiceEnvironmentsCreateOrUpdate", method: "Logic/IntegrationServiceEnvironmentsCreateOrUpdate", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroup}/providers/Microsoft.Logic/integrationServiceEnvironments/{integrationServiceEnvironmentName}")), ("azure.resource_provider.namespace", .Str("Microsoft.Logic")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group", .Str(req.resource_group.clone())), ("azure.integration_service_environment_name", .Str(req.integration_service_environment_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroup", distilled.to_value(req.resource_group)), ("integrationServiceEnvironmentName", distilled.to_value(req.integration_service_environment_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<IntegrationServiceEnvironmentsCreateOrUpdateResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1257,6 +1308,7 @@ pub fn list_integration_account_agreement_content_callback_url(req: ListIntegrat
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Logic.ListIntegrationAccountAgreementContentCallbackUrl", method: "Logic/ListIntegrationAccountAgreementContentCallbackUrl", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Logic/integrationAccounts/{integrationAccountName}/agreements/{agreementName}/listContentCallbackUrl")), ("azure.resource_provider.namespace", .Str("Microsoft.Logic")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.integration_account_name", .Str(req.integration_account_name.clone())), ("azure.agreement_name", .Str(req.agreement_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("integrationAccountName", distilled.to_value(req.integration_account_name)), ("agreementName", distilled.to_value(req.agreement_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<WorkflowTriggerCallbackUrl>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1285,6 +1337,7 @@ pub fn list_integration_account_agreements(req: ListIntegrationAccountAgreements
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2019-05-01")? }
     let op = described(distilled.Operation { name: "Logic.ListIntegrationAccountAgreements", method: "Logic/ListIntegrationAccountAgreements", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Logic/integrationAccounts/{integrationAccountName}/agreements")), ("azure.resource_provider.namespace", .Str("Microsoft.Logic")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.integration_account_name", .Str(req.integration_account_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("integrationAccountName", distilled.to_value(req.integration_account_name)), ("$$top", distilled.told(req.top)), ("$$filter", distilled.told(req.filter)), ("nextLink", distilled.told(req.next_link))], [], ["applicationPassword", "groupApplicationPassword", "passwordValue", "recipientReferencePasswordQualifier", "recipientReferencePasswordValue"], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<IntegrationAccountAgreementListResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1340,6 +1393,7 @@ pub fn list_integration_account_assemblies(req: ListIntegrationAccountAssemblies
     distilled.push_query(mut target, "api-version", "2019-05-01")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Logic.ListIntegrationAccountAssemblies", method: "Logic/ListIntegrationAccountAssemblies", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Logic/integrationAccounts/{integrationAccountName}/assemblies")), ("azure.resource_provider.namespace", .Str("Microsoft.Logic")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.integration_account_name", .Str(req.integration_account_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("integrationAccountName", distilled.to_value(req.integration_account_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<AssemblyCollection>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1363,6 +1417,7 @@ pub fn list_integration_account_assembly_content_callback_url(req: ListIntegrati
     distilled.push_query(mut target, "api-version", "2019-05-01")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Logic.ListIntegrationAccountAssemblyContentCallbackUrl", method: "Logic/ListIntegrationAccountAssemblyContentCallbackUrl", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Logic/integrationAccounts/{integrationAccountName}/assemblies/{assemblyArtifactName}/listContentCallbackUrl")), ("azure.resource_provider.namespace", .Str("Microsoft.Logic")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.integration_account_name", .Str(req.integration_account_name.clone())), ("azure.assembly_artifact_name", .Str(req.assembly_artifact_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("integrationAccountName", distilled.to_value(req.integration_account_name)), ("assemblyArtifactName", distilled.to_value(req.assembly_artifact_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<WorkflowTriggerCallbackUrl>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1384,6 +1439,7 @@ pub fn list_integration_account_batch_configurations(req: ListIntegrationAccount
     distilled.push_query(mut target, "api-version", "2019-05-01")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Logic.ListIntegrationAccountBatchConfigurations", method: "Logic/ListIntegrationAccountBatchConfigurations", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Logic/integrationAccounts/{integrationAccountName}/batchConfigurations")), ("azure.resource_provider.namespace", .Str("Microsoft.Logic")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.integration_account_name", .Str(req.integration_account_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("integrationAccountName", distilled.to_value(req.integration_account_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<BatchConfigurationCollection>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1407,6 +1463,7 @@ pub fn list_integration_account_by_resource_group(req: ListIntegrationAccountByR
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2019-05-01")? }
     let op = described(distilled.Operation { name: "Logic.ListIntegrationAccountByResourceGroup", method: "Logic/ListIntegrationAccountByResourceGroup", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Logic/integrationAccounts")), ("azure.resource_provider.namespace", .Str("Microsoft.Logic")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("$$top", distilled.told(req.top)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<IntegrationAccountListResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1462,6 +1519,7 @@ pub fn list_integration_account_by_subscription(req: ListIntegrationAccountBySub
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2019-05-01")? }
     let op = described(distilled.Operation { name: "Logic.ListIntegrationAccountBySubscription", method: "Logic/ListIntegrationAccountBySubscription", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/providers/Microsoft.Logic/integrationAccounts")), ("azure.resource_provider.namespace", .Str("Microsoft.Logic")), ("azure.subscription_id", .Str(req.subscription_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("$$top", distilled.told(req.top)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<IntegrationAccountListResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1524,6 +1582,7 @@ pub fn list_integration_account_callback_url(req: ListIntegrationAccountCallback
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Logic.ListIntegrationAccountCallbackUrl", method: "Logic/ListIntegrationAccountCallbackUrl", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Logic/integrationAccounts/{integrationAccountName}/listCallbackUrl")), ("azure.resource_provider.namespace", .Str("Microsoft.Logic")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.integration_account_name", .Str(req.integration_account_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("integrationAccountName", distilled.to_value(req.integration_account_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<CallbackUrl>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1549,6 +1608,7 @@ pub fn list_integration_account_certificates(req: ListIntegrationAccountCertific
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2019-05-01")? }
     let op = described(distilled.Operation { name: "Logic.ListIntegrationAccountCertificates", method: "Logic/ListIntegrationAccountCertificates", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Logic/integrationAccounts/{integrationAccountName}/certificates")), ("azure.resource_provider.namespace", .Str("Microsoft.Logic")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.integration_account_name", .Str(req.integration_account_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("integrationAccountName", distilled.to_value(req.integration_account_name)), ("$$top", distilled.told(req.top)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<IntegrationAccountCertificateListResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1611,6 +1671,7 @@ pub fn list_integration_account_key_vault_keys(req: ListIntegrationAccountKeyVau
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Logic.ListIntegrationAccountKeyVaultKeys", method: "Logic/ListIntegrationAccountKeyVaultKeys", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Logic/integrationAccounts/{integrationAccountName}/listKeyVaultKeys")), ("azure.resource_provider.namespace", .Str("Microsoft.Logic")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.integration_account_name", .Str(req.integration_account_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("integrationAccountName", distilled.to_value(req.integration_account_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<KeyVaultKeyCollection>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1641,6 +1702,7 @@ pub fn list_integration_account_map_content_callback_url(req: ListIntegrationAcc
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Logic.ListIntegrationAccountMapContentCallbackUrl", method: "Logic/ListIntegrationAccountMapContentCallbackUrl", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Logic/integrationAccounts/{integrationAccountName}/maps/{mapName}/listContentCallbackUrl")), ("azure.resource_provider.namespace", .Str("Microsoft.Logic")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.integration_account_name", .Str(req.integration_account_name.clone())), ("azure.map_name", .Str(req.map_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("integrationAccountName", distilled.to_value(req.integration_account_name)), ("mapName", distilled.to_value(req.map_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<WorkflowTriggerCallbackUrl>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1669,6 +1731,7 @@ pub fn list_integration_account_maps(req: ListIntegrationAccountMapsRequest) -> 
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2019-05-01")? }
     let op = described(distilled.Operation { name: "Logic.ListIntegrationAccountMaps", method: "Logic/ListIntegrationAccountMaps", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Logic/integrationAccounts/{integrationAccountName}/maps")), ("azure.resource_provider.namespace", .Str("Microsoft.Logic")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.integration_account_name", .Str(req.integration_account_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("integrationAccountName", distilled.to_value(req.integration_account_name)), ("$$top", distilled.told(req.top)), ("$$filter", distilled.told(req.filter)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<IntegrationAccountMapListResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1733,6 +1796,7 @@ pub fn list_integration_account_partner_content_callback_url(req: ListIntegratio
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Logic.ListIntegrationAccountPartnerContentCallbackUrl", method: "Logic/ListIntegrationAccountPartnerContentCallbackUrl", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Logic/integrationAccounts/{integrationAccountName}/partners/{partnerName}/listContentCallbackUrl")), ("azure.resource_provider.namespace", .Str("Microsoft.Logic")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.integration_account_name", .Str(req.integration_account_name.clone())), ("azure.partner_name", .Str(req.partner_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("integrationAccountName", distilled.to_value(req.integration_account_name)), ("partnerName", distilled.to_value(req.partner_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<WorkflowTriggerCallbackUrl>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1761,6 +1825,7 @@ pub fn list_integration_account_partners(req: ListIntegrationAccountPartnersRequ
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2019-05-01")? }
     let op = described(distilled.Operation { name: "Logic.ListIntegrationAccountPartners", method: "Logic/ListIntegrationAccountPartners", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Logic/integrationAccounts/{integrationAccountName}/partners")), ("azure.resource_provider.namespace", .Str("Microsoft.Logic")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.integration_account_name", .Str(req.integration_account_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("integrationAccountName", distilled.to_value(req.integration_account_name)), ("$$top", distilled.told(req.top)), ("$$filter", distilled.told(req.filter)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<IntegrationAccountPartnerListResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1825,6 +1890,7 @@ pub fn list_integration_account_schema_content_callback_url(req: ListIntegration
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Logic.ListIntegrationAccountSchemaContentCallbackUrl", method: "Logic/ListIntegrationAccountSchemaContentCallbackUrl", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Logic/integrationAccounts/{integrationAccountName}/schemas/{schemaName}/listContentCallbackUrl")), ("azure.resource_provider.namespace", .Str("Microsoft.Logic")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.integration_account_name", .Str(req.integration_account_name.clone())), ("azure.schema_name", .Str(req.schema_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("integrationAccountName", distilled.to_value(req.integration_account_name)), ("schemaName", distilled.to_value(req.schema_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<WorkflowTriggerCallbackUrl>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1853,6 +1919,7 @@ pub fn list_integration_account_schemas(req: ListIntegrationAccountSchemasReques
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2019-05-01")? }
     let op = described(distilled.Operation { name: "Logic.ListIntegrationAccountSchemas", method: "Logic/ListIntegrationAccountSchemas", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Logic/integrationAccounts/{integrationAccountName}/schemas")), ("azure.resource_provider.namespace", .Str("Microsoft.Logic")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.integration_account_name", .Str(req.integration_account_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("integrationAccountName", distilled.to_value(req.integration_account_name)), ("$$top", distilled.told(req.top)), ("$$filter", distilled.told(req.filter)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<IntegrationAccountSchemaListResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1915,6 +1982,7 @@ pub fn list_integration_account_sessions(req: ListIntegrationAccountSessionsRequ
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2019-05-01")? }
     let op = described(distilled.Operation { name: "Logic.ListIntegrationAccountSessions", method: "Logic/ListIntegrationAccountSessions", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Logic/integrationAccounts/{integrationAccountName}/sessions")), ("azure.resource_provider.namespace", .Str("Microsoft.Logic")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.integration_account_name", .Str(req.integration_account_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("integrationAccountName", distilled.to_value(req.integration_account_name)), ("$$top", distilled.told(req.top)), ("$$filter", distilled.told(req.filter)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<IntegrationAccountSessionListResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1972,6 +2040,7 @@ pub fn list_integration_service_environment_by_resource_group(req: ListIntegrati
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2019-05-01")? }
     let op = described(distilled.Operation { name: "Logic.ListIntegrationServiceEnvironmentByResourceGroup", method: "Logic/ListIntegrationServiceEnvironmentByResourceGroup", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroup}/providers/Microsoft.Logic/integrationServiceEnvironments")), ("azure.resource_provider.namespace", .Str("Microsoft.Logic")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group", .Str(req.resource_group.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroup", distilled.to_value(req.resource_group)), ("$$top", distilled.told(req.top)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<IntegrationServiceEnvironmentListResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -2027,6 +2096,7 @@ pub fn list_integration_service_environment_by_subscription(req: ListIntegration
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2019-05-01")? }
     let op = described(distilled.Operation { name: "Logic.ListIntegrationServiceEnvironmentBySubscription", method: "Logic/ListIntegrationServiceEnvironmentBySubscription", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/providers/Microsoft.Logic/integrationServiceEnvironments")), ("azure.resource_provider.namespace", .Str("Microsoft.Logic")), ("azure.subscription_id", .Str(req.subscription_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("$$top", distilled.told(req.top)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<IntegrationServiceEnvironmentListResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -2085,6 +2155,7 @@ pub fn list_integration_service_environment_managed_api_operations(req: ListInte
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2019-05-01")? }
     let op = described(distilled.Operation { name: "Logic.ListIntegrationServiceEnvironmentManagedApiOperations", method: "Logic/ListIntegrationServiceEnvironmentManagedApiOperations", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroup}/providers/Microsoft.Logic/integrationServiceEnvironments/{integrationServiceEnvironmentName}/managedApis/{apiName}/apiOperations")), ("azure.resource_provider.namespace", .Str("Microsoft.Logic")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group", .Str(req.resource_group.clone())), ("azure.integration_service_environment_name", .Str(req.integration_service_environment_name.clone())), ("azure.api_name", .Str(req.api_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroup", distilled.to_value(req.resource_group)), ("integrationServiceEnvironmentName", distilled.to_value(req.integration_service_environment_name)), ("apiName", distilled.to_value(req.api_name)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<ApiOperationListResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -2141,6 +2212,7 @@ pub fn list_integration_service_environment_managed_apis(req: ListIntegrationSer
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2019-05-01")? }
     let op = described(distilled.Operation { name: "Logic.ListIntegrationServiceEnvironmentManagedApis", method: "Logic/ListIntegrationServiceEnvironmentManagedApis", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroup}/providers/Microsoft.Logic/integrationServiceEnvironments/{integrationServiceEnvironmentName}/managedApis")), ("azure.resource_provider.namespace", .Str("Microsoft.Logic")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group", .Str(req.resource_group.clone())), ("azure.integration_service_environment_name", .Str(req.integration_service_environment_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroup", distilled.to_value(req.resource_group)), ("integrationServiceEnvironmentName", distilled.to_value(req.integration_service_environment_name)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<IntegrationServiceEnvironmentManagedApiListResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -2197,6 +2269,7 @@ pub fn list_integration_service_environment_skus(req: ListIntegrationServiceEnvi
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2019-05-01")? }
     let op = described(distilled.Operation { name: "Logic.ListIntegrationServiceEnvironmentSkus", method: "Logic/ListIntegrationServiceEnvironmentSkus", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroup}/providers/Microsoft.Logic/integrationServiceEnvironments/{integrationServiceEnvironmentName}/skus")), ("azure.resource_provider.namespace", .Str("Microsoft.Logic")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group", .Str(req.resource_group.clone())), ("azure.integration_service_environment_name", .Str(req.integration_service_environment_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroup", distilled.to_value(req.resource_group)), ("integrationServiceEnvironmentName", distilled.to_value(req.integration_service_environment_name)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<IntegrationServiceEnvironmentSkuList>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -2247,6 +2320,7 @@ pub fn list_operations(req: ListOperationsRequest) -> OperationListResult
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2019-05-01")? }
     let op = described(distilled.Operation { name: "Logic.ListOperations", method: "Logic/ListOperations", system: "azure-api", attributes: [("url.template", .Str("/providers/Microsoft.Logic/operations")), ("azure.resource_provider.namespace", .Str("Microsoft.Logic"))] })
+    if distilled.Telemetry.verbose() { op.tell([("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<OperationListResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -2307,6 +2381,7 @@ pub fn list_workflow_by_resource_group(req: ListWorkflowByResourceGroupRequest) 
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2019-05-01")? }
     let op = described(distilled.Operation { name: "Logic.ListWorkflowByResourceGroup", method: "Logic/ListWorkflowByResourceGroup", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Logic/workflows")), ("azure.resource_provider.namespace", .Str("Microsoft.Logic")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("$$top", distilled.told(req.top)), ("$$filter", distilled.told(req.filter)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<WorkflowListResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -2365,6 +2440,7 @@ pub fn list_workflow_by_subscription(req: ListWorkflowBySubscriptionRequest) -> 
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2019-05-01")? }
     let op = described(distilled.Operation { name: "Logic.ListWorkflowBySubscription", method: "Logic/ListWorkflowBySubscription", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/providers/Microsoft.Logic/workflows")), ("azure.resource_provider.namespace", .Str("Microsoft.Logic")), ("azure.subscription_id", .Str(req.subscription_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("$$top", distilled.told(req.top)), ("$$filter", distilled.told(req.filter)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<WorkflowListResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -2427,6 +2503,7 @@ pub fn list_workflow_callback_url(req: ListWorkflowCallbackUrlRequest) -> Workfl
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Logic.ListWorkflowCallbackUrl", method: "Logic/ListWorkflowCallbackUrl", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Logic/workflows/{workflowName}/listCallbackUrl")), ("azure.resource_provider.namespace", .Str("Microsoft.Logic")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.workflow_name", .Str(req.workflow_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("workflowName", distilled.to_value(req.workflow_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<WorkflowTriggerCallbackUrl>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -2452,6 +2529,7 @@ pub fn list_workflow_run_action_expression_traces(req: ListWorkflowRunActionExpr
     distilled.push_query(mut target, "api-version", "2019-05-01")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Logic.ListWorkflowRunActionExpressionTraces", method: "Logic/ListWorkflowRunActionExpressionTraces", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Logic/workflows/{workflowName}/runs/{runName}/actions/{actionName}/listExpressionTraces")), ("azure.resource_provider.namespace", .Str("Microsoft.Logic")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.workflow_name", .Str(req.workflow_name.clone())), ("azure.run_name", .Str(req.run_name.clone())), ("azure.action_name", .Str(req.action_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("workflowName", distilled.to_value(req.workflow_name)), ("runName", distilled.to_value(req.run_name)), ("actionName", distilled.to_value(req.action_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<ExpressionTraces>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -2479,6 +2557,7 @@ pub fn list_workflow_run_action_repetition_expression_traces(req: ListWorkflowRu
     distilled.push_query(mut target, "api-version", "2019-05-01")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Logic.ListWorkflowRunActionRepetitionExpressionTraces", method: "Logic/ListWorkflowRunActionRepetitionExpressionTraces", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Logic/workflows/{workflowName}/runs/{runName}/actions/{actionName}/repetitions/{repetitionName}/listExpressionTraces")), ("azure.resource_provider.namespace", .Str("Microsoft.Logic")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.workflow_name", .Str(req.workflow_name.clone())), ("azure.run_name", .Str(req.run_name.clone())), ("azure.action_name", .Str(req.action_name.clone())), ("azure.repetition_name", .Str(req.repetition_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("workflowName", distilled.to_value(req.workflow_name)), ("runName", distilled.to_value(req.run_name)), ("actionName", distilled.to_value(req.action_name)), ("repetitionName", distilled.to_value(req.repetition_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<ExpressionTraces>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -2504,6 +2583,7 @@ pub fn list_workflow_run_action_repetitions(req: ListWorkflowRunActionRepetition
     distilled.push_query(mut target, "api-version", "2019-05-01")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Logic.ListWorkflowRunActionRepetitions", method: "Logic/ListWorkflowRunActionRepetitions", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Logic/workflows/{workflowName}/runs/{runName}/actions/{actionName}/repetitions")), ("azure.resource_provider.namespace", .Str("Microsoft.Logic")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.workflow_name", .Str(req.workflow_name.clone())), ("azure.run_name", .Str(req.run_name.clone())), ("azure.action_name", .Str(req.action_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("workflowName", distilled.to_value(req.workflow_name)), ("runName", distilled.to_value(req.run_name)), ("actionName", distilled.to_value(req.action_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<WorkflowRunActionRepetitionDefinitionCollection>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -2532,6 +2612,7 @@ pub fn list_workflow_run_action_repetitions_request_histories(req: ListWorkflowR
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2019-05-01")? }
     let op = described(distilled.Operation { name: "Logic.ListWorkflowRunActionRepetitionsRequestHistories", method: "Logic/ListWorkflowRunActionRepetitionsRequestHistories", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Logic/workflows/{workflowName}/runs/{runName}/actions/{actionName}/repetitions/{repetitionName}/requestHistories")), ("azure.resource_provider.namespace", .Str("Microsoft.Logic")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.workflow_name", .Str(req.workflow_name.clone())), ("azure.run_name", .Str(req.run_name.clone())), ("azure.action_name", .Str(req.action_name.clone())), ("azure.repetition_name", .Str(req.repetition_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("workflowName", distilled.to_value(req.workflow_name)), ("runName", distilled.to_value(req.run_name)), ("actionName", distilled.to_value(req.action_name)), ("repetitionName", distilled.to_value(req.repetition_name)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<RequestHistoryListResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -2592,6 +2673,7 @@ pub fn list_workflow_run_action_request_histories(req: ListWorkflowRunActionRequ
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2019-05-01")? }
     let op = described(distilled.Operation { name: "Logic.ListWorkflowRunActionRequestHistories", method: "Logic/ListWorkflowRunActionRequestHistories", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Logic/workflows/{workflowName}/runs/{runName}/actions/{actionName}/requestHistories")), ("azure.resource_provider.namespace", .Str("Microsoft.Logic")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.workflow_name", .Str(req.workflow_name.clone())), ("azure.run_name", .Str(req.run_name.clone())), ("azure.action_name", .Str(req.action_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("workflowName", distilled.to_value(req.workflow_name)), ("runName", distilled.to_value(req.run_name)), ("actionName", distilled.to_value(req.action_name)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<RequestHistoryListResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -2656,6 +2738,7 @@ pub fn list_workflow_run_actions(req: ListWorkflowRunActionsRequest) -> Workflow
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2019-05-01")? }
     let op = described(distilled.Operation { name: "Logic.ListWorkflowRunActions", method: "Logic/ListWorkflowRunActions", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Logic/workflows/{workflowName}/runs/{runName}/actions")), ("azure.resource_provider.namespace", .Str("Microsoft.Logic")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.workflow_name", .Str(req.workflow_name.clone())), ("azure.run_name", .Str(req.run_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("workflowName", distilled.to_value(req.workflow_name)), ("runName", distilled.to_value(req.run_name)), ("$$top", distilled.told(req.top)), ("$$filter", distilled.told(req.filter)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<WorkflowRunActionListResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -2715,6 +2798,7 @@ pub fn list_workflow_run_action_scope_repetitions(req: ListWorkflowRunActionScop
     distilled.push_query(mut target, "api-version", "2019-05-01")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Logic.ListWorkflowRunActionScopeRepetitions", method: "Logic/ListWorkflowRunActionScopeRepetitions", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Logic/workflows/{workflowName}/runs/{runName}/actions/{actionName}/scopeRepetitions")), ("azure.resource_provider.namespace", .Str("Microsoft.Logic")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.workflow_name", .Str(req.workflow_name.clone())), ("azure.run_name", .Str(req.run_name.clone())), ("azure.action_name", .Str(req.action_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("workflowName", distilled.to_value(req.workflow_name)), ("runName", distilled.to_value(req.run_name)), ("actionName", distilled.to_value(req.action_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<WorkflowRunActionRepetitionDefinitionCollection>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -2743,6 +2827,7 @@ pub fn list_workflow_runs(req: ListWorkflowRunsRequest) -> WorkflowRunListResult
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2019-05-01")? }
     let op = described(distilled.Operation { name: "Logic.ListWorkflowRuns", method: "Logic/ListWorkflowRuns", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Logic/workflows/{workflowName}/runs")), ("azure.resource_provider.namespace", .Str("Microsoft.Logic")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.workflow_name", .Str(req.workflow_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("workflowName", distilled.to_value(req.workflow_name)), ("$$top", distilled.told(req.top)), ("$$filter", distilled.told(req.filter)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<WorkflowRunListResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -2798,6 +2883,7 @@ pub fn list_workflow_swagger(req: ListWorkflowSwaggerRequest) -> std.json.Value
     distilled.push_query(mut target, "api-version", "2019-05-01")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Logic.ListWorkflowSwagger", method: "Logic/ListWorkflowSwagger", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Logic/workflows/{workflowName}/listSwagger")), ("azure.resource_provider.namespace", .Str("Microsoft.Logic")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.workflow_name", .Str(req.workflow_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("workflowName", distilled.to_value(req.workflow_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -2821,6 +2907,7 @@ pub fn list_workflow_trigger_callback_url(req: ListWorkflowTriggerCallbackUrlReq
     distilled.push_query(mut target, "api-version", "2019-05-01")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Logic.ListWorkflowTriggerCallbackUrl", method: "Logic/ListWorkflowTriggerCallbackUrl", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Logic/workflows/{workflowName}/triggers/{triggerName}/listCallbackUrl")), ("azure.resource_provider.namespace", .Str("Microsoft.Logic")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.workflow_name", .Str(req.workflow_name.clone())), ("azure.trigger_name", .Str(req.trigger_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("workflowName", distilled.to_value(req.workflow_name)), ("triggerName", distilled.to_value(req.trigger_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<WorkflowTriggerCallbackUrl>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -2851,6 +2938,7 @@ pub fn list_workflow_trigger_histories(req: ListWorkflowTriggerHistoriesRequest)
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2019-05-01")? }
     let op = described(distilled.Operation { name: "Logic.ListWorkflowTriggerHistories", method: "Logic/ListWorkflowTriggerHistories", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Logic/workflows/{workflowName}/triggers/{triggerName}/histories")), ("azure.resource_provider.namespace", .Str("Microsoft.Logic")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.workflow_name", .Str(req.workflow_name.clone())), ("azure.trigger_name", .Str(req.trigger_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("workflowName", distilled.to_value(req.workflow_name)), ("triggerName", distilled.to_value(req.trigger_name)), ("$$top", distilled.told(req.top)), ("$$filter", distilled.told(req.filter)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<WorkflowTriggerHistoryListResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -2913,6 +3001,7 @@ pub fn list_workflow_triggers(req: ListWorkflowTriggersRequest) -> WorkflowTrigg
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2019-05-01")? }
     let op = described(distilled.Operation { name: "Logic.ListWorkflowTriggers", method: "Logic/ListWorkflowTriggers", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Logic/workflows/{workflowName}/triggers")), ("azure.resource_provider.namespace", .Str("Microsoft.Logic")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.workflow_name", .Str(req.workflow_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("workflowName", distilled.to_value(req.workflow_name)), ("$$top", distilled.told(req.top)), ("$$filter", distilled.told(req.filter)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<WorkflowTriggerListResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -2972,6 +3061,7 @@ pub fn list_workflow_versions(req: ListWorkflowVersionsRequest) -> WorkflowVersi
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2019-05-01")? }
     let op = described(distilled.Operation { name: "Logic.ListWorkflowVersions", method: "Logic/ListWorkflowVersions", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Logic/workflows/{workflowName}/versions")), ("azure.resource_provider.namespace", .Str("Microsoft.Logic")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.workflow_name", .Str(req.workflow_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("workflowName", distilled.to_value(req.workflow_name)), ("$$top", distilled.told(req.top)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<WorkflowVersionListResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -3038,6 +3128,7 @@ pub fn list_workflow_version_trigger_callback_url(req: ListWorkflowVersionTrigge
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Logic.ListWorkflowVersionTriggerCallbackUrl", method: "Logic/ListWorkflowVersionTriggerCallbackUrl", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Logic/workflows/{workflowName}/versions/{versionId}/triggers/{triggerName}/listCallbackUrl")), ("azure.resource_provider.namespace", .Str("Microsoft.Logic")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.workflow_name", .Str(req.workflow_name.clone())), ("azure.version_id", .Str(req.version_id.clone())), ("azure.trigger_name", .Str(req.trigger_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("workflowName", distilled.to_value(req.workflow_name)), ("versionId", distilled.to_value(req.version_id)), ("triggerName", distilled.to_value(req.trigger_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<WorkflowTriggerCallbackUrl>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -3065,6 +3156,7 @@ pub fn move_workflow(req: MoveWorkflowRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Logic.MoveWorkflow", method: "Logic/MoveWorkflow", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Logic/workflows/{workflowName}/move")), ("azure.resource_provider.namespace", .Str("Microsoft.Logic")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.workflow_name", .Str(req.workflow_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("workflowName", distilled.to_value(req.workflow_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -3095,6 +3187,7 @@ pub fn put_integration_service_environment_managed_apis(req: PutIntegrationServi
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Logic.PutIntegrationServiceEnvironmentManagedApis", method: "Logic/PutIntegrationServiceEnvironmentManagedApis", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroup}/providers/Microsoft.Logic/integrationServiceEnvironments/{integrationServiceEnvironmentName}/managedApis/{apiName}")), ("azure.resource_provider.namespace", .Str("Microsoft.Logic")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group", .Str(req.resource_group.clone())), ("azure.integration_service_environment_name", .Str(req.integration_service_environment_name.clone())), ("azure.api_name", .Str(req.api_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroup", distilled.to_value(req.resource_group)), ("integrationServiceEnvironmentName", distilled.to_value(req.integration_service_environment_name)), ("apiName", distilled.to_value(req.api_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<PutIntegrationServiceEnvironmentManagedApisResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -3122,6 +3215,7 @@ pub fn regenerate_integration_account_access_key(req: RegenerateIntegrationAccou
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Logic.RegenerateIntegrationAccountAccessKey", method: "Logic/RegenerateIntegrationAccountAccessKey", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Logic/integrationAccounts/{integrationAccountName}/regenerateAccessKey")), ("azure.resource_provider.namespace", .Str("Microsoft.Logic")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.integration_account_name", .Str(req.integration_account_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("integrationAccountName", distilled.to_value(req.integration_account_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<RegenerateIntegrationAccountAccessKeyResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -3149,6 +3243,7 @@ pub fn regenerate_workflow_access_key(req: RegenerateWorkflowAccessKeyRequest) -
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Logic.RegenerateWorkflowAccessKey", method: "Logic/RegenerateWorkflowAccessKey", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Logic/workflows/{workflowName}/regenerateAccessKey")), ("azure.resource_provider.namespace", .Str("Microsoft.Logic")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.workflow_name", .Str(req.workflow_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("workflowName", distilled.to_value(req.workflow_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -3172,6 +3267,7 @@ pub fn reset_workflow_trigger(req: ResetWorkflowTriggerRequest) -> ()
     distilled.push_query(mut target, "api-version", "2019-05-01")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Logic.ResetWorkflowTrigger", method: "Logic/ResetWorkflowTrigger", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Logic/workflows/{workflowName}/triggers/{triggerName}/reset")), ("azure.resource_provider.namespace", .Str("Microsoft.Logic")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.workflow_name", .Str(req.workflow_name.clone())), ("azure.trigger_name", .Str(req.trigger_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("workflowName", distilled.to_value(req.workflow_name)), ("triggerName", distilled.to_value(req.trigger_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -3193,6 +3289,7 @@ pub fn restart_integration_service_environment(req: RestartIntegrationServiceEnv
     distilled.push_query(mut target, "api-version", "2019-05-01")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Logic.RestartIntegrationServiceEnvironment", method: "Logic/RestartIntegrationServiceEnvironment", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroup}/providers/Microsoft.Logic/integrationServiceEnvironments/{integrationServiceEnvironmentName}/restart")), ("azure.resource_provider.namespace", .Str("Microsoft.Logic")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group", .Str(req.resource_group.clone())), ("azure.integration_service_environment_name", .Str(req.integration_service_environment_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroup", distilled.to_value(req.resource_group)), ("integrationServiceEnvironmentName", distilled.to_value(req.integration_service_environment_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -3222,6 +3319,7 @@ pub fn set_workflow_trigger_state(req: SetWorkflowTriggerStateRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Logic.SetWorkflowTriggerState", method: "Logic/SetWorkflowTriggerState", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Logic/workflows/{workflowName}/triggers/{triggerName}/setState")), ("azure.resource_provider.namespace", .Str("Microsoft.Logic")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.workflow_name", .Str(req.workflow_name.clone())), ("azure.trigger_name", .Str(req.trigger_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("workflowName", distilled.to_value(req.workflow_name)), ("triggerName", distilled.to_value(req.trigger_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -3245,6 +3343,7 @@ pub fn trigger_run_workflow(req: TriggerRunWorkflowRequest) -> ()
     distilled.push_query(mut target, "api-version", "2019-05-01")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Logic.TriggerRunWorkflow", method: "Logic/TriggerRunWorkflow", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Logic/workflows/{workflowName}/triggers/{triggerName}/run")), ("azure.resource_provider.namespace", .Str("Microsoft.Logic")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.workflow_name", .Str(req.workflow_name.clone())), ("azure.trigger_name", .Str(req.trigger_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("workflowName", distilled.to_value(req.workflow_name)), ("triggerName", distilled.to_value(req.trigger_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -3274,6 +3373,7 @@ pub fn update_integration_account(req: UpdateIntegrationAccountRequest) -> Updat
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Logic.UpdateIntegrationAccount", method: "Logic/UpdateIntegrationAccount", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Logic/integrationAccounts/{integrationAccountName}")), ("azure.resource_provider.namespace", .Str("Microsoft.Logic")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.integration_account_name", .Str(req.integration_account_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("integrationAccountName", distilled.to_value(req.integration_account_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<UpdateIntegrationAccountResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -3304,6 +3404,7 @@ pub fn update_integration_service_environment(req: UpdateIntegrationServiceEnvir
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Logic.UpdateIntegrationServiceEnvironment", method: "Logic/UpdateIntegrationServiceEnvironment", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroup}/providers/Microsoft.Logic/integrationServiceEnvironments/{integrationServiceEnvironmentName}")), ("azure.resource_provider.namespace", .Str("Microsoft.Logic")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group", .Str(req.resource_group.clone())), ("azure.integration_service_environment_name", .Str(req.integration_service_environment_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroup", distilled.to_value(req.resource_group)), ("integrationServiceEnvironmentName", distilled.to_value(req.integration_service_environment_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<UpdateIntegrationServiceEnvironmentResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -3324,6 +3425,7 @@ pub fn update_workflow(req: UpdateWorkflowRequest) -> UpdateWorkflowResponse
     distilled.push_query(mut target, "api-version", "2019-05-01")
     let call = distilled.Call { method: http.Method.Patch, target }
     let op = described(distilled.Operation { name: "Logic.UpdateWorkflow", method: "Logic/UpdateWorkflow", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Logic/workflows/{workflowName}")), ("azure.resource_provider.namespace", .Str("Microsoft.Logic")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.workflow_name", .Str(req.workflow_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("workflowName", distilled.to_value(req.workflow_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<UpdateWorkflowResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -3355,6 +3457,7 @@ pub fn validate_workflow_by_location(req: ValidateWorkflowByLocationRequest) -> 
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Logic.ValidateWorkflowByLocation", method: "Logic/ValidateWorkflowByLocation", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Logic/locations/{location}/workflows/{workflowName}/validate")), ("azure.resource_provider.namespace", .Str("Microsoft.Logic")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.location", .Str(req.location.clone())), ("azure.workflow_name", .Str(req.workflow_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("location", distilled.to_value(req.location)), ("workflowName", distilled.to_value(req.workflow_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -3385,6 +3488,7 @@ pub fn validate_workflow_by_resource_group(req: ValidateWorkflowByResourceGroupR
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Logic.ValidateWorkflowByResourceGroup", method: "Logic/ValidateWorkflowByResourceGroup", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Logic/workflows/{workflowName}/validate")), ("azure.resource_provider.namespace", .Str("Microsoft.Logic")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.workflow_name", .Str(req.workflow_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("workflowName", distilled.to_value(req.workflow_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -3414,6 +3518,7 @@ pub fn workflows_create_or_update(req: WorkflowsCreateOrUpdateRequest) -> Workfl
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Logic.WorkflowsCreateOrUpdate", method: "Logic/WorkflowsCreateOrUpdate", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Logic/workflows/{workflowName}")), ("azure.resource_provider.namespace", .Str("Microsoft.Logic")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.workflow_name", .Str(req.workflow_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("workflowName", distilled.to_value(req.workflow_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<WorkflowsCreateOrUpdateResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -3439,6 +3544,7 @@ pub fn workflow_trigger_histories_resubmit(req: WorkflowTriggerHistoriesResubmit
     distilled.push_query(mut target, "api-version", "2019-05-01")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Logic.WorkflowTriggerHistoriesResubmit", method: "Logic/WorkflowTriggerHistoriesResubmit", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Logic/workflows/{workflowName}/triggers/{triggerName}/histories/{historyName}/resubmit")), ("azure.resource_provider.namespace", .Str("Microsoft.Logic")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.workflow_name", .Str(req.workflow_name.clone())), ("azure.trigger_name", .Str(req.trigger_name.clone())), ("azure.history_name", .Str(req.history_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("workflowName", distilled.to_value(req.workflow_name)), ("triggerName", distilled.to_value(req.trigger_name)), ("historyName", distilled.to_value(req.history_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)

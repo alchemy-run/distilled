@@ -27,6 +27,7 @@ pub fn benefit_grants_create(req: BenefitGrantsCreateRequest) -> BenefitGrant
     let content = if data.len() == 0 { http.ClientBody.Json { data: "{}" } } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Polar.BenefitGrantsCreate", method: "Polar/BenefitGrantsCreate", system: "polar-api", attributes: [("url.template", .Str("/v1/benefit-grants/"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => benefit_grants_create_match(f) }, { res, mode => distilled.json_body<BenefitGrant>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -84,6 +85,7 @@ pub fn benefit_grants_list(req: BenefitGrantsListRequest) -> ListResourceBenefit
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Polar.BenefitGrantsList", method: "Polar/BenefitGrantsList", system: "polar-api", attributes: [("url.template", .Str("/v1/benefit-grants/"))] })
+    if distilled.Telemetry.verbose() { op.tell([("organization_id", distilled.told(req.organization_id)), ("customer_id", distilled.told(req.customer_id)), ("external_customer_id", distilled.told(req.external_customer_id)), ("benefit_id", distilled.told(req.benefit_id)), ("external_benefit_id", distilled.told(req.external_benefit_id)), ("member_id", distilled.told(req.member_id)), ("external_member_id", distilled.told(req.external_member_id)), ("is_granted", distilled.told(req.is_granted)), ("page", distilled.told(req.page)), ("limit", distilled.told(req.limit)), ("sorting", distilled.told(req.sorting))], [], [], []) }
     match move distilled.execute(op, to, call, { f => benefit_grants_list_match(f) }, { res, mode => distilled.json_body<ListResourceBenefitGrant>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -145,6 +147,7 @@ pub fn benefit_grants_revoke(req: BenefitGrantsRevokeRequest) -> BenefitGrant
     distilled.push_label(mut target, "id", req.id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Polar.BenefitGrantsRevoke", method: "Polar/BenefitGrantsRevoke", system: "polar-api", attributes: [("url.template", .Str("/v1/benefit-grants/{id}")), ("polar.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => benefit_grants_revoke_match(f) }, { res, mode => distilled.json_body<BenefitGrant>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -181,6 +184,7 @@ pub fn benefit_grants_update(req: BenefitGrantsUpdateRequest) -> BenefitGrant
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Polar.BenefitGrantsUpdate", method: "Polar/BenefitGrantsUpdate", system: "polar-api", attributes: [("url.template", .Str("/v1/benefit-grants/{id}")), ("polar.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => benefit_grants_update_match(f) }, { res, mode => distilled.json_body<BenefitGrant>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -211,6 +215,7 @@ pub fn benefits_create(req: BenefitsCreateRequest) -> Benefit
     let content = if data.len() == 0 { http.ClientBody.Json { data: "{}" } } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Polar.BenefitsCreate", method: "Polar/BenefitsCreate", system: "polar-api", attributes: [("url.template", .Str("/v1/benefits/"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => benefits_create_match(f) }, { res, mode => distilled.json_body<Benefit>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -238,6 +243,7 @@ pub fn benefits_delete(req: BenefitsDeleteRequest) -> ()
     distilled.push_label(mut target, "id", req.id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Polar.BenefitsDelete", method: "Polar/BenefitsDelete", system: "polar-api", attributes: [("url.template", .Str("/v1/benefits/{id}")), ("polar.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => benefits_delete_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -272,6 +278,7 @@ pub fn benefits_files(req: BenefitsFilesRequest) -> ListResourceBenefitDownloada
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Polar.BenefitsFiles", method: "Polar/BenefitsFiles", system: "polar-api", attributes: [("url.template", .Str("/v1/benefits/{id}/files")), ("polar.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("page", distilled.told(req.page)), ("limit", distilled.told(req.limit))], [], [], []) }
     match move distilled.execute(op, to, call, { f => benefits_files_match(f) }, { res, mode => distilled.json_body<ListResourceBenefitDownloadableFile>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -331,6 +338,7 @@ pub fn benefits_get(req: BenefitsGetRequest) -> Benefit
     distilled.push_label(mut target, "id", req.id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Polar.BenefitsGet", method: "Polar/BenefitsGet", system: "polar-api", attributes: [("url.template", .Str("/v1/benefits/{id}")), ("polar.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => benefits_get_match(f) }, { res, mode => distilled.json_body<Benefit>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -358,6 +366,7 @@ pub fn benefits_get_external(req: BenefitsGetExternalRequest) -> Benefit
     distilled.push_label(mut target, "external_id", req.external_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Polar.BenefitsGetExternal", method: "Polar/BenefitsGetExternal", system: "polar-api", attributes: [("url.template", .Str("/v1/benefits/external/{external_id}")), ("polar.external_id", .Str(req.external_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("external_id", distilled.to_value(req.external_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => benefits_get_external_match(f) }, { res, mode => distilled.json_body<Benefit>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -401,6 +410,7 @@ pub fn benefits_grants(req: BenefitsGrantsRequest) -> ListResourceBenefitGrant
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Polar.BenefitsGrants", method: "Polar/BenefitsGrants", system: "polar-api", attributes: [("url.template", .Str("/v1/benefits/{id}/grants")), ("polar.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("is_granted", distilled.told(req.is_granted)), ("customer_id", distilled.told(req.customer_id)), ("member_id", distilled.told(req.member_id)), ("page", distilled.told(req.page)), ("limit", distilled.told(req.limit))], [], [], []) }
     match move distilled.execute(op, to, call, { f => benefits_grants_match(f) }, { res, mode => distilled.json_body<ListResourceBenefitGrant>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -494,6 +504,7 @@ pub fn benefits_list(req: BenefitsListRequest) -> ListResourceBenefit
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Polar.BenefitsList", method: "Polar/BenefitsList", system: "polar-api", attributes: [("url.template", .Str("/v1/benefits/"))] })
+    if distilled.Telemetry.verbose() { op.tell([("organization_id", distilled.told(req.organization_id)), ("type", distilled.told(req.r#type)), ("id", distilled.told(req.id)), ("external_id", distilled.told(req.external_id)), ("exclude_id", distilled.told(req.exclude_id)), ("catalog_id", distilled.told(req.catalog_id)), ("catalog_status", distilled.told(req.catalog_status)), ("query", distilled.told(req.query)), ("page", distilled.told(req.page)), ("limit", distilled.told(req.limit)), ("sorting", distilled.told(req.sorting)), ("metadata", distilled.told(req.metadata))], [], [], []) }
     match move distilled.execute(op, to, call, { f => benefits_list_match(f) }, { res, mode => distilled.json_body<ListResourceBenefit>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -555,6 +566,7 @@ pub fn benefits_update(req: BenefitsUpdateRequest) -> Benefit
     let content = if data.len() == 0 { http.ClientBody.Json { data: "{}" } } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Polar.BenefitsUpdate", method: "Polar/BenefitsUpdate", system: "polar-api", attributes: [("url.template", .Str("/v1/benefits/{id}")), ("polar.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => benefits_update_match(f) }, { res, mode => distilled.json_body<Benefit>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -597,6 +609,7 @@ pub fn checkout_links_create(req: CheckoutLinksCreateRequest) -> CheckoutLink
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Polar.CheckoutLinksCreate", method: "Polar/CheckoutLinksCreate", system: "polar-api", attributes: [("url.template", .Str("/v1/checkout-links/"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], ["client_secret"], []) }
     match move distilled.execute(op, to, call, { f => checkout_links_create_match(f) }, { res, mode => distilled.json_body<CheckoutLink>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -621,6 +634,7 @@ pub fn checkout_links_delete(req: CheckoutLinksDeleteRequest) -> ()
     distilled.push_label(mut target, "id", req.id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Polar.CheckoutLinksDelete", method: "Polar/CheckoutLinksDelete", system: "polar-api", attributes: [("url.template", .Str("/v1/checkout-links/{id}")), ("polar.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => checkout_links_delete_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -647,6 +661,7 @@ pub fn checkout_links_get(req: CheckoutLinksGetRequest) -> CheckoutLink
     distilled.push_label(mut target, "id", req.id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Polar.CheckoutLinksGet", method: "Polar/CheckoutLinksGet", system: "polar-api", attributes: [("url.template", .Str("/v1/checkout-links/{id}")), ("polar.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], ["client_secret"], []) }
     match move distilled.execute(op, to, call, { f => checkout_links_get_match(f) }, { res, mode => distilled.json_body<CheckoutLink>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -686,6 +701,7 @@ pub fn checkout_links_list(req: CheckoutLinksListRequest) -> ListResourceCheckou
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Polar.CheckoutLinksList", method: "Polar/CheckoutLinksList", system: "polar-api", attributes: [("url.template", .Str("/v1/checkout-links/"))] })
+    if distilled.Telemetry.verbose() { op.tell([("organization_id", distilled.told(req.organization_id)), ("product_id", distilled.told(req.product_id)), ("page", distilled.told(req.page)), ("limit", distilled.told(req.limit)), ("sorting", distilled.told(req.sorting))], [], ["client_secret"], []) }
     match move distilled.execute(op, to, call, { f => checkout_links_list_match(f) }, { res, mode => distilled.json_body<ListResourceCheckoutLink>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -762,6 +778,7 @@ pub fn checkout_links_update(req: CheckoutLinksUpdateRequest) -> CheckoutLink
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Polar.CheckoutLinksUpdate", method: "Polar/CheckoutLinksUpdate", system: "polar-api", attributes: [("url.template", .Str("/v1/checkout-links/{id}")), ("polar.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], ["client_secret"], []) }
     match move distilled.execute(op, to, call, { f => checkout_links_update_match(f) }, { res, mode => distilled.json_body<CheckoutLink>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -788,6 +805,7 @@ pub fn checkouts_create(req: CheckoutsCreateRequest) -> Checkout
     let content = if data.len() == 0 { http.ClientBody.Json { data: "{}" } } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Polar.CheckoutsCreate", method: "Polar/CheckoutsCreate", system: "polar-api", attributes: [("url.template", .Str("/v1/checkouts/"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], ["client_secret"], []) }
     match move distilled.execute(op, to, call, { f => checkouts_create_match(f) }, { res, mode => distilled.json_body<Checkout>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -813,6 +831,7 @@ pub fn checkouts_get(req: CheckoutsGetRequest) -> Checkout
     distilled.push_label(mut target, "id", req.id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Polar.CheckoutsGet", method: "Polar/CheckoutsGet", system: "polar-api", attributes: [("url.template", .Str("/v1/checkouts/{id}")), ("polar.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], ["client_secret"], []) }
     match move distilled.execute(op, to, call, { f => checkouts_get_match(f) }, { res, mode => distilled.json_body<Checkout>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -872,6 +891,7 @@ pub fn checkouts_list(req: CheckoutsListRequest) -> ListResourceCheckout
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Polar.CheckoutsList", method: "Polar/CheckoutsList", system: "polar-api", attributes: [("url.template", .Str("/v1/checkouts/"))] })
+    if distilled.Telemetry.verbose() { op.tell([("organization_id", distilled.told(req.organization_id)), ("product_id", distilled.told(req.product_id)), ("external_product_id", distilled.told(req.external_product_id)), ("customer_id", distilled.told(req.customer_id)), ("external_customer_id", distilled.told(req.external_customer_id)), ("status", distilled.told(req.status)), ("query", distilled.told(req.query)), ("created_after", distilled.told(req.created_after)), ("created_before", distilled.told(req.created_before)), ("page", distilled.told(req.page)), ("limit", distilled.told(req.limit)), ("sorting", distilled.told(req.sorting))], [], ["client_secret"], []) }
     match move distilled.execute(op, to, call, { f => checkouts_list_match(f) }, { res, mode => distilled.json_body<ListResourceCheckout>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -962,6 +982,7 @@ pub fn checkouts_update(req: CheckoutsUpdateRequest) -> Checkout
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Polar.CheckoutsUpdate", method: "Polar/CheckoutsUpdate", system: "polar-api", attributes: [("url.template", .Str("/v1/checkouts/{id}")), ("polar.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], ["client_secret"], []) }
     match move distilled.execute(op, to, call, { f => checkouts_update_match(f) }, { res, mode => distilled.json_body<Checkout>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -990,6 +1011,7 @@ pub fn claim_customer_seats_get_info(req: ClaimCustomerSeatsGetInfoRequest) -> S
     distilled.push_label(mut target, "invitation_token", req.invitation_token)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Polar.ClaimCustomerSeatsGetInfo", method: "Polar/ClaimCustomerSeatsGetInfo", system: "polar-api", attributes: [("url.template", .Str("/v1/customer-seats/claim/{invitation_token}")), ("polar.invitation_token", .Str(req.invitation_token.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("invitation_token", distilled.to_value(req.invitation_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => claim_customer_seats_get_info_match(f) }, { res, mode => distilled.json_body<SeatClaimInfo>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1025,6 +1047,7 @@ pub fn confirm_checkouts_client(req: ConfirmCheckoutsClientRequest) -> CheckoutP
     let content = if data.len() == 0 { http.ClientBody.Json { data: "{}" } } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Polar.ConfirmCheckoutsClient", method: "Polar/ConfirmCheckoutsClient", system: "polar-api", attributes: [("url.template", .Str("/v1/checkouts/client/{client_secret}/confirm")), ("polar.client_secret", .Str(req.client_secret.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("client_secret", distilled.to_value(req.client_secret))], [], ["client_secret", "customer_session_token"], []) }
     match move distilled.execute(op, to, call, { f => confirm_checkouts_client_match(f) }, { res, mode => distilled.json_body<CheckoutPublicConfirmed>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1059,6 +1082,7 @@ pub fn customer_meters_credits(req: CustomerMetersCreditsRequest) -> MeterCredit
     let content = if data.len() == 0 { http.ClientBody.Json { data: "{}" } } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Polar.CustomerMetersCredits", method: "Polar/CustomerMetersCredits", system: "polar-api", attributes: [("url.template", .Str("/v1/customer-meters/credits"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => customer_meters_credits_match(f) }, { res, mode => distilled.json_body<MeterCreditEvent>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1085,6 +1109,7 @@ pub fn customer_meters_get(req: CustomerMetersGetRequest) -> CustomerMeter
     distilled.push_label(mut target, "id", req.id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Polar.CustomerMetersGet", method: "Polar/CustomerMetersGet", system: "polar-api", attributes: [("url.template", .Str("/v1/customer-meters/{id}")), ("polar.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => customer_meters_get_match(f) }, { res, mode => distilled.json_body<CustomerMeter>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1132,6 +1157,7 @@ pub fn customer_meters_list(req: CustomerMetersListRequest) -> ListResourceCusto
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Polar.CustomerMetersList", method: "Polar/CustomerMetersList", system: "polar-api", attributes: [("url.template", .Str("/v1/customer-meters/"))] })
+    if distilled.Telemetry.verbose() { op.tell([("organization_id", distilled.told(req.organization_id)), ("customer_id", distilled.told(req.customer_id)), ("external_customer_id", distilled.told(req.external_customer_id)), ("meter_id", distilled.told(req.meter_id)), ("external_meter_id", distilled.told(req.external_meter_id)), ("page", distilled.told(req.page)), ("limit", distilled.told(req.limit)), ("sorting", distilled.told(req.sorting))], [], [], []) }
     match move distilled.execute(op, to, call, { f => customer_meters_list_match(f) }, { res, mode => distilled.json_body<ListResourceCustomerMeter>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1196,6 +1222,7 @@ pub fn customer_meters_reverse_credit(req: CustomerMetersReverseCreditRequest) -
     target.push("/reverse")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Polar.CustomerMetersReverseCredit", method: "Polar/CustomerMetersReverseCredit", system: "polar-api", attributes: [("url.template", .Str("/v1/customer-meters/credits/{id}/reverse")), ("polar.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => customer_meters_reverse_credit_match(f) }, { res, mode => distilled.json_body<MeterCreditEvent>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1224,6 +1251,7 @@ pub fn customer_portal_benefit_grants_get(req: CustomerPortalBenefitGrantsGetReq
     distilled.push_label(mut target, "id", req.id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Polar.CustomerPortalBenefitGrantsGet", method: "Polar/CustomerPortalBenefitGrantsGet", system: "polar-api", attributes: [("url.template", .Str("/v1/customer-portal/benefit-grants/{id}")), ("polar.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => customer_portal_benefit_grants_get_match(f) }, { res, mode => distilled.json_body<CustomerBenefitGrant>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1278,6 +1306,7 @@ pub fn customer_portal_benefit_grants_list(req: CustomerPortalBenefitGrantsListR
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Polar.CustomerPortalBenefitGrantsList", method: "Polar/CustomerPortalBenefitGrantsList", system: "polar-api", attributes: [("url.template", .Str("/v1/customer-portal/benefit-grants/"))] })
+    if distilled.Telemetry.verbose() { op.tell([("query", distilled.told(req.query)), ("type", distilled.told(req.r#type)), ("benefit_id", distilled.told(req.benefit_id)), ("checkout_id", distilled.told(req.checkout_id)), ("order_id", distilled.told(req.order_id)), ("subscription_id", distilled.told(req.subscription_id)), ("member_id", distilled.told(req.member_id)), ("page", distilled.told(req.page)), ("limit", distilled.told(req.limit)), ("sorting", distilled.told(req.sorting))], [], [], []) }
     match move distilled.execute(op, to, call, { f => customer_portal_benefit_grants_list_match(f) }, { res, mode => distilled.json_body<ListResourceCustomerBenefitGrant>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1341,6 +1370,7 @@ pub fn customer_portal_benefit_grants_update(req: CustomerPortalBenefitGrantsUpd
     let content = if data.len() == 0 { http.ClientBody.Json { data: "{}" } } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Polar.CustomerPortalBenefitGrantsUpdate", method: "Polar/CustomerPortalBenefitGrantsUpdate", system: "polar-api", attributes: [("url.template", .Str("/v1/customer-portal/benefit-grants/{id}")), ("polar.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => customer_portal_benefit_grants_update_match(f) }, { res, mode => distilled.json_body<CustomerBenefitGrant>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1368,6 +1398,7 @@ pub fn customer_portal_customer_meters_get(req: CustomerPortalCustomerMetersGetR
     distilled.push_label(mut target, "id", req.id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Polar.CustomerPortalCustomerMetersGet", method: "Polar/CustomerPortalCustomerMetersGet", system: "polar-api", attributes: [("url.template", .Str("/v1/customer-portal/meters/{id}")), ("polar.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => customer_portal_customer_meters_get_match(f) }, { res, mode => distilled.json_body<CustomerCustomerMeter>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1407,6 +1438,7 @@ pub fn customer_portal_customer_meters_list(req: CustomerPortalCustomerMetersLis
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Polar.CustomerPortalCustomerMetersList", method: "Polar/CustomerPortalCustomerMetersList", system: "polar-api", attributes: [("url.template", .Str("/v1/customer-portal/meters/"))] })
+    if distilled.Telemetry.verbose() { op.tell([("meter_id", distilled.told(req.meter_id)), ("query", distilled.told(req.query)), ("page", distilled.told(req.page)), ("limit", distilled.told(req.limit)), ("sorting", distilled.told(req.sorting))], [], [], []) }
     match move distilled.execute(op, to, call, { f => customer_portal_customer_meters_list_match(f) }, { res, mode => distilled.json_body<ListResourceCustomerCustomerMeter>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1472,6 +1504,7 @@ pub fn customer_portal_customers_add_payment_method(req: CustomerPortalCustomers
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Polar.CustomerPortalCustomersAddPaymentMethod", method: "Polar/CustomerPortalCustomersAddPaymentMethod", system: "polar-api", attributes: [("url.template", .Str("/v1/customer-portal/customers/me/payment-methods"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], ["client_secret"], []) }
     match move distilled.execute(op, to, call, { f => customer_portal_customers_add_payment_method_match(f) }, { res, mode => distilled.json_body<CustomerPaymentMethodCreateResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1503,6 +1536,7 @@ pub fn customer_portal_customers_confirm_payment_method(req: CustomerPortalCusto
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Polar.CustomerPortalCustomersConfirmPaymentMethod", method: "Polar/CustomerPortalCustomersConfirmPaymentMethod", system: "polar-api", attributes: [("url.template", .Str("/v1/customer-portal/customers/me/payment-methods/confirm"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], ["client_secret"], []) }
     match move distilled.execute(op, to, call, { f => customer_portal_customers_confirm_payment_method_match(f) }, { res, mode => distilled.json_body<CustomerPaymentMethodCreateResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1529,6 +1563,7 @@ pub fn customer_portal_customers_delete_payment_method(req: CustomerPortalCustom
     distilled.push_label(mut target, "id", req.id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Polar.CustomerPortalCustomersDeletePaymentMethod", method: "Polar/CustomerPortalCustomersDeletePaymentMethod", system: "polar-api", attributes: [("url.template", .Str("/v1/customer-portal/customers/me/payment-methods/{id}")), ("polar.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => customer_portal_customers_delete_payment_method_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1549,6 +1584,7 @@ pub fn customer_portal_customer_session_get_authenticated_user(req: CustomerPort
     let target: str = "/v1/customer-portal/customer-session/user"
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Polar.CustomerPortalCustomerSessionGetAuthenticatedUser", method: "Polar/CustomerPortalCustomerSessionGetAuthenticatedUser", system: "polar-api", attributes: [("url.template", .Str("/v1/customer-portal/customer-session/user"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => polar.api_match(f) }, { res, mode => distilled.json_body<PortalAuthenticatedUser>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail polar.api_error(found.id, failure)
@@ -1564,6 +1600,7 @@ pub fn customer_portal_customer_session_introspect(req: CustomerPortalCustomerSe
     let target: str = "/v1/customer-portal/customer-session/introspect"
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Polar.CustomerPortalCustomerSessionIntrospect", method: "Polar/CustomerPortalCustomerSessionIntrospect", system: "polar-api", attributes: [("url.template", .Str("/v1/customer-portal/customer-session/introspect"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => polar.api_match(f) }, { res, mode => distilled.json_body<CustomerCustomerSession>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail polar.api_error(found.id, failure)
@@ -1579,6 +1616,7 @@ pub fn customer_portal_customers_get(req: CustomerPortalCustomersGetRequest) -> 
     let target: str = "/v1/customer-portal/customers/me"
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Polar.CustomerPortalCustomersGet", method: "Polar/CustomerPortalCustomersGet", system: "polar-api", attributes: [("url.template", .Str("/v1/customer-portal/customers/me"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => polar.api_match(f) }, { res, mode => distilled.json_body<CustomerPortalCustomer>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail polar.api_error(found.id, failure)
@@ -1604,6 +1642,7 @@ pub fn customer_portal_customers_list_payment_methods(req: CustomerPortalCustome
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Polar.CustomerPortalCustomersListPaymentMethods", method: "Polar/CustomerPortalCustomersListPaymentMethods", system: "polar-api", attributes: [("url.template", .Str("/v1/customer-portal/customers/me/payment-methods"))] })
+    if distilled.Telemetry.verbose() { op.tell([("page", distilled.told(req.page)), ("limit", distilled.told(req.limit))], [], [], []) }
     match move distilled.execute(op, to, call, { f => customer_portal_customers_list_payment_methods_match(f) }, { res, mode => distilled.json_body<ListResourceCustomerPaymentMethod>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1669,6 +1708,7 @@ pub fn customer_portal_customers_update(req: CustomerPortalCustomersUpdateReques
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Polar.CustomerPortalCustomersUpdate", method: "Polar/CustomerPortalCustomersUpdate", system: "polar-api", attributes: [("url.template", .Str("/v1/customer-portal/customers/me"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => customer_portal_customers_update_match(f) }, { res, mode => distilled.json_body<CustomerPortalCustomer>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1700,6 +1740,7 @@ pub fn customer_portal_downloadables_list(req: CustomerPortalDownloadablesListRe
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Polar.CustomerPortalDownloadablesList", method: "Polar/CustomerPortalDownloadablesList", system: "polar-api", attributes: [("url.template", .Str("/v1/customer-portal/downloadables/"))] })
+    if distilled.Telemetry.verbose() { op.tell([("benefit_id", distilled.told(req.benefit_id)), ("page", distilled.told(req.page)), ("limit", distilled.told(req.limit))], [], [], []) }
     match move distilled.execute(op, to, call, { f => customer_portal_downloadables_list_match(f) }, { res, mode => distilled.json_body<ListResourceDownloadableRead>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1771,6 +1812,7 @@ pub fn customer_portal_license_keys_activate(req: CustomerPortalLicenseKeysActiv
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Polar.CustomerPortalLicenseKeysActivate", method: "Polar/CustomerPortalLicenseKeysActivate", system: "polar-api", attributes: [("url.template", .Str("/v1/customer-portal/license-keys/activate"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => customer_portal_license_keys_activate_match(f) }, { res, mode => distilled.json_body<LicenseKeyActivationCreated>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1807,6 +1849,7 @@ pub fn customer_portal_license_keys_deactivate(req: CustomerPortalLicenseKeysDea
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Polar.CustomerPortalLicenseKeysDeactivate", method: "Polar/CustomerPortalLicenseKeysDeactivate", system: "polar-api", attributes: [("url.template", .Str("/v1/customer-portal/license-keys/deactivate"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => customer_portal_license_keys_deactivate_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1832,6 +1875,7 @@ pub fn customer_portal_license_keys_get(req: CustomerPortalLicenseKeysGetRequest
     distilled.push_label(mut target, "id", req.id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Polar.CustomerPortalLicenseKeysGet", method: "Polar/CustomerPortalLicenseKeysGet", system: "polar-api", attributes: [("url.template", .Str("/v1/customer-portal/license-keys/{id}")), ("polar.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => customer_portal_license_keys_get_match(f) }, { res, mode => distilled.json_body<LicenseKeyWithActivations>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1865,6 +1909,7 @@ pub fn customer_portal_license_keys_list(req: CustomerPortalLicenseKeysListReque
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Polar.CustomerPortalLicenseKeysList", method: "Polar/CustomerPortalLicenseKeysList", system: "polar-api", attributes: [("url.template", .Str("/v1/customer-portal/license-keys/"))] })
+    if distilled.Telemetry.verbose() { op.tell([("benefit_id", distilled.told(req.benefit_id)), ("page", distilled.told(req.page)), ("limit", distilled.told(req.limit))], [], [], []) }
     match move distilled.execute(op, to, call, { f => customer_portal_license_keys_list_match(f) }, { res, mode => distilled.json_body<ListResourceLicenseKeyRead>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1928,6 +1973,7 @@ pub fn customer_portal_license_keys_rotate(req: CustomerPortalLicenseKeysRotateR
     target.push("/rotate")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Polar.CustomerPortalLicenseKeysRotate", method: "Polar/CustomerPortalLicenseKeysRotate", system: "polar-api", attributes: [("url.template", .Str("/v1/customer-portal/license-keys/{id}/rotate")), ("polar.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => customer_portal_license_keys_rotate_match(f) }, { res, mode => distilled.json_body<RotatedLicenseKey>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1971,6 +2017,7 @@ pub fn customer_portal_license_keys_validate(req: CustomerPortalLicenseKeysValid
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Polar.CustomerPortalLicenseKeysValidate", method: "Polar/CustomerPortalLicenseKeysValidate", system: "polar-api", attributes: [("url.template", .Str("/v1/customer-portal/license-keys/validate"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => customer_portal_license_keys_validate_match(f) }, { res, mode => distilled.json_body<ValidatedLicenseKey>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2007,6 +2054,7 @@ pub fn customer_portal_members_add_member(req: CustomerPortalMembersAddMemberReq
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Polar.CustomerPortalMembersAddMember", method: "Polar/CustomerPortalMembersAddMember", system: "polar-api", attributes: [("url.template", .Str("/v1/customer-portal/members"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => customer_portal_members_add_member_match(f) }, { res, mode => distilled.json_body<CustomerPortalMember>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2039,6 +2087,7 @@ pub fn customer_portal_members_list_members(req: CustomerPortalMembersListMember
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Polar.CustomerPortalMembersListMembers", method: "Polar/CustomerPortalMembersListMembers", system: "polar-api", attributes: [("url.template", .Str("/v1/customer-portal/members"))] })
+    if distilled.Telemetry.verbose() { op.tell([("page", distilled.told(req.page)), ("limit", distilled.told(req.limit))], [], [], []) }
     match move distilled.execute(op, to, call, { f => customer_portal_members_list_members_match(f) }, { res, mode => distilled.json_body<ListResourceCustomerPortalMember>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2101,6 +2150,7 @@ pub fn customer_portal_members_remove_member(req: CustomerPortalMembersRemoveMem
     distilled.push_label(mut target, "id", req.id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Polar.CustomerPortalMembersRemoveMember", method: "Polar/CustomerPortalMembersRemoveMember", system: "polar-api", attributes: [("url.template", .Str("/v1/customer-portal/members/{id}")), ("polar.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => customer_portal_members_remove_member_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2139,6 +2189,7 @@ pub fn customer_portal_members_update_member(req: CustomerPortalMembersUpdateMem
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Polar.CustomerPortalMembersUpdateMember", method: "Polar/CustomerPortalMembersUpdateMember", system: "polar-api", attributes: [("url.template", .Str("/v1/customer-portal/members/{id}")), ("polar.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => customer_portal_members_update_member_match(f) }, { res, mode => distilled.json_body<CustomerPortalMember>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2171,6 +2222,7 @@ pub fn customer_portal_orders_create(req: CustomerPortalOrdersCreateRequest) -> 
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Polar.CustomerPortalOrdersCreate", method: "Polar/CustomerPortalOrdersCreate", system: "polar-api", attributes: [("url.template", .Str("/v1/customer-portal/orders/"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => customer_portal_orders_create_match(f) }, { res, mode => distilled.json_body<CustomerOrder>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2198,6 +2250,7 @@ pub fn customer_portal_orders_generate_invoice(req: CustomerPortalOrdersGenerate
     target.push("/invoice")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Polar.CustomerPortalOrdersGenerateInvoice", method: "Polar/CustomerPortalOrdersGenerateInvoice", system: "polar-api", attributes: [("url.template", .Str("/v1/customer-portal/orders/{id}/invoice")), ("polar.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => customer_portal_orders_generate_invoice_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2225,6 +2278,7 @@ pub fn customer_portal_orders_get(req: CustomerPortalOrdersGetRequest) -> Custom
     distilled.push_label(mut target, "id", req.id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Polar.CustomerPortalOrdersGet", method: "Polar/CustomerPortalOrdersGet", system: "polar-api", attributes: [("url.template", .Str("/v1/customer-portal/orders/{id}")), ("polar.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => customer_portal_orders_get_match(f) }, { res, mode => distilled.json_body<CustomerPortalOrdersGetResponseBody>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2251,6 +2305,7 @@ pub fn customer_portal_orders_invoice(req: CustomerPortalOrdersInvoiceRequest) -
     target.push("/invoice")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Polar.CustomerPortalOrdersInvoice", method: "Polar/CustomerPortalOrdersInvoice", system: "polar-api", attributes: [("url.template", .Str("/v1/customer-portal/orders/{id}/invoice")), ("polar.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => customer_portal_orders_invoice_match(f) }, { res, mode => distilled.json_body<CustomerOrderInvoice>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2298,6 +2353,7 @@ pub fn customer_portal_orders_list(req: CustomerPortalOrdersListRequest) -> List
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Polar.CustomerPortalOrdersList", method: "Polar/CustomerPortalOrdersList", system: "polar-api", attributes: [("url.template", .Str("/v1/customer-portal/orders/"))] })
+    if distilled.Telemetry.verbose() { op.tell([("product_id", distilled.told(req.product_id)), ("product_billing_type", distilled.told(req.product_billing_type)), ("subscription_id", distilled.told(req.subscription_id)), ("query", distilled.told(req.query)), ("status", distilled.told(req.status)), ("page", distilled.told(req.page)), ("limit", distilled.told(req.limit)), ("sorting", distilled.told(req.sorting))], [], [], []) }
     match move distilled.execute(op, to, call, { f => customer_portal_orders_list_match(f) }, { res, mode => distilled.json_body<ListResourceCustomerOrder>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2364,6 +2420,7 @@ pub fn customer_portal_orders_pay(req: CustomerPortalOrdersPayRequest) -> ()
     let content = if data.len() == 0 { http.ClientBody.Json { data: "{}" } } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Polar.CustomerPortalOrdersPay", method: "Polar/CustomerPortalOrdersPay", system: "polar-api", attributes: [("url.template", .Str("/v1/customer-portal/orders/{id}/pay")), ("polar.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => customer_portal_orders_pay_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2392,6 +2449,7 @@ pub fn customer_portal_orders_receipt(req: CustomerPortalOrdersReceiptRequest) -
     target.push("/receipt")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Polar.CustomerPortalOrdersReceipt", method: "Polar/CustomerPortalOrdersReceipt", system: "polar-api", attributes: [("url.template", .Str("/v1/customer-portal/orders/{id}/receipt")), ("polar.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => customer_portal_orders_receipt_match(f) }, { res, mode => distilled.json_body<CustomerOrderReceipt>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2426,6 +2484,7 @@ pub fn customer_portal_orders_update(req: CustomerPortalOrdersUpdateRequest) -> 
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Polar.CustomerPortalOrdersUpdate", method: "Polar/CustomerPortalOrdersUpdate", system: "polar-api", attributes: [("url.template", .Str("/v1/customer-portal/orders/{id}")), ("polar.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => customer_portal_orders_update_match(f) }, { res, mode => distilled.json_body<CustomerOrder>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2451,6 +2510,7 @@ pub fn customer_portal_organizations_get(req: CustomerPortalOrganizationsGetRequ
     distilled.push_label(mut target, "slug", req.slug)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Polar.CustomerPortalOrganizationsGet", method: "Polar/CustomerPortalOrganizationsGet", system: "polar-api", attributes: [("url.template", .Str("/v1/customer-portal/organizations/{slug}")), ("polar.slug", .Str(req.slug.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("slug", distilled.to_value(req.slug))], [], [], []) }
     match move distilled.execute(op, to, call, { f => customer_portal_organizations_get_match(f) }, { res, mode => distilled.json_body<CustomerOrganizationData>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2492,6 +2552,7 @@ pub fn customer_portal_seats_assign_seat(req: CustomerPortalSeatsAssignSeatReque
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Polar.CustomerPortalSeatsAssignSeat", method: "Polar/CustomerPortalSeatsAssignSeat", system: "polar-api", attributes: [("url.template", .Str("/v1/customer-portal/seats"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => customer_portal_seats_assign_seat_match(f) }, { res, mode => distilled.json_body<CustomerSeat>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2524,6 +2585,7 @@ pub fn customer_portal_seats_list_claimed_subscriptions(req: CustomerPortalSeats
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Polar.CustomerPortalSeatsListClaimedSubscriptions", method: "Polar/CustomerPortalSeatsListClaimedSubscriptions", system: "polar-api", attributes: [("url.template", .Str("/v1/customer-portal/seats/subscriptions"))] })
+    if distilled.Telemetry.verbose() { op.tell([("page", distilled.told(req.page)), ("limit", distilled.told(req.limit))], [], [], []) }
     match move distilled.execute(op, to, call, { f => customer_portal_seats_list_claimed_subscriptions_match(f) }, { res, mode => distilled.json_body<ListResourceCustomerSubscription>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2588,6 +2650,7 @@ pub fn customer_portal_seats_list_seats(req: CustomerPortalSeatsListSeatsRequest
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Polar.CustomerPortalSeatsListSeats", method: "Polar/CustomerPortalSeatsListSeats", system: "polar-api", attributes: [("url.template", .Str("/v1/customer-portal/seats"))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscription_id", distilled.told(req.subscription_id)), ("order_id", distilled.told(req.order_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => customer_portal_seats_list_seats_match(f) }, { res, mode => distilled.json_body<SeatsList>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2617,6 +2680,7 @@ pub fn customer_portal_seats_resend_invitation(req: CustomerPortalSeatsResendInv
     target.push("/resend")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Polar.CustomerPortalSeatsResendInvitation", method: "Polar/CustomerPortalSeatsResendInvitation", system: "polar-api", attributes: [("url.template", .Str("/v1/customer-portal/seats/{seat_id}/resend")), ("polar.seat_id", .Str(req.seat_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("seat_id", distilled.to_value(req.seat_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => customer_portal_seats_resend_invitation_match(f) }, { res, mode => distilled.json_body<CustomerSeat>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2645,6 +2709,7 @@ pub fn customer_portal_seats_revoke_seat(req: CustomerPortalSeatsRevokeSeatReque
     distilled.push_label(mut target, "seat_id", req.seat_id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Polar.CustomerPortalSeatsRevokeSeat", method: "Polar/CustomerPortalSeatsRevokeSeat", system: "polar-api", attributes: [("url.template", .Str("/v1/customer-portal/seats/{seat_id}")), ("polar.seat_id", .Str(req.seat_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("seat_id", distilled.to_value(req.seat_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => customer_portal_seats_revoke_seat_match(f) }, { res, mode => distilled.json_body<CustomerSeat>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2672,6 +2737,7 @@ pub fn customer_portal_subscriptions_cancel(req: CustomerPortalSubscriptionsCanc
     distilled.push_label(mut target, "id", req.id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Polar.CustomerPortalSubscriptionsCancel", method: "Polar/CustomerPortalSubscriptionsCancel", system: "polar-api", attributes: [("url.template", .Str("/v1/customer-portal/subscriptions/{id}")), ("polar.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => customer_portal_subscriptions_cancel_match(f) }, { res, mode => distilled.json_body<CustomerSubscription>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2699,6 +2765,7 @@ pub fn customer_portal_subscriptions_get(req: CustomerPortalSubscriptionsGetRequ
     distilled.push_label(mut target, "id", req.id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Polar.CustomerPortalSubscriptionsGet", method: "Polar/CustomerPortalSubscriptionsGet", system: "polar-api", attributes: [("url.template", .Str("/v1/customer-portal/subscriptions/{id}")), ("polar.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => customer_portal_subscriptions_get_match(f) }, { res, mode => distilled.json_body<CustomerSubscription>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2741,6 +2808,7 @@ pub fn customer_portal_subscriptions_list(req: CustomerPortalSubscriptionsListRe
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Polar.CustomerPortalSubscriptionsList", method: "Polar/CustomerPortalSubscriptionsList", system: "polar-api", attributes: [("url.template", .Str("/v1/customer-portal/subscriptions/"))] })
+    if distilled.Telemetry.verbose() { op.tell([("product_id", distilled.told(req.product_id)), ("active", distilled.told(req.active)), ("query", distilled.told(req.query)), ("page", distilled.told(req.page)), ("limit", distilled.told(req.limit)), ("sorting", distilled.told(req.sorting))], [], [], []) }
     match move distilled.execute(op, to, call, { f => customer_portal_subscriptions_list_match(f) }, { res, mode => distilled.json_body<ListResourceCustomerSubscription>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2804,6 +2872,7 @@ pub fn customer_portal_subscriptions_update(req: CustomerPortalSubscriptionsUpda
     let content = if data.len() == 0 { http.ClientBody.Json { data: "{}" } } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Polar.CustomerPortalSubscriptionsUpdate", method: "Polar/CustomerPortalSubscriptionsUpdate", system: "polar-api", attributes: [("url.template", .Str("/v1/customer-portal/subscriptions/{id}")), ("polar.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => customer_portal_subscriptions_update_match(f) }, { res, mode => distilled.json_body<CustomerSubscription>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2833,6 +2902,7 @@ pub fn customers_create(req: CustomersCreateRequest) -> Customer
     let content = if data.len() == 0 { http.ClientBody.Json { data: "{}" } } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Polar.CustomersCreate", method: "Polar/CustomersCreate", system: "polar-api", attributes: [("url.template", .Str("/v1/customers/"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => customers_create_match(f) }, { res, mode => distilled.json_body<Customer>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2865,6 +2935,7 @@ pub fn customers_delete(req: CustomersDeleteRequest) -> ()
     }
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Polar.CustomersDelete", method: "Polar/CustomersDelete", system: "polar-api", attributes: [("url.template", .Str("/v1/customers/{id}")), ("polar.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("anonymize", distilled.told(req.anonymize))], [], [], []) }
     match move distilled.execute(op, to, call, { f => customers_delete_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2895,6 +2966,7 @@ pub fn customers_delete_external(req: CustomersDeleteExternalRequest) -> ()
     }
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Polar.CustomersDeleteExternal", method: "Polar/CustomersDeleteExternal", system: "polar-api", attributes: [("url.template", .Str("/v1/customers/external/{external_id}")), ("polar.external_id", .Str(req.external_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("external_id", distilled.to_value(req.external_id)), ("anonymize", distilled.told(req.anonymize))], [], [], []) }
     match move distilled.execute(op, to, call, { f => customers_delete_external_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2935,6 +3007,7 @@ pub fn customer_seats_assign_seat(req: CustomerSeatsAssignSeatRequest) -> Custom
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Polar.CustomerSeatsAssignSeat", method: "Polar/CustomerSeatsAssignSeat", system: "polar-api", attributes: [("url.template", .Str("/v1/customer-seats"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => customer_seats_assign_seat_match(f) }, { res, mode => distilled.json_body<CustomerSeat>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2968,6 +3041,7 @@ pub fn customer_seats_claim_seat(req: CustomerSeatsClaimSeatRequest) -> Customer
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Polar.CustomerSeatsClaimSeat", method: "Polar/CustomerSeatsClaimSeat", system: "polar-api", attributes: [("url.template", .Str("/v1/customer-seats/claim"))] })
+    if distilled.Telemetry.verbose() { op.tell([], ["invitation_token"], ["customer_session_token"], []) }
     match move distilled.execute(op, to, call, { f => customer_seats_claim_seat_match(f) }, { res, mode => distilled.json_body<CustomerSeatClaimResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3000,6 +3074,7 @@ pub fn customer_seats_list_seats(req: CustomerSeatsListSeatsRequest) -> SeatsLis
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Polar.CustomerSeatsListSeats", method: "Polar/CustomerSeatsListSeats", system: "polar-api", attributes: [("url.template", .Str("/v1/customer-seats"))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscription_id", distilled.told(req.subscription_id)), ("order_id", distilled.told(req.order_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => customer_seats_list_seats_match(f) }, { res, mode => distilled.json_body<SeatsList>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3030,6 +3105,7 @@ pub fn customer_seats_resend_invitation(req: CustomerSeatsResendInvitationReques
     target.push("/resend")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Polar.CustomerSeatsResendInvitation", method: "Polar/CustomerSeatsResendInvitation", system: "polar-api", attributes: [("url.template", .Str("/v1/customer-seats/{seat_id}/resend")), ("polar.seat_id", .Str(req.seat_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("seat_id", distilled.to_value(req.seat_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => customer_seats_resend_invitation_match(f) }, { res, mode => distilled.json_body<CustomerSeat>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3058,6 +3134,7 @@ pub fn customer_seats_revoke_seat(req: CustomerSeatsRevokeSeatRequest) -> Custom
     distilled.push_label(mut target, "seat_id", req.seat_id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Polar.CustomerSeatsRevokeSeat", method: "Polar/CustomerSeatsRevokeSeat", system: "polar-api", attributes: [("url.template", .Str("/v1/customer-seats/{seat_id}")), ("polar.seat_id", .Str(req.seat_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("seat_id", distilled.to_value(req.seat_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => customer_seats_revoke_seat_match(f) }, { res, mode => distilled.json_body<CustomerSeat>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3089,6 +3166,7 @@ pub fn customer_sessions_create(req: CustomerSessionsCreateRequest) -> CustomerS
     let content = if data.len() == 0 { http.ClientBody.Json { data: "{}" } } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Polar.CustomerSessionsCreate", method: "Polar/CustomerSessionsCreate", system: "polar-api", attributes: [("url.template", .Str("/v1/customer-sessions/"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], ["token"], []) }
     match move distilled.execute(op, to, call, { f => customer_sessions_create_match(f) }, { res, mode => distilled.json_body<CustomerSession>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3115,6 +3193,7 @@ pub fn customers_get(req: CustomersGetRequest) -> Customer
     distilled.push_label(mut target, "id", req.id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Polar.CustomersGet", method: "Polar/CustomersGet", system: "polar-api", attributes: [("url.template", .Str("/v1/customers/{id}")), ("polar.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => customers_get_match(f) }, { res, mode => distilled.json_body<Customer>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3141,6 +3220,7 @@ pub fn customers_get_external(req: CustomersGetExternalRequest) -> Customer
     distilled.push_label(mut target, "external_id", req.external_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Polar.CustomersGetExternal", method: "Polar/CustomersGetExternal", system: "polar-api", attributes: [("url.template", .Str("/v1/customers/external/{external_id}")), ("polar.external_id", .Str(req.external_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("external_id", distilled.to_value(req.external_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => customers_get_external_match(f) }, { res, mode => distilled.json_body<Customer>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3169,6 +3249,7 @@ pub fn customers_get_state(req: CustomersGetStateRequest) -> CustomerState
     target.push("/state")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Polar.CustomersGetState", method: "Polar/CustomersGetState", system: "polar-api", attributes: [("url.template", .Str("/v1/customers/{id}/state")), ("polar.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => customers_get_state_match(f) }, { res, mode => distilled.json_body<CustomerState>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3198,6 +3279,7 @@ pub fn customers_get_state_external(req: CustomersGetStateExternalRequest) -> Cu
     target.push("/state")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Polar.CustomersGetStateExternal", method: "Polar/CustomersGetStateExternal", system: "polar-api", attributes: [("url.template", .Str("/v1/customers/external/{external_id}/state")), ("polar.external_id", .Str(req.external_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("external_id", distilled.to_value(req.external_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => customers_get_state_external_match(f) }, { res, mode => distilled.json_body<CustomerState>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3245,6 +3327,7 @@ pub fn customers_list(req: CustomersListRequest) -> ListResourceCustomer
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Polar.CustomersList", method: "Polar/CustomersList", system: "polar-api", attributes: [("url.template", .Str("/v1/customers/"))] })
+    if distilled.Telemetry.verbose() { op.tell([("organization_id", distilled.told(req.organization_id)), ("email", distilled.told(req.email)), ("query", distilled.told(req.query)), ("active", distilled.told(req.active)), ("page", distilled.told(req.page)), ("limit", distilled.told(req.limit)), ("sorting", distilled.told(req.sorting)), ("metadata", distilled.told(req.metadata))], [], [], []) }
     match move distilled.execute(op, to, call, { f => customers_list_match(f) }, { res, mode => distilled.json_body<ListResourceCustomer>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3311,6 +3394,7 @@ pub fn customers_list_payment_methods(req: CustomersListPaymentMethodsRequest) -
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Polar.CustomersListPaymentMethods", method: "Polar/CustomersListPaymentMethods", system: "polar-api", attributes: [("url.template", .Str("/v1/customers/{id}/payment-methods")), ("polar.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("page", distilled.told(req.page)), ("limit", distilled.told(req.limit))], [], [], []) }
     match move distilled.execute(op, to, call, { f => customers_list_payment_methods_match(f) }, { res, mode => distilled.json_body<ListResourcePaymentMethod>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3378,6 +3462,7 @@ pub fn customers_list_payment_methods_external(req: CustomersListPaymentMethodsE
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Polar.CustomersListPaymentMethodsExternal", method: "Polar/CustomersListPaymentMethodsExternal", system: "polar-api", attributes: [("url.template", .Str("/v1/customers/external/{external_id}/payment-methods")), ("polar.external_id", .Str(req.external_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("external_id", distilled.to_value(req.external_id)), ("page", distilled.told(req.page)), ("limit", distilled.told(req.limit))], [], [], []) }
     match move distilled.execute(op, to, call, { f => customers_list_payment_methods_external_match(f) }, { res, mode => distilled.json_body<ListResourcePaymentMethod>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3450,6 +3535,7 @@ pub fn customers_members_create(req: CustomersMembersCreateRequest) -> Member
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Polar.CustomersMembersCreate", method: "Polar/CustomersMembersCreate", system: "polar-api", attributes: [("url.template", .Str("/v1/customers/{id}/members")), ("polar.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => customers_members_create_match(f) }, { res, mode => distilled.json_body<Member>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3488,6 +3574,7 @@ pub fn customers_members_create_external(req: CustomersMembersCreateExternalRequ
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Polar.CustomersMembersCreateExternal", method: "Polar/CustomersMembersCreateExternal", system: "polar-api", attributes: [("url.template", .Str("/v1/customers/external/{external_id}/members")), ("polar.external_id", .Str(req.external_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("external_id", distilled.to_value(req.external_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => customers_members_create_external_match(f) }, { res, mode => distilled.json_body<Member>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3517,6 +3604,7 @@ pub fn customers_members_delete(req: CustomersMembersDeleteRequest) -> ()
     distilled.push_label(mut target, "member_id", req.member_id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Polar.CustomersMembersDelete", method: "Polar/CustomersMembersDelete", system: "polar-api", attributes: [("url.template", .Str("/v1/customers/{id}/members/{member_id}")), ("polar.id", .Str(req.id.clone())), ("polar.member_id", .Str(req.member_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("member_id", distilled.to_value(req.member_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => customers_members_delete_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3546,6 +3634,7 @@ pub fn customers_members_delete_external(req: CustomersMembersDeleteExternalRequ
     distilled.push_label(mut target, "member_external_id", req.member_external_id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Polar.CustomersMembersDeleteExternal", method: "Polar/CustomersMembersDeleteExternal", system: "polar-api", attributes: [("url.template", .Str("/v1/customers/external/{external_id}/members/{member_external_id}")), ("polar.external_id", .Str(req.external_id.clone())), ("polar.member_external_id", .Str(req.member_external_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("external_id", distilled.to_value(req.external_id)), ("member_external_id", distilled.to_value(req.member_external_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => customers_members_delete_external_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3574,6 +3663,7 @@ pub fn customers_members_get(req: CustomersMembersGetRequest) -> Member
     distilled.push_label(mut target, "member_id", req.member_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Polar.CustomersMembersGet", method: "Polar/CustomersMembersGet", system: "polar-api", attributes: [("url.template", .Str("/v1/customers/{id}/members/{member_id}")), ("polar.id", .Str(req.id.clone())), ("polar.member_id", .Str(req.member_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("member_id", distilled.to_value(req.member_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => customers_members_get_match(f) }, { res, mode => distilled.json_body<Member>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3603,6 +3693,7 @@ pub fn customers_members_get_external(req: CustomersMembersGetExternalRequest) -
     distilled.push_label(mut target, "member_external_id", req.member_external_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Polar.CustomersMembersGetExternal", method: "Polar/CustomersMembersGetExternal", system: "polar-api", attributes: [("url.template", .Str("/v1/customers/external/{external_id}/members/{member_external_id}")), ("polar.external_id", .Str(req.external_id.clone())), ("polar.member_external_id", .Str(req.member_external_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("external_id", distilled.to_value(req.external_id)), ("member_external_id", distilled.to_value(req.member_external_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => customers_members_get_external_match(f) }, { res, mode => distilled.json_body<Member>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3642,6 +3733,7 @@ pub fn customers_members_list(req: CustomersMembersListRequest) -> ListResourceM
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Polar.CustomersMembersList", method: "Polar/CustomersMembersList", system: "polar-api", attributes: [("url.template", .Str("/v1/customers/{id}/members")), ("polar.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("role", distilled.told(req.role)), ("page", distilled.told(req.page)), ("limit", distilled.told(req.limit)), ("sorting", distilled.told(req.sorting))], [], [], []) }
     match move distilled.execute(op, to, call, { f => customers_members_list_match(f) }, { res, mode => distilled.json_body<ListResourceMember>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3716,6 +3808,7 @@ pub fn customers_members_list_external(req: CustomersMembersListExternalRequest)
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Polar.CustomersMembersListExternal", method: "Polar/CustomersMembersListExternal", system: "polar-api", attributes: [("url.template", .Str("/v1/customers/external/{external_id}/members")), ("polar.external_id", .Str(req.external_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("external_id", distilled.to_value(req.external_id)), ("role", distilled.told(req.role)), ("page", distilled.told(req.page)), ("limit", distilled.told(req.limit)), ("sorting", distilled.told(req.sorting))], [], [], []) }
     match move distilled.execute(op, to, call, { f => customers_members_list_external_match(f) }, { res, mode => distilled.json_body<ListResourceMember>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3787,6 +3880,7 @@ pub fn customers_members_update(req: CustomersMembersUpdateRequest) -> Member
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Polar.CustomersMembersUpdate", method: "Polar/CustomersMembersUpdate", system: "polar-api", attributes: [("url.template", .Str("/v1/customers/{id}/members/{member_id}")), ("polar.id", .Str(req.id.clone())), ("polar.member_id", .Str(req.member_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("member_id", distilled.to_value(req.member_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => customers_members_update_match(f) }, { res, mode => distilled.json_body<Member>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3824,6 +3918,7 @@ pub fn customers_members_update_external(req: CustomersMembersUpdateExternalRequ
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Polar.CustomersMembersUpdateExternal", method: "Polar/CustomersMembersUpdateExternal", system: "polar-api", attributes: [("url.template", .Str("/v1/customers/external/{external_id}/members/{member_external_id}")), ("polar.external_id", .Str(req.external_id.clone())), ("polar.member_external_id", .Str(req.member_external_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("external_id", distilled.to_value(req.external_id)), ("member_external_id", distilled.to_value(req.member_external_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => customers_members_update_external_match(f) }, { res, mode => distilled.json_body<Member>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3864,6 +3959,7 @@ pub fn customers_update(req: CustomersUpdateRequest) -> Customer
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Polar.CustomersUpdate", method: "Polar/CustomersUpdate", system: "polar-api", attributes: [("url.template", .Str("/v1/customers/{id}")), ("polar.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => customers_update_match(f) }, { res, mode => distilled.json_body<Customer>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3901,6 +3997,7 @@ pub fn customers_update_external(req: CustomersUpdateExternalRequest) -> Custome
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Polar.CustomersUpdateExternal", method: "Polar/CustomersUpdateExternal", system: "polar-api", attributes: [("url.template", .Str("/v1/customers/external/{external_id}")), ("polar.external_id", .Str(req.external_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("external_id", distilled.to_value(req.external_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => customers_update_external_match(f) }, { res, mode => distilled.json_body<Customer>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3927,6 +4024,7 @@ pub fn custom_fields_create(req: CustomFieldsCreateRequest) -> CustomField
     let content = if data.len() == 0 { http.ClientBody.Json { data: "{}" } } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Polar.CustomFieldsCreate", method: "Polar/CustomFieldsCreate", system: "polar-api", attributes: [("url.template", .Str("/v1/custom-fields/"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => custom_fields_create_match(f) }, { res, mode => distilled.json_body<CustomField>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3951,6 +4049,7 @@ pub fn custom_fields_delete(req: CustomFieldsDeleteRequest) -> ()
     distilled.push_label(mut target, "id", req.id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Polar.CustomFieldsDelete", method: "Polar/CustomFieldsDelete", system: "polar-api", attributes: [("url.template", .Str("/v1/custom-fields/{id}")), ("polar.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => custom_fields_delete_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3977,6 +4076,7 @@ pub fn custom_fields_get(req: CustomFieldsGetRequest) -> CustomField
     distilled.push_label(mut target, "id", req.id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Polar.CustomFieldsGet", method: "Polar/CustomFieldsGet", system: "polar-api", attributes: [("url.template", .Str("/v1/custom-fields/{id}")), ("polar.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => custom_fields_get_match(f) }, { res, mode => distilled.json_body<CustomField>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4024,6 +4124,7 @@ pub fn custom_fields_list(req: CustomFieldsListRequest) -> ListResourceCustomFie
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Polar.CustomFieldsList", method: "Polar/CustomFieldsList", system: "polar-api", attributes: [("url.template", .Str("/v1/custom-fields/"))] })
+    if distilled.Telemetry.verbose() { op.tell([("organization_id", distilled.told(req.organization_id)), ("query", distilled.told(req.query)), ("type", distilled.told(req.r#type)), ("catalog_id", distilled.told(req.catalog_id)), ("catalog_status", distilled.told(req.catalog_status)), ("page", distilled.told(req.page)), ("limit", distilled.told(req.limit)), ("sorting", distilled.told(req.sorting))], [], [], []) }
     match move distilled.execute(op, to, call, { f => custom_fields_list_match(f) }, { res, mode => distilled.json_body<ListResourceCustomField>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4085,6 +4186,7 @@ pub fn custom_fields_update(req: CustomFieldsUpdateRequest) -> CustomField
     let content = if data.len() == 0 { http.ClientBody.Json { data: "{}" } } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Polar.CustomFieldsUpdate", method: "Polar/CustomFieldsUpdate", system: "polar-api", attributes: [("url.template", .Str("/v1/custom-fields/{id}")), ("polar.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => custom_fields_update_match(f) }, { res, mode => distilled.json_body<CustomField>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4111,6 +4213,7 @@ pub fn discounts_create(req: DiscountsCreateRequest) -> Discount
     let content = if data.len() == 0 { http.ClientBody.Json { data: "{}" } } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Polar.DiscountsCreate", method: "Polar/DiscountsCreate", system: "polar-api", attributes: [("url.template", .Str("/v1/discounts/"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => discounts_create_match(f) }, { res, mode => distilled.json_body<Discount>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4135,6 +4238,7 @@ pub fn discounts_delete(req: DiscountsDeleteRequest) -> ()
     distilled.push_label(mut target, "id", req.id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Polar.DiscountsDelete", method: "Polar/DiscountsDelete", system: "polar-api", attributes: [("url.template", .Str("/v1/discounts/{id}")), ("polar.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => discounts_delete_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4160,6 +4264,7 @@ pub fn discounts_get(req: DiscountsGetRequest) -> Discount
     distilled.push_label(mut target, "id", req.id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Polar.DiscountsGet", method: "Polar/DiscountsGet", system: "polar-api", attributes: [("url.template", .Str("/v1/discounts/{id}")), ("polar.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => discounts_get_match(f) }, { res, mode => distilled.json_body<Discount>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4198,6 +4303,7 @@ pub fn discounts_list(req: DiscountsListRequest) -> ListResourceDiscount
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Polar.DiscountsList", method: "Polar/DiscountsList", system: "polar-api", attributes: [("url.template", .Str("/v1/discounts/"))] })
+    if distilled.Telemetry.verbose() { op.tell([("organization_id", distilled.told(req.organization_id)), ("query", distilled.told(req.query)), ("page", distilled.told(req.page)), ("limit", distilled.told(req.limit)), ("sorting", distilled.told(req.sorting))], [], [], []) }
     match move distilled.execute(op, to, call, { f => discounts_list_match(f) }, { res, mode => distilled.json_body<ListResourceDiscount>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4274,6 +4380,7 @@ pub fn discounts_update(req: DiscountsUpdateRequest) -> Discount
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Polar.DiscountsUpdate", method: "Polar/DiscountsUpdate", system: "polar-api", attributes: [("url.template", .Str("/v1/discounts/{id}")), ("polar.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => discounts_update_match(f) }, { res, mode => distilled.json_body<Discount>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4303,6 +4410,7 @@ pub fn disputes_accept(req: DisputesAcceptRequest) -> Dispute
     target.push("/accept")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Polar.DisputesAccept", method: "Polar/DisputesAccept", system: "polar-api", attributes: [("url.template", .Str("/v1/disputes/{id}/accept")), ("polar.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => disputes_accept_match(f) }, { res, mode => distilled.json_body<Dispute>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4329,6 +4437,7 @@ pub fn disputes_get(req: DisputesGetRequest) -> Dispute
     distilled.push_label(mut target, "id", req.id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Polar.DisputesGet", method: "Polar/DisputesGet", system: "polar-api", attributes: [("url.template", .Str("/v1/disputes/{id}")), ("polar.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => disputes_get_match(f) }, { res, mode => distilled.json_body<Dispute>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4370,6 +4479,7 @@ pub fn disputes_list(req: DisputesListRequest) -> ListResourceDispute
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Polar.DisputesList", method: "Polar/DisputesList", system: "polar-api", attributes: [("url.template", .Str("/v1/disputes/"))] })
+    if distilled.Telemetry.verbose() { op.tell([("organization_id", distilled.told(req.organization_id)), ("order_id", distilled.told(req.order_id)), ("status", distilled.told(req.status)), ("page", distilled.told(req.page)), ("limit", distilled.told(req.limit)), ("sorting", distilled.told(req.sorting))], [], [], []) }
     match move distilled.execute(op, to, call, { f => disputes_list_match(f) }, { res, mode => distilled.json_body<ListResourceDispute>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4428,6 +4538,7 @@ pub fn events_get(req: EventsGetRequest) -> Event
     distilled.push_label(mut target, "id", req.id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Polar.EventsGet", method: "Polar/EventsGet", system: "polar-api", attributes: [("url.template", .Str("/v1/events/{id}")), ("polar.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => events_get_match(f) }, { res, mode => distilled.json_body<Event>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4458,6 +4569,7 @@ pub fn events_ingest(req: EventsIngestRequest) -> EventsIngestResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Polar.EventsIngest", method: "Polar/EventsIngest", system: "polar-api", attributes: [("url.template", .Str("/v1/events/ingest"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => events_ingest_match(f) }, { res, mode => distilled.json_body<EventsIngestResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4529,6 +4641,7 @@ pub fn events_list(req: EventsListRequest) -> EventsListResponseBody
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Polar.EventsList", method: "Polar/EventsList", system: "polar-api", attributes: [("url.template", .Str("/v1/events/"))] })
+    if distilled.Telemetry.verbose() { op.tell([("organization_id", distilled.told(req.organization_id)), ("query", distilled.told(req.query)), ("filter", distilled.told(req.filter)), ("start_timestamp", distilled.told(req.start_timestamp)), ("end_timestamp", distilled.told(req.end_timestamp)), ("customer_id", distilled.told(req.customer_id)), ("external_customer_id", distilled.told(req.external_customer_id)), ("meter_id", distilled.told(req.meter_id)), ("name", distilled.told(req.name)), ("source", distilled.told(req.source)), ("parent_id", distilled.told(req.parent_id)), ("depth", distilled.told(req.depth)), ("page", distilled.told(req.page)), ("limit", distilled.told(req.limit)), ("sorting", distilled.told(req.sorting)), ("metadata", distilled.told(req.metadata))], [], [], []) }
     match move distilled.execute(op, to, call, { f => events_list_match(f) }, { res, mode => distilled.json_body<EventsListResponseBody>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4575,6 +4688,7 @@ pub fn events_list_names(req: EventsListNamesRequest) -> ListResourceEventName
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Polar.EventsListNames", method: "Polar/EventsListNames", system: "polar-api", attributes: [("url.template", .Str("/v1/events/names"))] })
+    if distilled.Telemetry.verbose() { op.tell([("organization_id", distilled.told(req.organization_id)), ("customer_id", distilled.told(req.customer_id)), ("external_customer_id", distilled.told(req.external_customer_id)), ("source", distilled.told(req.source)), ("query", distilled.told(req.query)), ("page", distilled.told(req.page)), ("limit", distilled.told(req.limit)), ("sorting", distilled.told(req.sorting))], [], [], []) }
     match move distilled.execute(op, to, call, { f => events_list_names_match(f) }, { res, mode => distilled.json_body<ListResourceEventName>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4662,6 +4776,7 @@ pub fn event_types_list(req: EventTypesListRequest) -> ListResourceEventTypeWith
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Polar.EventTypesList", method: "Polar/EventTypesList", system: "polar-api", attributes: [("url.template", .Str("/v1/event-types/"))] })
+    if distilled.Telemetry.verbose() { op.tell([("organization_id", distilled.told(req.organization_id)), ("customer_id", distilled.told(req.customer_id)), ("external_customer_id", distilled.told(req.external_customer_id)), ("query", distilled.told(req.query)), ("root_events", distilled.told(req.root_events)), ("parent_id", distilled.told(req.parent_id)), ("source", distilled.told(req.source)), ("page", distilled.told(req.page)), ("limit", distilled.told(req.limit)), ("sorting", distilled.told(req.sorting))], [], [], []) }
     match move distilled.execute(op, to, call, { f => event_types_list_match(f) }, { res, mode => distilled.json_body<ListResourceEventTypeWithStats>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4727,6 +4842,7 @@ pub fn event_types_update(req: EventTypesUpdateRequest) -> EventType
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Polar.EventTypesUpdate", method: "Polar/EventTypesUpdate", system: "polar-api", attributes: [("url.template", .Str("/v1/event-types/{id}")), ("polar.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => event_types_update_match(f) }, { res, mode => distilled.json_body<EventType>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4753,6 +4869,7 @@ pub fn files_create(req: FilesCreateRequest) -> FileUpload
     let content = if data.len() == 0 { http.ClientBody.Json { data: "{}" } } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Polar.FilesCreate", method: "Polar/FilesCreate", system: "polar-api", attributes: [("url.template", .Str("/v1/files/"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => files_create_match(f) }, { res, mode => distilled.json_body<FileUpload>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4778,6 +4895,7 @@ pub fn files_delete(req: FilesDeleteRequest) -> ()
     distilled.push_label(mut target, "id", req.id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Polar.FilesDelete", method: "Polar/FilesDelete", system: "polar-api", attributes: [("url.template", .Str("/v1/files/{id}")), ("polar.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => files_delete_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4814,6 +4932,7 @@ pub fn files_list(req: FilesListRequest) -> ListResourceFileRead
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Polar.FilesList", method: "Polar/FilesList", system: "polar-api", attributes: [("url.template", .Str("/v1/files/"))] })
+    if distilled.Telemetry.verbose() { op.tell([("organization_id", distilled.told(req.organization_id)), ("ids", distilled.told(req.ids)), ("page", distilled.told(req.page)), ("limit", distilled.told(req.limit))], [], [], []) }
     match move distilled.execute(op, to, call, { f => files_list_match(f) }, { res, mode => distilled.json_body<ListResourceFileRead>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4880,6 +4999,7 @@ pub fn files_update(req: FilesUpdateRequest) -> FileRead
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Polar.FilesUpdate", method: "Polar/FilesUpdate", system: "polar-api", attributes: [("url.template", .Str("/v1/files/{id}")), ("polar.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => files_update_match(f) }, { res, mode => distilled.json_body<FileRead>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4916,6 +5036,7 @@ pub fn files_uploaded(req: FilesUploadedRequest) -> FileRead
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Polar.FilesUploaded", method: "Polar/FilesUploaded", system: "polar-api", attributes: [("url.template", .Str("/v1/files/{id}/uploaded")), ("polar.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => files_uploaded_match(f) }, { res, mode => distilled.json_body<FileRead>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4943,6 +5064,7 @@ pub fn get_checkouts_client(req: GetCheckoutsClientRequest) -> CheckoutPublic
     distilled.push_label(mut target, "client_secret", req.client_secret)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Polar.GetCheckoutsClient", method: "Polar/GetCheckoutsClient", system: "polar-api", attributes: [("url.template", .Str("/v1/checkouts/client/{client_secret}")), ("polar.client_secret", .Str(req.client_secret.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("client_secret", distilled.to_value(req.client_secret))], [], ["client_secret"], []) }
     match move distilled.execute(op, to, call, { f => get_checkouts_client_match(f) }, { res, mode => distilled.json_body<CheckoutPublic>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4979,6 +5101,7 @@ pub fn license_keys_activate(req: LicenseKeysActivateRequest) -> LicenseKeyActiv
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Polar.LicenseKeysActivate", method: "Polar/LicenseKeysActivate", system: "polar-api", attributes: [("url.template", .Str("/v1/license-keys/activate"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => license_keys_activate_match(f) }, { res, mode => distilled.json_body<LicenseKeyActivationCreated>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -5012,6 +5135,7 @@ pub fn license_keys_deactivate(req: LicenseKeysDeactivateRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Polar.LicenseKeysDeactivate", method: "Polar/LicenseKeysDeactivate", system: "polar-api", attributes: [("url.template", .Str("/v1/license-keys/deactivate"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => license_keys_deactivate_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -5037,6 +5161,7 @@ pub fn license_keys_get(req: LicenseKeysGetRequest) -> LicenseKeyWithActivations
     distilled.push_label(mut target, "id", req.id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Polar.LicenseKeysGet", method: "Polar/LicenseKeysGet", system: "polar-api", attributes: [("url.template", .Str("/v1/license-keys/{id}")), ("polar.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => license_keys_get_match(f) }, { res, mode => distilled.json_body<LicenseKeyWithActivations>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -5065,6 +5190,7 @@ pub fn license_keys_get_activation(req: LicenseKeysGetActivationRequest) -> Lice
     distilled.push_label(mut target, "activation_id", req.activation_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Polar.LicenseKeysGetActivation", method: "Polar/LicenseKeysGetActivation", system: "polar-api", attributes: [("url.template", .Str("/v1/license-keys/{id}/activations/{activation_id}")), ("polar.id", .Str(req.id.clone())), ("polar.activation_id", .Str(req.activation_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("activation_id", distilled.to_value(req.activation_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => license_keys_get_activation_match(f) }, { res, mode => distilled.json_body<LicenseKeyActivationRead>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -5105,6 +5231,7 @@ pub fn license_keys_list(req: LicenseKeysListRequest) -> ListResourceLicenseKeyR
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Polar.LicenseKeysList", method: "Polar/LicenseKeysList", system: "polar-api", attributes: [("url.template", .Str("/v1/license-keys/"))] })
+    if distilled.Telemetry.verbose() { op.tell([("organization_id", distilled.told(req.organization_id)), ("benefit_id", distilled.told(req.benefit_id)), ("status", distilled.told(req.status)), ("page", distilled.told(req.page)), ("limit", distilled.told(req.limit))], [], [], []) }
     match move distilled.execute(op, to, call, { f => license_keys_list_match(f) }, { res, mode => distilled.json_body<ListResourceLicenseKeyRead>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -5168,6 +5295,7 @@ pub fn license_keys_rotate(req: LicenseKeysRotateRequest) -> RotatedLicenseKey
     target.push("/rotate")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Polar.LicenseKeysRotate", method: "Polar/LicenseKeysRotate", system: "polar-api", attributes: [("url.template", .Str("/v1/license-keys/{id}/rotate")), ("polar.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => license_keys_rotate_match(f) }, { res, mode => distilled.json_body<RotatedLicenseKey>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -5205,6 +5333,7 @@ pub fn license_keys_update(req: LicenseKeysUpdateRequest) -> LicenseKeyRead
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Polar.LicenseKeysUpdate", method: "Polar/LicenseKeysUpdate", system: "polar-api", attributes: [("url.template", .Str("/v1/license-keys/{id}")), ("polar.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => license_keys_update_match(f) }, { res, mode => distilled.json_body<LicenseKeyRead>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -5245,6 +5374,7 @@ pub fn license_keys_validate(req: LicenseKeysValidateRequest) -> ValidatedLicens
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Polar.LicenseKeysValidate", method: "Polar/LicenseKeysValidate", system: "polar-api", attributes: [("url.template", .Str("/v1/license-keys/validate"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => license_keys_validate_match(f) }, { res, mode => distilled.json_body<ValidatedLicenseKey>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -5283,6 +5413,7 @@ pub fn meters_create(req: MetersCreateRequest) -> Meter
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Polar.MetersCreate", method: "Polar/MetersCreate", system: "polar-api", attributes: [("url.template", .Str("/v1/meters/"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => meters_create_match(f) }, { res, mode => distilled.json_body<Meter>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -5307,6 +5438,7 @@ pub fn meters_get(req: MetersGetRequest) -> Meter
     distilled.push_label(mut target, "id", req.id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Polar.MetersGet", method: "Polar/MetersGet", system: "polar-api", attributes: [("url.template", .Str("/v1/meters/{id}")), ("polar.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => meters_get_match(f) }, { res, mode => distilled.json_body<Meter>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -5333,6 +5465,7 @@ pub fn meters_get_external(req: MetersGetExternalRequest) -> Meter
     distilled.push_label(mut target, "external_id", req.external_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Polar.MetersGetExternal", method: "Polar/MetersGetExternal", system: "polar-api", attributes: [("url.template", .Str("/v1/meters/external/{external_id}")), ("polar.external_id", .Str(req.external_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("external_id", distilled.to_value(req.external_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => meters_get_external_match(f) }, { res, mode => distilled.json_body<Meter>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -5387,6 +5520,7 @@ pub fn meters_list(req: MetersListRequest) -> ListResourceMeter
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Polar.MetersList", method: "Polar/MetersList", system: "polar-api", attributes: [("url.template", .Str("/v1/meters/"))] })
+    if distilled.Telemetry.verbose() { op.tell([("organization_id", distilled.told(req.organization_id)), ("external_id", distilled.told(req.external_id)), ("catalog_id", distilled.told(req.catalog_id)), ("catalog_status", distilled.told(req.catalog_status)), ("query", distilled.told(req.query)), ("is_archived", distilled.told(req.is_archived)), ("page", distilled.told(req.page)), ("limit", distilled.told(req.limit)), ("sorting", distilled.told(req.sorting)), ("metadata", distilled.told(req.metadata))], [], [], []) }
     match move distilled.execute(op, to, call, { f => meters_list_match(f) }, { res, mode => distilled.json_body<ListResourceMeter>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -5465,6 +5599,7 @@ pub fn meters_quantities(req: MetersQuantitiesRequest) -> MeterQuantities
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Polar.MetersQuantities", method: "Polar/MetersQuantities", system: "polar-api", attributes: [("url.template", .Str("/v1/meters/{id}/quantities")), ("polar.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("start_timestamp", distilled.to_value(req.start_timestamp)), ("end_timestamp", distilled.to_value(req.end_timestamp)), ("interval", distilled.to_value(req.interval)), ("timezone", distilled.told(req.timezone)), ("customer_id", distilled.told(req.customer_id)), ("external_customer_id", distilled.told(req.external_customer_id)), ("customer_aggregation_function", distilled.told(req.customer_aggregation_function)), ("metadata", distilled.told(req.metadata))], [], [], []) }
     match move distilled.execute(op, to, call, { f => meters_quantities_match(f) }, { res, mode => distilled.json_body<MeterQuantities>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -5504,6 +5639,7 @@ pub fn meters_update(req: MetersUpdateRequest) -> Meter
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Polar.MetersUpdate", method: "Polar/MetersUpdate", system: "polar-api", attributes: [("url.template", .Str("/v1/meters/{id}")), ("polar.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => meters_update_match(f) }, { res, mode => distilled.json_body<Meter>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -5552,6 +5688,7 @@ pub fn metrics_get(req: MetricsGetRequest) -> MetricsResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Polar.MetricsGet", method: "Polar/MetricsGet", system: "polar-api", attributes: [("url.template", .Str("/v1/metrics/"))] })
+    if distilled.Telemetry.verbose() { op.tell([("start_date", distilled.to_value(req.start_date)), ("end_date", distilled.to_value(req.end_date)), ("timezone", distilled.told(req.timezone)), ("interval", distilled.to_value(req.interval)), ("organization_id", distilled.told(req.organization_id)), ("product_id", distilled.told(req.product_id)), ("external_product_id", distilled.told(req.external_product_id)), ("billing_type", distilled.told(req.billing_type)), ("customer_id", distilled.told(req.customer_id)), ("metrics", distilled.told(req.metrics))], [], [], []) }
     match move distilled.execute(op, to, call, { f => metrics_get_match(f) }, { res, mode => distilled.json_body<MetricsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -5569,6 +5706,7 @@ pub fn metrics_limits2(req: MetricsLimits2Request) -> MetricsLimits
     let target: str = "/v1/metrics/limits"
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Polar.MetricsLimits2", method: "Polar/MetricsLimits2", system: "polar-api", attributes: [("url.template", .Str("/v1/metrics/limits"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => polar.api_match(f) }, { res, mode => distilled.json_body<MetricsLimits>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail polar.api_error(found.id, failure)
@@ -5583,6 +5721,7 @@ pub fn oauth2_authorize(req: Oauth2AuthorizeRequest) -> Oauth2AuthorizeResponseB
     let target: str = "/v1/oauth2/authorize"
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Polar.Oauth2Authorize", method: "Polar/Oauth2Authorize", system: "polar-api", attributes: [("url.template", .Str("/v1/oauth2/authorize"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => polar.api_match(f) }, { res, mode => distilled.json_body<Oauth2AuthorizeResponseBody>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail polar.api_error(found.id, failure)
@@ -5619,6 +5758,7 @@ pub fn oauth2_clients_oauth2_create_client(req: Oauth2ClientsOauth2CreateClientR
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Polar.Oauth2ClientsOauth2CreateClient", method: "Polar/Oauth2ClientsOauth2CreateClient", system: "polar-api", attributes: [("url.template", .Str("/v1/oauth2/register"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => oauth2_clients_oauth2_create_client_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -5642,6 +5782,7 @@ pub fn oauth2_clients_oauth2_delete_client(req: Oauth2ClientsOauth2DeleteClientR
     distilled.push_label(mut target, "client_id", req.client_id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Polar.Oauth2ClientsOauth2DeleteClient", method: "Polar/Oauth2ClientsOauth2DeleteClient", system: "polar-api", attributes: [("url.template", .Str("/v1/oauth2/register/{client_id}")), ("polar.client_id", .Str(req.client_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("client_id", distilled.to_value(req.client_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => oauth2_clients_oauth2_delete_client_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -5665,6 +5806,7 @@ pub fn oauth2_clients_oauth2_get_client(req: Oauth2ClientsOauth2GetClientRequest
     distilled.push_label(mut target, "client_id", req.client_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Polar.Oauth2ClientsOauth2GetClient", method: "Polar/Oauth2ClientsOauth2GetClient", system: "polar-api", attributes: [("url.template", .Str("/v1/oauth2/register/{client_id}")), ("polar.client_id", .Str(req.client_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("client_id", distilled.to_value(req.client_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => oauth2_clients_oauth2_get_client_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -5705,6 +5847,7 @@ pub fn oauth2_clients_oauth2_update_client(req: Oauth2ClientsOauth2UpdateClientR
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Polar.Oauth2ClientsOauth2UpdateClient", method: "Polar/Oauth2ClientsOauth2UpdateClient", system: "polar-api", attributes: [("url.template", .Str("/v1/oauth2/register/{client_id}")), ("polar.client_id", .Str(req.client_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("client_id", distilled.to_value(req.client_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => oauth2_clients_oauth2_update_client_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -5731,6 +5874,7 @@ pub fn oauth2_introspect_token(req: Oauth2IntrospectTokenRequest) -> IntrospectT
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Polar.Oauth2IntrospectToken", method: "Polar/Oauth2IntrospectToken", system: "polar-api", attributes: [("url.template", .Str("/v1/oauth2/introspect"))] })
+    if distilled.Telemetry.verbose() { op.tell([], ["client_secret", "token"], [], []) }
     match move distilled.execute(op, to, call, { f => polar.api_match(f) }, { res, mode => distilled.json_body<IntrospectTokenResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail polar.api_error(found.id, failure)
@@ -5748,6 +5892,7 @@ pub fn oauth2_request_token(req: Oauth2RequestTokenRequest) -> TokenResponse
     let content = if data.len() == 0 { http.ClientBody.Json { data: "{}" } } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Polar.Oauth2RequestToken", method: "Polar/Oauth2RequestToken", system: "polar-api", attributes: [("url.template", .Str("/v1/oauth2/token"))] })
+    if distilled.Telemetry.verbose() { op.tell([], ["client_secret", "refresh_token", "session_token"], ["access_token", "id_token", "refresh_token"], []) }
     match move distilled.execute(op, to, call, { f => polar.api_match(f) }, { res, mode => distilled.json_body<TokenResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail polar.api_error(found.id, failure)
@@ -5771,6 +5916,7 @@ pub fn oauth2_revoke_token(req: Oauth2RevokeTokenRequest) -> std.json.Value
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Polar.Oauth2RevokeToken", method: "Polar/Oauth2RevokeToken", system: "polar-api", attributes: [("url.template", .Str("/v1/oauth2/revoke"))] })
+    if distilled.Telemetry.verbose() { op.tell([], ["client_secret", "token"], [], []) }
     match move distilled.execute(op, to, call, { f => polar.api_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail polar.api_error(found.id, failure)
@@ -5785,6 +5931,7 @@ pub fn oauth2_userinfo(req: Oauth2UserinfoRequest) -> Oauth2UserinfoResponseBody
     let target: str = "/v1/oauth2/userinfo"
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Polar.Oauth2Userinfo", method: "Polar/Oauth2Userinfo", system: "polar-api", attributes: [("url.template", .Str("/v1/oauth2/userinfo"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => polar.api_match(f) }, { res, mode => distilled.json_body<Oauth2UserinfoResponseBody>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail polar.api_error(found.id, failure)
@@ -5813,6 +5960,7 @@ pub fn orders_create(req: OrdersCreateRequest) -> Order
     let content = if data.len() == 0 { http.ClientBody.Json { data: "{}" } } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Polar.OrdersCreate", method: "Polar/OrdersCreate", system: "polar-api", attributes: [("url.template", .Str("/v1/orders/"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => orders_create_match(f) }, { res, mode => distilled.json_body<Order>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -5861,6 +6009,7 @@ pub fn orders_export(req: OrdersExportRequest) -> ()
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Polar.OrdersExport", method: "Polar/OrdersExport", system: "polar-api", attributes: [("url.template", .Str("/v1/orders/export"))] })
+    if distilled.Telemetry.verbose() { op.tell([("organization_id", distilled.told(req.organization_id)), ("product_id", distilled.told(req.product_id)), ("external_product_id", distilled.told(req.external_product_id)), ("status", distilled.told(req.status)), ("created_after", distilled.told(req.created_after)), ("created_before", distilled.told(req.created_before)), ("timezone", distilled.told(req.timezone)), ("columns", distilled.told(req.columns))], [], [], []) }
     match move distilled.execute(op, to, call, { f => orders_export_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -5900,6 +6049,7 @@ pub fn orders_finalize(req: OrdersFinalizeRequest) -> Order
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Polar.OrdersFinalize", method: "Polar/OrdersFinalize", system: "polar-api", attributes: [("url.template", .Str("/v1/orders/{id}/finalize")), ("polar.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => orders_finalize_match(f) }, { res, mode => distilled.json_body<Order>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -5928,6 +6078,7 @@ pub fn orders_generate_invoice(req: OrdersGenerateInvoiceRequest) -> ()
     target.push("/invoice")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Polar.OrdersGenerateInvoice", method: "Polar/OrdersGenerateInvoice", system: "polar-api", attributes: [("url.template", .Str("/v1/orders/{id}/invoice")), ("polar.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => orders_generate_invoice_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -5954,6 +6105,7 @@ pub fn orders_get(req: OrdersGetRequest) -> Order
     distilled.push_label(mut target, "id", req.id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Polar.OrdersGet", method: "Polar/OrdersGet", system: "polar-api", attributes: [("url.template", .Str("/v1/orders/{id}")), ("polar.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => orders_get_match(f) }, { res, mode => distilled.json_body<Order>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -5980,6 +6132,7 @@ pub fn orders_invoice(req: OrdersInvoiceRequest) -> OrderInvoice
     target.push("/invoice")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Polar.OrdersInvoice", method: "Polar/OrdersInvoice", system: "polar-api", attributes: [("url.template", .Str("/v1/orders/{id}/invoice")), ("polar.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => orders_invoice_match(f) }, { res, mode => distilled.json_body<OrderInvoice>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -6054,6 +6207,7 @@ pub fn orders_list(req: OrdersListRequest) -> ListResourceOrder
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Polar.OrdersList", method: "Polar/OrdersList", system: "polar-api", attributes: [("url.template", .Str("/v1/orders/"))] })
+    if distilled.Telemetry.verbose() { op.tell([("organization_id", distilled.told(req.organization_id)), ("product_id", distilled.told(req.product_id)), ("external_product_id", distilled.told(req.external_product_id)), ("product_billing_type", distilled.told(req.product_billing_type)), ("discount_id", distilled.told(req.discount_id)), ("customer_id", distilled.told(req.customer_id)), ("external_customer_id", distilled.told(req.external_customer_id)), ("checkout_id", distilled.told(req.checkout_id)), ("subscription_id", distilled.told(req.subscription_id)), ("status", distilled.told(req.status)), ("query", distilled.told(req.query)), ("created_after", distilled.told(req.created_after)), ("created_before", distilled.told(req.created_before)), ("page", distilled.told(req.page)), ("limit", distilled.told(req.limit)), ("sorting", distilled.told(req.sorting)), ("metadata", distilled.told(req.metadata))], [], [], []) }
     match move distilled.execute(op, to, call, { f => orders_list_match(f) }, { res, mode => distilled.json_body<ListResourceOrder>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -6114,6 +6268,7 @@ pub fn orders_receipt(req: OrdersReceiptRequest) -> OrderReceipt
     target.push("/receipt")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Polar.OrdersReceipt", method: "Polar/OrdersReceipt", system: "polar-api", attributes: [("url.template", .Str("/v1/orders/{id}/receipt")), ("polar.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => orders_receipt_match(f) }, { res, mode => distilled.json_body<OrderReceipt>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -6148,6 +6303,7 @@ pub fn orders_update(req: OrdersUpdateRequest) -> Order
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Polar.OrdersUpdate", method: "Polar/OrdersUpdate", system: "polar-api", attributes: [("url.template", .Str("/v1/orders/{id}")), ("polar.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => orders_update_match(f) }, { res, mode => distilled.json_body<Order>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -6184,6 +6340,7 @@ pub fn organization_domains_create(req: OrganizationDomainsCreateRequest) -> Org
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Polar.OrganizationDomainsCreate", method: "Polar/OrganizationDomainsCreate", system: "polar-api", attributes: [("url.template", .Str("/v1/organizations/{id}/domains/")), ("polar.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => organization_domains_create_match(f) }, { res, mode => distilled.json_body<OrganizationDomain>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -6216,6 +6373,7 @@ pub fn organization_domains_delete(req: OrganizationDomainsDeleteRequest) -> ()
     distilled.push_label(mut target, "domain_id", req.domain_id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Polar.OrganizationDomainsDelete", method: "Polar/OrganizationDomainsDelete", system: "polar-api", attributes: [("url.template", .Str("/v1/organizations/{id}/domains/{domain_id}")), ("polar.id", .Str(req.id.clone())), ("polar.domain_id", .Str(req.domain_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("domain_id", distilled.to_value(req.domain_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => organization_domains_delete_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -6252,6 +6410,7 @@ pub fn organization_domains_list(req: OrganizationDomainsListRequest) -> ListRes
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Polar.OrganizationDomainsList", method: "Polar/OrganizationDomainsList", system: "polar-api", attributes: [("url.template", .Str("/v1/organizations/{id}/domains/")), ("polar.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("page", distilled.told(req.page)), ("limit", distilled.told(req.limit))], [], [], []) }
     match move distilled.execute(op, to, call, { f => organization_domains_list_match(f) }, { res, mode => distilled.json_body<ListResourceOrganizationDomain>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -6322,6 +6481,7 @@ pub fn organization_domains_verify(req: OrganizationDomainsVerifyRequest) -> Org
     target.push("/verify")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Polar.OrganizationDomainsVerify", method: "Polar/OrganizationDomainsVerify", system: "polar-api", attributes: [("url.template", .Str("/v1/organizations/{id}/domains/{domain_id}/verify")), ("polar.id", .Str(req.id.clone())), ("polar.domain_id", .Str(req.domain_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("domain_id", distilled.to_value(req.domain_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => organization_domains_verify_match(f) }, { res, mode => distilled.json_body<OrganizationDomain>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -6359,6 +6519,7 @@ pub fn organizations_add_embed_hosts(req: OrganizationsAddEmbedHostsRequest) -> 
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Polar.OrganizationsAddEmbedHosts", method: "Polar/OrganizationsAddEmbedHosts", system: "polar-api", attributes: [("url.template", .Str("/v1/organizations/{id}/embed-hosts")), ("polar.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => organizations_add_embed_hosts_match(f) }, { res, mode => distilled.json_body<OrganizationEmbedHosts>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -6404,6 +6565,7 @@ pub fn organizations_create(req: OrganizationsCreateRequest) -> Organization
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Polar.OrganizationsCreate", method: "Polar/OrganizationsCreate", system: "polar-api", attributes: [("url.template", .Str("/v1/organizations/"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => organizations_create_match(f) }, { res, mode => distilled.json_body<Organization>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -6430,6 +6592,7 @@ pub fn organizations_get(req: OrganizationsGetRequest) -> Organization
     distilled.push_label(mut target, "id", req.id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Polar.OrganizationsGet", method: "Polar/OrganizationsGet", system: "polar-api", attributes: [("url.template", .Str("/v1/organizations/{id}")), ("polar.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => organizations_get_match(f) }, { res, mode => distilled.json_body<Organization>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -6457,6 +6620,7 @@ pub fn organizations_get_external(req: OrganizationsGetExternalRequest) -> Organ
     distilled.push_label(mut target, "external_id", req.external_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Polar.OrganizationsGetExternal", method: "Polar/OrganizationsGetExternal", system: "polar-api", attributes: [("url.template", .Str("/v1/organizations/external/{external_id}")), ("polar.external_id", .Str(req.external_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("external_id", distilled.to_value(req.external_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => organizations_get_external_match(f) }, { res, mode => distilled.json_body<Organization>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -6496,6 +6660,7 @@ pub fn organizations_list(req: OrganizationsListRequest) -> ListResourceOrganiza
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Polar.OrganizationsList", method: "Polar/OrganizationsList", system: "polar-api", attributes: [("url.template", .Str("/v1/organizations/"))] })
+    if distilled.Telemetry.verbose() { op.tell([("slug", distilled.told(req.slug)), ("external_id", distilled.told(req.external_id)), ("page", distilled.told(req.page)), ("limit", distilled.told(req.limit)), ("sorting", distilled.told(req.sorting))], [], [], []) }
     match move distilled.execute(op, to, call, { f => organizations_list_match(f) }, { res, mode => distilled.json_body<ListResourceOrganization>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -6556,6 +6721,7 @@ pub fn organizations_list_embed_hosts(req: OrganizationsListEmbedHostsRequest) -
     target.push("/embed-hosts")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Polar.OrganizationsListEmbedHosts", method: "Polar/OrganizationsListEmbedHosts", system: "polar-api", attributes: [("url.template", .Str("/v1/organizations/{id}/embed-hosts")), ("polar.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => organizations_list_embed_hosts_match(f) }, { res, mode => distilled.json_body<OrganizationEmbedHosts>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -6584,6 +6750,7 @@ pub fn organizations_remove_embed_host(req: OrganizationsRemoveEmbedHostRequest)
     distilled.push_query(mut target, "host", req.host)
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Polar.OrganizationsRemoveEmbedHost", method: "Polar/OrganizationsRemoveEmbedHost", system: "polar-api", attributes: [("url.template", .Str("/v1/organizations/{id}/embed-hosts")), ("polar.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("host", distilled.to_value(req.host))], [], [], []) }
     match move distilled.execute(op, to, call, { f => organizations_remove_embed_host_match(f) }, { res, mode => distilled.json_body<OrganizationEmbedHosts>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -6630,6 +6797,7 @@ pub fn organizations_update(req: OrganizationsUpdateRequest) -> Organization
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Polar.OrganizationsUpdate", method: "Polar/OrganizationsUpdate", system: "polar-api", attributes: [("url.template", .Str("/v1/organizations/{id}")), ("polar.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => organizations_update_match(f) }, { res, mode => distilled.json_body<Organization>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -6679,6 +6847,7 @@ pub fn organizations_update_external(req: OrganizationsUpdateExternalRequest) ->
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Polar.OrganizationsUpdateExternal", method: "Polar/OrganizationsUpdateExternal", system: "polar-api", attributes: [("url.template", .Str("/v1/organizations/external/{external_id}")), ("polar.external_id", .Str(req.external_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("external_id", distilled.to_value(req.external_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => organizations_update_external_match(f) }, { res, mode => distilled.json_body<Organization>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -6706,6 +6875,7 @@ pub fn payments_get(req: PaymentsGetRequest) -> Payment
     distilled.push_label(mut target, "id", req.id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Polar.PaymentsGet", method: "Polar/PaymentsGet", system: "polar-api", attributes: [("url.template", .Str("/v1/payments/{id}")), ("polar.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => payments_get_match(f) }, { res, mode => distilled.json_body<Payment>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -6759,6 +6929,7 @@ pub fn payments_list(req: PaymentsListRequest) -> ListResourcePayment
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Polar.PaymentsList", method: "Polar/PaymentsList", system: "polar-api", attributes: [("url.template", .Str("/v1/payments/"))] })
+    if distilled.Telemetry.verbose() { op.tell([("organization_id", distilled.told(req.organization_id)), ("checkout_id", distilled.told(req.checkout_id)), ("order_id", distilled.told(req.order_id)), ("customer_id", distilled.told(req.customer_id)), ("status", distilled.told(req.status)), ("method", distilled.told(req.method)), ("customer_email", distilled.told(req.customer_email)), ("page", distilled.told(req.page)), ("limit", distilled.told(req.limit)), ("sorting", distilled.told(req.sorting))], [], [], []) }
     match move distilled.execute(op, to, call, { f => payments_list_match(f) }, { res, mode => distilled.json_body<ListResourcePayment>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -6826,6 +6997,7 @@ pub fn platform_webhooks_create_endpoint(req: PlatformWebhooksCreateEndpointRequ
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Polar.PlatformWebhooksCreateEndpoint", method: "Polar/PlatformWebhooksCreateEndpoint", system: "polar-api", attributes: [("url.template", .Str("/v1/platforms/webhooks/endpoints"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], ["secret"], []) }
     match move distilled.execute(op, to, call, { f => platform_webhooks_create_endpoint_match(f) }, { res, mode => distilled.json_body<PlatformWebhookEndpointWithSecret>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -6850,6 +7022,7 @@ pub fn platform_webhooks_delete_endpoint(req: PlatformWebhooksDeleteEndpointRequ
     distilled.push_label(mut target, "id", req.id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Polar.PlatformWebhooksDeleteEndpoint", method: "Polar/PlatformWebhooksDeleteEndpoint", system: "polar-api", attributes: [("url.template", .Str("/v1/platforms/webhooks/endpoints/{id}")), ("polar.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => platform_webhooks_delete_endpoint_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -6876,6 +7049,7 @@ pub fn platform_webhooks_get_endpoint(req: PlatformWebhooksGetEndpointRequest) -
     distilled.push_label(mut target, "id", req.id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Polar.PlatformWebhooksGetEndpoint", method: "Polar/PlatformWebhooksGetEndpoint", system: "polar-api", attributes: [("url.template", .Str("/v1/platforms/webhooks/endpoints/{id}")), ("polar.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => platform_webhooks_get_endpoint_match(f) }, { res, mode => distilled.json_body<PlatformWebhookEndpoint>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -6927,6 +7101,7 @@ pub fn platform_webhooks_list_deliveries(req: PlatformWebhooksListDeliveriesRequ
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Polar.PlatformWebhooksListDeliveries", method: "Polar/PlatformWebhooksListDeliveries", system: "polar-api", attributes: [("url.template", .Str("/v1/platforms/webhooks/deliveries"))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint_id", distilled.told(req.endpoint_id)), ("start_timestamp", distilled.told(req.start_timestamp)), ("end_timestamp", distilled.told(req.end_timestamp)), ("succeeded", distilled.told(req.succeeded)), ("query", distilled.told(req.query)), ("http_code_class", distilled.told(req.http_code_class)), ("event_type", distilled.told(req.event_type)), ("page", distilled.told(req.page)), ("limit", distilled.told(req.limit))], [], [], []) }
     match move distilled.execute(op, to, call, { f => platform_webhooks_list_deliveries_match(f) }, { res, mode => distilled.json_body<ListResourceWebhookDelivery>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -6990,6 +7165,7 @@ pub fn platform_webhooks_list_endpoints(req: PlatformWebhooksListEndpointsReques
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Polar.PlatformWebhooksListEndpoints", method: "Polar/PlatformWebhooksListEndpoints", system: "polar-api", attributes: [("url.template", .Str("/v1/platforms/webhooks/endpoints"))] })
+    if distilled.Telemetry.verbose() { op.tell([("page", distilled.told(req.page)), ("limit", distilled.told(req.limit))], [], [], []) }
     match move distilled.execute(op, to, call, { f => platform_webhooks_list_endpoints_match(f) }, { res, mode => distilled.json_body<ListResourcePlatformWebhookEndpoint>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -7050,6 +7226,7 @@ pub fn platform_webhooks_redeliver_event(req: PlatformWebhooksRedeliverEventRequ
     target.push("/redeliver")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Polar.PlatformWebhooksRedeliverEvent", method: "Polar/PlatformWebhooksRedeliverEvent", system: "polar-api", attributes: [("url.template", .Str("/v1/platforms/webhooks/events/{id}/redeliver")), ("polar.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => platform_webhooks_redeliver_event_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -7077,6 +7254,7 @@ pub fn platform_webhooks_reset_endpoint_secret(req: PlatformWebhooksResetEndpoin
     target.push("/secret")
     let call = distilled.Call { method: http.Method.Patch, target }
     let op = described(distilled.Operation { name: "Polar.PlatformWebhooksResetEndpointSecret", method: "Polar/PlatformWebhooksResetEndpointSecret", system: "polar-api", attributes: [("url.template", .Str("/v1/platforms/webhooks/endpoints/{id}/secret")), ("polar.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], ["secret"], []) }
     match move distilled.execute(op, to, call, { f => platform_webhooks_reset_endpoint_secret_match(f) }, { res, mode => distilled.json_body<PlatformWebhookEndpointWithSecret>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -7111,6 +7289,7 @@ pub fn platform_webhooks_update_endpoint(req: PlatformWebhooksUpdateEndpointRequ
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Polar.PlatformWebhooksUpdateEndpoint", method: "Polar/PlatformWebhooksUpdateEndpoint", system: "polar-api", attributes: [("url.template", .Str("/v1/platforms/webhooks/endpoints/{id}")), ("polar.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => platform_webhooks_update_endpoint_match(f) }, { res, mode => distilled.json_body<PlatformWebhookEndpoint>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -7138,6 +7317,7 @@ pub fn products_create(req: ProductsCreateRequest) -> Product
     let content = if data.len() == 0 { http.ClientBody.Json { data: "{}" } } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Polar.ProductsCreate", method: "Polar/ProductsCreate", system: "polar-api", attributes: [("url.template", .Str("/v1/products/"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => products_create_match(f) }, { res, mode => distilled.json_body<Product>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -7168,6 +7348,7 @@ pub fn products_delete(req: ProductsDeleteRequest) -> ()
     distilled.push_label(mut target, "id", req.id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Polar.ProductsDelete", method: "Polar/ProductsDelete", system: "polar-api", attributes: [("url.template", .Str("/v1/products/{id}")), ("polar.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => products_delete_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -7196,6 +7377,7 @@ pub fn products_get(req: ProductsGetRequest) -> Product
     distilled.push_label(mut target, "id", req.id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Polar.ProductsGet", method: "Polar/ProductsGet", system: "polar-api", attributes: [("url.template", .Str("/v1/products/{id}")), ("polar.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => products_get_match(f) }, { res, mode => distilled.json_body<Product>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -7223,6 +7405,7 @@ pub fn products_get_external(req: ProductsGetExternalRequest) -> Product
     distilled.push_label(mut target, "external_id", req.external_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Polar.ProductsGetExternal", method: "Polar/ProductsGetExternal", system: "polar-api", attributes: [("url.template", .Str("/v1/products/external/{external_id}")), ("polar.external_id", .Str(req.external_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("external_id", distilled.to_value(req.external_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => products_get_external_match(f) }, { res, mode => distilled.json_body<Product>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -7292,6 +7475,7 @@ pub fn products_list(req: ProductsListRequest) -> ListResourceProduct
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Polar.ProductsList", method: "Polar/ProductsList", system: "polar-api", attributes: [("url.template", .Str("/v1/products/"))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.told(req.id)), ("external_id", distilled.told(req.external_id)), ("organization_id", distilled.told(req.organization_id)), ("catalog_id", distilled.told(req.catalog_id)), ("catalog_status", distilled.told(req.catalog_status)), ("query", distilled.told(req.query)), ("is_archived", distilled.told(req.is_archived)), ("is_recurring", distilled.told(req.is_recurring)), ("benefit_id", distilled.told(req.benefit_id)), ("visibility", distilled.told(req.visibility)), ("meter_id", distilled.told(req.meter_id)), ("page", distilled.told(req.page)), ("limit", distilled.told(req.limit)), ("sorting", distilled.told(req.sorting)), ("metadata", distilled.told(req.metadata))], [], [], []) }
     match move distilled.execute(op, to, call, { f => products_list_match(f) }, { res, mode => distilled.json_body<ListResourceProduct>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -7368,6 +7552,7 @@ pub fn products_update(req: ProductsUpdateRequest) -> Product
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Polar.ProductsUpdate", method: "Polar/ProductsUpdate", system: "polar-api", attributes: [("url.template", .Str("/v1/products/{id}")), ("polar.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => products_update_match(f) }, { res, mode => distilled.json_body<Product>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -7402,6 +7587,7 @@ pub fn products_update_benefits(req: ProductsUpdateBenefitsRequest) -> Product
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Polar.ProductsUpdateBenefits", method: "Polar/ProductsUpdateBenefits", system: "polar-api", attributes: [("url.template", .Str("/v1/products/{id}/benefits")), ("polar.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => products_update_benefits_match(f) }, { res, mode => distilled.json_body<Product>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -7440,6 +7626,7 @@ pub fn refunds_create(req: RefundsCreateRequest) -> Refund
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Polar.RefundsCreate", method: "Polar/RefundsCreate", system: "polar-api", attributes: [("url.template", .Str("/v1/refunds/"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => refunds_create_match(f) }, { res, mode => distilled.json_body<Refund>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -7495,6 +7682,7 @@ pub fn refunds_list(req: RefundsListRequest) -> ListResourceRefund
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Polar.RefundsList", method: "Polar/RefundsList", system: "polar-api", attributes: [("url.template", .Str("/v1/refunds/"))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.told(req.id)), ("organization_id", distilled.told(req.organization_id)), ("order_id", distilled.told(req.order_id)), ("subscription_id", distilled.told(req.subscription_id)), ("customer_id", distilled.told(req.customer_id)), ("external_customer_id", distilled.told(req.external_customer_id)), ("succeeded", distilled.told(req.succeeded)), ("page", distilled.told(req.page)), ("limit", distilled.told(req.limit)), ("sorting", distilled.told(req.sorting))], [], [], []) }
     match move distilled.execute(op, to, call, { f => refunds_list_match(f) }, { res, mode => distilled.json_body<ListResourceRefund>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -7560,6 +7748,7 @@ pub fn subscriptions_create(req: SubscriptionsCreateRequest) -> Subscription
     let content = if data.len() == 0 { http.ClientBody.Json { data: "{}" } } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Polar.SubscriptionsCreate", method: "Polar/SubscriptionsCreate", system: "polar-api", attributes: [("url.template", .Str("/v1/subscriptions/"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => subscriptions_create_match(f) }, { res, mode => distilled.json_body<Subscription>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -7586,6 +7775,7 @@ pub fn subscriptions_get(req: SubscriptionsGetRequest) -> Subscription
     distilled.push_label(mut target, "id", req.id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Polar.SubscriptionsGet", method: "Polar/SubscriptionsGet", system: "polar-api", attributes: [("url.template", .Str("/v1/subscriptions/{id}")), ("polar.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => subscriptions_get_match(f) }, { res, mode => distilled.json_body<Subscription>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -7669,6 +7859,7 @@ pub fn subscriptions_list(req: SubscriptionsListRequest) -> ListResourceSubscrip
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Polar.SubscriptionsList", method: "Polar/SubscriptionsList", system: "polar-api", attributes: [("url.template", .Str("/v1/subscriptions/"))] })
+    if distilled.Telemetry.verbose() { op.tell([("organization_id", distilled.told(req.organization_id)), ("product_id", distilled.told(req.product_id)), ("external_product_id", distilled.told(req.external_product_id)), ("customer_id", distilled.told(req.customer_id)), ("external_customer_id", distilled.told(req.external_customer_id)), ("discount_id", distilled.told(req.discount_id)), ("active", distilled.told(req.active)), ("status", distilled.told(req.status)), ("cancel_at_period_end", distilled.told(req.cancel_at_period_end)), ("customer_cancellation_reason", distilled.told(req.customer_cancellation_reason)), ("canceled_at_after", distilled.told(req.canceled_at_after)), ("canceled_at_before", distilled.told(req.canceled_at_before)), ("started_after", distilled.told(req.started_after)), ("started_before", distilled.told(req.started_before)), ("query", distilled.told(req.query)), ("catalog_migration_id", distilled.told(req.catalog_migration_id)), ("page", distilled.told(req.page)), ("limit", distilled.told(req.limit)), ("sorting", distilled.told(req.sorting)), ("metadata", distilled.told(req.metadata))], [], [], []) }
     match move distilled.execute(op, to, call, { f => subscriptions_list_match(f) }, { res, mode => distilled.json_body<ListResourceSubscription>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -7730,6 +7921,7 @@ pub fn subscriptions_revoke(req: SubscriptionsRevokeRequest) -> Subscription
     distilled.push_label(mut target, "id", req.id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Polar.SubscriptionsRevoke", method: "Polar/SubscriptionsRevoke", system: "polar-api", attributes: [("url.template", .Str("/v1/subscriptions/{id}")), ("polar.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => subscriptions_revoke_match(f) }, { res, mode => distilled.json_body<Subscription>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -7762,6 +7954,7 @@ pub fn subscriptions_update(req: SubscriptionsUpdateRequest) -> Subscription
     let content = if data.len() == 0 { http.ClientBody.Json { data: "{}" } } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Polar.SubscriptionsUpdate", method: "Polar/SubscriptionsUpdate", system: "polar-api", attributes: [("url.template", .Str("/v1/subscriptions/{id}")), ("polar.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => subscriptions_update_match(f) }, { res, mode => distilled.json_body<Subscription>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -7811,6 +8004,7 @@ pub fn update_checkouts_client(req: UpdateCheckoutsClientRequest) -> CheckoutPub
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Polar.UpdateCheckoutsClient", method: "Polar/UpdateCheckoutsClient", system: "polar-api", attributes: [("url.template", .Str("/v1/checkouts/client/{client_secret}")), ("polar.client_secret", .Str(req.client_secret.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("client_secret", distilled.to_value(req.client_secret))], [], ["client_secret"], []) }
     match move distilled.execute(op, to, call, { f => update_checkouts_client_match(f) }, { res, mode => distilled.json_body<CheckoutPublic>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -7837,6 +8031,7 @@ pub fn update_customer_portal_customers_check_email(req: UpdateCustomerPortalCus
     distilled.push_query(mut target, "token", "${req.token.expose()}")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Polar.UpdateCustomerPortalCustomersCheckEmail", method: "Polar/UpdateCustomerPortalCustomersCheckEmail", system: "polar-api", attributes: [("url.template", .Str("/v1/customer-portal/customers/me/email-update/check"))] })
+    if distilled.Telemetry.verbose() { op.tell([("token", distilled.told_secret(true))], ["token"], [], []) }
     match move distilled.execute(op, to, call, { f => update_customer_portal_customers_check_email_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -7865,6 +8060,7 @@ pub fn update_customer_portal_customers_request_email(req: UpdateCustomerPortalC
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Polar.UpdateCustomerPortalCustomersRequestEmail", method: "Polar/UpdateCustomerPortalCustomersRequestEmail", system: "polar-api", attributes: [("url.template", .Str("/v1/customer-portal/customers/me/email-update/request"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_customer_portal_customers_request_email_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -7893,6 +8089,7 @@ pub fn update_customer_portal_customers_verify_email(req: UpdateCustomerPortalCu
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Polar.UpdateCustomerPortalCustomersVerifyEmail", method: "Polar/UpdateCustomerPortalCustomersVerifyEmail", system: "polar-api", attributes: [("url.template", .Str("/v1/customer-portal/customers/me/email-update/verify"))] })
+    if distilled.Telemetry.verbose() { op.tell([], ["token"], ["token"], []) }
     match move distilled.execute(op, to, call, { f => update_customer_portal_customers_verify_email_match(f) }, { res, mode => distilled.json_body<CustomerEmailUpdateVerifyResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -7927,6 +8124,7 @@ pub fn webhooks_create_webhook_endpoint(req: WebhooksCreateWebhookEndpointReques
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Polar.WebhooksCreateWebhookEndpoint", method: "Polar/WebhooksCreateWebhookEndpoint", system: "polar-api", attributes: [("url.template", .Str("/v1/webhooks/endpoints"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], ["secret"], []) }
     match move distilled.execute(op, to, call, { f => webhooks_create_webhook_endpoint_match(f) }, { res, mode => distilled.json_body<WebhookEndpointWithSecret>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -7951,6 +8149,7 @@ pub fn webhooks_delete_webhook_endpoint(req: WebhooksDeleteWebhookEndpointReques
     distilled.push_label(mut target, "id", req.id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Polar.WebhooksDeleteWebhookEndpoint", method: "Polar/WebhooksDeleteWebhookEndpoint", system: "polar-api", attributes: [("url.template", .Str("/v1/webhooks/endpoints/{id}")), ("polar.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => webhooks_delete_webhook_endpoint_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -7976,6 +8175,7 @@ pub fn webhooks_get_webhook_endpoint(req: WebhooksGetWebhookEndpointRequest) -> 
     distilled.push_label(mut target, "id", req.id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Polar.WebhooksGetWebhookEndpoint", method: "Polar/WebhooksGetWebhookEndpoint", system: "polar-api", attributes: [("url.template", .Str("/v1/webhooks/endpoints/{id}")), ("polar.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => webhooks_get_webhook_endpoint_match(f) }, { res, mode => distilled.json_body<WebhookEndpoint>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -8027,6 +8227,7 @@ pub fn webhooks_list_webhook_deliveries(req: WebhooksListWebhookDeliveriesReques
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Polar.WebhooksListWebhookDeliveries", method: "Polar/WebhooksListWebhookDeliveries", system: "polar-api", attributes: [("url.template", .Str("/v1/webhooks/deliveries"))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint_id", distilled.told(req.endpoint_id)), ("start_timestamp", distilled.told(req.start_timestamp)), ("end_timestamp", distilled.told(req.end_timestamp)), ("succeeded", distilled.told(req.succeeded)), ("query", distilled.told(req.query)), ("http_code_class", distilled.told(req.http_code_class)), ("event_type", distilled.told(req.event_type)), ("page", distilled.told(req.page)), ("limit", distilled.told(req.limit))], [], [], []) }
     match move distilled.execute(op, to, call, { f => webhooks_list_webhook_deliveries_match(f) }, { res, mode => distilled.json_body<ListResourceWebhookDelivery>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -8095,6 +8296,7 @@ pub fn webhooks_list_webhook_endpoints(req: WebhooksListWebhookEndpointsRequest)
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Polar.WebhooksListWebhookEndpoints", method: "Polar/WebhooksListWebhookEndpoints", system: "polar-api", attributes: [("url.template", .Str("/v1/webhooks/endpoints"))] })
+    if distilled.Telemetry.verbose() { op.tell([("organization_id", distilled.told(req.organization_id)), ("format", distilled.told(req.format)), ("page", distilled.told(req.page)), ("limit", distilled.told(req.limit))], [], [], []) }
     match move distilled.execute(op, to, call, { f => webhooks_list_webhook_endpoints_match(f) }, { res, mode => distilled.json_body<ListResourceWebhookEndpoint>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -8155,6 +8357,7 @@ pub fn webhooks_redeliver_webhook_event(req: WebhooksRedeliverWebhookEventReques
     target.push("/redeliver")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Polar.WebhooksRedeliverWebhookEvent", method: "Polar/WebhooksRedeliverWebhookEvent", system: "polar-api", attributes: [("url.template", .Str("/v1/webhooks/events/{id}/redeliver")), ("polar.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => webhooks_redeliver_webhook_event_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -8182,6 +8385,7 @@ pub fn webhooks_reset_webhook_endpoint_secret(req: WebhooksResetWebhookEndpointS
     target.push("/secret")
     let call = distilled.Call { method: http.Method.Patch, target }
     let op = described(distilled.Operation { name: "Polar.WebhooksResetWebhookEndpointSecret", method: "Polar/WebhooksResetWebhookEndpointSecret", system: "polar-api", attributes: [("url.template", .Str("/v1/webhooks/endpoints/{id}/secret")), ("polar.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], ["secret"], []) }
     match move distilled.execute(op, to, call, { f => webhooks_reset_webhook_endpoint_secret_match(f) }, { res, mode => distilled.json_body<WebhookEndpointWithSecret>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -8218,6 +8422,7 @@ pub fn webhooks_update_webhook_endpoint(req: WebhooksUpdateWebhookEndpointReques
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Polar.WebhooksUpdateWebhookEndpoint", method: "Polar/WebhooksUpdateWebhookEndpoint", system: "polar-api", attributes: [("url.template", .Str("/v1/webhooks/endpoints/{id}")), ("polar.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => webhooks_update_webhook_endpoint_match(f) }, { res, mode => distilled.json_body<WebhookEndpoint>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

@@ -28,6 +28,7 @@ pub fn create_vault_provider(req: CreateVaultProviderRequest) -> std.json.Value
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Dokploy.CreateVaultProvider", method: "VaultProvider/CreateVaultProvider", system: "dokploy-api", attributes: [("url.template", .Str("/vaultProvider.create"))] })
+    if distilled.Telemetry.verbose() { op.tell([], ["accessKeyId", "clientSecret", "secretAccessKey", "secretKey", "serviceToken", "token"], [], []) }
     match move distilled.execute(op, to, call, { f => create_vault_provider_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -57,6 +58,7 @@ pub fn delete_vault_provider(req: DeleteVaultProviderRequest) -> std.json.Value
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Dokploy.DeleteVaultProvider", method: "VaultProvider/DeleteVaultProvider", system: "dokploy-api", attributes: [("url.template", .Str("/vaultProvider.remove"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_vault_provider_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -82,6 +84,7 @@ pub fn get_vault_provider(req: GetVaultProviderRequest) -> std.json.Value
     distilled.push_query(mut target, "vaultProviderId", req.vault_provider_id)
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Dokploy.GetVaultProvider", method: "VaultProvider/GetVaultProvider", system: "dokploy-api", attributes: [("url.template", .Str("/vaultProvider.one"))] })
+    if distilled.Telemetry.verbose() { op.tell([("vaultProviderId", distilled.to_value(req.vault_provider_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_vault_provider_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -107,6 +110,7 @@ pub fn list_vault_providers(req: ListVaultProvidersRequest) -> std.json.Value
     let target: str = "/vaultProvider.all"
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Dokploy.ListVaultProviders", method: "VaultProvider/ListVaultProviders", system: "dokploy-api", attributes: [("url.template", .Str("/vaultProvider.all"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_vault_providers_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -137,6 +141,7 @@ pub fn list_vault_provider_secret_names(req: ListVaultProviderSecretNamesRequest
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Dokploy.ListVaultProviderSecretNames", method: "VaultProvider/ListVaultProviderSecretNames", system: "dokploy-api", attributes: [("url.template", .Str("/vaultProvider.listSecretNames"))] })
+    if distilled.Telemetry.verbose() { op.tell([("vaultProviderId", distilled.to_value(req.vault_provider_id)), ("projectId", distilled.to_value(req.project_id)), ("environmentId", distilled.told(req.environment_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_vault_provider_secret_names_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -168,6 +173,7 @@ pub fn test_vault_provider_connection(req: TestVaultProviderConnectionRequest) -
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Dokploy.TestVaultProviderConnection", method: "VaultProvider/TestVaultProviderConnection", system: "dokploy-api", attributes: [("url.template", .Str("/vaultProvider.testConnection"))] })
+    if distilled.Telemetry.verbose() { op.tell([], ["accessKeyId", "clientSecret", "secretAccessKey", "secretKey", "serviceToken", "token"], [], []) }
     match move distilled.execute(op, to, call, { f => test_vault_provider_connection_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -200,6 +206,7 @@ pub fn update_vault_provider(req: UpdateVaultProviderRequest) -> std.json.Value
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Dokploy.UpdateVaultProvider", method: "VaultProvider/UpdateVaultProvider", system: "dokploy-api", attributes: [("url.template", .Str("/vaultProvider.update"))] })
+    if distilled.Telemetry.verbose() { op.tell([], ["accessKeyId", "clientSecret", "secretAccessKey", "secretKey", "serviceToken", "token"], [], []) }
     match move distilled.execute(op, to, call, { f => update_vault_provider_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

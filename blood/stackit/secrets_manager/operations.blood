@@ -32,6 +32,7 @@ pub fn create_acl(req: CreateACLRequest) -> ACL
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "STACKIT.CreateACL", method: "SecretsManager/CreateACL", system: "stackit-api", attributes: [("url.template", .Str("/v1/projects/{projectId}/instances/{instanceId}/acls")), ("stackit.project_id", .Str(req.project_id.clone())), ("stackit.instance_id", .Str(req.instance_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("projectId", distilled.to_value(req.project_id)), ("instanceId", distilled.to_value(req.instance_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_acl_match(f) }, { res, mode => distilled.json_body<ACL>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -71,6 +72,7 @@ pub fn create_approle(req: CreateApproleRequest) -> Approle
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "STACKIT.CreateApprole", method: "SecretsManager/CreateApprole", system: "stackit-api", attributes: [("url.template", .Str("/v1/projects/{projectId}/instances/{instanceId}/approles")), ("stackit.project_id", .Str(req.project_id.clone())), ("stackit.instance_id", .Str(req.instance_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("projectId", distilled.to_value(req.project_id)), ("instanceId", distilled.to_value(req.instance_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_approle_match(f) }, { res, mode => distilled.json_body<Approle>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -108,6 +110,7 @@ pub fn create_approle_secret_id(req: CreateApproleSecretIdRequest) -> ApproleSec
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "STACKIT.CreateApproleSecretId", method: "SecretsManager/CreateApproleSecretId", system: "stackit-api", attributes: [("url.template", .Str("/v1/projects/{projectId}/instances/{instanceId}/approles/{roleId}/secretids")), ("stackit.project_id", .Str(req.project_id.clone())), ("stackit.instance_id", .Str(req.instance_id.clone())), ("stackit.role_id", .Str(req.role_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("projectId", distilled.to_value(req.project_id)), ("instanceId", distilled.to_value(req.instance_id)), ("roleId", distilled.to_value(req.role_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_approle_secret_id_match(f) }, { res, mode => distilled.json_body<ApproleSecret>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -140,6 +143,7 @@ pub fn create_instance(req: CreateInstanceRequest) -> Instance
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "STACKIT.CreateInstance", method: "SecretsManager/CreateInstance", system: "stackit-api", attributes: [("url.template", .Str("/v1/projects/{projectId}/instances")), ("stackit.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("projectId", distilled.to_value(req.project_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_instance_match(f) }, { res, mode => distilled.json_body<Instance>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -175,6 +179,7 @@ pub fn create_user(req: CreateUserRequest) -> User
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "STACKIT.CreateUser", method: "SecretsManager/CreateUser", system: "stackit-api", attributes: [("url.template", .Str("/v1/projects/{projectId}/instances/{instanceId}/users")), ("stackit.project_id", .Str(req.project_id.clone())), ("stackit.instance_id", .Str(req.instance_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("projectId", distilled.to_value(req.project_id)), ("instanceId", distilled.to_value(req.instance_id))], [], ["password"], []) }
     match move distilled.execute(op, to, call, { f => create_user_match(f) }, { res, mode => distilled.json_body<User>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -205,6 +210,7 @@ pub fn delete_acl(req: DeleteACLRequest) -> ()
     distilled.push_label(mut target, "aclId", req.acl_id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "STACKIT.DeleteACL", method: "SecretsManager/DeleteACL", system: "stackit-api", attributes: [("url.template", .Str("/v1/projects/{projectId}/instances/{instanceId}/acls/{aclId}")), ("stackit.project_id", .Str(req.project_id.clone())), ("stackit.instance_id", .Str(req.instance_id.clone())), ("stackit.acl_id", .Str(req.acl_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("projectId", distilled.to_value(req.project_id)), ("instanceId", distilled.to_value(req.instance_id)), ("aclId", distilled.to_value(req.acl_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_acl_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -234,6 +240,7 @@ pub fn delete_approle(req: DeleteApproleRequest) -> ()
     distilled.push_label(mut target, "roleId", req.role_id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "STACKIT.DeleteApprole", method: "SecretsManager/DeleteApprole", system: "stackit-api", attributes: [("url.template", .Str("/v1/projects/{projectId}/instances/{instanceId}/approles/{roleId}")), ("stackit.project_id", .Str(req.project_id.clone())), ("stackit.instance_id", .Str(req.instance_id.clone())), ("stackit.role_id", .Str(req.role_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("projectId", distilled.to_value(req.project_id)), ("instanceId", distilled.to_value(req.instance_id)), ("roleId", distilled.to_value(req.role_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_approle_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -267,6 +274,7 @@ pub fn delete_approle_secret_id(req: DeleteApproleSecretIdRequest) -> ()
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/v1/projects/{projectId}/instances/{instanceId}/approles/{roleId}/secretids/{secretIdVersion}")), ("stackit.project_id", .Str(req.project_id.clone())), ("stackit.instance_id", .Str(req.instance_id.clone())), ("stackit.role_id", .Str(req.role_id.clone()))]
     distilled.set_fact(mut facts, "stackit.secret_id_version", .Int(req.secret_id_version))
     let op = described(distilled.Operation { name: "STACKIT.DeleteApproleSecretId", method: "SecretsManager/DeleteApproleSecretId", system: "stackit-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("projectId", distilled.to_value(req.project_id)), ("instanceId", distilled.to_value(req.instance_id)), ("roleId", distilled.to_value(req.role_id)), ("secretIdVersion", distilled.to_value(req.secret_id_version))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_approle_secret_id_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -294,6 +302,7 @@ pub fn delete_instance(req: DeleteInstanceRequest) -> ()
     distilled.push_label(mut target, "instanceId", req.instance_id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "STACKIT.DeleteInstance", method: "SecretsManager/DeleteInstance", system: "stackit-api", attributes: [("url.template", .Str("/v1/projects/{projectId}/instances/{instanceId}")), ("stackit.project_id", .Str(req.project_id.clone())), ("stackit.instance_id", .Str(req.instance_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("projectId", distilled.to_value(req.project_id)), ("instanceId", distilled.to_value(req.instance_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_instance_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -323,6 +332,7 @@ pub fn delete_user(req: DeleteUserRequest) -> ()
     distilled.push_label(mut target, "userId", req.user_id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "STACKIT.DeleteUser", method: "SecretsManager/DeleteUser", system: "stackit-api", attributes: [("url.template", .Str("/v1/projects/{projectId}/instances/{instanceId}/users/{userId}")), ("stackit.project_id", .Str(req.project_id.clone())), ("stackit.instance_id", .Str(req.instance_id.clone())), ("stackit.user_id", .Str(req.user_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("projectId", distilled.to_value(req.project_id)), ("instanceId", distilled.to_value(req.instance_id)), ("userId", distilled.to_value(req.user_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_user_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -352,6 +362,7 @@ pub fn get_acl(req: GetACLRequest) -> ACL
     distilled.push_label(mut target, "aclId", req.acl_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "STACKIT.GetACL", method: "SecretsManager/GetACL", system: "stackit-api", attributes: [("url.template", .Str("/v1/projects/{projectId}/instances/{instanceId}/acls/{aclId}")), ("stackit.project_id", .Str(req.project_id.clone())), ("stackit.instance_id", .Str(req.instance_id.clone())), ("stackit.acl_id", .Str(req.acl_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("projectId", distilled.to_value(req.project_id)), ("instanceId", distilled.to_value(req.instance_id)), ("aclId", distilled.to_value(req.acl_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_acl_match(f) }, { res, mode => distilled.json_body<ACL>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -381,6 +392,7 @@ pub fn get_approle(req: GetApproleRequest) -> Approle
     distilled.push_label(mut target, "roleId", req.role_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "STACKIT.GetApprole", method: "SecretsManager/GetApprole", system: "stackit-api", attributes: [("url.template", .Str("/v1/projects/{projectId}/instances/{instanceId}/approles/{roleId}")), ("stackit.project_id", .Str(req.project_id.clone())), ("stackit.instance_id", .Str(req.instance_id.clone())), ("stackit.role_id", .Str(req.role_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("projectId", distilled.to_value(req.project_id)), ("instanceId", distilled.to_value(req.instance_id)), ("roleId", distilled.to_value(req.role_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_approle_match(f) }, { res, mode => distilled.json_body<Approle>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -409,6 +421,7 @@ pub fn get_approles(req: GetApprolesRequest) -> ApproleList
     target.push("/approles")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "STACKIT.GetApproles", method: "SecretsManager/GetApproles", system: "stackit-api", attributes: [("url.template", .Str("/v1/projects/{projectId}/instances/{instanceId}/approles")), ("stackit.project_id", .Str(req.project_id.clone())), ("stackit.instance_id", .Str(req.instance_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("projectId", distilled.to_value(req.project_id)), ("instanceId", distilled.to_value(req.instance_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_approles_match(f) }, { res, mode => distilled.json_body<ApproleList>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -442,6 +455,7 @@ pub fn get_approle_secret_id(req: GetApproleSecretIdRequest) -> ApproleSecret
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/v1/projects/{projectId}/instances/{instanceId}/approles/{roleId}/secretids/{secretIdVersion}")), ("stackit.project_id", .Str(req.project_id.clone())), ("stackit.instance_id", .Str(req.instance_id.clone())), ("stackit.role_id", .Str(req.role_id.clone()))]
     distilled.set_fact(mut facts, "stackit.secret_id_version", .Int(req.secret_id_version))
     let op = described(distilled.Operation { name: "STACKIT.GetApproleSecretId", method: "SecretsManager/GetApproleSecretId", system: "stackit-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("projectId", distilled.to_value(req.project_id)), ("instanceId", distilled.to_value(req.instance_id)), ("roleId", distilled.to_value(req.role_id)), ("secretIdVersion", distilled.to_value(req.secret_id_version))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_approle_secret_id_match(f) }, { res, mode => distilled.json_body<ApproleSecret>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -469,6 +483,7 @@ pub fn get_instance(req: GetInstanceRequest) -> Instance
     distilled.push_label(mut target, "instanceId", req.instance_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "STACKIT.GetInstance", method: "SecretsManager/GetInstance", system: "stackit-api", attributes: [("url.template", .Str("/v1/projects/{projectId}/instances/{instanceId}")), ("stackit.project_id", .Str(req.project_id.clone())), ("stackit.instance_id", .Str(req.instance_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("projectId", distilled.to_value(req.project_id)), ("instanceId", distilled.to_value(req.instance_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_instance_match(f) }, { res, mode => distilled.json_body<Instance>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -498,6 +513,7 @@ pub fn get_user(req: GetUserRequest) -> User
     distilled.push_label(mut target, "userId", req.user_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "STACKIT.GetUser", method: "SecretsManager/GetUser", system: "stackit-api", attributes: [("url.template", .Str("/v1/projects/{projectId}/instances/{instanceId}/users/{userId}")), ("stackit.project_id", .Str(req.project_id.clone())), ("stackit.instance_id", .Str(req.instance_id.clone())), ("stackit.user_id", .Str(req.user_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("projectId", distilled.to_value(req.project_id)), ("instanceId", distilled.to_value(req.instance_id)), ("userId", distilled.to_value(req.user_id))], [], ["password"], []) }
     match move distilled.execute(op, to, call, { f => get_user_match(f) }, { res, mode => distilled.json_body<User>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -526,6 +542,7 @@ pub fn list_ac_ls(req: ListACLsRequest) -> ListACLsResponse
     target.push("/acls")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "STACKIT.ListACLs", method: "SecretsManager/ListACLs", system: "stackit-api", attributes: [("url.template", .Str("/v1/projects/{projectId}/instances/{instanceId}/acls")), ("stackit.project_id", .Str(req.project_id.clone())), ("stackit.instance_id", .Str(req.instance_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("projectId", distilled.to_value(req.project_id)), ("instanceId", distilled.to_value(req.instance_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_ac_ls_match(f) }, { res, mode => distilled.json_body<ListACLsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -556,6 +573,7 @@ pub fn list_approle_secret_ids(req: ListApproleSecretIdsRequest) -> ApproleSecre
     target.push("/secretids")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "STACKIT.ListApproleSecretIds", method: "SecretsManager/ListApproleSecretIds", system: "stackit-api", attributes: [("url.template", .Str("/v1/projects/{projectId}/instances/{instanceId}/approles/{roleId}/secretids")), ("stackit.project_id", .Str(req.project_id.clone())), ("stackit.instance_id", .Str(req.instance_id.clone())), ("stackit.role_id", .Str(req.role_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("projectId", distilled.to_value(req.project_id)), ("instanceId", distilled.to_value(req.instance_id)), ("roleId", distilled.to_value(req.role_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_approle_secret_ids_match(f) }, { res, mode => distilled.json_body<ApproleSecretList>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -581,6 +599,7 @@ pub fn list_instances(req: ListInstancesRequest) -> ListInstancesResponse
     target.push("/instances")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "STACKIT.ListInstances", method: "SecretsManager/ListInstances", system: "stackit-api", attributes: [("url.template", .Str("/v1/projects/{projectId}/instances")), ("stackit.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("projectId", distilled.to_value(req.project_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_instances_match(f) }, { res, mode => distilled.json_body<ListInstancesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -608,6 +627,7 @@ pub fn list_users(req: ListUsersRequest) -> ListUsersResponse
     target.push("/users")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "STACKIT.ListUsers", method: "SecretsManager/ListUsers", system: "stackit-api", attributes: [("url.template", .Str("/v1/projects/{projectId}/instances/{instanceId}/users")), ("stackit.project_id", .Str(req.project_id.clone())), ("stackit.instance_id", .Str(req.instance_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("projectId", distilled.to_value(req.project_id)), ("instanceId", distilled.to_value(req.instance_id))], [], ["password"], []) }
     match move distilled.execute(op, to, call, { f => list_users_match(f) }, { res, mode => distilled.json_body<ListUsersResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -643,6 +663,7 @@ pub fn update_acl(req: UpdateACLRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "STACKIT.UpdateACL", method: "SecretsManager/UpdateACL", system: "stackit-api", attributes: [("url.template", .Str("/v1/projects/{projectId}/instances/{instanceId}/acls/{aclId}")), ("stackit.project_id", .Str(req.project_id.clone())), ("stackit.instance_id", .Str(req.instance_id.clone())), ("stackit.acl_id", .Str(req.acl_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("projectId", distilled.to_value(req.project_id)), ("instanceId", distilled.to_value(req.instance_id)), ("aclId", distilled.to_value(req.acl_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_acl_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -678,6 +699,7 @@ pub fn update_ac_ls(req: UpdateACLsRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "STACKIT.UpdateACLs", method: "SecretsManager/UpdateACLs", system: "stackit-api", attributes: [("url.template", .Str("/v1/projects/{projectId}/instances/{instanceId}/acls")), ("stackit.project_id", .Str(req.project_id.clone())), ("stackit.instance_id", .Str(req.instance_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("projectId", distilled.to_value(req.project_id)), ("instanceId", distilled.to_value(req.instance_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_ac_ls_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -717,6 +739,7 @@ pub fn update_approle(req: UpdateApproleRequest) -> Approle
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "STACKIT.UpdateApprole", method: "SecretsManager/UpdateApprole", system: "stackit-api", attributes: [("url.template", .Str("/v1/projects/{projectId}/instances/{instanceId}/approles/{roleId}")), ("stackit.project_id", .Str(req.project_id.clone())), ("stackit.instance_id", .Str(req.instance_id.clone())), ("stackit.role_id", .Str(req.role_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("projectId", distilled.to_value(req.project_id)), ("instanceId", distilled.to_value(req.instance_id)), ("roleId", distilled.to_value(req.role_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_approle_match(f) }, { res, mode => distilled.json_body<Approle>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -756,6 +779,7 @@ pub fn update_approle_secret_id(req: UpdateApproleSecretIdRequest) -> ApproleSec
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/v1/projects/{projectId}/instances/{instanceId}/approles/{roleId}/secretids/{secretIdVersion}")), ("stackit.project_id", .Str(req.project_id.clone())), ("stackit.instance_id", .Str(req.instance_id.clone())), ("stackit.role_id", .Str(req.role_id.clone()))]
     distilled.set_fact(mut facts, "stackit.secret_id_version", .Int(req.secret_id_version))
     let op = described(distilled.Operation { name: "STACKIT.UpdateApproleSecretId", method: "SecretsManager/UpdateApproleSecretId", system: "stackit-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("projectId", distilled.to_value(req.project_id)), ("instanceId", distilled.to_value(req.instance_id)), ("roleId", distilled.to_value(req.role_id)), ("secretIdVersion", distilled.to_value(req.secret_id_version))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_approle_secret_id_match(f) }, { res, mode => distilled.json_body<ApproleSecret>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -791,6 +815,7 @@ pub fn update_instance(req: UpdateInstanceRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "STACKIT.UpdateInstance", method: "SecretsManager/UpdateInstance", system: "stackit-api", attributes: [("url.template", .Str("/v1/projects/{projectId}/instances/{instanceId}")), ("stackit.project_id", .Str(req.project_id.clone())), ("stackit.instance_id", .Str(req.instance_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("projectId", distilled.to_value(req.project_id)), ("instanceId", distilled.to_value(req.instance_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_instance_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -828,6 +853,7 @@ pub fn update_user(req: UpdateUserRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "STACKIT.UpdateUser", method: "SecretsManager/UpdateUser", system: "stackit-api", attributes: [("url.template", .Str("/v1/projects/{projectId}/instances/{instanceId}/users/{userId}")), ("stackit.project_id", .Str(req.project_id.clone())), ("stackit.instance_id", .Str(req.instance_id.clone())), ("stackit.user_id", .Str(req.user_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("projectId", distilled.to_value(req.project_id)), ("instanceId", distilled.to_value(req.instance_id)), ("userId", distilled.to_value(req.user_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_user_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

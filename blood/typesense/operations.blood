@@ -16,6 +16,7 @@ pub fn clear_cache(req: ClearCacheRequest) -> SuccessStatus
     let target: str = "/operations/cache/clear"
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Typesense.ClearCache", method: "Typesense/ClearCache", system: "typesense-api", attributes: [("url.template", .Str("/operations/cache/clear"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => typesense.api_match(f) }, { res, mode => distilled.json_body<SuccessStatus>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail typesense.api_error(found.id, failure)
@@ -34,6 +35,7 @@ pub fn compact_db(req: CompactDbRequest) -> SuccessStatus
     let target: str = "/operations/db/compact"
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Typesense.CompactDb", method: "Typesense/CompactDb", system: "typesense-api", attributes: [("url.template", .Str("/operations/db/compact"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => typesense.api_match(f) }, { res, mode => distilled.json_body<SuccessStatus>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail typesense.api_error(found.id, failure)
@@ -62,6 +64,7 @@ pub fn create_analytics_event(req: CreateAnalyticsEventRequest) -> AnalyticsEven
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Typesense.CreateAnalyticsEvent", method: "Typesense/CreateAnalyticsEvent", system: "typesense-api", attributes: [("url.template", .Str("/analytics/events"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_analytics_event_match(f) }, { res, mode => distilled.json_body<AnalyticsEventCreateResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -88,6 +91,7 @@ pub fn create_analytics_rule(req: CreateAnalyticsRuleRequest) -> CreateAnalytics
     let content = if data.len() == 0 { http.ClientBody.Json { data: "{}" } } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Typesense.CreateAnalyticsRule", method: "Typesense/CreateAnalyticsRule", system: "typesense-api", attributes: [("url.template", .Str("/analytics/rules"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_analytics_rule_match(f) }, { res, mode => distilled.json_body<CreateAnalyticsRuleResponseBody>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -133,6 +137,7 @@ pub fn create_collection(req: CreateCollectionRequest) -> CreateCollectionRespon
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Typesense.CreateCollection", method: "Typesense/CreateCollection", system: "typesense-api", attributes: [("url.template", .Str("/collections"))] })
+    if distilled.Telemetry.verbose() { op.tell([("src_name", distilled.told(req.src_name)), ("copy_documents", distilled.told(req.copy_documents))], ["access_token", "api_key", "client_secret", "private_key", "refresh_token"], ["access_token", "api_key", "client_secret", "private_key", "refresh_token"], []) }
     match move distilled.execute(op, to, call, { f => create_collection_match(f) }, { res, mode => distilled.json_body<CreateCollectionResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -173,6 +178,7 @@ pub fn create_conversation_model(req: CreateConversationModelRequest) -> CreateC
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Typesense.CreateConversationModel", method: "Typesense/CreateConversationModel", system: "typesense-api", attributes: [("url.template", .Str("/conversations/models"))] })
+    if distilled.Telemetry.verbose() { op.tell([], ["api_key"], ["api_key"], []) }
     match move distilled.execute(op, to, call, { f => create_conversation_model_match(f) }, { res, mode => distilled.json_body<CreateConversationModelResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -209,6 +215,7 @@ pub fn create_key(req: CreateKeyRequest) -> CreateKeyResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Typesense.CreateKey", method: "Typesense/CreateKey", system: "typesense-api", attributes: [("url.template", .Str("/keys"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_key_match(f) }, { res, mode => distilled.json_body<CreateKeyResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -258,6 +265,7 @@ pub fn create_nl_search_model(req: CreateNLSearchModelRequest) -> CreateNLSearch
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Typesense.CreateNLSearchModel", method: "Typesense/CreateNLSearchModel", system: "typesense-api", attributes: [("url.template", .Str("/nl_search_models"))] })
+    if distilled.Telemetry.verbose() { op.tell([], ["access_token", "api_key", "client_secret", "private_key", "refresh_token"], ["access_token", "api_key", "client_secret", "private_key", "refresh_token"], []) }
     match move distilled.execute(op, to, call, { f => create_nl_search_model_match(f) }, { res, mode => distilled.json_body<CreateNLSearchModelResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -275,6 +283,7 @@ pub fn debug(req: DebugRequest) -> DebugResponse
     let target: str = "/debug"
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Typesense.Debug", method: "Typesense/Debug", system: "typesense-api", attributes: [("url.template", .Str("/debug"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => typesense.api_match(f) }, { res, mode => distilled.json_body<DebugResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail typesense.api_error(found.id, failure)
@@ -295,6 +304,7 @@ pub fn delete_alias(req: DeleteAliasRequest) -> CollectionAlias
     distilled.push_label(mut target, "aliasName", req.alias_name)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Typesense.DeleteAlias", method: "Typesense/DeleteAlias", system: "typesense-api", attributes: [("url.template", .Str("/aliases/{aliasName}")), ("typesense.alias_name", .Str(req.alias_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("aliasName", distilled.to_value(req.alias_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_alias_match(f) }, { res, mode => distilled.json_body<CollectionAlias>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -318,6 +328,7 @@ pub fn delete_analytics_rule(req: DeleteAnalyticsRuleRequest) -> DeleteAnalytics
     distilled.push_label(mut target, "ruleName", req.rule_name)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Typesense.DeleteAnalyticsRule", method: "Typesense/DeleteAnalyticsRule", system: "typesense-api", attributes: [("url.template", .Str("/analytics/rules/{ruleName}")), ("typesense.rule_name", .Str(req.rule_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("ruleName", distilled.to_value(req.rule_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_analytics_rule_match(f) }, { res, mode => distilled.json_body<DeleteAnalyticsRuleResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -345,6 +356,7 @@ pub fn delete_collection(req: DeleteCollectionRequest) -> DeleteCollectionRespon
     }
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Typesense.DeleteCollection", method: "Typesense/DeleteCollection", system: "typesense-api", attributes: [("url.template", .Str("/collections/{collectionName}")), ("typesense.collection_name", .Str(req.collection_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("collectionName", distilled.to_value(req.collection_name)), ("compact_store", distilled.told(req.compact_store))], [], ["access_token", "api_key", "client_secret", "private_key", "refresh_token"], []) }
     match move distilled.execute(op, to, call, { f => delete_collection_match(f) }, { res, mode => distilled.json_body<DeleteCollectionResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -368,6 +380,7 @@ pub fn delete_conversation_model(req: DeleteConversationModelRequest) -> DeleteC
     distilled.push_label(mut target, "modelId", req.model_id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Typesense.DeleteConversationModel", method: "Typesense/DeleteConversationModel", system: "typesense-api", attributes: [("url.template", .Str("/conversations/models/{modelId}")), ("typesense.model_id", .Str(req.model_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("modelId", distilled.to_value(req.model_id))], [], ["api_key"], []) }
     match move distilled.execute(op, to, call, { f => delete_conversation_model_match(f) }, { res, mode => distilled.json_body<DeleteConversationModelResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -391,6 +404,7 @@ pub fn delete_curation_set(req: DeleteCurationSetRequest) -> CurationSetDeleteSc
     distilled.push_label(mut target, "curationSetName", req.curation_set_name)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Typesense.DeleteCurationSet", method: "Typesense/DeleteCurationSet", system: "typesense-api", attributes: [("url.template", .Str("/curation_sets/{curationSetName}")), ("typesense.curation_set_name", .Str(req.curation_set_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("curationSetName", distilled.to_value(req.curation_set_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_curation_set_match(f) }, { res, mode => distilled.json_body<CurationSetDeleteSchema>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -416,6 +430,7 @@ pub fn delete_curation_set_item(req: DeleteCurationSetItemRequest) -> CurationIt
     distilled.push_label(mut target, "itemId", req.item_id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Typesense.DeleteCurationSetItem", method: "Typesense/DeleteCurationSetItem", system: "typesense-api", attributes: [("url.template", .Str("/curation_sets/{curationSetName}/items/{itemId}")), ("typesense.curation_set_name", .Str(req.curation_set_name.clone())), ("typesense.item_id", .Str(req.item_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("curationSetName", distilled.to_value(req.curation_set_name)), ("itemId", distilled.to_value(req.item_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_curation_set_item_match(f) }, { res, mode => distilled.json_body<CurationItemDeleteSchema>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -444,6 +459,7 @@ pub fn delete_document(req: DeleteDocumentRequest) -> std.json.Value
     }
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Typesense.DeleteDocument", method: "Typesense/DeleteDocument", system: "typesense-api", attributes: [("url.template", .Str("/collections/{collectionName}/documents/{documentId}")), ("typesense.collection_name", .Str(req.collection_name.clone())), ("typesense.document_id", .Str(req.document_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("collectionName", distilled.to_value(req.collection_name)), ("documentId", distilled.to_value(req.document_id)), ("ignore_not_found", distilled.told(req.ignore_not_found))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_document_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -474,6 +490,7 @@ pub fn delete_documents(req: DeleteDocumentsRequest) -> DeleteDocumentsResponse
     }
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Typesense.DeleteDocuments", method: "Typesense/DeleteDocuments", system: "typesense-api", attributes: [("url.template", .Str("/collections/{collectionName}/documents")), ("typesense.collection_name", .Str(req.collection_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("collectionName", distilled.to_value(req.collection_name)), ("deleteDocumentsParameters", distilled.told(req.delete_documents_parameters))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_documents_match(f) }, { res, mode => distilled.json_body<DeleteDocumentsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -500,6 +517,7 @@ pub fn delete_key(req: DeleteKeyRequest) -> ApiKeyDeleteResponse
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/keys/{keyId}"))]
     distilled.set_fact(mut facts, "typesense.key_id", .Int(req.key_id))
     let op = described(distilled.Operation { name: "Typesense.DeleteKey", method: "Typesense/DeleteKey", system: "typesense-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("keyId", distilled.to_value(req.key_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_key_match(f) }, { res, mode => distilled.json_body<ApiKeyDeleteResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -524,6 +542,7 @@ pub fn delete_nl_search_model(req: DeleteNLSearchModelRequest) -> NLSearchModelD
     distilled.push_label(mut target, "modelId", req.model_id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Typesense.DeleteNLSearchModel", method: "Typesense/DeleteNLSearchModel", system: "typesense-api", attributes: [("url.template", .Str("/nl_search_models/{modelId}")), ("typesense.model_id", .Str(req.model_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("modelId", distilled.to_value(req.model_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_nl_search_model_match(f) }, { res, mode => distilled.json_body<NLSearchModelDeleteSchema>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -547,6 +566,7 @@ pub fn delete_preset(req: DeletePresetRequest) -> PresetDeleteSchema
     distilled.push_label(mut target, "presetId", req.preset_id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Typesense.DeletePreset", method: "Typesense/DeletePreset", system: "typesense-api", attributes: [("url.template", .Str("/presets/{presetId}")), ("typesense.preset_id", .Str(req.preset_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("presetId", distilled.to_value(req.preset_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_preset_match(f) }, { res, mode => distilled.json_body<PresetDeleteSchema>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -570,6 +590,7 @@ pub fn delete_stopwords_set(req: DeleteStopwordsSetRequest) -> DeleteStopwordsSe
     distilled.push_label(mut target, "setId", req.set_id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Typesense.DeleteStopwordsSet", method: "Typesense/DeleteStopwordsSet", system: "typesense-api", attributes: [("url.template", .Str("/stopwords/{setId}")), ("typesense.set_id", .Str(req.set_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("setId", distilled.to_value(req.set_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_stopwords_set_match(f) }, { res, mode => distilled.json_body<DeleteStopwordsSetResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -593,6 +614,7 @@ pub fn delete_synonym_set(req: DeleteSynonymSetRequest) -> SynonymSetDeleteSchem
     distilled.push_label(mut target, "synonymSetName", req.synonym_set_name)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Typesense.DeleteSynonymSet", method: "Typesense/DeleteSynonymSet", system: "typesense-api", attributes: [("url.template", .Str("/synonym_sets/{synonymSetName}")), ("typesense.synonym_set_name", .Str(req.synonym_set_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("synonymSetName", distilled.to_value(req.synonym_set_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_synonym_set_match(f) }, { res, mode => distilled.json_body<SynonymSetDeleteSchema>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -618,6 +640,7 @@ pub fn delete_synonym_set_item(req: DeleteSynonymSetItemRequest) -> SynonymItemD
     distilled.push_label(mut target, "itemId", req.item_id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Typesense.DeleteSynonymSetItem", method: "Typesense/DeleteSynonymSetItem", system: "typesense-api", attributes: [("url.template", .Str("/synonym_sets/{synonymSetName}/items/{itemId}")), ("typesense.synonym_set_name", .Str(req.synonym_set_name.clone())), ("typesense.item_id", .Str(req.item_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("synonymSetName", distilled.to_value(req.synonym_set_name)), ("itemId", distilled.to_value(req.item_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_synonym_set_item_match(f) }, { res, mode => distilled.json_body<SynonymItemDeleteSchema>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -645,6 +668,7 @@ pub fn export_documents(req: ExportDocumentsRequest) -> ()
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Typesense.ExportDocuments", method: "Typesense/ExportDocuments", system: "typesense-api", attributes: [("url.template", .Str("/collections/{collectionName}/documents/export")), ("typesense.collection_name", .Str(req.collection_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("collectionName", distilled.to_value(req.collection_name)), ("exportDocumentsParameters", distilled.told(req.export_documents_parameters))], [], [], []) }
     match move distilled.execute(op, to, call, { f => export_documents_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -662,6 +686,7 @@ pub fn flush_analytics(req: FlushAnalyticsRequest) -> AnalyticsEventCreateRespon
     let target: str = "/analytics/flush"
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Typesense.FlushAnalytics", method: "Typesense/FlushAnalytics", system: "typesense-api", attributes: [("url.template", .Str("/analytics/flush"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => typesense.api_match(f) }, { res, mode => distilled.json_body<AnalyticsEventCreateResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail typesense.api_error(found.id, failure)
@@ -682,6 +707,7 @@ pub fn get_alias(req: GetAliasRequest) -> CollectionAlias
     distilled.push_label(mut target, "aliasName", req.alias_name)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Typesense.GetAlias", method: "Typesense/GetAlias", system: "typesense-api", attributes: [("url.template", .Str("/aliases/{aliasName}")), ("typesense.alias_name", .Str(req.alias_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("aliasName", distilled.to_value(req.alias_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_alias_match(f) }, { res, mode => distilled.json_body<CollectionAlias>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -699,6 +725,7 @@ pub fn get_aliases(req: GetAliasesRequest) -> CollectionAliasesResponse
     let target: str = "/aliases"
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Typesense.GetAliases", method: "Typesense/GetAliases", system: "typesense-api", attributes: [("url.template", .Str("/aliases"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => typesense.api_match(f) }, { res, mode => distilled.json_body<CollectionAliasesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail typesense.api_error(found.id, failure)
@@ -713,6 +740,7 @@ pub fn get_all_conversation_models(req: GetAllConversationModelsRequest) -> Vec<
     let target: str = "/conversations/models"
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Typesense.GetAllConversationModels", method: "Typesense/GetAllConversationModels", system: "typesense-api", attributes: [("url.template", .Str("/conversations/models"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], ["api_key"], []) }
     match move distilled.execute(op, to, call, { f => typesense.api_match(f) }, { res, mode => distilled.json_body<Vec<ConversationModelSchema>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail typesense.api_error(found.id, failure)
@@ -727,6 +755,7 @@ pub fn get_all_nl_search_models(req: GetAllNLSearchModelsRequest) -> Vec<NLSearc
     let target: str = "/nl_search_models"
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Typesense.GetAllNLSearchModels", method: "Typesense/GetAllNLSearchModels", system: "typesense-api", attributes: [("url.template", .Str("/nl_search_models"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], ["access_token", "api_key", "client_secret", "private_key", "refresh_token"], []) }
     match move distilled.execute(op, to, call, { f => typesense.api_match(f) }, { res, mode => distilled.json_body<Vec<NLSearchModelSchema>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail typesense.api_error(found.id, failure)
@@ -741,6 +770,7 @@ pub fn get_all_presets(req: GetAllPresetsRequest) -> PresetsRetrieveSchema
     let target: str = "/presets"
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Typesense.GetAllPresets", method: "Typesense/GetAllPresets", system: "typesense-api", attributes: [("url.template", .Str("/presets"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], ["x-typesense-api-key"], []) }
     match move distilled.execute(op, to, call, { f => typesense.api_match(f) }, { res, mode => distilled.json_body<PresetsRetrieveSchema>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail typesense.api_error(found.id, failure)
@@ -763,6 +793,7 @@ pub fn get_analytics_events(req: GetAnalyticsEventsRequest) -> AnalyticsEventsRe
     distilled.push_query(mut target, "n", "${req.n}")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Typesense.GetAnalyticsEvents", method: "Typesense/GetAnalyticsEvents", system: "typesense-api", attributes: [("url.template", .Str("/analytics/events"))] })
+    if distilled.Telemetry.verbose() { op.tell([("user_id", distilled.to_value(req.user_id)), ("name", distilled.to_value(req.name)), ("n", distilled.to_value(req.n))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_analytics_events_match(f) }, { res, mode => distilled.json_body<AnalyticsEventsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -786,6 +817,7 @@ pub fn get_analytics_rule(req: GetAnalyticsRuleRequest) -> GetAnalyticsRuleRespo
     distilled.push_label(mut target, "ruleName", req.rule_name)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Typesense.GetAnalyticsRule", method: "Typesense/GetAnalyticsRule", system: "typesense-api", attributes: [("url.template", .Str("/analytics/rules/{ruleName}")), ("typesense.rule_name", .Str(req.rule_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("ruleName", distilled.to_value(req.rule_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_analytics_rule_match(f) }, { res, mode => distilled.json_body<GetAnalyticsRuleResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -807,6 +839,7 @@ pub fn get_analytics_rules(req: GetAnalyticsRulesRequest) -> Vec<AnalyticsRule>
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Typesense.GetAnalyticsRules", method: "Typesense/GetAnalyticsRules", system: "typesense-api", attributes: [("url.template", .Str("/analytics/rules"))] })
+    if distilled.Telemetry.verbose() { op.tell([("rule_tag", distilled.told(req.rule_tag))], [], [], []) }
     match move distilled.execute(op, to, call, { f => typesense.api_match(f) }, { res, mode => distilled.json_body<Vec<AnalyticsRule>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail typesense.api_error(found.id, failure)
@@ -821,6 +854,7 @@ pub fn get_analytics_status(req: GetAnalyticsStatusRequest) -> AnalyticsStatus
     let target: str = "/analytics/status"
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Typesense.GetAnalyticsStatus", method: "Typesense/GetAnalyticsStatus", system: "typesense-api", attributes: [("url.template", .Str("/analytics/status"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => typesense.api_match(f) }, { res, mode => distilled.json_body<AnalyticsStatus>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail typesense.api_error(found.id, failure)
@@ -835,6 +869,7 @@ pub fn get_api_stats(req: GetAPIStatsRequest) -> APIStatsResponse
     let target: str = "/stats.json"
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Typesense.GetAPIStats", method: "Typesense/GetAPIStats", system: "typesense-api", attributes: [("url.template", .Str("/stats.json"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => typesense.api_match(f) }, { res, mode => distilled.json_body<APIStatsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail typesense.api_error(found.id, failure)
@@ -855,6 +890,7 @@ pub fn get_collection(req: GetCollectionRequest) -> GetCollectionResponse
     distilled.push_label(mut target, "collectionName", req.collection_name)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Typesense.GetCollection", method: "Typesense/GetCollection", system: "typesense-api", attributes: [("url.template", .Str("/collections/{collectionName}")), ("typesense.collection_name", .Str(req.collection_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("collectionName", distilled.to_value(req.collection_name))], [], ["access_token", "api_key", "client_secret", "private_key", "refresh_token"], []) }
     match move distilled.execute(op, to, call, { f => get_collection_match(f) }, { res, mode => distilled.json_body<GetCollectionResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -876,6 +912,7 @@ pub fn get_collections(req: GetCollectionsRequest) -> Vec<CollectionResponse>
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Typesense.GetCollections", method: "Typesense/GetCollections", system: "typesense-api", attributes: [("url.template", .Str("/collections"))] })
+    if distilled.Telemetry.verbose() { op.tell([("getCollectionsParameters", distilled.told(req.get_collections_parameters))], [], ["access_token", "api_key", "client_secret", "private_key", "refresh_token"], []) }
     match move distilled.execute(op, to, call, { f => typesense.api_match(f) }, { res, mode => distilled.json_body<Vec<CollectionResponse>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail typesense.api_error(found.id, failure)
@@ -896,6 +933,7 @@ pub fn get_conversation_model(req: GetConversationModelRequest) -> GetConversati
     distilled.push_label(mut target, "modelId", req.model_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Typesense.GetConversationModel", method: "Typesense/GetConversationModel", system: "typesense-api", attributes: [("url.template", .Str("/conversations/models/{modelId}")), ("typesense.model_id", .Str(req.model_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("modelId", distilled.to_value(req.model_id))], [], ["api_key"], []) }
     match move distilled.execute(op, to, call, { f => get_conversation_model_match(f) }, { res, mode => distilled.json_body<GetConversationModelResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -919,6 +957,7 @@ pub fn get_curation_set(req: GetCurationSetRequest) -> GetCurationSetResponse
     distilled.push_label(mut target, "curationSetName", req.curation_set_name)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Typesense.GetCurationSet", method: "Typesense/GetCurationSet", system: "typesense-api", attributes: [("url.template", .Str("/curation_sets/{curationSetName}")), ("typesense.curation_set_name", .Str(req.curation_set_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("curationSetName", distilled.to_value(req.curation_set_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_curation_set_match(f) }, { res, mode => distilled.json_body<GetCurationSetResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -944,6 +983,7 @@ pub fn get_curation_set_item(req: GetCurationSetItemRequest) -> GetCurationSetIt
     distilled.push_label(mut target, "itemId", req.item_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Typesense.GetCurationSetItem", method: "Typesense/GetCurationSetItem", system: "typesense-api", attributes: [("url.template", .Str("/curation_sets/{curationSetName}/items/{itemId}")), ("typesense.curation_set_name", .Str(req.curation_set_name.clone())), ("typesense.item_id", .Str(req.item_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("curationSetName", distilled.to_value(req.curation_set_name)), ("itemId", distilled.to_value(req.item_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_curation_set_item_match(f) }, { res, mode => distilled.json_body<GetCurationSetItemResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -968,6 +1008,7 @@ pub fn get_curation_set_items(req: GetCurationSetItemsRequest) -> Vec<CurationIt
     target.push("/items")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Typesense.GetCurationSetItems", method: "Typesense/GetCurationSetItems", system: "typesense-api", attributes: [("url.template", .Str("/curation_sets/{curationSetName}/items")), ("typesense.curation_set_name", .Str(req.curation_set_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("curationSetName", distilled.to_value(req.curation_set_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_curation_set_items_match(f) }, { res, mode => distilled.json_body<Vec<CurationItemSchema>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -985,6 +1026,7 @@ pub fn get_curation_sets(req: GetCurationSetsRequest) -> Vec<CurationSetSchema>
     let target: str = "/curation_sets"
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Typesense.GetCurationSets", method: "Typesense/GetCurationSets", system: "typesense-api", attributes: [("url.template", .Str("/curation_sets"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => typesense.api_match(f) }, { res, mode => distilled.json_body<Vec<CurationSetSchema>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail typesense.api_error(found.id, failure)
@@ -1013,6 +1055,7 @@ pub fn get_document(req: GetDocumentRequest) -> std.json.Value
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Typesense.GetDocument", method: "Typesense/GetDocument", system: "typesense-api", attributes: [("url.template", .Str("/collections/{collectionName}/documents/{documentId}")), ("typesense.collection_name", .Str(req.collection_name.clone())), ("typesense.document_id", .Str(req.document_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("collectionName", distilled.to_value(req.collection_name)), ("documentId", distilled.to_value(req.document_id)), ("include_fields", distilled.told(req.include_fields)), ("exclude_fields", distilled.told(req.exclude_fields))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_document_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1040,6 +1083,7 @@ pub fn get_key(req: GetKeyRequest) -> GetKeyResponse
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/keys/{keyId}"))]
     distilled.set_fact(mut facts, "typesense.key_id", .Int(req.key_id))
     let op = described(distilled.Operation { name: "Typesense.GetKey", method: "Typesense/GetKey", system: "typesense-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("keyId", distilled.to_value(req.key_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_key_match(f) }, { res, mode => distilled.json_body<GetKeyResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1057,6 +1101,7 @@ pub fn get_keys(req: GetKeysRequest) -> ApiKeysResponse
     let target: str = "/keys"
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Typesense.GetKeys", method: "Typesense/GetKeys", system: "typesense-api", attributes: [("url.template", .Str("/keys"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], ["value"], []) }
     match move distilled.execute(op, to, call, { f => typesense.api_match(f) }, { res, mode => distilled.json_body<ApiKeysResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail typesense.api_error(found.id, failure)
@@ -1071,6 +1116,7 @@ pub fn get_metrics(req: GetMetricsRequest) -> std.json.Value
     let target: str = "/metrics.json"
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Typesense.GetMetrics", method: "Typesense/GetMetrics", system: "typesense-api", attributes: [("url.template", .Str("/metrics.json"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => typesense.api_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail typesense.api_error(found.id, failure)
@@ -1091,6 +1137,7 @@ pub fn get_nl_search_model(req: GetNLSearchModelRequest) -> GetNLSearchModelResp
     distilled.push_label(mut target, "modelId", req.model_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Typesense.GetNLSearchModel", method: "Typesense/GetNLSearchModel", system: "typesense-api", attributes: [("url.template", .Str("/nl_search_models/{modelId}")), ("typesense.model_id", .Str(req.model_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("modelId", distilled.to_value(req.model_id))], [], ["access_token", "api_key", "client_secret", "private_key", "refresh_token"], []) }
     match move distilled.execute(op, to, call, { f => get_nl_search_model_match(f) }, { res, mode => distilled.json_body<GetNLSearchModelResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1114,6 +1161,7 @@ pub fn get_preset(req: GetPresetRequest) -> GetPresetResponse
     distilled.push_label(mut target, "presetId", req.preset_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Typesense.GetPreset", method: "Typesense/GetPreset", system: "typesense-api", attributes: [("url.template", .Str("/presets/{presetId}")), ("typesense.preset_id", .Str(req.preset_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("presetId", distilled.to_value(req.preset_id))], [], ["x-typesense-api-key"], []) }
     match move distilled.execute(op, to, call, { f => get_preset_match(f) }, { res, mode => distilled.json_body<GetPresetResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1132,6 +1180,7 @@ pub fn get_schema_changes(req: GetSchemaChangesRequest) -> Vec<SchemaChangeStatu
     let target: str = "/operations/schema_changes"
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Typesense.GetSchemaChanges", method: "Typesense/GetSchemaChanges", system: "typesense-api", attributes: [("url.template", .Str("/operations/schema_changes"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => typesense.api_match(f) }, { res, mode => distilled.json_body<Vec<SchemaChangeStatus>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail typesense.api_error(found.id, failure)
@@ -1152,6 +1201,7 @@ pub fn get_stemming_dictionary(req: GetStemmingDictionaryRequest) -> StemmingDic
     distilled.push_label(mut target, "dictionaryId", req.dictionary_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Typesense.GetStemmingDictionary", method: "Typesense/GetStemmingDictionary", system: "typesense-api", attributes: [("url.template", .Str("/stemming/dictionaries/{dictionaryId}")), ("typesense.dictionary_id", .Str(req.dictionary_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("dictionaryId", distilled.to_value(req.dictionary_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_stemming_dictionary_match(f) }, { res, mode => distilled.json_body<StemmingDictionary>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1175,6 +1225,7 @@ pub fn get_stopwords_set(req: GetStopwordsSetRequest) -> StopwordsSetRetrieveSch
     distilled.push_label(mut target, "setId", req.set_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Typesense.GetStopwordsSet", method: "Typesense/GetStopwordsSet", system: "typesense-api", attributes: [("url.template", .Str("/stopwords/{setId}")), ("typesense.set_id", .Str(req.set_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("setId", distilled.to_value(req.set_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_stopwords_set_match(f) }, { res, mode => distilled.json_body<StopwordsSetRetrieveSchema>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1192,6 +1243,7 @@ pub fn get_stopwords_sets(req: GetStopwordsSetsRequest) -> StopwordsSetsRetrieve
     let target: str = "/stopwords"
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Typesense.GetStopwordsSets", method: "Typesense/GetStopwordsSets", system: "typesense-api", attributes: [("url.template", .Str("/stopwords"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => typesense.api_match(f) }, { res, mode => distilled.json_body<StopwordsSetsRetrieveAllSchema>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail typesense.api_error(found.id, failure)
@@ -1212,6 +1264,7 @@ pub fn get_synonym_set(req: GetSynonymSetRequest) -> GetSynonymSetResponse
     distilled.push_label(mut target, "synonymSetName", req.synonym_set_name)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Typesense.GetSynonymSet", method: "Typesense/GetSynonymSet", system: "typesense-api", attributes: [("url.template", .Str("/synonym_sets/{synonymSetName}")), ("typesense.synonym_set_name", .Str(req.synonym_set_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("synonymSetName", distilled.to_value(req.synonym_set_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_synonym_set_match(f) }, { res, mode => distilled.json_body<GetSynonymSetResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1237,6 +1290,7 @@ pub fn get_synonym_set_item(req: GetSynonymSetItemRequest) -> GetSynonymSetItemR
     distilled.push_label(mut target, "itemId", req.item_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Typesense.GetSynonymSetItem", method: "Typesense/GetSynonymSetItem", system: "typesense-api", attributes: [("url.template", .Str("/synonym_sets/{synonymSetName}/items/{itemId}")), ("typesense.synonym_set_name", .Str(req.synonym_set_name.clone())), ("typesense.item_id", .Str(req.item_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("synonymSetName", distilled.to_value(req.synonym_set_name)), ("itemId", distilled.to_value(req.item_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_synonym_set_item_match(f) }, { res, mode => distilled.json_body<GetSynonymSetItemResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1261,6 +1315,7 @@ pub fn get_synonym_set_items(req: GetSynonymSetItemsRequest) -> Vec<SynonymItemS
     target.push("/items")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Typesense.GetSynonymSetItems", method: "Typesense/GetSynonymSetItems", system: "typesense-api", attributes: [("url.template", .Str("/synonym_sets/{synonymSetName}/items")), ("typesense.synonym_set_name", .Str(req.synonym_set_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("synonymSetName", distilled.to_value(req.synonym_set_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_synonym_set_items_match(f) }, { res, mode => distilled.json_body<Vec<SynonymItemSchema>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1278,6 +1333,7 @@ pub fn get_synonym_sets(req: GetSynonymSetsRequest) -> Vec<SynonymSetSchema>
     let target: str = "/synonym_sets"
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Typesense.GetSynonymSets", method: "Typesense/GetSynonymSets", system: "typesense-api", attributes: [("url.template", .Str("/synonym_sets"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => typesense.api_match(f) }, { res, mode => distilled.json_body<Vec<SynonymSetSchema>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail typesense.api_error(found.id, failure)
@@ -1293,6 +1349,7 @@ pub fn health(req: HealthRequest) -> HealthStatus
     let target: str = "/health"
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Typesense.Health", method: "Typesense/Health", system: "typesense-api", attributes: [("url.template", .Str("/health"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => typesense.api_match(f) }, { res, mode => distilled.json_body<HealthStatus>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail typesense.api_error(found.id, failure)
@@ -1320,6 +1377,7 @@ pub fn import_documents(req: ImportDocumentsRequest) -> ()
     }
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Typesense.ImportDocuments", method: "Typesense/ImportDocuments", system: "typesense-api", attributes: [("url.template", .Str("/collections/{collectionName}/documents/import")), ("typesense.collection_name", .Str(req.collection_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("collectionName", distilled.to_value(req.collection_name)), ("importDocumentsParameters", distilled.told(req.import_documents_parameters))], [], [], []) }
     match move distilled.execute(op, to, call, { f => import_documents_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1348,6 +1406,7 @@ pub fn import_stemming_dictionary(req: ImportStemmingDictionaryRequest) -> ()
     let content = if data.len() == 0 { http.ClientBody.Json { data: "{}" } } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Typesense.ImportStemmingDictionary", method: "Typesense/ImportStemmingDictionary", system: "typesense-api", attributes: [("url.template", .Str("/stemming/dictionaries/import"))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => import_stemming_dictionary_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1385,6 +1444,7 @@ pub fn index_document(req: IndexDocumentRequest) -> std.json.Value
     }
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Typesense.IndexDocument", method: "Typesense/IndexDocument", system: "typesense-api", attributes: [("url.template", .Str("/collections/{collectionName}/documents")), ("typesense.collection_name", .Str(req.collection_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("collectionName", distilled.to_value(req.collection_name)), ("action", distilled.told(req.action)), ("dirty_values", distilled.told(req.dirty_values)), ("remote_embedding_timeout_ms", distilled.told(req.remote_embedding_timeout_ms)), ("remote_embedding_num_tries", distilled.told(req.remote_embedding_num_tries))], [], [], []) }
     match move distilled.execute(op, to, call, { f => index_document_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1402,6 +1462,7 @@ pub fn list_stemming_dictionaries(req: ListStemmingDictionariesRequest) -> ListS
     let target: str = "/stemming/dictionaries"
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Typesense.ListStemmingDictionaries", method: "Typesense/ListStemmingDictionaries", system: "typesense-api", attributes: [("url.template", .Str("/stemming/dictionaries"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => typesense.api_match(f) }, { res, mode => distilled.json_body<ListStemmingDictionariesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail typesense.api_error(found.id, failure)
@@ -1426,6 +1487,7 @@ pub fn search_collection(req: SearchCollectionRequest) -> SearchResult
     distilled.push_query_value(mut target, "", distilled.to_value(req.search_parameters), .Dotted)
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Typesense.SearchCollection", method: "Typesense/SearchCollection", system: "typesense-api", attributes: [("url.template", .Str("/collections/{collectionName}/documents/search")), ("typesense.collection_name", .Str(req.collection_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("collectionName", distilled.to_value(req.collection_name)), ("searchParameters", distilled.to_value(req.search_parameters))], [], [], []) }
     match move distilled.execute(op, to, call, { f => search_collection_match(f) }, { res, mode => distilled.json_body<SearchResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1461,6 +1523,7 @@ pub fn search_multi(req: SearchMultiRequest) -> MultiSearchResult
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Typesense.SearchMulti", method: "Typesense/SearchMulti", system: "typesense-api", attributes: [("url.template", .Str("/multi_search"))] })
+    if distilled.Telemetry.verbose() { op.tell([("multiSearchParameters", distilled.to_value(req.multi_search_parameters))], ["x-typesense-api-key"], [], []) }
     match move distilled.execute(op, to, call, { f => search_multi_match(f) }, { res, mode => distilled.json_body<MultiSearchResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1482,6 +1545,7 @@ pub fn take_snapshot(req: TakeSnapshotRequest) -> SuccessStatus
     distilled.push_query(mut target, "snapshot_path", req.snapshot_path)
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Typesense.TakeSnapshot", method: "Typesense/TakeSnapshot", system: "typesense-api", attributes: [("url.template", .Str("/operations/snapshot"))] })
+    if distilled.Telemetry.verbose() { op.tell([("snapshot_path", distilled.to_value(req.snapshot_path))], [], [], []) }
     match move distilled.execute(op, to, call, { f => typesense.api_match(f) }, { res, mode => distilled.json_body<SuccessStatus>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail typesense.api_error(found.id, failure)
@@ -1504,6 +1568,7 @@ pub fn toggle_slow_request_log(req: ToggleSlowRequestLogRequest) -> SuccessStatu
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Typesense.ToggleSlowRequestLog", method: "Typesense/ToggleSlowRequestLog", system: "typesense-api", attributes: [("url.template", .Str("/config"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => typesense.api_match(f) }, { res, mode => distilled.json_body<SuccessStatus>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail typesense.api_error(found.id, failure)
@@ -1534,6 +1599,7 @@ pub fn update_collection(req: UpdateCollectionRequest) -> CollectionUpdateSchema
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Typesense.UpdateCollection", method: "Typesense/UpdateCollection", system: "typesense-api", attributes: [("url.template", .Str("/collections/{collectionName}")), ("typesense.collection_name", .Str(req.collection_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("collectionName", distilled.to_value(req.collection_name))], ["access_token", "api_key", "client_secret", "private_key", "refresh_token"], ["access_token", "api_key", "client_secret", "private_key", "refresh_token"], []) }
     match move distilled.execute(op, to, call, { f => update_collection_match(f) }, { res, mode => distilled.json_body<CollectionUpdateSchema>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1576,6 +1642,7 @@ pub fn update_conversation_model(req: UpdateConversationModelRequest) -> UpdateC
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Typesense.UpdateConversationModel", method: "Typesense/UpdateConversationModel", system: "typesense-api", attributes: [("url.template", .Str("/conversations/models/{modelId}")), ("typesense.model_id", .Str(req.model_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("modelId", distilled.to_value(req.model_id))], ["api_key"], ["api_key"], []) }
     match move distilled.execute(op, to, call, { f => update_conversation_model_match(f) }, { res, mode => distilled.json_body<UpdateConversationModelResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1606,6 +1673,7 @@ pub fn update_document(req: UpdateDocumentRequest) -> std.json.Value
     }
     let call = distilled.Call { method: http.Method.Patch, target }
     let op = described(distilled.Operation { name: "Typesense.UpdateDocument", method: "Typesense/UpdateDocument", system: "typesense-api", attributes: [("url.template", .Str("/collections/{collectionName}/documents/{documentId}")), ("typesense.collection_name", .Str(req.collection_name.clone())), ("typesense.document_id", .Str(req.document_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("collectionName", distilled.to_value(req.collection_name)), ("documentId", distilled.to_value(req.document_id)), ("dirty_values", distilled.told(req.dirty_values))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_document_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1637,6 +1705,7 @@ pub fn update_documents(req: UpdateDocumentsRequest) -> UpdateDocumentsResponse
     }
     let call = distilled.Call { method: http.Method.Patch, target }
     let op = described(distilled.Operation { name: "Typesense.UpdateDocuments", method: "Typesense/UpdateDocuments", system: "typesense-api", attributes: [("url.template", .Str("/collections/{collectionName}/documents")), ("typesense.collection_name", .Str(req.collection_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("collectionName", distilled.to_value(req.collection_name)), ("updateDocumentsParameters", distilled.told(req.update_documents_parameters))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_documents_match(f) }, { res, mode => distilled.json_body<UpdateDocumentsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1688,6 +1757,7 @@ pub fn update_nl_search_model(req: UpdateNLSearchModelRequest) -> UpdateNLSearch
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Typesense.UpdateNLSearchModel", method: "Typesense/UpdateNLSearchModel", system: "typesense-api", attributes: [("url.template", .Str("/nl_search_models/{modelId}")), ("typesense.model_id", .Str(req.model_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("modelId", distilled.to_value(req.model_id))], ["access_token", "api_key", "client_secret", "private_key", "refresh_token"], ["access_token", "api_key", "client_secret", "private_key", "refresh_token"], []) }
     match move distilled.execute(op, to, call, { f => update_nl_search_model_match(f) }, { res, mode => distilled.json_body<UpdateNLSearchModelResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1723,6 +1793,7 @@ pub fn upsert_alias(req: UpsertAliasRequest) -> CollectionAlias
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Typesense.UpsertAlias", method: "Typesense/UpsertAlias", system: "typesense-api", attributes: [("url.template", .Str("/aliases/{aliasName}")), ("typesense.alias_name", .Str(req.alias_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("aliasName", distilled.to_value(req.alias_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => upsert_alias_match(f) }, { res, mode => distilled.json_body<CollectionAlias>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1758,6 +1829,7 @@ pub fn upsert_analytics_rule(req: UpsertAnalyticsRuleRequest) -> UpsertAnalytics
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Typesense.UpsertAnalyticsRule", method: "Typesense/UpsertAnalyticsRule", system: "typesense-api", attributes: [("url.template", .Str("/analytics/rules/{ruleName}")), ("typesense.rule_name", .Str(req.rule_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("ruleName", distilled.to_value(req.rule_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => upsert_analytics_rule_match(f) }, { res, mode => distilled.json_body<UpsertAnalyticsRuleResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1788,6 +1860,7 @@ pub fn upsert_curation_set(req: UpsertCurationSetRequest) -> UpsertCurationSetRe
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Typesense.UpsertCurationSet", method: "Typesense/UpsertCurationSet", system: "typesense-api", attributes: [("url.template", .Str("/curation_sets/{curationSetName}")), ("typesense.curation_set_name", .Str(req.curation_set_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("curationSetName", distilled.to_value(req.curation_set_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => upsert_curation_set_match(f) }, { res, mode => distilled.json_body<UpsertCurationSetResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1832,6 +1905,7 @@ pub fn upsert_curation_set_item(req: UpsertCurationSetItemRequest) -> UpsertCura
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Typesense.UpsertCurationSetItem", method: "Typesense/UpsertCurationSetItem", system: "typesense-api", attributes: [("url.template", .Str("/curation_sets/{curationSetName}/items/{itemId}")), ("typesense.curation_set_name", .Str(req.curation_set_name.clone())), ("typesense.item_id", .Str(req.item_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("curationSetName", distilled.to_value(req.curation_set_name)), ("itemId", distilled.to_value(req.item_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => upsert_curation_set_item_match(f) }, { res, mode => distilled.json_body<UpsertCurationSetItemResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1861,6 +1935,7 @@ pub fn upsert_preset(req: UpsertPresetRequest) -> UpsertPresetResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Typesense.UpsertPreset", method: "Typesense/UpsertPreset", system: "typesense-api", attributes: [("url.template", .Str("/presets/{presetId}")), ("typesense.preset_id", .Str(req.preset_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("presetId", distilled.to_value(req.preset_id))], ["x-typesense-api-key"], ["x-typesense-api-key"], []) }
     match move distilled.execute(op, to, call, { f => upsert_preset_match(f) }, { res, mode => distilled.json_body<UpsertPresetResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1892,6 +1967,7 @@ pub fn upsert_stopwords_set(req: UpsertStopwordsSetRequest) -> StopwordsSetSchem
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Typesense.UpsertStopwordsSet", method: "Typesense/UpsertStopwordsSet", system: "typesense-api", attributes: [("url.template", .Str("/stopwords/{setId}")), ("typesense.set_id", .Str(req.set_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("setId", distilled.to_value(req.set_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => upsert_stopwords_set_match(f) }, { res, mode => distilled.json_body<StopwordsSetSchema>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1921,6 +1997,7 @@ pub fn upsert_synonym_set(req: UpsertSynonymSetRequest) -> UpsertSynonymSetRespo
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Typesense.UpsertSynonymSet", method: "Typesense/UpsertSynonymSet", system: "typesense-api", attributes: [("url.template", .Str("/synonym_sets/{synonymSetName}")), ("typesense.synonym_set_name", .Str(req.synonym_set_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("synonymSetName", distilled.to_value(req.synonym_set_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => upsert_synonym_set_match(f) }, { res, mode => distilled.json_body<UpsertSynonymSetResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1955,6 +2032,7 @@ pub fn upsert_synonym_set_item(req: UpsertSynonymSetItemRequest) -> UpsertSynony
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Typesense.UpsertSynonymSetItem", method: "Typesense/UpsertSynonymSetItem", system: "typesense-api", attributes: [("url.template", .Str("/synonym_sets/{synonymSetName}/items/{itemId}")), ("typesense.synonym_set_name", .Str(req.synonym_set_name.clone())), ("typesense.item_id", .Str(req.item_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("synonymSetName", distilled.to_value(req.synonym_set_name)), ("itemId", distilled.to_value(req.item_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => upsert_synonym_set_item_match(f) }, { res, mode => distilled.json_body<UpsertSynonymSetItemResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1975,6 +2053,7 @@ pub fn vote(req: VoteRequest) -> SuccessStatus
     let target: str = "/operations/vote"
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Typesense.Vote", method: "Typesense/Vote", system: "typesense-api", attributes: [("url.template", .Str("/operations/vote"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => typesense.api_match(f) }, { res, mode => distilled.json_body<SuccessStatus>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail typesense.api_error(found.id, failure)

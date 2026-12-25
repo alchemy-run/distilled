@@ -33,6 +33,7 @@ pub fn accessibility_clusters_projects_histories_executions_steps(req: Accessibi
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Toolresults.AccessibilityClustersProjectsHistoriesExecutionsSteps", method: "toolresults/AccessibilityClustersProjectsHistoriesExecutionsSteps", system: "gcp-api", attributes: [("gcp.client.service", .Str("toolresults")), ("url.template", .Str("toolresults/v1beta3/{+name}:accessibilityClusters")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name)), ("locale", distilled.told(req.locale))], [], [], []) }
     match move distilled.execute(op, to, call, { f => accessibility_clusters_projects_histories_executions_steps_match(f) }, { res, mode => distilled.json_body<ListStepAccessibilityClustersResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -83,6 +84,7 @@ pub fn batch_create_projects_histories_executions_steps_perf_sample_series_sampl
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Toolresults.BatchCreateProjectsHistoriesExecutionsStepsPerfSampleSeriesSamples", method: "toolresults/BatchCreateProjectsHistoriesExecutionsStepsPerfSampleSeriesSamples", system: "gcp-api", attributes: [("gcp.client.service", .Str("toolresults")), ("url.template", .Str("toolresults/v1beta3/projects/{projectId}/histories/{historyId}/executions/{executionId}/steps/{stepId}/perfSampleSeries/{sampleSeriesId}/samples:batchCreate")), ("gcp.history_id", .Str(req.history_id.clone())), ("gcp.step_id", .Str(req.step_id.clone())), ("gcp.sample_series_id", .Str(req.sample_series_id.clone())), ("gcp.execution_id", .Str(req.execution_id.clone())), ("gcp.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("historyId", distilled.to_value(req.history_id)), ("stepId", distilled.to_value(req.step_id)), ("sampleSeriesId", distilled.to_value(req.sample_series_id)), ("executionId", distilled.to_value(req.execution_id)), ("projectId", distilled.to_value(req.project_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => batch_create_projects_histories_executions_steps_perf_sample_series_samples_match(f) }, { res, mode => distilled.json_body<BatchCreatePerfSamplesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -131,6 +133,7 @@ pub fn create_projects_histories(req: CreateProjectsHistoriesRequest) -> History
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Toolresults.CreateProjectsHistories", method: "toolresults/CreateProjectsHistories", system: "gcp-api", attributes: [("gcp.client.service", .Str("toolresults")), ("url.template", .Str("toolresults/v1beta3/projects/{projectId}/histories")), ("gcp.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("projectId", distilled.to_value(req.project_id)), ("requestId", distilled.told(req.request_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_projects_histories_match(f) }, { res, mode => distilled.json_body<History>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -185,6 +188,7 @@ pub fn create_projects_histories_executions(req: CreateProjectsHistoriesExecutio
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Toolresults.CreateProjectsHistoriesExecutions", method: "toolresults/CreateProjectsHistoriesExecutions", system: "gcp-api", attributes: [("gcp.client.service", .Str("toolresults")), ("url.template", .Str("toolresults/v1beta3/projects/{projectId}/histories/{historyId}/executions")), ("gcp.history_id", .Str(req.history_id.clone())), ("gcp.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("historyId", distilled.to_value(req.history_id)), ("projectId", distilled.to_value(req.project_id)), ("requestId", distilled.told(req.request_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_projects_histories_executions_match(f) }, { res, mode => distilled.json_body<Execution>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -248,6 +252,7 @@ pub fn create_projects_histories_executions_steps(req: CreateProjectsHistoriesEx
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Toolresults.CreateProjectsHistoriesExecutionsSteps", method: "toolresults/CreateProjectsHistoriesExecutionsSteps", system: "gcp-api", attributes: [("gcp.client.service", .Str("toolresults")), ("url.template", .Str("toolresults/v1beta3/projects/{projectId}/histories/{historyId}/executions/{executionId}/steps")), ("gcp.history_id", .Str(req.history_id.clone())), ("gcp.execution_id", .Str(req.execution_id.clone())), ("gcp.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("historyId", distilled.to_value(req.history_id)), ("executionId", distilled.to_value(req.execution_id)), ("projectId", distilled.to_value(req.project_id)), ("requestId", distilled.told(req.request_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_projects_histories_executions_steps_match(f) }, { res, mode => distilled.json_body<Step>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -297,6 +302,7 @@ pub fn create_projects_histories_executions_steps_perf_metrics_summary(req: Crea
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Toolresults.CreateProjectsHistoriesExecutionsStepsPerfMetricsSummary", method: "toolresults/CreateProjectsHistoriesExecutionsStepsPerfMetricsSummary", system: "gcp-api", attributes: [("gcp.client.service", .Str("toolresults")), ("url.template", .Str("toolresults/v1beta3/projects/{projectId}/histories/{historyId}/executions/{executionId}/steps/{stepId}/perfMetricsSummary")), ("gcp.history_id", .Str(req.history_id.clone())), ("gcp.execution_id", .Str(req.execution_id.clone())), ("gcp.project_id", .Str(req.project_id.clone())), ("gcp.step_id", .Str(req.step_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("historyId", distilled.to_value(req.history_id)), ("executionId", distilled.to_value(req.execution_id)), ("projectId", distilled.to_value(req.project_id)), ("stepId", distilled.to_value(req.step_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_projects_histories_executions_steps_perf_metrics_summary_match(f) }, { res, mode => distilled.json_body<PerfMetricsSummary>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -345,6 +351,7 @@ pub fn create_projects_histories_executions_steps_perf_sample_series(req: Create
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Toolresults.CreateProjectsHistoriesExecutionsStepsPerfSampleSeries", method: "toolresults/CreateProjectsHistoriesExecutionsStepsPerfSampleSeries", system: "gcp-api", attributes: [("gcp.client.service", .Str("toolresults")), ("url.template", .Str("toolresults/v1beta3/projects/{projectId}/histories/{historyId}/executions/{executionId}/steps/{stepId}/perfSampleSeries")), ("gcp.execution_id", .Str(req.execution_id.clone())), ("gcp.project_id", .Str(req.project_id.clone())), ("gcp.step_id", .Str(req.step_id.clone())), ("gcp.history_id", .Str(req.history_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("executionId", distilled.to_value(req.execution_id)), ("projectId", distilled.to_value(req.project_id)), ("stepId", distilled.to_value(req.step_id)), ("historyId", distilled.to_value(req.history_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_projects_histories_executions_steps_perf_sample_series_match(f) }, { res, mode => distilled.json_body<PerfSampleSeries>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -383,6 +390,7 @@ pub fn get_perf_metrics_summary_projects_histories_executions_steps(req: GetPerf
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Toolresults.GetPerfMetricsSummaryProjectsHistoriesExecutionsSteps", method: "toolresults/GetPerfMetricsSummaryProjectsHistoriesExecutionsSteps", system: "gcp-api", attributes: [("gcp.client.service", .Str("toolresults")), ("url.template", .Str("toolresults/v1beta3/projects/{projectId}/histories/{historyId}/executions/{executionId}/steps/{stepId}/perfMetricsSummary")), ("gcp.history_id", .Str(req.history_id.clone())), ("gcp.execution_id", .Str(req.execution_id.clone())), ("gcp.step_id", .Str(req.step_id.clone())), ("gcp.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("historyId", distilled.to_value(req.history_id)), ("executionId", distilled.to_value(req.execution_id)), ("stepId", distilled.to_value(req.step_id)), ("projectId", distilled.to_value(req.project_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_perf_metrics_summary_projects_histories_executions_steps_match(f) }, { res, mode => distilled.json_body<PerfMetricsSummary>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -415,6 +423,7 @@ pub fn get_projects_histories(req: GetProjectsHistoriesRequest) -> History
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Toolresults.GetProjectsHistories", method: "toolresults/GetProjectsHistories", system: "gcp-api", attributes: [("gcp.client.service", .Str("toolresults")), ("url.template", .Str("toolresults/v1beta3/projects/{projectId}/histories/{historyId}")), ("gcp.project_id", .Str(req.project_id.clone())), ("gcp.history_id", .Str(req.history_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("projectId", distilled.to_value(req.project_id)), ("historyId", distilled.to_value(req.history_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_projects_histories_match(f) }, { res, mode => distilled.json_body<History>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -449,6 +458,7 @@ pub fn get_projects_histories_executions(req: GetProjectsHistoriesExecutionsRequ
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Toolresults.GetProjectsHistoriesExecutions", method: "toolresults/GetProjectsHistoriesExecutions", system: "gcp-api", attributes: [("gcp.client.service", .Str("toolresults")), ("url.template", .Str("toolresults/v1beta3/projects/{projectId}/histories/{historyId}/executions/{executionId}")), ("gcp.history_id", .Str(req.history_id.clone())), ("gcp.execution_id", .Str(req.execution_id.clone())), ("gcp.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("historyId", distilled.to_value(req.history_id)), ("executionId", distilled.to_value(req.execution_id)), ("projectId", distilled.to_value(req.project_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_projects_histories_executions_match(f) }, { res, mode => distilled.json_body<Execution>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -483,6 +493,7 @@ pub fn get_projects_histories_executions_clusters(req: GetProjectsHistoriesExecu
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Toolresults.GetProjectsHistoriesExecutionsClusters", method: "toolresults/GetProjectsHistoriesExecutionsClusters", system: "gcp-api", attributes: [("gcp.client.service", .Str("toolresults")), ("url.template", .Str("toolresults/v1beta3/projects/{projectId}/histories/{historyId}/executions/{executionId}/clusters/{clusterId}")), ("gcp.execution_id", .Str(req.execution_id.clone())), ("gcp.project_id", .Str(req.project_id.clone())), ("gcp.history_id", .Str(req.history_id.clone())), ("gcp.cluster_id", .Str(req.cluster_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("executionId", distilled.to_value(req.execution_id)), ("projectId", distilled.to_value(req.project_id)), ("historyId", distilled.to_value(req.history_id)), ("clusterId", distilled.to_value(req.cluster_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_projects_histories_executions_clusters_match(f) }, { res, mode => distilled.json_body<ScreenshotCluster>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -519,6 +530,7 @@ pub fn get_projects_histories_executions_environments(req: GetProjectsHistoriesE
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Toolresults.GetProjectsHistoriesExecutionsEnvironments", method: "toolresults/GetProjectsHistoriesExecutionsEnvironments", system: "gcp-api", attributes: [("gcp.client.service", .Str("toolresults")), ("url.template", .Str("toolresults/v1beta3/projects/{projectId}/histories/{historyId}/executions/{executionId}/environments/{environmentId}")), ("gcp.history_id", .Str(req.history_id.clone())), ("gcp.environment_id", .Str(req.environment_id.clone())), ("gcp.execution_id", .Str(req.execution_id.clone())), ("gcp.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("historyId", distilled.to_value(req.history_id)), ("environmentId", distilled.to_value(req.environment_id)), ("executionId", distilled.to_value(req.execution_id)), ("projectId", distilled.to_value(req.project_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_projects_histories_executions_environments_match(f) }, { res, mode => distilled.json_body<Environment>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -555,6 +567,7 @@ pub fn get_projects_histories_executions_steps(req: GetProjectsHistoriesExecutio
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Toolresults.GetProjectsHistoriesExecutionsSteps", method: "toolresults/GetProjectsHistoriesExecutionsSteps", system: "gcp-api", attributes: [("gcp.client.service", .Str("toolresults")), ("url.template", .Str("toolresults/v1beta3/projects/{projectId}/histories/{historyId}/executions/{executionId}/steps/{stepId}")), ("gcp.project_id", .Str(req.project_id.clone())), ("gcp.step_id", .Str(req.step_id.clone())), ("gcp.execution_id", .Str(req.execution_id.clone())), ("gcp.history_id", .Str(req.history_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("projectId", distilled.to_value(req.project_id)), ("stepId", distilled.to_value(req.step_id)), ("executionId", distilled.to_value(req.execution_id)), ("historyId", distilled.to_value(req.history_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_projects_histories_executions_steps_match(f) }, { res, mode => distilled.json_body<Step>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -592,6 +605,7 @@ pub fn get_projects_histories_executions_steps_perf_sample_series(req: GetProjec
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Toolresults.GetProjectsHistoriesExecutionsStepsPerfSampleSeries", method: "toolresults/GetProjectsHistoriesExecutionsStepsPerfSampleSeries", system: "gcp-api", attributes: [("gcp.client.service", .Str("toolresults")), ("url.template", .Str("toolresults/v1beta3/projects/{projectId}/histories/{historyId}/executions/{executionId}/steps/{stepId}/perfSampleSeries/{sampleSeriesId}")), ("gcp.project_id", .Str(req.project_id.clone())), ("gcp.sample_series_id", .Str(req.sample_series_id.clone())), ("gcp.execution_id", .Str(req.execution_id.clone())), ("gcp.step_id", .Str(req.step_id.clone())), ("gcp.history_id", .Str(req.history_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("projectId", distilled.to_value(req.project_id)), ("sampleSeriesId", distilled.to_value(req.sample_series_id)), ("executionId", distilled.to_value(req.execution_id)), ("stepId", distilled.to_value(req.step_id)), ("historyId", distilled.to_value(req.history_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_projects_histories_executions_steps_perf_sample_series_match(f) }, { res, mode => distilled.json_body<PerfSampleSeries>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -631,6 +645,7 @@ pub fn get_projects_histories_executions_steps_test_cases(req: GetProjectsHistor
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Toolresults.GetProjectsHistoriesExecutionsStepsTestCases", method: "toolresults/GetProjectsHistoriesExecutionsStepsTestCases", system: "gcp-api", attributes: [("gcp.client.service", .Str("toolresults")), ("url.template", .Str("toolresults/v1beta3/projects/{projectId}/histories/{historyId}/executions/{executionId}/steps/{stepId}/testCases/{testCaseId}")), ("gcp.step_id", .Str(req.step_id.clone())), ("gcp.test_case_id", .Str(req.test_case_id.clone())), ("gcp.history_id", .Str(req.history_id.clone())), ("gcp.project_id", .Str(req.project_id.clone())), ("gcp.execution_id", .Str(req.execution_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("stepId", distilled.to_value(req.step_id)), ("testCaseId", distilled.to_value(req.test_case_id)), ("historyId", distilled.to_value(req.history_id)), ("projectId", distilled.to_value(req.project_id)), ("executionId", distilled.to_value(req.execution_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_projects_histories_executions_steps_test_cases_match(f) }, { res, mode => distilled.json_body<TestCase>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -661,6 +676,7 @@ pub fn get_settings_projects(req: GetSettingsProjectsRequest) -> ProjectSettings
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Toolresults.GetSettingsProjects", method: "toolresults/GetSettingsProjects", system: "gcp-api", attributes: [("gcp.client.service", .Str("toolresults")), ("url.template", .Str("toolresults/v1beta3/projects/{projectId}/settings")), ("gcp.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("projectId", distilled.to_value(req.project_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_settings_projects_match(f) }, { res, mode => distilled.json_body<ProjectSettings>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -706,6 +722,7 @@ pub fn initialize_settings_projects(req: InitializeSettingsProjectsRequest) -> P
     }
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Toolresults.InitializeSettingsProjects", method: "toolresults/InitializeSettingsProjects", system: "gcp-api", attributes: [("gcp.client.service", .Str("toolresults")), ("url.template", .Str("toolresults/v1beta3/projects/{projectId}:initializeSettings")), ("gcp.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("projectId", distilled.to_value(req.project_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => initialize_settings_projects_match(f) }, { res, mode => distilled.json_body<ProjectSettings>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -750,6 +767,7 @@ pub fn list_projects_histories(req: ListProjectsHistoriesRequest) -> ListHistori
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Toolresults.ListProjectsHistories", method: "toolresults/ListProjectsHistories", system: "gcp-api", attributes: [("gcp.client.service", .Str("toolresults")), ("url.template", .Str("toolresults/v1beta3/projects/{projectId}/histories")), ("gcp.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("filterByName", distilled.told(req.filter_by_name)), ("projectId", distilled.to_value(req.project_id)), ("pageSize", distilled.told(req.page_size)), ("pageToken", distilled.told(req.page_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_projects_histories_match(f) }, { res, mode => distilled.json_body<ListHistoriesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -807,6 +825,7 @@ pub fn list_projects_histories_executions(req: ListProjectsHistoriesExecutionsRe
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Toolresults.ListProjectsHistoriesExecutions", method: "toolresults/ListProjectsHistoriesExecutions", system: "gcp-api", attributes: [("gcp.client.service", .Str("toolresults")), ("url.template", .Str("toolresults/v1beta3/projects/{projectId}/histories/{historyId}/executions")), ("gcp.project_id", .Str(req.project_id.clone())), ("gcp.history_id", .Str(req.history_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("projectId", distilled.to_value(req.project_id)), ("pageToken", distilled.told(req.page_token)), ("pageSize", distilled.told(req.page_size)), ("historyId", distilled.to_value(req.history_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_projects_histories_executions_match(f) }, { res, mode => distilled.json_body<ListExecutionsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -860,6 +879,7 @@ pub fn list_projects_histories_executions_clusters(req: ListProjectsHistoriesExe
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Toolresults.ListProjectsHistoriesExecutionsClusters", method: "toolresults/ListProjectsHistoriesExecutionsClusters", system: "gcp-api", attributes: [("gcp.client.service", .Str("toolresults")), ("url.template", .Str("toolresults/v1beta3/projects/{projectId}/histories/{historyId}/executions/{executionId}/clusters")), ("gcp.project_id", .Str(req.project_id.clone())), ("gcp.execution_id", .Str(req.execution_id.clone())), ("gcp.history_id", .Str(req.history_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("projectId", distilled.to_value(req.project_id)), ("executionId", distilled.to_value(req.execution_id)), ("historyId", distilled.to_value(req.history_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_projects_histories_executions_clusters_match(f) }, { res, mode => distilled.json_body<ListScreenshotClustersResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -902,6 +922,7 @@ pub fn list_projects_histories_executions_environments(req: ListProjectsHistorie
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Toolresults.ListProjectsHistoriesExecutionsEnvironments", method: "toolresults/ListProjectsHistoriesExecutionsEnvironments", system: "gcp-api", attributes: [("gcp.client.service", .Str("toolresults")), ("url.template", .Str("toolresults/v1beta3/projects/{projectId}/histories/{historyId}/executions/{executionId}/environments")), ("gcp.project_id", .Str(req.project_id.clone())), ("gcp.history_id", .Str(req.history_id.clone())), ("gcp.execution_id", .Str(req.execution_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("projectId", distilled.to_value(req.project_id)), ("pageSize", distilled.told(req.page_size)), ("pageToken", distilled.told(req.page_token)), ("historyId", distilled.to_value(req.history_id)), ("executionId", distilled.to_value(req.execution_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_projects_histories_executions_environments_match(f) }, { res, mode => distilled.json_body<ListEnvironmentsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -962,6 +983,7 @@ pub fn list_projects_histories_executions_steps(req: ListProjectsHistoriesExecut
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Toolresults.ListProjectsHistoriesExecutionsSteps", method: "toolresults/ListProjectsHistoriesExecutionsSteps", system: "gcp-api", attributes: [("gcp.client.service", .Str("toolresults")), ("url.template", .Str("toolresults/v1beta3/projects/{projectId}/histories/{historyId}/executions/{executionId}/steps")), ("gcp.execution_id", .Str(req.execution_id.clone())), ("gcp.history_id", .Str(req.history_id.clone())), ("gcp.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("executionId", distilled.to_value(req.execution_id)), ("historyId", distilled.to_value(req.history_id)), ("pageToken", distilled.told(req.page_token)), ("projectId", distilled.to_value(req.project_id)), ("pageSize", distilled.told(req.page_size))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_projects_histories_executions_steps_match(f) }, { res, mode => distilled.json_body<ListStepsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1019,6 +1041,7 @@ pub fn list_projects_histories_executions_steps_perf_sample_series(req: ListProj
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Toolresults.ListProjectsHistoriesExecutionsStepsPerfSampleSeries", method: "toolresults/ListProjectsHistoriesExecutionsStepsPerfSampleSeries", system: "gcp-api", attributes: [("gcp.client.service", .Str("toolresults")), ("url.template", .Str("toolresults/v1beta3/projects/{projectId}/histories/{historyId}/executions/{executionId}/steps/{stepId}/perfSampleSeries")), ("gcp.project_id", .Str(req.project_id.clone())), ("gcp.step_id", .Str(req.step_id.clone())), ("gcp.history_id", .Str(req.history_id.clone())), ("gcp.execution_id", .Str(req.execution_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("projectId", distilled.to_value(req.project_id)), ("stepId", distilled.to_value(req.step_id)), ("historyId", distilled.to_value(req.history_id)), ("filter", distilled.told(req.filter)), ("executionId", distilled.to_value(req.execution_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_projects_histories_executions_steps_perf_sample_series_match(f) }, { res, mode => distilled.json_body<ListPerfSampleSeriesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1068,6 +1091,7 @@ pub fn list_projects_histories_executions_steps_perf_sample_series_samples(req: 
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Toolresults.ListProjectsHistoriesExecutionsStepsPerfSampleSeriesSamples", method: "toolresults/ListProjectsHistoriesExecutionsStepsPerfSampleSeriesSamples", system: "gcp-api", attributes: [("gcp.client.service", .Str("toolresults")), ("url.template", .Str("toolresults/v1beta3/projects/{projectId}/histories/{historyId}/executions/{executionId}/steps/{stepId}/perfSampleSeries/{sampleSeriesId}/samples")), ("gcp.step_id", .Str(req.step_id.clone())), ("gcp.execution_id", .Str(req.execution_id.clone())), ("gcp.project_id", .Str(req.project_id.clone())), ("gcp.history_id", .Str(req.history_id.clone())), ("gcp.sample_series_id", .Str(req.sample_series_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("stepId", distilled.to_value(req.step_id)), ("pageToken", distilled.told(req.page_token)), ("executionId", distilled.to_value(req.execution_id)), ("projectId", distilled.to_value(req.project_id)), ("pageSize", distilled.told(req.page_size)), ("historyId", distilled.to_value(req.history_id)), ("sampleSeriesId", distilled.to_value(req.sample_series_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_projects_histories_executions_steps_perf_sample_series_samples_match(f) }, { res, mode => distilled.json_body<ListPerfSamplesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1128,6 +1152,7 @@ pub fn list_projects_histories_executions_steps_test_cases(req: ListProjectsHist
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Toolresults.ListProjectsHistoriesExecutionsStepsTestCases", method: "toolresults/ListProjectsHistoriesExecutionsStepsTestCases", system: "gcp-api", attributes: [("gcp.client.service", .Str("toolresults")), ("url.template", .Str("toolresults/v1beta3/projects/{projectId}/histories/{historyId}/executions/{executionId}/steps/{stepId}/testCases")), ("gcp.execution_id", .Str(req.execution_id.clone())), ("gcp.history_id", .Str(req.history_id.clone())), ("gcp.step_id", .Str(req.step_id.clone())), ("gcp.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("executionId", distilled.to_value(req.execution_id)), ("historyId", distilled.to_value(req.history_id)), ("stepId", distilled.to_value(req.step_id)), ("pageSize", distilled.told(req.page_size)), ("pageToken", distilled.told(req.page_token)), ("projectId", distilled.to_value(req.project_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_projects_histories_executions_steps_test_cases_match(f) }, { res, mode => distilled.json_body<ListTestCasesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1188,6 +1213,7 @@ pub fn list_projects_histories_executions_steps_thumbnails(req: ListProjectsHist
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Toolresults.ListProjectsHistoriesExecutionsStepsThumbnails", method: "toolresults/ListProjectsHistoriesExecutionsStepsThumbnails", system: "gcp-api", attributes: [("gcp.client.service", .Str("toolresults")), ("url.template", .Str("toolresults/v1beta3/projects/{projectId}/histories/{historyId}/executions/{executionId}/steps/{stepId}/thumbnails")), ("gcp.execution_id", .Str(req.execution_id.clone())), ("gcp.project_id", .Str(req.project_id.clone())), ("gcp.step_id", .Str(req.step_id.clone())), ("gcp.history_id", .Str(req.history_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("executionId", distilled.to_value(req.execution_id)), ("projectId", distilled.to_value(req.project_id)), ("pageToken", distilled.told(req.page_token)), ("pageSize", distilled.told(req.page_size)), ("stepId", distilled.to_value(req.step_id)), ("historyId", distilled.to_value(req.history_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_projects_histories_executions_steps_thumbnails_match(f) }, { res, mode => distilled.json_body<ListStepThumbnailsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1256,6 +1282,7 @@ pub fn patch_projects_histories_executions(req: PatchProjectsHistoriesExecutions
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Toolresults.PatchProjectsHistoriesExecutions", method: "toolresults/PatchProjectsHistoriesExecutions", system: "gcp-api", attributes: [("gcp.client.service", .Str("toolresults")), ("url.template", .Str("toolresults/v1beta3/projects/{projectId}/histories/{historyId}/executions/{executionId}")), ("gcp.project_id", .Str(req.project_id.clone())), ("gcp.history_id", .Str(req.history_id.clone())), ("gcp.execution_id", .Str(req.execution_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("projectId", distilled.to_value(req.project_id)), ("requestId", distilled.told(req.request_id)), ("historyId", distilled.to_value(req.history_id)), ("executionId", distilled.to_value(req.execution_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => patch_projects_histories_executions_match(f) }, { res, mode => distilled.json_body<Execution>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1320,6 +1347,7 @@ pub fn patch_projects_histories_executions_steps(req: PatchProjectsHistoriesExec
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Toolresults.PatchProjectsHistoriesExecutionsSteps", method: "toolresults/PatchProjectsHistoriesExecutionsSteps", system: "gcp-api", attributes: [("gcp.client.service", .Str("toolresults")), ("url.template", .Str("toolresults/v1beta3/projects/{projectId}/histories/{historyId}/executions/{executionId}/steps/{stepId}")), ("gcp.execution_id", .Str(req.execution_id.clone())), ("gcp.history_id", .Str(req.history_id.clone())), ("gcp.project_id", .Str(req.project_id.clone())), ("gcp.step_id", .Str(req.step_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("executionId", distilled.to_value(req.execution_id)), ("historyId", distilled.to_value(req.history_id)), ("projectId", distilled.to_value(req.project_id)), ("requestId", distilled.told(req.request_id)), ("stepId", distilled.to_value(req.step_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => patch_projects_histories_executions_steps_match(f) }, { res, mode => distilled.json_body<Step>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1369,6 +1397,7 @@ pub fn publish_xunit_xml_files_projects_histories_executions_steps(req: PublishX
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Toolresults.PublishXunitXmlFilesProjectsHistoriesExecutionsSteps", method: "toolresults/PublishXunitXmlFilesProjectsHistoriesExecutionsSteps", system: "gcp-api", attributes: [("gcp.client.service", .Str("toolresults")), ("url.template", .Str("toolresults/v1beta3/projects/{projectId}/histories/{historyId}/executions/{executionId}/steps/{stepId}:publishXunitXmlFiles")), ("gcp.history_id", .Str(req.history_id.clone())), ("gcp.step_id", .Str(req.step_id.clone())), ("gcp.execution_id", .Str(req.execution_id.clone())), ("gcp.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("historyId", distilled.to_value(req.history_id)), ("stepId", distilled.to_value(req.step_id)), ("executionId", distilled.to_value(req.execution_id)), ("projectId", distilled.to_value(req.project_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => publish_xunit_xml_files_projects_histories_executions_steps_match(f) }, { res, mode => distilled.json_body<Step>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

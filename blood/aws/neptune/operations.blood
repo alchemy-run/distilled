@@ -33,6 +33,7 @@ pub fn add_role_to_db_cluster(req: AddRoleToDBClusterMessage) -> ()
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Neptune.AddRoleToDBCluster", method: "Neptune/AddRoleToDBCluster", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => add_role_to_db_cluster_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -67,6 +68,7 @@ pub fn add_source_identifier_to_subscription(req: AddSourceIdentifierToSubscript
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Neptune.AddSourceIdentifierToSubscription", method: "Neptune/AddSourceIdentifierToSubscription", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => add_source_identifier_to_subscription_match(f) }, { res, mode => aws.xml_body<AddSourceIdentifierToSubscriptionResult>(res, ["AddSourceIdentifierToSubscriptionResult"]) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -102,6 +104,7 @@ pub fn add_tags_to_resource(req: AddTagsToResourceMessage) -> ()
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Neptune.AddTagsToResource", method: "Neptune/AddTagsToResource", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => add_tags_to_resource_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -133,6 +136,7 @@ pub fn apply_pending_maintenance_action(req: ApplyPendingMaintenanceActionMessag
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Neptune.ApplyPendingMaintenanceAction", method: "Neptune/ApplyPendingMaintenanceAction", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => apply_pending_maintenance_action_match(f) }, { res, mode => aws.xml_body<ApplyPendingMaintenanceActionResult>(res, ["ApplyPendingMaintenanceActionResult"]) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -168,6 +172,7 @@ pub fn copy_db_cluster_parameter_group(req: CopyDBClusterParameterGroupMessage) 
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Neptune.CopyDBClusterParameterGroup", method: "Neptune/CopyDBClusterParameterGroup", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => copy_db_cluster_parameter_group_match(f) }, { res, mode => aws.xml_body<CopyDBClusterParameterGroupResult>(res, ["CopyDBClusterParameterGroupResult"]) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -210,6 +215,7 @@ pub fn copy_db_cluster_snapshot(req: CopyDBClusterSnapshotMessage) -> CopyDBClus
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Neptune.CopyDBClusterSnapshot", method: "Neptune/CopyDBClusterSnapshot", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => copy_db_cluster_snapshot_match(f) }, { res, mode => aws.xml_body<CopyDBClusterSnapshotResult>(res, ["CopyDBClusterSnapshotResult"]) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -250,6 +256,7 @@ pub fn copy_db_parameter_group(req: CopyDBParameterGroupMessage) -> CopyDBParame
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Neptune.CopyDBParameterGroup", method: "Neptune/CopyDBParameterGroup", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => copy_db_parameter_group_match(f) }, { res, mode => aws.xml_body<CopyDBParameterGroupResult>(res, ["CopyDBParameterGroupResult"]) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -336,6 +343,7 @@ pub fn create_db_cluster(req: CreateDBClusterMessage) -> CreateDBClusterResult
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Neptune.CreateDBCluster", method: "Neptune/CreateDBCluster", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], ["MasterUserPassword"], [], []) }
     match move distilled.execute(op, to, call, { f => create_db_cluster_match(f) }, { res, mode => aws.xml_body<CreateDBClusterResult>(res, ["CreateDBClusterResult"]) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -392,6 +400,7 @@ pub fn create_db_cluster_endpoint(req: CreateDBClusterEndpointMessage) -> Create
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Neptune.CreateDBClusterEndpoint", method: "Neptune/CreateDBClusterEndpoint", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_db_cluster_endpoint_match(f) }, { res, mode => aws.xml_body<CreateDBClusterEndpointOutput>(res, ["CreateDBClusterEndpointResult"]) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -438,6 +447,7 @@ pub fn create_db_cluster_parameter_group(req: CreateDBClusterParameterGroupMessa
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Neptune.CreateDBClusterParameterGroup", method: "Neptune/CreateDBClusterParameterGroup", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_db_cluster_parameter_group_match(f) }, { res, mode => aws.xml_body<CreateDBClusterParameterGroupResult>(res, ["CreateDBClusterParameterGroupResult"]) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -473,6 +483,7 @@ pub fn create_db_cluster_snapshot(req: CreateDBClusterSnapshotMessage) -> Create
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Neptune.CreateDBClusterSnapshot", method: "Neptune/CreateDBClusterSnapshot", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_db_cluster_snapshot_match(f) }, { res, mode => aws.xml_body<CreateDBClusterSnapshotResult>(res, ["CreateDBClusterSnapshotResult"]) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -571,6 +582,7 @@ pub fn create_db_instance(req: CreateDBInstanceMessage) -> CreateDBInstanceResul
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Neptune.CreateDBInstance", method: "Neptune/CreateDBInstance", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], ["MasterUserPassword", "TdeCredentialPassword"], ["MasterUserPassword"], []) }
     match move distilled.execute(op, to, call, { f => create_db_instance_match(f) }, { res, mode => aws.xml_body<CreateDBInstanceResult>(res, ["CreateDBInstanceResult"]) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -635,6 +647,7 @@ pub fn create_db_parameter_group(req: CreateDBParameterGroupMessage) -> CreateDB
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Neptune.CreateDBParameterGroup", method: "Neptune/CreateDBParameterGroup", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_db_parameter_group_match(f) }, { res, mode => aws.xml_body<CreateDBParameterGroupResult>(res, ["CreateDBParameterGroupResult"]) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -673,6 +686,7 @@ pub fn create_db_subnet_group(req: CreateDBSubnetGroupMessage) -> CreateDBSubnet
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Neptune.CreateDBSubnetGroup", method: "Neptune/CreateDBSubnetGroup", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_db_subnet_group_match(f) }, { res, mode => aws.xml_body<CreateDBSubnetGroupResult>(res, ["CreateDBSubnetGroupResult"]) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -735,6 +749,7 @@ pub fn create_event_subscription(req: CreateEventSubscriptionMessage) -> CreateE
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Neptune.CreateEventSubscription", method: "Neptune/CreateEventSubscription", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_event_subscription_match(f) }, { res, mode => aws.xml_body<CreateEventSubscriptionResult>(res, ["CreateEventSubscriptionResult"]) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -783,6 +798,7 @@ pub fn create_global_cluster(req: CreateGlobalClusterMessage) -> CreateGlobalClu
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Neptune.CreateGlobalCluster", method: "Neptune/CreateGlobalCluster", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_global_cluster_match(f) }, { res, mode => aws.xml_body<CreateGlobalClusterResult>(res, ["CreateGlobalClusterResult"]) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -825,6 +841,7 @@ pub fn delete_db_cluster(req: DeleteDBClusterMessage) -> DeleteDBClusterResult
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Neptune.DeleteDBCluster", method: "Neptune/DeleteDBCluster", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_db_cluster_match(f) }, { res, mode => aws.xml_body<DeleteDBClusterResult>(res, ["DeleteDBClusterResult"]) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -859,6 +876,7 @@ pub fn delete_db_cluster_endpoint(req: DeleteDBClusterEndpointMessage) -> Delete
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Neptune.DeleteDBClusterEndpoint", method: "Neptune/DeleteDBClusterEndpoint", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_db_cluster_endpoint_match(f) }, { res, mode => aws.xml_body<DeleteDBClusterEndpointOutput>(res, ["DeleteDBClusterEndpointResult"]) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -892,6 +910,7 @@ pub fn delete_db_cluster_parameter_group(req: DeleteDBClusterParameterGroupMessa
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Neptune.DeleteDBClusterParameterGroup", method: "Neptune/DeleteDBClusterParameterGroup", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_db_cluster_parameter_group_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -923,6 +942,7 @@ pub fn delete_db_cluster_snapshot(req: DeleteDBClusterSnapshotMessage) -> Delete
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Neptune.DeleteDBClusterSnapshot", method: "Neptune/DeleteDBClusterSnapshot", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_db_cluster_snapshot_match(f) }, { res, mode => aws.xml_body<DeleteDBClusterSnapshotResult>(res, ["DeleteDBClusterSnapshotResult"]) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -972,6 +992,7 @@ pub fn delete_db_instance(req: DeleteDBInstanceMessage) -> DeleteDBInstanceResul
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Neptune.DeleteDBInstance", method: "Neptune/DeleteDBInstance", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], ["MasterUserPassword"], []) }
     match move distilled.execute(op, to, call, { f => delete_db_instance_match(f) }, { res, mode => aws.xml_body<DeleteDBInstanceResult>(res, ["DeleteDBInstanceResult"]) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1007,6 +1028,7 @@ pub fn delete_db_parameter_group(req: DeleteDBParameterGroupMessage) -> ()
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Neptune.DeleteDBParameterGroup", method: "Neptune/DeleteDBParameterGroup", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_db_parameter_group_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1038,6 +1060,7 @@ pub fn delete_db_subnet_group(req: DeleteDBSubnetGroupMessage) -> ()
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Neptune.DeleteDBSubnetGroup", method: "Neptune/DeleteDBSubnetGroup", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_db_subnet_group_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1070,6 +1093,7 @@ pub fn delete_event_subscription(req: DeleteEventSubscriptionMessage) -> DeleteE
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Neptune.DeleteEventSubscription", method: "Neptune/DeleteEventSubscription", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_event_subscription_match(f) }, { res, mode => aws.xml_body<DeleteEventSubscriptionResult>(res, ["DeleteEventSubscriptionResult"]) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1100,6 +1124,7 @@ pub fn delete_global_cluster(req: DeleteGlobalClusterMessage) -> DeleteGlobalClu
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Neptune.DeleteGlobalCluster", method: "Neptune/DeleteGlobalCluster", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_global_cluster_match(f) }, { res, mode => aws.xml_body<DeleteGlobalClusterResult>(res, ["DeleteGlobalClusterResult"]) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1134,6 +1159,7 @@ pub fn describe_db_cluster_endpoints(req: DescribeDBClusterEndpointsMessage) -> 
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Neptune.DescribeDBClusterEndpoints", method: "Neptune/DescribeDBClusterEndpoints", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_db_cluster_endpoints_match(f) }, { res, mode => aws.xml_body<DBClusterEndpointMessage>(res, ["DescribeDBClusterEndpointsResult"]) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1205,6 +1231,7 @@ pub fn describe_db_cluster_parameter_groups(req: DescribeDBClusterParameterGroup
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Neptune.DescribeDBClusterParameterGroups", method: "Neptune/DescribeDBClusterParameterGroups", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_db_cluster_parameter_groups_match(f) }, { res, mode => aws.xml_body<DBClusterParameterGroupsMessage>(res, ["DescribeDBClusterParameterGroupsResult"]) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1275,6 +1302,7 @@ pub fn describe_db_cluster_parameters(req: DescribeDBClusterParametersMessage) -
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Neptune.DescribeDBClusterParameters", method: "Neptune/DescribeDBClusterParameters", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_db_cluster_parameters_match(f) }, { res, mode => aws.xml_body<DBClusterParameterGroupDetails>(res, ["DescribeDBClusterParametersResult"]) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1345,6 +1373,7 @@ pub fn describe_db_clusters(req: DescribeDBClustersMessage) -> DBClusterMessage
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Neptune.DescribeDBClusters", method: "Neptune/DescribeDBClusters", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_db_clusters_match(f) }, { res, mode => aws.xml_body<DBClusterMessage>(res, ["DescribeDBClustersResult"]) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1418,6 +1447,7 @@ pub fn describe_db_cluster_snapshot_attributes(req: DescribeDBClusterSnapshotAtt
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Neptune.DescribeDBClusterSnapshotAttributes", method: "Neptune/DescribeDBClusterSnapshotAttributes", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_db_cluster_snapshot_attributes_match(f) }, { res, mode => aws.xml_body<DescribeDBClusterSnapshotAttributesResult>(res, ["DescribeDBClusterSnapshotAttributesResult"]) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1452,6 +1482,7 @@ pub fn describe_db_cluster_snapshots(req: DescribeDBClusterSnapshotsMessage) -> 
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Neptune.DescribeDBClusterSnapshots", method: "Neptune/DescribeDBClusterSnapshots", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_db_cluster_snapshots_match(f) }, { res, mode => aws.xml_body<DBClusterSnapshotMessage>(res, ["DescribeDBClusterSnapshotsResult"]) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1520,6 +1551,7 @@ pub fn describe_db_engine_versions(req: DescribeDBEngineVersionsMessage) -> DBEn
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Neptune.DescribeDBEngineVersions", method: "Neptune/DescribeDBEngineVersions", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => aws.api_match(f) }, { res, mode => aws.xml_body<DBEngineVersionMessage>(res, ["DescribeDBEngineVersionsResult"]) })? {
         .Done(value) => value
         .Failed { failure, found } => fail aws.api_error(found.id, failure)
@@ -1588,6 +1620,7 @@ pub fn describe_db_instances(req: DescribeDBInstancesMessage) -> DBInstanceMessa
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Neptune.DescribeDBInstances", method: "Neptune/DescribeDBInstances", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], ["MasterUserPassword"], []) }
     match move distilled.execute(op, to, call, { f => describe_db_instances_match(f) }, { res, mode => aws.xml_body<DBInstanceMessage>(res, ["DescribeDBInstancesResult"]) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1659,6 +1692,7 @@ pub fn describe_db_parameter_groups(req: DescribeDBParameterGroupsMessage) -> DB
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Neptune.DescribeDBParameterGroups", method: "Neptune/DescribeDBParameterGroups", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_db_parameter_groups_match(f) }, { res, mode => aws.xml_body<DBParameterGroupsMessage>(res, ["DescribeDBParameterGroupsResult"]) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1729,6 +1763,7 @@ pub fn describe_db_parameters(req: DescribeDBParametersMessage) -> DBParameterGr
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Neptune.DescribeDBParameters", method: "Neptune/DescribeDBParameters", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_db_parameters_match(f) }, { res, mode => aws.xml_body<DBParameterGroupDetails>(res, ["DescribeDBParametersResult"]) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1800,6 +1835,7 @@ pub fn describe_db_subnet_groups(req: DescribeDBSubnetGroupsMessage) -> DBSubnet
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Neptune.DescribeDBSubnetGroups", method: "Neptune/DescribeDBSubnetGroups", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_db_subnet_groups_match(f) }, { res, mode => aws.xml_body<DBSubnetGroupMessage>(res, ["DescribeDBSubnetGroupsResult"]) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1864,6 +1900,7 @@ pub fn describe_engine_default_cluster_parameters(req: DescribeEngineDefaultClus
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Neptune.DescribeEngineDefaultClusterParameters", method: "Neptune/DescribeEngineDefaultClusterParameters", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => aws.api_match(f) }, { res, mode => aws.xml_body<DescribeEngineDefaultClusterParametersResult>(res, ["DescribeEngineDefaultClusterParametersResult"]) })? {
         .Done(value) => value
         .Failed { failure, found } => fail aws.api_error(found.id, failure)
@@ -1887,6 +1924,7 @@ pub fn describe_engine_default_parameters(req: DescribeEngineDefaultParametersMe
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Neptune.DescribeEngineDefaultParameters", method: "Neptune/DescribeEngineDefaultParameters", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => aws.api_match(f) }, { res, mode => aws.xml_body<DescribeEngineDefaultParametersResult>(res, ["DescribeEngineDefaultParametersResult"]) })? {
         .Done(value) => value
         .Failed { failure, found } => fail aws.api_error(found.id, failure)
@@ -1946,6 +1984,7 @@ pub fn describe_event_categories(req: DescribeEventCategoriesMessage) -> EventCa
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Neptune.DescribeEventCategories", method: "Neptune/DescribeEventCategories", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => aws.api_match(f) }, { res, mode => aws.xml_body<EventCategoriesMessage>(res, ["DescribeEventCategoriesResult"]) })? {
         .Done(value) => value
         .Failed { failure, found } => fail aws.api_error(found.id, failure)
@@ -1976,6 +2015,7 @@ pub fn describe_events(req: DescribeEventsMessage) -> EventsMessage
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Neptune.DescribeEvents", method: "Neptune/DescribeEvents", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => aws.api_match(f) }, { res, mode => aws.xml_body<EventsMessage>(res, ["DescribeEventsResult"]) })? {
         .Done(value) => value
         .Failed { failure, found } => fail aws.api_error(found.id, failure)
@@ -2045,6 +2085,7 @@ pub fn describe_event_subscriptions(req: DescribeEventSubscriptionsMessage) -> E
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Neptune.DescribeEventSubscriptions", method: "Neptune/DescribeEventSubscriptions", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_event_subscriptions_match(f) }, { res, mode => aws.xml_body<EventSubscriptionsMessage>(res, ["DescribeEventSubscriptionsResult"]) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2112,6 +2153,7 @@ pub fn describe_global_clusters(req: DescribeGlobalClustersMessage) -> GlobalClu
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Neptune.DescribeGlobalClusters", method: "Neptune/DescribeGlobalClusters", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_global_clusters_match(f) }, { res, mode => aws.xml_body<GlobalClustersMessage>(res, ["DescribeGlobalClustersResult"]) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2179,6 +2221,7 @@ pub fn describe_orderable_db_instance_options(req: DescribeOrderableDBInstanceOp
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Neptune.DescribeOrderableDBInstanceOptions", method: "Neptune/DescribeOrderableDBInstanceOptions", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => aws.api_match(f) }, { res, mode => aws.xml_body<OrderableDBInstanceOptionsMessage>(res, ["DescribeOrderableDBInstanceOptionsResult"]) })? {
         .Done(value) => value
         .Failed { failure, found } => fail aws.api_error(found.id, failure)
@@ -2245,6 +2288,7 @@ pub fn describe_pending_maintenance_actions(req: DescribePendingMaintenanceActio
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Neptune.DescribePendingMaintenanceActions", method: "Neptune/DescribePendingMaintenanceActions", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_pending_maintenance_actions_match(f) }, { res, mode => aws.xml_body<PendingMaintenanceActionsMessage>(res, ["DescribePendingMaintenanceActionsResult"]) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2311,6 +2355,7 @@ pub fn describe_serverless_v2_platform_versions(req: DescribeServerlessV2Platfor
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Neptune.DescribeServerlessV2PlatformVersions", method: "Neptune/DescribeServerlessV2PlatformVersions", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => aws.api_match(f) }, { res, mode => aws.xml_body<ServerlessV2PlatformVersionsMessage>(res, ["DescribeServerlessV2PlatformVersionsResult"]) })? {
         .Done(value) => value
         .Failed { failure, found } => fail aws.api_error(found.id, failure)
@@ -2378,6 +2423,7 @@ pub fn describe_valid_db_instance_modifications(req: DescribeValidDBInstanceModi
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Neptune.DescribeValidDBInstanceModifications", method: "Neptune/DescribeValidDBInstanceModifications", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_valid_db_instance_modifications_match(f) }, { res, mode => aws.xml_body<DescribeValidDBInstanceModificationsResult>(res, ["DescribeValidDBInstanceModificationsResult"]) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2416,6 +2462,7 @@ pub fn failover_db_cluster(req: FailoverDBClusterMessage) -> FailoverDBClusterRe
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Neptune.FailoverDBCluster", method: "Neptune/FailoverDBCluster", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => failover_db_cluster_match(f) }, { res, mode => aws.xml_body<FailoverDBClusterResult>(res, ["FailoverDBClusterResult"]) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2459,6 +2506,7 @@ pub fn failover_global_cluster(req: FailoverGlobalClusterMessage) -> FailoverGlo
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Neptune.FailoverGlobalCluster", method: "Neptune/FailoverGlobalCluster", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => failover_global_cluster_match(f) }, { res, mode => aws.xml_body<FailoverGlobalClusterResult>(res, ["FailoverGlobalClusterResult"]) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2494,6 +2542,7 @@ pub fn list_tags_for_resource(req: ListTagsForResourceMessage) -> TagListMessage
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Neptune.ListTagsForResource", method: "Neptune/ListTagsForResource", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_tags_for_resource_match(f) }, { res, mode => aws.xml_body<TagListMessage>(res, ["ListTagsForResourceResult"]) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2562,6 +2611,7 @@ pub fn modify_db_cluster(req: ModifyDBClusterMessage) -> ModifyDBClusterResult
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Neptune.ModifyDBCluster", method: "Neptune/ModifyDBCluster", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], ["MasterUserPassword"], [], []) }
     match move distilled.execute(op, to, call, { f => modify_db_cluster_match(f) }, { res, mode => aws.xml_body<ModifyDBClusterResult>(res, ["ModifyDBClusterResult"]) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2610,6 +2660,7 @@ pub fn modify_db_cluster_endpoint(req: ModifyDBClusterEndpointMessage) -> Modify
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Neptune.ModifyDBClusterEndpoint", method: "Neptune/ModifyDBClusterEndpoint", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => modify_db_cluster_endpoint_match(f) }, { res, mode => aws.xml_body<ModifyDBClusterEndpointOutput>(res, ["ModifyDBClusterEndpointResult"]) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2658,6 +2709,7 @@ pub fn modify_db_cluster_parameter_group(req: ModifyDBClusterParameterGroupMessa
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Neptune.ModifyDBClusterParameterGroup", method: "Neptune/ModifyDBClusterParameterGroup", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => modify_db_cluster_parameter_group_match(f) }, { res, mode => aws.xml_body<DBClusterParameterGroupNameMessage>(res, ["ModifyDBClusterParameterGroupResult"]) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2704,6 +2756,7 @@ pub fn modify_db_cluster_snapshot_attribute(req: ModifyDBClusterSnapshotAttribut
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Neptune.ModifyDBClusterSnapshotAttribute", method: "Neptune/ModifyDBClusterSnapshotAttribute", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => modify_db_cluster_snapshot_attribute_match(f) }, { res, mode => aws.xml_body<ModifyDBClusterSnapshotAttributeResult>(res, ["ModifyDBClusterSnapshotAttributeResult"]) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2799,6 +2852,7 @@ pub fn modify_db_instance(req: ModifyDBInstanceMessage) -> ModifyDBInstanceResul
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Neptune.ModifyDBInstance", method: "Neptune/ModifyDBInstance", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], ["MasterUserPassword", "TdeCredentialPassword"], ["MasterUserPassword"], []) }
     match move distilled.execute(op, to, call, { f => modify_db_instance_match(f) }, { res, mode => aws.xml_body<ModifyDBInstanceResult>(res, ["ModifyDBInstanceResult"]) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2858,6 +2912,7 @@ pub fn modify_db_parameter_group(req: ModifyDBParameterGroupMessage) -> DBParame
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Neptune.ModifyDBParameterGroup", method: "Neptune/ModifyDBParameterGroup", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => modify_db_parameter_group_match(f) }, { res, mode => aws.xml_body<DBParameterGroupNameMessage>(res, ["ModifyDBParameterGroupResult"]) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2893,6 +2948,7 @@ pub fn modify_db_subnet_group(req: ModifyDBSubnetGroupMessage) -> ModifyDBSubnet
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Neptune.ModifyDBSubnetGroup", method: "Neptune/ModifyDBSubnetGroup", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => modify_db_subnet_group_match(f) }, { res, mode => aws.xml_body<ModifyDBSubnetGroupResult>(res, ["ModifyDBSubnetGroupResult"]) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2943,6 +2999,7 @@ pub fn modify_event_subscription(req: ModifyEventSubscriptionMessage) -> ModifyE
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Neptune.ModifyEventSubscription", method: "Neptune/ModifyEventSubscription", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => modify_event_subscription_match(f) }, { res, mode => aws.xml_body<ModifyEventSubscriptionResult>(res, ["ModifyEventSubscriptionResult"]) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2985,6 +3042,7 @@ pub fn modify_global_cluster(req: ModifyGlobalClusterMessage) -> ModifyGlobalClu
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Neptune.ModifyGlobalCluster", method: "Neptune/ModifyGlobalCluster", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => modify_global_cluster_match(f) }, { res, mode => aws.xml_body<ModifyGlobalClusterResult>(res, ["ModifyGlobalClusterResult"]) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3017,6 +3075,7 @@ pub fn promote_read_replica_db_cluster(req: PromoteReadReplicaDBClusterMessage) 
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Neptune.PromoteReadReplicaDBCluster", method: "Neptune/PromoteReadReplicaDBCluster", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => promote_read_replica_db_cluster_match(f) }, { res, mode => aws.xml_body<PromoteReadReplicaDBClusterResult>(res, ["PromoteReadReplicaDBClusterResult"]) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3053,6 +3112,7 @@ pub fn reboot_db_instance(req: RebootDBInstanceMessage) -> RebootDBInstanceResul
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Neptune.RebootDBInstance", method: "Neptune/RebootDBInstance", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], ["MasterUserPassword"], []) }
     match move distilled.execute(op, to, call, { f => reboot_db_instance_match(f) }, { res, mode => aws.xml_body<RebootDBInstanceResult>(res, ["RebootDBInstanceResult"]) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3086,6 +3146,7 @@ pub fn remove_from_global_cluster(req: RemoveFromGlobalClusterMessage) -> Remove
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Neptune.RemoveFromGlobalCluster", method: "Neptune/RemoveFromGlobalCluster", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => remove_from_global_cluster_match(f) }, { res, mode => aws.xml_body<RemoveFromGlobalClusterResult>(res, ["RemoveFromGlobalClusterResult"]) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3120,6 +3181,7 @@ pub fn remove_role_from_db_cluster(req: RemoveRoleFromDBClusterMessage) -> ()
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Neptune.RemoveRoleFromDBCluster", method: "Neptune/RemoveRoleFromDBCluster", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => remove_role_from_db_cluster_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3153,6 +3215,7 @@ pub fn remove_source_identifier_from_subscription(req: RemoveSourceIdentifierFro
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Neptune.RemoveSourceIdentifierFromSubscription", method: "Neptune/RemoveSourceIdentifierFromSubscription", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => remove_source_identifier_from_subscription_match(f) }, { res, mode => aws.xml_body<RemoveSourceIdentifierFromSubscriptionResult>(res, ["RemoveSourceIdentifierFromSubscriptionResult"]) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3186,6 +3249,7 @@ pub fn remove_tags_from_resource(req: RemoveTagsFromResourceMessage) -> ()
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Neptune.RemoveTagsFromResource", method: "Neptune/RemoveTagsFromResource", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => remove_tags_from_resource_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3227,6 +3291,7 @@ pub fn reset_db_cluster_parameter_group(req: ResetDBClusterParameterGroupMessage
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Neptune.ResetDBClusterParameterGroup", method: "Neptune/ResetDBClusterParameterGroup", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => reset_db_cluster_parameter_group_match(f) }, { res, mode => aws.xml_body<DBClusterParameterGroupNameMessage>(res, ["ResetDBClusterParameterGroupResult"]) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3266,6 +3331,7 @@ pub fn reset_db_parameter_group(req: ResetDBParameterGroupMessage) -> DBParamete
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Neptune.ResetDBParameterGroup", method: "Neptune/ResetDBParameterGroup", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => reset_db_parameter_group_match(f) }, { res, mode => aws.xml_body<DBParameterGroupNameMessage>(res, ["ResetDBParameterGroupResult"]) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3340,6 +3406,7 @@ pub fn restore_db_cluster_from_snapshot(req: RestoreDBClusterFromSnapshotMessage
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Neptune.RestoreDBClusterFromSnapshot", method: "Neptune/RestoreDBClusterFromSnapshot", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => restore_db_cluster_from_snapshot_match(f) }, { res, mode => aws.xml_body<RestoreDBClusterFromSnapshotResult>(res, ["RestoreDBClusterFromSnapshotResult"]) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3431,6 +3498,7 @@ pub fn restore_db_cluster_to_point_in_time(req: RestoreDBClusterToPointInTimeMes
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Neptune.RestoreDBClusterToPointInTime", method: "Neptune/RestoreDBClusterToPointInTime", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => restore_db_cluster_to_point_in_time_match(f) }, { res, mode => aws.xml_body<RestoreDBClusterToPointInTimeResult>(res, ["RestoreDBClusterToPointInTimeResult"]) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3479,6 +3547,7 @@ pub fn start_db_cluster(req: StartDBClusterMessage) -> StartDBClusterResult
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Neptune.StartDBCluster", method: "Neptune/StartDBCluster", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => start_db_cluster_match(f) }, { res, mode => aws.xml_body<StartDBClusterResult>(res, ["StartDBClusterResult"]) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3513,6 +3582,7 @@ pub fn stop_db_cluster(req: StopDBClusterMessage) -> StopDBClusterResult
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Neptune.StopDBCluster", method: "Neptune/StopDBCluster", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => stop_db_cluster_match(f) }, { res, mode => aws.xml_body<StopDBClusterResult>(res, ["StopDBClusterResult"]) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3555,6 +3625,7 @@ pub fn switchover_global_cluster(req: SwitchoverGlobalClusterMessage) -> Switcho
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Neptune.SwitchoverGlobalCluster", method: "Neptune/SwitchoverGlobalCluster", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => switchover_global_cluster_match(f) }, { res, mode => aws.xml_body<SwitchoverGlobalClusterResult>(res, ["SwitchoverGlobalClusterResult"]) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

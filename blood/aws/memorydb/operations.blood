@@ -38,6 +38,7 @@ pub fn batch_update_cluster(req: BatchUpdateClusterRequest) -> BatchUpdateCluste
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "MemoryDB.BatchUpdateCluster", method: "MemoryDB/BatchUpdateCluster", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => batch_update_cluster_match(f) }, { res, mode => distilled.json_body<BatchUpdateClusterResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -85,6 +86,7 @@ pub fn copy_snapshot(req: CopySnapshotRequest) -> CopySnapshotResponse
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "MemoryDB.CopySnapshot", method: "MemoryDB/CopySnapshot", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => copy_snapshot_match(f) }, { res, mode => distilled.json_body<CopySnapshotResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -138,6 +140,7 @@ pub fn create_acl(req: CreateACLRequest) -> CreateACLResponse
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "MemoryDB.CreateACL", method: "MemoryDB/CreateACL", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_acl_match(f) }, { res, mode => distilled.json_body<CreateACLResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -231,6 +234,7 @@ pub fn create_cluster(req: CreateClusterRequest) -> CreateClusterResponse
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "MemoryDB.CreateCluster", method: "MemoryDB/CreateCluster", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_cluster_match(f) }, { res, mode => distilled.json_body<CreateClusterResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -295,6 +299,7 @@ pub fn create_multi_region_cluster(req: CreateMultiRegionClusterRequest) -> Crea
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "MemoryDB.CreateMultiRegionCluster", method: "MemoryDB/CreateMultiRegionCluster", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_multi_region_cluster_match(f) }, { res, mode => distilled.json_body<CreateMultiRegionClusterResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -348,6 +353,7 @@ pub fn create_parameter_group(req: CreateParameterGroupRequest) -> CreateParamet
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "MemoryDB.CreateParameterGroup", method: "MemoryDB/CreateParameterGroup", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_parameter_group_match(f) }, { res, mode => distilled.json_body<CreateParameterGroupResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -399,6 +405,7 @@ pub fn create_snapshot(req: CreateSnapshotRequest) -> CreateSnapshotResponse
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "MemoryDB.CreateSnapshot", method: "MemoryDB/CreateSnapshot", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_snapshot_match(f) }, { res, mode => distilled.json_body<CreateSnapshotResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -454,6 +461,7 @@ pub fn create_subnet_group(req: CreateSubnetGroupRequest) -> CreateSubnetGroupRe
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "MemoryDB.CreateSubnetGroup", method: "MemoryDB/CreateSubnetGroup", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_subnet_group_match(f) }, { res, mode => distilled.json_body<CreateSubnetGroupResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -506,6 +514,7 @@ pub fn create_user(req: CreateUserRequest) -> CreateUserResponse
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "MemoryDB.CreateUser", method: "MemoryDB/CreateUser", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], ["Passwords"], [], []) }
     match move distilled.execute(op, to, call, { f => create_user_match(f) }, { res, mode => distilled.json_body<CreateUserResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -550,6 +559,7 @@ pub fn delete_acl(req: DeleteACLRequest) -> DeleteACLResponse
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "MemoryDB.DeleteACL", method: "MemoryDB/DeleteACL", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_acl_match(f) }, { res, mode => distilled.json_body<DeleteACLResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -596,6 +606,7 @@ pub fn delete_cluster(req: DeleteClusterRequest) -> DeleteClusterResponse
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "MemoryDB.DeleteCluster", method: "MemoryDB/DeleteCluster", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_cluster_match(f) }, { res, mode => distilled.json_body<DeleteClusterResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -637,6 +648,7 @@ pub fn delete_multi_region_cluster(req: DeleteMultiRegionClusterRequest) -> Dele
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "MemoryDB.DeleteMultiRegionCluster", method: "MemoryDB/DeleteMultiRegionCluster", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_multi_region_cluster_match(f) }, { res, mode => distilled.json_body<DeleteMultiRegionClusterResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -680,6 +692,7 @@ pub fn delete_parameter_group(req: DeleteParameterGroupRequest) -> DeleteParamet
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "MemoryDB.DeleteParameterGroup", method: "MemoryDB/DeleteParameterGroup", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_parameter_group_match(f) }, { res, mode => distilled.json_body<DeleteParameterGroupResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -724,6 +737,7 @@ pub fn delete_snapshot(req: DeleteSnapshotRequest) -> DeleteSnapshotResponse
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "MemoryDB.DeleteSnapshot", method: "MemoryDB/DeleteSnapshot", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_snapshot_match(f) }, { res, mode => distilled.json_body<DeleteSnapshotResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -763,6 +777,7 @@ pub fn delete_subnet_group(req: DeleteSubnetGroupRequest) -> DeleteSubnetGroupRe
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "MemoryDB.DeleteSubnetGroup", method: "MemoryDB/DeleteSubnetGroup", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_subnet_group_match(f) }, { res, mode => distilled.json_body<DeleteSubnetGroupResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -802,6 +817,7 @@ pub fn delete_user(req: DeleteUserRequest) -> DeleteUserResponse
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "MemoryDB.DeleteUser", method: "MemoryDB/DeleteUser", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_user_match(f) }, { res, mode => distilled.json_body<DeleteUserResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -840,6 +856,7 @@ pub fn describe_ac_ls(req: DescribeACLsRequest) -> DescribeACLsResponse
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "MemoryDB.DescribeACLs", method: "MemoryDB/DescribeACLs", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_ac_ls_match(f) }, { res, mode => distilled.json_body<DescribeACLsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -916,6 +933,7 @@ pub fn describe_clusters(req: DescribeClustersRequest) -> DescribeClustersRespon
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "MemoryDB.DescribeClusters", method: "MemoryDB/DescribeClusters", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_clusters_match(f) }, { res, mode => distilled.json_body<DescribeClustersResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -993,6 +1011,7 @@ pub fn describe_engine_versions(req: DescribeEngineVersionsRequest) -> DescribeE
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "MemoryDB.DescribeEngineVersions", method: "MemoryDB/DescribeEngineVersions", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_engine_versions_match(f) }, { res, mode => distilled.json_body<DescribeEngineVersionsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1073,6 +1092,7 @@ pub fn describe_events(req: DescribeEventsRequest) -> DescribeEventsResponse
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "MemoryDB.DescribeEvents", method: "MemoryDB/DescribeEvents", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_events_match(f) }, { res, mode => distilled.json_body<DescribeEventsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1150,6 +1170,7 @@ pub fn describe_multi_region_clusters(req: DescribeMultiRegionClustersRequest) -
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "MemoryDB.DescribeMultiRegionClusters", method: "MemoryDB/DescribeMultiRegionClusters", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_multi_region_clusters_match(f) }, { res, mode => distilled.json_body<DescribeMultiRegionClustersResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1225,6 +1246,7 @@ pub fn describe_multi_region_parameter_groups(req: DescribeMultiRegionParameterG
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "MemoryDB.DescribeMultiRegionParameterGroups", method: "MemoryDB/DescribeMultiRegionParameterGroups", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_multi_region_parameter_groups_match(f) }, { res, mode => distilled.json_body<DescribeMultiRegionParameterGroupsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1267,6 +1289,7 @@ pub fn describe_multi_region_parameters(req: DescribeMultiRegionParametersReques
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "MemoryDB.DescribeMultiRegionParameters", method: "MemoryDB/DescribeMultiRegionParameters", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_multi_region_parameters_match(f) }, { res, mode => distilled.json_body<DescribeMultiRegionParametersResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1310,6 +1333,7 @@ pub fn describe_parameter_groups(req: DescribeParameterGroupsRequest) -> Describ
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "MemoryDB.DescribeParameterGroups", method: "MemoryDB/DescribeParameterGroups", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_parameter_groups_match(f) }, { res, mode => distilled.json_body<DescribeParameterGroupsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1386,6 +1410,7 @@ pub fn describe_parameters(req: DescribeParametersRequest) -> DescribeParameters
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "MemoryDB.DescribeParameters", method: "MemoryDB/DescribeParameters", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_parameters_match(f) }, { res, mode => distilled.json_body<DescribeParametersResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1467,6 +1492,7 @@ pub fn describe_reserved_nodes(req: DescribeReservedNodesRequest) -> DescribeRes
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "MemoryDB.DescribeReservedNodes", method: "MemoryDB/DescribeReservedNodes", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_reserved_nodes_match(f) }, { res, mode => distilled.json_body<DescribeReservedNodesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1546,6 +1572,7 @@ pub fn describe_reserved_nodes_offerings(req: DescribeReservedNodesOfferingsRequ
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "MemoryDB.DescribeReservedNodesOfferings", method: "MemoryDB/DescribeReservedNodesOfferings", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_reserved_nodes_offerings_match(f) }, { res, mode => distilled.json_body<DescribeReservedNodesOfferingsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1621,6 +1648,7 @@ pub fn describe_service_updates(req: DescribeServiceUpdatesRequest) -> DescribeS
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "MemoryDB.DescribeServiceUpdates", method: "MemoryDB/DescribeServiceUpdates", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_service_updates_match(f) }, { res, mode => distilled.json_body<DescribeServiceUpdatesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1699,6 +1727,7 @@ pub fn describe_snapshots(req: DescribeSnapshotsRequest) -> DescribeSnapshotsRes
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "MemoryDB.DescribeSnapshots", method: "MemoryDB/DescribeSnapshots", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_snapshots_match(f) }, { res, mode => distilled.json_body<DescribeSnapshotsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1771,6 +1800,7 @@ pub fn describe_subnet_groups(req: DescribeSubnetGroupsRequest) -> DescribeSubne
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "MemoryDB.DescribeSubnetGroups", method: "MemoryDB/DescribeSubnetGroups", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_subnet_groups_match(f) }, { res, mode => distilled.json_body<DescribeSubnetGroupsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1843,6 +1873,7 @@ pub fn describe_users(req: DescribeUsersRequest) -> DescribeUsersResponse
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "MemoryDB.DescribeUsers", method: "MemoryDB/DescribeUsers", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_users_match(f) }, { res, mode => distilled.json_body<DescribeUsersResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1925,6 +1956,7 @@ pub fn failover_shard(req: FailoverShardRequest) -> FailoverShardResponse
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "MemoryDB.FailoverShard", method: "MemoryDB/FailoverShard", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => failover_shard_match(f) }, { res, mode => distilled.json_body<FailoverShardResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1968,6 +2000,7 @@ pub fn list_allowed_multi_region_cluster_updates(req: ListAllowedMultiRegionClus
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "MemoryDB.ListAllowedMultiRegionClusterUpdates", method: "MemoryDB/ListAllowedMultiRegionClusterUpdates", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_allowed_multi_region_cluster_updates_match(f) }, { res, mode => distilled.json_body<ListAllowedMultiRegionClusterUpdatesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2009,6 +2042,7 @@ pub fn list_allowed_node_type_updates(req: ListAllowedNodeTypeUpdatesRequest) ->
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "MemoryDB.ListAllowedNodeTypeUpdates", method: "MemoryDB/ListAllowedNodeTypeUpdates", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_allowed_node_type_updates_match(f) }, { res, mode => distilled.json_body<ListAllowedNodeTypeUpdatesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2068,6 +2102,7 @@ pub fn list_tags(req: ListTagsRequest) -> ListTagsResponse
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "MemoryDB.ListTags", method: "MemoryDB/ListTags", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_tags_match(f) }, { res, mode => distilled.json_body<ListTagsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2124,6 +2159,7 @@ pub fn purchase_reserved_nodes_offering(req: PurchaseReservedNodesOfferingReques
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "MemoryDB.PurchaseReservedNodesOffering", method: "MemoryDB/PurchaseReservedNodesOffering", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => purchase_reserved_nodes_offering_match(f) }, { res, mode => distilled.json_body<PurchaseReservedNodesOfferingResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2173,6 +2209,7 @@ pub fn reset_parameter_group(req: ResetParameterGroupRequest) -> ResetParameterG
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "MemoryDB.ResetParameterGroup", method: "MemoryDB/ResetParameterGroup", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => reset_parameter_group_match(f) }, { res, mode => distilled.json_body<ResetParameterGroupResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2243,6 +2280,7 @@ pub fn tag_resource(req: TagResourceRequest) -> TagResourceResponse
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "MemoryDB.TagResource", method: "MemoryDB/TagResource", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => tag_resource_match(f) }, { res, mode => distilled.json_body<TagResourceResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2322,6 +2360,7 @@ pub fn untag_resource(req: UntagResourceRequest) -> UntagResourceResponse
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "MemoryDB.UntagResource", method: "MemoryDB/UntagResource", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => untag_resource_match(f) }, { res, mode => distilled.json_body<UntagResourceResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2379,6 +2418,7 @@ pub fn update_acl(req: UpdateACLRequest) -> UpdateACLResponse
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "MemoryDB.UpdateACL", method: "MemoryDB/UpdateACL", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_acl_match(f) }, { res, mode => distilled.json_body<UpdateACLResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2459,6 +2499,7 @@ pub fn update_cluster(req: UpdateClusterRequest) -> UpdateClusterResponse
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "MemoryDB.UpdateCluster", method: "MemoryDB/UpdateCluster", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_cluster_match(f) }, { res, mode => distilled.json_body<UpdateClusterResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2519,6 +2560,7 @@ pub fn update_multi_region_cluster(req: UpdateMultiRegionClusterRequest) -> Upda
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "MemoryDB.UpdateMultiRegionCluster", method: "MemoryDB/UpdateMultiRegionCluster", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_multi_region_cluster_match(f) }, { res, mode => distilled.json_body<UpdateMultiRegionClusterResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2564,6 +2606,7 @@ pub fn update_parameter_group(req: UpdateParameterGroupRequest) -> UpdateParamet
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "MemoryDB.UpdateParameterGroup", method: "MemoryDB/UpdateParameterGroup", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_parameter_group_match(f) }, { res, mode => distilled.json_body<UpdateParameterGroupResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2608,6 +2651,7 @@ pub fn update_subnet_group(req: UpdateSubnetGroupRequest) -> UpdateSubnetGroupRe
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "MemoryDB.UpdateSubnetGroup", method: "MemoryDB/UpdateSubnetGroup", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_subnet_group_match(f) }, { res, mode => distilled.json_body<UpdateSubnetGroupResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2653,6 +2697,7 @@ pub fn update_user(req: UpdateUserRequest) -> UpdateUserResponse
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "MemoryDB.UpdateUser", method: "MemoryDB/UpdateUser", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], ["Passwords"], [], []) }
     match move distilled.execute(op, to, call, { f => update_user_match(f) }, { res, mode => distilled.json_body<UpdateUserResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

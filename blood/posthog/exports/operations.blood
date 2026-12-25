@@ -32,6 +32,7 @@ pub fn create_export(req: CreateExportRequest) -> ExportedAssetCreate
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "PostHog.CreateExport", method: "Exports/CreateExport", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/exports/")), ("posthog.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_export_match(f) }, { res, mode => distilled.json_body<ExportedAssetCreate>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -53,6 +54,7 @@ pub fn exports_video_export_quota_retrieve(req: ExportsVideoExportQuotaRetrieveR
     target.push("/exports/video_export_quota/")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "PostHog.ExportsVideoExportQuotaRetrieve", method: "Exports/ExportsVideoExportQuotaRetrieve", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/exports/video_export_quota/")), ("posthog.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { res, mode => distilled.json_body<FullVideoExportQuota>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -78,6 +80,7 @@ pub fn get_export(req: GetExportRequest) -> ExportedAsset
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/api/projects/{project_id}/exports/{id}/")), ("posthog.project_id", .Str(req.project_id.clone()))]
     distilled.set_fact(mut facts, "posthog.id", .Int(req.id))
     let op = described(distilled.Operation { name: "PostHog.GetExport", method: "Exports/GetExport", system: "posthog-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_export_match(f) }, { res, mode => distilled.json_body<ExportedAsset>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -107,6 +110,7 @@ pub fn get_exports_content(req: GetExportsContentRequest) -> ()
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/api/projects/{project_id}/exports/{id}/content/")), ("posthog.project_id", .Str(req.project_id.clone()))]
     distilled.set_fact(mut facts, "posthog.id", .Int(req.id))
     let op = described(distilled.Operation { name: "PostHog.GetExportsContent", method: "Exports/GetExportsContent", system: "posthog-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_exports_content_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -139,6 +143,7 @@ pub fn list_exports(req: ListExportsRequest) -> PaginatedExportedAssetList
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "PostHog.ListExports", method: "Exports/ListExports", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/exports/")), ("posthog.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("limit", distilled.told(req.limit)), ("offset", distilled.told(req.offset))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_exports_match(f) }, { res, mode => distilled.json_body<PaginatedExportedAssetList>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

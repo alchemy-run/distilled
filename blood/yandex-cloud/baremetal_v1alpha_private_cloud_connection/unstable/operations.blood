@@ -22,6 +22,7 @@ pub fn create_private_cloud_connection(req: CreatePrivateCloudConnectionRequest)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "YandexCloud.CreatePrivateCloudConnection", method: "PrivateCloudConnectionService/CreatePrivateCloudConnection", system: "yandex-cloud-api", attributes: [("url.template", .Str("/baremetal/v1alpha/privateCloudConnections"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<CreatePrivateCloudConnectionResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)
@@ -37,6 +38,7 @@ pub fn delete_private_cloud_connection(req: DeletePrivateCloudConnectionRequest)
     distilled.push_label(mut target, "privateCloudConnectionId", req.private_cloud_connection_id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "YandexCloud.DeletePrivateCloudConnection", method: "PrivateCloudConnectionService/DeletePrivateCloudConnection", system: "yandex-cloud-api", attributes: [("url.template", .Str("/baremetal/v1alpha/privateCloudConnections/{privateCloudConnectionId}")), ("yandex_cloud.private_cloud_connection_id", .Str(req.private_cloud_connection_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("privateCloudConnectionId", distilled.to_value(req.private_cloud_connection_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<DeletePrivateCloudConnectionResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)
@@ -53,6 +55,7 @@ pub fn get_private_cloud_connection(req: GetPrivateCloudConnectionRequest) -> Ge
     distilled.push_label(mut target, "privateCloudConnectionId", req.private_cloud_connection_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "YandexCloud.GetPrivateCloudConnection", method: "PrivateCloudConnectionService/GetPrivateCloudConnection", system: "yandex-cloud-api", attributes: [("url.template", .Str("/baremetal/v1alpha/privateCloudConnections/{privateCloudConnectionId}")), ("yandex_cloud.private_cloud_connection_id", .Str(req.private_cloud_connection_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("privateCloudConnectionId", distilled.to_value(req.private_cloud_connection_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<GetPrivateCloudConnectionResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)
@@ -82,6 +85,7 @@ pub fn list_private_cloud_connection(req: ListPrivateCloudConnectionRequest) -> 
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "YandexCloud.ListPrivateCloudConnection", method: "PrivateCloudConnectionService/ListPrivateCloudConnection", system: "yandex-cloud-api", attributes: [("url.template", .Str("/baremetal/v1alpha/privateCloudConnections"))] })
+    if distilled.Telemetry.verbose() { op.tell([("folderId", distilled.told(req.folder_id)), ("pageSize", distilled.told(req.page_size)), ("pageToken", distilled.told(req.page_token)), ("orderBy", distilled.told(req.order_by)), ("filter", distilled.told(req.filter))], [], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<ListPrivateCloudConnectionResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)
@@ -138,6 +142,7 @@ pub fn update_private_cloud_connection(req: UpdatePrivateCloudConnectionRequest)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "YandexCloud.UpdatePrivateCloudConnection", method: "PrivateCloudConnectionService/UpdatePrivateCloudConnection", system: "yandex-cloud-api", attributes: [("url.template", .Str("/baremetal/v1alpha/privateCloudConnections/{privateCloudConnectionId}")), ("yandex_cloud.private_cloud_connection_id", .Str(req.private_cloud_connection_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("privateCloudConnectionId", distilled.to_value(req.private_cloud_connection_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<UpdatePrivateCloudConnectionResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)

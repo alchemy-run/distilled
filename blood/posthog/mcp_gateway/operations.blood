@@ -24,6 +24,7 @@ pub fn create_mcp_gateway_config_set_all_servers_enabled(req: CreateMcpGatewayCo
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "PostHog.CreateMcpGatewayConfigSetAllServersEnabled", method: "McpGateway/CreateMcpGatewayConfigSetAllServersEnabled", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/mcp_gateway/config/set_all_servers_enabled/")), ("posthog.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { res, mode => distilled.json_body<TeamMCPGatewayConfig>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -49,6 +50,7 @@ pub fn create_mcp_gateway_members_set_access(req: CreateMcpGatewayMembersSetAcce
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "PostHog.CreateMcpGatewayMembersSetAccess", method: "McpGateway/CreateMcpGatewayMembersSetAccess", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/mcp_gateway/members/{id}/set_access/")), ("posthog.project_id", .Str(req.project_id.clone())), ("posthog.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -76,6 +78,7 @@ pub fn create_mcp_gateway_rule(req: CreateMcpGatewayRuleRequest) -> MCPOrgRule
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "PostHog.CreateMcpGatewayRule", method: "McpGateway/CreateMcpGatewayRule", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/mcp_gateway/rules/")), ("posthog.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { res, mode => distilled.json_body<MCPOrgRule>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -103,6 +106,7 @@ pub fn create_mcp_gateway_servers_policy(req: CreateMcpGatewayServersPolicyReque
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "PostHog.CreateMcpGatewayServersPolicy", method: "McpGateway/CreateMcpGatewayServersPolicy", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/mcp_gateway/servers/{id}/policies/")), ("posthog.project_id", .Str(req.project_id.clone())), ("posthog.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { res, mode => distilled.json_body<PaginatedResolvedToolPolicyList>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -127,6 +131,7 @@ pub fn create_mcp_gateway_servers_set_template_enabled(req: CreateMcpGatewayServ
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "PostHog.CreateMcpGatewayServersSetTemplateEnabled", method: "McpGateway/CreateMcpGatewayServersSetTemplateEnabled", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/mcp_gateway/servers/set_template_enabled/")), ("posthog.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { res, mode => distilled.json_body<MCPGatewayServer>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -162,6 +167,7 @@ pub fn create_mcp_gateway_service_accounts_access(req: CreateMcpGatewayServiceAc
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "PostHog.CreateMcpGatewayServiceAccountsAccess", method: "McpGateway/CreateMcpGatewayServiceAccountsAccess", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/mcp_gateway/service_accounts/{id}/access/")), ("posthog.project_id", .Str(req.project_id.clone())), ("posthog.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { res, mode => distilled.json_body<MCPServiceAccount>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -181,6 +187,7 @@ pub fn get_mcp_gateway_audit(req: GetMcpGatewayAuditRequest) -> MCPAuditEvent
     target.push("/")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "PostHog.GetMcpGatewayAudit", method: "McpGateway/GetMcpGatewayAudit", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/mcp_gateway/audit/{id}/")), ("posthog.project_id", .Str(req.project_id.clone())), ("posthog.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { res, mode => distilled.json_body<MCPAuditEvent>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -200,6 +207,7 @@ pub fn get_mcp_gateway_audit_count(req: GetMcpGatewayAuditCountRequest) -> Audit
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "PostHog.GetMcpGatewayAuditCount", method: "McpGateway/GetMcpGatewayAuditCount", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/mcp_gateway/audit/counts/")), ("posthog.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("actor_service_account_id", distilled.told(req.actor_service_account_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { res, mode => distilled.json_body<AuditCounts>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -218,6 +226,7 @@ pub fn get_mcp_gateway_member(req: GetMcpGatewayMemberRequest) -> GatewayMemberS
     target.push("/")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "PostHog.GetMcpGatewayMember", method: "McpGateway/GetMcpGatewayMember", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/mcp_gateway/members/{id}/")), ("posthog.project_id", .Str(req.project_id.clone())), ("posthog.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { res, mode => distilled.json_body<GatewayMemberSummary>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -236,6 +245,7 @@ pub fn get_mcp_gateway_rule(req: GetMcpGatewayRuleRequest) -> MCPOrgRule
     target.push("/")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "PostHog.GetMcpGatewayRule", method: "McpGateway/GetMcpGatewayRule", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/mcp_gateway/rules/{id}/")), ("posthog.project_id", .Str(req.project_id.clone())), ("posthog.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { res, mode => distilled.json_body<MCPOrgRule>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -257,6 +267,7 @@ pub fn get_mcp_gateway_server(req: GetMcpGatewayServerRequest) -> MCPGatewayServ
     target.push("/")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "PostHog.GetMcpGatewayServer", method: "McpGateway/GetMcpGatewayServer", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/mcp_gateway/servers/{id}/")), ("posthog.project_id", .Str(req.project_id.clone())), ("posthog.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { res, mode => distilled.json_body<MCPGatewayServer>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -284,6 +295,7 @@ pub fn get_mcp_gateway_servers_tool(req: GetMcpGatewayServersToolRequest) -> Pag
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "PostHog.GetMcpGatewayServersTool", method: "McpGateway/GetMcpGatewayServersTool", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/mcp_gateway/servers/{id}/tools/")), ("posthog.project_id", .Str(req.project_id.clone())), ("posthog.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("id", distilled.to_value(req.id)), ("scope_service_account_id", distilled.told(req.scope_service_account_id)), ("scope_type", distilled.told(req.scope_type)), ("scope_user_id", distilled.told(req.scope_user_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { res, mode => distilled.json_body<PaginatedResolvedToolPolicyList>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -304,6 +316,7 @@ pub fn get_mcp_gateway_service_account(req: GetMcpGatewayServiceAccountRequest) 
     target.push("/")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "PostHog.GetMcpGatewayServiceAccount", method: "McpGateway/GetMcpGatewayServiceAccount", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/mcp_gateway/service_accounts/{id}/")), ("posthog.project_id", .Str(req.project_id.clone())), ("posthog.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { res, mode => distilled.json_body<MCPServiceAccount>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -333,6 +346,7 @@ pub fn list_mcp_gateway_audit(req: ListMcpGatewayAuditRequest) -> PaginatedMCPAu
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "PostHog.ListMcpGatewayAudit", method: "McpGateway/ListMcpGatewayAudit", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/mcp_gateway/audit/")), ("posthog.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("actor_service_account_id", distilled.told(req.actor_service_account_id)), ("limit", distilled.told(req.limit)), ("offset", distilled.told(req.offset)), ("quick_filter", distilled.told(req.quick_filter))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { res, mode => distilled.json_body<PaginatedMCPAuditEventList>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -349,6 +363,7 @@ pub fn list_mcp_gateway_config(req: ListMcpGatewayConfigRequest) -> TeamMCPGatew
     target.push("/mcp_gateway/config/")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "PostHog.ListMcpGatewayConfig", method: "McpGateway/ListMcpGatewayConfig", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/mcp_gateway/config/")), ("posthog.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { res, mode => distilled.json_body<TeamMCPGatewayConfig>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -371,6 +386,7 @@ pub fn list_mcp_gateway_members(req: ListMcpGatewayMembersRequest) -> PaginatedG
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "PostHog.ListMcpGatewayMembers", method: "McpGateway/ListMcpGatewayMembers", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/mcp_gateway/members/")), ("posthog.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("limit", distilled.told(req.limit)), ("offset", distilled.told(req.offset))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { res, mode => distilled.json_body<PaginatedGatewayMemberSummaryList>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -393,6 +409,7 @@ pub fn list_mcp_gateway_rules(req: ListMcpGatewayRulesRequest) -> PaginatedMCPOr
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "PostHog.ListMcpGatewayRules", method: "McpGateway/ListMcpGatewayRules", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/mcp_gateway/rules/")), ("posthog.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("limit", distilled.told(req.limit)), ("offset", distilled.told(req.offset))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { res, mode => distilled.json_body<PaginatedMCPOrgRuleList>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -418,6 +435,7 @@ pub fn list_mcp_gateway_servers(req: ListMcpGatewayServersRequest) -> PaginatedM
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "PostHog.ListMcpGatewayServers", method: "McpGateway/ListMcpGatewayServers", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/mcp_gateway/servers/")), ("posthog.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("limit", distilled.told(req.limit)), ("offset", distilled.told(req.offset))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { res, mode => distilled.json_body<PaginatedMCPGatewayServerList>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -442,6 +460,7 @@ pub fn list_mcp_gateway_service_accounts(req: ListMcpGatewayServiceAccountsReque
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "PostHog.ListMcpGatewayServiceAccounts", method: "McpGateway/ListMcpGatewayServiceAccounts", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/mcp_gateway/service_accounts/")), ("posthog.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("limit", distilled.told(req.limit)), ("offset", distilled.told(req.offset))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { res, mode => distilled.json_body<PaginatedMCPServiceAccountList>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -465,6 +484,7 @@ pub fn mcp_gateway_config_apply_preset_create(req: McpGatewayConfigApplyPresetCr
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "PostHog.McpGatewayConfigApplyPresetCreate", method: "McpGateway/McpGatewayConfigApplyPresetCreate", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/mcp_gateway/config/apply_preset/")), ("posthog.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { res, mode => distilled.json_body<TeamMCPGatewayConfig>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -491,6 +511,7 @@ pub fn mcp_gateway_config_update_settings_create(req: McpGatewayConfigUpdateSett
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "PostHog.McpGatewayConfigUpdateSettingsCreate", method: "McpGateway/McpGatewayConfigUpdateSettingsCreate", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/mcp_gateway/config/update_settings/")), ("posthog.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { res, mode => distilled.json_body<TeamMCPGatewayConfig>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -509,6 +530,7 @@ pub fn mcp_gateway_rules_destroy(req: McpGatewayRulesDestroyRequest) -> ()
     target.push("/")
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "PostHog.McpGatewayRulesDestroy", method: "McpGateway/McpGatewayRulesDestroy", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/mcp_gateway/rules/{id}/")), ("posthog.project_id", .Str(req.project_id.clone())), ("posthog.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -530,6 +552,7 @@ pub fn mcp_gateway_servers_destroy(req: McpGatewayServersDestroyRequest) -> ()
     target.push("/")
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "PostHog.McpGatewayServersDestroy", method: "McpGateway/McpGatewayServersDestroy", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/mcp_gateway/servers/{id}/")), ("posthog.project_id", .Str(req.project_id.clone())), ("posthog.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -559,6 +582,7 @@ pub fn update_mcp_gateway_rule(req: UpdateMcpGatewayRuleRequest) -> MCPOrgRule
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "PostHog.UpdateMcpGatewayRule", method: "McpGateway/UpdateMcpGatewayRule", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/mcp_gateway/rules/{id}/")), ("posthog.project_id", .Str(req.project_id.clone())), ("posthog.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { res, mode => distilled.json_body<MCPOrgRule>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -588,6 +612,7 @@ pub fn update_mcp_gateway_rules_partial(req: UpdateMcpGatewayRulesPartialRequest
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "PostHog.UpdateMcpGatewayRulesPartial", method: "McpGateway/UpdateMcpGatewayRulesPartial", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/mcp_gateway/rules/{id}/")), ("posthog.project_id", .Str(req.project_id.clone())), ("posthog.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { res, mode => distilled.json_body<MCPOrgRule>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -618,6 +643,7 @@ pub fn update_mcp_gateway_server(req: UpdateMcpGatewayServerRequest) -> MCPGatew
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "PostHog.UpdateMcpGatewayServer", method: "McpGateway/UpdateMcpGatewayServer", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/mcp_gateway/servers/{id}/")), ("posthog.project_id", .Str(req.project_id.clone())), ("posthog.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { res, mode => distilled.json_body<MCPGatewayServerUpdate>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -648,6 +674,7 @@ pub fn update_mcp_gateway_servers_partial(req: UpdateMcpGatewayServersPartialReq
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "PostHog.UpdateMcpGatewayServersPartial", method: "McpGateway/UpdateMcpGatewayServersPartial", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/mcp_gateway/servers/{id}/")), ("posthog.project_id", .Str(req.project_id.clone())), ("posthog.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { res, mode => distilled.json_body<MCPGatewayServerUpdate>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -674,6 +701,7 @@ pub fn update_mcp_gateway_service_account(req: UpdateMcpGatewayServiceAccountReq
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "PostHog.UpdateMcpGatewayServiceAccount", method: "McpGateway/UpdateMcpGatewayServiceAccount", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/mcp_gateway/service_accounts/{id}/")), ("posthog.project_id", .Str(req.project_id.clone())), ("posthog.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { res, mode => distilled.json_body<MCPServiceAccountUpdate>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -700,6 +728,7 @@ pub fn update_mcp_gateway_service_accounts_partial(req: UpdateMcpGatewayServiceA
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "PostHog.UpdateMcpGatewayServiceAccountsPartial", method: "McpGateway/UpdateMcpGatewayServiceAccountsPartial", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/mcp_gateway/service_accounts/{id}/")), ("posthog.project_id", .Str(req.project_id.clone())), ("posthog.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { res, mode => distilled.json_body<MCPServiceAccountUpdate>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)

@@ -26,6 +26,7 @@ pub fn get_folders_locations_access_policy_simulations_operations(req: GetFolder
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Policysimulator.GetFoldersLocationsAccessPolicySimulationsOperations", method: "policysimulator/GetFoldersLocationsAccessPolicySimulationsOperations", system: "gcp-api", attributes: [("gcp.client.service", .Str("policysimulator")), ("url.template", .Str("v1alpha/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_folders_locations_access_policy_simulations_operations_match(f) }, { res, mode => distilled.json_body<GoogleLongrunningOperation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -55,6 +56,7 @@ pub fn get_folders_locations_org_policy_violations_previews_operations(req: GetF
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Policysimulator.GetFoldersLocationsOrgPolicyViolationsPreviewsOperations", method: "policysimulator/GetFoldersLocationsOrgPolicyViolationsPreviewsOperations", system: "gcp-api", attributes: [("gcp.client.service", .Str("policysimulator")), ("url.template", .Str("v1alpha/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_folders_locations_org_policy_violations_previews_operations_match(f) }, { res, mode => distilled.json_body<GoogleLongrunningOperation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -84,6 +86,7 @@ pub fn get_folders_locations_replays_operations(req: GetFoldersLocationsReplaysO
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Policysimulator.GetFoldersLocationsReplaysOperations", method: "policysimulator/GetFoldersLocationsReplaysOperations", system: "gcp-api", attributes: [("gcp.client.service", .Str("policysimulator")), ("url.template", .Str("v1alpha/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_folders_locations_replays_operations_match(f) }, { res, mode => distilled.json_body<GoogleLongrunningOperation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -113,6 +116,7 @@ pub fn get_operations(req: GetOperationsRequest) -> GoogleLongrunningOperation
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Policysimulator.GetOperations", method: "policysimulator/GetOperations", system: "gcp-api", attributes: [("gcp.client.service", .Str("policysimulator")), ("url.template", .Str("v1alpha/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_operations_match(f) }, { res, mode => distilled.json_body<GoogleLongrunningOperation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -142,6 +146,7 @@ pub fn get_organizations_locations_access_policy_simulations_operations(req: Get
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Policysimulator.GetOrganizationsLocationsAccessPolicySimulationsOperations", method: "policysimulator/GetOrganizationsLocationsAccessPolicySimulationsOperations", system: "gcp-api", attributes: [("gcp.client.service", .Str("policysimulator")), ("url.template", .Str("v1alpha/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_organizations_locations_access_policy_simulations_operations_match(f) }, { res, mode => distilled.json_body<GoogleLongrunningOperation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -171,6 +176,7 @@ pub fn get_organizations_locations_org_policy_violations_previews_operations(req
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Policysimulator.GetOrganizationsLocationsOrgPolicyViolationsPreviewsOperations", method: "policysimulator/GetOrganizationsLocationsOrgPolicyViolationsPreviewsOperations", system: "gcp-api", attributes: [("gcp.client.service", .Str("policysimulator")), ("url.template", .Str("v1alpha/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_organizations_locations_org_policy_violations_previews_operations_match(f) }, { res, mode => distilled.json_body<GoogleLongrunningOperation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -200,6 +206,7 @@ pub fn get_organizations_locations_replays_operations(req: GetOrganizationsLocat
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Policysimulator.GetOrganizationsLocationsReplaysOperations", method: "policysimulator/GetOrganizationsLocationsReplaysOperations", system: "gcp-api", attributes: [("gcp.client.service", .Str("policysimulator")), ("url.template", .Str("v1alpha/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_organizations_locations_replays_operations_match(f) }, { res, mode => distilled.json_body<GoogleLongrunningOperation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -229,6 +236,7 @@ pub fn get_projects_locations_access_policy_simulations_operations(req: GetProje
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Policysimulator.GetProjectsLocationsAccessPolicySimulationsOperations", method: "policysimulator/GetProjectsLocationsAccessPolicySimulationsOperations", system: "gcp-api", attributes: [("gcp.client.service", .Str("policysimulator")), ("url.template", .Str("v1alpha/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_projects_locations_access_policy_simulations_operations_match(f) }, { res, mode => distilled.json_body<GoogleLongrunningOperation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -258,6 +266,7 @@ pub fn get_projects_locations_org_policy_violations_previews_operations(req: Get
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Policysimulator.GetProjectsLocationsOrgPolicyViolationsPreviewsOperations", method: "policysimulator/GetProjectsLocationsOrgPolicyViolationsPreviewsOperations", system: "gcp-api", attributes: [("gcp.client.service", .Str("policysimulator")), ("url.template", .Str("v1alpha/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_projects_locations_org_policy_violations_previews_operations_match(f) }, { res, mode => distilled.json_body<GoogleLongrunningOperation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -287,6 +296,7 @@ pub fn get_projects_locations_replays_operations(req: GetProjectsLocationsReplay
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Policysimulator.GetProjectsLocationsReplaysOperations", method: "policysimulator/GetProjectsLocationsReplaysOperations", system: "gcp-api", attributes: [("gcp.client.service", .Str("policysimulator")), ("url.template", .Str("v1alpha/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_projects_locations_replays_operations_match(f) }, { res, mode => distilled.json_body<GoogleLongrunningOperation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -328,6 +338,7 @@ pub fn list_folders_locations_replays_operations(req: ListFoldersLocationsReplay
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Policysimulator.ListFoldersLocationsReplaysOperations", method: "policysimulator/ListFoldersLocationsReplaysOperations", system: "gcp-api", attributes: [("gcp.client.service", .Str("policysimulator")), ("url.template", .Str("v1alpha/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("returnPartialSuccess", distilled.told(req.return_partial_success)), ("pageToken", distilled.told(req.page_token)), ("name", distilled.to_value(req.name)), ("pageSize", distilled.told(req.page_size)), ("filter", distilled.told(req.filter))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_folders_locations_replays_operations_match(f) }, { res, mode => distilled.json_body<GoogleLongrunningListOperationsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -385,6 +396,7 @@ pub fn list_operations(req: ListOperationsRequest) -> GoogleLongrunningListOpera
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Policysimulator.ListOperations", method: "policysimulator/ListOperations", system: "gcp-api", attributes: [("gcp.client.service", .Str("policysimulator")), ("url.template", .Str("v1alpha/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("filter", distilled.told(req.filter)), ("pageSize", distilled.told(req.page_size)), ("name", distilled.to_value(req.name)), ("returnPartialSuccess", distilled.told(req.return_partial_success)), ("pageToken", distilled.told(req.page_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_operations_match(f) }, { res, mode => distilled.json_body<GoogleLongrunningListOperationsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -442,6 +454,7 @@ pub fn list_organizations_locations_replays_operations(req: ListOrganizationsLoc
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Policysimulator.ListOrganizationsLocationsReplaysOperations", method: "policysimulator/ListOrganizationsLocationsReplaysOperations", system: "gcp-api", attributes: [("gcp.client.service", .Str("policysimulator")), ("url.template", .Str("v1alpha/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("returnPartialSuccess", distilled.told(req.return_partial_success)), ("name", distilled.to_value(req.name)), ("pageSize", distilled.told(req.page_size)), ("pageToken", distilled.told(req.page_token)), ("filter", distilled.told(req.filter))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_organizations_locations_replays_operations_match(f) }, { res, mode => distilled.json_body<GoogleLongrunningListOperationsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -499,6 +512,7 @@ pub fn list_projects_locations_replays_operations(req: ListProjectsLocationsRepl
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Policysimulator.ListProjectsLocationsReplaysOperations", method: "policysimulator/ListProjectsLocationsReplaysOperations", system: "gcp-api", attributes: [("gcp.client.service", .Str("policysimulator")), ("url.template", .Str("v1alpha/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("filter", distilled.told(req.filter)), ("returnPartialSuccess", distilled.told(req.return_partial_success)), ("pageToken", distilled.told(req.page_token)), ("name", distilled.to_value(req.name)), ("pageSize", distilled.told(req.page_size))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_projects_locations_replays_operations_match(f) }, { res, mode => distilled.json_body<GoogleLongrunningListOperationsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

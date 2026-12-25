@@ -36,6 +36,7 @@ pub fn canvases_connectors_call(req: CanvasesConnectorsCallRequest) -> CanvasCon
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "PostHog.CanvasesConnectorsCall", method: "Canvases/CanvasesConnectorsCall", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/canvases/{id}/connectors/call/")), ("posthog.project_id", .Str(req.project_id.clone())), ("posthog.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("id", distilled.to_value(req.id))], ["approval_token"], ["approval_token"], []) }
     match move distilled.execute(op, to, call, { f => canvases_connectors_call_match(f) }, { res, mode => distilled.json_body<CanvasConnectorCallResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -60,6 +61,7 @@ pub fn canvases_destroy(req: CanvasesDestroyRequest) -> ()
     target.push("/")
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "PostHog.CanvasesDestroy", method: "Canvases/CanvasesDestroy", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/canvases/{id}/")), ("posthog.project_id", .Str(req.project_id.clone())), ("posthog.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -99,6 +101,7 @@ pub fn canvases_edit_create(req: CanvasesEditCreateRequest) -> CanvasSourcePubli
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "PostHog.CanvasesEditCreate", method: "Canvases/CanvasesEditCreate", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/canvases/{id}/edit/")), ("posthog.project_id", .Str(req.project_id.clone())), ("posthog.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => canvases_edit_create_match(f) }, { res, mode => distilled.json_body<CanvasSourcePublishResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -140,6 +143,7 @@ pub fn canvases_layout_patch_create(req: CanvasesLayoutPatchCreateRequest) -> Ca
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "PostHog.CanvasesLayoutPatchCreate", method: "Canvases/CanvasesLayoutPatchCreate", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/canvases/{id}/layout/patch/")), ("posthog.project_id", .Str(req.project_id.clone())), ("posthog.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => canvases_layout_patch_create_match(f) }, { res, mode => distilled.json_body<CanvasLayoutPublishResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -181,6 +185,7 @@ pub fn canvases_layout_publish_create(req: CanvasesLayoutPublishCreateRequest) -
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "PostHog.CanvasesLayoutPublishCreate", method: "Canvases/CanvasesLayoutPublishCreate", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/canvases/{id}/layout/publish/")), ("posthog.project_id", .Str(req.project_id.clone())), ("posthog.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => canvases_layout_publish_create_match(f) }, { res, mode => distilled.json_body<CanvasLayoutPublishResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -222,6 +227,7 @@ pub fn canvases_publish_create(req: CanvasesPublishCreateRequest) -> CanvasSourc
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "PostHog.CanvasesPublishCreate", method: "Canvases/CanvasesPublishCreate", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/canvases/{id}/publish/")), ("posthog.project_id", .Str(req.project_id.clone())), ("posthog.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => canvases_publish_create_match(f) }, { res, mode => distilled.json_body<CanvasSourcePublishResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -256,6 +262,7 @@ pub fn canvases_publish_current_version_create(req: CanvasesPublishCurrentVersio
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "PostHog.CanvasesPublishCurrentVersionCreate", method: "Canvases/CanvasesPublishCurrentVersionCreate", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/canvases/{id}/publish-current-version/")), ("posthog.project_id", .Str(req.project_id.clone())), ("posthog.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => canvases_publish_current_version_create_match(f) }, { res, mode => distilled.json_body<CanvasBuild>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -283,6 +290,7 @@ pub fn canvases_validate_create(req: CanvasesValidateCreateRequest) -> CanvasVal
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "PostHog.CanvasesValidateCreate", method: "Canvases/CanvasesValidateCreate", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/canvases/{id}/validate/")), ("posthog.project_id", .Str(req.project_id.clone())), ("posthog.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { res, mode => distilled.json_body<CanvasValidateResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -314,6 +322,7 @@ pub fn create_canvase(req: CreateCanvaseRequest) -> Canvas
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "PostHog.CreateCanvase", method: "Canvases/CreateCanvase", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/canvases/")), ("posthog.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_canvase_match(f) }, { res, mode => distilled.json_body<Canvas>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -342,6 +351,7 @@ pub fn create_canvases_build_action(req: CreateCanvasesBuildActionRequest) -> Ca
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "PostHog.CreateCanvasesBuildAction", method: "Canvases/CreateCanvasesBuildAction", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/canvases/{id}/builds/action/")), ("posthog.project_id", .Str(req.project_id.clone())), ("posthog.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { res, mode => distilled.json_body<CanvasBuild>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -379,6 +389,7 @@ pub fn create_canvases_draft(req: CreateCanvasesDraftRequest) -> CanvasSourceDra
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "PostHog.CreateCanvasesDraft", method: "Canvases/CreateCanvasesDraft", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/canvases/{id}/draft/")), ("posthog.project_id", .Str(req.project_id.clone())), ("posthog.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_canvases_draft_match(f) }, { res, mode => distilled.json_body<CanvasSourceDraftResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -406,6 +417,7 @@ pub fn create_canvases_home(req: CreateCanvasesHomeRequest) -> Canvas
     target.push("/canvases/home/")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "PostHog.CreateCanvasesHome", method: "Canvases/CreateCanvasesHome", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/canvases/home/")), ("posthog.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_canvases_home_match(f) }, { res, mode => distilled.json_body<Canvas>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -441,6 +453,7 @@ pub fn create_canvases_promote(req: CreateCanvasesPromoteRequest) -> CanvasBuild
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "PostHog.CreateCanvasesPromote", method: "Canvases/CreateCanvasesPromote", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/canvases/{id}/promote/")), ("posthog.project_id", .Str(req.project_id.clone())), ("posthog.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_canvases_promote_match(f) }, { res, mode => distilled.json_body<CanvasBuild>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -479,6 +492,7 @@ pub fn create_canvases_report_error(req: CreateCanvasesReportErrorRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "PostHog.CreateCanvasesReportError", method: "Canvases/CreateCanvasesReportError", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/canvases/{id}/report_error/")), ("posthog.project_id", .Str(req.project_id.clone())), ("posthog.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_canvases_report_error_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -512,6 +526,7 @@ pub fn create_canvases_request_agent(req: CreateCanvasesRequestAgentRequest) -> 
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "PostHog.CreateCanvasesRequestAgent", method: "Canvases/CreateCanvasesRequestAgent", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/canvases/{id}/request_agent/")), ("posthog.project_id", .Str(req.project_id.clone())), ("posthog.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_canvases_request_agent_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -552,6 +567,7 @@ pub fn create_canvases_request_fix(req: CreateCanvasesRequestFixRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "PostHog.CreateCanvasesRequestFix", method: "Canvases/CreateCanvasesRequestFix", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/canvases/{id}/request_fix/")), ("posthog.project_id", .Str(req.project_id.clone())), ("posthog.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_canvases_request_fix_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -587,6 +603,7 @@ pub fn create_canvases_revert(req: CreateCanvasesRevertRequest) -> CanvasBuild
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "PostHog.CreateCanvasesRevert", method: "Canvases/CreateCanvasesRevert", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/canvases/{id}/revert/")), ("posthog.project_id", .Str(req.project_id.clone())), ("posthog.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_canvases_revert_match(f) }, { res, mode => distilled.json_body<CanvasBuild>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -610,6 +627,7 @@ pub fn get_canvase(req: GetCanvaseRequest) -> Canvas
     target.push("/")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "PostHog.GetCanvase", method: "Canvases/GetCanvase", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/canvases/{id}/")), ("posthog.project_id", .Str(req.project_id.clone())), ("posthog.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { res, mode => distilled.json_body<Canvas>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -626,6 +644,7 @@ pub fn get_canvases_action(req: GetCanvasesActionRequest) -> CanvasActionsRespon
     target.push("/canvases/actions/")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "PostHog.GetCanvasesAction", method: "Canvases/GetCanvasesAction", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/canvases/actions/")), ("posthog.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { res, mode => distilled.json_body<CanvasActionsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -653,6 +672,7 @@ pub fn get_canvases_build(req: GetCanvasesBuildRequest) -> CanvasBuildsResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "PostHog.GetCanvasesBuild", method: "Canvases/GetCanvasesBuild", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/canvases/{id}/builds/")), ("posthog.project_id", .Str(req.project_id.clone())), ("posthog.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("id", distilled.to_value(req.id)), ("scope", distilled.told(req.r#scope)), ("version_id", distilled.told(req.version_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { res, mode => distilled.json_body<CanvasBuildsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -685,6 +705,7 @@ pub fn get_canvases_comment(req: GetCanvasesCommentRequest) -> CanvasCommentDeta
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "PostHog.GetCanvasesComment", method: "Canvases/GetCanvasesComment", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/canvases/{id}/comments/{root_comment_id}/")), ("posthog.project_id", .Str(req.project_id.clone())), ("posthog.id", .Str(req.id.clone())), ("posthog.root_comment_id", .Str(req.root_comment_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("id", distilled.to_value(req.id)), ("root_comment_id", distilled.to_value(req.root_comment_id)), ("comment_id", distilled.told(req.comment_id)), ("content_offset", distilled.told(req.content_offset)), ("cursor", distilled.told(req.cursor)), ("limit", distilled.told(req.limit))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { res, mode => distilled.json_body<CanvasCommentDetail>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -712,6 +733,7 @@ pub fn get_canvases_connector(req: GetCanvasesConnectorRequest) -> CanvasConnect
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "PostHog.GetCanvasesConnector", method: "Canvases/GetCanvasesConnector", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/canvases/connectors/")), ("posthog.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("mcp_hosts", distilled.told(req.mcp_hosts))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_canvases_connector_match(f) }, { res, mode => distilled.json_body<CanvasConnectorsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -735,6 +757,7 @@ pub fn get_canvases_draft(req: GetCanvasesDraftRequest) -> Vec<CanvasDraft>
     target.push("/drafts/")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "PostHog.GetCanvasesDraft", method: "Canvases/GetCanvasesDraft", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/canvases/{id}/drafts/")), ("posthog.project_id", .Str(req.project_id.clone())), ("posthog.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { res, mode => distilled.json_body<Vec<CanvasDraft>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -767,6 +790,7 @@ pub fn get_canvases_layout(req: GetCanvasesLayoutRequest) -> CanvasLayoutWithCom
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "PostHog.GetCanvasesLayout", method: "Canvases/GetCanvasesLayout", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/canvases/{id}/layout/")), ("posthog.project_id", .Str(req.project_id.clone())), ("posthog.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("id", distilled.to_value(req.id)), ("include_components", distilled.told(req.include_components)), ("version_id", distilled.told(req.version_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_canvases_layout_match(f) }, { res, mode => distilled.json_body<CanvasLayoutWithComponentsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -794,6 +818,7 @@ pub fn get_canvases_source(req: GetCanvasesSourceRequest) -> CanvasSourceRespons
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "PostHog.GetCanvasesSource", method: "Canvases/GetCanvasesSource", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/canvases/{id}/source/")), ("posthog.project_id", .Str(req.project_id.clone())), ("posthog.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("id", distilled.to_value(req.id)), ("version_id", distilled.told(req.version_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { res, mode => distilled.json_body<CanvasSourceResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -840,6 +865,7 @@ pub fn get_canvases_state(req: GetCanvasesStateRequest) -> CanvasStateResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "PostHog.GetCanvasesState", method: "Canvases/GetCanvasesState", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/canvases/{id}/state/")), ("posthog.project_id", .Str(req.project_id.clone())), ("posthog.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("id", distilled.to_value(req.id)), ("cursor", distilled.told(req.cursor)), ("key", distilled.told(req.key)), ("key_prefix", distilled.told(req.key_prefix)), ("keys_only", distilled.told(req.keys_only)), ("limit", distilled.told(req.limit)), ("offset", distilled.told(req.offset)), ("scope", distilled.told(req.r#scope))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_canvases_state_match(f) }, { res, mode => distilled.json_body<CanvasStateResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -882,6 +908,7 @@ pub fn get_canvases_state_value(req: GetCanvasesStateValueRequest) -> CanvasStat
     distilled.push_query(mut target, "scope", req.r#scope.to_str())
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "PostHog.GetCanvasesStateValue", method: "Canvases/GetCanvasesStateValue", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/canvases/{id}/state/value/")), ("posthog.project_id", .Str(req.project_id.clone())), ("posthog.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("id", distilled.to_value(req.id)), ("key", distilled.to_value(req.key)), ("limit", distilled.told(req.limit)), ("offset", distilled.told(req.offset)), ("revision", distilled.told(req.revision)), ("scope", distilled.to_value(req.r#scope))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_canvases_state_value_match(f) }, { res, mode => distilled.json_body<CanvasStateValueResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -914,6 +941,7 @@ pub fn get_canvases_version(req: GetCanvasesVersionRequest) -> PaginatedCanvasVe
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "PostHog.GetCanvasesVersion", method: "Canvases/GetCanvasesVersion", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/canvases/{id}/versions/")), ("posthog.project_id", .Str(req.project_id.clone())), ("posthog.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("id", distilled.to_value(req.id)), ("limit", distilled.told(req.limit)), ("offset", distilled.told(req.offset))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { res, mode => distilled.json_body<PaginatedCanvasVersionList>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -935,6 +963,7 @@ pub fn get_canvases_view(req: GetCanvasesViewRequest) -> CanvasViewResponse
     target.push("/view/")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "PostHog.GetCanvasesView", method: "Canvases/GetCanvasesView", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/canvases/{id}/view/")), ("posthog.project_id", .Str(req.project_id.clone())), ("posthog.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { res, mode => distilled.json_body<CanvasViewResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -968,6 +997,7 @@ pub fn invoke_canvases_action(req: InvokeCanvasesActionRequest) -> CanvasActionR
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "PostHog.InvokeCanvasesAction", method: "Canvases/InvokeCanvasesAction", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/canvases/{id}/actions/invoke/")), ("posthog.project_id", .Str(req.project_id.clone())), ("posthog.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => invoke_canvases_action_match(f) }, { res, mode => distilled.json_body<CanvasActionResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1005,6 +1035,7 @@ pub fn invoke_canvases_tool(req: InvokeCanvasesToolRequest) -> CanvasToolResult
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "PostHog.InvokeCanvasesTool", method: "Canvases/InvokeCanvasesTool", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/canvases/{id}/tools/invoke/")), ("posthog.project_id", .Str(req.project_id.clone())), ("posthog.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => invoke_canvases_tool_match(f) }, { res, mode => distilled.json_body<CanvasToolResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1048,6 +1079,7 @@ pub fn list_canvases(req: ListCanvasesRequest) -> PaginatedCanvasList
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "PostHog.ListCanvases", method: "Canvases/ListCanvases", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/canvases/")), ("posthog.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("channel", distilled.told(req.channel)), ("created_by", distilled.told(req.created_by)), ("kind", distilled.told(req.kind)), ("limit", distilled.told(req.limit)), ("offset", distilled.told(req.offset)), ("ordering", distilled.told(req.ordering)), ("search", distilled.told(req.search))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { res, mode => distilled.json_body<PaginatedCanvasList>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -1076,6 +1108,7 @@ pub fn list_canvases_comments(req: ListCanvasesCommentsRequest) -> CanvasComment
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "PostHog.ListCanvasesComments", method: "Canvases/ListCanvasesComments", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/canvases/{id}/comments/")), ("posthog.project_id", .Str(req.project_id.clone())), ("posthog.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("id", distilled.to_value(req.id)), ("cursor", distilled.told(req.cursor)), ("include_resolved", distilled.told(req.include_resolved)), ("limit", distilled.told(req.limit))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { res, mode => distilled.json_body<CanvasCommentsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -1101,6 +1134,7 @@ pub fn send_canvase_access_check(req: SendCanvaseAccessCheckRequest) -> ()
     target.push("/send_access/")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "PostHog.SendCanvaseAccessCheck", method: "Canvases/SendCanvaseAccessCheck", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/canvases/{id}/send_access/")), ("posthog.project_id", .Str(req.project_id.clone())), ("posthog.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => send_canvase_access_check_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1136,6 +1170,7 @@ pub fn set_canvases_state(req: SetCanvasesStateRequest) -> CanvasStateEntry
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "PostHog.SetCanvasesState", method: "Canvases/SetCanvasesState", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/canvases/{id}/state/set/")), ("posthog.project_id", .Str(req.project_id.clone())), ("posthog.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => set_canvases_state_match(f) }, { res, mode => distilled.json_body<CanvasStateEntry>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1173,6 +1208,7 @@ pub fn update_canvases_partial(req: UpdateCanvasesPartialRequest) -> Canvas
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "PostHog.UpdateCanvasesPartial", method: "Canvases/UpdateCanvasesPartial", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/canvases/{id}/")), ("posthog.project_id", .Str(req.project_id.clone())), ("posthog.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_canvases_partial_match(f) }, { res, mode => distilled.json_body<Canvas>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

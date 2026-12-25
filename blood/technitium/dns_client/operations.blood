@@ -25,6 +25,7 @@ pub fn health_check(req: HealthCheckRequest) -> ()
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "Technitium.HealthCheck", method: "Service/HealthCheck", system: "technitium-api", attributes: [("url.template", .Str("/api/dnsClient/healthCheck"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => technitium.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail technitium.api_error(found.id, failure)
@@ -54,6 +55,7 @@ pub fn resolve_query(req: ResolveQueryRequest) -> ResolveQueryResponse
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "Technitium.ResolveQuery", method: "Service/ResolveQuery", system: "technitium-api", attributes: [("url.template", .Str("/api/dnsClient/resolve"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => technitium.api_match(f) }, { res, mode => distilled.json_body<ResolveQueryResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail technitium.api_error(found.id, failure)

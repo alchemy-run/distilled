@@ -38,6 +38,7 @@ pub fn add_tags(req: AddTagsInput) -> AddTagsOutput
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "MachineLearning.AddTags", method: "MachineLearning/AddTags", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => add_tags_match(f) }, { res, mode => distilled.json_body<AddTagsOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -89,6 +90,7 @@ pub fn create_batch_prediction(req: CreateBatchPredictionInput) -> CreateBatchPr
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "MachineLearning.CreateBatchPrediction", method: "MachineLearning/CreateBatchPrediction", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_batch_prediction_match(f) }, { res, mode => distilled.json_body<CreateBatchPredictionOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -141,6 +143,7 @@ pub fn create_data_source_from_rds(req: CreateDataSourceFromRDSInput) -> CreateD
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "MachineLearning.CreateDataSourceFromRDS", method: "MachineLearning/CreateDataSourceFromRDS", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], ["Password"], [], []) }
     match move distilled.execute(op, to, call, { f => create_data_source_from_rds_match(f) }, { res, mode => distilled.json_body<CreateDataSourceFromRDSOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -207,6 +210,7 @@ pub fn create_data_source_from_redshift(req: CreateDataSourceFromRedshiftInput) 
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "MachineLearning.CreateDataSourceFromRedshift", method: "MachineLearning/CreateDataSourceFromRedshift", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], ["Password"], [], []) }
     match move distilled.execute(op, to, call, { f => create_data_source_from_redshift_match(f) }, { res, mode => distilled.json_body<CreateDataSourceFromRedshiftOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -268,6 +272,7 @@ pub fn create_data_source_from_s3(req: CreateDataSourceFromS3Input) -> CreateDat
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "MachineLearning.CreateDataSourceFromS3", method: "MachineLearning/CreateDataSourceFromS3", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_data_source_from_s3_match(f) }, { res, mode => distilled.json_body<CreateDataSourceFromS3Output>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -319,6 +324,7 @@ pub fn create_evaluation(req: CreateEvaluationInput) -> CreateEvaluationOutput
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "MachineLearning.CreateEvaluation", method: "MachineLearning/CreateEvaluation", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_evaluation_match(f) }, { res, mode => distilled.json_body<CreateEvaluationOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -372,6 +378,7 @@ pub fn create_ml_model(req: CreateMLModelInput) -> CreateMLModelOutput
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "MachineLearning.CreateMLModel", method: "MachineLearning/CreateMLModel", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_ml_model_match(f) }, { res, mode => distilled.json_body<CreateMLModelOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -409,6 +416,7 @@ pub fn create_realtime_endpoint(req: CreateRealtimeEndpointInput) -> CreateRealt
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "MachineLearning.CreateRealtimeEndpoint", method: "MachineLearning/CreateRealtimeEndpoint", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_realtime_endpoint_match(f) }, { res, mode => distilled.json_body<CreateRealtimeEndpointOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -448,6 +456,7 @@ pub fn delete_batch_prediction(req: DeleteBatchPredictionInput) -> DeleteBatchPr
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "MachineLearning.DeleteBatchPrediction", method: "MachineLearning/DeleteBatchPrediction", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_batch_prediction_match(f) }, { res, mode => distilled.json_body<DeleteBatchPredictionOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -486,6 +495,7 @@ pub fn delete_data_source(req: DeleteDataSourceInput) -> DeleteDataSourceOutput
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "MachineLearning.DeleteDataSource", method: "MachineLearning/DeleteDataSource", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_data_source_match(f) }, { res, mode => distilled.json_body<DeleteDataSourceOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -525,6 +535,7 @@ pub fn delete_evaluation(req: DeleteEvaluationInput) -> DeleteEvaluationOutput
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "MachineLearning.DeleteEvaluation", method: "MachineLearning/DeleteEvaluation", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_evaluation_match(f) }, { res, mode => distilled.json_body<DeleteEvaluationOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -564,6 +575,7 @@ pub fn delete_ml_model(req: DeleteMLModelInput) -> DeleteMLModelOutput
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "MachineLearning.DeleteMLModel", method: "MachineLearning/DeleteMLModel", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_ml_model_match(f) }, { res, mode => distilled.json_body<DeleteMLModelOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -599,6 +611,7 @@ pub fn delete_realtime_endpoint(req: DeleteRealtimeEndpointInput) -> DeleteRealt
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "MachineLearning.DeleteRealtimeEndpoint", method: "MachineLearning/DeleteRealtimeEndpoint", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_realtime_endpoint_match(f) }, { res, mode => distilled.json_body<DeleteRealtimeEndpointOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -639,6 +652,7 @@ pub fn delete_tags(req: DeleteTagsInput) -> DeleteTagsOutput
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "MachineLearning.DeleteTags", method: "MachineLearning/DeleteTags", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_tags_match(f) }, { res, mode => distilled.json_body<DeleteTagsOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -685,6 +699,7 @@ pub fn describe_batch_predictions(req: DescribeBatchPredictionsInput) -> Describ
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "MachineLearning.DescribeBatchPredictions", method: "MachineLearning/DescribeBatchPredictions", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_batch_predictions_match(f) }, { res, mode => distilled.json_body<DescribeBatchPredictionsOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -762,6 +777,7 @@ pub fn describe_data_sources(req: DescribeDataSourcesInput) -> DescribeDataSourc
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "MachineLearning.DescribeDataSources", method: "MachineLearning/DescribeDataSources", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_data_sources_match(f) }, { res, mode => distilled.json_body<DescribeDataSourcesOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -840,6 +856,7 @@ pub fn describe_evaluations(req: DescribeEvaluationsInput) -> DescribeEvaluation
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "MachineLearning.DescribeEvaluations", method: "MachineLearning/DescribeEvaluations", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_evaluations_match(f) }, { res, mode => distilled.json_body<DescribeEvaluationsOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -917,6 +934,7 @@ pub fn describe_ml_models(req: DescribeMLModelsInput) -> DescribeMLModelsOutput
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "MachineLearning.DescribeMLModels", method: "MachineLearning/DescribeMLModels", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_ml_models_match(f) }, { res, mode => distilled.json_body<DescribeMLModelsOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -986,6 +1004,7 @@ pub fn describe_tags(req: DescribeTagsInput) -> DescribeTagsOutput
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "MachineLearning.DescribeTags", method: "MachineLearning/DescribeTags", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_tags_match(f) }, { res, mode => distilled.json_body<DescribeTagsOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1022,6 +1041,7 @@ pub fn get_batch_prediction(req: GetBatchPredictionInput) -> GetBatchPredictionO
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "MachineLearning.GetBatchPrediction", method: "MachineLearning/GetBatchPrediction", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_batch_prediction_match(f) }, { res, mode => distilled.json_body<GetBatchPredictionOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1061,6 +1081,7 @@ pub fn get_data_source(req: GetDataSourceInput) -> GetDataSourceOutput
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "MachineLearning.GetDataSource", method: "MachineLearning/GetDataSource", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_data_source_match(f) }, { res, mode => distilled.json_body<GetDataSourceOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1097,6 +1118,7 @@ pub fn get_evaluation(req: GetEvaluationInput) -> GetEvaluationOutput
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "MachineLearning.GetEvaluation", method: "MachineLearning/GetEvaluation", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_evaluation_match(f) }, { res, mode => distilled.json_body<GetEvaluationOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1135,6 +1157,7 @@ pub fn get_ml_model(req: GetMLModelInput) -> GetMLModelOutput
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "MachineLearning.GetMLModel", method: "MachineLearning/GetMLModel", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_ml_model_match(f) }, { res, mode => distilled.json_body<GetMLModelOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1176,6 +1199,7 @@ pub fn predict(req: PredictInput) -> PredictOutput
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "MachineLearning.Predict", method: "MachineLearning/Predict", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => predict_match(f) }, { res, mode => distilled.json_body<PredictOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1216,6 +1240,7 @@ pub fn update_batch_prediction(req: UpdateBatchPredictionInput) -> UpdateBatchPr
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "MachineLearning.UpdateBatchPrediction", method: "MachineLearning/UpdateBatchPrediction", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_batch_prediction_match(f) }, { res, mode => distilled.json_body<UpdateBatchPredictionOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1253,6 +1278,7 @@ pub fn update_data_source(req: UpdateDataSourceInput) -> UpdateDataSourceOutput
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "MachineLearning.UpdateDataSource", method: "MachineLearning/UpdateDataSource", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_data_source_match(f) }, { res, mode => distilled.json_body<UpdateDataSourceOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1290,6 +1316,7 @@ pub fn update_evaluation(req: UpdateEvaluationInput) -> UpdateEvaluationOutput
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "MachineLearning.UpdateEvaluation", method: "MachineLearning/UpdateEvaluation", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_evaluation_match(f) }, { res, mode => distilled.json_body<UpdateEvaluationOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1329,6 +1356,7 @@ pub fn update_ml_model(req: UpdateMLModelInput) -> UpdateMLModelOutput
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "MachineLearning.UpdateMLModel", method: "MachineLearning/UpdateMLModel", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_ml_model_match(f) }, { res, mode => distilled.json_body<UpdateMLModelOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

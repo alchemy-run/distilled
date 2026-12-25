@@ -27,6 +27,7 @@ pub fn election_query_elections(req: ElectionQueryElectionsRequest) -> Civicinfo
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Civicinfo.ElectionQueryElections", method: "civicinfo/ElectionQueryElections", system: "gcp-api", attributes: [("gcp.client.service", .Str("civicinfo")), ("url.template", .Str("civicinfo/v2/elections"))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("productionDataOnly", distilled.told(req.production_data_only))], [], [], []) }
     match move distilled.execute(op, to, call, { f => election_query_elections_match(f) }, { res, mode => distilled.json_body<CivicinfoApiprotosV2ElectionsQueryResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -57,6 +58,7 @@ pub fn query_division_by_address_divisions(req: QueryDivisionByAddressDivisionsR
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Civicinfo.QueryDivisionByAddressDivisions", method: "civicinfo/QueryDivisionByAddressDivisions", system: "gcp-api", attributes: [("gcp.client.service", .Str("civicinfo")), ("url.template", .Str("civicinfo/v2/divisionsByAddress"))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("address", distilled.told(req.address))], [], [], []) }
     match move distilled.execute(op, to, call, { f => query_division_by_address_divisions_match(f) }, { res, mode => distilled.json_body<CivicinfoApiprotosV2DivisionByAddressResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -87,6 +89,7 @@ pub fn search_divisions(req: SearchDivisionsRequest) -> CivicinfoApiprotosV2Divi
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Civicinfo.SearchDivisions", method: "civicinfo/SearchDivisions", system: "gcp-api", attributes: [("gcp.client.service", .Str("civicinfo")), ("url.template", .Str("civicinfo/v2/divisions"))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("query", distilled.told(req.query))], [], [], []) }
     match move distilled.execute(op, to, call, { f => search_divisions_match(f) }, { res, mode => distilled.json_body<CivicinfoApiprotosV2DivisionSearchResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -129,6 +132,7 @@ pub fn voter_info_query_elections(req: VoterInfoQueryElectionsRequest) -> Civici
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Civicinfo.VoterInfoQueryElections", method: "civicinfo/VoterInfoQueryElections", system: "gcp-api", attributes: [("gcp.client.service", .Str("civicinfo")), ("url.template", .Str("civicinfo/v2/voterinfo"))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("productionDataOnly", distilled.told(req.production_data_only)), ("electionId", distilled.told(req.election_id)), ("returnAllAvailableData", distilled.told(req.return_all_available_data)), ("address", distilled.told(req.address)), ("officialOnly", distilled.told(req.official_only))], [], [], []) }
     match move distilled.execute(op, to, call, { f => voter_info_query_elections_match(f) }, { res, mode => distilled.json_body<CivicinfoApiprotosV2VoterInfoResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

@@ -31,6 +31,7 @@ pub fn create_monitor(req: CreateMonitorRequest) -> CreateMonitorResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Workloads.CreateMonitor", method: "Workloads/CreateMonitor", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Workloads/monitors/{monitorName}")), ("azure.resource_provider.namespace", .Str("Microsoft.Workloads")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.monitor_name", .Str(req.monitor_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("monitorName", distilled.to_value(req.monitor_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<CreateMonitorResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -61,6 +62,7 @@ pub fn create_provider_instance(req: CreateProviderInstanceRequest) -> CreatePro
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Workloads.CreateProviderInstance", method: "Workloads/CreateProviderInstance", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Workloads/monitors/{monitorName}/providerInstances/{providerInstanceName}")), ("azure.resource_provider.namespace", .Str("Microsoft.Workloads")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.monitor_name", .Str(req.monitor_name.clone())), ("azure.provider_instance_name", .Str(req.provider_instance_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("monitorName", distilled.to_value(req.monitor_name)), ("providerInstanceName", distilled.to_value(req.provider_instance_name))], ["dbPassword", "dbPasswordUri", "sapPassword", "sapPasswordUri"], ["dbPassword", "dbPasswordUri", "sapPassword", "sapPasswordUri"], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<CreateProviderInstanceResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -100,6 +102,7 @@ pub fn create_sap_application_server_instance(req: CreateSapApplicationServerIns
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Workloads.CreateSapApplicationServerInstance", method: "Workloads/CreateSapApplicationServerInstance", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Workloads/sapVirtualInstances/{sapVirtualInstanceName}/applicationInstances/{applicationInstanceName}")), ("azure.resource_provider.namespace", .Str("Microsoft.Workloads")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.sap_virtual_instance_name", .Str(req.sap_virtual_instance_name.clone())), ("azure.application_instance_name", .Str(req.application_instance_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("sapVirtualInstanceName", distilled.to_value(req.sap_virtual_instance_name)), ("applicationInstanceName", distilled.to_value(req.application_instance_name))], [], [], [("Azure-AsyncOperation", "azure-asyncoperation"), ("Retry-After", "retry-after")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => create_sap_application_server_instance_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -131,6 +134,7 @@ pub fn create_sap_application_server_instance2(req: CreateSAPApplicationServerIn
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Workloads.CreateSAPApplicationServerInstance", method: "Workloads/CreateSAPApplicationServerInstance", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Workloads/sapVirtualInstances/{sapVirtualInstanceName}/applicationInstances/{applicationInstanceName}")), ("azure.resource_provider.namespace", .Str("Microsoft.Workloads")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.sap_virtual_instance_name", .Str(req.sap_virtual_instance_name.clone())), ("azure.application_instance_name", .Str(req.application_instance_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("sapVirtualInstanceName", distilled.to_value(req.sap_virtual_instance_name)), ("applicationInstanceName", distilled.to_value(req.application_instance_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<CreateSAPApplicationServerInstanceResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -162,6 +166,7 @@ pub fn create_sap_central_instance(req: CreateSAPCentralInstanceRequest) -> Crea
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Workloads.CreateSAPCentralInstance", method: "Workloads/CreateSAPCentralInstance", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Workloads/sapVirtualInstances/{sapVirtualInstanceName}/centralInstances/{centralInstanceName}")), ("azure.resource_provider.namespace", .Str("Microsoft.Workloads")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.sap_virtual_instance_name", .Str(req.sap_virtual_instance_name.clone())), ("azure.central_instance_name", .Str(req.central_instance_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("sapVirtualInstanceName", distilled.to_value(req.sap_virtual_instance_name)), ("centralInstanceName", distilled.to_value(req.central_instance_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<CreateSAPCentralInstanceResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -201,6 +206,7 @@ pub fn create_sap_central_server_instance(req: CreateSapCentralServerInstanceReq
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Workloads.CreateSapCentralServerInstance", method: "Workloads/CreateSapCentralServerInstance", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Workloads/sapVirtualInstances/{sapVirtualInstanceName}/centralInstances/{centralInstanceName}")), ("azure.resource_provider.namespace", .Str("Microsoft.Workloads")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.sap_virtual_instance_name", .Str(req.sap_virtual_instance_name.clone())), ("azure.central_instance_name", .Str(req.central_instance_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("sapVirtualInstanceName", distilled.to_value(req.sap_virtual_instance_name)), ("centralInstanceName", distilled.to_value(req.central_instance_name))], [], [], [("Azure-AsyncOperation", "azure-asyncoperation"), ("Retry-After", "retry-after")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => create_sap_central_server_instance_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -241,6 +247,7 @@ pub fn create_sap_database_instance(req: CreateSapDatabaseInstanceRequest) -> Cr
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Workloads.CreateSapDatabaseInstance", method: "Workloads/CreateSapDatabaseInstance", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Workloads/sapVirtualInstances/{sapVirtualInstanceName}/databaseInstances/{databaseInstanceName}")), ("azure.resource_provider.namespace", .Str("Microsoft.Workloads")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.sap_virtual_instance_name", .Str(req.sap_virtual_instance_name.clone())), ("azure.database_instance_name", .Str(req.database_instance_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("sapVirtualInstanceName", distilled.to_value(req.sap_virtual_instance_name)), ("databaseInstanceName", distilled.to_value(req.database_instance_name))], [], [], [("Azure-AsyncOperation", "azure-asyncoperation"), ("Retry-After", "retry-after")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => create_sap_database_instance_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -272,6 +279,7 @@ pub fn create_sap_database_instance2(req: CreateSAPDatabaseInstanceRequest) -> C
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Workloads.CreateSAPDatabaseInstance", method: "Workloads/CreateSAPDatabaseInstance", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Workloads/sapVirtualInstances/{sapVirtualInstanceName}/databaseInstances/{databaseInstanceName}")), ("azure.resource_provider.namespace", .Str("Microsoft.Workloads")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.sap_virtual_instance_name", .Str(req.sap_virtual_instance_name.clone())), ("azure.database_instance_name", .Str(req.database_instance_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("sapVirtualInstanceName", distilled.to_value(req.sap_virtual_instance_name)), ("databaseInstanceName", distilled.to_value(req.database_instance_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<CreateSAPDatabaseInstanceResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -300,6 +308,7 @@ pub fn create_sap_landscape_monitor(req: CreateSapLandscapeMonitorRequest) -> Cr
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Workloads.CreateSapLandscapeMonitor", method: "Workloads/CreateSapLandscapeMonitor", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Workloads/monitors/{monitorName}/sapLandscapeMonitor/default")), ("azure.resource_provider.namespace", .Str("Microsoft.Workloads")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.monitor_name", .Str(req.monitor_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("monitorName", distilled.to_value(req.monitor_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<CreateSapLandscapeMonitorResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -337,6 +346,7 @@ pub fn create_sap_virtual_instance(req: CreateSapVirtualInstanceRequest) -> Crea
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Workloads.CreateSapVirtualInstance", method: "Workloads/CreateSapVirtualInstance", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Workloads/sapVirtualInstances/{sapVirtualInstanceName}")), ("azure.resource_provider.namespace", .Str("Microsoft.Workloads")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.sap_virtual_instance_name", .Str(req.sap_virtual_instance_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("sapVirtualInstanceName", distilled.to_value(req.sap_virtual_instance_name))], ["adminPassword", "fencingClientPassword", "privateKey", "sshPrivateKey"], ["adminPassword", "fencingClientPassword", "privateKey", "sshPrivateKey"], [("Azure-AsyncOperation", "azure-asyncoperation"), ("Retry-After", "retry-after")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => create_sap_virtual_instance_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -366,6 +376,7 @@ pub fn create_sap_virtual_instance2(req: CreateSAPVirtualInstanceRequest) -> Cre
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Workloads.CreateSAPVirtualInstance", method: "Workloads/CreateSAPVirtualInstance", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Workloads/sapVirtualInstances/{sapVirtualInstanceName}")), ("azure.resource_provider.namespace", .Str("Microsoft.Workloads")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.sap_virtual_instance_name", .Str(req.sap_virtual_instance_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("sapVirtualInstanceName", distilled.to_value(req.sap_virtual_instance_name))], ["adminPassword", "fencingClientPassword", "privateKey", "sshPrivateKey"], ["adminPassword", "fencingClientPassword", "privateKey", "sshPrivateKey"], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<CreateSAPVirtualInstanceResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -387,6 +398,7 @@ pub fn delete_monitor(req: DeleteMonitorRequest) -> DeleteMonitorResponse
     distilled.push_query(mut target, "api-version", "2023-04-01")
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Workloads.DeleteMonitor", method: "Workloads/DeleteMonitor", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Workloads/monitors/{monitorName}")), ("azure.resource_provider.namespace", .Str("Microsoft.Workloads")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.monitor_name", .Str(req.monitor_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("monitorName", distilled.to_value(req.monitor_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<DeleteMonitorResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -410,6 +422,7 @@ pub fn delete_provider_instance(req: DeleteProviderInstanceRequest) -> DeletePro
     distilled.push_query(mut target, "api-version", "2023-04-01")
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Workloads.DeleteProviderInstance", method: "Workloads/DeleteProviderInstance", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Workloads/monitors/{monitorName}/providerInstances/{providerInstanceName}")), ("azure.resource_provider.namespace", .Str("Microsoft.Workloads")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.monitor_name", .Str(req.monitor_name.clone())), ("azure.provider_instance_name", .Str(req.provider_instance_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("monitorName", distilled.to_value(req.monitor_name)), ("providerInstanceName", distilled.to_value(req.provider_instance_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<DeleteProviderInstanceResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -440,6 +453,7 @@ pub fn delete_sap_application_server_instance(req: DeleteSapApplicationServerIns
     distilled.push_query(mut target, "api-version", "2024-09-01")
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Workloads.DeleteSapApplicationServerInstance", method: "Workloads/DeleteSapApplicationServerInstance", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Workloads/sapVirtualInstances/{sapVirtualInstanceName}/applicationInstances/{applicationInstanceName}")), ("azure.resource_provider.namespace", .Str("Microsoft.Workloads")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.sap_virtual_instance_name", .Str(req.sap_virtual_instance_name.clone())), ("azure.application_instance_name", .Str(req.application_instance_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("sapVirtualInstanceName", distilled.to_value(req.sap_virtual_instance_name)), ("applicationInstanceName", distilled.to_value(req.application_instance_name))], [], [], [("Location", "location"), ("Retry-After", "retry-after")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => delete_sap_application_server_instance_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -463,6 +477,7 @@ pub fn delete_sap_application_server_instance2(req: DeleteSAPApplicationServerIn
     distilled.push_query(mut target, "api-version", "2024-09-01")
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Workloads.DeleteSAPApplicationServerInstance", method: "Workloads/DeleteSAPApplicationServerInstance", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Workloads/sapVirtualInstances/{sapVirtualInstanceName}/applicationInstances/{applicationInstanceName}")), ("azure.resource_provider.namespace", .Str("Microsoft.Workloads")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.sap_virtual_instance_name", .Str(req.sap_virtual_instance_name.clone())), ("azure.application_instance_name", .Str(req.application_instance_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("sapVirtualInstanceName", distilled.to_value(req.sap_virtual_instance_name)), ("applicationInstanceName", distilled.to_value(req.application_instance_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<DeleteSAPApplicationServerInstanceResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -488,6 +503,7 @@ pub fn delete_sap_central_instance(req: DeleteSAPCentralInstanceRequest) -> Dele
     distilled.push_query(mut target, "api-version", "2023-04-01")
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Workloads.DeleteSAPCentralInstance", method: "Workloads/DeleteSAPCentralInstance", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Workloads/sapVirtualInstances/{sapVirtualInstanceName}/centralInstances/{centralInstanceName}")), ("azure.resource_provider.namespace", .Str("Microsoft.Workloads")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.sap_virtual_instance_name", .Str(req.sap_virtual_instance_name.clone())), ("azure.central_instance_name", .Str(req.central_instance_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("sapVirtualInstanceName", distilled.to_value(req.sap_virtual_instance_name)), ("centralInstanceName", distilled.to_value(req.central_instance_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<DeleteSAPCentralInstanceResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -520,6 +536,7 @@ pub fn delete_sap_central_server_instance(req: DeleteSapCentralServerInstanceReq
     distilled.push_query(mut target, "api-version", "2024-09-01")
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Workloads.DeleteSapCentralServerInstance", method: "Workloads/DeleteSapCentralServerInstance", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Workloads/sapVirtualInstances/{sapVirtualInstanceName}/centralInstances/{centralInstanceName}")), ("azure.resource_provider.namespace", .Str("Microsoft.Workloads")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.sap_virtual_instance_name", .Str(req.sap_virtual_instance_name.clone())), ("azure.central_instance_name", .Str(req.central_instance_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("sapVirtualInstanceName", distilled.to_value(req.sap_virtual_instance_name)), ("centralInstanceName", distilled.to_value(req.central_instance_name))], [], [], [("Location", "location"), ("Retry-After", "retry-after")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => delete_sap_central_server_instance_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -551,6 +568,7 @@ pub fn delete_sap_database_instance(req: DeleteSapDatabaseInstanceRequest) -> De
     distilled.push_query(mut target, "api-version", "2024-09-01")
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Workloads.DeleteSapDatabaseInstance", method: "Workloads/DeleteSapDatabaseInstance", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Workloads/sapVirtualInstances/{sapVirtualInstanceName}/databaseInstances/{databaseInstanceName}")), ("azure.resource_provider.namespace", .Str("Microsoft.Workloads")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.sap_virtual_instance_name", .Str(req.sap_virtual_instance_name.clone())), ("azure.database_instance_name", .Str(req.database_instance_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("sapVirtualInstanceName", distilled.to_value(req.sap_virtual_instance_name)), ("databaseInstanceName", distilled.to_value(req.database_instance_name))], [], [], [("Location", "location"), ("Retry-After", "retry-after")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => delete_sap_database_instance_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -574,6 +592,7 @@ pub fn delete_sap_database_instance2(req: DeleteSAPDatabaseInstanceRequest) -> D
     distilled.push_query(mut target, "api-version", "2024-09-01")
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Workloads.DeleteSAPDatabaseInstance", method: "Workloads/DeleteSAPDatabaseInstance", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Workloads/sapVirtualInstances/{sapVirtualInstanceName}/databaseInstances/{databaseInstanceName}")), ("azure.resource_provider.namespace", .Str("Microsoft.Workloads")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.sap_virtual_instance_name", .Str(req.sap_virtual_instance_name.clone())), ("azure.database_instance_name", .Str(req.database_instance_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("sapVirtualInstanceName", distilled.to_value(req.sap_virtual_instance_name)), ("databaseInstanceName", distilled.to_value(req.database_instance_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<DeleteSAPDatabaseInstanceResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -596,6 +615,7 @@ pub fn delete_sap_landscape_monitor(req: DeleteSapLandscapeMonitorRequest) -> ()
     distilled.push_query(mut target, "api-version", "2023-04-01")
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Workloads.DeleteSapLandscapeMonitor", method: "Workloads/DeleteSapLandscapeMonitor", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Workloads/monitors/{monitorName}/sapLandscapeMonitor/default")), ("azure.resource_provider.namespace", .Str("Microsoft.Workloads")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.monitor_name", .Str(req.monitor_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("monitorName", distilled.to_value(req.monitor_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -624,6 +644,7 @@ pub fn delete_sap_virtual_instance(req: DeleteSapVirtualInstanceRequest) -> Dele
     distilled.push_query(mut target, "api-version", "2024-09-01")
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Workloads.DeleteSapVirtualInstance", method: "Workloads/DeleteSapVirtualInstance", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Workloads/sapVirtualInstances/{sapVirtualInstanceName}")), ("azure.resource_provider.namespace", .Str("Microsoft.Workloads")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.sap_virtual_instance_name", .Str(req.sap_virtual_instance_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("sapVirtualInstanceName", distilled.to_value(req.sap_virtual_instance_name))], [], [], [("Location", "location"), ("Retry-After", "retry-after")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => delete_sap_virtual_instance_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -645,6 +666,7 @@ pub fn delete_sap_virtual_instance2(req: DeleteSAPVirtualInstanceRequest) -> Del
     distilled.push_query(mut target, "api-version", "2024-09-01")
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Workloads.DeleteSAPVirtualInstance", method: "Workloads/DeleteSAPVirtualInstance", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Workloads/sapVirtualInstances/{sapVirtualInstanceName}")), ("azure.resource_provider.namespace", .Str("Microsoft.Workloads")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.sap_virtual_instance_name", .Str(req.sap_virtual_instance_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("sapVirtualInstanceName", distilled.to_value(req.sap_virtual_instance_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<DeleteSAPVirtualInstanceResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -666,6 +688,7 @@ pub fn get_monitor(req: GetMonitorRequest) -> GetMonitorResponse
     distilled.push_query(mut target, "api-version", "2023-04-01")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Workloads.GetMonitor", method: "Workloads/GetMonitor", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Workloads/monitors/{monitorName}")), ("azure.resource_provider.namespace", .Str("Microsoft.Workloads")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.monitor_name", .Str(req.monitor_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("monitorName", distilled.to_value(req.monitor_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<GetMonitorResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -689,6 +712,7 @@ pub fn get_provider_instance(req: GetProviderInstanceRequest) -> GetProviderInst
     distilled.push_query(mut target, "api-version", "2023-04-01")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Workloads.GetProviderInstance", method: "Workloads/GetProviderInstance", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Workloads/monitors/{monitorName}/providerInstances/{providerInstanceName}")), ("azure.resource_provider.namespace", .Str("Microsoft.Workloads")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.monitor_name", .Str(req.monitor_name.clone())), ("azure.provider_instance_name", .Str(req.provider_instance_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("monitorName", distilled.to_value(req.monitor_name)), ("providerInstanceName", distilled.to_value(req.provider_instance_name))], [], ["dbPassword", "dbPasswordUri", "sapPassword", "sapPasswordUri"], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<GetProviderInstanceResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -712,6 +736,7 @@ pub fn get_sap_application_server_instance(req: GetSapApplicationServerInstanceR
     distilled.push_query(mut target, "api-version", "2024-09-01")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Workloads.GetSapApplicationServerInstance", method: "Workloads/GetSapApplicationServerInstance", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Workloads/sapVirtualInstances/{sapVirtualInstanceName}/applicationInstances/{applicationInstanceName}")), ("azure.resource_provider.namespace", .Str("Microsoft.Workloads")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.sap_virtual_instance_name", .Str(req.sap_virtual_instance_name.clone())), ("azure.application_instance_name", .Str(req.application_instance_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("sapVirtualInstanceName", distilled.to_value(req.sap_virtual_instance_name)), ("applicationInstanceName", distilled.to_value(req.application_instance_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<GetSapApplicationServerInstanceResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -735,6 +760,7 @@ pub fn get_sap_application_server_instance2(req: GetSAPApplicationServerInstance
     distilled.push_query(mut target, "api-version", "2024-09-01")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Workloads.GetSAPApplicationServerInstance", method: "Workloads/GetSAPApplicationServerInstance", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Workloads/sapVirtualInstances/{sapVirtualInstanceName}/applicationInstances/{applicationInstanceName}")), ("azure.resource_provider.namespace", .Str("Microsoft.Workloads")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.sap_virtual_instance_name", .Str(req.sap_virtual_instance_name.clone())), ("azure.application_instance_name", .Str(req.application_instance_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("sapVirtualInstanceName", distilled.to_value(req.sap_virtual_instance_name)), ("applicationInstanceName", distilled.to_value(req.application_instance_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<GetSAPApplicationServerInstanceResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -757,6 +783,7 @@ pub fn get_sap_central_instance(req: GetSAPCentralInstanceRequest) -> GetSAPCent
     distilled.push_query(mut target, "api-version", "2023-04-01")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Workloads.GetSAPCentralInstance", method: "Workloads/GetSAPCentralInstance", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Workloads/sapVirtualInstances/{sapVirtualInstanceName}/centralInstances/{centralInstanceName}")), ("azure.resource_provider.namespace", .Str("Microsoft.Workloads")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.sap_virtual_instance_name", .Str(req.sap_virtual_instance_name.clone())), ("azure.central_instance_name", .Str(req.central_instance_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("sapVirtualInstanceName", distilled.to_value(req.sap_virtual_instance_name)), ("centralInstanceName", distilled.to_value(req.central_instance_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<GetSAPCentralInstanceResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -779,6 +806,7 @@ pub fn get_sap_central_server_instance(req: GetSapCentralServerInstanceRequest) 
     distilled.push_query(mut target, "api-version", "2024-09-01")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Workloads.GetSapCentralServerInstance", method: "Workloads/GetSapCentralServerInstance", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Workloads/sapVirtualInstances/{sapVirtualInstanceName}/centralInstances/{centralInstanceName}")), ("azure.resource_provider.namespace", .Str("Microsoft.Workloads")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.sap_virtual_instance_name", .Str(req.sap_virtual_instance_name.clone())), ("azure.central_instance_name", .Str(req.central_instance_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("sapVirtualInstanceName", distilled.to_value(req.sap_virtual_instance_name)), ("centralInstanceName", distilled.to_value(req.central_instance_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<GetSapCentralServerInstanceResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -801,6 +829,7 @@ pub fn get_sap_database_instance(req: GetSapDatabaseInstanceRequest) -> GetSapDa
     distilled.push_query(mut target, "api-version", "2024-09-01")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Workloads.GetSapDatabaseInstance", method: "Workloads/GetSapDatabaseInstance", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Workloads/sapVirtualInstances/{sapVirtualInstanceName}/databaseInstances/{databaseInstanceName}")), ("azure.resource_provider.namespace", .Str("Microsoft.Workloads")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.sap_virtual_instance_name", .Str(req.sap_virtual_instance_name.clone())), ("azure.database_instance_name", .Str(req.database_instance_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("sapVirtualInstanceName", distilled.to_value(req.sap_virtual_instance_name)), ("databaseInstanceName", distilled.to_value(req.database_instance_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<GetSapDatabaseInstanceResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -823,6 +852,7 @@ pub fn get_sap_database_instance2(req: GetSAPDatabaseInstanceRequest) -> GetSAPD
     distilled.push_query(mut target, "api-version", "2024-09-01")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Workloads.GetSAPDatabaseInstance", method: "Workloads/GetSAPDatabaseInstance", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Workloads/sapVirtualInstances/{sapVirtualInstanceName}/databaseInstances/{databaseInstanceName}")), ("azure.resource_provider.namespace", .Str("Microsoft.Workloads")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.sap_virtual_instance_name", .Str(req.sap_virtual_instance_name.clone())), ("azure.database_instance_name", .Str(req.database_instance_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("sapVirtualInstanceName", distilled.to_value(req.sap_virtual_instance_name)), ("databaseInstanceName", distilled.to_value(req.database_instance_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<GetSAPDatabaseInstanceResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -846,6 +876,7 @@ pub fn get_sap_landscape_monitor(req: GetSapLandscapeMonitorRequest) -> GetSapLa
     distilled.push_query(mut target, "api-version", "2023-04-01")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Workloads.GetSapLandscapeMonitor", method: "Workloads/GetSapLandscapeMonitor", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Workloads/monitors/{monitorName}/sapLandscapeMonitor/default")), ("azure.resource_provider.namespace", .Str("Microsoft.Workloads")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.monitor_name", .Str(req.monitor_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("monitorName", distilled.to_value(req.monitor_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<GetSapLandscapeMonitorResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -866,6 +897,7 @@ pub fn get_sap_virtual_instance(req: GetSapVirtualInstanceRequest) -> GetSapVirt
     distilled.push_query(mut target, "api-version", "2024-09-01")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Workloads.GetSapVirtualInstance", method: "Workloads/GetSapVirtualInstance", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Workloads/sapVirtualInstances/{sapVirtualInstanceName}")), ("azure.resource_provider.namespace", .Str("Microsoft.Workloads")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.sap_virtual_instance_name", .Str(req.sap_virtual_instance_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("sapVirtualInstanceName", distilled.to_value(req.sap_virtual_instance_name))], [], ["adminPassword", "fencingClientPassword", "privateKey", "sshPrivateKey"], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<GetSapVirtualInstanceResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -886,6 +918,7 @@ pub fn get_sap_virtual_instance2(req: GetSAPVirtualInstanceRequest) -> GetSAPVir
     distilled.push_query(mut target, "api-version", "2024-09-01")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Workloads.GetSAPVirtualInstance", method: "Workloads/GetSAPVirtualInstance", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Workloads/sapVirtualInstances/{sapVirtualInstanceName}")), ("azure.resource_provider.namespace", .Str("Microsoft.Workloads")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.sap_virtual_instance_name", .Str(req.sap_virtual_instance_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("sapVirtualInstanceName", distilled.to_value(req.sap_virtual_instance_name))], [], ["adminPassword", "fencingClientPassword", "privateKey", "sshPrivateKey"], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<GetSAPVirtualInstanceResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -913,6 +946,7 @@ pub fn invoke_sap_virtual_instance_availability_zone_details(req: InvokeSapVirtu
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Workloads.InvokeSapVirtualInstanceAvailabilityZoneDetails", method: "Workloads/InvokeSapVirtualInstanceAvailabilityZoneDetails", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/providers/Microsoft.Workloads/locations/{location}/sapVirtualInstanceMetadata/default/getAvailabilityZoneDetails")), ("azure.resource_provider.namespace", .Str("Microsoft.Workloads")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.location", .Str(req.location.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("location", distilled.to_value(req.location))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<SAPAvailabilityZoneDetailsResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -943,6 +977,7 @@ pub fn invoke_sap_virtual_instance_disk_configurations(req: InvokeSapVirtualInst
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Workloads.InvokeSapVirtualInstanceDiskConfigurations", method: "Workloads/InvokeSapVirtualInstanceDiskConfigurations", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/providers/Microsoft.Workloads/locations/{location}/sapVirtualInstanceMetadata/default/getDiskConfigurations")), ("azure.resource_provider.namespace", .Str("Microsoft.Workloads")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.location", .Str(req.location.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("location", distilled.to_value(req.location))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<SAPDiskConfigurationsResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -973,6 +1008,7 @@ pub fn invoke_sap_virtual_instance_sap_supported_sku(req: InvokeSapVirtualInstan
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Workloads.InvokeSapVirtualInstanceSapSupportedSku", method: "Workloads/InvokeSapVirtualInstanceSapSupportedSku", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/providers/Microsoft.Workloads/locations/{location}/sapVirtualInstanceMetadata/default/getSapSupportedSku")), ("azure.resource_provider.namespace", .Str("Microsoft.Workloads")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.location", .Str(req.location.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("location", distilled.to_value(req.location))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<SAPSupportedResourceSkusResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1006,6 +1042,7 @@ pub fn invoke_sap_virtual_instance_sizing_recommendations(req: InvokeSapVirtualI
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Workloads.InvokeSapVirtualInstanceSizingRecommendations", method: "Workloads/InvokeSapVirtualInstanceSizingRecommendations", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/providers/Microsoft.Workloads/locations/{location}/sapVirtualInstanceMetadata/default/getSizingRecommendations")), ("azure.resource_provider.namespace", .Str("Microsoft.Workloads")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.location", .Str(req.location.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("location", distilled.to_value(req.location))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<SAPSizingRecommendationResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1026,6 +1063,7 @@ pub fn list_monitor_by_resource_group(req: ListMonitorByResourceGroupRequest) ->
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2023-04-01")? }
     let op = described(distilled.Operation { name: "Workloads.ListMonitorByResourceGroup", method: "Workloads/ListMonitorByResourceGroup", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Workloads/monitors")), ("azure.resource_provider.namespace", .Str("Microsoft.Workloads")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<MonitorListResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1079,6 +1117,7 @@ pub fn list_monitors(req: ListMonitorsRequest) -> MonitorListResult
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2023-04-01")? }
     let op = described(distilled.Operation { name: "Workloads.ListMonitors", method: "Workloads/ListMonitors", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/providers/Microsoft.Workloads/monitors")), ("azure.resource_provider.namespace", .Str("Microsoft.Workloads")), ("azure.subscription_id", .Str(req.subscription_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<MonitorListResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1129,6 +1168,7 @@ pub fn list_operations(req: ListOperationsRequest) -> ListOperationsResponse
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2024-09-01")? }
     let op = described(distilled.Operation { name: "Workloads.ListOperations", method: "Workloads/ListOperations", system: "azure-api", attributes: [("url.template", .Str("/providers/Microsoft.Workloads/operations")), ("azure.resource_provider.namespace", .Str("Microsoft.Workloads"))] })
+    if distilled.Telemetry.verbose() { op.tell([("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<ListOperationsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1187,6 +1227,7 @@ pub fn list_provider_instances(req: ListProviderInstancesRequest) -> ProviderIns
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2023-04-01")? }
     let op = described(distilled.Operation { name: "Workloads.ListProviderInstances", method: "Workloads/ListProviderInstances", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Workloads/monitors/{monitorName}/providerInstances")), ("azure.resource_provider.namespace", .Str("Microsoft.Workloads")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.monitor_name", .Str(req.monitor_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("monitorName", distilled.to_value(req.monitor_name)), ("nextLink", distilled.told(req.next_link))], [], ["dbPassword", "dbPasswordUri", "sapPassword", "sapPasswordUri"], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<ProviderInstanceListResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1244,6 +1285,7 @@ pub fn list_sap_application_server_instances(req: ListSapApplicationServerInstan
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2024-09-01")? }
     let op = described(distilled.Operation { name: "Workloads.ListSapApplicationServerInstances", method: "Workloads/ListSapApplicationServerInstances", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Workloads/sapVirtualInstances/{sapVirtualInstanceName}/applicationInstances")), ("azure.resource_provider.namespace", .Str("Microsoft.Workloads")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.sap_virtual_instance_name", .Str(req.sap_virtual_instance_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("sapVirtualInstanceName", distilled.to_value(req.sap_virtual_instance_name)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<SAPApplicationServerInstanceListResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1301,6 +1343,7 @@ pub fn list_sap_application_server_instances2(req: ListSAPApplicationServerInsta
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2024-09-01")? }
     let op = described(distilled.Operation { name: "Workloads.ListSAPApplicationServerInstances", method: "Workloads/ListSAPApplicationServerInstances", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Workloads/sapVirtualInstances/{sapVirtualInstanceName}/applicationInstances")), ("azure.resource_provider.namespace", .Str("Microsoft.Workloads")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.sap_virtual_instance_name", .Str(req.sap_virtual_instance_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("sapVirtualInstanceName", distilled.to_value(req.sap_virtual_instance_name)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<SAPApplicationServerInstanceList>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1358,6 +1401,7 @@ pub fn list_sap_central_instances(req: ListSAPCentralInstancesRequest) -> SAPCen
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2023-04-01")? }
     let op = described(distilled.Operation { name: "Workloads.ListSAPCentralInstances", method: "Workloads/ListSAPCentralInstances", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Workloads/sapVirtualInstances/{sapVirtualInstanceName}/centralInstances")), ("azure.resource_provider.namespace", .Str("Microsoft.Workloads")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.sap_virtual_instance_name", .Str(req.sap_virtual_instance_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("sapVirtualInstanceName", distilled.to_value(req.sap_virtual_instance_name)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<SAPCentralInstanceList>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1415,6 +1459,7 @@ pub fn list_sap_central_server_instances(req: ListSapCentralServerInstancesReque
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2024-09-01")? }
     let op = described(distilled.Operation { name: "Workloads.ListSapCentralServerInstances", method: "Workloads/ListSapCentralServerInstances", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Workloads/sapVirtualInstances/{sapVirtualInstanceName}/centralInstances")), ("azure.resource_provider.namespace", .Str("Microsoft.Workloads")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.sap_virtual_instance_name", .Str(req.sap_virtual_instance_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("sapVirtualInstanceName", distilled.to_value(req.sap_virtual_instance_name)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<SAPCentralServerInstanceListResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1471,6 +1516,7 @@ pub fn list_sap_database_instances(req: ListSapDatabaseInstancesRequest) -> SAPD
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2024-09-01")? }
     let op = described(distilled.Operation { name: "Workloads.ListSapDatabaseInstances", method: "Workloads/ListSapDatabaseInstances", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Workloads/sapVirtualInstances/{sapVirtualInstanceName}/databaseInstances")), ("azure.resource_provider.namespace", .Str("Microsoft.Workloads")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.sap_virtual_instance_name", .Str(req.sap_virtual_instance_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("sapVirtualInstanceName", distilled.to_value(req.sap_virtual_instance_name)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<SAPDatabaseInstanceListResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1527,6 +1573,7 @@ pub fn list_sap_database_instances2(req: ListSAPDatabaseInstancesRequest) -> SAP
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2024-09-01")? }
     let op = described(distilled.Operation { name: "Workloads.ListSAPDatabaseInstances", method: "Workloads/ListSAPDatabaseInstances", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Workloads/sapVirtualInstances/{sapVirtualInstanceName}/databaseInstances")), ("azure.resource_provider.namespace", .Str("Microsoft.Workloads")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.sap_virtual_instance_name", .Str(req.sap_virtual_instance_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("sapVirtualInstanceName", distilled.to_value(req.sap_virtual_instance_name)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<SAPDatabaseInstanceList>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1584,6 +1631,7 @@ pub fn list_sap_landscape_monitor(req: ListSapLandscapeMonitorRequest) -> SapLan
     distilled.push_query(mut target, "api-version", "2023-04-01")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Workloads.ListSapLandscapeMonitor", method: "Workloads/ListSapLandscapeMonitor", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Workloads/monitors/{monitorName}/sapLandscapeMonitor")), ("azure.resource_provider.namespace", .Str("Microsoft.Workloads")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.monitor_name", .Str(req.monitor_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("monitorName", distilled.to_value(req.monitor_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<SapLandscapeMonitorListResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1604,6 +1652,7 @@ pub fn list_sap_virtual_instance_by_resource_group(req: ListSapVirtualInstanceBy
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2024-09-01")? }
     let op = described(distilled.Operation { name: "Workloads.ListSapVirtualInstanceByResourceGroup", method: "Workloads/ListSapVirtualInstanceByResourceGroup", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Workloads/sapVirtualInstances")), ("azure.resource_provider.namespace", .Str("Microsoft.Workloads")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("nextLink", distilled.told(req.next_link))], [], ["adminPassword", "fencingClientPassword", "privateKey", "sshPrivateKey"], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<SAPVirtualInstanceListResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1658,6 +1707,7 @@ pub fn list_sap_virtual_instance_by_resource_group2(req: ListSAPVirtualInstanceB
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2024-09-01")? }
     let op = described(distilled.Operation { name: "Workloads.ListSAPVirtualInstanceByResourceGroup", method: "Workloads/ListSAPVirtualInstanceByResourceGroup", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Workloads/sapVirtualInstances")), ("azure.resource_provider.namespace", .Str("Microsoft.Workloads")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("nextLink", distilled.told(req.next_link))], [], ["adminPassword", "fencingClientPassword", "privateKey", "sshPrivateKey"], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<SAPVirtualInstanceList>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1710,6 +1760,7 @@ pub fn list_sap_virtual_instance_by_subscription(req: ListSapVirtualInstanceBySu
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2024-09-01")? }
     let op = described(distilled.Operation { name: "Workloads.ListSapVirtualInstanceBySubscription", method: "Workloads/ListSapVirtualInstanceBySubscription", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/providers/Microsoft.Workloads/sapVirtualInstances")), ("azure.resource_provider.namespace", .Str("Microsoft.Workloads")), ("azure.subscription_id", .Str(req.subscription_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("nextLink", distilled.told(req.next_link))], [], ["adminPassword", "fencingClientPassword", "privateKey", "sshPrivateKey"], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<SAPVirtualInstanceListResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1762,6 +1813,7 @@ pub fn list_sap_virtual_instance_by_subscription2(req: ListSAPVirtualInstanceByS
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2024-09-01")? }
     let op = described(distilled.Operation { name: "Workloads.ListSAPVirtualInstanceBySubscription", method: "Workloads/ListSAPVirtualInstanceBySubscription", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/providers/Microsoft.Workloads/sapVirtualInstances")), ("azure.resource_provider.namespace", .Str("Microsoft.Workloads")), ("azure.subscription_id", .Str(req.subscription_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("nextLink", distilled.told(req.next_link))], [], ["adminPassword", "fencingClientPassword", "privateKey", "sshPrivateKey"], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<SAPVirtualInstanceList>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1823,6 +1875,7 @@ pub fn sap_availability_zone_details(req: SAPAvailabilityZoneDetailsRequest) -> 
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Workloads.SAPAvailabilityZoneDetails", method: "Workloads/SAPAvailabilityZoneDetails", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/providers/Microsoft.Workloads/locations/{location}/sapVirtualInstanceMetadata/default/getAvailabilityZoneDetails")), ("azure.resource_provider.namespace", .Str("Microsoft.Workloads")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.location", .Str(req.location.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("location", distilled.to_value(req.location))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<SAPAvailabilityZoneDetailsResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1853,6 +1906,7 @@ pub fn sap_disk_configurations(req: SAPDiskConfigurationsRequest) -> SAPDiskConf
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Workloads.SAPDiskConfigurations", method: "Workloads/SAPDiskConfigurations", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/providers/Microsoft.Workloads/locations/{location}/sapVirtualInstanceMetadata/default/getDiskConfigurations")), ("azure.resource_provider.namespace", .Str("Microsoft.Workloads")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.location", .Str(req.location.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("location", distilled.to_value(req.location))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<SAPDiskConfigurationsResult2>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1887,6 +1941,7 @@ pub fn sap_sizing_recommendations(req: SAPSizingRecommendationsRequest) -> SAPSi
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Workloads.SAPSizingRecommendations", method: "Workloads/SAPSizingRecommendations", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/providers/Microsoft.Workloads/locations/{location}/sapVirtualInstanceMetadata/default/getSizingRecommendations")), ("azure.resource_provider.namespace", .Str("Microsoft.Workloads")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.location", .Str(req.location.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("location", distilled.to_value(req.location))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<SAPSizingRecommendationResult2>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1917,6 +1972,7 @@ pub fn sap_supported_sku2(req: SAPSupportedSkuRequest) -> SAPSupportedResourceSk
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Workloads.SAPSupportedSku2", method: "Workloads/SAPSupportedSku2", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/providers/Microsoft.Workloads/locations/{location}/sapVirtualInstanceMetadata/default/getSapSupportedSku")), ("azure.resource_provider.namespace", .Str("Microsoft.Workloads")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.location", .Str(req.location.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("location", distilled.to_value(req.location))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<SAPSupportedResourceSkusResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1954,6 +2010,7 @@ pub fn start_sap_application_server_instance(req: StartSapApplicationServerInsta
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Workloads.StartSapApplicationServerInstance", method: "Workloads/StartSapApplicationServerInstance", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Workloads/sapVirtualInstances/{sapVirtualInstanceName}/applicationInstances/{applicationInstanceName}/start")), ("azure.resource_provider.namespace", .Str("Microsoft.Workloads")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.sap_virtual_instance_name", .Str(req.sap_virtual_instance_name.clone())), ("azure.application_instance_name", .Str(req.application_instance_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("sapVirtualInstanceName", distilled.to_value(req.sap_virtual_instance_name)), ("applicationInstanceName", distilled.to_value(req.application_instance_name))], [], [], [("Location", "location"), ("Retry-After", "retry-after")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => start_sap_application_server_instance_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1977,6 +2034,7 @@ pub fn start_sap_application_server_instance_instance(req: StartSAPApplicationSe
     distilled.push_query(mut target, "api-version", "2023-04-01")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Workloads.StartSAPApplicationServerInstanceInstance", method: "Workloads/StartSAPApplicationServerInstanceInstance", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Workloads/sapVirtualInstances/{sapVirtualInstanceName}/applicationInstances/{applicationInstanceName}/start")), ("azure.resource_provider.namespace", .Str("Microsoft.Workloads")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.sap_virtual_instance_name", .Str(req.sap_virtual_instance_name.clone())), ("azure.application_instance_name", .Str(req.application_instance_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("sapVirtualInstanceName", distilled.to_value(req.sap_virtual_instance_name)), ("applicationInstanceName", distilled.to_value(req.application_instance_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<StartSAPApplicationServerInstanceInstanceResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -2000,6 +2058,7 @@ pub fn start_sap_central_instance_instance(req: StartSAPCentralInstanceInstanceR
     distilled.push_query(mut target, "api-version", "2023-04-01")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Workloads.StartSAPCentralInstanceInstance", method: "Workloads/StartSAPCentralInstanceInstance", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Workloads/sapVirtualInstances/{sapVirtualInstanceName}/centralInstances/{centralInstanceName}/start")), ("azure.resource_provider.namespace", .Str("Microsoft.Workloads")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.sap_virtual_instance_name", .Str(req.sap_virtual_instance_name.clone())), ("azure.central_instance_name", .Str(req.central_instance_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("sapVirtualInstanceName", distilled.to_value(req.sap_virtual_instance_name)), ("centralInstanceName", distilled.to_value(req.central_instance_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<StartSAPCentralInstanceInstanceResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -2037,6 +2096,7 @@ pub fn start_sap_central_server_instance(req: StartSapCentralServerInstanceReque
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Workloads.StartSapCentralServerInstance", method: "Workloads/StartSapCentralServerInstance", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Workloads/sapVirtualInstances/{sapVirtualInstanceName}/centralInstances/{centralInstanceName}/start")), ("azure.resource_provider.namespace", .Str("Microsoft.Workloads")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.sap_virtual_instance_name", .Str(req.sap_virtual_instance_name.clone())), ("azure.central_instance_name", .Str(req.central_instance_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("sapVirtualInstanceName", distilled.to_value(req.sap_virtual_instance_name)), ("centralInstanceName", distilled.to_value(req.central_instance_name))], [], [], [("Location", "location"), ("Retry-After", "retry-after")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => start_sap_central_server_instance_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -2074,6 +2134,7 @@ pub fn start_sap_database_instance(req: StartSapDatabaseInstanceRequest) -> Star
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Workloads.StartSapDatabaseInstance", method: "Workloads/StartSapDatabaseInstance", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Workloads/sapVirtualInstances/{sapVirtualInstanceName}/databaseInstances/{databaseInstanceName}/start")), ("azure.resource_provider.namespace", .Str("Microsoft.Workloads")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.sap_virtual_instance_name", .Str(req.sap_virtual_instance_name.clone())), ("azure.database_instance_name", .Str(req.database_instance_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("sapVirtualInstanceName", distilled.to_value(req.sap_virtual_instance_name)), ("databaseInstanceName", distilled.to_value(req.database_instance_name))], [], [], [("Location", "location"), ("Retry-After", "retry-after")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => start_sap_database_instance_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -2097,6 +2158,7 @@ pub fn start_sap_database_instance_instance(req: StartSAPDatabaseInstanceInstanc
     distilled.push_query(mut target, "api-version", "2023-04-01")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Workloads.StartSAPDatabaseInstanceInstance", method: "Workloads/StartSAPDatabaseInstanceInstance", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Workloads/sapVirtualInstances/{sapVirtualInstanceName}/databaseInstances/{databaseInstanceName}/start")), ("azure.resource_provider.namespace", .Str("Microsoft.Workloads")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.sap_virtual_instance_name", .Str(req.sap_virtual_instance_name.clone())), ("azure.database_instance_name", .Str(req.database_instance_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("sapVirtualInstanceName", distilled.to_value(req.sap_virtual_instance_name)), ("databaseInstanceName", distilled.to_value(req.database_instance_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<StartSAPDatabaseInstanceInstanceResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -2133,6 +2195,7 @@ pub fn start_sap_virtual_instance(req: StartSapVirtualInstanceRequest) -> StartS
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Workloads.StartSapVirtualInstance", method: "Workloads/StartSapVirtualInstance", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Workloads/sapVirtualInstances/{sapVirtualInstanceName}/start")), ("azure.resource_provider.namespace", .Str("Microsoft.Workloads")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.sap_virtual_instance_name", .Str(req.sap_virtual_instance_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("sapVirtualInstanceName", distilled.to_value(req.sap_virtual_instance_name))], [], [], [("Location", "location"), ("Retry-After", "retry-after")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => start_sap_virtual_instance_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -2155,6 +2218,7 @@ pub fn start_sap_virtual_instance2(req: StartSAPVirtualInstanceRequest) -> Start
     distilled.push_query(mut target, "api-version", "2024-09-01")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Workloads.StartSAPVirtualInstance", method: "Workloads/StartSAPVirtualInstance", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Workloads/sapVirtualInstances/{sapVirtualInstanceName}/start")), ("azure.resource_provider.namespace", .Str("Microsoft.Workloads")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.sap_virtual_instance_name", .Str(req.sap_virtual_instance_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("sapVirtualInstanceName", distilled.to_value(req.sap_virtual_instance_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<StartSAPVirtualInstanceResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -2193,6 +2257,7 @@ pub fn stop_sap_application_server_instance(req: StopSapApplicationServerInstanc
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Workloads.StopSapApplicationServerInstance", method: "Workloads/StopSapApplicationServerInstance", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Workloads/sapVirtualInstances/{sapVirtualInstanceName}/applicationInstances/{applicationInstanceName}/stop")), ("azure.resource_provider.namespace", .Str("Microsoft.Workloads")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.sap_virtual_instance_name", .Str(req.sap_virtual_instance_name.clone())), ("azure.application_instance_name", .Str(req.application_instance_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("sapVirtualInstanceName", distilled.to_value(req.sap_virtual_instance_name)), ("applicationInstanceName", distilled.to_value(req.application_instance_name))], [], [], [("Location", "location"), ("Retry-After", "retry-after")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => stop_sap_application_server_instance_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -2222,6 +2287,7 @@ pub fn stop_sap_application_server_instance_instance(req: StopSAPApplicationServ
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Workloads.StopSAPApplicationServerInstanceInstance", method: "Workloads/StopSAPApplicationServerInstanceInstance", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Workloads/sapVirtualInstances/{sapVirtualInstanceName}/applicationInstances/{applicationInstanceName}/stop")), ("azure.resource_provider.namespace", .Str("Microsoft.Workloads")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.sap_virtual_instance_name", .Str(req.sap_virtual_instance_name.clone())), ("azure.application_instance_name", .Str(req.application_instance_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("sapVirtualInstanceName", distilled.to_value(req.sap_virtual_instance_name)), ("applicationInstanceName", distilled.to_value(req.application_instance_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<StopSAPApplicationServerInstanceInstanceResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -2251,6 +2317,7 @@ pub fn stop_sap_central_instance_instance(req: StopSAPCentralInstanceInstanceReq
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Workloads.StopSAPCentralInstanceInstance", method: "Workloads/StopSAPCentralInstanceInstance", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Workloads/sapVirtualInstances/{sapVirtualInstanceName}/centralInstances/{centralInstanceName}/stop")), ("azure.resource_provider.namespace", .Str("Microsoft.Workloads")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.sap_virtual_instance_name", .Str(req.sap_virtual_instance_name.clone())), ("azure.central_instance_name", .Str(req.central_instance_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("sapVirtualInstanceName", distilled.to_value(req.sap_virtual_instance_name)), ("centralInstanceName", distilled.to_value(req.central_instance_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<StopSAPCentralInstanceInstanceResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -2289,6 +2356,7 @@ pub fn stop_sap_central_server_instance(req: StopSapCentralServerInstanceRequest
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Workloads.StopSapCentralServerInstance", method: "Workloads/StopSapCentralServerInstance", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Workloads/sapVirtualInstances/{sapVirtualInstanceName}/centralInstances/{centralInstanceName}/stop")), ("azure.resource_provider.namespace", .Str("Microsoft.Workloads")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.sap_virtual_instance_name", .Str(req.sap_virtual_instance_name.clone())), ("azure.central_instance_name", .Str(req.central_instance_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("sapVirtualInstanceName", distilled.to_value(req.sap_virtual_instance_name)), ("centralInstanceName", distilled.to_value(req.central_instance_name))], [], [], [("Location", "location"), ("Retry-After", "retry-after")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => stop_sap_central_server_instance_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -2327,6 +2395,7 @@ pub fn stop_sap_database_instance(req: StopSapDatabaseInstanceRequest) -> StopSa
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Workloads.StopSapDatabaseInstance", method: "Workloads/StopSapDatabaseInstance", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Workloads/sapVirtualInstances/{sapVirtualInstanceName}/databaseInstances/{databaseInstanceName}/stop")), ("azure.resource_provider.namespace", .Str("Microsoft.Workloads")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.sap_virtual_instance_name", .Str(req.sap_virtual_instance_name.clone())), ("azure.database_instance_name", .Str(req.database_instance_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("sapVirtualInstanceName", distilled.to_value(req.sap_virtual_instance_name)), ("databaseInstanceName", distilled.to_value(req.database_instance_name))], [], [], [("Location", "location"), ("Retry-After", "retry-after")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => stop_sap_database_instance_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -2356,6 +2425,7 @@ pub fn stop_sap_database_instance_instance(req: StopSAPDatabaseInstanceInstanceR
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Workloads.StopSAPDatabaseInstanceInstance", method: "Workloads/StopSAPDatabaseInstanceInstance", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Workloads/sapVirtualInstances/{sapVirtualInstanceName}/databaseInstances/{databaseInstanceName}/stop")), ("azure.resource_provider.namespace", .Str("Microsoft.Workloads")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.sap_virtual_instance_name", .Str(req.sap_virtual_instance_name.clone())), ("azure.database_instance_name", .Str(req.database_instance_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("sapVirtualInstanceName", distilled.to_value(req.sap_virtual_instance_name)), ("databaseInstanceName", distilled.to_value(req.database_instance_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<StopSAPDatabaseInstanceInstanceResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -2393,6 +2463,7 @@ pub fn stop_sap_virtual_instance(req: StopSapVirtualInstanceRequest) -> StopSapV
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Workloads.StopSapVirtualInstance", method: "Workloads/StopSapVirtualInstance", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Workloads/sapVirtualInstances/{sapVirtualInstanceName}/stop")), ("azure.resource_provider.namespace", .Str("Microsoft.Workloads")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.sap_virtual_instance_name", .Str(req.sap_virtual_instance_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("sapVirtualInstanceName", distilled.to_value(req.sap_virtual_instance_name))], [], [], [("Location", "location"), ("Retry-After", "retry-after")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => stop_sap_virtual_instance_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -2421,6 +2492,7 @@ pub fn stop_sap_virtual_instance2(req: StopSAPVirtualInstanceRequest) -> StopSAP
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Workloads.StopSAPVirtualInstance", method: "Workloads/StopSAPVirtualInstance", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Workloads/sapVirtualInstances/{sapVirtualInstanceName}/stop")), ("azure.resource_provider.namespace", .Str("Microsoft.Workloads")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.sap_virtual_instance_name", .Str(req.sap_virtual_instance_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("sapVirtualInstanceName", distilled.to_value(req.sap_virtual_instance_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<StopSAPVirtualInstanceResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -2449,6 +2521,7 @@ pub fn update_monitor(req: UpdateMonitorRequest) -> UpdateMonitorResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Workloads.UpdateMonitor", method: "Workloads/UpdateMonitor", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Workloads/monitors/{monitorName}")), ("azure.resource_provider.namespace", .Str("Microsoft.Workloads")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.monitor_name", .Str(req.monitor_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("monitorName", distilled.to_value(req.monitor_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<UpdateMonitorResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -2477,6 +2550,7 @@ pub fn update_sap_application_server_instance(req: UpdateSapApplicationServerIns
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Workloads.UpdateSapApplicationServerInstance", method: "Workloads/UpdateSapApplicationServerInstance", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Workloads/sapVirtualInstances/{sapVirtualInstanceName}/applicationInstances/{applicationInstanceName}")), ("azure.resource_provider.namespace", .Str("Microsoft.Workloads")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.sap_virtual_instance_name", .Str(req.sap_virtual_instance_name.clone())), ("azure.application_instance_name", .Str(req.application_instance_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("sapVirtualInstanceName", distilled.to_value(req.sap_virtual_instance_name)), ("applicationInstanceName", distilled.to_value(req.application_instance_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<UpdateSapApplicationServerInstanceResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -2505,6 +2579,7 @@ pub fn update_sap_application_server_instance2(req: UpdateSAPApplicationServerIn
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Workloads.UpdateSAPApplicationServerInstance", method: "Workloads/UpdateSAPApplicationServerInstance", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Workloads/sapVirtualInstances/{sapVirtualInstanceName}/applicationInstances/{applicationInstanceName}")), ("azure.resource_provider.namespace", .Str("Microsoft.Workloads")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.sap_virtual_instance_name", .Str(req.sap_virtual_instance_name.clone())), ("azure.application_instance_name", .Str(req.application_instance_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("sapVirtualInstanceName", distilled.to_value(req.sap_virtual_instance_name)), ("applicationInstanceName", distilled.to_value(req.application_instance_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<UpdateSAPApplicationServerInstanceResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -2534,6 +2609,7 @@ pub fn update_sap_central_instance(req: UpdateSAPCentralInstanceRequest) -> Upda
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Workloads.UpdateSAPCentralInstance", method: "Workloads/UpdateSAPCentralInstance", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Workloads/sapVirtualInstances/{sapVirtualInstanceName}/centralInstances/{centralInstanceName}")), ("azure.resource_provider.namespace", .Str("Microsoft.Workloads")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.sap_virtual_instance_name", .Str(req.sap_virtual_instance_name.clone())), ("azure.central_instance_name", .Str(req.central_instance_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("sapVirtualInstanceName", distilled.to_value(req.sap_virtual_instance_name)), ("centralInstanceName", distilled.to_value(req.central_instance_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<UpdateSAPCentralInstanceResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -2563,6 +2639,7 @@ pub fn update_sap_central_server_instance(req: UpdateSapCentralServerInstanceReq
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Workloads.UpdateSapCentralServerInstance", method: "Workloads/UpdateSapCentralServerInstance", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Workloads/sapVirtualInstances/{sapVirtualInstanceName}/centralInstances/{centralInstanceName}")), ("azure.resource_provider.namespace", .Str("Microsoft.Workloads")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.sap_virtual_instance_name", .Str(req.sap_virtual_instance_name.clone())), ("azure.central_instance_name", .Str(req.central_instance_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("sapVirtualInstanceName", distilled.to_value(req.sap_virtual_instance_name)), ("centralInstanceName", distilled.to_value(req.central_instance_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<UpdateSapCentralServerInstanceResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -2591,6 +2668,7 @@ pub fn update_sap_database_instance(req: UpdateSapDatabaseInstanceRequest) -> Up
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Workloads.UpdateSapDatabaseInstance", method: "Workloads/UpdateSapDatabaseInstance", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Workloads/sapVirtualInstances/{sapVirtualInstanceName}/databaseInstances/{databaseInstanceName}")), ("azure.resource_provider.namespace", .Str("Microsoft.Workloads")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.sap_virtual_instance_name", .Str(req.sap_virtual_instance_name.clone())), ("azure.database_instance_name", .Str(req.database_instance_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("sapVirtualInstanceName", distilled.to_value(req.sap_virtual_instance_name)), ("databaseInstanceName", distilled.to_value(req.database_instance_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<UpdateSapDatabaseInstanceResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -2619,6 +2697,7 @@ pub fn update_sap_database_instance2(req: UpdateSAPDatabaseInstanceRequest) -> U
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Workloads.UpdateSAPDatabaseInstance", method: "Workloads/UpdateSAPDatabaseInstance", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Workloads/sapVirtualInstances/{sapVirtualInstanceName}/databaseInstances/{databaseInstanceName}")), ("azure.resource_provider.namespace", .Str("Microsoft.Workloads")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.sap_virtual_instance_name", .Str(req.sap_virtual_instance_name.clone())), ("azure.database_instance_name", .Str(req.database_instance_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("sapVirtualInstanceName", distilled.to_value(req.sap_virtual_instance_name)), ("databaseInstanceName", distilled.to_value(req.database_instance_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<UpdateSAPDatabaseInstanceResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -2647,6 +2726,7 @@ pub fn update_sap_landscape_monitor(req: UpdateSapLandscapeMonitorRequest) -> Up
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Workloads.UpdateSapLandscapeMonitor", method: "Workloads/UpdateSapLandscapeMonitor", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Workloads/monitors/{monitorName}/sapLandscapeMonitor/default")), ("azure.resource_provider.namespace", .Str("Microsoft.Workloads")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.monitor_name", .Str(req.monitor_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("monitorName", distilled.to_value(req.monitor_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<UpdateSapLandscapeMonitorResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -2683,6 +2763,7 @@ pub fn update_sap_virtual_instance(req: UpdateSapVirtualInstanceRequest) -> Upda
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Workloads.UpdateSapVirtualInstance", method: "Workloads/UpdateSapVirtualInstance", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Workloads/sapVirtualInstances/{sapVirtualInstanceName}")), ("azure.resource_provider.namespace", .Str("Microsoft.Workloads")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.sap_virtual_instance_name", .Str(req.sap_virtual_instance_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("sapVirtualInstanceName", distilled.to_value(req.sap_virtual_instance_name))], [], ["adminPassword", "fencingClientPassword", "privateKey", "sshPrivateKey"], [("Location", "location"), ("Retry-After", "retry-after")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => update_sap_virtual_instance_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -2710,6 +2791,7 @@ pub fn update_sap_virtual_instance2(req: UpdateSAPVirtualInstanceRequest) -> Upd
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Workloads.UpdateSAPVirtualInstance", method: "Workloads/UpdateSAPVirtualInstance", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Workloads/sapVirtualInstances/{sapVirtualInstanceName}")), ("azure.resource_provider.namespace", .Str("Microsoft.Workloads")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.sap_virtual_instance_name", .Str(req.sap_virtual_instance_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("sapVirtualInstanceName", distilled.to_value(req.sap_virtual_instance_name))], [], ["adminPassword", "fencingClientPassword", "privateKey", "sshPrivateKey"], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<UpdateSAPVirtualInstanceResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)

@@ -25,6 +25,7 @@ pub fn delete_catalog_metadata(req: DeleteCatalogMetadataRequest) -> ()
     distilled.push_label(mut target, "catalogId", req.catalog_id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "StarburstGalaxy.DeleteCatalogMetadata", method: "DiscoveryService/DeleteCatalogMetadata", system: "starburst-galaxy-api", attributes: [("url.template", .Str("/public/api/v1/catalog/{catalogId}")), ("starburst_galaxy.catalog_id", .Str(req.catalog_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("catalogId", distilled.to_value(req.catalog_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_catalog_metadata_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -57,6 +58,7 @@ pub fn delete_catalog_schema(req: DeleteCatalogSchemaRequest) -> ()
     distilled.push_label(mut target, "schemaId", req.schema_id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "StarburstGalaxy.DeleteCatalogSchema", method: "DiscoveryService/DeleteCatalogSchema", system: "starburst-galaxy-api", attributes: [("url.template", .Str("/public/api/v1/catalog/{catalogId}/schema/{schemaId}")), ("starburst_galaxy.catalog_id", .Str(req.catalog_id.clone())), ("starburst_galaxy.schema_id", .Str(req.schema_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("catalogId", distilled.to_value(req.catalog_id)), ("schemaId", distilled.to_value(req.schema_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_catalog_schema_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -91,6 +93,7 @@ pub fn delete_catalog_schema_table(req: DeleteCatalogSchemaTableRequest) -> ()
     distilled.push_label(mut target, "tableId", req.table_id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "StarburstGalaxy.DeleteCatalogSchemaTable", method: "DiscoveryService/DeleteCatalogSchemaTable", system: "starburst-galaxy-api", attributes: [("url.template", .Str("/public/api/v1/catalog/{catalogId}/schema/{schemaId}/table/{tableId}")), ("starburst_galaxy.catalog_id", .Str(req.catalog_id.clone())), ("starburst_galaxy.schema_id", .Str(req.schema_id.clone())), ("starburst_galaxy.table_id", .Str(req.table_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("catalogId", distilled.to_value(req.catalog_id)), ("schemaId", distilled.to_value(req.schema_id)), ("tableId", distilled.to_value(req.table_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_catalog_schema_table_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -127,6 +130,7 @@ pub fn delete_catalog_schema_table_column(req: DeleteCatalogSchemaTableColumnReq
     distilled.push_label(mut target, "columnId", req.column_id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "StarburstGalaxy.DeleteCatalogSchemaTableColumn", method: "DiscoveryService/DeleteCatalogSchemaTableColumn", system: "starburst-galaxy-api", attributes: [("url.template", .Str("/public/api/v1/catalog/{catalogId}/schema/{schemaId}/table/{tableId}/column/{columnId}")), ("starburst_galaxy.catalog_id", .Str(req.catalog_id.clone())), ("starburst_galaxy.schema_id", .Str(req.schema_id.clone())), ("starburst_galaxy.table_id", .Str(req.table_id.clone())), ("starburst_galaxy.column_id", .Str(req.column_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("catalogId", distilled.to_value(req.catalog_id)), ("schemaId", distilled.to_value(req.schema_id)), ("tableId", distilled.to_value(req.table_id)), ("columnId", distilled.to_value(req.column_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_catalog_schema_table_column_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -157,6 +161,7 @@ pub fn get_catalog_metadata(req: GetCatalogMetadataRequest) -> CatalogMetadata
     target.push("/catalogMetadata")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "StarburstGalaxy.GetCatalogMetadata", method: "DiscoveryService/GetCatalogMetadata", system: "starburst-galaxy-api", attributes: [("url.template", .Str("/public/api/v1/catalog/{catalogId}/catalogMetadata")), ("starburst_galaxy.catalog_id", .Str(req.catalog_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("catalogId", distilled.to_value(req.catalog_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_catalog_metadata_match(f) }, { res, mode => distilled.json_body<CatalogMetadata>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -189,6 +194,7 @@ pub fn get_catalog_schema(req: GetCatalogSchemaRequest) -> Schema
     distilled.push_label(mut target, "schemaId", req.schema_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "StarburstGalaxy.GetCatalogSchema", method: "DiscoveryService/GetCatalogSchema", system: "starburst-galaxy-api", attributes: [("url.template", .Str("/public/api/v1/catalog/{catalogId}/schema/{schemaId}")), ("starburst_galaxy.catalog_id", .Str(req.catalog_id.clone())), ("starburst_galaxy.schema_id", .Str(req.schema_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("catalogId", distilled.to_value(req.catalog_id)), ("schemaId", distilled.to_value(req.schema_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_catalog_schema_match(f) }, { res, mode => distilled.json_body<Schema>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -223,6 +229,7 @@ pub fn get_catalog_schema_table(req: GetCatalogSchemaTableRequest) -> Table
     distilled.push_label(mut target, "tableId", req.table_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "StarburstGalaxy.GetCatalogSchemaTable", method: "DiscoveryService/GetCatalogSchemaTable", system: "starburst-galaxy-api", attributes: [("url.template", .Str("/public/api/v1/catalog/{catalogId}/schema/{schemaId}/table/{tableId}")), ("starburst_galaxy.catalog_id", .Str(req.catalog_id.clone())), ("starburst_galaxy.schema_id", .Str(req.schema_id.clone())), ("starburst_galaxy.table_id", .Str(req.table_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("catalogId", distilled.to_value(req.catalog_id)), ("schemaId", distilled.to_value(req.schema_id)), ("tableId", distilled.to_value(req.table_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_catalog_schema_table_match(f) }, { res, mode => distilled.json_body<Table>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -259,6 +266,7 @@ pub fn get_catalog_schema_table_column(req: GetCatalogSchemaTableColumnRequest) 
     distilled.push_label(mut target, "columnId", req.column_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "StarburstGalaxy.GetCatalogSchemaTableColumn", method: "DiscoveryService/GetCatalogSchemaTableColumn", system: "starburst-galaxy-api", attributes: [("url.template", .Str("/public/api/v1/catalog/{catalogId}/schema/{schemaId}/table/{tableId}/column/{columnId}")), ("starburst_galaxy.catalog_id", .Str(req.catalog_id.clone())), ("starburst_galaxy.schema_id", .Str(req.schema_id.clone())), ("starburst_galaxy.table_id", .Str(req.table_id.clone())), ("starburst_galaxy.column_id", .Str(req.column_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("catalogId", distilled.to_value(req.catalog_id)), ("schemaId", distilled.to_value(req.schema_id)), ("tableId", distilled.to_value(req.table_id)), ("columnId", distilled.to_value(req.column_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_catalog_schema_table_column_match(f) }, { res, mode => distilled.json_body<Column>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -295,6 +303,7 @@ pub fn list_catalog_schemas(req: ListCatalogSchemasRequest) -> PaginatedSchema
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "StarburstGalaxy.ListCatalogSchemas", method: "DiscoveryService/ListCatalogSchemas", system: "starburst-galaxy-api", attributes: [("url.template", .Str("/public/api/v1/catalog/{catalogId}/schema")), ("starburst_galaxy.catalog_id", .Str(req.catalog_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("catalogId", distilled.to_value(req.catalog_id)), ("pageToken", distilled.told(req.page_token)), ("pageSize", distilled.told(req.page_size))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_catalog_schemas_match(f) }, { res, mode => distilled.json_body<PaginatedSchema>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -369,6 +378,7 @@ pub fn list_catalog_schema_table_columns(req: ListCatalogSchemaTableColumnsReque
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "StarburstGalaxy.ListCatalogSchemaTableColumns", method: "DiscoveryService/ListCatalogSchemaTableColumns", system: "starburst-galaxy-api", attributes: [("url.template", .Str("/public/api/v1/catalog/{catalogId}/schema/{schemaId}/table/{tableId}/column")), ("starburst_galaxy.catalog_id", .Str(req.catalog_id.clone())), ("starburst_galaxy.schema_id", .Str(req.schema_id.clone())), ("starburst_galaxy.table_id", .Str(req.table_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("catalogId", distilled.to_value(req.catalog_id)), ("schemaId", distilled.to_value(req.schema_id)), ("tableId", distilled.to_value(req.table_id)), ("pageToken", distilled.told(req.page_token)), ("pageSize", distilled.told(req.page_size))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_catalog_schema_table_columns_match(f) }, { res, mode => distilled.json_body<PaginatedColumn>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -441,6 +451,7 @@ pub fn list_catalog_schema_tables(req: ListCatalogSchemaTablesRequest) -> Pagina
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "StarburstGalaxy.ListCatalogSchemaTables", method: "DiscoveryService/ListCatalogSchemaTables", system: "starburst-galaxy-api", attributes: [("url.template", .Str("/public/api/v1/catalog/{catalogId}/schema/{schemaId}/table")), ("starburst_galaxy.catalog_id", .Str(req.catalog_id.clone())), ("starburst_galaxy.schema_id", .Str(req.schema_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("catalogId", distilled.to_value(req.catalog_id)), ("schemaId", distilled.to_value(req.schema_id)), ("pageToken", distilled.told(req.page_token)), ("pageSize", distilled.told(req.page_size))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_catalog_schema_tables_match(f) }, { res, mode => distilled.json_body<PaginatedTable>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -513,6 +524,7 @@ pub fn update_catalog_metadata(req: UpdateCatalogMetadataRequest) -> CatalogMeta
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "StarburstGalaxy.UpdateCatalogMetadata", method: "DiscoveryService/UpdateCatalogMetadata", system: "starburst-galaxy-api", attributes: [("url.template", .Str("/public/api/v1/catalog/{catalogId}/catalogMetadata")), ("starburst_galaxy.catalog_id", .Str(req.catalog_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("catalogId", distilled.to_value(req.catalog_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_catalog_metadata_match(f) }, { res, mode => distilled.json_body<CatalogMetadata>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -554,6 +566,7 @@ pub fn update_catalog_schema(req: UpdateCatalogSchemaRequest) -> Schema
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "StarburstGalaxy.UpdateCatalogSchema", method: "DiscoveryService/UpdateCatalogSchema", system: "starburst-galaxy-api", attributes: [("url.template", .Str("/public/api/v1/catalog/{catalogId}/schema/{schemaId}")), ("starburst_galaxy.catalog_id", .Str(req.catalog_id.clone())), ("starburst_galaxy.schema_id", .Str(req.schema_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("catalogId", distilled.to_value(req.catalog_id)), ("schemaId", distilled.to_value(req.schema_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_catalog_schema_match(f) }, { res, mode => distilled.json_body<Schema>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -596,6 +609,7 @@ pub fn update_catalog_schema_table(req: UpdateCatalogSchemaTableRequest) -> Tabl
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "StarburstGalaxy.UpdateCatalogSchemaTable", method: "DiscoveryService/UpdateCatalogSchemaTable", system: "starburst-galaxy-api", attributes: [("url.template", .Str("/public/api/v1/catalog/{catalogId}/schema/{schemaId}/table/{tableId}")), ("starburst_galaxy.catalog_id", .Str(req.catalog_id.clone())), ("starburst_galaxy.schema_id", .Str(req.schema_id.clone())), ("starburst_galaxy.table_id", .Str(req.table_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("catalogId", distilled.to_value(req.catalog_id)), ("schemaId", distilled.to_value(req.schema_id)), ("tableId", distilled.to_value(req.table_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_catalog_schema_table_match(f) }, { res, mode => distilled.json_body<Table>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -639,6 +653,7 @@ pub fn update_catalog_schema_table_column(req: UpdateCatalogSchemaTableColumnReq
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "StarburstGalaxy.UpdateCatalogSchemaTableColumn", method: "DiscoveryService/UpdateCatalogSchemaTableColumn", system: "starburst-galaxy-api", attributes: [("url.template", .Str("/public/api/v1/catalog/{catalogId}/schema/{schemaId}/table/{tableId}/column/{columnId}")), ("starburst_galaxy.catalog_id", .Str(req.catalog_id.clone())), ("starburst_galaxy.schema_id", .Str(req.schema_id.clone())), ("starburst_galaxy.table_id", .Str(req.table_id.clone())), ("starburst_galaxy.column_id", .Str(req.column_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("catalogId", distilled.to_value(req.catalog_id)), ("schemaId", distilled.to_value(req.schema_id)), ("tableId", distilled.to_value(req.table_id)), ("columnId", distilled.to_value(req.column_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_catalog_schema_table_column_match(f) }, { res, mode => distilled.json_body<Column>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -681,6 +696,7 @@ pub fn update_catalog_schema_table_columns(req: UpdateCatalogSchemaTableColumnsR
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "StarburstGalaxy.UpdateCatalogSchemaTableColumns", method: "DiscoveryService/UpdateCatalogSchemaTableColumns", system: "starburst-galaxy-api", attributes: [("url.template", .Str("/public/api/v1/catalog/{catalogId}/schema/{schemaId}/table/{tableId}/column")), ("starburst_galaxy.catalog_id", .Str(req.catalog_id.clone())), ("starburst_galaxy.schema_id", .Str(req.schema_id.clone())), ("starburst_galaxy.table_id", .Str(req.table_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("catalogId", distilled.to_value(req.catalog_id)), ("schemaId", distilled.to_value(req.schema_id)), ("tableId", distilled.to_value(req.table_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_catalog_schema_table_columns_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

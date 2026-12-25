@@ -38,6 +38,7 @@ pub fn associate_fraudster(req: AssociateFraudsterRequest) -> AssociateFraudster
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "VoiceID.AssociateFraudster", method: "VoiceID/AssociateFraudster", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], ["FraudsterId"], [], []) }
     match move distilled.execute(op, to, call, { f => associate_fraudster_match(f) }, { res, mode => distilled.json_body<AssociateFraudsterResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -88,6 +89,7 @@ pub fn create_domain(req: CreateDomainRequest) -> CreateDomainResponse
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "VoiceID.CreateDomain", method: "VoiceID/CreateDomain", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], ["Description", "Key", "Name", "Value"], ["Description", "Name"], []) }
     match move distilled.execute(op, to, call, { f => create_domain_match(f) }, { res, mode => distilled.json_body<CreateDomainResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -135,6 +137,7 @@ pub fn create_watchlist(req: CreateWatchlistRequest) -> CreateWatchlistResponse
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "VoiceID.CreateWatchlist", method: "VoiceID/CreateWatchlist", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], ["Description", "Name"], ["Description", "Name"], []) }
     match move distilled.execute(op, to, call, { f => create_watchlist_match(f) }, { res, mode => distilled.json_body<CreateWatchlistResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -177,6 +180,7 @@ pub fn delete_domain(req: DeleteDomainRequest) -> ()
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "VoiceID.DeleteDomain", method: "VoiceID/DeleteDomain", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_domain_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -220,6 +224,7 @@ pub fn delete_fraudster(req: DeleteFraudsterRequest) -> ()
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "VoiceID.DeleteFraudster", method: "VoiceID/DeleteFraudster", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], ["FraudsterId"], [], []) }
     match move distilled.execute(op, to, call, { f => delete_fraudster_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -262,6 +267,7 @@ pub fn delete_speaker(req: DeleteSpeakerRequest) -> ()
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "VoiceID.DeleteSpeaker", method: "VoiceID/DeleteSpeaker", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], ["SpeakerId"], [], []) }
     match move distilled.execute(op, to, call, { f => delete_speaker_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -306,6 +312,7 @@ pub fn delete_watchlist(req: DeleteWatchlistRequest) -> ()
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "VoiceID.DeleteWatchlist", method: "VoiceID/DeleteWatchlist", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_watchlist_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -346,6 +353,7 @@ pub fn describe_domain(req: DescribeDomainRequest) -> DescribeDomainResponse
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "VoiceID.DescribeDomain", method: "VoiceID/DescribeDomain", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], ["Description", "Name"], []) }
     match move distilled.execute(op, to, call, { f => describe_domain_match(f) }, { res, mode => distilled.json_body<DescribeDomainResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -386,6 +394,7 @@ pub fn describe_fraudster(req: DescribeFraudsterRequest) -> DescribeFraudsterRes
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "VoiceID.DescribeFraudster", method: "VoiceID/DescribeFraudster", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], ["FraudsterId"], [], []) }
     match move distilled.execute(op, to, call, { f => describe_fraudster_match(f) }, { res, mode => distilled.json_body<DescribeFraudsterResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -426,6 +435,7 @@ pub fn describe_fraudster_registration_job(req: DescribeFraudsterRegistrationJob
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "VoiceID.DescribeFraudsterRegistrationJob", method: "VoiceID/DescribeFraudsterRegistrationJob", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], ["JobName"], []) }
     match move distilled.execute(op, to, call, { f => describe_fraudster_registration_job_match(f) }, { res, mode => distilled.json_body<DescribeFraudsterRegistrationJobResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -466,6 +476,7 @@ pub fn describe_speaker(req: DescribeSpeakerRequest) -> DescribeSpeakerResponse
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "VoiceID.DescribeSpeaker", method: "VoiceID/DescribeSpeaker", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], ["SpeakerId"], ["CustomerSpeakerId"], []) }
     match move distilled.execute(op, to, call, { f => describe_speaker_match(f) }, { res, mode => distilled.json_body<DescribeSpeakerResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -506,6 +517,7 @@ pub fn describe_speaker_enrollment_job(req: DescribeSpeakerEnrollmentJobRequest)
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "VoiceID.DescribeSpeakerEnrollmentJob", method: "VoiceID/DescribeSpeakerEnrollmentJob", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], ["JobName"], []) }
     match move distilled.execute(op, to, call, { f => describe_speaker_enrollment_job_match(f) }, { res, mode => distilled.json_body<DescribeSpeakerEnrollmentJobResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -546,6 +558,7 @@ pub fn describe_watchlist(req: DescribeWatchlistRequest) -> DescribeWatchlistRes
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "VoiceID.DescribeWatchlist", method: "VoiceID/DescribeWatchlist", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], ["Description", "Name"], []) }
     match move distilled.execute(op, to, call, { f => describe_watchlist_match(f) }, { res, mode => distilled.json_body<DescribeWatchlistResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -590,6 +603,7 @@ pub fn disassociate_fraudster(req: DisassociateFraudsterRequest) -> Disassociate
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "VoiceID.DisassociateFraudster", method: "VoiceID/DisassociateFraudster", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], ["FraudsterId"], [], []) }
     match move distilled.execute(op, to, call, { f => disassociate_fraudster_match(f) }, { res, mode => distilled.json_body<DisassociateFraudsterResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -633,6 +647,7 @@ pub fn evaluate_session(req: EvaluateSessionRequest) -> EvaluateSessionResponse
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "VoiceID.EvaluateSession", method: "VoiceID/EvaluateSession", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], ["CustomerSpeakerId"], []) }
     match move distilled.execute(op, to, call, { f => evaluate_session_match(f) }, { res, mode => distilled.json_body<EvaluateSessionResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -673,6 +688,7 @@ pub fn list_domains(req: ListDomainsRequest) -> ListDomainsResponse
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "VoiceID.ListDomains", method: "VoiceID/ListDomains", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], ["Description", "Name"], []) }
     match move distilled.execute(op, to, call, { f => list_domains_match(f) }, { res, mode => distilled.json_body<ListDomainsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -750,6 +766,7 @@ pub fn list_fraudster_registration_jobs(req: ListFraudsterRegistrationJobsReques
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "VoiceID.ListFraudsterRegistrationJobs", method: "VoiceID/ListFraudsterRegistrationJobs", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], ["JobName"], []) }
     match move distilled.execute(op, to, call, { f => list_fraudster_registration_jobs_match(f) }, { res, mode => distilled.json_body<ListFraudsterRegistrationJobsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -826,6 +843,7 @@ pub fn list_fraudsters(req: ListFraudstersRequest) -> ListFraudstersResponse
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "VoiceID.ListFraudsters", method: "VoiceID/ListFraudsters", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_fraudsters_match(f) }, { res, mode => distilled.json_body<ListFraudstersResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -904,6 +922,7 @@ pub fn list_speaker_enrollment_jobs(req: ListSpeakerEnrollmentJobsRequest) -> Li
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "VoiceID.ListSpeakerEnrollmentJobs", method: "VoiceID/ListSpeakerEnrollmentJobs", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], ["JobName"], []) }
     match move distilled.execute(op, to, call, { f => list_speaker_enrollment_jobs_match(f) }, { res, mode => distilled.json_body<ListSpeakerEnrollmentJobsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -979,6 +998,7 @@ pub fn list_speakers(req: ListSpeakersRequest) -> ListSpeakersResponse
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "VoiceID.ListSpeakers", method: "VoiceID/ListSpeakers", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], ["CustomerSpeakerId"], []) }
     match move distilled.execute(op, to, call, { f => list_speakers_match(f) }, { res, mode => distilled.json_body<ListSpeakersResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1052,6 +1072,7 @@ pub fn list_tags_for_resource(req: ListTagsForResourceRequest) -> ListTagsForRes
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "VoiceID.ListTagsForResource", method: "VoiceID/ListTagsForResource", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], ["Key", "Value"], []) }
     match move distilled.execute(op, to, call, { f => list_tags_for_resource_match(f) }, { res, mode => distilled.json_body<ListTagsForResourceResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1093,6 +1114,7 @@ pub fn list_watchlists(req: ListWatchlistsRequest) -> ListWatchlistsResponse
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "VoiceID.ListWatchlists", method: "VoiceID/ListWatchlists", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], ["Description", "Name"], []) }
     match move distilled.execute(op, to, call, { f => list_watchlists_match(f) }, { res, mode => distilled.json_body<ListWatchlistsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1173,6 +1195,7 @@ pub fn opt_out_speaker(req: OptOutSpeakerRequest) -> OptOutSpeakerResponse
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "VoiceID.OptOutSpeaker", method: "VoiceID/OptOutSpeaker", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], ["SpeakerId"], ["CustomerSpeakerId"], []) }
     match move distilled.execute(op, to, call, { f => opt_out_speaker_match(f) }, { res, mode => distilled.json_body<OptOutSpeakerResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1223,6 +1246,7 @@ pub fn start_fraudster_registration_job(req: StartFraudsterRegistrationJobReques
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "VoiceID.StartFraudsterRegistrationJob", method: "VoiceID/StartFraudsterRegistrationJob", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], ["JobName"], ["JobName"], []) }
     match move distilled.execute(op, to, call, { f => start_fraudster_registration_job_match(f) }, { res, mode => distilled.json_body<StartFraudsterRegistrationJobResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1273,6 +1297,7 @@ pub fn start_speaker_enrollment_job(req: StartSpeakerEnrollmentJobRequest) -> St
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "VoiceID.StartSpeakerEnrollmentJob", method: "VoiceID/StartSpeakerEnrollmentJob", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], ["JobName"], ["JobName"], []) }
     match move distilled.execute(op, to, call, { f => start_speaker_enrollment_job_match(f) }, { res, mode => distilled.json_body<StartSpeakerEnrollmentJobResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1316,6 +1341,7 @@ pub fn tag_resource(req: TagResourceRequest) -> ()
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "VoiceID.TagResource", method: "VoiceID/TagResource", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], ["Key", "Value"], [], []) }
     match move distilled.execute(op, to, call, { f => tag_resource_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1358,6 +1384,7 @@ pub fn untag_resource(req: UntagResourceRequest) -> ()
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "VoiceID.UntagResource", method: "VoiceID/UntagResource", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], ["TagKeys"], [], []) }
     match move distilled.execute(op, to, call, { f => untag_resource_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1404,6 +1431,7 @@ pub fn update_domain(req: UpdateDomainRequest) -> UpdateDomainResponse
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "VoiceID.UpdateDomain", method: "VoiceID/UpdateDomain", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], ["Description", "Name"], ["Description", "Name"], []) }
     match move distilled.execute(op, to, call, { f => update_domain_match(f) }, { res, mode => distilled.json_body<UpdateDomainResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1449,6 +1477,7 @@ pub fn update_watchlist(req: UpdateWatchlistRequest) -> UpdateWatchlistResponse
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "VoiceID.UpdateWatchlist", method: "VoiceID/UpdateWatchlist", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], ["Description", "Name"], ["Description", "Name"], []) }
     match move distilled.execute(op, to, call, { f => update_watchlist_match(f) }, { res, mode => distilled.json_body<UpdateWatchlistResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

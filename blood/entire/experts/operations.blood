@@ -35,6 +35,7 @@ pub fn find_repo_experts(req: FindRepoExpertsRequest) -> ExpertsOutputBody
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Entire.FindRepoExperts", method: "Experts/FindRepoExperts", system: "entire-api", attributes: [("url.template", .Str("/api/v1/repos/{repo_id}/experts")), ("entire.repo_id", .Str(req.repo_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("repo_id", distilled.to_value(req.repo_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => entire.api_match(f) }, { res, mode => distilled.json_body<ExpertsOutputBody>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail entire.api_error(found.id, failure)

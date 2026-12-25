@@ -39,6 +39,7 @@ pub fn accept_resource_grouping_recommendations(req: AcceptResourceGroupingRecom
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "resiliencehub.AcceptResourceGroupingRecommendations", method: "resiliencehub/AcceptResourceGroupingRecommendations", system: "aws-api", attributes: [("url.template", .Str("/accept-resource-grouping-recommendations"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => accept_resource_grouping_recommendations_match(f) }, { res, mode => distilled.json_body<AcceptResourceGroupingRecommendationsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -91,6 +92,7 @@ pub fn add_draft_app_version_resource_mappings(req: AddDraftAppVersionResourceMa
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "resiliencehub.AddDraftAppVersionResourceMappings", method: "resiliencehub/AddDraftAppVersionResourceMappings", system: "aws-api", attributes: [("url.template", .Str("/add-draft-app-version-resource-mappings"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => add_draft_app_version_resource_mappings_match(f) }, { res, mode => distilled.json_body<AddDraftAppVersionResourceMappingsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -136,6 +138,7 @@ pub fn batch_update_recommendation_status(req: BatchUpdateRecommendationStatusRe
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "resiliencehub.BatchUpdateRecommendationStatus", method: "resiliencehub/BatchUpdateRecommendationStatus", system: "aws-api", attributes: [("url.template", .Str("/batch-update-recommendation-status"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => batch_update_recommendation_status_match(f) }, { res, mode => distilled.json_body<BatchUpdateRecommendationStatusResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -204,6 +207,7 @@ pub fn create_app(req: CreateAppRequest) -> CreateAppResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "resiliencehub.CreateApp", method: "resiliencehub/CreateApp", system: "aws-api", attributes: [("url.template", .Str("/create-app"))] })
+    if distilled.Telemetry.verbose() { op.tell([], ["tags"], ["tags"], []) }
     match move distilled.execute(op, to, call, { f => create_app_match(f) }, { res, mode => distilled.json_body<CreateAppResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -261,6 +265,7 @@ pub fn create_app_version_app_component(req: CreateAppVersionAppComponentRequest
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "resiliencehub.CreateAppVersionAppComponent", method: "resiliencehub/CreateAppVersionAppComponent", system: "aws-api", attributes: [("url.template", .Str("/create-app-version-app-component"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_app_version_app_component_match(f) }, { res, mode => distilled.json_body<CreateAppVersionAppComponentResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -326,6 +331,7 @@ pub fn create_app_version_resource(req: CreateAppVersionResourceRequest) -> Crea
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "resiliencehub.CreateAppVersionResource", method: "resiliencehub/CreateAppVersionResource", system: "aws-api", attributes: [("url.template", .Str("/create-app-version-resource"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_app_version_resource_match(f) }, { res, mode => distilled.json_body<CreateAppVersionResourceResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -382,6 +388,7 @@ pub fn create_recommendation_template(req: CreateRecommendationTemplateRequest) 
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "resiliencehub.CreateRecommendationTemplate", method: "resiliencehub/CreateRecommendationTemplate", system: "aws-api", attributes: [("url.template", .Str("/create-recommendation-template"))] })
+    if distilled.Telemetry.verbose() { op.tell([], ["tags"], ["tags"], []) }
     match move distilled.execute(op, to, call, { f => create_recommendation_template_match(f) }, { res, mode => distilled.json_body<CreateRecommendationTemplateResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -440,6 +447,7 @@ pub fn create_resiliency_policy(req: CreateResiliencyPolicyRequest) -> CreateRes
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "resiliencehub.CreateResiliencyPolicy", method: "resiliencehub/CreateResiliencyPolicy", system: "aws-api", attributes: [("url.template", .Str("/create-resiliency-policy"))] })
+    if distilled.Telemetry.verbose() { op.tell([], ["tags"], ["tags"], []) }
     match move distilled.execute(op, to, call, { f => create_resiliency_policy_match(f) }, { res, mode => distilled.json_body<CreateResiliencyPolicyResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -486,6 +494,7 @@ pub fn delete_app(req: DeleteAppRequest) -> DeleteAppResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "resiliencehub.DeleteApp", method: "resiliencehub/DeleteApp", system: "aws-api", attributes: [("url.template", .Str("/delete-app"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_app_match(f) }, { res, mode => distilled.json_body<DeleteAppResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -533,6 +542,7 @@ pub fn delete_app_assessment(req: DeleteAppAssessmentRequest) -> DeleteAppAssess
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "resiliencehub.DeleteAppAssessment", method: "resiliencehub/DeleteAppAssessment", system: "aws-api", attributes: [("url.template", .Str("/delete-app-assessment"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_app_assessment_match(f) }, { res, mode => distilled.json_body<DeleteAppAssessmentResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -584,6 +594,7 @@ pub fn delete_app_input_source(req: DeleteAppInputSourceRequest) -> DeleteAppInp
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "resiliencehub.DeleteAppInputSource", method: "resiliencehub/DeleteAppInputSource", system: "aws-api", attributes: [("url.template", .Str("/delete-app-input-source"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_app_input_source_match(f) }, { res, mode => distilled.json_body<DeleteAppInputSourceResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -636,6 +647,7 @@ pub fn delete_app_version_app_component(req: DeleteAppVersionAppComponentRequest
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "resiliencehub.DeleteAppVersionAppComponent", method: "resiliencehub/DeleteAppVersionAppComponent", system: "aws-api", attributes: [("url.template", .Str("/delete-app-version-app-component"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_app_version_app_component_match(f) }, { res, mode => distilled.json_body<DeleteAppVersionAppComponentResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -693,6 +705,7 @@ pub fn delete_app_version_resource(req: DeleteAppVersionResourceRequest) -> Dele
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "resiliencehub.DeleteAppVersionResource", method: "resiliencehub/DeleteAppVersionResource", system: "aws-api", attributes: [("url.template", .Str("/delete-app-version-resource"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_app_version_resource_match(f) }, { res, mode => distilled.json_body<DeleteAppVersionResourceResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -738,6 +751,7 @@ pub fn delete_recommendation_template(req: DeleteRecommendationTemplateRequest) 
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "resiliencehub.DeleteRecommendationTemplate", method: "resiliencehub/DeleteRecommendationTemplate", system: "aws-api", attributes: [("url.template", .Str("/delete-recommendation-template"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_recommendation_template_match(f) }, { res, mode => distilled.json_body<DeleteRecommendationTemplateResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -784,6 +798,7 @@ pub fn delete_resiliency_policy(req: DeleteResiliencyPolicyRequest) -> DeleteRes
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "resiliencehub.DeleteResiliencyPolicy", method: "resiliencehub/DeleteResiliencyPolicy", system: "aws-api", attributes: [("url.template", .Str("/delete-resiliency-policy"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_resiliency_policy_match(f) }, { res, mode => distilled.json_body<DeleteResiliencyPolicyResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -827,6 +842,7 @@ pub fn describe_app(req: DescribeAppRequest) -> DescribeAppResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "resiliencehub.DescribeApp", method: "resiliencehub/DescribeApp", system: "aws-api", attributes: [("url.template", .Str("/describe-app"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], ["tags"], []) }
     match move distilled.execute(op, to, call, { f => describe_app_match(f) }, { res, mode => distilled.json_body<DescribeAppResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -869,6 +885,7 @@ pub fn describe_app_assessment(req: DescribeAppAssessmentRequest) -> DescribeApp
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "resiliencehub.DescribeAppAssessment", method: "resiliencehub/DescribeAppAssessment", system: "aws-api", attributes: [("url.template", .Str("/describe-app-assessment"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], ["tags"], []) }
     match move distilled.execute(op, to, call, { f => describe_app_assessment_match(f) }, { res, mode => distilled.json_body<DescribeAppAssessmentResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -912,6 +929,7 @@ pub fn describe_app_version(req: DescribeAppVersionRequest) -> DescribeAppVersio
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "resiliencehub.DescribeAppVersion", method: "resiliencehub/DescribeAppVersion", system: "aws-api", attributes: [("url.template", .Str("/describe-app-version"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_app_version_match(f) }, { res, mode => distilled.json_body<DescribeAppVersionResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -958,6 +976,7 @@ pub fn describe_app_version_app_component(req: DescribeAppVersionAppComponentReq
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "resiliencehub.DescribeAppVersionAppComponent", method: "resiliencehub/DescribeAppVersionAppComponent", system: "aws-api", attributes: [("url.template", .Str("/describe-app-version-app-component"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_app_version_app_component_match(f) }, { res, mode => distilled.json_body<DescribeAppVersionAppComponentResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1013,6 +1032,7 @@ pub fn describe_app_version_resource(req: DescribeAppVersionResourceRequest) -> 
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "resiliencehub.DescribeAppVersionResource", method: "resiliencehub/DescribeAppVersionResource", system: "aws-api", attributes: [("url.template", .Str("/describe-app-version-resource"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_app_version_resource_match(f) }, { res, mode => distilled.json_body<DescribeAppVersionResourceResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1060,6 +1080,7 @@ pub fn describe_app_version_resources_resolution_status(req: DescribeAppVersionR
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "resiliencehub.DescribeAppVersionResourcesResolutionStatus", method: "resiliencehub/DescribeAppVersionResourcesResolutionStatus", system: "aws-api", attributes: [("url.template", .Str("/describe-app-version-resources-resolution-status"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_app_version_resources_resolution_status_match(f) }, { res, mode => distilled.json_body<DescribeAppVersionResourcesResolutionStatusResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1103,6 +1124,7 @@ pub fn describe_app_version_template(req: DescribeAppVersionTemplateRequest) -> 
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "resiliencehub.DescribeAppVersionTemplate", method: "resiliencehub/DescribeAppVersionTemplate", system: "aws-api", attributes: [("url.template", .Str("/describe-app-version-template"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_app_version_template_match(f) }, { res, mode => distilled.json_body<DescribeAppVersionTemplateResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1149,6 +1171,7 @@ pub fn describe_draft_app_version_resources_import_status(req: DescribeDraftAppV
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "resiliencehub.DescribeDraftAppVersionResourcesImportStatus", method: "resiliencehub/DescribeDraftAppVersionResourcesImportStatus", system: "aws-api", attributes: [("url.template", .Str("/describe-draft-app-version-resources-import-status"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_draft_app_version_resources_import_status_match(f) }, { res, mode => distilled.json_body<DescribeDraftAppVersionResourcesImportStatusResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1191,6 +1214,7 @@ pub fn describe_metrics_export(req: DescribeMetricsExportRequest) -> DescribeMet
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "resiliencehub.DescribeMetricsExport", method: "resiliencehub/DescribeMetricsExport", system: "aws-api", attributes: [("url.template", .Str("/describe-metrics-export"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_metrics_export_match(f) }, { res, mode => distilled.json_body<DescribeMetricsExportResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1235,6 +1259,7 @@ pub fn describe_resiliency_policy(req: DescribeResiliencyPolicyRequest) -> Descr
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "resiliencehub.DescribeResiliencyPolicy", method: "resiliencehub/DescribeResiliencyPolicy", system: "aws-api", attributes: [("url.template", .Str("/describe-resiliency-policy"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], ["tags"], []) }
     match move distilled.execute(op, to, call, { f => describe_resiliency_policy_match(f) }, { res, mode => distilled.json_body<DescribeResiliencyPolicyResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1279,6 +1304,7 @@ pub fn describe_resource_grouping_recommendation_task(req: DescribeResourceGroup
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "resiliencehub.DescribeResourceGroupingRecommendationTask", method: "resiliencehub/DescribeResourceGroupingRecommendationTask", system: "aws-api", attributes: [("url.template", .Str("/describe-resource-grouping-recommendation-task"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_resource_grouping_recommendation_task_match(f) }, { res, mode => distilled.json_body<DescribeResourceGroupingRecommendationTaskResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1332,6 +1358,7 @@ pub fn import_resources_to_draft_app_version(req: ImportResourcesToDraftAppVersi
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "resiliencehub.ImportResourcesToDraftAppVersion", method: "resiliencehub/ImportResourcesToDraftAppVersion", system: "aws-api", attributes: [("url.template", .Str("/import-resources-to-draft-app-version"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => import_resources_to_draft_app_version_match(f) }, { res, mode => distilled.json_body<ImportResourcesToDraftAppVersionResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1378,6 +1405,7 @@ pub fn list_alarm_recommendations(req: ListAlarmRecommendationsRequest) -> ListA
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "resiliencehub.ListAlarmRecommendations", method: "resiliencehub/ListAlarmRecommendations", system: "aws-api", attributes: [("url.template", .Str("/list-alarm-recommendations"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_alarm_recommendations_match(f) }, { res, mode => distilled.json_body<ListAlarmRecommendationsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1436,6 +1464,7 @@ pub fn list_app_assessment_compliance_drifts(req: ListAppAssessmentComplianceDri
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "resiliencehub.ListAppAssessmentComplianceDrifts", method: "resiliencehub/ListAppAssessmentComplianceDrifts", system: "aws-api", attributes: [("url.template", .Str("/list-app-assessment-compliance-drifts"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_app_assessment_compliance_drifts_match(f) }, { res, mode => distilled.json_body<ListAppAssessmentComplianceDriftsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1493,6 +1522,7 @@ pub fn list_app_assessment_resource_drifts(req: ListAppAssessmentResourceDriftsR
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "resiliencehub.ListAppAssessmentResourceDrifts", method: "resiliencehub/ListAppAssessmentResourceDrifts", system: "aws-api", attributes: [("url.template", .Str("/list-app-assessment-resource-drifts"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_app_assessment_resource_drifts_match(f) }, { res, mode => distilled.json_body<ListAppAssessmentResourceDriftsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1587,6 +1617,7 @@ pub fn list_app_assessments(req: ListAppAssessmentsRequest) -> ListAppAssessment
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "resiliencehub.ListAppAssessments", method: "resiliencehub/ListAppAssessments", system: "aws-api", attributes: [("url.template", .Str("/list-app-assessments"))] })
+    if distilled.Telemetry.verbose() { op.tell([("appArn", distilled.told(req.app_arn)), ("assessmentName", distilled.told(req.assessment_name)), ("assessmentStatus", distilled.told(req.assessment_status)), ("complianceStatus", distilled.told(req.compliance_status)), ("invoker", distilled.told(req.invoker)), ("reverseOrder", distilled.told(req.reverse_order)), ("nextToken", distilled.told(req.next_token)), ("maxResults", distilled.told(req.max_results))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_app_assessments_match(f) }, { res, mode => distilled.json_body<ListAppAssessmentsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1647,6 +1678,7 @@ pub fn list_app_component_compliances(req: ListAppComponentCompliancesRequest) -
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "resiliencehub.ListAppComponentCompliances", method: "resiliencehub/ListAppComponentCompliances", system: "aws-api", attributes: [("url.template", .Str("/list-app-component-compliances"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_app_component_compliances_match(f) }, { res, mode => distilled.json_body<ListAppComponentCompliancesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1707,6 +1739,7 @@ pub fn list_app_component_recommendations(req: ListAppComponentRecommendationsRe
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "resiliencehub.ListAppComponentRecommendations", method: "resiliencehub/ListAppComponentRecommendations", system: "aws-api", attributes: [("url.template", .Str("/list-app-component-recommendations"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_app_component_recommendations_match(f) }, { res, mode => distilled.json_body<ListAppComponentRecommendationsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1771,6 +1804,7 @@ pub fn list_app_input_sources(req: ListAppInputSourcesRequest) -> ListAppInputSo
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "resiliencehub.ListAppInputSources", method: "resiliencehub/ListAppInputSources", system: "aws-api", attributes: [("url.template", .Str("/list-app-input-sources"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_app_input_sources_match(f) }, { res, mode => distilled.json_body<ListAppInputSourcesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1849,6 +1883,7 @@ pub fn list_apps(req: ListAppsRequest) -> ListAppsResponse
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "resiliencehub.ListApps", method: "resiliencehub/ListApps", system: "aws-api", attributes: [("url.template", .Str("/list-apps"))] })
+    if distilled.Telemetry.verbose() { op.tell([("nextToken", distilled.told(req.next_token)), ("maxResults", distilled.told(req.max_results)), ("name", distilled.told(req.name)), ("appArn", distilled.told(req.app_arn)), ("fromLastAssessmentTime", distilled.told(req.from_last_assessment_time)), ("toLastAssessmentTime", distilled.told(req.to_last_assessment_time)), ("reverseOrder", distilled.told(req.reverse_order)), ("awsApplicationArn", distilled.told(req.aws_application_arn))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_apps_match(f) }, { res, mode => distilled.json_body<ListAppsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1911,6 +1946,7 @@ pub fn list_app_version_app_components(req: ListAppVersionAppComponentsRequest) 
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "resiliencehub.ListAppVersionAppComponents", method: "resiliencehub/ListAppVersionAppComponents", system: "aws-api", attributes: [("url.template", .Str("/list-app-version-app-components"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_app_version_app_components_match(f) }, { res, mode => distilled.json_body<ListAppVersionAppComponentsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1975,6 +2011,7 @@ pub fn list_app_version_resource_mappings(req: ListAppVersionResourceMappingsReq
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "resiliencehub.ListAppVersionResourceMappings", method: "resiliencehub/ListAppVersionResourceMappings", system: "aws-api", attributes: [("url.template", .Str("/list-app-version-resource-mappings"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_app_version_resource_mappings_match(f) }, { res, mode => distilled.json_body<ListAppVersionResourceMappingsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2039,6 +2076,7 @@ pub fn list_app_version_resources(req: ListAppVersionResourcesRequest) -> ListAp
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "resiliencehub.ListAppVersionResources", method: "resiliencehub/ListAppVersionResources", system: "aws-api", attributes: [("url.template", .Str("/list-app-version-resources"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_app_version_resources_match(f) }, { res, mode => distilled.json_body<ListAppVersionResourcesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2100,6 +2138,7 @@ pub fn list_app_versions(req: ListAppVersionsRequest) -> ListAppVersionsResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "resiliencehub.ListAppVersions", method: "resiliencehub/ListAppVersions", system: "aws-api", attributes: [("url.template", .Str("/list-app-versions"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_app_versions_match(f) }, { res, mode => distilled.json_body<ListAppVersionsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2160,6 +2199,7 @@ pub fn list_metrics(req: ListMetricsRequest) -> ListMetricsResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "resiliencehub.ListMetrics", method: "resiliencehub/ListMetrics", system: "aws-api", attributes: [("url.template", .Str("/list-metrics"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_metrics_match(f) }, { res, mode => distilled.json_body<ListMetricsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2248,6 +2288,7 @@ pub fn list_recommendation_templates(req: ListRecommendationTemplatesRequest) ->
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "resiliencehub.ListRecommendationTemplates", method: "resiliencehub/ListRecommendationTemplates", system: "aws-api", attributes: [("url.template", .Str("/list-recommendation-templates"))] })
+    if distilled.Telemetry.verbose() { op.tell([("assessmentArn", distilled.told(req.assessment_arn)), ("reverseOrder", distilled.told(req.reverse_order)), ("status", distilled.told(req.status)), ("recommendationTemplateArn", distilled.told(req.recommendation_template_arn)), ("name", distilled.told(req.name)), ("nextToken", distilled.told(req.next_token)), ("maxResults", distilled.told(req.max_results))], [], ["tags"], []) }
     match move distilled.execute(op, to, call, { f => list_recommendation_templates_match(f) }, { res, mode => distilled.json_body<ListRecommendationTemplatesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2308,6 +2349,7 @@ pub fn list_resiliency_policies(req: ListResiliencyPoliciesRequest) -> ListResil
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "resiliencehub.ListResiliencyPolicies", method: "resiliencehub/ListResiliencyPolicies", system: "aws-api", attributes: [("url.template", .Str("/list-resiliency-policies"))] })
+    if distilled.Telemetry.verbose() { op.tell([("policyName", distilled.told(req.policy_name)), ("nextToken", distilled.told(req.next_token)), ("maxResults", distilled.told(req.max_results))], [], ["tags"], []) }
     match move distilled.execute(op, to, call, { f => list_resiliency_policies_match(f) }, { res, mode => distilled.json_body<ListResiliencyPoliciesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2370,6 +2412,7 @@ pub fn list_resource_grouping_recommendations(req: ListResourceGroupingRecommend
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "resiliencehub.ListResourceGroupingRecommendations", method: "resiliencehub/ListResourceGroupingRecommendations", system: "aws-api", attributes: [("url.template", .Str("/list-resource-grouping-recommendations"))] })
+    if distilled.Telemetry.verbose() { op.tell([("appArn", distilled.told(req.app_arn)), ("nextToken", distilled.told(req.next_token)), ("maxResults", distilled.told(req.max_results))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_resource_grouping_recommendations_match(f) }, { res, mode => distilled.json_body<ListResourceGroupingRecommendationsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2451,6 +2494,7 @@ pub fn list_sop_recommendations(req: ListSopRecommendationsRequest) -> ListSopRe
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "resiliencehub.ListSopRecommendations", method: "resiliencehub/ListSopRecommendations", system: "aws-api", attributes: [("url.template", .Str("/list-sop-recommendations"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_sop_recommendations_match(f) }, { res, mode => distilled.json_body<ListSopRecommendationsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2510,6 +2554,7 @@ pub fn list_suggested_resiliency_policies(req: ListSuggestedResiliencyPoliciesRe
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "resiliencehub.ListSuggestedResiliencyPolicies", method: "resiliencehub/ListSuggestedResiliencyPolicies", system: "aws-api", attributes: [("url.template", .Str("/list-suggested-resiliency-policies"))] })
+    if distilled.Telemetry.verbose() { op.tell([("nextToken", distilled.told(req.next_token)), ("maxResults", distilled.told(req.max_results))], [], ["tags"], []) }
     match move distilled.execute(op, to, call, { f => list_suggested_resiliency_policies_match(f) }, { res, mode => distilled.json_body<ListSuggestedResiliencyPoliciesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2563,6 +2608,7 @@ pub fn list_tags_for_resource(req: ListTagsForResourceRequest) -> ListTagsForRes
     distilled.push_label(mut target, "resourceArn", req.resource_arn)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "resiliencehub.ListTagsForResource", method: "resiliencehub/ListTagsForResource", system: "aws-api", attributes: [("url.template", .Str("/tags/{resourceArn}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("resourceArn", distilled.to_value(req.resource_arn))], [], ["tags"], []) }
     match move distilled.execute(op, to, call, { f => list_tags_for_resource_match(f) }, { res, mode => distilled.json_body<ListTagsForResourceResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2609,6 +2655,7 @@ pub fn list_test_recommendations(req: ListTestRecommendationsRequest) -> ListTes
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "resiliencehub.ListTestRecommendations", method: "resiliencehub/ListTestRecommendations", system: "aws-api", attributes: [("url.template", .Str("/list-test-recommendations"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_test_recommendations_match(f) }, { res, mode => distilled.json_body<ListTestRecommendationsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2676,6 +2723,7 @@ pub fn list_unsupported_app_version_resources(req: ListUnsupportedAppVersionReso
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "resiliencehub.ListUnsupportedAppVersionResources", method: "resiliencehub/ListUnsupportedAppVersionResources", system: "aws-api", attributes: [("url.template", .Str("/list-unsupported-app-version-resources"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_unsupported_app_version_resources_match(f) }, { res, mode => distilled.json_body<ListUnsupportedAppVersionResourcesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2738,6 +2786,7 @@ pub fn publish_app_version(req: PublishAppVersionRequest) -> PublishAppVersionRe
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "resiliencehub.PublishAppVersion", method: "resiliencehub/PublishAppVersion", system: "aws-api", attributes: [("url.template", .Str("/publish-app-version"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => publish_app_version_match(f) }, { res, mode => distilled.json_body<PublishAppVersionResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2784,6 +2833,7 @@ pub fn put_draft_app_version_template(req: PutDraftAppVersionTemplateRequest) ->
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "resiliencehub.PutDraftAppVersionTemplate", method: "resiliencehub/PutDraftAppVersionTemplate", system: "aws-api", attributes: [("url.template", .Str("/put-draft-app-version-template"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => put_draft_app_version_template_match(f) }, { res, mode => distilled.json_body<PutDraftAppVersionTemplateResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2828,6 +2878,7 @@ pub fn reject_resource_grouping_recommendations(req: RejectResourceGroupingRecom
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "resiliencehub.RejectResourceGroupingRecommendations", method: "resiliencehub/RejectResourceGroupingRecommendations", system: "aws-api", attributes: [("url.template", .Str("/reject-resource-grouping-recommendations"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => reject_resource_grouping_recommendations_match(f) }, { res, mode => distilled.json_body<RejectResourceGroupingRecommendationsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2878,6 +2929,7 @@ pub fn remove_draft_app_version_resource_mappings(req: RemoveDraftAppVersionReso
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "resiliencehub.RemoveDraftAppVersionResourceMappings", method: "resiliencehub/RemoveDraftAppVersionResourceMappings", system: "aws-api", attributes: [("url.template", .Str("/remove-draft-app-version-resource-mappings"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => remove_draft_app_version_resource_mappings_match(f) }, { res, mode => distilled.json_body<RemoveDraftAppVersionResourceMappingsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2924,6 +2976,7 @@ pub fn resolve_app_version_resources(req: ResolveAppVersionResourcesRequest) -> 
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "resiliencehub.ResolveAppVersionResources", method: "resiliencehub/ResolveAppVersionResources", system: "aws-api", attributes: [("url.template", .Str("/resolve-app-version-resources"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => resolve_app_version_resources_match(f) }, { res, mode => distilled.json_body<ResolveAppVersionResourcesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2976,6 +3029,7 @@ pub fn start_app_assessment(req: StartAppAssessmentRequest) -> StartAppAssessmen
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "resiliencehub.StartAppAssessment", method: "resiliencehub/StartAppAssessment", system: "aws-api", attributes: [("url.template", .Str("/start-app-assessment"))] })
+    if distilled.Telemetry.verbose() { op.tell([], ["tags"], ["tags"], []) }
     match move distilled.execute(op, to, call, { f => start_app_assessment_match(f) }, { res, mode => distilled.json_body<StartAppAssessmentResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3024,6 +3078,7 @@ pub fn start_metrics_export(req: StartMetricsExportRequest) -> StartMetricsExpor
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "resiliencehub.StartMetricsExport", method: "resiliencehub/StartMetricsExport", system: "aws-api", attributes: [("url.template", .Str("/start-metrics-export"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => start_metrics_export_match(f) }, { res, mode => distilled.json_body<StartMetricsExportResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3069,6 +3124,7 @@ pub fn start_resource_grouping_recommendation_task(req: StartResourceGroupingRec
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "resiliencehub.StartResourceGroupingRecommendationTask", method: "resiliencehub/StartResourceGroupingRecommendationTask", system: "aws-api", attributes: [("url.template", .Str("/start-resource-grouping-recommendation-task"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => start_resource_grouping_recommendation_task_match(f) }, { res, mode => distilled.json_body<StartResourceGroupingRecommendationTaskResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3113,6 +3169,7 @@ pub fn tag_resource(req: TagResourceRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "resiliencehub.TagResource", method: "resiliencehub/TagResource", system: "aws-api", attributes: [("url.template", .Str("/tags/{resourceArn}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("resourceArn", distilled.to_value(req.resource_arn))], ["tags"], [], []) }
     match move distilled.execute(op, to, call, { f => tag_resource_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3151,6 +3208,7 @@ pub fn untag_resource(req: UntagResourceRequest) -> ()
     for item in req.tag_keys { distilled.push_query(mut target, "tagKeys", item) }
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "resiliencehub.UntagResource", method: "resiliencehub/UntagResource", system: "aws-api", attributes: [("url.template", .Str("/tags/{resourceArn}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("resourceArn", distilled.to_value(req.resource_arn)), ("tagKeys", distilled.told_secret(true))], ["tagKeys"], [], []) }
     match move distilled.execute(op, to, call, { f => untag_resource_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3201,6 +3259,7 @@ pub fn update_app(req: UpdateAppRequest) -> UpdateAppResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "resiliencehub.UpdateApp", method: "resiliencehub/UpdateApp", system: "aws-api", attributes: [("url.template", .Str("/update-app"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], ["tags"], []) }
     match move distilled.execute(op, to, call, { f => update_app_match(f) }, { res, mode => distilled.json_body<UpdateAppResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3250,6 +3309,7 @@ pub fn update_app_version(req: UpdateAppVersionRequest) -> UpdateAppVersionRespo
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "resiliencehub.UpdateAppVersion", method: "resiliencehub/UpdateAppVersion", system: "aws-api", attributes: [("url.template", .Str("/update-app-version"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_app_version_match(f) }, { res, mode => distilled.json_body<UpdateAppVersionResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3302,6 +3362,7 @@ pub fn update_app_version_app_component(req: UpdateAppVersionAppComponentRequest
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "resiliencehub.UpdateAppVersionAppComponent", method: "resiliencehub/UpdateAppVersionAppComponent", system: "aws-api", attributes: [("url.template", .Str("/update-app-version-app-component"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_app_version_app_component_match(f) }, { res, mode => distilled.json_body<UpdateAppVersionAppComponentResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3363,6 +3424,7 @@ pub fn update_app_version_resource(req: UpdateAppVersionResourceRequest) -> Upda
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "resiliencehub.UpdateAppVersionResource", method: "resiliencehub/UpdateAppVersionResource", system: "aws-api", attributes: [("url.template", .Str("/update-app-version-resource"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_app_version_resource_match(f) }, { res, mode => distilled.json_body<UpdateAppVersionResourceResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3419,6 +3481,7 @@ pub fn update_resiliency_policy(req: UpdateResiliencyPolicyRequest) -> UpdateRes
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "resiliencehub.UpdateResiliencyPolicy", method: "resiliencehub/UpdateResiliencyPolicy", system: "aws-api", attributes: [("url.template", .Str("/update-resiliency-policy"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], ["tags"], []) }
     match move distilled.execute(op, to, call, { f => update_resiliency_policy_match(f) }, { res, mode => distilled.json_body<UpdateResiliencyPolicyResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

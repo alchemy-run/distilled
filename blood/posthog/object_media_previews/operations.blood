@@ -31,6 +31,7 @@ pub fn create_object_media_preview(req: CreateObjectMediaPreviewRequest) -> Obje
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "PostHog.CreateObjectMediaPreview", method: "ObjectMediaPreviews/CreateObjectMediaPreview", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/object_media_previews/")), ("posthog.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_object_media_preview_match(f) }, { res, mode => distilled.json_body<ObjectMediaPreviewOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -59,6 +60,7 @@ pub fn get_object_media_preview(req: GetObjectMediaPreviewRequest) -> ObjectMedi
     target.push("/")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "PostHog.GetObjectMediaPreview", method: "ObjectMediaPreviews/GetObjectMediaPreview", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/object_media_previews/{id}/")), ("posthog.project_id", .Str(req.project_id.clone())), ("posthog.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_object_media_preview_match(f) }, { res, mode => distilled.json_body<ObjectMediaPreviewOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -86,6 +88,7 @@ pub fn get_object_media_previews_preferred_for_event(req: GetObjectMediaPreviews
     target.push("/object_media_previews/preferred_for_event/")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "PostHog.GetObjectMediaPreviewsPreferredForEvent", method: "ObjectMediaPreviews/GetObjectMediaPreviewsPreferredForEvent", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/object_media_previews/preferred_for_event/")), ("posthog.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_object_media_previews_preferred_for_event_match(f) }, { res, mode => distilled.json_body<ObjectMediaPreviewOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -119,6 +122,7 @@ pub fn list_object_media_previews(req: ListObjectMediaPreviewsRequest) -> Pagina
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "PostHog.ListObjectMediaPreviews", method: "ObjectMediaPreviews/ListObjectMediaPreviews", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/object_media_previews/")), ("posthog.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("event_definition", distilled.to_value(req.event_definition)), ("limit", distilled.told(req.limit)), ("offset", distilled.told(req.offset))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_object_media_previews_match(f) }, { res, mode => distilled.json_body<PaginatedObjectMediaPreviewListOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -147,6 +151,7 @@ pub fn object_media_previews_destroy(req: ObjectMediaPreviewsDestroyRequest) -> 
     target.push("/")
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "PostHog.ObjectMediaPreviewsDestroy", method: "ObjectMediaPreviews/ObjectMediaPreviewsDestroy", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/object_media_previews/{id}/")), ("posthog.project_id", .Str(req.project_id.clone())), ("posthog.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => object_media_previews_destroy_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -183,6 +188,7 @@ pub fn update_object_media_preview(req: UpdateObjectMediaPreviewRequest) -> Obje
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "PostHog.UpdateObjectMediaPreview", method: "ObjectMediaPreviews/UpdateObjectMediaPreview", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/object_media_previews/{id}/")), ("posthog.project_id", .Str(req.project_id.clone())), ("posthog.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_object_media_preview_match(f) }, { res, mode => distilled.json_body<ObjectMediaPreviewOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -220,6 +226,7 @@ pub fn update_object_media_previews_partial(req: UpdateObjectMediaPreviewsPartia
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "PostHog.UpdateObjectMediaPreviewsPartial", method: "ObjectMediaPreviews/UpdateObjectMediaPreviewsPartial", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/object_media_previews/{id}/")), ("posthog.project_id", .Str(req.project_id.clone())), ("posthog.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_object_media_previews_partial_match(f) }, { res, mode => distilled.json_body<ObjectMediaPreviewOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

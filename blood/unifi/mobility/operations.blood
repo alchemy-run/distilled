@@ -25,6 +25,7 @@ pub fn get_device(req: GetDeviceRequest) -> DeviceDetailResponse
     distilled.push_label(mut target, "deviceID", req.device_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Unifi.GetDevice", method: "UniFiMobility/GetDevice", system: "unifi-api", attributes: [("url.template", .Str("/v1/mobility/workspaces/{workspaceID}/devices/{deviceID}")), ("unifi.workspace_id", .Str(req.workspace_id.clone())), ("unifi.device_id", .Str(req.device_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("workspaceID", distilled.to_value(req.workspace_id)), ("deviceID", distilled.to_value(req.device_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_device_match(f) }, { res, mode => distilled.json_body<DeviceDetailResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -62,6 +63,7 @@ pub fn list_device_clients(req: ListDeviceClientsRequest) -> ListDeviceClientsRe
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Unifi.ListDeviceClients", method: "UniFiMobility/ListDeviceClients", system: "unifi-api", attributes: [("url.template", .Str("/v1/mobility/workspaces/{workspaceID}/devices/{deviceID}/clients")), ("unifi.workspace_id", .Str(req.workspace_id.clone())), ("unifi.device_id", .Str(req.device_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("workspaceID", distilled.to_value(req.workspace_id)), ("deviceID", distilled.to_value(req.device_id)), ("limit", distilled.told(req.limit)), ("offset", distilled.told(req.offset))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_device_clients_match(f) }, { res, mode => distilled.json_body<ListDeviceClientsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -130,6 +132,7 @@ pub fn list_devices(req: ListDevicesRequest) -> ListDevicesResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Unifi.ListDevices", method: "UniFiMobility/ListDevices", system: "unifi-api", attributes: [("url.template", .Str("/v1/mobility/workspaces/{workspaceID}/devices")), ("unifi.workspace_id", .Str(req.workspace_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("workspaceID", distilled.to_value(req.workspace_id)), ("limit", distilled.told(req.limit)), ("offset", distilled.told(req.offset))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_devices_match(f) }, { res, mode => distilled.json_body<ListDevicesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -193,6 +196,7 @@ pub fn list_workspace_admins(req: ListWorkspaceAdminsRequest) -> ListWorkspaceAd
     target.push("/admins")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Unifi.ListWorkspaceAdmins", method: "UniFiMobility/ListWorkspaceAdmins", system: "unifi-api", attributes: [("url.template", .Str("/v1/mobility/workspaces/{workspaceID}/admins")), ("unifi.workspace_id", .Str(req.workspace_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("workspaceID", distilled.to_value(req.workspace_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_workspace_admins_match(f) }, { res, mode => distilled.json_body<ListWorkspaceAdminsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -219,6 +223,7 @@ pub fn list_workspaces(req: ListWorkspacesRequest) -> ListWorkspacesResponse
     let target: str = "/v1/mobility/workspaces"
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Unifi.ListWorkspaces", method: "UniFiMobility/ListWorkspaces", system: "unifi-api", attributes: [("url.template", .Str("/v1/mobility/workspaces"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_workspaces_match(f) }, { res, mode => distilled.json_body<ListWorkspacesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -254,6 +259,7 @@ pub fn update_device_name(req: UpdateDeviceNameRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Unifi.UpdateDeviceName", method: "UniFiMobility/UpdateDeviceName", system: "unifi-api", attributes: [("url.template", .Str("/v1/mobility/workspaces/{workspaceID}/devices/{deviceID}")), ("unifi.workspace_id", .Str(req.workspace_id.clone())), ("unifi.device_id", .Str(req.device_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("workspaceID", distilled.to_value(req.workspace_id)), ("deviceID", distilled.to_value(req.device_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_device_name_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -296,6 +302,7 @@ pub fn update_device_network(req: UpdateDeviceNetworkRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Unifi.UpdateDeviceNetwork", method: "UniFiMobility/UpdateDeviceNetwork", system: "unifi-api", attributes: [("url.template", .Str("/v1/mobility/workspaces/{workspaceID}/devices/{deviceID}/network")), ("unifi.workspace_id", .Str(req.workspace_id.clone())), ("unifi.device_id", .Str(req.device_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("workspaceID", distilled.to_value(req.workspace_id)), ("deviceID", distilled.to_value(req.device_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_device_network_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -335,6 +342,7 @@ pub fn update_device_wireless(req: UpdateDeviceWirelessRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Unifi.UpdateDeviceWireless", method: "UniFiMobility/UpdateDeviceWireless", system: "unifi-api", attributes: [("url.template", .Str("/v1/mobility/workspaces/{workspaceID}/devices/{deviceID}/wireless")), ("unifi.workspace_id", .Str(req.workspace_id.clone())), ("unifi.device_id", .Str(req.device_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("workspaceID", distilled.to_value(req.workspace_id)), ("deviceID", distilled.to_value(req.device_id))], ["password"], [], []) }
     match move distilled.execute(op, to, call, { f => update_device_wireless_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

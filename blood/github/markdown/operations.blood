@@ -24,6 +24,7 @@ pub fn render(req: RenderRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "GitHub.Render", method: "Markdown/Render", system: "github-api", attributes: [("url.template", .Str("/markdown"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => github.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail github.api_error(found.id, failure)
@@ -42,6 +43,7 @@ pub fn render_raw(req: RenderRawRequest) -> ()
     let target: str = "/markdown/raw"
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "GitHub.RenderRaw", method: "Markdown/RenderRaw", system: "github-api", attributes: [("url.template", .Str("/markdown/raw"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => github.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail github.api_error(found.id, failure)

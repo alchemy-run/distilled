@@ -42,6 +42,7 @@ pub fn accept_fork_pull_request_deployment(req: AcceptForkPullRequestDeploymentR
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "AmplifyGen3.AcceptForkPullRequestDeployment", method: "AmplifyGen3/AcceptForkPullRequestDeployment", system: "aws-api", attributes: [("url.template", .Str("/apps/{AppName}/fork-pr-authorizations"))] })
+    if distilled.Telemetry.verbose() { op.tell([("AppName", distilled.to_value(req.app_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => accept_fork_pull_request_deployment_match(f) }, { res, mode => distilled.json_body<AcceptForkPullRequestDeploymentResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -87,6 +88,7 @@ pub fn cancel_gradual_rollout(req: CancelGradualRolloutRequest) -> ()
     target.push("/rollout/cancel")
     let call = distilled.Call { method: http.Method.Post, target, accept: "" }
     let op = described(distilled.Operation { name: "AmplifyGen3.CancelGradualRollout", method: "AmplifyGen3/CancelGradualRollout", system: "aws-api", attributes: [("url.template", .Str("/apps/{AppName}/environments/{EnvironmentName}/aliases/{AliasName}/rollout/cancel"))] })
+    if distilled.Telemetry.verbose() { op.tell([("AppName", distilled.to_value(req.app_name)), ("EnvironmentName", distilled.to_value(req.environment_name)), ("AliasName", distilled.to_value(req.alias_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cancel_gradual_rollout_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -137,6 +139,7 @@ pub fn create_app(req: CreateAppRequest) -> CreateAppResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "AmplifyGen3.CreateApp", method: "AmplifyGen3/CreateApp", system: "aws-api", attributes: [("url.template", .Str("/apps"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_app_match(f) }, { res, mode => distilled.json_body<CreateAppResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -192,6 +195,7 @@ pub fn create_deployment(req: CreateDeploymentRequest) -> CreateDeploymentRespon
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "AmplifyGen3.CreateDeployment", method: "AmplifyGen3/CreateDeployment", system: "aws-api", attributes: [("url.template", .Str("/apps/{AppName}/environments/{EnvironmentName}/deployments"))] })
+    if distilled.Telemetry.verbose() { op.tell([("AppName", distilled.to_value(req.app_name)), ("EnvironmentName", distilled.to_value(req.environment_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_deployment_match(f) }, { res, mode => distilled.json_body<CreateDeploymentResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -245,6 +249,7 @@ pub fn create_domain_association(req: CreateDomainAssociationRequest) -> CreateD
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "AmplifyGen3.CreateDomainAssociation", method: "AmplifyGen3/CreateDomainAssociation", system: "aws-api", attributes: [("url.template", .Str("/apps/{AppName}/domains"))] })
+    if distilled.Telemetry.verbose() { op.tell([("AppName", distilled.to_value(req.app_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_domain_association_match(f) }, { res, mode => distilled.json_body<CreateDomainAssociationResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -303,6 +308,7 @@ pub fn create_environment(req: CreateEnvironmentRequest) -> CreateEnvironmentRes
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "AmplifyGen3.CreateEnvironment", method: "AmplifyGen3/CreateEnvironment", system: "aws-api", attributes: [("url.template", .Str("/apps/{AppName}/environments"))] })
+    if distilled.Telemetry.verbose() { op.tell([("AppName", distilled.to_value(req.app_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_environment_match(f) }, { res, mode => distilled.json_body<CreateEnvironmentResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -355,6 +361,7 @@ pub fn create_integration_configuration(req: CreateIntegrationConfigurationReque
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "AmplifyGen3.CreateIntegrationConfiguration", method: "AmplifyGen3/CreateIntegrationConfiguration", system: "aws-api", attributes: [("url.template", .Str("/integration-configurations"))] })
+    if distilled.Telemetry.verbose() { op.tell([], ["Value"], [], []) }
     match move distilled.execute(op, to, call, { f => create_integration_configuration_match(f) }, { res, mode => distilled.json_body<CreateIntegrationConfigurationResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -401,6 +408,7 @@ pub fn create_integration_connection(req: CreateIntegrationConnectionRequest) ->
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "AmplifyGen3.CreateIntegrationConnection", method: "AmplifyGen3/CreateIntegrationConnection", system: "aws-api", attributes: [("url.template", .Str("/integration-connections"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_integration_connection_match(f) }, { res, mode => distilled.json_body<CreateIntegrationConnectionResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -451,6 +459,7 @@ pub fn create_network_connector(req: CreateNetworkConnectorRequest) -> CreateNet
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "AmplifyGen3.CreateNetworkConnector", method: "AmplifyGen3/CreateNetworkConnector", system: "aws-api", attributes: [("url.template", .Str("/network-connectors"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_network_connector_match(f) }, { res, mode => distilled.json_body<CreateNetworkConnectorResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -493,6 +502,7 @@ pub fn create_source_upload(req: CreateSourceUploadRequest) -> CreateSourceUploa
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "AmplifyGen3.CreateSourceUpload", method: "AmplifyGen3/CreateSourceUpload", system: "aws-api", attributes: [("url.template", .Str("/source-uploads"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], ["UploadUrl"], []) }
     match move distilled.execute(op, to, call, { f => create_source_upload_match(f) }, { res, mode => distilled.json_body<CreateSourceUploadResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -535,6 +545,7 @@ pub fn delete_alias(req: DeleteAliasRequest) -> ()
     distilled.push_label(mut target, "AliasName", req.alias_name)?
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "AmplifyGen3.DeleteAlias", method: "AmplifyGen3/DeleteAlias", system: "aws-api", attributes: [("url.template", .Str("/apps/{AppName}/environments/{EnvironmentName}/aliases/{AliasName}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("AppName", distilled.to_value(req.app_name)), ("EnvironmentName", distilled.to_value(req.environment_name)), ("AliasName", distilled.to_value(req.alias_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_alias_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -573,6 +584,7 @@ pub fn delete_app(req: DeleteAppRequest) -> ()
     distilled.push_label(mut target, "AppName", req.app_name)?
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "AmplifyGen3.DeleteApp", method: "AmplifyGen3/DeleteApp", system: "aws-api", attributes: [("url.template", .Str("/apps/{AppName}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("AppName", distilled.to_value(req.app_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_app_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -616,6 +628,7 @@ pub fn delete_backend_from_app(req: DeleteBackendFromAppRequest) -> ()
     target.push("/backend")
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "AmplifyGen3.DeleteBackendFromApp", method: "AmplifyGen3/DeleteBackendFromApp", system: "aws-api", attributes: [("url.template", .Str("/apps/{AppName}/backend"))] })
+    if distilled.Telemetry.verbose() { op.tell([("AppName", distilled.to_value(req.app_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_backend_from_app_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -662,6 +675,7 @@ pub fn delete_branch(req: DeleteBranchRequest) -> ()
     distilled.push_label(mut target, "BranchName", req.branch_name)?
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "AmplifyGen3.DeleteBranch", method: "AmplifyGen3/DeleteBranch", system: "aws-api", attributes: [("url.template", .Str("/apps/{AppName}/environments/{EnvironmentName}/branches/{BranchName}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("AppName", distilled.to_value(req.app_name)), ("EnvironmentName", distilled.to_value(req.environment_name)), ("BranchName", distilled.to_value(req.branch_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_branch_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -706,6 +720,7 @@ pub fn delete_deployment(req: DeleteDeploymentRequest) -> ()
     distilled.push_label(mut target, "DeploymentId", req.deployment_id)?
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "AmplifyGen3.DeleteDeployment", method: "AmplifyGen3/DeleteDeployment", system: "aws-api", attributes: [("url.template", .Str("/apps/{AppName}/environments/{EnvironmentName}/deployments/{DeploymentId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("AppName", distilled.to_value(req.app_name)), ("EnvironmentName", distilled.to_value(req.environment_name)), ("DeploymentId", distilled.to_value(req.deployment_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_deployment_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -748,6 +763,7 @@ pub fn delete_domain_association(req: DeleteDomainAssociationRequest) -> DeleteD
     distilled.push_label(mut target, "DomainName", req.domain_name)?
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "AmplifyGen3.DeleteDomainAssociation", method: "AmplifyGen3/DeleteDomainAssociation", system: "aws-api", attributes: [("url.template", .Str("/apps/{AppName}/domains/{DomainName}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("AppName", distilled.to_value(req.app_name)), ("DomainName", distilled.to_value(req.domain_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_domain_association_match(f) }, { res, mode => distilled.json_body<DeleteDomainAssociationResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -790,6 +806,7 @@ pub fn delete_environment(req: DeleteEnvironmentRequest) -> ()
     distilled.push_label(mut target, "EnvironmentName", req.environment_name)?
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "AmplifyGen3.DeleteEnvironment", method: "AmplifyGen3/DeleteEnvironment", system: "aws-api", attributes: [("url.template", .Str("/apps/{AppName}/environments/{EnvironmentName}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("AppName", distilled.to_value(req.app_name)), ("EnvironmentName", distilled.to_value(req.environment_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_environment_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -834,6 +851,7 @@ pub fn delete_environment_variables(req: DeleteEnvironmentVariablesRequest) -> (
     for item in req.keys { distilled.push_query(mut target, "keys", item) }
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "AmplifyGen3.DeleteEnvironmentVariables", method: "AmplifyGen3/DeleteEnvironmentVariables", system: "aws-api", attributes: [("url.template", .Str("/apps/{AppName}/environments/{EnvironmentName}/environment-variables"))] })
+    if distilled.Telemetry.verbose() { op.tell([("AppName", distilled.to_value(req.app_name)), ("EnvironmentName", distilled.to_value(req.environment_name)), ("keys", distilled.to_value(req.keys))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_environment_variables_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -874,6 +892,7 @@ pub fn delete_git_connection(req: DeleteGitConnectionRequest) -> ()
     distilled.push_query(mut target, "owner", req.owner)
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "AmplifyGen3.DeleteGitConnection", method: "AmplifyGen3/DeleteGitConnection", system: "aws-api", attributes: [("url.template", .Str("/git-connections/connections"))] })
+    if distilled.Telemetry.verbose() { op.tell([("provider", distilled.to_value(req.provider)), ("owner", distilled.to_value(req.owner))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_git_connection_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -913,6 +932,7 @@ pub fn delete_identity_provider_config(req: DeleteIdentityProviderConfigRequest)
     target.push("/identity-provider-config")
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "AmplifyGen3.DeleteIdentityProviderConfig", method: "AmplifyGen3/DeleteIdentityProviderConfig", system: "aws-api", attributes: [("url.template", .Str("/apps/{AppName}/identity-provider-config"))] })
+    if distilled.Telemetry.verbose() { op.tell([("AppName", distilled.to_value(req.app_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_identity_provider_config_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -953,6 +973,7 @@ pub fn delete_integration_configuration(req: DeleteIntegrationConfigurationReque
     distilled.push_label(mut target, "IntegrationName", req.integration_name)?
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "AmplifyGen3.DeleteIntegrationConfiguration", method: "AmplifyGen3/DeleteIntegrationConfiguration", system: "aws-api", attributes: [("url.template", .Str("/integration-configurations/{IntegrationName}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("IntegrationName", distilled.to_value(req.integration_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_integration_configuration_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -991,6 +1012,7 @@ pub fn delete_integration_connection(req: DeleteIntegrationConnectionRequest) ->
     distilled.push_label(mut target, "ConnectionId", req.connection_id)?
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "AmplifyGen3.DeleteIntegrationConnection", method: "AmplifyGen3/DeleteIntegrationConnection", system: "aws-api", attributes: [("url.template", .Str("/integration-connections/{ConnectionId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("ConnectionId", distilled.to_value(req.connection_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_integration_connection_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1030,6 +1052,7 @@ pub fn delete_network_connector(req: DeleteNetworkConnectorRequest) -> DeleteNet
     distilled.push_label(mut target, "NetworkConnectorName", req.network_connector_name)?
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "AmplifyGen3.DeleteNetworkConnector", method: "AmplifyGen3/DeleteNetworkConnector", system: "aws-api", attributes: [("url.template", .Str("/network-connectors/{NetworkConnectorName}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("NetworkConnectorName", distilled.to_value(req.network_connector_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_network_connector_match(f) }, { res, mode => distilled.json_body<DeleteNetworkConnectorResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1068,6 +1091,7 @@ pub fn delete_source_upload(req: DeleteSourceUploadRequest) -> ()
     distilled.push_label(mut target, "SourceUploadId", req.source_upload_id)?
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "AmplifyGen3.DeleteSourceUpload", method: "AmplifyGen3/DeleteSourceUpload", system: "aws-api", attributes: [("url.template", .Str("/source-uploads/{SourceUploadId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("SourceUploadId", distilled.to_value(req.source_upload_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_source_upload_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1110,6 +1134,7 @@ pub fn disable_access_control(req: DisableAccessControlRequest) -> ()
     target.push("/access-control")
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "AmplifyGen3.DisableAccessControl", method: "AmplifyGen3/DisableAccessControl", system: "aws-api", attributes: [("url.template", .Str("/apps/{AppName}/environments/{EnvironmentName}/access-control"))] })
+    if distilled.Telemetry.verbose() { op.tell([("AppName", distilled.to_value(req.app_name)), ("EnvironmentName", distilled.to_value(req.environment_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => disable_access_control_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1164,6 +1189,7 @@ pub fn enable_access_control(req: EnableAccessControlRequest) -> EnableAccessCon
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "AmplifyGen3.EnableAccessControl", method: "AmplifyGen3/EnableAccessControl", system: "aws-api", attributes: [("url.template", .Str("/apps/{AppName}/environments/{EnvironmentName}/access-control"))] })
+    if distilled.Telemetry.verbose() { op.tell([("AppName", distilled.to_value(req.app_name)), ("EnvironmentName", distilled.to_value(req.environment_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => enable_access_control_match(f) }, { res, mode => distilled.json_body<EnableAccessControlResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1206,6 +1232,7 @@ pub fn get_access_control(req: GetAccessControlRequest) -> GetAccessControlRespo
     target.push("/access-control")
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "AmplifyGen3.GetAccessControl", method: "AmplifyGen3/GetAccessControl", system: "aws-api", attributes: [("url.template", .Str("/apps/{AppName}/environments/{EnvironmentName}/access-control"))] })
+    if distilled.Telemetry.verbose() { op.tell([("AppName", distilled.to_value(req.app_name)), ("EnvironmentName", distilled.to_value(req.environment_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_access_control_match(f) }, { res, mode => distilled.json_body<GetAccessControlResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1247,6 +1274,7 @@ pub fn get_alias(req: GetAliasRequest) -> GetAliasResponse
     distilled.push_label(mut target, "AliasName", req.alias_name)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "AmplifyGen3.GetAlias", method: "AmplifyGen3/GetAlias", system: "aws-api", attributes: [("url.template", .Str("/apps/{AppName}/environments/{EnvironmentName}/aliases/{AliasName}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("AppName", distilled.to_value(req.app_name)), ("EnvironmentName", distilled.to_value(req.environment_name)), ("AliasName", distilled.to_value(req.alias_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_alias_match(f) }, { res, mode => distilled.json_body<GetAliasResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1286,6 +1314,7 @@ pub fn get_api_key(req: GetApiKeyRequest) -> GetApiKeyResponse
     distilled.push_query(mut target, "branchArn", req.branch_arn)
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "AmplifyGen3.GetApiKey", method: "AmplifyGen3/GetApiKey", system: "aws-api", attributes: [("url.template", .Str("/branches/api-keys/{ApiKeyId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("branchArn", distilled.to_value(req.branch_arn)), ("ApiKeyId", distilled.to_value(req.api_key_id))], [], ["ApiKey"], []) }
     match move distilled.execute(op, to, call, { f => get_api_key_match(f) }, { res, mode => distilled.json_body<GetApiKeyResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1321,6 +1350,7 @@ pub fn get_app(req: GetAppRequest) -> GetAppResponse
     distilled.push_label(mut target, "AppName", req.app_name)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "AmplifyGen3.GetApp", method: "AmplifyGen3/GetApp", system: "aws-api", attributes: [("url.template", .Str("/apps/{AppName}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("AppName", distilled.to_value(req.app_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_app_match(f) }, { res, mode => distilled.json_body<GetAppResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1361,6 +1391,7 @@ pub fn get_branch(req: GetBranchRequest) -> GetBranchResponse
     distilled.push_label(mut target, "BranchName", req.branch_name)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "AmplifyGen3.GetBranch", method: "AmplifyGen3/GetBranch", system: "aws-api", attributes: [("url.template", .Str("/apps/{AppName}/environments/{EnvironmentName}/branches/{BranchName}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("AppName", distilled.to_value(req.app_name)), ("EnvironmentName", distilled.to_value(req.environment_name)), ("BranchName", distilled.to_value(req.branch_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_branch_match(f) }, { res, mode => distilled.json_body<GetBranchResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1402,6 +1433,7 @@ pub fn get_deployment(req: GetDeploymentRequest) -> GetDeploymentResponse
     distilled.push_label(mut target, "DeploymentId", req.deployment_id)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "AmplifyGen3.GetDeployment", method: "AmplifyGen3/GetDeployment", system: "aws-api", attributes: [("url.template", .Str("/apps/{AppName}/environments/{EnvironmentName}/deployments/{DeploymentId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("AppName", distilled.to_value(req.app_name)), ("EnvironmentName", distilled.to_value(req.environment_name)), ("DeploymentId", distilled.to_value(req.deployment_id))], [], ["Value"], []) }
     match move distilled.execute(op, to, call, { f => get_deployment_match(f) }, { res, mode => distilled.json_body<GetDeploymentResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1441,6 +1473,7 @@ pub fn get_domain_association(req: GetDomainAssociationRequest) -> GetDomainAsso
     distilled.push_label(mut target, "DomainName", req.domain_name)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "AmplifyGen3.GetDomainAssociation", method: "AmplifyGen3/GetDomainAssociation", system: "aws-api", attributes: [("url.template", .Str("/apps/{AppName}/domains/{DomainName}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("AppName", distilled.to_value(req.app_name)), ("DomainName", distilled.to_value(req.domain_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_domain_association_match(f) }, { res, mode => distilled.json_body<GetDomainAssociationResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1485,6 +1518,7 @@ pub fn get_domain_connect_url(req: GetDomainConnectUrlRequest) -> GetDomainConne
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "AmplifyGen3.GetDomainConnectUrl", method: "AmplifyGen3/GetDomainConnectUrl", system: "aws-api", attributes: [("url.template", .Str("/apps/{AppName}/domains/{DomainName}/domain-connect"))] })
+    if distilled.Telemetry.verbose() { op.tell([("AppName", distilled.to_value(req.app_name)), ("DomainName", distilled.to_value(req.domain_name)), ("callbackUrl", distilled.told(req.callback_url))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_domain_connect_url_match(f) }, { res, mode => distilled.json_body<GetDomainConnectUrlResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1524,6 +1558,7 @@ pub fn get_environment(req: GetEnvironmentRequest) -> GetEnvironmentResponse
     distilled.push_label(mut target, "EnvironmentName", req.environment_name)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "AmplifyGen3.GetEnvironment", method: "AmplifyGen3/GetEnvironment", system: "aws-api", attributes: [("url.template", .Str("/apps/{AppName}/environments/{EnvironmentName}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("AppName", distilled.to_value(req.app_name)), ("EnvironmentName", distilled.to_value(req.environment_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_environment_match(f) }, { res, mode => distilled.json_body<GetEnvironmentResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1568,6 +1603,7 @@ pub fn get_environments_for_network_connector(req: GetEnvironmentsForNetworkConn
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "AmplifyGen3.GetEnvironmentsForNetworkConnector", method: "AmplifyGen3/GetEnvironmentsForNetworkConnector", system: "aws-api", attributes: [("url.template", .Str("/network-connectors/{NetworkConnectorName}/environments"))] })
+    if distilled.Telemetry.verbose() { op.tell([("NetworkConnectorName", distilled.to_value(req.network_connector_name)), ("maxResults", distilled.told(req.max_results)), ("nextToken", distilled.told(req.next_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_environments_for_network_connector_match(f) }, { res, mode => distilled.json_body<GetEnvironmentsForNetworkConnectorResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1648,6 +1684,7 @@ pub fn get_file(req: GetFileRequest) -> GetFileResponse
     distilled.push_query(mut target, "branch", req.branch)
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "AmplifyGen3.GetFile", method: "AmplifyGen3/GetFile", system: "aws-api", attributes: [("url.template", .Str("/git-connections/file"))] })
+    if distilled.Telemetry.verbose() { op.tell([("provider", distilled.to_value(req.provider)), ("owner", distilled.to_value(req.owner)), ("repositoryName", distilled.told(req.repository_name)), ("repositoryPath", distilled.to_value(req.repository_path)), ("filePath", distilled.to_value(req.file_path)), ("branch", distilled.to_value(req.branch))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_file_match(f) }, { res, mode => distilled.json_body<GetFileResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1694,6 +1731,7 @@ pub fn get_folder(req: GetFolderRequest) -> GetFolderResponse
     distilled.push_query(mut target, "branch", req.branch)
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "AmplifyGen3.GetFolder", method: "AmplifyGen3/GetFolder", system: "aws-api", attributes: [("url.template", .Str("/git-connections/folder"))] })
+    if distilled.Telemetry.verbose() { op.tell([("provider", distilled.to_value(req.provider)), ("owner", distilled.to_value(req.owner)), ("repositoryName", distilled.told(req.repository_name)), ("repositoryPath", distilled.to_value(req.repository_path)), ("folderPath", distilled.to_value(req.folder_path)), ("branch", distilled.to_value(req.branch))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_folder_match(f) }, { res, mode => distilled.json_body<GetFolderResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1732,6 +1770,7 @@ pub fn get_identity_provider_config(req: GetIdentityProviderConfigRequest) -> Ge
     target.push("/identity-provider-config")
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "AmplifyGen3.GetIdentityProviderConfig", method: "AmplifyGen3/GetIdentityProviderConfig", system: "aws-api", attributes: [("url.template", .Str("/apps/{AppName}/identity-provider-config"))] })
+    if distilled.Telemetry.verbose() { op.tell([("AppName", distilled.to_value(req.app_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_identity_provider_config_match(f) }, { res, mode => distilled.json_body<GetIdentityProviderConfigResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1769,6 +1808,7 @@ pub fn get_integration_configuration(req: GetIntegrationConfigurationRequest) ->
     distilled.push_label(mut target, "IntegrationName", req.integration_name)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "AmplifyGen3.GetIntegrationConfiguration", method: "AmplifyGen3/GetIntegrationConfiguration", system: "aws-api", attributes: [("url.template", .Str("/integration-configurations/{IntegrationName}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("IntegrationName", distilled.to_value(req.integration_name))], [], ["Value"], []) }
     match move distilled.execute(op, to, call, { f => get_integration_configuration_match(f) }, { res, mode => distilled.json_body<GetIntegrationConfigurationResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1806,6 +1846,7 @@ pub fn get_integration_connection(req: GetIntegrationConnectionRequest) -> GetIn
     distilled.push_label(mut target, "ConnectionId", req.connection_id)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "AmplifyGen3.GetIntegrationConnection", method: "AmplifyGen3/GetIntegrationConnection", system: "aws-api", attributes: [("url.template", .Str("/integration-connections/{ConnectionId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("ConnectionId", distilled.to_value(req.connection_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_integration_connection_match(f) }, { res, mode => distilled.json_body<GetIntegrationConnectionResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1843,6 +1884,7 @@ pub fn get_network_connector(req: GetNetworkConnectorRequest) -> GetNetworkConne
     distilled.push_label(mut target, "NetworkConnectorName", req.network_connector_name)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "AmplifyGen3.GetNetworkConnector", method: "AmplifyGen3/GetNetworkConnector", system: "aws-api", attributes: [("url.template", .Str("/network-connectors/{NetworkConnectorName}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("NetworkConnectorName", distilled.to_value(req.network_connector_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_network_connector_match(f) }, { res, mode => distilled.json_body<GetNetworkConnectorResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1883,6 +1925,7 @@ pub fn get_restore_window(req: GetRestoreWindowRequest) -> GetRestoreWindowRespo
     distilled.push_query(mut target, "branchArn", req.branch_arn)
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "AmplifyGen3.GetRestoreWindow", method: "AmplifyGen3/GetRestoreWindow", system: "aws-api", attributes: [("url.template", .Str("/branches/restore-window"))] })
+    if distilled.Telemetry.verbose() { op.tell([("branchArn", distilled.to_value(req.branch_arn))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_restore_window_match(f) }, { res, mode => distilled.json_body<GetRestoreWindowResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1920,6 +1963,7 @@ pub fn get_source_upload(req: GetSourceUploadRequest) -> GetSourceUploadResponse
     distilled.push_label(mut target, "SourceUploadId", req.source_upload_id)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "AmplifyGen3.GetSourceUpload", method: "AmplifyGen3/GetSourceUpload", system: "aws-api", attributes: [("url.template", .Str("/source-uploads/{SourceUploadId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("SourceUploadId", distilled.to_value(req.source_upload_id))], [], ["UploadUrl"], []) }
     match move distilled.execute(op, to, call, { f => get_source_upload_match(f) }, { res, mode => distilled.json_body<GetSourceUploadResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1964,6 +2008,7 @@ pub fn list_access_controls(req: ListAccessControlsRequest) -> ListAccessControl
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "AmplifyGen3.ListAccessControls", method: "AmplifyGen3/ListAccessControls", system: "aws-api", attributes: [("url.template", .Str("/apps/{AppName}/access-controls"))] })
+    if distilled.Telemetry.verbose() { op.tell([("AppName", distilled.to_value(req.app_name)), ("maxResults", distilled.told(req.max_results)), ("nextToken", distilled.told(req.next_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_access_controls_match(f) }, { res, mode => distilled.json_body<ListAccessControlsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2044,6 +2089,7 @@ pub fn list_aliases(req: ListAliasesRequest) -> ListAliasesResponse
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "AmplifyGen3.ListAliases", method: "AmplifyGen3/ListAliases", system: "aws-api", attributes: [("url.template", .Str("/apps/{AppName}/environments/{EnvironmentName}/aliases"))] })
+    if distilled.Telemetry.verbose() { op.tell([("AppName", distilled.to_value(req.app_name)), ("EnvironmentName", distilled.to_value(req.environment_name)), ("nextToken", distilled.told(req.next_token)), ("maxResults", distilled.told(req.max_results))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_aliases_match(f) }, { res, mode => distilled.json_body<ListAliasesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2125,6 +2171,7 @@ pub fn list_api_keys(req: ListApiKeysRequest) -> ListApiKeysResponse
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "AmplifyGen3.ListApiKeys", method: "AmplifyGen3/ListApiKeys", system: "aws-api", attributes: [("url.template", .Str("/branches/api-keys"))] })
+    if distilled.Telemetry.verbose() { op.tell([("branchArn", distilled.to_value(req.branch_arn)), ("status", distilled.told(req.status)), ("maxResults", distilled.told(req.max_results)), ("nextToken", distilled.told(req.next_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_api_keys_match(f) }, { res, mode => distilled.json_body<ListApiKeysResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2199,6 +2246,7 @@ pub fn list_apps(req: ListAppsRequest) -> ListAppsResponse
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "AmplifyGen3.ListApps", method: "AmplifyGen3/ListApps", system: "aws-api", attributes: [("url.template", .Str("/apps"))] })
+    if distilled.Telemetry.verbose() { op.tell([("maxResults", distilled.told(req.max_results)), ("nextToken", distilled.told(req.next_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_apps_match(f) }, { res, mode => distilled.json_body<ListAppsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2278,6 +2326,7 @@ pub fn list_branches(req: ListBranchesRequest) -> ListBranchesResponse
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "AmplifyGen3.ListBranches", method: "AmplifyGen3/ListBranches", system: "aws-api", attributes: [("url.template", .Str("/apps/{AppName}/environments/{EnvironmentName}/branches"))] })
+    if distilled.Telemetry.verbose() { op.tell([("AppName", distilled.to_value(req.app_name)), ("EnvironmentName", distilled.to_value(req.environment_name)), ("nextToken", distilled.told(req.next_token)), ("maxResults", distilled.told(req.max_results))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_branches_match(f) }, { res, mode => distilled.json_body<ListBranchesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2356,6 +2405,7 @@ pub fn list_deployments_for_app(req: ListDeploymentsForAppRequest) -> ListDeploy
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "AmplifyGen3.ListDeploymentsForApp", method: "AmplifyGen3/ListDeploymentsForApp", system: "aws-api", attributes: [("url.template", .Str("/apps/{AppName}/deployments"))] })
+    if distilled.Telemetry.verbose() { op.tell([("AppName", distilled.to_value(req.app_name)), ("maxResults", distilled.told(req.max_results)), ("nextToken", distilled.told(req.next_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_deployments_for_app_match(f) }, { res, mode => distilled.json_body<ListDeploymentsForAppResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2436,6 +2486,7 @@ pub fn list_deployments_for_environment(req: ListDeploymentsForEnvironmentReques
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "AmplifyGen3.ListDeploymentsForEnvironment", method: "AmplifyGen3/ListDeploymentsForEnvironment", system: "aws-api", attributes: [("url.template", .Str("/apps/{AppName}/environments/{EnvironmentName}/deployments"))] })
+    if distilled.Telemetry.verbose() { op.tell([("AppName", distilled.to_value(req.app_name)), ("EnvironmentName", distilled.to_value(req.environment_name)), ("maxResults", distilled.told(req.max_results)), ("nextToken", distilled.told(req.next_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_deployments_for_environment_match(f) }, { res, mode => distilled.json_body<ListDeploymentsForEnvironmentResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2510,6 +2561,7 @@ pub fn list_domain_associations_for_account(req: ListDomainAssociationsForAccoun
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "AmplifyGen3.ListDomainAssociationsForAccount", method: "AmplifyGen3/ListDomainAssociationsForAccount", system: "aws-api", attributes: [("url.template", .Str("/domains"))] })
+    if distilled.Telemetry.verbose() { op.tell([("maxResults", distilled.told(req.max_results)), ("nextToken", distilled.told(req.next_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_domain_associations_for_account_match(f) }, { res, mode => distilled.json_body<ListDomainAssociationsForAccountResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2587,6 +2639,7 @@ pub fn list_domain_associations_for_app(req: ListDomainAssociationsForAppRequest
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "AmplifyGen3.ListDomainAssociationsForApp", method: "AmplifyGen3/ListDomainAssociationsForApp", system: "aws-api", attributes: [("url.template", .Str("/apps/{AppName}/domains"))] })
+    if distilled.Telemetry.verbose() { op.tell([("AppName", distilled.to_value(req.app_name)), ("maxResults", distilled.told(req.max_results)), ("nextToken", distilled.told(req.next_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_domain_associations_for_app_match(f) }, { res, mode => distilled.json_body<ListDomainAssociationsForAppResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2665,6 +2718,7 @@ pub fn list_environments(req: ListEnvironmentsRequest) -> ListEnvironmentsRespon
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "AmplifyGen3.ListEnvironments", method: "AmplifyGen3/ListEnvironments", system: "aws-api", attributes: [("url.template", .Str("/apps/{AppName}/environments"))] })
+    if distilled.Telemetry.verbose() { op.tell([("AppName", distilled.to_value(req.app_name)), ("nextToken", distilled.told(req.next_token)), ("maxResults", distilled.told(req.max_results))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_environments_match(f) }, { res, mode => distilled.json_body<ListEnvironmentsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2745,6 +2799,7 @@ pub fn list_environment_variables(req: ListEnvironmentVariablesRequest) -> ListE
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "AmplifyGen3.ListEnvironmentVariables", method: "AmplifyGen3/ListEnvironmentVariables", system: "aws-api", attributes: [("url.template", .Str("/apps/{AppName}/environments/{EnvironmentName}/environment-variables"))] })
+    if distilled.Telemetry.verbose() { op.tell([("AppName", distilled.to_value(req.app_name)), ("EnvironmentName", distilled.to_value(req.environment_name)), ("maxResults", distilled.told(req.max_results)), ("nextToken", distilled.told(req.next_token))], [], ["Value"], []) }
     match move distilled.execute(op, to, call, { f => list_environment_variables_match(f) }, { res, mode => distilled.json_body<ListEnvironmentVariablesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2828,6 +2883,7 @@ pub fn list_git_branches(req: ListGitBranchesRequest) -> ListGitBranchesResponse
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "AmplifyGen3.ListGitBranches", method: "AmplifyGen3/ListGitBranches", system: "aws-api", attributes: [("url.template", .Str("/git-connections/git-branches"))] })
+    if distilled.Telemetry.verbose() { op.tell([("provider", distilled.to_value(req.provider)), ("owner", distilled.to_value(req.owner)), ("repositoryName", distilled.told(req.repository_name)), ("repositoryPath", distilled.to_value(req.repository_path)), ("maxResults", distilled.told(req.max_results)), ("nextToken", distilled.told(req.next_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_git_branches_match(f) }, { res, mode => distilled.json_body<ListGitBranchesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2903,6 +2959,7 @@ pub fn list_git_connections(req: ListGitConnectionsRequest) -> ListGitConnection
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "AmplifyGen3.ListGitConnections", method: "AmplifyGen3/ListGitConnections", system: "aws-api", attributes: [("url.template", .Str("/git-connections/connections"))] })
+    if distilled.Telemetry.verbose() { op.tell([("maxResults", distilled.told(req.max_results)), ("nextToken", distilled.told(req.next_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_git_connections_match(f) }, { res, mode => distilled.json_body<ListGitConnectionsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2976,6 +3033,7 @@ pub fn list_integration_configurations(req: ListIntegrationConfigurationsRequest
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "AmplifyGen3.ListIntegrationConfigurations", method: "AmplifyGen3/ListIntegrationConfigurations", system: "aws-api", attributes: [("url.template", .Str("/integration-configurations"))] })
+    if distilled.Telemetry.verbose() { op.tell([("maxResults", distilled.told(req.max_results)), ("nextToken", distilled.told(req.next_token))], [], ["Value"], []) }
     match move distilled.execute(op, to, call, { f => list_integration_configurations_match(f) }, { res, mode => distilled.json_body<ListIntegrationConfigurationsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3055,6 +3113,7 @@ pub fn list_integration_connections(req: ListIntegrationConnectionsRequest) -> L
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "AmplifyGen3.ListIntegrationConnections", method: "AmplifyGen3/ListIntegrationConnections", system: "aws-api", attributes: [("url.template", .Str("/integration-connections"))] })
+    if distilled.Telemetry.verbose() { op.tell([("integrationArn", distilled.told(req.integration_arn)), ("environmentArn", distilled.told(req.environment_arn)), ("maxResults", distilled.told(req.max_results)), ("nextToken", distilled.told(req.next_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_integration_connections_match(f) }, { res, mode => distilled.json_body<ListIntegrationConnectionsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3128,6 +3187,7 @@ pub fn list_integration_types(req: ListIntegrationTypesRequest) -> ListIntegrati
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "AmplifyGen3.ListIntegrationTypes", method: "AmplifyGen3/ListIntegrationTypes", system: "aws-api", attributes: [("url.template", .Str("/integration-types"))] })
+    if distilled.Telemetry.verbose() { op.tell([("maxResults", distilled.told(req.max_results)), ("nextToken", distilled.told(req.next_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_integration_types_match(f) }, { res, mode => distilled.json_body<ListIntegrationTypesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3204,6 +3264,7 @@ pub fn list_network_connectors(req: ListNetworkConnectorsRequest) -> ListNetwork
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "AmplifyGen3.ListNetworkConnectors", method: "AmplifyGen3/ListNetworkConnectors", system: "aws-api", attributes: [("url.template", .Str("/network-connectors"))] })
+    if distilled.Telemetry.verbose() { op.tell([("status", distilled.told(req.status_filter)), ("maxResults", distilled.told(req.max_results)), ("nextToken", distilled.told(req.next_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_network_connectors_match(f) }, { res, mode => distilled.json_body<ListNetworkConnectorsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3280,6 +3341,7 @@ pub fn list_plan_violations(req: ListPlanViolationsRequest) -> ListPlanViolation
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "AmplifyGen3.ListPlanViolations", method: "AmplifyGen3/ListPlanViolations", system: "aws-api", attributes: [("url.template", .Str("/violations"))] })
+    if distilled.Telemetry.verbose() { op.tell([("targetPlan", distilled.to_value(req.target_plan)), ("maxResults", distilled.told(req.max_results)), ("nextToken", distilled.told(req.next_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_plan_violations_match(f) }, { res, mode => distilled.json_body<ListPlanViolationsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3360,6 +3422,7 @@ pub fn list_repositories(req: ListRepositoriesRequest) -> ListRepositoriesRespon
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "AmplifyGen3.ListRepositories", method: "AmplifyGen3/ListRepositories", system: "aws-api", attributes: [("url.template", .Str("/git-connections/repositories"))] })
+    if distilled.Telemetry.verbose() { op.tell([("provider", distilled.to_value(req.provider)), ("owner", distilled.to_value(req.owner)), ("maxResults", distilled.told(req.max_results)), ("nextToken", distilled.told(req.next_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_repositories_match(f) }, { res, mode => distilled.json_body<ListRepositoriesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3434,6 +3497,7 @@ pub fn list_source_uploads(req: ListSourceUploadsRequest) -> ListSourceUploadsRe
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "AmplifyGen3.ListSourceUploads", method: "AmplifyGen3/ListSourceUploads", system: "aws-api", attributes: [("url.template", .Str("/source-uploads"))] })
+    if distilled.Telemetry.verbose() { op.tell([("maxResults", distilled.told(req.max_results)), ("nextToken", distilled.told(req.next_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_source_uploads_match(f) }, { res, mode => distilled.json_body<ListSourceUploadsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3504,6 +3568,7 @@ pub fn list_tags_for_resource(req: ListTagsForResourceRequest) -> ListTagsForRes
     distilled.push_label(mut target, "resourceArn", req.resource_arn)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "AmplifyGen3.ListTagsForResource", method: "AmplifyGen3/ListTagsForResource", system: "aws-api", attributes: [("url.template", .Str("/tags/{resourceArn}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("resourceArn", distilled.to_value(req.resource_arn))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_tags_for_resource_match(f) }, { res, mode => distilled.json_body<ListTagsForResourceResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3552,6 +3617,7 @@ pub fn put_environment_variables(req: PutEnvironmentVariablesRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "AmplifyGen3.PutEnvironmentVariables", method: "AmplifyGen3/PutEnvironmentVariables", system: "aws-api", attributes: [("url.template", .Str("/apps/{AppName}/environments/{EnvironmentName}/environment-variables"))] })
+    if distilled.Telemetry.verbose() { op.tell([("AppName", distilled.to_value(req.app_name)), ("EnvironmentName", distilled.to_value(req.environment_name))], ["Value"], [], []) }
     match move distilled.execute(op, to, call, { f => put_environment_variables_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3601,6 +3667,7 @@ pub fn put_identity_provider_config(req: PutIdentityProviderConfigRequest) -> Pu
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "AmplifyGen3.PutIdentityProviderConfig", method: "AmplifyGen3/PutIdentityProviderConfig", system: "aws-api", attributes: [("url.template", .Str("/apps/{AppName}/identity-provider-config"))] })
+    if distilled.Telemetry.verbose() { op.tell([("AppName", distilled.to_value(req.app_name))], ["ClientSecret"], [], []) }
     match move distilled.execute(op, to, call, { f => put_identity_provider_config_match(f) }, { res, mode => distilled.json_body<PutIdentityProviderConfigResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3647,6 +3714,7 @@ pub fn reset_cache(req: ResetCacheInput) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "AmplifyGen3.ResetCache", method: "AmplifyGen3/ResetCache", system: "aws-api", attributes: [("url.template", .Str("/runtime/reset-cache"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => reset_cache_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3700,6 +3768,7 @@ pub fn restore_branch(req: RestoreBranchRequest) -> RestoreBranchResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "AmplifyGen3.RestoreBranch", method: "AmplifyGen3/RestoreBranch", system: "aws-api", attributes: [("url.template", .Str("/branches/restore"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => restore_branch_match(f) }, { res, mode => distilled.json_body<RestoreBranchResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3754,6 +3823,7 @@ pub fn resume_backend(req: ResumeBackendRequest) -> ResumeBackendResponse
     target.push("/backend/resume")
     let call = distilled.Call { method: http.Method.Post, target, accept: "" }
     let op = described(distilled.Operation { name: "AmplifyGen3.ResumeBackend", method: "AmplifyGen3/ResumeBackend", system: "aws-api", attributes: [("url.template", .Str("/apps/{AppName}/backend/resume"))] })
+    if distilled.Telemetry.verbose() { op.tell([("AppName", distilled.to_value(req.app_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => resume_backend_match(f) }, { res, mode => distilled.json_body<ResumeBackendResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3802,6 +3872,7 @@ pub fn revoke_api_key(req: RevokeApiKeyRequest) -> RevokeApiKeyResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "AmplifyGen3.RevokeApiKey", method: "AmplifyGen3/RevokeApiKey", system: "aws-api", attributes: [("url.template", .Str("/branches/api-keys/{ApiKeyId}/revoke"))] })
+    if distilled.Telemetry.verbose() { op.tell([("ApiKeyId", distilled.to_value(req.api_key_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => revoke_api_key_match(f) }, { res, mode => distilled.json_body<RevokeApiKeyResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3846,6 +3917,7 @@ pub fn rotate_identity_provider_secret(req: RotateIdentityProviderSecretRequest)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "AmplifyGen3.RotateIdentityProviderSecret", method: "AmplifyGen3/RotateIdentityProviderSecret", system: "aws-api", attributes: [("url.template", .Str("/apps/{AppName}/identity-provider-config/secret"))] })
+    if distilled.Telemetry.verbose() { op.tell([("AppName", distilled.to_value(req.app_name))], ["ClientSecret"], [], []) }
     match move distilled.execute(op, to, call, { f => rotate_identity_provider_secret_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3889,6 +3961,7 @@ pub fn start_authorization_flow(req: StartAuthorizationFlowRequest) -> StartAuth
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "AmplifyGen3.StartAuthorizationFlow", method: "AmplifyGen3/StartAuthorizationFlow", system: "aws-api", attributes: [("url.template", .Str("/git-connections/authorization/start"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => start_authorization_flow_match(f) }, { res, mode => distilled.json_body<StartAuthorizationFlowResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3934,6 +4007,7 @@ pub fn start_cache_revalidation(req: StartCacheRevalidationInput) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "AmplifyGen3.StartCacheRevalidation", method: "AmplifyGen3/StartCacheRevalidation", system: "aws-api", attributes: [("url.template", .Str("/runtime/start-cache-revalidation"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => start_cache_revalidation_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3977,6 +4051,7 @@ pub fn tag_resource(req: TagResourceRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "AmplifyGen3.TagResource", method: "AmplifyGen3/TagResource", system: "aws-api", attributes: [("url.template", .Str("/tags/{resourceArn}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("resourceArn", distilled.to_value(req.resource_arn))], [], [], []) }
     match move distilled.execute(op, to, call, { f => tag_resource_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4015,6 +4090,7 @@ pub fn untag_resource(req: UntagResourceRequest) -> ()
     for item in req.tag_keys { distilled.push_query(mut target, "tagKeys", item) }
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "AmplifyGen3.UntagResource", method: "AmplifyGen3/UntagResource", system: "aws-api", attributes: [("url.template", .Str("/tags/{resourceArn}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("resourceArn", distilled.to_value(req.resource_arn)), ("tagKeys", distilled.to_value(req.tag_keys))], [], [], []) }
     match move distilled.execute(op, to, call, { f => untag_resource_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4065,6 +4141,7 @@ pub fn update_access_control(req: UpdateAccessControlRequest) -> UpdateAccessCon
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "AmplifyGen3.UpdateAccessControl", method: "AmplifyGen3/UpdateAccessControl", system: "aws-api", attributes: [("url.template", .Str("/apps/{AppName}/environments/{EnvironmentName}/access-control"))] })
+    if distilled.Telemetry.verbose() { op.tell([("AppName", distilled.to_value(req.app_name)), ("EnvironmentName", distilled.to_value(req.environment_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_access_control_match(f) }, { res, mode => distilled.json_body<UpdateAccessControlResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4116,6 +4193,7 @@ pub fn update_alias_routing(req: UpdateAliasRoutingRequest) -> UpdateAliasRoutin
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "AmplifyGen3.UpdateAliasRouting", method: "AmplifyGen3/UpdateAliasRouting", system: "aws-api", attributes: [("url.template", .Str("/apps/{AppName}/environments/{EnvironmentName}/aliases/{AliasName}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("AppName", distilled.to_value(req.app_name)), ("EnvironmentName", distilled.to_value(req.environment_name)), ("AliasName", distilled.to_value(req.alias_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_alias_routing_match(f) }, { res, mode => distilled.json_body<UpdateAliasRoutingResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4166,6 +4244,7 @@ pub fn update_app(req: UpdateAppRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "AmplifyGen3.UpdateApp", method: "AmplifyGen3/UpdateApp", system: "aws-api", attributes: [("url.template", .Str("/apps/{AppName}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("AppName", distilled.to_value(req.app_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_app_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4215,6 +4294,7 @@ pub fn update_domain_association(req: UpdateDomainAssociationRequest) -> UpdateD
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "AmplifyGen3.UpdateDomainAssociation", method: "AmplifyGen3/UpdateDomainAssociation", system: "aws-api", attributes: [("url.template", .Str("/apps/{AppName}/domains/{DomainName}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("AppName", distilled.to_value(req.app_name)), ("DomainName", distilled.to_value(req.domain_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_domain_association_match(f) }, { res, mode => distilled.json_body<UpdateDomainAssociationResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4272,6 +4352,7 @@ pub fn update_environment(req: UpdateEnvironmentRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "AmplifyGen3.UpdateEnvironment", method: "AmplifyGen3/UpdateEnvironment", system: "aws-api", attributes: [("url.template", .Str("/apps/{AppName}/environments/{EnvironmentName}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("AppName", distilled.to_value(req.app_name)), ("EnvironmentName", distilled.to_value(req.environment_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_environment_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4320,6 +4401,7 @@ pub fn update_integration_configuration(req: UpdateIntegrationConfigurationReque
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "AmplifyGen3.UpdateIntegrationConfiguration", method: "AmplifyGen3/UpdateIntegrationConfiguration", system: "aws-api", attributes: [("url.template", .Str("/integration-configurations/{IntegrationName}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("IntegrationName", distilled.to_value(req.integration_name))], ["Value"], [], []) }
     match move distilled.execute(op, to, call, { f => update_integration_configuration_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4367,6 +4449,7 @@ pub fn update_network_connector(req: UpdateNetworkConnectorRequest) -> UpdateNet
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "AmplifyGen3.UpdateNetworkConnector", method: "AmplifyGen3/UpdateNetworkConnector", system: "aws-api", attributes: [("url.template", .Str("/network-connectors/{NetworkConnectorName}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("NetworkConnectorName", distilled.to_value(req.network_connector_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_network_connector_match(f) }, { res, mode => distilled.json_body<UpdateNetworkConnectorResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

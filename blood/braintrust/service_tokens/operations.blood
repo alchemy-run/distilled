@@ -34,6 +34,7 @@ pub fn create_service_token(req: CreateServiceTokenRequest) -> CreateServiceToke
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Braintrust.CreateServiceToken", method: "ServiceTokens/CreateServiceToken", system: "braintrust-api", attributes: [("url.template", .Str("/v1/service_token"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], ["key"], []) }
     match move distilled.execute(op, to, call, { f => create_service_token_match(f) }, { res, mode => distilled.json_body<CreateServiceTokenOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -65,6 +66,7 @@ pub fn delete_service_token(req: DeleteServiceTokenRequest) -> ServiceToken
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Delete, target, body: content }
     let op = described(distilled.Operation { name: "Braintrust.DeleteServiceToken", method: "ServiceTokens/DeleteServiceToken", system: "braintrust-api", attributes: [("url.template", .Str("/v1/service_token"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_service_token_match(f) }, { res, mode => distilled.json_body<ServiceToken>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -91,6 +93,7 @@ pub fn delete_service_token_by_service_token_id(req: DeleteServiceTokenByService
     distilled.push_label(mut target, "service_token_id", req.service_token_id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Braintrust.DeleteServiceTokenByServiceTokenId", method: "ServiceTokens/DeleteServiceTokenByServiceTokenId", system: "braintrust-api", attributes: [("url.template", .Str("/v1/service_token/{service_token_id}")), ("braintrust.service_token_id", .Str(req.service_token_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("service_token_id", distilled.to_value(req.service_token_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_service_token_by_service_token_id_match(f) }, { res, mode => distilled.json_body<ServiceToken>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -139,6 +142,7 @@ pub fn get_service_token(req: GetServiceTokenRequest) -> GetServiceTokenResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Braintrust.GetServiceToken", method: "ServiceTokens/GetServiceToken", system: "braintrust-api", attributes: [("url.template", .Str("/v1/service_token"))] })
+    if distilled.Telemetry.verbose() { op.tell([("limit", distilled.told(req.limit)), ("starting_after", distilled.told(req.starting_after)), ("ending_before", distilled.told(req.ending_before)), ("ids", distilled.told(req.ids)), ("service_token_name", distilled.told(req.service_token_name)), ("org_name", distilled.told(req.org_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_service_token_match(f) }, { res, mode => distilled.json_body<GetServiceTokenResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -199,6 +203,7 @@ pub fn get_service_token_by_service_token_id(req: GetServiceTokenByServiceTokenI
     distilled.push_label(mut target, "service_token_id", req.service_token_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Braintrust.GetServiceTokenByServiceTokenId", method: "ServiceTokens/GetServiceTokenByServiceTokenId", system: "braintrust-api", attributes: [("url.template", .Str("/v1/service_token/{service_token_id}")), ("braintrust.service_token_id", .Str(req.service_token_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("service_token_id", distilled.to_value(req.service_token_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_service_token_by_service_token_id_match(f) }, { res, mode => distilled.json_body<ServiceToken>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -235,6 +240,7 @@ pub fn put_service_token(req: PutServiceTokenRequest) -> CreateServiceTokenOutpu
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Braintrust.PutServiceToken", method: "ServiceTokens/PutServiceToken", system: "braintrust-api", attributes: [("url.template", .Str("/v1/service_token"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], ["key"], []) }
     match move distilled.execute(op, to, call, { f => put_service_token_match(f) }, { res, mode => distilled.json_body<CreateServiceTokenOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

@@ -39,6 +39,7 @@ pub fn create_cell(req: CreateCellRequest) -> CreateCellResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Route53RecoveryReadiness.CreateCell", method: "Route53RecoveryReadiness/CreateCell", system: "aws-api", attributes: [("url.template", .Str("/cells"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_cell_match(f) }, { res, mode => distilled.json_body<CreateCellResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -83,6 +84,7 @@ pub fn create_cross_account_authorization(req: CreateCrossAccountAuthorizationRe
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Route53RecoveryReadiness.CreateCrossAccountAuthorization", method: "Route53RecoveryReadiness/CreateCrossAccountAuthorization", system: "aws-api", attributes: [("url.template", .Str("/crossaccountauthorizations"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_cross_account_authorization_match(f) }, { res, mode => distilled.json_body<CreateCrossAccountAuthorizationResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -130,6 +132,7 @@ pub fn create_readiness_check(req: CreateReadinessCheckRequest) -> CreateReadine
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Route53RecoveryReadiness.CreateReadinessCheck", method: "Route53RecoveryReadiness/CreateReadinessCheck", system: "aws-api", attributes: [("url.template", .Str("/readinesschecks"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_readiness_check_match(f) }, { res, mode => distilled.json_body<CreateReadinessCheckResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -175,6 +178,7 @@ pub fn create_recovery_group(req: CreateRecoveryGroupRequest) -> CreateRecoveryG
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Route53RecoveryReadiness.CreateRecoveryGroup", method: "Route53RecoveryReadiness/CreateRecoveryGroup", system: "aws-api", attributes: [("url.template", .Str("/recoverygroups"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_recovery_group_match(f) }, { res, mode => distilled.json_body<CreateRecoveryGroupResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -222,6 +226,7 @@ pub fn create_resource_set(req: CreateResourceSetRequest) -> CreateResourceSetRe
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Route53RecoveryReadiness.CreateResourceSet", method: "Route53RecoveryReadiness/CreateResourceSet", system: "aws-api", attributes: [("url.template", .Str("/resourcesets"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_resource_set_match(f) }, { res, mode => distilled.json_body<CreateResourceSetResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -259,6 +264,7 @@ pub fn delete_cell(req: DeleteCellRequest) -> ()
     distilled.push_label(mut target, "CellName", req.cell_name)?
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "Route53RecoveryReadiness.DeleteCell", method: "Route53RecoveryReadiness/DeleteCell", system: "aws-api", attributes: [("url.template", .Str("/cells/{CellName}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("CellName", distilled.to_value(req.cell_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_cell_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -294,6 +300,7 @@ pub fn delete_cross_account_authorization(req: DeleteCrossAccountAuthorizationRe
     distilled.push_label(mut target, "CrossAccountAuthorization", req.cross_account_authorization)?
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "Route53RecoveryReadiness.DeleteCrossAccountAuthorization", method: "Route53RecoveryReadiness/DeleteCrossAccountAuthorization", system: "aws-api", attributes: [("url.template", .Str("/crossaccountauthorizations/{CrossAccountAuthorization}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("CrossAccountAuthorization", distilled.to_value(req.cross_account_authorization))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_cross_account_authorization_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -330,6 +337,7 @@ pub fn delete_readiness_check(req: DeleteReadinessCheckRequest) -> ()
     distilled.push_label(mut target, "ReadinessCheckName", req.readiness_check_name)?
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "Route53RecoveryReadiness.DeleteReadinessCheck", method: "Route53RecoveryReadiness/DeleteReadinessCheck", system: "aws-api", attributes: [("url.template", .Str("/readinesschecks/{ReadinessCheckName}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("ReadinessCheckName", distilled.to_value(req.readiness_check_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_readiness_check_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -367,6 +375,7 @@ pub fn delete_recovery_group(req: DeleteRecoveryGroupRequest) -> ()
     distilled.push_label(mut target, "RecoveryGroupName", req.recovery_group_name)?
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "Route53RecoveryReadiness.DeleteRecoveryGroup", method: "Route53RecoveryReadiness/DeleteRecoveryGroup", system: "aws-api", attributes: [("url.template", .Str("/recoverygroups/{RecoveryGroupName}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("RecoveryGroupName", distilled.to_value(req.recovery_group_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_recovery_group_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -404,6 +413,7 @@ pub fn delete_resource_set(req: DeleteResourceSetRequest) -> ()
     distilled.push_label(mut target, "ResourceSetName", req.resource_set_name)?
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "Route53RecoveryReadiness.DeleteResourceSet", method: "Route53RecoveryReadiness/DeleteResourceSet", system: "aws-api", attributes: [("url.template", .Str("/resourcesets/{ResourceSetName}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("ResourceSetName", distilled.to_value(req.resource_set_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_resource_set_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -449,6 +459,7 @@ pub fn get_architecture_recommendations(req: GetArchitectureRecommendationsReque
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "Route53RecoveryReadiness.GetArchitectureRecommendations", method: "Route53RecoveryReadiness/GetArchitectureRecommendations", system: "aws-api", attributes: [("url.template", .Str("/recoverygroups/{RecoveryGroupName}/architectureRecommendations"))] })
+    if distilled.Telemetry.verbose() { op.tell([("maxResults", distilled.told(req.max_results)), ("nextToken", distilled.told(req.next_token)), ("RecoveryGroupName", distilled.to_value(req.recovery_group_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_architecture_recommendations_match(f) }, { res, mode => distilled.json_body<GetArchitectureRecommendationsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -488,6 +499,7 @@ pub fn get_cell(req: GetCellRequest) -> GetCellResponse
     distilled.push_label(mut target, "CellName", req.cell_name)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "Route53RecoveryReadiness.GetCell", method: "Route53RecoveryReadiness/GetCell", system: "aws-api", attributes: [("url.template", .Str("/cells/{CellName}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("CellName", distilled.to_value(req.cell_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_cell_match(f) }, { res, mode => distilled.json_body<GetCellResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -532,6 +544,7 @@ pub fn get_cell_readiness_summary(req: GetCellReadinessSummaryRequest) -> GetCel
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "Route53RecoveryReadiness.GetCellReadinessSummary", method: "Route53RecoveryReadiness/GetCellReadinessSummary", system: "aws-api", attributes: [("url.template", .Str("/cellreadiness/{CellName}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("CellName", distilled.to_value(req.cell_name)), ("maxResults", distilled.told(req.max_results)), ("nextToken", distilled.told(req.next_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_cell_readiness_summary_match(f) }, { res, mode => distilled.json_body<GetCellReadinessSummaryResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -603,6 +616,7 @@ pub fn get_readiness_check(req: GetReadinessCheckRequest) -> GetReadinessCheckRe
     distilled.push_label(mut target, "ReadinessCheckName", req.readiness_check_name)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "Route53RecoveryReadiness.GetReadinessCheck", method: "Route53RecoveryReadiness/GetReadinessCheck", system: "aws-api", attributes: [("url.template", .Str("/readinesschecks/{ReadinessCheckName}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("ReadinessCheckName", distilled.to_value(req.readiness_check_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_readiness_check_match(f) }, { res, mode => distilled.json_body<GetReadinessCheckResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -651,6 +665,7 @@ pub fn get_readiness_check_resource_status(req: GetReadinessCheckResourceStatusR
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "Route53RecoveryReadiness.GetReadinessCheckResourceStatus", method: "Route53RecoveryReadiness/GetReadinessCheckResourceStatus", system: "aws-api", attributes: [("url.template", .Str("/readinesschecks/{ReadinessCheckName}/resource/{ResourceIdentifier}/status"))] })
+    if distilled.Telemetry.verbose() { op.tell([("maxResults", distilled.told(req.max_results)), ("nextToken", distilled.told(req.next_token)), ("ReadinessCheckName", distilled.to_value(req.readiness_check_name)), ("ResourceIdentifier", distilled.to_value(req.resource_identifier))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_readiness_check_resource_status_match(f) }, { res, mode => distilled.json_body<GetReadinessCheckResourceStatusResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -731,6 +746,7 @@ pub fn get_readiness_check_status(req: GetReadinessCheckStatusRequest) -> GetRea
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "Route53RecoveryReadiness.GetReadinessCheckStatus", method: "Route53RecoveryReadiness/GetReadinessCheckStatus", system: "aws-api", attributes: [("url.template", .Str("/readinesschecks/{ReadinessCheckName}/status"))] })
+    if distilled.Telemetry.verbose() { op.tell([("maxResults", distilled.told(req.max_results)), ("nextToken", distilled.told(req.next_token)), ("ReadinessCheckName", distilled.to_value(req.readiness_check_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_readiness_check_status_match(f) }, { res, mode => distilled.json_body<GetReadinessCheckStatusResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -803,6 +819,7 @@ pub fn get_recovery_group(req: GetRecoveryGroupRequest) -> GetRecoveryGroupRespo
     distilled.push_label(mut target, "RecoveryGroupName", req.recovery_group_name)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "Route53RecoveryReadiness.GetRecoveryGroup", method: "Route53RecoveryReadiness/GetRecoveryGroup", system: "aws-api", attributes: [("url.template", .Str("/recoverygroups/{RecoveryGroupName}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("RecoveryGroupName", distilled.to_value(req.recovery_group_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_recovery_group_match(f) }, { res, mode => distilled.json_body<GetRecoveryGroupResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -847,6 +864,7 @@ pub fn get_recovery_group_readiness_summary(req: GetRecoveryGroupReadinessSummar
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "Route53RecoveryReadiness.GetRecoveryGroupReadinessSummary", method: "Route53RecoveryReadiness/GetRecoveryGroupReadinessSummary", system: "aws-api", attributes: [("url.template", .Str("/recoverygroupreadiness/{RecoveryGroupName}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("maxResults", distilled.told(req.max_results)), ("nextToken", distilled.told(req.next_token)), ("RecoveryGroupName", distilled.to_value(req.recovery_group_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_recovery_group_readiness_summary_match(f) }, { res, mode => distilled.json_body<GetRecoveryGroupReadinessSummaryResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -918,6 +936,7 @@ pub fn get_resource_set(req: GetResourceSetRequest) -> GetResourceSetResponse
     distilled.push_label(mut target, "ResourceSetName", req.resource_set_name)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "Route53RecoveryReadiness.GetResourceSet", method: "Route53RecoveryReadiness/GetResourceSet", system: "aws-api", attributes: [("url.template", .Str("/resourcesets/{ResourceSetName}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("ResourceSetName", distilled.to_value(req.resource_set_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_resource_set_match(f) }, { res, mode => distilled.json_body<GetResourceSetResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -958,6 +977,7 @@ pub fn list_cells(req: ListCellsRequest) -> ListCellsResponse
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "Route53RecoveryReadiness.ListCells", method: "Route53RecoveryReadiness/ListCells", system: "aws-api", attributes: [("url.template", .Str("/cells"))] })
+    if distilled.Telemetry.verbose() { op.tell([("maxResults", distilled.told(req.max_results)), ("nextToken", distilled.told(req.next_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_cells_match(f) }, { res, mode => distilled.json_body<ListCellsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1031,6 +1051,7 @@ pub fn list_cross_account_authorizations(req: ListCrossAccountAuthorizationsRequ
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "Route53RecoveryReadiness.ListCrossAccountAuthorizations", method: "Route53RecoveryReadiness/ListCrossAccountAuthorizations", system: "aws-api", attributes: [("url.template", .Str("/crossaccountauthorizations"))] })
+    if distilled.Telemetry.verbose() { op.tell([("maxResults", distilled.told(req.max_results)), ("nextToken", distilled.told(req.next_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_cross_account_authorizations_match(f) }, { res, mode => distilled.json_body<ListCrossAccountAuthorizationsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1104,6 +1125,7 @@ pub fn list_readiness_checks(req: ListReadinessChecksRequest) -> ListReadinessCh
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "Route53RecoveryReadiness.ListReadinessChecks", method: "Route53RecoveryReadiness/ListReadinessChecks", system: "aws-api", attributes: [("url.template", .Str("/readinesschecks"))] })
+    if distilled.Telemetry.verbose() { op.tell([("maxResults", distilled.told(req.max_results)), ("nextToken", distilled.told(req.next_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_readiness_checks_match(f) }, { res, mode => distilled.json_body<ListReadinessChecksResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1177,6 +1199,7 @@ pub fn list_recovery_groups(req: ListRecoveryGroupsRequest) -> ListRecoveryGroup
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "Route53RecoveryReadiness.ListRecoveryGroups", method: "Route53RecoveryReadiness/ListRecoveryGroups", system: "aws-api", attributes: [("url.template", .Str("/recoverygroups"))] })
+    if distilled.Telemetry.verbose() { op.tell([("maxResults", distilled.told(req.max_results)), ("nextToken", distilled.told(req.next_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_recovery_groups_match(f) }, { res, mode => distilled.json_body<ListRecoveryGroupsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1250,6 +1273,7 @@ pub fn list_resource_sets(req: ListResourceSetsRequest) -> ListResourceSetsRespo
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "Route53RecoveryReadiness.ListResourceSets", method: "Route53RecoveryReadiness/ListResourceSets", system: "aws-api", attributes: [("url.template", .Str("/resourcesets"))] })
+    if distilled.Telemetry.verbose() { op.tell([("maxResults", distilled.told(req.max_results)), ("nextToken", distilled.told(req.next_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_resource_sets_match(f) }, { res, mode => distilled.json_body<ListResourceSetsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1326,6 +1350,7 @@ pub fn list_rules(req: ListRulesRequest) -> ListRulesResponse
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "Route53RecoveryReadiness.ListRules", method: "Route53RecoveryReadiness/ListRules", system: "aws-api", attributes: [("url.template", .Str("/rules"))] })
+    if distilled.Telemetry.verbose() { op.tell([("maxResults", distilled.told(req.max_results)), ("nextToken", distilled.told(req.next_token)), ("resourceType", distilled.told(req.resource_type))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_rules_match(f) }, { res, mode => distilled.json_body<ListRulesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1392,6 +1417,7 @@ pub fn list_tags_for_resources(req: ListTagsForResourcesRequest) -> ListTagsForR
     distilled.push_label(mut target, "ResourceArn", req.resource_arn)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "Route53RecoveryReadiness.ListTagsForResources", method: "Route53RecoveryReadiness/ListTagsForResources", system: "aws-api", attributes: [("url.template", .Str("/tags/{ResourceArn}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("ResourceArn", distilled.to_value(req.resource_arn))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_tags_for_resources_match(f) }, { res, mode => distilled.json_body<ListTagsForResourcesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1429,6 +1455,7 @@ pub fn tag_resource(req: TagResourceRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Route53RecoveryReadiness.TagResource", method: "Route53RecoveryReadiness/TagResource", system: "aws-api", attributes: [("url.template", .Str("/tags/{ResourceArn}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("ResourceArn", distilled.to_value(req.resource_arn))], [], [], []) }
     match move distilled.execute(op, to, call, { f => tag_resource_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1461,6 +1488,7 @@ pub fn untag_resource(req: UntagResourceRequest) -> ()
     for item in req.tag_keys { distilled.push_query(mut target, "tagKeys", item) }
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "Route53RecoveryReadiness.UntagResource", method: "Route53RecoveryReadiness/UntagResource", system: "aws-api", attributes: [("url.template", .Str("/tags/{ResourceArn}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("ResourceArn", distilled.to_value(req.resource_arn)), ("tagKeys", distilled.to_value(req.tag_keys))], [], [], []) }
     match move distilled.execute(op, to, call, { f => untag_resource_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1502,6 +1530,7 @@ pub fn update_cell(req: UpdateCellRequest) -> UpdateCellResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Route53RecoveryReadiness.UpdateCell", method: "Route53RecoveryReadiness/UpdateCell", system: "aws-api", attributes: [("url.template", .Str("/cells/{CellName}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("CellName", distilled.to_value(req.cell_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_cell_match(f) }, { res, mode => distilled.json_body<UpdateCellResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1545,6 +1574,7 @@ pub fn update_readiness_check(req: UpdateReadinessCheckRequest) -> UpdateReadine
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Route53RecoveryReadiness.UpdateReadinessCheck", method: "Route53RecoveryReadiness/UpdateReadinessCheck", system: "aws-api", attributes: [("url.template", .Str("/readinesschecks/{ReadinessCheckName}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("ReadinessCheckName", distilled.to_value(req.readiness_check_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_readiness_check_match(f) }, { res, mode => distilled.json_body<UpdateReadinessCheckResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1588,6 +1618,7 @@ pub fn update_recovery_group(req: UpdateRecoveryGroupRequest) -> UpdateRecoveryG
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Route53RecoveryReadiness.UpdateRecoveryGroup", method: "Route53RecoveryReadiness/UpdateRecoveryGroup", system: "aws-api", attributes: [("url.template", .Str("/recoverygroups/{RecoveryGroupName}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("RecoveryGroupName", distilled.to_value(req.recovery_group_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_recovery_group_match(f) }, { res, mode => distilled.json_body<UpdateRecoveryGroupResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1632,6 +1663,7 @@ pub fn update_resource_set(req: UpdateResourceSetRequest) -> UpdateResourceSetRe
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Route53RecoveryReadiness.UpdateResourceSet", method: "Route53RecoveryReadiness/UpdateResourceSet", system: "aws-api", attributes: [("url.template", .Str("/resourcesets/{ResourceSetName}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("ResourceSetName", distilled.to_value(req.resource_set_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_resource_set_match(f) }, { res, mode => distilled.json_body<UpdateResourceSetResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

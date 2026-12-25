@@ -34,6 +34,7 @@ pub fn create_file_system(req: CreateFileSystemRequest) -> FileSystem2
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "PostHog.CreateFileSystem", method: "FileSystem/CreateFileSystem", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/file_system/")), ("posthog.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_file_system_match(f) }, { res, mode => distilled.json_body<FileSystem2>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -54,6 +55,7 @@ pub fn create_file_system_home_folder(req: CreateFileSystemHomeFolderRequest) ->
     target.push("/file_system/home_folder/")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "PostHog.CreateFileSystemHomeFolder", method: "FileSystem/CreateFileSystemHomeFolder", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/file_system/home_folder/")), ("posthog.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { res, mode => distilled.json_body<FileSystemHomeFolder>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -80,6 +82,7 @@ pub fn file_system_destroy(req: FileSystemDestroyRequest) -> ()
     }
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "PostHog.FileSystemDestroy", method: "FileSystem/FileSystemDestroy", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/file_system/{id}/")), ("posthog.project_id", .Str(req.project_id.clone())), ("posthog.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("id", distilled.to_value(req.id)), ("recursive", distilled.told(req.recursive))], [], [], []) }
     match move distilled.execute(op, to, call, { f => file_system_destroy_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -108,6 +111,7 @@ pub fn file_system_search_retrieve(req: FileSystemSearchRetrieveRequest) -> File
     distilled.push_query(mut target, "search", req.search)
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "PostHog.FileSystemSearchRetrieve", method: "FileSystem/FileSystemSearchRetrieve", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/file_system/search/")), ("posthog.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("limit", distilled.told(req.limit)), ("per_type", distilled.told(req.per_type)), ("search", distilled.to_value(req.search))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { res, mode => distilled.json_body<FileSystemRankedSearchResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -141,6 +145,7 @@ pub fn file_system_undo_delete_create(req: FileSystemUndoDeleteCreateRequest) ->
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "PostHog.FileSystemUndoDeleteCreate", method: "FileSystem/FileSystemUndoDeleteCreate", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/file_system/undo_delete/")), ("posthog.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => file_system_undo_delete_create_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -169,6 +174,7 @@ pub fn get_file_system(req: GetFileSystemRequest) -> FileSystem2
     target.push("/")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "PostHog.GetFileSystem", method: "FileSystem/GetFileSystem", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/file_system/{id}/")), ("posthog.project_id", .Str(req.project_id.clone())), ("posthog.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_file_system_match(f) }, { res, mode => distilled.json_body<FileSystem2>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -225,6 +231,7 @@ pub fn list_file_system(req: ListFileSystemRequest) -> PaginatedFileSystemList
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "PostHog.ListFileSystem", method: "FileSystem/ListFileSystem", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/file_system/")), ("posthog.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("include_content_type", distilled.told(req.include_content_type)), ("include_tags", distilled.told(req.include_tags)), ("limit", distilled.told(req.limit)), ("offset", distilled.told(req.offset)), ("parent", distilled.told(req.parent)), ("path", distilled.told(req.path)), ("ref", distilled.told(req.ref)), ("search", distilled.told(req.search)), ("tags", distilled.told(req.tags)), ("type", distilled.told(req.r#type))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_file_system_match(f) }, { res, mode => distilled.json_body<PaginatedFileSystemList>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -252,6 +259,7 @@ pub fn list_file_system_frequent(req: ListFileSystemFrequentRequest) -> Vec<File
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "PostHog.ListFileSystemFrequent", method: "FileSystem/ListFileSystemFrequent", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/file_system/frequent/")), ("posthog.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("limit", distilled.told(req.limit)), ("search", distilled.told(req.search))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { res, mode => distilled.json_body<Vec<FileSystem2>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -283,6 +291,7 @@ pub fn list_file_system_most_viewed(req: ListFileSystemMostViewedRequest) -> Vec
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "PostHog.ListFileSystemMostViewed", method: "FileSystem/ListFileSystemMostViewed", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/file_system/most_viewed/")), ("posthog.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("days", distilled.told(req.days)), ("limit", distilled.told(req.limit)), ("order_by", distilled.told(req.order_by)), ("type", distilled.told(req.r#type))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { res, mode => distilled.json_body<Vec<FileSystemMostViewed>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -318,6 +327,7 @@ pub fn update_file_system(req: UpdateFileSystemRequest) -> FileSystem2
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "PostHog.UpdateFileSystem", method: "FileSystem/UpdateFileSystem", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/file_system/{id}/")), ("posthog.project_id", .Str(req.project_id.clone())), ("posthog.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_file_system_match(f) }, { res, mode => distilled.json_body<FileSystem2>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -358,6 +368,7 @@ pub fn update_file_system_partial(req: UpdateFileSystemPartialRequest) -> FileSy
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "PostHog.UpdateFileSystemPartial", method: "FileSystem/UpdateFileSystemPartial", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/file_system/{id}/")), ("posthog.project_id", .Str(req.project_id.clone())), ("posthog.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_file_system_partial_match(f) }, { res, mode => distilled.json_body<FileSystem2>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

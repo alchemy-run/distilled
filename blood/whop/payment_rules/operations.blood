@@ -25,6 +25,7 @@ pub fn activate_payment_rule(req: ActivatePaymentRuleRequest) -> PaymentRule
     headers.push(("Idempotency-Key", distilled.idempotency_key(req.idempotency_key)?))
     let call = distilled.Call { method: http.Method.Post, target, headers }
     let op = described(distilled.Operation { name: "Whop.ActivatePaymentRule", method: "PaymentRules/ActivatePaymentRule", system: "whop-api", attributes: [("url.template", .Str("/payment_rules/{id}/activate")), ("whop.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("Idempotency-Key", distilled.told(req.idempotency_key))], [], [], []) }
     match move distilled.execute(op, to, call, { f => activate_payment_rule_match(f) }, { res, mode => distilled.json_body<PaymentRule>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -63,6 +64,7 @@ pub fn create_payment_rule(req: CreatePaymentRuleRequest) -> PaymentRule
     headers.push(("Idempotency-Key", distilled.idempotency_key(req.idempotency_key)?))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "Whop.CreatePaymentRule", method: "PaymentRules/CreatePaymentRule", system: "whop-api", attributes: [("url.template", .Str("/payment_rules"))] })
+    if distilled.Telemetry.verbose() { op.tell([("Idempotency-Key", distilled.told(req.idempotency_key))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_payment_rule_match(f) }, { res, mode => distilled.json_body<PaymentRule>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -92,6 +94,7 @@ pub fn deactivate_payment_rule(req: DeactivatePaymentRuleRequest) -> PaymentRule
     headers.push(("Idempotency-Key", distilled.idempotency_key(req.idempotency_key)?))
     let call = distilled.Call { method: http.Method.Post, target, headers }
     let op = described(distilled.Operation { name: "Whop.DeactivatePaymentRule", method: "PaymentRules/DeactivatePaymentRule", system: "whop-api", attributes: [("url.template", .Str("/payment_rules/{id}/deactivate")), ("whop.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("Idempotency-Key", distilled.told(req.idempotency_key))], [], [], []) }
     match move distilled.execute(op, to, call, { f => deactivate_payment_rule_match(f) }, { res, mode => distilled.json_body<PaymentRule>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -111,6 +114,7 @@ pub fn delete_payment_rule(req: DeletePaymentRuleRequest) -> ()
     distilled.push_label(mut target, "id", req.id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Whop.DeletePaymentRule", method: "PaymentRules/DeletePaymentRule", system: "whop-api", attributes: [("url.template", .Str("/payment_rules/{id}")), ("whop.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => whop.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail whop.api_error(found.id, failure)
@@ -131,6 +135,7 @@ pub fn get_payment_rule(req: GetPaymentRuleRequest) -> PaymentRule
     distilled.push_label(mut target, "id", req.id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Whop.GetPaymentRule", method: "PaymentRules/GetPaymentRule", system: "whop-api", attributes: [("url.template", .Str("/payment_rules/{id}")), ("whop.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_payment_rule_match(f) }, { res, mode => distilled.json_body<PaymentRule>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -152,6 +157,7 @@ pub fn get_payment_rule_check_shares(req: GetPaymentRuleCheckSharesRequest) -> P
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Whop.GetPaymentRuleCheckShares", method: "PaymentRules/GetPaymentRuleCheckShares", system: "whop-api", attributes: [("url.template", .Str("/payment_rules/check_shares"))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.told(req.account_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => whop.api_match(f) }, { res, mode => distilled.json_body<PaymentRuleCheckShares>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail whop.api_error(found.id, failure)
@@ -170,6 +176,7 @@ pub fn list_payment_rule_fields(req: ListPaymentRuleFieldsRequest) -> ListPaymen
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Whop.ListPaymentRuleFields", method: "PaymentRules/ListPaymentRuleFields", system: "whop-api", attributes: [("url.template", .Str("/payment_rules/fields"))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.told(req.account_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => whop.api_match(f) }, { res, mode => distilled.json_body<ListPaymentRuleFieldsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail whop.api_error(found.id, failure)
@@ -216,6 +223,7 @@ pub fn list_payment_rules(req: ListPaymentRulesRequest) -> ListPaymentRulesRespo
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Whop.ListPaymentRules", method: "PaymentRules/ListPaymentRules", system: "whop-api", attributes: [("url.template", .Str("/payment_rules"))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.told(req.account_id)), ("status", distilled.told(req.status)), ("action", distilled.told(req.action)), ("order", distilled.told(req.order)), ("direction", distilled.told(req.direction)), ("first", distilled.told(req.first)), ("after", distilled.told(req.after)), ("last", distilled.told(req.last)), ("before", distilled.told(req.before))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_payment_rules_match(f) }, { res, mode => distilled.json_body<ListPaymentRulesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -285,6 +293,7 @@ pub fn replace_payment_rule(req: ReplacePaymentRuleRequest) -> PaymentRule
     headers.push(("Idempotency-Key", distilled.idempotency_key(req.idempotency_key)?))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "Whop.ReplacePaymentRule", method: "PaymentRules/ReplacePaymentRule", system: "whop-api", attributes: [("url.template", .Str("/payment_rules/{id}/replace")), ("whop.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("Idempotency-Key", distilled.told(req.idempotency_key))], [], [], []) }
     match move distilled.execute(op, to, call, { f => replace_payment_rule_match(f) }, { res, mode => distilled.json_body<PaymentRule>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -313,6 +322,7 @@ pub fn update_payment_rule(req: UpdatePaymentRuleRequest) -> PaymentRule
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Whop.UpdatePaymentRule", method: "PaymentRules/UpdatePaymentRule", system: "whop-api", attributes: [("url.template", .Str("/payment_rules/{id}")), ("whop.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => whop.api_match(f) }, { res, mode => distilled.json_body<PaymentRule>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail whop.api_error(found.id, failure)

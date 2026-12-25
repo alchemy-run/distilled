@@ -39,6 +39,7 @@ pub fn cancel_projects_locations_operations(req: CancelProjectsLocationsOperatio
     let content = if data.len() == 0 { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Datamigration.CancelProjectsLocationsOperations", method: "datamigration/CancelProjectsLocationsOperations", system: "gcp-api", attributes: [("gcp.client.service", .Str("datamigration")), ("url.template", .Str("v1beta1/{+name}:cancel")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cancel_projects_locations_operations_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -93,6 +94,7 @@ pub fn create_projects_locations_connection_profiles(req: CreateProjectsLocation
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Datamigration.CreateProjectsLocationsConnectionProfiles", method: "datamigration/CreateProjectsLocationsConnectionProfiles", system: "gcp-api", attributes: [("gcp.client.service", .Str("datamigration")), ("url.template", .Str("v1beta1/{+parent}/connectionProfiles")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("parent", distilled.to_value(req.parent)), ("requestId", distilled.told(req.request_id)), ("connectionProfileId", distilled.told(req.connection_profile_id))], ["password", "rootPassword"], [], []) }
     match move distilled.execute(op, to, call, { f => create_projects_locations_connection_profiles_match(f) }, { res, mode => distilled.json_body<Operation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -156,6 +158,7 @@ pub fn create_projects_locations_migration_jobs(req: CreateProjectsLocationsMigr
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Datamigration.CreateProjectsLocationsMigrationJobs", method: "datamigration/CreateProjectsLocationsMigrationJobs", system: "gcp-api", attributes: [("gcp.client.service", .Str("datamigration")), ("url.template", .Str("v1beta1/{+parent}/migrationJobs")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("requestId", distilled.told(req.request_id)), ("parent", distilled.to_value(req.parent)), ("migrationJobId", distilled.told(req.migration_job_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_projects_locations_migration_jobs_match(f) }, { res, mode => distilled.json_body<Operation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -195,6 +198,7 @@ pub fn delete_projects_locations_connection_profiles(req: DeleteProjectsLocation
     }
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Datamigration.DeleteProjectsLocationsConnectionProfiles", method: "datamigration/DeleteProjectsLocationsConnectionProfiles", system: "gcp-api", attributes: [("gcp.client.service", .Str("datamigration")), ("url.template", .Str("v1beta1/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("force", distilled.told(req.force)), ("name", distilled.to_value(req.name)), ("requestId", distilled.told(req.request_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_projects_locations_connection_profiles_match(f) }, { res, mode => distilled.json_body<Operation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -233,6 +237,7 @@ pub fn delete_projects_locations_migration_jobs(req: DeleteProjectsLocationsMigr
     }
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Datamigration.DeleteProjectsLocationsMigrationJobs", method: "datamigration/DeleteProjectsLocationsMigrationJobs", system: "gcp-api", attributes: [("gcp.client.service", .Str("datamigration")), ("url.template", .Str("v1beta1/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("requestId", distilled.told(req.request_id)), ("name", distilled.to_value(req.name)), ("force", distilled.told(req.force))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_projects_locations_migration_jobs_match(f) }, { res, mode => distilled.json_body<Operation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -267,6 +272,7 @@ pub fn delete_projects_locations_operations(req: DeleteProjectsLocationsOperatio
     }
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Datamigration.DeleteProjectsLocationsOperations", method: "datamigration/DeleteProjectsLocationsOperations", system: "gcp-api", attributes: [("gcp.client.service", .Str("datamigration")), ("url.template", .Str("v1beta1/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_projects_locations_operations_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -309,6 +315,7 @@ pub fn generate_ssh_script_projects_locations_migration_jobs(req: GenerateSshScr
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Datamigration.GenerateSshScriptProjectsLocationsMigrationJobs", method: "datamigration/GenerateSshScriptProjectsLocationsMigrationJobs", system: "gcp-api", attributes: [("gcp.client.service", .Str("datamigration")), ("url.template", .Str("v1beta1/{+migrationJob}:generateSshScript")), ("gcp.migration_job", .Str(req.migration_job.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("migrationJob", distilled.to_value(req.migration_job))], [], [], []) }
     match move distilled.execute(op, to, call, { f => generate_ssh_script_projects_locations_migration_jobs_match(f) }, { res, mode => distilled.json_body<SshScript>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -344,6 +351,7 @@ pub fn get_iam_policy_projects_locations_connection_profiles(req: GetIamPolicyPr
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Datamigration.GetIamPolicyProjectsLocationsConnectionProfiles", method: "datamigration/GetIamPolicyProjectsLocationsConnectionProfiles", system: "gcp-api", attributes: [("gcp.client.service", .Str("datamigration")), ("url.template", .Str("v1beta1/{+resource}:getIamPolicy")), ("gcp.resource", .Str(req.resource.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("resource", distilled.to_value(req.resource)), ("options.requestedPolicyVersion", distilled.told(req.options_requested_policy_version))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_iam_policy_projects_locations_connection_profiles_match(f) }, { res, mode => distilled.json_body<Policy>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -377,6 +385,7 @@ pub fn get_iam_policy_projects_locations_migration_jobs(req: GetIamPolicyProject
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Datamigration.GetIamPolicyProjectsLocationsMigrationJobs", method: "datamigration/GetIamPolicyProjectsLocationsMigrationJobs", system: "gcp-api", attributes: [("gcp.client.service", .Str("datamigration")), ("url.template", .Str("v1beta1/{+resource}:getIamPolicy")), ("gcp.resource", .Str(req.resource.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("resource", distilled.to_value(req.resource)), ("options.requestedPolicyVersion", distilled.told(req.options_requested_policy_version))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_iam_policy_projects_locations_migration_jobs_match(f) }, { res, mode => distilled.json_body<Policy>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -405,6 +414,7 @@ pub fn get_projects_locations(req: GetProjectsLocationsRequest) -> Location
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Datamigration.GetProjectsLocations", method: "datamigration/GetProjectsLocations", system: "gcp-api", attributes: [("gcp.client.service", .Str("datamigration")), ("url.template", .Str("v1beta1/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_projects_locations_match(f) }, { res, mode => distilled.json_body<Location>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -433,6 +443,7 @@ pub fn get_projects_locations_connection_profiles(req: GetProjectsLocationsConne
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Datamigration.GetProjectsLocationsConnectionProfiles", method: "datamigration/GetProjectsLocationsConnectionProfiles", system: "gcp-api", attributes: [("gcp.client.service", .Str("datamigration")), ("url.template", .Str("v1beta1/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], ["password", "rootPassword"], []) }
     match move distilled.execute(op, to, call, { f => get_projects_locations_connection_profiles_match(f) }, { res, mode => distilled.json_body<ConnectionProfile>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -461,6 +472,7 @@ pub fn get_projects_locations_migration_jobs(req: GetProjectsLocationsMigrationJ
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Datamigration.GetProjectsLocationsMigrationJobs", method: "datamigration/GetProjectsLocationsMigrationJobs", system: "gcp-api", attributes: [("gcp.client.service", .Str("datamigration")), ("url.template", .Str("v1beta1/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_projects_locations_migration_jobs_match(f) }, { res, mode => distilled.json_body<MigrationJob>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -490,6 +502,7 @@ pub fn get_projects_locations_operations(req: GetProjectsLocationsOperationsRequ
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Datamigration.GetProjectsLocationsOperations", method: "datamigration/GetProjectsLocationsOperations", system: "gcp-api", attributes: [("gcp.client.service", .Str("datamigration")), ("url.template", .Str("v1beta1/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_projects_locations_operations_match(f) }, { res, mode => distilled.json_body<Operation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -539,6 +552,7 @@ pub fn list_projects_locations(req: ListProjectsLocationsRequest) -> ListLocatio
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Datamigration.ListProjectsLocations", method: "datamigration/ListProjectsLocations", system: "gcp-api", attributes: [("gcp.client.service", .Str("datamigration")), ("url.template", .Str("v1beta1/{+name}/locations")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("pageSize", distilled.told(req.page_size)), ("name", distilled.to_value(req.name)), ("extraLocationTypes", distilled.told(req.extra_location_types)), ("filter", distilled.told(req.filter)), ("pageToken", distilled.told(req.page_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_projects_locations_match(f) }, { res, mode => distilled.json_body<ListLocationsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -596,6 +610,7 @@ pub fn list_projects_locations_connection_profiles(req: ListProjectsLocationsCon
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Datamigration.ListProjectsLocationsConnectionProfiles", method: "datamigration/ListProjectsLocationsConnectionProfiles", system: "gcp-api", attributes: [("gcp.client.service", .Str("datamigration")), ("url.template", .Str("v1beta1/{+parent}/connectionProfiles")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("filter", distilled.told(req.filter)), ("pageSize", distilled.told(req.page_size)), ("pageToken", distilled.told(req.page_token)), ("parent", distilled.to_value(req.parent)), ("orderBy", distilled.told(req.order_by))], [], ["password", "rootPassword"], []) }
     match move distilled.execute(op, to, call, { f => list_projects_locations_connection_profiles_match(f) }, { res, mode => distilled.json_body<ListConnectionProfilesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -653,6 +668,7 @@ pub fn list_projects_locations_migration_jobs(req: ListProjectsLocationsMigratio
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Datamigration.ListProjectsLocationsMigrationJobs", method: "datamigration/ListProjectsLocationsMigrationJobs", system: "gcp-api", attributes: [("gcp.client.service", .Str("datamigration")), ("url.template", .Str("v1beta1/{+parent}/migrationJobs")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("orderBy", distilled.told(req.order_by)), ("pageSize", distilled.told(req.page_size)), ("filter", distilled.told(req.filter)), ("pageToken", distilled.told(req.page_token)), ("parent", distilled.to_value(req.parent))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_projects_locations_migration_jobs_match(f) }, { res, mode => distilled.json_body<ListMigrationJobsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -711,6 +727,7 @@ pub fn list_projects_locations_operations(req: ListProjectsLocationsOperationsRe
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Datamigration.ListProjectsLocationsOperations", method: "datamigration/ListProjectsLocationsOperations", system: "gcp-api", attributes: [("gcp.client.service", .Str("datamigration")), ("url.template", .Str("v1beta1/{+name}/operations")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("pageToken", distilled.told(req.page_token)), ("returnPartialSuccess", distilled.told(req.return_partial_success)), ("name", distilled.to_value(req.name)), ("filter", distilled.told(req.filter)), ("pageSize", distilled.told(req.page_size))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_projects_locations_operations_match(f) }, { res, mode => distilled.json_body<ListOperationsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -777,6 +794,7 @@ pub fn patch_projects_locations_connection_profiles(req: PatchProjectsLocationsC
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Datamigration.PatchProjectsLocationsConnectionProfiles", method: "datamigration/PatchProjectsLocationsConnectionProfiles", system: "gcp-api", attributes: [("gcp.client.service", .Str("datamigration")), ("url.template", .Str("v1beta1/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("requestId", distilled.told(req.request_id)), ("name", distilled.to_value(req.name)), ("updateMask", distilled.told(req.update_mask))], ["password", "rootPassword"], [], []) }
     match move distilled.execute(op, to, call, { f => patch_projects_locations_connection_profiles_match(f) }, { res, mode => distilled.json_body<Operation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -838,6 +856,7 @@ pub fn patch_projects_locations_migration_jobs(req: PatchProjectsLocationsMigrat
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Datamigration.PatchProjectsLocationsMigrationJobs", method: "datamigration/PatchProjectsLocationsMigrationJobs", system: "gcp-api", attributes: [("gcp.client.service", .Str("datamigration")), ("url.template", .Str("v1beta1/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name)), ("requestId", distilled.told(req.request_id)), ("updateMask", distilled.told(req.update_mask))], [], [], []) }
     match move distilled.execute(op, to, call, { f => patch_projects_locations_migration_jobs_match(f) }, { res, mode => distilled.json_body<Operation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -877,6 +896,7 @@ pub fn promote_projects_locations_migration_jobs(req: PromoteProjectsLocationsMi
     let content = if data.len() == 0 { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Datamigration.PromoteProjectsLocationsMigrationJobs", method: "datamigration/PromoteProjectsLocationsMigrationJobs", system: "gcp-api", attributes: [("gcp.client.service", .Str("datamigration")), ("url.template", .Str("v1beta1/{+name}:promote")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => promote_projects_locations_migration_jobs_match(f) }, { res, mode => distilled.json_body<Operation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -916,6 +936,7 @@ pub fn restart_projects_locations_migration_jobs(req: RestartProjectsLocationsMi
     let content = if data.len() == 0 { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Datamigration.RestartProjectsLocationsMigrationJobs", method: "datamigration/RestartProjectsLocationsMigrationJobs", system: "gcp-api", attributes: [("gcp.client.service", .Str("datamigration")), ("url.template", .Str("v1beta1/{+name}:restart")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => restart_projects_locations_migration_jobs_match(f) }, { res, mode => distilled.json_body<Operation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -955,6 +976,7 @@ pub fn resume_projects_locations_migration_jobs(req: ResumeProjectsLocationsMigr
     let content = if data.len() == 0 { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Datamigration.ResumeProjectsLocationsMigrationJobs", method: "datamigration/ResumeProjectsLocationsMigrationJobs", system: "gcp-api", attributes: [("gcp.client.service", .Str("datamigration")), ("url.template", .Str("v1beta1/{+name}:resume")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => resume_projects_locations_migration_jobs_match(f) }, { res, mode => distilled.json_body<Operation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -996,6 +1018,7 @@ pub fn set_iam_policy_projects_locations_connection_profiles(req: SetIamPolicyPr
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Datamigration.SetIamPolicyProjectsLocationsConnectionProfiles", method: "datamigration/SetIamPolicyProjectsLocationsConnectionProfiles", system: "gcp-api", attributes: [("gcp.client.service", .Str("datamigration")), ("url.template", .Str("v1beta1/{+resource}:setIamPolicy")), ("gcp.resource", .Str(req.resource.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("resource", distilled.to_value(req.resource))], [], [], []) }
     match move distilled.execute(op, to, call, { f => set_iam_policy_projects_locations_connection_profiles_match(f) }, { res, mode => distilled.json_body<Policy>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1037,6 +1060,7 @@ pub fn set_iam_policy_projects_locations_migration_jobs(req: SetIamPolicyProject
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Datamigration.SetIamPolicyProjectsLocationsMigrationJobs", method: "datamigration/SetIamPolicyProjectsLocationsMigrationJobs", system: "gcp-api", attributes: [("gcp.client.service", .Str("datamigration")), ("url.template", .Str("v1beta1/{+resource}:setIamPolicy")), ("gcp.resource", .Str(req.resource.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("resource", distilled.to_value(req.resource))], [], [], []) }
     match move distilled.execute(op, to, call, { f => set_iam_policy_projects_locations_migration_jobs_match(f) }, { res, mode => distilled.json_body<Policy>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1075,6 +1099,7 @@ pub fn start_projects_locations_migration_jobs(req: StartProjectsLocationsMigrat
     let content = if data.len() == 0 { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Datamigration.StartProjectsLocationsMigrationJobs", method: "datamigration/StartProjectsLocationsMigrationJobs", system: "gcp-api", attributes: [("gcp.client.service", .Str("datamigration")), ("url.template", .Str("v1beta1/{+name}:start")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => start_projects_locations_migration_jobs_match(f) }, { res, mode => distilled.json_body<Operation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1113,6 +1138,7 @@ pub fn stop_projects_locations_migration_jobs(req: StopProjectsLocationsMigratio
     let content = if data.len() == 0 { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Datamigration.StopProjectsLocationsMigrationJobs", method: "datamigration/StopProjectsLocationsMigrationJobs", system: "gcp-api", attributes: [("gcp.client.service", .Str("datamigration")), ("url.template", .Str("v1beta1/{+name}:stop")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => stop_projects_locations_migration_jobs_match(f) }, { res, mode => distilled.json_body<Operation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1155,6 +1181,7 @@ pub fn test_iam_permissions_projects_locations_connection_profiles(req: TestIamP
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Datamigration.TestIamPermissionsProjectsLocationsConnectionProfiles", method: "datamigration/TestIamPermissionsProjectsLocationsConnectionProfiles", system: "gcp-api", attributes: [("gcp.client.service", .Str("datamigration")), ("url.template", .Str("v1beta1/{+resource}:testIamPermissions")), ("gcp.resource", .Str(req.resource.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("resource", distilled.to_value(req.resource))], [], [], []) }
     match move distilled.execute(op, to, call, { f => test_iam_permissions_projects_locations_connection_profiles_match(f) }, { res, mode => distilled.json_body<TestIamPermissionsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1197,6 +1224,7 @@ pub fn test_iam_permissions_projects_locations_migration_jobs(req: TestIamPermis
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Datamigration.TestIamPermissionsProjectsLocationsMigrationJobs", method: "datamigration/TestIamPermissionsProjectsLocationsMigrationJobs", system: "gcp-api", attributes: [("gcp.client.service", .Str("datamigration")), ("url.template", .Str("v1beta1/{+resource}:testIamPermissions")), ("gcp.resource", .Str(req.resource.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("resource", distilled.to_value(req.resource))], [], [], []) }
     match move distilled.execute(op, to, call, { f => test_iam_permissions_projects_locations_migration_jobs_match(f) }, { res, mode => distilled.json_body<TestIamPermissionsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1236,6 +1264,7 @@ pub fn verify_projects_locations_migration_jobs(req: VerifyProjectsLocationsMigr
     let content = if data.len() == 0 { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Datamigration.VerifyProjectsLocationsMigrationJobs", method: "datamigration/VerifyProjectsLocationsMigrationJobs", system: "gcp-api", attributes: [("gcp.client.service", .Str("datamigration")), ("url.template", .Str("v1beta1/{+name}:verify")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => verify_projects_locations_migration_jobs_match(f) }, { res, mode => distilled.json_body<Operation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

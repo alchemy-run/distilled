@@ -20,6 +20,7 @@ pub fn get_user_toolbar_entitlement(req: GetUserToolbarEntitlementRequest) -> To
     let target: str = "/api/user/toolbar_entitlements/"
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "PostHog.GetUserToolbarEntitlement", method: "User/GetUserToolbarEntitlement", system: "posthog-api", attributes: [("url.template", .Str("/api/user/toolbar_entitlements/"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_user_toolbar_entitlement_match(f) }, { res, mode => distilled.json_body<ToolbarEntitlements>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

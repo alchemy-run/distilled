@@ -29,6 +29,7 @@ pub fn create_warehouse_view_link(req: CreateWarehouseViewLinkRequest) -> ViewLi
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "PostHog.CreateWarehouseViewLink", method: "WarehouseViewLink/CreateWarehouseViewLink", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/warehouse_view_link/")), ("posthog.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { res, mode => distilled.json_body<ViewLink>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -47,6 +48,7 @@ pub fn get_warehouse_view_link(req: GetWarehouseViewLinkRequest) -> ViewLink
     target.push("/")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "PostHog.GetWarehouseViewLink", method: "WarehouseViewLink/GetWarehouseViewLink", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/warehouse_view_link/{id}/")), ("posthog.project_id", .Str(req.project_id.clone())), ("posthog.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { res, mode => distilled.json_body<ViewLink>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -72,6 +74,7 @@ pub fn list_warehouse_view_link(req: ListWarehouseViewLinkRequest) -> PaginatedV
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "PostHog.ListWarehouseViewLink", method: "WarehouseViewLink/ListWarehouseViewLink", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/warehouse_view_link/")), ("posthog.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("limit", distilled.told(req.limit)), ("offset", distilled.told(req.offset)), ("search", distilled.told(req.search))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { res, mode => distilled.json_body<PaginatedViewLinkList>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -102,6 +105,7 @@ pub fn update_warehouse_view_link(req: UpdateWarehouseViewLinkRequest) -> ViewLi
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "PostHog.UpdateWarehouseViewLink", method: "WarehouseViewLink/UpdateWarehouseViewLink", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/warehouse_view_link/{id}/")), ("posthog.project_id", .Str(req.project_id.clone())), ("posthog.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { res, mode => distilled.json_body<ViewLink>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -132,6 +136,7 @@ pub fn update_warehouse_view_link_partial(req: UpdateWarehouseViewLinkPartialReq
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "PostHog.UpdateWarehouseViewLinkPartial", method: "WarehouseViewLink/UpdateWarehouseViewLinkPartial", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/warehouse_view_link/{id}/")), ("posthog.project_id", .Str(req.project_id.clone())), ("posthog.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { res, mode => distilled.json_body<ViewLink>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -150,6 +155,7 @@ pub fn warehouse_view_link_destroy(req: WarehouseViewLinkDestroyRequest) -> ()
     target.push("/")
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "PostHog.WarehouseViewLinkDestroy", method: "WarehouseViewLink/WarehouseViewLinkDestroy", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/warehouse_view_link/{id}/")), ("posthog.project_id", .Str(req.project_id.clone())), ("posthog.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -180,6 +186,7 @@ pub fn warehouse_view_link_validate_create(req: WarehouseViewLinkValidateCreateR
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "PostHog.WarehouseViewLinkValidateCreate", method: "WarehouseViewLink/WarehouseViewLinkValidateCreate", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/warehouse_view_link/validate/")), ("posthog.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => warehouse_view_link_validate_create_match(f) }, { res, mode => distilled.json_body<ViewLinkValidationResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

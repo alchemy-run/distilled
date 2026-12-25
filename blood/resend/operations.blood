@@ -41,6 +41,7 @@ pub fn add_inbox_thread_labels(req: AddInboxThreadLabelsRequest) -> InboxThreadL
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Resend.AddInboxThreadLabels", method: "Resend/AddInboxThreadLabels", system: "resend-api", attributes: [("url.template", .Str("/inboxes/{inbox_id}/threads/{thread_id}/labels")), ("resend.inbox_id", .Str(req.inbox_id.clone())), ("resend.thread_id", .Str(req.thread_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("inbox_id", distilled.to_value(req.inbox_id)), ("thread_id", distilled.to_value(req.thread_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => add_inbox_thread_labels_match(f) }, { res, mode => distilled.json_body<InboxThreadLabelList>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -73,6 +74,7 @@ pub fn add_suppression(req: AddSuppressionRequest) -> CreateSuppressionResponseS
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Resend.AddSuppression", method: "Resend/AddSuppression", system: "resend-api", attributes: [("url.template", .Str("/suppressions"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => add_suppression_match(f) }, { res, mode => distilled.json_body<CreateSuppressionResponseSuccess>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -102,6 +104,7 @@ pub fn batch_add_suppressions(req: BatchAddSuppressionsRequest) -> BatchAddSuppr
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Resend.BatchAddSuppressions", method: "Resend/BatchAddSuppressions", system: "resend-api", attributes: [("url.template", .Str("/suppressions/batch/add"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => batch_add_suppressions_match(f) }, { res, mode => distilled.json_body<BatchAddSuppressionsResponseSuccess>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -126,6 +129,7 @@ pub fn batch_delete_suppressions(req: BatchDeleteSuppressionsRequest) -> BatchRe
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Resend.BatchDeleteSuppressions", method: "Resend/BatchDeleteSuppressions", system: "resend-api", attributes: [("url.template", .Str("/suppressions/batch/remove"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => resend.api_match(f) }, { res, mode => distilled.json_body<BatchRemoveSuppressionsResponseSuccess>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail resend.api_error(found.id, failure)
@@ -155,6 +159,7 @@ pub fn cancel_automation_run(req: CancelAutomationRunRequest) -> CancelAutomatio
     target.push("/cancel")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Resend.CancelAutomationRun", method: "Resend/CancelAutomationRun", system: "resend-api", attributes: [("url.template", .Str("/automations/{automation_id}/runs/{run_id}/cancel")), ("resend.automation_id", .Str(req.automation_id.clone())), ("resend.run_id", .Str(req.run_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("automation_id", distilled.to_value(req.automation_id)), ("run_id", distilled.to_value(req.run_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cancel_automation_run_match(f) }, { res, mode => distilled.json_body<CancelAutomationRunResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -185,6 +190,7 @@ pub fn cancel_broadcast(req: CancelBroadcastRequest) -> CancelBroadcastResponseS
     target.push("/cancel")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Resend.CancelBroadcast", method: "Resend/CancelBroadcast", system: "resend-api", attributes: [("url.template", .Str("/broadcasts/{id}/cancel")), ("resend.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cancel_broadcast_match(f) }, { res, mode => distilled.json_body<CancelBroadcastResponseSuccess>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -213,6 +219,7 @@ pub fn cancel_email(req: CancelEmailRequest) -> UpdateEmailResponse
     target.push("/cancel")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Resend.CancelEmail", method: "Resend/CancelEmail", system: "resend-api", attributes: [("url.template", .Str("/emails/{email_id}/cancel")), ("resend.email_id", .Str(req.email_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("email_id", distilled.to_value(req.email_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cancel_email_match(f) }, { res, mode => distilled.json_body<UpdateEmailResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -245,6 +252,7 @@ pub fn create_api_key(req: CreateApiKeyRequest) -> CreateApiKeyResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Resend.CreateApiKey", method: "Resend/CreateApiKey", system: "resend-api", attributes: [("url.template", .Str("/api-keys"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], ["token"], []) }
     match move distilled.execute(op, to, call, { f => create_api_key_match(f) }, { res, mode => distilled.json_body<CreateApiKeyResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -277,6 +285,7 @@ pub fn create_automation(req: CreateAutomationRequest) -> CreateAutomationRespon
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Resend.CreateAutomation", method: "Resend/CreateAutomation", system: "resend-api", attributes: [("url.template", .Str("/automations"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_automation_match(f) }, { res, mode => distilled.json_body<CreateAutomationResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -321,6 +330,7 @@ pub fn create_broadcast(req: CreateBroadcastRequest) -> CreateBroadcastResponseS
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Resend.CreateBroadcast", method: "Resend/CreateBroadcast", system: "resend-api", attributes: [("url.template", .Str("/broadcasts"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_broadcast_match(f) }, { res, mode => distilled.json_body<CreateBroadcastResponseSuccess>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -359,6 +369,7 @@ pub fn create_contact(req: CreateContactRequest) -> CreateContactResponseSuccess
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Resend.CreateContact", method: "Resend/CreateContact", system: "resend-api", attributes: [("url.template", .Str("/contacts"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_contact_match(f) }, { res, mode => distilled.json_body<CreateContactResponseSuccess>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -400,6 +411,7 @@ pub fn create_contact_import(req: CreateContactImportRequest) -> CreateContactIm
     headers.push(("Content-Type", content_type))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "Resend.CreateContactImport", method: "Resend/CreateContactImport", system: "resend-api", attributes: [("url.template", .Str("/contacts/imports"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_contact_import_match(f) }, { res, mode => distilled.json_body<CreateContactImportResponseSuccess>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -431,6 +443,7 @@ pub fn create_contact_property(req: CreateContactPropertyRequest) -> CreateConta
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Resend.CreateContactProperty", method: "Resend/CreateContactProperty", system: "resend-api", attributes: [("url.template", .Str("/contact-properties"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_contact_property_match(f) }, { res, mode => distilled.json_body<CreateContactPropertyResponseSuccess>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -469,6 +482,7 @@ pub fn create_domain(req: CreateDomainRequest) -> CreateDomainResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Resend.CreateDomain", method: "Resend/CreateDomain", system: "resend-api", attributes: [("url.template", .Str("/domains"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_domain_match(f) }, { res, mode => distilled.json_body<CreateDomainResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -510,6 +524,7 @@ pub fn create_domain_claim(req: CreateDomainClaimRequest) -> DomainClaim
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Resend.CreateDomainClaim", method: "Resend/CreateDomainClaim", system: "resend-api", attributes: [("url.template", .Str("/domains/claim"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_domain_claim_match(f) }, { res, mode => distilled.json_body<DomainClaim>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -565,6 +580,7 @@ pub fn create_email(req: CreateEmailRequest) -> SendEmailResponse
     headers.push(("Idempotency-Key", distilled.idempotency_key(req.idempotency_key)?))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "Resend.CreateEmail", method: "Resend/CreateEmail", system: "resend-api", attributes: [("url.template", .Str("/emails"))] })
+    if distilled.Telemetry.verbose() { op.tell([("Idempotency-Key", distilled.told(req.idempotency_key))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_email_match(f) }, { res, mode => distilled.json_body<SendEmailResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -614,6 +630,7 @@ pub fn create_email_batch(req: CreateEmailBatchRequest) -> CreateBatchEmailsResp
     }
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "Resend.CreateEmailBatch", method: "Resend/CreateEmailBatch", system: "resend-api", attributes: [("url.template", .Str("/emails/batch"))] })
+    if distilled.Telemetry.verbose() { op.tell([("Idempotency-Key", distilled.told(req.idempotency_key)), ("x-batch-validation", distilled.told(req.batch_validation))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_email_batch_match(f) }, { res, mode => distilled.json_body<CreateBatchEmailsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -651,6 +668,7 @@ pub fn create_event(req: CreateEventRequest) -> CreateEventResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Resend.CreateEvent", method: "Resend/CreateEvent", system: "resend-api", attributes: [("url.template", .Str("/events"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_event_match(f) }, { res, mode => distilled.json_body<CreateEventResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -692,6 +710,7 @@ pub fn create_inbox(req: CreateInboxRequest) -> CreateInboxResponseSuccess
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Resend.CreateInbox", method: "Resend/CreateInbox", system: "resend-api", attributes: [("url.template", .Str("/inboxes"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_inbox_match(f) }, { res, mode => distilled.json_body<CreateInboxResponseSuccess>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -759,6 +778,7 @@ pub fn create_inbox_draft(req: CreateInboxDraftRequest) -> CreateInboxDraftRespo
     headers.push(("Idempotency-Key", distilled.idempotency_key(req.idempotency_key)?))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "Resend.CreateInboxDraft", method: "Resend/CreateInboxDraft", system: "resend-api", attributes: [("url.template", .Str("/inboxes/{inbox_id}/drafts")), ("resend.inbox_id", .Str(req.inbox_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("inbox_id", distilled.to_value(req.inbox_id)), ("Idempotency-Key", distilled.told(req.idempotency_key))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_inbox_draft_match(f) }, { res, mode => distilled.json_body<CreateInboxDraftResponseSuccess>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -803,6 +823,7 @@ pub fn create_inbox_label(req: CreateInboxLabelRequest) -> CreateInboxLabelRespo
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Resend.CreateInboxLabel", method: "Resend/CreateInboxLabel", system: "resend-api", attributes: [("url.template", .Str("/inboxes/{inbox_id}/labels")), ("resend.inbox_id", .Str(req.inbox_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("inbox_id", distilled.to_value(req.inbox_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_inbox_label_match(f) }, { res, mode => distilled.json_body<CreateInboxLabelResponseSuccess>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -834,6 +855,7 @@ pub fn create_segment(req: CreateSegmentRequest) -> CreateSegmentResponseSuccess
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Resend.CreateSegment", method: "Resend/CreateSegment", system: "resend-api", attributes: [("url.template", .Str("/segments"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_segment_match(f) }, { res, mode => distilled.json_body<CreateSegmentResponseSuccess>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -870,6 +892,7 @@ pub fn create_template(req: CreateTemplateRequest) -> CreateTemplateResponseSucc
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Resend.CreateTemplate", method: "Resend/CreateTemplate", system: "resend-api", attributes: [("url.template", .Str("/templates"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_template_match(f) }, { res, mode => distilled.json_body<CreateTemplateResponseSuccess>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -902,6 +925,7 @@ pub fn create_topic(req: CreateTopicRequest) -> CreateTopicResponseSuccess
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Resend.CreateTopic", method: "Resend/CreateTopic", system: "resend-api", attributes: [("url.template", .Str("/topics"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_topic_match(f) }, { res, mode => distilled.json_body<CreateTopicResponseSuccess>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -932,6 +956,7 @@ pub fn create_webhook(req: CreateWebhookRequest) -> CreateWebhookResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Resend.CreateWebhook", method: "Resend/CreateWebhook", system: "resend-api", attributes: [("url.template", .Str("/webhooks"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], ["signing_secret"], []) }
     match move distilled.execute(op, to, call, { f => create_webhook_match(f) }, { res, mode => distilled.json_body<CreateWebhookResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -957,6 +982,7 @@ pub fn delete_api_key(req: DeleteApiKeyRequest) -> DeleteApiKeyResponse
     distilled.push_label(mut target, "api_key_id", req.api_key_id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Resend.DeleteApiKey", method: "Resend/DeleteApiKey", system: "resend-api", attributes: [("url.template", .Str("/api-keys/{api_key_id}")), ("resend.api_key_id", .Str(req.api_key_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("api_key_id", distilled.to_value(req.api_key_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_api_key_match(f) }, { res, mode => distilled.json_body<DeleteApiKeyResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -982,6 +1008,7 @@ pub fn delete_automation(req: DeleteAutomationRequest) -> DeleteAutomationRespon
     distilled.push_label(mut target, "automation_id", req.automation_id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Resend.DeleteAutomation", method: "Resend/DeleteAutomation", system: "resend-api", attributes: [("url.template", .Str("/automations/{automation_id}")), ("resend.automation_id", .Str(req.automation_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("automation_id", distilled.to_value(req.automation_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_automation_match(f) }, { res, mode => distilled.json_body<DeleteAutomationResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1008,6 +1035,7 @@ pub fn delete_broadcast(req: DeleteBroadcastRequest) -> RemoveBroadcastResponseS
     distilled.push_label(mut target, "id", req.id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Resend.DeleteBroadcast", method: "Resend/DeleteBroadcast", system: "resend-api", attributes: [("url.template", .Str("/broadcasts/{id}")), ("resend.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_broadcast_match(f) }, { res, mode => distilled.json_body<RemoveBroadcastResponseSuccess>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1034,6 +1062,7 @@ pub fn delete_contact(req: DeleteContactRequest) -> RemoveContactResponseSuccess
     distilled.push_label(mut target, "id", req.id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Resend.DeleteContact", method: "Resend/DeleteContact", system: "resend-api", attributes: [("url.template", .Str("/contacts/{id}")), ("resend.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_contact_match(f) }, { res, mode => distilled.json_body<RemoveContactResponseSuccess>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1058,6 +1087,7 @@ pub fn delete_contact_property(req: DeleteContactPropertyRequest) -> RemoveConta
     distilled.push_label(mut target, "id", req.id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Resend.DeleteContactProperty", method: "Resend/DeleteContactProperty", system: "resend-api", attributes: [("url.template", .Str("/contact-properties/{id}")), ("resend.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_contact_property_match(f) }, { res, mode => distilled.json_body<RemoveContactPropertyResponseSuccess>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1087,6 +1117,7 @@ pub fn delete_contact_segment(req: DeleteContactSegmentRequest) -> RemoveContact
     distilled.push_label(mut target, "segment_id", req.segment_id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Resend.DeleteContactSegment", method: "Resend/DeleteContactSegment", system: "resend-api", attributes: [("url.template", .Str("/contacts/{contact_id}/segments/{segment_id}")), ("resend.contact_id", .Str(req.contact_id.clone())), ("resend.segment_id", .Str(req.segment_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("contact_id", distilled.to_value(req.contact_id)), ("segment_id", distilled.to_value(req.segment_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_contact_segment_match(f) }, { res, mode => distilled.json_body<RemoveContactFromSegmentResponseSuccess>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1113,6 +1144,7 @@ pub fn delete_domain(req: DeleteDomainRequest) -> DeleteDomainResponse
     distilled.push_label(mut target, "domain_id", req.domain_id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Resend.DeleteDomain", method: "Resend/DeleteDomain", system: "resend-api", attributes: [("url.template", .Str("/domains/{domain_id}")), ("resend.domain_id", .Str(req.domain_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("domain_id", distilled.to_value(req.domain_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_domain_match(f) }, { res, mode => distilled.json_body<DeleteDomainResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1138,6 +1170,7 @@ pub fn delete_event(req: DeleteEventRequest) -> RemoveEventResponse
     distilled.push_label(mut target, "identifier", req.identifier)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Resend.DeleteEvent", method: "Resend/DeleteEvent", system: "resend-api", attributes: [("url.template", .Str("/events/{identifier}")), ("resend.identifier", .Str(req.identifier.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("identifier", distilled.to_value(req.identifier))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_event_match(f) }, { res, mode => distilled.json_body<RemoveEventResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1164,6 +1197,7 @@ pub fn delete_inbox(req: DeleteInboxRequest) -> RemoveInboxResponseSuccess
     distilled.push_label(mut target, "inbox_id", req.inbox_id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Resend.DeleteInbox", method: "Resend/DeleteInbox", system: "resend-api", attributes: [("url.template", .Str("/inboxes/{inbox_id}")), ("resend.inbox_id", .Str(req.inbox_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("inbox_id", distilled.to_value(req.inbox_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_inbox_match(f) }, { res, mode => distilled.json_body<RemoveInboxResponseSuccess>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1193,6 +1227,7 @@ pub fn delete_inbox_draft(req: DeleteInboxDraftRequest) -> RemoveInboxDraftRespo
     distilled.push_label(mut target, "draft_id", req.draft_id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Resend.DeleteInboxDraft", method: "Resend/DeleteInboxDraft", system: "resend-api", attributes: [("url.template", .Str("/inboxes/{inbox_id}/drafts/{draft_id}")), ("resend.inbox_id", .Str(req.inbox_id.clone())), ("resend.draft_id", .Str(req.draft_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("inbox_id", distilled.to_value(req.inbox_id)), ("draft_id", distilled.to_value(req.draft_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_inbox_draft_match(f) }, { res, mode => distilled.json_body<RemoveInboxDraftResponseSuccess>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1224,6 +1259,7 @@ pub fn delete_inbox_label(req: DeleteInboxLabelRequest) -> RemoveInboxLabelRespo
     distilled.push_label(mut target, "label_id", req.label_id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Resend.DeleteInboxLabel", method: "Resend/DeleteInboxLabel", system: "resend-api", attributes: [("url.template", .Str("/inboxes/{inbox_id}/labels/{label_id}")), ("resend.inbox_id", .Str(req.inbox_id.clone())), ("resend.label_id", .Str(req.label_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("inbox_id", distilled.to_value(req.inbox_id)), ("label_id", distilled.to_value(req.label_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_inbox_label_match(f) }, { res, mode => distilled.json_body<RemoveInboxLabelResponseSuccess>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1256,6 +1292,7 @@ pub fn delete_inbox_thread(req: DeleteInboxThreadRequest) -> RemoveInboxThreadRe
     distilled.push_label(mut target, "thread_id", req.thread_id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Resend.DeleteInboxThread", method: "Resend/DeleteInboxThread", system: "resend-api", attributes: [("url.template", .Str("/inboxes/{inbox_id}/threads/{thread_id}")), ("resend.inbox_id", .Str(req.inbox_id.clone())), ("resend.thread_id", .Str(req.thread_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("inbox_id", distilled.to_value(req.inbox_id)), ("thread_id", distilled.to_value(req.thread_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_inbox_thread_match(f) }, { res, mode => distilled.json_body<RemoveInboxThreadResponseSuccess>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1295,6 +1332,7 @@ pub fn delete_inbox_thread_label(req: DeleteInboxThreadLabelRequest) -> InboxThr
     distilled.push_label(mut target, "label_id", req.label_id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Resend.DeleteInboxThreadLabel", method: "Resend/DeleteInboxThreadLabel", system: "resend-api", attributes: [("url.template", .Str("/inboxes/{inbox_id}/threads/{thread_id}/labels/{label_id}")), ("resend.inbox_id", .Str(req.inbox_id.clone())), ("resend.thread_id", .Str(req.thread_id.clone())), ("resend.label_id", .Str(req.label_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("inbox_id", distilled.to_value(req.inbox_id)), ("thread_id", distilled.to_value(req.thread_id)), ("label_id", distilled.to_value(req.label_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_inbox_thread_label_match(f) }, { res, mode => distilled.json_body<InboxThreadLabelList>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1323,6 +1361,7 @@ pub fn delete_segment(req: DeleteSegmentRequest) -> RemoveSegmentResponseSuccess
     distilled.push_label(mut target, "id", req.id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Resend.DeleteSegment", method: "Resend/DeleteSegment", system: "resend-api", attributes: [("url.template", .Str("/segments/{id}")), ("resend.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_segment_match(f) }, { res, mode => distilled.json_body<RemoveSegmentResponseSuccess>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1349,6 +1388,7 @@ pub fn delete_suppression(req: DeleteSuppressionRequest) -> RemoveSuppressionRes
     distilled.push_label(mut target, "suppression", req.suppression)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Resend.DeleteSuppression", method: "Resend/DeleteSuppression", system: "resend-api", attributes: [("url.template", .Str("/suppressions/{suppression}")), ("resend.suppression", .Str(req.suppression.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("suppression", distilled.to_value(req.suppression))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_suppression_match(f) }, { res, mode => distilled.json_body<RemoveSuppressionResponseSuccess>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1374,6 +1414,7 @@ pub fn delete_template(req: DeleteTemplateRequest) -> RemoveTemplateResponseSucc
     distilled.push_label(mut target, "id", req.id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Resend.DeleteTemplate", method: "Resend/DeleteTemplate", system: "resend-api", attributes: [("url.template", .Str("/templates/{id}")), ("resend.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_template_match(f) }, { res, mode => distilled.json_body<RemoveTemplateResponseSuccess>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1399,6 +1440,7 @@ pub fn delete_topic(req: DeleteTopicRequest) -> RemoveTopicResponseSuccess
     distilled.push_label(mut target, "id", req.id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Resend.DeleteTopic", method: "Resend/DeleteTopic", system: "resend-api", attributes: [("url.template", .Str("/topics/{id}")), ("resend.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_topic_match(f) }, { res, mode => distilled.json_body<RemoveTopicResponseSuccess>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1424,6 +1466,7 @@ pub fn delete_webhook(req: DeleteWebhookRequest) -> DeleteWebhookResponse
     distilled.push_label(mut target, "webhook_id", req.webhook_id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Resend.DeleteWebhook", method: "Resend/DeleteWebhook", system: "resend-api", attributes: [("url.template", .Str("/webhooks/{webhook_id}")), ("resend.webhook_id", .Str(req.webhook_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("webhook_id", distilled.to_value(req.webhook_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_webhook_match(f) }, { res, mode => distilled.json_body<DeleteWebhookResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1446,6 +1489,7 @@ pub fn domains_get_connect_link(req: DomainsGetConnectLinkRequest) -> DomainConn
     target.push("/connect-link")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Resend.DomainsGetConnectLink", method: "Resend/DomainsGetConnectLink", system: "resend-api", attributes: [("url.template", .Str("/domains/{domain_id}/connect-link")), ("resend.domain_id", .Str(req.domain_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("domain_id", distilled.to_value(req.domain_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => resend.api_match(f) }, { res, mode => distilled.json_body<DomainConnectLinkResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail resend.api_error(found.id, failure)
@@ -1470,6 +1514,7 @@ pub fn duplicate_automation(req: DuplicateAutomationRequest) -> DuplicateAutomat
     target.push("/duplicate")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Resend.DuplicateAutomation", method: "Resend/DuplicateAutomation", system: "resend-api", attributes: [("url.template", .Str("/automations/{automation_id}/duplicate")), ("resend.automation_id", .Str(req.automation_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("automation_id", distilled.to_value(req.automation_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => duplicate_automation_match(f) }, { res, mode => distilled.json_body<DuplicateAutomationResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1498,6 +1543,7 @@ pub fn duplicate_broadcast(req: DuplicateBroadcastRequest) -> DuplicateBroadcast
     target.push("/duplicate")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Resend.DuplicateBroadcast", method: "Resend/DuplicateBroadcast", system: "resend-api", attributes: [("url.template", .Str("/broadcasts/{id}/duplicate")), ("resend.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => duplicate_broadcast_match(f) }, { res, mode => distilled.json_body<DuplicateBroadcastResponseSuccess>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1524,6 +1570,7 @@ pub fn duplicate_template(req: DuplicateTemplateRequest) -> DuplicateTemplateRes
     target.push("/duplicate")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Resend.DuplicateTemplate", method: "Resend/DuplicateTemplate", system: "resend-api", attributes: [("url.template", .Str("/templates/{id}/duplicate")), ("resend.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => duplicate_template_match(f) }, { res, mode => distilled.json_body<DuplicateTemplateResponseSuccess>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1564,6 +1611,7 @@ pub fn enable_domain_forge(req: EnableDomainForgeRequest) -> Domain
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Resend.EnableDomainForge", method: "Resend/EnableDomainForge", system: "resend-api", attributes: [("url.template", .Str("/domains/{domain_id}/forge")), ("resend.domain_id", .Str(req.domain_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("domain_id", distilled.to_value(req.domain_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => enable_domain_forge_match(f) }, { res, mode => distilled.json_body<Domain>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1631,6 +1679,7 @@ pub fn forward_inbox_thread_email(req: ForwardInboxThreadEmailRequest) -> Forwar
     headers.push(("Idempotency-Key", distilled.idempotency_key(req.idempotency_key)?))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "Resend.ForwardInboxThreadEmail", method: "Resend/ForwardInboxThreadEmail", system: "resend-api", attributes: [("url.template", .Str("/inboxes/{inbox_id}/threads/{thread_id}/emails/{email_id}/forward")), ("resend.inbox_id", .Str(req.inbox_id.clone())), ("resend.thread_id", .Str(req.thread_id.clone())), ("resend.email_id", .Str(req.email_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("inbox_id", distilled.to_value(req.inbox_id)), ("thread_id", distilled.to_value(req.thread_id)), ("email_id", distilled.to_value(req.email_id)), ("Idempotency-Key", distilled.told(req.idempotency_key))], [], [], []) }
     match move distilled.execute(op, to, call, { f => forward_inbox_thread_email_match(f) }, { res, mode => distilled.json_body<ForwardInboxThreadEmailResponseSuccess>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1666,6 +1715,7 @@ pub fn get_automation(req: GetAutomationRequest) -> Automation
     distilled.push_label(mut target, "automation_id", req.automation_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Resend.GetAutomation", method: "Resend/GetAutomation", system: "resend-api", attributes: [("url.template", .Str("/automations/{automation_id}")), ("resend.automation_id", .Str(req.automation_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("automation_id", distilled.to_value(req.automation_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_automation_match(f) }, { res, mode => distilled.json_body<Automation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1695,6 +1745,7 @@ pub fn get_automation_run(req: GetAutomationRunRequest) -> AutomationRun
     distilled.push_label(mut target, "run_id", req.run_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Resend.GetAutomationRun", method: "Resend/GetAutomationRun", system: "resend-api", attributes: [("url.template", .Str("/automations/{automation_id}/runs/{run_id}")), ("resend.automation_id", .Str(req.automation_id.clone())), ("resend.run_id", .Str(req.run_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("automation_id", distilled.to_value(req.automation_id)), ("run_id", distilled.to_value(req.run_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_automation_run_match(f) }, { res, mode => distilled.json_body<AutomationRun>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1721,6 +1772,7 @@ pub fn get_broadcast(req: GetBroadcastRequest) -> GetBroadcastResponseSuccess
     distilled.push_label(mut target, "id", req.id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Resend.GetBroadcast", method: "Resend/GetBroadcast", system: "resend-api", attributes: [("url.template", .Str("/broadcasts/{id}")), ("resend.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_broadcast_match(f) }, { res, mode => distilled.json_body<GetBroadcastResponseSuccess>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1746,6 +1798,7 @@ pub fn get_contact(req: GetContactRequest) -> GetContactResponseSuccess
     distilled.push_label(mut target, "id", req.id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Resend.GetContact", method: "Resend/GetContact", system: "resend-api", attributes: [("url.template", .Str("/contacts/{id}")), ("resend.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_contact_match(f) }, { res, mode => distilled.json_body<GetContactResponseSuccess>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1770,6 +1823,7 @@ pub fn get_contact_import(req: GetContactImportRequest) -> GetContactImportRespo
     distilled.push_label(mut target, "id", req.id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Resend.GetContactImport", method: "Resend/GetContactImport", system: "resend-api", attributes: [("url.template", .Str("/contacts/imports/{id}")), ("resend.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_contact_import_match(f) }, { res, mode => distilled.json_body<GetContactImportResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1794,6 +1848,7 @@ pub fn get_contact_property(req: GetContactPropertyRequest) -> GetContactPropert
     distilled.push_label(mut target, "id", req.id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Resend.GetContactProperty", method: "Resend/GetContactProperty", system: "resend-api", attributes: [("url.template", .Str("/contact-properties/{id}")), ("resend.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_contact_property_match(f) }, { res, mode => distilled.json_body<GetContactPropertyResponseSuccess>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1819,6 +1874,7 @@ pub fn get_domain(req: GetDomainRequest) -> Domain
     distilled.push_label(mut target, "domain_id", req.domain_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Resend.GetDomain", method: "Resend/GetDomain", system: "resend-api", attributes: [("url.template", .Str("/domains/{domain_id}")), ("resend.domain_id", .Str(req.domain_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("domain_id", distilled.to_value(req.domain_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_domain_match(f) }, { res, mode => distilled.json_body<Domain>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1847,6 +1903,7 @@ pub fn get_domain_claim(req: GetDomainClaimRequest) -> DomainClaim
     target.push("/claim")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Resend.GetDomainClaim", method: "Resend/GetDomainClaim", system: "resend-api", attributes: [("url.template", .Str("/domains/{domain_id}/claim")), ("resend.domain_id", .Str(req.domain_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("domain_id", distilled.to_value(req.domain_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_domain_claim_match(f) }, { res, mode => distilled.json_body<DomainClaim>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1873,6 +1930,7 @@ pub fn get_email(req: GetEmailRequest) -> Email
     distilled.push_label(mut target, "email_id", req.email_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Resend.GetEmail", method: "Resend/GetEmail", system: "resend-api", attributes: [("url.template", .Str("/emails/{email_id}")), ("resend.email_id", .Str(req.email_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("email_id", distilled.to_value(req.email_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_email_match(f) }, { res, mode => distilled.json_body<Email>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1902,6 +1960,7 @@ pub fn get_email_attachment(req: GetEmailAttachmentRequest) -> RetrievedAttachme
     distilled.push_label(mut target, "attachment_id", req.attachment_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Resend.GetEmailAttachment", method: "Resend/GetEmailAttachment", system: "resend-api", attributes: [("url.template", .Str("/emails/{email_id}/attachments/{attachment_id}")), ("resend.email_id", .Str(req.email_id.clone())), ("resend.attachment_id", .Str(req.attachment_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("email_id", distilled.to_value(req.email_id)), ("attachment_id", distilled.to_value(req.attachment_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_email_attachment_match(f) }, { res, mode => distilled.json_body<RetrievedAttachment>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1957,6 +2016,7 @@ pub fn get_email_metrics(req: GetEmailMetricsRequest) -> GetEmailsMetricsRespons
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Resend.GetEmailMetrics", method: "Resend/GetEmailMetrics", system: "resend-api", attributes: [("url.template", .Str("/emails/metrics"))] })
+    if distilled.Telemetry.verbose() { op.tell([("start_date", distilled.told(req.start_date)), ("end_date", distilled.told(req.end_date)), ("timezone", distilled.told(req.timezone)), ("granularity", distilled.told(req.granularity)), ("metrics", distilled.told(req.metrics)), ("dimensions", distilled.told(req.dimensions)), ("domain_id", distilled.told(req.domain_id)), ("email_id", distilled.told(req.email_id)), ("broadcast_id", distilled.told(req.broadcast_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => resend.api_match(f) }, { res, mode => distilled.json_body<GetEmailsMetricsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail resend.api_error(found.id, failure)
@@ -1983,6 +2043,7 @@ pub fn get_email_receiving(req: GetEmailReceivingRequest) -> GetReceivedEmailRes
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Resend.GetEmailReceiving", method: "Resend/GetEmailReceiving", system: "resend-api", attributes: [("url.template", .Str("/emails/receiving/{email_id}")), ("resend.email_id", .Str(req.email_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("email_id", distilled.to_value(req.email_id)), ("html_format", distilled.told(req.html_format))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_email_receiving_match(f) }, { res, mode => distilled.json_body<GetReceivedEmailResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2014,6 +2075,7 @@ pub fn get_email_receiving_attachment(req: GetEmailReceivingAttachmentRequest) -
     distilled.push_label(mut target, "attachment_id", req.attachment_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Resend.GetEmailReceivingAttachment", method: "Resend/GetEmailReceivingAttachment", system: "resend-api", attributes: [("url.template", .Str("/emails/receiving/{email_id}/attachments/{attachment_id}")), ("resend.email_id", .Str(req.email_id.clone())), ("resend.attachment_id", .Str(req.attachment_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("email_id", distilled.to_value(req.email_id)), ("attachment_id", distilled.to_value(req.attachment_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_email_receiving_attachment_match(f) }, { res, mode => distilled.json_body<RetrievedAttachment>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2041,6 +2103,7 @@ pub fn get_event(req: GetEventRequest) -> Event
     distilled.push_label(mut target, "identifier", req.identifier)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Resend.GetEvent", method: "Resend/GetEvent", system: "resend-api", attributes: [("url.template", .Str("/events/{identifier}")), ("resend.identifier", .Str(req.identifier.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("identifier", distilled.to_value(req.identifier))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_event_match(f) }, { res, mode => distilled.json_body<Event>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2066,6 +2129,7 @@ pub fn get_inbox(req: GetInboxRequest) -> Inbox
     distilled.push_label(mut target, "inbox_id", req.inbox_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Resend.GetInbox", method: "Resend/GetInbox", system: "resend-api", attributes: [("url.template", .Str("/inboxes/{inbox_id}")), ("resend.inbox_id", .Str(req.inbox_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("inbox_id", distilled.to_value(req.inbox_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_inbox_match(f) }, { res, mode => distilled.json_body<Inbox>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2094,6 +2158,7 @@ pub fn get_inbox_agent(req: GetInboxAgentRequest) -> InboxAgent
     target.push("/agent")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Resend.GetInboxAgent", method: "Resend/GetInboxAgent", system: "resend-api", attributes: [("url.template", .Str("/inboxes/{inbox_id}/agent")), ("resend.inbox_id", .Str(req.inbox_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("inbox_id", distilled.to_value(req.inbox_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_inbox_agent_match(f) }, { res, mode => distilled.json_body<InboxAgent>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2122,6 +2187,7 @@ pub fn get_inbox_draft(req: GetInboxDraftRequest) -> InboxDraft
     distilled.push_label(mut target, "draft_id", req.draft_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Resend.GetInboxDraft", method: "Resend/GetInboxDraft", system: "resend-api", attributes: [("url.template", .Str("/inboxes/{inbox_id}/drafts/{draft_id}")), ("resend.inbox_id", .Str(req.inbox_id.clone())), ("resend.draft_id", .Str(req.draft_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("inbox_id", distilled.to_value(req.inbox_id)), ("draft_id", distilled.to_value(req.draft_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_inbox_draft_match(f) }, { res, mode => distilled.json_body<InboxDraft>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2153,6 +2219,7 @@ pub fn get_inbox_thread(req: GetInboxThreadRequest) -> InboxThreadSummary
     distilled.push_label(mut target, "thread_id", req.thread_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Resend.GetInboxThread", method: "Resend/GetInboxThread", system: "resend-api", attributes: [("url.template", .Str("/inboxes/{inbox_id}/threads/{thread_id}")), ("resend.inbox_id", .Str(req.inbox_id.clone())), ("resend.thread_id", .Str(req.thread_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("inbox_id", distilled.to_value(req.inbox_id)), ("thread_id", distilled.to_value(req.thread_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_inbox_thread_match(f) }, { res, mode => distilled.json_body<InboxThreadSummary>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2187,6 +2254,7 @@ pub fn get_inbox_thread_email(req: GetInboxThreadEmailRequest) -> InboxThreadEma
     distilled.push_label(mut target, "email_id", req.email_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Resend.GetInboxThreadEmail", method: "Resend/GetInboxThreadEmail", system: "resend-api", attributes: [("url.template", .Str("/inboxes/{inbox_id}/threads/{thread_id}/emails/{email_id}")), ("resend.inbox_id", .Str(req.inbox_id.clone())), ("resend.thread_id", .Str(req.thread_id.clone())), ("resend.email_id", .Str(req.email_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("inbox_id", distilled.to_value(req.inbox_id)), ("thread_id", distilled.to_value(req.thread_id)), ("email_id", distilled.to_value(req.email_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_inbox_thread_email_match(f) }, { res, mode => distilled.json_body<InboxThreadEmail>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2213,6 +2281,7 @@ pub fn get_log(req: GetLogRequest) -> Log
     distilled.push_label(mut target, "log_id", req.log_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Resend.GetLog", method: "Resend/GetLog", system: "resend-api", attributes: [("url.template", .Str("/logs/{log_id}")), ("resend.log_id", .Str(req.log_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("log_id", distilled.to_value(req.log_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_log_match(f) }, { res, mode => distilled.json_body<Log>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2237,6 +2306,7 @@ pub fn get_security_check(req: GetSecurityCheckRequest) -> SecurityCheck
     distilled.push_label(mut target, "security_check_id", req.security_check_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Resend.GetSecurityCheck", method: "Resend/GetSecurityCheck", system: "resend-api", attributes: [("url.template", .Str("/security-checks/{security_check_id}")), ("resend.security_check_id", .Str(req.security_check_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("security_check_id", distilled.to_value(req.security_check_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_security_check_match(f) }, { res, mode => distilled.json_body<SecurityCheck>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2262,6 +2332,7 @@ pub fn get_segment(req: GetSegmentRequest) -> GetSegmentResponseSuccess
     distilled.push_label(mut target, "id", req.id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Resend.GetSegment", method: "Resend/GetSegment", system: "resend-api", attributes: [("url.template", .Str("/segments/{id}")), ("resend.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_segment_match(f) }, { res, mode => distilled.json_body<GetSegmentResponseSuccess>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2287,6 +2358,7 @@ pub fn get_suppression(req: GetSuppressionRequest) -> GetSuppressionResponseSucc
     distilled.push_label(mut target, "suppression", req.suppression)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Resend.GetSuppression", method: "Resend/GetSuppression", system: "resend-api", attributes: [("url.template", .Str("/suppressions/{suppression}")), ("resend.suppression", .Str(req.suppression.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("suppression", distilled.to_value(req.suppression))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_suppression_match(f) }, { res, mode => distilled.json_body<GetSuppressionResponseSuccess>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2312,6 +2384,7 @@ pub fn get_template(req: GetTemplateRequest) -> Template
     distilled.push_label(mut target, "id", req.id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Resend.GetTemplate", method: "Resend/GetTemplate", system: "resend-api", attributes: [("url.template", .Str("/templates/{id}")), ("resend.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_template_match(f) }, { res, mode => distilled.json_body<Template>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2337,6 +2410,7 @@ pub fn get_topic(req: GetTopicRequest) -> GetTopicResponseSuccess
     distilled.push_label(mut target, "id", req.id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Resend.GetTopic", method: "Resend/GetTopic", system: "resend-api", attributes: [("url.template", .Str("/topics/{id}")), ("resend.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_topic_match(f) }, { res, mode => distilled.json_body<GetTopicResponseSuccess>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2354,6 +2428,7 @@ pub fn get_usage(req: GetUsageRequest) -> GetUsageResponseSuccess
     let target: str = "/usage"
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Resend.GetUsage", method: "Resend/GetUsage", system: "resend-api", attributes: [("url.template", .Str("/usage"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => resend.api_match(f) }, { res, mode => distilled.json_body<GetUsageResponseSuccess>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail resend.api_error(found.id, failure)
@@ -2376,6 +2451,7 @@ pub fn get_webhook(req: GetWebhookRequest) -> GetWebhookResponse
     distilled.push_label(mut target, "webhook_id", req.webhook_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Resend.GetWebhook", method: "Resend/GetWebhook", system: "resend-api", attributes: [("url.template", .Str("/webhooks/{webhook_id}")), ("resend.webhook_id", .Str(req.webhook_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("webhook_id", distilled.to_value(req.webhook_id))], [], ["signing_secret"], []) }
     match move distilled.execute(op, to, call, { f => get_webhook_match(f) }, { res, mode => distilled.json_body<GetWebhookResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2406,6 +2482,7 @@ pub fn get_webhook_event(req: GetWebhookEventRequest) -> GetWebhookEventResponse
     distilled.push_label(mut target, "event_id", req.event_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Resend.GetWebhookEvent", method: "Resend/GetWebhookEvent", system: "resend-api", attributes: [("url.template", .Str("/webhooks/{webhook_id}/events/{event_id}")), ("resend.webhook_id", .Str(req.webhook_id.clone())), ("resend.event_id", .Str(req.event_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("webhook_id", distilled.to_value(req.webhook_id)), ("event_id", distilled.to_value(req.event_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_webhook_event_match(f) }, { res, mode => distilled.json_body<GetWebhookEventResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2439,6 +2516,7 @@ pub fn list_api_keys(req: ListApiKeysRequest) -> ListApiKeysResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Resend.ListApiKeys", method: "Resend/ListApiKeys", system: "resend-api", attributes: [("url.template", .Str("/api-keys"))] })
+    if distilled.Telemetry.verbose() { op.tell([("limit", distilled.told(req.limit)), ("after", distilled.told(req.after)), ("before", distilled.told(req.before))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_api_keys_match(f) }, { res, mode => distilled.json_body<ListApiKeysResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2512,6 +2590,7 @@ pub fn list_automation_runs(req: ListAutomationRunsRequest) -> ListAutomationRun
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Resend.ListAutomationRuns", method: "Resend/ListAutomationRuns", system: "resend-api", attributes: [("url.template", .Str("/automations/{automation_id}/runs")), ("resend.automation_id", .Str(req.automation_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("automation_id", distilled.to_value(req.automation_id)), ("status", distilled.told(req.status)), ("limit", distilled.told(req.limit)), ("after", distilled.told(req.after)), ("before", distilled.told(req.before))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_automation_runs_match(f) }, { res, mode => distilled.json_body<ListAutomationRunsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2581,6 +2660,7 @@ pub fn list_automations(req: ListAutomationsRequest) -> ListAutomationsResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Resend.ListAutomations", method: "Resend/ListAutomations", system: "resend-api", attributes: [("url.template", .Str("/automations"))] })
+    if distilled.Telemetry.verbose() { op.tell([("status", distilled.told(req.status)), ("limit", distilled.told(req.limit)), ("after", distilled.told(req.after)), ("before", distilled.told(req.before))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_automations_match(f) }, { res, mode => distilled.json_body<ListAutomationsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2651,6 +2731,7 @@ pub fn list_broadcast_clicked_links(req: ListBroadcastClickedLinksRequest) -> Li
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Resend.ListBroadcastClickedLinks", method: "Resend/ListBroadcastClickedLinks", system: "resend-api", attributes: [("url.template", .Str("/broadcasts/{id}/clicked-links")), ("resend.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("limit", distilled.told(req.limit)), ("after", distilled.told(req.after)), ("before", distilled.told(req.before))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_broadcast_clicked_links_match(f) }, { res, mode => distilled.json_body<ListBroadcastClickedLinksResponseSuccess>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2730,6 +2811,7 @@ pub fn list_broadcast_recipients(req: ListBroadcastRecipientsRequest) -> ListBro
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Resend.ListBroadcastRecipients", method: "Resend/ListBroadcastRecipients", system: "resend-api", attributes: [("url.template", .Str("/broadcasts/{id}/recipients")), ("resend.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("type", distilled.to_value(req.r#type)), ("email", distilled.told(req.email)), ("bounce_type", distilled.told(req.bounce_type)), ("limit", distilled.told(req.limit)), ("after", distilled.told(req.after)), ("before", distilled.told(req.before))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_broadcast_recipients_match(f) }, { res, mode => distilled.json_body<ListBroadcastRecipientsResponseSuccess>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2796,6 +2878,7 @@ pub fn list_broadcasts(req: ListBroadcastsRequest) -> ListBroadcastsResponseSucc
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Resend.ListBroadcasts", method: "Resend/ListBroadcasts", system: "resend-api", attributes: [("url.template", .Str("/broadcasts"))] })
+    if distilled.Telemetry.verbose() { op.tell([("limit", distilled.told(req.limit)), ("after", distilled.told(req.after)), ("before", distilled.told(req.before))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_broadcasts_match(f) }, { res, mode => distilled.json_body<ListBroadcastsResponseSuccess>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2864,6 +2947,7 @@ pub fn list_contact_imports(req: ListContactImportsRequest) -> ListContactImport
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Resend.ListContactImports", method: "Resend/ListContactImports", system: "resend-api", attributes: [("url.template", .Str("/contacts/imports"))] })
+    if distilled.Telemetry.verbose() { op.tell([("status", distilled.told(req.status)), ("limit", distilled.told(req.limit)), ("after", distilled.told(req.after)), ("before", distilled.told(req.before))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_contact_imports_match(f) }, { res, mode => distilled.json_body<ListContactImportsResponseSuccess>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2929,6 +3013,7 @@ pub fn list_contact_properties(req: ListContactPropertiesRequest) -> ListContact
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Resend.ListContactProperties", method: "Resend/ListContactProperties", system: "resend-api", attributes: [("url.template", .Str("/contact-properties"))] })
+    if distilled.Telemetry.verbose() { op.tell([("limit", distilled.told(req.limit)), ("after", distilled.told(req.after)), ("before", distilled.told(req.before))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_contact_properties_match(f) }, { res, mode => distilled.json_body<ListContactPropertiesResponseSuccess>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2994,6 +3079,7 @@ pub fn list_contacts(req: ListContactsRequest) -> ListContactsResponseSuccess
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Resend.ListContacts", method: "Resend/ListContacts", system: "resend-api", attributes: [("url.template", .Str("/contacts"))] })
+    if distilled.Telemetry.verbose() { op.tell([("limit", distilled.told(req.limit)), ("after", distilled.told(req.after)), ("before", distilled.told(req.before))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_contacts_match(f) }, { res, mode => distilled.json_body<ListContactsResponseSuccess>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3064,6 +3150,7 @@ pub fn list_contact_segments(req: ListContactSegmentsRequest) -> ListContactSegm
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Resend.ListContactSegments", method: "Resend/ListContactSegments", system: "resend-api", attributes: [("url.template", .Str("/contacts/{contact_id}/segments")), ("resend.contact_id", .Str(req.contact_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("contact_id", distilled.to_value(req.contact_id)), ("limit", distilled.told(req.limit)), ("after", distilled.told(req.after)), ("before", distilled.told(req.before))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_contact_segments_match(f) }, { res, mode => distilled.json_body<ListContactSegmentsResponseSuccess>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3135,6 +3222,7 @@ pub fn list_contact_topics(req: ListContactTopicsRequest) -> GetContactTopicsRes
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Resend.ListContactTopics", method: "Resend/ListContactTopics", system: "resend-api", attributes: [("url.template", .Str("/contacts/{contact_id}/topics")), ("resend.contact_id", .Str(req.contact_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("contact_id", distilled.to_value(req.contact_id)), ("limit", distilled.told(req.limit)), ("after", distilled.told(req.after)), ("before", distilled.told(req.before))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_contact_topics_match(f) }, { res, mode => distilled.json_body<GetContactTopicsResponseSuccess>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3201,6 +3289,7 @@ pub fn list_domains(req: ListDomainsRequest) -> ListDomainsResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Resend.ListDomains", method: "Resend/ListDomains", system: "resend-api", attributes: [("url.template", .Str("/domains"))] })
+    if distilled.Telemetry.verbose() { op.tell([("limit", distilled.told(req.limit)), ("after", distilled.told(req.after)), ("before", distilled.told(req.before))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_domains_match(f) }, { res, mode => distilled.json_body<ListDomainsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3271,6 +3360,7 @@ pub fn list_email_attachments(req: ListEmailAttachmentsRequest) -> ListAttachmen
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Resend.ListEmailAttachments", method: "Resend/ListEmailAttachments", system: "resend-api", attributes: [("url.template", .Str("/emails/{email_id}/attachments")), ("resend.email_id", .Str(req.email_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("email_id", distilled.to_value(req.email_id)), ("limit", distilled.told(req.limit)), ("after", distilled.told(req.after)), ("before", distilled.told(req.before))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_email_attachments_match(f) }, { res, mode => distilled.json_body<ListAttachmentsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3348,6 +3438,7 @@ pub fn list_email_receiving(req: ListEmailReceivingRequest) -> ListReceivedEmail
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Resend.ListEmailReceiving", method: "Resend/ListEmailReceiving", system: "resend-api", attributes: [("url.template", .Str("/emails/receiving"))] })
+    if distilled.Telemetry.verbose() { op.tell([("limit", distilled.told(req.limit)), ("after", distilled.told(req.after)), ("before", distilled.told(req.before)), ("to", distilled.told(req.to)), ("start_date", distilled.told(req.start_date)), ("end_date", distilled.told(req.end_date))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_email_receiving_match(f) }, { res, mode => distilled.json_body<ListReceivedEmailsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3419,6 +3510,7 @@ pub fn list_email_receiving_attachments(req: ListEmailReceivingAttachmentsReques
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Resend.ListEmailReceivingAttachments", method: "Resend/ListEmailReceivingAttachments", system: "resend-api", attributes: [("url.template", .Str("/emails/receiving/{email_id}/attachments")), ("resend.email_id", .Str(req.email_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("email_id", distilled.to_value(req.email_id)), ("limit", distilled.told(req.limit)), ("after", distilled.told(req.after)), ("before", distilled.told(req.before))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_email_receiving_attachments_match(f) }, { res, mode => distilled.json_body<ListAttachmentsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3486,6 +3578,7 @@ pub fn list_emails(req: ListEmailsRequest) -> ListEmailsResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Resend.ListEmails", method: "Resend/ListEmails", system: "resend-api", attributes: [("url.template", .Str("/emails"))] })
+    if distilled.Telemetry.verbose() { op.tell([("limit", distilled.told(req.limit)), ("after", distilled.told(req.after)), ("before", distilled.told(req.before))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_emails_match(f) }, { res, mode => distilled.json_body<ListEmailsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3551,6 +3644,7 @@ pub fn list_events(req: ListEventsRequest) -> ListEventsResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Resend.ListEvents", method: "Resend/ListEvents", system: "resend-api", attributes: [("url.template", .Str("/events"))] })
+    if distilled.Telemetry.verbose() { op.tell([("limit", distilled.told(req.limit)), ("after", distilled.told(req.after)), ("before", distilled.told(req.before))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_events_match(f) }, { res, mode => distilled.json_body<ListEventsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3624,6 +3718,7 @@ pub fn list_inbox_drafts(req: ListInboxDraftsRequest) -> ListInboxDraftsResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Resend.ListInboxDrafts", method: "Resend/ListInboxDrafts", system: "resend-api", attributes: [("url.template", .Str("/inboxes/{inbox_id}/drafts")), ("resend.inbox_id", .Str(req.inbox_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("inbox_id", distilled.to_value(req.inbox_id)), ("limit", distilled.told(req.limit)), ("after", distilled.told(req.after)), ("before", distilled.told(req.before))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_inbox_drafts_match(f) }, { res, mode => distilled.json_body<ListInboxDraftsResponseSuccess>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3693,6 +3788,7 @@ pub fn list_inboxes(req: ListInboxesRequest) -> ListInboxesResponseSuccess
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Resend.ListInboxes", method: "Resend/ListInboxes", system: "resend-api", attributes: [("url.template", .Str("/inboxes"))] })
+    if distilled.Telemetry.verbose() { op.tell([("limit", distilled.told(req.limit)), ("after", distilled.told(req.after)), ("before", distilled.told(req.before))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_inboxes_match(f) }, { res, mode => distilled.json_body<ListInboxesResponseSuccess>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3754,6 +3850,7 @@ pub fn list_inbox_labels(req: ListInboxLabelsRequest) -> ListInboxLabelsResponse
     target.push("/labels")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Resend.ListInboxLabels", method: "Resend/ListInboxLabels", system: "resend-api", attributes: [("url.template", .Str("/inboxes/{inbox_id}/labels")), ("resend.inbox_id", .Str(req.inbox_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("inbox_id", distilled.to_value(req.inbox_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_inbox_labels_match(f) }, { res, mode => distilled.json_body<ListInboxLabelsResponseSuccess>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3797,6 +3894,7 @@ pub fn list_inbox_thread_emails(req: ListInboxThreadEmailsRequest) -> ListInboxT
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Resend.ListInboxThreadEmails", method: "Resend/ListInboxThreadEmails", system: "resend-api", attributes: [("url.template", .Str("/inboxes/{inbox_id}/threads/{thread_id}/emails")), ("resend.inbox_id", .Str(req.inbox_id.clone())), ("resend.thread_id", .Str(req.thread_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("inbox_id", distilled.to_value(req.inbox_id)), ("thread_id", distilled.to_value(req.thread_id)), ("limit", distilled.told(req.limit)), ("after", distilled.told(req.after)), ("before", distilled.told(req.before))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_inbox_thread_emails_match(f) }, { res, mode => distilled.json_body<ListInboxThreadEmailsResponseSuccess>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3887,6 +3985,7 @@ pub fn list_inbox_threads(req: ListInboxThreadsRequest) -> ListInboxThreadsRespo
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Resend.ListInboxThreads", method: "Resend/ListInboxThreads", system: "resend-api", attributes: [("url.template", .Str("/inboxes/{inbox_id}/threads")), ("resend.inbox_id", .Str(req.inbox_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("inbox_id", distilled.to_value(req.inbox_id)), ("folders", distilled.told(req.folders)), ("labels", distilled.told(req.labels)), ("read", distilled.told(req.read)), ("limit", distilled.told(req.limit)), ("after", distilled.told(req.after)), ("before", distilled.told(req.before))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_inbox_threads_match(f) }, { res, mode => distilled.json_body<ListInboxThreadsResponseSuccess>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3953,6 +4052,7 @@ pub fn list_logs(req: ListLogsRequest) -> ListLogsResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Resend.ListLogs", method: "Resend/ListLogs", system: "resend-api", attributes: [("url.template", .Str("/logs"))] })
+    if distilled.Telemetry.verbose() { op.tell([("limit", distilled.told(req.limit)), ("after", distilled.told(req.after)), ("before", distilled.told(req.before))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_logs_match(f) }, { res, mode => distilled.json_body<ListLogsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4018,6 +4118,7 @@ pub fn list_oauth_grants(req: ListOauthGrantsRequest) -> ListOAuthGrantsResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Resend.ListOauthGrants", method: "Resend/ListOauthGrants", system: "resend-api", attributes: [("url.template", .Str("/oauth/grants"))] })
+    if distilled.Telemetry.verbose() { op.tell([("limit", distilled.told(req.limit)), ("after", distilled.told(req.after)), ("before", distilled.told(req.before))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_oauth_grants_match(f) }, { res, mode => distilled.json_body<ListOAuthGrantsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4079,6 +4180,7 @@ pub fn list_security_check_findings(req: ListSecurityCheckFindingsRequest) -> Li
     target.push("/findings")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Resend.ListSecurityCheckFindings", method: "Resend/ListSecurityCheckFindings", system: "resend-api", attributes: [("url.template", .Str("/security-checks/{security_check_id}/findings")), ("resend.security_check_id", .Str(req.security_check_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("security_check_id", distilled.to_value(req.security_check_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_security_check_findings_match(f) }, { res, mode => distilled.json_body<ListSecurityCheckFindingsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4097,6 +4199,7 @@ pub fn list_security_checks(req: ListSecurityChecksRequest) -> ListSecurityCheck
     let target: str = "/security-checks"
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Resend.ListSecurityChecks", method: "Resend/ListSecurityChecks", system: "resend-api", attributes: [("url.template", .Str("/security-checks"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => resend.api_match(f) }, { res, mode => distilled.json_body<ListSecurityChecksResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail resend.api_error(found.id, failure)
@@ -4130,6 +4233,7 @@ pub fn list_segment_contacts(req: ListSegmentContactsRequest) -> ListContactsRes
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Resend.ListSegmentContacts", method: "Resend/ListSegmentContacts", system: "resend-api", attributes: [("url.template", .Str("/segments/{id}/contacts")), ("resend.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("limit", distilled.told(req.limit)), ("after", distilled.told(req.after)), ("before", distilled.told(req.before))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_segment_contacts_match(f) }, { res, mode => distilled.json_body<ListContactsResponseSuccess>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4196,6 +4300,7 @@ pub fn list_segments(req: ListSegmentsRequest) -> ListSegmentsResponseSuccess
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Resend.ListSegments", method: "Resend/ListSegments", system: "resend-api", attributes: [("url.template", .Str("/segments"))] })
+    if distilled.Telemetry.verbose() { op.tell([("limit", distilled.told(req.limit)), ("after", distilled.told(req.after)), ("before", distilled.told(req.before))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_segments_match(f) }, { res, mode => distilled.json_body<ListSegmentsResponseSuccess>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4264,6 +4369,7 @@ pub fn list_suppressions(req: ListSuppressionsRequest) -> ListSuppressionsRespon
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Resend.ListSuppressions", method: "Resend/ListSuppressions", system: "resend-api", attributes: [("url.template", .Str("/suppressions"))] })
+    if distilled.Telemetry.verbose() { op.tell([("origin", distilled.told(req.origin)), ("limit", distilled.told(req.limit)), ("after", distilled.told(req.after)), ("before", distilled.told(req.before))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_suppressions_match(f) }, { res, mode => distilled.json_body<ListSuppressionsResponseSuccess>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4329,6 +4435,7 @@ pub fn list_templates(req: ListTemplatesRequest) -> ListTemplatesResponseSuccess
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Resend.ListTemplates", method: "Resend/ListTemplates", system: "resend-api", attributes: [("url.template", .Str("/templates"))] })
+    if distilled.Telemetry.verbose() { op.tell([("limit", distilled.told(req.limit)), ("after", distilled.told(req.after)), ("before", distilled.told(req.before))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_templates_match(f) }, { res, mode => distilled.json_body<ListTemplatesResponseSuccess>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4394,6 +4501,7 @@ pub fn list_topics(req: ListTopicsRequest) -> ListTopicsResponseSuccess
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Resend.ListTopics", method: "Resend/ListTopics", system: "resend-api", attributes: [("url.template", .Str("/topics"))] })
+    if distilled.Telemetry.verbose() { op.tell([("limit", distilled.told(req.limit)), ("after", distilled.told(req.after)), ("before", distilled.told(req.before))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_topics_match(f) }, { res, mode => distilled.json_body<ListTopicsResponseSuccess>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4466,6 +4574,7 @@ pub fn list_webhook_event_attempts(req: ListWebhookEventAttemptsRequest) -> List
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Resend.ListWebhookEventAttempts", method: "Resend/ListWebhookEventAttempts", system: "resend-api", attributes: [("url.template", .Str("/webhooks/{webhook_id}/events/{event_id}/attempts")), ("resend.webhook_id", .Str(req.webhook_id.clone())), ("resend.event_id", .Str(req.event_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("webhook_id", distilled.to_value(req.webhook_id)), ("event_id", distilled.to_value(req.event_id)), ("limit", distilled.told(req.limit)), ("after", distilled.told(req.after))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_webhook_event_attempts_match(f) }, { res, mode => distilled.json_body<ListWebhookEventAttemptsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4536,6 +4645,7 @@ pub fn list_webhook_events(req: ListWebhookEventsRequest) -> ListWebhookEventsRe
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Resend.ListWebhookEvents", method: "Resend/ListWebhookEvents", system: "resend-api", attributes: [("url.template", .Str("/webhooks/{webhook_id}/events")), ("resend.webhook_id", .Str(req.webhook_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("webhook_id", distilled.to_value(req.webhook_id)), ("limit", distilled.told(req.limit)), ("after", distilled.told(req.after))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_webhook_events_match(f) }, { res, mode => distilled.json_body<ListWebhookEventsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4602,6 +4712,7 @@ pub fn list_webhooks(req: ListWebhooksRequest) -> ListWebhooksResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Resend.ListWebhooks", method: "Resend/ListWebhooks", system: "resend-api", attributes: [("url.template", .Str("/webhooks"))] })
+    if distilled.Telemetry.verbose() { op.tell([("limit", distilled.told(req.limit)), ("after", distilled.told(req.after)), ("before", distilled.told(req.before))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_webhooks_match(f) }, { res, mode => distilled.json_body<ListWebhooksResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4662,6 +4773,7 @@ pub fn publish_template(req: PublishTemplateRequest) -> PublishTemplateResponseS
     target.push("/publish")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Resend.PublishTemplate", method: "Resend/PublishTemplate", system: "resend-api", attributes: [("url.template", .Str("/templates/{id}/publish")), ("resend.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => publish_template_match(f) }, { res, mode => distilled.json_body<PublishTemplateResponseSuccess>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4682,6 +4794,7 @@ pub fn recheck_security_checks(req: RecheckSecurityChecksRequest) -> RecheckSecu
     let target: str = "/security-checks/recheck"
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Resend.RecheckSecurityChecks", method: "Resend/RecheckSecurityChecks", system: "resend-api", attributes: [("url.template", .Str("/security-checks/recheck"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => resend.api_match(f) }, { res, mode => distilled.json_body<RecheckSecurityChecksResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail resend.api_error(found.id, failure)
@@ -4712,6 +4825,7 @@ pub fn replay_webhook_event(req: ReplayWebhookEventRequest) -> ReplayWebhookEven
     target.push("/replay")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Resend.ReplayWebhookEvent", method: "Resend/ReplayWebhookEvent", system: "resend-api", attributes: [("url.template", .Str("/webhooks/{webhook_id}/events/{event_id}/replay")), ("resend.webhook_id", .Str(req.webhook_id.clone())), ("resend.event_id", .Str(req.event_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("webhook_id", distilled.to_value(req.webhook_id)), ("event_id", distilled.to_value(req.event_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => replay_webhook_event_match(f) }, { res, mode => distilled.json_body<ReplayWebhookEventResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4780,6 +4894,7 @@ pub fn reply_inbox_thread_email(req: ReplyInboxThreadEmailRequest) -> ReplyInbox
     headers.push(("Idempotency-Key", distilled.idempotency_key(req.idempotency_key)?))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "Resend.ReplyInboxThreadEmail", method: "Resend/ReplyInboxThreadEmail", system: "resend-api", attributes: [("url.template", .Str("/inboxes/{inbox_id}/threads/{thread_id}/emails/{email_id}/reply")), ("resend.inbox_id", .Str(req.inbox_id.clone())), ("resend.thread_id", .Str(req.thread_id.clone())), ("resend.email_id", .Str(req.email_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("inbox_id", distilled.to_value(req.inbox_id)), ("thread_id", distilled.to_value(req.thread_id)), ("email_id", distilled.to_value(req.email_id)), ("Idempotency-Key", distilled.told(req.idempotency_key))], [], [], []) }
     match move distilled.execute(op, to, call, { f => reply_inbox_thread_email_match(f) }, { res, mode => distilled.json_body<ReplyInboxThreadEmailResponseSuccess>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4820,6 +4935,7 @@ pub fn retry_automation_run(req: RetryAutomationRunRequest) -> RetryAutomationRu
     target.push("/retry")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Resend.RetryAutomationRun", method: "Resend/RetryAutomationRun", system: "resend-api", attributes: [("url.template", .Str("/automations/{automation_id}/runs/{run_id}/retry")), ("resend.automation_id", .Str(req.automation_id.clone())), ("resend.run_id", .Str(req.run_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("automation_id", distilled.to_value(req.automation_id)), ("run_id", distilled.to_value(req.run_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => retry_automation_run_match(f) }, { res, mode => distilled.json_body<RetryAutomationRunResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4844,6 +4960,7 @@ pub fn revoke_oauth_grant(req: RevokeOauthGrantRequest) -> RevokeOAuthGrantRespo
     distilled.push_label(mut target, "oauth_grant_id", req.oauth_grant_id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Resend.RevokeOauthGrant", method: "Resend/RevokeOauthGrant", system: "resend-api", attributes: [("url.template", .Str("/oauth/grants/{oauth_grant_id}")), ("resend.oauth_grant_id", .Str(req.oauth_grant_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("oauth_grant_id", distilled.to_value(req.oauth_grant_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => revoke_oauth_grant_match(f) }, { res, mode => distilled.json_body<RevokeOAuthGrantResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4873,6 +4990,7 @@ pub fn rotate_webhook_signing_secret(req: RotateWebhookSigningSecretRequest) -> 
     target.push("/signing-secret/rotate")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Resend.RotateWebhookSigningSecret", method: "Resend/RotateWebhookSigningSecret", system: "resend-api", attributes: [("url.template", .Str("/webhooks/{webhook_id}/signing-secret/rotate")), ("resend.webhook_id", .Str(req.webhook_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("webhook_id", distilled.to_value(req.webhook_id))], [], ["signing_secret"], []) }
     match move distilled.execute(op, to, call, { f => rotate_webhook_signing_secret_match(f) }, { res, mode => distilled.json_body<RotateWebhookSigningSecretResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4962,6 +5080,7 @@ pub fn search_inbox_threads(req: SearchInboxThreadsRequest) -> SearchInboxThread
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Resend.SearchInboxThreads", method: "Resend/SearchInboxThreads", system: "resend-api", attributes: [("url.template", .Str("/inboxes/{inbox_id}/threads/search")), ("resend.inbox_id", .Str(req.inbox_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("inbox_id", distilled.to_value(req.inbox_id)), ("query", distilled.told(req.query)), ("from", distilled.told(req.r#from)), ("to", distilled.told(req.to)), ("cc", distilled.told(req.cc)), ("bcc", distilled.told(req.bcc)), ("has_attachment", distilled.told(req.has_attachment)), ("start_date", distilled.told(req.start_date)), ("end_date", distilled.told(req.end_date)), ("folders", distilled.told(req.folders)), ("labels", distilled.told(req.labels)), ("read", distilled.told(req.read)), ("limit", distilled.told(req.limit)), ("after", distilled.told(req.after)), ("before", distilled.told(req.before))], [], [], []) }
     match move distilled.execute(op, to, call, { f => search_inbox_threads_match(f) }, { res, mode => distilled.json_body<SearchInboxThreadsResponseSuccess>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -5037,6 +5156,7 @@ pub fn send_broadcast(req: SendBroadcastRequest) -> SendBroadcastResponseSuccess
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Resend.SendBroadcast", method: "Resend/SendBroadcast", system: "resend-api", attributes: [("url.template", .Str("/broadcasts/{id}/send")), ("resend.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => send_broadcast_match(f) }, { res, mode => distilled.json_body<SendBroadcastResponseSuccess>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -5081,6 +5201,7 @@ pub fn send_event(req: SendEventRequest) -> SendEventResponse
     headers.push(("Idempotency-Key", distilled.idempotency_key(req.idempotency_key)?))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "Resend.SendEvent", method: "Resend/SendEvent", system: "resend-api", attributes: [("url.template", .Str("/events/send"))] })
+    if distilled.Telemetry.verbose() { op.tell([("Idempotency-Key", distilled.told(req.idempotency_key))], [], [], []) }
     match move distilled.execute(op, to, call, { f => send_event_match(f) }, { res, mode => distilled.json_body<SendEventResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -5138,6 +5259,7 @@ pub fn send_inbox_draft(req: SendInboxDraftRequest) -> SendInboxDraftResponseSuc
     headers.push(("Idempotency-Key", distilled.idempotency_key(req.idempotency_key)?))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "Resend.SendInboxDraft", method: "Resend/SendInboxDraft", system: "resend-api", attributes: [("url.template", .Str("/inboxes/{inbox_id}/drafts/{draft_id}/send")), ("resend.inbox_id", .Str(req.inbox_id.clone())), ("resend.draft_id", .Str(req.draft_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("inbox_id", distilled.to_value(req.inbox_id)), ("draft_id", distilled.to_value(req.draft_id)), ("Idempotency-Key", distilled.told(req.idempotency_key))], [], [], []) }
     match move distilled.execute(op, to, call, { f => send_inbox_draft_match(f) }, { res, mode => distilled.json_body<SendInboxDraftResponseSuccess>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -5191,6 +5313,7 @@ pub fn set_inbox_thread_labels(req: SetInboxThreadLabelsRequest) -> InboxThreadL
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Resend.SetInboxThreadLabels", method: "Resend/SetInboxThreadLabels", system: "resend-api", attributes: [("url.template", .Str("/inboxes/{inbox_id}/threads/{thread_id}/labels")), ("resend.inbox_id", .Str(req.inbox_id.clone())), ("resend.thread_id", .Str(req.thread_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("inbox_id", distilled.to_value(req.inbox_id)), ("thread_id", distilled.to_value(req.thread_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => set_inbox_thread_labels_match(f) }, { res, mode => distilled.json_body<InboxThreadLabelList>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -5226,6 +5349,7 @@ pub fn share_email(req: ShareEmailRequest) -> ShareEmailResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Resend.ShareEmail", method: "Resend/ShareEmail", system: "resend-api", attributes: [("url.template", .Str("/emails/{email_id}/share")), ("resend.email_id", .Str(req.email_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("email_id", distilled.to_value(req.email_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => share_email_match(f) }, { res, mode => distilled.json_body<ShareEmailResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -5261,6 +5385,7 @@ pub fn stop_automation(req: StopAutomationRequest) -> StopAutomationResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Resend.StopAutomation", method: "Resend/StopAutomation", system: "resend-api", attributes: [("url.template", .Str("/automations/{automation_id}/stop")), ("resend.automation_id", .Str(req.automation_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("automation_id", distilled.to_value(req.automation_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => stop_automation_match(f) }, { res, mode => distilled.json_body<StopAutomationResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -5292,6 +5417,7 @@ pub fn update_api_key(req: UpdateApiKeyRequest) -> UpdateApiKeyResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Resend.UpdateApiKey", method: "Resend/UpdateApiKey", system: "resend-api", attributes: [("url.template", .Str("/api-keys/{api_key_id}")), ("resend.api_key_id", .Str(req.api_key_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("api_key_id", distilled.to_value(req.api_key_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_api_key_match(f) }, { res, mode => distilled.json_body<UpdateApiKeyResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -5326,6 +5452,7 @@ pub fn update_automation(req: UpdateAutomationRequest) -> PatchAutomationRespons
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Resend.UpdateAutomation", method: "Resend/UpdateAutomation", system: "resend-api", attributes: [("url.template", .Str("/automations/{automation_id}")), ("resend.automation_id", .Str(req.automation_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("automation_id", distilled.to_value(req.automation_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_automation_match(f) }, { res, mode => distilled.json_body<PatchAutomationResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -5367,6 +5494,7 @@ pub fn update_broadcast(req: UpdateBroadcastRequest) -> UpdateBroadcastResponseS
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Resend.UpdateBroadcast", method: "Resend/UpdateBroadcast", system: "resend-api", attributes: [("url.template", .Str("/broadcasts/{id}")), ("resend.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_broadcast_match(f) }, { res, mode => distilled.json_body<UpdateBroadcastResponseSuccess>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -5403,6 +5531,7 @@ pub fn update_contact(req: UpdateContactRequest) -> UpdateContactResponseSuccess
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Resend.UpdateContact", method: "Resend/UpdateContact", system: "resend-api", attributes: [("url.template", .Str("/contacts/{id}")), ("resend.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_contact_match(f) }, { res, mode => distilled.json_body<UpdateContactResponseSuccess>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -5433,6 +5562,7 @@ pub fn update_contact_property(req: UpdateContactPropertyRequest) -> UpdateConta
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Resend.UpdateContactProperty", method: "Resend/UpdateContactProperty", system: "resend-api", attributes: [("url.template", .Str("/contact-properties/{id}")), ("resend.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_contact_property_match(f) }, { res, mode => distilled.json_body<UpdateContactPropertyResponseSuccess>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -5463,6 +5593,7 @@ pub fn update_contact_segment(req: UpdateContactSegmentRequest) -> AddContactToS
     distilled.push_label(mut target, "segment_id", req.segment_id)?
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Resend.UpdateContactSegment", method: "Resend/UpdateContactSegment", system: "resend-api", attributes: [("url.template", .Str("/contacts/{contact_id}/segments/{segment_id}")), ("resend.contact_id", .Str(req.contact_id.clone())), ("resend.segment_id", .Str(req.segment_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("contact_id", distilled.to_value(req.contact_id)), ("segment_id", distilled.to_value(req.segment_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_contact_segment_match(f) }, { res, mode => distilled.json_body<AddContactToSegmentResponseSuccess>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -5494,6 +5625,7 @@ pub fn update_contact_topics(req: UpdateContactTopicsRequest) -> UpdateContactTo
     let content = if data.len() == 0 { http.ClientBody.Json { data: "{}" } } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Resend.UpdateContactTopics", method: "Resend/UpdateContactTopics", system: "resend-api", attributes: [("url.template", .Str("/contacts/{contact_id}/topics")), ("resend.contact_id", .Str(req.contact_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("contact_id", distilled.to_value(req.contact_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_contact_topics_match(f) }, { res, mode => distilled.json_body<UpdateContactTopicsResponseSuccess>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -5529,6 +5661,7 @@ pub fn update_domain(req: UpdateDomainRequest) -> UpdateDomainResponseSuccess
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Resend.UpdateDomain", method: "Resend/UpdateDomain", system: "resend-api", attributes: [("url.template", .Str("/domains/{domain_id}")), ("resend.domain_id", .Str(req.domain_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("domain_id", distilled.to_value(req.domain_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_domain_match(f) }, { res, mode => distilled.json_body<UpdateDomainResponseSuccess>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -5561,6 +5694,7 @@ pub fn update_email(req: UpdateEmailRequest) -> UpdateEmailResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Resend.UpdateEmail", method: "Resend/UpdateEmail", system: "resend-api", attributes: [("url.template", .Str("/emails/{email_id}")), ("resend.email_id", .Str(req.email_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("email_id", distilled.to_value(req.email_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_email_match(f) }, { res, mode => distilled.json_body<UpdateEmailResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -5593,6 +5727,7 @@ pub fn update_event(req: UpdateEventRequest) -> UpdateEventResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Resend.UpdateEvent", method: "Resend/UpdateEvent", system: "resend-api", attributes: [("url.template", .Str("/events/{identifier}")), ("resend.identifier", .Str(req.identifier.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("identifier", distilled.to_value(req.identifier))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_event_match(f) }, { res, mode => distilled.json_body<UpdateEventResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -5627,6 +5762,7 @@ pub fn update_inbox(req: UpdateInboxRequest) -> UpdateInboxResponseSuccess
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Resend.UpdateInbox", method: "Resend/UpdateInbox", system: "resend-api", attributes: [("url.template", .Str("/inboxes/{inbox_id}")), ("resend.inbox_id", .Str(req.inbox_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("inbox_id", distilled.to_value(req.inbox_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_inbox_match(f) }, { res, mode => distilled.json_body<UpdateInboxResponseSuccess>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -5662,6 +5798,7 @@ pub fn update_inbox_agent(req: UpdateInboxAgentRequest) -> UpdateInboxAgentRespo
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Resend.UpdateInboxAgent", method: "Resend/UpdateInboxAgent", system: "resend-api", attributes: [("url.template", .Str("/inboxes/{inbox_id}/agent")), ("resend.inbox_id", .Str(req.inbox_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("inbox_id", distilled.to_value(req.inbox_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_inbox_agent_match(f) }, { res, mode => distilled.json_body<UpdateInboxAgentResponseSuccess>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -5709,6 +5846,7 @@ pub fn update_inbox_draft(req: UpdateInboxDraftRequest) -> UpdateInboxDraftRespo
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Resend.UpdateInboxDraft", method: "Resend/UpdateInboxDraft", system: "resend-api", attributes: [("url.template", .Str("/inboxes/{inbox_id}/drafts/{draft_id}")), ("resend.inbox_id", .Str(req.inbox_id.clone())), ("resend.draft_id", .Str(req.draft_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("inbox_id", distilled.to_value(req.inbox_id)), ("draft_id", distilled.to_value(req.draft_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_inbox_draft_match(f) }, { res, mode => distilled.json_body<UpdateInboxDraftResponseSuccess>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -5749,6 +5887,7 @@ pub fn update_inbox_label(req: UpdateInboxLabelRequest) -> UpdateInboxLabelRespo
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Resend.UpdateInboxLabel", method: "Resend/UpdateInboxLabel", system: "resend-api", attributes: [("url.template", .Str("/inboxes/{inbox_id}/labels/{label_id}")), ("resend.inbox_id", .Str(req.inbox_id.clone())), ("resend.label_id", .Str(req.label_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("inbox_id", distilled.to_value(req.inbox_id)), ("label_id", distilled.to_value(req.label_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_inbox_label_match(f) }, { res, mode => distilled.json_body<UpdateInboxLabelResponseSuccess>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -5791,6 +5930,7 @@ pub fn update_inbox_thread(req: UpdateInboxThreadRequest) -> InboxThreadSummary
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Resend.UpdateInboxThread", method: "Resend/UpdateInboxThread", system: "resend-api", attributes: [("url.template", .Str("/inboxes/{inbox_id}/threads/{thread_id}")), ("resend.inbox_id", .Str(req.inbox_id.clone())), ("resend.thread_id", .Str(req.thread_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("inbox_id", distilled.to_value(req.inbox_id)), ("thread_id", distilled.to_value(req.thread_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_inbox_thread_match(f) }, { res, mode => distilled.json_body<InboxThreadSummary>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -5823,6 +5963,7 @@ pub fn update_segment(req: UpdateSegmentRequest) -> UpdateSegmentResponseSuccess
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Resend.UpdateSegment", method: "Resend/UpdateSegment", system: "resend-api", attributes: [("url.template", .Str("/segments/{id}")), ("resend.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_segment_match(f) }, { res, mode => distilled.json_body<UpdateSegmentResponseSuccess>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -5861,6 +6002,7 @@ pub fn update_template(req: UpdateTemplateRequest) -> UpdateTemplateResponseSucc
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Resend.UpdateTemplate", method: "Resend/UpdateTemplate", system: "resend-api", attributes: [("url.template", .Str("/templates/{id}")), ("resend.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_template_match(f) }, { res, mode => distilled.json_body<UpdateTemplateResponseSuccess>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -5894,6 +6036,7 @@ pub fn update_topic(req: UpdateTopicRequest) -> UpdateTopicResponseSuccess
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Resend.UpdateTopic", method: "Resend/UpdateTopic", system: "resend-api", attributes: [("url.template", .Str("/topics/{id}")), ("resend.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_topic_match(f) }, { res, mode => distilled.json_body<UpdateTopicResponseSuccess>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -5927,6 +6070,7 @@ pub fn update_webhook(req: UpdateWebhookRequest) -> UpdateWebhookResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Resend.UpdateWebhook", method: "Resend/UpdateWebhook", system: "resend-api", attributes: [("url.template", .Str("/webhooks/{webhook_id}")), ("resend.webhook_id", .Str(req.webhook_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("webhook_id", distilled.to_value(req.webhook_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_webhook_match(f) }, { res, mode => distilled.json_body<UpdateWebhookResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -5961,6 +6105,7 @@ pub fn verify_domain(req: VerifyDomainRequest) -> VerifyDomainResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Resend.VerifyDomain", method: "Resend/VerifyDomain", system: "resend-api", attributes: [("url.template", .Str("/domains/{domain_id}/verify")), ("resend.domain_id", .Str(req.domain_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("domain_id", distilled.to_value(req.domain_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => verify_domain_match(f) }, { res, mode => distilled.json_body<VerifyDomainResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -5991,6 +6136,7 @@ pub fn verify_domain_claim(req: VerifyDomainClaimRequest) -> DomainClaim
     target.push("/claim/verify")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Resend.VerifyDomainClaim", method: "Resend/VerifyDomainClaim", system: "resend-api", attributes: [("url.template", .Str("/domains/{domain_id}/claim/verify")), ("resend.domain_id", .Str(req.domain_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("domain_id", distilled.to_value(req.domain_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => verify_domain_claim_match(f) }, { res, mode => distilled.json_body<DomainClaim>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

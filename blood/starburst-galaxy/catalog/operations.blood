@@ -34,6 +34,7 @@ pub fn create_big_query_catalog(req: CreateBigQueryCatalogRequest) -> BigQueryCa
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "StarburstGalaxy.CreateBigQueryCatalog", method: "CatalogService/CreateBigQueryCatalog", system: "starburst-galaxy-api", attributes: [("url.template", .Str("/public/api/v1/catalogType/bigquery/catalog"))] })
+    if distilled.Telemetry.verbose() { op.tell([], ["credentialsKey"], ["credentialsKey"], []) }
     match move distilled.execute(op, to, call, { f => create_big_query_catalog_match(f) }, { res, mode => distilled.json_body<BigQueryCatalog>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -63,6 +64,7 @@ pub fn create_cassandra_catalog(req: CreateCassandraCatalogRequest2) -> Cassandr
     let content = if data.len() == 0 { http.ClientBody.Json { data: "{}" } } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "StarburstGalaxy.CreateCassandraCatalog", method: "CatalogService/CreateCassandraCatalog", system: "starburst-galaxy-api", attributes: [("url.template", .Str("/public/api/v1/catalogType/cassandra/catalog"))] })
+    if distilled.Telemetry.verbose() { op.tell([], ["password", "token"], ["password", "token"], []) }
     match move distilled.execute(op, to, call, { f => create_cassandra_catalog_match(f) }, { res, mode => distilled.json_body<CassandraCatalog>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -92,6 +94,7 @@ pub fn create_gcs_catalog(req: CreateGcsCatalogRequest2) -> GcsCatalog
     let content = if data.len() == 0 { http.ClientBody.Json { data: "{}" } } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "StarburstGalaxy.CreateGcsCatalog", method: "CatalogService/CreateGcsCatalog", system: "starburst-galaxy-api", attributes: [("url.template", .Str("/public/api/v1/catalogType/gcs/catalog"))] })
+    if distilled.Telemetry.verbose() { op.tell([], ["credentialsKey"], ["credentialsKey"], []) }
     match move distilled.execute(op, to, call, { f => create_gcs_catalog_match(f) }, { res, mode => distilled.json_body<GcsCatalog>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -121,6 +124,7 @@ pub fn create_mongo_db_catalog(req: CreateMongoDBCatalogRequest2) -> MongoDBCata
     let content = if data.len() == 0 { http.ClientBody.Json { data: "{}" } } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "StarburstGalaxy.CreateMongoDBCatalog", method: "CatalogService/CreateMongoDBCatalog", system: "starburst-galaxy-api", attributes: [("url.template", .Str("/public/api/v1/catalogType/mongodb/catalog"))] })
+    if distilled.Telemetry.verbose() { op.tell([], ["password"], ["password"], []) }
     match move distilled.execute(op, to, call, { f => create_mongo_db_catalog_match(f) }, { res, mode => distilled.json_body<MongoDBCatalog>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -150,6 +154,7 @@ pub fn create_my_sql_catalog(req: CreateMySQLCatalogRequest2) -> MySQLCatalog
     let content = if data.len() == 0 { http.ClientBody.Json { data: "{}" } } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "StarburstGalaxy.CreateMySQLCatalog", method: "CatalogService/CreateMySQLCatalog", system: "starburst-galaxy-api", attributes: [("url.template", .Str("/public/api/v1/catalogType/mysql/catalog"))] })
+    if distilled.Telemetry.verbose() { op.tell([], ["password"], ["password"], []) }
     match move distilled.execute(op, to, call, { f => create_my_sql_catalog_match(f) }, { res, mode => distilled.json_body<MySQLCatalog>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -179,6 +184,7 @@ pub fn create_open_search_catalog(req: CreateOpenSearchCatalogRequest2) -> OpenS
     let content = if data.len() == 0 { http.ClientBody.Json { data: "{}" } } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "StarburstGalaxy.CreateOpenSearchCatalog", method: "CatalogService/CreateOpenSearchCatalog", system: "starburst-galaxy-api", attributes: [("url.template", .Str("/public/api/v1/catalogType/opensearch/catalog"))] })
+    if distilled.Telemetry.verbose() { op.tell([], ["password", "secretKey"], ["password", "secretKey"], []) }
     match move distilled.execute(op, to, call, { f => create_open_search_catalog_match(f) }, { res, mode => distilled.json_body<OpenSearchCatalog>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -223,6 +229,7 @@ pub fn create_postgresql_catalog(req: CreatePostgresqlCatalogRequest) -> Postgre
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "StarburstGalaxy.CreatePostgresqlCatalog", method: "CatalogService/CreatePostgresqlCatalog", system: "starburst-galaxy-api", attributes: [("url.template", .Str("/public/api/v1/catalogType/postgresql/catalog"))] })
+    if distilled.Telemetry.verbose() { op.tell([], ["password"], ["password"], []) }
     match move distilled.execute(op, to, call, { f => create_postgresql_catalog_match(f) }, { res, mode => distilled.json_body<PostgresqlCatalog>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -252,6 +259,7 @@ pub fn create_redshift_catalog(req: CreateRedshiftCatalogRequest2) -> RedshiftCa
     let content = if data.len() == 0 { http.ClientBody.Json { data: "{}" } } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "StarburstGalaxy.CreateRedshiftCatalog", method: "CatalogService/CreateRedshiftCatalog", system: "starburst-galaxy-api", attributes: [("url.template", .Str("/public/api/v1/catalogType/redshift/catalog"))] })
+    if distilled.Telemetry.verbose() { op.tell([], ["password", "secretKey"], ["password", "secretKey"], []) }
     match move distilled.execute(op, to, call, { f => create_redshift_catalog_match(f) }, { res, mode => distilled.json_body<RedshiftCatalog>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -281,6 +289,7 @@ pub fn create_s3_catalog(req: CreateS3CatalogRequest2) -> S3Catalog
     let content = if data.len() == 0 { http.ClientBody.Json { data: "{}" } } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "StarburstGalaxy.CreateS3Catalog", method: "CatalogService/CreateS3Catalog", system: "starburst-galaxy-api", attributes: [("url.template", .Str("/public/api/v1/catalogType/s3/catalog"))] })
+    if distilled.Telemetry.verbose() { op.tell([], ["glueSecretKey", "secretKey"], ["glueSecretKey", "secretKey"], []) }
     match move distilled.execute(op, to, call, { f => create_s3_catalog_match(f) }, { res, mode => distilled.json_body<S3Catalog>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -326,6 +335,7 @@ pub fn create_snowflake_catalog(req: CreateSnowflakeCatalogRequest) -> Snowflake
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "StarburstGalaxy.CreateSnowflakeCatalog", method: "CatalogService/CreateSnowflakeCatalog", system: "starburst-galaxy-api", attributes: [("url.template", .Str("/public/api/v1/catalogType/snowflake/catalog"))] })
+    if distilled.Telemetry.verbose() { op.tell([], ["password", "privateKey", "privateKeyPassphrase"], ["password", "privateKey", "privateKeyPassphrase"], []) }
     match move distilled.execute(op, to, call, { f => create_snowflake_catalog_match(f) }, { res, mode => distilled.json_body<SnowflakeCatalog>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -369,6 +379,7 @@ pub fn create_sql_server_catalog(req: CreateSqlServerCatalogRequest) -> SqlServe
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "StarburstGalaxy.CreateSqlServerCatalog", method: "CatalogService/CreateSqlServerCatalog", system: "starburst-galaxy-api", attributes: [("url.template", .Str("/public/api/v1/catalogType/sqlserver/catalog"))] })
+    if distilled.Telemetry.verbose() { op.tell([], ["password"], ["password"], []) }
     match move distilled.execute(op, to, call, { f => create_sql_server_catalog_match(f) }, { res, mode => distilled.json_body<SqlServerCatalog>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -396,6 +407,7 @@ pub fn delete_big_query_catalog(req: DeleteBigQueryCatalogRequest) -> ()
     distilled.push_label(mut target, "catalogId", req.catalog_id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "StarburstGalaxy.DeleteBigQueryCatalog", method: "CatalogService/DeleteBigQueryCatalog", system: "starburst-galaxy-api", attributes: [("url.template", .Str("/public/api/v1/catalogType/bigquery/catalog/{catalogId}")), ("starburst_galaxy.catalog_id", .Str(req.catalog_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("catalogId", distilled.to_value(req.catalog_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_big_query_catalog_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -423,6 +435,7 @@ pub fn delete_cassandra_catalog(req: DeleteCassandraCatalogRequest) -> ()
     distilled.push_label(mut target, "catalogId", req.catalog_id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "StarburstGalaxy.DeleteCassandraCatalog", method: "CatalogService/DeleteCassandraCatalog", system: "starburst-galaxy-api", attributes: [("url.template", .Str("/public/api/v1/catalogType/cassandra/catalog/{catalogId}")), ("starburst_galaxy.catalog_id", .Str(req.catalog_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("catalogId", distilled.to_value(req.catalog_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_cassandra_catalog_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -450,6 +463,7 @@ pub fn delete_gcs_catalog(req: DeleteGcsCatalogRequest) -> ()
     distilled.push_label(mut target, "catalogId", req.catalog_id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "StarburstGalaxy.DeleteGcsCatalog", method: "CatalogService/DeleteGcsCatalog", system: "starburst-galaxy-api", attributes: [("url.template", .Str("/public/api/v1/catalogType/gcs/catalog/{catalogId}")), ("starburst_galaxy.catalog_id", .Str(req.catalog_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("catalogId", distilled.to_value(req.catalog_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_gcs_catalog_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -477,6 +491,7 @@ pub fn delete_mongo_db_catalog(req: DeleteMongoDBCatalogRequest) -> ()
     distilled.push_label(mut target, "catalogId", req.catalog_id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "StarburstGalaxy.DeleteMongoDBCatalog", method: "CatalogService/DeleteMongoDBCatalog", system: "starburst-galaxy-api", attributes: [("url.template", .Str("/public/api/v1/catalogType/mongodb/catalog/{catalogId}")), ("starburst_galaxy.catalog_id", .Str(req.catalog_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("catalogId", distilled.to_value(req.catalog_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_mongo_db_catalog_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -504,6 +519,7 @@ pub fn delete_my_sql_catalog(req: DeleteMySQLCatalogRequest) -> ()
     distilled.push_label(mut target, "catalogId", req.catalog_id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "StarburstGalaxy.DeleteMySQLCatalog", method: "CatalogService/DeleteMySQLCatalog", system: "starburst-galaxy-api", attributes: [("url.template", .Str("/public/api/v1/catalogType/mysql/catalog/{catalogId}")), ("starburst_galaxy.catalog_id", .Str(req.catalog_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("catalogId", distilled.to_value(req.catalog_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_my_sql_catalog_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -531,6 +547,7 @@ pub fn delete_open_search_catalog(req: DeleteOpenSearchCatalogRequest) -> ()
     distilled.push_label(mut target, "catalogId", req.catalog_id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "StarburstGalaxy.DeleteOpenSearchCatalog", method: "CatalogService/DeleteOpenSearchCatalog", system: "starburst-galaxy-api", attributes: [("url.template", .Str("/public/api/v1/catalogType/opensearch/catalog/{catalogId}")), ("starburst_galaxy.catalog_id", .Str(req.catalog_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("catalogId", distilled.to_value(req.catalog_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_open_search_catalog_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -558,6 +575,7 @@ pub fn delete_postgresql_catalog(req: DeletePostgresqlCatalogRequest) -> ()
     distilled.push_label(mut target, "catalogId", req.catalog_id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "StarburstGalaxy.DeletePostgresqlCatalog", method: "CatalogService/DeletePostgresqlCatalog", system: "starburst-galaxy-api", attributes: [("url.template", .Str("/public/api/v1/catalogType/postgresql/catalog/{catalogId}")), ("starburst_galaxy.catalog_id", .Str(req.catalog_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("catalogId", distilled.to_value(req.catalog_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_postgresql_catalog_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -585,6 +603,7 @@ pub fn delete_redshift_catalog(req: DeleteRedshiftCatalogRequest) -> ()
     distilled.push_label(mut target, "catalogId", req.catalog_id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "StarburstGalaxy.DeleteRedshiftCatalog", method: "CatalogService/DeleteRedshiftCatalog", system: "starburst-galaxy-api", attributes: [("url.template", .Str("/public/api/v1/catalogType/redshift/catalog/{catalogId}")), ("starburst_galaxy.catalog_id", .Str(req.catalog_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("catalogId", distilled.to_value(req.catalog_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_redshift_catalog_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -612,6 +631,7 @@ pub fn delete_s3_catalog(req: DeleteS3CatalogRequest) -> ()
     distilled.push_label(mut target, "catalogId", req.catalog_id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "StarburstGalaxy.DeleteS3Catalog", method: "CatalogService/DeleteS3Catalog", system: "starburst-galaxy-api", attributes: [("url.template", .Str("/public/api/v1/catalogType/s3/catalog/{catalogId}")), ("starburst_galaxy.catalog_id", .Str(req.catalog_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("catalogId", distilled.to_value(req.catalog_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_s3_catalog_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -639,6 +659,7 @@ pub fn delete_snowflake_catalog(req: DeleteSnowflakeCatalogRequest) -> ()
     distilled.push_label(mut target, "catalogId", req.catalog_id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "StarburstGalaxy.DeleteSnowflakeCatalog", method: "CatalogService/DeleteSnowflakeCatalog", system: "starburst-galaxy-api", attributes: [("url.template", .Str("/public/api/v1/catalogType/snowflake/catalog/{catalogId}")), ("starburst_galaxy.catalog_id", .Str(req.catalog_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("catalogId", distilled.to_value(req.catalog_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_snowflake_catalog_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -666,6 +687,7 @@ pub fn delete_sql_server_catalog(req: DeleteSqlServerCatalogRequest) -> ()
     distilled.push_label(mut target, "catalogId", req.catalog_id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "StarburstGalaxy.DeleteSqlServerCatalog", method: "CatalogService/DeleteSqlServerCatalog", system: "starburst-galaxy-api", attributes: [("url.template", .Str("/public/api/v1/catalogType/sqlserver/catalog/{catalogId}")), ("starburst_galaxy.catalog_id", .Str(req.catalog_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("catalogId", distilled.to_value(req.catalog_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_sql_server_catalog_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -693,6 +715,7 @@ pub fn get_big_query_catalog(req: GetBigQueryCatalogRequest) -> BigQueryCatalog
     distilled.push_label(mut target, "catalogId", req.catalog_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "StarburstGalaxy.GetBigQueryCatalog", method: "CatalogService/GetBigQueryCatalog", system: "starburst-galaxy-api", attributes: [("url.template", .Str("/public/api/v1/catalogType/bigquery/catalog/{catalogId}")), ("starburst_galaxy.catalog_id", .Str(req.catalog_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("catalogId", distilled.to_value(req.catalog_id))], [], ["credentialsKey"], []) }
     match move distilled.execute(op, to, call, { f => get_big_query_catalog_match(f) }, { res, mode => distilled.json_body<BigQueryCatalog>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -720,6 +743,7 @@ pub fn get_cassandra_catalog(req: GetCassandraCatalogRequest) -> CassandraCatalo
     distilled.push_label(mut target, "catalogId", req.catalog_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "StarburstGalaxy.GetCassandraCatalog", method: "CatalogService/GetCassandraCatalog", system: "starburst-galaxy-api", attributes: [("url.template", .Str("/public/api/v1/catalogType/cassandra/catalog/{catalogId}")), ("starburst_galaxy.catalog_id", .Str(req.catalog_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("catalogId", distilled.to_value(req.catalog_id))], [], ["password", "token"], []) }
     match move distilled.execute(op, to, call, { f => get_cassandra_catalog_match(f) }, { res, mode => distilled.json_body<CassandraCatalog>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -747,6 +771,7 @@ pub fn get_gcs_catalog(req: GetGcsCatalogRequest) -> GcsCatalog
     distilled.push_label(mut target, "catalogId", req.catalog_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "StarburstGalaxy.GetGcsCatalog", method: "CatalogService/GetGcsCatalog", system: "starburst-galaxy-api", attributes: [("url.template", .Str("/public/api/v1/catalogType/gcs/catalog/{catalogId}")), ("starburst_galaxy.catalog_id", .Str(req.catalog_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("catalogId", distilled.to_value(req.catalog_id))], [], ["credentialsKey"], []) }
     match move distilled.execute(op, to, call, { f => get_gcs_catalog_match(f) }, { res, mode => distilled.json_body<GcsCatalog>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -774,6 +799,7 @@ pub fn get_mongo_db_catalog(req: GetMongoDBCatalogRequest) -> MongoDBCatalog
     distilled.push_label(mut target, "catalogId", req.catalog_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "StarburstGalaxy.GetMongoDBCatalog", method: "CatalogService/GetMongoDBCatalog", system: "starburst-galaxy-api", attributes: [("url.template", .Str("/public/api/v1/catalogType/mongodb/catalog/{catalogId}")), ("starburst_galaxy.catalog_id", .Str(req.catalog_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("catalogId", distilled.to_value(req.catalog_id))], [], ["password"], []) }
     match move distilled.execute(op, to, call, { f => get_mongo_db_catalog_match(f) }, { res, mode => distilled.json_body<MongoDBCatalog>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -801,6 +827,7 @@ pub fn get_my_sql_catalog(req: GetMySQLCatalogRequest) -> MySQLCatalog
     distilled.push_label(mut target, "catalogId", req.catalog_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "StarburstGalaxy.GetMySQLCatalog", method: "CatalogService/GetMySQLCatalog", system: "starburst-galaxy-api", attributes: [("url.template", .Str("/public/api/v1/catalogType/mysql/catalog/{catalogId}")), ("starburst_galaxy.catalog_id", .Str(req.catalog_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("catalogId", distilled.to_value(req.catalog_id))], [], ["password"], []) }
     match move distilled.execute(op, to, call, { f => get_my_sql_catalog_match(f) }, { res, mode => distilled.json_body<MySQLCatalog>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -828,6 +855,7 @@ pub fn get_open_search_catalog(req: GetOpenSearchCatalogRequest) -> OpenSearchCa
     distilled.push_label(mut target, "catalogId", req.catalog_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "StarburstGalaxy.GetOpenSearchCatalog", method: "CatalogService/GetOpenSearchCatalog", system: "starburst-galaxy-api", attributes: [("url.template", .Str("/public/api/v1/catalogType/opensearch/catalog/{catalogId}")), ("starburst_galaxy.catalog_id", .Str(req.catalog_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("catalogId", distilled.to_value(req.catalog_id))], [], ["password", "secretKey"], []) }
     match move distilled.execute(op, to, call, { f => get_open_search_catalog_match(f) }, { res, mode => distilled.json_body<OpenSearchCatalog>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -855,6 +883,7 @@ pub fn get_postgresql_catalog(req: GetPostgresqlCatalogRequest) -> PostgresqlCat
     distilled.push_label(mut target, "catalogId", req.catalog_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "StarburstGalaxy.GetPostgresqlCatalog", method: "CatalogService/GetPostgresqlCatalog", system: "starburst-galaxy-api", attributes: [("url.template", .Str("/public/api/v1/catalogType/postgresql/catalog/{catalogId}")), ("starburst_galaxy.catalog_id", .Str(req.catalog_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("catalogId", distilled.to_value(req.catalog_id))], [], ["password"], []) }
     match move distilled.execute(op, to, call, { f => get_postgresql_catalog_match(f) }, { res, mode => distilled.json_body<PostgresqlCatalog>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -882,6 +911,7 @@ pub fn get_redshift_catalog(req: GetRedshiftCatalogRequest) -> RedshiftCatalog
     distilled.push_label(mut target, "catalogId", req.catalog_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "StarburstGalaxy.GetRedshiftCatalog", method: "CatalogService/GetRedshiftCatalog", system: "starburst-galaxy-api", attributes: [("url.template", .Str("/public/api/v1/catalogType/redshift/catalog/{catalogId}")), ("starburst_galaxy.catalog_id", .Str(req.catalog_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("catalogId", distilled.to_value(req.catalog_id))], [], ["password", "secretKey"], []) }
     match move distilled.execute(op, to, call, { f => get_redshift_catalog_match(f) }, { res, mode => distilled.json_body<RedshiftCatalog>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -909,6 +939,7 @@ pub fn get_s3_catalog(req: GetS3CatalogRequest) -> S3Catalog
     distilled.push_label(mut target, "catalogId", req.catalog_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "StarburstGalaxy.GetS3Catalog", method: "CatalogService/GetS3Catalog", system: "starburst-galaxy-api", attributes: [("url.template", .Str("/public/api/v1/catalogType/s3/catalog/{catalogId}")), ("starburst_galaxy.catalog_id", .Str(req.catalog_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("catalogId", distilled.to_value(req.catalog_id))], [], ["glueSecretKey", "secretKey"], []) }
     match move distilled.execute(op, to, call, { f => get_s3_catalog_match(f) }, { res, mode => distilled.json_body<S3Catalog>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -936,6 +967,7 @@ pub fn get_snowflake_catalog(req: GetSnowflakeCatalogRequest) -> SnowflakeCatalo
     distilled.push_label(mut target, "catalogId", req.catalog_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "StarburstGalaxy.GetSnowflakeCatalog", method: "CatalogService/GetSnowflakeCatalog", system: "starburst-galaxy-api", attributes: [("url.template", .Str("/public/api/v1/catalogType/snowflake/catalog/{catalogId}")), ("starburst_galaxy.catalog_id", .Str(req.catalog_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("catalogId", distilled.to_value(req.catalog_id))], [], ["password", "privateKey", "privateKeyPassphrase"], []) }
     match move distilled.execute(op, to, call, { f => get_snowflake_catalog_match(f) }, { res, mode => distilled.json_body<SnowflakeCatalog>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -963,6 +995,7 @@ pub fn get_sql_server_catalog(req: GetSqlServerCatalogRequest) -> SqlServerCatal
     distilled.push_label(mut target, "catalogId", req.catalog_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "StarburstGalaxy.GetSqlServerCatalog", method: "CatalogService/GetSqlServerCatalog", system: "starburst-galaxy-api", attributes: [("url.template", .Str("/public/api/v1/catalogType/sqlserver/catalog/{catalogId}")), ("starburst_galaxy.catalog_id", .Str(req.catalog_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("catalogId", distilled.to_value(req.catalog_id))], [], ["password"], []) }
     match move distilled.execute(op, to, call, { f => get_sql_server_catalog_match(f) }, { res, mode => distilled.json_body<SqlServerCatalog>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -998,6 +1031,7 @@ pub fn list_big_query_catalogs(req: ListBigQueryCatalogsRequest) -> PaginatedBig
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "StarburstGalaxy.ListBigQueryCatalogs", method: "CatalogService/ListBigQueryCatalogs", system: "starburst-galaxy-api", attributes: [("url.template", .Str("/public/api/v1/catalogType/bigquery/catalog"))] })
+    if distilled.Telemetry.verbose() { op.tell([("pageToken", distilled.told(req.page_token)), ("pageSize", distilled.told(req.page_size)), ("tag", distilled.told(req.tag))], [], ["credentialsKey"], []) }
     match move distilled.execute(op, to, call, { f => list_big_query_catalogs_match(f) }, { res, mode => distilled.json_body<PaginatedBigQueryCatalog>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1067,6 +1101,7 @@ pub fn list_cassandra_catalogs(req: ListCassandraCatalogsRequest) -> PaginatedCa
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "StarburstGalaxy.ListCassandraCatalogs", method: "CatalogService/ListCassandraCatalogs", system: "starburst-galaxy-api", attributes: [("url.template", .Str("/public/api/v1/catalogType/cassandra/catalog"))] })
+    if distilled.Telemetry.verbose() { op.tell([("pageToken", distilled.told(req.page_token)), ("pageSize", distilled.told(req.page_size)), ("tag", distilled.told(req.tag))], [], ["password", "token"], []) }
     match move distilled.execute(op, to, call, { f => list_cassandra_catalogs_match(f) }, { res, mode => distilled.json_body<PaginatedCassandraCatalog>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1136,6 +1171,7 @@ pub fn list_catalogs(req: ListCatalogsRequest) -> PaginatedCatalog
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "StarburstGalaxy.ListCatalogs", method: "CatalogService/ListCatalogs", system: "starburst-galaxy-api", attributes: [("url.template", .Str("/public/api/v1/catalog"))] })
+    if distilled.Telemetry.verbose() { op.tell([("pageToken", distilled.told(req.page_token)), ("pageSize", distilled.told(req.page_size)), ("tag", distilled.told(req.tag))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_catalogs_match(f) }, { res, mode => distilled.json_body<PaginatedCatalog>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1205,6 +1241,7 @@ pub fn list_gcs_catalogs(req: ListGcsCatalogsRequest) -> PaginatedGcsCatalog
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "StarburstGalaxy.ListGcsCatalogs", method: "CatalogService/ListGcsCatalogs", system: "starburst-galaxy-api", attributes: [("url.template", .Str("/public/api/v1/catalogType/gcs/catalog"))] })
+    if distilled.Telemetry.verbose() { op.tell([("pageToken", distilled.told(req.page_token)), ("pageSize", distilled.told(req.page_size)), ("tag", distilled.told(req.tag))], [], ["credentialsKey"], []) }
     match move distilled.execute(op, to, call, { f => list_gcs_catalogs_match(f) }, { res, mode => distilled.json_body<PaginatedGcsCatalog>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1274,6 +1311,7 @@ pub fn list_mongo_db_catalogs(req: ListMongoDBCatalogsRequest) -> PaginatedMongo
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "StarburstGalaxy.ListMongoDBCatalogs", method: "CatalogService/ListMongoDBCatalogs", system: "starburst-galaxy-api", attributes: [("url.template", .Str("/public/api/v1/catalogType/mongodb/catalog"))] })
+    if distilled.Telemetry.verbose() { op.tell([("pageToken", distilled.told(req.page_token)), ("pageSize", distilled.told(req.page_size)), ("tag", distilled.told(req.tag))], [], ["password"], []) }
     match move distilled.execute(op, to, call, { f => list_mongo_db_catalogs_match(f) }, { res, mode => distilled.json_body<PaginatedMongoDBCatalog>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1343,6 +1381,7 @@ pub fn list_my_sql_catalogs(req: ListMySQLCatalogsRequest) -> PaginatedMySQLCata
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "StarburstGalaxy.ListMySQLCatalogs", method: "CatalogService/ListMySQLCatalogs", system: "starburst-galaxy-api", attributes: [("url.template", .Str("/public/api/v1/catalogType/mysql/catalog"))] })
+    if distilled.Telemetry.verbose() { op.tell([("pageToken", distilled.told(req.page_token)), ("pageSize", distilled.told(req.page_size)), ("tag", distilled.told(req.tag))], [], ["password"], []) }
     match move distilled.execute(op, to, call, { f => list_my_sql_catalogs_match(f) }, { res, mode => distilled.json_body<PaginatedMySQLCatalog>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1412,6 +1451,7 @@ pub fn list_open_search_catalogs(req: ListOpenSearchCatalogsRequest) -> Paginate
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "StarburstGalaxy.ListOpenSearchCatalogs", method: "CatalogService/ListOpenSearchCatalogs", system: "starburst-galaxy-api", attributes: [("url.template", .Str("/public/api/v1/catalogType/opensearch/catalog"))] })
+    if distilled.Telemetry.verbose() { op.tell([("pageToken", distilled.told(req.page_token)), ("pageSize", distilled.told(req.page_size)), ("tag", distilled.told(req.tag))], [], ["password", "secretKey"], []) }
     match move distilled.execute(op, to, call, { f => list_open_search_catalogs_match(f) }, { res, mode => distilled.json_body<PaginatedOpenSearchCatalog>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1481,6 +1521,7 @@ pub fn list_postgresql_catalogs(req: ListPostgresqlCatalogsRequest) -> Paginated
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "StarburstGalaxy.ListPostgresqlCatalogs", method: "CatalogService/ListPostgresqlCatalogs", system: "starburst-galaxy-api", attributes: [("url.template", .Str("/public/api/v1/catalogType/postgresql/catalog"))] })
+    if distilled.Telemetry.verbose() { op.tell([("pageToken", distilled.told(req.page_token)), ("pageSize", distilled.told(req.page_size)), ("tag", distilled.told(req.tag))], [], ["password"], []) }
     match move distilled.execute(op, to, call, { f => list_postgresql_catalogs_match(f) }, { res, mode => distilled.json_body<PaginatedPostgresqlCatalog>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1550,6 +1591,7 @@ pub fn list_redshift_catalogs(req: ListRedshiftCatalogsRequest) -> PaginatedReds
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "StarburstGalaxy.ListRedshiftCatalogs", method: "CatalogService/ListRedshiftCatalogs", system: "starburst-galaxy-api", attributes: [("url.template", .Str("/public/api/v1/catalogType/redshift/catalog"))] })
+    if distilled.Telemetry.verbose() { op.tell([("pageToken", distilled.told(req.page_token)), ("pageSize", distilled.told(req.page_size)), ("tag", distilled.told(req.tag))], [], ["password", "secretKey"], []) }
     match move distilled.execute(op, to, call, { f => list_redshift_catalogs_match(f) }, { res, mode => distilled.json_body<PaginatedRedshiftCatalog>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1619,6 +1661,7 @@ pub fn list_s3_catalogs(req: ListS3CatalogsRequest) -> PaginatedS3Catalog
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "StarburstGalaxy.ListS3Catalogs", method: "CatalogService/ListS3Catalogs", system: "starburst-galaxy-api", attributes: [("url.template", .Str("/public/api/v1/catalogType/s3/catalog"))] })
+    if distilled.Telemetry.verbose() { op.tell([("pageToken", distilled.told(req.page_token)), ("pageSize", distilled.told(req.page_size)), ("tag", distilled.told(req.tag))], [], ["glueSecretKey", "secretKey"], []) }
     match move distilled.execute(op, to, call, { f => list_s3_catalogs_match(f) }, { res, mode => distilled.json_body<PaginatedS3Catalog>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1688,6 +1731,7 @@ pub fn list_snowflake_catalogs(req: ListSnowflakeCatalogsRequest) -> PaginatedSn
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "StarburstGalaxy.ListSnowflakeCatalogs", method: "CatalogService/ListSnowflakeCatalogs", system: "starburst-galaxy-api", attributes: [("url.template", .Str("/public/api/v1/catalogType/snowflake/catalog"))] })
+    if distilled.Telemetry.verbose() { op.tell([("pageToken", distilled.told(req.page_token)), ("pageSize", distilled.told(req.page_size)), ("tag", distilled.told(req.tag))], [], ["password", "privateKey", "privateKeyPassphrase"], []) }
     match move distilled.execute(op, to, call, { f => list_snowflake_catalogs_match(f) }, { res, mode => distilled.json_body<PaginatedSnowflakeCatalog>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1757,6 +1801,7 @@ pub fn list_sql_server_catalogs(req: ListSqlServerCatalogsRequest) -> PaginatedS
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "StarburstGalaxy.ListSqlServerCatalogs", method: "CatalogService/ListSqlServerCatalogs", system: "starburst-galaxy-api", attributes: [("url.template", .Str("/public/api/v1/catalogType/sqlserver/catalog"))] })
+    if distilled.Telemetry.verbose() { op.tell([("pageToken", distilled.told(req.page_token)), ("pageSize", distilled.told(req.page_size)), ("tag", distilled.told(req.tag))], [], ["password"], []) }
     match move distilled.execute(op, to, call, { f => list_sql_server_catalogs_match(f) }, { res, mode => distilled.json_body<PaginatedSqlServerCatalog>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1832,6 +1877,7 @@ pub fn update_big_query_catalog(req: UpdateBigQueryCatalogRequest) -> BigQueryCa
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "StarburstGalaxy.UpdateBigQueryCatalog", method: "CatalogService/UpdateBigQueryCatalog", system: "starburst-galaxy-api", attributes: [("url.template", .Str("/public/api/v1/catalogType/bigquery/catalog/{catalogId}")), ("starburst_galaxy.catalog_id", .Str(req.catalog_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("catalogId", distilled.to_value(req.catalog_id))], ["credentialsKey"], ["credentialsKey"], []) }
     match move distilled.execute(op, to, call, { f => update_big_query_catalog_match(f) }, { res, mode => distilled.json_body<BigQueryCatalog>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1865,6 +1911,7 @@ pub fn update_cassandra_catalog(req: UpdateCassandraCatalogRequest) -> Cassandra
     let content = if data.len() == 0 { http.ClientBody.Json { data: "{}" } } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "StarburstGalaxy.UpdateCassandraCatalog", method: "CatalogService/UpdateCassandraCatalog", system: "starburst-galaxy-api", attributes: [("url.template", .Str("/public/api/v1/catalogType/cassandra/catalog/{catalogId}")), ("starburst_galaxy.catalog_id", .Str(req.catalog_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("catalogId", distilled.to_value(req.catalog_id))], ["password", "token"], ["password", "token"], []) }
     match move distilled.execute(op, to, call, { f => update_cassandra_catalog_match(f) }, { res, mode => distilled.json_body<CassandraCatalog>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1898,6 +1945,7 @@ pub fn update_gcs_catalog(req: UpdateGcsCatalogRequest) -> GcsCatalog
     let content = if data.len() == 0 { http.ClientBody.Json { data: "{}" } } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "StarburstGalaxy.UpdateGcsCatalog", method: "CatalogService/UpdateGcsCatalog", system: "starburst-galaxy-api", attributes: [("url.template", .Str("/public/api/v1/catalogType/gcs/catalog/{catalogId}")), ("starburst_galaxy.catalog_id", .Str(req.catalog_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("catalogId", distilled.to_value(req.catalog_id))], ["credentialsKey"], ["credentialsKey"], []) }
     match move distilled.execute(op, to, call, { f => update_gcs_catalog_match(f) }, { res, mode => distilled.json_body<GcsCatalog>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1931,6 +1979,7 @@ pub fn update_mongo_db_catalog(req: UpdateMongoDBCatalogRequest) -> MongoDBCatal
     let content = if data.len() == 0 { http.ClientBody.Json { data: "{}" } } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "StarburstGalaxy.UpdateMongoDBCatalog", method: "CatalogService/UpdateMongoDBCatalog", system: "starburst-galaxy-api", attributes: [("url.template", .Str("/public/api/v1/catalogType/mongodb/catalog/{catalogId}")), ("starburst_galaxy.catalog_id", .Str(req.catalog_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("catalogId", distilled.to_value(req.catalog_id))], ["password"], ["password"], []) }
     match move distilled.execute(op, to, call, { f => update_mongo_db_catalog_match(f) }, { res, mode => distilled.json_body<MongoDBCatalog>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1964,6 +2013,7 @@ pub fn update_my_sql_catalog(req: UpdateMySQLCatalogRequest) -> MySQLCatalog
     let content = if data.len() == 0 { http.ClientBody.Json { data: "{}" } } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "StarburstGalaxy.UpdateMySQLCatalog", method: "CatalogService/UpdateMySQLCatalog", system: "starburst-galaxy-api", attributes: [("url.template", .Str("/public/api/v1/catalogType/mysql/catalog/{catalogId}")), ("starburst_galaxy.catalog_id", .Str(req.catalog_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("catalogId", distilled.to_value(req.catalog_id))], ["password"], ["password"], []) }
     match move distilled.execute(op, to, call, { f => update_my_sql_catalog_match(f) }, { res, mode => distilled.json_body<MySQLCatalog>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1997,6 +2047,7 @@ pub fn update_open_search_catalog(req: UpdateOpenSearchCatalogRequest) -> OpenSe
     let content = if data.len() == 0 { http.ClientBody.Json { data: "{}" } } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "StarburstGalaxy.UpdateOpenSearchCatalog", method: "CatalogService/UpdateOpenSearchCatalog", system: "starburst-galaxy-api", attributes: [("url.template", .Str("/public/api/v1/catalogType/opensearch/catalog/{catalogId}")), ("starburst_galaxy.catalog_id", .Str(req.catalog_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("catalogId", distilled.to_value(req.catalog_id))], ["password", "secretKey"], ["password", "secretKey"], []) }
     match move distilled.execute(op, to, call, { f => update_open_search_catalog_match(f) }, { res, mode => distilled.json_body<OpenSearchCatalog>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2045,6 +2096,7 @@ pub fn update_postgresql_catalog(req: UpdatePostgresqlCatalogRequest) -> Postgre
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "StarburstGalaxy.UpdatePostgresqlCatalog", method: "CatalogService/UpdatePostgresqlCatalog", system: "starburst-galaxy-api", attributes: [("url.template", .Str("/public/api/v1/catalogType/postgresql/catalog/{catalogId}")), ("starburst_galaxy.catalog_id", .Str(req.catalog_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("catalogId", distilled.to_value(req.catalog_id))], ["password"], ["password"], []) }
     match move distilled.execute(op, to, call, { f => update_postgresql_catalog_match(f) }, { res, mode => distilled.json_body<PostgresqlCatalog>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2078,6 +2130,7 @@ pub fn update_redshift_catalog(req: UpdateRedshiftCatalogRequest) -> RedshiftCat
     let content = if data.len() == 0 { http.ClientBody.Json { data: "{}" } } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "StarburstGalaxy.UpdateRedshiftCatalog", method: "CatalogService/UpdateRedshiftCatalog", system: "starburst-galaxy-api", attributes: [("url.template", .Str("/public/api/v1/catalogType/redshift/catalog/{catalogId}")), ("starburst_galaxy.catalog_id", .Str(req.catalog_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("catalogId", distilled.to_value(req.catalog_id))], ["password", "secretKey"], ["password", "secretKey"], []) }
     match move distilled.execute(op, to, call, { f => update_redshift_catalog_match(f) }, { res, mode => distilled.json_body<RedshiftCatalog>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2111,6 +2164,7 @@ pub fn update_s3_catalog(req: UpdateS3CatalogRequest) -> S3Catalog
     let content = if data.len() == 0 { http.ClientBody.Json { data: "{}" } } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "StarburstGalaxy.UpdateS3Catalog", method: "CatalogService/UpdateS3Catalog", system: "starburst-galaxy-api", attributes: [("url.template", .Str("/public/api/v1/catalogType/s3/catalog/{catalogId}")), ("starburst_galaxy.catalog_id", .Str(req.catalog_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("catalogId", distilled.to_value(req.catalog_id))], ["glueSecretKey", "secretKey"], ["glueSecretKey", "secretKey"], []) }
     match move distilled.execute(op, to, call, { f => update_s3_catalog_match(f) }, { res, mode => distilled.json_body<S3Catalog>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2160,6 +2214,7 @@ pub fn update_snowflake_catalog(req: UpdateSnowflakeCatalogRequest) -> Snowflake
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "StarburstGalaxy.UpdateSnowflakeCatalog", method: "CatalogService/UpdateSnowflakeCatalog", system: "starburst-galaxy-api", attributes: [("url.template", .Str("/public/api/v1/catalogType/snowflake/catalog/{catalogId}")), ("starburst_galaxy.catalog_id", .Str(req.catalog_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("catalogId", distilled.to_value(req.catalog_id))], ["password", "privateKey", "privateKeyPassphrase"], ["password", "privateKey", "privateKeyPassphrase"], []) }
     match move distilled.execute(op, to, call, { f => update_snowflake_catalog_match(f) }, { res, mode => distilled.json_body<SnowflakeCatalog>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2207,6 +2262,7 @@ pub fn update_sql_server_catalog(req: UpdateSqlServerCatalogRequest) -> SqlServe
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "StarburstGalaxy.UpdateSqlServerCatalog", method: "CatalogService/UpdateSqlServerCatalog", system: "starburst-galaxy-api", attributes: [("url.template", .Str("/public/api/v1/catalogType/sqlserver/catalog/{catalogId}")), ("starburst_galaxy.catalog_id", .Str(req.catalog_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("catalogId", distilled.to_value(req.catalog_id))], ["password"], ["password"], []) }
     match move distilled.execute(op, to, call, { f => update_sql_server_catalog_match(f) }, { res, mode => distilled.json_body<SqlServerCatalog>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2236,6 +2292,7 @@ pub fn validate_big_query_catalog(req: ValidateBigQueryCatalogRequest) -> Valida
     target.push("/validate")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "StarburstGalaxy.ValidateBigQueryCatalog", method: "CatalogService/ValidateBigQueryCatalog", system: "starburst-galaxy-api", attributes: [("url.template", .Str("/public/api/v1/catalogType/bigquery/catalog/{catalogId}/validate")), ("starburst_galaxy.catalog_id", .Str(req.catalog_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("catalogId", distilled.to_value(req.catalog_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => validate_big_query_catalog_match(f) }, { res, mode => distilled.json_body<Validate>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2264,6 +2321,7 @@ pub fn validate_cassandra_catalog(req: ValidateCassandraCatalogRequest) -> Valid
     target.push("/validate")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "StarburstGalaxy.ValidateCassandraCatalog", method: "CatalogService/ValidateCassandraCatalog", system: "starburst-galaxy-api", attributes: [("url.template", .Str("/public/api/v1/catalogType/cassandra/catalog/{catalogId}/validate")), ("starburst_galaxy.catalog_id", .Str(req.catalog_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("catalogId", distilled.to_value(req.catalog_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => validate_cassandra_catalog_match(f) }, { res, mode => distilled.json_body<Validate>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2292,6 +2350,7 @@ pub fn validate_gcs_catalog(req: ValidateGcsCatalogRequest) -> Validate
     target.push("/validate")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "StarburstGalaxy.ValidateGcsCatalog", method: "CatalogService/ValidateGcsCatalog", system: "starburst-galaxy-api", attributes: [("url.template", .Str("/public/api/v1/catalogType/gcs/catalog/{catalogId}/validate")), ("starburst_galaxy.catalog_id", .Str(req.catalog_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("catalogId", distilled.to_value(req.catalog_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => validate_gcs_catalog_match(f) }, { res, mode => distilled.json_body<Validate>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2320,6 +2379,7 @@ pub fn validate_mongo_db_catalog(req: ValidateMongoDBCatalogRequest) -> Validate
     target.push("/validate")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "StarburstGalaxy.ValidateMongoDBCatalog", method: "CatalogService/ValidateMongoDBCatalog", system: "starburst-galaxy-api", attributes: [("url.template", .Str("/public/api/v1/catalogType/mongodb/catalog/{catalogId}/validate")), ("starburst_galaxy.catalog_id", .Str(req.catalog_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("catalogId", distilled.to_value(req.catalog_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => validate_mongo_db_catalog_match(f) }, { res, mode => distilled.json_body<Validate>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2348,6 +2408,7 @@ pub fn validate_my_sql_catalog(req: ValidateMySQLCatalogRequest) -> Validate
     target.push("/validate")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "StarburstGalaxy.ValidateMySQLCatalog", method: "CatalogService/ValidateMySQLCatalog", system: "starburst-galaxy-api", attributes: [("url.template", .Str("/public/api/v1/catalogType/mysql/catalog/{catalogId}/validate")), ("starburst_galaxy.catalog_id", .Str(req.catalog_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("catalogId", distilled.to_value(req.catalog_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => validate_my_sql_catalog_match(f) }, { res, mode => distilled.json_body<Validate>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2376,6 +2437,7 @@ pub fn validate_open_search_catalog(req: ValidateOpenSearchCatalogRequest) -> Va
     target.push("/validate")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "StarburstGalaxy.ValidateOpenSearchCatalog", method: "CatalogService/ValidateOpenSearchCatalog", system: "starburst-galaxy-api", attributes: [("url.template", .Str("/public/api/v1/catalogType/opensearch/catalog/{catalogId}/validate")), ("starburst_galaxy.catalog_id", .Str(req.catalog_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("catalogId", distilled.to_value(req.catalog_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => validate_open_search_catalog_match(f) }, { res, mode => distilled.json_body<Validate>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2404,6 +2466,7 @@ pub fn validate_postgresql_catalog(req: ValidatePostgresqlCatalogRequest) -> Val
     target.push("/validate")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "StarburstGalaxy.ValidatePostgresqlCatalog", method: "CatalogService/ValidatePostgresqlCatalog", system: "starburst-galaxy-api", attributes: [("url.template", .Str("/public/api/v1/catalogType/postgresql/catalog/{catalogId}/validate")), ("starburst_galaxy.catalog_id", .Str(req.catalog_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("catalogId", distilled.to_value(req.catalog_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => validate_postgresql_catalog_match(f) }, { res, mode => distilled.json_body<Validate>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2432,6 +2495,7 @@ pub fn validate_redshift_catalog(req: ValidateRedshiftCatalogRequest) -> Validat
     target.push("/validate")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "StarburstGalaxy.ValidateRedshiftCatalog", method: "CatalogService/ValidateRedshiftCatalog", system: "starburst-galaxy-api", attributes: [("url.template", .Str("/public/api/v1/catalogType/redshift/catalog/{catalogId}/validate")), ("starburst_galaxy.catalog_id", .Str(req.catalog_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("catalogId", distilled.to_value(req.catalog_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => validate_redshift_catalog_match(f) }, { res, mode => distilled.json_body<Validate>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2460,6 +2524,7 @@ pub fn validate_s3_catalog(req: ValidateS3CatalogRequest) -> Validate
     target.push("/validate")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "StarburstGalaxy.ValidateS3Catalog", method: "CatalogService/ValidateS3Catalog", system: "starburst-galaxy-api", attributes: [("url.template", .Str("/public/api/v1/catalogType/s3/catalog/{catalogId}/validate")), ("starburst_galaxy.catalog_id", .Str(req.catalog_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("catalogId", distilled.to_value(req.catalog_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => validate_s3_catalog_match(f) }, { res, mode => distilled.json_body<Validate>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2488,6 +2553,7 @@ pub fn validate_snowflake_catalog(req: ValidateSnowflakeCatalogRequest) -> Valid
     target.push("/validate")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "StarburstGalaxy.ValidateSnowflakeCatalog", method: "CatalogService/ValidateSnowflakeCatalog", system: "starburst-galaxy-api", attributes: [("url.template", .Str("/public/api/v1/catalogType/snowflake/catalog/{catalogId}/validate")), ("starburst_galaxy.catalog_id", .Str(req.catalog_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("catalogId", distilled.to_value(req.catalog_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => validate_snowflake_catalog_match(f) }, { res, mode => distilled.json_body<Validate>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2516,6 +2582,7 @@ pub fn validate_sql_server_catalog(req: ValidateSqlServerCatalogRequest) -> Vali
     target.push("/validate")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "StarburstGalaxy.ValidateSqlServerCatalog", method: "CatalogService/ValidateSqlServerCatalog", system: "starburst-galaxy-api", attributes: [("url.template", .Str("/public/api/v1/catalogType/sqlserver/catalog/{catalogId}/validate")), ("starburst_galaxy.catalog_id", .Str(req.catalog_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("catalogId", distilled.to_value(req.catalog_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => validate_sql_server_catalog_match(f) }, { res, mode => distilled.json_body<Validate>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

@@ -17,6 +17,7 @@ pub fn get_zone(req: GetZoneRequest) -> GetZoneResponse
     distilled.push_label(mut target, "zoneId", req.zone_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "YandexCloud.GetZone", method: "ZoneService/GetZone", system: "yandex-cloud-api", attributes: [("url.template", .Str("/compute/v1/zones/{zoneId}")), ("yandex_cloud.zone_id", .Str(req.zone_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("zoneId", distilled.to_value(req.zone_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<GetZoneResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)
@@ -37,6 +38,7 @@ pub fn list_zones(req: ListZonesRequest) -> ListZonesResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "YandexCloud.ListZones", method: "ZoneService/ListZones", system: "yandex-cloud-api", attributes: [("url.template", .Str("/compute/v1/zones"))] })
+    if distilled.Telemetry.verbose() { op.tell([("pageSize", distilled.told(req.page_size)), ("pageToken", distilled.told(req.page_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<ListZonesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)

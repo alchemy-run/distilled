@@ -31,6 +31,7 @@ pub fn create_messaging_template(req: CreateMessagingTemplateRequest) -> Message
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "PostHog.CreateMessagingTemplate", method: "EmailTemplates/CreateMessagingTemplate", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/messaging_templates/")), ("posthog.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { res, mode => distilled.json_body<MessageTemplate>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -68,6 +69,7 @@ pub fn create_messaging_templates_make_transactional(req: CreateMessagingTemplat
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "PostHog.CreateMessagingTemplatesMakeTransactional", method: "EmailTemplates/CreateMessagingTemplatesMakeTransactional", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/messaging_templates/{id}/make_transactional/")), ("posthog.project_id", .Str(req.project_id.clone())), ("posthog.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_messaging_templates_make_transactional_match(f) }, { res, mode => distilled.json_body<MessageTemplate>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -89,6 +91,7 @@ pub fn get_messaging_template(req: GetMessagingTemplateRequest) -> MessageTempla
     target.push("/")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "PostHog.GetMessagingTemplate", method: "EmailTemplates/GetMessagingTemplate", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/messaging_templates/{id}/")), ("posthog.project_id", .Str(req.project_id.clone())), ("posthog.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { res, mode => distilled.json_body<MessageTemplate>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -125,6 +128,7 @@ pub fn list_messaging_templates(req: ListMessagingTemplatesRequest) -> Paginated
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "PostHog.ListMessagingTemplates", method: "EmailTemplates/ListMessagingTemplates", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/messaging_templates/")), ("posthog.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("basic", distilled.told(req.basic)), ("created_by", distilled.told(req.created_by)), ("limit", distilled.told(req.limit)), ("offset", distilled.told(req.offset)), ("search", distilled.told(req.search)), ("tags", distilled.told(req.tags)), ("transactional", distilled.told(req.transactional))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { res, mode => distilled.json_body<PaginatedMessageTemplateList>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -143,6 +147,7 @@ pub fn messaging_templates_destroy(req: MessagingTemplatesDestroyRequest) -> ()
     target.push("/")
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "PostHog.MessagingTemplatesDestroy", method: "EmailTemplates/MessagingTemplatesDestroy", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/messaging_templates/{id}/")), ("posthog.project_id", .Str(req.project_id.clone())), ("posthog.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -183,6 +188,7 @@ pub fn messaging_templates_send_create(req: MessagingTemplatesSendCreateRequest)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "PostHog.MessagingTemplatesSendCreate", method: "EmailTemplates/MessagingTemplatesSendCreate", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/messaging_templates/{id}/send/")), ("posthog.project_id", .Str(req.project_id.clone())), ("posthog.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => messaging_templates_send_create_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -222,6 +228,7 @@ pub fn update_messaging_template(req: UpdateMessagingTemplateRequest) -> Message
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "PostHog.UpdateMessagingTemplate", method: "EmailTemplates/UpdateMessagingTemplate", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/messaging_templates/{id}/")), ("posthog.project_id", .Str(req.project_id.clone())), ("posthog.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { res, mode => distilled.json_body<MessageTemplate>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -245,6 +252,7 @@ pub fn update_messaging_templates_design_partial(req: UpdateMessagingTemplatesDe
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "PostHog.UpdateMessagingTemplatesDesignPartial", method: "EmailTemplates/UpdateMessagingTemplatesDesignPartial", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/messaging_templates/{id}/design/")), ("posthog.project_id", .Str(req.project_id.clone())), ("posthog.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { res, mode => distilled.json_body<MessageTemplate>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -277,6 +285,7 @@ pub fn update_messaging_templates_partial(req: UpdateMessagingTemplatesPartialRe
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "PostHog.UpdateMessagingTemplatesPartial", method: "EmailTemplates/UpdateMessagingTemplatesPartial", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/messaging_templates/{id}/")), ("posthog.project_id", .Str(req.project_id.clone())), ("posthog.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { res, mode => distilled.json_body<MessageTemplate>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)

@@ -27,6 +27,7 @@ pub fn accept_partner_referral_request(req: AcceptPartnerReferralRequestRequest)
     headers.push(("Idempotency-Key", distilled.idempotency_key(req.idempotency_key)?))
     let call = distilled.Call { method: http.Method.Post, target, headers }
     let op = described(distilled.Operation { name: "Whop.AcceptPartnerReferralRequest", method: "PartnerReferralRequests/AcceptPartnerReferralRequest", system: "whop-api", attributes: [("url.template", .Str("/partner_referral_requests/{id}/accept")), ("whop.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("Idempotency-Key", distilled.told(req.idempotency_key))], [], [], []) }
     match move distilled.execute(op, to, call, { f => accept_partner_referral_request_match(f) }, { res, mode => distilled.json_body<PartnerReferralRequest>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -58,6 +59,7 @@ pub fn cancel_partner_referral_request(req: CancelPartnerReferralRequestRequest)
     headers.push(("Idempotency-Key", distilled.idempotency_key(req.idempotency_key)?))
     let call = distilled.Call { method: http.Method.Post, target, headers }
     let op = described(distilled.Operation { name: "Whop.CancelPartnerReferralRequest", method: "PartnerReferralRequests/CancelPartnerReferralRequest", system: "whop-api", attributes: [("url.template", .Str("/partner_referral_requests/{id}/cancel")), ("whop.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("Idempotency-Key", distilled.told(req.idempotency_key))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cancel_partner_referral_request_match(f) }, { res, mode => distilled.json_body<PartnerReferralRequest>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -92,6 +94,7 @@ pub fn create_partner_referral_request(req: CreatePartnerReferralRequestRequest)
     headers.push(("Idempotency-Key", distilled.idempotency_key(req.idempotency_key)?))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "Whop.CreatePartnerReferralRequest", method: "PartnerReferralRequests/CreatePartnerReferralRequest", system: "whop-api", attributes: [("url.template", .Str("/partner_referral_requests"))] })
+    if distilled.Telemetry.verbose() { op.tell([("Idempotency-Key", distilled.told(req.idempotency_key))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_partner_referral_request_match(f) }, { res, mode => distilled.json_body<PartnerReferralRequest>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -124,6 +127,7 @@ pub fn decline_partner_referral_request(req: DeclinePartnerReferralRequestReques
     headers.push(("Idempotency-Key", distilled.idempotency_key(req.idempotency_key)?))
     let call = distilled.Call { method: http.Method.Post, target, headers }
     let op = described(distilled.Operation { name: "Whop.DeclinePartnerReferralRequest", method: "PartnerReferralRequests/DeclinePartnerReferralRequest", system: "whop-api", attributes: [("url.template", .Str("/partner_referral_requests/{id}/decline")), ("whop.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("Idempotency-Key", distilled.told(req.idempotency_key))], [], [], []) }
     match move distilled.execute(op, to, call, { f => decline_partner_referral_request_match(f) }, { res, mode => distilled.json_body<PartnerReferralRequest>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -151,6 +155,7 @@ pub fn get_partner_referral_request(req: GetPartnerReferralRequestRequest) -> Pa
     distilled.push_label(mut target, "id", req.id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Whop.GetPartnerReferralRequest", method: "PartnerReferralRequests/GetPartnerReferralRequest", system: "whop-api", attributes: [("url.template", .Str("/partner_referral_requests/{id}")), ("whop.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_partner_referral_request_match(f) }, { res, mode => distilled.json_body<PartnerReferralRequest>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -221,6 +226,7 @@ pub fn list_partner_referral_requests(req: ListPartnerReferralRequestsRequest) -
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Whop.ListPartnerReferralRequests", method: "PartnerReferralRequests/ListPartnerReferralRequests", system: "whop-api", attributes: [("url.template", .Str("/partner_referral_requests"))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.told(req.account_id)), ("target_user_id", distilled.told(req.target_user_id)), ("partner_id", distilled.told(req.partner_id)), ("referring_account_id", distilled.told(req.referring_account_id)), ("status", distilled.told(req.status)), ("request_type", distilled.told(req.request_type)), ("authorized_user_id", distilled.told(req.authorized_user_id)), ("member_id", distilled.told(req.member_id)), ("personal", distilled.told(req.personal)), ("order", distilled.told(req.order)), ("direction", distilled.told(req.direction)), ("first", distilled.told(req.first)), ("after", distilled.told(req.after)), ("last", distilled.told(req.last)), ("before", distilled.told(req.before))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_partner_referral_requests_match(f) }, { res, mode => distilled.json_body<ListPartnerReferralRequestsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -289,6 +295,7 @@ pub fn update_partner_referral_request(req: UpdatePartnerReferralRequestRequest)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Whop.UpdatePartnerReferralRequest", method: "PartnerReferralRequests/UpdatePartnerReferralRequest", system: "whop-api", attributes: [("url.template", .Str("/partner_referral_requests/{id}")), ("whop.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_partner_referral_request_match(f) }, { res, mode => distilled.json_body<PartnerReferralRequest>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

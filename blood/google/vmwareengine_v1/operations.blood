@@ -48,6 +48,7 @@ pub fn create_projects_locations_datastores(req: CreateProjectsLocationsDatastor
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Vmwareengine.CreateProjectsLocationsDatastores", method: "vmwareengine/CreateProjectsLocationsDatastores", system: "gcp-api", attributes: [("gcp.client.service", .Str("vmwareengine")), ("url.template", .Str("v1/{+parent}/datastores")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("parent", distilled.to_value(req.parent)), ("requestId", distilled.told(req.request_id)), ("datastoreId", distilled.told(req.datastore_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_projects_locations_datastores_match(f) }, { res, mode => distilled.json_body<Operation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -112,6 +113,7 @@ pub fn create_projects_locations_network_peerings(req: CreateProjectsLocationsNe
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Vmwareengine.CreateProjectsLocationsNetworkPeerings", method: "vmwareengine/CreateProjectsLocationsNetworkPeerings", system: "gcp-api", attributes: [("gcp.client.service", .Str("vmwareengine")), ("url.template", .Str("v1/{+parent}/networkPeerings")), ("gcp.parent", .Str(req.parent.clone()))], retry: distilled.RetryOverride { max_attempts: .Some(1) } })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("validateOnly", distilled.told(req.validate_only)), ("parent", distilled.to_value(req.parent)), ("networkPeeringId", distilled.told(req.network_peering_id)), ("requestId", distilled.told(req.request_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_projects_locations_network_peerings_match(f) }, { res, mode => distilled.json_body<Operation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -171,6 +173,7 @@ pub fn create_projects_locations_network_policies(req: CreateProjectsLocationsNe
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Vmwareengine.CreateProjectsLocationsNetworkPolicies", method: "vmwareengine/CreateProjectsLocationsNetworkPolicies", system: "gcp-api", attributes: [("gcp.client.service", .Str("vmwareengine")), ("url.template", .Str("v1/{+parent}/networkPolicies")), ("gcp.parent", .Str(req.parent.clone()))], retry: distilled.RetryOverride { max_attempts: .Some(1) } })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("validateOnly", distilled.told(req.validate_only)), ("parent", distilled.to_value(req.parent)), ("networkPolicyId", distilled.told(req.network_policy_id)), ("requestId", distilled.told(req.request_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_projects_locations_network_policies_match(f) }, { res, mode => distilled.json_body<Operation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -231,6 +234,7 @@ pub fn create_projects_locations_network_policies_external_access_rules(req: Cre
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Vmwareengine.CreateProjectsLocationsNetworkPoliciesExternalAccessRules", method: "vmwareengine/CreateProjectsLocationsNetworkPoliciesExternalAccessRules", system: "gcp-api", attributes: [("gcp.client.service", .Str("vmwareengine")), ("url.template", .Str("v1/{+parent}/externalAccessRules")), ("gcp.parent", .Str(req.parent.clone()))], retry: distilled.RetryOverride { max_attempts: .Some(1) } })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("parent", distilled.to_value(req.parent)), ("externalAccessRuleId", distilled.told(req.external_access_rule_id)), ("validateOnly", distilled.told(req.validate_only)), ("requestId", distilled.told(req.request_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_projects_locations_network_policies_external_access_rules_match(f) }, { res, mode => distilled.json_body<Operation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -297,6 +301,7 @@ pub fn create_projects_locations_private_clouds(req: CreateProjectsLocationsPriv
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Vmwareengine.CreateProjectsLocationsPrivateClouds", method: "vmwareengine/CreateProjectsLocationsPrivateClouds", system: "gcp-api", attributes: [("gcp.client.service", .Str("vmwareengine")), ("url.template", .Str("v1/{+parent}/privateClouds")), ("gcp.parent", .Str(req.parent.clone()))], retry: distilled.RetryOverride { max_attempts: .Some(1) } })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("privateCloudId", distilled.told(req.private_cloud_id)), ("parent", distilled.to_value(req.parent)), ("requestId", distilled.told(req.request_id)), ("validateOnly", distilled.told(req.validate_only))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_projects_locations_private_clouds_match(f) }, { res, mode => distilled.json_body<Operation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -357,6 +362,7 @@ pub fn create_projects_locations_private_clouds_clusters(req: CreateProjectsLoca
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Vmwareengine.CreateProjectsLocationsPrivateCloudsClusters", method: "vmwareengine/CreateProjectsLocationsPrivateCloudsClusters", system: "gcp-api", attributes: [("gcp.client.service", .Str("vmwareengine")), ("url.template", .Str("v1/{+parent}/clusters")), ("gcp.parent", .Str(req.parent.clone()))], retry: distilled.RetryOverride { max_attempts: .Some(1) } })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("clusterId", distilled.told(req.cluster_id)), ("validateOnly", distilled.told(req.validate_only)), ("parent", distilled.to_value(req.parent)), ("requestId", distilled.told(req.request_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_projects_locations_private_clouds_clusters_match(f) }, { res, mode => distilled.json_body<Operation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -414,6 +420,7 @@ pub fn create_projects_locations_private_clouds_external_addresses(req: CreatePr
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Vmwareengine.CreateProjectsLocationsPrivateCloudsExternalAddresses", method: "vmwareengine/CreateProjectsLocationsPrivateCloudsExternalAddresses", system: "gcp-api", attributes: [("gcp.client.service", .Str("vmwareengine")), ("url.template", .Str("v1/{+parent}/externalAddresses")), ("gcp.parent", .Str(req.parent.clone()))], retry: distilled.RetryOverride { max_attempts: .Some(1) } })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("validateOnly", distilled.told(req.validate_only)), ("requestId", distilled.told(req.request_id)), ("parent", distilled.to_value(req.parent)), ("externalAddressId", distilled.told(req.external_address_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_projects_locations_private_clouds_external_addresses_match(f) }, { res, mode => distilled.json_body<Operation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -463,6 +470,7 @@ pub fn create_projects_locations_private_clouds_hcx_activation_keys(req: CreateP
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Vmwareengine.CreateProjectsLocationsPrivateCloudsHcxActivationKeys", method: "vmwareengine/CreateProjectsLocationsPrivateCloudsHcxActivationKeys", system: "gcp-api", attributes: [("gcp.client.service", .Str("vmwareengine")), ("url.template", .Str("v1/{+parent}/hcxActivationKeys")), ("gcp.parent", .Str(req.parent.clone()))], retry: distilled.RetryOverride { max_attempts: .Some(1) } })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("requestId", distilled.told(req.request_id)), ("hcxActivationKeyId", distilled.told(req.hcx_activation_key_id)), ("parent", distilled.to_value(req.parent))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_projects_locations_private_clouds_hcx_activation_keys_match(f) }, { res, mode => distilled.json_body<Operation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -515,6 +523,7 @@ pub fn create_projects_locations_private_clouds_logging_servers(req: CreateProje
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Vmwareengine.CreateProjectsLocationsPrivateCloudsLoggingServers", method: "vmwareengine/CreateProjectsLocationsPrivateCloudsLoggingServers", system: "gcp-api", attributes: [("gcp.client.service", .Str("vmwareengine")), ("url.template", .Str("v1/{+parent}/loggingServers")), ("gcp.parent", .Str(req.parent.clone()))], retry: distilled.RetryOverride { max_attempts: .Some(1) } })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("requestId", distilled.told(req.request_id)), ("loggingServerId", distilled.told(req.logging_server_id)), ("parent", distilled.to_value(req.parent))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_projects_locations_private_clouds_logging_servers_match(f) }, { res, mode => distilled.json_body<Operation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -571,6 +580,7 @@ pub fn create_projects_locations_private_clouds_management_dns_zone_bindings(req
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Vmwareengine.CreateProjectsLocationsPrivateCloudsManagementDnsZoneBindings", method: "vmwareengine/CreateProjectsLocationsPrivateCloudsManagementDnsZoneBindings", system: "gcp-api", attributes: [("gcp.client.service", .Str("vmwareengine")), ("url.template", .Str("v1/{+parent}/managementDnsZoneBindings")), ("gcp.parent", .Str(req.parent.clone()))], retry: distilled.RetryOverride { max_attempts: .Some(1) } })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("requestId", distilled.told(req.request_id)), ("parent", distilled.to_value(req.parent)), ("managementDnsZoneBindingId", distilled.told(req.management_dns_zone_binding_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_projects_locations_private_clouds_management_dns_zone_bindings_match(f) }, { res, mode => distilled.json_body<Operation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -631,6 +641,7 @@ pub fn create_projects_locations_private_connections(req: CreateProjectsLocation
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Vmwareengine.CreateProjectsLocationsPrivateConnections", method: "vmwareengine/CreateProjectsLocationsPrivateConnections", system: "gcp-api", attributes: [("gcp.client.service", .Str("vmwareengine")), ("url.template", .Str("v1/{+parent}/privateConnections")), ("gcp.parent", .Str(req.parent.clone()))], retry: distilled.RetryOverride { max_attempts: .Some(1) } })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("requestId", distilled.told(req.request_id)), ("parent", distilled.to_value(req.parent)), ("validateOnly", distilled.told(req.validate_only)), ("privateConnectionId", distilled.told(req.private_connection_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_projects_locations_private_connections_match(f) }, { res, mode => distilled.json_body<Operation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -687,6 +698,7 @@ pub fn create_projects_locations_vmware_engine_networks(req: CreateProjectsLocat
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Vmwareengine.CreateProjectsLocationsVmwareEngineNetworks", method: "vmwareengine/CreateProjectsLocationsVmwareEngineNetworks", system: "gcp-api", attributes: [("gcp.client.service", .Str("vmwareengine")), ("url.template", .Str("v1/{+parent}/vmwareEngineNetworks")), ("gcp.parent", .Str(req.parent.clone()))], retry: distilled.RetryOverride { max_attempts: .Some(1) } })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("validateOnly", distilled.told(req.validate_only)), ("vmwareEngineNetworkId", distilled.told(req.vmware_engine_network_id)), ("parent", distilled.to_value(req.parent)), ("requestId", distilled.told(req.request_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_projects_locations_vmware_engine_networks_match(f) }, { res, mode => distilled.json_body<Operation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -727,6 +739,7 @@ pub fn delete_projects_locations_datastores(req: DeleteProjectsLocationsDatastor
     }
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Vmwareengine.DeleteProjectsLocationsDatastores", method: "vmwareengine/DeleteProjectsLocationsDatastores", system: "gcp-api", attributes: [("gcp.client.service", .Str("vmwareengine")), ("url.template", .Str("v1/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name)), ("requestId", distilled.told(req.request_id)), ("etag", distilled.told(req.etag))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_projects_locations_datastores_match(f) }, { res, mode => distilled.json_body<Operation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -764,6 +777,7 @@ pub fn delete_projects_locations_network_peerings(req: DeleteProjectsLocationsNe
     }
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Vmwareengine.DeleteProjectsLocationsNetworkPeerings", method: "vmwareengine/DeleteProjectsLocationsNetworkPeerings", system: "gcp-api", attributes: [("gcp.client.service", .Str("vmwareengine")), ("url.template", .Str("v1/{+name}")), ("gcp.name", .Str(req.name.clone()))], retry: distilled.RetryOverride { max_attempts: .Some(1) } })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name)), ("requestId", distilled.told(req.request_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_projects_locations_network_peerings_match(f) }, { res, mode => distilled.json_body<Operation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -801,6 +815,7 @@ pub fn delete_projects_locations_network_policies(req: DeleteProjectsLocationsNe
     }
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Vmwareengine.DeleteProjectsLocationsNetworkPolicies", method: "vmwareengine/DeleteProjectsLocationsNetworkPolicies", system: "gcp-api", attributes: [("gcp.client.service", .Str("vmwareengine")), ("url.template", .Str("v1/{+name}")), ("gcp.name", .Str(req.name.clone()))], retry: distilled.RetryOverride { max_attempts: .Some(1) } })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("requestId", distilled.told(req.request_id)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_projects_locations_network_policies_match(f) }, { res, mode => distilled.json_body<Operation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -836,6 +851,7 @@ pub fn delete_projects_locations_network_policies_external_access_rules(req: Del
     }
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Vmwareengine.DeleteProjectsLocationsNetworkPoliciesExternalAccessRules", method: "vmwareengine/DeleteProjectsLocationsNetworkPoliciesExternalAccessRules", system: "gcp-api", attributes: [("gcp.client.service", .Str("vmwareengine")), ("url.template", .Str("v1/{+name}")), ("gcp.name", .Str(req.name.clone()))], retry: distilled.RetryOverride { max_attempts: .Some(1) } })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name)), ("requestId", distilled.told(req.request_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_projects_locations_network_policies_external_access_rules_match(f) }, { res, mode => distilled.json_body<Operation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -870,6 +886,7 @@ pub fn delete_projects_locations_operations(req: DeleteProjectsLocationsOperatio
     }
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Vmwareengine.DeleteProjectsLocationsOperations", method: "vmwareengine/DeleteProjectsLocationsOperations", system: "gcp-api", attributes: [("gcp.client.service", .Str("vmwareengine")), ("url.template", .Str("v1/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_projects_locations_operations_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -921,6 +938,7 @@ pub fn delete_projects_locations_private_clouds(req: DeleteProjectsLocationsPriv
     }
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Vmwareengine.DeleteProjectsLocationsPrivateClouds", method: "vmwareengine/DeleteProjectsLocationsPrivateClouds", system: "gcp-api", attributes: [("gcp.client.service", .Str("vmwareengine")), ("url.template", .Str("v1/{+name}")), ("gcp.name", .Str(req.name.clone()))], retry: distilled.RetryOverride { max_attempts: .Some(1) } })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("force", distilled.told(req.force)), ("delayHours", distilled.told(req.delay_hours)), ("requestId", distilled.told(req.request_id)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_projects_locations_private_clouds_match(f) }, { res, mode => distilled.json_body<Operation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -958,6 +976,7 @@ pub fn delete_projects_locations_private_clouds_clusters(req: DeleteProjectsLoca
     }
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Vmwareengine.DeleteProjectsLocationsPrivateCloudsClusters", method: "vmwareengine/DeleteProjectsLocationsPrivateCloudsClusters", system: "gcp-api", attributes: [("gcp.client.service", .Str("vmwareengine")), ("url.template", .Str("v1/{+name}")), ("gcp.name", .Str(req.name.clone()))], retry: distilled.RetryOverride { max_attempts: .Some(1) } })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("requestId", distilled.told(req.request_id)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_projects_locations_private_clouds_clusters_match(f) }, { res, mode => distilled.json_body<Operation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -994,6 +1013,7 @@ pub fn delete_projects_locations_private_clouds_external_addresses(req: DeletePr
     }
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Vmwareengine.DeleteProjectsLocationsPrivateCloudsExternalAddresses", method: "vmwareengine/DeleteProjectsLocationsPrivateCloudsExternalAddresses", system: "gcp-api", attributes: [("gcp.client.service", .Str("vmwareengine")), ("url.template", .Str("v1/{+name}")), ("gcp.name", .Str(req.name.clone()))], retry: distilled.RetryOverride { max_attempts: .Some(1) } })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name)), ("requestId", distilled.told(req.request_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_projects_locations_private_clouds_external_addresses_match(f) }, { res, mode => distilled.json_body<Operation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1029,6 +1049,7 @@ pub fn delete_projects_locations_private_clouds_logging_servers(req: DeleteProje
     }
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Vmwareengine.DeleteProjectsLocationsPrivateCloudsLoggingServers", method: "vmwareengine/DeleteProjectsLocationsPrivateCloudsLoggingServers", system: "gcp-api", attributes: [("gcp.client.service", .Str("vmwareengine")), ("url.template", .Str("v1/{+name}")), ("gcp.name", .Str(req.name.clone()))], retry: distilled.RetryOverride { max_attempts: .Some(1) } })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name)), ("requestId", distilled.told(req.request_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_projects_locations_private_clouds_logging_servers_match(f) }, { res, mode => distilled.json_body<Operation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1065,6 +1086,7 @@ pub fn delete_projects_locations_private_clouds_management_dns_zone_bindings(req
     }
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Vmwareengine.DeleteProjectsLocationsPrivateCloudsManagementDnsZoneBindings", method: "vmwareengine/DeleteProjectsLocationsPrivateCloudsManagementDnsZoneBindings", system: "gcp-api", attributes: [("gcp.client.service", .Str("vmwareengine")), ("url.template", .Str("v1/{+name}")), ("gcp.name", .Str(req.name.clone()))], retry: distilled.RetryOverride { max_attempts: .Some(1) } })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("requestId", distilled.told(req.request_id)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_projects_locations_private_clouds_management_dns_zone_bindings_match(f) }, { res, mode => distilled.json_body<Operation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1101,6 +1123,7 @@ pub fn delete_projects_locations_private_connections(req: DeleteProjectsLocation
     }
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Vmwareengine.DeleteProjectsLocationsPrivateConnections", method: "vmwareengine/DeleteProjectsLocationsPrivateConnections", system: "gcp-api", attributes: [("gcp.client.service", .Str("vmwareengine")), ("url.template", .Str("v1/{+name}")), ("gcp.name", .Str(req.name.clone()))], retry: distilled.RetryOverride { max_attempts: .Some(1) } })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("requestId", distilled.told(req.request_id)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_projects_locations_private_connections_match(f) }, { res, mode => distilled.json_body<Operation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1141,6 +1164,7 @@ pub fn delete_projects_locations_vmware_engine_networks(req: DeleteProjectsLocat
     }
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Vmwareengine.DeleteProjectsLocationsVmwareEngineNetworks", method: "vmwareengine/DeleteProjectsLocationsVmwareEngineNetworks", system: "gcp-api", attributes: [("gcp.client.service", .Str("vmwareengine")), ("url.template", .Str("v1/{+name}")), ("gcp.name", .Str(req.name.clone()))], retry: distilled.RetryOverride { max_attempts: .Some(1) } })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name)), ("requestId", distilled.told(req.request_id)), ("etag", distilled.told(req.etag))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_projects_locations_vmware_engine_networks_match(f) }, { res, mode => distilled.json_body<Operation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1179,6 +1203,7 @@ pub fn fetch_external_addresses_projects_locations_network_policies(req: FetchEx
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Vmwareengine.FetchExternalAddressesProjectsLocationsNetworkPolicies", method: "vmwareengine/FetchExternalAddressesProjectsLocationsNetworkPolicies", system: "gcp-api", attributes: [("gcp.client.service", .Str("vmwareengine")), ("url.template", .Str("v1/{+networkPolicy}:fetchExternalAddresses")), ("gcp.network_policy", .Str(req.network_policy.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("pageToken", distilled.told(req.page_token)), ("networkPolicy", distilled.to_value(req.network_policy)), ("pageSize", distilled.told(req.page_size))], [], [], []) }
     match move distilled.execute(op, to, call, { f => fetch_external_addresses_projects_locations_network_policies_match(f) }, { res, mode => distilled.json_body<FetchNetworkPolicyExternalAddressesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1225,6 +1250,7 @@ pub fn get_dns_bind_permission_projects_locations(req: GetDnsBindPermissionProje
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Vmwareengine.GetDnsBindPermissionProjectsLocations", method: "vmwareengine/GetDnsBindPermissionProjectsLocations", system: "gcp-api", attributes: [("gcp.client.service", .Str("vmwareengine")), ("url.template", .Str("v1/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_dns_bind_permission_projects_locations_match(f) }, { res, mode => distilled.json_body<DnsBindPermission>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1253,6 +1279,7 @@ pub fn get_dns_forwarding_projects_locations_private_clouds(req: GetDnsForwardin
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Vmwareengine.GetDnsForwardingProjectsLocationsPrivateClouds", method: "vmwareengine/GetDnsForwardingProjectsLocationsPrivateClouds", system: "gcp-api", attributes: [("gcp.client.service", .Str("vmwareengine")), ("url.template", .Str("v1/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_dns_forwarding_projects_locations_private_clouds_match(f) }, { res, mode => distilled.json_body<DnsForwarding>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1286,6 +1313,7 @@ pub fn get_iam_policy_projects_locations_private_clouds(req: GetIamPolicyProject
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Vmwareengine.GetIamPolicyProjectsLocationsPrivateClouds", method: "vmwareengine/GetIamPolicyProjectsLocationsPrivateClouds", system: "gcp-api", attributes: [("gcp.client.service", .Str("vmwareengine")), ("url.template", .Str("v1/{+resource}:getIamPolicy")), ("gcp.resource", .Str(req.resource.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("options.requestedPolicyVersion", distilled.told(req.options_requested_policy_version)), ("resource", distilled.to_value(req.resource))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_iam_policy_projects_locations_private_clouds_match(f) }, { res, mode => distilled.json_body<Policy>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1319,6 +1347,7 @@ pub fn get_iam_policy_projects_locations_private_clouds_clusters(req: GetIamPoli
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Vmwareengine.GetIamPolicyProjectsLocationsPrivateCloudsClusters", method: "vmwareengine/GetIamPolicyProjectsLocationsPrivateCloudsClusters", system: "gcp-api", attributes: [("gcp.client.service", .Str("vmwareengine")), ("url.template", .Str("v1/{+resource}:getIamPolicy")), ("gcp.resource", .Str(req.resource.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("options.requestedPolicyVersion", distilled.told(req.options_requested_policy_version)), ("resource", distilled.to_value(req.resource))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_iam_policy_projects_locations_private_clouds_clusters_match(f) }, { res, mode => distilled.json_body<Policy>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1352,6 +1381,7 @@ pub fn get_iam_policy_projects_locations_private_clouds_hcx_activation_keys(req:
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Vmwareengine.GetIamPolicyProjectsLocationsPrivateCloudsHcxActivationKeys", method: "vmwareengine/GetIamPolicyProjectsLocationsPrivateCloudsHcxActivationKeys", system: "gcp-api", attributes: [("gcp.client.service", .Str("vmwareengine")), ("url.template", .Str("v1/{+resource}:getIamPolicy")), ("gcp.resource", .Str(req.resource.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("options.requestedPolicyVersion", distilled.told(req.options_requested_policy_version)), ("resource", distilled.to_value(req.resource))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_iam_policy_projects_locations_private_clouds_hcx_activation_keys_match(f) }, { res, mode => distilled.json_body<Policy>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1381,6 +1411,7 @@ pub fn get_nsx_credentials_projects_locations_private_clouds(req: GetNsxCredenti
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Vmwareengine.GetNsxCredentialsProjectsLocationsPrivateClouds", method: "vmwareengine/GetNsxCredentialsProjectsLocationsPrivateClouds", system: "gcp-api", attributes: [("gcp.client.service", .Str("vmwareengine")), ("url.template", .Str("v1/{+privateCloud}:showNsxCredentials")), ("gcp.private_cloud", .Str(req.private_cloud.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("privateCloud", distilled.to_value(req.private_cloud))], [], ["password"], []) }
     match move distilled.execute(op, to, call, { f => get_nsx_credentials_projects_locations_private_clouds_match(f) }, { res, mode => distilled.json_body<VmwareengineCredentials>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1409,6 +1440,7 @@ pub fn get_projects_locations(req: GetProjectsLocationsRequest) -> Location
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Vmwareengine.GetProjectsLocations", method: "vmwareengine/GetProjectsLocations", system: "gcp-api", attributes: [("gcp.client.service", .Str("vmwareengine")), ("url.template", .Str("v1/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_projects_locations_match(f) }, { res, mode => distilled.json_body<Location>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1437,6 +1469,7 @@ pub fn get_projects_locations_announcements(req: GetProjectsLocationsAnnouncemen
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Vmwareengine.GetProjectsLocationsAnnouncements", method: "vmwareengine/GetProjectsLocationsAnnouncements", system: "gcp-api", attributes: [("gcp.client.service", .Str("vmwareengine")), ("url.template", .Str("v1/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_projects_locations_announcements_match(f) }, { res, mode => distilled.json_body<Announcement>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1466,6 +1499,7 @@ pub fn get_projects_locations_datastores(req: GetProjectsLocationsDatastoresRequ
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Vmwareengine.GetProjectsLocationsDatastores", method: "vmwareengine/GetProjectsLocationsDatastores", system: "gcp-api", attributes: [("gcp.client.service", .Str("vmwareengine")), ("url.template", .Str("v1/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_projects_locations_datastores_match(f) }, { res, mode => distilled.json_body<Datastore>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1496,6 +1530,7 @@ pub fn get_projects_locations_network_peerings(req: GetProjectsLocationsNetworkP
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Vmwareengine.GetProjectsLocationsNetworkPeerings", method: "vmwareengine/GetProjectsLocationsNetworkPeerings", system: "gcp-api", attributes: [("gcp.client.service", .Str("vmwareengine")), ("url.template", .Str("v1/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_projects_locations_network_peerings_match(f) }, { res, mode => distilled.json_body<NetworkPeering>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1524,6 +1559,7 @@ pub fn get_projects_locations_network_policies(req: GetProjectsLocationsNetworkP
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Vmwareengine.GetProjectsLocationsNetworkPolicies", method: "vmwareengine/GetProjectsLocationsNetworkPolicies", system: "gcp-api", attributes: [("gcp.client.service", .Str("vmwareengine")), ("url.template", .Str("v1/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_projects_locations_network_policies_match(f) }, { res, mode => distilled.json_body<NetworkPolicy>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1552,6 +1588,7 @@ pub fn get_projects_locations_network_policies_external_access_rules(req: GetPro
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Vmwareengine.GetProjectsLocationsNetworkPoliciesExternalAccessRules", method: "vmwareengine/GetProjectsLocationsNetworkPoliciesExternalAccessRules", system: "gcp-api", attributes: [("gcp.client.service", .Str("vmwareengine")), ("url.template", .Str("v1/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_projects_locations_network_policies_external_access_rules_match(f) }, { res, mode => distilled.json_body<ExternalAccessRule>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1580,6 +1617,7 @@ pub fn get_projects_locations_node_types(req: GetProjectsLocationsNodeTypesReque
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Vmwareengine.GetProjectsLocationsNodeTypes", method: "vmwareengine/GetProjectsLocationsNodeTypes", system: "gcp-api", attributes: [("gcp.client.service", .Str("vmwareengine")), ("url.template", .Str("v1/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_projects_locations_node_types_match(f) }, { res, mode => distilled.json_body<NodeType>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1609,6 +1647,7 @@ pub fn get_projects_locations_operations(req: GetProjectsLocationsOperationsRequ
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Vmwareengine.GetProjectsLocationsOperations", method: "vmwareengine/GetProjectsLocationsOperations", system: "gcp-api", attributes: [("gcp.client.service", .Str("vmwareengine")), ("url.template", .Str("v1/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_projects_locations_operations_match(f) }, { res, mode => distilled.json_body<Operation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1637,6 +1676,7 @@ pub fn get_projects_locations_private_clouds(req: GetProjectsLocationsPrivateClo
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Vmwareengine.GetProjectsLocationsPrivateClouds", method: "vmwareengine/GetProjectsLocationsPrivateClouds", system: "gcp-api", attributes: [("gcp.client.service", .Str("vmwareengine")), ("url.template", .Str("v1/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_projects_locations_private_clouds_match(f) }, { res, mode => distilled.json_body<PrivateCloud>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1665,6 +1705,7 @@ pub fn get_projects_locations_private_clouds_clusters(req: GetProjectsLocationsP
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Vmwareengine.GetProjectsLocationsPrivateCloudsClusters", method: "vmwareengine/GetProjectsLocationsPrivateCloudsClusters", system: "gcp-api", attributes: [("gcp.client.service", .Str("vmwareengine")), ("url.template", .Str("v1/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_projects_locations_private_clouds_clusters_match(f) }, { res, mode => distilled.json_body<Cluster>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1693,6 +1734,7 @@ pub fn get_projects_locations_private_clouds_clusters_nodes(req: GetProjectsLoca
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Vmwareengine.GetProjectsLocationsPrivateCloudsClustersNodes", method: "vmwareengine/GetProjectsLocationsPrivateCloudsClustersNodes", system: "gcp-api", attributes: [("gcp.client.service", .Str("vmwareengine")), ("url.template", .Str("v1/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_projects_locations_private_clouds_clusters_nodes_match(f) }, { res, mode => distilled.json_body<Node>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1721,6 +1763,7 @@ pub fn get_projects_locations_private_clouds_external_addresses(req: GetProjects
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Vmwareengine.GetProjectsLocationsPrivateCloudsExternalAddresses", method: "vmwareengine/GetProjectsLocationsPrivateCloudsExternalAddresses", system: "gcp-api", attributes: [("gcp.client.service", .Str("vmwareengine")), ("url.template", .Str("v1/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_projects_locations_private_clouds_external_addresses_match(f) }, { res, mode => distilled.json_body<ExternalAddress>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1749,6 +1792,7 @@ pub fn get_projects_locations_private_clouds_hcx_activation_keys(req: GetProject
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Vmwareengine.GetProjectsLocationsPrivateCloudsHcxActivationKeys", method: "vmwareengine/GetProjectsLocationsPrivateCloudsHcxActivationKeys", system: "gcp-api", attributes: [("gcp.client.service", .Str("vmwareengine")), ("url.template", .Str("v1/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_projects_locations_private_clouds_hcx_activation_keys_match(f) }, { res, mode => distilled.json_body<HcxActivationKey>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1777,6 +1821,7 @@ pub fn get_projects_locations_private_clouds_logging_servers(req: GetProjectsLoc
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Vmwareengine.GetProjectsLocationsPrivateCloudsLoggingServers", method: "vmwareengine/GetProjectsLocationsPrivateCloudsLoggingServers", system: "gcp-api", attributes: [("gcp.client.service", .Str("vmwareengine")), ("url.template", .Str("v1/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_projects_locations_private_clouds_logging_servers_match(f) }, { res, mode => distilled.json_body<LoggingServer>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1805,6 +1850,7 @@ pub fn get_projects_locations_private_clouds_management_dns_zone_bindings(req: G
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Vmwareengine.GetProjectsLocationsPrivateCloudsManagementDnsZoneBindings", method: "vmwareengine/GetProjectsLocationsPrivateCloudsManagementDnsZoneBindings", system: "gcp-api", attributes: [("gcp.client.service", .Str("vmwareengine")), ("url.template", .Str("v1/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_projects_locations_private_clouds_management_dns_zone_bindings_match(f) }, { res, mode => distilled.json_body<ManagementDnsZoneBinding>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1833,6 +1879,7 @@ pub fn get_projects_locations_private_clouds_subnets(req: GetProjectsLocationsPr
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Vmwareengine.GetProjectsLocationsPrivateCloudsSubnets", method: "vmwareengine/GetProjectsLocationsPrivateCloudsSubnets", system: "gcp-api", attributes: [("gcp.client.service", .Str("vmwareengine")), ("url.template", .Str("v1/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_projects_locations_private_clouds_subnets_match(f) }, { res, mode => distilled.json_body<Subnet>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1861,6 +1908,7 @@ pub fn get_projects_locations_private_clouds_upgrades(req: GetProjectsLocationsP
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Vmwareengine.GetProjectsLocationsPrivateCloudsUpgrades", method: "vmwareengine/GetProjectsLocationsPrivateCloudsUpgrades", system: "gcp-api", attributes: [("gcp.client.service", .Str("vmwareengine")), ("url.template", .Str("v1/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_projects_locations_private_clouds_upgrades_match(f) }, { res, mode => distilled.json_body<Upgrade>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1890,6 +1938,7 @@ pub fn get_projects_locations_private_connections(req: GetProjectsLocationsPriva
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Vmwareengine.GetProjectsLocationsPrivateConnections", method: "vmwareengine/GetProjectsLocationsPrivateConnections", system: "gcp-api", attributes: [("gcp.client.service", .Str("vmwareengine")), ("url.template", .Str("v1/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_projects_locations_private_connections_match(f) }, { res, mode => distilled.json_body<PrivateConnection>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1920,6 +1969,7 @@ pub fn get_projects_locations_vmware_engine_networks(req: GetProjectsLocationsVm
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Vmwareengine.GetProjectsLocationsVmwareEngineNetworks", method: "vmwareengine/GetProjectsLocationsVmwareEngineNetworks", system: "gcp-api", attributes: [("gcp.client.service", .Str("vmwareengine")), ("url.template", .Str("v1/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_projects_locations_vmware_engine_networks_match(f) }, { res, mode => distilled.json_body<VmwareEngineNetwork>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1952,6 +2002,7 @@ pub fn get_vcenter_credentials_projects_locations_private_clouds(req: GetVcenter
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Vmwareengine.GetVcenterCredentialsProjectsLocationsPrivateClouds", method: "vmwareengine/GetVcenterCredentialsProjectsLocationsPrivateClouds", system: "gcp-api", attributes: [("gcp.client.service", .Str("vmwareengine")), ("url.template", .Str("v1/{+privateCloud}:showVcenterCredentials")), ("gcp.private_cloud", .Str(req.private_cloud.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("privateCloud", distilled.to_value(req.private_cloud)), ("username", distilled.told(req.username))], [], ["password"], []) }
     match move distilled.execute(op, to, call, { f => get_vcenter_credentials_projects_locations_private_clouds_match(f) }, { res, mode => distilled.json_body<VmwareengineCredentials>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1992,6 +2043,7 @@ pub fn grant_projects_locations_dns_bind_permission(req: GrantProjectsLocationsD
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Vmwareengine.GrantProjectsLocationsDnsBindPermission", method: "vmwareengine/GrantProjectsLocationsDnsBindPermission", system: "gcp-api", attributes: [("gcp.client.service", .Str("vmwareengine")), ("url.template", .Str("v1/{+name}:grant")), ("gcp.name", .Str(req.name.clone()))], retry: distilled.RetryOverride { max_attempts: .Some(1) } })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => grant_projects_locations_dns_bind_permission_match(f) }, { res, mode => distilled.json_body<Operation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2043,6 +2095,7 @@ pub fn list_projects_locations(req: ListProjectsLocationsRequest) -> ListLocatio
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Vmwareengine.ListProjectsLocations", method: "vmwareengine/ListProjectsLocations", system: "gcp-api", attributes: [("gcp.client.service", .Str("vmwareengine")), ("url.template", .Str("v1/{+name}/locations")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("filter", distilled.told(req.filter)), ("name", distilled.to_value(req.name)), ("pageToken", distilled.told(req.page_token)), ("extraLocationTypes", distilled.told(req.extra_location_types)), ("pageSize", distilled.told(req.page_size))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_projects_locations_match(f) }, { res, mode => distilled.json_body<ListLocationsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2100,6 +2153,7 @@ pub fn list_projects_locations_announcements(req: ListProjectsLocationsAnnouncem
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Vmwareengine.ListProjectsLocationsAnnouncements", method: "vmwareengine/ListProjectsLocationsAnnouncements", system: "gcp-api", attributes: [("gcp.client.service", .Str("vmwareengine")), ("url.template", .Str("v1/{+parent}/announcements")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("filter", distilled.told(req.filter)), ("pageToken", distilled.told(req.page_token)), ("parent", distilled.to_value(req.parent)), ("orderBy", distilled.told(req.order_by)), ("pageSize", distilled.told(req.page_size))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_projects_locations_announcements_match(f) }, { res, mode => distilled.json_body<ListAnnouncementsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2157,6 +2211,7 @@ pub fn list_projects_locations_capacity_allocations(req: ListProjectsLocationsCa
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Vmwareengine.ListProjectsLocationsCapacityAllocations", method: "vmwareengine/ListProjectsLocationsCapacityAllocations", system: "gcp-api", attributes: [("gcp.client.service", .Str("vmwareengine")), ("url.template", .Str("v1/{+parent}/capacityAllocations")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("pageToken", distilled.told(req.page_token)), ("pageSize", distilled.told(req.page_size)), ("parent", distilled.to_value(req.parent)), ("filter", distilled.told(req.filter)), ("orderBy", distilled.told(req.order_by))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_projects_locations_capacity_allocations_match(f) }, { res, mode => distilled.json_body<ListCapacityAllocationsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2217,6 +2272,7 @@ pub fn list_projects_locations_datastores(req: ListProjectsLocationsDatastoresRe
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Vmwareengine.ListProjectsLocationsDatastores", method: "vmwareengine/ListProjectsLocationsDatastores", system: "gcp-api", attributes: [("gcp.client.service", .Str("vmwareengine")), ("url.template", .Str("v1/{+parent}/datastores")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("orderBy", distilled.told(req.order_by)), ("pageSize", distilled.told(req.page_size)), ("pageToken", distilled.told(req.page_token)), ("filter", distilled.told(req.filter)), ("requestId", distilled.told(req.request_id)), ("parent", distilled.to_value(req.parent))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_projects_locations_datastores_match(f) }, { res, mode => distilled.json_body<ListDatastoresResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2275,6 +2331,7 @@ pub fn list_projects_locations_network_peerings(req: ListProjectsLocationsNetwor
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Vmwareengine.ListProjectsLocationsNetworkPeerings", method: "vmwareengine/ListProjectsLocationsNetworkPeerings", system: "gcp-api", attributes: [("gcp.client.service", .Str("vmwareengine")), ("url.template", .Str("v1/{+parent}/networkPeerings")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("filter", distilled.told(req.filter)), ("pageSize", distilled.told(req.page_size)), ("parent", distilled.to_value(req.parent)), ("pageToken", distilled.told(req.page_token)), ("orderBy", distilled.told(req.order_by))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_projects_locations_network_peerings_match(f) }, { res, mode => distilled.json_body<ListNetworkPeeringsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2330,6 +2387,7 @@ pub fn list_projects_locations_network_peerings_peering_routes(req: ListProjects
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Vmwareengine.ListProjectsLocationsNetworkPeeringsPeeringRoutes", method: "vmwareengine/ListProjectsLocationsNetworkPeeringsPeeringRoutes", system: "gcp-api", attributes: [("gcp.client.service", .Str("vmwareengine")), ("url.template", .Str("v1/{+parent}/peeringRoutes")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("parent", distilled.to_value(req.parent)), ("pageSize", distilled.told(req.page_size)), ("filter", distilled.told(req.filter)), ("pageToken", distilled.told(req.page_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_projects_locations_network_peerings_peering_routes_match(f) }, { res, mode => distilled.json_body<ListPeeringRoutesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2387,6 +2445,7 @@ pub fn list_projects_locations_network_policies(req: ListProjectsLocationsNetwor
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Vmwareengine.ListProjectsLocationsNetworkPolicies", method: "vmwareengine/ListProjectsLocationsNetworkPolicies", system: "gcp-api", attributes: [("gcp.client.service", .Str("vmwareengine")), ("url.template", .Str("v1/{+parent}/networkPolicies")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("parent", distilled.to_value(req.parent)), ("pageToken", distilled.told(req.page_token)), ("filter", distilled.told(req.filter)), ("pageSize", distilled.told(req.page_size)), ("orderBy", distilled.told(req.order_by))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_projects_locations_network_policies_match(f) }, { res, mode => distilled.json_body<ListNetworkPoliciesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2444,6 +2503,7 @@ pub fn list_projects_locations_network_policies_external_access_rules(req: ListP
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Vmwareengine.ListProjectsLocationsNetworkPoliciesExternalAccessRules", method: "vmwareengine/ListProjectsLocationsNetworkPoliciesExternalAccessRules", system: "gcp-api", attributes: [("gcp.client.service", .Str("vmwareengine")), ("url.template", .Str("v1/{+parent}/externalAccessRules")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("filter", distilled.told(req.filter)), ("parent", distilled.to_value(req.parent)), ("pageSize", distilled.told(req.page_size)), ("orderBy", distilled.told(req.order_by)), ("pageToken", distilled.told(req.page_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_projects_locations_network_policies_external_access_rules_match(f) }, { res, mode => distilled.json_body<ListExternalAccessRulesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2498,6 +2558,7 @@ pub fn list_projects_locations_node_types(req: ListProjectsLocationsNodeTypesReq
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Vmwareengine.ListProjectsLocationsNodeTypes", method: "vmwareengine/ListProjectsLocationsNodeTypes", system: "gcp-api", attributes: [("gcp.client.service", .Str("vmwareengine")), ("url.template", .Str("v1/{+parent}/nodeTypes")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("filter", distilled.told(req.filter)), ("pageSize", distilled.told(req.page_size)), ("parent", distilled.to_value(req.parent)), ("pageToken", distilled.told(req.page_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_projects_locations_node_types_match(f) }, { res, mode => distilled.json_body<ListNodeTypesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2556,6 +2617,7 @@ pub fn list_projects_locations_operations(req: ListProjectsLocationsOperationsRe
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Vmwareengine.ListProjectsLocationsOperations", method: "vmwareengine/ListProjectsLocationsOperations", system: "gcp-api", attributes: [("gcp.client.service", .Str("vmwareengine")), ("url.template", .Str("v1/{+name}/operations")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name)), ("pageToken", distilled.told(req.page_token)), ("pageSize", distilled.told(req.page_size)), ("returnPartialSuccess", distilled.told(req.return_partial_success)), ("filter", distilled.told(req.filter))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_projects_locations_operations_match(f) }, { res, mode => distilled.json_body<ListOperationsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2613,6 +2675,7 @@ pub fn list_projects_locations_private_clouds(req: ListProjectsLocationsPrivateC
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Vmwareengine.ListProjectsLocationsPrivateClouds", method: "vmwareengine/ListProjectsLocationsPrivateClouds", system: "gcp-api", attributes: [("gcp.client.service", .Str("vmwareengine")), ("url.template", .Str("v1/{+parent}/privateClouds")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("pageSize", distilled.told(req.page_size)), ("pageToken", distilled.told(req.page_token)), ("parent", distilled.to_value(req.parent)), ("orderBy", distilled.told(req.order_by)), ("filter", distilled.told(req.filter))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_projects_locations_private_clouds_match(f) }, { res, mode => distilled.json_body<ListPrivateCloudsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2670,6 +2733,7 @@ pub fn list_projects_locations_private_clouds_clusters(req: ListProjectsLocation
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Vmwareengine.ListProjectsLocationsPrivateCloudsClusters", method: "vmwareengine/ListProjectsLocationsPrivateCloudsClusters", system: "gcp-api", attributes: [("gcp.client.service", .Str("vmwareengine")), ("url.template", .Str("v1/{+parent}/clusters")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("pageSize", distilled.told(req.page_size)), ("orderBy", distilled.told(req.order_by)), ("pageToken", distilled.told(req.page_token)), ("filter", distilled.told(req.filter)), ("parent", distilled.to_value(req.parent))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_projects_locations_private_clouds_clusters_match(f) }, { res, mode => distilled.json_body<ListClustersResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2721,6 +2785,7 @@ pub fn list_projects_locations_private_clouds_clusters_nodes(req: ListProjectsLo
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Vmwareengine.ListProjectsLocationsPrivateCloudsClustersNodes", method: "vmwareengine/ListProjectsLocationsPrivateCloudsClustersNodes", system: "gcp-api", attributes: [("gcp.client.service", .Str("vmwareengine")), ("url.template", .Str("v1/{+parent}/nodes")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("pageToken", distilled.told(req.page_token)), ("pageSize", distilled.told(req.page_size)), ("parent", distilled.to_value(req.parent))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_projects_locations_private_clouds_clusters_nodes_match(f) }, { res, mode => distilled.json_body<ListNodesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2778,6 +2843,7 @@ pub fn list_projects_locations_private_clouds_external_addresses(req: ListProjec
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Vmwareengine.ListProjectsLocationsPrivateCloudsExternalAddresses", method: "vmwareengine/ListProjectsLocationsPrivateCloudsExternalAddresses", system: "gcp-api", attributes: [("gcp.client.service", .Str("vmwareengine")), ("url.template", .Str("v1/{+parent}/externalAddresses")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("pageSize", distilled.told(req.page_size)), ("orderBy", distilled.told(req.order_by)), ("pageToken", distilled.told(req.page_token)), ("parent", distilled.to_value(req.parent)), ("filter", distilled.told(req.filter))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_projects_locations_private_clouds_external_addresses_match(f) }, { res, mode => distilled.json_body<ListExternalAddressesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2829,6 +2895,7 @@ pub fn list_projects_locations_private_clouds_hcx_activation_keys(req: ListProje
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Vmwareengine.ListProjectsLocationsPrivateCloudsHcxActivationKeys", method: "vmwareengine/ListProjectsLocationsPrivateCloudsHcxActivationKeys", system: "gcp-api", attributes: [("gcp.client.service", .Str("vmwareengine")), ("url.template", .Str("v1/{+parent}/hcxActivationKeys")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("pageToken", distilled.told(req.page_token)), ("parent", distilled.to_value(req.parent)), ("pageSize", distilled.told(req.page_size))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_projects_locations_private_clouds_hcx_activation_keys_match(f) }, { res, mode => distilled.json_body<ListHcxActivationKeysResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2886,6 +2953,7 @@ pub fn list_projects_locations_private_clouds_logging_servers(req: ListProjectsL
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Vmwareengine.ListProjectsLocationsPrivateCloudsLoggingServers", method: "vmwareengine/ListProjectsLocationsPrivateCloudsLoggingServers", system: "gcp-api", attributes: [("gcp.client.service", .Str("vmwareengine")), ("url.template", .Str("v1/{+parent}/loggingServers")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("orderBy", distilled.told(req.order_by)), ("pageToken", distilled.told(req.page_token)), ("pageSize", distilled.told(req.page_size)), ("filter", distilled.told(req.filter)), ("parent", distilled.to_value(req.parent))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_projects_locations_private_clouds_logging_servers_match(f) }, { res, mode => distilled.json_body<ListLoggingServersResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2943,6 +3011,7 @@ pub fn list_projects_locations_private_clouds_management_dns_zone_bindings(req: 
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Vmwareengine.ListProjectsLocationsPrivateCloudsManagementDnsZoneBindings", method: "vmwareengine/ListProjectsLocationsPrivateCloudsManagementDnsZoneBindings", system: "gcp-api", attributes: [("gcp.client.service", .Str("vmwareengine")), ("url.template", .Str("v1/{+parent}/managementDnsZoneBindings")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("filter", distilled.told(req.filter)), ("parent", distilled.to_value(req.parent)), ("pageSize", distilled.told(req.page_size)), ("pageToken", distilled.told(req.page_token)), ("orderBy", distilled.told(req.order_by))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_projects_locations_private_clouds_management_dns_zone_bindings_match(f) }, { res, mode => distilled.json_body<ListManagementDnsZoneBindingsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2994,6 +3063,7 @@ pub fn list_projects_locations_private_clouds_subnets(req: ListProjectsLocations
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Vmwareengine.ListProjectsLocationsPrivateCloudsSubnets", method: "vmwareengine/ListProjectsLocationsPrivateCloudsSubnets", system: "gcp-api", attributes: [("gcp.client.service", .Str("vmwareengine")), ("url.template", .Str("v1/{+parent}/subnets")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("pageSize", distilled.told(req.page_size)), ("parent", distilled.to_value(req.parent)), ("pageToken", distilled.told(req.page_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_projects_locations_private_clouds_subnets_match(f) }, { res, mode => distilled.json_body<ListSubnetsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3051,6 +3121,7 @@ pub fn list_projects_locations_private_clouds_upgrades(req: ListProjectsLocation
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Vmwareengine.ListProjectsLocationsPrivateCloudsUpgrades", method: "vmwareengine/ListProjectsLocationsPrivateCloudsUpgrades", system: "gcp-api", attributes: [("gcp.client.service", .Str("vmwareengine")), ("url.template", .Str("v1/{+parent}/upgrades")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("pageToken", distilled.told(req.page_token)), ("orderBy", distilled.told(req.order_by)), ("filter", distilled.told(req.filter)), ("parent", distilled.to_value(req.parent)), ("pageSize", distilled.told(req.page_size))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_projects_locations_private_clouds_upgrades_match(f) }, { res, mode => distilled.json_body<ListUpgradesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3108,6 +3179,7 @@ pub fn list_projects_locations_private_connections(req: ListProjectsLocationsPri
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Vmwareengine.ListProjectsLocationsPrivateConnections", method: "vmwareengine/ListProjectsLocationsPrivateConnections", system: "gcp-api", attributes: [("gcp.client.service", .Str("vmwareengine")), ("url.template", .Str("v1/{+parent}/privateConnections")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("pageToken", distilled.told(req.page_token)), ("orderBy", distilled.told(req.order_by)), ("pageSize", distilled.told(req.page_size)), ("filter", distilled.told(req.filter)), ("parent", distilled.to_value(req.parent))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_projects_locations_private_connections_match(f) }, { res, mode => distilled.json_body<ListPrivateConnectionsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3159,6 +3231,7 @@ pub fn list_projects_locations_private_connections_peering_routes(req: ListProje
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Vmwareengine.ListProjectsLocationsPrivateConnectionsPeeringRoutes", method: "vmwareengine/ListProjectsLocationsPrivateConnectionsPeeringRoutes", system: "gcp-api", attributes: [("gcp.client.service", .Str("vmwareengine")), ("url.template", .Str("v1/{+parent}/peeringRoutes")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("pageToken", distilled.told(req.page_token)), ("parent", distilled.to_value(req.parent)), ("pageSize", distilled.told(req.page_size))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_projects_locations_private_connections_peering_routes_match(f) }, { res, mode => distilled.json_body<ListPrivateConnectionPeeringRoutesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3216,6 +3289,7 @@ pub fn list_projects_locations_vmware_engine_networks(req: ListProjectsLocations
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Vmwareengine.ListProjectsLocationsVmwareEngineNetworks", method: "vmwareengine/ListProjectsLocationsVmwareEngineNetworks", system: "gcp-api", attributes: [("gcp.client.service", .Str("vmwareengine")), ("url.template", .Str("v1/{+parent}/vmwareEngineNetworks")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("parent", distilled.to_value(req.parent)), ("filter", distilled.told(req.filter)), ("pageToken", distilled.told(req.page_token)), ("pageSize", distilled.told(req.page_size)), ("orderBy", distilled.told(req.order_by))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_projects_locations_vmware_engine_networks_match(f) }, { res, mode => distilled.json_body<ListVmwareEngineNetworksResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3272,6 +3346,7 @@ pub fn migrate_management_vms_projects_locations_private_clouds(req: MigrateMana
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Vmwareengine.MigrateManagementVmsProjectsLocationsPrivateClouds", method: "vmwareengine/MigrateManagementVmsProjectsLocationsPrivateClouds", system: "gcp-api", attributes: [("gcp.client.service", .Str("vmwareengine")), ("url.template", .Str("v1/{+name}:migrateManagementVms")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => migrate_management_vms_projects_locations_private_clouds_match(f) }, { res, mode => distilled.json_body<Operation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3314,6 +3389,7 @@ pub fn mount_datastore_projects_locations_private_clouds_clusters(req: MountData
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Vmwareengine.MountDatastoreProjectsLocationsPrivateCloudsClusters", method: "vmwareengine/MountDatastoreProjectsLocationsPrivateCloudsClusters", system: "gcp-api", attributes: [("gcp.client.service", .Str("vmwareengine")), ("url.template", .Str("v1/{+name}:mountDatastore")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => mount_datastore_projects_locations_private_clouds_clusters_match(f) }, { res, mode => distilled.json_body<Operation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3365,6 +3441,7 @@ pub fn patch_projects_locations_datastores(req: PatchProjectsLocationsDatastores
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Vmwareengine.PatchProjectsLocationsDatastores", method: "vmwareengine/PatchProjectsLocationsDatastores", system: "gcp-api", attributes: [("gcp.client.service", .Str("vmwareengine")), ("url.template", .Str("v1/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("updateMask", distilled.told(req.update_mask)), ("name", distilled.to_value(req.name)), ("requestId", distilled.told(req.request_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => patch_projects_locations_datastores_match(f) }, { res, mode => distilled.json_body<Operation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3428,6 +3505,7 @@ pub fn patch_projects_locations_network_peerings(req: PatchProjectsLocationsNetw
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Vmwareengine.PatchProjectsLocationsNetworkPeerings", method: "vmwareengine/PatchProjectsLocationsNetworkPeerings", system: "gcp-api", attributes: [("gcp.client.service", .Str("vmwareengine")), ("url.template", .Str("v1/{+name}")), ("gcp.name", .Str(req.name.clone()))], retry: distilled.RetryOverride { max_attempts: .Some(1) } })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("updateMask", distilled.told(req.update_mask)), ("name", distilled.to_value(req.name)), ("requestId", distilled.told(req.request_id)), ("validateOnly", distilled.told(req.validate_only))], [], [], []) }
     match move distilled.execute(op, to, call, { f => patch_projects_locations_network_peerings_match(f) }, { res, mode => distilled.json_body<Operation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3490,6 +3568,7 @@ pub fn patch_projects_locations_network_policies(req: PatchProjectsLocationsNetw
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Vmwareengine.PatchProjectsLocationsNetworkPolicies", method: "vmwareengine/PatchProjectsLocationsNetworkPolicies", system: "gcp-api", attributes: [("gcp.client.service", .Str("vmwareengine")), ("url.template", .Str("v1/{+name}")), ("gcp.name", .Str(req.name.clone()))], retry: distilled.RetryOverride { max_attempts: .Some(1) } })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name)), ("updateMask", distilled.told(req.update_mask)), ("requestId", distilled.told(req.request_id)), ("validateOnly", distilled.told(req.validate_only))], [], [], []) }
     match move distilled.execute(op, to, call, { f => patch_projects_locations_network_policies_match(f) }, { res, mode => distilled.json_body<Operation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3549,6 +3628,7 @@ pub fn patch_projects_locations_network_policies_external_access_rules(req: Patc
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Vmwareengine.PatchProjectsLocationsNetworkPoliciesExternalAccessRules", method: "vmwareengine/PatchProjectsLocationsNetworkPoliciesExternalAccessRules", system: "gcp-api", attributes: [("gcp.client.service", .Str("vmwareengine")), ("url.template", .Str("v1/{+name}")), ("gcp.name", .Str(req.name.clone()))], retry: distilled.RetryOverride { max_attempts: .Some(1) } })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("validateOnly", distilled.told(req.validate_only)), ("updateMask", distilled.told(req.update_mask)), ("name", distilled.to_value(req.name)), ("requestId", distilled.told(req.request_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => patch_projects_locations_network_policies_external_access_rules_match(f) }, { res, mode => distilled.json_body<Operation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3615,6 +3695,7 @@ pub fn patch_projects_locations_private_clouds(req: PatchProjectsLocationsPrivat
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Vmwareengine.PatchProjectsLocationsPrivateClouds", method: "vmwareengine/PatchProjectsLocationsPrivateClouds", system: "gcp-api", attributes: [("gcp.client.service", .Str("vmwareengine")), ("url.template", .Str("v1/{+name}")), ("gcp.name", .Str(req.name.clone()))], retry: distilled.RetryOverride { max_attempts: .Some(1) } })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("requestId", distilled.told(req.request_id)), ("updateMask", distilled.told(req.update_mask)), ("name", distilled.to_value(req.name)), ("validateOnly", distilled.told(req.validate_only))], [], [], []) }
     match move distilled.execute(op, to, call, { f => patch_projects_locations_private_clouds_match(f) }, { res, mode => distilled.json_body<Operation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3674,6 +3755,7 @@ pub fn patch_projects_locations_private_clouds_clusters(req: PatchProjectsLocati
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Vmwareengine.PatchProjectsLocationsPrivateCloudsClusters", method: "vmwareengine/PatchProjectsLocationsPrivateCloudsClusters", system: "gcp-api", attributes: [("gcp.client.service", .Str("vmwareengine")), ("url.template", .Str("v1/{+name}")), ("gcp.name", .Str(req.name.clone()))], retry: distilled.RetryOverride { max_attempts: .Some(1) } })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("requestId", distilled.told(req.request_id)), ("validateOnly", distilled.told(req.validate_only)), ("name", distilled.to_value(req.name)), ("updateMask", distilled.told(req.update_mask))], [], [], []) }
     match move distilled.execute(op, to, call, { f => patch_projects_locations_private_clouds_clusters_match(f) }, { res, mode => distilled.json_body<Operation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3730,6 +3812,7 @@ pub fn patch_projects_locations_private_clouds_external_addresses(req: PatchProj
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Vmwareengine.PatchProjectsLocationsPrivateCloudsExternalAddresses", method: "vmwareengine/PatchProjectsLocationsPrivateCloudsExternalAddresses", system: "gcp-api", attributes: [("gcp.client.service", .Str("vmwareengine")), ("url.template", .Str("v1/{+name}")), ("gcp.name", .Str(req.name.clone()))], retry: distilled.RetryOverride { max_attempts: .Some(1) } })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("validateOnly", distilled.told(req.validate_only)), ("name", distilled.to_value(req.name)), ("updateMask", distilled.told(req.update_mask)), ("requestId", distilled.told(req.request_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => patch_projects_locations_private_clouds_external_addresses_match(f) }, { res, mode => distilled.json_body<Operation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3781,6 +3864,7 @@ pub fn patch_projects_locations_private_clouds_logging_servers(req: PatchProject
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Vmwareengine.PatchProjectsLocationsPrivateCloudsLoggingServers", method: "vmwareengine/PatchProjectsLocationsPrivateCloudsLoggingServers", system: "gcp-api", attributes: [("gcp.client.service", .Str("vmwareengine")), ("url.template", .Str("v1/{+name}")), ("gcp.name", .Str(req.name.clone()))], retry: distilled.RetryOverride { max_attempts: .Some(1) } })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("requestId", distilled.told(req.request_id)), ("name", distilled.to_value(req.name)), ("updateMask", distilled.told(req.update_mask))], [], [], []) }
     match move distilled.execute(op, to, call, { f => patch_projects_locations_private_clouds_logging_servers_match(f) }, { res, mode => distilled.json_body<Operation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3832,6 +3916,7 @@ pub fn patch_projects_locations_private_clouds_management_dns_zone_bindings(req:
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Vmwareengine.PatchProjectsLocationsPrivateCloudsManagementDnsZoneBindings", method: "vmwareengine/PatchProjectsLocationsPrivateCloudsManagementDnsZoneBindings", system: "gcp-api", attributes: [("gcp.client.service", .Str("vmwareengine")), ("url.template", .Str("v1/{+name}")), ("gcp.name", .Str(req.name.clone()))], retry: distilled.RetryOverride { max_attempts: .Some(1) } })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("updateMask", distilled.told(req.update_mask)), ("name", distilled.to_value(req.name)), ("requestId", distilled.told(req.request_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => patch_projects_locations_private_clouds_management_dns_zone_bindings_match(f) }, { res, mode => distilled.json_body<Operation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3879,6 +3964,7 @@ pub fn patch_projects_locations_private_clouds_subnets(req: PatchProjectsLocatio
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Vmwareengine.PatchProjectsLocationsPrivateCloudsSubnets", method: "vmwareengine/PatchProjectsLocationsPrivateCloudsSubnets", system: "gcp-api", attributes: [("gcp.client.service", .Str("vmwareengine")), ("url.template", .Str("v1/{+name}")), ("gcp.name", .Str(req.name.clone()))], retry: distilled.RetryOverride { max_attempts: .Some(1) } })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name)), ("updateMask", distilled.told(req.update_mask))], [], [], []) }
     match move distilled.execute(op, to, call, { f => patch_projects_locations_private_clouds_subnets_match(f) }, { res, mode => distilled.json_body<Operation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3938,6 +4024,7 @@ pub fn patch_projects_locations_private_clouds_upgrades(req: PatchProjectsLocati
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Vmwareengine.PatchProjectsLocationsPrivateCloudsUpgrades", method: "vmwareengine/PatchProjectsLocationsPrivateCloudsUpgrades", system: "gcp-api", attributes: [("gcp.client.service", .Str("vmwareengine")), ("url.template", .Str("v1/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name)), ("updateMask", distilled.told(req.update_mask)), ("requestId", distilled.told(req.request_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => patch_projects_locations_private_clouds_upgrades_match(f) }, { res, mode => distilled.json_body<Operation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3997,6 +4084,7 @@ pub fn patch_projects_locations_private_connections(req: PatchProjectsLocationsP
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Vmwareengine.PatchProjectsLocationsPrivateConnections", method: "vmwareengine/PatchProjectsLocationsPrivateConnections", system: "gcp-api", attributes: [("gcp.client.service", .Str("vmwareengine")), ("url.template", .Str("v1/{+name}")), ("gcp.name", .Str(req.name.clone()))], retry: distilled.RetryOverride { max_attempts: .Some(1) } })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name)), ("updateMask", distilled.told(req.update_mask)), ("requestId", distilled.told(req.request_id)), ("validateOnly", distilled.told(req.validate_only))], [], [], []) }
     match move distilled.execute(op, to, call, { f => patch_projects_locations_private_connections_match(f) }, { res, mode => distilled.json_body<Operation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4052,6 +4140,7 @@ pub fn patch_projects_locations_vmware_engine_networks(req: PatchProjectsLocatio
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Vmwareengine.PatchProjectsLocationsVmwareEngineNetworks", method: "vmwareengine/PatchProjectsLocationsVmwareEngineNetworks", system: "gcp-api", attributes: [("gcp.client.service", .Str("vmwareengine")), ("url.template", .Str("v1/{+name}")), ("gcp.name", .Str(req.name.clone()))], retry: distilled.RetryOverride { max_attempts: .Some(1) } })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("validateOnly", distilled.told(req.validate_only)), ("requestId", distilled.told(req.request_id)), ("name", distilled.to_value(req.name)), ("updateMask", distilled.told(req.update_mask))], [], [], []) }
     match move distilled.execute(op, to, call, { f => patch_projects_locations_vmware_engine_networks_match(f) }, { res, mode => distilled.json_body<Operation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4094,6 +4183,7 @@ pub fn private_cloud_deletion_now_projects_locations_private_clouds(req: Private
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Vmwareengine.PrivateCloudDeletionNowProjectsLocationsPrivateClouds", method: "vmwareengine/PrivateCloudDeletionNowProjectsLocationsPrivateClouds", system: "gcp-api", attributes: [("gcp.client.service", .Str("vmwareengine")), ("url.template", .Str("v1/{+name}:privateCloudDeletionNow")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => private_cloud_deletion_now_projects_locations_private_clouds_match(f) }, { res, mode => distilled.json_body<Operation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4133,6 +4223,7 @@ pub fn repair_projects_locations_private_clouds_management_dns_zone_bindings(req
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Vmwareengine.RepairProjectsLocationsPrivateCloudsManagementDnsZoneBindings", method: "vmwareengine/RepairProjectsLocationsPrivateCloudsManagementDnsZoneBindings", system: "gcp-api", attributes: [("gcp.client.service", .Str("vmwareengine")), ("url.template", .Str("v1/{+name}:repair")), ("gcp.name", .Str(req.name.clone()))], retry: distilled.RetryOverride { max_attempts: .Some(1) } })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => repair_projects_locations_private_clouds_management_dns_zone_bindings_match(f) }, { res, mode => distilled.json_body<Operation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4172,6 +4263,7 @@ pub fn reset_nsx_credentials_projects_locations_private_clouds(req: ResetNsxCred
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Vmwareengine.ResetNsxCredentialsProjectsLocationsPrivateClouds", method: "vmwareengine/ResetNsxCredentialsProjectsLocationsPrivateClouds", system: "gcp-api", attributes: [("gcp.client.service", .Str("vmwareengine")), ("url.template", .Str("v1/{+privateCloud}:resetNsxCredentials")), ("gcp.private_cloud", .Str(req.private_cloud.clone()))], retry: distilled.RetryOverride { max_attempts: .Some(1) } })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("privateCloud", distilled.to_value(req.private_cloud))], [], [], []) }
     match move distilled.execute(op, to, call, { f => reset_nsx_credentials_projects_locations_private_clouds_match(f) }, { res, mode => distilled.json_body<Operation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4212,6 +4304,7 @@ pub fn reset_vcenter_credentials_projects_locations_private_clouds(req: ResetVce
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Vmwareengine.ResetVcenterCredentialsProjectsLocationsPrivateClouds", method: "vmwareengine/ResetVcenterCredentialsProjectsLocationsPrivateClouds", system: "gcp-api", attributes: [("gcp.client.service", .Str("vmwareengine")), ("url.template", .Str("v1/{+privateCloud}:resetVcenterCredentials")), ("gcp.private_cloud", .Str(req.private_cloud.clone()))], retry: distilled.RetryOverride { max_attempts: .Some(1) } })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("privateCloud", distilled.to_value(req.private_cloud))], [], [], []) }
     match move distilled.execute(op, to, call, { f => reset_vcenter_credentials_projects_locations_private_clouds_match(f) }, { res, mode => distilled.json_body<Operation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4254,6 +4347,7 @@ pub fn revoke_projects_locations_dns_bind_permission(req: RevokeProjectsLocation
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Vmwareengine.RevokeProjectsLocationsDnsBindPermission", method: "vmwareengine/RevokeProjectsLocationsDnsBindPermission", system: "gcp-api", attributes: [("gcp.client.service", .Str("vmwareengine")), ("url.template", .Str("v1/{+name}:revoke")), ("gcp.name", .Str(req.name.clone()))], retry: distilled.RetryOverride { max_attempts: .Some(1) } })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => revoke_projects_locations_dns_bind_permission_match(f) }, { res, mode => distilled.json_body<Operation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4295,6 +4389,7 @@ pub fn set_iam_policy_projects_locations_private_clouds(req: SetIamPolicyProject
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Vmwareengine.SetIamPolicyProjectsLocationsPrivateClouds", method: "vmwareengine/SetIamPolicyProjectsLocationsPrivateClouds", system: "gcp-api", attributes: [("gcp.client.service", .Str("vmwareengine")), ("url.template", .Str("v1/{+resource}:setIamPolicy")), ("gcp.resource", .Str(req.resource.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("resource", distilled.to_value(req.resource))], [], [], []) }
     match move distilled.execute(op, to, call, { f => set_iam_policy_projects_locations_private_clouds_match(f) }, { res, mode => distilled.json_body<Policy>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4336,6 +4431,7 @@ pub fn set_iam_policy_projects_locations_private_clouds_clusters(req: SetIamPoli
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Vmwareengine.SetIamPolicyProjectsLocationsPrivateCloudsClusters", method: "vmwareengine/SetIamPolicyProjectsLocationsPrivateCloudsClusters", system: "gcp-api", attributes: [("gcp.client.service", .Str("vmwareengine")), ("url.template", .Str("v1/{+resource}:setIamPolicy")), ("gcp.resource", .Str(req.resource.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("resource", distilled.to_value(req.resource))], [], [], []) }
     match move distilled.execute(op, to, call, { f => set_iam_policy_projects_locations_private_clouds_clusters_match(f) }, { res, mode => distilled.json_body<Policy>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4377,6 +4473,7 @@ pub fn set_iam_policy_projects_locations_private_clouds_hcx_activation_keys(req:
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Vmwareengine.SetIamPolicyProjectsLocationsPrivateCloudsHcxActivationKeys", method: "vmwareengine/SetIamPolicyProjectsLocationsPrivateCloudsHcxActivationKeys", system: "gcp-api", attributes: [("gcp.client.service", .Str("vmwareengine")), ("url.template", .Str("v1/{+resource}:setIamPolicy")), ("gcp.resource", .Str(req.resource.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("resource", distilled.to_value(req.resource))], [], [], []) }
     match move distilled.execute(op, to, call, { f => set_iam_policy_projects_locations_private_clouds_hcx_activation_keys_match(f) }, { res, mode => distilled.json_body<Policy>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4419,6 +4516,7 @@ pub fn test_iam_permissions_projects_locations_private_clouds(req: TestIamPermis
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Vmwareengine.TestIamPermissionsProjectsLocationsPrivateClouds", method: "vmwareengine/TestIamPermissionsProjectsLocationsPrivateClouds", system: "gcp-api", attributes: [("gcp.client.service", .Str("vmwareengine")), ("url.template", .Str("v1/{+resource}:testIamPermissions")), ("gcp.resource", .Str(req.resource.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("resource", distilled.to_value(req.resource))], [], [], []) }
     match move distilled.execute(op, to, call, { f => test_iam_permissions_projects_locations_private_clouds_match(f) }, { res, mode => distilled.json_body<TestIamPermissionsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4461,6 +4559,7 @@ pub fn test_iam_permissions_projects_locations_private_clouds_clusters(req: Test
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Vmwareengine.TestIamPermissionsProjectsLocationsPrivateCloudsClusters", method: "vmwareengine/TestIamPermissionsProjectsLocationsPrivateCloudsClusters", system: "gcp-api", attributes: [("gcp.client.service", .Str("vmwareengine")), ("url.template", .Str("v1/{+resource}:testIamPermissions")), ("gcp.resource", .Str(req.resource.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("resource", distilled.to_value(req.resource))], [], [], []) }
     match move distilled.execute(op, to, call, { f => test_iam_permissions_projects_locations_private_clouds_clusters_match(f) }, { res, mode => distilled.json_body<TestIamPermissionsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4503,6 +4602,7 @@ pub fn test_iam_permissions_projects_locations_private_clouds_hcx_activation_key
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Vmwareengine.TestIamPermissionsProjectsLocationsPrivateCloudsHcxActivationKeys", method: "vmwareengine/TestIamPermissionsProjectsLocationsPrivateCloudsHcxActivationKeys", system: "gcp-api", attributes: [("gcp.client.service", .Str("vmwareengine")), ("url.template", .Str("v1/{+resource}:testIamPermissions")), ("gcp.resource", .Str(req.resource.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("resource", distilled.to_value(req.resource))], [], [], []) }
     match move distilled.execute(op, to, call, { f => test_iam_permissions_projects_locations_private_clouds_hcx_activation_keys_match(f) }, { res, mode => distilled.json_body<TestIamPermissionsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4544,6 +4644,7 @@ pub fn undelete_projects_locations_private_clouds(req: UndeleteProjectsLocations
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Vmwareengine.UndeleteProjectsLocationsPrivateClouds", method: "vmwareengine/UndeleteProjectsLocationsPrivateClouds", system: "gcp-api", attributes: [("gcp.client.service", .Str("vmwareengine")), ("url.template", .Str("v1/{+name}:undelete")), ("gcp.name", .Str(req.name.clone()))], retry: distilled.RetryOverride { max_attempts: .Some(1) } })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => undelete_projects_locations_private_clouds_match(f) }, { res, mode => distilled.json_body<Operation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4585,6 +4686,7 @@ pub fn unmount_datastore_projects_locations_private_clouds_clusters(req: Unmount
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Vmwareengine.UnmountDatastoreProjectsLocationsPrivateCloudsClusters", method: "vmwareengine/UnmountDatastoreProjectsLocationsPrivateCloudsClusters", system: "gcp-api", attributes: [("gcp.client.service", .Str("vmwareengine")), ("url.template", .Str("v1/{+name}:unmountDatastore")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => unmount_datastore_projects_locations_private_clouds_clusters_match(f) }, { res, mode => distilled.json_body<Operation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4632,6 +4734,7 @@ pub fn update_dns_forwarding_projects_locations_private_clouds(req: UpdateDnsFor
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Vmwareengine.UpdateDnsForwardingProjectsLocationsPrivateClouds", method: "vmwareengine/UpdateDnsForwardingProjectsLocationsPrivateClouds", system: "gcp-api", attributes: [("gcp.client.service", .Str("vmwareengine")), ("url.template", .Str("v1/{+name}")), ("gcp.name", .Str(req.name.clone()))], retry: distilled.RetryOverride { max_attempts: .Some(1) } })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("updateMask", distilled.told(req.update_mask)), ("name", distilled.to_value(req.name)), ("requestId", distilled.told(req.request_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_dns_forwarding_projects_locations_private_clouds_match(f) }, { res, mode => distilled.json_body<Operation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

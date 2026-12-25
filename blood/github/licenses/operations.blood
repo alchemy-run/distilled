@@ -18,6 +18,7 @@ pub fn get(req: GetRequest) -> License
     distilled.push_label(mut target, "license", req.license)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "GitHub.Get", method: "Licenses/Get", system: "github-api", attributes: [("url.template", .Str("/licenses/{license}")), ("github.license", .Str(req.license.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("license", distilled.to_value(req.license))], [], [], []) }
     match move distilled.execute(op, to, call, { f => github.api_match(f) }, { res, mode => distilled.json_body<License>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail github.api_error(found.id, failure)
@@ -45,6 +46,7 @@ priv fn get_all_commonly_used_linked(req: GetAllCommonlyUsedRequest) -> (Vec<Lic
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "GitHub.GetAllCommonlyUsed", method: "Licenses/GetAllCommonlyUsed", system: "github-api", attributes: [("url.template", .Str("/licenses"))] })
+    if distilled.Telemetry.verbose() { op.tell([("featured", distilled.told(req.featured)), ("per_page", distilled.told(req.per_page)), ("page", distilled.told(req.page))], [], [], []) }
     match move distilled.execute(op, to, call, { f => github.api_match(f) }, { res, mode => get_all_commonly_used_link(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail github.api_error(found.id, failure)
@@ -116,6 +118,7 @@ pub fn get_for_repo(req: GetForRepoRequest) -> LicenseContent
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "GitHub.GetForRepo", method: "Licenses/GetForRepo", system: "github-api", attributes: [("url.template", .Str("/repos/{owner}/{repo}/license")), ("github.owner", .Str(req.owner.clone())), ("github.repo", .Str(req.repo.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("owner", distilled.to_value(req.owner)), ("repo", distilled.to_value(req.repo)), ("ref", distilled.told(req.ref))], [], [], []) }
     match move distilled.execute(op, to, call, { f => github.api_match(f) }, { res, mode => distilled.json_body<LicenseContent>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail github.api_error(found.id, failure)

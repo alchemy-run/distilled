@@ -30,6 +30,7 @@ pub fn get_group_dora_metrics(req: GetGroupDoraMetricsRequest) -> Vec<APIEntitie
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Gitlab.GetGroupDoraMetrics", method: "GitLabDoraMetrics/GetGroupDoraMetrics", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/groups/{id}/dora/metrics")), ("gitlab.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("metric", distilled.to_value(req.metric)), ("start_date", distilled.told(req.start_date)), ("end_date", distilled.told(req.end_date)), ("interval", distilled.told(req.interval)), ("environment_tiers", distilled.told(req.environment_tiers))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => distilled.json_body<Vec<APIEntitiesDoraMetric>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -59,6 +60,7 @@ pub fn get_project_dora_metrics(req: GetProjectDoraMetricsRequest) -> Vec<APIEnt
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Gitlab.GetProjectDoraMetrics", method: "GitLabDoraMetrics/GetProjectDoraMetrics", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/projects/{id}/dora/metrics")), ("gitlab.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("metric", distilled.to_value(req.metric)), ("start_date", distilled.told(req.start_date)), ("end_date", distilled.told(req.end_date)), ("interval", distilled.told(req.interval)), ("environment_tiers", distilled.told(req.environment_tiers))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => distilled.json_body<Vec<APIEntitiesDoraMetric>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)

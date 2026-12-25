@@ -28,6 +28,7 @@ pub fn create_data_catalog_certification(req: CreateDataCatalogCertificationRequ
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "PostHog.CreateDataCatalogCertification", method: "DataCatalog/CreateDataCatalogCertification", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/data_catalog/certifications/")), ("posthog.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { res, mode => distilled.json_body<DataCatalogCertification>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -46,6 +47,7 @@ pub fn create_data_catalog_certifications_certify(req: CreateDataCatalogCertific
     target.push("/certify/")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "PostHog.CreateDataCatalogCertificationsCertify", method: "DataCatalog/CreateDataCatalogCertificationsCertify", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/data_catalog/certifications/{id}/certify/")), ("posthog.project_id", .Str(req.project_id.clone())), ("posthog.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { res, mode => distilled.json_body<DataCatalogCertification>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -64,6 +66,7 @@ pub fn create_data_catalog_certifications_deprecate(req: CreateDataCatalogCertif
     target.push("/deprecate/")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "PostHog.CreateDataCatalogCertificationsDeprecate", method: "DataCatalog/CreateDataCatalogCertificationsDeprecate", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/data_catalog/certifications/{id}/deprecate/")), ("posthog.project_id", .Str(req.project_id.clone())), ("posthog.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { res, mode => distilled.json_body<DataCatalogCertification>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -98,6 +101,7 @@ pub fn create_data_catalog_join_candidate(req: CreateDataCatalogJoinCandidateReq
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "PostHog.CreateDataCatalogJoinCandidate", method: "DataCatalog/CreateDataCatalogJoinCandidate", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/data_catalog/join_candidates/")), ("posthog.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_data_catalog_join_candidate_match(f) }, { res, mode => distilled.json_body<JoinCandidatesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -139,6 +143,7 @@ pub fn create_data_catalog_metrics(req: CreateDataCatalogMetricsRequest) -> Data
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "PostHog.CreateDataCatalogMetrics", method: "DataCatalog/CreateDataCatalogMetrics", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/data_catalog/metrics/")), ("posthog.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_data_catalog_metrics_match(f) }, { res, mode => distilled.json_body<DataCatalogMetric>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -178,6 +183,7 @@ pub fn create_data_catalog_metrics_run(req: CreateDataCatalogMetricsRunRequest) 
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "PostHog.CreateDataCatalogMetricsRun", method: "DataCatalog/CreateDataCatalogMetricsRun", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/data_catalog/metrics/{name}/run/")), ("posthog.project_id", .Str(req.project_id.clone())), ("posthog.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("name", distilled.to_value(req.name)), ("refresh", distilled.told(req.refresh))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_data_catalog_metrics_run_match(f) }, { res, mode => distilled.json_body<DataCatalogMetricRun>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -210,6 +216,7 @@ pub fn create_data_catalog_relationship_proposal(req: CreateDataCatalogRelations
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "PostHog.CreateDataCatalogRelationshipProposal", method: "DataCatalog/CreateDataCatalogRelationshipProposal", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/data_catalog/relationship_proposals/")), ("posthog.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { res, mode => distilled.json_body<DataCatalogRelationshipProposal>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -233,6 +240,7 @@ pub fn create_data_catalog_usage_recompute(req: CreateDataCatalogUsageRecomputeR
     target.push("/data_catalog/usage/recompute/")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "PostHog.CreateDataCatalogUsageRecompute", method: "DataCatalog/CreateDataCatalogUsageRecompute", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/data_catalog/usage/recompute/")), ("posthog.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_data_catalog_usage_recompute_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -256,6 +264,7 @@ pub fn data_catalog_certifications_destroy(req: DataCatalogCertificationsDestroy
     target.push("/")
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "PostHog.DataCatalogCertificationsDestroy", method: "DataCatalog/DataCatalogCertificationsDestroy", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/data_catalog/certifications/{id}/")), ("posthog.project_id", .Str(req.project_id.clone())), ("posthog.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -280,6 +289,7 @@ pub fn data_catalog_metrics_approve_create(req: DataCatalogMetricsApproveCreateR
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "PostHog.DataCatalogMetricsApproveCreate", method: "DataCatalog/DataCatalogMetricsApproveCreate", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/data_catalog/metrics/{name}/approve/")), ("posthog.project_id", .Str(req.project_id.clone())), ("posthog.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { res, mode => distilled.json_body<DataCatalogMetric>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -302,6 +312,7 @@ pub fn data_catalog_metrics_bulk_approve_create(req: DataCatalogMetricsBulkAppro
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "PostHog.DataCatalogMetricsBulkApproveCreate", method: "DataCatalog/DataCatalogMetricsBulkApproveCreate", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/data_catalog/metrics/bulk_approve/")), ("posthog.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { res, mode => distilled.json_body<DataCatalogMetricBulkApprove>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -325,6 +336,7 @@ pub fn data_catalog_metrics_bulk_change_owner_create(req: DataCatalogMetricsBulk
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "PostHog.DataCatalogMetricsBulkChangeOwnerCreate", method: "DataCatalog/DataCatalogMetricsBulkChangeOwnerCreate", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/data_catalog/metrics/bulk/change_owner/")), ("posthog.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { res, mode => distilled.json_body<DataCatalogMetricBulkChangeOwner>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -347,6 +359,7 @@ pub fn data_catalog_metrics_bulk_delete_create(req: DataCatalogMetricsBulkDelete
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "PostHog.DataCatalogMetricsBulkDeleteCreate", method: "DataCatalog/DataCatalogMetricsBulkDeleteCreate", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/data_catalog/metrics/bulk_delete/")), ("posthog.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { res, mode => distilled.json_body<DataCatalogMetricBulkDelete>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -365,6 +378,7 @@ pub fn data_catalog_metrics_destroy(req: DataCatalogMetricsDestroyRequest) -> ()
     target.push("/")
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "PostHog.DataCatalogMetricsDestroy", method: "DataCatalog/DataCatalogMetricsDestroy", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/data_catalog/metrics/{name}/")), ("posthog.project_id", .Str(req.project_id.clone())), ("posthog.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -383,6 +397,7 @@ pub fn data_catalog_metrics_refresh_from_insight_create(req: DataCatalogMetricsR
     target.push("/refresh_from_insight/")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "PostHog.DataCatalogMetricsRefreshFromInsightCreate", method: "DataCatalog/DataCatalogMetricsRefreshFromInsightCreate", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/data_catalog/metrics/{name}/refresh_from_insight/")), ("posthog.project_id", .Str(req.project_id.clone())), ("posthog.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { res, mode => distilled.json_body<DataCatalogMetric>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -407,6 +422,7 @@ pub fn data_catalog_metric_suggestions_refresh_create(req: DataCatalogMetricSugg
     target.push("/data_catalog/metric_suggestions/refresh/")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "PostHog.DataCatalogMetricSuggestionsRefreshCreate", method: "DataCatalog/DataCatalogMetricSuggestionsRefreshCreate", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/data_catalog/metric_suggestions/refresh/")), ("posthog.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => data_catalog_metric_suggestions_refresh_create_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -430,6 +446,7 @@ pub fn data_catalog_relationship_proposals_accept_create(req: DataCatalogRelatio
     target.push("/accept/")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "PostHog.DataCatalogRelationshipProposalsAcceptCreate", method: "DataCatalog/DataCatalogRelationshipProposalsAcceptCreate", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/data_catalog/relationship_proposals/{id}/accept/")), ("posthog.project_id", .Str(req.project_id.clone())), ("posthog.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { res, mode => distilled.json_body<DataCatalogRelationshipProposal>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -454,6 +471,7 @@ pub fn data_catalog_relationship_proposals_reject_create(req: DataCatalogRelatio
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "PostHog.DataCatalogRelationshipProposalsRejectCreate", method: "DataCatalog/DataCatalogRelationshipProposalsRejectCreate", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/data_catalog/relationship_proposals/{id}/reject/")), ("posthog.project_id", .Str(req.project_id.clone())), ("posthog.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { res, mode => distilled.json_body<DataCatalogRelationshipProposal>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -472,6 +490,7 @@ pub fn get_data_catalog_certification(req: GetDataCatalogCertificationRequest) -
     target.push("/")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "PostHog.GetDataCatalogCertification", method: "DataCatalog/GetDataCatalogCertification", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/data_catalog/certifications/{id}/")), ("posthog.project_id", .Str(req.project_id.clone())), ("posthog.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { res, mode => distilled.json_body<DataCatalogCertification>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -489,6 +508,7 @@ pub fn get_data_catalog_metric_availability(req: GetDataCatalogMetricAvailabilit
     target.push("/data_catalog/metric_availability/")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "PostHog.GetDataCatalogMetricAvailability", method: "DataCatalog/GetDataCatalogMetricAvailability", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/data_catalog/metric_availability/")), ("posthog.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { res, mode => distilled.json_body<MetricAvailability>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -507,6 +527,7 @@ pub fn get_data_catalog_metrics(req: GetDataCatalogMetricsRequest) -> DataCatalo
     target.push("/")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "PostHog.GetDataCatalogMetrics", method: "DataCatalog/GetDataCatalogMetrics", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/data_catalog/metrics/{name}/")), ("posthog.project_id", .Str(req.project_id.clone())), ("posthog.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { res, mode => distilled.json_body<DataCatalogMetric>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -530,6 +551,7 @@ pub fn get_data_catalog_metrics_usage(req: GetDataCatalogMetricsUsageRequest) ->
     target.push("/usage/")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "PostHog.GetDataCatalogMetricsUsage", method: "DataCatalog/GetDataCatalogMetricsUsage", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/data_catalog/metrics/{name}/usage/")), ("posthog.project_id", .Str(req.project_id.clone())), ("posthog.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_data_catalog_metrics_usage_match(f) }, { res, mode => distilled.json_body<MetricUsage>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -550,6 +572,7 @@ pub fn get_data_catalog_pending_review(req: GetDataCatalogPendingReviewRequest) 
     target.push("/data_catalog/pending_review/")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "PostHog.GetDataCatalogPendingReview", method: "DataCatalog/GetDataCatalogPendingReview", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/data_catalog/pending_review/")), ("posthog.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { res, mode => distilled.json_body<PendingReviewCounts>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -568,6 +591,7 @@ pub fn get_data_catalog_relationship_proposal(req: GetDataCatalogRelationshipPro
     target.push("/")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "PostHog.GetDataCatalogRelationshipProposal", method: "DataCatalog/GetDataCatalogRelationshipProposal", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/data_catalog/relationship_proposals/{id}/")), ("posthog.project_id", .Str(req.project_id.clone())), ("posthog.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { res, mode => distilled.json_body<DataCatalogRelationshipProposal>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -589,6 +613,7 @@ pub fn get_data_catalog_usage_latest(req: GetDataCatalogUsageLatestRequest) -> U
     target.push("/data_catalog/usage/latest/")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "PostHog.GetDataCatalogUsageLatest", method: "DataCatalog/GetDataCatalogUsageLatest", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/data_catalog/usage/latest/")), ("posthog.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_data_catalog_usage_latest_match(f) }, { res, mode => distilled.json_body<UsageSnapshot>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -623,6 +648,7 @@ pub fn get_data_catalog_usage_suggested_metrics(req: GetDataCatalogUsageSuggeste
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "PostHog.GetDataCatalogUsageSuggestedMetrics", method: "DataCatalog/GetDataCatalogUsageSuggestedMetrics", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/data_catalog/usage/suggested_metrics/")), ("posthog.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("limit", distilled.told(req.limit)), ("offset", distilled.told(req.offset)), ("search", distilled.told(req.search))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_data_catalog_usage_suggested_metrics_match(f) }, { res, mode => distilled.json_body<SuggestedMetricsPage>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -660,6 +686,7 @@ pub fn list_data_catalog_certifications(req: ListDataCatalogCertificationsReques
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "PostHog.ListDataCatalogCertifications", method: "DataCatalog/ListDataCatalogCertifications", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/data_catalog/certifications/")), ("posthog.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("limit", distilled.told(req.limit)), ("offset", distilled.told(req.offset)), ("saved_query_id", distilled.told(req.saved_query_id)), ("search", distilled.told(req.search)), ("status", distilled.told(req.status)), ("table_id", distilled.told(req.table_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { res, mode => distilled.json_body<PaginatedDataCatalogCertificationList>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -691,6 +718,7 @@ pub fn list_data_catalog_metrics(req: ListDataCatalogMetricsRequest) -> Paginate
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "PostHog.ListDataCatalogMetrics", method: "DataCatalog/ListDataCatalogMetrics", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/data_catalog/metrics/")), ("posthog.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("definition_kind", distilled.told(req.definition_kind)), ("limit", distilled.told(req.limit)), ("offset", distilled.told(req.offset)), ("search", distilled.told(req.search)), ("status", distilled.told(req.status))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { res, mode => distilled.json_body<PaginatedDataCatalogMetricList>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -708,6 +736,7 @@ pub fn list_data_catalog_metric_suggestions(req: ListDataCatalogMetricSuggestion
     target.push("/data_catalog/metric_suggestions/")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "PostHog.ListDataCatalogMetricSuggestions", method: "DataCatalog/ListDataCatalogMetricSuggestions", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/data_catalog/metric_suggestions/")), ("posthog.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { res, mode => distilled.json_body<MetricSuggestionList>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -739,6 +768,7 @@ pub fn list_data_catalog_relationship_proposals(req: ListDataCatalogRelationship
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "PostHog.ListDataCatalogRelationshipProposals", method: "DataCatalog/ListDataCatalogRelationshipProposals", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/data_catalog/relationship_proposals/")), ("posthog.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("limit", distilled.told(req.limit)), ("offset", distilled.told(req.offset)), ("search", distilled.told(req.search)), ("status", distilled.told(req.status)), ("table_name", distilled.told(req.table_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { res, mode => distilled.json_body<PaginatedDataCatalogRelationshipProposalList>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -760,6 +790,7 @@ pub fn list_data_catalog_usage(req: ListDataCatalogUsageRequest) -> Vec<UsageSna
     target.push("/data_catalog/usage/")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "PostHog.ListDataCatalogUsage", method: "DataCatalog/ListDataCatalogUsage", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/data_catalog/usage/")), ("posthog.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_data_catalog_usage_match(f) }, { res, mode => distilled.json_body<Vec<UsageSnapshotSummary>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -795,6 +826,7 @@ pub fn update_data_catalog_metrics(req: UpdateDataCatalogMetricsRequest) -> Data
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "PostHog.UpdateDataCatalogMetrics", method: "DataCatalog/UpdateDataCatalogMetrics", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/data_catalog/metrics/{name}/")), ("posthog.project_id", .Str(req.project_id.clone())), ("posthog.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { res, mode => distilled.json_body<DataCatalogMetric>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -827,6 +859,7 @@ pub fn update_data_catalog_metrics_partial(req: UpdateDataCatalogMetricsPartialR
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "PostHog.UpdateDataCatalogMetricsPartial", method: "DataCatalog/UpdateDataCatalogMetricsPartial", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/data_catalog/metrics/{name}/")), ("posthog.project_id", .Str(req.project_id.clone())), ("posthog.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { res, mode => distilled.json_body<DataCatalogMetric>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)

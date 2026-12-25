@@ -34,6 +34,7 @@ pub fn create_gitlab(req: CreateGitlabRequest) -> std.json.Value
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Dokploy.CreateGitlab", method: "Gitlab/CreateGitlab", system: "dokploy-api", attributes: [("url.template", .Str("/gitlab.create"))] })
+    if distilled.Telemetry.verbose() { op.tell([], ["secret"], [], []) }
     match move distilled.execute(op, to, call, { f => create_gitlab_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -59,6 +60,7 @@ pub fn get_gitlab(req: GetGitlabRequest) -> std.json.Value
     distilled.push_query(mut target, "gitlabId", req.gitlab_id)
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Dokploy.GetGitlab", method: "Gitlab/GetGitlab", system: "dokploy-api", attributes: [("url.template", .Str("/gitlab.one"))] })
+    if distilled.Telemetry.verbose() { op.tell([("gitlabId", distilled.to_value(req.gitlab_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_gitlab_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -92,6 +94,7 @@ pub fn get_gitlab_branches(req: GetGitlabBranchesRequest) -> std.json.Value
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Dokploy.GetGitlabBranches", method: "Gitlab/GetGitlabBranches", system: "dokploy-api", attributes: [("url.template", .Str("/gitlab.getGitlabBranches"))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.told(req.id)), ("owner", distilled.to_value(req.owner)), ("repo", distilled.to_value(req.repo)), ("gitlabId", distilled.told(req.gitlab_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_gitlab_branches_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -117,6 +120,7 @@ pub fn get_gitlab_providers(req: GetGitlabProvidersRequest) -> std.json.Value
     let target: str = "/gitlab.gitlabProviders"
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Dokploy.GetGitlabProviders", method: "Gitlab/GetGitlabProviders", system: "dokploy-api", attributes: [("url.template", .Str("/gitlab.gitlabProviders"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_gitlab_providers_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -143,6 +147,7 @@ pub fn get_gitlab_repositories(req: GetGitlabRepositoriesRequest) -> std.json.Va
     distilled.push_query(mut target, "gitlabId", req.gitlab_id)
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Dokploy.GetGitlabRepositories", method: "Gitlab/GetGitlabRepositories", system: "dokploy-api", attributes: [("url.template", .Str("/gitlab.getGitlabRepositories"))] })
+    if distilled.Telemetry.verbose() { op.tell([("gitlabId", distilled.to_value(req.gitlab_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_gitlab_repositories_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -174,6 +179,7 @@ pub fn test_gitlab_connection(req: TestGitlabConnectionRequest) -> std.json.Valu
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Dokploy.TestGitlabConnection", method: "Gitlab/TestGitlabConnection", system: "dokploy-api", attributes: [("url.template", .Str("/gitlab.testConnection"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => test_gitlab_connection_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -211,6 +217,7 @@ pub fn update_gitlab(req: UpdateGitlabRequest) -> std.json.Value
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Dokploy.UpdateGitlab", method: "Gitlab/UpdateGitlab", system: "dokploy-api", attributes: [("url.template", .Str("/gitlab.update"))] })
+    if distilled.Telemetry.verbose() { op.tell([], ["secret"], [], []) }
     match move distilled.execute(op, to, call, { f => update_gitlab_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

@@ -37,6 +37,7 @@ pub fn add_reaction(req: AddReactionRequest) -> AddReactionResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Slack.AddReaction", method: "Reactions/AddReaction", system: "slack-api", attributes: [("url.template", .Str("/reactions.add"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => slack.api_match(f) }, { res, mode => distilled.json_body<AddReactionResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail slack.api_error(found.id, failure)
@@ -73,6 +74,7 @@ pub fn get_reaction(req: GetReactionRequest) -> GetReactionResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Slack.GetReaction", method: "Reactions/GetReaction", system: "slack-api", attributes: [("url.template", .Str("/reactions.get"))] })
+    if distilled.Telemetry.verbose() { op.tell([("channel", distilled.told(req.channel)), ("file", distilled.told(req.file)), ("file_comment", distilled.told(req.file_comment)), ("full", distilled.told(req.full)), ("timestamp", distilled.told(req.timestamp))], [], [], []) }
     match move distilled.execute(op, to, call, { f => slack.api_match(f) }, { res, mode => distilled.json_body<GetReactionResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail slack.api_error(found.id, failure)
@@ -112,6 +114,7 @@ pub fn list_reactions(req: ListReactionsRequest) -> ListReactionsResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Slack.ListReactions", method: "Reactions/ListReactions", system: "slack-api", attributes: [("url.template", .Str("/reactions.list"))] })
+    if distilled.Telemetry.verbose() { op.tell([("user", distilled.told(req.user)), ("full", distilled.told(req.full)), ("count", distilled.told(req.count)), ("page", distilled.told(req.page)), ("cursor", distilled.told(req.cursor)), ("limit", distilled.told(req.limit)), ("team_id", distilled.told(req.team_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => slack.api_match(f) }, { res, mode => distilled.json_body<ListReactionsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail slack.api_error(found.id, failure)
@@ -182,6 +185,7 @@ pub fn remove_reaction(req: RemoveReactionRequest) -> RemoveReactionResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Slack.RemoveReaction", method: "Reactions/RemoveReaction", system: "slack-api", attributes: [("url.template", .Str("/reactions.remove"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => slack.api_match(f) }, { res, mode => distilled.json_body<RemoveReactionResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail slack.api_error(found.id, failure)

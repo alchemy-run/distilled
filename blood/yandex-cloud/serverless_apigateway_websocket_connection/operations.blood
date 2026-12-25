@@ -16,6 +16,7 @@ pub fn disconnect_connection(req: DisconnectConnectionRequest) -> ()
     distilled.push_label(mut target, "connectionId", req.connection_id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "YandexCloud.DisconnectConnection", method: "ConnectionService/DisconnectConnection", system: "yandex-cloud-api", attributes: [("url.template", .Str("/apigateways/websocket/v1/connections/{connectionId}")), ("yandex_cloud.connection_id", .Str(req.connection_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("connectionId", distilled.to_value(req.connection_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)
@@ -31,6 +32,7 @@ pub fn get_connection(req: GetConnectionRequest) -> GetConnectionResponse
     distilled.push_label(mut target, "connectionId", req.connection_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "YandexCloud.GetConnection", method: "ConnectionService/GetConnection", system: "yandex-cloud-api", attributes: [("url.template", .Str("/apigateways/websocket/v1/connections/{connectionId}")), ("yandex_cloud.connection_id", .Str(req.connection_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("connectionId", distilled.to_value(req.connection_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<GetConnectionResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)
@@ -54,6 +56,7 @@ pub fn send_to_connection(req: SendToConnectionRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "YandexCloud.SendToConnection", method: "ConnectionService/SendToConnection", system: "yandex-cloud-api", attributes: [("url.template", .Str("/apigateways/websocket/v1/connections/{connectionId}:send")), ("yandex_cloud.connection_id", .Str(req.connection_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("connectionId", distilled.to_value(req.connection_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)

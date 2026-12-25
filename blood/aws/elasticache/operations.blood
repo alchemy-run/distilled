@@ -64,6 +64,7 @@ pub fn add_tags_to_resource(req: AddTagsToResourceMessage) -> TagListMessage
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ElastiCache.AddTagsToResource", method: "ElastiCache/AddTagsToResource", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => add_tags_to_resource_match(f) }, { res, mode => aws.xml_body<TagListMessage>(res, ["AddTagsToResourceResult"]) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -122,6 +123,7 @@ pub fn authorize_cache_security_group_ingress(req: AuthorizeCacheSecurityGroupIn
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ElastiCache.AuthorizeCacheSecurityGroupIngress", method: "ElastiCache/AuthorizeCacheSecurityGroupIngress", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => authorize_cache_security_group_ingress_match(f) }, { res, mode => aws.xml_body<AuthorizeCacheSecurityGroupIngressResult>(res, ["AuthorizeCacheSecurityGroupIngressResult"]) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -159,6 +161,7 @@ pub fn batch_apply_update_action(req: BatchApplyUpdateActionMessage) -> UpdateAc
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ElastiCache.BatchApplyUpdateAction", method: "ElastiCache/BatchApplyUpdateAction", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => batch_apply_update_action_match(f) }, { res, mode => aws.xml_body<UpdateActionResultsMessage>(res, ["BatchApplyUpdateActionResult"]) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -193,6 +196,7 @@ pub fn batch_stop_update_action(req: BatchStopUpdateActionMessage) -> UpdateActi
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ElastiCache.BatchStopUpdateAction", method: "ElastiCache/BatchStopUpdateAction", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => batch_stop_update_action_match(f) }, { res, mode => aws.xml_body<UpdateActionResultsMessage>(res, ["BatchStopUpdateActionResult"]) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -236,6 +240,7 @@ pub fn complete_migration(req: CompleteMigrationMessage) -> CompleteMigrationRes
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ElastiCache.CompleteMigration", method: "ElastiCache/CompleteMigration", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => complete_migration_match(f) }, { res, mode => aws.xml_body<CompleteMigrationResponse>(res, ["CompleteMigrationResult"]) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -285,6 +290,7 @@ pub fn copy_serverless_cache_snapshot(req: CopyServerlessCacheSnapshotRequest) -
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ElastiCache.CopyServerlessCacheSnapshot", method: "ElastiCache/CopyServerlessCacheSnapshot", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => copy_serverless_cache_snapshot_match(f) }, { res, mode => aws.xml_body<CopyServerlessCacheSnapshotResponse>(res, ["CopyServerlessCacheSnapshotResult"]) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -375,6 +381,7 @@ pub fn copy_snapshot(req: CopySnapshotMessage) -> CopySnapshotResult
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ElastiCache.CopySnapshot", method: "ElastiCache/CopySnapshot", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => copy_snapshot_match(f) }, { res, mode => aws.xml_body<CopySnapshotResult>(res, ["CopySnapshotResult"]) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -462,6 +469,7 @@ pub fn create_cache_cluster(req: CreateCacheClusterMessage) -> CreateCacheCluste
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ElastiCache.CreateCacheCluster", method: "ElastiCache/CreateCacheCluster", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], ["AuthToken"], [], []) }
     match move distilled.execute(op, to, call, { f => create_cache_cluster_match(f) }, { res, mode => aws.xml_body<CreateCacheClusterResult>(res, ["CreateCacheClusterResult"]) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -524,6 +532,7 @@ pub fn create_cache_parameter_group(req: CreateCacheParameterGroupMessage) -> Cr
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ElastiCache.CreateCacheParameterGroup", method: "ElastiCache/CreateCacheParameterGroup", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_cache_parameter_group_match(f) }, { res, mode => aws.xml_body<CreateCacheParameterGroupResult>(res, ["CreateCacheParameterGroupResult"]) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -570,6 +579,7 @@ pub fn create_cache_security_group(req: CreateCacheSecurityGroupMessage) -> Crea
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ElastiCache.CreateCacheSecurityGroup", method: "ElastiCache/CreateCacheSecurityGroup", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_cache_security_group_match(f) }, { res, mode => aws.xml_body<CreateCacheSecurityGroupResult>(res, ["CreateCacheSecurityGroupResult"]) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -612,6 +622,7 @@ pub fn create_cache_subnet_group(req: CreateCacheSubnetGroupMessage) -> CreateCa
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ElastiCache.CreateCacheSubnetGroup", method: "ElastiCache/CreateCacheSubnetGroup", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_cache_subnet_group_match(f) }, { res, mode => aws.xml_body<CreateCacheSubnetGroupResult>(res, ["CreateCacheSubnetGroupResult"]) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -662,6 +673,7 @@ pub fn create_global_replication_group(req: CreateGlobalReplicationGroupMessage)
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ElastiCache.CreateGlobalReplicationGroup", method: "ElastiCache/CreateGlobalReplicationGroup", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_global_replication_group_match(f) }, { res, mode => aws.xml_body<CreateGlobalReplicationGroupResult>(res, ["CreateGlobalReplicationGroupResult"]) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -793,6 +805,7 @@ pub fn create_replication_group(req: CreateReplicationGroupMessage) -> CreateRep
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ElastiCache.CreateReplicationGroup", method: "ElastiCache/CreateReplicationGroup", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], ["AuthToken"], [], []) }
     match move distilled.execute(op, to, call, { f => create_replication_group_match(f) }, { res, mode => aws.xml_body<CreateReplicationGroupResult>(res, ["CreateReplicationGroupResult"]) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -867,6 +880,7 @@ pub fn create_serverless_cache(req: CreateServerlessCacheRequest) -> CreateServe
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ElastiCache.CreateServerlessCache", method: "ElastiCache/CreateServerlessCache", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_serverless_cache_match(f) }, { res, mode => aws.xml_body<CreateServerlessCacheResponse>(res, ["CreateServerlessCacheResult"]) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -917,6 +931,7 @@ pub fn create_serverless_cache_snapshot(req: CreateServerlessCacheSnapshotReques
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ElastiCache.CreateServerlessCacheSnapshot", method: "ElastiCache/CreateServerlessCacheSnapshot", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_serverless_cache_snapshot_match(f) }, { res, mode => aws.xml_body<CreateServerlessCacheSnapshotResponse>(res, ["CreateServerlessCacheSnapshotResult"]) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -970,6 +985,7 @@ pub fn create_snapshot(req: CreateSnapshotMessage) -> CreateSnapshotResult
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ElastiCache.CreateSnapshot", method: "ElastiCache/CreateSnapshot", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_snapshot_match(f) }, { res, mode => aws.xml_body<CreateSnapshotResult>(res, ["CreateSnapshotResult"]) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1027,6 +1043,7 @@ pub fn create_user(req: CreateUserMessage) -> User
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ElastiCache.CreateUser", method: "ElastiCache/CreateUser", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], ["Passwords"], [], []) }
     match move distilled.execute(op, to, call, { f => create_user_match(f) }, { res, mode => aws.xml_body<User>(res, ["CreateUserResult"]) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1078,6 +1095,7 @@ pub fn create_user_group(req: CreateUserGroupMessage) -> UserGroup
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ElastiCache.CreateUserGroup", method: "ElastiCache/CreateUserGroup", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_user_group_match(f) }, { res, mode => aws.xml_body<UserGroup>(res, ["CreateUserGroupResult"]) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1122,6 +1140,7 @@ pub fn decrease_node_groups_in_global_replication_group(req: DecreaseNodeGroupsI
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ElastiCache.DecreaseNodeGroupsInGlobalReplicationGroup", method: "ElastiCache/DecreaseNodeGroupsInGlobalReplicationGroup", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => decrease_node_groups_in_global_replication_group_match(f) }, { res, mode => aws.xml_body<DecreaseNodeGroupsInGlobalReplicationGroupResult>(res, ["DecreaseNodeGroupsInGlobalReplicationGroupResult"]) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1178,6 +1197,7 @@ pub fn decrease_replica_count(req: DecreaseReplicaCountMessage) -> DecreaseRepli
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ElastiCache.DecreaseReplicaCount", method: "ElastiCache/DecreaseReplicaCount", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => decrease_replica_count_match(f) }, { res, mode => aws.xml_body<DecreaseReplicaCountResult>(res, ["DecreaseReplicaCountResult"]) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1236,6 +1256,7 @@ pub fn delete_cache_cluster(req: DeleteCacheClusterMessage) -> DeleteCacheCluste
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ElastiCache.DeleteCacheCluster", method: "ElastiCache/DeleteCacheCluster", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_cache_cluster_match(f) }, { res, mode => aws.xml_body<DeleteCacheClusterResult>(res, ["DeleteCacheClusterResult"]) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1278,6 +1299,7 @@ pub fn delete_cache_parameter_group(req: DeleteCacheParameterGroupMessage) -> ()
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ElastiCache.DeleteCacheParameterGroup", method: "ElastiCache/DeleteCacheParameterGroup", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_cache_parameter_group_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1316,6 +1338,7 @@ pub fn delete_cache_security_group(req: DeleteCacheSecurityGroupMessage) -> ()
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ElastiCache.DeleteCacheSecurityGroup", method: "ElastiCache/DeleteCacheSecurityGroup", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_cache_security_group_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1348,6 +1371,7 @@ pub fn delete_cache_subnet_group(req: DeleteCacheSubnetGroupMessage) -> ()
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ElastiCache.DeleteCacheSubnetGroup", method: "ElastiCache/DeleteCacheSubnetGroup", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_cache_subnet_group_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1392,6 +1416,7 @@ pub fn delete_global_replication_group(req: DeleteGlobalReplicationGroupMessage)
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ElastiCache.DeleteGlobalReplicationGroup", method: "ElastiCache/DeleteGlobalReplicationGroup", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_global_replication_group_match(f) }, { res, mode => aws.xml_body<DeleteGlobalReplicationGroupResult>(res, ["DeleteGlobalReplicationGroupResult"]) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1440,6 +1465,7 @@ pub fn delete_replication_group(req: DeleteReplicationGroupMessage) -> DeleteRep
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ElastiCache.DeleteReplicationGroup", method: "ElastiCache/DeleteReplicationGroup", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_replication_group_match(f) }, { res, mode => aws.xml_body<DeleteReplicationGroupResult>(res, ["DeleteReplicationGroupResult"]) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1485,6 +1511,7 @@ pub fn delete_serverless_cache(req: DeleteServerlessCacheRequest) -> DeleteServe
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ElastiCache.DeleteServerlessCache", method: "ElastiCache/DeleteServerlessCache", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_serverless_cache_match(f) }, { res, mode => aws.xml_body<DeleteServerlessCacheResponse>(res, ["DeleteServerlessCacheResult"]) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1523,6 +1550,7 @@ pub fn delete_serverless_cache_snapshot(req: DeleteServerlessCacheSnapshotReques
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ElastiCache.DeleteServerlessCacheSnapshot", method: "ElastiCache/DeleteServerlessCacheSnapshot", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_serverless_cache_snapshot_match(f) }, { res, mode => aws.xml_body<DeleteServerlessCacheSnapshotResponse>(res, ["DeleteServerlessCacheSnapshotResult"]) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1561,6 +1589,7 @@ pub fn delete_snapshot(req: DeleteSnapshotMessage) -> DeleteSnapshotResult
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ElastiCache.DeleteSnapshot", method: "ElastiCache/DeleteSnapshot", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_snapshot_match(f) }, { res, mode => aws.xml_body<DeleteSnapshotResult>(res, ["DeleteSnapshotResult"]) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1603,6 +1632,7 @@ pub fn delete_user(req: DeleteUserMessage) -> User
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ElastiCache.DeleteUser", method: "ElastiCache/DeleteUser", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_user_match(f) }, { res, mode => aws.xml_body<User>(res, ["DeleteUserResult"]) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1644,6 +1674,7 @@ pub fn delete_user_group(req: DeleteUserGroupMessage) -> UserGroup
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ElastiCache.DeleteUserGroup", method: "ElastiCache/DeleteUserGroup", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_user_group_match(f) }, { res, mode => aws.xml_body<UserGroup>(res, ["DeleteUserGroupResult"]) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1694,6 +1725,7 @@ pub fn describe_cache_clusters(req: DescribeCacheClustersMessage) -> CacheCluste
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ElastiCache.DescribeCacheClusters", method: "ElastiCache/DescribeCacheClusters", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_cache_clusters_match(f) }, { res, mode => aws.xml_body<CacheClusterMessage>(res, ["DescribeCacheClustersResult"]) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1761,6 +1793,7 @@ pub fn describe_cache_engine_versions(req: DescribeCacheEngineVersionsMessage) -
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ElastiCache.DescribeCacheEngineVersions", method: "ElastiCache/DescribeCacheEngineVersions", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => aws.api_match(f) }, { res, mode => aws.xml_body<CacheEngineVersionMessage>(res, ["DescribeCacheEngineVersionsResult"]) })? {
         .Done(value) => value
         .Failed { failure, found } => fail aws.api_error(found.id, failure)
@@ -1831,6 +1864,7 @@ pub fn describe_cache_parameter_groups(req: DescribeCacheParameterGroupsMessage)
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ElastiCache.DescribeCacheParameterGroups", method: "ElastiCache/DescribeCacheParameterGroups", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_cache_parameter_groups_match(f) }, { res, mode => aws.xml_body<CacheParameterGroupsMessage>(res, ["DescribeCacheParameterGroupsResult"]) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1906,6 +1940,7 @@ pub fn describe_cache_parameters(req: DescribeCacheParametersMessage) -> CachePa
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ElastiCache.DescribeCacheParameters", method: "ElastiCache/DescribeCacheParameters", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_cache_parameters_match(f) }, { res, mode => aws.xml_body<CacheParameterGroupDetails>(res, ["DescribeCacheParametersResult"]) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1982,6 +2017,7 @@ pub fn describe_cache_security_groups(req: DescribeCacheSecurityGroupsMessage) -
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ElastiCache.DescribeCacheSecurityGroups", method: "ElastiCache/DescribeCacheSecurityGroups", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_cache_security_groups_match(f) }, { res, mode => aws.xml_body<CacheSecurityGroupMessage>(res, ["DescribeCacheSecurityGroupsResult"]) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2053,6 +2089,7 @@ pub fn describe_cache_subnet_groups(req: DescribeCacheSubnetGroupsMessage) -> Ca
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ElastiCache.DescribeCacheSubnetGroups", method: "ElastiCache/DescribeCacheSubnetGroups", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_cache_subnet_groups_match(f) }, { res, mode => aws.xml_body<CacheSubnetGroupMessage>(res, ["DescribeCacheSubnetGroupsResult"]) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2124,6 +2161,7 @@ pub fn describe_engine_default_parameters(req: DescribeEngineDefaultParametersMe
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ElastiCache.DescribeEngineDefaultParameters", method: "ElastiCache/DescribeEngineDefaultParameters", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_engine_default_parameters_match(f) }, { res, mode => aws.xml_body<DescribeEngineDefaultParametersResult>(res, ["DescribeEngineDefaultParametersResult"]) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2203,6 +2241,7 @@ pub fn describe_events(req: DescribeEventsMessage) -> EventsMessage
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ElastiCache.DescribeEvents", method: "ElastiCache/DescribeEvents", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_events_match(f) }, { res, mode => aws.xml_body<EventsMessage>(res, ["DescribeEventsResult"]) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2277,6 +2316,7 @@ pub fn describe_global_replication_groups(req: DescribeGlobalReplicationGroupsMe
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ElastiCache.DescribeGlobalReplicationGroups", method: "ElastiCache/DescribeGlobalReplicationGroups", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_global_replication_groups_match(f) }, { res, mode => aws.xml_body<DescribeGlobalReplicationGroupsResult>(res, ["DescribeGlobalReplicationGroupsResult"]) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2352,6 +2392,7 @@ pub fn describe_replication_groups(req: DescribeReplicationGroupsMessage) -> Rep
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ElastiCache.DescribeReplicationGroups", method: "ElastiCache/DescribeReplicationGroups", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_replication_groups_match(f) }, { res, mode => aws.xml_body<ReplicationGroupMessage>(res, ["DescribeReplicationGroupsResult"]) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2432,6 +2473,7 @@ pub fn describe_reserved_cache_nodes(req: DescribeReservedCacheNodesMessage) -> 
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ElastiCache.DescribeReservedCacheNodes", method: "ElastiCache/DescribeReservedCacheNodes", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_reserved_cache_nodes_match(f) }, { res, mode => aws.xml_body<ReservedCacheNodeMessage>(res, ["DescribeReservedCacheNodesResult"]) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2510,6 +2552,7 @@ pub fn describe_reserved_cache_nodes_offerings(req: DescribeReservedCacheNodesOf
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ElastiCache.DescribeReservedCacheNodesOfferings", method: "ElastiCache/DescribeReservedCacheNodesOfferings", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_reserved_cache_nodes_offerings_match(f) }, { res, mode => aws.xml_body<ReservedCacheNodesOfferingMessage>(res, ["DescribeReservedCacheNodesOfferingsResult"]) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2585,6 +2628,7 @@ pub fn describe_serverless_caches(req: DescribeServerlessCachesRequest) -> Descr
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ElastiCache.DescribeServerlessCaches", method: "ElastiCache/DescribeServerlessCaches", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_serverless_caches_match(f) }, { res, mode => aws.xml_body<DescribeServerlessCachesResponse>(res, ["DescribeServerlessCachesResult"]) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2664,6 +2708,7 @@ pub fn describe_serverless_cache_snapshots(req: DescribeServerlessCacheSnapshots
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ElastiCache.DescribeServerlessCacheSnapshots", method: "ElastiCache/DescribeServerlessCacheSnapshots", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_serverless_cache_snapshots_match(f) }, { res, mode => aws.xml_body<DescribeServerlessCacheSnapshotsResponse>(res, ["DescribeServerlessCacheSnapshotsResult"]) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2739,6 +2784,7 @@ pub fn describe_service_updates(req: DescribeServiceUpdatesMessage) -> ServiceUp
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ElastiCache.DescribeServiceUpdates", method: "ElastiCache/DescribeServiceUpdates", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_service_updates_match(f) }, { res, mode => aws.xml_body<ServiceUpdatesMessage>(res, ["DescribeServiceUpdatesResult"]) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2821,6 +2867,7 @@ pub fn describe_snapshots(req: DescribeSnapshotsMessage) -> DescribeSnapshotsLis
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ElastiCache.DescribeSnapshots", method: "ElastiCache/DescribeSnapshots", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_snapshots_match(f) }, { res, mode => aws.xml_body<DescribeSnapshotsListMessage>(res, ["DescribeSnapshotsResult"]) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2901,6 +2948,7 @@ pub fn describe_update_actions(req: DescribeUpdateActionsMessage) -> UpdateActio
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ElastiCache.DescribeUpdateActions", method: "ElastiCache/DescribeUpdateActions", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_update_actions_match(f) }, { res, mode => aws.xml_body<UpdateActionsMessage>(res, ["DescribeUpdateActionsResult"]) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2973,6 +3021,7 @@ pub fn describe_user_groups(req: DescribeUserGroupsMessage) -> DescribeUserGroup
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ElastiCache.DescribeUserGroups", method: "ElastiCache/DescribeUserGroups", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_user_groups_match(f) }, { res, mode => aws.xml_body<DescribeUserGroupsResult>(res, ["DescribeUserGroupsResult"]) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3048,6 +3097,7 @@ pub fn describe_users(req: DescribeUsersMessage) -> DescribeUsersResult
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ElastiCache.DescribeUsers", method: "ElastiCache/DescribeUsers", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_users_match(f) }, { res, mode => aws.xml_body<DescribeUsersResult>(res, ["DescribeUsersResult"]) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3125,6 +3175,7 @@ pub fn disassociate_global_replication_group(req: DisassociateGlobalReplicationG
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ElastiCache.DisassociateGlobalReplicationGroup", method: "ElastiCache/DisassociateGlobalReplicationGroup", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => disassociate_global_replication_group_match(f) }, { res, mode => aws.xml_body<DisassociateGlobalReplicationGroupResult>(res, ["DisassociateGlobalReplicationGroupResult"]) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3161,6 +3212,7 @@ pub fn export_serverless_cache_snapshot(req: ExportServerlessCacheSnapshotReques
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ElastiCache.ExportServerlessCacheSnapshot", method: "ElastiCache/ExportServerlessCacheSnapshot", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => export_serverless_cache_snapshot_match(f) }, { res, mode => aws.xml_body<ExportServerlessCacheSnapshotResponse>(res, ["ExportServerlessCacheSnapshotResult"]) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3200,6 +3252,7 @@ pub fn failover_global_replication_group(req: FailoverGlobalReplicationGroupMess
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ElastiCache.FailoverGlobalReplicationGroup", method: "ElastiCache/FailoverGlobalReplicationGroup", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => failover_global_replication_group_match(f) }, { res, mode => aws.xml_body<FailoverGlobalReplicationGroupResult>(res, ["FailoverGlobalReplicationGroupResult"]) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3237,6 +3290,7 @@ pub fn increase_node_groups_in_global_replication_group(req: IncreaseNodeGroupsI
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ElastiCache.IncreaseNodeGroupsInGlobalReplicationGroup", method: "ElastiCache/IncreaseNodeGroupsInGlobalReplicationGroup", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => increase_node_groups_in_global_replication_group_match(f) }, { res, mode => aws.xml_body<IncreaseNodeGroupsInGlobalReplicationGroupResult>(res, ["IncreaseNodeGroupsInGlobalReplicationGroupResult"]) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3291,6 +3345,7 @@ pub fn increase_replica_count(req: IncreaseReplicaCountMessage) -> IncreaseRepli
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ElastiCache.IncreaseReplicaCount", method: "ElastiCache/IncreaseReplicaCount", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => increase_replica_count_match(f) }, { res, mode => aws.xml_body<IncreaseReplicaCountResult>(res, ["IncreaseReplicaCountResult"]) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3340,6 +3395,7 @@ pub fn list_allowed_node_type_modifications(req: ListAllowedNodeTypeModification
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ElastiCache.ListAllowedNodeTypeModifications", method: "ElastiCache/ListAllowedNodeTypeModifications", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_allowed_node_type_modifications_match(f) }, { res, mode => aws.xml_body<AllowedNodeTypeModificationsMessage>(res, ["ListAllowedNodeTypeModificationsResult"]) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3401,6 +3457,7 @@ pub fn list_tags_for_resource(req: ListTagsForResourceMessage) -> TagListMessage
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ElastiCache.ListTagsForResource", method: "ElastiCache/ListTagsForResource", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_tags_for_resource_match(f) }, { res, mode => aws.xml_body<TagListMessage>(res, ["ListTagsForResourceResult"]) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3487,6 +3544,7 @@ pub fn modify_cache_cluster(req: ModifyCacheClusterMessage) -> ModifyCacheCluste
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ElastiCache.ModifyCacheCluster", method: "ElastiCache/ModifyCacheCluster", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], ["AuthToken"], [], []) }
     match move distilled.execute(op, to, call, { f => modify_cache_cluster_match(f) }, { res, mode => aws.xml_body<ModifyCacheClusterResult>(res, ["ModifyCacheClusterResult"]) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3535,6 +3593,7 @@ pub fn modify_cache_parameter_group(req: ModifyCacheParameterGroupMessage) -> Ca
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ElastiCache.ModifyCacheParameterGroup", method: "ElastiCache/ModifyCacheParameterGroup", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => modify_cache_parameter_group_match(f) }, { res, mode => aws.xml_body<CacheParameterGroupNameMessage>(res, ["ModifyCacheParameterGroupResult"]) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3572,6 +3631,7 @@ pub fn modify_cache_subnet_group(req: ModifyCacheSubnetGroupMessage) -> ModifyCa
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ElastiCache.ModifyCacheSubnetGroup", method: "ElastiCache/ModifyCacheSubnetGroup", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => modify_cache_subnet_group_match(f) }, { res, mode => aws.xml_body<ModifyCacheSubnetGroupResult>(res, ["ModifyCacheSubnetGroupResult"]) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3614,6 +3674,7 @@ pub fn modify_global_replication_group(req: ModifyGlobalReplicationGroupMessage)
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ElastiCache.ModifyGlobalReplicationGroup", method: "ElastiCache/ModifyGlobalReplicationGroup", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => modify_global_replication_group_match(f) }, { res, mode => aws.xml_body<ModifyGlobalReplicationGroupResult>(res, ["ModifyGlobalReplicationGroupResult"]) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3708,6 +3769,7 @@ pub fn modify_replication_group(req: ModifyReplicationGroupMessage) -> ModifyRep
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ElastiCache.ModifyReplicationGroup", method: "ElastiCache/ModifyReplicationGroup", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], ["AuthToken"], [], []) }
     match move distilled.execute(op, to, call, { f => modify_replication_group_match(f) }, { res, mode => aws.xml_body<ModifyReplicationGroupResult>(res, ["ModifyReplicationGroupResult"]) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3772,6 +3834,7 @@ pub fn modify_replication_group_shard_configuration(req: ModifyReplicationGroupS
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ElastiCache.ModifyReplicationGroupShardConfiguration", method: "ElastiCache/ModifyReplicationGroupShardConfiguration", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => modify_replication_group_shard_configuration_match(f) }, { res, mode => aws.xml_body<ModifyReplicationGroupShardConfigurationResult>(res, ["ModifyReplicationGroupShardConfigurationResult"]) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3828,6 +3891,7 @@ pub fn modify_serverless_cache(req: ModifyServerlessCacheRequest) -> ModifyServe
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ElastiCache.ModifyServerlessCache", method: "ElastiCache/ModifyServerlessCache", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => modify_serverless_cache_match(f) }, { res, mode => aws.xml_body<ModifyServerlessCacheResponse>(res, ["ModifyServerlessCacheResult"]) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3876,6 +3940,7 @@ pub fn modify_user(req: ModifyUserMessage) -> User
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ElastiCache.ModifyUser", method: "ElastiCache/ModifyUser", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], ["Passwords"], [], []) }
     match move distilled.execute(op, to, call, { f => modify_user_match(f) }, { res, mode => aws.xml_body<User>(res, ["ModifyUserResult"]) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3923,6 +3988,7 @@ pub fn modify_user_group(req: ModifyUserGroupMessage) -> UserGroup
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ElastiCache.ModifyUserGroup", method: "ElastiCache/ModifyUserGroup", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => modify_user_group_match(f) }, { res, mode => aws.xml_body<UserGroup>(res, ["ModifyUserGroupResult"]) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3965,6 +4031,7 @@ pub fn prepare_migration(req: PrepareMigrationRequest) -> PrepareMigrationRespon
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ElastiCache.PrepareMigration", method: "ElastiCache/PrepareMigration", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => prepare_migration_match(f) }, { res, mode => aws.xml_body<PrepareMigrationResponse>(res, ["PrepareMigrationResult"]) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4011,6 +4078,7 @@ pub fn purchase_reserved_cache_nodes_offering(req: PurchaseReservedCacheNodesOff
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ElastiCache.PurchaseReservedCacheNodesOffering", method: "ElastiCache/PurchaseReservedCacheNodesOffering", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => purchase_reserved_cache_nodes_offering_match(f) }, { res, mode => aws.xml_body<PurchaseReservedCacheNodesOfferingResult>(res, ["PurchaseReservedCacheNodesOfferingResult"]) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4048,6 +4116,7 @@ pub fn rebalance_slots_in_global_replication_group(req: RebalanceSlotsInGlobalRe
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ElastiCache.RebalanceSlotsInGlobalReplicationGroup", method: "ElastiCache/RebalanceSlotsInGlobalReplicationGroup", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => rebalance_slots_in_global_replication_group_match(f) }, { res, mode => aws.xml_body<RebalanceSlotsInGlobalReplicationGroupResult>(res, ["RebalanceSlotsInGlobalReplicationGroupResult"]) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4091,6 +4160,7 @@ pub fn reboot_cache_cluster(req: RebootCacheClusterMessage) -> RebootCacheCluste
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ElastiCache.RebootCacheCluster", method: "ElastiCache/RebootCacheCluster", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => reboot_cache_cluster_match(f) }, { res, mode => aws.xml_body<RebootCacheClusterResult>(res, ["RebootCacheClusterResult"]) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4153,6 +4223,7 @@ pub fn remove_tags_from_resource(req: RemoveTagsFromResourceMessage) -> TagListM
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ElastiCache.RemoveTagsFromResource", method: "ElastiCache/RemoveTagsFromResource", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => remove_tags_from_resource_match(f) }, { res, mode => aws.xml_body<TagListMessage>(res, ["RemoveTagsFromResourceResult"]) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4211,6 +4282,7 @@ pub fn reset_cache_parameter_group(req: ResetCacheParameterGroupMessage) -> Cach
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ElastiCache.ResetCacheParameterGroup", method: "ElastiCache/ResetCacheParameterGroup", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => reset_cache_parameter_group_match(f) }, { res, mode => aws.xml_body<CacheParameterGroupNameMessage>(res, ["ResetCacheParameterGroupResult"]) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4254,6 +4326,7 @@ pub fn revoke_cache_security_group_ingress(req: RevokeCacheSecurityGroupIngressM
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ElastiCache.RevokeCacheSecurityGroupIngress", method: "ElastiCache/RevokeCacheSecurityGroupIngress", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => revoke_cache_security_group_ingress_match(f) }, { res, mode => aws.xml_body<RevokeCacheSecurityGroupIngressResult>(res, ["RevokeCacheSecurityGroupIngressResult"]) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4302,6 +4375,7 @@ pub fn start_migration(req: StartMigrationMessage) -> StartMigrationResponse
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ElastiCache.StartMigration", method: "ElastiCache/StartMigration", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => start_migration_match(f) }, { res, mode => aws.xml_body<StartMigrationResponse>(res, ["StartMigrationResult"]) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4344,6 +4418,7 @@ pub fn stop_migration(req: StopMigrationRequest) -> StopMigrationResponse
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ElastiCache.StopMigration", method: "ElastiCache/StopMigration", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => stop_migration_match(f) }, { res, mode => aws.xml_body<StopMigrationResponse>(res, ["StopMigrationResult"]) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4416,6 +4491,7 @@ pub fn test_failover(req: TestFailoverMessage) -> TestFailoverResult
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ElastiCache.TestFailover", method: "ElastiCache/TestFailover", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => test_failover_match(f) }, { res, mode => aws.xml_body<TestFailoverResult>(res, ["TestFailoverResult"]) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4461,6 +4537,7 @@ pub fn test_migration(req: TestMigrationMessage) -> TestMigrationResponse
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ElastiCache.TestMigration", method: "ElastiCache/TestMigration", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => test_migration_match(f) }, { res, mode => aws.xml_body<TestMigrationResponse>(res, ["TestMigrationResult"]) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

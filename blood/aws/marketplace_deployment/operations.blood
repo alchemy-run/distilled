@@ -41,6 +41,7 @@ pub fn get_deployment_configuration(req: GetDeploymentConfigurationRequest) -> G
     target.push("/deployment-configuration")
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "MarketplaceDeployment.GetDeploymentConfiguration", method: "MarketplaceDeployment/GetDeploymentConfiguration", system: "aws-api", attributes: [("url.template", .Str("/catalogs/{catalog}/products/{productId}/delivery-options/{deliveryOptionType}/deployment-configuration"))] })
+    if distilled.Telemetry.verbose() { op.tell([("catalog", distilled.to_value(req.catalog)), ("productId", distilled.to_value(req.product_id)), ("deliveryOptionType", distilled.to_value(req.delivery_option_type))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_deployment_configuration_match(f) }, { res, mode => distilled.json_body<GetDeploymentConfigurationResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -86,6 +87,7 @@ pub fn get_deployment_configuration_job(req: GetDeploymentConfigurationJobReques
     distilled.push_label(mut target, "jobId", req.job_id)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "MarketplaceDeployment.GetDeploymentConfigurationJob", method: "MarketplaceDeployment/GetDeploymentConfigurationJob", system: "aws-api", attributes: [("url.template", .Str("/catalogs/{catalog}/products/{productId}/delivery-options/{deliveryOptionType}/deployment-configuration/jobs/{jobId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("catalog", distilled.to_value(req.catalog)), ("productId", distilled.to_value(req.product_id)), ("deliveryOptionType", distilled.to_value(req.delivery_option_type)), ("jobId", distilled.to_value(req.job_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_deployment_configuration_job_match(f) }, { res, mode => distilled.json_body<GetDeploymentConfigurationJobResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -135,6 +137,7 @@ pub fn list_deployment_configuration_jobs(req: ListDeploymentConfigurationJobsRe
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "MarketplaceDeployment.ListDeploymentConfigurationJobs", method: "MarketplaceDeployment/ListDeploymentConfigurationJobs", system: "aws-api", attributes: [("url.template", .Str("/catalogs/{catalog}/products/{productId}/delivery-options/{deliveryOptionType}/deployment-configuration/jobs"))] })
+    if distilled.Telemetry.verbose() { op.tell([("catalog", distilled.to_value(req.catalog)), ("productId", distilled.to_value(req.product_id)), ("deliveryOptionType", distilled.to_value(req.delivery_option_type)), ("maxResults", distilled.told(req.max_results)), ("nextToken", distilled.told(req.next_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_deployment_configuration_jobs_match(f) }, { res, mode => distilled.json_body<ListDeploymentConfigurationJobsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -205,6 +208,7 @@ pub fn list_tags_for_resource(req: ListTagsForResourceRequest) -> ListTagsForRes
     distilled.push_label(mut target, "resourceArn", req.resource_arn)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "MarketplaceDeployment.ListTagsForResource", method: "MarketplaceDeployment/ListTagsForResource", system: "aws-api", attributes: [("url.template", .Str("/tags/{resourceArn}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("resourceArn", distilled.to_value(req.resource_arn))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_tags_for_resource_match(f) }, { res, mode => distilled.json_body<ListTagsForResourceResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -261,6 +265,7 @@ pub fn put_deployment_parameter(req: PutDeploymentParameterRequest) -> PutDeploy
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "MarketplaceDeployment.PutDeploymentParameter", method: "MarketplaceDeployment/PutDeploymentParameter", system: "aws-api", attributes: [("url.template", .Str("/catalogs/{catalog}/products/{productId}/deployment-parameters"))] })
+    if distilled.Telemetry.verbose() { op.tell([("catalog", distilled.to_value(req.catalog)), ("productId", distilled.to_value(req.product_id))], ["secretString"], [], []) }
     match move distilled.execute(op, to, call, { f => put_deployment_parameter_match(f) }, { res, mode => distilled.json_body<PutDeploymentParameterResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -321,6 +326,7 @@ pub fn start_deployment_configuration_job(req: StartDeploymentConfigurationJobRe
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "MarketplaceDeployment.StartDeploymentConfigurationJob", method: "MarketplaceDeployment/StartDeploymentConfigurationJob", system: "aws-api", attributes: [("url.template", .Str("/catalogs/{catalog}/products/{productId}/delivery-options/{deliveryOptionType}/deployment-configuration/jobs"))] })
+    if distilled.Telemetry.verbose() { op.tell([("catalog", distilled.to_value(req.catalog)), ("productId", distilled.to_value(req.product_id)), ("deliveryOptionType", distilled.to_value(req.delivery_option_type))], [], [], []) }
     match move distilled.execute(op, to, call, { f => start_deployment_configuration_job_match(f) }, { res, mode => distilled.json_body<StartDeploymentConfigurationJobResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -367,6 +373,7 @@ pub fn tag_resource(req: TagResourceRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "MarketplaceDeployment.TagResource", method: "MarketplaceDeployment/TagResource", system: "aws-api", attributes: [("url.template", .Str("/tags/{resourceArn}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("resourceArn", distilled.to_value(req.resource_arn))], [], [], []) }
     match move distilled.execute(op, to, call, { f => tag_resource_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -408,6 +415,7 @@ pub fn untag_resource(req: UntagResourceRequest) -> ()
     for item in req.tag_keys { distilled.push_query(mut target, "tagKeys", item) }
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "MarketplaceDeployment.UntagResource", method: "MarketplaceDeployment/UntagResource", system: "aws-api", attributes: [("url.template", .Str("/tags/{resourceArn}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("resourceArn", distilled.to_value(req.resource_arn)), ("tagKeys", distilled.to_value(req.tag_keys))], [], [], []) }
     match move distilled.execute(op, to, call, { f => untag_resource_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

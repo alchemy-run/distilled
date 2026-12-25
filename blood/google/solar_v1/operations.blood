@@ -43,6 +43,7 @@ pub fn find_closest_building_insights(req: FindClosestBuildingInsightsRequest) -
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Solar.FindClosestBuildingInsights", method: "solar/FindClosestBuildingInsights", system: "gcp-api", attributes: [("gcp.client.service", .Str("solar")), ("url.template", .Str("v1/buildingInsights:findClosest"))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("experiments", distilled.told(req.experiments)), ("location.longitude", distilled.told(req.location_longitude)), ("additionalInsights", distilled.told(req.additional_insights)), ("requiredQuality", distilled.told(req.required_quality)), ("location.latitude", distilled.told(req.location_latitude)), ("exactQualityRequired", distilled.told(req.exact_quality_required))], [], [], []) }
     match move distilled.execute(op, to, call, { f => find_closest_building_insights_match(f) }, { res, mode => distilled.json_body<BuildingInsights>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -95,6 +96,7 @@ pub fn get_data_layers(req: GetDataLayersRequest) -> DataLayers
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Solar.GetDataLayers", method: "solar/GetDataLayers", system: "gcp-api", attributes: [("gcp.client.service", .Str("solar")), ("url.template", .Str("v1/dataLayers:get"))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("exactQualityRequired", distilled.told(req.exact_quality_required)), ("location.latitude", distilled.told(req.location_latitude)), ("requiredQuality", distilled.told(req.required_quality)), ("view", distilled.told(req.r#view)), ("experiments", distilled.told(req.experiments)), ("pixelSizeMeters", distilled.told(req.pixel_size_meters)), ("radiusMeters", distilled.told(req.radius_meters)), ("location.longitude", distilled.told(req.location_longitude))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_data_layers_match(f) }, { res, mode => distilled.json_body<DataLayers>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -125,6 +127,7 @@ pub fn get_geo_tiff(req: GetGeoTiffRequest) -> HttpBody
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Solar.GetGeoTiff", method: "solar/GetGeoTiff", system: "gcp-api", attributes: [("gcp.client.service", .Str("solar")), ("url.template", .Str("v1/geoTiff:get"))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("id", distilled.told(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_geo_tiff_match(f) }, { res, mode => distilled.json_body<HttpBody>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

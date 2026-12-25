@@ -31,6 +31,7 @@ pub fn create_messaging_categories_save_track_config(req: CreateMessagingCategor
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "PostHog.CreateMessagingCategoriesSaveTrackConfig", method: "EmailSubscriptions/CreateMessagingCategoriesSaveTrackConfig", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/messaging_categories/save_track_config/")), ("posthog.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { res, mode => distilled.json_body<MessageCategory>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -60,6 +61,7 @@ pub fn create_messaging_categories_save_webhook_config(req: CreateMessagingCateg
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "PostHog.CreateMessagingCategoriesSaveWebhookConfig", method: "EmailSubscriptions/CreateMessagingCategoriesSaveWebhookConfig", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/messaging_categories/save_webhook_config/")), ("posthog.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { res, mode => distilled.json_body<MessageCategory>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -86,6 +88,7 @@ pub fn create_messaging_category(req: CreateMessagingCategoryRequest) -> Message
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "PostHog.CreateMessagingCategory", method: "EmailSubscriptions/CreateMessagingCategory", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/messaging_categories/")), ("posthog.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { res, mode => distilled.json_body<MessageCategory>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -103,6 +106,7 @@ pub fn get_messaging_categories_optout_sync_config(req: GetMessagingCategoriesOp
     target.push("/messaging_categories/optout_sync_config/")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "PostHog.GetMessagingCategoriesOptoutSyncConfig", method: "EmailSubscriptions/GetMessagingCategoriesOptoutSyncConfig", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/messaging_categories/optout_sync_config/")), ("posthog.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { res, mode => distilled.json_body<MessageCategory>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -120,6 +124,7 @@ pub fn get_messaging_category(req: GetMessagingCategoryRequest) -> MessageCatego
     target.push("/")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "PostHog.GetMessagingCategory", method: "EmailSubscriptions/GetMessagingCategory", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/messaging_categories/{id}/")), ("posthog.project_id", .Str(req.project_id.clone())), ("posthog.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { res, mode => distilled.json_body<MessageCategory>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -154,6 +159,7 @@ pub fn get_messaging_preferences_opt_out(req: GetMessagingPreferencesOptOutReque
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "PostHog.GetMessagingPreferencesOptOut", method: "EmailSubscriptions/GetMessagingPreferencesOptOut", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/messaging_preferences/opt_outs/")), ("posthog.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("category_key", distilled.told(req.category_key)), ("page", distilled.told(req.page)), ("page_size", distilled.told(req.page_size)), ("search", distilled.told(req.search))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_messaging_preferences_opt_out_match(f) }, { res, mode => distilled.json_body<PaginatedOptOuts>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -174,6 +180,7 @@ pub fn get_messaging_preferences_webhook_url(req: GetMessagingPreferencesWebhook
     target.push("/messaging_preferences/webhook_url/")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "PostHog.GetMessagingPreferencesWebhookUrl", method: "EmailSubscriptions/GetMessagingPreferencesWebhookUrl", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/messaging_preferences/webhook_url/")), ("posthog.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { res, mode => distilled.json_body<WebhookUrl>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -200,6 +207,7 @@ pub fn get_messaging_suppressions_suppression(req: GetMessagingSuppressionsSuppr
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "PostHog.GetMessagingSuppressionsSuppression", method: "EmailSubscriptions/GetMessagingSuppressionsSuppression", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/messaging_suppressions/suppressions/")), ("posthog.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("page", distilled.told(req.page)), ("page_size", distilled.told(req.page_size)), ("search", distilled.told(req.search))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { res, mode => distilled.json_body<PaginatedMessageSuppression>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -221,6 +229,7 @@ pub fn list_messaging_categories(req: ListMessagingCategoriesRequest) -> Paginat
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "PostHog.ListMessagingCategories", method: "EmailSubscriptions/ListMessagingCategories", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/messaging_categories/")), ("posthog.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("limit", distilled.told(req.limit)), ("offset", distilled.told(req.offset))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { res, mode => distilled.json_body<PaginatedMessageCategoryList>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -239,6 +248,7 @@ pub fn messaging_categories_destroy(req: MessagingCategoriesDestroyRequest) -> (
     target.push("/")
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "PostHog.MessagingCategoriesDestroy", method: "EmailSubscriptions/MessagingCategoriesDestroy", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/messaging_categories/{id}/")), ("posthog.project_id", .Str(req.project_id.clone())), ("posthog.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -268,6 +278,7 @@ pub fn messaging_categories_import_from_customerio_create(req: MessagingCategori
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "PostHog.MessagingCategoriesImportFromCustomerioCreate", method: "EmailSubscriptions/MessagingCategoriesImportFromCustomerioCreate", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/messaging_categories/import_from_customerio/")), ("posthog.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { res, mode => distilled.json_body<MessageCategory>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -298,6 +309,7 @@ pub fn messaging_categories_import_preferences_csv_create(req: MessagingCategori
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "PostHog.MessagingCategoriesImportPreferencesCsvCreate", method: "EmailSubscriptions/MessagingCategoriesImportPreferencesCsvCreate", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/messaging_categories/import_preferences_csv/")), ("posthog.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { res, mode => distilled.json_body<MessageCategory>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -322,6 +334,7 @@ pub fn messaging_preferences_add_opt_out_create(req: MessagingPreferencesAddOptO
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "PostHog.MessagingPreferencesAddOptOutCreate", method: "EmailSubscriptions/MessagingPreferencesAddOptOutCreate", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/messaging_preferences/add_opt_out/")), ("posthog.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { res, mode => distilled.json_body<MessagePreferences>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -351,6 +364,7 @@ pub fn messaging_preferences_bulk_add_opt_outs_create(req: MessagingPreferencesB
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "PostHog.MessagingPreferencesBulkAddOptOutsCreate", method: "EmailSubscriptions/MessagingPreferencesBulkAddOptOutsCreate", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/messaging_preferences/bulk_add_opt_outs/")), ("posthog.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => messaging_preferences_bulk_add_opt_outs_create_match(f) }, { res, mode => distilled.json_body<BulkAddOptOutsResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -379,6 +393,7 @@ pub fn messaging_preferences_export_opt_outs_csv_retrieve(req: MessagingPreferen
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "PostHog.MessagingPreferencesExportOptOutsCsvRetrieve", method: "EmailSubscriptions/MessagingPreferencesExportOptOutsCsvRetrieve", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/messaging_preferences/export_opt_outs_csv/")), ("posthog.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("category_key", distilled.told(req.category_key))], [], [], []) }
     match move distilled.execute(op, to, call, { f => messaging_preferences_export_opt_outs_csv_retrieve_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -405,6 +420,7 @@ pub fn messaging_preferences_generate_link_create(req: MessagingPreferencesGener
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "PostHog.MessagingPreferencesGenerateLinkCreate", method: "EmailSubscriptions/MessagingPreferencesGenerateLinkCreate", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/messaging_preferences/generate_link/")), ("posthog.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { res, mode => distilled.json_body<PreferencesLink>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -429,6 +445,7 @@ pub fn messaging_preferences_remove_opt_out_create(req: MessagingPreferencesRemo
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "PostHog.MessagingPreferencesRemoveOptOutCreate", method: "EmailSubscriptions/MessagingPreferencesRemoveOptOutCreate", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/messaging_preferences/remove_opt_out/")), ("posthog.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { res, mode => distilled.json_body<MessagePreferences>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -452,6 +469,7 @@ pub fn messaging_suppressions_add_suppression_create(req: MessagingSuppressionsA
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "PostHog.MessagingSuppressionsAddSuppressionCreate", method: "EmailSubscriptions/MessagingSuppressionsAddSuppressionCreate", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/messaging_suppressions/add_suppression/")), ("posthog.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { res, mode => distilled.json_body<MessageSuppression>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -476,6 +494,7 @@ pub fn messaging_suppressions_bulk_add_suppressions_create(req: MessagingSuppres
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "PostHog.MessagingSuppressionsBulkAddSuppressionsCreate", method: "EmailSubscriptions/MessagingSuppressionsBulkAddSuppressionsCreate", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/messaging_suppressions/bulk_add_suppressions/")), ("posthog.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { res, mode => distilled.json_body<BulkAddSuppressionsResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -500,6 +519,7 @@ pub fn messaging_suppressions_bulk_remove_suppressions_create(req: MessagingSupp
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "PostHog.MessagingSuppressionsBulkRemoveSuppressionsCreate", method: "EmailSubscriptions/MessagingSuppressionsBulkRemoveSuppressionsCreate", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/messaging_suppressions/bulk_remove_suppressions/")), ("posthog.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { res, mode => distilled.json_body<BulkRemoveSuppressionsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -524,6 +544,7 @@ pub fn messaging_suppressions_remove_suppression_create(req: MessagingSuppressio
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "PostHog.MessagingSuppressionsRemoveSuppressionCreate", method: "EmailSubscriptions/MessagingSuppressionsRemoveSuppressionCreate", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/messaging_suppressions/remove_suppression/")), ("posthog.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -540,6 +561,7 @@ pub fn remove_messaging_category_customerio_app_config_destroy(req: RemoveMessag
     target.push("/messaging_categories/remove_customerio_app_config/")
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "PostHog.RemoveMessagingCategoryCustomerioAppConfigDestroy", method: "EmailSubscriptions/RemoveMessagingCategoryCustomerioAppConfigDestroy", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/messaging_categories/remove_customerio_app_config/")), ("posthog.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -556,6 +578,7 @@ pub fn remove_messaging_category_track_config_destroy(req: RemoveMessagingCatego
     target.push("/messaging_categories/remove_track_config/")
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "PostHog.RemoveMessagingCategoryTrackConfigDestroy", method: "EmailSubscriptions/RemoveMessagingCategoryTrackConfigDestroy", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/messaging_categories/remove_track_config/")), ("posthog.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -572,6 +595,7 @@ pub fn remove_messaging_category_webhook_config_destroy(req: RemoveMessagingCate
     target.push("/messaging_categories/remove_webhook_config/")
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "PostHog.RemoveMessagingCategoryWebhookConfigDestroy", method: "EmailSubscriptions/RemoveMessagingCategoryWebhookConfigDestroy", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/messaging_categories/remove_webhook_config/")), ("posthog.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -600,6 +624,7 @@ pub fn update_messaging_categories_partial(req: UpdateMessagingCategoriesPartial
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "PostHog.UpdateMessagingCategoriesPartial", method: "EmailSubscriptions/UpdateMessagingCategoriesPartial", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/messaging_categories/{id}/")), ("posthog.project_id", .Str(req.project_id.clone())), ("posthog.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { res, mode => distilled.json_body<MessageCategory>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -628,6 +653,7 @@ pub fn update_messaging_category(req: UpdateMessagingCategoryRequest) -> Message
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "PostHog.UpdateMessagingCategory", method: "EmailSubscriptions/UpdateMessagingCategory", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/messaging_categories/{id}/")), ("posthog.project_id", .Str(req.project_id.clone())), ("posthog.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { res, mode => distilled.json_body<MessageCategory>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)

@@ -45,6 +45,7 @@ pub fn archive_metric(req: ArchiveMetricRequest) -> ArchiveMetricResponse
     target.push("/archive")
     let call = distilled.Call { method: http.Method.Post, target, accept: "" }
     let op = described(distilled.Operation { name: "AppMonetization.ArchiveMetric", method: "AppMonetization/ArchiveMetric", system: "aws-api", attributes: [("url.template", .Str("/apps/{appId}/metrics/{metricId}/archive"))] })
+    if distilled.Telemetry.verbose() { op.tell([("appId", distilled.to_value(req.app_id)), ("metricId", distilled.to_value(req.metric_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => archive_metric_match(f) }, { res, mode => distilled.json_body<ArchiveMetricResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -98,6 +99,7 @@ pub fn archive_plan(req: ArchivePlanRequest) -> ArchivePlanResponse
     target.push("/archive")
     let call = distilled.Call { method: http.Method.Post, target, accept: "" }
     let op = described(distilled.Operation { name: "AppMonetization.ArchivePlan", method: "AppMonetization/ArchivePlan", system: "aws-api", attributes: [("url.template", .Str("/apps/{appId}/plans/{planId}/archive"))] })
+    if distilled.Telemetry.verbose() { op.tell([("appId", distilled.to_value(req.app_id)), ("planId", distilled.to_value(req.plan_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => archive_plan_match(f) }, { res, mode => distilled.json_body<ArchivePlanResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -151,6 +153,7 @@ pub fn cancel_subscription(req: CancelSubscriptionRequest) -> CancelSubscription
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "AppMonetization.CancelSubscription", method: "AppMonetization/CancelSubscription", system: "aws-api", attributes: [("url.template", .Str("/apps/{appId}/subscriptions/{userId}/cancel"))] })
+    if distilled.Telemetry.verbose() { op.tell([("appId", distilled.to_value(req.app_id)), ("userId", distilled.to_value(req.user_id)), ("scope", distilled.to_value(req.r#scope))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cancel_subscription_match(f) }, { res, mode => distilled.json_body<CancelSubscriptionResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -203,6 +206,7 @@ pub fn create_app(req: CreateAppRequest) -> CreateAppResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "AppMonetization.CreateApp", method: "AppMonetization/CreateApp", system: "aws-api", attributes: [("url.template", .Str("/apps"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_app_match(f) }, { res, mode => distilled.json_body<CreateAppResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -265,6 +269,7 @@ pub fn create_app_payment_registration(req: CreateAppPaymentRegistrationRequest)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "AppMonetization.CreateAppPaymentRegistration", method: "AppMonetization/CreateAppPaymentRegistration", system: "aws-api", attributes: [("url.template", .Str("/apps/{appId}/payment"))] })
+    if distilled.Telemetry.verbose() { op.tell([("appId", distilled.to_value(req.app_id)), ("scope", distilled.to_value(req.r#scope))], ["city", "displayName", "email", "invoiceLogo", "legalName", "postalCode", "registrationId", "state", "street1", "street2", "supportEmail", "supportPhone", "taxRegistrationNumber"], [], []) }
     match move distilled.execute(op, to, call, { f => create_app_payment_registration_match(f) }, { res, mode => distilled.json_body<CreateAppPaymentRegistrationResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -319,6 +324,7 @@ pub fn create_billing_portal_session(req: CreateBillingPortalSessionRequest) -> 
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "AppMonetization.CreateBillingPortalSession", method: "AppMonetization/CreateBillingPortalSession", system: "aws-api", attributes: [("url.template", .Str("/apps/{appId}/users/{userId}/billing-portal-sessions"))] })
+    if distilled.Telemetry.verbose() { op.tell([("appId", distilled.to_value(req.app_id)), ("userId", distilled.to_value(req.user_id)), ("scope", distilled.to_value(req.r#scope))], [], ["billingPortalUrl", "manageToken", "sessionToken"], []) }
     match move distilled.execute(op, to, call, { f => create_billing_portal_session_match(f) }, { res, mode => distilled.json_body<CreateBillingPortalSessionResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -378,6 +384,7 @@ pub fn create_metric(req: CreateMetricRequest) -> CreateMetricResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "AppMonetization.CreateMetric", method: "AppMonetization/CreateMetric", system: "aws-api", attributes: [("url.template", .Str("/apps/{appId}/metrics"))] })
+    if distilled.Telemetry.verbose() { op.tell([("appId", distilled.to_value(req.app_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_metric_match(f) }, { res, mode => distilled.json_body<CreateMetricResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -441,6 +448,7 @@ pub fn create_one_time_checkout_session(req: CreateOneTimeCheckoutSessionRequest
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "AppMonetization.CreateOneTimeCheckoutSession", method: "AppMonetization/CreateOneTimeCheckoutSession", system: "aws-api", attributes: [("url.template", .Str("/apps/{appId}/users/{userId}/one-time-checkout-sessions"))] })
+    if distilled.Telemetry.verbose() { op.tell([("appId", distilled.to_value(req.app_id)), ("userId", distilled.to_value(req.user_id)), ("scope", distilled.to_value(req.r#scope))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_one_time_checkout_session_match(f) }, { res, mode => distilled.json_body<CreateOneTimeCheckoutSessionResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -498,6 +506,7 @@ pub fn create_one_time_price(req: CreateOneTimePriceRequest) -> CreateOneTimePri
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "AppMonetization.CreateOneTimePrice", method: "AppMonetization/CreateOneTimePrice", system: "aws-api", attributes: [("url.template", .Str("/apps/{appId}/one-time-price"))] })
+    if distilled.Telemetry.verbose() { op.tell([("appId", distilled.to_value(req.app_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_one_time_price_match(f) }, { res, mode => distilled.json_body<CreateOneTimePriceResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -559,6 +568,7 @@ pub fn create_plan(req: CreatePlanRequest) -> CreatePlanResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "AppMonetization.CreatePlan", method: "AppMonetization/CreatePlan", system: "aws-api", attributes: [("url.template", .Str("/apps/{appId}/plans"))] })
+    if distilled.Telemetry.verbose() { op.tell([("appId", distilled.to_value(req.app_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_plan_match(f) }, { res, mode => distilled.json_body<CreatePlanResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -624,6 +634,7 @@ pub fn create_subscription_checkout_session(req: CreateSubscriptionCheckoutSessi
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "AppMonetization.CreateSubscriptionCheckoutSession", method: "AppMonetization/CreateSubscriptionCheckoutSession", system: "aws-api", attributes: [("url.template", .Str("/apps/{appId}/users/{userId}/checkout-sessions"))] })
+    if distilled.Telemetry.verbose() { op.tell([("appId", distilled.to_value(req.app_id)), ("userId", distilled.to_value(req.user_id)), ("scope", distilled.to_value(req.r#scope))], [], ["pricingUrl", "sessionToken"], []) }
     match move distilled.execute(op, to, call, { f => create_subscription_checkout_session_match(f) }, { res, mode => distilled.json_body<CreateSubscriptionCheckoutSessionResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -674,6 +685,7 @@ pub fn delete_app(req: DeleteAppRequest) -> DeleteAppResponse
     }
     let call = distilled.Call { method: http.Method.Delete, target, headers, accept: "" }
     let op = described(distilled.Operation { name: "AppMonetization.DeleteApp", method: "AppMonetization/DeleteApp", system: "aws-api", attributes: [("url.template", .Str("/apps/{appId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("appId", distilled.to_value(req.app_id)), ("x-amz-monetization-resource-arn", distilled.told(req.identifier)), ("scope", distilled.told(req.r#scope))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_app_match(f) }, { res, mode => distilled.json_body<DeleteAppResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -723,6 +735,7 @@ pub fn delete_one_time_price(req: DeleteOneTimePriceRequest) -> ()
     }
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "AppMonetization.DeleteOneTimePrice", method: "AppMonetization/DeleteOneTimePrice", system: "aws-api", attributes: [("url.template", .Str("/apps/{appId}/one-time-price/{oneTimePriceId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("appId", distilled.to_value(req.app_id)), ("oneTimePriceId", distilled.to_value(req.one_time_price_id)), ("clientToken", distilled.told(req.client_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_one_time_price_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -767,6 +780,7 @@ pub fn delete_third_party_cost(req: DeleteThirdPartyCostRequest) -> ()
     distilled.push_label(mut target, "costId", req.cost_id)?
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "AppMonetization.DeleteThirdPartyCost", method: "AppMonetization/DeleteThirdPartyCost", system: "aws-api", attributes: [("url.template", .Str("/apps/{appId}/third-party-cost/{costId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("appId", distilled.to_value(req.app_id)), ("costId", distilled.to_value(req.cost_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_third_party_cost_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -811,6 +825,7 @@ pub fn get_app(req: GetAppRequest) -> GetAppResponse
     }
     let call = distilled.Call { method: http.Method.Get, target, headers, accept: "" }
     let op = described(distilled.Operation { name: "AppMonetization.GetApp", method: "AppMonetization/GetApp", system: "aws-api", attributes: [("url.template", .Str("/apps/{appId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("appId", distilled.to_value(req.app_id)), ("x-amz-monetization-resource-arn", distilled.told(req.identifier)), ("scope", distilled.told(req.r#scope))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_app_match(f) }, { res, mode => distilled.json_body<GetAppResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -862,6 +877,7 @@ pub fn get_app_infra_cost_summary(req: GetAppInfraCostSummaryRequest) -> GetAppI
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "AppMonetization.GetAppInfraCostSummary", method: "AppMonetization/GetAppInfraCostSummary", system: "aws-api", attributes: [("url.template", .Str("/apps/{appId}/analytics/infra-cost"))] })
+    if distilled.Telemetry.verbose() { op.tell([("appId", distilled.to_value(req.app_id)), ("scope", distilled.to_value(req.r#scope))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_app_infra_cost_summary_match(f) }, { res, mode => distilled.json_body<GetAppInfraCostSummaryResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -901,6 +917,7 @@ pub fn get_app_payment_registration(req: GetAppPaymentRegistrationRequest) -> Ge
     distilled.push_query(mut target, "scope", req.r#scope.to_str())
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "AppMonetization.GetAppPaymentRegistration", method: "AppMonetization/GetAppPaymentRegistration", system: "aws-api", attributes: [("url.template", .Str("/apps/{appId}/payment"))] })
+    if distilled.Telemetry.verbose() { op.tell([("appId", distilled.to_value(req.app_id)), ("scope", distilled.to_value(req.r#scope))], [], ["city", "displayName", "email", "legalName", "postalCode", "registrationId", "state", "street1", "street2", "supportEmail", "supportPhone", "taxRegistrationNumber"], []) }
     match move distilled.execute(op, to, call, { f => get_app_payment_registration_match(f) }, { res, mode => distilled.json_body<GetAppPaymentRegistrationResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -948,6 +965,7 @@ pub fn get_app_revenue_summary(req: GetAppRevenueSummaryRequest) -> GetAppRevenu
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "AppMonetization.GetAppRevenueSummary", method: "AppMonetization/GetAppRevenueSummary", system: "aws-api", attributes: [("url.template", .Str("/apps/{appId}/analytics/revenue"))] })
+    if distilled.Telemetry.verbose() { op.tell([("appId", distilled.to_value(req.app_id)), ("scope", distilled.to_value(req.r#scope))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_app_revenue_summary_match(f) }, { res, mode => distilled.json_body<GetAppRevenueSummaryResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -995,6 +1013,7 @@ pub fn get_app_subscription_summary(req: GetAppSubscriptionSummaryRequest) -> Ge
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "AppMonetization.GetAppSubscriptionSummary", method: "AppMonetization/GetAppSubscriptionSummary", system: "aws-api", attributes: [("url.template", .Str("/apps/{appId}/analytics/subscription"))] })
+    if distilled.Telemetry.verbose() { op.tell([("appId", distilled.to_value(req.app_id)), ("scope", distilled.to_value(req.r#scope))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_app_subscription_summary_match(f) }, { res, mode => distilled.json_body<GetAppSubscriptionSummaryResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1043,6 +1062,7 @@ pub fn get_app_usage_summary(req: GetAppUsageSummaryRequest) -> GetAppUsageSumma
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "AppMonetization.GetAppUsageSummary", method: "AppMonetization/GetAppUsageSummary", system: "aws-api", attributes: [("url.template", .Str("/apps/{appId}/analytics/usage"))] })
+    if distilled.Telemetry.verbose() { op.tell([("appId", distilled.to_value(req.app_id)), ("scope", distilled.to_value(req.r#scope))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_app_usage_summary_match(f) }, { res, mode => distilled.json_body<GetAppUsageSummaryResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1103,6 +1123,7 @@ pub fn get_entitlement_decision(req: GetEntitlementDecisionRequest) -> GetEntitl
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "AppMonetization.GetEntitlementDecision", method: "AppMonetization/GetEntitlementDecision", system: "aws-api", attributes: [("url.template", .Str("/apps/{appId}/entitlements/check"))] })
+    if distilled.Telemetry.verbose() { op.tell([("appId", distilled.to_value(req.app_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_entitlement_decision_match(f) }, { res, mode => distilled.json_body<GetEntitlementDecisionResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1146,6 +1167,7 @@ pub fn get_metric(req: GetMetricRequest) -> GetMetricResponse
     distilled.push_query(mut target, "scope", req.r#scope.to_str())
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "AppMonetization.GetMetric", method: "AppMonetization/GetMetric", system: "aws-api", attributes: [("url.template", .Str("/apps/{appId}/metrics/{metricId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("appId", distilled.to_value(req.app_id)), ("metricId", distilled.to_value(req.metric_id)), ("stage", distilled.told(req.stage)), ("scope", distilled.to_value(req.r#scope))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_metric_match(f) }, { res, mode => distilled.json_body<GetMetricResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1204,6 +1226,7 @@ pub fn get_metric_usage(req: GetMetricUsageRequest) -> GetMetricUsageResponse
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "AppMonetization.GetMetricUsage", method: "AppMonetization/GetMetricUsage", system: "aws-api", attributes: [("url.template", .Str("/apps/{appId}/users/{userId}/usage"))] })
+    if distilled.Telemetry.verbose() { op.tell([("appId", distilled.to_value(req.app_id)), ("userId", distilled.to_value(req.user_id)), ("startedAt", distilled.to_value(req.started_at)), ("endedAt", distilled.to_value(req.ended_at)), ("scope", distilled.to_value(req.r#scope)), ("maxResults", distilled.told(req.max_results)), ("nextToken", distilled.told(req.next_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_metric_usage_match(f) }, { res, mode => distilled.json_body<GetMetricUsageResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1278,6 +1301,7 @@ pub fn get_one_time_price(req: GetOneTimePriceRequest) -> GetOneTimePriceRespons
     distilled.push_query(mut target, "scope", req.r#scope.to_str())
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "AppMonetization.GetOneTimePrice", method: "AppMonetization/GetOneTimePrice", system: "aws-api", attributes: [("url.template", .Str("/apps/{appId}/one-time-price/{oneTimePriceId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("appId", distilled.to_value(req.app_id)), ("oneTimePriceId", distilled.to_value(req.one_time_price_id)), ("scope", distilled.to_value(req.r#scope))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_one_time_price_match(f) }, { res, mode => distilled.json_body<GetOneTimePriceResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1321,6 +1345,7 @@ pub fn get_plan(req: GetPlanRequest) -> GetPlanResponse
     distilled.push_query(mut target, "scope", req.r#scope.to_str())
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "AppMonetization.GetPlan", method: "AppMonetization/GetPlan", system: "aws-api", attributes: [("url.template", .Str("/apps/{appId}/plans/{planId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("appId", distilled.to_value(req.app_id)), ("planId", distilled.to_value(req.plan_id)), ("stage", distilled.told(req.stage)), ("scope", distilled.to_value(req.r#scope))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_plan_match(f) }, { res, mode => distilled.json_body<GetPlanResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1381,6 +1406,7 @@ pub fn get_plan_recommendation(req: GetPlanRecommendationRequest) -> GetPlanReco
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "AppMonetization.GetPlanRecommendation", method: "AppMonetization/GetPlanRecommendation", system: "aws-api", attributes: [("url.template", .Str("/plan-recommendation"))] })
+    if distilled.Telemetry.verbose() { op.tell([], ["actions", "checkoutDropOff", "comparables", "context", "customerTypes", "expectedUsers", "features", "fixedMonthlyCost", "hourlyRate", "margins", "measuredConversion", "outsideOptions", "planPrices", "publishedPrice", "unknown", "valueShare"], ["alternatives", "analysis", "basis", "confidenceReason", "costs", "details", "planOptions", "summary"], []) }
     match move distilled.execute(op, to, call, { f => get_plan_recommendation_match(f) }, { res, mode => distilled.json_body<GetPlanRecommendationResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1420,6 +1446,7 @@ pub fn get_subscription(req: GetSubscriptionRequest) -> GetSubscriptionResponse
     distilled.push_query(mut target, "scope", req.r#scope.to_str())
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "AppMonetization.GetSubscription", method: "AppMonetization/GetSubscription", system: "aws-api", attributes: [("url.template", .Str("/apps/{appId}/subscriptions/{userId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("appId", distilled.to_value(req.app_id)), ("userId", distilled.to_value(req.user_id)), ("scope", distilled.to_value(req.r#scope))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_subscription_match(f) }, { res, mode => distilled.json_body<GetSubscriptionResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1472,6 +1499,7 @@ pub fn get_subscription_history(req: GetSubscriptionHistoryRequest) -> GetSubscr
     distilled.push_query(mut target, "scope", req.r#scope.to_str())
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "AppMonetization.GetSubscriptionHistory", method: "AppMonetization/GetSubscriptionHistory", system: "aws-api", attributes: [("url.template", .Str("/apps/{appId}/subscriptions/{userId}/history"))] })
+    if distilled.Telemetry.verbose() { op.tell([("appId", distilled.to_value(req.app_id)), ("userId", distilled.to_value(req.user_id)), ("effectiveAfter", distilled.told(req.effective_after)), ("effectiveBefore", distilled.told(req.effective_before)), ("maxResults", distilled.told(req.max_results)), ("nextToken", distilled.told(req.next_token)), ("scope", distilled.to_value(req.r#scope))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_subscription_history_match(f) }, { res, mode => distilled.json_body<GetSubscriptionHistoryResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1545,6 +1573,7 @@ pub fn get_third_party_cost(req: GetThirdPartyCostRequest) -> GetThirdPartyCostR
     distilled.push_label(mut target, "costId", req.cost_id)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "AppMonetization.GetThirdPartyCost", method: "AppMonetization/GetThirdPartyCost", system: "aws-api", attributes: [("url.template", .Str("/apps/{appId}/third-party-cost/{costId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("appId", distilled.to_value(req.app_id)), ("costId", distilled.to_value(req.cost_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_third_party_cost_match(f) }, { res, mode => distilled.json_body<GetThirdPartyCostResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1586,6 +1615,7 @@ pub fn list_apps(req: ListAppsRequest) -> ListAppsResponse
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "AppMonetization.ListApps", method: "AppMonetization/ListApps", system: "aws-api", attributes: [("url.template", .Str("/apps"))] })
+    if distilled.Telemetry.verbose() { op.tell([("maxResults", distilled.told(req.max_results)), ("nextToken", distilled.told(req.next_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_apps_match(f) }, { res, mode => distilled.json_body<ListAppsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1668,6 +1698,7 @@ pub fn list_metrics(req: ListMetricsRequest) -> ListMetricsResponse
     distilled.push_query(mut target, "scope", req.r#scope.to_str())
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "AppMonetization.ListMetrics", method: "AppMonetization/ListMetrics", system: "aws-api", attributes: [("url.template", .Str("/apps/{appId}/metrics"))] })
+    if distilled.Telemetry.verbose() { op.tell([("appId", distilled.to_value(req.app_id)), ("stage", distilled.told(req.stage)), ("maxResults", distilled.told(req.max_results)), ("nextToken", distilled.told(req.next_token)), ("scope", distilled.to_value(req.r#scope))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_metrics_match(f) }, { res, mode => distilled.json_body<ListMetricsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1751,6 +1782,7 @@ pub fn list_one_time_prices(req: ListOneTimePricesRequest) -> ListOneTimePricesR
     distilled.push_query(mut target, "scope", req.r#scope.to_str())
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "AppMonetization.ListOneTimePrices", method: "AppMonetization/ListOneTimePrices", system: "aws-api", attributes: [("url.template", .Str("/apps/{appId}/one-time-price"))] })
+    if distilled.Telemetry.verbose() { op.tell([("appId", distilled.to_value(req.app_id)), ("stage", distilled.told(req.stage)), ("maxResults", distilled.told(req.max_results)), ("nextToken", distilled.told(req.next_token)), ("scope", distilled.to_value(req.r#scope))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_one_time_prices_match(f) }, { res, mode => distilled.json_body<ListOneTimePricesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1834,6 +1866,7 @@ pub fn list_plans(req: ListPlansRequest) -> ListPlansResponse
     distilled.push_query(mut target, "scope", req.r#scope.to_str())
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "AppMonetization.ListPlans", method: "AppMonetization/ListPlans", system: "aws-api", attributes: [("url.template", .Str("/apps/{appId}/plans"))] })
+    if distilled.Telemetry.verbose() { op.tell([("appId", distilled.to_value(req.app_id)), ("stage", distilled.told(req.stage)), ("maxResults", distilled.told(req.max_results)), ("nextToken", distilled.told(req.next_token)), ("scope", distilled.to_value(req.r#scope))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_plans_match(f) }, { res, mode => distilled.json_body<ListPlansResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1912,6 +1945,7 @@ pub fn list_subscriptions(req: ListSubscriptionsRequest) -> ListSubscriptionsRes
     distilled.push_query(mut target, "scope", req.r#scope.to_str())
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "AppMonetization.ListSubscriptions", method: "AppMonetization/ListSubscriptions", system: "aws-api", attributes: [("url.template", .Str("/apps/{appId}/subscriptions"))] })
+    if distilled.Telemetry.verbose() { op.tell([("appId", distilled.to_value(req.app_id)), ("maxResults", distilled.told(req.max_results)), ("nextToken", distilled.told(req.next_token)), ("scope", distilled.to_value(req.r#scope))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_subscriptions_match(f) }, { res, mode => distilled.json_body<ListSubscriptionsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1982,6 +2016,7 @@ pub fn list_tags_for_resource(req: ListTagsForResourceRequest) -> ListTagsForRes
     distilled.push_label(mut target, "resourceArn", req.resource_arn)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "AppMonetization.ListTagsForResource", method: "AppMonetization/ListTagsForResource", system: "aws-api", attributes: [("url.template", .Str("/tags/{resourceArn}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("resourceArn", distilled.to_value(req.resource_arn))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_tags_for_resource_match(f) }, { res, mode => distilled.json_body<ListTagsForResourceResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2028,6 +2063,7 @@ pub fn list_third_party_costs(req: ListThirdPartyCostsRequest) -> ListThirdParty
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "AppMonetization.ListThirdPartyCosts", method: "AppMonetization/ListThirdPartyCosts", system: "aws-api", attributes: [("url.template", .Str("/apps/{appId}/third-party-cost"))] })
+    if distilled.Telemetry.verbose() { op.tell([("appId", distilled.to_value(req.app_id)), ("maxResults", distilled.told(req.max_results)), ("nextToken", distilled.told(req.next_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_third_party_costs_match(f) }, { res, mode => distilled.json_body<ListThirdPartyCostsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2109,6 +2145,7 @@ pub fn publish_draft(req: PublishDraftRequest) -> PublishDraftResponse
     target.push("/publish")
     let call = distilled.Call { method: http.Method.Post, target, accept: "" }
     let op = described(distilled.Operation { name: "AppMonetization.PublishDraft", method: "AppMonetization/PublishDraft", system: "aws-api", attributes: [("url.template", .Str("/apps/{appId}/publish"))] })
+    if distilled.Telemetry.verbose() { op.tell([("appId", distilled.to_value(req.app_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => publish_draft_match(f) }, { res, mode => distilled.json_body<PublishDraftResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2168,6 +2205,7 @@ pub fn put_aws_service_event(req: PutAwsServiceEventRequest) -> PutAwsServiceEve
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "AppMonetization.PutAwsServiceEvent", method: "AppMonetization/PutAwsServiceEvent", system: "aws-api", attributes: [("url.template", .Str("/apps/{appId}/service-events"))] })
+    if distilled.Telemetry.verbose() { op.tell([("appId", distilled.to_value(req.app_id)), ("scope", distilled.to_value(req.r#scope))], [], [], []) }
     match move distilled.execute(op, to, call, { f => put_aws_service_event_match(f) }, { res, mode => distilled.json_body<PutAwsServiceEventResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2232,6 +2270,7 @@ pub fn put_custom_charges(req: PutCustomChargesRequest) -> PutCustomChargesRespo
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "AppMonetization.PutCustomCharges", method: "AppMonetization/PutCustomCharges", system: "aws-api", attributes: [("url.template", .Str("/apps/{appId}/users/{userId}/custom-charges"))] })
+    if distilled.Telemetry.verbose() { op.tell([("appId", distilled.to_value(req.app_id)), ("userId", distilled.to_value(req.user_id)), ("scope", distilled.to_value(req.r#scope))], [], [], []) }
     match move distilled.execute(op, to, call, { f => put_custom_charges_match(f) }, { res, mode => distilled.json_body<PutCustomChargesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2286,6 +2325,7 @@ pub fn put_event(req: PutEventRequest) -> PutEventResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "AppMonetization.PutEvent", method: "AppMonetization/PutEvent", system: "aws-api", attributes: [("url.template", .Str("/apps/{appId}/events"))] })
+    if distilled.Telemetry.verbose() { op.tell([("appId", distilled.to_value(req.app_id)), ("scope", distilled.to_value(req.r#scope))], [], [], []) }
     match move distilled.execute(op, to, call, { f => put_event_match(f) }, { res, mode => distilled.json_body<PutEventResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2343,6 +2383,7 @@ pub fn put_third_party_cost(req: PutThirdPartyCostRequest) -> PutThirdPartyCostR
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "AppMonetization.PutThirdPartyCost", method: "AppMonetization/PutThirdPartyCost", system: "aws-api", attributes: [("url.template", .Str("/apps/{appId}/third-party-cost"))] })
+    if distilled.Telemetry.verbose() { op.tell([("appId", distilled.to_value(req.app_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => put_third_party_cost_match(f) }, { res, mode => distilled.json_body<PutThirdPartyCostResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2389,6 +2430,7 @@ pub fn tag_resource(req: TagResourceRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "AppMonetization.TagResource", method: "AppMonetization/TagResource", system: "aws-api", attributes: [("url.template", .Str("/tags/{resourceArn}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("resourceArn", distilled.to_value(req.resource_arn))], [], [], []) }
     match move distilled.execute(op, to, call, { f => tag_resource_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2430,6 +2472,7 @@ pub fn untag_resource(req: UntagResourceRequest) -> ()
     for item in req.tag_keys { distilled.push_query(mut target, "tagKeys", item) }
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "AppMonetization.UntagResource", method: "AppMonetization/UntagResource", system: "aws-api", attributes: [("url.template", .Str("/tags/{resourceArn}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("resourceArn", distilled.to_value(req.resource_arn)), ("tagKeys", distilled.to_value(req.tag_keys))], [], [], []) }
     match move distilled.execute(op, to, call, { f => untag_resource_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2485,6 +2528,7 @@ pub fn update_app(req: UpdateAppRequest) -> UpdateAppResponse
     }
     let call = distilled.Call { method: http.Method.Put, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "AppMonetization.UpdateApp", method: "AppMonetization/UpdateApp", system: "aws-api", attributes: [("url.template", .Str("/apps/{appId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("appId", distilled.to_value(req.app_id)), ("x-amz-monetization-resource-arn", distilled.told(req.identifier)), ("scope", distilled.told(req.r#scope))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_app_match(f) }, { res, mode => distilled.json_body<UpdateAppResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2542,6 +2586,7 @@ pub fn update_app_payment_registration(req: UpdateAppPaymentRegistrationRequest)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "AppMonetization.UpdateAppPaymentRegistration", method: "AppMonetization/UpdateAppPaymentRegistration", system: "aws-api", attributes: [("url.template", .Str("/apps/{appId}/payment"))] })
+    if distilled.Telemetry.verbose() { op.tell([("appId", distilled.to_value(req.app_id)), ("scope", distilled.to_value(req.r#scope))], ["city", "displayName", "email", "invoiceLogo", "legalName", "postalCode", "registrationId", "state", "street1", "street2", "supportEmail", "supportPhone", "taxRegistrationNumber"], ["city", "displayName", "email", "legalName", "postalCode", "registrationId", "state", "street1", "street2", "supportEmail", "supportPhone", "taxRegistrationNumber"], []) }
     match move distilled.execute(op, to, call, { f => update_app_payment_registration_match(f) }, { res, mode => distilled.json_body<UpdateAppPaymentRegistrationResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2600,6 +2645,7 @@ pub fn update_metric(req: UpdateMetricRequest) -> UpdateMetricResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "AppMonetization.UpdateMetric", method: "AppMonetization/UpdateMetric", system: "aws-api", attributes: [("url.template", .Str("/apps/{appId}/metrics/{metricId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("appId", distilled.to_value(req.app_id)), ("metricId", distilled.to_value(req.metric_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_metric_match(f) }, { res, mode => distilled.json_body<UpdateMetricResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2658,6 +2704,7 @@ pub fn update_one_time_price(req: UpdateOneTimePriceRequest) -> UpdateOneTimePri
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "AppMonetization.UpdateOneTimePrice", method: "AppMonetization/UpdateOneTimePrice", system: "aws-api", attributes: [("url.template", .Str("/apps/{appId}/one-time-price/{oneTimePriceId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("appId", distilled.to_value(req.app_id)), ("oneTimePriceId", distilled.to_value(req.one_time_price_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_one_time_price_match(f) }, { res, mode => distilled.json_body<UpdateOneTimePriceResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2716,6 +2763,7 @@ pub fn update_plan(req: UpdatePlanRequest) -> UpdatePlanResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "AppMonetization.UpdatePlan", method: "AppMonetization/UpdatePlan", system: "aws-api", attributes: [("url.template", .Str("/apps/{appId}/plans/{planId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("appId", distilled.to_value(req.app_id)), ("planId", distilled.to_value(req.plan_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_plan_match(f) }, { res, mode => distilled.json_body<UpdatePlanResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

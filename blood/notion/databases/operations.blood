@@ -29,6 +29,7 @@ pub fn create_database(req: CreateDatabaseRequest) -> CreateDatabaseResponseBody
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Notion.CreateDatabase", method: "Databases/CreateDatabase", system: "notion-api", attributes: [("url.template", .Str("/v1/databases"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], ["plain_text"], []) }
     match move distilled.execute(op, to, call, { f => notion.api_match(f) }, { res, mode => distilled.json_body<CreateDatabaseResponseBody>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail notion.api_error(found.id, failure)
@@ -44,6 +45,7 @@ pub fn get_database(req: GetDatabaseRequest) -> GetDatabaseResponseBody
     distilled.push_label(mut target, "database_id", req.database_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Notion.GetDatabase", method: "Databases/GetDatabase", system: "notion-api", attributes: [("url.template", .Str("/v1/databases/{database_id}")), ("notion.database_id", .Str(req.database_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("database_id", distilled.to_value(req.database_id))], [], ["plain_text"], []) }
     match move distilled.execute(op, to, call, { f => notion.api_match(f) }, { res, mode => distilled.json_body<GetDatabaseResponseBody>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail notion.api_error(found.id, failure)
@@ -73,6 +75,7 @@ pub fn update_database(req: UpdateDatabaseRequest) -> UpdateDatabaseResponseBody
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Notion.UpdateDatabase", method: "Databases/UpdateDatabase", system: "notion-api", attributes: [("url.template", .Str("/v1/databases/{database_id}")), ("notion.database_id", .Str(req.database_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("database_id", distilled.to_value(req.database_id))], [], ["plain_text"], []) }
     match move distilled.execute(op, to, call, { f => notion.api_match(f) }, { res, mode => distilled.json_body<UpdateDatabaseResponseBody>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail notion.api_error(found.id, failure)

@@ -21,6 +21,7 @@ pub fn archive_nodes_clear_repositories_metering(req: ArchiveNodesClearRepositor
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/_nodes/{node_id}/_repositories_metering/{max_archive_version}")), ("elasticsearch.node_id", .Str(req.node_id.clone()))]
     distilled.push_fact(mut facts, "elasticsearch.max_archive_version", distilled.to_value(req.max_archive_version), "", .Plain)
     let op = described(distilled.Operation { name: "Elasticsearch.ArchiveNodesClearRepositoriesMetering", method: "Elasticsearch/ArchiveNodesClearRepositoriesMetering", system: "elasticsearch-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("node_id", distilled.to_value(req.node_id)), ("max_archive_version", distilled.to_value(req.max_archive_version))], [], [], []) }
     match move distilled.execute(op, to, call, { f => elasticsearch.api_match(f) }, { res, mode => distilled.json_body<ArchiveNodesClearRepositoriesMeteringResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail elasticsearch.api_error(found.id, failure)
@@ -39,6 +40,7 @@ pub fn cancel_connector_sync_job(req: CancelConnectorSyncJobRequest) -> CancelCo
     target.push("/_cancel")
     let call = distilled.Call { method: http.Method.Put, target }
     let op = described(distilled.Operation { name: "Elasticsearch.CancelConnectorSyncJob", method: "Elasticsearch/CancelConnectorSyncJob", system: "elasticsearch-api", attributes: [("url.template", .Str("/_connector/_sync_job/{connector_sync_job_id}/_cancel")), ("elasticsearch.connector_sync_job_id", .Str(req.connector_sync_job_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("connector_sync_job_id", distilled.to_value(req.connector_sync_job_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => elasticsearch.api_match(f) }, { res, mode => distilled.json_body<CancelConnectorSyncJobResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail elasticsearch.api_error(found.id, failure)
@@ -78,6 +80,7 @@ pub fn cancel_task(req: CancelTaskRequest) -> TasksTypesTaskListResponseBase
     }
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Elasticsearch.CancelTask", method: "Elasticsearch/CancelTask", system: "elasticsearch-api", attributes: [("url.template", .Str("/_tasks/_cancel"))] })
+    if distilled.Telemetry.verbose() { op.tell([("actions", distilled.told(req.actions)), ("nodes", distilled.told(req.nodes)), ("parent_task_id", distilled.told(req.parent_task_id)), ("wait_for_completion", distilled.told(req.wait_for_completion))], [], [], []) }
     match move distilled.execute(op, to, call, { f => elasticsearch.api_match(f) }, { res, mode => distilled.json_body<TasksTypesTaskListResponseBase>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail elasticsearch.api_error(found.id, failure)
@@ -134,6 +137,7 @@ pub fn cat_tasks(req: CatTasksRequest) -> Vec<CatTasksTasksRecord>
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Elasticsearch.CatTasks", method: "Elasticsearch/CatTasks", system: "elasticsearch-api", attributes: [("url.template", .Str("/_cat/tasks"))] })
+    if distilled.Telemetry.verbose() { op.tell([("actions", distilled.told(req.actions)), ("detailed", distilled.told(req.detailed)), ("nodes", distilled.told(req.nodes)), ("parent_task_id", distilled.told(req.parent_task_id)), ("h", distilled.told(req.h)), ("s", distilled.told(req.s)), ("timeout", distilled.told(req.timeout)), ("wait_for_completion", distilled.told(req.wait_for_completion)), ("format", distilled.told(req.format)), ("help", distilled.told(req.help)), ("v", distilled.told(req.v)), ("bytes", distilled.told(req.bytes)), ("time", distilled.told(req.time))], [], [], []) }
     match move distilled.execute(op, to, call, { f => elasticsearch.api_match(f) }, { res, mode => distilled.json_body<Vec<CatTasksTasksRecord>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail elasticsearch.api_error(found.id, failure)
@@ -163,6 +167,7 @@ pub fn claim_connector_sync_job(req: ClaimConnectorSyncJobRequest) -> std.json.V
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Elasticsearch.ClaimConnectorSyncJob", method: "Elasticsearch/ClaimConnectorSyncJob", system: "elasticsearch-api", attributes: [("url.template", .Str("/_connector/_sync_job/{connector_sync_job_id}/_claim")), ("elasticsearch.connector_sync_job_id", .Str(req.connector_sync_job_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("connector_sync_job_id", distilled.to_value(req.connector_sync_job_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => elasticsearch.api_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail elasticsearch.api_error(found.id, failure)
@@ -180,6 +185,7 @@ pub fn connector_check_in(req: ConnectorCheckInRequest) -> ConnectorCheckInRespo
     target.push("/_check_in")
     let call = distilled.Call { method: http.Method.Put, target }
     let op = described(distilled.Operation { name: "Elasticsearch.ConnectorCheckIn", method: "Elasticsearch/ConnectorCheckIn", system: "elasticsearch-api", attributes: [("url.template", .Str("/_connector/{connector_id}/_check_in")), ("elasticsearch.connector_id", .Str(req.connector_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("connector_id", distilled.to_value(req.connector_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => elasticsearch.api_match(f) }, { res, mode => distilled.json_body<ConnectorCheckInResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail elasticsearch.api_error(found.id, failure)
@@ -205,6 +211,7 @@ pub fn connector_put1(req: ConnectorPut1Request) -> ConnectorPut1Response
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Elasticsearch.ConnectorPut1", method: "Elasticsearch/ConnectorPut1", system: "elasticsearch-api", attributes: [("url.template", .Str("/_connector"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => elasticsearch.api_match(f) }, { res, mode => distilled.json_body<ConnectorPut1Response>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail elasticsearch.api_error(found.id, failure)
@@ -224,6 +231,7 @@ pub fn connector_sync_job_check_in(req: ConnectorSyncJobCheckInRequest) -> std.j
     target.push("/_check_in")
     let call = distilled.Call { method: http.Method.Put, target }
     let op = described(distilled.Operation { name: "Elasticsearch.ConnectorSyncJobCheckIn", method: "Elasticsearch/ConnectorSyncJobCheckIn", system: "elasticsearch-api", attributes: [("url.template", .Str("/_connector/_sync_job/{connector_sync_job_id}/_check_in")), ("elasticsearch.connector_sync_job_id", .Str(req.connector_sync_job_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("connector_sync_job_id", distilled.to_value(req.connector_sync_job_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => elasticsearch.api_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail elasticsearch.api_error(found.id, failure)
@@ -249,6 +257,7 @@ pub fn connector_sync_job_error(req: ConnectorSyncJobErrorRequest) -> std.json.V
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Elasticsearch.ConnectorSyncJobError", method: "Elasticsearch/ConnectorSyncJobError", system: "elasticsearch-api", attributes: [("url.template", .Str("/_connector/_sync_job/{connector_sync_job_id}/_error")), ("elasticsearch.connector_sync_job_id", .Str(req.connector_sync_job_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("connector_sync_job_id", distilled.to_value(req.connector_sync_job_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => elasticsearch.api_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail elasticsearch.api_error(found.id, failure)
@@ -281,6 +290,7 @@ pub fn connector_sync_job_update_stats(req: ConnectorSyncJobUpdateStatsRequest) 
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Elasticsearch.ConnectorSyncJobUpdateStats", method: "Elasticsearch/ConnectorSyncJobUpdateStats", system: "elasticsearch-api", attributes: [("url.template", .Str("/_connector/_sync_job/{connector_sync_job_id}/_stats")), ("elasticsearch.connector_sync_job_id", .Str(req.connector_sync_job_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("connector_sync_job_id", distilled.to_value(req.connector_sync_job_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => elasticsearch.api_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail elasticsearch.api_error(found.id, failure)
@@ -297,6 +307,7 @@ pub fn connector_update_active_filtering(req: ConnectorUpdateActiveFilteringRequ
     target.push("/_filtering/_activate")
     let call = distilled.Call { method: http.Method.Put, target }
     let op = described(distilled.Operation { name: "Elasticsearch.ConnectorUpdateActiveFiltering", method: "Elasticsearch/ConnectorUpdateActiveFiltering", system: "elasticsearch-api", attributes: [("url.template", .Str("/_connector/{connector_id}/_filtering/_activate")), ("elasticsearch.connector_id", .Str(req.connector_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("connector_id", distilled.to_value(req.connector_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => elasticsearch.api_match(f) }, { res, mode => distilled.json_body<ConnectorUpdateActiveFilteringResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail elasticsearch.api_error(found.id, failure)
@@ -324,6 +335,7 @@ pub fn connector_update_api_key_id(req: ConnectorUpdateApiKeyIdRequest) -> Conne
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Elasticsearch.ConnectorUpdateApiKeyId", method: "Elasticsearch/ConnectorUpdateApiKeyId", system: "elasticsearch-api", attributes: [("url.template", .Str("/_connector/{connector_id}/_api_key_id")), ("elasticsearch.connector_id", .Str(req.connector_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("connector_id", distilled.to_value(req.connector_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => elasticsearch.api_match(f) }, { res, mode => distilled.json_body<ConnectorUpdateApiKeyIdResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail elasticsearch.api_error(found.id, failure)
@@ -347,6 +359,7 @@ pub fn connector_update_configuration(req: ConnectorUpdateConfigurationRequest) 
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Elasticsearch.ConnectorUpdateConfiguration", method: "Elasticsearch/ConnectorUpdateConfiguration", system: "elasticsearch-api", attributes: [("url.template", .Str("/_connector/{connector_id}/_configuration")), ("elasticsearch.connector_id", .Str(req.connector_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("connector_id", distilled.to_value(req.connector_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => elasticsearch.api_match(f) }, { res, mode => distilled.json_body<ConnectorUpdateConfigurationResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail elasticsearch.api_error(found.id, failure)
@@ -371,6 +384,7 @@ pub fn connector_update_error(req: ConnectorUpdateErrorRequest) -> ConnectorUpda
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Elasticsearch.ConnectorUpdateError", method: "Elasticsearch/ConnectorUpdateError", system: "elasticsearch-api", attributes: [("url.template", .Str("/_connector/{connector_id}/_error")), ("elasticsearch.connector_id", .Str(req.connector_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("connector_id", distilled.to_value(req.connector_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => elasticsearch.api_match(f) }, { res, mode => distilled.json_body<ConnectorUpdateErrorResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail elasticsearch.api_error(found.id, failure)
@@ -399,6 +413,7 @@ pub fn connector_update_features(req: ConnectorUpdateFeaturesRequest) -> Connect
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Elasticsearch.ConnectorUpdateFeatures", method: "Elasticsearch/ConnectorUpdateFeatures", system: "elasticsearch-api", attributes: [("url.template", .Str("/_connector/{connector_id}/_features")), ("elasticsearch.connector_id", .Str(req.connector_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("connector_id", distilled.to_value(req.connector_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => elasticsearch.api_match(f) }, { res, mode => distilled.json_body<ConnectorUpdateFeaturesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail elasticsearch.api_error(found.id, failure)
@@ -426,6 +441,7 @@ pub fn connector_update_filtering(req: ConnectorUpdateFilteringRequest) -> Conne
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Elasticsearch.ConnectorUpdateFiltering", method: "Elasticsearch/ConnectorUpdateFiltering", system: "elasticsearch-api", attributes: [("url.template", .Str("/_connector/{connector_id}/_filtering")), ("elasticsearch.connector_id", .Str(req.connector_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("connector_id", distilled.to_value(req.connector_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => elasticsearch.api_match(f) }, { res, mode => distilled.json_body<ConnectorUpdateFilteringResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail elasticsearch.api_error(found.id, failure)
@@ -449,6 +465,7 @@ pub fn connector_update_filtering_validation(req: ConnectorUpdateFilteringValida
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Elasticsearch.ConnectorUpdateFilteringValidation", method: "Elasticsearch/ConnectorUpdateFilteringValidation", system: "elasticsearch-api", attributes: [("url.template", .Str("/_connector/{connector_id}/_filtering/_validation")), ("elasticsearch.connector_id", .Str(req.connector_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("connector_id", distilled.to_value(req.connector_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => elasticsearch.api_match(f) }, { res, mode => distilled.json_body<ConnectorUpdateFilteringValidationResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail elasticsearch.api_error(found.id, failure)
@@ -472,6 +489,7 @@ pub fn connector_update_index_name(req: ConnectorUpdateIndexNameRequest) -> Conn
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Elasticsearch.ConnectorUpdateIndexName", method: "Elasticsearch/ConnectorUpdateIndexName", system: "elasticsearch-api", attributes: [("url.template", .Str("/_connector/{connector_id}/_index_name")), ("elasticsearch.connector_id", .Str(req.connector_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("connector_id", distilled.to_value(req.connector_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => elasticsearch.api_match(f) }, { res, mode => distilled.json_body<ConnectorUpdateIndexNameResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail elasticsearch.api_error(found.id, failure)
@@ -495,6 +513,7 @@ pub fn connector_update_name(req: ConnectorUpdateNameRequest) -> ConnectorUpdate
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Elasticsearch.ConnectorUpdateName", method: "Elasticsearch/ConnectorUpdateName", system: "elasticsearch-api", attributes: [("url.template", .Str("/_connector/{connector_id}/_name")), ("elasticsearch.connector_id", .Str(req.connector_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("connector_id", distilled.to_value(req.connector_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => elasticsearch.api_match(f) }, { res, mode => distilled.json_body<ConnectorUpdateNameResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail elasticsearch.api_error(found.id, failure)
@@ -517,6 +536,7 @@ pub fn connector_update_native(req: ConnectorUpdateNativeRequest) -> ConnectorUp
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Elasticsearch.ConnectorUpdateNative", method: "Elasticsearch/ConnectorUpdateNative", system: "elasticsearch-api", attributes: [("url.template", .Str("/_connector/{connector_id}/_native")), ("elasticsearch.connector_id", .Str(req.connector_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("connector_id", distilled.to_value(req.connector_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => elasticsearch.api_match(f) }, { res, mode => distilled.json_body<ConnectorUpdateNativeResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail elasticsearch.api_error(found.id, failure)
@@ -540,6 +560,7 @@ pub fn connector_update_pipeline(req: ConnectorUpdatePipelineRequest) -> Connect
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Elasticsearch.ConnectorUpdatePipeline", method: "Elasticsearch/ConnectorUpdatePipeline", system: "elasticsearch-api", attributes: [("url.template", .Str("/_connector/{connector_id}/_pipeline")), ("elasticsearch.connector_id", .Str(req.connector_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("connector_id", distilled.to_value(req.connector_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => elasticsearch.api_match(f) }, { res, mode => distilled.json_body<ConnectorUpdatePipelineResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail elasticsearch.api_error(found.id, failure)
@@ -562,6 +583,7 @@ pub fn connector_update_scheduling(req: ConnectorUpdateSchedulingRequest) -> Con
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Elasticsearch.ConnectorUpdateScheduling", method: "Elasticsearch/ConnectorUpdateScheduling", system: "elasticsearch-api", attributes: [("url.template", .Str("/_connector/{connector_id}/_scheduling")), ("elasticsearch.connector_id", .Str(req.connector_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("connector_id", distilled.to_value(req.connector_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => elasticsearch.api_match(f) }, { res, mode => distilled.json_body<ConnectorUpdateSchedulingResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail elasticsearch.api_error(found.id, failure)
@@ -584,6 +606,7 @@ pub fn connector_update_service_type(req: ConnectorUpdateServiceTypeRequest) -> 
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Elasticsearch.ConnectorUpdateServiceType", method: "Elasticsearch/ConnectorUpdateServiceType", system: "elasticsearch-api", attributes: [("url.template", .Str("/_connector/{connector_id}/_service_type")), ("elasticsearch.connector_id", .Str(req.connector_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("connector_id", distilled.to_value(req.connector_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => elasticsearch.api_match(f) }, { res, mode => distilled.json_body<ConnectorUpdateServiceTypeResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail elasticsearch.api_error(found.id, failure)
@@ -606,6 +629,7 @@ pub fn connector_update_status(req: ConnectorUpdateStatusRequest) -> ConnectorUp
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Elasticsearch.ConnectorUpdateStatus", method: "Elasticsearch/ConnectorUpdateStatus", system: "elasticsearch-api", attributes: [("url.template", .Str("/_connector/{connector_id}/_status")), ("elasticsearch.connector_id", .Str(req.connector_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("connector_id", distilled.to_value(req.connector_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => elasticsearch.api_match(f) }, { res, mode => distilled.json_body<ConnectorUpdateStatusResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail elasticsearch.api_error(found.id, failure)
@@ -629,6 +653,7 @@ pub fn delete_connector(req: DeleteConnectorRequest) -> TypesAcknowledgedRespons
     }
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Elasticsearch.DeleteConnector", method: "Elasticsearch/DeleteConnector", system: "elasticsearch-api", attributes: [("url.template", .Str("/_connector/{connector_id}")), ("elasticsearch.connector_id", .Str(req.connector_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("connector_id", distilled.to_value(req.connector_id)), ("delete_sync_jobs", distilled.told(req.delete_sync_jobs)), ("hard", distilled.told(req.hard))], [], [], []) }
     match move distilled.execute(op, to, call, { f => elasticsearch.api_match(f) }, { res, mode => distilled.json_body<TypesAcknowledgedResponseBase>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail elasticsearch.api_error(found.id, failure)
@@ -645,6 +670,7 @@ pub fn delete_connector_sync_job(req: DeleteConnectorSyncJobRequest) -> TypesAck
     distilled.push_label(mut target, "connector_sync_job_id", req.connector_sync_job_id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Elasticsearch.DeleteConnectorSyncJob", method: "Elasticsearch/DeleteConnectorSyncJob", system: "elasticsearch-api", attributes: [("url.template", .Str("/_connector/_sync_job/{connector_sync_job_id}")), ("elasticsearch.connector_sync_job_id", .Str(req.connector_sync_job_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("connector_sync_job_id", distilled.to_value(req.connector_sync_job_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => elasticsearch.api_match(f) }, { res, mode => distilled.json_body<TypesAcknowledgedResponseBase>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail elasticsearch.api_error(found.id, failure)
@@ -670,6 +696,7 @@ pub fn disable_streams_log(req: DisableStreamsLogRequest) -> TypesAcknowledgedRe
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/_streams/{name}/_disable"))]
     distilled.set_fact(mut facts, "elasticsearch.name", .Str(req.name.to_str()))
     let op = described(distilled.Operation { name: "Elasticsearch.DisableStreamsLog", method: "Elasticsearch/DisableStreamsLog", system: "elasticsearch-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("name", distilled.to_value(req.name)), ("master_timeout", distilled.told(req.master_timeout)), ("timeout", distilled.told(req.timeout))], [], [], []) }
     match move distilled.execute(op, to, call, { f => elasticsearch.api_match(f) }, { res, mode => distilled.json_body<TypesAcknowledgedResponseBase>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail elasticsearch.api_error(found.id, failure)
@@ -703,6 +730,7 @@ pub fn enable_streams_log(req: EnableStreamsLogRequest) -> TypesAcknowledgedResp
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/_streams/{name}/_enable"))]
     distilled.set_fact(mut facts, "elasticsearch.name", .Str(req.name.to_str()))
     let op = described(distilled.Operation { name: "Elasticsearch.EnableStreamsLog", method: "Elasticsearch/EnableStreamsLog", system: "elasticsearch-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("name", distilled.to_value(req.name)), ("master_timeout", distilled.told(req.master_timeout)), ("timeout", distilled.told(req.timeout))], [], [], []) }
     match move distilled.execute(op, to, call, { f => enable_streams_log_match(f) }, { res, mode => distilled.json_body<TypesAcknowledgedResponseBase>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -729,6 +757,7 @@ pub fn esql_delete_dataset(req: EsqlDeleteDatasetRequest) -> TypesAcknowledgedRe
     }
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Elasticsearch.EsqlDeleteDataset", method: "Elasticsearch/EsqlDeleteDataset", system: "elasticsearch-api", attributes: [("url.template", .Str("/_query/dataset/{name}")), ("elasticsearch.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("name", distilled.to_value(req.name)), ("master_timeout", distilled.told(req.master_timeout)), ("timeout", distilled.told(req.timeout))], [], [], []) }
     match move distilled.execute(op, to, call, { f => elasticsearch.api_match(f) }, { res, mode => distilled.json_body<TypesAcknowledgedResponseBase>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail elasticsearch.api_error(found.id, failure)
@@ -752,6 +781,7 @@ pub fn esql_delete_data_source(req: EsqlDeleteDataSourceRequest) -> TypesAcknowl
     }
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Elasticsearch.EsqlDeleteDataSource", method: "Elasticsearch/EsqlDeleteDataSource", system: "elasticsearch-api", attributes: [("url.template", .Str("/_query/data_source/{name}")), ("elasticsearch.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("name", distilled.to_value(req.name)), ("master_timeout", distilled.told(req.master_timeout)), ("timeout", distilled.told(req.timeout))], [], [], []) }
     match move distilled.execute(op, to, call, { f => elasticsearch.api_match(f) }, { res, mode => distilled.json_body<TypesAcknowledgedResponseBase>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail elasticsearch.api_error(found.id, failure)
@@ -771,6 +801,7 @@ pub fn esql_get_dataset(req: EsqlGetDatasetRequest) -> EsqlGetDatasetResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Elasticsearch.EsqlGetDataset", method: "Elasticsearch/EsqlGetDataset", system: "elasticsearch-api", attributes: [("url.template", .Str("/_query/dataset"))] })
+    if distilled.Telemetry.verbose() { op.tell([("master_timeout", distilled.told(req.master_timeout))], [], [], []) }
     match move distilled.execute(op, to, call, { f => elasticsearch.api_match(f) }, { res, mode => distilled.json_body<EsqlGetDatasetResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail elasticsearch.api_error(found.id, failure)
@@ -791,6 +822,7 @@ pub fn esql_get_dataset1(req: EsqlGetDataset1Request) -> EsqlGetDataset1Response
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Elasticsearch.EsqlGetDataset1", method: "Elasticsearch/EsqlGetDataset1", system: "elasticsearch-api", attributes: [("url.template", .Str("/_query/dataset/{name}")), ("elasticsearch.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("name", distilled.to_value(req.name)), ("master_timeout", distilled.told(req.master_timeout))], [], [], []) }
     match move distilled.execute(op, to, call, { f => elasticsearch.api_match(f) }, { res, mode => distilled.json_body<EsqlGetDataset1Response>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail elasticsearch.api_error(found.id, failure)
@@ -810,6 +842,7 @@ pub fn esql_get_data_source(req: EsqlGetDataSourceRequest) -> EsqlGetDataSourceR
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Elasticsearch.EsqlGetDataSource", method: "Elasticsearch/EsqlGetDataSource", system: "elasticsearch-api", attributes: [("url.template", .Str("/_query/data_source"))] })
+    if distilled.Telemetry.verbose() { op.tell([("master_timeout", distilled.told(req.master_timeout))], [], [], []) }
     match move distilled.execute(op, to, call, { f => elasticsearch.api_match(f) }, { res, mode => distilled.json_body<EsqlGetDataSourceResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail elasticsearch.api_error(found.id, failure)
@@ -830,6 +863,7 @@ pub fn esql_get_data_source1(req: EsqlGetDataSource1Request) -> EsqlGetDataSourc
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Elasticsearch.EsqlGetDataSource1", method: "Elasticsearch/EsqlGetDataSource1", system: "elasticsearch-api", attributes: [("url.template", .Str("/_query/data_source/{name}")), ("elasticsearch.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("name", distilled.to_value(req.name)), ("master_timeout", distilled.told(req.master_timeout))], [], [], []) }
     match move distilled.execute(op, to, call, { f => elasticsearch.api_match(f) }, { res, mode => distilled.json_body<EsqlGetDataSource1Response>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail elasticsearch.api_error(found.id, failure)
@@ -846,6 +880,7 @@ pub fn esql_get_query(req: EsqlGetQueryRequest) -> EsqlGetQueryResponse
     distilled.push_label(mut target, "id", req.id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Elasticsearch.EsqlGetQuery", method: "Elasticsearch/EsqlGetQuery", system: "elasticsearch-api", attributes: [("url.template", .Str("/_query/queries/{id}")), ("elasticsearch.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => elasticsearch.api_match(f) }, { res, mode => distilled.json_body<EsqlGetQueryResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail elasticsearch.api_error(found.id, failure)
@@ -861,6 +896,7 @@ pub fn esql_list_queries(req: EsqlListQueriesRequest) -> EsqlListQueriesResponse
     let target: str = "/_query/queries"
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Elasticsearch.EsqlListQueries", method: "Elasticsearch/EsqlListQueries", system: "elasticsearch-api", attributes: [("url.template", .Str("/_query/queries"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => elasticsearch.api_match(f) }, { res, mode => distilled.json_body<EsqlListQueriesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail elasticsearch.api_error(found.id, failure)
@@ -895,6 +931,7 @@ pub fn esql_put_dataset(req: EsqlPutDatasetRequest) -> TypesAcknowledgedResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Elasticsearch.EsqlPutDataset", method: "Elasticsearch/EsqlPutDataset", system: "elasticsearch-api", attributes: [("url.template", .Str("/_query/dataset/{name}")), ("elasticsearch.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("name", distilled.to_value(req.name)), ("master_timeout", distilled.told(req.master_timeout)), ("timeout", distilled.told(req.timeout))], [], [], []) }
     match move distilled.execute(op, to, call, { f => elasticsearch.api_match(f) }, { res, mode => distilled.json_body<TypesAcknowledgedResponseBase>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail elasticsearch.api_error(found.id, failure)
@@ -927,6 +964,7 @@ pub fn esql_put_data_source(req: EsqlPutDataSourceRequest) -> TypesAcknowledgedR
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Elasticsearch.EsqlPutDataSource", method: "Elasticsearch/EsqlPutDataSource", system: "elasticsearch-api", attributes: [("url.template", .Str("/_query/data_source/{name}")), ("elasticsearch.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("name", distilled.to_value(req.name)), ("master_timeout", distilled.told(req.master_timeout)), ("timeout", distilled.told(req.timeout))], [], [], []) }
     match move distilled.execute(op, to, call, { f => elasticsearch.api_match(f) }, { res, mode => distilled.json_body<TypesAcknowledgedResponseBase>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail elasticsearch.api_error(found.id, failure)
@@ -954,6 +992,7 @@ pub fn execute_scripts_painless(req: ExecuteScriptsPainlessRequest) -> ExecuteSc
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Get, target, body: content }
     let op = described(distilled.Operation { name: "Elasticsearch.ExecuteScriptsPainless", method: "Elasticsearch/ExecuteScriptsPainless", system: "elasticsearch-api", attributes: [("url.template", .Str("/_scripts/painless/_execute"))] })
+    if distilled.Telemetry.verbose() { op.tell([], ["filler_token"], [], []) }
     match move distilled.execute(op, to, call, { f => elasticsearch.api_match(f) }, { res, mode => distilled.json_body<ExecuteScriptsPainlessResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail elasticsearch.api_error(found.id, failure)
@@ -1013,6 +1052,7 @@ pub fn fleet_msearch(req: FleetMsearchRequest) -> FleetMsearchResponse
     let content = if data.len() == 0 { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Get, target, body: content }
     let op = described(distilled.Operation { name: "Elasticsearch.FleetMsearch", method: "Elasticsearch/FleetMsearch", system: "elasticsearch-api", attributes: [("url.template", .Str("/_fleet/_fleet_msearch"))] })
+    if distilled.Telemetry.verbose() { op.tell([("allow_no_indices", distilled.told(req.allow_no_indices)), ("ccs_minimize_roundtrips", distilled.told(req.ccs_minimize_roundtrips)), ("expand_wildcards", distilled.told(req.expand_wildcards)), ("ignore_throttled", distilled.told(req.ignore_throttled)), ("ignore_unavailable", distilled.told(req.ignore_unavailable)), ("max_concurrent_searches", distilled.told(req.max_concurrent_searches)), ("max_concurrent_shard_requests", distilled.told(req.max_concurrent_shard_requests)), ("pre_filter_shard_size", distilled.told(req.pre_filter_shard_size)), ("search_type", distilled.told(req.search_type)), ("rest_total_hits_as_int", distilled.told(req.rest_total_hits_as_int)), ("typed_keys", distilled.told(req.typed_keys)), ("wait_for_checkpoints", distilled.told(req.wait_for_checkpoints)), ("allow_partial_search_results", distilled.told(req.allow_partial_search_results))], ["filler_token"], ["filler_token"], []) }
     match move distilled.execute(op, to, call, { f => elasticsearch.api_match(f) }, { res, mode => distilled.json_body<FleetMsearchResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail elasticsearch.api_error(found.id, failure)
@@ -1072,6 +1112,7 @@ pub fn fleet_msearch1(req: FleetMsearch1Request) -> FleetMsearch1Response
     let content = if data.len() == 0 { http.ClientBody.Json { data: "{}" } } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Elasticsearch.FleetMsearch1", method: "Elasticsearch/FleetMsearch1", system: "elasticsearch-api", attributes: [("url.template", .Str("/_fleet/_fleet_msearch"))] })
+    if distilled.Telemetry.verbose() { op.tell([("allow_no_indices", distilled.told(req.allow_no_indices)), ("ccs_minimize_roundtrips", distilled.told(req.ccs_minimize_roundtrips)), ("expand_wildcards", distilled.told(req.expand_wildcards)), ("ignore_throttled", distilled.told(req.ignore_throttled)), ("ignore_unavailable", distilled.told(req.ignore_unavailable)), ("max_concurrent_searches", distilled.told(req.max_concurrent_searches)), ("max_concurrent_shard_requests", distilled.told(req.max_concurrent_shard_requests)), ("pre_filter_shard_size", distilled.told(req.pre_filter_shard_size)), ("search_type", distilled.told(req.search_type)), ("rest_total_hits_as_int", distilled.told(req.rest_total_hits_as_int)), ("typed_keys", distilled.told(req.typed_keys)), ("wait_for_checkpoints", distilled.told(req.wait_for_checkpoints)), ("allow_partial_search_results", distilled.told(req.allow_partial_search_results))], ["filler_token"], ["filler_token"], []) }
     match move distilled.execute(op, to, call, { f => elasticsearch.api_match(f) }, { res, mode => distilled.json_body<FleetMsearch1Response>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail elasticsearch.api_error(found.id, failure)
@@ -1133,6 +1174,7 @@ pub fn fleet_msearch2(req: FleetMsearch2Request) -> FleetMsearch2Response
     let content = if data.len() == 0 { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Get, target, body: content }
     let op = described(distilled.Operation { name: "Elasticsearch.FleetMsearch2", method: "Elasticsearch/FleetMsearch2", system: "elasticsearch-api", attributes: [("url.template", .Str("/{index}/_fleet/_fleet_msearch")), ("elasticsearch.index", .Str(req.index.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("index", distilled.to_value(req.index)), ("allow_no_indices", distilled.told(req.allow_no_indices)), ("ccs_minimize_roundtrips", distilled.told(req.ccs_minimize_roundtrips)), ("expand_wildcards", distilled.told(req.expand_wildcards)), ("ignore_throttled", distilled.told(req.ignore_throttled)), ("ignore_unavailable", distilled.told(req.ignore_unavailable)), ("max_concurrent_searches", distilled.told(req.max_concurrent_searches)), ("max_concurrent_shard_requests", distilled.told(req.max_concurrent_shard_requests)), ("pre_filter_shard_size", distilled.told(req.pre_filter_shard_size)), ("search_type", distilled.told(req.search_type)), ("rest_total_hits_as_int", distilled.told(req.rest_total_hits_as_int)), ("typed_keys", distilled.told(req.typed_keys)), ("wait_for_checkpoints", distilled.told(req.wait_for_checkpoints)), ("allow_partial_search_results", distilled.told(req.allow_partial_search_results))], ["filler_token"], ["filler_token"], []) }
     match move distilled.execute(op, to, call, { f => elasticsearch.api_match(f) }, { res, mode => distilled.json_body<FleetMsearch2Response>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail elasticsearch.api_error(found.id, failure)
@@ -1194,6 +1236,7 @@ pub fn fleet_msearch3(req: FleetMsearch3Request) -> FleetMsearch3Response
     let content = if data.len() == 0 { http.ClientBody.Json { data: "{}" } } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Elasticsearch.FleetMsearch3", method: "Elasticsearch/FleetMsearch3", system: "elasticsearch-api", attributes: [("url.template", .Str("/{index}/_fleet/_fleet_msearch")), ("elasticsearch.index", .Str(req.index.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("index", distilled.to_value(req.index)), ("allow_no_indices", distilled.told(req.allow_no_indices)), ("ccs_minimize_roundtrips", distilled.told(req.ccs_minimize_roundtrips)), ("expand_wildcards", distilled.told(req.expand_wildcards)), ("ignore_throttled", distilled.told(req.ignore_throttled)), ("ignore_unavailable", distilled.told(req.ignore_unavailable)), ("max_concurrent_searches", distilled.told(req.max_concurrent_searches)), ("max_concurrent_shard_requests", distilled.told(req.max_concurrent_shard_requests)), ("pre_filter_shard_size", distilled.told(req.pre_filter_shard_size)), ("search_type", distilled.told(req.search_type)), ("rest_total_hits_as_int", distilled.told(req.rest_total_hits_as_int)), ("typed_keys", distilled.told(req.typed_keys)), ("wait_for_checkpoints", distilled.told(req.wait_for_checkpoints)), ("allow_partial_search_results", distilled.told(req.allow_partial_search_results))], ["filler_token"], ["filler_token"], []) }
     match move distilled.execute(op, to, call, { f => elasticsearch.api_match(f) }, { res, mode => distilled.json_body<FleetMsearch3Response>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail elasticsearch.api_error(found.id, failure)
@@ -1366,6 +1409,7 @@ pub fn fleet_search1(req: FleetSearch1Request) -> FleetSearch1Response
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Elasticsearch.FleetSearch1", method: "Elasticsearch/FleetSearch1", system: "elasticsearch-api", attributes: [("url.template", .Str("/{index}/_fleet/_fleet_search")), ("elasticsearch.index", .Str(req.index.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("index", distilled.to_value(req.index)), ("allow_no_indices", distilled.told(req.allow_no_indices)), ("analyzer", distilled.told(req.analyzer)), ("analyze_wildcard", distilled.told(req.analyze_wildcard)), ("batched_reduce_size", distilled.told(req.batched_reduce_size)), ("ccs_minimize_roundtrips", distilled.told(req.ccs_minimize_roundtrips)), ("default_operator", distilled.told(req.default_operator)), ("df", distilled.told(req.df)), ("docvalue_fields", distilled.told(req.docvalue_fields)), ("expand_wildcards", distilled.told(req.expand_wildcards)), ("explain", distilled.told(req.explain)), ("ignore_throttled", distilled.told(req.ignore_throttled)), ("ignore_unavailable", distilled.told(req.ignore_unavailable)), ("lenient", distilled.told(req.lenient)), ("max_concurrent_shard_requests", distilled.told(req.max_concurrent_shard_requests)), ("preference", distilled.told(req.preference)), ("pre_filter_shard_size", distilled.told(req.pre_filter_shard_size)), ("request_cache", distilled.told(req.request_cache)), ("routing", distilled.told(req.routing)), ("scroll", distilled.told(req.scroll)), ("search_type", distilled.told(req.search_type)), ("stats", distilled.told(req.stats)), ("stored_fields", distilled.told(req.stored_fields)), ("suggest_field", distilled.told(req.suggest_field)), ("suggest_mode", distilled.told(req.suggest_mode)), ("suggest_size", distilled.told(req.suggest_size)), ("suggest_text", distilled.told(req.suggest_text)), ("terminate_after", distilled.told(req.terminate_after)), ("timeout", distilled.told(req.timeout)), ("track_total_hits", distilled.told(req.track_total_hits)), ("track_scores", distilled.told(req.track_scores)), ("typed_keys", distilled.told(req.typed_keys)), ("rest_total_hits_as_int", distilled.told(req.rest_total_hits_as_int)), ("version", distilled.told(req.version)), ("_source", distilled.told(req.source)), ("_source_excludes", distilled.told(req.source_excludes)), ("_source_includes", distilled.told(req.source_includes)), ("seq_no_primary_term", distilled.told(req.seq_no_primary_term)), ("q", distilled.told(req.q)), ("size", distilled.told(req.size)), ("from", distilled.told(req.r#from)), ("sort", distilled.told(req.sort)), ("wait_for_checkpoints", distilled.told(req.wait_for_checkpoints)), ("wait_for_checkpoints_timeout", distilled.told(req.wait_for_checkpoints_timeout)), ("allow_partial_search_results", distilled.told(req.allow_partial_search_results))], ["filler_token"], ["filler_token"], []) }
     match move distilled.execute(op, to, call, { f => elasticsearch.api_match(f) }, { res, mode => distilled.json_body<FleetSearch1Response>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail elasticsearch.api_error(found.id, failure)
@@ -1384,6 +1428,7 @@ pub fn get_connector(req: GetConnectorRequest) -> ConnectorTypesConnector
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Elasticsearch.GetConnector", method: "Elasticsearch/GetConnector", system: "elasticsearch-api", attributes: [("url.template", .Str("/_connector/{connector_id}")), ("elasticsearch.connector_id", .Str(req.connector_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("connector_id", distilled.to_value(req.connector_id)), ("include_deleted", distilled.told(req.include_deleted))], [], [], []) }
     match move distilled.execute(op, to, call, { f => elasticsearch.api_match(f) }, { res, mode => distilled.json_body<ConnectorTypesConnector>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail elasticsearch.api_error(found.id, failure)
@@ -1399,6 +1444,7 @@ pub fn get_connector_sync_job(req: GetConnectorSyncJobRequest) -> ConnectorTypes
     distilled.push_label(mut target, "connector_sync_job_id", req.connector_sync_job_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Elasticsearch.GetConnectorSyncJob", method: "Elasticsearch/GetConnectorSyncJob", system: "elasticsearch-api", attributes: [("url.template", .Str("/_connector/_sync_job/{connector_sync_job_id}")), ("elasticsearch.connector_sync_job_id", .Str(req.connector_sync_job_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("connector_sync_job_id", distilled.to_value(req.connector_sync_job_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => elasticsearch.api_match(f) }, { res, mode => distilled.json_body<ConnectorTypesConnectorSyncJob>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail elasticsearch.api_error(found.id, failure)
@@ -1427,6 +1473,7 @@ pub fn get_task(req: GetTaskRequest) -> GetTaskResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Elasticsearch.GetTask", method: "Elasticsearch/GetTask", system: "elasticsearch-api", attributes: [("url.template", .Str("/_tasks/{task_id}")), ("elasticsearch.task_id", .Str(req.task_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("task_id", distilled.to_value(req.task_id)), ("timeout", distilled.told(req.timeout)), ("wait_for_completion", distilled.told(req.wait_for_completion))], [], [], []) }
     match move distilled.execute(op, to, call, { f => elasticsearch.api_match(f) }, { res, mode => distilled.json_body<GetTaskResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail elasticsearch.api_error(found.id, failure)
@@ -1469,6 +1516,7 @@ pub fn indices_disk_usage(req: IndicesDiskUsageRequest) -> std.json.Value
     }
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Elasticsearch.IndicesDiskUsage", method: "Elasticsearch/IndicesDiskUsage", system: "elasticsearch-api", attributes: [("url.template", .Str("/{index}/_disk_usage")), ("elasticsearch.index", .Str(req.index.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("index", distilled.to_value(req.index)), ("allow_no_indices", distilled.told(req.allow_no_indices)), ("expand_wildcards", distilled.told(req.expand_wildcards)), ("flush", distilled.told(req.flush)), ("ignore_unavailable", distilled.told(req.ignore_unavailable)), ("run_expensive_tasks", distilled.told(req.run_expensive_tasks))], [], [], []) }
     match move distilled.execute(op, to, call, { f => elasticsearch.api_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail elasticsearch.api_error(found.id, failure)
@@ -1503,6 +1551,7 @@ pub fn indices_field_usage_stats(req: IndicesFieldUsageStatsRequest) -> IndicesF
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Elasticsearch.IndicesFieldUsageStats", method: "Elasticsearch/IndicesFieldUsageStats", system: "elasticsearch-api", attributes: [("url.template", .Str("/{index}/_field_usage_stats")), ("elasticsearch.index", .Str(req.index.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("index", distilled.to_value(req.index)), ("allow_no_indices", distilled.told(req.allow_no_indices)), ("expand_wildcards", distilled.told(req.expand_wildcards)), ("ignore_unavailable", distilled.told(req.ignore_unavailable)), ("fields", distilled.told(req.fields))], [], [], []) }
     match move distilled.execute(op, to, call, { f => elasticsearch.api_match(f) }, { res, mode => distilled.json_body<IndicesFieldUsageStatsFieldsUsageBody>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail elasticsearch.api_error(found.id, failure)
@@ -1533,6 +1582,7 @@ pub fn inference_decision(req: InferenceDecisionRequest) -> InferenceTypesDecisi
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Elasticsearch.InferenceDecision", method: "Elasticsearch/InferenceDecision", system: "elasticsearch-api", attributes: [("url.template", .Str("/_inference/decision/{inference_id}")), ("elasticsearch.inference_id", .Str(req.inference_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("inference_id", distilled.to_value(req.inference_id)), ("timeout", distilled.told(req.timeout))], [], [], []) }
     match move distilled.execute(op, to, call, { f => elasticsearch.api_match(f) }, { res, mode => distilled.json_body<InferenceTypesDecisionInferenceResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail elasticsearch.api_error(found.id, failure)
@@ -1560,6 +1610,7 @@ pub fn inference_document_extraction(req: InferenceDocumentExtractionRequest) ->
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Elasticsearch.InferenceDocumentExtraction", method: "Elasticsearch/InferenceDocumentExtraction", system: "elasticsearch-api", attributes: [("url.template", .Str("/_inference/document_extraction/{inference_id}")), ("elasticsearch.inference_id", .Str(req.inference_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("inference_id", distilled.to_value(req.inference_id)), ("timeout", distilled.told(req.timeout))], [], [], []) }
     match move distilled.execute(op, to, call, { f => elasticsearch.api_match(f) }, { res, mode => distilled.json_body<InferenceTypesDocumentExtractionInferenceResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail elasticsearch.api_error(found.id, failure)
@@ -1587,6 +1638,7 @@ pub fn inference_embedding(req: InferenceEmbeddingRequest) -> InferenceTypesEmbe
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Elasticsearch.InferenceEmbedding", method: "Elasticsearch/InferenceEmbedding", system: "elasticsearch-api", attributes: [("url.template", .Str("/_inference/embedding/{inference_id}")), ("elasticsearch.inference_id", .Str(req.inference_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("inference_id", distilled.to_value(req.inference_id)), ("timeout", distilled.told(req.timeout))], [], [], []) }
     match move distilled.execute(op, to, call, { f => elasticsearch.api_match(f) }, { res, mode => distilled.json_body<InferenceTypesEmbeddingInferenceResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail elasticsearch.api_error(found.id, failure)
@@ -1638,6 +1690,7 @@ pub fn knn_eval(req: KnnEvalRequest) -> KnnEvalResponse
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Get, target, body: content }
     let op = described(distilled.Operation { name: "Elasticsearch.KnnEval", method: "Elasticsearch/KnnEval", system: "elasticsearch-api", attributes: [("url.template", .Str("/{index}/_knn_eval")), ("elasticsearch.index", .Str(req.index.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("index", distilled.to_value(req.index)), ("ignore_unavailable", distilled.told(req.ignore_unavailable)), ("allow_no_indices", distilled.told(req.allow_no_indices)), ("expand_wildcards", distilled.told(req.expand_wildcards)), ("wait_for_completion", distilled.told(req.wait_for_completion))], [], [], []) }
     match move distilled.execute(op, to, call, { f => elasticsearch.api_match(f) }, { res, mode => distilled.json_body<KnnEvalResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail elasticsearch.api_error(found.id, failure)
@@ -1689,6 +1742,7 @@ pub fn knn_eval1(req: KnnEval1Request) -> KnnEval1Response
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Elasticsearch.KnnEval1", method: "Elasticsearch/KnnEval1", system: "elasticsearch-api", attributes: [("url.template", .Str("/{index}/_knn_eval")), ("elasticsearch.index", .Str(req.index.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("index", distilled.to_value(req.index)), ("ignore_unavailable", distilled.told(req.ignore_unavailable)), ("allow_no_indices", distilled.told(req.allow_no_indices)), ("expand_wildcards", distilled.told(req.expand_wildcards)), ("wait_for_completion", distilled.told(req.wait_for_completion))], [], [], []) }
     match move distilled.execute(op, to, call, { f => elasticsearch.api_match(f) }, { res, mode => distilled.json_body<KnnEval1Response>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail elasticsearch.api_error(found.id, failure)
@@ -1724,6 +1778,7 @@ pub fn list_connector(req: ListConnectorRequest) -> ListConnectorResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Elasticsearch.ListConnector", method: "Elasticsearch/ListConnector", system: "elasticsearch-api", attributes: [("url.template", .Str("/_connector"))] })
+    if distilled.Telemetry.verbose() { op.tell([("from", distilled.told(req.r#from)), ("size", distilled.told(req.size)), ("index_name", distilled.told(req.index_name)), ("connector_name", distilled.told(req.connector_name)), ("service_type", distilled.told(req.service_type)), ("include_deleted", distilled.told(req.include_deleted)), ("query", distilled.told(req.query))], [], [], []) }
     match move distilled.execute(op, to, call, { f => elasticsearch.api_match(f) }, { res, mode => distilled.json_body<ListConnectorResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail elasticsearch.api_error(found.id, failure)
@@ -1754,6 +1809,7 @@ pub fn list_connector_sync_job(req: ListConnectorSyncJobRequest) -> ListConnecto
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Elasticsearch.ListConnectorSyncJob", method: "Elasticsearch/ListConnectorSyncJob", system: "elasticsearch-api", attributes: [("url.template", .Str("/_connector/_sync_job"))] })
+    if distilled.Telemetry.verbose() { op.tell([("from", distilled.told(req.r#from)), ("size", distilled.told(req.size)), ("status", distilled.told(req.status)), ("connector_id", distilled.told(req.connector_id)), ("job_type", distilled.told(req.job_type))], [], [], []) }
     match move distilled.execute(op, to, call, { f => elasticsearch.api_match(f) }, { res, mode => distilled.json_body<ListConnectorSyncJobResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail elasticsearch.api_error(found.id, failure)
@@ -1812,6 +1868,7 @@ pub fn list_tasks(req: ListTasksRequest) -> TasksTypesTaskListResponseBase
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Elasticsearch.ListTasks", method: "Elasticsearch/ListTasks", system: "elasticsearch-api", attributes: [("url.template", .Str("/_tasks"))] })
+    if distilled.Telemetry.verbose() { op.tell([("actions", distilled.told(req.actions)), ("detailed", distilled.told(req.detailed)), ("group_by", distilled.told(req.group_by)), ("nodes", distilled.told(req.nodes)), ("parent_task_id", distilled.told(req.parent_task_id)), ("timeout", distilled.told(req.timeout)), ("wait_for_completion", distilled.told(req.wait_for_completion))], [], [], []) }
     match move distilled.execute(op, to, call, { f => elasticsearch.api_match(f) }, { res, mode => distilled.json_body<TasksTypesTaskListResponseBase>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail elasticsearch.api_error(found.id, failure)
@@ -1832,6 +1889,7 @@ pub fn nodes_get_repositories_metering_info(req: NodesGetRepositoriesMeteringInf
     target.push("/_repositories_metering")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Elasticsearch.NodesGetRepositoriesMeteringInfo", method: "Elasticsearch/NodesGetRepositoriesMeteringInfo", system: "elasticsearch-api", attributes: [("url.template", .Str("/_nodes/{node_id}/_repositories_metering")), ("elasticsearch.node_id", .Str(req.node_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("node_id", distilled.to_value(req.node_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => elasticsearch.api_match(f) }, { res, mode => distilled.json_body<NodesGetRepositoriesMeteringInfoResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail elasticsearch.api_error(found.id, failure)
@@ -1860,6 +1918,7 @@ pub fn post_connector(req: PostConnectorRequest) -> PostConnectorResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Elasticsearch.PostConnector", method: "Elasticsearch/PostConnector", system: "elasticsearch-api", attributes: [("url.template", .Str("/_connector"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => elasticsearch.api_match(f) }, { res, mode => distilled.json_body<PostConnectorResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail elasticsearch.api_error(found.id, failure)
@@ -1883,6 +1942,7 @@ pub fn post_connector_sync_job(req: PostConnectorSyncJobRequest) -> PostConnecto
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Elasticsearch.PostConnectorSyncJob", method: "Elasticsearch/PostConnectorSyncJob", system: "elasticsearch-api", attributes: [("url.template", .Str("/_connector/_sync_job"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => elasticsearch.api_match(f) }, { res, mode => distilled.json_body<PostConnectorSyncJobResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail elasticsearch.api_error(found.id, failure)
@@ -1921,6 +1981,7 @@ pub fn prometheus_labels(req: PrometheusLabelsRequest) -> PrometheusLabelsRespon
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Elasticsearch.PrometheusLabels", method: "Elasticsearch/PrometheusLabels", system: "elasticsearch-api", attributes: [("url.template", .Str("/_prometheus/api/v1/labels"))] })
+    if distilled.Telemetry.verbose() { op.tell([("match[]", distilled.told(req.match_)), ("start", distilled.told(req.start)), ("end", distilled.told(req.end)), ("limit", distilled.told(req.limit))], [], [], []) }
     match move distilled.execute(op, to, call, { f => prometheus_labels_match(f) }, { res, mode => distilled.json_body<PrometheusLabelsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1963,6 +2024,7 @@ pub fn prometheus_labels1(req: PrometheusLabels1Request) -> PrometheusLabels1Res
     }
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Elasticsearch.PrometheusLabels1", method: "Elasticsearch/PrometheusLabels1", system: "elasticsearch-api", attributes: [("url.template", .Str("/_prometheus/api/v1/labels"))] })
+    if distilled.Telemetry.verbose() { op.tell([("match[]", distilled.told(req.match_)), ("start", distilled.told(req.start)), ("end", distilled.told(req.end)), ("limit", distilled.told(req.limit))], [], [], []) }
     match move distilled.execute(op, to, call, { f => prometheus_labels1_match(f) }, { res, mode => distilled.json_body<PrometheusLabels1Response>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2007,6 +2069,7 @@ pub fn prometheus_labels2(req: PrometheusLabels2Request) -> PrometheusLabels2Res
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Elasticsearch.PrometheusLabels2", method: "Elasticsearch/PrometheusLabels2", system: "elasticsearch-api", attributes: [("url.template", .Str("/_prometheus/{index}/api/v1/labels")), ("elasticsearch.index", .Str(req.index.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("index", distilled.to_value(req.index)), ("match[]", distilled.told(req.match_)), ("start", distilled.told(req.start)), ("end", distilled.told(req.end)), ("limit", distilled.told(req.limit))], [], [], []) }
     match move distilled.execute(op, to, call, { f => prometheus_labels2_match(f) }, { res, mode => distilled.json_body<PrometheusLabels2Response>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2051,6 +2114,7 @@ pub fn prometheus_labels3(req: PrometheusLabels3Request) -> PrometheusLabels3Res
     }
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Elasticsearch.PrometheusLabels3", method: "Elasticsearch/PrometheusLabels3", system: "elasticsearch-api", attributes: [("url.template", .Str("/_prometheus/{index}/api/v1/labels")), ("elasticsearch.index", .Str(req.index.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("index", distilled.to_value(req.index)), ("match[]", distilled.told(req.match_)), ("start", distilled.told(req.start)), ("end", distilled.told(req.end)), ("limit", distilled.told(req.limit))], [], [], []) }
     match move distilled.execute(op, to, call, { f => prometheus_labels3_match(f) }, { res, mode => distilled.json_body<PrometheusLabels3Response>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2093,6 +2157,7 @@ pub fn prometheus_label_values(req: PrometheusLabelValuesRequest) -> PrometheusL
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Elasticsearch.PrometheusLabelValues", method: "Elasticsearch/PrometheusLabelValues", system: "elasticsearch-api", attributes: [("url.template", .Str("/_prometheus/api/v1/label/{name}/values")), ("elasticsearch.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("name", distilled.to_value(req.name)), ("match[]", distilled.told(req.match_)), ("start", distilled.told(req.start)), ("end", distilled.told(req.end)), ("limit", distilled.told(req.limit))], [], [], []) }
     match move distilled.execute(op, to, call, { f => prometheus_label_values_match(f) }, { res, mode => distilled.json_body<PrometheusLabelValuesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2137,6 +2202,7 @@ pub fn prometheus_label_values1(req: PrometheusLabelValues1Request) -> Prometheu
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Elasticsearch.PrometheusLabelValues1", method: "Elasticsearch/PrometheusLabelValues1", system: "elasticsearch-api", attributes: [("url.template", .Str("/_prometheus/{index}/api/v1/label/{name}/values")), ("elasticsearch.index", .Str(req.index.clone())), ("elasticsearch.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("index", distilled.to_value(req.index)), ("name", distilled.to_value(req.name)), ("match[]", distilled.told(req.match_)), ("start", distilled.told(req.start)), ("end", distilled.told(req.end)), ("limit", distilled.told(req.limit))], [], [], []) }
     match move distilled.execute(op, to, call, { f => prometheus_label_values1_match(f) }, { res, mode => distilled.json_body<PrometheusLabelValues1Response>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2174,6 +2240,7 @@ pub fn prometheus_metadata(req: PrometheusMetadataRequest) -> PrometheusMetadata
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Elasticsearch.PrometheusMetadata", method: "Elasticsearch/PrometheusMetadata", system: "elasticsearch-api", attributes: [("url.template", .Str("/_prometheus/api/v1/metadata"))] })
+    if distilled.Telemetry.verbose() { op.tell([("metric", distilled.told(req.metric)), ("limit", distilled.told(req.limit)), ("limit_per_metric", distilled.told(req.limit_per_metric))], [], [], []) }
     match move distilled.execute(op, to, call, { f => prometheus_metadata_match(f) }, { res, mode => distilled.json_body<PrometheusMetadataResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2213,6 +2280,7 @@ pub fn prometheus_metadata1(req: PrometheusMetadata1Request) -> PrometheusMetada
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Elasticsearch.PrometheusMetadata1", method: "Elasticsearch/PrometheusMetadata1", system: "elasticsearch-api", attributes: [("url.template", .Str("/_prometheus/{index}/api/v1/metadata")), ("elasticsearch.index", .Str(req.index.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("index", distilled.to_value(req.index)), ("metric", distilled.told(req.metric)), ("limit", distilled.told(req.limit)), ("limit_per_metric", distilled.told(req.limit_per_metric))], [], [], []) }
     match move distilled.execute(op, to, call, { f => prometheus_metadata1_match(f) }, { res, mode => distilled.json_body<PrometheusMetadata1Response>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2253,6 +2321,7 @@ pub fn prometheus_query(req: PrometheusQueryRequest) -> PrometheusQueryResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Elasticsearch.PrometheusQuery", method: "Elasticsearch/PrometheusQuery", system: "elasticsearch-api", attributes: [("url.template", .Str("/_prometheus/api/v1/query"))] })
+    if distilled.Telemetry.verbose() { op.tell([("query", distilled.to_value(req.query)), ("time", distilled.told(req.time)), ("limit", distilled.told(req.limit)), ("timeout", distilled.told(req.timeout))], [], [], []) }
     match move distilled.execute(op, to, call, { f => prometheus_query_match(f) }, { res, mode => distilled.json_body<PrometheusQueryResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2293,6 +2362,7 @@ pub fn prometheus_query1(req: PrometheusQuery1Request) -> PrometheusQuery1Respon
     }
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Elasticsearch.PrometheusQuery1", method: "Elasticsearch/PrometheusQuery1", system: "elasticsearch-api", attributes: [("url.template", .Str("/_prometheus/api/v1/query"))] })
+    if distilled.Telemetry.verbose() { op.tell([("query", distilled.to_value(req.query)), ("time", distilled.told(req.time)), ("limit", distilled.told(req.limit)), ("timeout", distilled.told(req.timeout))], [], [], []) }
     match move distilled.execute(op, to, call, { f => prometheus_query1_match(f) }, { res, mode => distilled.json_body<PrometheusQuery1Response>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2335,6 +2405,7 @@ pub fn prometheus_query2(req: PrometheusQuery2Request) -> PrometheusQuery2Respon
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Elasticsearch.PrometheusQuery2", method: "Elasticsearch/PrometheusQuery2", system: "elasticsearch-api", attributes: [("url.template", .Str("/_prometheus/{index}/api/v1/query")), ("elasticsearch.index", .Str(req.index.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("index", distilled.to_value(req.index)), ("query", distilled.to_value(req.query)), ("time", distilled.told(req.time)), ("limit", distilled.told(req.limit)), ("timeout", distilled.told(req.timeout))], [], [], []) }
     match move distilled.execute(op, to, call, { f => prometheus_query2_match(f) }, { res, mode => distilled.json_body<PrometheusQuery2Response>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2377,6 +2448,7 @@ pub fn prometheus_query3(req: PrometheusQuery3Request) -> PrometheusQuery3Respon
     }
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Elasticsearch.PrometheusQuery3", method: "Elasticsearch/PrometheusQuery3", system: "elasticsearch-api", attributes: [("url.template", .Str("/_prometheus/{index}/api/v1/query")), ("elasticsearch.index", .Str(req.index.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("index", distilled.to_value(req.index)), ("query", distilled.to_value(req.query)), ("time", distilled.told(req.time)), ("limit", distilled.told(req.limit)), ("timeout", distilled.told(req.timeout))], [], [], []) }
     match move distilled.execute(op, to, call, { f => prometheus_query3_match(f) }, { res, mode => distilled.json_body<PrometheusQuery3Response>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2413,6 +2485,7 @@ pub fn prometheus_query_exemplars(req: PrometheusQueryExemplarsRequest) -> Prome
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Elasticsearch.PrometheusQueryExemplars", method: "Elasticsearch/PrometheusQueryExemplars", system: "elasticsearch-api", attributes: [("url.template", .Str("/_prometheus/api/v1/query_exemplars"))] })
+    if distilled.Telemetry.verbose() { op.tell([("query", distilled.to_value(req.query)), ("start", distilled.to_value(req.start)), ("end", distilled.to_value(req.end)), ("timeout", distilled.told(req.timeout))], [], [], []) }
     match move distilled.execute(op, to, call, { f => prometheus_query_exemplars_match(f) }, { res, mode => distilled.json_body<PrometheusQueryExemplarsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2449,6 +2522,7 @@ pub fn prometheus_query_exemplars1(req: PrometheusQueryExemplars1Request) -> Pro
     }
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Elasticsearch.PrometheusQueryExemplars1", method: "Elasticsearch/PrometheusQueryExemplars1", system: "elasticsearch-api", attributes: [("url.template", .Str("/_prometheus/api/v1/query_exemplars"))] })
+    if distilled.Telemetry.verbose() { op.tell([("query", distilled.to_value(req.query)), ("start", distilled.to_value(req.start)), ("end", distilled.to_value(req.end)), ("timeout", distilled.told(req.timeout))], [], [], []) }
     match move distilled.execute(op, to, call, { f => prometheus_query_exemplars1_match(f) }, { res, mode => distilled.json_body<PrometheusQueryExemplars1Response>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2487,6 +2561,7 @@ pub fn prometheus_query_exemplars2(req: PrometheusQueryExemplars2Request) -> Pro
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Elasticsearch.PrometheusQueryExemplars2", method: "Elasticsearch/PrometheusQueryExemplars2", system: "elasticsearch-api", attributes: [("url.template", .Str("/_prometheus/{index}/api/v1/query_exemplars")), ("elasticsearch.index", .Str(req.index.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("index", distilled.to_value(req.index)), ("query", distilled.to_value(req.query)), ("start", distilled.to_value(req.start)), ("end", distilled.to_value(req.end)), ("timeout", distilled.told(req.timeout))], [], [], []) }
     match move distilled.execute(op, to, call, { f => prometheus_query_exemplars2_match(f) }, { res, mode => distilled.json_body<PrometheusQueryExemplars2Response>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2525,6 +2600,7 @@ pub fn prometheus_query_exemplars3(req: PrometheusQueryExemplars3Request) -> Pro
     }
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Elasticsearch.PrometheusQueryExemplars3", method: "Elasticsearch/PrometheusQueryExemplars3", system: "elasticsearch-api", attributes: [("url.template", .Str("/_prometheus/{index}/api/v1/query_exemplars")), ("elasticsearch.index", .Str(req.index.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("index", distilled.to_value(req.index)), ("query", distilled.to_value(req.query)), ("start", distilled.to_value(req.start)), ("end", distilled.to_value(req.end)), ("timeout", distilled.told(req.timeout))], [], [], []) }
     match move distilled.execute(op, to, call, { f => prometheus_query_exemplars3_match(f) }, { res, mode => distilled.json_body<PrometheusQueryExemplars3Response>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2565,6 +2641,7 @@ pub fn prometheus_query_range(req: PrometheusQueryRangeRequest) -> PrometheusQue
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Elasticsearch.PrometheusQueryRange", method: "Elasticsearch/PrometheusQueryRange", system: "elasticsearch-api", attributes: [("url.template", .Str("/_prometheus/api/v1/query_range"))] })
+    if distilled.Telemetry.verbose() { op.tell([("query", distilled.to_value(req.query)), ("start", distilled.to_value(req.start)), ("end", distilled.to_value(req.end)), ("step", distilled.to_value(req.step)), ("limit", distilled.told(req.limit)), ("timeout", distilled.told(req.timeout))], [], [], []) }
     match move distilled.execute(op, to, call, { f => prometheus_query_range_match(f) }, { res, mode => distilled.json_body<PrometheusQueryRangeResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2605,6 +2682,7 @@ pub fn prometheus_query_range1(req: PrometheusQueryRange1Request) -> PrometheusQ
     }
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Elasticsearch.PrometheusQueryRange1", method: "Elasticsearch/PrometheusQueryRange1", system: "elasticsearch-api", attributes: [("url.template", .Str("/_prometheus/api/v1/query_range"))] })
+    if distilled.Telemetry.verbose() { op.tell([("query", distilled.to_value(req.query)), ("start", distilled.to_value(req.start)), ("end", distilled.to_value(req.end)), ("step", distilled.to_value(req.step)), ("limit", distilled.told(req.limit)), ("timeout", distilled.told(req.timeout))], [], [], []) }
     match move distilled.execute(op, to, call, { f => prometheus_query_range1_match(f) }, { res, mode => distilled.json_body<PrometheusQueryRange1Response>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2647,6 +2725,7 @@ pub fn prometheus_query_range2(req: PrometheusQueryRange2Request) -> PrometheusQ
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Elasticsearch.PrometheusQueryRange2", method: "Elasticsearch/PrometheusQueryRange2", system: "elasticsearch-api", attributes: [("url.template", .Str("/_prometheus/{index}/api/v1/query_range")), ("elasticsearch.index", .Str(req.index.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("index", distilled.to_value(req.index)), ("query", distilled.to_value(req.query)), ("start", distilled.to_value(req.start)), ("end", distilled.to_value(req.end)), ("step", distilled.to_value(req.step)), ("limit", distilled.told(req.limit)), ("timeout", distilled.told(req.timeout))], [], [], []) }
     match move distilled.execute(op, to, call, { f => prometheus_query_range2_match(f) }, { res, mode => distilled.json_body<PrometheusQueryRange2Response>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2689,6 +2768,7 @@ pub fn prometheus_query_range3(req: PrometheusQueryRange3Request) -> PrometheusQ
     }
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Elasticsearch.PrometheusQueryRange3", method: "Elasticsearch/PrometheusQueryRange3", system: "elasticsearch-api", attributes: [("url.template", .Str("/_prometheus/{index}/api/v1/query_range")), ("elasticsearch.index", .Str(req.index.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("index", distilled.to_value(req.index)), ("query", distilled.to_value(req.query)), ("start", distilled.to_value(req.start)), ("end", distilled.to_value(req.end)), ("step", distilled.to_value(req.step)), ("limit", distilled.told(req.limit)), ("timeout", distilled.told(req.timeout))], [], [], []) }
     match move distilled.execute(op, to, call, { f => prometheus_query_range3_match(f) }, { res, mode => distilled.json_body<PrometheusQueryRange3Response>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2715,6 +2795,7 @@ pub fn prometheus_remote_write(req: PrometheusRemoteWriteRequest) -> ()
     let target: str = "/_prometheus/api/v1/write"
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Elasticsearch.PrometheusRemoteWrite", method: "Elasticsearch/PrometheusRemoteWrite", system: "elasticsearch-api", attributes: [("url.template", .Str("/_prometheus/api/v1/write"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => elasticsearch.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail elasticsearch.api_error(found.id, failure)
@@ -2739,6 +2820,7 @@ pub fn prometheus_remote_write1(req: PrometheusRemoteWrite1Request) -> ()
     target.push("/api/v1/write")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Elasticsearch.PrometheusRemoteWrite1", method: "Elasticsearch/PrometheusRemoteWrite1", system: "elasticsearch-api", attributes: [("url.template", .Str("/_prometheus/metrics/{dataset}/api/v1/write")), ("elasticsearch.dataset", .Str(req.dataset.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("dataset", distilled.to_value(req.dataset))], [], [], []) }
     match move distilled.execute(op, to, call, { f => elasticsearch.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail elasticsearch.api_error(found.id, failure)
@@ -2765,6 +2847,7 @@ pub fn prometheus_remote_write2(req: PrometheusRemoteWrite2Request) -> ()
     target.push("/api/v1/write")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Elasticsearch.PrometheusRemoteWrite2", method: "Elasticsearch/PrometheusRemoteWrite2", system: "elasticsearch-api", attributes: [("url.template", .Str("/_prometheus/metrics/{dataset}/{namespace}/api/v1/write")), ("elasticsearch.dataset", .Str(req.dataset.clone())), ("elasticsearch.namespace", .Str(req.r#namespace.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("dataset", distilled.to_value(req.dataset)), ("namespace", distilled.to_value(req.r#namespace))], [], [], []) }
     match move distilled.execute(op, to, call, { f => elasticsearch.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail elasticsearch.api_error(found.id, failure)
@@ -2801,6 +2884,7 @@ pub fn prometheus_series(req: PrometheusSeriesRequest) -> PrometheusSeriesRespon
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Elasticsearch.PrometheusSeries", method: "Elasticsearch/PrometheusSeries", system: "elasticsearch-api", attributes: [("url.template", .Str("/_prometheus/api/v1/series"))] })
+    if distilled.Telemetry.verbose() { op.tell([("match[]", distilled.to_value(req.match_)), ("start", distilled.told(req.start)), ("end", distilled.told(req.end)), ("limit", distilled.told(req.limit))], [], [], []) }
     match move distilled.execute(op, to, call, { f => prometheus_series_match(f) }, { res, mode => distilled.json_body<PrometheusSeriesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2841,6 +2925,7 @@ pub fn prometheus_series1(req: PrometheusSeries1Request) -> PrometheusSeries1Res
     }
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Elasticsearch.PrometheusSeries1", method: "Elasticsearch/PrometheusSeries1", system: "elasticsearch-api", attributes: [("url.template", .Str("/_prometheus/api/v1/series"))] })
+    if distilled.Telemetry.verbose() { op.tell([("match[]", distilled.to_value(req.match_)), ("start", distilled.told(req.start)), ("end", distilled.told(req.end)), ("limit", distilled.told(req.limit))], [], [], []) }
     match move distilled.execute(op, to, call, { f => prometheus_series1_match(f) }, { res, mode => distilled.json_body<PrometheusSeries1Response>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2883,6 +2968,7 @@ pub fn prometheus_series2(req: PrometheusSeries2Request) -> PrometheusSeries2Res
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Elasticsearch.PrometheusSeries2", method: "Elasticsearch/PrometheusSeries2", system: "elasticsearch-api", attributes: [("url.template", .Str("/_prometheus/{index}/api/v1/series")), ("elasticsearch.index", .Str(req.index.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("index", distilled.to_value(req.index)), ("match[]", distilled.to_value(req.match_)), ("start", distilled.told(req.start)), ("end", distilled.told(req.end)), ("limit", distilled.told(req.limit))], [], [], []) }
     match move distilled.execute(op, to, call, { f => prometheus_series2_match(f) }, { res, mode => distilled.json_body<PrometheusSeries2Response>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2925,6 +3011,7 @@ pub fn prometheus_series3(req: PrometheusSeries3Request) -> PrometheusSeries3Res
     }
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Elasticsearch.PrometheusSeries3", method: "Elasticsearch/PrometheusSeries3", system: "elasticsearch-api", attributes: [("url.template", .Str("/_prometheus/{index}/api/v1/series")), ("elasticsearch.index", .Str(req.index.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("index", distilled.to_value(req.index)), ("match[]", distilled.to_value(req.match_)), ("start", distilled.told(req.start)), ("end", distilled.told(req.end)), ("limit", distilled.told(req.limit))], [], [], []) }
     match move distilled.execute(op, to, call, { f => prometheus_series3_match(f) }, { res, mode => distilled.json_body<PrometheusSeries3Response>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2945,6 +3032,7 @@ pub fn prometheus_status_buildinfo(req: PrometheusStatusBuildinfoRequest) -> Pro
     let target: str = "/_prometheus/api/v1/status/buildinfo"
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Elasticsearch.PrometheusStatusBuildinfo", method: "Elasticsearch/PrometheusStatusBuildinfo", system: "elasticsearch-api", attributes: [("url.template", .Str("/_prometheus/api/v1/status/buildinfo"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => elasticsearch.api_match(f) }, { res, mode => distilled.json_body<PrometheusStatusBuildinfoResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail elasticsearch.api_error(found.id, failure)
@@ -2963,6 +3051,7 @@ pub fn prometheus_status_buildinfo1(req: PrometheusStatusBuildinfo1Request) -> P
     target.push("/api/v1/status/buildinfo")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Elasticsearch.PrometheusStatusBuildinfo1", method: "Elasticsearch/PrometheusStatusBuildinfo1", system: "elasticsearch-api", attributes: [("url.template", .Str("/_prometheus/{index}/api/v1/status/buildinfo")), ("elasticsearch.index", .Str(req.index.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("index", distilled.to_value(req.index))], [], [], []) }
     match move distilled.execute(op, to, call, { f => elasticsearch.api_match(f) }, { res, mode => distilled.json_body<PrometheusStatusBuildinfo1Response>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail elasticsearch.api_error(found.id, failure)
@@ -2989,6 +3078,7 @@ pub fn put_connector(req: PutConnectorRequest) -> PutConnectorResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Elasticsearch.PutConnector", method: "Elasticsearch/PutConnector", system: "elasticsearch-api", attributes: [("url.template", .Str("/_connector/{connector_id}")), ("elasticsearch.connector_id", .Str(req.connector_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("connector_id", distilled.to_value(req.connector_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => elasticsearch.api_match(f) }, { res, mode => distilled.json_body<PutConnectorResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail elasticsearch.api_error(found.id, failure)
@@ -3017,6 +3107,7 @@ pub fn reset_encryption(req: ResetEncryptionRequest) -> TypesAcknowledgedRespons
     }
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Elasticsearch.ResetEncryption", method: "Elasticsearch/ResetEncryption", system: "elasticsearch-api", attributes: [("url.template", .Str("/_encryption/_reset"))] })
+    if distilled.Telemetry.verbose() { op.tell([("accept_data_loss", distilled.to_value(req.accept_data_loss)), ("master_timeout", distilled.told(req.master_timeout)), ("timeout", distilled.told(req.timeout))], [], [], []) }
     match move distilled.execute(op, to, call, { f => elasticsearch.api_match(f) }, { res, mode => distilled.json_body<TypesAcknowledgedResponseBase>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail elasticsearch.api_error(found.id, failure)
@@ -3045,6 +3136,7 @@ pub fn reset_features(req: ResetFeaturesRequest) -> ResetFeaturesResponse
     }
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Elasticsearch.ResetFeatures", method: "Elasticsearch/ResetFeatures", system: "elasticsearch-api", attributes: [("url.template", .Str("/_features/_reset"))] })
+    if distilled.Telemetry.verbose() { op.tell([("master_timeout", distilled.told(req.master_timeout))], [], [], []) }
     match move distilled.execute(op, to, call, { f => elasticsearch.api_match(f) }, { res, mode => distilled.json_body<ResetFeaturesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail elasticsearch.api_error(found.id, failure)
@@ -3072,6 +3164,7 @@ pub fn scripts_painless_execute1(req: ScriptsPainlessExecute1Request) -> Scripts
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Elasticsearch.ScriptsPainlessExecute1", method: "Elasticsearch/ScriptsPainlessExecute1", system: "elasticsearch-api", attributes: [("url.template", .Str("/_scripts/painless/_execute"))] })
+    if distilled.Telemetry.verbose() { op.tell([], ["filler_token"], [], []) }
     match move distilled.execute(op, to, call, { f => elasticsearch.api_match(f) }, { res, mode => distilled.json_body<ScriptsPainlessExecute1Response>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail elasticsearch.api_error(found.id, failure)
@@ -3087,6 +3180,7 @@ pub fn searchable_snapshots_cache_stats(req: SearchableSnapshotsCacheStatsReques
     let target: str = "/_searchable_snapshots/cache/stats"
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Elasticsearch.SearchableSnapshotsCacheStats", method: "Elasticsearch/SearchableSnapshotsCacheStats", system: "elasticsearch-api", attributes: [("url.template", .Str("/_searchable_snapshots/cache/stats"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => elasticsearch.api_match(f) }, { res, mode => distilled.json_body<SearchableSnapshotsCacheStatsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail elasticsearch.api_error(found.id, failure)
@@ -3104,6 +3198,7 @@ pub fn searchable_snapshots_cache_stats1(req: SearchableSnapshotsCacheStats1Requ
     target.push("/cache/stats")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Elasticsearch.SearchableSnapshotsCacheStats1", method: "Elasticsearch/SearchableSnapshotsCacheStats1", system: "elasticsearch-api", attributes: [("url.template", .Str("/_searchable_snapshots/{node_id}/cache/stats")), ("elasticsearch.node_id", .Str(req.node_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("node_id", distilled.to_value(req.node_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => elasticsearch.api_match(f) }, { res, mode => distilled.json_body<SearchableSnapshotsCacheStats1Response>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail elasticsearch.api_error(found.id, failure)
@@ -3129,6 +3224,7 @@ pub fn searchable_snapshots_clear_cache(req: SearchableSnapshotsClearCacheReques
     }
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Elasticsearch.SearchableSnapshotsClearCache", method: "Elasticsearch/SearchableSnapshotsClearCache", system: "elasticsearch-api", attributes: [("url.template", .Str("/_searchable_snapshots/cache/clear"))] })
+    if distilled.Telemetry.verbose() { op.tell([("expand_wildcards", distilled.told(req.expand_wildcards)), ("allow_no_indices", distilled.told(req.allow_no_indices)), ("ignore_unavailable", distilled.told(req.ignore_unavailable))], [], [], []) }
     match move distilled.execute(op, to, call, { f => elasticsearch.api_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail elasticsearch.api_error(found.id, failure)
@@ -3156,6 +3252,7 @@ pub fn searchable_snapshots_clear_cache1(req: SearchableSnapshotsClearCache1Requ
     }
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Elasticsearch.SearchableSnapshotsClearCache1", method: "Elasticsearch/SearchableSnapshotsClearCache1", system: "elasticsearch-api", attributes: [("url.template", .Str("/{index}/_searchable_snapshots/cache/clear")), ("elasticsearch.index", .Str(req.index.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("index", distilled.to_value(req.index)), ("expand_wildcards", distilled.told(req.expand_wildcards)), ("allow_no_indices", distilled.told(req.allow_no_indices)), ("ignore_unavailable", distilled.told(req.ignore_unavailable))], [], [], []) }
     match move distilled.execute(op, to, call, { f => elasticsearch.api_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail elasticsearch.api_error(found.id, failure)
@@ -3173,6 +3270,7 @@ pub fn search_application_delete(req: SearchApplicationDeleteRequest) -> TypesAc
     distilled.push_label(mut target, "name", req.name)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Elasticsearch.SearchApplicationDelete", method: "Elasticsearch/SearchApplicationDelete", system: "elasticsearch-api", attributes: [("url.template", .Str("/_application/search_application/{name}")), ("elasticsearch.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => elasticsearch.api_match(f) }, { res, mode => distilled.json_body<TypesAcknowledgedResponseBase>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail elasticsearch.api_error(found.id, failure)
@@ -3189,6 +3287,7 @@ pub fn search_application_get(req: SearchApplicationGetRequest) -> SearchApplica
     distilled.push_label(mut target, "name", req.name)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Elasticsearch.SearchApplicationGet", method: "Elasticsearch/SearchApplicationGet", system: "elasticsearch-api", attributes: [("url.template", .Str("/_application/search_application/{name}")), ("elasticsearch.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("name", distilled.to_value(req.name))], [], ["filler_token"], []) }
     match move distilled.execute(op, to, call, { f => elasticsearch.api_match(f) }, { res, mode => distilled.json_body<SearchApplicationGetResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail elasticsearch.api_error(found.id, failure)
@@ -3213,6 +3312,7 @@ pub fn search_application_list(req: SearchApplicationListRequest) -> SearchAppli
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Elasticsearch.SearchApplicationList", method: "Elasticsearch/SearchApplicationList", system: "elasticsearch-api", attributes: [("url.template", .Str("/_application/search_application"))] })
+    if distilled.Telemetry.verbose() { op.tell([("q", distilled.told(req.q)), ("from", distilled.told(req.r#from)), ("size", distilled.told(req.size))], [], ["filler_token"], []) }
     match move distilled.execute(op, to, call, { f => elasticsearch.api_match(f) }, { res, mode => distilled.json_body<SearchApplicationListResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail elasticsearch.api_error(found.id, failure)
@@ -3240,6 +3340,7 @@ pub fn search_application_put(req: SearchApplicationPutRequest) -> SearchApplica
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Elasticsearch.SearchApplicationPut", method: "Elasticsearch/SearchApplicationPut", system: "elasticsearch-api", attributes: [("url.template", .Str("/_application/search_application/{name}")), ("elasticsearch.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("name", distilled.to_value(req.name)), ("create", distilled.told(req.create))], ["filler_token"], [], []) }
     match move distilled.execute(op, to, call, { f => elasticsearch.api_match(f) }, { res, mode => distilled.json_body<SearchApplicationPutResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail elasticsearch.api_error(found.id, failure)
@@ -3267,6 +3368,7 @@ pub fn search_application_render_query(req: SearchApplicationRenderQueryRequest)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Elasticsearch.SearchApplicationRenderQuery", method: "Elasticsearch/SearchApplicationRenderQuery", system: "elasticsearch-api", attributes: [("url.template", .Str("/_application/search_application/{name}/_render_query")), ("elasticsearch.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => elasticsearch.api_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail elasticsearch.api_error(found.id, failure)
@@ -3294,6 +3396,7 @@ pub fn search_application_search(req: SearchApplicationSearchRequest) -> GlobalS
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Get, target, body: content }
     let op = described(distilled.Operation { name: "Elasticsearch.SearchApplicationSearch", method: "Elasticsearch/SearchApplicationSearch", system: "elasticsearch-api", attributes: [("url.template", .Str("/_application/search_application/{name}/_search")), ("elasticsearch.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("name", distilled.to_value(req.name)), ("typed_keys", distilled.told(req.typed_keys))], [], ["filler_token"], []) }
     match move distilled.execute(op, to, call, { f => elasticsearch.api_match(f) }, { res, mode => distilled.json_body<GlobalSearchResponseBody>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail elasticsearch.api_error(found.id, failure)
@@ -3321,6 +3424,7 @@ pub fn search_application_search1(req: SearchApplicationSearch1Request) -> Globa
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Elasticsearch.SearchApplicationSearch1", method: "Elasticsearch/SearchApplicationSearch1", system: "elasticsearch-api", attributes: [("url.template", .Str("/_application/search_application/{name}/_search")), ("elasticsearch.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("name", distilled.to_value(req.name)), ("typed_keys", distilled.told(req.typed_keys))], [], ["filler_token"], []) }
     match move distilled.execute(op, to, call, { f => elasticsearch.api_match(f) }, { res, mode => distilled.json_body<GlobalSearchResponseBody>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail elasticsearch.api_error(found.id, failure)
@@ -3493,6 +3597,7 @@ pub fn search_fleet(req: SearchFleetRequest) -> SearchFleetResponse
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Get, target, body: content }
     let op = described(distilled.Operation { name: "Elasticsearch.SearchFleet", method: "Elasticsearch/SearchFleet", system: "elasticsearch-api", attributes: [("url.template", .Str("/{index}/_fleet/_fleet_search")), ("elasticsearch.index", .Str(req.index.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("index", distilled.to_value(req.index)), ("allow_no_indices", distilled.told(req.allow_no_indices)), ("analyzer", distilled.told(req.analyzer)), ("analyze_wildcard", distilled.told(req.analyze_wildcard)), ("batched_reduce_size", distilled.told(req.batched_reduce_size)), ("ccs_minimize_roundtrips", distilled.told(req.ccs_minimize_roundtrips)), ("default_operator", distilled.told(req.default_operator)), ("df", distilled.told(req.df)), ("docvalue_fields", distilled.told(req.docvalue_fields)), ("expand_wildcards", distilled.told(req.expand_wildcards)), ("explain", distilled.told(req.explain)), ("ignore_throttled", distilled.told(req.ignore_throttled)), ("ignore_unavailable", distilled.told(req.ignore_unavailable)), ("lenient", distilled.told(req.lenient)), ("max_concurrent_shard_requests", distilled.told(req.max_concurrent_shard_requests)), ("preference", distilled.told(req.preference)), ("pre_filter_shard_size", distilled.told(req.pre_filter_shard_size)), ("request_cache", distilled.told(req.request_cache)), ("routing", distilled.told(req.routing)), ("scroll", distilled.told(req.scroll)), ("search_type", distilled.told(req.search_type)), ("stats", distilled.told(req.stats)), ("stored_fields", distilled.told(req.stored_fields)), ("suggest_field", distilled.told(req.suggest_field)), ("suggest_mode", distilled.told(req.suggest_mode)), ("suggest_size", distilled.told(req.suggest_size)), ("suggest_text", distilled.told(req.suggest_text)), ("terminate_after", distilled.told(req.terminate_after)), ("timeout", distilled.told(req.timeout)), ("track_total_hits", distilled.told(req.track_total_hits)), ("track_scores", distilled.told(req.track_scores)), ("typed_keys", distilled.told(req.typed_keys)), ("rest_total_hits_as_int", distilled.told(req.rest_total_hits_as_int)), ("version", distilled.told(req.version)), ("_source", distilled.told(req.source)), ("_source_excludes", distilled.told(req.source_excludes)), ("_source_includes", distilled.told(req.source_includes)), ("seq_no_primary_term", distilled.told(req.seq_no_primary_term)), ("q", distilled.told(req.q)), ("size", distilled.told(req.size)), ("from", distilled.told(req.r#from)), ("sort", distilled.told(req.sort)), ("wait_for_checkpoints", distilled.told(req.wait_for_checkpoints)), ("wait_for_checkpoints_timeout", distilled.told(req.wait_for_checkpoints_timeout)), ("allow_partial_search_results", distilled.told(req.allow_partial_search_results))], ["filler_token"], ["filler_token"], []) }
     match move distilled.execute(op, to, call, { f => elasticsearch.api_match(f) }, { res, mode => distilled.json_body<SearchFleetResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail elasticsearch.api_error(found.id, failure)
@@ -3523,6 +3628,7 @@ pub fn security_clone_api_key(req: SecurityCloneApiKeyRequest) -> SecurityCloneA
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Elasticsearch.SecurityCloneApiKey", method: "Elasticsearch/SecurityCloneApiKey", system: "elasticsearch-api", attributes: [("url.template", .Str("/_security/api_key/clone"))] })
+    if distilled.Telemetry.verbose() { op.tell([("refresh", distilled.told(req.refresh))], ["api_key"], ["api_key", "encoded"], []) }
     match move distilled.execute(op, to, call, { f => elasticsearch.api_match(f) }, { res, mode => distilled.json_body<SecurityCloneApiKeyResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail elasticsearch.api_error(found.id, failure)
@@ -3553,6 +3659,7 @@ pub fn security_clone_api_key1(req: SecurityCloneApiKey1Request) -> SecurityClon
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Elasticsearch.SecurityCloneApiKey1", method: "Elasticsearch/SecurityCloneApiKey1", system: "elasticsearch-api", attributes: [("url.template", .Str("/_security/api_key/clone"))] })
+    if distilled.Telemetry.verbose() { op.tell([("refresh", distilled.told(req.refresh))], ["api_key"], ["api_key"], []) }
     match move distilled.execute(op, to, call, { f => elasticsearch.api_match(f) }, { res, mode => distilled.json_body<SecurityCloneApiKey1Response>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail elasticsearch.api_error(found.id, failure)
@@ -3602,6 +3709,7 @@ pub fn simulate_ingest(req: SimulateIngestRequest) -> SimulateIngestResponse
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Get, target, body: content }
     let op = described(distilled.Operation { name: "Elasticsearch.SimulateIngest", method: "Elasticsearch/SimulateIngest", system: "elasticsearch-api", attributes: [("url.template", .Str("/_ingest/_simulate"))] })
+    if distilled.Telemetry.verbose() { op.tell([("pipeline", distilled.told(req.pipeline)), ("merge_type", distilled.told(req.merge_type))], ["filler_token"], ["filler_token"], []) }
     match move distilled.execute(op, to, call, { f => elasticsearch.api_match(f) }, { res, mode => distilled.json_body<SimulateIngestResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail elasticsearch.api_error(found.id, failure)
@@ -3651,6 +3759,7 @@ pub fn simulate_ingest1(req: SimulateIngest1Request) -> SimulateIngest1Response
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Elasticsearch.SimulateIngest1", method: "Elasticsearch/SimulateIngest1", system: "elasticsearch-api", attributes: [("url.template", .Str("/_ingest/_simulate"))] })
+    if distilled.Telemetry.verbose() { op.tell([("pipeline", distilled.told(req.pipeline)), ("merge_type", distilled.told(req.merge_type))], ["filler_token"], ["filler_token"], []) }
     match move distilled.execute(op, to, call, { f => elasticsearch.api_match(f) }, { res, mode => distilled.json_body<SimulateIngest1Response>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail elasticsearch.api_error(found.id, failure)
@@ -3702,6 +3811,7 @@ pub fn simulate_ingest2(req: SimulateIngest2Request) -> SimulateIngest2Response
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Get, target, body: content }
     let op = described(distilled.Operation { name: "Elasticsearch.SimulateIngest2", method: "Elasticsearch/SimulateIngest2", system: "elasticsearch-api", attributes: [("url.template", .Str("/_ingest/{index}/_simulate")), ("elasticsearch.index", .Str(req.index.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("index", distilled.to_value(req.index)), ("pipeline", distilled.told(req.pipeline)), ("merge_type", distilled.told(req.merge_type))], ["filler_token"], ["filler_token"], []) }
     match move distilled.execute(op, to, call, { f => elasticsearch.api_match(f) }, { res, mode => distilled.json_body<SimulateIngest2Response>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail elasticsearch.api_error(found.id, failure)
@@ -3753,6 +3863,7 @@ pub fn simulate_ingest3(req: SimulateIngest3Request) -> SimulateIngest3Response
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Elasticsearch.SimulateIngest3", method: "Elasticsearch/SimulateIngest3", system: "elasticsearch-api", attributes: [("url.template", .Str("/_ingest/{index}/_simulate")), ("elasticsearch.index", .Str(req.index.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("index", distilled.to_value(req.index)), ("pipeline", distilled.told(req.pipeline)), ("merge_type", distilled.told(req.merge_type))], ["filler_token"], ["filler_token"], []) }
     match move distilled.execute(op, to, call, { f => elasticsearch.api_match(f) }, { res, mode => distilled.json_body<SimulateIngest3Response>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail elasticsearch.api_error(found.id, failure)
@@ -3830,6 +3941,7 @@ pub fn snapshot_repository_verify_integrity(req: SnapshotRepositoryVerifyIntegri
     }
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Elasticsearch.SnapshotRepositoryVerifyIntegrity", method: "Elasticsearch/SnapshotRepositoryVerifyIntegrity", system: "elasticsearch-api", attributes: [("url.template", .Str("/_snapshot/{repository}/_verify_integrity")), ("elasticsearch.repository", .Str(req.repository.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("repository", distilled.to_value(req.repository)), ("blob_thread_pool_concurrency", distilled.told(req.blob_thread_pool_concurrency)), ("index_snapshot_verification_concurrency", distilled.told(req.index_snapshot_verification_concurrency)), ("index_verification_concurrency", distilled.told(req.index_verification_concurrency)), ("max_bytes_per_sec", distilled.told(req.max_bytes_per_sec)), ("max_failed_shard_snapshots", distilled.told(req.max_failed_shard_snapshots)), ("meta_thread_pool_concurrency", distilled.told(req.meta_thread_pool_concurrency)), ("snapshot_verification_concurrency", distilled.told(req.snapshot_verification_concurrency)), ("verify_blob_contents", distilled.told(req.verify_blob_contents))], [], [], []) }
     match move distilled.execute(op, to, call, { f => elasticsearch.api_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail elasticsearch.api_error(found.id, failure)
@@ -3848,6 +3960,7 @@ pub fn streams_status(req: StreamsStatusRequest) -> StreamsStatusResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Elasticsearch.StreamsStatus", method: "Elasticsearch/StreamsStatus", system: "elasticsearch-api", attributes: [("url.template", .Str("/_streams/status"))] })
+    if distilled.Telemetry.verbose() { op.tell([("master_timeout", distilled.told(req.master_timeout))], [], [], []) }
     match move distilled.execute(op, to, call, { f => elasticsearch.api_match(f) }, { res, mode => distilled.json_body<StreamsStatusResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail elasticsearch.api_error(found.id, failure)
@@ -3889,6 +4002,7 @@ pub fn tasks_cancel1(req: TasksCancel1Request) -> TasksTypesTaskListResponseBase
     }
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Elasticsearch.TasksCancel1", method: "Elasticsearch/TasksCancel1", system: "elasticsearch-api", attributes: [("url.template", .Str("/_tasks/{task_id}/_cancel")), ("elasticsearch.task_id", .Str(req.task_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("task_id", distilled.to_value(req.task_id)), ("actions", distilled.told(req.actions)), ("nodes", distilled.told(req.nodes)), ("parent_task_id", distilled.told(req.parent_task_id)), ("wait_for_completion", distilled.told(req.wait_for_completion))], [], [], []) }
     match move distilled.execute(op, to, call, { f => elasticsearch.api_match(f) }, { res, mode => distilled.json_body<TasksTypesTaskListResponseBase>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail elasticsearch.api_error(found.id, failure)

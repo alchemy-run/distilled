@@ -66,6 +66,7 @@ pub fn create_investigation_group(req: CreateInvestigationGroupInput) -> CreateI
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "AIOps.CreateInvestigationGroup", method: "AIOps/CreateInvestigationGroup", system: "aws-api", attributes: [("url.template", .Str("/investigationGroups"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_investigation_group_match(f) }, { res, mode => distilled.json_body<CreateInvestigationGroupOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -111,6 +112,7 @@ pub fn delete_investigation_group(req: DeleteInvestigationGroupRequest) -> ()
     distilled.push_label(mut target, "identifier", req.identifier)?
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "AIOps.DeleteInvestigationGroup", method: "AIOps/DeleteInvestigationGroup", system: "aws-api", attributes: [("url.template", .Str("/investigationGroups/{identifier}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("identifier", distilled.to_value(req.identifier))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_investigation_group_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -156,6 +158,7 @@ pub fn delete_investigation_group_policy(req: DeleteInvestigationGroupPolicyRequ
     target.push("/policy")
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "AIOps.DeleteInvestigationGroupPolicy", method: "AIOps/DeleteInvestigationGroupPolicy", system: "aws-api", attributes: [("url.template", .Str("/investigationGroups/{identifier}/policy"))] })
+    if distilled.Telemetry.verbose() { op.tell([("identifier", distilled.to_value(req.identifier))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_investigation_group_policy_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -199,6 +202,7 @@ pub fn get_investigation_group(req: GetInvestigationGroupRequest) -> GetInvestig
     distilled.push_label(mut target, "identifier", req.identifier)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "AIOps.GetInvestigationGroup", method: "AIOps/GetInvestigationGroup", system: "aws-api", attributes: [("url.template", .Str("/investigationGroups/{identifier}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("identifier", distilled.to_value(req.identifier))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_investigation_group_match(f) }, { res, mode => distilled.json_body<GetInvestigationGroupResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -245,6 +249,7 @@ pub fn get_investigation_group_policy(req: GetInvestigationGroupPolicyRequest) -
     target.push("/policy")
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "AIOps.GetInvestigationGroupPolicy", method: "AIOps/GetInvestigationGroupPolicy", system: "aws-api", attributes: [("url.template", .Str("/investigationGroups/{identifier}/policy"))] })
+    if distilled.Telemetry.verbose() { op.tell([("identifier", distilled.to_value(req.identifier))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_investigation_group_policy_match(f) }, { res, mode => distilled.json_body<GetInvestigationGroupPolicyResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -292,6 +297,7 @@ pub fn list_investigation_groups(req: ListInvestigationGroupsInput) -> ListInves
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "AIOps.ListInvestigationGroups", method: "AIOps/ListInvestigationGroups", system: "aws-api", attributes: [("url.template", .Str("/investigationGroups"))] })
+    if distilled.Telemetry.verbose() { op.tell([("nextToken", distilled.told_secret(req.next_token is .Some(_))), ("maxResults", distilled.told(req.max_results))], ["nextToken"], ["nextToken"], []) }
     match move distilled.execute(op, to, call, { f => list_investigation_groups_match(f) }, { res, mode => distilled.json_body<ListInvestigationGroupsOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -368,6 +374,7 @@ pub fn list_tags_for_resource(req: ListTagsForResourceRequest) -> ListTagsForRes
     distilled.push_label(mut target, "resourceArn", req.resource_arn)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "AIOps.ListTagsForResource", method: "AIOps/ListTagsForResource", system: "aws-api", attributes: [("url.template", .Str("/tags/{resourceArn}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("resourceArn", distilled.to_value(req.resource_arn))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_tags_for_resource_match(f) }, { res, mode => distilled.json_body<ListTagsForResourceOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -425,6 +432,7 @@ pub fn put_investigation_group_policy(req: PutInvestigationGroupPolicyRequest) -
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "AIOps.PutInvestigationGroupPolicy", method: "AIOps/PutInvestigationGroupPolicy", system: "aws-api", attributes: [("url.template", .Str("/investigationGroups/{identifier}/policy"))] })
+    if distilled.Telemetry.verbose() { op.tell([("identifier", distilled.to_value(req.identifier))], [], [], []) }
     match move distilled.execute(op, to, call, { f => put_investigation_group_policy_match(f) }, { res, mode => distilled.json_body<PutInvestigationGroupPolicyResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -477,6 +485,7 @@ pub fn tag_resource(req: TagResourceRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "AIOps.TagResource", method: "AIOps/TagResource", system: "aws-api", attributes: [("url.template", .Str("/tags/{resourceArn}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("resourceArn", distilled.to_value(req.resource_arn))], [], [], []) }
     match move distilled.execute(op, to, call, { f => tag_resource_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -519,6 +528,7 @@ pub fn untag_resource(req: UntagResourceRequest) -> ()
     for item in req.tag_keys { distilled.push_query(mut target, "tagKeys", item) }
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "AIOps.UntagResource", method: "AIOps/UntagResource", system: "aws-api", attributes: [("url.template", .Str("/tags/{resourceArn}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("resourceArn", distilled.to_value(req.resource_arn)), ("tagKeys", distilled.to_value(req.tag_keys))], [], [], []) }
     match move distilled.execute(op, to, call, { f => untag_resource_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -572,6 +582,7 @@ pub fn update_investigation_group(req: UpdateInvestigationGroupRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "AIOps.UpdateInvestigationGroup", method: "AIOps/UpdateInvestigationGroup", system: "aws-api", attributes: [("url.template", .Str("/investigationGroups/{identifier}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("identifier", distilled.to_value(req.identifier))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_investigation_group_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

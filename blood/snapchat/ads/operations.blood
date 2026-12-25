@@ -21,6 +21,7 @@ pub fn add_users_to_segment(req: AddUsersToSegmentRequest) -> Map<str, std.json.
     target.push("/users")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Snapchat.AddUsersToSegment", method: "SnapchatAds/AddUsersToSegment", system: "snapchat-api", attributes: [("url.template", .Str("/v1/segments/{segment_id}/users")), ("snapchat.segment_id", .Str(req.segment_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("segment_id", distilled.to_value(req.segment_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => snapchat.api_match(f) }, { res, mode => distilled.json_body<Map<str, std.json.Value>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail snapchat.api_error(found.id, failure)
@@ -40,6 +41,7 @@ pub fn audience_size_by_ad_squad_id(req: AudienceSizeByAdSquadIdRequest) -> Audi
     target.push("/audience_size_v2")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Snapchat.AudienceSizeByAdSquadId", method: "SnapchatAds/AudienceSizeByAdSquadId", system: "snapchat-api", attributes: [("url.template", .Str("/v1/adsquads/{ad_squad_id}/audience_size_v2")), ("snapchat.ad_squad_id", .Str(req.ad_squad_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("ad_squad_id", distilled.to_value(req.ad_squad_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => snapchat.api_match(f) }, { res, mode => distilled.json_body<AudienceSizeByAdSquadIdResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail snapchat.api_error(found.id, failure)
@@ -72,6 +74,7 @@ pub fn audience_size_by_ad_squad_spec(req: AudienceSizeByAdSquadSpecRequest) -> 
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Snapchat.AudienceSizeByAdSquadSpec", method: "SnapchatAds/AudienceSizeByAdSquadSpec", system: "snapchat-api", attributes: [("url.template", .Str("/v1/adaccounts/{ad_account_id}/audience_size_v2")), ("snapchat.ad_account_id", .Str(req.ad_account_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("ad_account_id", distilled.to_value(req.ad_account_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => snapchat.api_match(f) }, { res, mode => distilled.json_body<AudienceSizeByAdSquadSpecResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail snapchat.api_error(found.id, failure)
@@ -99,6 +102,7 @@ pub fn audience_size_by_targeting_spec(req: AudienceSizeByTargetingSpecRequest) 
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Snapchat.AudienceSizeByTargetingSpec", method: "SnapchatAds/AudienceSizeByTargetingSpec", system: "snapchat-api", attributes: [("url.template", .Str("/v1/adaccounts/{id}/audience_size")), ("snapchat.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => snapchat.api_match(f) }, { res, mode => distilled.json_body<AudienceSizeByTargetingSpecResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail snapchat.api_error(found.id, failure)
@@ -116,6 +120,7 @@ pub fn bid_estimate_by_ad_squad(req: BidEstimateByAdSquadRequest) -> BidEstimate
     target.push("/bid_estimate")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Snapchat.BidEstimateByAdSquad", method: "SnapchatAds/BidEstimateByAdSquad", system: "snapchat-api", attributes: [("url.template", .Str("/v1/adsquads/{id}/bid_estimate")), ("snapchat.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => snapchat.api_match(f) }, { res, mode => distilled.json_body<BidEstimateByAdSquadResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail snapchat.api_error(found.id, failure)
@@ -141,6 +146,7 @@ pub fn bid_estimate_by_targeting_spec(req: BidEstimateByTargetingSpecRequest) ->
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Snapchat.BidEstimateByTargetingSpec", method: "SnapchatAds/BidEstimateByTargetingSpec", system: "snapchat-api", attributes: [("url.template", .Str("/v1/adaccounts/{id}/bid_estimate")), ("snapchat.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => snapchat.api_match(f) }, { res, mode => distilled.json_body<BidEstimateByTargetingSpecResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail snapchat.api_error(found.id, failure)
@@ -162,6 +168,7 @@ pub fn check_target_cost(req: CheckTargetCostRequest) -> CheckTargetCostResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Snapchat.CheckTargetCost", method: "SnapchatAds/CheckTargetCost", system: "snapchat-api", attributes: [("url.template", .Str("/v1/adaccounts/{ad_account_id}/sbo_tcpa_eligibility")), ("snapchat.ad_account_id", .Str(req.ad_account_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("ad_account_id", distilled.to_value(req.ad_account_id)), ("optimization_goal", distilled.told(req.optimization_goal))], [], [], []) }
     match move distilled.execute(op, to, call, { f => snapchat.api_match(f) }, { res, mode => distilled.json_body<CheckTargetCostResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail snapchat.api_error(found.id, failure)
@@ -183,6 +190,7 @@ pub fn claim_media_by_ad_code(req: ClaimMediaByAdCodeRequest) -> ClaimMediaByAdC
     target.push("/claim_media_by_ad_code")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Snapchat.ClaimMediaByAdCode", method: "SnapchatAds/ClaimMediaByAdCode", system: "snapchat-api", attributes: [("url.template", .Str("/v1/adaccounts/{ad_account_id}/claim_media_by_ad_code")), ("snapchat.ad_account_id", .Str(req.ad_account_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("ad_account_id", distilled.to_value(req.ad_account_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => snapchat.api_match(f) }, { res, mode => distilled.json_body<ClaimMediaByAdCodeResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail snapchat.api_error(found.id, failure)
@@ -204,6 +212,7 @@ pub fn claim_media_by_snap_reference(req: ClaimMediaBySnapReferenceRequest) -> C
     }
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Snapchat.ClaimMediaBySnapReference", method: "SnapchatAds/ClaimMediaBySnapReference", system: "snapchat-api", attributes: [("url.template", .Str("/v1/adaccounts/{ad_account_id}/claim_media_by_snap_reference")), ("snapchat.ad_account_id", .Str(req.ad_account_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("ad_account_id", distilled.to_value(req.ad_account_id)), ("snap_id", distilled.told(req.snap_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => snapchat.api_match(f) }, { res, mode => distilled.json_body<ClaimMediaBySnapReferenceResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail snapchat.api_error(found.id, failure)
@@ -227,6 +236,7 @@ pub fn combine_snaps(req: CombineSnapsRequest) -> CombineSnapsResponse
     }
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Snapchat.CombineSnaps", method: "SnapchatAds/CombineSnaps", system: "snapchat-api", attributes: [("url.template", .Str("/v1/adaccounts/{ad_account_id}/combine_snaps")), ("snapchat.ad_account_id", .Str(req.ad_account_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("ad_account_id", distilled.to_value(req.ad_account_id)), ("tagged_profile_id", distilled.told(req.tagged_profile_id)), ("snap_ids", distilled.told(req.snap_ids))], [], [], []) }
     match move distilled.execute(op, to, call, { f => snapchat.api_match(f) }, { res, mode => distilled.json_body<CombineSnapsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail snapchat.api_error(found.id, failure)
@@ -251,6 +261,7 @@ pub fn copy_media(req: CopyMediaRequest) -> CopyMediaResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Snapchat.CopyMedia", method: "SnapchatAds/CopyMedia", system: "snapchat-api", attributes: [("url.template", .Str("/v1/adaccounts/{destination_ad_account_id}/media_copy")), ("snapchat.destination_ad_account_id", .Str(req.destination_ad_account_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("destination_ad_account_id", distilled.to_value(req.destination_ad_account_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => snapchat.api_match(f) }, { res, mode => distilled.json_body<CopyMediaResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail snapchat.api_error(found.id, failure)
@@ -274,6 +285,7 @@ pub fn create_ad(req: CreateAdRequest) -> CreateAdResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Snapchat.CreateAd", method: "SnapchatAds/CreateAd", system: "snapchat-api", attributes: [("url.template", .Str("/v1/adsquads/{ad_squad_id}/ads")), ("snapchat.ad_squad_id", .Str(req.ad_squad_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("ad_squad_id", distilled.to_value(req.ad_squad_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => snapchat.api_match(f) }, { res, mode => distilled.json_body<CreateAdResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail snapchat.api_error(found.id, failure)
@@ -300,6 +312,7 @@ pub fn create_ad_account(req: CreateAdAccountRequest) -> CreateAdAccountResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Snapchat.CreateAdAccount", method: "SnapchatAds/CreateAdAccount", system: "snapchat-api", attributes: [("url.template", .Str("/v1/organizations/{organization_id}/adaccounts")), ("snapchat.organization_id", .Str(req.organization_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("organization_id", distilled.to_value(req.organization_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => snapchat.api_match(f) }, { res, mode => distilled.json_body<CreateAdAccountResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail snapchat.api_error(found.id, failure)
@@ -325,6 +338,7 @@ pub fn create_ad_account_role(req: CreateAdAccountRoleRequest) -> CreateAdAccoun
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Snapchat.CreateAdAccountRole", method: "SnapchatAds/CreateAdAccountRole", system: "snapchat-api", attributes: [("url.template", .Str("/v1/adaccounts/{ad_account_id}/roles")), ("snapchat.ad_account_id", .Str(req.ad_account_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("ad_account_id", distilled.to_value(req.ad_account_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => snapchat.api_match(f) }, { res, mode => distilled.json_body<CreateAdAccountRoleResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail snapchat.api_error(found.id, failure)
@@ -350,6 +364,7 @@ pub fn create_ad_squad(req: CreateAdSquadRequest) -> CreateAdSquadResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Snapchat.CreateAdSquad", method: "SnapchatAds/CreateAdSquad", system: "snapchat-api", attributes: [("url.template", .Str("/v1/campaigns/{campaign_id}/adsquads")), ("snapchat.campaign_id", .Str(req.campaign_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("campaign_id", distilled.to_value(req.campaign_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => snapchat.api_match(f) }, { res, mode => distilled.json_body<CreateAdSquadResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail snapchat.api_error(found.id, failure)
@@ -379,6 +394,7 @@ pub fn create_ad_squad_outcome_estimate(req: CreateAdSquadOutcomeEstimateRequest
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Snapchat.CreateAdSquadOutcomeEstimate", method: "SnapchatAds/CreateAdSquadOutcomeEstimate", system: "snapchat-api", attributes: [("url.template", .Str("/v1/adaccounts/{ad_account_id}/ad_squad_outcome_estimates_v2")), ("snapchat.ad_account_id", .Str(req.ad_account_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("ad_account_id", distilled.to_value(req.ad_account_id)), ("has_no_ads", distilled.told(req.has_no_ads)), ("source_currency", distilled.told(req.source_currency))], [], [], []) }
     match move distilled.execute(op, to, call, { f => snapchat.api_match(f) }, { res, mode => distilled.json_body<CreateAdSquadOutcomeEstimateResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail snapchat.api_error(found.id, failure)
@@ -401,6 +417,7 @@ pub fn create_app_custom_conversion(req: CreateAppCustomConversionRequest) -> Cr
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Snapchat.CreateAppCustomConversion", method: "SnapchatAds/CreateAppCustomConversion", system: "snapchat-api", attributes: [("url.template", .Str("/v1/mobile_apps/{app_id}/custom_conversions")), ("snapchat.app_id", .Str(req.app_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("app_id", distilled.to_value(req.app_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => snapchat.api_match(f) }, { res, mode => distilled.json_body<CreateAppCustomConversionResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail snapchat.api_error(found.id, failure)
@@ -425,6 +442,7 @@ pub fn create_audience_segment(req: CreateAudienceSegmentRequest) -> CreateAudie
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Snapchat.CreateAudienceSegment", method: "SnapchatAds/CreateAudienceSegment", system: "snapchat-api", attributes: [("url.template", .Str("/v1/adaccounts/{ad_account_id}/segments")), ("snapchat.ad_account_id", .Str(req.ad_account_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("ad_account_id", distilled.to_value(req.ad_account_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => snapchat.api_match(f) }, { res, mode => distilled.json_body<CreateAudienceSegmentResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail snapchat.api_error(found.id, failure)
@@ -464,6 +482,7 @@ pub fn create_automated_rule(req: CreateAutomatedRuleRequest) -> CreateAutomated
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Snapchat.CreateAutomatedRule", method: "SnapchatAds/CreateAutomatedRule", system: "snapchat-api", attributes: [("url.template", .Str("/v1/adaccounts/{ad_account_id}/smart-rules")), ("snapchat.ad_account_id", .Str(req.ad_account_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("ad_account_id", distilled.to_value(req.ad_account_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => snapchat.api_match(f) }, { res, mode => distilled.json_body<CreateAutomatedRuleResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail snapchat.api_error(found.id, failure)
@@ -486,6 +505,7 @@ pub fn create_billing_center(req: CreateBillingCenterRequest) -> CreateBillingCe
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Snapchat.CreateBillingCenter", method: "SnapchatAds/CreateBillingCenter", system: "snapchat-api", attributes: [("url.template", .Str("/v1/organizations/{organization_id}/billingcenters")), ("snapchat.organization_id", .Str(req.organization_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("organization_id", distilled.to_value(req.organization_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => snapchat.api_match(f) }, { res, mode => distilled.json_body<CreateBillingCenterResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail snapchat.api_error(found.id, failure)
@@ -508,6 +528,7 @@ pub fn create_campaign(req: CreateCampaignRequest) -> CreateCampaignResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Snapchat.CreateCampaign", method: "SnapchatAds/CreateCampaign", system: "snapchat-api", attributes: [("url.template", .Str("/v1/adaccounts/{ad_account_id}/campaigns")), ("snapchat.ad_account_id", .Str(req.ad_account_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("ad_account_id", distilled.to_value(req.ad_account_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => snapchat.api_match(f) }, { res, mode => distilled.json_body<CreateCampaignResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail snapchat.api_error(found.id, failure)
@@ -531,6 +552,7 @@ pub fn create_catalog(req: CreateCatalogRequest) -> CreateCatalogResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Snapchat.CreateCatalog", method: "SnapchatAds/CreateCatalog", system: "snapchat-api", attributes: [("url.template", .Str("/v1/organizations/{organization_id}/catalogs")), ("snapchat.organization_id", .Str(req.organization_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("organization_id", distilled.to_value(req.organization_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => snapchat.api_match(f) }, { res, mode => distilled.json_body<CreateCatalogResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail snapchat.api_error(found.id, failure)
@@ -555,6 +577,7 @@ pub fn create_catalog_role(req: CreateCatalogRoleRequest) -> CreateCatalogRoleRe
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Snapchat.CreateCatalogRole", method: "SnapchatAds/CreateCatalogRole", system: "snapchat-api", attributes: [("url.template", .Str("/v1/catalogs/{catalog_id}/roles")), ("snapchat.catalog_id", .Str(req.catalog_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("catalog_id", distilled.to_value(req.catalog_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => snapchat.api_match(f) }, { res, mode => distilled.json_body<CreateCatalogRoleResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail snapchat.api_error(found.id, failure)
@@ -577,6 +600,7 @@ pub fn create_creative(req: CreateCreativeRequest) -> CreateCreativeResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Snapchat.CreateCreative", method: "SnapchatAds/CreateCreative", system: "snapchat-api", attributes: [("url.template", .Str("/v1/adaccounts/{ad_account_id}/creatives")), ("snapchat.ad_account_id", .Str(req.ad_account_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("ad_account_id", distilled.to_value(req.ad_account_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => snapchat.api_match(f) }, { res, mode => distilled.json_body<CreateCreativeResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail snapchat.api_error(found.id, failure)
@@ -603,6 +627,7 @@ pub fn create_creative_elements(req: CreateCreativeElementsRequest) -> CreateCre
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Snapchat.CreateCreativeElements", method: "SnapchatAds/CreateCreativeElements", system: "snapchat-api", attributes: [("url.template", .Str("/v1/adaccounts/{ad_account_id}/creative_elements")), ("snapchat.ad_account_id", .Str(req.ad_account_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("ad_account_id", distilled.to_value(req.ad_account_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => snapchat.api_match(f) }, { res, mode => distilled.json_body<CreateCreativeElementsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail snapchat.api_error(found.id, failure)
@@ -626,6 +651,7 @@ pub fn create_dynamic_template(req: CreateDynamicTemplateRequest) -> CreateDynam
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Snapchat.CreateDynamicTemplate", method: "SnapchatAds/CreateDynamicTemplate", system: "snapchat-api", attributes: [("url.template", .Str("/v1/adaccounts/{ad_account_id}/dynamic_templates")), ("snapchat.ad_account_id", .Str(req.ad_account_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("ad_account_id", distilled.to_value(req.ad_account_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => snapchat.api_match(f) }, { res, mode => distilled.json_body<CreateDynamicTemplateResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail snapchat.api_error(found.id, failure)
@@ -643,6 +669,7 @@ pub fn create_event_details_entity(req: CreateEventDetailsEntityRequest) -> Crea
     target.push("/event_details")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Snapchat.CreateEventDetailsEntity", method: "SnapchatAds/CreateEventDetailsEntity", system: "snapchat-api", attributes: [("url.template", .Str("/v1/adaccounts/{ad_account_id}/event_details")), ("snapchat.ad_account_id", .Str(req.ad_account_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("ad_account_id", distilled.to_value(req.ad_account_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => snapchat.api_match(f) }, { res, mode => distilled.json_body<CreateEventDetailsEntityResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail snapchat.api_error(found.id, failure)
@@ -672,6 +699,7 @@ pub fn create_feed_upload(req: CreateFeedUploadRequest) -> CreateFeedUploadRespo
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Snapchat.CreateFeedUpload", method: "SnapchatAds/CreateFeedUpload", system: "snapchat-api", attributes: [("url.template", .Str("/v1/product_feeds/{product_feed_id}/feed_uploads")), ("snapchat.product_feed_id", .Str(req.product_feed_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("product_feed_id", distilled.to_value(req.product_feed_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => snapchat.api_match(f) }, { res, mode => distilled.json_body<CreateFeedUploadResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail snapchat.api_error(found.id, failure)
@@ -698,6 +726,7 @@ pub fn create_interaction_zone(req: CreateInteractionZoneRequest) -> CreateInter
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Snapchat.CreateInteractionZone", method: "SnapchatAds/CreateInteractionZone", system: "snapchat-api", attributes: [("url.template", .Str("/v1/adaccounts/{ad_account_id}/interaction_zones")), ("snapchat.ad_account_id", .Str(req.ad_account_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("ad_account_id", distilled.to_value(req.ad_account_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => snapchat.api_match(f) }, { res, mode => distilled.json_body<CreateInteractionZoneResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail snapchat.api_error(found.id, failure)
@@ -718,6 +747,7 @@ pub fn create_lead_gen_report(req: CreateLeadGenReportRequest) -> CreateLeadGenR
     target.push("/leads_report")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Snapchat.CreateLeadGenReport", method: "SnapchatAds/CreateLeadGenReport", system: "snapchat-api", attributes: [("url.template", .Str("/v1/adaccounts/{ad_account_id}/leads_report")), ("snapchat.ad_account_id", .Str(req.ad_account_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("ad_account_id", distilled.to_value(req.ad_account_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => snapchat.api_match(f) }, { res, mode => distilled.json_body<CreateLeadGenReportResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail snapchat.api_error(found.id, failure)
@@ -745,6 +775,7 @@ pub fn create_media(req: CreateMediaRequest) -> CreateMediaResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Snapchat.CreateMedia", method: "SnapchatAds/CreateMedia", system: "snapchat-api", attributes: [("url.template", .Str("/v1/adaccounts/{ad_account_id}/media")), ("snapchat.ad_account_id", .Str(req.ad_account_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("ad_account_id", distilled.to_value(req.ad_account_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => snapchat.api_match(f) }, { res, mode => distilled.json_body<CreateMediaResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail snapchat.api_error(found.id, failure)
@@ -772,6 +803,7 @@ pub fn create_member(req: CreateMemberRequest) -> CreateMemberResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Snapchat.CreateMember", method: "SnapchatAds/CreateMember", system: "snapchat-api", attributes: [("url.template", .Str("/v1/organizations/{organization_id}/members")), ("snapchat.organization_id", .Str(req.organization_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("organization_id", distilled.to_value(req.organization_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => snapchat.api_match(f) }, { res, mode => distilled.json_body<CreateMemberResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail snapchat.api_error(found.id, failure)
@@ -796,6 +828,7 @@ pub fn create_organization_role(req: CreateOrganizationRoleRequest) -> CreateOrg
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Snapchat.CreateOrganizationRole", method: "SnapchatAds/CreateOrganizationRole", system: "snapchat-api", attributes: [("url.template", .Str("/v1/organizations/{organization_id}/roles")), ("snapchat.organization_id", .Str(req.organization_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("organization_id", distilled.to_value(req.organization_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => snapchat.api_match(f) }, { res, mode => distilled.json_body<CreateOrganizationRoleResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail snapchat.api_error(found.id, failure)
@@ -821,6 +854,7 @@ pub fn create_pixel_custom_conversion(req: CreatePixelCustomConversionRequest) -
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Snapchat.CreatePixelCustomConversion", method: "SnapchatAds/CreatePixelCustomConversion", system: "snapchat-api", attributes: [("url.template", .Str("/v1/pixels/{pixel_id}/custom_conversions")), ("snapchat.pixel_id", .Str(req.pixel_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("pixel_id", distilled.to_value(req.pixel_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => snapchat.api_match(f) }, { res, mode => distilled.json_body<CreatePixelCustomConversionResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail snapchat.api_error(found.id, failure)
@@ -838,6 +872,7 @@ pub fn create_product_feed(req: CreateProductFeedRequest) -> Map<str, std.json.V
     target.push("/product_feeds")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Snapchat.CreateProductFeed", method: "SnapchatAds/CreateProductFeed", system: "snapchat-api", attributes: [("url.template", .Str("/v1/catalogs/{catalog_id}/product_feeds")), ("snapchat.catalog_id", .Str(req.catalog_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("catalog_id", distilled.to_value(req.catalog_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => snapchat.api_match(f) }, { res, mode => distilled.json_body<Map<str, std.json.Value>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail snapchat.api_error(found.id, failure)
@@ -861,6 +896,7 @@ pub fn create_product_set(req: CreateProductSetRequest) -> CreateProductSetRespo
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Snapchat.CreateProductSet", method: "SnapchatAds/CreateProductSet", system: "snapchat-api", attributes: [("url.template", .Str("/v1/catalogs/{catalog_id}/product_sets")), ("snapchat.catalog_id", .Str(req.catalog_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("catalog_id", distilled.to_value(req.catalog_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => snapchat.api_match(f) }, { res, mode => distilled.json_body<CreateProductSetResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail snapchat.api_error(found.id, failure)
@@ -877,6 +913,7 @@ pub fn create_reserved_forecast(req: CreateReservedForecastRequest) -> Map<str, 
     target.push("/reserved_forecasting")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Snapchat.CreateReservedForecast", method: "SnapchatAds/CreateReservedForecast", system: "snapchat-api", attributes: [("url.template", .Str("/v1/adaccounts/{ad_account_id}/reserved_forecasting")), ("snapchat.ad_account_id", .Str(req.ad_account_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("ad_account_id", distilled.to_value(req.ad_account_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => snapchat.api_match(f) }, { res, mode => distilled.json_body<Map<str, std.json.Value>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail snapchat.api_error(found.id, failure)
@@ -895,6 +932,7 @@ pub fn delete_ad(req: DeleteAdRequest) -> DeleteAdResponse
     }
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Snapchat.DeleteAd", method: "SnapchatAds/DeleteAd", system: "snapchat-api", attributes: [("url.template", .Str("/v1/ads/{ad_id}")), ("snapchat.ad_id", .Str(req.ad_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("ad_id", distilled.to_value(req.ad_id)), ("id", distilled.told(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => snapchat.api_match(f) }, { res, mode => distilled.json_body<DeleteAdResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail snapchat.api_error(found.id, failure)
@@ -914,6 +952,7 @@ pub fn delete_ad_squad(req: DeleteAdSquadRequest) -> DeleteAdSquadResponse
     }
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Snapchat.DeleteAdSquad", method: "SnapchatAds/DeleteAdSquad", system: "snapchat-api", attributes: [("url.template", .Str("/v1/adsquads/{id}")), ("snapchat.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("return_placement_v2", distilled.told(req.return_placement_v2))], [], [], []) }
     match move distilled.execute(op, to, call, { f => snapchat.api_match(f) }, { res, mode => distilled.json_body<DeleteAdSquadResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail snapchat.api_error(found.id, failure)
@@ -931,6 +970,7 @@ pub fn delete_audience_segment(req: DeleteAudienceSegmentRequest) -> DeleteAudie
     distilled.push_label(mut target, "segment_id", req.segment_id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Snapchat.DeleteAudienceSegment", method: "SnapchatAds/DeleteAudienceSegment", system: "snapchat-api", attributes: [("url.template", .Str("/v1/segments/{segment_id}")), ("snapchat.segment_id", .Str(req.segment_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("segment_id", distilled.to_value(req.segment_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => snapchat.api_match(f) }, { res, mode => distilled.json_body<DeleteAudienceSegmentResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail snapchat.api_error(found.id, failure)
@@ -952,6 +992,7 @@ pub fn delete_automated_rule(req: DeleteAutomatedRuleRequest) -> DeleteAutomated
     distilled.push_label(mut target, "rule_id", req.rule_id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Snapchat.DeleteAutomatedRule", method: "SnapchatAds/DeleteAutomatedRule", system: "snapchat-api", attributes: [("url.template", .Str("/v1/adaccounts/{ad_account_id}/smart-rules/{rule_id}")), ("snapchat.ad_account_id", .Str(req.ad_account_id.clone())), ("snapchat.rule_id", .Str(req.rule_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("ad_account_id", distilled.to_value(req.ad_account_id)), ("rule_id", distilled.to_value(req.rule_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => snapchat.api_match(f) }, { res, mode => distilled.json_body<DeleteAutomatedRuleResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail snapchat.api_error(found.id, failure)
@@ -968,6 +1009,7 @@ pub fn delete_campaign(req: DeleteCampaignRequest) -> DeleteCampaignResponse
     distilled.push_label(mut target, "id", req.id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Snapchat.DeleteCampaign", method: "SnapchatAds/DeleteCampaign", system: "snapchat-api", attributes: [("url.template", .Str("/v1/campaigns/{id}")), ("snapchat.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => snapchat.api_match(f) }, { res, mode => distilled.json_body<DeleteCampaignResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail snapchat.api_error(found.id, failure)
@@ -984,6 +1026,7 @@ pub fn delete_catalog(req: DeleteCatalogRequest) -> DeleteCatalogResponse
     distilled.push_label(mut target, "catalog_id", req.catalog_id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Snapchat.DeleteCatalog", method: "SnapchatAds/DeleteCatalog", system: "snapchat-api", attributes: [("url.template", .Str("/v1/catalogs/{catalog_id}")), ("snapchat.catalog_id", .Str(req.catalog_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("catalog_id", distilled.to_value(req.catalog_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => snapchat.api_match(f) }, { res, mode => distilled.json_body<DeleteCatalogResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail snapchat.api_error(found.id, failure)
@@ -999,6 +1042,7 @@ pub fn delete_custom_conversion(req: DeleteCustomConversionRequest) -> DeleteCus
     distilled.push_label(mut target, "custom_conversion_id", req.custom_conversion_id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Snapchat.DeleteCustomConversion", method: "SnapchatAds/DeleteCustomConversion", system: "snapchat-api", attributes: [("url.template", .Str("/v1/custom_conversions/{custom_conversion_id}")), ("snapchat.custom_conversion_id", .Str(req.custom_conversion_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("custom_conversion_id", distilled.to_value(req.custom_conversion_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => snapchat.api_match(f) }, { res, mode => distilled.json_body<DeleteCustomConversionResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail snapchat.api_error(found.id, failure)
@@ -1017,6 +1061,7 @@ pub fn delete_event_details_entity(req: DeleteEventDetailsEntityRequest) -> Dele
     distilled.push_label(mut target, "event_details_id", req.event_details_id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Snapchat.DeleteEventDetailsEntity", method: "SnapchatAds/DeleteEventDetailsEntity", system: "snapchat-api", attributes: [("url.template", .Str("/v1/event_details/{event_details_id}")), ("snapchat.event_details_id", .Str(req.event_details_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("event_details_id", distilled.to_value(req.event_details_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => snapchat.api_match(f) }, { res, mode => distilled.json_body<DeleteEventDetailsEntityResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail snapchat.api_error(found.id, failure)
@@ -1033,6 +1078,7 @@ pub fn delete_member(req: DeleteMemberRequest) -> DeleteMemberResponse
     distilled.push_label(mut target, "member_id", req.member_id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Snapchat.DeleteMember", method: "SnapchatAds/DeleteMember", system: "snapchat-api", attributes: [("url.template", .Str("/v1/members/{member_id}")), ("snapchat.member_id", .Str(req.member_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("member_id", distilled.to_value(req.member_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => snapchat.api_match(f) }, { res, mode => distilled.json_body<DeleteMemberResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail snapchat.api_error(found.id, failure)
@@ -1048,6 +1094,7 @@ pub fn delete_product_feed(req: DeleteProductFeedRequest) -> DeleteProductFeedRe
     distilled.push_label(mut target, "product_feed_id", req.product_feed_id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Snapchat.DeleteProductFeed", method: "SnapchatAds/DeleteProductFeed", system: "snapchat-api", attributes: [("url.template", .Str("/v1/product_feeds/{product_feed_id}")), ("snapchat.product_feed_id", .Str(req.product_feed_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("product_feed_id", distilled.to_value(req.product_feed_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => snapchat.api_match(f) }, { res, mode => distilled.json_body<DeleteProductFeedResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail snapchat.api_error(found.id, failure)
@@ -1064,6 +1111,7 @@ pub fn delete_product_set(req: DeleteProductSetRequest) -> DeleteProductSetRespo
     distilled.push_label(mut target, "product_set_id", req.product_set_id)?
     let call = distilled.Call { method: http.Method.Put, target }
     let op = described(distilled.Operation { name: "Snapchat.DeleteProductSet", method: "SnapchatAds/DeleteProductSet", system: "snapchat-api", attributes: [("url.template", .Str("/v1/product_sets/{product_set_id}")), ("snapchat.product_set_id", .Str(req.product_set_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("product_set_id", distilled.to_value(req.product_set_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => snapchat.api_match(f) }, { res, mode => distilled.json_body<DeleteProductSetResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail snapchat.api_error(found.id, failure)
@@ -1081,6 +1129,7 @@ pub fn delete_role(req: DeleteRoleRequest) -> DeleteRoleResponse
     distilled.push_label(mut target, "role_id", req.role_id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Snapchat.DeleteRole", method: "SnapchatAds/DeleteRole", system: "snapchat-api", attributes: [("url.template", .Str("/v1/roles/{role_id}")), ("snapchat.role_id", .Str(req.role_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("role_id", distilled.to_value(req.role_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => snapchat.api_match(f) }, { res, mode => distilled.json_body<DeleteRoleResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail snapchat.api_error(found.id, failure)
@@ -1098,6 +1147,7 @@ pub fn extract_snap_id(req: ExtractSnapIdRequest) -> ExtractSnapIdResponse
     distilled.push_query(mut target, "short_url_code", req.short_url_code)
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Snapchat.ExtractSnapId", method: "SnapchatAds/ExtractSnapId", system: "snapchat-api", attributes: [("url.template", .Str("/v1/tools/extract_snap_id"))] })
+    if distilled.Telemetry.verbose() { op.tell([("url", distilled.to_value(req.url)), ("short_url_code", distilled.to_value(req.short_url_code))], [], [], []) }
     match move distilled.execute(op, to, call, { f => snapchat.api_match(f) }, { res, mode => distilled.json_body<ExtractSnapIdResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail snapchat.api_error(found.id, failure)
@@ -1121,6 +1171,7 @@ pub fn fetch_ads(req: FetchAdsRequest) -> FetchAdsResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Snapchat.FetchAds", method: "SnapchatAds/FetchAds", system: "snapchat-api", attributes: [("url.template", .Str("/v1/adaccounts/{ad_account_id}/get_ads_by_ids")), ("snapchat.ad_account_id", .Str(req.ad_account_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("ad_account_id", distilled.to_value(req.ad_account_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => snapchat.api_match(f) }, { res, mode => distilled.json_body<FetchAdsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail snapchat.api_error(found.id, failure)
@@ -1144,6 +1195,7 @@ pub fn fetch_ad_squads(req: FetchAdSquadsRequest) -> FetchAdSquadsResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Snapchat.FetchAdSquads", method: "SnapchatAds/FetchAdSquads", system: "snapchat-api", attributes: [("url.template", .Str("/v1/adaccounts/{ad_account_id}/get_adsquads_by_ids")), ("snapchat.ad_account_id", .Str(req.ad_account_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("ad_account_id", distilled.to_value(req.ad_account_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => snapchat.api_match(f) }, { res, mode => distilled.json_body<FetchAdSquadsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail snapchat.api_error(found.id, failure)
@@ -1174,6 +1226,7 @@ pub fn fetch_ad_squads_under_ad_account(req: FetchAdSquadsUnderAdAccountRequest)
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Snapchat.FetchAdSquadsUnderAdAccount", method: "SnapchatAds/FetchAdSquadsUnderAdAccount", system: "snapchat-api", attributes: [("url.template", .Str("/v1/adaccounts/{ad_account_id}/adsquads")), ("snapchat.ad_account_id", .Str(req.ad_account_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("ad_account_id", distilled.to_value(req.ad_account_id)), ("limit", distilled.told(req.limit)), ("sort", distilled.told(req.sort)), ("return_placement_v2", distilled.told(req.return_placement_v2)), ("read_deleted_entities", distilled.told(req.read_deleted_entities))], [], [], []) }
     match move distilled.execute(op, to, call, { f => snapchat.api_match(f) }, { res, mode => distilled.json_body<FetchAdSquadsUnderAdAccountResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail snapchat.api_error(found.id, failure)
@@ -1201,6 +1254,7 @@ pub fn fetch_ad_squads_under_campaign(req: FetchAdSquadsUnderCampaignRequest) ->
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Snapchat.FetchAdSquadsUnderCampaign", method: "SnapchatAds/FetchAdSquadsUnderCampaign", system: "snapchat-api", attributes: [("url.template", .Str("/v1/campaigns/{campaign_id}/adsquads")), ("snapchat.campaign_id", .Str(req.campaign_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("campaign_id", distilled.to_value(req.campaign_id)), ("limit", distilled.told(req.limit)), ("sort", distilled.told(req.sort)), ("return_placement_v2", distilled.told(req.return_placement_v2))], [], [], []) }
     match move distilled.execute(op, to, call, { f => snapchat.api_match(f) }, { res, mode => distilled.json_body<FetchAdSquadsUnderCampaignResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail snapchat.api_error(found.id, failure)
@@ -1224,6 +1278,7 @@ pub fn fetch_campaigns(req: FetchCampaignsRequest) -> FetchCampaignsResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Snapchat.FetchCampaigns", method: "SnapchatAds/FetchCampaigns", system: "snapchat-api", attributes: [("url.template", .Str("/v1/adaccounts/{ad_account_id}/get_campaigns_by_ids")), ("snapchat.ad_account_id", .Str(req.ad_account_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("ad_account_id", distilled.to_value(req.ad_account_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => snapchat.api_match(f) }, { res, mode => distilled.json_body<FetchCampaignsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail snapchat.api_error(found.id, failure)
@@ -1254,6 +1309,7 @@ pub fn fetch_campaigns_under_ad_account(req: FetchCampaignsUnderAdAccountRequest
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Snapchat.FetchCampaignsUnderAdAccount", method: "SnapchatAds/FetchCampaignsUnderAdAccount", system: "snapchat-api", attributes: [("url.template", .Str("/v1/adaccounts/{ad_account_id}/campaigns")), ("snapchat.ad_account_id", .Str(req.ad_account_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("ad_account_id", distilled.to_value(req.ad_account_id)), ("limit", distilled.told(req.limit)), ("sort", distilled.told(req.sort)), ("read_deleted_entities", distilled.told(req.read_deleted_entities)), ("cursor", distilled.told(req.cursor))], [], [], []) }
     match move distilled.execute(op, to, call, { f => snapchat.api_match(f) }, { res, mode => distilled.json_body<FetchCampaignsUnderAdAccountResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail snapchat.api_error(found.id, failure)
@@ -1274,6 +1330,7 @@ pub fn fetch_change_logs_for_ad(req: FetchChangeLogsForAdRequest) -> FetchChange
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Snapchat.FetchChangeLogsForAd", method: "SnapchatAds/FetchChangeLogsForAd", system: "snapchat-api", attributes: [("url.template", .Str("/v1/ads/{ad_id}/external_changelogs")), ("snapchat.ad_id", .Str(req.ad_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("ad_id", distilled.to_value(req.ad_id)), ("limit", distilled.told(req.limit))], [], [], []) }
     match move distilled.execute(op, to, call, { f => snapchat.api_match(f) }, { res, mode => distilled.json_body<FetchChangeLogsForAdResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail snapchat.api_error(found.id, failure)
@@ -1294,6 +1351,7 @@ pub fn fetch_change_logs_for_adsquad(req: FetchChangeLogsForAdsquadRequest) -> F
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Snapchat.FetchChangeLogsForAdsquad", method: "SnapchatAds/FetchChangeLogsForAdsquad", system: "snapchat-api", attributes: [("url.template", .Str("/v1/adsquads/{adsquad_id}/external_changelogs")), ("snapchat.adsquad_id", .Str(req.adsquad_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("adsquad_id", distilled.to_value(req.adsquad_id)), ("limit", distilled.told(req.limit))], [], [], []) }
     match move distilled.execute(op, to, call, { f => snapchat.api_match(f) }, { res, mode => distilled.json_body<FetchChangeLogsForAdsquadResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail snapchat.api_error(found.id, failure)
@@ -1314,6 +1372,7 @@ pub fn fetch_change_logs_for_campaign(req: FetchChangeLogsForCampaignRequest) ->
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Snapchat.FetchChangeLogsForCampaign", method: "SnapchatAds/FetchChangeLogsForCampaign", system: "snapchat-api", attributes: [("url.template", .Str("/v1/campaigns/{campaign_id}/external_changelogs")), ("snapchat.campaign_id", .Str(req.campaign_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("campaign_id", distilled.to_value(req.campaign_id)), ("limit", distilled.told(req.limit))], [], [], []) }
     match move distilled.execute(op, to, call, { f => snapchat.api_match(f) }, { res, mode => distilled.json_body<FetchChangeLogsForCampaignResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail snapchat.api_error(found.id, failure)
@@ -1334,6 +1393,7 @@ pub fn fetch_change_logs_for_creative(req: FetchChangeLogsForCreativeRequest) ->
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Snapchat.FetchChangeLogsForCreative", method: "SnapchatAds/FetchChangeLogsForCreative", system: "snapchat-api", attributes: [("url.template", .Str("/v1/creatives/{creative_id}/external_changelogs")), ("snapchat.creative_id", .Str(req.creative_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("creative_id", distilled.to_value(req.creative_id)), ("limit", distilled.told(req.limit))], [], [], []) }
     match move distilled.execute(op, to, call, { f => snapchat.api_match(f) }, { res, mode => distilled.json_body<FetchChangeLogsForCreativeResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail snapchat.api_error(found.id, failure)
@@ -1354,6 +1414,7 @@ pub fn fetch_change_logs_for_dynamic_template(req: FetchChangeLogsForDynamicTemp
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Snapchat.FetchChangeLogsForDynamicTemplate", method: "SnapchatAds/FetchChangeLogsForDynamicTemplate", system: "snapchat-api", attributes: [("url.template", .Str("/v1/dynamic_templates/{dynamic_template_id}/external_changelogs")), ("snapchat.dynamic_template_id", .Str(req.dynamic_template_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("dynamic_template_id", distilled.to_value(req.dynamic_template_id)), ("limit", distilled.told(req.limit))], [], [], []) }
     match move distilled.execute(op, to, call, { f => snapchat.api_match(f) }, { res, mode => distilled.json_body<FetchChangeLogsForDynamicTemplateResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail snapchat.api_error(found.id, failure)
@@ -1377,6 +1438,7 @@ pub fn fetch_creatives(req: FetchCreativesRequest) -> FetchCreativesResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Snapchat.FetchCreatives", method: "SnapchatAds/FetchCreatives", system: "snapchat-api", attributes: [("url.template", .Str("/v1/adaccounts/{ad_account_id}/get_creatives_by_ids")), ("snapchat.ad_account_id", .Str(req.ad_account_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("ad_account_id", distilled.to_value(req.ad_account_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => snapchat.api_match(f) }, { res, mode => distilled.json_body<FetchCreativesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail snapchat.api_error(found.id, failure)
@@ -1410,6 +1472,7 @@ pub fn fetch_lead_gen_report(req: FetchLeadGenReportRequest) -> FetchLeadGenRepo
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Snapchat.FetchLeadGenReport", method: "SnapchatAds/FetchLeadGenReport", system: "snapchat-api", attributes: [("url.template", .Str("/v1/adaccounts/{ad_account_id}/leads_report")), ("snapchat.ad_account_id", .Str(req.ad_account_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("ad_account_id", distilled.to_value(req.ad_account_id)), ("report_run_id", distilled.told(req.report_run_id)), ("async_format", distilled.told(req.async_format)), ("start_time", distilled.told(req.start_time)), ("end_time", distilled.told(req.end_time))], [], [], []) }
     match move distilled.execute(op, to, call, { f => snapchat.api_match(f) }, { res, mode => distilled.json_body<FetchLeadGenReportResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail snapchat.api_error(found.id, failure)
@@ -1433,6 +1496,7 @@ pub fn fetch_media(req: FetchMediaRequest) -> FetchMediaResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Snapchat.FetchMedia", method: "SnapchatAds/FetchMedia", system: "snapchat-api", attributes: [("url.template", .Str("/v1/adaccounts/{ad_account_id}/get_media_by_ids")), ("snapchat.ad_account_id", .Str(req.ad_account_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("ad_account_id", distilled.to_value(req.ad_account_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => snapchat.api_match(f) }, { res, mode => distilled.json_body<FetchMediaResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail snapchat.api_error(found.id, failure)
@@ -1456,6 +1520,7 @@ pub fn fetch_media_in_ad_account(req: FetchMediaInAdAccountRequest) -> FetchMedi
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Snapchat.FetchMediaInAdAccount", method: "SnapchatAds/FetchMediaInAdAccount", system: "snapchat-api", attributes: [("url.template", .Str("/v1/adaccounts/{ad_account_id}/media")), ("snapchat.ad_account_id", .Str(req.ad_account_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("ad_account_id", distilled.to_value(req.ad_account_id)), ("sort", distilled.told(req.sort)), ("type", distilled.told(req.r#type))], [], [], []) }
     match move distilled.execute(op, to, call, { f => snapchat.api_match(f) }, { res, mode => distilled.json_body<FetchMediaInAdAccountResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail snapchat.api_error(found.id, failure)
@@ -1474,6 +1539,7 @@ pub fn get_ad(req: GetAdRequest) -> GetAdResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Snapchat.GetAd", method: "SnapchatAds/GetAd", system: "snapchat-api", attributes: [("url.template", .Str("/v1/ads/{ad_id}")), ("snapchat.ad_id", .Str(req.ad_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("ad_id", distilled.to_value(req.ad_id)), ("read_deleted_entities", distilled.told(req.read_deleted_entities))], [], [], []) }
     match move distilled.execute(op, to, call, { f => snapchat.api_match(f) }, { res, mode => distilled.json_body<GetAdResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail snapchat.api_error(found.id, failure)
@@ -1490,6 +1556,7 @@ pub fn get_ad_account(req: GetAdAccountRequest) -> GetAdAccountResponse
     distilled.push_label(mut target, "ad_account_id", req.ad_account_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Snapchat.GetAdAccount", method: "SnapchatAds/GetAdAccount", system: "snapchat-api", attributes: [("url.template", .Str("/v1/adaccounts/{ad_account_id}")), ("snapchat.ad_account_id", .Str(req.ad_account_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("ad_account_id", distilled.to_value(req.ad_account_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => snapchat.api_match(f) }, { res, mode => distilled.json_body<GetAdAccountResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail snapchat.api_error(found.id, failure)
@@ -1507,6 +1574,7 @@ pub fn get_ad_accounts(req: GetAdAccountsRequest) -> GetAdAccountsResponse
     target.push("/adaccounts")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Snapchat.GetAdAccounts", method: "SnapchatAds/GetAdAccounts", system: "snapchat-api", attributes: [("url.template", .Str("/v1/organizations/{organization_id}/adaccounts")), ("snapchat.organization_id", .Str(req.organization_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("organization_id", distilled.to_value(req.organization_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => snapchat.api_match(f) }, { res, mode => distilled.json_body<GetAdAccountsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail snapchat.api_error(found.id, failure)
@@ -1573,6 +1641,7 @@ pub fn get_ad_account_stats(req: GetAdAccountStatsRequest) -> GetAdAccountStatsR
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Snapchat.GetAdAccountStats", method: "SnapchatAds/GetAdAccountStats", system: "snapchat-api", attributes: [("url.template", .Str("/v1/adaccounts/{ad_account_id}/stats")), ("snapchat.ad_account_id", .Str(req.ad_account_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("ad_account_id", distilled.to_value(req.ad_account_id)), ("granularity", distilled.told(req.granularity)), ("fields", distilled.told(req.fields)), ("breakdown", distilled.told(req.breakdown)), ("view_attribution_window", distilled.told(req.view_attribution_window)), ("async", distilled.told(req.async)), ("omit_empty", distilled.told(req.omit_empty)), ("start_time", distilled.told(req.start_time)), ("end_time", distilled.told(req.end_time)), ("swipe_up_attribution_window", distilled.told(req.swipe_up_attribution_window)), ("overlap", distilled.told(req.overlap)), ("overlap_type", distilled.told(req.overlap_type)), ("ids", distilled.told(req.ids)), ("async_format", distilled.told(req.async_format)), ("position_stats", distilled.told(req.position_stats)), ("platform_stats", distilled.told(req.platform_stats)), ("report_dimension", distilled.told(req.report_dimension))], [], [], []) }
     match move distilled.execute(op, to, call, { f => snapchat.api_match(f) }, { res, mode => distilled.json_body<GetAdAccountStatsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail snapchat.api_error(found.id, failure)
@@ -1594,6 +1663,7 @@ pub fn get_ad_account_stats_report(req: GetAdAccountStatsReportRequest) -> Map<s
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Snapchat.GetAdAccountStatsReport", method: "SnapchatAds/GetAdAccountStatsReport", system: "snapchat-api", attributes: [("url.template", .Str("/v1/adaccounts/{ad_account_id}/stats_report")), ("snapchat.ad_account_id", .Str(req.ad_account_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("ad_account_id", distilled.to_value(req.ad_account_id)), ("report_run_id", distilled.told(req.report_run_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => snapchat.api_match(f) }, { res, mode => distilled.json_body<Map<str, std.json.Value>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail snapchat.api_error(found.id, failure)
@@ -1622,6 +1692,7 @@ pub fn get_ad_squad(req: GetAdSquadRequest) -> GetAdSquadResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Snapchat.GetAdSquad", method: "SnapchatAds/GetAdSquad", system: "snapchat-api", attributes: [("url.template", .Str("/v1/adsquads/{ad_squad_id}")), ("snapchat.ad_squad_id", .Str(req.ad_squad_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("ad_squad_id", distilled.to_value(req.ad_squad_id)), ("id", distilled.told(req.id)), ("return_placement_v2", distilled.told(req.return_placement_v2)), ("read_deleted_entities", distilled.told(req.read_deleted_entities)), ("targeting_v2", distilled.told(req.targeting_v2))], [], [], []) }
     match move distilled.execute(op, to, call, { f => snapchat.api_match(f) }, { res, mode => distilled.json_body<GetAdSquadResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail snapchat.api_error(found.id, failure)
@@ -1648,6 +1719,7 @@ pub fn get_ad_squad_stats(req: GetAdSquadStatsRequest) -> GetAdSquadStatsRespons
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Snapchat.GetAdSquadStats", method: "SnapchatAds/GetAdSquadStats", system: "snapchat-api", attributes: [("url.template", .Str("/v1/adsquads/{adsquad_id}/stats")), ("snapchat.adsquad_id", .Str(req.adsquad_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("adsquad_id", distilled.to_value(req.adsquad_id)), ("granularity", distilled.told(req.granularity)), ("fields", distilled.told(req.fields)), ("conversion_source_types", distilled.told(req.conversion_source_types))], [], [], []) }
     match move distilled.execute(op, to, call, { f => snapchat.api_match(f) }, { res, mode => distilled.json_body<GetAdSquadStatsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail snapchat.api_error(found.id, failure)
@@ -1680,6 +1752,7 @@ pub fn get_ad_stats(req: GetAdStatsRequest) -> GetAdStatsResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Snapchat.GetAdStats", method: "SnapchatAds/GetAdStats", system: "snapchat-api", attributes: [("url.template", .Str("/v1/ads/{ad_id}/stats")), ("snapchat.ad_id", .Str(req.ad_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("ad_id", distilled.to_value(req.ad_id)), ("granularity", distilled.told(req.granularity)), ("fields", distilled.told(req.fields)), ("start_time", distilled.told(req.start_time)), ("end_time", distilled.told(req.end_time)), ("report_dimension", distilled.told(req.report_dimension))], [], [], []) }
     match move distilled.execute(op, to, call, { f => snapchat.api_match(f) }, { res, mode => distilled.json_body<GetAdStatsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail snapchat.api_error(found.id, failure)
@@ -1708,6 +1781,7 @@ pub fn get_ads_under_ad_account(req: GetAdsUnderAdAccountRequest) -> GetAdsUnder
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Snapchat.GetAdsUnderAdAccount", method: "SnapchatAds/GetAdsUnderAdAccount", system: "snapchat-api", attributes: [("url.template", .Str("/v1/adaccounts/{ad_account_id}/ads")), ("snapchat.ad_account_id", .Str(req.ad_account_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("ad_account_id", distilled.to_value(req.ad_account_id)), ("read_deleted_entities", distilled.told(req.read_deleted_entities)), ("limit", distilled.told(req.limit)), ("sort", distilled.told(req.sort)), ("cursor", distilled.told(req.cursor))], [], [], []) }
     match move distilled.execute(op, to, call, { f => snapchat.api_match(f) }, { res, mode => distilled.json_body<GetAdsUnderAdAccountResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail snapchat.api_error(found.id, failure)
@@ -1730,6 +1804,7 @@ pub fn get_ads_under_ad_squad(req: GetAdsUnderAdSquadRequest) -> GetAdsUnderAdSq
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Snapchat.GetAdsUnderAdSquad", method: "SnapchatAds/GetAdsUnderAdSquad", system: "snapchat-api", attributes: [("url.template", .Str("/v1/adsquads/{ad_squad_id}/ads")), ("snapchat.ad_squad_id", .Str(req.ad_squad_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("ad_squad_id", distilled.to_value(req.ad_squad_id)), ("limit", distilled.told(req.limit)), ("sort", distilled.told(req.sort))], [], [], []) }
     match move distilled.execute(op, to, call, { f => snapchat.api_match(f) }, { res, mode => distilled.json_body<GetAdsUnderAdSquadResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail snapchat.api_error(found.id, failure)
@@ -1752,6 +1827,7 @@ pub fn get_ads_under_campaign(req: GetAdsUnderCampaignRequest) -> GetAdsUnderCam
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Snapchat.GetAdsUnderCampaign", method: "SnapchatAds/GetAdsUnderCampaign", system: "snapchat-api", attributes: [("url.template", .Str("/v1/campaigns/{campaign_id}/ads")), ("snapchat.campaign_id", .Str(req.campaign_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("campaign_id", distilled.to_value(req.campaign_id)), ("limit", distilled.told(req.limit)), ("sort", distilled.told(req.sort))], [], [], []) }
     match move distilled.execute(op, to, call, { f => snapchat.api_match(f) }, { res, mode => distilled.json_body<GetAdsUnderCampaignResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail snapchat.api_error(found.id, failure)
@@ -1769,6 +1845,7 @@ pub fn get_advanced_demographics_targeting_options(req: GetAdvancedDemographicsT
     let target: str = "/v1/targeting/demographics/advanced_demographics"
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Snapchat.GetAdvancedDemographicsTargetingOptions", method: "SnapchatAds/GetAdvancedDemographicsTargetingOptions", system: "snapchat-api", attributes: [("url.template", .Str("/v1/targeting/demographics/advanced_demographics"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => snapchat.api_match(f) }, { res, mode => distilled.json_body<Map<str, std.json.Value>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail snapchat.api_error(found.id, failure)
@@ -1784,6 +1861,7 @@ pub fn get_age_group_targeting_options(req: GetAgeGroupTargetingOptionsRequest) 
     let target: str = "/v1/targeting/demographics/age_group"
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Snapchat.GetAgeGroupTargetingOptions", method: "SnapchatAds/GetAgeGroupTargetingOptions", system: "snapchat-api", attributes: [("url.template", .Str("/v1/targeting/demographics/age_group"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => snapchat.api_match(f) }, { res, mode => distilled.json_body<GetAgeGroupTargetingOptionsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail snapchat.api_error(found.id, failure)
@@ -1800,6 +1878,7 @@ pub fn get_app_custom_conversions(req: GetAppCustomConversionsRequest) -> GetApp
     target.push("/custom_conversions")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Snapchat.GetAppCustomConversions", method: "SnapchatAds/GetAppCustomConversions", system: "snapchat-api", attributes: [("url.template", .Str("/v1/mobile_apps/{app_id}/custom_conversions")), ("snapchat.app_id", .Str(req.app_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("app_id", distilled.to_value(req.app_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => snapchat.api_match(f) }, { res, mode => distilled.json_body<GetAppCustomConversionsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail snapchat.api_error(found.id, failure)
@@ -1816,6 +1895,7 @@ pub fn get_audience_insights(req: GetAudienceInsightsRequest) -> Map<str, std.js
     target.push("/targeting_insights")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Snapchat.GetAudienceInsights", method: "SnapchatAds/GetAudienceInsights", system: "snapchat-api", attributes: [("url.template", .Str("/v1/adaccounts/{ad_account_id}/targeting_insights")), ("snapchat.ad_account_id", .Str(req.ad_account_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("ad_account_id", distilled.to_value(req.ad_account_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => snapchat.api_match(f) }, { res, mode => distilled.json_body<Map<str, std.json.Value>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail snapchat.api_error(found.id, failure)
@@ -1832,6 +1912,7 @@ pub fn get_audience_segment(req: GetAudienceSegmentRequest) -> GetAudienceSegmen
     distilled.push_label(mut target, "segment_id", req.segment_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Snapchat.GetAudienceSegment", method: "SnapchatAds/GetAudienceSegment", system: "snapchat-api", attributes: [("url.template", .Str("/v1/segments/{segment_id}")), ("snapchat.segment_id", .Str(req.segment_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("segment_id", distilled.to_value(req.segment_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => snapchat.api_match(f) }, { res, mode => distilled.json_body<GetAudienceSegmentResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail snapchat.api_error(found.id, failure)
@@ -1849,6 +1930,7 @@ pub fn get_audience_segments(req: GetAudienceSegmentsRequest) -> GetAudienceSegm
     target.push("/segments")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Snapchat.GetAudienceSegments", method: "SnapchatAds/GetAudienceSegments", system: "snapchat-api", attributes: [("url.template", .Str("/v1/adaccounts/{ad_account_id}/segments")), ("snapchat.ad_account_id", .Str(req.ad_account_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("ad_account_id", distilled.to_value(req.ad_account_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => snapchat.api_match(f) }, { res, mode => distilled.json_body<GetAudienceSegmentsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail snapchat.api_error(found.id, failure)
@@ -1865,6 +1947,7 @@ pub fn get_authenticated_user(req: GetAuthenticatedUserRequest) -> Map<str, std.
     let target: str = "/v1/me"
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Snapchat.GetAuthenticatedUser", method: "SnapchatAds/GetAuthenticatedUser", system: "snapchat-api", attributes: [("url.template", .Str("/v1/me"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => snapchat.api_match(f) }, { res, mode => distilled.json_body<Map<str, std.json.Value>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail snapchat.api_error(found.id, failure)
@@ -1882,6 +1965,7 @@ pub fn get_automated_rule(req: GetAutomatedRuleRequest) -> GetAutomatedRuleRespo
     distilled.push_label(mut target, "rule_id", req.rule_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Snapchat.GetAutomatedRule", method: "SnapchatAds/GetAutomatedRule", system: "snapchat-api", attributes: [("url.template", .Str("/v1/adaccounts/{ad_account_id}/smart-rules/{rule_id}")), ("snapchat.ad_account_id", .Str(req.ad_account_id.clone())), ("snapchat.rule_id", .Str(req.rule_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("ad_account_id", distilled.to_value(req.ad_account_id)), ("rule_id", distilled.to_value(req.rule_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => snapchat.api_match(f) }, { res, mode => distilled.json_body<GetAutomatedRuleResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail snapchat.api_error(found.id, failure)
@@ -1916,6 +2000,7 @@ pub fn get_automated_rule_execution_history(req: GetAutomatedRuleExecutionHistor
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Snapchat.GetAutomatedRuleExecutionHistory", method: "SnapchatAds/GetAutomatedRuleExecutionHistory", system: "snapchat-api", attributes: [("url.template", .Str("/v1/adaccounts/{ad_account_id}/smart-rules/executions")), ("snapchat.ad_account_id", .Str(req.ad_account_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("ad_account_id", distilled.to_value(req.ad_account_id)), ("rule_id", distilled.told(req.rule_id)), ("start_timestamp", distilled.told(req.start_timestamp)), ("end_timestamp", distilled.told(req.end_timestamp)), ("page_size", distilled.told(req.page_size)), ("page_token", distilled.told(req.page_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => snapchat.api_match(f) }, { res, mode => distilled.json_body<GetAutomatedRuleExecutionHistoryResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail snapchat.api_error(found.id, failure)
@@ -1943,6 +2028,7 @@ pub fn get_automated_rules_under_ad_account(req: GetAutomatedRulesUnderAdAccount
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Snapchat.GetAutomatedRulesUnderAdAccount", method: "SnapchatAds/GetAutomatedRulesUnderAdAccount", system: "snapchat-api", attributes: [("url.template", .Str("/v1/adaccounts/{ad_account_id}/smart-rules")), ("snapchat.ad_account_id", .Str(req.ad_account_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("ad_account_id", distilled.to_value(req.ad_account_id)), ("page_size", distilled.told(req.page_size)), ("page_token", distilled.told(req.page_token)), ("rule_types", distilled.told(req.rule_types))], [], [], []) }
     match move distilled.execute(op, to, call, { f => snapchat.api_match(f) }, { res, mode => distilled.json_body<GetAutomatedRulesUnderAdAccountResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail snapchat.api_error(found.id, failure)
@@ -1958,6 +2044,7 @@ pub fn get_billing_center(req: GetBillingCenterRequest) -> GetBillingCenterRespo
     distilled.push_label(mut target, "billing_center_id", req.billing_center_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Snapchat.GetBillingCenter", method: "SnapchatAds/GetBillingCenter", system: "snapchat-api", attributes: [("url.template", .Str("/v1/billingcenters/{billing_center_id}")), ("snapchat.billing_center_id", .Str(req.billing_center_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("billing_center_id", distilled.to_value(req.billing_center_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => snapchat.api_match(f) }, { res, mode => distilled.json_body<GetBillingCenterResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail snapchat.api_error(found.id, failure)
@@ -1975,6 +2062,7 @@ pub fn get_billing_centers(req: GetBillingCentersRequest) -> GetBillingCentersRe
     target.push("/billingcenters")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Snapchat.GetBillingCenters", method: "SnapchatAds/GetBillingCenters", system: "snapchat-api", attributes: [("url.template", .Str("/v1/organizations/{organization_id}/billingcenters")), ("snapchat.organization_id", .Str(req.organization_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("organization_id", distilled.to_value(req.organization_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => snapchat.api_match(f) }, { res, mode => distilled.json_body<GetBillingCentersResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail snapchat.api_error(found.id, failure)
@@ -1993,6 +2081,7 @@ pub fn get_campaign(req: GetCampaignRequest) -> GetCampaignResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Snapchat.GetCampaign", method: "SnapchatAds/GetCampaign", system: "snapchat-api", attributes: [("url.template", .Str("/v1/campaigns/{campaign_id}")), ("snapchat.campaign_id", .Str(req.campaign_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("campaign_id", distilled.to_value(req.campaign_id)), ("read_deleted_entities", distilled.told(req.read_deleted_entities))], [], [], []) }
     match move distilled.execute(op, to, call, { f => snapchat.api_match(f) }, { res, mode => distilled.json_body<GetCampaignResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail snapchat.api_error(found.id, failure)
@@ -2040,6 +2129,7 @@ pub fn get_campaign_stats(req: GetCampaignStatsRequest) -> GetCampaignStatsRespo
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Snapchat.GetCampaignStats", method: "SnapchatAds/GetCampaignStats", system: "snapchat-api", attributes: [("url.template", .Str("/v1/campaigns/{campaign_id}/stats")), ("snapchat.campaign_id", .Str(req.campaign_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("campaign_id", distilled.to_value(req.campaign_id)), ("granularity", distilled.told(req.granularity)), ("fields", distilled.told(req.fields)), ("start_time", distilled.told(req.start_time)), ("end_time", distilled.told(req.end_time)), ("swipe_up_attribution_window", distilled.told(req.swipe_up_attribution_window)), ("view_attribution_window", distilled.told(req.view_attribution_window)), ("conversion_source_types", distilled.told(req.conversion_source_types)), ("omit_empty", distilled.told(req.omit_empty)), ("report_dimension", distilled.told(req.report_dimension)), ("breakdown", distilled.told(req.breakdown))], [], [], []) }
     match move distilled.execute(op, to, call, { f => snapchat.api_match(f) }, { res, mode => distilled.json_body<GetCampaignStatsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail snapchat.api_error(found.id, failure)
@@ -2056,6 +2146,7 @@ pub fn get_catalog(req: GetCatalogRequest) -> GetCatalogResponse
     distilled.push_label(mut target, "catalog_id", req.catalog_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Snapchat.GetCatalog", method: "SnapchatAds/GetCatalog", system: "snapchat-api", attributes: [("url.template", .Str("/v1/catalogs/{catalog_id}")), ("snapchat.catalog_id", .Str(req.catalog_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("catalog_id", distilled.to_value(req.catalog_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => snapchat.api_match(f) }, { res, mode => distilled.json_body<GetCatalogResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail snapchat.api_error(found.id, failure)
@@ -2084,6 +2175,7 @@ pub fn get_catalog_diagnostics(req: GetCatalogDiagnosticsRequest) -> GetCatalogD
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Snapchat.GetCatalogDiagnostics", method: "SnapchatAds/GetCatalogDiagnostics", system: "snapchat-api", attributes: [("url.template", .Str("/v1/catalogs/{catalog_id}/facets")), ("snapchat.catalog_id", .Str(req.catalog_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("catalog_id", distilled.to_value(req.catalog_id)), ("limit", distilled.told(req.limit))], [], [], []) }
     match move distilled.execute(op, to, call, { f => snapchat.api_match(f) }, { res, mode => distilled.json_body<GetCatalogDiagnosticsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail snapchat.api_error(found.id, failure)
@@ -2107,6 +2199,7 @@ pub fn get_catalogs(req: GetCatalogsRequest) -> GetCatalogsResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Snapchat.GetCatalogs", method: "SnapchatAds/GetCatalogs", system: "snapchat-api", attributes: [("url.template", .Str("/v1/organizations/{organization_id}/catalogs")), ("snapchat.organization_id", .Str(req.organization_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("organization_id", distilled.to_value(req.organization_id)), ("limit", distilled.told(req.limit)), ("cursor", distilled.told(req.cursor))], [], [], []) }
     match move distilled.execute(op, to, call, { f => snapchat.api_match(f) }, { res, mode => distilled.json_body<GetCatalogsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail snapchat.api_error(found.id, failure)
@@ -2122,6 +2215,7 @@ pub fn get_connection_type_targeting_options(req: GetConnectionTypeTargetingOpti
     let target: str = "/v1/targeting/device/connection_type"
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Snapchat.GetConnectionTypeTargetingOptions", method: "SnapchatAds/GetConnectionTypeTargetingOptions", system: "snapchat-api", attributes: [("url.template", .Str("/v1/targeting/device/connection_type"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => snapchat.api_match(f) }, { res, mode => distilled.json_body<GetConnectionTypeTargetingOptionsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail snapchat.api_error(found.id, failure)
@@ -2137,6 +2231,7 @@ pub fn get_country_targeting_options(req: GetCountryTargetingOptionsRequest) -> 
     let target: str = "/v1/targeting/geo/country"
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Snapchat.GetCountryTargetingOptions", method: "SnapchatAds/GetCountryTargetingOptions", system: "snapchat-api", attributes: [("url.template", .Str("/v1/targeting/geo/country"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => snapchat.api_match(f) }, { res, mode => distilled.json_body<GetCountryTargetingOptionsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail snapchat.api_error(found.id, failure)
@@ -2152,6 +2247,7 @@ pub fn get_creative(req: GetCreativeRequest) -> GetCreativeResponse
     distilled.push_label(mut target, "creative_id", req.creative_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Snapchat.GetCreative", method: "SnapchatAds/GetCreative", system: "snapchat-api", attributes: [("url.template", .Str("/v1/creatives/{creative_id}")), ("snapchat.creative_id", .Str(req.creative_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("creative_id", distilled.to_value(req.creative_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => snapchat.api_match(f) }, { res, mode => distilled.json_body<GetCreativeResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail snapchat.api_error(found.id, failure)
@@ -2170,6 +2266,7 @@ pub fn get_creative_preview(req: GetCreativePreviewRequest) -> Map<str, std.json
     target.push("/creative_preview")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Snapchat.GetCreativePreview", method: "SnapchatAds/GetCreativePreview", system: "snapchat-api", attributes: [("url.template", .Str("/v1/creatives/{creative_id}/creative_preview")), ("snapchat.creative_id", .Str(req.creative_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("creative_id", distilled.to_value(req.creative_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => snapchat.api_match(f) }, { res, mode => distilled.json_body<Map<str, std.json.Value>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail snapchat.api_error(found.id, failure)
@@ -2198,6 +2295,7 @@ pub fn get_creatives(req: GetCreativesRequest) -> GetCreativesResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Snapchat.GetCreatives", method: "SnapchatAds/GetCreatives", system: "snapchat-api", attributes: [("url.template", .Str("/v1/adaccounts/{ad_account_id}/creatives")), ("snapchat.ad_account_id", .Str(req.ad_account_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("ad_account_id", distilled.to_value(req.ad_account_id)), ("sort", distilled.told(req.sort)), ("limit", distilled.told(req.limit)), ("review_status", distilled.told(req.review_status)), ("type", distilled.told(req.r#type))], [], [], []) }
     match move distilled.execute(op, to, call, { f => snapchat.api_match(f) }, { res, mode => distilled.json_body<GetCreativesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail snapchat.api_error(found.id, failure)
@@ -2226,6 +2324,7 @@ pub fn get_creative_stats(req: GetCreativeStatsRequest) -> GetCreativeStatsRespo
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Snapchat.GetCreativeStats", method: "SnapchatAds/GetCreativeStats", system: "snapchat-api", attributes: [("url.template", .Str("/v1/creatives/{creative_id}/stats")), ("snapchat.creative_id", .Str(req.creative_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("creative_id", distilled.to_value(req.creative_id)), ("fields", distilled.told(req.fields)), ("granularity", distilled.told(req.granularity)), ("start_time", distilled.told(req.start_time)), ("end_time", distilled.told(req.end_time))], [], [], []) }
     match move distilled.execute(op, to, call, { f => snapchat.api_match(f) }, { res, mode => distilled.json_body<GetCreativeStatsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail snapchat.api_error(found.id, failure)
@@ -2241,6 +2340,7 @@ pub fn get_custom_conversion(req: GetCustomConversionRequest) -> GetCustomConver
     distilled.push_label(mut target, "custom_conversion_id", req.custom_conversion_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Snapchat.GetCustomConversion", method: "SnapchatAds/GetCustomConversion", system: "snapchat-api", attributes: [("url.template", .Str("/v1/custom_conversions/{custom_conversion_id}")), ("snapchat.custom_conversion_id", .Str(req.custom_conversion_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("custom_conversion_id", distilled.to_value(req.custom_conversion_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => snapchat.api_match(f) }, { res, mode => distilled.json_body<GetCustomConversionResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail snapchat.api_error(found.id, failure)
@@ -2256,6 +2356,7 @@ pub fn get_device_carrier_targeting_options(req: GetDeviceCarrierTargetingOption
     let target: str = "/v1/targeting/device/carrier"
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Snapchat.GetDeviceCarrierTargetingOptions", method: "SnapchatAds/GetDeviceCarrierTargetingOptions", system: "snapchat-api", attributes: [("url.template", .Str("/v1/targeting/device/carrier"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => snapchat.api_match(f) }, { res, mode => distilled.json_body<GetDeviceCarrierTargetingOptionsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail snapchat.api_error(found.id, failure)
@@ -2274,6 +2375,7 @@ pub fn get_device_make_targeting_options(req: GetDeviceMakeTargetingOptionsReque
     let target: str = "/v1/targeting/device/marketing_name"
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Snapchat.GetDeviceMakeTargetingOptions", method: "SnapchatAds/GetDeviceMakeTargetingOptions", system: "snapchat-api", attributes: [("url.template", .Str("/v1/targeting/device/marketing_name"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => snapchat.api_match(f) }, { res, mode => distilled.json_body<GetDeviceMakeTargetingOptionsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail snapchat.api_error(found.id, failure)
@@ -2289,6 +2391,7 @@ pub fn get_device_os_type_targeting_options(req: GetDeviceOsTypeTargetingOptions
     let target: str = "/v1/targeting/device/os_type"
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Snapchat.GetDeviceOsTypeTargetingOptions", method: "SnapchatAds/GetDeviceOsTypeTargetingOptions", system: "snapchat-api", attributes: [("url.template", .Str("/v1/targeting/device/os_type"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => snapchat.api_match(f) }, { res, mode => distilled.json_body<GetDeviceOsTypeTargetingOptionsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail snapchat.api_error(found.id, failure)
@@ -2307,6 +2410,7 @@ pub fn get_device_os_version_targeting_options(req: GetDeviceOsVersionTargetingO
     target.push("/os_version")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Snapchat.GetDeviceOsVersionTargetingOptions", method: "SnapchatAds/GetDeviceOsVersionTargetingOptions", system: "snapchat-api", attributes: [("url.template", .Str("/v1/targeting/device/{os_type}/os_version")), ("snapchat.os_type", .Str(req.os_type.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("os_type", distilled.to_value(req.os_type))], [], [], []) }
     match move distilled.execute(op, to, call, { f => snapchat.api_match(f) }, { res, mode => distilled.json_body<GetDeviceOsVersionTargetingOptionsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail snapchat.api_error(found.id, failure)
@@ -2323,6 +2427,7 @@ pub fn get_dynamic_template(req: GetDynamicTemplateRequest) -> GetDynamicTemplat
     distilled.push_label(mut target, "dynamic_template_id", req.dynamic_template_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Snapchat.GetDynamicTemplate", method: "SnapchatAds/GetDynamicTemplate", system: "snapchat-api", attributes: [("url.template", .Str("/v1/dynamic_templates/{dynamic_template_id}")), ("snapchat.dynamic_template_id", .Str(req.dynamic_template_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("dynamic_template_id", distilled.to_value(req.dynamic_template_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => snapchat.api_match(f) }, { res, mode => distilled.json_body<GetDynamicTemplateResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail snapchat.api_error(found.id, failure)
@@ -2340,6 +2445,7 @@ pub fn get_dynamic_templates_by_ad_account_id(req: GetDynamicTemplatesByAdAccoun
     target.push("/dynamic_templates")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Snapchat.GetDynamicTemplatesByAdAccountId", method: "SnapchatAds/GetDynamicTemplatesByAdAccountId", system: "snapchat-api", attributes: [("url.template", .Str("/v1/adaccounts/{ad_account_id}/dynamic_templates")), ("snapchat.ad_account_id", .Str(req.ad_account_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("ad_account_id", distilled.to_value(req.ad_account_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => snapchat.api_match(f) }, { res, mode => distilled.json_body<GetDynamicTemplatesByAdAccountIdResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail snapchat.api_error(found.id, failure)
@@ -2357,6 +2463,7 @@ pub fn get_event_details_entities_under_ad_account(req: GetEventDetailsEntitiesU
     target.push("/event_details")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Snapchat.GetEventDetailsEntitiesUnderAdAccount", method: "SnapchatAds/GetEventDetailsEntitiesUnderAdAccount", system: "snapchat-api", attributes: [("url.template", .Str("/v1/adaccounts/{ad_account_id}/event_details")), ("snapchat.ad_account_id", .Str(req.ad_account_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("ad_account_id", distilled.to_value(req.ad_account_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => snapchat.api_match(f) }, { res, mode => distilled.json_body<Map<str, std.json.Value>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail snapchat.api_error(found.id, failure)
@@ -2372,6 +2479,7 @@ pub fn get_event_details_entity(req: GetEventDetailsEntityRequest) -> GetEventDe
     distilled.push_label(mut target, "event_details_id", req.event_details_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Snapchat.GetEventDetailsEntity", method: "SnapchatAds/GetEventDetailsEntity", system: "snapchat-api", attributes: [("url.template", .Str("/v1/event_details/{event_details_id}")), ("snapchat.event_details_id", .Str(req.event_details_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("event_details_id", distilled.to_value(req.event_details_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => snapchat.api_match(f) }, { res, mode => distilled.json_body<GetEventDetailsEntityResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail snapchat.api_error(found.id, failure)
@@ -2389,6 +2497,7 @@ pub fn get_feed_uploads(req: GetFeedUploadsRequest) -> GetFeedUploadsResponse
     target.push("/feed_uploads")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Snapchat.GetFeedUploads", method: "SnapchatAds/GetFeedUploads", system: "snapchat-api", attributes: [("url.template", .Str("/v1/product_feeds/{product_feed_id}/feed_uploads")), ("snapchat.product_feed_id", .Str(req.product_feed_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("product_feed_id", distilled.to_value(req.product_feed_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => snapchat.api_match(f) }, { res, mode => distilled.json_body<GetFeedUploadsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail snapchat.api_error(found.id, failure)
@@ -2410,6 +2519,7 @@ pub fn get_first_party_shopper_segments(req: GetFirstPartyShopperSegmentsRequest
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Snapchat.GetFirstPartyShopperSegments", method: "SnapchatAds/GetFirstPartyShopperSegments", system: "snapchat-api", attributes: [("url.template", .Str("/v1/targeting/v1/interests/shp"))] })
+    if distilled.Telemetry.verbose() { op.tell([("country_code", distilled.told(req.country_code)), ("limit", distilled.told(req.limit))], [], [], []) }
     match move distilled.execute(op, to, call, { f => snapchat.api_match(f) }, { res, mode => distilled.json_body<Map<str, std.json.Value>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail snapchat.api_error(found.id, failure)
@@ -2431,6 +2541,7 @@ pub fn get_first_party_visitation_segments(req: GetFirstPartyVisitationSegmentsR
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Snapchat.GetFirstPartyVisitationSegments", method: "SnapchatAds/GetFirstPartyVisitationSegments", system: "snapchat-api", attributes: [("url.template", .Str("/v1/targeting/v1/interests/vac"))] })
+    if distilled.Telemetry.verbose() { op.tell([("country_code", distilled.told(req.country_code)), ("is_hec", distilled.told(req.is_hec))], [], [], []) }
     match move distilled.execute(op, to, call, { f => snapchat.api_match(f) }, { res, mode => distilled.json_body<Map<str, std.json.Value>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail snapchat.api_error(found.id, failure)
@@ -2447,6 +2558,7 @@ pub fn get_funding_source(req: GetFundingSourceRequest) -> GetFundingSourceRespo
     distilled.push_label(mut target, "funding_source_id", req.funding_source_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Snapchat.GetFundingSource", method: "SnapchatAds/GetFundingSource", system: "snapchat-api", attributes: [("url.template", .Str("/v1/fundingsources/{funding_source_id}")), ("snapchat.funding_source_id", .Str(req.funding_source_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("funding_source_id", distilled.to_value(req.funding_source_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => snapchat.api_match(f) }, { res, mode => distilled.json_body<GetFundingSourceResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail snapchat.api_error(found.id, failure)
@@ -2464,6 +2576,7 @@ pub fn get_funding_sources(req: GetFundingSourcesRequest) -> GetFundingSourcesRe
     target.push("/fundingsources")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Snapchat.GetFundingSources", method: "SnapchatAds/GetFundingSources", system: "snapchat-api", attributes: [("url.template", .Str("/v1/organizations/{organization_id}/fundingsources")), ("snapchat.organization_id", .Str(req.organization_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("organization_id", distilled.to_value(req.organization_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => snapchat.api_match(f) }, { res, mode => distilled.json_body<GetFundingSourcesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail snapchat.api_error(found.id, failure)
@@ -2479,6 +2592,7 @@ pub fn get_gender_targeting_options(req: GetGenderTargetingOptionsRequest) -> Ge
     let target: str = "/v1/targeting/demographics/gender"
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Snapchat.GetGenderTargetingOptions", method: "SnapchatAds/GetGenderTargetingOptions", system: "snapchat-api", attributes: [("url.template", .Str("/v1/targeting/demographics/gender"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => snapchat.api_match(f) }, { res, mode => distilled.json_body<GetGenderTargetingOptionsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail snapchat.api_error(found.id, failure)
@@ -2495,6 +2609,7 @@ pub fn get_interaction_zone(req: GetInteractionZoneRequest) -> GetInteractionZon
     distilled.push_label(mut target, "interaction_zone_id", req.interaction_zone_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Snapchat.GetInteractionZone", method: "SnapchatAds/GetInteractionZone", system: "snapchat-api", attributes: [("url.template", .Str("/v1/interaction_zones/{interaction_zone_id}")), ("snapchat.interaction_zone_id", .Str(req.interaction_zone_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("interaction_zone_id", distilled.to_value(req.interaction_zone_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => snapchat.api_match(f) }, { res, mode => distilled.json_body<GetInteractionZoneResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail snapchat.api_error(found.id, failure)
@@ -2512,6 +2627,7 @@ pub fn get_interaction_zones_for_ad_account(req: GetInteractionZonesForAdAccount
     target.push("/interaction_zones")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Snapchat.GetInteractionZonesForAdAccount", method: "SnapchatAds/GetInteractionZonesForAdAccount", system: "snapchat-api", attributes: [("url.template", .Str("/v1/adaccounts/{ad_account_id}/interaction_zones")), ("snapchat.ad_account_id", .Str(req.ad_account_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("ad_account_id", distilled.to_value(req.ad_account_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => snapchat.api_match(f) }, { res, mode => distilled.json_body<GetInteractionZonesForAdAccountResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail snapchat.api_error(found.id, failure)
@@ -2533,6 +2649,7 @@ pub fn get_invoice(req: GetInvoiceRequest) -> GetInvoiceResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Snapchat.GetInvoice", method: "SnapchatAds/GetInvoice", system: "snapchat-api", attributes: [("url.template", .Str("/v1/adaccounts/{ad_account_id}/invoices/{invoice_id}")), ("snapchat.ad_account_id", .Str(req.ad_account_id.clone())), ("snapchat.invoice_id", .Str(req.invoice_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("ad_account_id", distilled.to_value(req.ad_account_id)), ("invoice_id", distilled.to_value(req.invoice_id)), ("include_pdf", distilled.told(req.include_pdf))], [], [], []) }
     match move distilled.execute(op, to, call, { f => snapchat.api_match(f) }, { res, mode => distilled.json_body<GetInvoiceResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail snapchat.api_error(found.id, failure)
@@ -2548,6 +2665,7 @@ pub fn get_language_targeting_options(req: GetLanguageTargetingOptionsRequest) -
     let target: str = "/v1/targeting/demographics/languages"
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Snapchat.GetLanguageTargetingOptions", method: "SnapchatAds/GetLanguageTargetingOptions", system: "snapchat-api", attributes: [("url.template", .Str("/v1/targeting/demographics/languages"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => snapchat.api_match(f) }, { res, mode => distilled.json_body<GetLanguageTargetingOptionsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail snapchat.api_error(found.id, failure)
@@ -2564,6 +2682,7 @@ pub fn get_lead_generation_form(req: GetLeadGenerationFormRequest) -> GetLeadGen
     distilled.push_label(mut target, "lead_generation_form_id", req.lead_generation_form_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Snapchat.GetLeadGenerationForm", method: "SnapchatAds/GetLeadGenerationForm", system: "snapchat-api", attributes: [("url.template", .Str("/v1/lead_generation_forms/{lead_generation_form_id}")), ("snapchat.lead_generation_form_id", .Str(req.lead_generation_form_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("lead_generation_form_id", distilled.to_value(req.lead_generation_form_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => snapchat.api_match(f) }, { res, mode => distilled.json_body<GetLeadGenerationFormResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail snapchat.api_error(found.id, failure)
@@ -2581,6 +2700,7 @@ pub fn get_lead_generation_forms_under_ad_account(req: GetLeadGenerationFormsUnd
     target.push("/lead_generation_forms")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Snapchat.GetLeadGenerationFormsUnderAdAccount", method: "SnapchatAds/GetLeadGenerationFormsUnderAdAccount", system: "snapchat-api", attributes: [("url.template", .Str("/v1/adaccounts/{ad_account_id}/lead_generation_forms")), ("snapchat.ad_account_id", .Str(req.ad_account_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("ad_account_id", distilled.to_value(req.ad_account_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => snapchat.api_match(f) }, { res, mode => distilled.json_body<GetLeadGenerationFormsUnderAdAccountResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail snapchat.api_error(found.id, failure)
@@ -2598,6 +2718,7 @@ pub fn get_lens_preview(req: GetLensPreviewRequest) -> GetLensPreviewResponse
     target.push("/lens_preview")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Snapchat.GetLensPreview", method: "SnapchatAds/GetLensPreview", system: "snapchat-api", attributes: [("url.template", .Str("/v1/media/{media_id}/lens_preview")), ("snapchat.media_id", .Str(req.media_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("media_id", distilled.to_value(req.media_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => snapchat.api_match(f) }, { res, mode => distilled.json_body<GetLensPreviewResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail snapchat.api_error(found.id, failure)
@@ -2613,6 +2734,7 @@ pub fn get_location_categories_targeting_options(req: GetLocationCategoriesTarge
     let target: str = "/v1/targeting/location/categories_loi"
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Snapchat.GetLocationCategoriesTargetingOptions", method: "SnapchatAds/GetLocationCategoriesTargetingOptions", system: "snapchat-api", attributes: [("url.template", .Str("/v1/targeting/location/categories_loi"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => snapchat.api_match(f) }, { res, mode => distilled.json_body<Map<str, std.json.Value>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail snapchat.api_error(found.id, failure)
@@ -2632,6 +2754,7 @@ pub fn get_media(req: GetMediaRequest) -> GetMediaResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Snapchat.GetMedia", method: "SnapchatAds/GetMedia", system: "snapchat-api", attributes: [("url.template", .Str("/v1/media/{media_id}")), ("snapchat.media_id", .Str(req.media_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("media_id", distilled.to_value(req.media_id)), ("id", distilled.told(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => snapchat.api_match(f) }, { res, mode => distilled.json_body<GetMediaResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail snapchat.api_error(found.id, failure)
@@ -2660,6 +2783,7 @@ pub fn get_media_stats(req: GetMediaStatsRequest) -> GetMediaStatsResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Snapchat.GetMediaStats", method: "SnapchatAds/GetMediaStats", system: "snapchat-api", attributes: [("url.template", .Str("/v1/media/{media_id}/stats")), ("snapchat.media_id", .Str(req.media_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("media_id", distilled.to_value(req.media_id)), ("fields", distilled.told(req.fields)), ("granularity", distilled.told(req.granularity)), ("start_time", distilled.told(req.start_time)), ("end_time", distilled.told(req.end_time))], [], [], []) }
     match move distilled.execute(op, to, call, { f => snapchat.api_match(f) }, { res, mode => distilled.json_body<GetMediaStatsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail snapchat.api_error(found.id, failure)
@@ -2676,6 +2800,7 @@ pub fn get_member(req: GetMemberRequest) -> GetMemberResponse
     distilled.push_label(mut target, "member_id", req.member_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Snapchat.GetMember", method: "SnapchatAds/GetMember", system: "snapchat-api", attributes: [("url.template", .Str("/v1/members/{member_id}")), ("snapchat.member_id", .Str(req.member_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("member_id", distilled.to_value(req.member_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => snapchat.api_match(f) }, { res, mode => distilled.json_body<GetMemberResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail snapchat.api_error(found.id, failure)
@@ -2696,6 +2821,7 @@ pub fn get_members_of_organization(req: GetMembersOfOrganizationRequest) -> GetM
     target.push("/members")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Snapchat.GetMembersOfOrganization", method: "SnapchatAds/GetMembersOfOrganization", system: "snapchat-api", attributes: [("url.template", .Str("/v1/organizations/{organization_id}/members")), ("snapchat.organization_id", .Str(req.organization_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("organization_id", distilled.to_value(req.organization_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => snapchat.api_match(f) }, { res, mode => distilled.json_body<GetMembersOfOrganizationResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail snapchat.api_error(found.id, failure)
@@ -2713,6 +2839,7 @@ pub fn get_metro_targeting_options(req: GetMetroTargetingOptionsRequest) -> GetM
     target.push("/metro")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Snapchat.GetMetroTargetingOptions", method: "SnapchatAds/GetMetroTargetingOptions", system: "snapchat-api", attributes: [("url.template", .Str("/v1/targeting/geo/{country_code}/metro")), ("snapchat.country_code", .Str(req.country_code.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("country_code", distilled.to_value(req.country_code))], [], [], []) }
     match move distilled.execute(op, to, call, { f => snapchat.api_match(f) }, { res, mode => distilled.json_body<GetMetroTargetingOptionsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail snapchat.api_error(found.id, failure)
@@ -2737,6 +2864,7 @@ pub fn get_nielsen_interest_targeting_options(req: GetNielsenInterestTargetingOp
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Snapchat.GetNielsenInterestTargetingOptions", method: "SnapchatAds/GetNielsenInterestTargetingOptions", system: "snapchat-api", attributes: [("url.template", .Str("/v1/targeting/interests/nln"))] })
+    if distilled.Telemetry.verbose() { op.tell([("cursor", distilled.told(req.cursor)), ("limit", distilled.told(req.limit))], [], [], []) }
     match move distilled.execute(op, to, call, { f => snapchat.api_match(f) }, { res, mode => distilled.json_body<GetNielsenInterestTargetingOptionsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail snapchat.api_error(found.id, failure)
@@ -2752,6 +2880,7 @@ pub fn get_oracle_datalogix_dlxc_interest_targeting_options(req: GetOracleDatalo
     let target: str = "/v1/targeting/interests/dlxc"
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Snapchat.GetOracleDatalogixDlxcInterestTargetingOptions", method: "SnapchatAds/GetOracleDatalogixDlxcInterestTargetingOptions", system: "snapchat-api", attributes: [("url.template", .Str("/v1/targeting/interests/dlxc"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => snapchat.api_match(f) }, { res, mode => distilled.json_body<GetOracleDatalogixDlxcInterestTargetingOptionsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail snapchat.api_error(found.id, failure)
@@ -2767,6 +2896,7 @@ pub fn get_oracle_datalogix_dlxp_interest_targeting_options(req: GetOracleDatalo
     let target: str = "/v1/targeting/interests/dlxp"
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Snapchat.GetOracleDatalogixDlxpInterestTargetingOptions", method: "SnapchatAds/GetOracleDatalogixDlxpInterestTargetingOptions", system: "snapchat-api", attributes: [("url.template", .Str("/v1/targeting/interests/dlxp"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => snapchat.api_match(f) }, { res, mode => distilled.json_body<GetOracleDatalogixDlxpInterestTargetingOptionsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail snapchat.api_error(found.id, failure)
@@ -2783,6 +2913,7 @@ pub fn get_oracle_datalogix_dlxs_interest_targeting_options(req: GetOracleDatalo
     let target: str = "/v1/targeting/interests/dlxs"
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Snapchat.GetOracleDatalogixDlxsInterestTargetingOptions", method: "SnapchatAds/GetOracleDatalogixDlxsInterestTargetingOptions", system: "snapchat-api", attributes: [("url.template", .Str("/v1/targeting/interests/dlxs"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => snapchat.api_match(f) }, { res, mode => distilled.json_body<GetOracleDatalogixDlxsInterestTargetingOptionsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail snapchat.api_error(found.id, failure)
@@ -2799,6 +2930,7 @@ pub fn get_organization(req: GetOrganizationRequest) -> GetOrganizationResponse
     distilled.push_label(mut target, "id", req.id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Snapchat.GetOrganization", method: "SnapchatAds/GetOrganization", system: "snapchat-api", attributes: [("url.template", .Str("/v1/organizations/{id}")), ("snapchat.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => snapchat.api_match(f) }, { res, mode => distilled.json_body<GetOrganizationResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail snapchat.api_error(found.id, failure)
@@ -2817,6 +2949,7 @@ pub fn get_organizations(req: GetOrganizationsRequest) -> GetOrganizationsRespon
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Snapchat.GetOrganizations", method: "SnapchatAds/GetOrganizations", system: "snapchat-api", attributes: [("url.template", .Str("/v1/me/organizations"))] })
+    if distilled.Telemetry.verbose() { op.tell([("with_ad_accounts", distilled.told(req.with_ad_accounts))], [], [], []) }
     match move distilled.execute(op, to, call, { f => snapchat.api_match(f) }, { res, mode => distilled.json_body<GetOrganizationsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail snapchat.api_error(found.id, failure)
@@ -2836,6 +2969,7 @@ pub fn get_pixel(req: GetPixelRequest) -> GetPixelResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Snapchat.GetPixel", method: "SnapchatAds/GetPixel", system: "snapchat-api", attributes: [("url.template", .Str("/v1/pixels/{pixel_id}")), ("snapchat.pixel_id", .Str(req.pixel_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("pixel_id", distilled.to_value(req.pixel_id)), ("id", distilled.told(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => snapchat.api_match(f) }, { res, mode => distilled.json_body<GetPixelResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail snapchat.api_error(found.id, failure)
@@ -2853,6 +2987,7 @@ pub fn get_pixel_associated_with_ad_account(req: GetPixelAssociatedWithAdAccount
     target.push("/pixels")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Snapchat.GetPixelAssociatedWithAdAccount", method: "SnapchatAds/GetPixelAssociatedWithAdAccount", system: "snapchat-api", attributes: [("url.template", .Str("/v1/adaccounts/{ad_account_id}/pixels")), ("snapchat.ad_account_id", .Str(req.ad_account_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("ad_account_id", distilled.to_value(req.ad_account_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => snapchat.api_match(f) }, { res, mode => distilled.json_body<GetPixelAssociatedWithAdAccountResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail snapchat.api_error(found.id, failure)
@@ -2876,6 +3011,7 @@ pub fn get_pixel_campaign_eligibilities(req: GetPixelCampaignEligibilitiesReques
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Snapchat.GetPixelCampaignEligibilities", method: "SnapchatAds/GetPixelCampaignEligibilities", system: "snapchat-api", attributes: [("url.template", .Str("/v1/pixels/{pixel_id}/campaign_eligibilities")), ("snapchat.pixel_id", .Str(req.pixel_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("pixel_id", distilled.to_value(req.pixel_id)), ("optimization_goal", distilled.told(req.optimization_goal)), ("ad_account_id", distilled.told(req.ad_account_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => snapchat.api_match(f) }, { res, mode => distilled.json_body<GetPixelCampaignEligibilitiesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail snapchat.api_error(found.id, failure)
@@ -2892,6 +3028,7 @@ pub fn get_pixel_custom_conversions(req: GetPixelCustomConversionsRequest) -> Ge
     target.push("/custom_conversions")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Snapchat.GetPixelCustomConversions", method: "SnapchatAds/GetPixelCustomConversions", system: "snapchat-api", attributes: [("url.template", .Str("/v1/pixels/{pixel_id}/custom_conversions")), ("snapchat.pixel_id", .Str(req.pixel_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("pixel_id", distilled.to_value(req.pixel_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => snapchat.api_match(f) }, { res, mode => distilled.json_body<GetPixelCustomConversionsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail snapchat.api_error(found.id, failure)
@@ -2909,6 +3046,7 @@ pub fn get_pixel_domains(req: GetPixelDomainsRequest) -> GetPixelDomainsResponse
     target.push("/domains/stats")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Snapchat.GetPixelDomains", method: "SnapchatAds/GetPixelDomains", system: "snapchat-api", attributes: [("url.template", .Str("/v1/pixels/{pixelid}/domains/stats")), ("snapchat.pixelid", .Str(req.pixelid.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("pixelid", distilled.to_value(req.pixelid))], [], [], []) }
     match move distilled.execute(op, to, call, { f => snapchat.api_match(f) }, { res, mode => distilled.json_body<GetPixelDomainsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail snapchat.api_error(found.id, failure)
@@ -2941,6 +3079,7 @@ pub fn get_pixel_stats_for_domain(req: GetPixelStatsForDomainRequest) -> GetPixe
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Snapchat.GetPixelStatsForDomain", method: "SnapchatAds/GetPixelStatsForDomain", system: "snapchat-api", attributes: [("url.template", .Str("/v1/pixels/{pixelid}/stats")), ("snapchat.pixelid", .Str(req.pixelid.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("pixelid", distilled.to_value(req.pixelid)), ("start_time", distilled.told(req.start_time)), ("end_time", distilled.told(req.end_time)), ("granularity", distilled.told(req.granularity)), ("domain", distilled.told(req.domain)), ("fields", distilled.told(req.fields))], [], [], []) }
     match move distilled.execute(op, to, call, { f => snapchat.api_match(f) }, { res, mode => distilled.json_body<GetPixelStatsForDomainResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail snapchat.api_error(found.id, failure)
@@ -2958,6 +3097,7 @@ pub fn get_pixels_under_organization(req: GetPixelsUnderOrganizationRequest) -> 
     target.push("/pixels")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Snapchat.GetPixelsUnderOrganization", method: "SnapchatAds/GetPixelsUnderOrganization", system: "snapchat-api", attributes: [("url.template", .Str("/v1/organizations/{organization_id}/pixels")), ("snapchat.organization_id", .Str(req.organization_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("organization_id", distilled.to_value(req.organization_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => snapchat.api_match(f) }, { res, mode => distilled.json_body<GetPixelsUnderOrganizationResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail snapchat.api_error(found.id, failure)
@@ -2979,6 +3119,7 @@ pub fn get_preview_for_media(req: GetPreviewForMediaRequest) -> GetPreviewForMed
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Snapchat.GetPreviewForMedia", method: "SnapchatAds/GetPreviewForMedia", system: "snapchat-api", attributes: [("url.template", .Str("/v1/media/{media_id}/preview")), ("snapchat.media_id", .Str(req.media_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("media_id", distilled.to_value(req.media_id)), ("id", distilled.told(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => snapchat.api_match(f) }, { res, mode => distilled.json_body<GetPreviewForMediaResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail snapchat.api_error(found.id, failure)
@@ -2998,6 +3139,7 @@ pub fn get_product_feed(req: GetProductFeedRequest) -> GetProductFeedResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Snapchat.GetProductFeed", method: "SnapchatAds/GetProductFeed", system: "snapchat-api", attributes: [("url.template", .Str("/v1/product_feeds/{product_feed_id}")), ("snapchat.product_feed_id", .Str(req.product_feed_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("product_feed_id", distilled.to_value(req.product_feed_id)), ("feed_id", distilled.told(req.feed_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => snapchat.api_match(f) }, { res, mode => distilled.json_body<GetProductFeedResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail snapchat.api_error(found.id, failure)
@@ -3018,6 +3160,7 @@ pub fn get_product_feeds(req: GetProductFeedsRequest) -> GetProductFeedsResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Snapchat.GetProductFeeds", method: "SnapchatAds/GetProductFeeds", system: "snapchat-api", attributes: [("url.template", .Str("/v1/catalogs/{catalog_id}/product_feeds")), ("snapchat.catalog_id", .Str(req.catalog_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("catalog_id", distilled.to_value(req.catalog_id)), ("feed_id", distilled.told(req.feed_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => snapchat.api_match(f) }, { res, mode => distilled.json_body<GetProductFeedsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail snapchat.api_error(found.id, failure)
@@ -3034,6 +3177,7 @@ pub fn get_product_set(req: GetProductSetRequest) -> GetProductSetResponse
     distilled.push_label(mut target, "product_set_id", req.product_set_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Snapchat.GetProductSet", method: "SnapchatAds/GetProductSet", system: "snapchat-api", attributes: [("url.template", .Str("/v1/product_sets/{product_set_id}")), ("snapchat.product_set_id", .Str(req.product_set_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("product_set_id", distilled.to_value(req.product_set_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => snapchat.api_match(f) }, { res, mode => distilled.json_body<GetProductSetResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail snapchat.api_error(found.id, failure)
@@ -3057,6 +3201,7 @@ pub fn get_product_sets(req: GetProductSetsRequest) -> GetProductSetsResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Snapchat.GetProductSets", method: "SnapchatAds/GetProductSets", system: "snapchat-api", attributes: [("url.template", .Str("/v1/catalogs/{catalog_id}/product_sets")), ("snapchat.catalog_id", .Str(req.catalog_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("catalog_id", distilled.to_value(req.catalog_id)), ("cursor", distilled.told(req.cursor)), ("limit", distilled.told(req.limit))], [], [], []) }
     match move distilled.execute(op, to, call, { f => snapchat.api_match(f) }, { res, mode => distilled.json_body<GetProductSetsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail snapchat.api_error(found.id, failure)
@@ -3074,6 +3219,7 @@ pub fn get_region_state_targeting_options(req: GetRegionStateTargetingOptionsReq
     target.push("/region")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Snapchat.GetRegionStateTargetingOptions", method: "SnapchatAds/GetRegionStateTargetingOptions", system: "snapchat-api", attributes: [("url.template", .Str("/v1/targeting/geo/{country_code}/region")), ("snapchat.country_code", .Str(req.country_code.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("country_code", distilled.to_value(req.country_code))], [], [], []) }
     match move distilled.execute(op, to, call, { f => snapchat.api_match(f) }, { res, mode => distilled.json_body<GetRegionStateTargetingOptionsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail snapchat.api_error(found.id, failure)
@@ -3094,6 +3240,7 @@ pub fn get_roles_for_catalog(req: GetRolesForCatalogRequest) -> GetRolesForCatal
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Snapchat.GetRolesForCatalog", method: "SnapchatAds/GetRolesForCatalog", system: "snapchat-api", attributes: [("url.template", .Str("/v1/catalogs/{catalog_id}/roles")), ("snapchat.catalog_id", .Str(req.catalog_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("catalog_id", distilled.to_value(req.catalog_id)), ("limit", distilled.told(req.limit))], [], [], []) }
     match move distilled.execute(op, to, call, { f => snapchat.api_match(f) }, { res, mode => distilled.json_body<GetRolesForCatalogResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail snapchat.api_error(found.id, failure)
@@ -3118,6 +3265,7 @@ pub fn get_roles_for_member(req: GetRolesForMemberRequest) -> GetRolesForMemberR
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Snapchat.GetRolesForMember", method: "SnapchatAds/GetRolesForMember", system: "snapchat-api", attributes: [("url.template", .Str("/v1/members/{member_id}/roles")), ("snapchat.member_id", .Str(req.member_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("member_id", distilled.to_value(req.member_id)), ("something_id", distilled.told(req.something_id)), ("limit", distilled.told(req.limit))], [], [], []) }
     match move distilled.execute(op, to, call, { f => snapchat.api_match(f) }, { res, mode => distilled.json_body<GetRolesForMemberResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail snapchat.api_error(found.id, failure)
@@ -3138,6 +3286,7 @@ pub fn get_roles_in_ad_account(req: GetRolesInAdAccountRequest) -> GetRolesInAdA
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Snapchat.GetRolesInAdAccount", method: "SnapchatAds/GetRolesInAdAccount", system: "snapchat-api", attributes: [("url.template", .Str("/v1/adaccounts/{ad_account_id}/roles")), ("snapchat.ad_account_id", .Str(req.ad_account_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("ad_account_id", distilled.to_value(req.ad_account_id)), ("limit", distilled.told(req.limit))], [], [], []) }
     match move distilled.execute(op, to, call, { f => snapchat.api_match(f) }, { res, mode => distilled.json_body<GetRolesInAdAccountResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail snapchat.api_error(found.id, failure)
@@ -3158,6 +3307,7 @@ pub fn get_roles_in_organization(req: GetRolesInOrganizationRequest) -> GetRoles
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Snapchat.GetRolesInOrganization", method: "SnapchatAds/GetRolesInOrganization", system: "snapchat-api", attributes: [("url.template", .Str("/v1/organizations/{organization_id}/roles")), ("snapchat.organization_id", .Str(req.organization_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("organization_id", distilled.to_value(req.organization_id)), ("limit", distilled.told(req.limit))], [], [], []) }
     match move distilled.execute(op, to, call, { f => snapchat.api_match(f) }, { res, mode => distilled.json_body<GetRolesInOrganizationResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail snapchat.api_error(found.id, failure)
@@ -3174,6 +3324,7 @@ pub fn get_skadnetwork_campaign_id_status(req: GetSkadnetworkCampaignIdStatusReq
     target.push("/ecid_status")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Snapchat.GetSkadnetworkCampaignIdStatus", method: "SnapchatAds/GetSkadnetworkCampaignIdStatus", system: "snapchat-api", attributes: [("url.template", .Str("/v1/mobile_apps/{snap_app_id}/ecid_status")), ("snapchat.snap_app_id", .Str(req.snap_app_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("snap_app_id", distilled.to_value(req.snap_app_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => snapchat.api_match(f) }, { res, mode => distilled.json_body<Map<str, std.json.Value>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail snapchat.api_error(found.id, failure)
@@ -3193,6 +3344,7 @@ pub fn get_snap_app(req: GetSnapAppRequest) -> GetSnapAppResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Snapchat.GetSnapApp", method: "SnapchatAds/GetSnapApp", system: "snapchat-api", attributes: [("url.template", .Str("/v1/mobile_apps/{mobile_app_id}")), ("snapchat.mobile_app_id", .Str(req.mobile_app_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("mobile_app_id", distilled.to_value(req.mobile_app_id)), ("snap_app_id", distilled.told(req.snap_app_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => snapchat.api_match(f) }, { res, mode => distilled.json_body<GetSnapAppResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail snapchat.api_error(found.id, failure)
@@ -3219,6 +3371,7 @@ pub fn get_snap_app_campaign_eligibilities(req: GetSnapAppCampaignEligibilitiesR
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Snapchat.GetSnapAppCampaignEligibilities", method: "SnapchatAds/GetSnapAppCampaignEligibilities", system: "snapchat-api", attributes: [("url.template", .Str("/v1/mobile_apps/{snap_app_id}/campaign_eligibilities")), ("snapchat.snap_app_id", .Str(req.snap_app_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("snap_app_id", distilled.to_value(req.snap_app_id)), ("ad_account_id", distilled.told(req.ad_account_id)), ("conversion_window", distilled.told(req.conversion_window)), ("optimization_goal", distilled.told(req.optimization_goal))], [], [], []) }
     match move distilled.execute(op, to, call, { f => snapchat.api_match(f) }, { res, mode => distilled.json_body<GetSnapAppCampaignEligibilitiesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail snapchat.api_error(found.id, failure)
@@ -3236,6 +3389,7 @@ pub fn get_snap_apps_under_ad_account(req: GetSnapAppsUnderAdAccountRequest) -> 
     target.push("/mobile_apps")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Snapchat.GetSnapAppsUnderAdAccount", method: "SnapchatAds/GetSnapAppsUnderAdAccount", system: "snapchat-api", attributes: [("url.template", .Str("/v1/adaccounts/{ad_account_id}/mobile_apps")), ("snapchat.ad_account_id", .Str(req.ad_account_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("ad_account_id", distilled.to_value(req.ad_account_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => snapchat.api_match(f) }, { res, mode => distilled.json_body<GetSnapAppsUnderAdAccountResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail snapchat.api_error(found.id, failure)
@@ -3259,6 +3413,7 @@ pub fn get_snap_apps_under_organization(req: GetSnapAppsUnderOrganizationRequest
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Snapchat.GetSnapAppsUnderOrganization", method: "SnapchatAds/GetSnapAppsUnderOrganization", system: "snapchat-api", attributes: [("url.template", .Str("/v1/organizations/{organization_id}/mobile_apps")), ("snapchat.organization_id", .Str(req.organization_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("organization_id", distilled.to_value(req.organization_id)), ("ad_account_id", distilled.told(req.ad_account_id)), ("limit", distilled.told(req.limit))], [], [], []) }
     match move distilled.execute(op, to, call, { f => snapchat.api_match(f) }, { res, mode => distilled.json_body<GetSnapAppsUnderOrganizationResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail snapchat.api_error(found.id, failure)
@@ -3277,6 +3432,7 @@ pub fn get_snapcode_preview_for_creative(req: GetSnapcodePreviewForCreativeReque
     target.push("/snapcode")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Snapchat.GetSnapcodePreviewForCreative", method: "SnapchatAds/GetSnapcodePreviewForCreative", system: "snapchat-api", attributes: [("url.template", .Str("/v1/creatives/{creative_id}/snapcode")), ("snapchat.creative_id", .Str(req.creative_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("creative_id", distilled.to_value(req.creative_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => snapchat.api_match(f) }, { res, mode => distilled.json_body<GetSnapcodePreviewForCreativeResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail snapchat.api_error(found.id, failure)
@@ -3302,6 +3458,7 @@ pub fn get_snap_lifestyle_category_targeting_options(req: GetSnapLifestyleCatego
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Snapchat.GetSnapLifestyleCategoryTargetingOptions", method: "SnapchatAds/GetSnapLifestyleCategoryTargetingOptions", system: "snapchat-api", attributes: [("url.template", .Str("/v1/targeting/v1/interests/scls"))] })
+    if distilled.Telemetry.verbose() { op.tell([("country_code", distilled.told(req.country_code)), ("is_hec", distilled.told(req.is_hec)), ("limit", distilled.told(req.limit))], [], [], []) }
     match move distilled.execute(op, to, call, { f => snapchat.api_match(f) }, { res, mode => distilled.json_body<Map<str, std.json.Value>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail snapchat.api_error(found.id, failure)
@@ -3328,6 +3485,7 @@ pub fn get_spend_guidance(req: GetSpendGuidanceRequest) -> GetSpendGuidanceRespo
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Snapchat.GetSpendGuidance", method: "SnapchatAds/GetSpendGuidance", system: "snapchat-api", attributes: [("url.template", .Str("/v1/adaccounts/{ad_account_id}/spend_guidance")), ("snapchat.ad_account_id", .Str(req.ad_account_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("ad_account_id", distilled.to_value(req.ad_account_id)), ("signal_type", distilled.told(req.signal_type)), ("signal_id", distilled.told(req.signal_id)), ("optimization_goal", distilled.told(req.optimization_goal))], [], [], []) }
     match move distilled.execute(op, to, call, { f => snapchat.api_match(f) }, { res, mode => distilled.json_body<GetSpendGuidanceResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail snapchat.api_error(found.id, failure)
@@ -3347,6 +3505,7 @@ pub fn get_targeting_options(req: GetTargetingOptionsRequest) -> GetTargetingOpt
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Snapchat.GetTargetingOptions", method: "SnapchatAds/GetTargetingOptions", system: "snapchat-api", attributes: [("url.template", .Str("/v1/targeting/v1/options"))] })
+    if distilled.Telemetry.verbose() { op.tell([("country_code", distilled.to_value(req.country_code)), ("is_intl_vac_enabled", distilled.told(req.is_intl_vac_enabled))], [], [], []) }
     match move distilled.execute(op, to, call, { f => snapchat.api_match(f) }, { res, mode => distilled.json_body<GetTargetingOptionsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail snapchat.api_error(found.id, failure)
@@ -3362,6 +3521,7 @@ pub fn get_targeting_spec(req: GetTargetingSpecRequest) -> Map<str, std.json.Val
     distilled.push_label(mut target, "targeting_spec_id", req.targeting_spec_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Snapchat.GetTargetingSpec", method: "SnapchatAds/GetTargetingSpec", system: "snapchat-api", attributes: [("url.template", .Str("/v1/targeting_specs/{targeting_spec_id}")), ("snapchat.targeting_spec_id", .Str(req.targeting_spec_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("targeting_spec_id", distilled.to_value(req.targeting_spec_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => snapchat.api_match(f) }, { res, mode => distilled.json_body<Map<str, std.json.Value>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail snapchat.api_error(found.id, failure)
@@ -3381,6 +3541,7 @@ pub fn get_targeting_specs_under_ad_squad(req: GetTargetingSpecsUnderAdSquadRequ
     target.push("/targeting_specs")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Snapchat.GetTargetingSpecsUnderAdSquad", method: "SnapchatAds/GetTargetingSpecsUnderAdSquad", system: "snapchat-api", attributes: [("url.template", .Str("/v1/adsquads/{ad_squad_id}/targeting_specs")), ("snapchat.ad_squad_id", .Str(req.ad_squad_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("ad_squad_id", distilled.to_value(req.ad_squad_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => snapchat.api_match(f) }, { res, mode => distilled.json_body<Map<str, std.json.Value>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail snapchat.api_error(found.id, failure)
@@ -3402,6 +3563,7 @@ pub fn get_thumbnail_for_media(req: GetThumbnailForMediaRequest) -> GetThumbnail
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Snapchat.GetThumbnailForMedia", method: "SnapchatAds/GetThumbnailForMedia", system: "snapchat-api", attributes: [("url.template", .Str("/v1/media/{media_id}/thumbnail")), ("snapchat.media_id", .Str(req.media_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("media_id", distilled.to_value(req.media_id)), ("id", distilled.told(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => snapchat.api_match(f) }, { res, mode => distilled.json_body<GetThumbnailForMediaResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail snapchat.api_error(found.id, failure)
@@ -3428,6 +3590,7 @@ pub fn get_transactions(req: GetTransactionsRequest) -> GetTransactionsResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Snapchat.GetTransactions", method: "SnapchatAds/GetTransactions", system: "snapchat-api", attributes: [("url.template", .Str("/v1/organizations/{organization_id}/transactions")), ("snapchat.organization_id", .Str(req.organization_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("organization_id", distilled.to_value(req.organization_id)), ("start_time", distilled.told(req.start_time)), ("end_time", distilled.told(req.end_time)), ("ad_account_id", distilled.told(req.ad_account_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => snapchat.api_match(f) }, { res, mode => distilled.json_body<GetTransactionsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail snapchat.api_error(found.id, failure)
@@ -3451,6 +3614,7 @@ pub fn get_zipcode_targeting_options(req: GetZipcodeTargetingOptionsRequest) -> 
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Snapchat.GetZipcodeTargetingOptions", method: "SnapchatAds/GetZipcodeTargetingOptions", system: "snapchat-api", attributes: [("url.template", .Str("/v1/targeting/geo/{country_code}/postal_code")), ("snapchat.country_code", .Str(req.country_code.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("country_code", distilled.to_value(req.country_code)), ("cursor", distilled.told(req.cursor)), ("limit", distilled.told(req.limit))], [], [], []) }
     match move distilled.execute(op, to, call, { f => snapchat.api_match(f) }, { res, mode => distilled.json_body<GetZipcodeTargetingOptionsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail snapchat.api_error(found.id, failure)
@@ -3469,6 +3633,7 @@ pub fn list_ad_squad_ad_restrictions(req: ListAdSquadAdRestrictionsRequest) -> L
     target.push("/ad_squad_ad_restrictions")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Snapchat.ListAdSquadAdRestrictions", method: "SnapchatAds/ListAdSquadAdRestrictions", system: "snapchat-api", attributes: [("url.template", .Str("/v1/adsquads/{ad_squad_id}/ad_squad_ad_restrictions")), ("snapchat.ad_squad_id", .Str(req.ad_squad_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("ad_squad_id", distilled.to_value(req.ad_squad_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => snapchat.api_match(f) }, { res, mode => distilled.json_body<ListAdSquadAdRestrictionsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail snapchat.api_error(found.id, failure)
@@ -3492,6 +3657,7 @@ pub fn list_ad_squad_ui_render_data(req: ListAdSquadUiRenderDataRequest) -> List
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Snapchat.ListAdSquadUiRenderData", method: "SnapchatAds/ListAdSquadUiRenderData", system: "snapchat-api", attributes: [("url.template", .Str("/v1/adaccounts/{ad_account_id}/ad_squad_ui_render_data")), ("snapchat.ad_account_id", .Str(req.ad_account_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("ad_account_id", distilled.to_value(req.ad_account_id)), ("limit", distilled.told(req.limit)), ("ids", distilled.told(req.ids))], [], [], []) }
     match move distilled.execute(op, to, call, { f => snapchat.api_match(f) }, { res, mode => distilled.json_body<ListAdSquadUiRenderDataResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail snapchat.api_error(found.id, failure)
@@ -3509,6 +3675,7 @@ pub fn list_invoices_by_ad_account(req: ListInvoicesByAdAccountRequest) -> ListI
     target.push("/invoices")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Snapchat.ListInvoicesByAdAccount", method: "SnapchatAds/ListInvoicesByAdAccount", system: "snapchat-api", attributes: [("url.template", .Str("/v1/adaccounts/{ad_account_id}/invoices")), ("snapchat.ad_account_id", .Str(req.ad_account_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("ad_account_id", distilled.to_value(req.ad_account_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => snapchat.api_match(f) }, { res, mode => distilled.json_body<ListInvoicesByAdAccountResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail snapchat.api_error(found.id, failure)
@@ -3532,6 +3699,7 @@ pub fn list_phone_numbers(req: ListPhoneNumbersRequest) -> ListPhoneNumbersRespo
     target.push("/phone_numbers")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Snapchat.ListPhoneNumbers", method: "SnapchatAds/ListPhoneNumbers", system: "snapchat-api", attributes: [("url.template", .Str("/v1/adaccounts/{ad_account_id}/phone_numbers")), ("snapchat.ad_account_id", .Str(req.ad_account_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("ad_account_id", distilled.to_value(req.ad_account_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => snapchat.api_match(f) }, { res, mode => distilled.json_body<ListPhoneNumbersResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail snapchat.api_error(found.id, failure)
@@ -3548,6 +3716,7 @@ pub fn list_skadnetwork_ad_squads(req: ListSkadnetworkAdSquadsRequest) -> Map<st
     target.push("/skadnetwork_adsquads")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Snapchat.ListSkadnetworkAdSquads", method: "SnapchatAds/ListSkadnetworkAdSquads", system: "snapchat-api", attributes: [("url.template", .Str("/v1/mobile_apps/{mobile_app_id}/skadnetwork_adsquads")), ("snapchat.mobile_app_id", .Str(req.mobile_app_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("mobile_app_id", distilled.to_value(req.mobile_app_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => snapchat.api_match(f) }, { res, mode => distilled.json_body<Map<str, std.json.Value>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail snapchat.api_error(found.id, failure)
@@ -3567,6 +3736,7 @@ pub fn multipart_upload_media(req: MultipartUploadMediaRequest) -> Map<str, std.
     }
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Snapchat.MultipartUploadMedia", method: "SnapchatAds/MultipartUploadMedia", system: "snapchat-api", attributes: [("url.template", .Str("/v1/media/{media_id}/multipart-upload-v2")), ("snapchat.media_id", .Str(req.media_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("media_id", distilled.to_value(req.media_id)), ("action", distilled.told(req.action))], [], [], []) }
     match move distilled.execute(op, to, call, { f => snapchat.api_match(f) }, { res, mode => distilled.json_body<Map<str, std.json.Value>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail snapchat.api_error(found.id, failure)
@@ -3592,6 +3762,7 @@ pub fn patch_ad(req: PatchAdRequest) -> PatchAdResponse
     let content = if data.len() == 0 { http.ClientBody.Json { data: "{}" } } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Snapchat.PatchAd", method: "SnapchatAds/PatchAd", system: "snapchat-api", attributes: [("url.template", .Str("/v1/adsquads/{ad_squad_id}/ads/{ad_id}")), ("snapchat.ad_squad_id", .Str(req.ad_squad_id.clone())), ("snapchat.ad_id", .Str(req.ad_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("ad_squad_id", distilled.to_value(req.ad_squad_id)), ("ad_id", distilled.to_value(req.ad_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => snapchat.api_match(f) }, { res, mode => distilled.json_body<PatchAdResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail snapchat.api_error(found.id, failure)
@@ -3617,6 +3788,7 @@ pub fn patch_ad_squad(req: PatchAdSquadRequest) -> PatchAdSquadResponse
     let content = if data.len() == 0 { http.ClientBody.Json { data: "{}" } } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Snapchat.PatchAdSquad", method: "SnapchatAds/PatchAdSquad", system: "snapchat-api", attributes: [("url.template", .Str("/v1/campaigns/{campaign_id}/adsquads/{ad_squad_id}")), ("snapchat.campaign_id", .Str(req.campaign_id.clone())), ("snapchat.ad_squad_id", .Str(req.ad_squad_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("campaign_id", distilled.to_value(req.campaign_id)), ("ad_squad_id", distilled.to_value(req.ad_squad_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => snapchat.api_match(f) }, { res, mode => distilled.json_body<PatchAdSquadResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail snapchat.api_error(found.id, failure)
@@ -3642,6 +3814,7 @@ pub fn patch_campaign(req: PatchCampaignRequest) -> PatchCampaignResponse
     let content = if data.len() == 0 { http.ClientBody.Json { data: "{}" } } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Snapchat.PatchCampaign", method: "SnapchatAds/PatchCampaign", system: "snapchat-api", attributes: [("url.template", .Str("/v1/adaccounts/{ad_account_id}/campaigns/{campaign_id}")), ("snapchat.ad_account_id", .Str(req.ad_account_id.clone())), ("snapchat.campaign_id", .Str(req.campaign_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("ad_account_id", distilled.to_value(req.ad_account_id)), ("campaign_id", distilled.to_value(req.campaign_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => snapchat.api_match(f) }, { res, mode => distilled.json_body<PatchCampaignResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail snapchat.api_error(found.id, failure)
@@ -3668,6 +3841,7 @@ pub fn patch_creative(req: PatchCreativeRequest) -> PatchCreativeResponse
     let content = if data.len() == 0 { http.ClientBody.Json { data: "{}" } } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Snapchat.PatchCreative", method: "SnapchatAds/PatchCreative", system: "snapchat-api", attributes: [("url.template", .Str("/v1/adaccounts/{ad_account_id}/creatives/{creative_id}")), ("snapchat.ad_account_id", .Str(req.ad_account_id.clone())), ("snapchat.creative_id", .Str(req.creative_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("ad_account_id", distilled.to_value(req.ad_account_id)), ("creative_id", distilled.to_value(req.creative_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => snapchat.api_match(f) }, { res, mode => distilled.json_body<PatchCreativeResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail snapchat.api_error(found.id, failure)
@@ -3685,6 +3859,7 @@ pub fn remove_all_users_from_segment(req: RemoveAllUsersFromSegmentRequest) -> M
     target.push("/all_users")
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Snapchat.RemoveAllUsersFromSegment", method: "SnapchatAds/RemoveAllUsersFromSegment", system: "snapchat-api", attributes: [("url.template", .Str("/v1/segments/{segment_id}/all_users")), ("snapchat.segment_id", .Str(req.segment_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("segment_id", distilled.to_value(req.segment_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => snapchat.api_match(f) }, { res, mode => distilled.json_body<Map<str, std.json.Value>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail snapchat.api_error(found.id, failure)
@@ -3706,6 +3881,7 @@ pub fn remove_users_from_segment(req: RemoveUsersFromSegmentRequest) -> Map<str,
     target.push("/users")
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Snapchat.RemoveUsersFromSegment", method: "SnapchatAds/RemoveUsersFromSegment", system: "snapchat-api", attributes: [("url.template", .Str("/v1/segments/{segment_id}/users")), ("snapchat.segment_id", .Str(req.segment_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("segment_id", distilled.to_value(req.segment_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => snapchat.api_match(f) }, { res, mode => distilled.json_body<Map<str, std.json.Value>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail snapchat.api_error(found.id, failure)
@@ -3724,6 +3900,7 @@ pub fn search_flight(req: SearchFlightRequest) -> Map<str, std.json.Value>
     target.push("/flights/search")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Snapchat.SearchFlight", method: "SnapchatAds/SearchFlight", system: "snapchat-api", attributes: [("url.template", .Str("/v1/catalogs/{catalog_id}/flights/search")), ("snapchat.catalog_id", .Str(req.catalog_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("catalog_id", distilled.to_value(req.catalog_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => snapchat.api_match(f) }, { res, mode => distilled.json_body<Map<str, std.json.Value>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail snapchat.api_error(found.id, failure)
@@ -3742,6 +3919,7 @@ pub fn search_hotel(req: SearchHotelRequest) -> Map<str, std.json.Value>
     target.push("/hotels/search")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Snapchat.SearchHotel", method: "SnapchatAds/SearchHotel", system: "snapchat-api", attributes: [("url.template", .Str("/v1/catalogs/{catalog_id}/hotels/search")), ("snapchat.catalog_id", .Str(req.catalog_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("catalog_id", distilled.to_value(req.catalog_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => snapchat.api_match(f) }, { res, mode => distilled.json_body<Map<str, std.json.Value>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail snapchat.api_error(found.id, failure)
@@ -3760,6 +3938,7 @@ pub fn search_product(req: SearchProductRequest) -> Map<str, std.json.Value>
     target.push("/products/search")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Snapchat.SearchProduct", method: "SnapchatAds/SearchProduct", system: "snapchat-api", attributes: [("url.template", .Str("/v1/catalogs/{catalog_id}/products/search")), ("snapchat.catalog_id", .Str(req.catalog_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("catalog_id", distilled.to_value(req.catalog_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => snapchat.api_match(f) }, { res, mode => distilled.json_body<Map<str, std.json.Value>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail snapchat.api_error(found.id, failure)
@@ -3789,6 +3968,7 @@ pub fn search_product_feed(req: SearchProductFeedRequest) -> Map<str, std.json.V
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Snapchat.SearchProductFeed", method: "SnapchatAds/SearchProductFeed", system: "snapchat-api", attributes: [("url.template", .Str("/v1/catalogs/{catalog_id}/product_search")), ("snapchat.catalog_id", .Str(req.catalog_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("catalog_id", distilled.to_value(req.catalog_id)), ("limit", distilled.told(req.limit))], [], [], []) }
     match move distilled.execute(op, to, call, { f => snapchat.api_match(f) }, { res, mode => distilled.json_body<Map<str, std.json.Value>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail snapchat.api_error(found.id, failure)
@@ -3813,6 +3993,7 @@ pub fn update_ad(req: UpdateAdRequest) -> UpdateAdResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Snapchat.UpdateAd", method: "SnapchatAds/UpdateAd", system: "snapchat-api", attributes: [("url.template", .Str("/v1/adsquads/{ad_squad_id}/ads")), ("snapchat.ad_squad_id", .Str(req.ad_squad_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("ad_squad_id", distilled.to_value(req.ad_squad_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => snapchat.api_match(f) }, { res, mode => distilled.json_body<UpdateAdResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail snapchat.api_error(found.id, failure)
@@ -3837,6 +4018,7 @@ pub fn update_ad_account(req: UpdateAdAccountRequest) -> UpdateAdAccountResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Snapchat.UpdateAdAccount", method: "SnapchatAds/UpdateAdAccount", system: "snapchat-api", attributes: [("url.template", .Str("/v1/organizations/{organization_id}/adaccounts")), ("snapchat.organization_id", .Str(req.organization_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("organization_id", distilled.to_value(req.organization_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => snapchat.api_match(f) }, { res, mode => distilled.json_body<UpdateAdAccountResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail snapchat.api_error(found.id, failure)
@@ -3862,6 +4044,7 @@ pub fn update_ad_account_role(req: UpdateAdAccountRoleRequest) -> UpdateAdAccoun
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Snapchat.UpdateAdAccountRole", method: "SnapchatAds/UpdateAdAccountRole", system: "snapchat-api", attributes: [("url.template", .Str("/v1/adaccounts/{ad_account_id}/roles")), ("snapchat.ad_account_id", .Str(req.ad_account_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("ad_account_id", distilled.to_value(req.ad_account_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => snapchat.api_match(f) }, { res, mode => distilled.json_body<UpdateAdAccountRoleResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail snapchat.api_error(found.id, failure)
@@ -3887,6 +4070,7 @@ pub fn update_ad_squad(req: UpdateAdSquadRequest) -> UpdateAdSquadResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Snapchat.UpdateAdSquad", method: "SnapchatAds/UpdateAdSquad", system: "snapchat-api", attributes: [("url.template", .Str("/v1/campaigns/{campaign_id}/adsquads")), ("snapchat.campaign_id", .Str(req.campaign_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("campaign_id", distilled.to_value(req.campaign_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => snapchat.api_match(f) }, { res, mode => distilled.json_body<UpdateAdSquadResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail snapchat.api_error(found.id, failure)
@@ -3908,6 +4092,7 @@ pub fn update_ai_self_declaration(req: UpdateAiSelfDeclarationRequest) -> Update
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Snapchat.UpdateAiSelfDeclaration", method: "SnapchatAds/UpdateAiSelfDeclaration", system: "snapchat-api", attributes: [("url.template", .Str("/v1/media/ai_content_source"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => snapchat.api_match(f) }, { res, mode => distilled.json_body<UpdateAiSelfDeclarationResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail snapchat.api_error(found.id, failure)
@@ -3931,6 +4116,7 @@ pub fn update_audience_segment(req: UpdateAudienceSegmentRequest) -> UpdateAudie
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Snapchat.UpdateAudienceSegment", method: "SnapchatAds/UpdateAudienceSegment", system: "snapchat-api", attributes: [("url.template", .Str("/v1/adaccounts/{ad_account_id}/segments")), ("snapchat.ad_account_id", .Str(req.ad_account_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("ad_account_id", distilled.to_value(req.ad_account_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => snapchat.api_match(f) }, { res, mode => distilled.json_body<UpdateAudienceSegmentResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail snapchat.api_error(found.id, failure)
@@ -3957,6 +4143,7 @@ pub fn update_automated_rule(req: UpdateAutomatedRuleRequest) -> UpdateAutomated
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Snapchat.UpdateAutomatedRule", method: "SnapchatAds/UpdateAutomatedRule", system: "snapchat-api", attributes: [("url.template", .Str("/v1/adaccounts/{ad_account_id}/smart-rules/{rule_id}")), ("snapchat.ad_account_id", .Str(req.ad_account_id.clone())), ("snapchat.rule_id", .Str(req.rule_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("ad_account_id", distilled.to_value(req.ad_account_id)), ("rule_id", distilled.to_value(req.rule_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => snapchat.api_match(f) }, { res, mode => distilled.json_body<UpdateAutomatedRuleResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail snapchat.api_error(found.id, failure)
@@ -3981,6 +4168,7 @@ pub fn update_billing_center(req: UpdateBillingCenterRequest) -> UpdateBillingCe
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Snapchat.UpdateBillingCenter", method: "SnapchatAds/UpdateBillingCenter", system: "snapchat-api", attributes: [("url.template", .Str("/v1/organizations/{organization_id}/billingcenters")), ("snapchat.organization_id", .Str(req.organization_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("organization_id", distilled.to_value(req.organization_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => snapchat.api_match(f) }, { res, mode => distilled.json_body<UpdateBillingCenterResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail snapchat.api_error(found.id, failure)
@@ -4007,6 +4195,7 @@ pub fn update_campaign(req: UpdateCampaignRequest) -> UpdateCampaignResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Snapchat.UpdateCampaign", method: "SnapchatAds/UpdateCampaign", system: "snapchat-api", attributes: [("url.template", .Str("/v1/adaccounts/{ad_account_id}/campaigns")), ("snapchat.ad_account_id", .Str(req.ad_account_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("ad_account_id", distilled.to_value(req.ad_account_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => snapchat.api_match(f) }, { res, mode => distilled.json_body<UpdateCampaignResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail snapchat.api_error(found.id, failure)
@@ -4031,6 +4220,7 @@ pub fn update_catalog(req: UpdateCatalogRequest) -> UpdateCatalogResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Snapchat.UpdateCatalog", method: "SnapchatAds/UpdateCatalog", system: "snapchat-api", attributes: [("url.template", .Str("/v1/organizations/{organization_id}/catalogs")), ("snapchat.organization_id", .Str(req.organization_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("organization_id", distilled.to_value(req.organization_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => snapchat.api_match(f) }, { res, mode => distilled.json_body<UpdateCatalogResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail snapchat.api_error(found.id, failure)
@@ -4047,6 +4237,7 @@ pub fn update_creative(req: UpdateCreativeRequest) -> Map<str, std.json.Value>
     target.push("/creatives")
     let call = distilled.Call { method: http.Method.Put, target }
     let op = described(distilled.Operation { name: "Snapchat.UpdateCreative", method: "SnapchatAds/UpdateCreative", system: "snapchat-api", attributes: [("url.template", .Str("/v1/adaccounts/{ad_account_id}/creatives")), ("snapchat.ad_account_id", .Str(req.ad_account_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("ad_account_id", distilled.to_value(req.ad_account_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => snapchat.api_match(f) }, { res, mode => distilled.json_body<Map<str, std.json.Value>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail snapchat.api_error(found.id, failure)
@@ -4070,6 +4261,7 @@ pub fn update_dynamic_template(req: UpdateDynamicTemplateRequest) -> UpdateDynam
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Snapchat.UpdateDynamicTemplate", method: "SnapchatAds/UpdateDynamicTemplate", system: "snapchat-api", attributes: [("url.template", .Str("/v1/adaccounts/{ad_account_id}/dynamic_templates")), ("snapchat.ad_account_id", .Str(req.ad_account_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("ad_account_id", distilled.to_value(req.ad_account_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => snapchat.api_match(f) }, { res, mode => distilled.json_body<UpdateDynamicTemplateResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail snapchat.api_error(found.id, failure)
@@ -4093,6 +4285,7 @@ pub fn update_pixel_ad_account_level(req: UpdatePixelAdAccountLevelRequest) -> U
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Snapchat.UpdatePixelAdAccountLevel", method: "SnapchatAds/UpdatePixelAdAccountLevel", system: "snapchat-api", attributes: [("url.template", .Str("/v1/adaccounts/{ad_account_id}/pixels")), ("snapchat.ad_account_id", .Str(req.ad_account_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("ad_account_id", distilled.to_value(req.ad_account_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => snapchat.api_match(f) }, { res, mode => distilled.json_body<UpdatePixelAdAccountLevelResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail snapchat.api_error(found.id, failure)
@@ -4116,6 +4309,7 @@ pub fn update_pixel_organization_level(req: UpdatePixelOrganizationLevelRequest)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Snapchat.UpdatePixelOrganizationLevel", method: "SnapchatAds/UpdatePixelOrganizationLevel", system: "snapchat-api", attributes: [("url.template", .Str("/v1/organizations/{organization_id}/pixels")), ("snapchat.organization_id", .Str(req.organization_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("organization_id", distilled.to_value(req.organization_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => snapchat.api_match(f) }, { res, mode => distilled.json_body<UpdatePixelOrganizationLevelResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail snapchat.api_error(found.id, failure)
@@ -4138,6 +4332,7 @@ pub fn update_product_feed(req: UpdateProductFeedRequest) -> UpdateProductFeedRe
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Snapchat.UpdateProductFeed", method: "SnapchatAds/UpdateProductFeed", system: "snapchat-api", attributes: [("url.template", .Str("/v1/catalogs/{catalog_id}/product_feeds")), ("snapchat.catalog_id", .Str(req.catalog_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("catalog_id", distilled.to_value(req.catalog_id))], ["password"], [], []) }
     match move distilled.execute(op, to, call, { f => snapchat.api_match(f) }, { res, mode => distilled.json_body<UpdateProductFeedResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail snapchat.api_error(found.id, failure)
@@ -4161,6 +4356,7 @@ pub fn update_product_set(req: UpdateProductSetRequest) -> UpdateProductSetRespo
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Snapchat.UpdateProductSet", method: "SnapchatAds/UpdateProductSet", system: "snapchat-api", attributes: [("url.template", .Str("/v1/catalogs/{catalog_id}/product_sets")), ("snapchat.catalog_id", .Str(req.catalog_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("catalog_id", distilled.to_value(req.catalog_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => snapchat.api_match(f) }, { res, mode => distilled.json_body<UpdateProductSetResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail snapchat.api_error(found.id, failure)
@@ -4184,6 +4380,7 @@ pub fn update_targeting_specs(req: UpdateTargetingSpecsRequest) -> Map<str, std.
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Snapchat.UpdateTargetingSpecs", method: "SnapchatAds/UpdateTargetingSpecs", system: "snapchat-api", attributes: [("url.template", .Str("/v1/adsquads/{adsquad_id}/targeting_specs")), ("snapchat.adsquad_id", .Str(req.adsquad_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("adsquad_id", distilled.to_value(req.adsquad_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => snapchat.api_match(f) }, { res, mode => distilled.json_body<Map<str, std.json.Value>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail snapchat.api_error(found.id, failure)
@@ -4211,6 +4408,7 @@ pub fn upload_media(req: UploadMediaRequest) -> UploadMediaResponse
     headers.push(("Content-Type", content_type))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "Snapchat.UploadMedia", method: "SnapchatAds/UploadMedia", system: "snapchat-api", attributes: [("url.template", .Str("/v1/media/{media_id}/upload")), ("snapchat.media_id", .Str(req.media_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("media_id", distilled.to_value(req.media_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => snapchat.api_match(f) }, { res, mode => distilled.json_body<UploadMediaResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail snapchat.api_error(found.id, failure)

@@ -48,6 +48,7 @@ pub fn batch_create_bill_scenario_commitment_modification(req: BatchCreateBillSc
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "BCMPricingCalculator.BatchCreateBillScenarioCommitmentModification", method: "BCMPricingCalculator/BatchCreateBillScenarioCommitmentModification", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => batch_create_bill_scenario_commitment_modification_match(f) }, { res, mode => distilled.json_body<BatchCreateBillScenarioCommitmentModificationResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -104,6 +105,7 @@ pub fn batch_create_bill_scenario_usage_modification(req: BatchCreateBillScenari
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "BCMPricingCalculator.BatchCreateBillScenarioUsageModification", method: "BCMPricingCalculator/BatchCreateBillScenarioUsageModification", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => batch_create_bill_scenario_usage_modification_match(f) }, { res, mode => distilled.json_body<BatchCreateBillScenarioUsageModificationResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -161,6 +163,7 @@ pub fn batch_create_workload_estimate_usage(req: BatchCreateWorkloadEstimateUsag
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "BCMPricingCalculator.BatchCreateWorkloadEstimateUsage", method: "BCMPricingCalculator/BatchCreateWorkloadEstimateUsage", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => batch_create_workload_estimate_usage_match(f) }, { res, mode => distilled.json_body<BatchCreateWorkloadEstimateUsageResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -220,6 +223,7 @@ pub fn batch_delete_bill_scenario_commitment_modification(req: BatchDeleteBillSc
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "BCMPricingCalculator.BatchDeleteBillScenarioCommitmentModification", method: "BCMPricingCalculator/BatchDeleteBillScenarioCommitmentModification", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => batch_delete_bill_scenario_commitment_modification_match(f) }, { res, mode => distilled.json_body<BatchDeleteBillScenarioCommitmentModificationResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -278,6 +282,7 @@ pub fn batch_delete_bill_scenario_usage_modification(req: BatchDeleteBillScenari
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "BCMPricingCalculator.BatchDeleteBillScenarioUsageModification", method: "BCMPricingCalculator/BatchDeleteBillScenarioUsageModification", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => batch_delete_bill_scenario_usage_modification_match(f) }, { res, mode => distilled.json_body<BatchDeleteBillScenarioUsageModificationResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -334,6 +339,7 @@ pub fn batch_delete_workload_estimate_usage(req: BatchDeleteWorkloadEstimateUsag
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "BCMPricingCalculator.BatchDeleteWorkloadEstimateUsage", method: "BCMPricingCalculator/BatchDeleteWorkloadEstimateUsage", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => batch_delete_workload_estimate_usage_match(f) }, { res, mode => distilled.json_body<BatchDeleteWorkloadEstimateUsageResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -387,6 +393,7 @@ pub fn batch_update_bill_scenario_commitment_modification(req: BatchUpdateBillSc
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "BCMPricingCalculator.BatchUpdateBillScenarioCommitmentModification", method: "BCMPricingCalculator/BatchUpdateBillScenarioCommitmentModification", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => batch_update_bill_scenario_commitment_modification_match(f) }, { res, mode => distilled.json_body<BatchUpdateBillScenarioCommitmentModificationResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -442,6 +449,7 @@ pub fn batch_update_bill_scenario_usage_modification(req: BatchUpdateBillScenari
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "BCMPricingCalculator.BatchUpdateBillScenarioUsageModification", method: "BCMPricingCalculator/BatchUpdateBillScenarioUsageModification", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => batch_update_bill_scenario_usage_modification_match(f) }, { res, mode => distilled.json_body<BatchUpdateBillScenarioUsageModificationResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -495,6 +503,7 @@ pub fn batch_update_workload_estimate_usage(req: BatchUpdateWorkloadEstimateUsag
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "BCMPricingCalculator.BatchUpdateWorkloadEstimateUsage", method: "BCMPricingCalculator/BatchUpdateWorkloadEstimateUsage", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => batch_update_workload_estimate_usage_match(f) }, { res, mode => distilled.json_body<BatchUpdateWorkloadEstimateUsageResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -552,6 +561,7 @@ pub fn create_bill_estimate(req: CreateBillEstimateRequest) -> CreateBillEstimat
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "BCMPricingCalculator.CreateBillEstimate", method: "BCMPricingCalculator/CreateBillEstimate", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_bill_estimate_match(f) }, { res, mode => distilled.json_body<CreateBillEstimateResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -605,6 +615,7 @@ pub fn create_bill_scenario(req: CreateBillScenarioRequest) -> CreateBillScenari
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "BCMPricingCalculator.CreateBillScenario", method: "BCMPricingCalculator/CreateBillScenario", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_bill_scenario_match(f) }, { res, mode => distilled.json_body<CreateBillScenarioResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -656,6 +667,7 @@ pub fn create_workload_estimate(req: CreateWorkloadEstimateRequest) -> CreateWor
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "BCMPricingCalculator.CreateWorkloadEstimate", method: "BCMPricingCalculator/CreateWorkloadEstimate", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_workload_estimate_match(f) }, { res, mode => distilled.json_body<CreateWorkloadEstimateResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -701,6 +713,7 @@ pub fn delete_bill_estimate(req: DeleteBillEstimateRequest) -> ()
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "BCMPricingCalculator.DeleteBillEstimate", method: "BCMPricingCalculator/DeleteBillEstimate", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_bill_estimate_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -745,6 +758,7 @@ pub fn delete_bill_scenario(req: DeleteBillScenarioRequest) -> ()
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "BCMPricingCalculator.DeleteBillScenario", method: "BCMPricingCalculator/DeleteBillScenario", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_bill_scenario_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -787,6 +801,7 @@ pub fn delete_workload_estimate(req: DeleteWorkloadEstimateRequest) -> ()
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "BCMPricingCalculator.DeleteWorkloadEstimate", method: "BCMPricingCalculator/DeleteWorkloadEstimate", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_workload_estimate_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -830,6 +845,7 @@ pub fn get_bill_estimate(req: GetBillEstimateRequest) -> GetBillEstimateResponse
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "BCMPricingCalculator.GetBillEstimate", method: "BCMPricingCalculator/GetBillEstimate", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_bill_estimate_match(f) }, { res, mode => distilled.json_body<GetBillEstimateResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -874,6 +890,7 @@ pub fn get_bill_scenario(req: GetBillScenarioRequest) -> GetBillScenarioResponse
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "BCMPricingCalculator.GetBillScenario", method: "BCMPricingCalculator/GetBillScenario", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_bill_scenario_match(f) }, { res, mode => distilled.json_body<GetBillScenarioResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -911,6 +928,7 @@ pub fn get_preferences(req: GetPreferencesRequest) -> GetPreferencesResponse
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "BCMPricingCalculator.GetPreferences", method: "BCMPricingCalculator/GetPreferences", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_preferences_match(f) }, { res, mode => distilled.json_body<GetPreferencesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -958,6 +976,7 @@ pub fn get_usage_lines_estimated_cost(req: GetUsageLinesEstimatedCostRequest) ->
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "BCMPricingCalculator.GetUsageLinesEstimatedCost", method: "BCMPricingCalculator/GetUsageLinesEstimatedCost", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_usage_lines_estimated_cost_match(f) }, { res, mode => distilled.json_body<GetUsageLinesEstimatedCostResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1001,6 +1020,7 @@ pub fn get_workload_estimate(req: GetWorkloadEstimateRequest) -> GetWorkloadEsti
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "BCMPricingCalculator.GetWorkloadEstimate", method: "BCMPricingCalculator/GetWorkloadEstimate", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_workload_estimate_match(f) }, { res, mode => distilled.json_body<GetWorkloadEstimateResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1047,6 +1067,7 @@ pub fn list_bill_estimate_commitments(req: ListBillEstimateCommitmentsRequest) -
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "BCMPricingCalculator.ListBillEstimateCommitments", method: "BCMPricingCalculator/ListBillEstimateCommitments", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_bill_estimate_commitments_match(f) }, { res, mode => distilled.json_body<ListBillEstimateCommitmentsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1127,6 +1148,7 @@ pub fn list_bill_estimate_input_commitment_modifications(req: ListBillEstimateIn
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "BCMPricingCalculator.ListBillEstimateInputCommitmentModifications", method: "BCMPricingCalculator/ListBillEstimateInputCommitmentModifications", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_bill_estimate_input_commitment_modifications_match(f) }, { res, mode => distilled.json_body<ListBillEstimateInputCommitmentModificationsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1208,6 +1230,7 @@ pub fn list_bill_estimate_input_usage_modifications(req: ListBillEstimateInputUs
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "BCMPricingCalculator.ListBillEstimateInputUsageModifications", method: "BCMPricingCalculator/ListBillEstimateInputUsageModifications", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_bill_estimate_input_usage_modifications_match(f) }, { res, mode => distilled.json_body<ListBillEstimateInputUsageModificationsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1289,6 +1312,7 @@ pub fn list_bill_estimate_line_items(req: ListBillEstimateLineItemsRequest) -> L
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "BCMPricingCalculator.ListBillEstimateLineItems", method: "BCMPricingCalculator/ListBillEstimateLineItems", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_bill_estimate_line_items_match(f) }, { res, mode => distilled.json_body<ListBillEstimateLineItemsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1369,6 +1393,7 @@ pub fn list_bill_estimates(req: ListBillEstimatesRequest) -> ListBillEstimatesRe
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "BCMPricingCalculator.ListBillEstimates", method: "BCMPricingCalculator/ListBillEstimates", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_bill_estimates_match(f) }, { res, mode => distilled.json_body<ListBillEstimatesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1448,6 +1473,7 @@ pub fn list_bill_scenario_commitment_modifications(req: ListBillScenarioCommitme
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "BCMPricingCalculator.ListBillScenarioCommitmentModifications", method: "BCMPricingCalculator/ListBillScenarioCommitmentModifications", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_bill_scenario_commitment_modifications_match(f) }, { res, mode => distilled.json_body<ListBillScenarioCommitmentModificationsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1528,6 +1554,7 @@ pub fn list_bill_scenarios(req: ListBillScenariosRequest) -> ListBillScenariosRe
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "BCMPricingCalculator.ListBillScenarios", method: "BCMPricingCalculator/ListBillScenarios", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_bill_scenarios_match(f) }, { res, mode => distilled.json_body<ListBillScenariosResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1608,6 +1635,7 @@ pub fn list_bill_scenario_usage_modifications(req: ListBillScenarioUsageModifica
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "BCMPricingCalculator.ListBillScenarioUsageModifications", method: "BCMPricingCalculator/ListBillScenarioUsageModifications", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_bill_scenario_usage_modifications_match(f) }, { res, mode => distilled.json_body<ListBillScenarioUsageModificationsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1685,6 +1713,7 @@ pub fn list_tags_for_resource(req: ListTagsForResourceRequest) -> ListTagsForRes
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "BCMPricingCalculator.ListTagsForResource", method: "BCMPricingCalculator/ListTagsForResource", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_tags_for_resource_match(f) }, { res, mode => distilled.json_body<ListTagsForResourceResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1730,6 +1759,7 @@ pub fn list_workload_estimates(req: ListWorkloadEstimatesRequest) -> ListWorkloa
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "BCMPricingCalculator.ListWorkloadEstimates", method: "BCMPricingCalculator/ListWorkloadEstimates", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_workload_estimates_match(f) }, { res, mode => distilled.json_body<ListWorkloadEstimatesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1810,6 +1840,7 @@ pub fn list_workload_estimate_usage(req: ListWorkloadEstimateUsageRequest) -> Li
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "BCMPricingCalculator.ListWorkloadEstimateUsage", method: "BCMPricingCalculator/ListWorkloadEstimateUsage", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_workload_estimate_usage_match(f) }, { res, mode => distilled.json_body<ListWorkloadEstimateUsageResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1890,6 +1921,7 @@ pub fn tag_resource(req: TagResourceRequest) -> ()
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "BCMPricingCalculator.TagResource", method: "BCMPricingCalculator/TagResource", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => tag_resource_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1934,6 +1966,7 @@ pub fn untag_resource(req: UntagResourceRequest) -> ()
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "BCMPricingCalculator.UntagResource", method: "BCMPricingCalculator/UntagResource", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => untag_resource_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1981,6 +2014,7 @@ pub fn update_bill_estimate(req: UpdateBillEstimateRequest) -> UpdateBillEstimat
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "BCMPricingCalculator.UpdateBillEstimate", method: "BCMPricingCalculator/UpdateBillEstimate", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_bill_estimate_match(f) }, { res, mode => distilled.json_body<UpdateBillEstimateResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2032,6 +2066,7 @@ pub fn update_bill_scenario(req: UpdateBillScenarioRequest) -> UpdateBillScenari
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "BCMPricingCalculator.UpdateBillScenario", method: "BCMPricingCalculator/UpdateBillScenario", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_bill_scenario_match(f) }, { res, mode => distilled.json_body<UpdateBillScenarioResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2079,6 +2114,7 @@ pub fn update_preferences(req: UpdatePreferencesRequest) -> UpdatePreferencesRes
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "BCMPricingCalculator.UpdatePreferences", method: "BCMPricingCalculator/UpdatePreferences", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_preferences_match(f) }, { res, mode => distilled.json_body<UpdatePreferencesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2127,6 +2163,7 @@ pub fn update_workload_estimate(req: UpdateWorkloadEstimateRequest) -> UpdateWor
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "BCMPricingCalculator.UpdateWorkloadEstimate", method: "BCMPricingCalculator/UpdateWorkloadEstimate", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_workload_estimate_match(f) }, { res, mode => distilled.json_body<UpdateWorkloadEstimateResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

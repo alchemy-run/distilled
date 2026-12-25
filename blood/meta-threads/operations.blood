@@ -19,6 +19,7 @@ pub fn create_media_repost(req: CreateMediaRepostRequest) -> CreateMediaRepostRe
     target.push("/repost")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "MetaThreads.CreateMediaRepost", method: "MetaThreads/CreateMediaRepost", system: "meta-threads-api", attributes: [("url.template", .Str("/{threads_media_id}/repost")), ("meta_threads.threads_media_id", .Str(req.threads_media_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("threads_media_id", distilled.to_value(req.threads_media_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => meta_threads.api_match(f) }, { res, mode => distilled.json_body<CreateMediaRepostResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail meta_threads.api_error(found.id, failure)
@@ -46,6 +47,7 @@ pub fn create_oauth_access_token(req: CreateOauthAccessTokenRequest) -> CreateOa
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "MetaThreads.CreateOauthAccessToken", method: "MetaThreads/CreateOauthAccessToken", system: "meta-threads-api", attributes: [("url.template", .Str("/oauth/access_token"))] })
+    if distilled.Telemetry.verbose() { op.tell([], ["client_secret", "code"], ["access_token"], []) }
     match move distilled.execute(op, to, call, { f => meta_threads.api_match(f) }, { res, mode => distilled.json_body<CreateOauthAccessTokenResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail meta_threads.api_error(found.id, failure)
@@ -65,6 +67,7 @@ pub fn create_reply_manage_pending_reply(req: CreateReplyManagePendingReplyReque
     distilled.push_query(mut target, "approve", "${req.approve}")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "MetaThreads.CreateReplyManagePendingReply", method: "MetaThreads/CreateReplyManagePendingReply", system: "meta-threads-api", attributes: [("url.template", .Str("/{threads_reply_id}/manage_pending_reply")), ("meta_threads.threads_reply_id", .Str(req.threads_reply_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("threads_reply_id", distilled.to_value(req.threads_reply_id)), ("approve", distilled.to_value(req.approve))], [], [], []) }
     match move distilled.execute(op, to, call, { f => meta_threads.api_match(f) }, { res, mode => distilled.json_body<CreateReplyManagePendingReplyResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail meta_threads.api_error(found.id, failure)
@@ -84,6 +87,7 @@ pub fn create_reply_manage_reply(req: CreateReplyManageReplyRequest) -> CreateRe
     distilled.push_query(mut target, "hide", "${req.hide}")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "MetaThreads.CreateReplyManageReply", method: "MetaThreads/CreateReplyManageReply", system: "meta-threads-api", attributes: [("url.template", .Str("/{threads_reply_id}/manage_reply")), ("meta_threads.threads_reply_id", .Str(req.threads_reply_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("threads_reply_id", distilled.to_value(req.threads_reply_id)), ("hide", distilled.to_value(req.hide))], [], [], []) }
     match move distilled.execute(op, to, call, { f => meta_threads.api_match(f) }, { res, mode => distilled.json_body<CreateReplyManageReplyResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail meta_threads.api_error(found.id, failure)
@@ -178,6 +182,7 @@ pub fn create_user_threads(req: CreateUserThreadsRequest) -> CreateUserThreadsRe
     }
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "MetaThreads.CreateUserThreads", method: "MetaThreads/CreateUserThreads", system: "meta-threads-api", attributes: [("url.template", .Str("/{threads_user_id}/threads")), ("meta_threads.threads_user_id", .Str(req.threads_user_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("threads_user_id", distilled.to_value(req.threads_user_id)), ("media_type", distilled.to_value(req.media_type)), ("text", distilled.told(req.text)), ("image_url", distilled.told(req.image_url)), ("video_url", distilled.told(req.video_url)), ("is_made_with_ai", distilled.told(req.is_made_with_ai)), ("is_carousel_item", distilled.told(req.is_carousel_item)), ("children", distilled.told(req.children)), ("reply_to_id", distilled.told(req.reply_to_id)), ("reply_control", distilled.told(req.reply_control)), ("allowlisted_country_codes", distilled.told(req.allowlisted_country_codes)), ("alt_text", distilled.told(req.alt_text)), ("link_attachment", distilled.told(req.link_attachment)), ("quote_post_id", distilled.told(req.quote_post_id)), ("poll_attachment", distilled.told(req.poll_attachment)), ("auto_publish_text", distilled.told(req.auto_publish_text)), ("topic_tag", distilled.told(req.topic_tag)), ("is_spoiler_media", distilled.told(req.is_spoiler_media)), ("text_entities", distilled.told(req.text_entities)), ("text_attachment", distilled.told(req.text_attachment)), ("gif_attachment", distilled.told(req.gif_attachment)), ("is_ghost_post", distilled.told(req.is_ghost_post)), ("enable_reply_approvals", distilled.told(req.enable_reply_approvals)), ("crossreshare_to_ig", distilled.told(req.crossreshare_to_ig)), ("crossreshare_to_ig_dark_mode", distilled.told(req.crossreshare_to_ig_dark_mode)), ("location_id", distilled.told(req.location_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => meta_threads.api_match(f) }, { res, mode => distilled.json_body<CreateUserThreadsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail meta_threads.api_error(found.id, failure)
@@ -196,6 +201,7 @@ pub fn create_user_threads_publish(req: CreateUserThreadsPublishRequest) -> Crea
     distilled.push_query(mut target, "creation_id", req.creation_id)
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "MetaThreads.CreateUserThreadsPublish", method: "MetaThreads/CreateUserThreadsPublish", system: "meta-threads-api", attributes: [("url.template", .Str("/{threads_user_id}/threads_publish")), ("meta_threads.threads_user_id", .Str(req.threads_user_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("threads_user_id", distilled.to_value(req.threads_user_id)), ("creation_id", distilled.to_value(req.creation_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => meta_threads.api_match(f) }, { res, mode => distilled.json_body<CreateUserThreadsPublishResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail meta_threads.api_error(found.id, failure)
@@ -213,6 +219,7 @@ pub fn delete_media(req: DeleteMediaRequest) -> DeleteMediaResponse
     distilled.push_label(mut target, "threads_media_id", req.threads_media_id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "MetaThreads.DeleteMedia", method: "MetaThreads/DeleteMedia", system: "meta-threads-api", attributes: [("url.template", .Str("/{threads_media_id}")), ("meta_threads.threads_media_id", .Str(req.threads_media_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("threads_media_id", distilled.to_value(req.threads_media_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => meta_threads.api_match(f) }, { res, mode => distilled.json_body<DeleteMediaResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail meta_threads.api_error(found.id, failure)
@@ -231,6 +238,7 @@ pub fn get_access_token(req: GetAccessTokenRequest) -> GetAccessTokenResponse
     distilled.push_query(mut target, "grant_type", req.grant_type)
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "MetaThreads.GetAccessToken", method: "MetaThreads/GetAccessToken", system: "meta-threads-api", attributes: [("url.template", .Str("/access_token"))] })
+    if distilled.Telemetry.verbose() { op.tell([("client_secret", distilled.told_secret(true)), ("grant_type", distilled.to_value(req.grant_type))], ["client_secret"], ["access_token"], []) }
     match move distilled.execute(op, to, call, { f => meta_threads.api_match(f) }, { res, mode => distilled.json_body<GetAccessTokenResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail meta_threads.api_error(found.id, failure)
@@ -251,6 +259,7 @@ pub fn get_container(req: GetContainerRequest) -> GetContainerResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "MetaThreads.GetContainer", method: "MetaThreads/GetContainer", system: "meta-threads-api", attributes: [("url.template", .Str("/{threads_container_id}")), ("meta_threads.threads_container_id", .Str(req.threads_container_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("threads_container_id", distilled.to_value(req.threads_container_id)), ("fields", distilled.told(req.fields))], [], [], []) }
     match move distilled.execute(op, to, call, { f => meta_threads.api_match(f) }, { res, mode => distilled.json_body<GetContainerResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail meta_threads.api_error(found.id, failure)
@@ -266,6 +275,7 @@ pub fn get_debug_token(req: GetDebugTokenRequest) -> GetDebugTokenResponse
     distilled.push_query(mut target, "input_token", "${req.input_token.expose()}")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "MetaThreads.GetDebugToken", method: "MetaThreads/GetDebugToken", system: "meta-threads-api", attributes: [("url.template", .Str("/debug_token"))] })
+    if distilled.Telemetry.verbose() { op.tell([("input_token", distilled.told_secret(true))], ["input_token"], [], []) }
     match move distilled.execute(op, to, call, { f => meta_threads.api_match(f) }, { res, mode => distilled.json_body<GetDebugTokenResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail meta_threads.api_error(found.id, failure)
@@ -286,6 +296,7 @@ pub fn get_location(req: GetLocationRequest) -> GetLocationResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "MetaThreads.GetLocation", method: "MetaThreads/GetLocation", system: "meta-threads-api", attributes: [("url.template", .Str("/{location_id}")), ("meta_threads.location_id", .Str(req.location_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("location_id", distilled.to_value(req.location_id)), ("fields", distilled.told(req.fields))], [], [], []) }
     match move distilled.execute(op, to, call, { f => meta_threads.api_match(f) }, { res, mode => distilled.json_body<GetLocationResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail meta_threads.api_error(found.id, failure)
@@ -314,6 +325,7 @@ pub fn get_location_search(req: GetLocationSearchRequest) -> GetLocationSearchRe
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "MetaThreads.GetLocationSearch", method: "MetaThreads/GetLocationSearch", system: "meta-threads-api", attributes: [("url.template", .Str("/location_search"))] })
+    if distilled.Telemetry.verbose() { op.tell([("query", distilled.told(req.query)), ("latitude", distilled.told(req.latitude)), ("longitude", distilled.told(req.longitude)), ("fields", distilled.told(req.fields))], [], [], []) }
     match move distilled.execute(op, to, call, { f => meta_threads.api_match(f) }, { res, mode => distilled.json_body<GetLocationSearchResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail meta_threads.api_error(found.id, failure)
@@ -336,6 +348,7 @@ pub fn get_media(req: GetMediaRequest) -> GetMediaResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "MetaThreads.GetMedia", method: "MetaThreads/GetMedia", system: "meta-threads-api", attributes: [("url.template", .Str("/{threads_media_id}")), ("meta_threads.threads_media_id", .Str(req.threads_media_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("threads_media_id", distilled.to_value(req.threads_media_id)), ("fields", distilled.told(req.fields))], [], [], []) }
     match move distilled.execute(op, to, call, { f => meta_threads.api_match(f) }, { res, mode => distilled.json_body<GetMediaResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail meta_threads.api_error(found.id, failure)
@@ -357,6 +370,7 @@ pub fn get_media_insights(req: GetMediaInsightsRequest) -> GetMediaInsightsRespo
     if parts.len() > 0 { distilled.push_query(mut target, "metric", std.text.join(parts, ",")) }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "MetaThreads.GetMediaInsights", method: "MetaThreads/GetMediaInsights", system: "meta-threads-api", attributes: [("url.template", .Str("/{threads_media_id}/insights")), ("meta_threads.threads_media_id", .Str(req.threads_media_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("threads_media_id", distilled.to_value(req.threads_media_id)), ("metric", distilled.to_value(req.metric))], [], [], []) }
     match move distilled.execute(op, to, call, { f => meta_threads.api_match(f) }, { res, mode => distilled.json_body<GetMediaInsightsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail meta_threads.api_error(found.id, failure)
@@ -378,6 +392,7 @@ pub fn get_oembed(req: GetOembedRequest) -> GetOembedResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "MetaThreads.GetOembed", method: "MetaThreads/GetOembed", system: "meta-threads-api", attributes: [("url.template", .Str("/oembed"))] })
+    if distilled.Telemetry.verbose() { op.tell([("url", distilled.to_value(req.url)), ("maxwidth", distilled.told(req.maxwidth)), ("theme", distilled.told(req.theme))], [], [], []) }
     match move distilled.execute(op, to, call, { f => meta_threads.api_match(f) }, { res, mode => distilled.json_body<GetOembedResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail meta_threads.api_error(found.id, failure)
@@ -396,6 +411,7 @@ pub fn get_profile_lookup(req: GetProfileLookupRequest) -> GetProfileLookupRespo
     distilled.push_query(mut target, "username", req.username)
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "MetaThreads.GetProfileLookup", method: "MetaThreads/GetProfileLookup", system: "meta-threads-api", attributes: [("url.template", .Str("/profile_lookup"))] })
+    if distilled.Telemetry.verbose() { op.tell([("username", distilled.to_value(req.username))], [], [], []) }
     match move distilled.execute(op, to, call, { f => meta_threads.api_match(f) }, { res, mode => distilled.json_body<GetProfileLookupResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail meta_threads.api_error(found.id, failure)
@@ -413,6 +429,7 @@ pub fn get_refresh_access_token(req: GetRefreshAccessTokenRequest) -> GetRefresh
     distilled.push_query(mut target, "grant_type", req.grant_type)
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "MetaThreads.GetRefreshAccessToken", method: "MetaThreads/GetRefreshAccessToken", system: "meta-threads-api", attributes: [("url.template", .Str("/refresh_access_token"))] })
+    if distilled.Telemetry.verbose() { op.tell([("grant_type", distilled.to_value(req.grant_type))], [], ["access_token"], []) }
     match move distilled.execute(op, to, call, { f => meta_threads.api_match(f) }, { res, mode => distilled.json_body<GetRefreshAccessTokenResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail meta_threads.api_error(found.id, failure)
@@ -436,6 +453,7 @@ pub fn get_user(req: GetUserRequest) -> GetUserResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "MetaThreads.GetUser", method: "MetaThreads/GetUser", system: "meta-threads-api", attributes: [("url.template", .Str("/{threads_user_id}")), ("meta_threads.threads_user_id", .Str(req.threads_user_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("threads_user_id", distilled.to_value(req.threads_user_id)), ("fields", distilled.told(req.fields))], [], [], []) }
     match move distilled.execute(op, to, call, { f => meta_threads.api_match(f) }, { res, mode => distilled.json_body<GetUserResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail meta_threads.api_error(found.id, failure)
@@ -463,6 +481,7 @@ pub fn get_user_threads_insights(req: GetUserThreadsInsightsRequest) -> GetUserT
     if parts.len() > 0 { distilled.push_query(mut target, "metric", std.text.join(parts, ",")) }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "MetaThreads.GetUserThreadsInsights", method: "MetaThreads/GetUserThreadsInsights", system: "meta-threads-api", attributes: [("url.template", .Str("/{threads_user_id}/threads_insights")), ("meta_threads.threads_user_id", .Str(req.threads_user_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("threads_user_id", distilled.to_value(req.threads_user_id)), ("since", distilled.told(req.since)), ("until", distilled.told(req.until)), ("metric", distilled.to_value(req.metric))], [], [], []) }
     match move distilled.execute(op, to, call, { f => meta_threads.api_match(f) }, { res, mode => distilled.json_body<GetUserThreadsInsightsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail meta_threads.api_error(found.id, failure)
@@ -486,6 +505,7 @@ pub fn get_user_threads_publishing_limit(req: GetUserThreadsPublishingLimitReque
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "MetaThreads.GetUserThreadsPublishingLimit", method: "MetaThreads/GetUserThreadsPublishingLimit", system: "meta-threads-api", attributes: [("url.template", .Str("/{threads_user_id}/threads_publishing_limit")), ("meta_threads.threads_user_id", .Str(req.threads_user_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("threads_user_id", distilled.to_value(req.threads_user_id)), ("fields", distilled.told(req.fields))], [], [], []) }
     match move distilled.execute(op, to, call, { f => meta_threads.api_match(f) }, { res, mode => distilled.json_body<GetUserThreadsPublishingLimitResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail meta_threads.api_error(found.id, failure)
@@ -529,6 +549,7 @@ pub fn list_keyword_search(req: ListKeywordSearchRequest) -> ListKeywordSearchRe
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "MetaThreads.ListKeywordSearch", method: "MetaThreads/ListKeywordSearch", system: "meta-threads-api", attributes: [("url.template", .Str("/keyword_search"))] })
+    if distilled.Telemetry.verbose() { op.tell([("q", distilled.to_value(req.q)), ("search_type", distilled.told(req.search_type)), ("search_mode", distilled.told(req.search_mode)), ("media_type", distilled.told(req.media_type)), ("fields", distilled.told(req.fields)), ("since", distilled.told(req.since)), ("until", distilled.told(req.until)), ("limit", distilled.told(req.limit)), ("author_username", distilled.told(req.author_username))], [], [], []) }
     match move distilled.execute(op, to, call, { f => meta_threads.api_match(f) }, { res, mode => distilled.json_body<ListKeywordSearchResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail meta_threads.api_error(found.id, failure)
@@ -562,6 +583,7 @@ pub fn list_media_conversation(req: ListMediaConversationRequest) -> ListMediaCo
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "MetaThreads.ListMediaConversation", method: "MetaThreads/ListMediaConversation", system: "meta-threads-api", attributes: [("url.template", .Str("/{threads_media_id}/conversation")), ("meta_threads.threads_media_id", .Str(req.threads_media_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("threads_media_id", distilled.to_value(req.threads_media_id)), ("fields", distilled.told(req.fields)), ("reverse", distilled.told(req.reverse)), ("before", distilled.told(req.before)), ("after", distilled.told(req.after))], [], [], []) }
     match move distilled.execute(op, to, call, { f => meta_threads.api_match(f) }, { res, mode => distilled.json_body<ListMediaConversationResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail meta_threads.api_error(found.id, failure)
@@ -628,6 +650,7 @@ pub fn list_media_pending_replies(req: ListMediaPendingRepliesRequest) -> ListMe
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "MetaThreads.ListMediaPendingReplies", method: "MetaThreads/ListMediaPendingReplies", system: "meta-threads-api", attributes: [("url.template", .Str("/{threads_media_id}/pending_replies")), ("meta_threads.threads_media_id", .Str(req.threads_media_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("threads_media_id", distilled.to_value(req.threads_media_id)), ("fields", distilled.told(req.fields)), ("reverse", distilled.told(req.reverse)), ("before", distilled.told(req.before)), ("after", distilled.told(req.after))], [], [], []) }
     match move distilled.execute(op, to, call, { f => meta_threads.api_match(f) }, { res, mode => distilled.json_body<ListMediaPendingRepliesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail meta_threads.api_error(found.id, failure)
@@ -694,6 +717,7 @@ pub fn list_media_replies(req: ListMediaRepliesRequest) -> ListMediaRepliesRespo
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "MetaThreads.ListMediaReplies", method: "MetaThreads/ListMediaReplies", system: "meta-threads-api", attributes: [("url.template", .Str("/{threads_media_id}/replies")), ("meta_threads.threads_media_id", .Str(req.threads_media_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("threads_media_id", distilled.to_value(req.threads_media_id)), ("fields", distilled.told(req.fields)), ("reverse", distilled.told(req.reverse)), ("before", distilled.told(req.before)), ("after", distilled.told(req.after))], [], [], []) }
     match move distilled.execute(op, to, call, { f => meta_threads.api_match(f) }, { res, mode => distilled.json_body<ListMediaRepliesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail meta_threads.api_error(found.id, failure)
@@ -766,6 +790,7 @@ pub fn list_profile_posts(req: ListProfilePostsRequest) -> ListProfilePostsRespo
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "MetaThreads.ListProfilePosts", method: "MetaThreads/ListProfilePosts", system: "meta-threads-api", attributes: [("url.template", .Str("/profile_posts"))] })
+    if distilled.Telemetry.verbose() { op.tell([("username", distilled.to_value(req.username)), ("fields", distilled.told(req.fields)), ("since", distilled.told(req.since)), ("until", distilled.told(req.until)), ("limit", distilled.told(req.limit)), ("before", distilled.told(req.before)), ("after", distilled.told(req.after))], [], [], []) }
     match move distilled.execute(op, to, call, { f => meta_threads.api_match(f) }, { res, mode => distilled.json_body<ListProfilePostsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail meta_threads.api_error(found.id, failure)
@@ -839,6 +864,7 @@ pub fn list_user_ghost_posts(req: ListUserGhostPostsRequest) -> ListUserGhostPos
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "MetaThreads.ListUserGhostPosts", method: "MetaThreads/ListUserGhostPosts", system: "meta-threads-api", attributes: [("url.template", .Str("/{threads_user_id}/ghost_posts")), ("meta_threads.threads_user_id", .Str(req.threads_user_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("threads_user_id", distilled.to_value(req.threads_user_id)), ("fields", distilled.told(req.fields)), ("since", distilled.told(req.since)), ("until", distilled.told(req.until)), ("limit", distilled.told(req.limit)), ("before", distilled.told(req.before)), ("after", distilled.told(req.after))], [], [], []) }
     match move distilled.execute(op, to, call, { f => meta_threads.api_match(f) }, { res, mode => distilled.json_body<ListUserGhostPostsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail meta_threads.api_error(found.id, failure)
@@ -911,6 +937,7 @@ pub fn list_user_mentions(req: ListUserMentionsRequest) -> ListUserMentionsRespo
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "MetaThreads.ListUserMentions", method: "MetaThreads/ListUserMentions", system: "meta-threads-api", attributes: [("url.template", .Str("/{threads_user_id}/mentions")), ("meta_threads.threads_user_id", .Str(req.threads_user_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("threads_user_id", distilled.to_value(req.threads_user_id)), ("fields", distilled.told(req.fields)), ("since", distilled.told(req.since)), ("until", distilled.told(req.until)), ("limit", distilled.told(req.limit)), ("before", distilled.told(req.before)), ("after", distilled.told(req.after))], [], [], []) }
     match move distilled.execute(op, to, call, { f => meta_threads.api_match(f) }, { res, mode => distilled.json_body<ListUserMentionsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail meta_threads.api_error(found.id, failure)
@@ -984,6 +1011,7 @@ pub fn list_user_replies(req: ListUserRepliesRequest) -> ListUserRepliesResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "MetaThreads.ListUserReplies", method: "MetaThreads/ListUserReplies", system: "meta-threads-api", attributes: [("url.template", .Str("/{threads_user_id}/replies")), ("meta_threads.threads_user_id", .Str(req.threads_user_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("threads_user_id", distilled.to_value(req.threads_user_id)), ("fields", distilled.told(req.fields)), ("since", distilled.told(req.since)), ("until", distilled.told(req.until)), ("limit", distilled.told(req.limit)), ("before", distilled.told(req.before)), ("after", distilled.told(req.after))], [], [], []) }
     match move distilled.execute(op, to, call, { f => meta_threads.api_match(f) }, { res, mode => distilled.json_body<ListUserRepliesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail meta_threads.api_error(found.id, failure)
@@ -1057,6 +1085,7 @@ pub fn list_user_threads(req: ListUserThreadsRequest) -> ListUserThreadsResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "MetaThreads.ListUserThreads", method: "MetaThreads/ListUserThreads", system: "meta-threads-api", attributes: [("url.template", .Str("/{threads_user_id}/threads")), ("meta_threads.threads_user_id", .Str(req.threads_user_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("threads_user_id", distilled.to_value(req.threads_user_id)), ("fields", distilled.told(req.fields)), ("since", distilled.told(req.since)), ("until", distilled.told(req.until)), ("limit", distilled.told(req.limit)), ("before", distilled.told(req.before)), ("after", distilled.told(req.after))], [], [], []) }
     match move distilled.execute(op, to, call, { f => meta_threads.api_match(f) }, { res, mode => distilled.json_body<ListUserThreadsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail meta_threads.api_error(found.id, failure)

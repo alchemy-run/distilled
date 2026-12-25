@@ -40,6 +40,7 @@ pub fn attach_configuration(req: AttachConfigurationRequest) -> ()
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/orgs/{org}/code-security/configurations/{configuration_id}/attach")), ("github.org", .Str(req.org.clone()))]
     distilled.set_fact(mut facts, "github.configuration_id", .Int(req.configuration_id))
     let op = described(distilled.Operation { name: "GitHub.AttachConfiguration", method: "CodeSecurity/AttachConfiguration", system: "github-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("org", distilled.to_value(req.org)), ("configuration_id", distilled.to_value(req.configuration_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => github.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail github.api_error(found.id, failure)
@@ -72,6 +73,7 @@ pub fn attach_enterprise_configuration(req: AttachEnterpriseConfigurationRequest
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/enterprises/{enterprise}/code-security/configurations/{configuration_id}/attach")), ("github.enterprise", .Str(req.enterprise.clone()))]
     distilled.set_fact(mut facts, "github.configuration_id", .Int(req.configuration_id))
     let op = described(distilled.Operation { name: "GitHub.AttachEnterpriseConfiguration", method: "CodeSecurity/AttachEnterpriseConfiguration", system: "github-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("enterprise", distilled.to_value(req.enterprise)), ("configuration_id", distilled.to_value(req.configuration_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => github.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail github.api_error(found.id, failure)
@@ -124,6 +126,7 @@ pub fn create_configuration(req: CreateConfigurationRequest) -> CodeSecurityConf
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "GitHub.CreateConfiguration", method: "CodeSecurity/CreateConfiguration", system: "github-api", attributes: [("url.template", .Str("/orgs/{org}/code-security/configurations")), ("github.org", .Str(req.org.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("org", distilled.to_value(req.org))], [], [], []) }
     match move distilled.execute(op, to, call, { f => github.api_match(f) }, { res, mode => distilled.json_body<CodeSecurityConfiguration>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail github.api_error(found.id, failure)
@@ -173,6 +176,7 @@ pub fn create_configuration_for_enterprise(req: CreateConfigurationForEnterprise
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "GitHub.CreateConfigurationForEnterprise", method: "CodeSecurity/CreateConfigurationForEnterprise", system: "github-api", attributes: [("url.template", .Str("/enterprises/{enterprise}/code-security/configurations")), ("github.enterprise", .Str(req.enterprise.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("enterprise", distilled.to_value(req.enterprise))], [], [], []) }
     match move distilled.execute(op, to, call, { f => github.api_match(f) }, { res, mode => distilled.json_body<CodeSecurityConfiguration>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail github.api_error(found.id, failure)
@@ -196,6 +200,7 @@ pub fn delete_configuration(req: DeleteConfigurationRequest) -> ()
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/orgs/{org}/code-security/configurations/{configuration_id}")), ("github.org", .Str(req.org.clone()))]
     distilled.set_fact(mut facts, "github.configuration_id", .Int(req.configuration_id))
     let op = described(distilled.Operation { name: "GitHub.DeleteConfiguration", method: "CodeSecurity/DeleteConfiguration", system: "github-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("org", distilled.to_value(req.org)), ("configuration_id", distilled.to_value(req.configuration_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => github.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail github.api_error(found.id, failure)
@@ -219,6 +224,7 @@ pub fn delete_configuration_for_enterprise(req: DeleteConfigurationForEnterprise
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/enterprises/{enterprise}/code-security/configurations/{configuration_id}")), ("github.enterprise", .Str(req.enterprise.clone()))]
     distilled.set_fact(mut facts, "github.configuration_id", .Int(req.configuration_id))
     let op = described(distilled.Operation { name: "GitHub.DeleteConfigurationForEnterprise", method: "CodeSecurity/DeleteConfigurationForEnterprise", system: "github-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("enterprise", distilled.to_value(req.enterprise)), ("configuration_id", distilled.to_value(req.configuration_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => github.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail github.api_error(found.id, failure)
@@ -250,6 +256,7 @@ pub fn detach_configuration(req: DetachConfigurationRequest) -> ()
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Delete, target, body: content }
     let op = described(distilled.Operation { name: "GitHub.DetachConfiguration", method: "CodeSecurity/DetachConfiguration", system: "github-api", attributes: [("url.template", .Str("/orgs/{org}/code-security/configurations/detach")), ("github.org", .Str(req.org.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("org", distilled.to_value(req.org))], [], [], []) }
     match move distilled.execute(op, to, call, { f => github.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail github.api_error(found.id, failure)
@@ -272,6 +279,7 @@ pub fn get_configuration(req: GetConfigurationRequest) -> CodeSecurityConfigurat
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/orgs/{org}/code-security/configurations/{configuration_id}")), ("github.org", .Str(req.org.clone()))]
     distilled.set_fact(mut facts, "github.configuration_id", .Int(req.configuration_id))
     let op = described(distilled.Operation { name: "GitHub.GetConfiguration", method: "CodeSecurity/GetConfiguration", system: "github-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("org", distilled.to_value(req.org)), ("configuration_id", distilled.to_value(req.configuration_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => github.api_match(f) }, { res, mode => distilled.json_body<CodeSecurityConfiguration>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail github.api_error(found.id, failure)
@@ -293,6 +301,7 @@ pub fn get_configuration_for_repository(req: GetConfigurationForRepositoryReques
     target.push("/code-security-configuration")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "GitHub.GetConfigurationForRepository", method: "CodeSecurity/GetConfigurationForRepository", system: "github-api", attributes: [("url.template", .Str("/repos/{owner}/{repo}/code-security-configuration")), ("github.owner", .Str(req.owner.clone())), ("github.repo", .Str(req.repo.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("owner", distilled.to_value(req.owner)), ("repo", distilled.to_value(req.repo))], [], [], []) }
     match move distilled.execute(op, to, call, { f => github.api_match(f) }, { res, mode => distilled.json_body<CodeSecurityConfigurationForRepository>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail github.api_error(found.id, failure)
@@ -321,6 +330,7 @@ pub fn get_configurations_for_enterprise(req: GetConfigurationsForEnterpriseRequ
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "GitHub.GetConfigurationsForEnterprise", method: "CodeSecurity/GetConfigurationsForEnterprise", system: "github-api", attributes: [("url.template", .Str("/enterprises/{enterprise}/code-security/configurations")), ("github.enterprise", .Str(req.enterprise.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("enterprise", distilled.to_value(req.enterprise)), ("per_page", distilled.told(req.per_page)), ("before", distilled.told(req.before)), ("after", distilled.told(req.after))], [], [], []) }
     match move distilled.execute(op, to, call, { f => github.api_match(f) }, { res, mode => distilled.json_body<Vec<CodeSecurityConfiguration>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail github.api_error(found.id, failure)
@@ -352,6 +362,7 @@ pub fn get_configurations_for_org(req: GetConfigurationsForOrgRequest) -> Vec<Co
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "GitHub.GetConfigurationsForOrg", method: "CodeSecurity/GetConfigurationsForOrg", system: "github-api", attributes: [("url.template", .Str("/orgs/{org}/code-security/configurations")), ("github.org", .Str(req.org.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("org", distilled.to_value(req.org)), ("target_type", distilled.told(req.target_type)), ("per_page", distilled.told(req.per_page)), ("before", distilled.told(req.before)), ("after", distilled.told(req.after))], [], [], []) }
     match move distilled.execute(op, to, call, { f => github.api_match(f) }, { res, mode => distilled.json_body<Vec<CodeSecurityConfiguration>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail github.api_error(found.id, failure)
@@ -371,6 +382,7 @@ pub fn get_default_configurations(req: GetDefaultConfigurationsRequest) -> Vec<C
     target.push("/code-security/configurations/defaults")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "GitHub.GetDefaultConfigurations", method: "CodeSecurity/GetDefaultConfigurations", system: "github-api", attributes: [("url.template", .Str("/orgs/{org}/code-security/configurations/defaults")), ("github.org", .Str(req.org.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("org", distilled.to_value(req.org))], [], [], []) }
     match move distilled.execute(op, to, call, { f => github.api_match(f) }, { res, mode => distilled.json_body<Vec<CodeSecurityDefaultConfigurationsItem>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail github.api_error(found.id, failure)
@@ -390,6 +402,7 @@ pub fn get_default_configurations_for_enterprise(req: GetDefaultConfigurationsFo
     target.push("/code-security/configurations/defaults")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "GitHub.GetDefaultConfigurationsForEnterprise", method: "CodeSecurity/GetDefaultConfigurationsForEnterprise", system: "github-api", attributes: [("url.template", .Str("/enterprises/{enterprise}/code-security/configurations/defaults")), ("github.enterprise", .Str(req.enterprise.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("enterprise", distilled.to_value(req.enterprise))], [], [], []) }
     match move distilled.execute(op, to, call, { f => github.api_match(f) }, { res, mode => distilled.json_body<Vec<CodeSecurityDefaultConfigurationsItem>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail github.api_error(found.id, failure)
@@ -425,6 +438,7 @@ pub fn get_repositories_for_configuration(req: GetRepositoriesForConfigurationRe
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/orgs/{org}/code-security/configurations/{configuration_id}/repositories")), ("github.org", .Str(req.org.clone()))]
     distilled.set_fact(mut facts, "github.configuration_id", .Int(req.configuration_id))
     let op = described(distilled.Operation { name: "GitHub.GetRepositoriesForConfiguration", method: "CodeSecurity/GetRepositoriesForConfiguration", system: "github-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("org", distilled.to_value(req.org)), ("configuration_id", distilled.to_value(req.configuration_id)), ("per_page", distilled.told(req.per_page)), ("before", distilled.told(req.before)), ("after", distilled.told(req.after)), ("status", distilled.told(req.status))], [], [], []) }
     match move distilled.execute(op, to, call, { f => github.api_match(f) }, { res, mode => distilled.json_body<Vec<CodeSecurityConfigurationRepositories>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail github.api_error(found.id, failure)
@@ -461,6 +475,7 @@ pub fn get_repositories_for_enterprise_configuration(req: GetRepositoriesForEnte
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/enterprises/{enterprise}/code-security/configurations/{configuration_id}/repositories")), ("github.enterprise", .Str(req.enterprise.clone()))]
     distilled.set_fact(mut facts, "github.configuration_id", .Int(req.configuration_id))
     let op = described(distilled.Operation { name: "GitHub.GetRepositoriesForEnterpriseConfiguration", method: "CodeSecurity/GetRepositoriesForEnterpriseConfiguration", system: "github-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("enterprise", distilled.to_value(req.enterprise)), ("configuration_id", distilled.to_value(req.configuration_id)), ("per_page", distilled.told(req.per_page)), ("before", distilled.told(req.before)), ("after", distilled.told(req.after)), ("status", distilled.told(req.status))], [], [], []) }
     match move distilled.execute(op, to, call, { f => github.api_match(f) }, { res, mode => distilled.json_body<Vec<CodeSecurityConfigurationRepositories>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail github.api_error(found.id, failure)
@@ -483,6 +498,7 @@ pub fn get_single_configuration_for_enterprise(req: GetSingleConfigurationForEnt
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/enterprises/{enterprise}/code-security/configurations/{configuration_id}")), ("github.enterprise", .Str(req.enterprise.clone()))]
     distilled.set_fact(mut facts, "github.configuration_id", .Int(req.configuration_id))
     let op = described(distilled.Operation { name: "GitHub.GetSingleConfigurationForEnterprise", method: "CodeSecurity/GetSingleConfigurationForEnterprise", system: "github-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("enterprise", distilled.to_value(req.enterprise)), ("configuration_id", distilled.to_value(req.configuration_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => github.api_match(f) }, { res, mode => distilled.json_body<CodeSecurityConfiguration>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail github.api_error(found.id, failure)
@@ -520,6 +536,7 @@ pub fn set_configuration_as_default(req: SetConfigurationAsDefaultRequest) -> Se
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/orgs/{org}/code-security/configurations/{configuration_id}/defaults")), ("github.org", .Str(req.org.clone()))]
     distilled.set_fact(mut facts, "github.configuration_id", .Int(req.configuration_id))
     let op = described(distilled.Operation { name: "GitHub.SetConfigurationAsDefault", method: "CodeSecurity/SetConfigurationAsDefault", system: "github-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("org", distilled.to_value(req.org)), ("configuration_id", distilled.to_value(req.configuration_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => github.api_match(f) }, { res, mode => distilled.json_body<SetConfigurationAsDefaultResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail github.api_error(found.id, failure)
@@ -552,6 +569,7 @@ pub fn set_configuration_as_default_for_enterprise(req: SetConfigurationAsDefaul
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/enterprises/{enterprise}/code-security/configurations/{configuration_id}/defaults")), ("github.enterprise", .Str(req.enterprise.clone()))]
     distilled.set_fact(mut facts, "github.configuration_id", .Int(req.configuration_id))
     let op = described(distilled.Operation { name: "GitHub.SetConfigurationAsDefaultForEnterprise", method: "CodeSecurity/SetConfigurationAsDefaultForEnterprise", system: "github-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("enterprise", distilled.to_value(req.enterprise)), ("configuration_id", distilled.to_value(req.configuration_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => github.api_match(f) }, { res, mode => distilled.json_body<SetConfigurationAsDefaultForEnterpriseResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail github.api_error(found.id, failure)
@@ -607,6 +625,7 @@ pub fn update_configuration(req: UpdateConfigurationRequest) -> CodeSecurityConf
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/orgs/{org}/code-security/configurations/{configuration_id}")), ("github.org", .Str(req.org.clone()))]
     distilled.set_fact(mut facts, "github.configuration_id", .Int(req.configuration_id))
     let op = described(distilled.Operation { name: "GitHub.UpdateConfiguration", method: "CodeSecurity/UpdateConfiguration", system: "github-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("org", distilled.to_value(req.org)), ("configuration_id", distilled.to_value(req.configuration_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => github.api_match(f) }, { res, mode => distilled.json_body<CodeSecurityConfiguration>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail github.api_error(found.id, failure)
@@ -659,6 +678,7 @@ pub fn update_enterprise_configuration(req: UpdateEnterpriseConfigurationRequest
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/enterprises/{enterprise}/code-security/configurations/{configuration_id}")), ("github.enterprise", .Str(req.enterprise.clone()))]
     distilled.set_fact(mut facts, "github.configuration_id", .Int(req.configuration_id))
     let op = described(distilled.Operation { name: "GitHub.UpdateEnterpriseConfiguration", method: "CodeSecurity/UpdateEnterpriseConfiguration", system: "github-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("enterprise", distilled.to_value(req.enterprise)), ("configuration_id", distilled.to_value(req.configuration_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => github.api_match(f) }, { res, mode => distilled.json_body<CodeSecurityConfiguration>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail github.api_error(found.id, failure)

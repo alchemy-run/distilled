@@ -39,6 +39,7 @@ pub fn associate_managed_apis(req: AssociateManagedApisRequest) -> AssociateMana
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "APIPortal.AssociateManagedApis", method: "APIPortal/AssociateManagedApis", system: "aws-api", attributes: [("url.template", .Str("/products/{productId}/associate"))] })
+    if distilled.Telemetry.verbose() { op.tell([("productId", distilled.to_value(req.product_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => associate_managed_apis_match(f) }, { res, mode => distilled.json_body<AssociateManagedApisResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -79,6 +80,7 @@ pub fn create_managed_api(req: CreateManagedApiRequest) -> CreateManagedApiRespo
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "APIPortal.CreateManagedApi", method: "APIPortal/CreateManagedApi", system: "aws-api", attributes: [("url.template", .Str("/managedapis"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_managed_api_match(f) }, { res, mode => distilled.json_body<CreateManagedApiResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -123,6 +125,7 @@ pub fn create_portal(req: CreatePortalRequest) -> CreatePortalResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "APIPortal.CreatePortal", method: "APIPortal/CreatePortal", system: "aws-api", attributes: [("url.template", .Str("/portals"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_portal_match(f) }, { res, mode => distilled.json_body<CreatePortalResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -160,6 +163,7 @@ pub fn create_portal_preview(req: CreatePortalPreviewRequest) -> ()
     target.push("/preview")
     let call = distilled.Call { method: http.Method.Post, target, accept: "" }
     let op = described(distilled.Operation { name: "APIPortal.CreatePortalPreview", method: "APIPortal/CreatePortalPreview", system: "aws-api", attributes: [("url.template", .Str("/portals/{portalId}/preview"))] })
+    if distilled.Telemetry.verbose() { op.tell([("portalId", distilled.to_value(req.portal_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_portal_preview_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -202,6 +206,7 @@ pub fn create_product(req: CreateProductRequest) -> CreateProductResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "APIPortal.CreateProduct", method: "APIPortal/CreateProduct", system: "aws-api", attributes: [("url.template", .Str("/products"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_product_match(f) }, { res, mode => distilled.json_body<CreateProductResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -246,6 +251,7 @@ pub fn create_product_api_page(req: CreateProductApiPageRequest) -> CreateProduc
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "APIPortal.CreateProductApiPage", method: "APIPortal/CreateProductApiPage", system: "aws-api", attributes: [("url.template", .Str("/products/{productId}/apipages"))] })
+    if distilled.Telemetry.verbose() { op.tell([("productId", distilled.to_value(req.product_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_product_api_page_match(f) }, { res, mode => distilled.json_body<CreateProductApiPageResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -288,6 +294,7 @@ pub fn create_product_page(req: CreateProductPageRequest) -> CreateProductPageRe
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "APIPortal.CreateProductPage", method: "APIPortal/CreateProductPage", system: "aws-api", attributes: [("url.template", .Str("/products/{productId}/productpages"))] })
+    if distilled.Telemetry.verbose() { op.tell([("productId", distilled.to_value(req.product_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_product_page_match(f) }, { res, mode => distilled.json_body<CreateProductPageResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -321,6 +328,7 @@ pub fn delete_discovery_configuration(req: DeleteDiscoveryConfigurationRequest) 
     let target: str = "/discovery-configuration"
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "APIPortal.DeleteDiscoveryConfiguration", method: "APIPortal/DeleteDiscoveryConfiguration", system: "aws-api", attributes: [("url.template", .Str("/discovery-configuration"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_discovery_configuration_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -357,6 +365,7 @@ pub fn delete_managed_api(req: DeleteManagedApiRequest) -> ()
     distilled.push_label(mut target, "managedApiId", req.managed_api_id)?
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "APIPortal.DeleteManagedApi", method: "APIPortal/DeleteManagedApi", system: "aws-api", attributes: [("url.template", .Str("/managedapis/{managedApiId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("managedApiId", distilled.to_value(req.managed_api_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_managed_api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -392,6 +401,7 @@ pub fn delete_organization_discovery_configuration(req: DeleteOrganizationDiscov
     let target: str = "/org-discovery-configuration"
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "APIPortal.DeleteOrganizationDiscoveryConfiguration", method: "APIPortal/DeleteOrganizationDiscoveryConfiguration", system: "aws-api", attributes: [("url.template", .Str("/org-discovery-configuration"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_organization_discovery_configuration_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -428,6 +438,7 @@ pub fn delete_portal(req: DeletePortalRequest) -> ()
     distilled.push_label(mut target, "portalId", req.portal_id)?
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "APIPortal.DeletePortal", method: "APIPortal/DeletePortal", system: "aws-api", attributes: [("url.template", .Str("/portals/{portalId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("portalId", distilled.to_value(req.portal_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_portal_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -463,6 +474,7 @@ pub fn delete_product(req: DeleteProductRequest) -> ()
     distilled.push_label(mut target, "productId", req.product_id)?
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "APIPortal.DeleteProduct", method: "APIPortal/DeleteProduct", system: "aws-api", attributes: [("url.template", .Str("/products/{productId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("productId", distilled.to_value(req.product_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_product_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -499,6 +511,7 @@ pub fn delete_product_api_page(req: DeleteProductApiPageRequest) -> ()
     distilled.push_label(mut target, "productApiPageId", req.product_api_page_id)?
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "APIPortal.DeleteProductApiPage", method: "APIPortal/DeleteProductApiPage", system: "aws-api", attributes: [("url.template", .Str("/products/{productId}/apipages/{productApiPageId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("productId", distilled.to_value(req.product_id)), ("productApiPageId", distilled.to_value(req.product_api_page_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_product_api_page_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -535,6 +548,7 @@ pub fn delete_product_page(req: DeleteProductPageRequest) -> ()
     distilled.push_label(mut target, "productPageId", req.product_page_id)?
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "APIPortal.DeleteProductPage", method: "APIPortal/DeleteProductPage", system: "aws-api", attributes: [("url.template", .Str("/products/{productId}/productpages/{productPageId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("productId", distilled.to_value(req.product_id)), ("productPageId", distilled.to_value(req.product_page_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_product_page_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -570,6 +584,7 @@ pub fn delete_product_sharing_policy(req: DeleteProductSharingPolicyRequest) -> 
     target.push("/sharingpolicy")
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "APIPortal.DeleteProductSharingPolicy", method: "APIPortal/DeleteProductSharingPolicy", system: "aws-api", attributes: [("url.template", .Str("/products/{productId}/sharingpolicy"))] })
+    if distilled.Telemetry.verbose() { op.tell([("productId", distilled.to_value(req.product_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_product_sharing_policy_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -613,6 +628,7 @@ pub fn disassociate_managed_apis(req: DisassociateManagedApisRequest) -> Disasso
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "APIPortal.DisassociateManagedApis", method: "APIPortal/DisassociateManagedApis", system: "aws-api", attributes: [("url.template", .Str("/products/{productId}/disassociate"))] })
+    if distilled.Telemetry.verbose() { op.tell([("productId", distilled.to_value(req.product_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => disassociate_managed_apis_match(f) }, { res, mode => distilled.json_body<DisassociateManagedApisResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -651,6 +667,7 @@ pub fn get_api_inventory_item(req: GetApiInventoryItemRequest) -> GetApiInventor
     distilled.push_query(mut target, "resourceArn", req.resource_arn)
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "APIPortal.GetApiInventoryItem", method: "APIPortal/GetApiInventoryItem", system: "aws-api", attributes: [("url.template", .Str("/api-inventory/item"))] })
+    if distilled.Telemetry.verbose() { op.tell([("method", distilled.to_value(req.method)), ("host", distilled.to_value(req.host)), ("port", distilled.to_value(req.port)), ("path", distilled.to_value(req.path)), ("resourceArn", distilled.to_value(req.resource_arn))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_api_inventory_item_match(f) }, { res, mode => distilled.json_body<GetApiInventoryItemResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -682,6 +699,7 @@ pub fn get_discovery_configuration(req: GetDiscoveryConfigurationRequest) -> Get
     let target: str = "/discovery-configuration"
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "APIPortal.GetDiscoveryConfiguration", method: "APIPortal/GetDiscoveryConfiguration", system: "aws-api", attributes: [("url.template", .Str("/discovery-configuration"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_discovery_configuration_match(f) }, { res, mode => distilled.json_body<GetDiscoveryConfigurationResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -715,6 +733,7 @@ pub fn get_managed_api(req: GetManagedApiRequest) -> GetManagedApiResponse
     distilled.push_label(mut target, "managedApiId", req.managed_api_id)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "APIPortal.GetManagedApi", method: "APIPortal/GetManagedApi", system: "aws-api", attributes: [("url.template", .Str("/managedapis/{managedApiId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("managedApiId", distilled.to_value(req.managed_api_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_managed_api_match(f) }, { res, mode => distilled.json_body<GetManagedApiResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -747,6 +766,7 @@ pub fn get_organization_discovery_configuration(req: GetOrganizationDiscoveryCon
     let target: str = "/org-discovery-configuration"
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "APIPortal.GetOrganizationDiscoveryConfiguration", method: "APIPortal/GetOrganizationDiscoveryConfiguration", system: "aws-api", attributes: [("url.template", .Str("/org-discovery-configuration"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_organization_discovery_configuration_match(f) }, { res, mode => distilled.json_body<GetOrganizationDiscoveryConfigurationResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -780,6 +800,7 @@ pub fn get_portal(req: GetPortalRequest) -> GetPortalResponse
     distilled.push_label(mut target, "portalId", req.portal_id)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "APIPortal.GetPortal", method: "APIPortal/GetPortal", system: "aws-api", attributes: [("url.template", .Str("/portals/{portalId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("portalId", distilled.to_value(req.portal_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_portal_match(f) }, { res, mode => distilled.json_body<GetPortalResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -818,6 +839,7 @@ pub fn get_product(req: GetProductRequest) -> GetProductResponse
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "APIPortal.GetProduct", method: "APIPortal/GetProduct", system: "aws-api", attributes: [("url.template", .Str("/products/{productId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("productId", distilled.to_value(req.product_id)), ("resourceOwnerAccountId", distilled.told(req.resource_owner_account_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_product_match(f) }, { res, mode => distilled.json_body<GetProductResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -860,6 +882,7 @@ pub fn get_product_api_page(req: GetProductApiPageRequest) -> GetProductApiPageR
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "APIPortal.GetProductApiPage", method: "APIPortal/GetProductApiPage", system: "aws-api", attributes: [("url.template", .Str("/products/{productId}/apipages/{productApiPageId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("productId", distilled.to_value(req.product_id)), ("productApiPageId", distilled.to_value(req.product_api_page_id)), ("resourceOwnerAccountId", distilled.told(req.resource_owner_account_id)), ("includeRawDisplayContent", distilled.told(req.include_raw_display_content))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_product_api_page_match(f) }, { res, mode => distilled.json_body<GetProductApiPageResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -899,6 +922,7 @@ pub fn get_product_page(req: GetProductPageRequest) -> GetProductPageResponse
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "APIPortal.GetProductPage", method: "APIPortal/GetProductPage", system: "aws-api", attributes: [("url.template", .Str("/products/{productId}/productpages/{productPageId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("productId", distilled.to_value(req.product_id)), ("productPageId", distilled.to_value(req.product_page_id)), ("resourceOwnerAccountId", distilled.told(req.resource_owner_account_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_product_page_match(f) }, { res, mode => distilled.json_body<GetProductPageResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -934,6 +958,7 @@ pub fn get_product_sharing_policy(req: GetProductSharingPolicyRequest) -> GetPro
     target.push("/sharingpolicy")
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "APIPortal.GetProductSharingPolicy", method: "APIPortal/GetProductSharingPolicy", system: "aws-api", attributes: [("url.template", .Str("/products/{productId}/sharingpolicy"))] })
+    if distilled.Telemetry.verbose() { op.tell([("productId", distilled.to_value(req.product_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_product_sharing_policy_match(f) }, { res, mode => distilled.json_body<GetProductSharingPolicyResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -973,6 +998,7 @@ pub fn list_api_inventory_items(req: ListApiInventoryItemsRequest) -> ListApiInv
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "APIPortal.ListApiInventoryItems", method: "APIPortal/ListApiInventoryItems", system: "aws-api", attributes: [("url.template", .Str("/api-inventory"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_api_inventory_items_match(f) }, { res, mode => distilled.json_body<ListApiInventoryItemsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1048,6 +1074,7 @@ pub fn list_discovery_statuses(req: ListDiscoveryStatusesRequest) -> ListDiscove
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "APIPortal.ListDiscoveryStatuses", method: "APIPortal/ListDiscoveryStatuses", system: "aws-api", attributes: [("url.template", .Str("/discovery/statuses"))] })
+    if distilled.Telemetry.verbose() { op.tell([("discoverySource", distilled.told(req.discovery_source)), ("maxResults", distilled.told(req.max_results)), ("nextToken", distilled.told(req.next_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_discovery_statuses_match(f) }, { res, mode => distilled.json_body<ListDiscoveryStatusesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1132,6 +1159,7 @@ pub fn list_managed_api_events(req: ListManagedApiEventsRequest) -> ListManagedA
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "APIPortal.ListManagedApiEvents", method: "APIPortal/ListManagedApiEvents", system: "aws-api", attributes: [("url.template", .Str("/managedapis/{managedApiId}/events"))] })
+    if distilled.Telemetry.verbose() { op.tell([("managedApiId", distilled.to_value(req.managed_api_id)), ("startedAfter", distilled.told(req.started_after)), ("startedBefore", distilled.told(req.started_before)), ("maxResults", distilled.told(req.max_results)), ("nextToken", distilled.told(req.next_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_managed_api_events_match(f) }, { res, mode => distilled.json_body<ListManagedApiEventsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1207,6 +1235,7 @@ pub fn list_managed_apis(req: ListManagedApisRequest) -> ListManagedApisResponse
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "APIPortal.ListManagedApis", method: "APIPortal/ListManagedApis", system: "aws-api", attributes: [("url.template", .Str("/managedapis"))] })
+    if distilled.Telemetry.verbose() { op.tell([("maxResults", distilled.told(req.max_results)), ("nextToken", distilled.told(req.next_token)), ("productId", distilled.told(req.product_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_managed_apis_match(f) }, { res, mode => distilled.json_body<ListManagedApisResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1277,6 +1306,7 @@ pub fn list_portals(req: ListPortalsRequest) -> ListPortalsResponse
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "APIPortal.ListPortals", method: "APIPortal/ListPortals", system: "aws-api", attributes: [("url.template", .Str("/portals"))] })
+    if distilled.Telemetry.verbose() { op.tell([("maxResults", distilled.told(req.max_results)), ("nextToken", distilled.told(req.next_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_portals_match(f) }, { res, mode => distilled.json_body<ListPortalsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1354,6 +1384,7 @@ pub fn list_product_api_pages(req: ListProductApiPagesRequest) -> ListProductApi
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "APIPortal.ListProductApiPages", method: "APIPortal/ListProductApiPages", system: "aws-api", attributes: [("url.template", .Str("/products/{productId}/apipages"))] })
+    if distilled.Telemetry.verbose() { op.tell([("productId", distilled.to_value(req.product_id)), ("nextToken", distilled.told(req.next_token)), ("maxResults", distilled.told(req.max_results)), ("resourceOwnerAccountId", distilled.told(req.resource_owner_account_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_product_api_pages_match(f) }, { res, mode => distilled.json_body<ListProductApiPagesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1432,6 +1463,7 @@ pub fn list_product_pages(req: ListProductPagesRequest) -> ListProductPagesRespo
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "APIPortal.ListProductPages", method: "APIPortal/ListProductPages", system: "aws-api", attributes: [("url.template", .Str("/products/{productId}/productpages"))] })
+    if distilled.Telemetry.verbose() { op.tell([("productId", distilled.to_value(req.product_id)), ("nextToken", distilled.told(req.next_token)), ("maxResults", distilled.told(req.max_results)), ("resourceOwnerAccountId", distilled.told(req.resource_owner_account_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_product_pages_match(f) }, { res, mode => distilled.json_body<ListProductPagesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1509,6 +1541,7 @@ pub fn list_products(req: ListProductsRequest) -> ListProductsResponse
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "APIPortal.ListProducts", method: "APIPortal/ListProducts", system: "aws-api", attributes: [("url.template", .Str("/products"))] })
+    if distilled.Telemetry.verbose() { op.tell([("maxResults", distilled.told(req.max_results)), ("nextToken", distilled.told(req.next_token)), ("resourceOwner", distilled.told(req.resource_owner)), ("managedApiId", distilled.told(req.managed_api_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_products_match(f) }, { res, mode => distilled.json_body<ListProductsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1577,6 +1610,7 @@ pub fn list_tags_for_resource(req: ListTagsForResourceRequest) -> ListTagsForRes
     distilled.push_label(mut target, "resourceArn", req.resource_arn)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "APIPortal.ListTagsForResource", method: "APIPortal/ListTagsForResource", system: "aws-api", attributes: [("url.template", .Str("/tags/{resourceArn}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("resourceArn", distilled.to_value(req.resource_arn))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_tags_for_resource_match(f) }, { res, mode => distilled.json_body<ListTagsForResourceResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1619,6 +1653,7 @@ pub fn put_discovery_configuration(req: PutDiscoveryConfigurationRequest) -> Put
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "APIPortal.PutDiscoveryConfiguration", method: "APIPortal/PutDiscoveryConfiguration", system: "aws-api", attributes: [("url.template", .Str("/discovery-configuration"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => put_discovery_configuration_match(f) }, { res, mode => distilled.json_body<PutDiscoveryConfigurationResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1666,6 +1701,7 @@ pub fn put_organization_discovery_configuration(req: PutOrganizationDiscoveryCon
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "APIPortal.PutOrganizationDiscoveryConfiguration", method: "APIPortal/PutOrganizationDiscoveryConfiguration", system: "aws-api", attributes: [("url.template", .Str("/org-discovery-configuration"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => put_organization_discovery_configuration_match(f) }, { res, mode => distilled.json_body<PutOrganizationDiscoveryConfigurationResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1710,6 +1746,7 @@ pub fn put_product_sharing_policy(req: PutProductSharingPolicyRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "APIPortal.PutProductSharingPolicy", method: "APIPortal/PutProductSharingPolicy", system: "aws-api", attributes: [("url.template", .Str("/products/{productId}/sharingpolicy"))] })
+    if distilled.Telemetry.verbose() { op.tell([("productId", distilled.to_value(req.product_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => put_product_sharing_policy_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1746,6 +1783,7 @@ pub fn start_discovery(req: StartDiscoveryRequest) -> ()
     distilled.push_query(mut target, "id", req.id)
     let call = distilled.Call { method: http.Method.Post, target, accept: "" }
     let op = described(distilled.Operation { name: "APIPortal.StartDiscovery", method: "APIPortal/StartDiscovery", system: "aws-api", attributes: [("url.template", .Str("/discovery/start"))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => start_discovery_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1783,6 +1821,7 @@ pub fn stop_discovery(req: StopDiscoveryRequest) -> ()
     distilled.push_query(mut target, "id", req.id)
     let call = distilled.Call { method: http.Method.Post, target, accept: "" }
     let op = described(distilled.Operation { name: "APIPortal.StopDiscovery", method: "APIPortal/StopDiscovery", system: "aws-api", attributes: [("url.template", .Str("/discovery/stop"))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => stop_discovery_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1825,6 +1864,7 @@ pub fn tag_resource(req: TagResourceRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "APIPortal.TagResource", method: "APIPortal/TagResource", system: "aws-api", attributes: [("url.template", .Str("/tags/{resourceArn}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("resourceArn", distilled.to_value(req.resource_arn))], [], [], []) }
     match move distilled.execute(op, to, call, { f => tag_resource_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1863,6 +1903,7 @@ pub fn untag_resource(req: UntagResourceRequest) -> ()
     for item in req.tag_keys { distilled.push_query(mut target, "tagKeys", item) }
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "APIPortal.UntagResource", method: "APIPortal/UntagResource", system: "aws-api", attributes: [("url.template", .Str("/tags/{resourceArn}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("resourceArn", distilled.to_value(req.resource_arn)), ("tagKeys", distilled.to_value(req.tag_keys))], [], [], []) }
     match move distilled.execute(op, to, call, { f => untag_resource_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1910,6 +1951,7 @@ pub fn update_portal(req: UpdatePortalRequest) -> UpdatePortalResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "APIPortal.UpdatePortal", method: "APIPortal/UpdatePortal", system: "aws-api", attributes: [("url.template", .Str("/portals/{portalId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("portalId", distilled.to_value(req.portal_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_portal_match(f) }, { res, mode => distilled.json_body<UpdatePortalResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1956,6 +1998,7 @@ pub fn update_portal_publish_status(req: UpdatePortalPublishStatusRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "APIPortal.UpdatePortalPublishStatus", method: "APIPortal/UpdatePortalPublishStatus", system: "aws-api", attributes: [("url.template", .Str("/portals/{portalId}/publish"))] })
+    if distilled.Telemetry.verbose() { op.tell([("portalId", distilled.to_value(req.portal_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_portal_publish_status_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2000,6 +2043,7 @@ pub fn update_product(req: UpdateProductRequest) -> UpdateProductResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "APIPortal.UpdateProduct", method: "APIPortal/UpdateProduct", system: "aws-api", attributes: [("url.template", .Str("/products/{productId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("productId", distilled.to_value(req.product_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_product_match(f) }, { res, mode => distilled.json_body<UpdateProductResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2043,6 +2087,7 @@ pub fn update_product_api_page(req: UpdateProductApiPageRequest) -> UpdateProduc
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "APIPortal.UpdateProductApiPage", method: "APIPortal/UpdateProductApiPage", system: "aws-api", attributes: [("url.template", .Str("/products/{productId}/apipages/{productApiPageId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("productId", distilled.to_value(req.product_id)), ("productApiPageId", distilled.to_value(req.product_api_page_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_product_api_page_match(f) }, { res, mode => distilled.json_body<UpdateProductApiPageResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2085,6 +2130,7 @@ pub fn update_product_page(req: UpdateProductPageRequest) -> UpdateProductPageRe
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "APIPortal.UpdateProductPage", method: "APIPortal/UpdateProductPage", system: "aws-api", attributes: [("url.template", .Str("/products/{productId}/productpages/{productPageId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("productId", distilled.to_value(req.product_id)), ("productPageId", distilled.to_value(req.product_page_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_product_page_match(f) }, { res, mode => distilled.json_body<UpdateProductPageResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

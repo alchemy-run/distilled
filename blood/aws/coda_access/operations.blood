@@ -50,6 +50,7 @@ pub fn issue_grant_context(req: IssueGrantContextInput) -> IssueGrantContextOutp
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "CODAAccess.IssueGrantContext", method: "CODAAccess/IssueGrantContext", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], ["ContextAssertion"], []) }
     match move distilled.execute(op, to, call, { f => issue_grant_context_match(f) }, { res, mode => distilled.json_body<IssueGrantContextOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

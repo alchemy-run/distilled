@@ -25,6 +25,7 @@ pub fn get_projects_locations(req: GetProjectsLocationsRequest) -> Location
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudlocationfinder.GetProjectsLocations", method: "cloudlocationfinder/GetProjectsLocations", system: "gcp-api", attributes: [("gcp.client.service", .Str("cloudlocationfinder")), ("url.template", .Str("v1/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_projects_locations_match(f) }, { res, mode => distilled.json_body<Location>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -53,6 +54,7 @@ pub fn get_projects_locations_cloud_locations(req: GetProjectsLocationsCloudLoca
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudlocationfinder.GetProjectsLocationsCloudLocations", method: "cloudlocationfinder/GetProjectsLocationsCloudLocations", system: "gcp-api", attributes: [("gcp.client.service", .Str("cloudlocationfinder")), ("url.template", .Str("v1/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_projects_locations_cloud_locations_match(f) }, { res, mode => distilled.json_body<CloudLocation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -102,6 +104,7 @@ pub fn list_projects_locations(req: ListProjectsLocationsRequest) -> ListLocatio
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudlocationfinder.ListProjectsLocations", method: "cloudlocationfinder/ListProjectsLocations", system: "gcp-api", attributes: [("gcp.client.service", .Str("cloudlocationfinder")), ("url.template", .Str("v1/{+name}/locations")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name)), ("filter", distilled.told(req.filter)), ("pageSize", distilled.told(req.page_size)), ("pageToken", distilled.told(req.page_token)), ("extraLocationTypes", distilled.told(req.extra_location_types))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_projects_locations_match(f) }, { res, mode => distilled.json_body<ListLocationsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -156,6 +159,7 @@ pub fn list_projects_locations_cloud_locations(req: ListProjectsLocationsCloudLo
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudlocationfinder.ListProjectsLocationsCloudLocations", method: "cloudlocationfinder/ListProjectsLocationsCloudLocations", system: "gcp-api", attributes: [("gcp.client.service", .Str("cloudlocationfinder")), ("url.template", .Str("v1/{+parent}/cloudLocations")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("parent", distilled.to_value(req.parent)), ("pageToken", distilled.told(req.page_token)), ("filter", distilled.told(req.filter)), ("pageSize", distilled.told(req.page_size))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_projects_locations_cloud_locations_match(f) }, { res, mode => distilled.json_body<ListCloudLocationsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -213,6 +217,7 @@ pub fn search_projects_locations_cloud_locations(req: SearchProjectsLocationsClo
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudlocationfinder.SearchProjectsLocationsCloudLocations", method: "cloudlocationfinder/SearchProjectsLocationsCloudLocations", system: "gcp-api", attributes: [("gcp.client.service", .Str("cloudlocationfinder")), ("url.template", .Str("v1/{+parent}/cloudLocations:search")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("pageToken", distilled.told(req.page_token)), ("sourceCloudLocation", distilled.told(req.source_cloud_location)), ("query", distilled.told(req.query)), ("parent", distilled.to_value(req.parent)), ("pageSize", distilled.told(req.page_size))], [], [], []) }
     match move distilled.execute(op, to, call, { f => search_projects_locations_cloud_locations_match(f) }, { res, mode => distilled.json_body<SearchCloudLocationsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

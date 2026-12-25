@@ -61,6 +61,7 @@ pub fn create_application(req: CreateApplicationRequest) -> CreateApplicationRes
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "MigrationHubRefactorSpaces.CreateApplication", method: "MigrationHubRefactorSpaces/CreateApplication", system: "aws-api", attributes: [("url.template", .Str("/environments/{EnvironmentIdentifier}/applications"))] })
+    if distilled.Telemetry.verbose() { op.tell([("EnvironmentIdentifier", distilled.to_value(req.environment_identifier))], ["Tags"], ["Tags"], []) }
     match move distilled.execute(op, to, call, { f => create_application_match(f) }, { res, mode => distilled.json_body<CreateApplicationResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -125,6 +126,7 @@ pub fn create_environment(req: CreateEnvironmentRequest) -> CreateEnvironmentRes
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "MigrationHubRefactorSpaces.CreateEnvironment", method: "MigrationHubRefactorSpaces/CreateEnvironment", system: "aws-api", attributes: [("url.template", .Str("/environments"))] })
+    if distilled.Telemetry.verbose() { op.tell([], ["Tags"], ["Tags"], []) }
     match move distilled.execute(op, to, call, { f => create_environment_match(f) }, { res, mode => distilled.json_body<CreateEnvironmentResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -235,6 +237,7 @@ pub fn create_route(req: CreateRouteRequest) -> CreateRouteResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "MigrationHubRefactorSpaces.CreateRoute", method: "MigrationHubRefactorSpaces/CreateRoute", system: "aws-api", attributes: [("url.template", .Str("/environments/{EnvironmentIdentifier}/applications/{ApplicationIdentifier}/routes"))] })
+    if distilled.Telemetry.verbose() { op.tell([("EnvironmentIdentifier", distilled.to_value(req.environment_identifier)), ("ApplicationIdentifier", distilled.to_value(req.application_identifier))], ["Tags"], ["Tags"], []) }
     match move distilled.execute(op, to, call, { f => create_route_match(f) }, { res, mode => distilled.json_body<CreateRouteResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -301,6 +304,7 @@ pub fn create_service(req: CreateServiceRequest) -> CreateServiceResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "MigrationHubRefactorSpaces.CreateService", method: "MigrationHubRefactorSpaces/CreateService", system: "aws-api", attributes: [("url.template", .Str("/environments/{EnvironmentIdentifier}/applications/{ApplicationIdentifier}/services"))] })
+    if distilled.Telemetry.verbose() { op.tell([("EnvironmentIdentifier", distilled.to_value(req.environment_identifier)), ("ApplicationIdentifier", distilled.to_value(req.application_identifier))], ["Tags"], ["Tags"], []) }
     match move distilled.execute(op, to, call, { f => create_service_match(f) }, { res, mode => distilled.json_body<CreateServiceResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -345,6 +349,7 @@ pub fn delete_application(req: DeleteApplicationRequest) -> DeleteApplicationRes
     distilled.push_label(mut target, "ApplicationIdentifier", req.application_identifier)?
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "MigrationHubRefactorSpaces.DeleteApplication", method: "MigrationHubRefactorSpaces/DeleteApplication", system: "aws-api", attributes: [("url.template", .Str("/environments/{EnvironmentIdentifier}/applications/{ApplicationIdentifier}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("EnvironmentIdentifier", distilled.to_value(req.environment_identifier)), ("ApplicationIdentifier", distilled.to_value(req.application_identifier))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_application_match(f) }, { res, mode => distilled.json_body<DeleteApplicationResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -387,6 +392,7 @@ pub fn delete_environment(req: DeleteEnvironmentRequest) -> DeleteEnvironmentRes
     distilled.push_label(mut target, "EnvironmentIdentifier", req.environment_identifier)?
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "MigrationHubRefactorSpaces.DeleteEnvironment", method: "MigrationHubRefactorSpaces/DeleteEnvironment", system: "aws-api", attributes: [("url.template", .Str("/environments/{EnvironmentIdentifier}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("EnvironmentIdentifier", distilled.to_value(req.environment_identifier))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_environment_match(f) }, { res, mode => distilled.json_body<DeleteEnvironmentResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -425,6 +431,7 @@ pub fn delete_resource_policy(req: DeleteResourcePolicyRequest) -> ()
     distilled.push_label(mut target, "Identifier", req.identifier)?
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "MigrationHubRefactorSpaces.DeleteResourcePolicy", method: "MigrationHubRefactorSpaces/DeleteResourcePolicy", system: "aws-api", attributes: [("url.template", .Str("/resourcepolicy/{Identifier}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("Identifier", distilled.to_value(req.identifier))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_resource_policy_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -468,6 +475,7 @@ pub fn delete_route(req: DeleteRouteRequest) -> DeleteRouteResponse
     distilled.push_label(mut target, "RouteIdentifier", req.route_identifier)?
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "MigrationHubRefactorSpaces.DeleteRoute", method: "MigrationHubRefactorSpaces/DeleteRoute", system: "aws-api", attributes: [("url.template", .Str("/environments/{EnvironmentIdentifier}/applications/{ApplicationIdentifier}/routes/{RouteIdentifier}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("EnvironmentIdentifier", distilled.to_value(req.environment_identifier)), ("ApplicationIdentifier", distilled.to_value(req.application_identifier)), ("RouteIdentifier", distilled.to_value(req.route_identifier))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_route_match(f) }, { res, mode => distilled.json_body<DeleteRouteResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -512,6 +520,7 @@ pub fn delete_service(req: DeleteServiceRequest) -> DeleteServiceResponse
     distilled.push_label(mut target, "ServiceIdentifier", req.service_identifier)?
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "MigrationHubRefactorSpaces.DeleteService", method: "MigrationHubRefactorSpaces/DeleteService", system: "aws-api", attributes: [("url.template", .Str("/environments/{EnvironmentIdentifier}/applications/{ApplicationIdentifier}/services/{ServiceIdentifier}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("EnvironmentIdentifier", distilled.to_value(req.environment_identifier)), ("ApplicationIdentifier", distilled.to_value(req.application_identifier)), ("ServiceIdentifier", distilled.to_value(req.service_identifier))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_service_match(f) }, { res, mode => distilled.json_body<DeleteServiceResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -552,6 +561,7 @@ pub fn get_application(req: GetApplicationRequest) -> GetApplicationResponse
     distilled.push_label(mut target, "ApplicationIdentifier", req.application_identifier)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "MigrationHubRefactorSpaces.GetApplication", method: "MigrationHubRefactorSpaces/GetApplication", system: "aws-api", attributes: [("url.template", .Str("/environments/{EnvironmentIdentifier}/applications/{ApplicationIdentifier}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("EnvironmentIdentifier", distilled.to_value(req.environment_identifier)), ("ApplicationIdentifier", distilled.to_value(req.application_identifier))], [], ["Tags"], []) }
     match move distilled.execute(op, to, call, { f => get_application_match(f) }, { res, mode => distilled.json_body<GetApplicationResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -589,6 +599,7 @@ pub fn get_environment(req: GetEnvironmentRequest) -> GetEnvironmentResponse
     distilled.push_label(mut target, "EnvironmentIdentifier", req.environment_identifier)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "MigrationHubRefactorSpaces.GetEnvironment", method: "MigrationHubRefactorSpaces/GetEnvironment", system: "aws-api", attributes: [("url.template", .Str("/environments/{EnvironmentIdentifier}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("EnvironmentIdentifier", distilled.to_value(req.environment_identifier))], [], ["Tags"], []) }
     match move distilled.execute(op, to, call, { f => get_environment_match(f) }, { res, mode => distilled.json_body<GetEnvironmentResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -626,6 +637,7 @@ pub fn get_resource_policy(req: GetResourcePolicyRequest) -> GetResourcePolicyRe
     distilled.push_label(mut target, "Identifier", req.identifier)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "MigrationHubRefactorSpaces.GetResourcePolicy", method: "MigrationHubRefactorSpaces/GetResourcePolicy", system: "aws-api", attributes: [("url.template", .Str("/resourcepolicy/{Identifier}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("Identifier", distilled.to_value(req.identifier))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_resource_policy_match(f) }, { res, mode => distilled.json_body<GetResourcePolicyResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -667,6 +679,7 @@ pub fn get_route(req: GetRouteRequest) -> GetRouteResponse
     distilled.push_label(mut target, "RouteIdentifier", req.route_identifier)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "MigrationHubRefactorSpaces.GetRoute", method: "MigrationHubRefactorSpaces/GetRoute", system: "aws-api", attributes: [("url.template", .Str("/environments/{EnvironmentIdentifier}/applications/{ApplicationIdentifier}/routes/{RouteIdentifier}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("EnvironmentIdentifier", distilled.to_value(req.environment_identifier)), ("ApplicationIdentifier", distilled.to_value(req.application_identifier)), ("RouteIdentifier", distilled.to_value(req.route_identifier))], [], ["Tags"], []) }
     match move distilled.execute(op, to, call, { f => get_route_match(f) }, { res, mode => distilled.json_body<GetRouteResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -708,6 +721,7 @@ pub fn get_service(req: GetServiceRequest) -> GetServiceResponse
     distilled.push_label(mut target, "ServiceIdentifier", req.service_identifier)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "MigrationHubRefactorSpaces.GetService", method: "MigrationHubRefactorSpaces/GetService", system: "aws-api", attributes: [("url.template", .Str("/environments/{EnvironmentIdentifier}/applications/{ApplicationIdentifier}/services/{ServiceIdentifier}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("EnvironmentIdentifier", distilled.to_value(req.environment_identifier)), ("ApplicationIdentifier", distilled.to_value(req.application_identifier)), ("ServiceIdentifier", distilled.to_value(req.service_identifier))], [], ["Tags"], []) }
     match move distilled.execute(op, to, call, { f => get_service_match(f) }, { res, mode => distilled.json_body<GetServiceResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -757,6 +771,7 @@ pub fn list_applications(req: ListApplicationsRequest) -> ListApplicationsRespon
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "MigrationHubRefactorSpaces.ListApplications", method: "MigrationHubRefactorSpaces/ListApplications", system: "aws-api", attributes: [("url.template", .Str("/environments/{EnvironmentIdentifier}/applications"))] })
+    if distilled.Telemetry.verbose() { op.tell([("EnvironmentIdentifier", distilled.to_value(req.environment_identifier)), ("nextToken", distilled.told(req.next_token)), ("maxResults", distilled.told(req.max_results))], [], ["Tags"], []) }
     match move distilled.execute(op, to, call, { f => list_applications_match(f) }, { res, mode => distilled.json_body<ListApplicationsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -836,6 +851,7 @@ pub fn list_environments(req: ListEnvironmentsRequest) -> ListEnvironmentsRespon
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "MigrationHubRefactorSpaces.ListEnvironments", method: "MigrationHubRefactorSpaces/ListEnvironments", system: "aws-api", attributes: [("url.template", .Str("/environments"))] })
+    if distilled.Telemetry.verbose() { op.tell([("nextToken", distilled.told(req.next_token)), ("maxResults", distilled.told(req.max_results))], [], ["Tags"], []) }
     match move distilled.execute(op, to, call, { f => list_environments_match(f) }, { res, mode => distilled.json_body<ListEnvironmentsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -915,6 +931,7 @@ pub fn list_environment_vpcs(req: ListEnvironmentVpcsRequest) -> ListEnvironment
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "MigrationHubRefactorSpaces.ListEnvironmentVpcs", method: "MigrationHubRefactorSpaces/ListEnvironmentVpcs", system: "aws-api", attributes: [("url.template", .Str("/environments/{EnvironmentIdentifier}/vpcs"))] })
+    if distilled.Telemetry.verbose() { op.tell([("EnvironmentIdentifier", distilled.to_value(req.environment_identifier)), ("nextToken", distilled.told(req.next_token)), ("maxResults", distilled.told(req.max_results))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_environment_vpcs_match(f) }, { res, mode => distilled.json_body<ListEnvironmentVpcsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1000,6 +1017,7 @@ pub fn list_routes(req: ListRoutesRequest) -> ListRoutesResponse
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "MigrationHubRefactorSpaces.ListRoutes", method: "MigrationHubRefactorSpaces/ListRoutes", system: "aws-api", attributes: [("url.template", .Str("/environments/{EnvironmentIdentifier}/applications/{ApplicationIdentifier}/routes"))] })
+    if distilled.Telemetry.verbose() { op.tell([("EnvironmentIdentifier", distilled.to_value(req.environment_identifier)), ("ApplicationIdentifier", distilled.to_value(req.application_identifier)), ("nextToken", distilled.told(req.next_token)), ("maxResults", distilled.told(req.max_results))], [], ["Tags"], []) }
     match move distilled.execute(op, to, call, { f => list_routes_match(f) }, { res, mode => distilled.json_body<ListRoutesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1087,6 +1105,7 @@ pub fn list_services(req: ListServicesRequest) -> ListServicesResponse
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "MigrationHubRefactorSpaces.ListServices", method: "MigrationHubRefactorSpaces/ListServices", system: "aws-api", attributes: [("url.template", .Str("/environments/{EnvironmentIdentifier}/applications/{ApplicationIdentifier}/services"))] })
+    if distilled.Telemetry.verbose() { op.tell([("EnvironmentIdentifier", distilled.to_value(req.environment_identifier)), ("ApplicationIdentifier", distilled.to_value(req.application_identifier)), ("nextToken", distilled.told(req.next_token)), ("maxResults", distilled.told(req.max_results))], [], ["Tags"], []) }
     match move distilled.execute(op, to, call, { f => list_services_match(f) }, { res, mode => distilled.json_body<ListServicesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1157,6 +1176,7 @@ pub fn list_tags_for_resource(req: ListTagsForResourceRequest) -> ListTagsForRes
     distilled.push_label(mut target, "ResourceArn", req.resource_arn)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "MigrationHubRefactorSpaces.ListTagsForResource", method: "MigrationHubRefactorSpaces/ListTagsForResource", system: "aws-api", attributes: [("url.template", .Str("/tags/{ResourceArn}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("ResourceArn", distilled.to_value(req.resource_arn))], [], ["Tags"], []) }
     match move distilled.execute(op, to, call, { f => list_tags_for_resource_match(f) }, { res, mode => distilled.json_body<ListTagsForResourceResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1202,6 +1222,7 @@ pub fn put_resource_policy(req: PutResourcePolicyRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "MigrationHubRefactorSpaces.PutResourcePolicy", method: "MigrationHubRefactorSpaces/PutResourcePolicy", system: "aws-api", attributes: [("url.template", .Str("/resourcepolicy"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => put_resource_policy_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1246,6 +1267,7 @@ pub fn tag_resource(req: TagResourceRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "MigrationHubRefactorSpaces.TagResource", method: "MigrationHubRefactorSpaces/TagResource", system: "aws-api", attributes: [("url.template", .Str("/tags/{ResourceArn}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("ResourceArn", distilled.to_value(req.resource_arn))], ["Tags"], [], []) }
     match move distilled.execute(op, to, call, { f => tag_resource_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1280,6 +1302,7 @@ pub fn untag_resource(req: UntagResourceRequest) -> ()
     for item in req.tag_keys { distilled.push_query(mut target, "tagKeys", item) }
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "MigrationHubRefactorSpaces.UntagResource", method: "MigrationHubRefactorSpaces/UntagResource", system: "aws-api", attributes: [("url.template", .Str("/tags/{ResourceArn}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("ResourceArn", distilled.to_value(req.resource_arn)), ("tagKeys", distilled.told_secret(true))], ["tagKeys"], [], []) }
     match move distilled.execute(op, to, call, { f => untag_resource_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1325,6 +1348,7 @@ pub fn update_route(req: UpdateRouteRequest) -> UpdateRouteResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "MigrationHubRefactorSpaces.UpdateRoute", method: "MigrationHubRefactorSpaces/UpdateRoute", system: "aws-api", attributes: [("url.template", .Str("/environments/{EnvironmentIdentifier}/applications/{ApplicationIdentifier}/routes/{RouteIdentifier}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("EnvironmentIdentifier", distilled.to_value(req.environment_identifier)), ("ApplicationIdentifier", distilled.to_value(req.application_identifier)), ("RouteIdentifier", distilled.to_value(req.route_identifier))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_route_match(f) }, { res, mode => distilled.json_body<UpdateRouteResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

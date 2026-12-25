@@ -35,6 +35,7 @@ pub fn create_ai_duo_workflows_agent_workflow(req: CreateAiDuoWorkflowsAgentWork
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Gitlab.CreateAiDuoWorkflowsAgentWorkflow", method: "GitLabGitlabDuoWorkflows/CreateAiDuoWorkflowsAgentWorkflow", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/ai/duo_workflows/agent_workflows"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -59,6 +60,7 @@ pub fn create_ai_duo_workflows_code_review_add_comment(req: CreateAiDuoWorkflows
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Gitlab.CreateAiDuoWorkflowsCodeReviewAddComment", method: "GitLabGitlabDuoWorkflows/CreateAiDuoWorkflowsCodeReviewAddComment", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/ai/duo_workflows/code_review/add_comments"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -82,6 +84,7 @@ pub fn create_ai_duo_workflows_direct_access(req: CreateAiDuoWorkflowsDirectAcce
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Gitlab.CreateAiDuoWorkflowsDirectAccess", method: "GitLabGitlabDuoWorkflows/CreateAiDuoWorkflowsDirectAccess", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/ai/duo_workflows/direct_access"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -102,6 +105,7 @@ pub fn create_ai_duo_workflows_revoke_token(req: CreateAiDuoWorkflowsRevokeToken
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Gitlab.CreateAiDuoWorkflowsRevokeToken", method: "GitLabGitlabDuoWorkflows/CreateAiDuoWorkflowsRevokeToken", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/ai/duo_workflows/revoke_token"))] })
+    if distilled.Telemetry.verbose() { op.tell([], ["token"], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -127,6 +131,7 @@ pub fn create_ai_duo_workflows_tools_risk_assessment_result(req: CreateAiDuoWork
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Gitlab.CreateAiDuoWorkflowsToolsRiskAssessmentResult", method: "GitLabGitlabDuoWorkflows/CreateAiDuoWorkflowsToolsRiskAssessmentResult", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/ai/duo_workflows/tools/risk_assessment/results"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -177,6 +182,7 @@ pub fn create_ai_duo_workflows_workflow(req: CreateAiDuoWorkflowsWorkflowRequest
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Gitlab.CreateAiDuoWorkflowsWorkflow", method: "GitLabGitlabDuoWorkflows/CreateAiDuoWorkflowsWorkflow", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/ai/duo_workflows/workflows"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => distilled.json_body<APIEntitiesAiDuoWorkflowsWorkflow>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -201,6 +207,7 @@ pub fn create_ai_duo_workflows_workflow_audit_event(req: CreateAiDuoWorkflowsWor
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/api/v4/ai/duo_workflows/workflows/{id}/audit_events"))]
     distilled.set_fact(mut facts, "gitlab.id", .Int(req.id))
     let op = described(distilled.Operation { name: "Gitlab.CreateAiDuoWorkflowsWorkflowAuditEvent", method: "GitLabGitlabDuoWorkflows/CreateAiDuoWorkflowsWorkflowAuditEvent", system: "gitlab-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -231,6 +238,7 @@ pub fn create_ai_duo_workflows_workflow_capsule(req: CreateAiDuoWorkflowsWorkflo
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/api/v4/ai/duo_workflows/workflows/{workflow_id}/capsules"))]
     distilled.set_fact(mut facts, "gitlab.workflow_id", .Int(req.workflow_id))
     let op = described(distilled.Operation { name: "Gitlab.CreateAiDuoWorkflowsWorkflowCapsule", method: "GitLabGitlabDuoWorkflows/CreateAiDuoWorkflowsWorkflowCapsule", system: "gitlab-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("workflow_id", distilled.to_value(req.workflow_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => distilled.json_body<APIEntitiesAiDuoWorkflowsSessionCapsule>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -250,6 +258,7 @@ pub fn create_ai_duo_workflows_workflow_capsules_authorize(req: CreateAiDuoWorkf
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/api/v4/ai/duo_workflows/workflows/{workflow_id}/capsules/authorize"))]
     distilled.set_fact(mut facts, "gitlab.workflow_id", .Int(req.workflow_id))
     let op = described(distilled.Operation { name: "Gitlab.CreateAiDuoWorkflowsWorkflowCapsulesAuthorize", method: "GitLabGitlabDuoWorkflows/CreateAiDuoWorkflowsWorkflowCapsulesAuthorize", system: "gitlab-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("workflow_id", distilled.to_value(req.workflow_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -285,6 +294,7 @@ pub fn create_ai_duo_workflows_workflow_checkpoint(req: CreateAiDuoWorkflowsWork
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/api/v4/ai/duo_workflows/workflows/{id}/checkpoints"))]
     distilled.set_fact(mut facts, "gitlab.id", .Int(req.id))
     let op = described(distilled.Operation { name: "Gitlab.CreateAiDuoWorkflowsWorkflowCheckpoint", method: "GitLabGitlabDuoWorkflows/CreateAiDuoWorkflowsWorkflowCheckpoint", system: "gitlab-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => distilled.json_body<APIEntitiesAiDuoWorkflowsBasicCheckpoint>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -311,6 +321,7 @@ pub fn create_ai_duo_workflows_workflow_checkpoint_writes_batch(req: CreateAiDuo
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/api/v4/ai/duo_workflows/workflows/{id}/checkpoint_writes_batch"))]
     distilled.set_fact(mut facts, "gitlab.id", .Int(req.id))
     let op = described(distilled.Operation { name: "Gitlab.CreateAiDuoWorkflowsWorkflowCheckpointWritesBatch", method: "GitLabGitlabDuoWorkflows/CreateAiDuoWorkflowsWorkflowCheckpointWritesBatch", system: "gitlab-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -337,6 +348,7 @@ pub fn create_ai_duo_workflows_workflow_event(req: CreateAiDuoWorkflowsWorkflowE
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/api/v4/ai/duo_workflows/workflows/{id}/events"))]
     distilled.set_fact(mut facts, "gitlab.id", .Int(req.id))
     let op = described(distilled.Operation { name: "Gitlab.CreateAiDuoWorkflowsWorkflowEvent", method: "GitLabGitlabDuoWorkflows/CreateAiDuoWorkflowsWorkflowEvent", system: "gitlab-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => distilled.json_body<APIEntitiesAiDuoWorkflowsEvent>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -369,6 +381,7 @@ pub fn create_ai_duo_workflows_workflow_execute(req: CreateAiDuoWorkflowsWorkflo
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Gitlab.CreateAiDuoWorkflowsWorkflowExecute", method: "GitLabGitlabDuoWorkflows/CreateAiDuoWorkflowsWorkflowExecute", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/ai/duo_workflows/workflows/{workflow_id}/execute")), ("gitlab.workflow_id", .Str(req.workflow_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("workflow_id", distilled.to_value(req.workflow_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -393,6 +406,7 @@ pub fn create_ai_duo_workflows_workflow_restart(req: CreateAiDuoWorkflowsWorkflo
     target.push("/restart")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Gitlab.CreateAiDuoWorkflowsWorkflowRestart", method: "GitLabGitlabDuoWorkflows/CreateAiDuoWorkflowsWorkflowRestart", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/ai/duo_workflows/workflows/{workflow_id}/restart")), ("gitlab.workflow_id", .Str(req.workflow_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("workflow_id", distilled.to_value(req.workflow_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -418,6 +432,7 @@ pub fn create_ai_duo_workflows_workflow_resume(req: CreateAiDuoWorkflowsWorkflow
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Gitlab.CreateAiDuoWorkflowsWorkflowResume", method: "GitLabGitlabDuoWorkflows/CreateAiDuoWorkflowsWorkflowResume", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/ai/duo_workflows/workflows/{workflow_id}/resume")), ("gitlab.workflow_id", .Str(req.workflow_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("workflow_id", distilled.to_value(req.workflow_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -442,6 +457,7 @@ pub fn create_ai_duo_workflows_workflow_session_file(req: CreateAiDuoWorkflowsWo
     headers.push(("Content-Type", content_type))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "Gitlab.CreateAiDuoWorkflowsWorkflowSessionFile", method: "GitLabGitlabDuoWorkflows/CreateAiDuoWorkflowsWorkflowSessionFile", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/ai/duo_workflows/workflows/{workflow_id}/session_files")), ("gitlab.workflow_id", .Str(req.workflow_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("workflow_id", distilled.to_value(req.workflow_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -459,6 +475,7 @@ pub fn create_ai_duo_workflows_workflow_session_files_authorize(req: CreateAiDuo
     target.push("/session_files/authorize")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Gitlab.CreateAiDuoWorkflowsWorkflowSessionFilesAuthorize", method: "GitLabGitlabDuoWorkflows/CreateAiDuoWorkflowsWorkflowSessionFilesAuthorize", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/ai/duo_workflows/workflows/{workflow_id}/session_files/authorize")), ("gitlab.workflow_id", .Str(req.workflow_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("workflow_id", distilled.to_value(req.workflow_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -487,6 +504,7 @@ pub fn create_project_merge_request_suggested_reviewer(req: CreateProjectMergeRe
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/api/v4/projects/{id}/merge_requests/{merge_request_iid}/suggested_reviewers")), ("gitlab.id", .Str(req.id.clone()))]
     distilled.set_fact(mut facts, "gitlab.merge_request_iid", .Int(req.merge_request_iid))
     let op = described(distilled.Operation { name: "Gitlab.CreateProjectMergeRequestSuggestedReviewer", method: "GitLabGitlabDuoWorkflows/CreateProjectMergeRequestSuggestedReviewer", system: "gitlab-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("merge_request_iid", distilled.to_value(req.merge_request_iid))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => distilled.json_body<Vec<APIEntitiesAiSuggestedReviewer>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -504,6 +522,7 @@ pub fn get_ai_duo_workflows_code_review_custom_instructions(req: GetAiDuoWorkflo
     distilled.push_query(mut target, "merge_request_iid", "${req.merge_request_iid}")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Gitlab.GetAiDuoWorkflowsCodeReviewCustomInstructions", method: "GitLabGitlabDuoWorkflows/GetAiDuoWorkflowsCodeReviewCustomInstructions", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/ai/duo_workflows/code_review/custom_instructions"))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("merge_request_iid", distilled.to_value(req.merge_request_iid))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -521,6 +540,7 @@ pub fn get_ai_duo_workflows_list_tools(req: GetAiDuoWorkflowsListToolsRequest) -
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Gitlab.GetAiDuoWorkflowsListTools", method: "GitLabGitlabDuoWorkflows/GetAiDuoWorkflowsListTools", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/ai/duo_workflows/list_tools"))] })
+    if distilled.Telemetry.verbose() { op.tell([("workflow_definition", distilled.told(req.workflow_definition))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -538,6 +558,7 @@ pub fn get_ai_duo_workflows_workflow(req: GetAiDuoWorkflowsWorkflowRequest) -> A
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/api/v4/ai/duo_workflows/workflows/{id}"))]
     distilled.set_fact(mut facts, "gitlab.id", .Int(req.id))
     let op = described(distilled.Operation { name: "Gitlab.GetAiDuoWorkflowsWorkflow", method: "GitLabGitlabDuoWorkflows/GetAiDuoWorkflowsWorkflow", system: "gitlab-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => distilled.json_body<APIEntitiesAiDuoWorkflowsWorkflow>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -559,6 +580,7 @@ pub fn get_ai_duo_workflows_workflow_capsule_download(req: GetAiDuoWorkflowsWork
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/api/v4/ai/duo_workflows/workflows/{workflow_id}/capsules/{capsule_id}/download")), ("gitlab.capsule_id", .Str(req.capsule_id.clone()))]
     distilled.set_fact(mut facts, "gitlab.workflow_id", .Int(req.workflow_id))
     let op = described(distilled.Operation { name: "Gitlab.GetAiDuoWorkflowsWorkflowCapsuleDownload", method: "GitLabGitlabDuoWorkflows/GetAiDuoWorkflowsWorkflowCapsuleDownload", system: "gitlab-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("workflow_id", distilled.to_value(req.workflow_id)), ("capsule_id", distilled.to_value(req.capsule_id))], [], [], [("Content-Type", "content-type")]) }
     match move distilled.download(op, to, call, { f => gitlab.api_match(f) }, { chunk => f(chunk)? })? {
         .Done(headers) => headers
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -590,6 +612,7 @@ priv fn get_ai_duo_workflows_workflow_capsules_linked(req: GetAiDuoWorkflowsWork
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/api/v4/ai/duo_workflows/workflows/{workflow_id}/capsules"))]
     distilled.set_fact(mut facts, "gitlab.workflow_id", .Int(req.workflow_id))
     let op = described(distilled.Operation { name: "Gitlab.GetAiDuoWorkflowsWorkflowCapsules", method: "GitLabGitlabDuoWorkflows/GetAiDuoWorkflowsWorkflowCapsules", system: "gitlab-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("workflow_id", distilled.to_value(req.workflow_id)), ("thread_ts", distilled.told(req.thread_ts)), ("page", distilled.told(req.page)), ("per_page", distilled.told(req.per_page))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => get_ai_duo_workflows_workflow_capsules_link(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -661,6 +684,7 @@ pub fn get_ai_duo_workflows_workflow_catalog_items(req: GetAiDuoWorkflowsWorkflo
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/api/v4/ai/duo_workflows/workflows/{id}/catalog_items"))]
     distilled.set_fact(mut facts, "gitlab.id", .Int(req.id))
     let op = described(distilled.Operation { name: "Gitlab.GetAiDuoWorkflowsWorkflowCatalogItems", method: "GitLabGitlabDuoWorkflows/GetAiDuoWorkflowsWorkflowCatalogItems", system: "gitlab-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("requested_schema", distilled.told(req.requested_schema)), ("workspace_agents", distilled.told(req.workspace_agents))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -685,6 +709,7 @@ pub fn get_ai_duo_workflows_workflow_checkpoint(req: GetAiDuoWorkflowsWorkflowCh
     distilled.set_fact(mut facts, "gitlab.id", .Int(req.id))
     distilled.set_fact(mut facts, "gitlab.checkpoint_id", .Int(req.checkpoint_id))
     let op = described(distilled.Operation { name: "Gitlab.GetAiDuoWorkflowsWorkflowCheckpoint", method: "GitLabGitlabDuoWorkflows/GetAiDuoWorkflowsWorkflowCheckpoint", system: "gitlab-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("checkpoint_id", distilled.to_value(req.checkpoint_id)), ("accept_compressed", distilled.told(req.accept_compressed))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => distilled.json_body<APIEntitiesAiDuoWorkflowsCheckpoint>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -714,6 +739,7 @@ pub fn get_ai_duo_workflows_workflow_checkpoints(req: GetAiDuoWorkflowsWorkflowC
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/api/v4/ai/duo_workflows/workflows/{id}/checkpoints"))]
     distilled.set_fact(mut facts, "gitlab.id", .Int(req.id))
     let op = described(distilled.Operation { name: "Gitlab.GetAiDuoWorkflowsWorkflowCheckpoints", method: "GitLabGitlabDuoWorkflows/GetAiDuoWorkflowsWorkflowCheckpoints", system: "gitlab-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("accept_compressed", distilled.told(req.accept_compressed)), ("checkpoint_ns", distilled.told(req.checkpoint_ns)), ("channels", distilled.told(req.channels))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => distilled.json_body<Vec<APIEntitiesAiDuoWorkflowsCheckpoint>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -735,6 +761,7 @@ pub fn get_ai_duo_workflows_workflow_events(req: GetAiDuoWorkflowsWorkflowEvents
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/api/v4/ai/duo_workflows/workflows/{id}/events"))]
     distilled.set_fact(mut facts, "gitlab.id", .Int(req.id))
     let op = described(distilled.Operation { name: "Gitlab.GetAiDuoWorkflowsWorkflowEvents", method: "GitLabGitlabDuoWorkflows/GetAiDuoWorkflowsWorkflowEvents", system: "gitlab-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("event_type", distilled.told(req.event_type))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => distilled.json_body<Vec<APIEntitiesAiDuoWorkflowsEvent>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -750,6 +777,7 @@ pub fn get_ai_duo_workflows_workflows_agent_privileges(req: GetAiDuoWorkflowsWor
     let target: str = "/api/v4/ai/duo_workflows/workflows/agent_privileges"
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Gitlab.GetAiDuoWorkflowsWorkflowsAgentPrivileges", method: "GitLabGitlabDuoWorkflows/GetAiDuoWorkflowsWorkflowsAgentPrivileges", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/ai/duo_workflows/workflows/agent_privileges"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => distilled.json_body<APIEntitiesAiDuoWorkflowsWorkflowAgentPrivileges>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -770,6 +798,7 @@ pub fn get_ai_duo_workflows_workflow_session_file(req: GetAiDuoWorkflowsWorkflow
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/api/v4/ai/duo_workflows/workflows/{workflow_id}/session_files/{file_id}")), ("gitlab.workflow_id", .Str(req.workflow_id.clone()))]
     distilled.set_fact(mut facts, "gitlab.file_id", .Int(req.file_id))
     let op = described(distilled.Operation { name: "Gitlab.GetAiDuoWorkflowsWorkflowSessionFile", method: "GitLabGitlabDuoWorkflows/GetAiDuoWorkflowsWorkflowSessionFile", system: "gitlab-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("workflow_id", distilled.to_value(req.workflow_id)), ("file_id", distilled.to_value(req.file_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -790,6 +819,7 @@ pub fn get_ai_duo_workflows_workflow_session_file_raw(req: GetAiDuoWorkflowsWork
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/api/v4/ai/duo_workflows/workflows/{workflow_id}/session_files/{file_id}/raw")), ("gitlab.workflow_id", .Str(req.workflow_id.clone()))]
     distilled.set_fact(mut facts, "gitlab.file_id", .Int(req.file_id))
     let op = described(distilled.Operation { name: "Gitlab.GetAiDuoWorkflowsWorkflowSessionFileRaw", method: "GitLabGitlabDuoWorkflows/GetAiDuoWorkflowsWorkflowSessionFileRaw", system: "gitlab-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("workflow_id", distilled.to_value(req.workflow_id)), ("file_id", distilled.to_value(req.file_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -821,6 +851,7 @@ pub fn get_ai_duo_workflows_workflow_trace_jsonl(req: GetAiDuoWorkflowsWorkflowT
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/api/v4/ai/duo_workflows/workflows/{workflow_id}/trace.jsonl"))]
     distilled.set_fact(mut facts, "gitlab.workflow_id", .Int(req.workflow_id))
     let op = described(distilled.Operation { name: "Gitlab.GetAiDuoWorkflowsWorkflowTraceJsonl", method: "GitLabGitlabDuoWorkflows/GetAiDuoWorkflowsWorkflowTraceJsonl", system: "gitlab-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("workflow_id", distilled.to_value(req.workflow_id)), ("full", distilled.told(req.full)), ("thread", distilled.told(req.thread))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -842,6 +873,7 @@ pub fn get_ai_duo_workflows_ws(req: GetAiDuoWorkflowsWsRequest) -> ()
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Gitlab.GetAiDuoWorkflowsWs", method: "GitLabGitlabDuoWorkflows/GetAiDuoWorkflowsWs", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/ai/duo_workflows/ws"))] })
+    if distilled.Telemetry.verbose() { op.tell([("workflow_id", distilled.told(req.workflow_id)), ("environment", distilled.told(req.environment))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -865,6 +897,7 @@ pub fn get_api_v4_ai_duo_workflows_workflows_id_checkpoints_by_thread_ts(req: Ge
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/api/v4/ai/duo_workflows/workflows/{id}/checkpoints/by_thread_ts"))]
     distilled.set_fact(mut facts, "gitlab.id", .Int(req.id))
     let op = described(distilled.Operation { name: "Gitlab.GetApiV4AiDuoWorkflowsWorkflowsIdCheckpointsByThreadTs", method: "GitLabGitlabDuoWorkflows/GetApiV4AiDuoWorkflowsWorkflowsIdCheckpointsByThreadTs", system: "gitlab-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("thread_ts", distilled.to_value(req.thread_ts)), ("accept_compressed", distilled.told(req.accept_compressed))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => distilled.json_body<APIEntitiesAiDuoWorkflowsCheckpoint>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -891,6 +924,7 @@ pub fn put_ai_duo_workflows_workflow_event(req: PutAiDuoWorkflowsWorkflowEventRe
     distilled.set_fact(mut facts, "gitlab.id", .Int(req.id))
     distilled.set_fact(mut facts, "gitlab.event_id", .Int(req.event_id))
     let op = described(distilled.Operation { name: "Gitlab.PutAiDuoWorkflowsWorkflowEvent", method: "GitLabGitlabDuoWorkflows/PutAiDuoWorkflowsWorkflowEvent", system: "gitlab-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("event_id", distilled.to_value(req.event_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => distilled.json_body<APIEntitiesAiDuoWorkflowsEvent>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -915,6 +949,7 @@ pub fn update_ai_duo_workflows_workflow(req: UpdateAiDuoWorkflowsWorkflowRequest
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/api/v4/ai/duo_workflows/workflows/{id}"))]
     distilled.set_fact(mut facts, "gitlab.id", .Int(req.id))
     let op = described(distilled.Operation { name: "Gitlab.UpdateAiDuoWorkflowsWorkflow", method: "GitLabGitlabDuoWorkflows/UpdateAiDuoWorkflowsWorkflow", system: "gitlab-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)

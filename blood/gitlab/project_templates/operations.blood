@@ -30,6 +30,7 @@ priv fn get_project_template_linked(req: GetProjectTemplateRequest) -> (Vec<APIE
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/api/v4/projects/{id}/templates/{type}")), ("gitlab.id", .Str(req.id.clone()))]
     distilled.set_fact(mut facts, "gitlab.type", .Str(req.r#type.to_str()))
     let op = described(distilled.Operation { name: "Gitlab.GetProjectTemplate", method: "GitLabProjectTemplates/GetProjectTemplate", system: "gitlab-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("type", distilled.to_value(req.r#type)), ("page", distilled.told(req.page)), ("per_page", distilled.told(req.per_page))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => get_project_template_link(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -101,6 +102,7 @@ pub fn get_project_template_by_name(req: GetProjectTemplateByNameRequest) -> Get
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/api/v4/projects/{id}/templates/{type}/{name}")), ("gitlab.id", .Str(req.id.clone())), ("gitlab.name", .Str(req.name.clone()))]
     distilled.set_fact(mut facts, "gitlab.type", .Str(req.r#type.to_str()))
     let op = described(distilled.Operation { name: "Gitlab.GetProjectTemplateByName", method: "GitLabProjectTemplates/GetProjectTemplateByName", system: "gitlab-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("type", distilled.to_value(req.r#type)), ("name", distilled.to_value(req.name)), ("source_template_project_id", distilled.told(req.source_template_project_id)), ("project", distilled.told(req.project)), ("fullname", distilled.told(req.fullname))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => distilled.json_body<GetProjectTemplateByNameResponseBody>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)

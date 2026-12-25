@@ -34,6 +34,7 @@ pub fn commit_autofix(req: CommitAutofixRequest) -> CodeScanningAutofixCommitsRe
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/repos/{owner}/{repo}/code-scanning/alerts/{alert_number}/autofix/commits")), ("github.owner", .Str(req.owner.clone())), ("github.repo", .Str(req.repo.clone()))]
     distilled.set_fact(mut facts, "github.alert_number", .Int(req.alert_number))
     let op = described(distilled.Operation { name: "GitHub.CommitAutofix", method: "CodeScanning/CommitAutofix", system: "github-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("owner", distilled.to_value(req.owner)), ("repo", distilled.to_value(req.repo)), ("alert_number", distilled.to_value(req.alert_number))], [], [], []) }
     match move distilled.execute(op, to, call, { f => github.api_match(f) }, { res, mode => distilled.json_body<CodeScanningAutofixCommitsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail github.api_error(found.id, failure)
@@ -67,6 +68,7 @@ pub fn create_agentic_autofix(req: CreateAgenticAutofixRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "GitHub.CreateAgenticAutofix", method: "CodeScanning/CreateAgenticAutofix", system: "github-api", attributes: [("url.template", .Str("/repos/{owner}/{repo}/code-scanning/agentic-autofixes")), ("github.owner", .Str(req.owner.clone())), ("github.repo", .Str(req.repo.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("owner", distilled.to_value(req.owner)), ("repo", distilled.to_value(req.repo))], [], [], []) }
     match move distilled.execute(op, to, call, { f => github.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail github.api_error(found.id, failure)
@@ -95,6 +97,7 @@ pub fn create_autofix(req: CreateAutofixRequest) -> CodeScanningAutofix
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/repos/{owner}/{repo}/code-scanning/alerts/{alert_number}/autofix")), ("github.owner", .Str(req.owner.clone())), ("github.repo", .Str(req.repo.clone()))]
     distilled.set_fact(mut facts, "github.alert_number", .Int(req.alert_number))
     let op = described(distilled.Operation { name: "GitHub.CreateAutofix", method: "CodeScanning/CreateAutofix", system: "github-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("owner", distilled.to_value(req.owner)), ("repo", distilled.to_value(req.repo)), ("alert_number", distilled.to_value(req.alert_number))], [], [], []) }
     match move distilled.execute(op, to, call, { f => github.api_match(f) }, { res, mode => distilled.json_body<CodeScanningAutofix>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail github.api_error(found.id, failure)
@@ -130,6 +133,7 @@ pub fn create_variant_analysis(req: CreateVariantAnalysisRequest) -> CodeScannin
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "GitHub.CreateVariantAnalysis", method: "CodeScanning/CreateVariantAnalysis", system: "github-api", attributes: [("url.template", .Str("/repos/{owner}/{repo}/code-scanning/codeql/variant-analyses")), ("github.owner", .Str(req.owner.clone())), ("github.repo", .Str(req.repo.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("owner", distilled.to_value(req.owner)), ("repo", distilled.to_value(req.repo))], [], [], []) }
     match move distilled.execute(op, to, call, { f => github.api_match(f) }, { res, mode => distilled.json_body<CodeScanningVariantAnalysis>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail github.api_error(found.id, failure)
@@ -188,6 +192,7 @@ pub fn delete_analysis(req: DeleteAnalysisRequest) -> CodeScanningAnalysisDeleti
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/repos/{owner}/{repo}/code-scanning/analyses/{analysis_id}")), ("github.owner", .Str(req.owner.clone())), ("github.repo", .Str(req.repo.clone()))]
     distilled.set_fact(mut facts, "github.analysis_id", .Int(req.analysis_id))
     let op = described(distilled.Operation { name: "GitHub.DeleteAnalysis", method: "CodeScanning/DeleteAnalysis", system: "github-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("owner", distilled.to_value(req.owner)), ("repo", distilled.to_value(req.repo)), ("analysis_id", distilled.to_value(req.analysis_id)), ("confirm_delete", distilled.told(req.confirm_delete))], [], [], []) }
     match move distilled.execute(op, to, call, { f => github.api_match(f) }, { res, mode => distilled.json_body<CodeScanningAnalysisDeletion>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail github.api_error(found.id, failure)
@@ -210,6 +215,7 @@ pub fn delete_codeql_database(req: DeleteCodeqlDatabaseRequest) -> ()
     distilled.push_label(mut target, "language", req.language)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "GitHub.DeleteCodeqlDatabase", method: "CodeScanning/DeleteCodeqlDatabase", system: "github-api", attributes: [("url.template", .Str("/repos/{owner}/{repo}/code-scanning/codeql/databases/{language}")), ("github.owner", .Str(req.owner.clone())), ("github.repo", .Str(req.repo.clone())), ("github.language", .Str(req.language.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("owner", distilled.to_value(req.owner)), ("repo", distilled.to_value(req.repo)), ("language", distilled.to_value(req.language))], [], [], []) }
     match move distilled.execute(op, to, call, { f => github.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail github.api_error(found.id, failure)
@@ -231,6 +237,7 @@ pub fn get_ai_scan_enablement(req: GetAiScanEnablementRequest) -> CodeScanningAi
     target.push("/code-scanning/ai-scan")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "GitHub.GetAiScanEnablement", method: "CodeScanning/GetAiScanEnablement", system: "github-api", attributes: [("url.template", .Str("/repos/{owner}/{repo}/code-scanning/ai-scan")), ("github.owner", .Str(req.owner.clone())), ("github.repo", .Str(req.repo.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("owner", distilled.to_value(req.owner)), ("repo", distilled.to_value(req.repo))], [], [], []) }
     match move distilled.execute(op, to, call, { f => github.api_match(f) }, { res, mode => distilled.json_body<CodeScanningAiScanEnablement>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail github.api_error(found.id, failure)
@@ -252,6 +259,7 @@ pub fn get_ai_scan_enablement_for_org(req: GetAiScanEnablementForOrgRequest) -> 
     target.push("/code-scanning/ai-scan")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "GitHub.GetAiScanEnablementForOrg", method: "CodeScanning/GetAiScanEnablementForOrg", system: "github-api", attributes: [("url.template", .Str("/orgs/{org}/code-scanning/ai-scan")), ("github.org", .Str(req.org.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("org", distilled.to_value(req.org))], [], [], []) }
     match move distilled.execute(op, to, call, { f => github.api_match(f) }, { res, mode => distilled.json_body<CodeScanningAiScanOrgSettings>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail github.api_error(found.id, failure)
@@ -276,6 +284,7 @@ pub fn get_alert(req: GetAlertRequest) -> CodeScanningAlert
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/repos/{owner}/{repo}/code-scanning/alerts/{alert_number}")), ("github.owner", .Str(req.owner.clone())), ("github.repo", .Str(req.repo.clone()))]
     distilled.set_fact(mut facts, "github.alert_number", .Int(req.alert_number))
     let op = described(distilled.Operation { name: "GitHub.GetAlert", method: "CodeScanning/GetAlert", system: "github-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("owner", distilled.to_value(req.owner)), ("repo", distilled.to_value(req.repo)), ("alert_number", distilled.to_value(req.alert_number))], [], ["temp_clone_token"], []) }
     match move distilled.execute(op, to, call, { f => github.api_match(f) }, { res, mode => distilled.json_body<CodeScanningAlert>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail github.api_error(found.id, failure)
@@ -311,6 +320,7 @@ pub fn get_analysis(req: GetAnalysisRequest) -> CodeScanningAnalysis
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/repos/{owner}/{repo}/code-scanning/analyses/{analysis_id}")), ("github.owner", .Str(req.owner.clone())), ("github.repo", .Str(req.repo.clone()))]
     distilled.set_fact(mut facts, "github.analysis_id", .Int(req.analysis_id))
     let op = described(distilled.Operation { name: "GitHub.GetAnalysis", method: "CodeScanning/GetAnalysis", system: "github-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("owner", distilled.to_value(req.owner)), ("repo", distilled.to_value(req.repo)), ("analysis_id", distilled.to_value(req.analysis_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => github.api_match(f) }, { res, mode => distilled.json_body<CodeScanningAnalysis>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail github.api_error(found.id, failure)
@@ -337,6 +347,7 @@ pub fn get_autofix(req: GetAutofixRequest) -> CodeScanningAutofix
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/repos/{owner}/{repo}/code-scanning/alerts/{alert_number}/autofix")), ("github.owner", .Str(req.owner.clone())), ("github.repo", .Str(req.repo.clone()))]
     distilled.set_fact(mut facts, "github.alert_number", .Int(req.alert_number))
     let op = described(distilled.Operation { name: "GitHub.GetAutofix", method: "CodeScanning/GetAutofix", system: "github-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("owner", distilled.to_value(req.owner)), ("repo", distilled.to_value(req.repo)), ("alert_number", distilled.to_value(req.alert_number))], [], [], []) }
     match move distilled.execute(op, to, call, { f => github.api_match(f) }, { res, mode => distilled.json_body<CodeScanningAutofix>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail github.api_error(found.id, failure)
@@ -363,6 +374,7 @@ pub fn get_codeql_database(req: GetCodeqlDatabaseRequest) -> CodeScanningCodeqlD
     distilled.push_label(mut target, "language", req.language)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "GitHub.GetCodeqlDatabase", method: "CodeScanning/GetCodeqlDatabase", system: "github-api", attributes: [("url.template", .Str("/repos/{owner}/{repo}/code-scanning/codeql/databases/{language}")), ("github.owner", .Str(req.owner.clone())), ("github.repo", .Str(req.repo.clone())), ("github.language", .Str(req.language.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("owner", distilled.to_value(req.owner)), ("repo", distilled.to_value(req.repo)), ("language", distilled.to_value(req.language))], [], [], []) }
     match move distilled.execute(op, to, call, { f => github.api_match(f) }, { res, mode => distilled.json_body<CodeScanningCodeqlDatabase>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail github.api_error(found.id, failure)
@@ -384,6 +396,7 @@ pub fn get_default_setup(req: GetDefaultSetupRequest) -> CodeScanningDefaultSetu
     target.push("/code-scanning/default-setup")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "GitHub.GetDefaultSetup", method: "CodeScanning/GetDefaultSetup", system: "github-api", attributes: [("url.template", .Str("/repos/{owner}/{repo}/code-scanning/default-setup")), ("github.owner", .Str(req.owner.clone())), ("github.repo", .Str(req.repo.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("owner", distilled.to_value(req.owner)), ("repo", distilled.to_value(req.repo))], [], [], []) }
     match move distilled.execute(op, to, call, { f => github.api_match(f) }, { res, mode => distilled.json_body<CodeScanningDefaultSetup>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail github.api_error(found.id, failure)
@@ -409,6 +422,7 @@ pub fn get_sarif(req: GetSarifRequest) -> CodeScanningSarifsStatus
     distilled.push_label(mut target, "sarif_id", req.sarif_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "GitHub.GetSarif", method: "CodeScanning/GetSarif", system: "github-api", attributes: [("url.template", .Str("/repos/{owner}/{repo}/code-scanning/sarifs/{sarif_id}")), ("github.owner", .Str(req.owner.clone())), ("github.repo", .Str(req.repo.clone())), ("github.sarif_id", .Str(req.sarif_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("owner", distilled.to_value(req.owner)), ("repo", distilled.to_value(req.repo)), ("sarif_id", distilled.to_value(req.sarif_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => github.api_match(f) }, { res, mode => distilled.json_body<CodeScanningSarifsStatus>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail github.api_error(found.id, failure)
@@ -433,6 +447,7 @@ pub fn get_variant_analysis(req: GetVariantAnalysisRequest) -> CodeScanningVaria
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/repos/{owner}/{repo}/code-scanning/codeql/variant-analyses/{codeql_variant_analysis_id}")), ("github.owner", .Str(req.owner.clone())), ("github.repo", .Str(req.repo.clone()))]
     distilled.set_fact(mut facts, "github.codeql_variant_analysis_id", .Int(req.codeql_variant_analysis_id))
     let op = described(distilled.Operation { name: "GitHub.GetVariantAnalysis", method: "CodeScanning/GetVariantAnalysis", system: "github-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("owner", distilled.to_value(req.owner)), ("repo", distilled.to_value(req.repo)), ("codeql_variant_analysis_id", distilled.to_value(req.codeql_variant_analysis_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => github.api_match(f) }, { res, mode => distilled.json_body<CodeScanningVariantAnalysis>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail github.api_error(found.id, failure)
@@ -461,6 +476,7 @@ pub fn get_variant_analysis_repo_task(req: GetVariantAnalysisRepoTaskRequest) ->
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/repos/{owner}/{repo}/code-scanning/codeql/variant-analyses/{codeql_variant_analysis_id}/repos/{repo_owner}/{repo_name}")), ("github.owner", .Str(req.owner.clone())), ("github.repo", .Str(req.repo.clone())), ("github.repo_owner", .Str(req.repo_owner.clone())), ("github.repo_name", .Str(req.repo_name.clone()))]
     distilled.set_fact(mut facts, "github.codeql_variant_analysis_id", .Int(req.codeql_variant_analysis_id))
     let op = described(distilled.Operation { name: "GitHub.GetVariantAnalysisRepoTask", method: "CodeScanning/GetVariantAnalysisRepoTask", system: "github-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("owner", distilled.to_value(req.owner)), ("repo", distilled.to_value(req.repo)), ("codeql_variant_analysis_id", distilled.to_value(req.codeql_variant_analysis_id)), ("repo_owner", distilled.to_value(req.repo_owner)), ("repo_name", distilled.to_value(req.repo_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => github.api_match(f) }, { res, mode => distilled.json_body<CodeScanningVariantAnalysisRepoTask>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail github.api_error(found.id, failure)
@@ -499,6 +515,7 @@ priv fn list_alert_instances_linked(req: ListAlertInstancesRequest) -> (Vec<Code
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/repos/{owner}/{repo}/code-scanning/alerts/{alert_number}/instances")), ("github.owner", .Str(req.owner.clone())), ("github.repo", .Str(req.repo.clone()))]
     distilled.set_fact(mut facts, "github.alert_number", .Int(req.alert_number))
     let op = described(distilled.Operation { name: "GitHub.ListAlertInstances", method: "CodeScanning/ListAlertInstances", system: "github-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("owner", distilled.to_value(req.owner)), ("repo", distilled.to_value(req.repo)), ("alert_number", distilled.to_value(req.alert_number)), ("page", distilled.told(req.page)), ("per_page", distilled.told(req.per_page)), ("ref", distilled.told(req.ref)), ("pr", distilled.told(req.pr))], [], [], []) }
     match move distilled.execute(op, to, call, { f => github.api_match(f) }, { res, mode => list_alert_instances_link(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail github.api_error(found.id, failure)
@@ -596,6 +613,7 @@ priv fn list_alerts_for_org_linked(req: ListAlertsForOrgRequest) -> (Vec<CodeSca
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "GitHub.ListAlertsForOrg", method: "CodeScanning/ListAlertsForOrg", system: "github-api", attributes: [("url.template", .Str("/orgs/{org}/code-scanning/alerts")), ("github.org", .Str(req.org.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("org", distilled.to_value(req.org)), ("tool_name", distilled.told(req.tool_name)), ("tool_guid", distilled.told(req.tool_guid)), ("before", distilled.told(req.before)), ("after", distilled.told(req.after)), ("page", distilled.told(req.page)), ("per_page", distilled.told(req.per_page)), ("direction", distilled.told(req.direction)), ("state", distilled.told(req.state)), ("sort", distilled.told(req.sort)), ("severity", distilled.told(req.severity)), ("assignees", distilled.told(req.assignees))], [], [], []) }
     match move distilled.execute(op, to, call, { f => github.api_match(f) }, { res, mode => list_alerts_for_org_link(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail github.api_error(found.id, failure)
@@ -706,6 +724,7 @@ priv fn list_alerts_for_repo_linked(req: ListAlertsForRepoRequest) -> (Vec<CodeS
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "GitHub.ListAlertsForRepo", method: "CodeScanning/ListAlertsForRepo", system: "github-api", attributes: [("url.template", .Str("/repos/{owner}/{repo}/code-scanning/alerts")), ("github.owner", .Str(req.owner.clone())), ("github.repo", .Str(req.repo.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("owner", distilled.to_value(req.owner)), ("repo", distilled.to_value(req.repo)), ("tool_name", distilled.told(req.tool_name)), ("tool_guid", distilled.told(req.tool_guid)), ("page", distilled.told(req.page)), ("per_page", distilled.told(req.per_page)), ("ref", distilled.told(req.ref)), ("pr", distilled.told(req.pr)), ("direction", distilled.told(req.direction)), ("before", distilled.told(req.before)), ("after", distilled.told(req.after)), ("sort", distilled.told(req.sort)), ("state", distilled.told(req.state)), ("severity", distilled.told(req.severity)), ("assignees", distilled.told(req.assignees))], [], [], []) }
     match move distilled.execute(op, to, call, { f => github.api_match(f) }, { res, mode => list_alerts_for_repo_link(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail github.api_error(found.id, failure)
@@ -773,6 +792,7 @@ pub fn list_codeql_databases(req: ListCodeqlDatabasesRequest) -> Vec<CodeScannin
     target.push("/code-scanning/codeql/databases")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "GitHub.ListCodeqlDatabases", method: "CodeScanning/ListCodeqlDatabases", system: "github-api", attributes: [("url.template", .Str("/repos/{owner}/{repo}/code-scanning/codeql/databases")), ("github.owner", .Str(req.owner.clone())), ("github.repo", .Str(req.repo.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("owner", distilled.to_value(req.owner)), ("repo", distilled.to_value(req.repo))], [], [], []) }
     match move distilled.execute(op, to, call, { f => github.api_match(f) }, { res, mode => distilled.json_body<Vec<CodeScanningCodeqlDatabase>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail github.api_error(found.id, failure)
@@ -822,6 +842,7 @@ priv fn list_recent_analyses_linked(req: ListRecentAnalysesRequest) -> (Vec<Code
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "GitHub.ListRecentAnalyses", method: "CodeScanning/ListRecentAnalyses", system: "github-api", attributes: [("url.template", .Str("/repos/{owner}/{repo}/code-scanning/analyses")), ("github.owner", .Str(req.owner.clone())), ("github.repo", .Str(req.repo.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("owner", distilled.to_value(req.owner)), ("repo", distilled.to_value(req.repo)), ("tool_name", distilled.told(req.tool_name)), ("tool_guid", distilled.told(req.tool_guid)), ("page", distilled.told(req.page)), ("per_page", distilled.told(req.per_page)), ("pr", distilled.told(req.pr)), ("ref", distilled.told(req.ref)), ("sarif_id", distilled.told(req.sarif_id)), ("direction", distilled.told(req.direction)), ("sort", distilled.told(req.sort))], [], [], []) }
     match move distilled.execute(op, to, call, { f => github.api_match(f) }, { res, mode => list_recent_analyses_link(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail github.api_error(found.id, failure)
@@ -902,6 +923,7 @@ pub fn update_ai_scan_enablement(req: UpdateAiScanEnablementRequest) -> CodeScan
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "GitHub.UpdateAiScanEnablement", method: "CodeScanning/UpdateAiScanEnablement", system: "github-api", attributes: [("url.template", .Str("/repos/{owner}/{repo}/code-scanning/ai-scan")), ("github.owner", .Str(req.owner.clone())), ("github.repo", .Str(req.repo.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("owner", distilled.to_value(req.owner)), ("repo", distilled.to_value(req.repo))], [], [], []) }
     match move distilled.execute(op, to, call, { f => github.api_match(f) }, { res, mode => distilled.json_body<CodeScanningAiScanEnablement>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail github.api_error(found.id, failure)
@@ -929,6 +951,7 @@ pub fn update_ai_scan_enablement_for_org(req: UpdateAiScanEnablementForOrgReques
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "GitHub.UpdateAiScanEnablementForOrg", method: "CodeScanning/UpdateAiScanEnablementForOrg", system: "github-api", attributes: [("url.template", .Str("/orgs/{org}/code-scanning/ai-scan")), ("github.org", .Str(req.org.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("org", distilled.to_value(req.org))], [], [], []) }
     match move distilled.execute(op, to, call, { f => github.api_match(f) }, { res, mode => distilled.json_body<CodeScanningAiScanOrgSettings>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail github.api_error(found.id, failure)
@@ -963,6 +986,7 @@ pub fn update_alert(req: UpdateAlertRequest) -> CodeScanningAlert
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/repos/{owner}/{repo}/code-scanning/alerts/{alert_number}")), ("github.owner", .Str(req.owner.clone())), ("github.repo", .Str(req.repo.clone()))]
     distilled.set_fact(mut facts, "github.alert_number", .Int(req.alert_number))
     let op = described(distilled.Operation { name: "GitHub.UpdateAlert", method: "CodeScanning/UpdateAlert", system: "github-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("owner", distilled.to_value(req.owner)), ("repo", distilled.to_value(req.repo)), ("alert_number", distilled.to_value(req.alert_number))], [], ["temp_clone_token"], []) }
     match move distilled.execute(op, to, call, { f => github.api_match(f) }, { res, mode => distilled.json_body<CodeScanningAlert>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail github.api_error(found.id, failure)
@@ -995,6 +1019,7 @@ pub fn update_default_setup(req: UpdateDefaultSetupRequest) -> std.json.Value
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "GitHub.UpdateDefaultSetup", method: "CodeScanning/UpdateDefaultSetup", system: "github-api", attributes: [("url.template", .Str("/repos/{owner}/{repo}/code-scanning/default-setup")), ("github.owner", .Str(req.owner.clone())), ("github.repo", .Str(req.repo.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("owner", distilled.to_value(req.owner)), ("repo", distilled.to_value(req.repo))], [], [], []) }
     match move distilled.execute(op, to, call, { f => github.api_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail github.api_error(found.id, failure)
@@ -1054,6 +1079,7 @@ pub fn upload_sarif(req: UploadSarifRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "GitHub.UploadSarif", method: "CodeScanning/UploadSarif", system: "github-api", attributes: [("url.template", .Str("/repos/{owner}/{repo}/code-scanning/sarifs")), ("github.owner", .Str(req.owner.clone())), ("github.repo", .Str(req.repo.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("owner", distilled.to_value(req.owner)), ("repo", distilled.to_value(req.repo))], [], [], []) }
     match move distilled.execute(op, to, call, { f => github.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail github.api_error(found.id, failure)

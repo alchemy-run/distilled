@@ -38,6 +38,7 @@ pub fn create_schema_registry(req: CreateSchemaRegistryRequest) -> SchemaRegistr
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "StarburstGalaxy.CreateSchemaRegistry", method: "SchemaRegistryService/CreateSchemaRegistry", system: "starburst-galaxy-api", attributes: [("url.template", .Str("/public/api/v1/schemaRegistry"))] })
+    if distilled.Telemetry.verbose() { op.tell([("validateOnly", distilled.told(req.validate_only))], ["secretKey"], [], []) }
     match move distilled.execute(op, to, call, { f => create_schema_registry_match(f) }, { res, mode => distilled.json_body<SchemaRegistry>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -69,6 +70,7 @@ pub fn delete_schema_registry(req: DeleteSchemaRegistryRequest) -> ()
     distilled.push_label(mut target, "schemaRegistryId", req.schema_registry_id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "StarburstGalaxy.DeleteSchemaRegistry", method: "SchemaRegistryService/DeleteSchemaRegistry", system: "starburst-galaxy-api", attributes: [("url.template", .Str("/public/api/v1/schemaRegistry/{schemaRegistryId}")), ("starburst_galaxy.schema_registry_id", .Str(req.schema_registry_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("schemaRegistryId", distilled.to_value(req.schema_registry_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_schema_registry_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -98,6 +100,7 @@ pub fn get_schema_registry(req: GetSchemaRegistryRequest) -> SchemaRegistry
     distilled.push_label(mut target, "schemaRegistryId", req.schema_registry_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "StarburstGalaxy.GetSchemaRegistry", method: "SchemaRegistryService/GetSchemaRegistry", system: "starburst-galaxy-api", attributes: [("url.template", .Str("/public/api/v1/schemaRegistry/{schemaRegistryId}")), ("starburst_galaxy.schema_registry_id", .Str(req.schema_registry_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("schemaRegistryId", distilled.to_value(req.schema_registry_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_schema_registry_match(f) }, { res, mode => distilled.json_body<SchemaRegistry>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -131,6 +134,7 @@ pub fn list_schema_registry(req: ListSchemaRegistryRequest) -> PaginatedSchemaRe
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "StarburstGalaxy.ListSchemaRegistry", method: "SchemaRegistryService/ListSchemaRegistry", system: "starburst-galaxy-api", attributes: [("url.template", .Str("/public/api/v1/schemaRegistry"))] })
+    if distilled.Telemetry.verbose() { op.tell([("pageToken", distilled.told(req.page_token)), ("pageSize", distilled.told(req.page_size))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_schema_registry_match(f) }, { res, mode => distilled.json_body<PaginatedSchemaRegistry>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -202,6 +206,7 @@ pub fn list_schema_registry_schema_registry_subject(req: ListSchemaRegistrySchem
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "StarburstGalaxy.ListSchemaRegistrySchemaRegistrySubject", method: "SchemaRegistryService/ListSchemaRegistrySchemaRegistrySubject", system: "starburst-galaxy-api", attributes: [("url.template", .Str("/public/api/v1/schemaRegistry/{schemaRegistryId}/schemaRegistrySubject")), ("starburst_galaxy.schema_registry_id", .Str(req.schema_registry_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("schemaRegistryId", distilled.to_value(req.schema_registry_id)), ("pageToken", distilled.told(req.page_token)), ("pageSize", distilled.told(req.page_size))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_schema_registry_schema_registry_subject_match(f) }, { res, mode => distilled.json_body<PaginatedSchemaRegistrySubject>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -281,6 +286,7 @@ pub fn patch_update_schema_registry(req: PatchUpdateSchemaRegistryRequest) -> Sc
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "StarburstGalaxy.PatchUpdateSchemaRegistry", method: "SchemaRegistryService/PatchUpdateSchemaRegistry", system: "starburst-galaxy-api", attributes: [("url.template", .Str("/public/api/v1/schemaRegistry/{schemaRegistryId}")), ("starburst_galaxy.schema_registry_id", .Str(req.schema_registry_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("schemaRegistryId", distilled.to_value(req.schema_registry_id)), ("validateOnly", distilled.told(req.validate_only))], ["secretKey"], [], []) }
     match move distilled.execute(op, to, call, { f => patch_update_schema_registry_match(f) }, { res, mode => distilled.json_body<SchemaRegistry>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -314,6 +320,7 @@ pub fn validate_schema_registry(req: ValidateSchemaRegistryRequest) -> SchemaReg
     target.push("/validate")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "StarburstGalaxy.ValidateSchemaRegistry", method: "SchemaRegistryService/ValidateSchemaRegistry", system: "starburst-galaxy-api", attributes: [("url.template", .Str("/public/api/v1/schemaRegistry/{schemaRegistryId}/validate")), ("starburst_galaxy.schema_registry_id", .Str(req.schema_registry_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("schemaRegistryId", distilled.to_value(req.schema_registry_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => validate_schema_registry_match(f) }, { res, mode => distilled.json_body<SchemaRegistryValidationResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

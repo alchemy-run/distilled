@@ -48,6 +48,7 @@ pub fn batch_translate_document_projects_locations(req: BatchTranslateDocumentPr
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Translate.BatchTranslateDocumentProjectsLocations", method: "translate/BatchTranslateDocumentProjectsLocations", system: "gcp-api", attributes: [("gcp.client.service", .Str("translation")), ("url.template", .Str("v3beta1/{+parent}:batchTranslateDocument")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("parent", distilled.to_value(req.parent))], [], [], []) }
     match move distilled.execute(op, to, call, { f => batch_translate_document_projects_locations_match(f) }, { res, mode => distilled.json_body<Operation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -97,6 +98,7 @@ pub fn batch_translate_text_projects_locations(req: BatchTranslateTextProjectsLo
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Translate.BatchTranslateTextProjectsLocations", method: "translate/BatchTranslateTextProjectsLocations", system: "gcp-api", attributes: [("gcp.client.service", .Str("translation")), ("url.template", .Str("v3beta1/{+parent}:batchTranslateText")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("parent", distilled.to_value(req.parent))], [], [], []) }
     match move distilled.execute(op, to, call, { f => batch_translate_text_projects_locations_match(f) }, { res, mode => distilled.json_body<Operation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -141,6 +143,7 @@ pub fn cancel_projects_locations_operations(req: CancelProjectsLocationsOperatio
     let content = if data.len() == 0 { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Translate.CancelProjectsLocationsOperations", method: "translate/CancelProjectsLocationsOperations", system: "gcp-api", attributes: [("gcp.client.service", .Str("translation")), ("url.template", .Str("v3beta1/{+name}:cancel")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cancel_projects_locations_operations_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -187,6 +190,7 @@ pub fn create_projects_locations_glossaries(req: CreateProjectsLocationsGlossari
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Translate.CreateProjectsLocationsGlossaries", method: "translate/CreateProjectsLocationsGlossaries", system: "gcp-api", attributes: [("gcp.client.service", .Str("translation")), ("url.template", .Str("v3beta1/{+parent}/glossaries")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("parent", distilled.to_value(req.parent))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_projects_locations_glossaries_match(f) }, { res, mode => distilled.json_body<Operation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -220,6 +224,7 @@ pub fn delete_projects_locations_glossaries(req: DeleteProjectsLocationsGlossari
     }
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Translate.DeleteProjectsLocationsGlossaries", method: "translate/DeleteProjectsLocationsGlossaries", system: "gcp-api", attributes: [("gcp.client.service", .Str("translation")), ("url.template", .Str("v3beta1/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_projects_locations_glossaries_match(f) }, { res, mode => distilled.json_body<Operation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -254,6 +259,7 @@ pub fn delete_projects_locations_operations(req: DeleteProjectsLocationsOperatio
     }
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Translate.DeleteProjectsLocationsOperations", method: "translate/DeleteProjectsLocationsOperations", system: "gcp-api", attributes: [("gcp.client.service", .Str("translation")), ("url.template", .Str("v3beta1/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_projects_locations_operations_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -296,6 +302,7 @@ pub fn detect_language_projects(req: DetectLanguageProjectsRequest) -> DetectLan
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Translate.DetectLanguageProjects", method: "translate/DetectLanguageProjects", system: "gcp-api", attributes: [("gcp.client.service", .Str("translation")), ("url.template", .Str("v3beta1/{+parent}:detectLanguage")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("parent", distilled.to_value(req.parent))], [], [], []) }
     match move distilled.execute(op, to, call, { f => detect_language_projects_match(f) }, { res, mode => distilled.json_body<DetectLanguageResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -338,6 +345,7 @@ pub fn detect_language_projects_locations(req: DetectLanguageProjectsLocationsRe
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Translate.DetectLanguageProjectsLocations", method: "translate/DetectLanguageProjectsLocations", system: "gcp-api", attributes: [("gcp.client.service", .Str("translation")), ("url.template", .Str("v3beta1/{+parent}:detectLanguage")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("parent", distilled.to_value(req.parent))], [], [], []) }
     match move distilled.execute(op, to, call, { f => detect_language_projects_locations_match(f) }, { res, mode => distilled.json_body<DetectLanguageResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -368,6 +376,7 @@ pub fn get_projects_locations(req: GetProjectsLocationsRequest) -> Location
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Translate.GetProjectsLocations", method: "translate/GetProjectsLocations", system: "gcp-api", attributes: [("gcp.client.service", .Str("translation")), ("url.template", .Str("v3beta1/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_projects_locations_match(f) }, { res, mode => distilled.json_body<Location>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -396,6 +405,7 @@ pub fn get_projects_locations_glossaries(req: GetProjectsLocationsGlossariesRequ
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Translate.GetProjectsLocationsGlossaries", method: "translate/GetProjectsLocationsGlossaries", system: "gcp-api", attributes: [("gcp.client.service", .Str("translation")), ("url.template", .Str("v3beta1/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_projects_locations_glossaries_match(f) }, { res, mode => distilled.json_body<Glossary>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -425,6 +435,7 @@ pub fn get_projects_locations_operations(req: GetProjectsLocationsOperationsRequ
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Translate.GetProjectsLocationsOperations", method: "translate/GetProjectsLocationsOperations", system: "gcp-api", attributes: [("gcp.client.service", .Str("translation")), ("url.template", .Str("v3beta1/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_projects_locations_operations_match(f) }, { res, mode => distilled.json_body<Operation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -460,6 +471,7 @@ pub fn get_supported_languages_projects(req: GetSupportedLanguagesProjectsReques
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Translate.GetSupportedLanguagesProjects", method: "translate/GetSupportedLanguagesProjects", system: "gcp-api", attributes: [("gcp.client.service", .Str("translation")), ("url.template", .Str("v3beta1/{+parent}/supportedLanguages")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("parent", distilled.to_value(req.parent)), ("displayLanguageCode", distilled.told(req.display_language_code)), ("model", distilled.told(req.model))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_supported_languages_projects_match(f) }, { res, mode => distilled.json_body<SupportedLanguages>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -495,6 +507,7 @@ pub fn get_supported_languages_projects_locations(req: GetSupportedLanguagesProj
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Translate.GetSupportedLanguagesProjectsLocations", method: "translate/GetSupportedLanguagesProjectsLocations", system: "gcp-api", attributes: [("gcp.client.service", .Str("translation")), ("url.template", .Str("v3beta1/{+parent}/supportedLanguages")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("parent", distilled.to_value(req.parent)), ("displayLanguageCode", distilled.told(req.display_language_code)), ("model", distilled.told(req.model))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_supported_languages_projects_locations_match(f) }, { res, mode => distilled.json_body<SupportedLanguages>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -544,6 +557,7 @@ pub fn list_projects_locations(req: ListProjectsLocationsRequest) -> ListLocatio
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Translate.ListProjectsLocations", method: "translate/ListProjectsLocations", system: "gcp-api", attributes: [("gcp.client.service", .Str("translation")), ("url.template", .Str("v3beta1/{+name}/locations")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name)), ("pageToken", distilled.told(req.page_token)), ("extraLocationTypes", distilled.told(req.extra_location_types)), ("filter", distilled.told(req.filter)), ("pageSize", distilled.told(req.page_size))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_projects_locations_match(f) }, { res, mode => distilled.json_body<ListLocationsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -598,6 +612,7 @@ pub fn list_projects_locations_glossaries(req: ListProjectsLocationsGlossariesRe
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Translate.ListProjectsLocationsGlossaries", method: "translate/ListProjectsLocationsGlossaries", system: "gcp-api", attributes: [("gcp.client.service", .Str("translation")), ("url.template", .Str("v3beta1/{+parent}/glossaries")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("pageToken", distilled.told(req.page_token)), ("filter", distilled.told(req.filter)), ("parent", distilled.to_value(req.parent)), ("pageSize", distilled.told(req.page_size))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_projects_locations_glossaries_match(f) }, { res, mode => distilled.json_body<ListGlossariesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -656,6 +671,7 @@ pub fn list_projects_locations_operations(req: ListProjectsLocationsOperationsRe
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Translate.ListProjectsLocationsOperations", method: "translate/ListProjectsLocationsOperations", system: "gcp-api", attributes: [("gcp.client.service", .Str("translation")), ("url.template", .Str("v3beta1/{+name}/operations")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("returnPartialSuccess", distilled.told(req.return_partial_success)), ("name", distilled.to_value(req.name)), ("filter", distilled.told(req.filter)), ("pageToken", distilled.told(req.page_token)), ("pageSize", distilled.told(req.page_size))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_projects_locations_operations_match(f) }, { res, mode => distilled.json_body<ListOperationsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -711,6 +727,7 @@ pub fn refine_text_projects_locations(req: RefineTextProjectsLocationsRequest) -
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Translate.RefineTextProjectsLocations", method: "translate/RefineTextProjectsLocations", system: "gcp-api", attributes: [("gcp.client.service", .Str("translation")), ("url.template", .Str("v3beta1/{+parent}:refineText")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("parent", distilled.to_value(req.parent))], [], [], []) }
     match move distilled.execute(op, to, call, { f => refine_text_projects_locations_match(f) }, { res, mode => distilled.json_body<RefineTextResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -760,6 +777,7 @@ pub fn translate_document_projects_locations(req: TranslateDocumentProjectsLocat
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Translate.TranslateDocumentProjectsLocations", method: "translate/TranslateDocumentProjectsLocations", system: "gcp-api", attributes: [("gcp.client.service", .Str("translation")), ("url.template", .Str("v3beta1/{+parent}:translateDocument")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("parent", distilled.to_value(req.parent))], [], [], []) }
     match move distilled.execute(op, to, call, { f => translate_document_projects_locations_match(f) }, { res, mode => distilled.json_body<TranslateDocumentResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -805,6 +823,7 @@ pub fn translate_text_projects(req: TranslateTextProjectsRequest) -> TranslateTe
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Translate.TranslateTextProjects", method: "translate/TranslateTextProjects", system: "gcp-api", attributes: [("gcp.client.service", .Str("translation")), ("url.template", .Str("v3beta1/{+parent}:translateText")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("parent", distilled.to_value(req.parent))], [], [], []) }
     match move distilled.execute(op, to, call, { f => translate_text_projects_match(f) }, { res, mode => distilled.json_body<TranslateTextResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -850,6 +869,7 @@ pub fn translate_text_projects_locations(req: TranslateTextProjectsLocationsRequ
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Translate.TranslateTextProjectsLocations", method: "translate/TranslateTextProjectsLocations", system: "gcp-api", attributes: [("gcp.client.service", .Str("translation")), ("url.template", .Str("v3beta1/{+parent}:translateText")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("parent", distilled.to_value(req.parent))], [], [], []) }
     match move distilled.execute(op, to, call, { f => translate_text_projects_locations_match(f) }, { res, mode => distilled.json_body<TranslateTextResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -895,6 +915,7 @@ pub fn wait_projects_locations_operations(req: WaitProjectsLocationsOperationsRe
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Translate.WaitProjectsLocationsOperations", method: "translate/WaitProjectsLocationsOperations", system: "gcp-api", attributes: [("gcp.client.service", .Str("translation")), ("url.template", .Str("v3beta1/{+name}:wait")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => wait_projects_locations_operations_match(f) }, { res, mode => distilled.json_body<Operation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

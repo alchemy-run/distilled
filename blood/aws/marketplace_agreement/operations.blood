@@ -39,6 +39,7 @@ pub fn accept_agreement_approval(req: AcceptAgreementApprovalInput) -> ()
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "MarketplaceAgreement.AcceptAgreementApproval", method: "MarketplaceAgreement/AcceptAgreementApproval", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], ["note"], [], []) }
     match move distilled.execute(op, to, call, { f => accept_agreement_approval_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -86,6 +87,7 @@ pub fn accept_agreement_cancellation_request(req: AcceptAgreementCancellationReq
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "MarketplaceAgreement.AcceptAgreementCancellationRequest", method: "MarketplaceAgreement/AcceptAgreementCancellationRequest", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], ["description"], []) }
     match move distilled.execute(op, to, call, { f => accept_agreement_cancellation_request_match(f) }, { res, mode => distilled.json_body<AcceptAgreementCancellationRequestOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -134,6 +136,7 @@ pub fn accept_agreement_payment_request(req: AcceptAgreementPaymentRequestInput)
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "MarketplaceAgreement.AcceptAgreementPaymentRequest", method: "MarketplaceAgreement/AcceptAgreementPaymentRequest", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], ["description"], []) }
     match move distilled.execute(op, to, call, { f => accept_agreement_payment_request_match(f) }, { res, mode => distilled.json_body<AcceptAgreementPaymentRequestOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -178,6 +181,7 @@ pub fn accept_agreement_request(req: AcceptAgreementRequestInput) -> AcceptAgree
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "MarketplaceAgreement.AcceptAgreementRequest", method: "MarketplaceAgreement/AcceptAgreementRequest", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => accept_agreement_request_match(f) }, { res, mode => distilled.json_body<AcceptAgreementRequestOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -223,6 +227,7 @@ pub fn batch_create_billing_adjustment_request(req: BatchCreateBillingAdjustment
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "MarketplaceAgreement.BatchCreateBillingAdjustmentRequest", method: "MarketplaceAgreement/BatchCreateBillingAdjustmentRequest", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], ["description"], [], []) }
     match move distilled.execute(op, to, call, { f => batch_create_billing_adjustment_request_match(f) }, { res, mode => distilled.json_body<BatchCreateBillingAdjustmentRequestOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -264,6 +269,7 @@ pub fn cancel_agreement(req: CancelAgreementInput) -> ()
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "MarketplaceAgreement.CancelAgreement", method: "MarketplaceAgreement/CancelAgreement", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => cancel_agreement_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -312,6 +318,7 @@ pub fn cancel_agreement_cancellation_request(req: CancelAgreementCancellationReq
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "MarketplaceAgreement.CancelAgreementCancellationRequest", method: "MarketplaceAgreement/CancelAgreementCancellationRequest", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], ["cancellationReason"], ["description"], []) }
     match move distilled.execute(op, to, call, { f => cancel_agreement_cancellation_request_match(f) }, { res, mode => distilled.json_body<CancelAgreementCancellationRequestOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -359,6 +366,7 @@ pub fn cancel_agreement_payment_request(req: CancelAgreementPaymentRequestInput)
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "MarketplaceAgreement.CancelAgreementPaymentRequest", method: "MarketplaceAgreement/CancelAgreementPaymentRequest", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], ["description"], []) }
     match move distilled.execute(op, to, call, { f => cancel_agreement_payment_request_match(f) }, { res, mode => distilled.json_body<CancelAgreementPaymentRequestOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -403,6 +411,7 @@ pub fn cancel_agreement_request(req: CancelAgreementRequestInput) -> ()
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "MarketplaceAgreement.CancelAgreementRequest", method: "MarketplaceAgreement/CancelAgreementRequest", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => cancel_agreement_request_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -455,6 +464,7 @@ pub fn create_agreement_request(req: CreateAgreementRequestInput) -> CreateAgree
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "MarketplaceAgreement.CreateAgreementRequest", method: "MarketplaceAgreement/CreateAgreementRequest", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], ["acceptorContact"], [], []) }
     match move distilled.execute(op, to, call, { f => create_agreement_request_match(f) }, { res, mode => distilled.json_body<CreateAgreementRequestOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -497,6 +507,7 @@ pub fn describe_agreement(req: DescribeAgreementInput) -> DescribeAgreementOutpu
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "MarketplaceAgreement.DescribeAgreement", method: "MarketplaceAgreement/DescribeAgreement", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_agreement_match(f) }, { res, mode => distilled.json_body<DescribeAgreementOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -539,6 +550,7 @@ pub fn get_agreement_approval(req: GetAgreementApprovalInput) -> GetAgreementApp
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "MarketplaceAgreement.GetAgreementApproval", method: "MarketplaceAgreement/GetAgreementApproval", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], ["emailAddress", "name", "note", "requesterNote"], []) }
     match move distilled.execute(op, to, call, { f => get_agreement_approval_match(f) }, { res, mode => distilled.json_body<GetAgreementApprovalOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -581,6 +593,7 @@ pub fn get_agreement_cancellation_request(req: GetAgreementCancellationRequestIn
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "MarketplaceAgreement.GetAgreementCancellationRequest", method: "MarketplaceAgreement/GetAgreementCancellationRequest", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], ["description"], []) }
     match move distilled.execute(op, to, call, { f => get_agreement_cancellation_request_match(f) }, { res, mode => distilled.json_body<GetAgreementCancellationRequestOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -624,6 +637,7 @@ pub fn get_agreement_contacts(req: GetAgreementContactsInput) -> GetAgreementCon
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "MarketplaceAgreement.GetAgreementContacts", method: "MarketplaceAgreement/GetAgreementContacts", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], ["acceptorContact"], []) }
     match move distilled.execute(op, to, call, { f => get_agreement_contacts_match(f) }, { res, mode => distilled.json_body<GetAgreementContactsOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -665,6 +679,7 @@ pub fn get_agreement_entitlements(req: GetAgreementEntitlementsInput) -> GetAgre
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "MarketplaceAgreement.GetAgreementEntitlements", method: "MarketplaceAgreement/GetAgreementEntitlements", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], ["registrationToken"], []) }
     match move distilled.execute(op, to, call, { f => get_agreement_entitlements_match(f) }, { res, mode => distilled.json_body<GetAgreementEntitlementsOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -744,6 +759,7 @@ pub fn get_agreement_payment_request(req: GetAgreementPaymentRequestInput) -> Ge
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "MarketplaceAgreement.GetAgreementPaymentRequest", method: "MarketplaceAgreement/GetAgreementPaymentRequest", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], ["description", "invoiceDescription"], []) }
     match move distilled.execute(op, to, call, { f => get_agreement_payment_request_match(f) }, { res, mode => distilled.json_body<GetAgreementPaymentRequestOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -785,6 +801,7 @@ pub fn get_agreement_request(req: GetAgreementRequestInput) -> GetAgreementReque
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "MarketplaceAgreement.GetAgreementRequest", method: "MarketplaceAgreement/GetAgreementRequest", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_agreement_request_match(f) }, { res, mode => distilled.json_body<GetAgreementRequestOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -830,6 +847,7 @@ pub fn get_agreement_request_approval_plans(req: GetAgreementRequestApprovalPlan
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "MarketplaceAgreement.GetAgreementRequestApprovalPlans", method: "MarketplaceAgreement/GetAgreementRequestApprovalPlans", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], ["emailAddress", "name"], []) }
     match move distilled.execute(op, to, call, { f => get_agreement_request_approval_plans_match(f) }, { res, mode => distilled.json_body<GetAgreementRequestApprovalPlansOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -909,6 +927,7 @@ pub fn get_agreement_request_terms(req: GetAgreementRequestTermsInput) -> GetAgr
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "MarketplaceAgreement.GetAgreementRequestTerms", method: "MarketplaceAgreement/GetAgreementRequestTerms", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_agreement_request_terms_match(f) }, { res, mode => distilled.json_body<GetAgreementRequestTermsOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -994,6 +1013,7 @@ pub fn get_agreement_terms(req: GetAgreementTermsInput) -> GetAgreementTermsOutp
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "MarketplaceAgreement.GetAgreementTerms", method: "MarketplaceAgreement/GetAgreementTerms", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_agreement_terms_match(f) }, { res, mode => distilled.json_body<GetAgreementTermsOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1070,6 +1090,7 @@ pub fn get_billing_adjustment_request(req: GetBillingAdjustmentRequestInput) -> 
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "MarketplaceAgreement.GetBillingAdjustmentRequest", method: "MarketplaceAgreement/GetBillingAdjustmentRequest", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_billing_adjustment_request_match(f) }, { res, mode => distilled.json_body<GetBillingAdjustmentRequestOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1118,6 +1139,7 @@ pub fn list_agreement_approvals(req: ListAgreementApprovalsInput) -> ListAgreeme
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "MarketplaceAgreement.ListAgreementApprovals", method: "MarketplaceAgreement/ListAgreementApprovals", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_agreement_approvals_match(f) }, { res, mode => distilled.json_body<ListAgreementApprovalsOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1199,6 +1221,7 @@ pub fn list_agreement_cancellation_requests(req: ListAgreementCancellationReques
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "MarketplaceAgreement.ListAgreementCancellationRequests", method: "MarketplaceAgreement/ListAgreementCancellationRequests", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_agreement_cancellation_requests_match(f) }, { res, mode => distilled.json_body<ListAgreementCancellationRequestsOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1276,6 +1299,7 @@ pub fn list_agreement_charges(req: ListAgreementChargesInput) -> ListAgreementCh
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "MarketplaceAgreement.ListAgreementCharges", method: "MarketplaceAgreement/ListAgreementCharges", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_agreement_charges_match(f) }, { res, mode => distilled.json_body<ListAgreementChargesOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1360,6 +1384,7 @@ pub fn list_agreement_invoice_line_items(req: ListAgreementInvoiceLineItemsInput
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "MarketplaceAgreement.ListAgreementInvoiceLineItems", method: "MarketplaceAgreement/ListAgreementInvoiceLineItems", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_agreement_invoice_line_items_match(f) }, { res, mode => distilled.json_body<ListAgreementInvoiceLineItemsOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1443,6 +1468,7 @@ pub fn list_agreement_payment_requests(req: ListAgreementPaymentRequestsInput) -
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "MarketplaceAgreement.ListAgreementPaymentRequests", method: "MarketplaceAgreement/ListAgreementPaymentRequests", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_agreement_payment_requests_match(f) }, { res, mode => distilled.json_body<ListAgreementPaymentRequestsOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1519,6 +1545,7 @@ pub fn list_agreement_requests(req: ListAgreementRequestsInput) -> ListAgreement
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "MarketplaceAgreement.ListAgreementRequests", method: "MarketplaceAgreement/ListAgreementRequests", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_agreement_requests_match(f) }, { res, mode => distilled.json_body<ListAgreementRequestsOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1598,6 +1625,7 @@ pub fn list_billing_adjustment_requests(req: ListBillingAdjustmentRequestsInput)
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "MarketplaceAgreement.ListBillingAdjustmentRequests", method: "MarketplaceAgreement/ListBillingAdjustmentRequests", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_billing_adjustment_requests_match(f) }, { res, mode => distilled.json_body<ListBillingAdjustmentRequestsOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1675,6 +1703,7 @@ pub fn reject_agreement_approval(req: RejectAgreementApprovalInput) -> ()
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "MarketplaceAgreement.RejectAgreementApproval", method: "MarketplaceAgreement/RejectAgreementApproval", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], ["note"], [], []) }
     match move distilled.execute(op, to, call, { f => reject_agreement_approval_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1723,6 +1752,7 @@ pub fn reject_agreement_cancellation_request(req: RejectAgreementCancellationReq
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "MarketplaceAgreement.RejectAgreementCancellationRequest", method: "MarketplaceAgreement/RejectAgreementCancellationRequest", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], ["rejectionReason"], ["description"], []) }
     match move distilled.execute(op, to, call, { f => reject_agreement_cancellation_request_match(f) }, { res, mode => distilled.json_body<RejectAgreementCancellationRequestOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1771,6 +1801,7 @@ pub fn reject_agreement_payment_request(req: RejectAgreementPaymentRequestInput)
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "MarketplaceAgreement.RejectAgreementPaymentRequest", method: "MarketplaceAgreement/RejectAgreementPaymentRequest", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], ["description"], []) }
     match move distilled.execute(op, to, call, { f => reject_agreement_payment_request_match(f) }, { res, mode => distilled.json_body<RejectAgreementPaymentRequestOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1815,6 +1846,7 @@ pub fn search_agreements(req: SearchAgreementsInput) -> SearchAgreementsOutput
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "MarketplaceAgreement.SearchAgreements", method: "MarketplaceAgreement/SearchAgreements", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => search_agreements_match(f) }, { res, mode => distilled.json_body<SearchAgreementsOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1894,6 +1926,7 @@ pub fn send_agreement_cancellation_request(req: SendAgreementCancellationRequest
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "MarketplaceAgreement.SendAgreementCancellationRequest", method: "MarketplaceAgreement/SendAgreementCancellationRequest", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], ["description"], ["description"], []) }
     match move distilled.execute(op, to, call, { f => send_agreement_cancellation_request_match(f) }, { res, mode => distilled.json_body<SendAgreementCancellationRequestOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1948,6 +1981,7 @@ pub fn send_agreement_payment_request(req: SendAgreementPaymentRequestInput) -> 
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "MarketplaceAgreement.SendAgreementPaymentRequest", method: "MarketplaceAgreement/SendAgreementPaymentRequest", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], ["description", "invoiceDescription"], ["description", "invoiceDescription"], []) }
     match move distilled.execute(op, to, call, { f => send_agreement_payment_request_match(f) }, { res, mode => distilled.json_body<SendAgreementPaymentRequestOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1995,6 +2029,7 @@ pub fn start_agreement_approvals(req: StartAgreementApprovalsInput) -> StartAgre
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "MarketplaceAgreement.StartAgreementApprovals", method: "MarketplaceAgreement/StartAgreementApprovals", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], ["requesterNote"], [], []) }
     match move distilled.execute(op, to, call, { f => start_agreement_approvals_match(f) }, { res, mode => distilled.json_body<StartAgreementApprovalsOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2037,6 +2072,7 @@ pub fn update_purchase_orders(req: UpdatePurchaseOrdersInput) -> ()
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "MarketplaceAgreement.UpdatePurchaseOrders", method: "MarketplaceAgreement/UpdatePurchaseOrders", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_purchase_orders_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

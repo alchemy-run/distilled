@@ -40,6 +40,7 @@ pub fn create_schedule(req: CreateScheduleRequest) -> std.json.Value
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Dokploy.CreateSchedule", method: "Schedule/CreateSchedule", system: "dokploy-api", attributes: [("url.template", .Str("/schedule.create"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_schedule_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -69,6 +70,7 @@ pub fn delete_schedule(req: DeleteScheduleRequest) -> std.json.Value
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Dokploy.DeleteSchedule", method: "Schedule/DeleteSchedule", system: "dokploy-api", attributes: [("url.template", .Str("/schedule.delete"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_schedule_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -94,6 +96,7 @@ pub fn get_schedule(req: GetScheduleRequest) -> std.json.Value
     distilled.push_query(mut target, "scheduleId", req.schedule_id)
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Dokploy.GetSchedule", method: "Schedule/GetSchedule", system: "dokploy-api", attributes: [("url.template", .Str("/schedule.one"))] })
+    if distilled.Telemetry.verbose() { op.tell([("scheduleId", distilled.to_value(req.schedule_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_schedule_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -121,6 +124,7 @@ pub fn list_schedules(req: ListSchedulesRequest) -> std.json.Value
     distilled.push_query(mut target, "scheduleType", req.schedule_type.to_str())
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Dokploy.ListSchedules", method: "Schedule/ListSchedules", system: "dokploy-api", attributes: [("url.template", .Str("/schedule.list"))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("scheduleType", distilled.to_value(req.schedule_type))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_schedules_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -151,6 +155,7 @@ pub fn run_schedule_manually(req: RunScheduleManuallyRequest) -> std.json.Value
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Dokploy.RunScheduleManually", method: "Schedule/RunScheduleManually", system: "dokploy-api", attributes: [("url.template", .Str("/schedule.runManually"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => run_schedule_manually_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -194,6 +199,7 @@ pub fn update_schedule(req: UpdateScheduleRequest) -> std.json.Value
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Dokploy.UpdateSchedule", method: "Schedule/UpdateSchedule", system: "dokploy-api", attributes: [("url.template", .Str("/schedule.update"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_schedule_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

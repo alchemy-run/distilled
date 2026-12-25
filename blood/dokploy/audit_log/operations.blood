@@ -42,6 +42,7 @@ pub fn export_audit_log(req: ExportAuditLogRequest) -> std.json.Value
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Dokploy.ExportAuditLog", method: "AuditLog/ExportAuditLog", system: "dokploy-api", attributes: [("url.template", .Str("/auditLog.export"))] })
+    if distilled.Telemetry.verbose() { op.tell([("userId", distilled.told(req.user_id)), ("userEmail", distilled.told(req.user_email)), ("resourceName", distilled.told(req.resource_name)), ("action", distilled.told(req.action)), ("resourceType", distilled.told(req.resource_type)), ("from", distilled.told(req.r#from)), ("to", distilled.told(req.to))], [], [], []) }
     match move distilled.execute(op, to, call, { f => export_audit_log_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -94,6 +95,7 @@ pub fn list_audit_logs(req: ListAuditLogsRequest) -> std.json.Value
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Dokploy.ListAuditLogs", method: "AuditLog/ListAuditLogs", system: "dokploy-api", attributes: [("url.template", .Str("/auditLog.all"))] })
+    if distilled.Telemetry.verbose() { op.tell([("userId", distilled.told(req.user_id)), ("userEmail", distilled.told(req.user_email)), ("resourceName", distilled.told(req.resource_name)), ("action", distilled.told(req.action)), ("resourceType", distilled.told(req.resource_type)), ("from", distilled.told(req.r#from)), ("to", distilled.told(req.to)), ("limit", distilled.told(req.limit)), ("offset", distilled.told(req.offset))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_audit_logs_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

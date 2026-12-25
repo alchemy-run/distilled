@@ -39,6 +39,7 @@ pub fn cancel_projects_locations_operations(req: CancelProjectsLocationsOperatio
     let content = if data.len() == 0 { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Alloydb.CancelProjectsLocationsOperations", method: "alloydb/CancelProjectsLocationsOperations", system: "gcp-api", attributes: [("gcp.client.service", .Str("alloydb")), ("url.template", .Str("v1alpha/{+name}:cancel")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cancel_projects_locations_operations_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -114,6 +115,7 @@ pub fn create_projects_locations_backups(req: CreateProjectsLocationsBackupsRequ
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Alloydb.CreateProjectsLocationsBackups", method: "alloydb/CreateProjectsLocationsBackups", system: "gcp-api", attributes: [("gcp.client.service", .Str("alloydb")), ("url.template", .Str("v1alpha/{+parent}/backups")), ("gcp.parent", .Str(req.parent.clone()))], retry: distilled.RetryOverride { max_attempts: .Some(1) } })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("requestId", distilled.told(req.request_id)), ("validateOnly", distilled.told(req.validate_only)), ("parent", distilled.to_value(req.parent)), ("backupId", distilled.told(req.backup_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_projects_locations_backups_match(f) }, { res, mode => distilled.json_body<Operation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -205,6 +207,7 @@ pub fn create_projects_locations_clusters(req: CreateProjectsLocationsClustersRe
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Alloydb.CreateProjectsLocationsClusters", method: "alloydb/CreateProjectsLocationsClusters", system: "gcp-api", attributes: [("gcp.client.service", .Str("alloydb")), ("url.template", .Str("v1alpha/{+parent}/clusters")), ("gcp.parent", .Str(req.parent.clone()))], retry: distilled.RetryOverride { max_attempts: .Some(1) } })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("validateOnly", distilled.told(req.validate_only)), ("clusterId", distilled.told(req.cluster_id)), ("requestId", distilled.told(req.request_id)), ("parent", distilled.to_value(req.parent))], ["password"], [], []) }
     match move distilled.execute(op, to, call, { f => create_projects_locations_clusters_match(f) }, { res, mode => distilled.json_body<Operation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -292,6 +295,7 @@ pub fn create_projects_locations_clusters_instances(req: CreateProjectsLocations
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Alloydb.CreateProjectsLocationsClustersInstances", method: "alloydb/CreateProjectsLocationsClustersInstances", system: "gcp-api", attributes: [("gcp.client.service", .Str("alloydb")), ("url.template", .Str("v1alpha/{+parent}/instances")), ("gcp.parent", .Str(req.parent.clone()))], retry: distilled.RetryOverride { max_attempts: .Some(1) } })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("parent", distilled.to_value(req.parent)), ("instanceId", distilled.told(req.instance_id)), ("validateOnly", distilled.told(req.validate_only)), ("requestId", distilled.told(req.request_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_projects_locations_clusters_instances_match(f) }, { res, mode => distilled.json_body<Operation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -344,6 +348,7 @@ pub fn create_projects_locations_clusters_users(req: CreateProjectsLocationsClus
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Alloydb.CreateProjectsLocationsClustersUsers", method: "alloydb/CreateProjectsLocationsClustersUsers", system: "gcp-api", attributes: [("gcp.client.service", .Str("alloydb")), ("url.template", .Str("v1alpha/{+parent}/users")), ("gcp.parent", .Str(req.parent.clone()))], retry: distilled.RetryOverride { max_attempts: .Some(1) } })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("parent", distilled.to_value(req.parent)), ("userId", distilled.told(req.user_id)), ("validateOnly", distilled.told(req.validate_only)), ("requestId", distilled.told(req.request_id))], ["password"], ["password"], []) }
     match move distilled.execute(op, to, call, { f => create_projects_locations_clusters_users_match(f) }, { res, mode => distilled.json_body<User>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -405,6 +410,7 @@ pub fn create_projects_locations_endpoints(req: CreateProjectsLocationsEndpoints
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Alloydb.CreateProjectsLocationsEndpoints", method: "alloydb/CreateProjectsLocationsEndpoints", system: "gcp-api", attributes: [("gcp.client.service", .Str("alloydb")), ("url.template", .Str("v1alpha/{+parent}/endpoints")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("parent", distilled.to_value(req.parent)), ("endpointId", distilled.told(req.endpoint_id)), ("requestId", distilled.told(req.request_id)), ("validateOnly", distilled.told(req.validate_only))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_projects_locations_endpoints_match(f) }, { res, mode => distilled.json_body<Operation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -497,6 +503,7 @@ pub fn createsecondary_projects_locations_clusters(req: CreatesecondaryProjectsL
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Alloydb.CreatesecondaryProjectsLocationsClusters", method: "alloydb/CreatesecondaryProjectsLocationsClusters", system: "gcp-api", attributes: [("gcp.client.service", .Str("alloydb")), ("url.template", .Str("v1alpha/{+parent}/clusters:createsecondary")), ("gcp.parent", .Str(req.parent.clone()))], retry: distilled.RetryOverride { max_attempts: .Some(1) } })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("parent", distilled.to_value(req.parent)), ("clusterId", distilled.told(req.cluster_id)), ("requestId", distilled.told(req.request_id)), ("validateOnly", distilled.told(req.validate_only))], ["password"], [], []) }
     match move distilled.execute(op, to, call, { f => createsecondary_projects_locations_clusters_match(f) }, { res, mode => distilled.json_body<Operation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -584,6 +591,7 @@ pub fn createsecondary_projects_locations_clusters_instances(req: Createsecondar
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Alloydb.CreatesecondaryProjectsLocationsClustersInstances", method: "alloydb/CreatesecondaryProjectsLocationsClustersInstances", system: "gcp-api", attributes: [("gcp.client.service", .Str("alloydb")), ("url.template", .Str("v1alpha/{+parent}/instances:createsecondary")), ("gcp.parent", .Str(req.parent.clone()))], retry: distilled.RetryOverride { max_attempts: .Some(1) } })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("validateOnly", distilled.told(req.validate_only)), ("parent", distilled.to_value(req.parent)), ("instanceId", distilled.told(req.instance_id)), ("requestId", distilled.told(req.request_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => createsecondary_projects_locations_clusters_instances_match(f) }, { res, mode => distilled.json_body<Operation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -625,6 +633,7 @@ pub fn delete_projects_locations_backups(req: DeleteProjectsLocationsBackupsRequ
     }
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Alloydb.DeleteProjectsLocationsBackups", method: "alloydb/DeleteProjectsLocationsBackups", system: "gcp-api", attributes: [("gcp.client.service", .Str("alloydb")), ("url.template", .Str("v1alpha/{+name}")), ("gcp.name", .Str(req.name.clone()))], retry: distilled.RetryOverride { max_attempts: .Some(1) } })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("requestId", distilled.told(req.request_id)), ("name", distilled.to_value(req.name)), ("etag", distilled.told(req.etag)), ("validateOnly", distilled.told(req.validate_only))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_projects_locations_backups_match(f) }, { res, mode => distilled.json_body<Operation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -669,6 +678,7 @@ pub fn delete_projects_locations_clusters(req: DeleteProjectsLocationsClustersRe
     }
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Alloydb.DeleteProjectsLocationsClusters", method: "alloydb/DeleteProjectsLocationsClusters", system: "gcp-api", attributes: [("gcp.client.service", .Str("alloydb")), ("url.template", .Str("v1alpha/{+name}")), ("gcp.name", .Str(req.name.clone()))], retry: distilled.RetryOverride { max_attempts: .Some(1) } })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("etag", distilled.told(req.etag)), ("requestId", distilled.told(req.request_id)), ("validateOnly", distilled.told(req.validate_only)), ("name", distilled.to_value(req.name)), ("force", distilled.told(req.force))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_projects_locations_clusters_match(f) }, { res, mode => distilled.json_body<Operation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -710,6 +720,7 @@ pub fn delete_projects_locations_clusters_instances(req: DeleteProjectsLocations
     }
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Alloydb.DeleteProjectsLocationsClustersInstances", method: "alloydb/DeleteProjectsLocationsClustersInstances", system: "gcp-api", attributes: [("gcp.client.service", .Str("alloydb")), ("url.template", .Str("v1alpha/{+name}")), ("gcp.name", .Str(req.name.clone()))], retry: distilled.RetryOverride { max_attempts: .Some(1) } })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("requestId", distilled.told(req.request_id)), ("etag", distilled.told(req.etag)), ("name", distilled.to_value(req.name)), ("validateOnly", distilled.told(req.validate_only))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_projects_locations_clusters_instances_match(f) }, { res, mode => distilled.json_body<Operation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -748,6 +759,7 @@ pub fn delete_projects_locations_clusters_users(req: DeleteProjectsLocationsClus
     }
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Alloydb.DeleteProjectsLocationsClustersUsers", method: "alloydb/DeleteProjectsLocationsClustersUsers", system: "gcp-api", attributes: [("gcp.client.service", .Str("alloydb")), ("url.template", .Str("v1alpha/{+name}")), ("gcp.name", .Str(req.name.clone()))], retry: distilled.RetryOverride { max_attempts: .Some(1) } })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("validateOnly", distilled.told(req.validate_only)), ("name", distilled.to_value(req.name)), ("requestId", distilled.told(req.request_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_projects_locations_clusters_users_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -789,6 +801,7 @@ pub fn delete_projects_locations_endpoints(req: DeleteProjectsLocationsEndpoints
     }
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Alloydb.DeleteProjectsLocationsEndpoints", method: "alloydb/DeleteProjectsLocationsEndpoints", system: "gcp-api", attributes: [("gcp.client.service", .Str("alloydb")), ("url.template", .Str("v1alpha/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name)), ("requestId", distilled.told(req.request_id)), ("etag", distilled.told(req.etag)), ("validateOnly", distilled.told(req.validate_only))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_projects_locations_endpoints_match(f) }, { res, mode => distilled.json_body<Operation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -823,6 +836,7 @@ pub fn delete_projects_locations_operations(req: DeleteProjectsLocationsOperatio
     }
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Alloydb.DeleteProjectsLocationsOperations", method: "alloydb/DeleteProjectsLocationsOperations", system: "gcp-api", attributes: [("gcp.client.service", .Str("alloydb")), ("url.template", .Str("v1alpha/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_projects_locations_operations_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -865,6 +879,7 @@ pub fn export_projects_locations_clusters(req: ExportProjectsLocationsClustersRe
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Alloydb.ExportProjectsLocationsClusters", method: "alloydb/ExportProjectsLocationsClusters", system: "gcp-api", attributes: [("gcp.client.service", .Str("alloydb")), ("url.template", .Str("v1alpha/{+name}:export")), ("gcp.name", .Str(req.name.clone()))], retry: distilled.RetryOverride { max_attempts: .Some(1) } })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => export_projects_locations_clusters_match(f) }, { res, mode => distilled.json_body<Operation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -906,6 +921,7 @@ pub fn failover_projects_locations_clusters_instances(req: FailoverProjectsLocat
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Alloydb.FailoverProjectsLocationsClustersInstances", method: "alloydb/FailoverProjectsLocationsClustersInstances", system: "gcp-api", attributes: [("gcp.client.service", .Str("alloydb")), ("url.template", .Str("v1alpha/{+name}:failover")), ("gcp.name", .Str(req.name.clone()))], retry: distilled.RetryOverride { max_attempts: .Some(1) } })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => failover_projects_locations_clusters_instances_match(f) }, { res, mode => distilled.json_body<Operation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -940,6 +956,7 @@ pub fn get_connection_info_projects_locations_clusters_instances(req: GetConnect
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Alloydb.GetConnectionInfoProjectsLocationsClustersInstances", method: "alloydb/GetConnectionInfoProjectsLocationsClustersInstances", system: "gcp-api", attributes: [("gcp.client.service", .Str("alloydb")), ("url.template", .Str("v1alpha/{+parent}/connectionInfo")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("parent", distilled.to_value(req.parent)), ("requestId", distilled.told(req.request_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_connection_info_projects_locations_clusters_instances_match(f) }, { res, mode => distilled.json_body<ConnectionInfo>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -968,6 +985,7 @@ pub fn get_projects_locations(req: GetProjectsLocationsRequest) -> GoogleCloudLo
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Alloydb.GetProjectsLocations", method: "alloydb/GetProjectsLocations", system: "gcp-api", attributes: [("gcp.client.service", .Str("alloydb")), ("url.template", .Str("v1alpha/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_projects_locations_match(f) }, { res, mode => distilled.json_body<GoogleCloudLocationLocation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -999,6 +1017,7 @@ pub fn get_projects_locations_backups(req: GetProjectsLocationsBackupsRequest) -
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Alloydb.GetProjectsLocationsBackups", method: "alloydb/GetProjectsLocationsBackups", system: "gcp-api", attributes: [("gcp.client.service", .Str("alloydb")), ("url.template", .Str("v1alpha/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("view", distilled.told(req.r#view)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_projects_locations_backups_match(f) }, { res, mode => distilled.json_body<Backup>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1030,6 +1049,7 @@ pub fn get_projects_locations_clusters(req: GetProjectsLocationsClustersRequest)
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Alloydb.GetProjectsLocationsClusters", method: "alloydb/GetProjectsLocationsClusters", system: "gcp-api", attributes: [("gcp.client.service", .Str("alloydb")), ("url.template", .Str("v1alpha/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name)), ("view", distilled.told(req.r#view))], [], ["password"], []) }
     match move distilled.execute(op, to, call, { f => get_projects_locations_clusters_match(f) }, { res, mode => distilled.json_body<Cluster>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1061,6 +1081,7 @@ pub fn get_projects_locations_clusters_instances(req: GetProjectsLocationsCluste
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Alloydb.GetProjectsLocationsClustersInstances", method: "alloydb/GetProjectsLocationsClustersInstances", system: "gcp-api", attributes: [("gcp.client.service", .Str("alloydb")), ("url.template", .Str("v1alpha/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("view", distilled.told(req.r#view)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_projects_locations_clusters_instances_match(f) }, { res, mode => distilled.json_body<Instance>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1089,6 +1110,7 @@ pub fn get_projects_locations_clusters_users(req: GetProjectsLocationsClustersUs
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Alloydb.GetProjectsLocationsClustersUsers", method: "alloydb/GetProjectsLocationsClustersUsers", system: "gcp-api", attributes: [("gcp.client.service", .Str("alloydb")), ("url.template", .Str("v1alpha/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], ["password"], []) }
     match move distilled.execute(op, to, call, { f => get_projects_locations_clusters_users_match(f) }, { res, mode => distilled.json_body<User>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1117,6 +1139,7 @@ pub fn get_projects_locations_endpoints(req: GetProjectsLocationsEndpointsReques
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Alloydb.GetProjectsLocationsEndpoints", method: "alloydb/GetProjectsLocationsEndpoints", system: "gcp-api", attributes: [("gcp.client.service", .Str("alloydb")), ("url.template", .Str("v1alpha/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_projects_locations_endpoints_match(f) }, { res, mode => distilled.json_body<Endpoint>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1146,6 +1169,7 @@ pub fn get_projects_locations_operations(req: GetProjectsLocationsOperationsRequ
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Alloydb.GetProjectsLocationsOperations", method: "alloydb/GetProjectsLocationsOperations", system: "gcp-api", attributes: [("gcp.client.service", .Str("alloydb")), ("url.template", .Str("v1alpha/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_projects_locations_operations_match(f) }, { res, mode => distilled.json_body<Operation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1187,6 +1211,7 @@ pub fn import_projects_locations_clusters(req: ImportProjectsLocationsClustersRe
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Alloydb.ImportProjectsLocationsClusters", method: "alloydb/ImportProjectsLocationsClusters", system: "gcp-api", attributes: [("gcp.client.service", .Str("alloydb")), ("url.template", .Str("v1alpha/{+name}:import")), ("gcp.name", .Str(req.name.clone()))], retry: distilled.RetryOverride { max_attempts: .Some(1) } })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => import_projects_locations_clusters_match(f) }, { res, mode => distilled.json_body<Operation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1228,6 +1253,7 @@ pub fn inject_fault_projects_locations_clusters_instances(req: InjectFaultProjec
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Alloydb.InjectFaultProjectsLocationsClustersInstances", method: "alloydb/InjectFaultProjectsLocationsClustersInstances", system: "gcp-api", attributes: [("gcp.client.service", .Str("alloydb")), ("url.template", .Str("v1alpha/{+name}:injectFault")), ("gcp.name", .Str(req.name.clone()))], retry: distilled.RetryOverride { max_attempts: .Some(1) } })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => inject_fault_projects_locations_clusters_instances_match(f) }, { res, mode => distilled.json_body<Operation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1279,6 +1305,7 @@ pub fn list_projects_locations(req: ListProjectsLocationsRequest) -> GoogleCloud
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Alloydb.ListProjectsLocations", method: "alloydb/ListProjectsLocations", system: "gcp-api", attributes: [("gcp.client.service", .Str("alloydb")), ("url.template", .Str("v1alpha/{+name}/locations")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("filter", distilled.told(req.filter)), ("extraLocationTypes", distilled.told(req.extra_location_types)), ("pageToken", distilled.told(req.page_token)), ("pageSize", distilled.told(req.page_size)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_projects_locations_match(f) }, { res, mode => distilled.json_body<GoogleCloudLocationListLocationsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1339,6 +1366,7 @@ pub fn list_projects_locations_backups(req: ListProjectsLocationsBackupsRequest)
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Alloydb.ListProjectsLocationsBackups", method: "alloydb/ListProjectsLocationsBackups", system: "gcp-api", attributes: [("gcp.client.service", .Str("alloydb")), ("url.template", .Str("v1alpha/{+parent}/backups")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("filter", distilled.told(req.filter)), ("view", distilled.told(req.r#view)), ("orderBy", distilled.told(req.order_by)), ("parent", distilled.to_value(req.parent)), ("pageSize", distilled.told(req.page_size)), ("pageToken", distilled.told(req.page_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_projects_locations_backups_match(f) }, { res, mode => distilled.json_body<ListBackupsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1396,6 +1424,7 @@ pub fn list_projects_locations_clusters(req: ListProjectsLocationsClustersReques
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Alloydb.ListProjectsLocationsClusters", method: "alloydb/ListProjectsLocationsClusters", system: "gcp-api", attributes: [("gcp.client.service", .Str("alloydb")), ("url.template", .Str("v1alpha/{+parent}/clusters")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("orderBy", distilled.told(req.order_by)), ("filter", distilled.told(req.filter)), ("pageToken", distilled.told(req.page_token)), ("pageSize", distilled.told(req.page_size)), ("parent", distilled.to_value(req.parent))], [], ["password"], []) }
     match move distilled.execute(op, to, call, { f => list_projects_locations_clusters_match(f) }, { res, mode => distilled.json_body<ListClustersResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1453,6 +1482,7 @@ pub fn list_projects_locations_clusters_instances(req: ListProjectsLocationsClus
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Alloydb.ListProjectsLocationsClustersInstances", method: "alloydb/ListProjectsLocationsClustersInstances", system: "gcp-api", attributes: [("gcp.client.service", .Str("alloydb")), ("url.template", .Str("v1alpha/{+parent}/instances")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("filter", distilled.told(req.filter)), ("pageSize", distilled.told(req.page_size)), ("parent", distilled.to_value(req.parent)), ("orderBy", distilled.told(req.order_by)), ("pageToken", distilled.told(req.page_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_projects_locations_clusters_instances_match(f) }, { res, mode => distilled.json_body<ListInstancesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1510,6 +1540,7 @@ pub fn list_projects_locations_clusters_users(req: ListProjectsLocationsClusters
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Alloydb.ListProjectsLocationsClustersUsers", method: "alloydb/ListProjectsLocationsClustersUsers", system: "gcp-api", attributes: [("gcp.client.service", .Str("alloydb")), ("url.template", .Str("v1alpha/{+parent}/users")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("filter", distilled.told(req.filter)), ("parent", distilled.to_value(req.parent)), ("pageToken", distilled.told(req.page_token)), ("orderBy", distilled.told(req.order_by)), ("pageSize", distilled.told(req.page_size))], [], ["password"], []) }
     match move distilled.execute(op, to, call, { f => list_projects_locations_clusters_users_match(f) }, { res, mode => distilled.json_body<ListUsersResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1567,6 +1598,7 @@ pub fn list_projects_locations_endpoints(req: ListProjectsLocationsEndpointsRequ
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Alloydb.ListProjectsLocationsEndpoints", method: "alloydb/ListProjectsLocationsEndpoints", system: "gcp-api", attributes: [("gcp.client.service", .Str("alloydb")), ("url.template", .Str("v1alpha/{+parent}/endpoints")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("pageSize", distilled.told(req.page_size)), ("orderBy", distilled.told(req.order_by)), ("filter", distilled.told(req.filter)), ("parent", distilled.to_value(req.parent)), ("pageToken", distilled.told(req.page_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_projects_locations_endpoints_match(f) }, { res, mode => distilled.json_body<ListEndpointsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1625,6 +1657,7 @@ pub fn list_projects_locations_operations(req: ListProjectsLocationsOperationsRe
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Alloydb.ListProjectsLocationsOperations", method: "alloydb/ListProjectsLocationsOperations", system: "gcp-api", attributes: [("gcp.client.service", .Str("alloydb")), ("url.template", .Str("v1alpha/{+name}/operations")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("pageToken", distilled.told(req.page_token)), ("returnPartialSuccess", distilled.told(req.return_partial_success)), ("filter", distilled.told(req.filter)), ("pageSize", distilled.told(req.page_size)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_projects_locations_operations_match(f) }, { res, mode => distilled.json_body<ListOperationsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1679,6 +1712,7 @@ pub fn list_projects_locations_supported_database_flags(req: ListProjectsLocatio
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Alloydb.ListProjectsLocationsSupportedDatabaseFlags", method: "alloydb/ListProjectsLocationsSupportedDatabaseFlags", system: "gcp-api", attributes: [("gcp.client.service", .Str("alloydb")), ("url.template", .Str("v1alpha/{+parent}/supportedDatabaseFlags")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("pageSize", distilled.told(req.page_size)), ("parent", distilled.to_value(req.parent)), ("pageToken", distilled.told(req.page_token)), ("scope", distilled.told(req.r#scope))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_projects_locations_supported_database_flags_match(f) }, { res, mode => distilled.json_body<ListSupportedDatabaseFlagsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1769,6 +1803,7 @@ pub fn patch_projects_locations_backups(req: PatchProjectsLocationsBackupsReques
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Alloydb.PatchProjectsLocationsBackups", method: "alloydb/PatchProjectsLocationsBackups", system: "gcp-api", attributes: [("gcp.client.service", .Str("alloydb")), ("url.template", .Str("v1alpha/{+name}")), ("gcp.name", .Str(req.name.clone()))], retry: distilled.RetryOverride { max_attempts: .Some(1) } })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("updateMask", distilled.told(req.update_mask)), ("allowMissing", distilled.told(req.allow_missing)), ("requestId", distilled.told(req.request_id)), ("validateOnly", distilled.told(req.validate_only)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => patch_projects_locations_backups_match(f) }, { res, mode => distilled.json_body<Operation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1861,6 +1896,7 @@ pub fn patch_projects_locations_clusters(req: PatchProjectsLocationsClustersRequ
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Alloydb.PatchProjectsLocationsClusters", method: "alloydb/PatchProjectsLocationsClusters", system: "gcp-api", attributes: [("gcp.client.service", .Str("alloydb")), ("url.template", .Str("v1alpha/{+name}")), ("gcp.name", .Str(req.name.clone()))], retry: distilled.RetryOverride { max_attempts: .Some(1) } })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("allowMissing", distilled.told(req.allow_missing)), ("updateMask", distilled.told(req.update_mask)), ("requestId", distilled.told(req.request_id)), ("validateOnly", distilled.told(req.validate_only)), ("name", distilled.to_value(req.name))], ["password"], [], []) }
     match move distilled.execute(op, to, call, { f => patch_projects_locations_clusters_match(f) }, { res, mode => distilled.json_body<Operation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1949,6 +1985,7 @@ pub fn patch_projects_locations_clusters_instances(req: PatchProjectsLocationsCl
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Alloydb.PatchProjectsLocationsClustersInstances", method: "alloydb/PatchProjectsLocationsClustersInstances", system: "gcp-api", attributes: [("gcp.client.service", .Str("alloydb")), ("url.template", .Str("v1alpha/{+name}")), ("gcp.name", .Str(req.name.clone()))], retry: distilled.RetryOverride { max_attempts: .Some(1) } })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("requestId", distilled.told(req.request_id)), ("validateOnly", distilled.told(req.validate_only)), ("name", distilled.to_value(req.name)), ("updateMask", distilled.told(req.update_mask)), ("allowMissing", distilled.told(req.allow_missing))], [], [], []) }
     match move distilled.execute(op, to, call, { f => patch_projects_locations_clusters_instances_match(f) }, { res, mode => distilled.json_body<Operation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2002,6 +2039,7 @@ pub fn patch_projects_locations_clusters_users(req: PatchProjectsLocationsCluste
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Alloydb.PatchProjectsLocationsClustersUsers", method: "alloydb/PatchProjectsLocationsClustersUsers", system: "gcp-api", attributes: [("gcp.client.service", .Str("alloydb")), ("url.template", .Str("v1alpha/{+name}")), ("gcp.name", .Str(req.name.clone()))], retry: distilled.RetryOverride { max_attempts: .Some(1) } })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("validateOnly", distilled.told(req.validate_only)), ("updateMask", distilled.told(req.update_mask)), ("requestId", distilled.told(req.request_id)), ("allowMissing", distilled.told(req.allow_missing)), ("name", distilled.to_value(req.name))], ["password"], ["password"], []) }
     match move distilled.execute(op, to, call, { f => patch_projects_locations_clusters_users_match(f) }, { res, mode => distilled.json_body<User>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2064,6 +2102,7 @@ pub fn patch_projects_locations_endpoints(req: PatchProjectsLocationsEndpointsRe
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Alloydb.PatchProjectsLocationsEndpoints", method: "alloydb/PatchProjectsLocationsEndpoints", system: "gcp-api", attributes: [("gcp.client.service", .Str("alloydb")), ("url.template", .Str("v1alpha/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("requestId", distilled.told(req.request_id)), ("updateMask", distilled.told(req.update_mask)), ("validateOnly", distilled.told(req.validate_only)), ("allowMissing", distilled.told(req.allow_missing)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => patch_projects_locations_endpoints_match(f) }, { res, mode => distilled.json_body<Operation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2107,6 +2146,7 @@ pub fn promote_projects_locations_clusters(req: PromoteProjectsLocationsClusters
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Alloydb.PromoteProjectsLocationsClusters", method: "alloydb/PromoteProjectsLocationsClusters", system: "gcp-api", attributes: [("gcp.client.service", .Str("alloydb")), ("url.template", .Str("v1alpha/{+name}:promote")), ("gcp.name", .Str(req.name.clone()))], retry: distilled.RetryOverride { max_attempts: .Some(1) } })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => promote_projects_locations_clusters_match(f) }, { res, mode => distilled.json_body<Operation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2148,6 +2188,7 @@ pub fn restart_projects_locations_clusters_instances(req: RestartProjectsLocatio
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Alloydb.RestartProjectsLocationsClustersInstances", method: "alloydb/RestartProjectsLocationsClustersInstances", system: "gcp-api", attributes: [("gcp.client.service", .Str("alloydb")), ("url.template", .Str("v1alpha/{+name}:restart")), ("gcp.name", .Str(req.name.clone()))], retry: distilled.RetryOverride { max_attempts: .Some(1) } })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => restart_projects_locations_clusters_instances_match(f) }, { res, mode => distilled.json_body<Operation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2189,6 +2230,7 @@ pub fn restore_from_cloud_sql_projects_locations_clusters(req: RestoreFromCloudS
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Alloydb.RestoreFromCloudSQLProjectsLocationsClusters", method: "alloydb/RestoreFromCloudSQLProjectsLocationsClusters", system: "gcp-api", attributes: [("gcp.client.service", .Str("alloydb")), ("url.template", .Str("v1alpha/{+parent}/clusters:restoreFromCloudSQL")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("parent", distilled.to_value(req.parent))], ["password"], [], []) }
     match move distilled.execute(op, to, call, { f => restore_from_cloud_sql_projects_locations_clusters_match(f) }, { res, mode => distilled.json_body<Operation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2236,6 +2278,7 @@ pub fn restore_projects_locations_clusters(req: RestoreProjectsLocationsClusters
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Alloydb.RestoreProjectsLocationsClusters", method: "alloydb/RestoreProjectsLocationsClusters", system: "gcp-api", attributes: [("gcp.client.service", .Str("alloydb")), ("url.template", .Str("v1alpha/{+parent}/clusters:restore")), ("gcp.parent", .Str(req.parent.clone()))], retry: distilled.RetryOverride { max_attempts: .Some(1) } })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("parent", distilled.to_value(req.parent))], ["password"], [], []) }
     match move distilled.execute(op, to, call, { f => restore_projects_locations_clusters_match(f) }, { res, mode => distilled.json_body<Operation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2278,6 +2321,7 @@ pub fn switchover_projects_locations_clusters(req: SwitchoverProjectsLocationsCl
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Alloydb.SwitchoverProjectsLocationsClusters", method: "alloydb/SwitchoverProjectsLocationsClusters", system: "gcp-api", attributes: [("gcp.client.service", .Str("alloydb")), ("url.template", .Str("v1alpha/{+name}:switchover")), ("gcp.name", .Str(req.name.clone()))], retry: distilled.RetryOverride { max_attempts: .Some(1) } })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => switchover_projects_locations_clusters_match(f) }, { res, mode => distilled.json_body<Operation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2320,6 +2364,7 @@ pub fn upgrade_projects_locations_clusters(req: UpgradeProjectsLocationsClusters
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Alloydb.UpgradeProjectsLocationsClusters", method: "alloydb/UpgradeProjectsLocationsClusters", system: "gcp-api", attributes: [("gcp.client.service", .Str("alloydb")), ("url.template", .Str("v1alpha/{+name}:upgrade")), ("gcp.name", .Str(req.name.clone()))], retry: distilled.RetryOverride { max_attempts: .Some(1) } })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => upgrade_projects_locations_clusters_match(f) }, { res, mode => distilled.json_body<Operation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

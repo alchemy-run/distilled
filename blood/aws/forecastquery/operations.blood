@@ -46,6 +46,7 @@ pub fn query_forecast(req: QueryForecastRequest) -> QueryForecastResponse
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "forecastquery.QueryForecast", method: "forecastquery/QueryForecast", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => query_forecast_match(f) }, { res, mode => distilled.json_body<QueryForecastResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -89,6 +90,7 @@ pub fn query_what_if_forecast(req: QueryWhatIfForecastRequest) -> QueryWhatIfFor
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "forecastquery.QueryWhatIfForecast", method: "forecastquery/QueryWhatIfForecast", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => query_what_if_forecast_match(f) }, { res, mode => distilled.json_body<QueryWhatIfForecastResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

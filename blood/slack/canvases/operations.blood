@@ -31,6 +31,7 @@ pub fn create_canvase(req: CreateCanvaseRequest) -> CreateCanvaseResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Slack.CreateCanvase", method: "Canvases/CreateCanvase", system: "slack-api", attributes: [("url.template", .Str("/canvases.create"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => slack.api_match(f) }, { res, mode => distilled.json_body<CreateCanvaseResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail slack.api_error(found.id, failure)
@@ -60,6 +61,7 @@ pub fn delete_access(req: DeleteAccessRequest) -> DeleteAccessResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Slack.DeleteAccess", method: "Canvases/DeleteAccess", system: "slack-api", attributes: [("url.template", .Str("/canvases.access.delete"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => slack.api_match(f) }, { res, mode => distilled.json_body<DeleteAccessResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail slack.api_error(found.id, failure)
@@ -88,6 +90,7 @@ pub fn delete_canvase(req: DeleteCanvaseRequest) -> DeleteCanvaseResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Slack.DeleteCanvase", method: "Canvases/DeleteCanvase", system: "slack-api", attributes: [("url.template", .Str("/canvases.delete"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => slack.api_match(f) }, { res, mode => distilled.json_body<DeleteCanvaseResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail slack.api_error(found.id, failure)
@@ -122,6 +125,7 @@ pub fn edit_canvase(req: EditCanvaseRequest) -> EditCanvaseResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Slack.EditCanvase", method: "Canvases/EditCanvase", system: "slack-api", attributes: [("url.template", .Str("/canvases.edit"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => slack.api_match(f) }, { res, mode => distilled.json_body<EditCanvaseResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail slack.api_error(found.id, failure)
@@ -150,6 +154,7 @@ pub fn get_content(req: GetContentRequest) -> GetContentResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Slack.GetContent", method: "Canvases/GetContent", system: "slack-api", attributes: [("url.template", .Str("/canvases.getContent"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => slack.api_match(f) }, { res, mode => distilled.json_body<GetContentResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail slack.api_error(found.id, failure)
@@ -176,6 +181,7 @@ pub fn lookup_section(req: LookupSectionRequest) -> LookupSectionResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Slack.LookupSection", method: "Canvases/LookupSection", system: "slack-api", attributes: [("url.template", .Str("/canvases.sections.lookup"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => slack.api_match(f) }, { res, mode => distilled.json_body<LookupSectionResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail slack.api_error(found.id, failure)
@@ -207,6 +213,7 @@ pub fn set_access(req: SetAccessRequest) -> SetAccessResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Slack.SetAccess", method: "Canvases/SetAccess", system: "slack-api", attributes: [("url.template", .Str("/canvases.access.set"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => slack.api_match(f) }, { res, mode => distilled.json_body<SetAccessResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail slack.api_error(found.id, failure)

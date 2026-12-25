@@ -27,6 +27,7 @@ pub fn create_rate_limit(req: CreateRateLimitRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Cloudflare.CreateRateLimit", method: "RateLimits/CreateRateLimit", system: "cloudflare-api", attributes: [("url.template", .Str("/zones/{zone_id}/rate_limits")), ("cloudflare.zone_id", .Str(req.zone_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("zone_id", distilled.to_value(req.zone_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -45,6 +46,7 @@ pub fn delete_rate_limit(req: DeleteRateLimitRequest) -> ()
     distilled.push_label(mut target, "rate_limit_id", req.rate_limit_id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Cloudflare.DeleteRateLimit", method: "RateLimits/DeleteRateLimit", system: "cloudflare-api", attributes: [("url.template", .Str("/zones/{zone_id}/rate_limits/{rate_limit_id}")), ("cloudflare.zone_id", .Str(req.zone_id.clone())), ("cloudflare.rate_limit_id", .Str(req.rate_limit_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("zone_id", distilled.to_value(req.zone_id)), ("rate_limit_id", distilled.to_value(req.rate_limit_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -72,6 +74,7 @@ pub fn edit_rate_limit(req: EditRateLimitRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Cloudflare.EditRateLimit", method: "RateLimits/EditRateLimit", system: "cloudflare-api", attributes: [("url.template", .Str("/zones/{zone_id}/rate_limits/{rate_limit_id}")), ("cloudflare.zone_id", .Str(req.zone_id.clone())), ("cloudflare.rate_limit_id", .Str(req.rate_limit_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("zone_id", distilled.to_value(req.zone_id)), ("rate_limit_id", distilled.to_value(req.rate_limit_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -90,6 +93,7 @@ pub fn get_rate_limit(req: GetRateLimitRequest) -> ()
     distilled.push_label(mut target, "rate_limit_id", req.rate_limit_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudflare.GetRateLimit", method: "RateLimits/GetRateLimit", system: "cloudflare-api", attributes: [("url.template", .Str("/zones/{zone_id}/rate_limits/{rate_limit_id}")), ("cloudflare.zone_id", .Str(req.zone_id.clone())), ("cloudflare.rate_limit_id", .Str(req.rate_limit_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("zone_id", distilled.to_value(req.zone_id)), ("rate_limit_id", distilled.to_value(req.rate_limit_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -113,6 +117,7 @@ pub fn list_rate_limits(req: ListRateLimitsRequest) -> ()
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudflare.ListRateLimits", method: "RateLimits/ListRateLimits", system: "cloudflare-api", attributes: [("url.template", .Str("/zones/{zone_id}/rate_limits")), ("cloudflare.zone_id", .Str(req.zone_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("zone_id", distilled.to_value(req.zone_id)), ("page", distilled.told(req.page)), ("per_page", distilled.told(req.per_page))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)

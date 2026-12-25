@@ -23,6 +23,7 @@ pub fn delete_nodes_by_node_firewall_rules_by_pos(req: DeleteNodesByNodeFirewall
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/nodes/{node}/firewall/rules/{pos}")), ("proxmox.node", .Str(req.node.clone()))]
     distilled.set_fact(mut facts, "proxmox.pos", .Int(req.pos))
     let op = described(distilled.Operation { name: "Proxmox.DeleteNodesByNodeFirewallRulesByPos", method: "NodesFirewall/DeleteNodesByNodeFirewallRulesByPos", system: "proxmox-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("digest", distilled.told(req.digest)), ("node", distilled.to_value(req.node)), ("pos", distilled.to_value(req.pos))], [], [], []) }
     match move distilled.execute(op, to, call, { f => proxmox.api_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail proxmox.api_error(found.id, failure)
@@ -39,6 +40,7 @@ pub fn get_nodes_by_node_firewall(req: GetNodesByNodeFirewallRequest) -> Vec<Map
     target.push("/firewall")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Proxmox.GetNodesByNodeFirewall", method: "NodesFirewall/GetNodesByNodeFirewall", system: "proxmox-api", attributes: [("url.template", .Str("/nodes/{node}/firewall")), ("proxmox.node", .Str(req.node.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("node", distilled.to_value(req.node))], [], [], []) }
     match move distilled.execute(op, to, call, { f => proxmox.api_match(f) }, { res, mode => distilled.json_body<Vec<Map<str, std.json.Value>>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail proxmox.api_error(found.id, failure)
@@ -67,6 +69,7 @@ pub fn get_nodes_by_node_firewall_log(req: GetNodesByNodeFirewallLogRequest) -> 
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Proxmox.GetNodesByNodeFirewallLog", method: "NodesFirewall/GetNodesByNodeFirewallLog", system: "proxmox-api", attributes: [("url.template", .Str("/nodes/{node}/firewall/log")), ("proxmox.node", .Str(req.node.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("limit", distilled.told(req.limit)), ("node", distilled.to_value(req.node)), ("since", distilled.told(req.since)), ("start", distilled.told(req.start)), ("until", distilled.told(req.until))], [], [], []) }
     match move distilled.execute(op, to, call, { f => proxmox.api_match(f) }, { res, mode => distilled.json_body<Vec<GetNodesByNodeFirewallLogResultItem>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail proxmox.api_error(found.id, failure)
@@ -83,6 +86,7 @@ pub fn get_nodes_by_node_firewall_options(req: GetNodesByNodeFirewallOptionsRequ
     target.push("/firewall/options")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Proxmox.GetNodesByNodeFirewallOptions", method: "NodesFirewall/GetNodesByNodeFirewallOptions", system: "proxmox-api", attributes: [("url.template", .Str("/nodes/{node}/firewall/options")), ("proxmox.node", .Str(req.node.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("node", distilled.to_value(req.node))], [], [], []) }
     match move distilled.execute(op, to, call, { f => proxmox.api_match(f) }, { res, mode => distilled.json_body<GetNodesByNodeFirewallOptionsResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail proxmox.api_error(found.id, failure)
@@ -99,6 +103,7 @@ pub fn get_nodes_by_node_firewall_rules(req: GetNodesByNodeFirewallRulesRequest)
     target.push("/firewall/rules")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Proxmox.GetNodesByNodeFirewallRules", method: "NodesFirewall/GetNodesByNodeFirewallRules", system: "proxmox-api", attributes: [("url.template", .Str("/nodes/{node}/firewall/rules")), ("proxmox.node", .Str(req.node.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("node", distilled.to_value(req.node))], [], [], []) }
     match move distilled.execute(op, to, call, { f => proxmox.api_match(f) }, { res, mode => distilled.json_body<Vec<GetNodesByNodeFirewallRulesResultItem>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail proxmox.api_error(found.id, failure)
@@ -118,6 +123,7 @@ pub fn get_nodes_by_node_firewall_rules_by_pos(req: GetNodesByNodeFirewallRulesB
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/nodes/{node}/firewall/rules/{pos}")), ("proxmox.node", .Str(req.node.clone()))]
     distilled.set_fact(mut facts, "proxmox.pos", .Int(req.pos))
     let op = described(distilled.Operation { name: "Proxmox.GetNodesByNodeFirewallRulesByPos", method: "NodesFirewall/GetNodesByNodeFirewallRulesByPos", system: "proxmox-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("node", distilled.to_value(req.node)), ("pos", distilled.to_value(req.pos))], [], [], []) }
     match move distilled.execute(op, to, call, { f => proxmox.api_match(f) }, { res, mode => distilled.json_body<GetNodesByNodeFirewallRulesByPosResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail proxmox.api_error(found.id, failure)
@@ -154,6 +160,7 @@ pub fn post_nodes_by_node_firewall_rules(req: PostNodesByNodeFirewallRulesReques
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Proxmox.PostNodesByNodeFirewallRules", method: "NodesFirewall/PostNodesByNodeFirewallRules", system: "proxmox-api", attributes: [("url.template", .Str("/nodes/{node}/firewall/rules")), ("proxmox.node", .Str(req.node.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("node", distilled.to_value(req.node))], [], [], []) }
     match move distilled.execute(op, to, call, { f => proxmox.api_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail proxmox.api_error(found.id, failure)
@@ -212,6 +219,7 @@ pub fn put_nodes_by_node_firewall_options(req: PutNodesByNodeFirewallOptionsRequ
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Proxmox.PutNodesByNodeFirewallOptions", method: "NodesFirewall/PutNodesByNodeFirewallOptions", system: "proxmox-api", attributes: [("url.template", .Str("/nodes/{node}/firewall/options")), ("proxmox.node", .Str(req.node.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("node", distilled.to_value(req.node))], [], [], []) }
     match move distilled.execute(op, to, call, { f => proxmox.api_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail proxmox.api_error(found.id, failure)
@@ -252,6 +260,7 @@ pub fn put_nodes_by_node_firewall_rules_by_pos(req: PutNodesByNodeFirewallRulesB
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/nodes/{node}/firewall/rules/{pos}")), ("proxmox.node", .Str(req.node.clone()))]
     distilled.set_fact(mut facts, "proxmox.pos", .Int(req.pos))
     let op = described(distilled.Operation { name: "Proxmox.PutNodesByNodeFirewallRulesByPos", method: "NodesFirewall/PutNodesByNodeFirewallRulesByPos", system: "proxmox-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("node", distilled.to_value(req.node)), ("pos", distilled.to_value(req.pos))], [], [], []) }
     match move distilled.execute(op, to, call, { f => proxmox.api_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail proxmox.api_error(found.id, failure)

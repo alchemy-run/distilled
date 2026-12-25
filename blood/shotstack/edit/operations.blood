@@ -37,6 +37,7 @@ pub fn create_generate(req: CreateGenerateRequest) -> GenerationResponse
     headers.push(("Idempotency-Key", distilled.idempotency_key(req.idempotency_key)?))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "Shotstack.CreateGenerate", method: "ShotstackEdit/CreateGenerate", system: "shotstack-api", attributes: [("url.template", .Str("/generate"))] })
+    if distilled.Telemetry.verbose() { op.tell([("Idempotency-Key", distilled.told(req.idempotency_key))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_generate_match(f) }, { res, mode => distilled.json_body<GenerationResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -75,6 +76,7 @@ pub fn create_generate_quote(req: CreateGenerateQuoteRequest) -> GenerationQuote
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Shotstack.CreateGenerateQuote", method: "ShotstackEdit/CreateGenerateQuote", system: "shotstack-api", attributes: [("url.template", .Str("/generate/quote"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_generate_quote_match(f) }, { res, mode => distilled.json_body<GenerationQuote>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -111,6 +113,7 @@ pub fn create_render(req: CreateRenderRequest) -> QueuedResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Shotstack.CreateRender", method: "ShotstackEdit/CreateRender", system: "shotstack-api", attributes: [("url.template", .Str("/render"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => shotstack.api_match(f) }, { res, mode => distilled.json_body<QueuedResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail shotstack.api_error(found.id, failure)
@@ -135,6 +138,7 @@ pub fn create_template(req: CreateTemplateRequest) -> TemplateResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Shotstack.CreateTemplate", method: "ShotstackEdit/CreateTemplate", system: "shotstack-api", attributes: [("url.template", .Str("/templates"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => shotstack.api_match(f) }, { res, mode => distilled.json_body<TemplateResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail shotstack.api_error(found.id, failure)
@@ -158,6 +162,7 @@ pub fn create_template_render(req: CreateTemplateRenderRequest) -> QueuedRespons
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Shotstack.CreateTemplateRender", method: "ShotstackEdit/CreateTemplateRender", system: "shotstack-api", attributes: [("url.template", .Str("/templates/render"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => shotstack.api_match(f) }, { res, mode => distilled.json_body<QueuedResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail shotstack.api_error(found.id, failure)
@@ -174,6 +179,7 @@ pub fn delete_template(req: DeleteTemplateRequest) -> ()
     distilled.push_label(mut target, "id", req.id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Shotstack.DeleteTemplate", method: "ShotstackEdit/DeleteTemplate", system: "shotstack-api", attributes: [("url.template", .Str("/templates/{id}")), ("shotstack.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => shotstack.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail shotstack.api_error(found.id, failure)
@@ -196,6 +202,7 @@ pub fn get_generate(req: GetGenerateRequest) -> GenerationResponse
     distilled.push_label(mut target, "id", req.id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Shotstack.GetGenerate", method: "ShotstackEdit/GetGenerate", system: "shotstack-api", attributes: [("url.template", .Str("/generate/{id}")), ("shotstack.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_generate_match(f) }, { res, mode => distilled.json_body<GenerationResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -221,6 +228,7 @@ pub fn get_model(req: GetModelRequest) -> GenerationModel
     distilled.push_label(mut target, "id", req.id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Shotstack.GetModel", method: "ShotstackEdit/GetModel", system: "shotstack-api", attributes: [("url.template", .Str("/models/{id}")), ("shotstack.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_model_match(f) }, { res, mode => distilled.json_body<GenerationModel>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -249,6 +257,7 @@ pub fn get_models(req: GetModelsRequest) -> GenerationModelListResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Shotstack.GetModels", method: "ShotstackEdit/GetModels", system: "shotstack-api", attributes: [("url.template", .Str("/models"))] })
+    if distilled.Telemetry.verbose() { op.tell([("expand", distilled.told(req.expand))], [], [], []) }
     match move distilled.execute(op, to, call, { f => shotstack.api_match(f) }, { res, mode => distilled.json_body<GenerationModelListResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail shotstack.api_error(found.id, failure)
@@ -271,6 +280,7 @@ pub fn get_render(req: GetRenderRequest) -> RenderResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Shotstack.GetRender", method: "ShotstackEdit/GetRender", system: "shotstack-api", attributes: [("url.template", .Str("/render/{id}")), ("shotstack.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("data", distilled.told(req.data)), ("merged", distilled.told(req.merged))], [], [], []) }
     match move distilled.execute(op, to, call, { f => shotstack.api_match(f) }, { res, mode => distilled.json_body<RenderResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail shotstack.api_error(found.id, failure)
@@ -287,6 +297,7 @@ pub fn get_template(req: GetTemplateRequest) -> TemplateDataResponse
     distilled.push_label(mut target, "id", req.id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Shotstack.GetTemplate", method: "ShotstackEdit/GetTemplate", system: "shotstack-api", attributes: [("url.template", .Str("/templates/{id}")), ("shotstack.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => shotstack.api_match(f) }, { res, mode => distilled.json_body<TemplateDataResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail shotstack.api_error(found.id, failure)
@@ -302,6 +313,7 @@ pub fn get_templates(req: GetTemplatesRequest) -> TemplateListResponse
     let target: str = "/templates"
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Shotstack.GetTemplates", method: "ShotstackEdit/GetTemplates", system: "shotstack-api", attributes: [("url.template", .Str("/templates"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => shotstack.api_match(f) }, { res, mode => distilled.json_body<TemplateListResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail shotstack.api_error(found.id, failure)
@@ -320,6 +332,7 @@ pub fn probe(req: ProbeRequest) -> ProbeResponse
     distilled.push_label(mut target, "url", req.url)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Shotstack.Probe", method: "ShotstackEdit/Probe", system: "shotstack-api", attributes: [("url.template", .Str("/probe/{url}")), ("shotstack.url", .Str(req.url.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("url", distilled.to_value(req.url))], [], [], []) }
     match move distilled.execute(op, to, call, { f => shotstack.api_match(f) }, { res, mode => distilled.json_body<ProbeResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail shotstack.api_error(found.id, failure)
@@ -343,6 +356,7 @@ pub fn put_template(req: PutTemplateRequest) -> TemplateUpdateResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Shotstack.PutTemplate", method: "ShotstackEdit/PutTemplate", system: "shotstack-api", attributes: [("url.template", .Str("/templates/{id}")), ("shotstack.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => shotstack.api_match(f) }, { res, mode => distilled.json_body<TemplateUpdateResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail shotstack.api_error(found.id, failure)

@@ -39,6 +39,7 @@ pub fn features_get_values(req: FeaturesGetValuesRequest) -> UsersUserFeaturesGe
     }
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "Dropbox.FeaturesGetValues", method: "Users/FeaturesGetValues", system: "dropbox-api", attributes: [("url.template", .Str("/2/users/features/get_values"))] })
+    if distilled.Telemetry.verbose() { op.tell([("Dropbox-API-Select-User", distilled.told(req.dropbox_api_select_user)), ("Dropbox-API-Path-Root", distilled.told(req.dropbox_api_path_root))], [], [], []) }
     match move distilled.execute(op, to, call, { f => features_get_values_match(f) }, { res, mode => distilled.json_body<UsersUserFeaturesGetValuesBatchResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -82,6 +83,7 @@ pub fn get_account(req: GetAccountRequest) -> GetAccountResponse
     }
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "Dropbox.GetAccount", method: "Users/GetAccount", system: "dropbox-api", attributes: [("url.template", .Str("/2/users/get_account"))] })
+    if distilled.Telemetry.verbose() { op.tell([("Dropbox-API-Select-User", distilled.told(req.dropbox_api_select_user)), ("Dropbox-API-Path-Root", distilled.told(req.dropbox_api_path_root))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_account_match(f) }, { res, mode => distilled.json_body<GetAccountResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -125,6 +127,7 @@ pub fn get_account_batch(req: GetAccountBatchRequest) -> Vec<UsersBasicAccount>
     }
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "Dropbox.GetAccountBatch", method: "Users/GetAccountBatch", system: "dropbox-api", attributes: [("url.template", .Str("/2/users/get_account_batch"))] })
+    if distilled.Telemetry.verbose() { op.tell([("Dropbox-API-Select-User", distilled.told(req.dropbox_api_select_user)), ("Dropbox-API-Path-Root", distilled.told(req.dropbox_api_path_root))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_account_batch_match(f) }, { res, mode => distilled.json_body<Vec<UsersBasicAccount>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -167,6 +170,7 @@ pub fn get_current_account(req: GetCurrentAccountRequest) -> GetCurrentAccountRe
     }
     let call = distilled.Call { method: http.Method.Post, target, headers }
     let op = described(distilled.Operation { name: "Dropbox.GetCurrentAccount", method: "Users/GetCurrentAccount", system: "dropbox-api", attributes: [("url.template", .Str("/2/users/get_current_account"))] })
+    if distilled.Telemetry.verbose() { op.tell([("Dropbox-API-Select-User", distilled.told(req.dropbox_api_select_user)), ("Dropbox-API-Select-Admin", distilled.told(req.dropbox_api_select_admin)), ("Dropbox-API-Path-Root", distilled.told(req.dropbox_api_path_root))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_current_account_match(f) }, { res, mode => distilled.json_body<GetCurrentAccountResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -204,6 +208,7 @@ pub fn get_space_usage(req: GetSpaceUsageRequest) -> UsersSpaceUsage
     }
     let call = distilled.Call { method: http.Method.Post, target, headers }
     let op = described(distilled.Operation { name: "Dropbox.GetSpaceUsage", method: "Users/GetSpaceUsage", system: "dropbox-api", attributes: [("url.template", .Str("/2/users/get_space_usage"))] })
+    if distilled.Telemetry.verbose() { op.tell([("Dropbox-API-Select-User", distilled.told(req.dropbox_api_select_user)), ("Dropbox-API-Path-Root", distilled.told(req.dropbox_api_path_root))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_space_usage_match(f) }, { res, mode => distilled.json_body<UsersSpaceUsage>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

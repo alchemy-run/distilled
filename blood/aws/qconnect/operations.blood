@@ -42,6 +42,7 @@ pub fn activate_message_template(req: ActivateMessageTemplateRequest) -> Activat
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "QConnect.ActivateMessageTemplate", method: "QConnect/ActivateMessageTemplate", system: "aws-api", attributes: [("url.template", .Str("/knowledgeBases/{knowledgeBaseId}/messageTemplates/{messageTemplateId}/activate"))] })
+    if distilled.Telemetry.verbose() { op.tell([("knowledgeBaseId", distilled.to_value(req.knowledge_base_id)), ("messageTemplateId", distilled.to_value(req.message_template_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => activate_message_template_match(f) }, { res, mode => distilled.json_body<ActivateMessageTemplateResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -95,6 +96,7 @@ pub fn create_ai_agent(req: CreateAIAgentRequest) -> CreateAIAgentResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "QConnect.CreateAIAgent", method: "QConnect/CreateAIAgent", system: "aws-api", attributes: [("url.template", .Str("/assistants/{assistantId}/aiagents"))] })
+    if distilled.Telemetry.verbose() { op.tell([("assistantId", distilled.to_value(req.assistant_id))], ["annotations", "description", "inputSchema", "inputSchemas", "instruction", "key", "outputFilters", "outputSchema", "outputSchemas", "overrideInputValues", "suggestedMessages", "title"], ["annotations", "description", "inputSchema", "inputSchemas", "instruction", "key", "outputFilters", "outputSchema", "outputSchemas", "overrideInputValues", "suggestedMessages", "title"], []) }
     match move distilled.execute(op, to, call, { f => create_ai_agent_match(f) }, { res, mode => distilled.json_body<CreateAIAgentResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -147,6 +149,7 @@ pub fn create_ai_agent_version(req: CreateAIAgentVersionRequest) -> CreateAIAgen
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "QConnect.CreateAIAgentVersion", method: "QConnect/CreateAIAgentVersion", system: "aws-api", attributes: [("url.template", .Str("/assistants/{assistantId}/aiagents/{aiAgentId}/versions"))] })
+    if distilled.Telemetry.verbose() { op.tell([("assistantId", distilled.to_value(req.assistant_id)), ("aiAgentId", distilled.to_value(req.ai_agent_id))], [], ["annotations", "description", "inputSchema", "inputSchemas", "instruction", "key", "outputFilters", "outputSchema", "outputSchemas", "overrideInputValues", "suggestedMessages", "title"], []) }
     match move distilled.execute(op, to, call, { f => create_ai_agent_version_match(f) }, { res, mode => distilled.json_body<CreateAIAgentVersionResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -207,6 +210,7 @@ pub fn create_ai_guardrail(req: CreateAIGuardrailRequest) -> CreateAIGuardrailRe
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "QConnect.CreateAIGuardrail", method: "QConnect/CreateAIGuardrail", system: "aws-api", attributes: [("url.template", .Str("/assistants/{assistantId}/aiguardrails"))] })
+    if distilled.Telemetry.verbose() { op.tell([("assistantId", distilled.to_value(req.assistant_id))], ["action", "blockedInputMessaging", "blockedOutputsMessaging", "definition", "description", "examples", "inputStrength", "name", "outputStrength", "pattern", "text", "threshold", "type"], ["action", "blockedInputMessaging", "blockedOutputsMessaging", "definition", "description", "examples", "inputStrength", "name", "outputStrength", "pattern", "text", "threshold", "type"], []) }
     match move distilled.execute(op, to, call, { f => create_ai_guardrail_match(f) }, { res, mode => distilled.json_body<CreateAIGuardrailResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -259,6 +263,7 @@ pub fn create_ai_guardrail_version(req: CreateAIGuardrailVersionRequest) -> Crea
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "QConnect.CreateAIGuardrailVersion", method: "QConnect/CreateAIGuardrailVersion", system: "aws-api", attributes: [("url.template", .Str("/assistants/{assistantId}/aiguardrails/{aiGuardrailId}/versions"))] })
+    if distilled.Telemetry.verbose() { op.tell([("assistantId", distilled.to_value(req.assistant_id)), ("aiGuardrailId", distilled.to_value(req.ai_guardrail_id))], [], ["action", "blockedInputMessaging", "blockedOutputsMessaging", "definition", "description", "examples", "inputStrength", "name", "outputStrength", "pattern", "text", "threshold", "type"], []) }
     match move distilled.execute(op, to, call, { f => create_ai_guardrail_version_match(f) }, { res, mode => distilled.json_body<CreateAIGuardrailVersionResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -318,6 +323,7 @@ pub fn create_ai_prompt(req: CreateAIPromptRequest) -> CreateAIPromptResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "QConnect.CreateAIPrompt", method: "QConnect/CreateAIPrompt", system: "aws-api", attributes: [("url.template", .Str("/assistants/{assistantId}/aiprompts"))] })
+    if distilled.Telemetry.verbose() { op.tell([("assistantId", distilled.to_value(req.assistant_id))], ["maxTokensToSample", "temperature", "text", "topK", "topP"], ["maxTokensToSample", "temperature", "text", "topK", "topP"], []) }
     match move distilled.execute(op, to, call, { f => create_ai_prompt_match(f) }, { res, mode => distilled.json_body<CreateAIPromptResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -370,6 +376,7 @@ pub fn create_ai_prompt_version(req: CreateAIPromptVersionRequest) -> CreateAIPr
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "QConnect.CreateAIPromptVersion", method: "QConnect/CreateAIPromptVersion", system: "aws-api", attributes: [("url.template", .Str("/assistants/{assistantId}/aiprompts/{aiPromptId}/versions"))] })
+    if distilled.Telemetry.verbose() { op.tell([("assistantId", distilled.to_value(req.assistant_id)), ("aiPromptId", distilled.to_value(req.ai_prompt_id))], [], ["maxTokensToSample", "temperature", "text", "topK", "topP"], []) }
     match move distilled.execute(op, to, call, { f => create_ai_prompt_version_match(f) }, { res, mode => distilled.json_body<CreateAIPromptVersionResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -420,6 +427,7 @@ pub fn create_assistant(req: CreateAssistantRequest) -> CreateAssistantResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "QConnect.CreateAssistant", method: "QConnect/CreateAssistant", system: "aws-api", attributes: [("url.template", .Str("/assistants"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_assistant_match(f) }, { res, mode => distilled.json_body<CreateAssistantResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -470,6 +478,7 @@ pub fn create_assistant_association(req: CreateAssistantAssociationRequest) -> C
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "QConnect.CreateAssistantAssociation", method: "QConnect/CreateAssistantAssociation", system: "aws-api", attributes: [("url.template", .Str("/assistants/{assistantId}/associations"))] })
+    if distilled.Telemetry.verbose() { op.tell([("assistantId", distilled.to_value(req.assistant_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_assistant_association_match(f) }, { res, mode => distilled.json_body<CreateAssistantAssociationResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -525,6 +534,7 @@ pub fn create_content(req: CreateContentRequest) -> CreateContentResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "QConnect.CreateContent", method: "QConnect/CreateContent", system: "aws-api", attributes: [("url.template", .Str("/knowledgeBases/{knowledgeBaseId}/contents"))] })
+    if distilled.Telemetry.verbose() { op.tell([("knowledgeBaseId", distilled.to_value(req.knowledge_base_id))], [], ["url"], []) }
     match move distilled.execute(op, to, call, { f => create_content_match(f) }, { res, mode => distilled.json_body<CreateContentResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -591,6 +601,7 @@ pub fn create_content_association(req: CreateContentAssociationRequest) -> Creat
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "QConnect.CreateContentAssociation", method: "QConnect/CreateContentAssociation", system: "aws-api", attributes: [("url.template", .Str("/knowledgeBases/{knowledgeBaseId}/contents/{contentId}/associations"))] })
+    if distilled.Telemetry.verbose() { op.tell([("knowledgeBaseId", distilled.to_value(req.knowledge_base_id)), ("contentId", distilled.to_value(req.content_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_content_association_match(f) }, { res, mode => distilled.json_body<CreateContentAssociationResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -657,6 +668,7 @@ pub fn create_knowledge_base(req: CreateKnowledgeBaseRequest) -> CreateKnowledge
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "QConnect.CreateKnowledgeBase", method: "QConnect/CreateKnowledgeBase", system: "aws-api", attributes: [("url.template", .Str("/knowledgeBases"))] })
+    if distilled.Telemetry.verbose() { op.tell([], ["exclusionFilters", "inclusionFilters"], ["exclusionFilters", "inclusionFilters"], []) }
     match move distilled.execute(op, to, call, { f => create_knowledge_base_match(f) }, { res, mode => distilled.json_body<CreateKnowledgeBaseResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -714,6 +726,7 @@ pub fn create_message_template(req: CreateMessageTemplateRequest) -> CreateMessa
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "QConnect.CreateMessageTemplate", method: "QConnect/CreateMessageTemplate", system: "aws-api", attributes: [("url.template", .Str("/knowledgeBases/{knowledgeBaseId}/messageTemplates"))] })
+    if distilled.Telemetry.verbose() { op.tell([("knowledgeBaseId", distilled.to_value(req.knowledge_base_id))], ["accountNumber", "additionalInformation", "address", "address1", "address2", "address3", "address4", "attributes", "billingAddress1", "billingAddress2", "billingAddress3", "billingAddress4", "billingCity", "billingCountry", "billingCounty", "billingPostalCode", "billingProvince", "billingState", "birthDate", "businessEmailAddress", "businessName", "businessPhoneNumber", "calculatedAttributes", "caseAttributes", "category", "city", "code", "content", "country", "county", "createdAt", "criteria", "custom", "customAttributes", "description", "emailAddress", "firstName", "gender", "homePhoneNumber", "id", "imageIconUrl", "imageLink", "imageUrl", "lastName", "link", "mailingAddress1", "mailingAddress2", "mailingAddress3", "mailingAddress4", "mailingCity", "mailingCountry", "mailingCounty", "mailingPostalCode", "mailingProvince", "mailingState", "mediaUrl", "middleName", "mobilePhoneNumber", "name", "partyType", "phoneNumber", "postalCode", "price", "profileARN", "profileId", "province", "score", "shippingAddress1", "shippingAddress2", "shippingAddress3", "shippingAddress4", "shippingCity", "shippingCountry", "shippingCounty", "shippingPostalCode", "shippingProvince", "shippingState", "smallImageIconUrl", "sound", "state", "subject", "title", "type", "updatedAt", "url", "value", "values"], ["accountNumber", "additionalInformation", "address", "address1", "address2", "address3", "address4", "attributes", "billingAddress1", "billingAddress2", "billingAddress3", "billingAddress4", "billingCity", "billingCountry", "billingCounty", "billingPostalCode", "billingProvince", "billingState", "birthDate", "businessEmailAddress", "businessName", "businessPhoneNumber", "calculatedAttributes", "caseAttributes", "category", "channel", "city", "code", "content", "country", "county", "createdAt", "criteria", "custom", "customAttributes", "description", "emailAddress", "firstName", "gender", "homePhoneNumber", "id", "imageIconUrl", "imageLink", "imageUrl", "lastName", "link", "mailingAddress1", "mailingAddress2", "mailingAddress3", "mailingAddress4", "mailingCity", "mailingCountry", "mailingCounty", "mailingPostalCode", "mailingProvince", "mailingState", "mediaUrl", "middleName", "mobilePhoneNumber", "name", "partyType", "phoneNumber", "postalCode", "price", "profileARN", "profileId", "province", "score", "shippingAddress1", "shippingAddress2", "shippingAddress3", "shippingAddress4", "shippingCity", "shippingCountry", "shippingCounty", "shippingPostalCode", "shippingProvince", "shippingState", "smallImageIconUrl", "sound", "state", "statusReason", "subject", "title", "type", "updatedAt", "url", "value", "values"], []) }
     match move distilled.execute(op, to, call, { f => create_message_template_match(f) }, { res, mode => distilled.json_body<CreateMessageTemplateResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -770,6 +783,7 @@ pub fn create_message_template_attachment(req: CreateMessageTemplateAttachmentRe
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "QConnect.CreateMessageTemplateAttachment", method: "QConnect/CreateMessageTemplateAttachment", system: "aws-api", attributes: [("url.template", .Str("/knowledgeBases/{knowledgeBaseId}/messageTemplates/{messageTemplateId}/attachments"))] })
+    if distilled.Telemetry.verbose() { op.tell([("knowledgeBaseId", distilled.to_value(req.knowledge_base_id)), ("messageTemplateId", distilled.to_value(req.message_template_id))], ["body", "name"], ["name", "url"], []) }
     match move distilled.execute(op, to, call, { f => create_message_template_attachment_match(f) }, { res, mode => distilled.json_body<CreateMessageTemplateAttachmentResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -826,6 +840,7 @@ pub fn create_message_template_version(req: CreateMessageTemplateVersionRequest)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "QConnect.CreateMessageTemplateVersion", method: "QConnect/CreateMessageTemplateVersion", system: "aws-api", attributes: [("url.template", .Str("/knowledgeBases/{knowledgeBaseId}/messageTemplates/{messageTemplateId}/versions"))] })
+    if distilled.Telemetry.verbose() { op.tell([("knowledgeBaseId", distilled.to_value(req.knowledge_base_id)), ("messageTemplateId", distilled.to_value(req.message_template_id))], [], ["accountNumber", "additionalInformation", "address", "address1", "address2", "address3", "address4", "attributes", "billingAddress1", "billingAddress2", "billingAddress3", "billingAddress4", "billingCity", "billingCountry", "billingCounty", "billingPostalCode", "billingProvince", "billingState", "birthDate", "businessEmailAddress", "businessName", "businessPhoneNumber", "calculatedAttributes", "caseAttributes", "category", "channel", "city", "code", "content", "country", "county", "createdAt", "criteria", "custom", "customAttributes", "description", "emailAddress", "firstName", "gender", "homePhoneNumber", "id", "imageIconUrl", "imageLink", "imageUrl", "lastName", "link", "mailingAddress1", "mailingAddress2", "mailingAddress3", "mailingAddress4", "mailingCity", "mailingCountry", "mailingCounty", "mailingPostalCode", "mailingProvince", "mailingState", "mediaUrl", "middleName", "mobilePhoneNumber", "name", "partyType", "phoneNumber", "postalCode", "price", "profileARN", "profileId", "province", "score", "shippingAddress1", "shippingAddress2", "shippingAddress3", "shippingAddress4", "shippingCity", "shippingCountry", "shippingCounty", "shippingPostalCode", "shippingProvince", "shippingState", "smallImageIconUrl", "sound", "state", "statusReason", "subject", "title", "type", "updatedAt", "url", "value", "values"], []) }
     match move distilled.execute(op, to, call, { f => create_message_template_version_match(f) }, { res, mode => distilled.json_body<CreateMessageTemplateVersionResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -884,6 +899,7 @@ pub fn create_quick_response(req: CreateQuickResponseRequest) -> CreateQuickResp
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "QConnect.CreateQuickResponse", method: "QConnect/CreateQuickResponse", system: "aws-api", attributes: [("url.template", .Str("/knowledgeBases/{knowledgeBaseId}/quickResponses"))] })
+    if distilled.Telemetry.verbose() { op.tell([("knowledgeBaseId", distilled.to_value(req.knowledge_base_id))], ["channels", "content", "criteria", "values"], ["channels", "content", "criteria", "values"], []) }
     match move distilled.execute(op, to, call, { f => create_quick_response_match(f) }, { res, mode => distilled.json_body<CreateQuickResponseResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -942,6 +958,7 @@ pub fn create_session(req: CreateSessionRequest) -> CreateSessionResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "QConnect.CreateSession", method: "QConnect/CreateSession", system: "aws-api", attributes: [("url.template", .Str("/assistants/{assistantId}/sessions"))] })
+    if distilled.Telemetry.verbose() { op.tell([("assistantId", distilled.to_value(req.assistant_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_session_match(f) }, { res, mode => distilled.json_body<CreateSessionResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -989,6 +1006,7 @@ pub fn deactivate_message_template(req: DeactivateMessageTemplateRequest) -> Dea
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "QConnect.DeactivateMessageTemplate", method: "QConnect/DeactivateMessageTemplate", system: "aws-api", attributes: [("url.template", .Str("/knowledgeBases/{knowledgeBaseId}/messageTemplates/{messageTemplateId}/deactivate"))] })
+    if distilled.Telemetry.verbose() { op.tell([("knowledgeBaseId", distilled.to_value(req.knowledge_base_id)), ("messageTemplateId", distilled.to_value(req.message_template_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => deactivate_message_template_match(f) }, { res, mode => distilled.json_body<DeactivateMessageTemplateResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1026,6 +1044,7 @@ pub fn delete_ai_agent(req: DeleteAIAgentRequest) -> ()
     distilled.push_label(mut target, "aiAgentId", req.ai_agent_id)?
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "QConnect.DeleteAIAgent", method: "QConnect/DeleteAIAgent", system: "aws-api", attributes: [("url.template", .Str("/assistants/{assistantId}/aiagents/{aiAgentId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("assistantId", distilled.to_value(req.assistant_id)), ("aiAgentId", distilled.to_value(req.ai_agent_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_ai_agent_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1067,6 +1086,7 @@ pub fn delete_ai_agent_version(req: DeleteAIAgentVersionRequest) -> ()
     distilled.push_label(mut target, "versionNumber", "${req.version_number}")?
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "QConnect.DeleteAIAgentVersion", method: "QConnect/DeleteAIAgentVersion", system: "aws-api", attributes: [("url.template", .Str("/assistants/{assistantId}/aiagents/{aiAgentId}/versions/{versionNumber}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("assistantId", distilled.to_value(req.assistant_id)), ("aiAgentId", distilled.to_value(req.ai_agent_id)), ("versionNumber", distilled.to_value(req.version_number))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_ai_agent_version_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1107,6 +1127,7 @@ pub fn delete_ai_guardrail(req: DeleteAIGuardrailRequest) -> ()
     distilled.push_label(mut target, "aiGuardrailId", req.ai_guardrail_id)?
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "QConnect.DeleteAIGuardrail", method: "QConnect/DeleteAIGuardrail", system: "aws-api", attributes: [("url.template", .Str("/assistants/{assistantId}/aiguardrails/{aiGuardrailId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("assistantId", distilled.to_value(req.assistant_id)), ("aiGuardrailId", distilled.to_value(req.ai_guardrail_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_ai_guardrail_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1149,6 +1170,7 @@ pub fn delete_ai_guardrail_version(req: DeleteAIGuardrailVersionRequest) -> ()
     distilled.push_label(mut target, "versionNumber", "${req.version_number}")?
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "QConnect.DeleteAIGuardrailVersion", method: "QConnect/DeleteAIGuardrailVersion", system: "aws-api", attributes: [("url.template", .Str("/assistants/{assistantId}/aiguardrails/{aiGuardrailId}/versions/{versionNumber}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("assistantId", distilled.to_value(req.assistant_id)), ("aiGuardrailId", distilled.to_value(req.ai_guardrail_id)), ("versionNumber", distilled.to_value(req.version_number))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_ai_guardrail_version_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1187,6 +1209,7 @@ pub fn delete_ai_prompt(req: DeleteAIPromptRequest) -> ()
     distilled.push_label(mut target, "aiPromptId", req.ai_prompt_id)?
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "QConnect.DeleteAIPrompt", method: "QConnect/DeleteAIPrompt", system: "aws-api", attributes: [("url.template", .Str("/assistants/{assistantId}/aiprompts/{aiPromptId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("assistantId", distilled.to_value(req.assistant_id)), ("aiPromptId", distilled.to_value(req.ai_prompt_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_ai_prompt_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1228,6 +1251,7 @@ pub fn delete_ai_prompt_version(req: DeleteAIPromptVersionRequest) -> ()
     distilled.push_label(mut target, "versionNumber", "${req.version_number}")?
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "QConnect.DeleteAIPromptVersion", method: "QConnect/DeleteAIPromptVersion", system: "aws-api", attributes: [("url.template", .Str("/assistants/{assistantId}/aiprompts/{aiPromptId}/versions/{versionNumber}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("assistantId", distilled.to_value(req.assistant_id)), ("aiPromptId", distilled.to_value(req.ai_prompt_id)), ("versionNumber", distilled.to_value(req.version_number))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_ai_prompt_version_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1264,6 +1288,7 @@ pub fn delete_assistant(req: DeleteAssistantRequest) -> ()
     distilled.push_label(mut target, "assistantId", req.assistant_id)?
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "QConnect.DeleteAssistant", method: "QConnect/DeleteAssistant", system: "aws-api", attributes: [("url.template", .Str("/assistants/{assistantId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("assistantId", distilled.to_value(req.assistant_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_assistant_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1300,6 +1325,7 @@ pub fn delete_assistant_association(req: DeleteAssistantAssociationRequest) -> (
     distilled.push_label(mut target, "assistantAssociationId", req.assistant_association_id)?
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "QConnect.DeleteAssistantAssociation", method: "QConnect/DeleteAssistantAssociation", system: "aws-api", attributes: [("url.template", .Str("/assistants/{assistantId}/associations/{assistantAssociationId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("assistantAssociationId", distilled.to_value(req.assistant_association_id)), ("assistantId", distilled.to_value(req.assistant_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_assistant_association_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1338,6 +1364,7 @@ pub fn delete_content(req: DeleteContentRequest) -> ()
     distilled.push_label(mut target, "contentId", req.content_id)?
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "QConnect.DeleteContent", method: "QConnect/DeleteContent", system: "aws-api", attributes: [("url.template", .Str("/knowledgeBases/{knowledgeBaseId}/contents/{contentId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("knowledgeBaseId", distilled.to_value(req.knowledge_base_id)), ("contentId", distilled.to_value(req.content_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_content_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1381,6 +1408,7 @@ pub fn delete_content_association(req: DeleteContentAssociationRequest) -> ()
     distilled.push_label(mut target, "contentAssociationId", req.content_association_id)?
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "QConnect.DeleteContentAssociation", method: "QConnect/DeleteContentAssociation", system: "aws-api", attributes: [("url.template", .Str("/knowledgeBases/{knowledgeBaseId}/contents/{contentId}/associations/{contentAssociationId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("knowledgeBaseId", distilled.to_value(req.knowledge_base_id)), ("contentId", distilled.to_value(req.content_id)), ("contentAssociationId", distilled.to_value(req.content_association_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_content_association_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1419,6 +1447,7 @@ pub fn delete_import_job(req: DeleteImportJobRequest) -> ()
     distilled.push_label(mut target, "importJobId", req.import_job_id)?
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "QConnect.DeleteImportJob", method: "QConnect/DeleteImportJob", system: "aws-api", attributes: [("url.template", .Str("/knowledgeBases/{knowledgeBaseId}/importJobs/{importJobId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("knowledgeBaseId", distilled.to_value(req.knowledge_base_id)), ("importJobId", distilled.to_value(req.import_job_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_import_job_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1465,6 +1494,7 @@ pub fn delete_knowledge_base(req: DeleteKnowledgeBaseRequest) -> ()
     distilled.push_label(mut target, "knowledgeBaseId", req.knowledge_base_id)?
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "QConnect.DeleteKnowledgeBase", method: "QConnect/DeleteKnowledgeBase", system: "aws-api", attributes: [("url.template", .Str("/knowledgeBases/{knowledgeBaseId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("knowledgeBaseId", distilled.to_value(req.knowledge_base_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_knowledge_base_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1506,6 +1536,7 @@ pub fn delete_message_template(req: DeleteMessageTemplateRequest) -> ()
     distilled.push_label(mut target, "messageTemplateId", req.message_template_id)?
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "QConnect.DeleteMessageTemplate", method: "QConnect/DeleteMessageTemplate", system: "aws-api", attributes: [("url.template", .Str("/knowledgeBases/{knowledgeBaseId}/messageTemplates/{messageTemplateId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("knowledgeBaseId", distilled.to_value(req.knowledge_base_id)), ("messageTemplateId", distilled.to_value(req.message_template_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_message_template_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1547,6 +1578,7 @@ pub fn delete_message_template_attachment(req: DeleteMessageTemplateAttachmentRe
     distilled.push_label(mut target, "attachmentId", req.attachment_id)?
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "QConnect.DeleteMessageTemplateAttachment", method: "QConnect/DeleteMessageTemplateAttachment", system: "aws-api", attributes: [("url.template", .Str("/knowledgeBases/{knowledgeBaseId}/messageTemplates/{messageTemplateId}/attachments/{attachmentId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("knowledgeBaseId", distilled.to_value(req.knowledge_base_id)), ("messageTemplateId", distilled.to_value(req.message_template_id)), ("attachmentId", distilled.to_value(req.attachment_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_message_template_attachment_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1584,6 +1616,7 @@ pub fn delete_quick_response(req: DeleteQuickResponseRequest) -> ()
     distilled.push_label(mut target, "quickResponseId", req.quick_response_id)?
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "QConnect.DeleteQuickResponse", method: "QConnect/DeleteQuickResponse", system: "aws-api", attributes: [("url.template", .Str("/knowledgeBases/{knowledgeBaseId}/quickResponses/{quickResponseId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("knowledgeBaseId", distilled.to_value(req.knowledge_base_id)), ("quickResponseId", distilled.to_value(req.quick_response_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_quick_response_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1620,6 +1653,7 @@ pub fn get_ai_agent(req: GetAIAgentRequest) -> GetAIAgentResponse
     distilled.push_label(mut target, "aiAgentId", req.ai_agent_id)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "QConnect.GetAIAgent", method: "QConnect/GetAIAgent", system: "aws-api", attributes: [("url.template", .Str("/assistants/{assistantId}/aiagents/{aiAgentId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("assistantId", distilled.to_value(req.assistant_id)), ("aiAgentId", distilled.to_value(req.ai_agent_id))], [], ["annotations", "description", "inputSchema", "inputSchemas", "instruction", "key", "outputFilters", "outputSchema", "outputSchemas", "overrideInputValues", "suggestedMessages", "title"], []) }
     match move distilled.execute(op, to, call, { f => get_ai_agent_match(f) }, { res, mode => distilled.json_body<GetAIAgentResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1657,6 +1691,7 @@ pub fn get_ai_guardrail(req: GetAIGuardrailRequest) -> GetAIGuardrailResponse
     distilled.push_label(mut target, "aiGuardrailId", req.ai_guardrail_id)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "QConnect.GetAIGuardrail", method: "QConnect/GetAIGuardrail", system: "aws-api", attributes: [("url.template", .Str("/assistants/{assistantId}/aiguardrails/{aiGuardrailId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("assistantId", distilled.to_value(req.assistant_id)), ("aiGuardrailId", distilled.to_value(req.ai_guardrail_id))], [], ["action", "blockedInputMessaging", "blockedOutputsMessaging", "definition", "description", "examples", "inputStrength", "name", "outputStrength", "pattern", "text", "threshold", "type"], []) }
     match move distilled.execute(op, to, call, { f => get_ai_guardrail_match(f) }, { res, mode => distilled.json_body<GetAIGuardrailResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1694,6 +1729,7 @@ pub fn get_ai_prompt(req: GetAIPromptRequest) -> GetAIPromptResponse
     distilled.push_label(mut target, "aiPromptId", req.ai_prompt_id)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "QConnect.GetAIPrompt", method: "QConnect/GetAIPrompt", system: "aws-api", attributes: [("url.template", .Str("/assistants/{assistantId}/aiprompts/{aiPromptId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("assistantId", distilled.to_value(req.assistant_id)), ("aiPromptId", distilled.to_value(req.ai_prompt_id))], [], ["maxTokensToSample", "temperature", "text", "topK", "topP"], []) }
     match move distilled.execute(op, to, call, { f => get_ai_prompt_match(f) }, { res, mode => distilled.json_body<GetAIPromptResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1729,6 +1765,7 @@ pub fn get_assistant(req: GetAssistantRequest) -> GetAssistantResponse
     distilled.push_label(mut target, "assistantId", req.assistant_id)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "QConnect.GetAssistant", method: "QConnect/GetAssistant", system: "aws-api", attributes: [("url.template", .Str("/assistants/{assistantId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("assistantId", distilled.to_value(req.assistant_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_assistant_match(f) }, { res, mode => distilled.json_body<GetAssistantResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1765,6 +1802,7 @@ pub fn get_assistant_association(req: GetAssistantAssociationRequest) -> GetAssi
     distilled.push_label(mut target, "assistantAssociationId", req.assistant_association_id)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "QConnect.GetAssistantAssociation", method: "QConnect/GetAssistantAssociation", system: "aws-api", attributes: [("url.template", .Str("/assistants/{assistantId}/associations/{assistantAssociationId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("assistantAssociationId", distilled.to_value(req.assistant_association_id)), ("assistantId", distilled.to_value(req.assistant_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_assistant_association_match(f) }, { res, mode => distilled.json_body<GetAssistantAssociationResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1801,6 +1839,7 @@ pub fn get_content(req: GetContentRequest) -> GetContentResponse
     distilled.push_label(mut target, "contentId", req.content_id)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "QConnect.GetContent", method: "QConnect/GetContent", system: "aws-api", attributes: [("url.template", .Str("/knowledgeBases/{knowledgeBaseId}/contents/{contentId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("contentId", distilled.to_value(req.content_id)), ("knowledgeBaseId", distilled.to_value(req.knowledge_base_id))], [], ["url"], []) }
     match move distilled.execute(op, to, call, { f => get_content_match(f) }, { res, mode => distilled.json_body<GetContentResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1843,6 +1882,7 @@ pub fn get_content_association(req: GetContentAssociationRequest) -> GetContentA
     distilled.push_label(mut target, "contentAssociationId", req.content_association_id)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "QConnect.GetContentAssociation", method: "QConnect/GetContentAssociation", system: "aws-api", attributes: [("url.template", .Str("/knowledgeBases/{knowledgeBaseId}/contents/{contentId}/associations/{contentAssociationId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("knowledgeBaseId", distilled.to_value(req.knowledge_base_id)), ("contentId", distilled.to_value(req.content_id)), ("contentAssociationId", distilled.to_value(req.content_association_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_content_association_match(f) }, { res, mode => distilled.json_body<GetContentAssociationResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1880,6 +1920,7 @@ pub fn get_content_summary(req: GetContentSummaryRequest) -> GetContentSummaryRe
     target.push("/summary")
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "QConnect.GetContentSummary", method: "QConnect/GetContentSummary", system: "aws-api", attributes: [("url.template", .Str("/knowledgeBases/{knowledgeBaseId}/contents/{contentId}/summary"))] })
+    if distilled.Telemetry.verbose() { op.tell([("contentId", distilled.to_value(req.content_id)), ("knowledgeBaseId", distilled.to_value(req.knowledge_base_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_content_summary_match(f) }, { res, mode => distilled.json_body<GetContentSummaryResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1914,6 +1955,7 @@ pub fn get_import_job(req: GetImportJobRequest) -> GetImportJobResponse
     distilled.push_label(mut target, "importJobId", req.import_job_id)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "QConnect.GetImportJob", method: "QConnect/GetImportJob", system: "aws-api", attributes: [("url.template", .Str("/knowledgeBases/{knowledgeBaseId}/importJobs/{importJobId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("importJobId", distilled.to_value(req.import_job_id)), ("knowledgeBaseId", distilled.to_value(req.knowledge_base_id))], [], ["failedRecordReport", "url"], []) }
     match move distilled.execute(op, to, call, { f => get_import_job_match(f) }, { res, mode => distilled.json_body<GetImportJobResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1947,6 +1989,7 @@ pub fn get_knowledge_base(req: GetKnowledgeBaseRequest) -> GetKnowledgeBaseRespo
     distilled.push_label(mut target, "knowledgeBaseId", req.knowledge_base_id)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "QConnect.GetKnowledgeBase", method: "QConnect/GetKnowledgeBase", system: "aws-api", attributes: [("url.template", .Str("/knowledgeBases/{knowledgeBaseId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("knowledgeBaseId", distilled.to_value(req.knowledge_base_id))], [], ["exclusionFilters", "inclusionFilters"], []) }
     match move distilled.execute(op, to, call, { f => get_knowledge_base_match(f) }, { res, mode => distilled.json_body<GetKnowledgeBaseResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1988,6 +2031,7 @@ pub fn get_message_template(req: GetMessageTemplateRequest) -> GetMessageTemplat
     distilled.push_label(mut target, "messageTemplateId", req.message_template_id)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "QConnect.GetMessageTemplate", method: "QConnect/GetMessageTemplate", system: "aws-api", attributes: [("url.template", .Str("/knowledgeBases/{knowledgeBaseId}/messageTemplates/{messageTemplateId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("messageTemplateId", distilled.to_value(req.message_template_id)), ("knowledgeBaseId", distilled.to_value(req.knowledge_base_id))], [], ["accountNumber", "additionalInformation", "address", "address1", "address2", "address3", "address4", "attributes", "billingAddress1", "billingAddress2", "billingAddress3", "billingAddress4", "billingCity", "billingCountry", "billingCounty", "billingPostalCode", "billingProvince", "billingState", "birthDate", "businessEmailAddress", "businessName", "businessPhoneNumber", "calculatedAttributes", "caseAttributes", "category", "channel", "city", "code", "content", "country", "county", "createdAt", "criteria", "custom", "customAttributes", "description", "emailAddress", "firstName", "gender", "homePhoneNumber", "id", "imageIconUrl", "imageLink", "imageUrl", "lastName", "link", "mailingAddress1", "mailingAddress2", "mailingAddress3", "mailingAddress4", "mailingCity", "mailingCountry", "mailingCounty", "mailingPostalCode", "mailingProvince", "mailingState", "mediaUrl", "middleName", "mobilePhoneNumber", "name", "partyType", "phoneNumber", "postalCode", "price", "profileARN", "profileId", "province", "score", "shippingAddress1", "shippingAddress2", "shippingAddress3", "shippingAddress4", "shippingCity", "shippingCountry", "shippingCounty", "shippingPostalCode", "shippingProvince", "shippingState", "smallImageIconUrl", "sound", "state", "statusReason", "subject", "title", "type", "updatedAt", "url", "value", "values"], []) }
     match move distilled.execute(op, to, call, { f => get_message_template_match(f) }, { res, mode => distilled.json_body<GetMessageTemplateResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2027,6 +2071,7 @@ pub fn get_next_message(req: GetNextMessageRequest) -> GetNextMessageResponse
     distilled.push_query(mut target, "nextMessageToken", req.next_message_token)
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "QConnect.GetNextMessage", method: "QConnect/GetNextMessage", system: "aws-api", attributes: [("url.template", .Str("/assistants/{assistantId}/sessions/{sessionId}/messages/next"))] })
+    if distilled.Telemetry.verbose() { op.tell([("assistantId", distilled.to_value(req.assistant_id)), ("sessionId", distilled.to_value(req.session_id)), ("nextMessageToken", distilled.to_value(req.next_message_token))], [], ["data", "inputSchema", "key", "sourceURL", "stringValue", "title", "toolResult", "value"], []) }
     match move distilled.execute(op, to, call, { f => get_next_message_match(f) }, { res, mode => distilled.json_body<GetNextMessageResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2063,6 +2108,7 @@ pub fn get_quick_response(req: GetQuickResponseRequest) -> GetQuickResponseRespo
     distilled.push_label(mut target, "quickResponseId", req.quick_response_id)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "QConnect.GetQuickResponse", method: "QConnect/GetQuickResponse", system: "aws-api", attributes: [("url.template", .Str("/knowledgeBases/{knowledgeBaseId}/quickResponses/{quickResponseId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("quickResponseId", distilled.to_value(req.quick_response_id)), ("knowledgeBaseId", distilled.to_value(req.knowledge_base_id))], [], ["channels", "content", "criteria", "values"], []) }
     match move distilled.execute(op, to, call, { f => get_quick_response_match(f) }, { res, mode => distilled.json_body<GetQuickResponseResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2119,6 +2165,7 @@ pub fn get_recommendations(req: GetRecommendationsRequest) -> GetRecommendations
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "QConnect.GetRecommendations", method: "QConnect/GetRecommendations", system: "aws-api", attributes: [("url.template", .Str("/assistants/{assistantId}/sessions/{sessionId}/recommendations"))] })
+    if distilled.Telemetry.verbose() { op.tell([("assistantId", distilled.to_value(req.assistant_id)), ("sessionId", distilled.to_value(req.session_id)), ("maxResults", distilled.told(req.max_results)), ("waitTimeSeconds", distilled.told(req.wait_time_seconds)), ("nextChunkToken", distilled.told(req.next_chunk_token)), ("recommendationType", distilled.told(req.recommendation_type))], [], ["completion", "intent", "messageText", "text"], []) }
     match move distilled.execute(op, to, call, { f => get_recommendations_match(f) }, { res, mode => distilled.json_body<GetRecommendationsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2154,6 +2201,7 @@ pub fn get_session(req: GetSessionRequest) -> GetSessionResponse
     distilled.push_label(mut target, "sessionId", req.session_id)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "QConnect.GetSession", method: "QConnect/GetSession", system: "aws-api", attributes: [("url.template", .Str("/assistants/{assistantId}/sessions/{sessionId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("assistantId", distilled.to_value(req.assistant_id)), ("sessionId", distilled.to_value(req.session_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_session_match(f) }, { res, mode => distilled.json_body<GetSessionResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2198,6 +2246,7 @@ pub fn list_ai_agents(req: ListAIAgentsRequest) -> ListAIAgentsResponse
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "QConnect.ListAIAgents", method: "QConnect/ListAIAgents", system: "aws-api", attributes: [("url.template", .Str("/assistants/{assistantId}/aiagents"))] })
+    if distilled.Telemetry.verbose() { op.tell([("assistantId", distilled.to_value(req.assistant_id)), ("nextToken", distilled.told(req.next_token)), ("maxResults", distilled.told(req.max_results)), ("origin", distilled.told(req.origin))], [], ["annotations", "description", "inputSchema", "inputSchemas", "instruction", "key", "outputFilters", "outputSchema", "outputSchemas", "overrideInputValues", "suggestedMessages", "title"], []) }
     match move distilled.execute(op, to, call, { f => list_ai_agents_match(f) }, { res, mode => distilled.json_body<ListAIAgentsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2279,6 +2328,7 @@ pub fn list_ai_agent_versions(req: ListAIAgentVersionsRequest) -> ListAIAgentVer
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "QConnect.ListAIAgentVersions", method: "QConnect/ListAIAgentVersions", system: "aws-api", attributes: [("url.template", .Str("/assistants/{assistantId}/aiagents/{aiAgentId}/versions"))] })
+    if distilled.Telemetry.verbose() { op.tell([("assistantId", distilled.to_value(req.assistant_id)), ("aiAgentId", distilled.to_value(req.ai_agent_id)), ("nextToken", distilled.told(req.next_token)), ("maxResults", distilled.told(req.max_results)), ("origin", distilled.told(req.origin))], [], ["annotations", "description", "inputSchema", "inputSchemas", "instruction", "key", "outputFilters", "outputSchema", "outputSchemas", "overrideInputValues", "suggestedMessages", "title"], []) }
     match move distilled.execute(op, to, call, { f => list_ai_agent_versions_match(f) }, { res, mode => distilled.json_body<ListAIAgentVersionsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2355,6 +2405,7 @@ pub fn list_ai_guardrails(req: ListAIGuardrailsRequest) -> ListAIGuardrailsRespo
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "QConnect.ListAIGuardrails", method: "QConnect/ListAIGuardrails", system: "aws-api", attributes: [("url.template", .Str("/assistants/{assistantId}/aiguardrails"))] })
+    if distilled.Telemetry.verbose() { op.tell([("assistantId", distilled.to_value(req.assistant_id)), ("nextToken", distilled.told(req.next_token)), ("maxResults", distilled.told(req.max_results))], [], ["description"], []) }
     match move distilled.execute(op, to, call, { f => list_ai_guardrails_match(f) }, { res, mode => distilled.json_body<ListAIGuardrailsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2433,6 +2484,7 @@ pub fn list_ai_guardrail_versions(req: ListAIGuardrailVersionsRequest) -> ListAI
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "QConnect.ListAIGuardrailVersions", method: "QConnect/ListAIGuardrailVersions", system: "aws-api", attributes: [("url.template", .Str("/assistants/{assistantId}/aiguardrails/{aiGuardrailId}/versions"))] })
+    if distilled.Telemetry.verbose() { op.tell([("assistantId", distilled.to_value(req.assistant_id)), ("aiGuardrailId", distilled.to_value(req.ai_guardrail_id)), ("nextToken", distilled.told(req.next_token)), ("maxResults", distilled.told(req.max_results))], [], ["description"], []) }
     match move distilled.execute(op, to, call, { f => list_ai_guardrail_versions_match(f) }, { res, mode => distilled.json_body<ListAIGuardrailVersionsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2512,6 +2564,7 @@ pub fn list_ai_prompts(req: ListAIPromptsRequest) -> ListAIPromptsResponse
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "QConnect.ListAIPrompts", method: "QConnect/ListAIPrompts", system: "aws-api", attributes: [("url.template", .Str("/assistants/{assistantId}/aiprompts"))] })
+    if distilled.Telemetry.verbose() { op.tell([("assistantId", distilled.to_value(req.assistant_id)), ("nextToken", distilled.told(req.next_token)), ("maxResults", distilled.told(req.max_results)), ("origin", distilled.told(req.origin))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_ai_prompts_match(f) }, { res, mode => distilled.json_body<ListAIPromptsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2593,6 +2646,7 @@ pub fn list_ai_prompt_versions(req: ListAIPromptVersionsRequest) -> ListAIPrompt
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "QConnect.ListAIPromptVersions", method: "QConnect/ListAIPromptVersions", system: "aws-api", attributes: [("url.template", .Str("/assistants/{assistantId}/aiprompts/{aiPromptId}/versions"))] })
+    if distilled.Telemetry.verbose() { op.tell([("assistantId", distilled.to_value(req.assistant_id)), ("aiPromptId", distilled.to_value(req.ai_prompt_id)), ("nextToken", distilled.told(req.next_token)), ("maxResults", distilled.told(req.max_results)), ("origin", distilled.told(req.origin))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_ai_prompt_versions_match(f) }, { res, mode => distilled.json_body<ListAIPromptVersionsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2667,6 +2721,7 @@ pub fn list_assistant_associations(req: ListAssistantAssociationsRequest) -> Lis
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "QConnect.ListAssistantAssociations", method: "QConnect/ListAssistantAssociations", system: "aws-api", attributes: [("url.template", .Str("/assistants/{assistantId}/associations"))] })
+    if distilled.Telemetry.verbose() { op.tell([("nextToken", distilled.told(req.next_token)), ("maxResults", distilled.told(req.max_results)), ("assistantId", distilled.to_value(req.assistant_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_assistant_associations_match(f) }, { res, mode => distilled.json_body<ListAssistantAssociationsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2737,6 +2792,7 @@ pub fn list_assistants(req: ListAssistantsRequest) -> ListAssistantsResponse
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "QConnect.ListAssistants", method: "QConnect/ListAssistants", system: "aws-api", attributes: [("url.template", .Str("/assistants"))] })
+    if distilled.Telemetry.verbose() { op.tell([("nextToken", distilled.told(req.next_token)), ("maxResults", distilled.told(req.max_results))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_assistants_match(f) }, { res, mode => distilled.json_body<ListAssistantsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2817,6 +2873,7 @@ pub fn list_content_associations(req: ListContentAssociationsRequest) -> ListCon
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "QConnect.ListContentAssociations", method: "QConnect/ListContentAssociations", system: "aws-api", attributes: [("url.template", .Str("/knowledgeBases/{knowledgeBaseId}/contents/{contentId}/associations"))] })
+    if distilled.Telemetry.verbose() { op.tell([("nextToken", distilled.told(req.next_token)), ("maxResults", distilled.told(req.max_results)), ("knowledgeBaseId", distilled.to_value(req.knowledge_base_id)), ("contentId", distilled.to_value(req.content_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_content_associations_match(f) }, { res, mode => distilled.json_body<ListContentAssociationsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2890,6 +2947,7 @@ pub fn list_contents(req: ListContentsRequest) -> ListContentsResponse
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "QConnect.ListContents", method: "QConnect/ListContents", system: "aws-api", attributes: [("url.template", .Str("/knowledgeBases/{knowledgeBaseId}/contents"))] })
+    if distilled.Telemetry.verbose() { op.tell([("nextToken", distilled.told(req.next_token)), ("maxResults", distilled.told(req.max_results)), ("knowledgeBaseId", distilled.to_value(req.knowledge_base_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_contents_match(f) }, { res, mode => distilled.json_body<ListContentsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2960,6 +3018,7 @@ pub fn list_import_jobs(req: ListImportJobsRequest) -> ListImportJobsResponse
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "QConnect.ListImportJobs", method: "QConnect/ListImportJobs", system: "aws-api", attributes: [("url.template", .Str("/knowledgeBases/{knowledgeBaseId}/importJobs"))] })
+    if distilled.Telemetry.verbose() { op.tell([("nextToken", distilled.told(req.next_token)), ("maxResults", distilled.told(req.max_results)), ("knowledgeBaseId", distilled.to_value(req.knowledge_base_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_import_jobs_match(f) }, { res, mode => distilled.json_body<ListImportJobsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3027,6 +3086,7 @@ pub fn list_knowledge_bases(req: ListKnowledgeBasesRequest) -> ListKnowledgeBase
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "QConnect.ListKnowledgeBases", method: "QConnect/ListKnowledgeBases", system: "aws-api", attributes: [("url.template", .Str("/knowledgeBases"))] })
+    if distilled.Telemetry.verbose() { op.tell([("nextToken", distilled.told(req.next_token)), ("maxResults", distilled.told(req.max_results))], [], ["exclusionFilters", "inclusionFilters"], []) }
     match move distilled.execute(op, to, call, { f => list_knowledge_bases_match(f) }, { res, mode => distilled.json_body<ListKnowledgeBasesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3103,6 +3163,7 @@ pub fn list_messages(req: ListMessagesRequest) -> ListMessagesResponse
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "QConnect.ListMessages", method: "QConnect/ListMessages", system: "aws-api", attributes: [("url.template", .Str("/assistants/{assistantId}/sessions/{sessionId}/messages"))] })
+    if distilled.Telemetry.verbose() { op.tell([("assistantId", distilled.to_value(req.assistant_id)), ("sessionId", distilled.to_value(req.session_id)), ("nextToken", distilled.told(req.next_token)), ("maxResults", distilled.told(req.max_results)), ("filter", distilled.told(req.filter))], [], ["data", "inputSchema", "sourceURL", "title", "toolResult", "value"], []) }
     match move distilled.execute(op, to, call, { f => list_messages_match(f) }, { res, mode => distilled.json_body<ListMessagesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3176,6 +3237,7 @@ pub fn list_message_templates(req: ListMessageTemplatesRequest) -> ListMessageTe
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "QConnect.ListMessageTemplates", method: "QConnect/ListMessageTemplates", system: "aws-api", attributes: [("url.template", .Str("/knowledgeBases/{knowledgeBaseId}/messageTemplates"))] })
+    if distilled.Telemetry.verbose() { op.tell([("nextToken", distilled.told(req.next_token)), ("maxResults", distilled.told(req.max_results)), ("knowledgeBaseId", distilled.to_value(req.knowledge_base_id))], [], ["channel"], []) }
     match move distilled.execute(op, to, call, { f => list_message_templates_match(f) }, { res, mode => distilled.json_body<ListMessageTemplatesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3251,6 +3313,7 @@ pub fn list_message_template_versions(req: ListMessageTemplateVersionsRequest) -
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "QConnect.ListMessageTemplateVersions", method: "QConnect/ListMessageTemplateVersions", system: "aws-api", attributes: [("url.template", .Str("/knowledgeBases/{knowledgeBaseId}/messageTemplates/{messageTemplateId}/versions"))] })
+    if distilled.Telemetry.verbose() { op.tell([("knowledgeBaseId", distilled.to_value(req.knowledge_base_id)), ("messageTemplateId", distilled.to_value(req.message_template_id)), ("nextToken", distilled.told(req.next_token)), ("maxResults", distilled.told(req.max_results))], [], ["channel"], []) }
     match move distilled.execute(op, to, call, { f => list_message_template_versions_match(f) }, { res, mode => distilled.json_body<ListMessageTemplateVersionsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3336,6 +3399,7 @@ pub fn list_models(req: ListModelsRequest) -> ListModelsResponse
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "QConnect.ListModels", method: "QConnect/ListModels", system: "aws-api", attributes: [("url.template", .Str("/assistants/{assistantId}/models"))] })
+    if distilled.Telemetry.verbose() { op.tell([("assistantId", distilled.to_value(req.assistant_id)), ("aiPromptType", distilled.told(req.ai_prompt_type)), ("modelLifecycle", distilled.told(req.model_lifecycle)), ("nextToken", distilled.told(req.next_token)), ("maxResults", distilled.told(req.max_results))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_models_match(f) }, { res, mode => distilled.json_body<ListModelsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3411,6 +3475,7 @@ pub fn list_quick_responses(req: ListQuickResponsesRequest) -> ListQuickResponse
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "QConnect.ListQuickResponses", method: "QConnect/ListQuickResponses", system: "aws-api", attributes: [("url.template", .Str("/knowledgeBases/{knowledgeBaseId}/quickResponses"))] })
+    if distilled.Telemetry.verbose() { op.tell([("nextToken", distilled.told(req.next_token)), ("maxResults", distilled.told(req.max_results)), ("knowledgeBaseId", distilled.to_value(req.knowledge_base_id))], [], ["channels"], []) }
     match move distilled.execute(op, to, call, { f => list_quick_responses_match(f) }, { res, mode => distilled.json_body<ListQuickResponsesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3486,6 +3551,7 @@ pub fn list_spans(req: ListSpansRequest) -> ListSpansResponse
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "QConnect.ListSpans", method: "QConnect/ListSpans", system: "aws-api", attributes: [("url.template", .Str("/assistants/{assistantId}/sessions/{sessionId}/spans"))] })
+    if distilled.Telemetry.verbose() { op.tell([("assistantId", distilled.to_value(req.assistant_id)), ("sessionId", distilled.to_value(req.session_id)), ("nextToken", distilled.told(req.next_token)), ("maxResults", distilled.told(req.max_results))], [], ["arguments", "title", "value"], []) }
     match move distilled.execute(op, to, call, { f => list_spans_match(f) }, { res, mode => distilled.json_body<ListSpansResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3547,6 +3613,7 @@ pub fn list_tags_for_resource(req: ListTagsForResourceRequest) -> ListTagsForRes
     distilled.push_label(mut target, "resourceArn", req.resource_arn)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "QConnect.ListTagsForResource", method: "QConnect/ListTagsForResource", system: "aws-api", attributes: [("url.template", .Str("/tags/{resourceArn}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("resourceArn", distilled.to_value(req.resource_arn))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_tags_for_resource_match(f) }, { res, mode => distilled.json_body<ListTagsForResourceResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3589,6 +3656,7 @@ pub fn notify_recommendations_received(req: NotifyRecommendationsReceivedRequest
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "QConnect.NotifyRecommendationsReceived", method: "QConnect/NotifyRecommendationsReceived", system: "aws-api", attributes: [("url.template", .Str("/assistants/{assistantId}/sessions/{sessionId}/recommendations/notify"))] })
+    if distilled.Telemetry.verbose() { op.tell([("assistantId", distilled.to_value(req.assistant_id)), ("sessionId", distilled.to_value(req.session_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => notify_recommendations_received_match(f) }, { res, mode => distilled.json_body<NotifyRecommendationsReceivedResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3630,6 +3698,7 @@ pub fn put_feedback(req: PutFeedbackRequest) -> PutFeedbackResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "QConnect.PutFeedback", method: "QConnect/PutFeedback", system: "aws-api", attributes: [("url.template", .Str("/assistants/{assistantId}/feedback"))] })
+    if distilled.Telemetry.verbose() { op.tell([("assistantId", distilled.to_value(req.assistant_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => put_feedback_match(f) }, { res, mode => distilled.json_body<PutFeedbackResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3682,6 +3751,7 @@ pub fn query_assistant(req: QueryAssistantRequest) -> QueryAssistantResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "QConnect.QueryAssistant", method: "QConnect/QueryAssistant", system: "aws-api", attributes: [("url.template", .Str("/assistants/{assistantId}/query"))] })
+    if distilled.Telemetry.verbose() { op.tell([("assistantId", distilled.to_value(req.assistant_id))], ["queryText", "text"], ["completion", "intent", "messageText", "text"], []) }
     match move distilled.execute(op, to, call, { f => query_assistant_match(f) }, { res, mode => distilled.json_body<QueryAssistantResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3762,6 +3832,7 @@ pub fn register_assistant_replica_key(req: RegisterAssistantReplicaKeyRequest) -
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "QConnect.RegisterAssistantReplicaKey", method: "QConnect/RegisterAssistantReplicaKey", system: "aws-api", attributes: [("url.template", .Str("/assistants/{assistantId}/replicaKey"))] })
+    if distilled.Telemetry.verbose() { op.tell([("assistantId", distilled.to_value(req.assistant_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => register_assistant_replica_key_match(f) }, { res, mode => distilled.json_body<RegisterAssistantReplicaKeyResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3811,6 +3882,7 @@ pub fn register_knowledge_base_replica_key(req: RegisterKnowledgeBaseReplicaKeyR
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "QConnect.RegisterKnowledgeBaseReplicaKey", method: "QConnect/RegisterKnowledgeBaseReplicaKey", system: "aws-api", attributes: [("url.template", .Str("/knowledgeBases/{knowledgeBaseId}/replicaKey"))] })
+    if distilled.Telemetry.verbose() { op.tell([("knowledgeBaseId", distilled.to_value(req.knowledge_base_id))], [], ["exclusionFilters", "inclusionFilters"], []) }
     match move distilled.execute(op, to, call, { f => register_knowledge_base_replica_key_match(f) }, { res, mode => distilled.json_body<RegisterKnowledgeBaseReplicaKeyResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3852,6 +3924,7 @@ pub fn remove_assistant_ai_agent(req: RemoveAssistantAIAgentRequest) -> ()
     }
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "QConnect.RemoveAssistantAIAgent", method: "QConnect/RemoveAssistantAIAgent", system: "aws-api", attributes: [("url.template", .Str("/assistants/{assistantId}/aiagentConfiguration"))] })
+    if distilled.Telemetry.verbose() { op.tell([("assistantId", distilled.to_value(req.assistant_id)), ("aiAgentType", distilled.to_value(req.ai_agent_type)), ("orchestratorUseCase", distilled.told(req.orchestrator_use_case))], [], [], []) }
     match move distilled.execute(op, to, call, { f => remove_assistant_ai_agent_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3886,6 +3959,7 @@ pub fn remove_knowledge_base_template_uri(req: RemoveKnowledgeBaseTemplateUriReq
     target.push("/templateUri")
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "QConnect.RemoveKnowledgeBaseTemplateUri", method: "QConnect/RemoveKnowledgeBaseTemplateUri", system: "aws-api", attributes: [("url.template", .Str("/knowledgeBases/{knowledgeBaseId}/templateUri"))] })
+    if distilled.Telemetry.verbose() { op.tell([("knowledgeBaseId", distilled.to_value(req.knowledge_base_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => remove_knowledge_base_template_uri_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3930,6 +4004,7 @@ pub fn render_message_template(req: RenderMessageTemplateRequest) -> RenderMessa
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "QConnect.RenderMessageTemplate", method: "QConnect/RenderMessageTemplate", system: "aws-api", attributes: [("url.template", .Str("/knowledgeBases/{knowledgeBaseId}/messageTemplates/{messageTemplateId}/render"))] })
+    if distilled.Telemetry.verbose() { op.tell([("knowledgeBaseId", distilled.to_value(req.knowledge_base_id)), ("messageTemplateId", distilled.to_value(req.message_template_id))], ["accountNumber", "additionalInformation", "address", "address1", "address2", "address3", "address4", "attributes", "billingAddress1", "billingAddress2", "billingAddress3", "billingAddress4", "billingCity", "billingCountry", "billingCounty", "billingPostalCode", "billingProvince", "billingState", "birthDate", "businessEmailAddress", "businessName", "businessPhoneNumber", "calculatedAttributes", "caseAttributes", "category", "city", "code", "country", "county", "createdAt", "custom", "customAttributes", "description", "emailAddress", "firstName", "gender", "homePhoneNumber", "id", "imageLink", "lastName", "link", "mailingAddress1", "mailingAddress2", "mailingAddress3", "mailingAddress4", "mailingCity", "mailingCountry", "mailingCounty", "mailingPostalCode", "mailingProvince", "mailingState", "middleName", "mobilePhoneNumber", "name", "partyType", "phoneNumber", "postalCode", "price", "profileARN", "profileId", "province", "score", "shippingAddress1", "shippingAddress2", "shippingAddress3", "shippingAddress4", "shippingCity", "shippingCountry", "shippingCounty", "shippingPostalCode", "shippingProvince", "shippingState", "state", "type", "updatedAt"], ["attributesNotInterpolated", "content", "imageIconUrl", "imageUrl", "mediaUrl", "name", "smallImageIconUrl", "sound", "statusReason", "subject", "title", "url", "value"], []) }
     match move distilled.execute(op, to, call, { f => render_message_template_match(f) }, { res, mode => distilled.json_body<RenderMessageTemplateResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3978,6 +4053,7 @@ pub fn retrieve(req: RetrieveRequest) -> RetrieveResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "QConnect.Retrieve", method: "QConnect/Retrieve", system: "aws-api", attributes: [("url.template", .Str("/assistants/{assistantId}/retrieve"))] })
+    if distilled.Telemetry.verbose() { op.tell([("assistantId", distilled.to_value(req.assistant_id))], ["retrievalQuery", "value"], ["contentText", "sourceId"], []) }
     match move distilled.execute(op, to, call, { f => retrieve_match(f) }, { res, mode => distilled.json_body<RetrieveResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4030,6 +4106,7 @@ pub fn search_content(req: SearchContentRequest) -> SearchContentResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "QConnect.SearchContent", method: "QConnect/SearchContent", system: "aws-api", attributes: [("url.template", .Str("/knowledgeBases/{knowledgeBaseId}/search"))] })
+    if distilled.Telemetry.verbose() { op.tell([("nextToken", distilled.told(req.next_token)), ("maxResults", distilled.told(req.max_results)), ("knowledgeBaseId", distilled.to_value(req.knowledge_base_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => search_content_match(f) }, { res, mode => distilled.json_body<SearchContentResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4111,6 +4188,7 @@ pub fn search_message_templates(req: SearchMessageTemplatesRequest) -> SearchMes
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "QConnect.SearchMessageTemplates", method: "QConnect/SearchMessageTemplates", system: "aws-api", attributes: [("url.template", .Str("/knowledgeBases/{knowledgeBaseId}/search/messageTemplates"))] })
+    if distilled.Telemetry.verbose() { op.tell([("knowledgeBaseId", distilled.to_value(req.knowledge_base_id)), ("nextToken", distilled.told(req.next_token)), ("maxResults", distilled.told(req.max_results))], [], ["channel", "criteria", "statusReason", "values"], []) }
     match move distilled.execute(op, to, call, { f => search_message_templates_match(f) }, { res, mode => distilled.json_body<SearchMessageTemplatesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4197,6 +4275,7 @@ pub fn search_quick_responses(req: SearchQuickResponsesRequest) -> SearchQuickRe
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "QConnect.SearchQuickResponses", method: "QConnect/SearchQuickResponses", system: "aws-api", attributes: [("url.template", .Str("/knowledgeBases/{knowledgeBaseId}/search/quickResponses"))] })
+    if distilled.Telemetry.verbose() { op.tell([("knowledgeBaseId", distilled.to_value(req.knowledge_base_id)), ("nextToken", distilled.told(req.next_token)), ("maxResults", distilled.told(req.max_results))], ["attributes"], ["attributesInterpolated", "attributesNotInterpolated", "channels", "content", "criteria", "values"], []) }
     match move distilled.execute(op, to, call, { f => search_quick_responses_match(f) }, { res, mode => distilled.json_body<SearchQuickResponsesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4279,6 +4358,7 @@ pub fn search_sessions(req: SearchSessionsRequest) -> SearchSessionsResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "QConnect.SearchSessions", method: "QConnect/SearchSessions", system: "aws-api", attributes: [("url.template", .Str("/assistants/{assistantId}/searchSessions"))] })
+    if distilled.Telemetry.verbose() { op.tell([("nextToken", distilled.told(req.next_token)), ("maxResults", distilled.told(req.max_results)), ("assistantId", distilled.to_value(req.assistant_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => search_sessions_match(f) }, { res, mode => distilled.json_body<SearchSessionsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4371,6 +4451,7 @@ pub fn send_message(req: SendMessageRequest) -> SendMessageResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "QConnect.SendMessage", method: "QConnect/SendMessage", system: "aws-api", attributes: [("url.template", .Str("/assistants/{assistantId}/sessions/{sessionId}/message"))] })
+    if distilled.Telemetry.verbose() { op.tell([("assistantId", distilled.to_value(req.assistant_id)), ("sessionId", distilled.to_value(req.session_id))], ["botResponse", "data", "inputSchema", "inputTranscript", "sourceURL", "title", "toolResult", "value"], [], []) }
     match move distilled.execute(op, to, call, { f => send_message_match(f) }, { res, mode => distilled.json_body<SendMessageResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4423,6 +4504,7 @@ pub fn start_content_upload(req: StartContentUploadRequest) -> StartContentUploa
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "QConnect.StartContentUpload", method: "QConnect/StartContentUpload", system: "aws-api", attributes: [("url.template", .Str("/knowledgeBases/{knowledgeBaseId}/upload"))] })
+    if distilled.Telemetry.verbose() { op.tell([("knowledgeBaseId", distilled.to_value(req.knowledge_base_id))], [], ["url"], []) }
     match move distilled.execute(op, to, call, { f => start_content_upload_match(f) }, { res, mode => distilled.json_body<StartContentUploadResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4480,6 +4562,7 @@ pub fn start_import_job(req: StartImportJobRequest) -> StartImportJobResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "QConnect.StartImportJob", method: "QConnect/StartImportJob", system: "aws-api", attributes: [("url.template", .Str("/knowledgeBases/{knowledgeBaseId}/importJobs"))] })
+    if distilled.Telemetry.verbose() { op.tell([("knowledgeBaseId", distilled.to_value(req.knowledge_base_id))], [], ["failedRecordReport", "url"], []) }
     match move distilled.execute(op, to, call, { f => start_import_job_match(f) }, { res, mode => distilled.json_body<StartImportJobResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4518,6 +4601,7 @@ pub fn tag_resource(req: TagResourceRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "QConnect.TagResource", method: "QConnect/TagResource", system: "aws-api", attributes: [("url.template", .Str("/tags/{resourceArn}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("resourceArn", distilled.to_value(req.resource_arn))], [], [], []) }
     match move distilled.execute(op, to, call, { f => tag_resource_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4545,6 +4629,7 @@ pub fn untag_resource(req: UntagResourceRequest) -> ()
     for item in req.tag_keys { distilled.push_query(mut target, "tagKeys", item) }
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "QConnect.UntagResource", method: "QConnect/UntagResource", system: "aws-api", attributes: [("url.template", .Str("/tags/{resourceArn}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("resourceArn", distilled.to_value(req.resource_arn)), ("tagKeys", distilled.to_value(req.tag_keys))], [], [], []) }
     match move distilled.execute(op, to, call, { f => untag_resource_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4590,6 +4675,7 @@ pub fn update_ai_agent(req: UpdateAIAgentRequest) -> UpdateAIAgentResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "QConnect.UpdateAIAgent", method: "QConnect/UpdateAIAgent", system: "aws-api", attributes: [("url.template", .Str("/assistants/{assistantId}/aiagents/{aiAgentId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("assistantId", distilled.to_value(req.assistant_id)), ("aiAgentId", distilled.to_value(req.ai_agent_id))], ["annotations", "description", "inputSchema", "inputSchemas", "instruction", "key", "outputFilters", "outputSchema", "outputSchemas", "overrideInputValues", "suggestedMessages", "title"], ["annotations", "description", "inputSchema", "inputSchemas", "instruction", "key", "outputFilters", "outputSchema", "outputSchemas", "overrideInputValues", "suggestedMessages", "title"], []) }
     match move distilled.execute(op, to, call, { f => update_ai_agent_match(f) }, { res, mode => distilled.json_body<UpdateAIAgentResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4646,6 +4732,7 @@ pub fn update_ai_guardrail(req: UpdateAIGuardrailRequest) -> UpdateAIGuardrailRe
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "QConnect.UpdateAIGuardrail", method: "QConnect/UpdateAIGuardrail", system: "aws-api", attributes: [("url.template", .Str("/assistants/{assistantId}/aiguardrails/{aiGuardrailId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("assistantId", distilled.to_value(req.assistant_id)), ("aiGuardrailId", distilled.to_value(req.ai_guardrail_id))], ["action", "blockedInputMessaging", "blockedOutputsMessaging", "definition", "description", "examples", "inputStrength", "name", "outputStrength", "pattern", "text", "threshold", "type"], ["action", "blockedInputMessaging", "blockedOutputsMessaging", "definition", "description", "examples", "inputStrength", "name", "outputStrength", "pattern", "text", "threshold", "type"], []) }
     match move distilled.execute(op, to, call, { f => update_ai_guardrail_match(f) }, { res, mode => distilled.json_body<UpdateAIGuardrailResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4698,6 +4785,7 @@ pub fn update_ai_prompt(req: UpdateAIPromptRequest) -> UpdateAIPromptResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "QConnect.UpdateAIPrompt", method: "QConnect/UpdateAIPrompt", system: "aws-api", attributes: [("url.template", .Str("/assistants/{assistantId}/aiprompts/{aiPromptId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("assistantId", distilled.to_value(req.assistant_id)), ("aiPromptId", distilled.to_value(req.ai_prompt_id))], ["maxTokensToSample", "temperature", "text", "topK", "topP"], ["maxTokensToSample", "temperature", "text", "topK", "topP"], []) }
     match move distilled.execute(op, to, call, { f => update_ai_prompt_match(f) }, { res, mode => distilled.json_body<UpdateAIPromptResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4743,6 +4831,7 @@ pub fn update_assistant_ai_agent(req: UpdateAssistantAIAgentRequest) -> UpdateAs
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "QConnect.UpdateAssistantAIAgent", method: "QConnect/UpdateAssistantAIAgent", system: "aws-api", attributes: [("url.template", .Str("/assistants/{assistantId}/aiagentConfiguration"))] })
+    if distilled.Telemetry.verbose() { op.tell([("assistantId", distilled.to_value(req.assistant_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_assistant_ai_agent_match(f) }, { res, mode => distilled.json_body<UpdateAssistantAIAgentResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4793,6 +4882,7 @@ pub fn update_content(req: UpdateContentRequest) -> UpdateContentResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "QConnect.UpdateContent", method: "QConnect/UpdateContent", system: "aws-api", attributes: [("url.template", .Str("/knowledgeBases/{knowledgeBaseId}/contents/{contentId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("knowledgeBaseId", distilled.to_value(req.knowledge_base_id)), ("contentId", distilled.to_value(req.content_id))], [], ["url"], []) }
     match move distilled.execute(op, to, call, { f => update_content_match(f) }, { res, mode => distilled.json_body<UpdateContentResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4838,6 +4928,7 @@ pub fn update_knowledge_base_template_uri(req: UpdateKnowledgeBaseTemplateUriReq
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "QConnect.UpdateKnowledgeBaseTemplateUri", method: "QConnect/UpdateKnowledgeBaseTemplateUri", system: "aws-api", attributes: [("url.template", .Str("/knowledgeBases/{knowledgeBaseId}/templateUri"))] })
+    if distilled.Telemetry.verbose() { op.tell([("knowledgeBaseId", distilled.to_value(req.knowledge_base_id))], [], ["exclusionFilters", "inclusionFilters"], []) }
     match move distilled.execute(op, to, call, { f => update_knowledge_base_template_uri_match(f) }, { res, mode => distilled.json_body<UpdateKnowledgeBaseTemplateUriResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4886,6 +4977,7 @@ pub fn update_message_template(req: UpdateMessageTemplateRequest) -> UpdateMessa
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "QConnect.UpdateMessageTemplate", method: "QConnect/UpdateMessageTemplate", system: "aws-api", attributes: [("url.template", .Str("/knowledgeBases/{knowledgeBaseId}/messageTemplates/{messageTemplateId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("knowledgeBaseId", distilled.to_value(req.knowledge_base_id)), ("messageTemplateId", distilled.to_value(req.message_template_id))], ["accountNumber", "additionalInformation", "address", "address1", "address2", "address3", "address4", "attributes", "billingAddress1", "billingAddress2", "billingAddress3", "billingAddress4", "billingCity", "billingCountry", "billingCounty", "billingPostalCode", "billingProvince", "billingState", "birthDate", "businessEmailAddress", "businessName", "businessPhoneNumber", "calculatedAttributes", "caseAttributes", "category", "city", "code", "content", "country", "county", "createdAt", "custom", "customAttributes", "description", "emailAddress", "firstName", "gender", "homePhoneNumber", "id", "imageIconUrl", "imageLink", "imageUrl", "lastName", "link", "mailingAddress1", "mailingAddress2", "mailingAddress3", "mailingAddress4", "mailingCity", "mailingCountry", "mailingCounty", "mailingPostalCode", "mailingProvince", "mailingState", "mediaUrl", "middleName", "mobilePhoneNumber", "name", "partyType", "phoneNumber", "postalCode", "price", "profileARN", "profileId", "province", "score", "shippingAddress1", "shippingAddress2", "shippingAddress3", "shippingAddress4", "shippingCity", "shippingCountry", "shippingCounty", "shippingPostalCode", "shippingProvince", "shippingState", "smallImageIconUrl", "sound", "state", "subject", "title", "type", "updatedAt", "url", "value"], ["accountNumber", "additionalInformation", "address", "address1", "address2", "address3", "address4", "attributes", "billingAddress1", "billingAddress2", "billingAddress3", "billingAddress4", "billingCity", "billingCountry", "billingCounty", "billingPostalCode", "billingProvince", "billingState", "birthDate", "businessEmailAddress", "businessName", "businessPhoneNumber", "calculatedAttributes", "caseAttributes", "category", "channel", "city", "code", "content", "country", "county", "createdAt", "criteria", "custom", "customAttributes", "description", "emailAddress", "firstName", "gender", "homePhoneNumber", "id", "imageIconUrl", "imageLink", "imageUrl", "lastName", "link", "mailingAddress1", "mailingAddress2", "mailingAddress3", "mailingAddress4", "mailingCity", "mailingCountry", "mailingCounty", "mailingPostalCode", "mailingProvince", "mailingState", "mediaUrl", "middleName", "mobilePhoneNumber", "name", "partyType", "phoneNumber", "postalCode", "price", "profileARN", "profileId", "province", "score", "shippingAddress1", "shippingAddress2", "shippingAddress3", "shippingAddress4", "shippingCity", "shippingCountry", "shippingCounty", "shippingPostalCode", "shippingProvince", "shippingState", "smallImageIconUrl", "sound", "state", "statusReason", "subject", "title", "type", "updatedAt", "url", "value", "values"], []) }
     match move distilled.execute(op, to, call, { f => update_message_template_match(f) }, { res, mode => distilled.json_body<UpdateMessageTemplateResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4936,6 +5028,7 @@ pub fn update_message_template_metadata(req: UpdateMessageTemplateMetadataReques
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "QConnect.UpdateMessageTemplateMetadata", method: "QConnect/UpdateMessageTemplateMetadata", system: "aws-api", attributes: [("url.template", .Str("/knowledgeBases/{knowledgeBaseId}/messageTemplates/{messageTemplateId}/metadata"))] })
+    if distilled.Telemetry.verbose() { op.tell([("knowledgeBaseId", distilled.to_value(req.knowledge_base_id)), ("messageTemplateId", distilled.to_value(req.message_template_id))], ["criteria", "values"], ["accountNumber", "additionalInformation", "address", "address1", "address2", "address3", "address4", "attributes", "billingAddress1", "billingAddress2", "billingAddress3", "billingAddress4", "billingCity", "billingCountry", "billingCounty", "billingPostalCode", "billingProvince", "billingState", "birthDate", "businessEmailAddress", "businessName", "businessPhoneNumber", "calculatedAttributes", "caseAttributes", "category", "channel", "city", "code", "content", "country", "county", "createdAt", "criteria", "custom", "customAttributes", "description", "emailAddress", "firstName", "gender", "homePhoneNumber", "id", "imageIconUrl", "imageLink", "imageUrl", "lastName", "link", "mailingAddress1", "mailingAddress2", "mailingAddress3", "mailingAddress4", "mailingCity", "mailingCountry", "mailingCounty", "mailingPostalCode", "mailingProvince", "mailingState", "mediaUrl", "middleName", "mobilePhoneNumber", "name", "partyType", "phoneNumber", "postalCode", "price", "profileARN", "profileId", "province", "score", "shippingAddress1", "shippingAddress2", "shippingAddress3", "shippingAddress4", "shippingCity", "shippingCountry", "shippingCounty", "shippingPostalCode", "shippingProvince", "shippingState", "smallImageIconUrl", "sound", "state", "statusReason", "subject", "title", "type", "updatedAt", "url", "value", "values"], []) }
     match move distilled.execute(op, to, call, { f => update_message_template_metadata_match(f) }, { res, mode => distilled.json_body<UpdateMessageTemplateMetadataResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4994,6 +5087,7 @@ pub fn update_quick_response(req: UpdateQuickResponseRequest) -> UpdateQuickResp
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "QConnect.UpdateQuickResponse", method: "QConnect/UpdateQuickResponse", system: "aws-api", attributes: [("url.template", .Str("/knowledgeBases/{knowledgeBaseId}/quickResponses/{quickResponseId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("knowledgeBaseId", distilled.to_value(req.knowledge_base_id)), ("quickResponseId", distilled.to_value(req.quick_response_id))], ["channels", "content", "criteria", "values"], ["channels", "content", "criteria", "values"], []) }
     match move distilled.execute(op, to, call, { f => update_quick_response_match(f) }, { res, mode => distilled.json_body<UpdateQuickResponseResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -5044,6 +5138,7 @@ pub fn update_session(req: UpdateSessionRequest) -> UpdateSessionResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "QConnect.UpdateSession", method: "QConnect/UpdateSession", system: "aws-api", attributes: [("url.template", .Str("/assistants/{assistantId}/sessions/{sessionId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("assistantId", distilled.to_value(req.assistant_id)), ("sessionId", distilled.to_value(req.session_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_session_match(f) }, { res, mode => distilled.json_body<UpdateSessionResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -5088,6 +5183,7 @@ pub fn update_session_data(req: UpdateSessionDataRequest) -> UpdateSessionDataRe
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "QConnect.UpdateSessionData", method: "QConnect/UpdateSessionData", system: "aws-api", attributes: [("url.template", .Str("/assistants/{assistantId}/sessions/{sessionId}/data"))] })
+    if distilled.Telemetry.verbose() { op.tell([("assistantId", distilled.to_value(req.assistant_id)), ("sessionId", distilled.to_value(req.session_id))], ["key", "stringValue"], ["key", "stringValue"], []) }
     match move distilled.execute(op, to, call, { f => update_session_data_match(f) }, { res, mode => distilled.json_body<UpdateSessionDataResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

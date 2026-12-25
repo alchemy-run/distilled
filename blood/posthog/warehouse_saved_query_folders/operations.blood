@@ -29,6 +29,7 @@ pub fn create_warehouse_saved_query_folder(req: CreateWarehouseSavedQueryFolderR
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "PostHog.CreateWarehouseSavedQueryFolder", method: "WarehouseSavedQueryFolders/CreateWarehouseSavedQueryFolder", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/warehouse_saved_query_folders/")), ("posthog.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_warehouse_saved_query_folder_match(f) }, { res, mode => distilled.json_body<DataWarehouseSavedQueryFolder>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -57,6 +58,7 @@ pub fn get_warehouse_saved_query_folder(req: GetWarehouseSavedQueryFolderRequest
     target.push("/")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "PostHog.GetWarehouseSavedQueryFolder", method: "WarehouseSavedQueryFolders/GetWarehouseSavedQueryFolder", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/warehouse_saved_query_folders/{id}/")), ("posthog.project_id", .Str(req.project_id.clone())), ("posthog.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_warehouse_saved_query_folder_match(f) }, { res, mode => distilled.json_body<DataWarehouseSavedQueryFolder>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -82,6 +84,7 @@ pub fn list_warehouse_saved_query_folders(req: ListWarehouseSavedQueryFoldersReq
     target.push("/warehouse_saved_query_folders/")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "PostHog.ListWarehouseSavedQueryFolders", method: "WarehouseSavedQueryFolders/ListWarehouseSavedQueryFolders", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/warehouse_saved_query_folders/")), ("posthog.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_warehouse_saved_query_folders_match(f) }, { res, mode => distilled.json_body<Vec<DataWarehouseSavedQueryFolder>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -116,6 +119,7 @@ pub fn update_warehouse_saved_query_folders_partial(req: UpdateWarehouseSavedQue
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "PostHog.UpdateWarehouseSavedQueryFoldersPartial", method: "WarehouseSavedQueryFolders/UpdateWarehouseSavedQueryFoldersPartial", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/warehouse_saved_query_folders/{id}/")), ("posthog.project_id", .Str(req.project_id.clone())), ("posthog.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_warehouse_saved_query_folders_partial_match(f) }, { res, mode => distilled.json_body<DataWarehouseSavedQueryFolder>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -144,6 +148,7 @@ pub fn warehouse_saved_query_folders_destroy(req: WarehouseSavedQueryFoldersDest
     target.push("/")
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "PostHog.WarehouseSavedQueryFoldersDestroy", method: "WarehouseSavedQueryFolders/WarehouseSavedQueryFoldersDestroy", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/warehouse_saved_query_folders/{id}/")), ("posthog.project_id", .Str(req.project_id.clone())), ("posthog.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => warehouse_saved_query_folders_destroy_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

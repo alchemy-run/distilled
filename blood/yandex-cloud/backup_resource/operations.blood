@@ -20,6 +20,7 @@ pub fn delete_resource(req: DeleteResourceRequest) -> DeleteResourceResponse
     }
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "YandexCloud.DeleteResource", method: "ResourceService/DeleteResource", system: "yandex-cloud-api", attributes: [("url.template", .Str("/backup/v1/resources/{computeInstanceId}")), ("yandex_cloud.compute_instance_id", .Str(req.compute_instance_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("computeInstanceId", distilled.to_value(req.compute_instance_id)), ("resourceId", distilled.told(req.resource_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<DeleteResourceResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)
@@ -38,6 +39,7 @@ pub fn get_resource(req: GetResourceRequest) -> GetResourceResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "YandexCloud.GetResource", method: "ResourceService/GetResource", system: "yandex-cloud-api", attributes: [("url.template", .Str("/backup/v1/resources/{computeInstanceId}")), ("yandex_cloud.compute_instance_id", .Str(req.compute_instance_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("computeInstanceId", distilled.to_value(req.compute_instance_id)), ("includeTenantInfo", distilled.told(req.include_tenant_info))], [], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<GetResourceResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)
@@ -64,6 +66,7 @@ pub fn list_resources(req: ListResourcesRequest) -> ListResourcesResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "YandexCloud.ListResources", method: "ResourceService/ListResources", system: "yandex-cloud-api", attributes: [("url.template", .Str("/backup/v1/resources"))] })
+    if distilled.Telemetry.verbose() { op.tell([("folderId", distilled.told(req.folder_id)), ("pageSize", distilled.told(req.page_size)), ("pageToken", distilled.told(req.page_token)), ("type", distilled.told(req.r#type))], [], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<ListResourcesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)
@@ -120,6 +123,7 @@ pub fn list_tasks(req: ListTasksRequest) -> ListTasksResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "YandexCloud.ListTasks", method: "ResourceService/ListTasks", system: "yandex-cloud-api", attributes: [("url.template", .Str("/backup/v1/resources/{computeInstanceId}/tasks")), ("yandex_cloud.compute_instance_id", .Str(req.compute_instance_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("computeInstanceId", distilled.to_value(req.compute_instance_id)), ("pageSize", distilled.told(req.page_size)), ("pageToken", distilled.told(req.page_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<ListTasksResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)

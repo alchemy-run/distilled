@@ -17,6 +17,7 @@ pub fn get_standard_image(req: GetStandardImageRequest) -> GetStandardImageRespo
     distilled.push_label(mut target, "standardImageId", req.standard_image_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "YandexCloud.GetStandardImage", method: "StandardImageService/GetStandardImage", system: "yandex-cloud-api", attributes: [("url.template", .Str("/baremetal/v1alpha/standardImages/{standardImageId}")), ("yandex_cloud.standard_image_id", .Str(req.standard_image_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("standardImageId", distilled.to_value(req.standard_image_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<GetStandardImageResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)
@@ -47,6 +48,7 @@ pub fn list_standard_images(req: ListStandardImagesRequest) -> ListStandardImage
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "YandexCloud.ListStandardImages", method: "StandardImageService/ListStandardImages", system: "yandex-cloud-api", attributes: [("url.template", .Str("/baremetal/v1alpha/standardImages"))] })
+    if distilled.Telemetry.verbose() { op.tell([("pageSize", distilled.told(req.page_size)), ("pageToken", distilled.told(req.page_token)), ("orderBy", distilled.told(req.order_by)), ("filter", distilled.told(req.filter)), ("folderId", distilled.told(req.folder_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<ListStandardImagesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)

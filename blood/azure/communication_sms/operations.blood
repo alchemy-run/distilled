@@ -30,6 +30,7 @@ pub fn add_opt_out(req: AddOptOutRequest) -> OptOutResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "CommunicationSms.AddOptOut", method: "CommunicationSms/AddOptOut", system: "azure-api", attributes: [("url.template", .Str("/sms/optouts:add"))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint))], [], [], []) }
     match move distilled.execute(op, to, call, { f => add_opt_out_match(f) }, { res, mode => distilled.json_body<OptOutResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -62,6 +63,7 @@ pub fn check_opt_out(req: CheckOptOutRequest) -> OptOutResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "CommunicationSms.CheckOptOut", method: "CommunicationSms/CheckOptOut", system: "azure-api", attributes: [("url.template", .Str("/sms/optouts:check"))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint))], [], [], []) }
     match move distilled.execute(op, to, call, { f => check_opt_out_match(f) }, { res, mode => distilled.json_body<OptOutResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -83,6 +85,7 @@ pub fn get_delivery_report(req: GetDeliveryReportRequest) -> DeliveryReport
     distilled.push_query(mut target, "api-version", "2026-01-23")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "CommunicationSms.GetDeliveryReport", method: "CommunicationSms/GetDeliveryReport", system: "azure-api", attributes: [("url.template", .Str("/deliveryReports/{outgoingMessageId}")), ("azure.outgoing_message_id", .Str(req.outgoing_message_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("outgoingMessageId", distilled.to_value(req.outgoing_message_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<DeliveryReport>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -112,6 +115,7 @@ pub fn remove_opt_out(req: RemoveOptOutRequest) -> OptOutResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "CommunicationSms.RemoveOptOut", method: "CommunicationSms/RemoveOptOut", system: "azure-api", attributes: [("url.template", .Str("/sms/optouts:remove"))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint))], [], [], []) }
     match move distilled.execute(op, to, call, { f => remove_opt_out_match(f) }, { res, mode => distilled.json_body<OptOutResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -146,6 +150,7 @@ pub fn send_sms(req: SendSmsRequest) -> SmsSendResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "CommunicationSms.SendSms", method: "CommunicationSms/SendSms", system: "azure-api", attributes: [("url.template", .Str("/sms"))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint))], [], [], []) }
     match move distilled.execute(op, to, call, { f => send_sms_match(f) }, { res, mode => distilled.json_body<SmsSendResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

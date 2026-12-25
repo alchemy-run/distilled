@@ -47,6 +47,7 @@ pub fn create_alert_manager_definition(req: CreateAlertManagerDefinitionRequest)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "amp.CreateAlertManagerDefinition", method: "amp/CreateAlertManagerDefinition", system: "aws-api", attributes: [("url.template", .Str("/workspaces/{workspaceId}/alertmanager/definition"))] })
+    if distilled.Telemetry.verbose() { op.tell([("workspaceId", distilled.to_value(req.workspace_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_alert_manager_definition_match(f) }, { res, mode => distilled.json_body<CreateAlertManagerDefinitionResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -104,6 +105,7 @@ pub fn create_anomaly_detector(req: CreateAnomalyDetectorRequest) -> CreateAnoma
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "amp.CreateAnomalyDetector", method: "amp/CreateAnomalyDetector", system: "aws-api", attributes: [("url.template", .Str("/workspaces/{workspaceId}/anomalydetectors"))] })
+    if distilled.Telemetry.verbose() { op.tell([("workspaceId", distilled.to_value(req.workspace_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_anomaly_detector_match(f) }, { res, mode => distilled.json_body<CreateAnomalyDetectorResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -154,6 +156,7 @@ pub fn create_logging_configuration(req: CreateLoggingConfigurationRequest) -> C
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "amp.CreateLoggingConfiguration", method: "amp/CreateLoggingConfiguration", system: "aws-api", attributes: [("url.template", .Str("/workspaces/{workspaceId}/logging"))] })
+    if distilled.Telemetry.verbose() { op.tell([("workspaceId", distilled.to_value(req.workspace_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_logging_configuration_match(f) }, { res, mode => distilled.json_body<CreateLoggingConfigurationResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -201,6 +204,7 @@ pub fn create_query_logging_configuration(req: CreateQueryLoggingConfigurationRe
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "amp.CreateQueryLoggingConfiguration", method: "amp/CreateQueryLoggingConfiguration", system: "aws-api", attributes: [("url.template", .Str("/workspaces/{workspaceId}/logging/query"))] })
+    if distilled.Telemetry.verbose() { op.tell([("workspaceId", distilled.to_value(req.workspace_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_query_logging_configuration_match(f) }, { res, mode => distilled.json_body<CreateQueryLoggingConfigurationResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -258,6 +262,7 @@ pub fn create_rule_groups_namespace(req: CreateRuleGroupsNamespaceRequest) -> Cr
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "amp.CreateRuleGroupsNamespace", method: "amp/CreateRuleGroupsNamespace", system: "aws-api", attributes: [("url.template", .Str("/workspaces/{workspaceId}/rulegroupsnamespaces"))] })
+    if distilled.Telemetry.verbose() { op.tell([("workspaceId", distilled.to_value(req.workspace_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_rule_groups_namespace_match(f) }, { res, mode => distilled.json_body<CreateRuleGroupsNamespaceResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -335,6 +340,7 @@ pub fn create_scraper(req: CreateScraperRequest) -> CreateScraperResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "amp.CreateScraper", method: "amp/CreateScraper", system: "aws-api", attributes: [("url.template", .Str("/scrapers"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_scraper_match(f) }, { res, mode => distilled.json_body<CreateScraperResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -387,6 +393,7 @@ pub fn create_workspace(req: CreateWorkspaceRequest) -> CreateWorkspaceResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "amp.CreateWorkspace", method: "amp/CreateWorkspace", system: "aws-api", attributes: [("url.template", .Str("/workspaces"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_workspace_match(f) }, { res, mode => distilled.json_body<CreateWorkspaceResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -431,6 +438,7 @@ pub fn delete_alert_manager_definition(req: DeleteAlertManagerDefinitionRequest)
     }
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "amp.DeleteAlertManagerDefinition", method: "amp/DeleteAlertManagerDefinition", system: "aws-api", attributes: [("url.template", .Str("/workspaces/{workspaceId}/alertmanager/definition"))] })
+    if distilled.Telemetry.verbose() { op.tell([("workspaceId", distilled.to_value(req.workspace_id)), ("clientToken", distilled.told(req.client_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_alert_manager_definition_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -476,6 +484,7 @@ pub fn delete_anomaly_detector(req: DeleteAnomalyDetectorRequest) -> ()
     }
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "amp.DeleteAnomalyDetector", method: "amp/DeleteAnomalyDetector", system: "aws-api", attributes: [("url.template", .Str("/workspaces/{workspaceId}/anomalydetectors/{anomalyDetectorId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("workspaceId", distilled.to_value(req.workspace_id)), ("anomalyDetectorId", distilled.to_value(req.anomaly_detector_id)), ("clientToken", distilled.told(req.client_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_anomaly_detector_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -519,6 +528,7 @@ pub fn delete_logging_configuration(req: DeleteLoggingConfigurationRequest) -> (
     }
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "amp.DeleteLoggingConfiguration", method: "amp/DeleteLoggingConfiguration", system: "aws-api", attributes: [("url.template", .Str("/workspaces/{workspaceId}/logging"))] })
+    if distilled.Telemetry.verbose() { op.tell([("workspaceId", distilled.to_value(req.workspace_id)), ("clientToken", distilled.told(req.client_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_logging_configuration_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -560,6 +570,7 @@ pub fn delete_query_logging_configuration(req: DeleteQueryLoggingConfigurationRe
     }
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "amp.DeleteQueryLoggingConfiguration", method: "amp/DeleteQueryLoggingConfiguration", system: "aws-api", attributes: [("url.template", .Str("/workspaces/{workspaceId}/logging/query"))] })
+    if distilled.Telemetry.verbose() { op.tell([("workspaceId", distilled.to_value(req.workspace_id)), ("clientToken", distilled.told(req.client_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_query_logging_configuration_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -607,6 +618,7 @@ pub fn delete_resource_policy(req: DeleteResourcePolicyRequest) -> ()
     }
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "amp.DeleteResourcePolicy", method: "amp/DeleteResourcePolicy", system: "aws-api", attributes: [("url.template", .Str("/workspaces/{workspaceId}/policy"))] })
+    if distilled.Telemetry.verbose() { op.tell([("workspaceId", distilled.to_value(req.workspace_id)), ("clientToken", distilled.told(req.client_token)), ("revisionId", distilled.told(req.revision_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_resource_policy_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -652,6 +664,7 @@ pub fn delete_rule_groups_namespace(req: DeleteRuleGroupsNamespaceRequest) -> ()
     }
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "amp.DeleteRuleGroupsNamespace", method: "amp/DeleteRuleGroupsNamespace", system: "aws-api", attributes: [("url.template", .Str("/workspaces/{workspaceId}/rulegroupsnamespaces/{name}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("workspaceId", distilled.to_value(req.workspace_id)), ("name", distilled.to_value(req.name)), ("clientToken", distilled.told(req.client_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_rule_groups_namespace_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -696,6 +709,7 @@ pub fn delete_scraper(req: DeleteScraperRequest) -> DeleteScraperResponse
     }
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "amp.DeleteScraper", method: "amp/DeleteScraper", system: "aws-api", attributes: [("url.template", .Str("/scrapers/{scraperId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("scraperId", distilled.to_value(req.scraper_id)), ("clientToken", distilled.told(req.client_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_scraper_match(f) }, { res, mode => distilled.json_body<DeleteScraperResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -738,6 +752,7 @@ pub fn delete_scraper_logging_configuration(req: DeleteScraperLoggingConfigurati
     }
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "amp.DeleteScraperLoggingConfiguration", method: "amp/DeleteScraperLoggingConfiguration", system: "aws-api", attributes: [("url.template", .Str("/scrapers/{scraperId}/logging-configuration"))] })
+    if distilled.Telemetry.verbose() { op.tell([("scraperId", distilled.to_value(req.scraper_id)), ("clientToken", distilled.told(req.client_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_scraper_logging_configuration_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -782,6 +797,7 @@ pub fn delete_workspace(req: DeleteWorkspaceRequest) -> ()
     }
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "amp.DeleteWorkspace", method: "amp/DeleteWorkspace", system: "aws-api", attributes: [("url.template", .Str("/workspaces/{workspaceId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("workspaceId", distilled.to_value(req.workspace_id)), ("clientToken", distilled.told(req.client_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_workspace_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -821,6 +837,7 @@ pub fn describe_alert_manager_definition(req: DescribeAlertManagerDefinitionRequ
     target.push("/alertmanager/definition")
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "amp.DescribeAlertManagerDefinition", method: "amp/DescribeAlertManagerDefinition", system: "aws-api", attributes: [("url.template", .Str("/workspaces/{workspaceId}/alertmanager/definition"))] })
+    if distilled.Telemetry.verbose() { op.tell([("workspaceId", distilled.to_value(req.workspace_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_alert_manager_definition_match(f) }, { res, mode => distilled.json_body<DescribeAlertManagerDefinitionResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -861,6 +878,7 @@ pub fn describe_anomaly_detector(req: DescribeAnomalyDetectorRequest) -> Describ
     distilled.push_label(mut target, "anomalyDetectorId", req.anomaly_detector_id)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "amp.DescribeAnomalyDetector", method: "amp/DescribeAnomalyDetector", system: "aws-api", attributes: [("url.template", .Str("/workspaces/{workspaceId}/anomalydetectors/{anomalyDetectorId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("workspaceId", distilled.to_value(req.workspace_id)), ("anomalyDetectorId", distilled.to_value(req.anomaly_detector_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_anomaly_detector_match(f) }, { res, mode => distilled.json_body<DescribeAnomalyDetectorResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -899,6 +917,7 @@ pub fn describe_logging_configuration(req: DescribeLoggingConfigurationRequest) 
     target.push("/logging")
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "amp.DescribeLoggingConfiguration", method: "amp/DescribeLoggingConfiguration", system: "aws-api", attributes: [("url.template", .Str("/workspaces/{workspaceId}/logging"))] })
+    if distilled.Telemetry.verbose() { op.tell([("workspaceId", distilled.to_value(req.workspace_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_logging_configuration_match(f) }, { res, mode => distilled.json_body<DescribeLoggingConfigurationResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -934,6 +953,7 @@ pub fn describe_query_logging_configuration(req: DescribeQueryLoggingConfigurati
     target.push("/logging/query")
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "amp.DescribeQueryLoggingConfiguration", method: "amp/DescribeQueryLoggingConfiguration", system: "aws-api", attributes: [("url.template", .Str("/workspaces/{workspaceId}/logging/query"))] })
+    if distilled.Telemetry.verbose() { op.tell([("workspaceId", distilled.to_value(req.workspace_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_query_logging_configuration_match(f) }, { res, mode => distilled.json_body<DescribeQueryLoggingConfigurationResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -972,6 +992,7 @@ pub fn describe_resource_policy(req: DescribeResourcePolicyRequest) -> DescribeR
     target.push("/policy")
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "amp.DescribeResourcePolicy", method: "amp/DescribeResourcePolicy", system: "aws-api", attributes: [("url.template", .Str("/workspaces/{workspaceId}/policy"))] })
+    if distilled.Telemetry.verbose() { op.tell([("workspaceId", distilled.to_value(req.workspace_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_resource_policy_match(f) }, { res, mode => distilled.json_body<DescribeResourcePolicyResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1012,6 +1033,7 @@ pub fn describe_rule_groups_namespace(req: DescribeRuleGroupsNamespaceRequest) -
     distilled.push_label(mut target, "name", req.name)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "amp.DescribeRuleGroupsNamespace", method: "amp/DescribeRuleGroupsNamespace", system: "aws-api", attributes: [("url.template", .Str("/workspaces/{workspaceId}/rulegroupsnamespaces/{name}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("workspaceId", distilled.to_value(req.workspace_id)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_rule_groups_namespace_match(f) }, { res, mode => distilled.json_body<DescribeRuleGroupsNamespaceResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1050,6 +1072,7 @@ pub fn describe_scraper(req: DescribeScraperRequest) -> DescribeScraperResponse
     distilled.push_label(mut target, "scraperId", req.scraper_id)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "amp.DescribeScraper", method: "amp/DescribeScraper", system: "aws-api", attributes: [("url.template", .Str("/scrapers/{scraperId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("scraperId", distilled.to_value(req.scraper_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_scraper_match(f) }, { res, mode => distilled.json_body<DescribeScraperResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1086,6 +1109,7 @@ pub fn describe_scraper_logging_configuration(req: DescribeScraperLoggingConfigu
     target.push("/logging-configuration")
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "amp.DescribeScraperLoggingConfiguration", method: "amp/DescribeScraperLoggingConfiguration", system: "aws-api", attributes: [("url.template", .Str("/scrapers/{scraperId}/logging-configuration"))] })
+    if distilled.Telemetry.verbose() { op.tell([("scraperId", distilled.to_value(req.scraper_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_scraper_logging_configuration_match(f) }, { res, mode => distilled.json_body<DescribeScraperLoggingConfigurationResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1122,6 +1146,7 @@ pub fn describe_workspace(req: DescribeWorkspaceRequest) -> DescribeWorkspaceRes
     distilled.push_label(mut target, "workspaceId", req.workspace_id)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "amp.DescribeWorkspace", method: "amp/DescribeWorkspace", system: "aws-api", attributes: [("url.template", .Str("/workspaces/{workspaceId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("workspaceId", distilled.to_value(req.workspace_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_workspace_match(f) }, { res, mode => distilled.json_body<DescribeWorkspaceResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1162,6 +1187,7 @@ pub fn describe_workspace_configuration(req: DescribeWorkspaceConfigurationReque
     target.push("/configuration")
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "amp.DescribeWorkspaceConfiguration", method: "amp/DescribeWorkspaceConfiguration", system: "aws-api", attributes: [("url.template", .Str("/workspaces/{workspaceId}/configuration"))] })
+    if distilled.Telemetry.verbose() { op.tell([("workspaceId", distilled.to_value(req.workspace_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_workspace_configuration_match(f) }, { res, mode => distilled.json_body<DescribeWorkspaceConfigurationResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1195,6 +1221,7 @@ pub fn get_default_scraper_configuration(req: GetDefaultScraperConfigurationRequ
     let target: str = "/scraperconfiguration"
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "amp.GetDefaultScraperConfiguration", method: "amp/GetDefaultScraperConfiguration", system: "aws-api", attributes: [("url.template", .Str("/scraperconfiguration"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_default_scraper_configuration_match(f) }, { res, mode => distilled.json_body<GetDefaultScraperConfigurationResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1241,6 +1268,7 @@ pub fn list_anomaly_detectors(req: ListAnomalyDetectorsRequest) -> ListAnomalyDe
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "amp.ListAnomalyDetectors", method: "amp/ListAnomalyDetectors", system: "aws-api", attributes: [("url.template", .Str("/workspaces/{workspaceId}/anomalydetectors"))] })
+    if distilled.Telemetry.verbose() { op.tell([("workspaceId", distilled.to_value(req.workspace_id)), ("alias", distilled.told(req.alias)), ("maxResults", distilled.told(req.max_results)), ("nextToken", distilled.told(req.next_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_anomaly_detectors_match(f) }, { res, mode => distilled.json_body<ListAnomalyDetectorsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1322,6 +1350,7 @@ pub fn list_rule_groups_namespaces(req: ListRuleGroupsNamespacesRequest) -> List
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "amp.ListRuleGroupsNamespaces", method: "amp/ListRuleGroupsNamespaces", system: "aws-api", attributes: [("url.template", .Str("/workspaces/{workspaceId}/rulegroupsnamespaces"))] })
+    if distilled.Telemetry.verbose() { op.tell([("workspaceId", distilled.to_value(req.workspace_id)), ("name", distilled.told(req.name)), ("nextToken", distilled.told(req.next_token)), ("maxResults", distilled.told(req.max_results))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_rule_groups_namespaces_match(f) }, { res, mode => distilled.json_body<ListRuleGroupsNamespacesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1402,6 +1431,7 @@ pub fn list_scrapers(req: ListScrapersRequest) -> ListScrapersResponse
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "amp.ListScrapers", method: "amp/ListScrapers", system: "aws-api", attributes: [("url.template", .Str("/scrapers"))] })
+    if distilled.Telemetry.verbose() { op.tell([("filters", distilled.told(req.filters)), ("nextToken", distilled.told(req.next_token)), ("maxResults", distilled.told(req.max_results))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_scrapers_match(f) }, { res, mode => distilled.json_body<ListScrapersResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1474,6 +1504,7 @@ pub fn list_tags_for_resource(req: ListTagsForResourceRequest) -> ListTagsForRes
     distilled.push_label(mut target, "resourceArn", req.resource_arn)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "amp.ListTagsForResource", method: "amp/ListTagsForResource", system: "aws-api", attributes: [("url.template", .Str("/tags/{resourceArn}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("resourceArn", distilled.to_value(req.resource_arn))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_tags_for_resource_match(f) }, { res, mode => distilled.json_body<ListTagsForResourceResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1518,6 +1549,7 @@ pub fn list_workspaces(req: ListWorkspacesRequest) -> ListWorkspacesResponse
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "amp.ListWorkspaces", method: "amp/ListWorkspaces", system: "aws-api", attributes: [("url.template", .Str("/workspaces"))] })
+    if distilled.Telemetry.verbose() { op.tell([("nextToken", distilled.told(req.next_token)), ("alias", distilled.told(req.alias)), ("maxResults", distilled.told(req.max_results))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_workspaces_match(f) }, { res, mode => distilled.json_body<ListWorkspacesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1603,6 +1635,7 @@ pub fn put_alert_manager_definition(req: PutAlertManagerDefinitionRequest) -> Pu
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "amp.PutAlertManagerDefinition", method: "amp/PutAlertManagerDefinition", system: "aws-api", attributes: [("url.template", .Str("/workspaces/{workspaceId}/alertmanager/definition"))] })
+    if distilled.Telemetry.verbose() { op.tell([("workspaceId", distilled.to_value(req.workspace_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => put_alert_manager_definition_match(f) }, { res, mode => distilled.json_body<PutAlertManagerDefinitionResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1663,6 +1696,7 @@ pub fn put_anomaly_detector(req: PutAnomalyDetectorRequest) -> PutAnomalyDetecto
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "amp.PutAnomalyDetector", method: "amp/PutAnomalyDetector", system: "aws-api", attributes: [("url.template", .Str("/workspaces/{workspaceId}/anomalydetectors/{anomalyDetectorId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("workspaceId", distilled.to_value(req.workspace_id)), ("anomalyDetectorId", distilled.to_value(req.anomaly_detector_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => put_anomaly_detector_match(f) }, { res, mode => distilled.json_body<PutAnomalyDetectorResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1730,6 +1764,7 @@ pub fn put_resource_policy(req: PutResourcePolicyRequest) -> PutResourcePolicyRe
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "amp.PutResourcePolicy", method: "amp/PutResourcePolicy", system: "aws-api", attributes: [("url.template", .Str("/workspaces/{workspaceId}/policy"))] })
+    if distilled.Telemetry.verbose() { op.tell([("workspaceId", distilled.to_value(req.workspace_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => put_resource_policy_match(f) }, { res, mode => distilled.json_body<PutResourcePolicyResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1788,6 +1823,7 @@ pub fn put_rule_groups_namespace(req: PutRuleGroupsNamespaceRequest) -> PutRuleG
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "amp.PutRuleGroupsNamespace", method: "amp/PutRuleGroupsNamespace", system: "aws-api", attributes: [("url.template", .Str("/workspaces/{workspaceId}/rulegroupsnamespaces/{name}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("workspaceId", distilled.to_value(req.workspace_id)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => put_rule_groups_namespace_match(f) }, { res, mode => distilled.json_body<PutRuleGroupsNamespaceResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1838,6 +1874,7 @@ pub fn tag_resource(req: TagResourceRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "amp.TagResource", method: "amp/TagResource", system: "aws-api", attributes: [("url.template", .Str("/tags/{resourceArn}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("resourceArn", distilled.to_value(req.resource_arn))], [], [], []) }
     match move distilled.execute(op, to, call, { f => tag_resource_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1877,6 +1914,7 @@ pub fn untag_resource(req: UntagResourceRequest) -> ()
     for item in req.tag_keys { distilled.push_query(mut target, "tagKeys", item) }
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "amp.UntagResource", method: "amp/UntagResource", system: "aws-api", attributes: [("url.template", .Str("/tags/{resourceArn}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("resourceArn", distilled.to_value(req.resource_arn)), ("tagKeys", distilled.to_value(req.tag_keys))], [], [], []) }
     match move distilled.execute(op, to, call, { f => untag_resource_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1925,6 +1963,7 @@ pub fn update_logging_configuration(req: UpdateLoggingConfigurationRequest) -> U
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "amp.UpdateLoggingConfiguration", method: "amp/UpdateLoggingConfiguration", system: "aws-api", attributes: [("url.template", .Str("/workspaces/{workspaceId}/logging"))] })
+    if distilled.Telemetry.verbose() { op.tell([("workspaceId", distilled.to_value(req.workspace_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_logging_configuration_match(f) }, { res, mode => distilled.json_body<UpdateLoggingConfigurationResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1971,6 +2010,7 @@ pub fn update_query_logging_configuration(req: UpdateQueryLoggingConfigurationRe
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "amp.UpdateQueryLoggingConfiguration", method: "amp/UpdateQueryLoggingConfiguration", system: "aws-api", attributes: [("url.template", .Str("/workspaces/{workspaceId}/logging/query"))] })
+    if distilled.Telemetry.verbose() { op.tell([("workspaceId", distilled.to_value(req.workspace_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_query_logging_configuration_match(f) }, { res, mode => distilled.json_body<UpdateQueryLoggingConfigurationResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2026,6 +2066,7 @@ pub fn update_scraper(req: UpdateScraperRequest) -> UpdateScraperResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "amp.UpdateScraper", method: "amp/UpdateScraper", system: "aws-api", attributes: [("url.template", .Str("/scrapers/{scraperId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("scraperId", distilled.to_value(req.scraper_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_scraper_match(f) }, { res, mode => distilled.json_body<UpdateScraperResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2073,6 +2114,7 @@ pub fn update_scraper_logging_configuration(req: UpdateScraperLoggingConfigurati
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "amp.UpdateScraperLoggingConfiguration", method: "amp/UpdateScraperLoggingConfiguration", system: "aws-api", attributes: [("url.template", .Str("/scrapers/{scraperId}/logging-configuration"))] })
+    if distilled.Telemetry.verbose() { op.tell([("scraperId", distilled.to_value(req.scraper_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_scraper_logging_configuration_match(f) }, { res, mode => distilled.json_body<UpdateScraperLoggingConfigurationResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2123,6 +2165,7 @@ pub fn update_workspace_alias(req: UpdateWorkspaceAliasRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "amp.UpdateWorkspaceAlias", method: "amp/UpdateWorkspaceAlias", system: "aws-api", attributes: [("url.template", .Str("/workspaces/{workspaceId}/alias"))] })
+    if distilled.Telemetry.verbose() { op.tell([("workspaceId", distilled.to_value(req.workspace_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_workspace_alias_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2180,6 +2223,7 @@ pub fn update_workspace_configuration(req: UpdateWorkspaceConfigurationRequest) 
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "amp.UpdateWorkspaceConfiguration", method: "amp/UpdateWorkspaceConfiguration", system: "aws-api", attributes: [("url.template", .Str("/workspaces/{workspaceId}/configuration"))] })
+    if distilled.Telemetry.verbose() { op.tell([("workspaceId", distilled.to_value(req.workspace_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_workspace_configuration_match(f) }, { res, mode => distilled.json_body<UpdateWorkspaceConfigurationResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

@@ -32,6 +32,7 @@ pub fn create_project_debian_distribution(req: CreateProjectDebianDistributionRe
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Gitlab.CreateProjectDebianDistribution", method: "GitLabPackagesDebian/CreateProjectDebianDistribution", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/projects/{id}/debian_distributions")), ("gitlab.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => distilled.json_body<APIEntitiesPackagesDebianDistribution>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -77,6 +78,7 @@ pub fn delete_api_v4_groups_id_dash_debian_distributions_codename(req: DeleteApi
     }
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Gitlab.DeleteApiV4GroupsIdDashDebianDistributionsCodename", method: "GitLabPackagesDebian/DeleteApiV4GroupsIdDashDebianDistributionsCodename", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/groups/{id}/-/debian_distributions/{codename}")), ("gitlab.id", .Str(req.id.clone())), ("gitlab.codename", .Str(req.codename.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("codename", distilled.to_value(req.codename)), ("suite", distilled.told(req.suite)), ("origin", distilled.told(req.origin)), ("label", distilled.told(req.label)), ("version", distilled.told(req.version)), ("description", distilled.told(req.description)), ("valid_time_duration_seconds", distilled.told(req.valid_time_duration_seconds)), ("components", distilled.told(req.components)), ("architectures", distilled.told(req.architectures))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -123,6 +125,7 @@ pub fn delete_project_debian_distribution(req: DeleteProjectDebianDistributionRe
     }
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Gitlab.DeleteProjectDebianDistribution", method: "GitLabPackagesDebian/DeleteProjectDebianDistribution", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/projects/{id}/debian_distributions/{codename}")), ("gitlab.id", .Str(req.id.clone())), ("gitlab.codename", .Str(req.codename.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("codename", distilled.to_value(req.codename)), ("suite", distilled.told(req.suite)), ("origin", distilled.told(req.origin)), ("label", distilled.told(req.label)), ("version", distilled.told(req.version)), ("description", distilled.told(req.description)), ("valid_time_duration_seconds", distilled.told(req.valid_time_duration_seconds)), ("components", distilled.told(req.components)), ("architectures", distilled.told(req.architectures))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -180,6 +183,7 @@ priv fn get_api_v4_groups_id_dash_debian_distributions_linked(req: GetApiV4Group
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Gitlab.GetApiV4GroupsIdDashDebianDistributions", method: "GitLabPackagesDebian/GetApiV4GroupsIdDashDebianDistributions", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/groups/{id}/-/debian_distributions")), ("gitlab.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("page", distilled.told(req.page)), ("per_page", distilled.told(req.per_page)), ("codename", distilled.told(req.codename)), ("suite", distilled.told(req.suite)), ("origin", distilled.told(req.origin)), ("label", distilled.told(req.label)), ("version", distilled.told(req.version)), ("description", distilled.told(req.description)), ("valid_time_duration_seconds", distilled.told(req.valid_time_duration_seconds)), ("components", distilled.told(req.components)), ("architectures", distilled.told(req.architectures))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => get_api_v4_groups_id_dash_debian_distributions_link(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -240,6 +244,7 @@ pub fn get_api_v4_groups_id_dash_debian_distributions_codename(req: GetApiV4Grou
     distilled.push_label(mut target, "codename", req.codename)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Gitlab.GetApiV4GroupsIdDashDebianDistributionsCodename", method: "GitLabPackagesDebian/GetApiV4GroupsIdDashDebianDistributionsCodename", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/groups/{id}/-/debian_distributions/{codename}")), ("gitlab.id", .Str(req.id.clone())), ("gitlab.codename", .Str(req.codename.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("codename", distilled.to_value(req.codename))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => distilled.json_body<APIEntitiesPackagesDebianDistribution>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -259,6 +264,7 @@ pub fn get_api_v4_groups_id_dash_debian_distributions_codename_key_asc(req: GetA
     target.push("/key.asc")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Gitlab.GetApiV4GroupsIdDashDebianDistributionsCodenameKeyAsc", method: "GitLabPackagesDebian/GetApiV4GroupsIdDashDebianDistributionsCodenameKeyAsc", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/groups/{id}/-/debian_distributions/{codename}/key.asc")), ("gitlab.id", .Str(req.id.clone())), ("gitlab.codename", .Str(req.codename.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("codename", distilled.to_value(req.codename))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => distilled.json_body<APIEntitiesPackagesDebianDistribution>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -283,6 +289,7 @@ pub fn get_api_v4_groups_id_dash_packages_debian_dists_distribution_architecture
     distilled.push_label(mut target, "file_sha256", req.file_sha256)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Gitlab.GetApiV4GroupsIdDashPackagesDebianDistsDistributionComponentBinaryArchitectureByHashSha256FileSha256", method: "GitLabPackagesDebian/GetApiV4GroupsIdDashPackagesDebianDistsDistributionComponentBinaryArchitectureByHashSha256FileSha256", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/groups/{id}/-/packages/debian/dists/{distribution}/{component}/binary-{architecture}/by-hash/SHA256/{file_sha256}")), ("gitlab.id", .Str(req.id.clone())), ("gitlab.distribution", .Str(req.distribution.clone())), ("gitlab.component", .Str(req.component.clone())), ("gitlab.architecture", .Str(req.architecture.clone())), ("gitlab.file_sha256", .Str(req.file_sha256.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("distribution", distilled.to_value(req.distribution)), ("component", distilled.to_value(req.component)), ("architecture", distilled.to_value(req.architecture)), ("file_sha256", distilled.to_value(req.file_sha256))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -306,6 +313,7 @@ pub fn get_api_v4_groups_id_dash_packages_debian_dists_distribution_component_bi
     target.push("/Packages")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Gitlab.GetApiV4GroupsIdDashPackagesDebianDistsDistributionComponentBinaryArchitecturePackages", method: "GitLabPackagesDebian/GetApiV4GroupsIdDashPackagesDebianDistsDistributionComponentBinaryArchitecturePackages", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/groups/{id}/-/packages/debian/dists/{distribution}/{component}/binary-{architecture}/Packages")), ("gitlab.id", .Str(req.id.clone())), ("gitlab.distribution", .Str(req.distribution.clone())), ("gitlab.component", .Str(req.component.clone())), ("gitlab.architecture", .Str(req.architecture.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("distribution", distilled.to_value(req.distribution)), ("component", distilled.to_value(req.component)), ("architecture", distilled.to_value(req.architecture))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -330,6 +338,7 @@ pub fn get_api_v4_groups_id_dash_packages_debian_dists_distribution_architecture
     distilled.push_label(mut target, "file_sha256", req.file_sha256)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Gitlab.GetApiV4GroupsIdDashPackagesDebianDistsDistributionComponentDebianInstallerBinaryArchitectureByHashSha256FileSha256", method: "GitLabPackagesDebian/GetApiV4GroupsIdDashPackagesDebianDistsDistributionComponentDebianInstallerBinaryArchitectureByHashSha256FileSha256", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/groups/{id}/-/packages/debian/dists/{distribution}/{component}/debian-installer/binary-{architecture}/by-hash/SHA256/{file_sha256}")), ("gitlab.id", .Str(req.id.clone())), ("gitlab.distribution", .Str(req.distribution.clone())), ("gitlab.component", .Str(req.component.clone())), ("gitlab.architecture", .Str(req.architecture.clone())), ("gitlab.file_sha256", .Str(req.file_sha256.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("distribution", distilled.to_value(req.distribution)), ("component", distilled.to_value(req.component)), ("architecture", distilled.to_value(req.architecture)), ("file_sha256", distilled.to_value(req.file_sha256))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -353,6 +362,7 @@ pub fn get_api_v4_groups_id_dash_packages_debian_dists_distributionn_installer_b
     target.push("/Packages")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Gitlab.GetApiV4GroupsIdDashPackagesDebianDistsDistributionComponentDebianInstallerBinaryArchitecturePackages", method: "GitLabPackagesDebian/GetApiV4GroupsIdDashPackagesDebianDistsDistributionComponentDebianInstallerBinaryArchitecturePackages", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/groups/{id}/-/packages/debian/dists/{distribution}/{component}/debian-installer/binary-{architecture}/Packages")), ("gitlab.id", .Str(req.id.clone())), ("gitlab.distribution", .Str(req.distribution.clone())), ("gitlab.component", .Str(req.component.clone())), ("gitlab.architecture", .Str(req.architecture.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("distribution", distilled.to_value(req.distribution)), ("component", distilled.to_value(req.component)), ("architecture", distilled.to_value(req.architecture))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -375,6 +385,7 @@ pub fn get_api_v4_groups_id_dash_packages_debian_dists_distributionponent_source
     distilled.push_label(mut target, "file_sha256", req.file_sha256)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Gitlab.GetApiV4GroupsIdDashPackagesDebianDistsDistributionComponentSourceByHashSha256FileSha256", method: "GitLabPackagesDebian/GetApiV4GroupsIdDashPackagesDebianDistsDistributionComponentSourceByHashSha256FileSha256", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/groups/{id}/-/packages/debian/dists/{distribution}/{component}/source/by-hash/SHA256/{file_sha256}")), ("gitlab.id", .Str(req.id.clone())), ("gitlab.distribution", .Str(req.distribution.clone())), ("gitlab.component", .Str(req.component.clone())), ("gitlab.file_sha256", .Str(req.file_sha256.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("distribution", distilled.to_value(req.distribution)), ("component", distilled.to_value(req.component)), ("file_sha256", distilled.to_value(req.file_sha256))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -396,6 +407,7 @@ pub fn get_api_v4_groups_id_dash_packages_debian_dists_distribution_component_so
     target.push("/source/Sources")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Gitlab.GetApiV4GroupsIdDashPackagesDebianDistsDistributionComponentSourceSources", method: "GitLabPackagesDebian/GetApiV4GroupsIdDashPackagesDebianDistsDistributionComponentSourceSources", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/groups/{id}/-/packages/debian/dists/{distribution}/{component}/source/Sources")), ("gitlab.id", .Str(req.id.clone())), ("gitlab.distribution", .Str(req.distribution.clone())), ("gitlab.component", .Str(req.component.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("distribution", distilled.to_value(req.distribution)), ("component", distilled.to_value(req.component))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -415,6 +427,7 @@ pub fn get_api_v4_groups_id_dash_packages_debian_dists_distribution_inrelease(re
     target.push("/InRelease")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Gitlab.GetApiV4GroupsIdDashPackagesDebianDistsDistributionInrelease", method: "GitLabPackagesDebian/GetApiV4GroupsIdDashPackagesDebianDistsDistributionInrelease", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/groups/{id}/-/packages/debian/dists/{distribution}/InRelease")), ("gitlab.id", .Str(req.id.clone())), ("gitlab.distribution", .Str(req.distribution.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("distribution", distilled.to_value(req.distribution))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -434,6 +447,7 @@ pub fn get_api_v4_groups_id_dash_packages_debian_dists_distribution_release(req:
     target.push("/Release")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Gitlab.GetApiV4GroupsIdDashPackagesDebianDistsDistributionRelease", method: "GitLabPackagesDebian/GetApiV4GroupsIdDashPackagesDebianDistsDistributionRelease", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/groups/{id}/-/packages/debian/dists/{distribution}/Release")), ("gitlab.id", .Str(req.id.clone())), ("gitlab.distribution", .Str(req.distribution.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("distribution", distilled.to_value(req.distribution))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -453,6 +467,7 @@ pub fn get_api_v4_groups_id_dash_packages_debian_dists_distribution_release_gpg(
     target.push("/Release.gpg")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Gitlab.GetApiV4GroupsIdDashPackagesDebianDistsDistributionReleaseGpg", method: "GitLabPackagesDebian/GetApiV4GroupsIdDashPackagesDebianDistsDistributionReleaseGpg", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/groups/{id}/-/packages/debian/dists/{distribution}/Release.gpg")), ("gitlab.id", .Str(req.id.clone())), ("gitlab.distribution", .Str(req.distribution.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("distribution", distilled.to_value(req.distribution))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -483,6 +498,7 @@ pub fn get_api_v4_groups_id_dash_packages_debian_pool_distribution_r_package_nam
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/api/v4/groups/{id}/-/packages/debian/pool/{distribution}/{project_id}/{letter}/{package_name}/{package_version}/{file_name}")), ("gitlab.id", .Str(req.id.clone())), ("gitlab.distribution", .Str(req.distribution.clone())), ("gitlab.letter", .Str(req.letter.clone())), ("gitlab.package_name", .Str(req.package_name.clone())), ("gitlab.package_version", .Str(req.package_version.clone())), ("gitlab.file_name", .Str(req.file_name.clone()))]
     distilled.set_fact(mut facts, "gitlab.project_id", .Int(req.project_id))
     let op = described(distilled.Operation { name: "Gitlab.GetApiV4GroupsIdDashPackagesDebianPoolDistributionProjectIdLetterPackageNamePackageVersionFileName", method: "GitLabPackagesDebian/GetApiV4GroupsIdDashPackagesDebianPoolDistributionProjectIdLetterPackageNamePackageVersionFileName", system: "gitlab-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("distribution", distilled.to_value(req.distribution)), ("project_id", distilled.to_value(req.project_id)), ("letter", distilled.to_value(req.letter)), ("package_name", distilled.to_value(req.package_name)), ("package_version", distilled.to_value(req.package_version)), ("file_name", distilled.to_value(req.file_name))], [], [], [("Content-Type", "content-type")]) }
     match move distilled.download(op, to, call, { f => gitlab.api_match(f) }, { chunk => f(chunk)? })? {
         .Done(headers) => headers
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -507,6 +523,7 @@ pub fn get_api_v4_projects_id_packages_debian_dists_distribution_co_architecture
     distilled.push_label(mut target, "file_sha256", req.file_sha256)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Gitlab.GetApiV4ProjectsIdPackagesDebianDistsDistributionComponentBinaryArchitectureByHashSha256FileSha256", method: "GitLabPackagesDebian/GetApiV4ProjectsIdPackagesDebianDistsDistributionComponentBinaryArchitectureByHashSha256FileSha256", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/projects/{id}/packages/debian/dists/{distribution}/{component}/binary-{architecture}/by-hash/SHA256/{file_sha256}")), ("gitlab.id", .Str(req.id.clone())), ("gitlab.distribution", .Str(req.distribution.clone())), ("gitlab.component", .Str(req.component.clone())), ("gitlab.architecture", .Str(req.architecture.clone())), ("gitlab.file_sha256", .Str(req.file_sha256.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("distribution", distilled.to_value(req.distribution)), ("component", distilled.to_value(req.component)), ("architecture", distilled.to_value(req.architecture)), ("file_sha256", distilled.to_value(req.file_sha256))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -530,6 +547,7 @@ pub fn get_api_v4_projects_id_packages_debian_dists_distribution_component_binar
     target.push("/Packages")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Gitlab.GetApiV4ProjectsIdPackagesDebianDistsDistributionComponentBinaryArchitecturePackages", method: "GitLabPackagesDebian/GetApiV4ProjectsIdPackagesDebianDistsDistributionComponentBinaryArchitecturePackages", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/projects/{id}/packages/debian/dists/{distribution}/{component}/binary-{architecture}/Packages")), ("gitlab.id", .Str(req.id.clone())), ("gitlab.distribution", .Str(req.distribution.clone())), ("gitlab.component", .Str(req.component.clone())), ("gitlab.architecture", .Str(req.architecture.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("distribution", distilled.to_value(req.distribution)), ("component", distilled.to_value(req.component)), ("architecture", distilled.to_value(req.architecture))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -554,6 +572,7 @@ pub fn get_api_v4_projects_id_packages_debian_dists_distribution_co_architecture
     distilled.push_label(mut target, "file_sha256", req.file_sha256)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Gitlab.GetApiV4ProjectsIdPackagesDebianDistsDistributionComponentDebianInstallerBinaryArchitectureByHashSha256FileSha256", method: "GitLabPackagesDebian/GetApiV4ProjectsIdPackagesDebianDistsDistributionComponentDebianInstallerBinaryArchitectureByHashSha256FileSha256", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/projects/{id}/packages/debian/dists/{distribution}/{component}/debian-installer/binary-{architecture}/by-hash/SHA256/{file_sha256}")), ("gitlab.id", .Str(req.id.clone())), ("gitlab.distribution", .Str(req.distribution.clone())), ("gitlab.component", .Str(req.component.clone())), ("gitlab.architecture", .Str(req.architecture.clone())), ("gitlab.file_sha256", .Str(req.file_sha256.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("distribution", distilled.to_value(req.distribution)), ("component", distilled.to_value(req.component)), ("architecture", distilled.to_value(req.architecture)), ("file_sha256", distilled.to_value(req.file_sha256))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -577,6 +596,7 @@ pub fn get_api_v4_projects_id_packages_debian_dists_distribution_con_installer_b
     target.push("/Packages")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Gitlab.GetApiV4ProjectsIdPackagesDebianDistsDistributionComponentDebianInstallerBinaryArchitecturePackages", method: "GitLabPackagesDebian/GetApiV4ProjectsIdPackagesDebianDistsDistributionComponentDebianInstallerBinaryArchitecturePackages", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/projects/{id}/packages/debian/dists/{distribution}/{component}/debian-installer/binary-{architecture}/Packages")), ("gitlab.id", .Str(req.id.clone())), ("gitlab.distribution", .Str(req.distribution.clone())), ("gitlab.component", .Str(req.component.clone())), ("gitlab.architecture", .Str(req.architecture.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("distribution", distilled.to_value(req.distribution)), ("component", distilled.to_value(req.component)), ("architecture", distilled.to_value(req.architecture))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -599,6 +619,7 @@ pub fn get_api_v4_projects_id_packages_debian_dists_distribution_coponent_source
     distilled.push_label(mut target, "file_sha256", req.file_sha256)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Gitlab.GetApiV4ProjectsIdPackagesDebianDistsDistributionComponentSourceByHashSha256FileSha256", method: "GitLabPackagesDebian/GetApiV4ProjectsIdPackagesDebianDistsDistributionComponentSourceByHashSha256FileSha256", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/projects/{id}/packages/debian/dists/{distribution}/{component}/source/by-hash/SHA256/{file_sha256}")), ("gitlab.id", .Str(req.id.clone())), ("gitlab.distribution", .Str(req.distribution.clone())), ("gitlab.component", .Str(req.component.clone())), ("gitlab.file_sha256", .Str(req.file_sha256.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("distribution", distilled.to_value(req.distribution)), ("component", distilled.to_value(req.component)), ("file_sha256", distilled.to_value(req.file_sha256))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -618,6 +639,7 @@ pub fn get_api_v4_projects_id_packages_debian_dists_distribution_inrelease(req: 
     target.push("/InRelease")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Gitlab.GetApiV4ProjectsIdPackagesDebianDistsDistributionInrelease", method: "GitLabPackagesDebian/GetApiV4ProjectsIdPackagesDebianDistsDistributionInrelease", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/projects/{id}/packages/debian/dists/{distribution}/InRelease")), ("gitlab.id", .Str(req.id.clone())), ("gitlab.distribution", .Str(req.distribution.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("distribution", distilled.to_value(req.distribution))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -636,6 +658,7 @@ pub fn get_project_debian_distribution(req: GetProjectDebianDistributionRequest)
     distilled.push_label(mut target, "codename", req.codename)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Gitlab.GetProjectDebianDistribution", method: "GitLabPackagesDebian/GetProjectDebianDistribution", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/projects/{id}/debian_distributions/{codename}")), ("gitlab.id", .Str(req.id.clone())), ("gitlab.codename", .Str(req.codename.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("codename", distilled.to_value(req.codename))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => distilled.json_body<APIEntitiesPackagesDebianDistribution>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -655,6 +678,7 @@ pub fn get_project_debian_distribution_key_asc(req: GetProjectDebianDistribution
     target.push("/key.asc")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Gitlab.GetProjectDebianDistributionKeyAsc", method: "GitLabPackagesDebian/GetProjectDebianDistributionKeyAsc", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/projects/{id}/debian_distributions/{codename}/key.asc")), ("gitlab.id", .Str(req.id.clone())), ("gitlab.codename", .Str(req.codename.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("codename", distilled.to_value(req.codename))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => distilled.json_body<APIEntitiesPackagesDebianDistribution>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -712,6 +736,7 @@ priv fn get_project_debian_distributions_linked(req: GetProjectDebianDistributio
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Gitlab.GetProjectDebianDistributions", method: "GitLabPackagesDebian/GetProjectDebianDistributions", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/projects/{id}/debian_distributions")), ("gitlab.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("page", distilled.told(req.page)), ("per_page", distilled.told(req.per_page)), ("codename", distilled.told(req.codename)), ("suite", distilled.told(req.suite)), ("origin", distilled.told(req.origin)), ("label", distilled.told(req.label)), ("version", distilled.told(req.version)), ("description", distilled.told(req.description)), ("valid_time_duration_seconds", distilled.told(req.valid_time_duration_seconds)), ("components", distilled.told(req.components)), ("architectures", distilled.told(req.architectures))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => get_project_debian_distributions_link(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -773,6 +798,7 @@ pub fn get_project_packages_debian_dist_release(req: GetProjectPackagesDebianDis
     target.push("/Release")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Gitlab.GetProjectPackagesDebianDistRelease", method: "GitLabPackagesDebian/GetProjectPackagesDebianDistRelease", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/projects/{id}/packages/debian/dists/{distribution}/Release")), ("gitlab.id", .Str(req.id.clone())), ("gitlab.distribution", .Str(req.distribution.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("distribution", distilled.to_value(req.distribution))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -792,6 +818,7 @@ pub fn get_project_packages_debian_dist_release_gpg(req: GetProjectPackagesDebia
     target.push("/Release.gpg")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Gitlab.GetProjectPackagesDebianDistReleaseGpg", method: "GitLabPackagesDebian/GetProjectPackagesDebianDistReleaseGpg", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/projects/{id}/packages/debian/dists/{distribution}/Release.gpg")), ("gitlab.id", .Str(req.id.clone())), ("gitlab.distribution", .Str(req.distribution.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("distribution", distilled.to_value(req.distribution))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -813,6 +840,7 @@ pub fn get_project_packages_debian_dist_source_sources(req: GetProjectPackagesDe
     target.push("/source/Sources")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Gitlab.GetProjectPackagesDebianDistSourceSources", method: "GitLabPackagesDebian/GetProjectPackagesDebianDistSourceSources", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/projects/{id}/packages/debian/dists/{distribution}/{component}/source/Sources")), ("gitlab.id", .Str(req.id.clone())), ("gitlab.distribution", .Str(req.distribution.clone())), ("gitlab.component", .Str(req.component.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("distribution", distilled.to_value(req.distribution)), ("component", distilled.to_value(req.component))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -839,6 +867,7 @@ pub fn get_project_packages_debian_pool_package_name_package_version(req: GetPro
     distilled.push_label(mut target, "file_name", req.file_name)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "*/*" }
     let op = described(distilled.Operation { name: "Gitlab.GetProjectPackagesDebianPoolPackageNamePackageVersion", method: "GitLabPackagesDebian/GetProjectPackagesDebianPoolPackageNamePackageVersion", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/projects/{id}/packages/debian/pool/{distribution}/{letter}/{package_name}/{package_version}/{file_name}")), ("gitlab.id", .Str(req.id.clone())), ("gitlab.distribution", .Str(req.distribution.clone())), ("gitlab.letter", .Str(req.letter.clone())), ("gitlab.package_name", .Str(req.package_name.clone())), ("gitlab.package_version", .Str(req.package_version.clone())), ("gitlab.file_name", .Str(req.file_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("distribution", distilled.to_value(req.distribution)), ("letter", distilled.to_value(req.letter)), ("package_name", distilled.to_value(req.package_name)), ("package_version", distilled.to_value(req.package_version)), ("file_name", distilled.to_value(req.file_name))], [], [], [("Content-Type", "content-type")]) }
     match move distilled.download(op, to, call, { f => gitlab.api_match(f) }, { chunk => f(chunk)? })? {
         .Done(headers) => headers
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -869,6 +898,7 @@ pub fn post_api_v4_groups_id_dash_debian_distributions(req: PostApiV4GroupsIdDas
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Gitlab.PostApiV4GroupsIdDashDebianDistributions", method: "GitLabPackagesDebian/PostApiV4GroupsIdDashDebianDistributions", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/groups/{id}/-/debian_distributions")), ("gitlab.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => distilled.json_body<APIEntitiesPackagesDebianDistribution>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -899,6 +929,7 @@ pub fn put_api_v4_groups_id_dash_debian_distributions_codename(req: PutApiV4Grou
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Gitlab.PutApiV4GroupsIdDashDebianDistributionsCodename", method: "GitLabPackagesDebian/PutApiV4GroupsIdDashDebianDistributionsCodename", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/groups/{id}/-/debian_distributions/{codename}")), ("gitlab.id", .Str(req.id.clone())), ("gitlab.codename", .Str(req.codename.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("codename", distilled.to_value(req.codename))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => distilled.json_body<APIEntitiesPackagesDebianDistribution>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -930,6 +961,7 @@ pub fn put_project_debian_distribution(req: PutProjectDebianDistributionRequest)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Gitlab.PutProjectDebianDistribution", method: "GitLabPackagesDebian/PutProjectDebianDistribution", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/projects/{id}/debian_distributions/{codename}")), ("gitlab.id", .Str(req.id.clone())), ("gitlab.codename", .Str(req.codename.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("codename", distilled.to_value(req.codename))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => distilled.json_body<APIEntitiesPackagesDebianDistribution>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -961,6 +993,7 @@ pub fn put_project_packages_debian(req: PutProjectPackagesDebianRequest) -> ()
     headers.push(("Content-Type", content_type))
     let call = distilled.Call { method: http.Method.Put, target, headers, body: content }
     let op = described(distilled.Operation { name: "Gitlab.PutProjectPackagesDebian", method: "GitLabPackagesDebian/PutProjectPackagesDebian", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/projects/{id}/packages/debian/{file_name}")), ("gitlab.id", .Str(req.id.clone())), ("gitlab.file_name", .Str(req.file_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("file_name", distilled.to_value(req.file_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -986,6 +1019,7 @@ pub fn put_project_packages_debian_authorize(req: PutProjectPackagesDebianAuthor
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Gitlab.PutProjectPackagesDebianAuthorize", method: "GitLabPackagesDebian/PutProjectPackagesDebianAuthorize", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/projects/{id}/packages/debian/{file_name}/authorize")), ("gitlab.id", .Str(req.id.clone())), ("gitlab.file_name", .Str(req.file_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("file_name", distilled.to_value(req.file_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)

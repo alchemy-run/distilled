@@ -34,6 +34,7 @@ pub fn batch_query_domain_stats(req: BatchQueryDomainStatsRequest) -> BatchQuery
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Gmailpostmastertools.BatchQueryDomainStats", method: "gmailpostmastertools/BatchQueryDomainStats", system: "gcp-api", attributes: [("gcp.client.service", .Str("gmailpostmastertools")), ("url.template", .Str("v2/domainStats:batchQuery"))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields))], [], [], []) }
     match move distilled.execute(op, to, call, { f => batch_query_domain_stats_match(f) }, { res, mode => distilled.json_body<BatchQueryDomainStatsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -75,6 +76,7 @@ pub fn create_domains(req: CreateDomainsRequest) -> Domain
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Gmailpostmastertools.CreateDomains", method: "gmailpostmastertools/CreateDomains", system: "gcp-api", attributes: [("gcp.client.service", .Str("gmailpostmastertools")), ("url.template", .Str("v2/domains"))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_domains_match(f) }, { res, mode => distilled.json_body<Domain>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -118,6 +120,7 @@ pub fn create_domains_users(req: CreateDomainsUsersRequest) -> User
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Gmailpostmastertools.CreateDomainsUsers", method: "gmailpostmastertools/CreateDomainsUsers", system: "gcp-api", attributes: [("gcp.client.service", .Str("gmailpostmastertools")), ("url.template", .Str("v2/{+parent}/users")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("parent", distilled.to_value(req.parent))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_domains_users_match(f) }, { res, mode => distilled.json_body<User>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -153,6 +156,7 @@ pub fn delete_domains(req: DeleteDomainsRequest) -> ()
     }
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Gmailpostmastertools.DeleteDomains", method: "gmailpostmastertools/DeleteDomains", system: "gcp-api", attributes: [("gcp.client.service", .Str("gmailpostmastertools")), ("url.template", .Str("v2/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_domains_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -188,6 +192,7 @@ pub fn delete_domains_users(req: DeleteDomainsUsersRequest) -> ()
     }
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Gmailpostmastertools.DeleteDomainsUsers", method: "gmailpostmastertools/DeleteDomainsUsers", system: "gcp-api", attributes: [("gcp.client.service", .Str("gmailpostmastertools")), ("url.template", .Str("v2/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_domains_users_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -221,6 +226,7 @@ pub fn get_compliance_status_domains(req: GetComplianceStatusDomainsRequest) -> 
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Gmailpostmastertools.GetComplianceStatusDomains", method: "gmailpostmastertools/GetComplianceStatusDomains", system: "gcp-api", attributes: [("gcp.client.service", .Str("gmailpostmastertools")), ("url.template", .Str("v2/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_compliance_status_domains_match(f) }, { res, mode => distilled.json_body<DomainComplianceStatus>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -253,6 +259,7 @@ pub fn get_domains(req: GetDomainsRequest) -> Domain
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Gmailpostmastertools.GetDomains", method: "gmailpostmastertools/GetDomains", system: "gcp-api", attributes: [("gcp.client.service", .Str("gmailpostmastertools")), ("url.template", .Str("v2/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_domains_match(f) }, { res, mode => distilled.json_body<Domain>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -285,6 +292,7 @@ pub fn get_domains_users(req: GetDomainsUsersRequest) -> User
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Gmailpostmastertools.GetDomainsUsers", method: "gmailpostmastertools/GetDomainsUsers", system: "gcp-api", attributes: [("gcp.client.service", .Str("gmailpostmastertools")), ("url.template", .Str("v2/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_domains_users_match(f) }, { res, mode => distilled.json_body<User>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -319,6 +327,7 @@ pub fn get_verification_token_domains(req: GetVerificationTokenDomainsRequest) -
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Gmailpostmastertools.GetVerificationTokenDomains", method: "gmailpostmastertools/GetVerificationTokenDomains", system: "gcp-api", attributes: [("gcp.client.service", .Str("gmailpostmastertools")), ("url.template", .Str("v2/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name)), ("verificationMethod", distilled.told(req.verification_method))], [], ["token"], []) }
     match move distilled.execute(op, to, call, { f => get_verification_token_domains_match(f) }, { res, mode => distilled.json_body<DomainVerificationToken>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -356,6 +365,7 @@ pub fn list_domains(req: ListDomainsRequest) -> ListDomainsResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Gmailpostmastertools.ListDomains", method: "gmailpostmastertools/ListDomains", system: "gcp-api", attributes: [("gcp.client.service", .Str("gmailpostmastertools")), ("url.template", .Str("v2/domains"))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("pageSize", distilled.told(req.page_size)), ("pageToken", distilled.told(req.page_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_domains_match(f) }, { res, mode => distilled.json_body<ListDomainsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -410,6 +420,7 @@ pub fn list_domains_users(req: ListDomainsUsersRequest) -> ListUsersResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Gmailpostmastertools.ListDomainsUsers", method: "gmailpostmastertools/ListDomainsUsers", system: "gcp-api", attributes: [("gcp.client.service", .Str("gmailpostmastertools")), ("url.template", .Str("v2/{+parent}/users")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("pageSize", distilled.told(req.page_size)), ("parent", distilled.to_value(req.parent)), ("pageToken", distilled.told(req.page_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_domains_users_match(f) }, { res, mode => distilled.json_body<ListUsersResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -473,6 +484,7 @@ pub fn patch_domains_users(req: PatchDomainsUsersRequest) -> User
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Gmailpostmastertools.PatchDomainsUsers", method: "gmailpostmastertools/PatchDomainsUsers", system: "gcp-api", attributes: [("gcp.client.service", .Str("gmailpostmastertools")), ("url.template", .Str("v2/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name)), ("updateMask", distilled.told(req.update_mask))], [], [], []) }
     match move distilled.execute(op, to, call, { f => patch_domains_users_match(f) }, { res, mode => distilled.json_body<User>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -520,6 +532,7 @@ pub fn query_domains_domain_stats(req: QueryDomainsDomainStatsRequest) -> QueryD
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Gmailpostmastertools.QueryDomainsDomainStats", method: "gmailpostmastertools/QueryDomainsDomainStats", system: "gcp-api", attributes: [("gcp.client.service", .Str("gmailpostmastertools")), ("url.template", .Str("v2/{+parent}/domainStats:query")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("parent", distilled.to_value(req.parent))], [], [], []) }
     match move distilled.execute(op, to, call, { f => query_domains_domain_stats_match(f) }, { res, mode => distilled.json_body<QueryDomainStatsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -563,6 +576,7 @@ pub fn verify_domains(req: VerifyDomainsRequest) -> ()
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Gmailpostmastertools.VerifyDomains", method: "gmailpostmastertools/VerifyDomains", system: "gcp-api", attributes: [("gcp.client.service", .Str("gmailpostmastertools")), ("url.template", .Str("v2/{+name}:verify")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => verify_domains_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

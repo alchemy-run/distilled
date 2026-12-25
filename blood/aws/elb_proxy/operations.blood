@@ -38,6 +38,7 @@ pub fn associate_certificate(req: AssociateCertificateRequest) -> AssociateCerti
     headers.push(("Smithy-Protocol", "rpc-v2-cbor"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "application/cbor" }
     let op = described(distilled.Operation { name: "ELBProxy.AssociateCertificate", method: "ELBProxy/AssociateCertificate", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => associate_certificate_match(f) }, { res, mode => distilled.json_body<AssociateCertificateResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -95,6 +96,7 @@ pub fn create_proxy(req: CreateProxyRequest) -> CreateProxyResponse
     headers.push(("Smithy-Protocol", "rpc-v2-cbor"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "application/cbor" }
     let op = described(distilled.Operation { name: "ELBProxy.CreateProxy", method: "ELBProxy/CreateProxy", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], ["configurationBytes"], [], []) }
     match move distilled.execute(op, to, call, { f => create_proxy_match(f) }, { res, mode => distilled.json_body<CreateProxyResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -136,6 +138,7 @@ pub fn delete_proxy(req: DeleteProxyRequest) -> DeleteProxyResponse
     headers.push(("Smithy-Protocol", "rpc-v2-cbor"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "application/cbor" }
     let op = described(distilled.Operation { name: "ELBProxy.DeleteProxy", method: "ELBProxy/DeleteProxy", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_proxy_match(f) }, { res, mode => distilled.json_body<DeleteProxyResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -177,6 +180,7 @@ pub fn disassociate_certificate(req: DisassociateCertificateRequest) -> Disassoc
     headers.push(("Smithy-Protocol", "rpc-v2-cbor"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "application/cbor" }
     let op = described(distilled.Operation { name: "ELBProxy.DisassociateCertificate", method: "ELBProxy/DisassociateCertificate", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => disassociate_certificate_match(f) }, { res, mode => distilled.json_body<DisassociateCertificateResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -217,6 +221,7 @@ pub fn get_proxy(req: GetProxyRequest) -> GetProxyResponse
     headers.push(("Smithy-Protocol", "rpc-v2-cbor"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "application/cbor" }
     let op = described(distilled.Operation { name: "ELBProxy.GetProxy", method: "ELBProxy/GetProxy", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_proxy_match(f) }, { res, mode => distilled.json_body<GetProxyResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -255,6 +260,7 @@ pub fn get_proxy_attributes(req: GetProxyAttributesRequest) -> GetProxyAttribute
     headers.push(("Smithy-Protocol", "rpc-v2-cbor"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "application/cbor" }
     let op = described(distilled.Operation { name: "ELBProxy.GetProxyAttributes", method: "ELBProxy/GetProxyAttributes", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_proxy_attributes_match(f) }, { res, mode => distilled.json_body<GetProxyAttributesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -298,6 +304,7 @@ pub fn get_proxy_configuration_contents(req: GetProxyConfigurationContentsReques
     headers.push(("Smithy-Protocol", "rpc-v2-cbor"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "application/cbor" }
     let op = described(distilled.Operation { name: "ELBProxy.GetProxyConfigurationContents", method: "ELBProxy/GetProxyConfigurationContents", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], ["configurationArchiveContents", "configurationFileContents"], []) }
     match move distilled.execute(op, to, call, { f => get_proxy_configuration_contents_match(f) }, { res, mode => distilled.json_body<GetProxyConfigurationContentsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -339,6 +346,7 @@ pub fn get_proxy_update(req: GetProxyUpdateRequest) -> GetProxyUpdateResponse
     headers.push(("Smithy-Protocol", "rpc-v2-cbor"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "application/cbor" }
     let op = described(distilled.Operation { name: "ELBProxy.GetProxyUpdate", method: "ELBProxy/GetProxyUpdate", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_proxy_update_match(f) }, { res, mode => distilled.json_body<GetProxyUpdateResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -381,6 +389,7 @@ pub fn list_certificate_associations(req: ListCertificateAssociationsRequest) ->
     headers.push(("Smithy-Protocol", "rpc-v2-cbor"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "application/cbor" }
     let op = described(distilled.Operation { name: "ELBProxy.ListCertificateAssociations", method: "ELBProxy/ListCertificateAssociations", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_certificate_associations_match(f) }, { res, mode => distilled.json_body<ListCertificateAssociationsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -454,6 +463,7 @@ pub fn list_proxies(req: ListProxiesRequest) -> ListProxiesResponse
     headers.push(("Smithy-Protocol", "rpc-v2-cbor"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "application/cbor" }
     let op = described(distilled.Operation { name: "ELBProxy.ListProxies", method: "ELBProxy/ListProxies", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_proxies_match(f) }, { res, mode => distilled.json_body<ListProxiesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -528,6 +538,7 @@ pub fn list_proxy_updates(req: ListProxyUpdatesRequest) -> ListProxyUpdatesRespo
     headers.push(("Smithy-Protocol", "rpc-v2-cbor"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "application/cbor" }
     let op = described(distilled.Operation { name: "ELBProxy.ListProxyUpdates", method: "ELBProxy/ListProxyUpdates", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_proxy_updates_match(f) }, { res, mode => distilled.json_body<ListProxyUpdatesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -602,6 +613,7 @@ pub fn list_proxy_versions(req: ListProxyVersionsRequest) -> ListProxyVersionsRe
     headers.push(("Smithy-Protocol", "rpc-v2-cbor"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "application/cbor" }
     let op = described(distilled.Operation { name: "ELBProxy.ListProxyVersions", method: "ELBProxy/ListProxyVersions", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_proxy_versions_match(f) }, { res, mode => distilled.json_body<ListProxyVersionsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -673,6 +685,7 @@ pub fn list_tags_for_resource(req: ListTagsForResourceInput) -> ListTagsForResou
     headers.push(("Smithy-Protocol", "rpc-v2-cbor"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "application/cbor" }
     let op = described(distilled.Operation { name: "ELBProxy.ListTagsForResource", method: "ELBProxy/ListTagsForResource", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_tags_for_resource_match(f) }, { res, mode => distilled.json_body<ListTagsForResourceOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -714,6 +727,7 @@ pub fn tag_resource(req: TagResourceInput) -> ()
     headers.push(("Smithy-Protocol", "rpc-v2-cbor"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "application/cbor" }
     let op = described(distilled.Operation { name: "ELBProxy.TagResource", method: "ELBProxy/TagResource", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => tag_resource_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -756,6 +770,7 @@ pub fn untag_resource(req: UntagResourceInput) -> ()
     headers.push(("Smithy-Protocol", "rpc-v2-cbor"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "application/cbor" }
     let op = described(distilled.Operation { name: "ELBProxy.UntagResource", method: "ELBProxy/UntagResource", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => untag_resource_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -796,6 +811,7 @@ pub fn update_proxy_attributes(req: UpdateProxyAttributesRequest) -> UpdateProxy
     headers.push(("Smithy-Protocol", "rpc-v2-cbor"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "application/cbor" }
     let op = described(distilled.Operation { name: "ELBProxy.UpdateProxyAttributes", method: "ELBProxy/UpdateProxyAttributes", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_proxy_attributes_match(f) }, { res, mode => distilled.json_body<UpdateProxyAttributesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -842,6 +858,7 @@ pub fn update_proxy_configuration(req: UpdateProxyConfigurationRequest) -> Updat
     headers.push(("Smithy-Protocol", "rpc-v2-cbor"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "application/cbor" }
     let op = described(distilled.Operation { name: "ELBProxy.UpdateProxyConfiguration", method: "ELBProxy/UpdateProxyConfiguration", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], ["configurationBytes"], [], []) }
     match move distilled.execute(op, to, call, { f => update_proxy_configuration_match(f) }, { res, mode => distilled.json_body<UpdateProxyConfigurationResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -884,6 +901,7 @@ pub fn update_proxy_network_configuration(req: UpdateProxyNetworkConfigurationRe
     headers.push(("Smithy-Protocol", "rpc-v2-cbor"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "application/cbor" }
     let op = described(distilled.Operation { name: "ELBProxy.UpdateProxyNetworkConfiguration", method: "ELBProxy/UpdateProxyNetworkConfiguration", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_proxy_network_configuration_match(f) }, { res, mode => distilled.json_body<UpdateProxyNetworkConfigurationResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

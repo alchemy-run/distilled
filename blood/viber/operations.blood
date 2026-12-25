@@ -43,6 +43,7 @@ pub fn broadcast_message(req: BroadcastMessageRequest) -> BroadcastMessageRespon
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Viber.BroadcastMessage", method: "Viber/BroadcastMessage", system: "viber-api", attributes: [("url.template", .Str("/broadcast_message"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => viber.api_match(f) }, { res, mode => distilled.json_body<BroadcastMessageResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail viber.api_error(found.id, failure)
@@ -59,6 +60,7 @@ pub fn get_account_info(req: GetAccountInfoRequest) -> GetAccountInfoResponse
     let content = http.ClientBody.Json { data: "{}" }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Viber.GetAccountInfo", method: "Viber/GetAccountInfo", system: "viber-api", attributes: [("url.template", .Str("/get_account_info"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => viber.api_match(f) }, { res, mode => distilled.json_body<GetAccountInfoResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail viber.api_error(found.id, failure)
@@ -80,6 +82,7 @@ pub fn get_online(req: GetOnlineRequest) -> GetOnlineResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Viber.GetOnline", method: "Viber/GetOnline", system: "viber-api", attributes: [("url.template", .Str("/get_online"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => viber.api_match(f) }, { res, mode => distilled.json_body<GetOnlineResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail viber.api_error(found.id, failure)
@@ -102,6 +105,7 @@ pub fn get_user_details(req: GetUserDetailsRequest) -> GetUserDetailsResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Viber.GetUserDetails", method: "Viber/GetUserDetails", system: "viber-api", attributes: [("url.template", .Str("/get_user_details"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => viber.api_match(f) }, { res, mode => distilled.json_body<GetUserDetailsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail viber.api_error(found.id, failure)
@@ -132,6 +136,7 @@ pub fn post(req: PostRequest) -> PostResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Viber.Post", method: "Viber/Post", system: "viber-api", attributes: [("url.template", .Str("/post"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => viber.api_match(f) }, { res, mode => distilled.json_body<PostResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail viber.api_error(found.id, failure)
@@ -176,6 +181,7 @@ pub fn send_message(req: SendMessageRequest) -> SendMessageResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Viber.SendMessage", method: "Viber/SendMessage", system: "viber-api", attributes: [("url.template", .Str("/send_message"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => viber.api_match(f) }, { res, mode => distilled.json_body<SendMessageResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail viber.api_error(found.id, failure)
@@ -218,6 +224,7 @@ pub fn set_webhook(req: SetWebhookRequest) -> SetWebhookResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Viber.SetWebhook", method: "Viber/SetWebhook", system: "viber-api", attributes: [("url.template", .Str("/set_webhook"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => viber.api_match(f) }, { res, mode => distilled.json_body<SetWebhookResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail viber.api_error(found.id, failure)

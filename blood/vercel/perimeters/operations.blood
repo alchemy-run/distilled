@@ -42,6 +42,7 @@ pub fn create_perimeter(req: CreatePerimeterRequest) -> Perimeter
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Vercel.CreatePerimeter", method: "Perimeters/CreatePerimeter", system: "vercel-api", attributes: [("url.template", .Str("/v1/perimeters"))] })
+    if distilled.Telemetry.verbose() { op.tell([("teamId", distilled.told(req.team_id)), ("slug", distilled.told(req.slug))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_perimeter_match(f) }, { res, mode => distilled.json_body<Perimeter>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -81,6 +82,7 @@ pub fn delete_perimeter(req: DeletePerimeterRequest) -> ()
     }
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Vercel.DeletePerimeter", method: "Perimeters/DeletePerimeter", system: "vercel-api", attributes: [("url.template", .Str("/v1/perimeters/{perimeterId}")), ("vercel.perimeter_id", .Str(req.perimeter_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("perimeterId", distilled.to_value(req.perimeter_id)), ("previousVersion", distilled.to_value(req.previous_version)), ("teamId", distilled.told(req.team_id)), ("slug", distilled.told(req.slug))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_perimeter_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -118,6 +120,7 @@ pub fn get_perimeter(req: GetPerimeterRequest) -> Perimeter
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Vercel.GetPerimeter", method: "Perimeters/GetPerimeter", system: "vercel-api", attributes: [("url.template", .Str("/v1/perimeters/{perimeterId}")), ("vercel.perimeter_id", .Str(req.perimeter_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("perimeterId", distilled.to_value(req.perimeter_id)), ("teamId", distilled.told(req.team_id)), ("slug", distilled.told(req.slug))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_perimeter_match(f) }, { res, mode => distilled.json_body<Perimeter>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -159,6 +162,7 @@ pub fn get_perimeter_version(req: GetPerimeterVersionRequest) -> Perimeter
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/v1/perimeters/{perimeterId}/versions/{number}")), ("vercel.perimeter_id", .Str(req.perimeter_id.clone()))]
     distilled.set_fact(mut facts, "vercel.number", .Int(req.number))
     let op = described(distilled.Operation { name: "Vercel.GetPerimeterVersion", method: "Perimeters/GetPerimeterVersion", system: "vercel-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("perimeterId", distilled.to_value(req.perimeter_id)), ("number", distilled.to_value(req.number)), ("teamId", distilled.told(req.team_id)), ("slug", distilled.told(req.slug))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_perimeter_version_match(f) }, { res, mode => distilled.json_body<Perimeter>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -202,6 +206,7 @@ pub fn list_perimeters(req: ListPerimetersRequest) -> ListPerimetersResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Vercel.ListPerimeters", method: "Perimeters/ListPerimeters", system: "vercel-api", attributes: [("url.template", .Str("/v1/perimeters"))] })
+    if distilled.Telemetry.verbose() { op.tell([("limit", distilled.told(req.limit)), ("next", distilled.told(req.next)), ("teamId", distilled.told(req.team_id)), ("slug", distilled.told(req.slug))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_perimeters_match(f) }, { res, mode => distilled.json_body<ListPerimetersResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -247,6 +252,7 @@ pub fn list_perimeter_versions(req: ListPerimeterVersionsRequest) -> ListPerimet
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Vercel.ListPerimeterVersions", method: "Perimeters/ListPerimeterVersions", system: "vercel-api", attributes: [("url.template", .Str("/v1/perimeters/{perimeterId}/versions")), ("vercel.perimeter_id", .Str(req.perimeter_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("perimeterId", distilled.to_value(req.perimeter_id)), ("limit", distilled.told(req.limit)), ("next", distilled.told(req.next)), ("teamId", distilled.told(req.team_id)), ("slug", distilled.told(req.slug))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_perimeter_versions_match(f) }, { res, mode => distilled.json_body<ListPerimeterVersionsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -297,6 +303,7 @@ pub fn put_perimeter(req: PutPerimeterRequest) -> Perimeter
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Vercel.PutPerimeter", method: "Perimeters/PutPerimeter", system: "vercel-api", attributes: [("url.template", .Str("/v1/perimeters/{perimeterId}")), ("vercel.perimeter_id", .Str(req.perimeter_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("perimeterId", distilled.to_value(req.perimeter_id)), ("previousVersion", distilled.to_value(req.previous_version)), ("teamId", distilled.told(req.team_id)), ("slug", distilled.told(req.slug))], [], [], []) }
     match move distilled.execute(op, to, call, { f => put_perimeter_match(f) }, { res, mode => distilled.json_body<Perimeter>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -345,6 +352,7 @@ pub fn rename_perimeter(req: RenamePerimeterRequest) -> Perimeter
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Vercel.RenamePerimeter", method: "Perimeters/RenamePerimeter", system: "vercel-api", attributes: [("url.template", .Str("/v1/perimeters/{perimeterId}/rename")), ("vercel.perimeter_id", .Str(req.perimeter_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("perimeterId", distilled.to_value(req.perimeter_id)), ("previousVersion", distilled.to_value(req.previous_version)), ("teamId", distilled.told(req.team_id)), ("slug", distilled.told(req.slug))], [], [], []) }
     match move distilled.execute(op, to, call, { f => rename_perimeter_match(f) }, { res, mode => distilled.json_body<Perimeter>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -392,6 +400,7 @@ pub fn rollback_perimeter(req: RollbackPerimeterRequest) -> Perimeter
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Vercel.RollbackPerimeter", method: "Perimeters/RollbackPerimeter", system: "vercel-api", attributes: [("url.template", .Str("/v1/perimeters/{perimeterId}/rollback")), ("vercel.perimeter_id", .Str(req.perimeter_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("perimeterId", distilled.to_value(req.perimeter_id)), ("previousVersion", distilled.to_value(req.previous_version)), ("teamId", distilled.told(req.team_id)), ("slug", distilled.told(req.slug))], [], [], []) }
     match move distilled.execute(op, to, call, { f => rollback_perimeter_match(f) }, { res, mode => distilled.json_body<Perimeter>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

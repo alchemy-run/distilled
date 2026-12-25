@@ -52,6 +52,7 @@ pub fn accept_predictions(req: AcceptPredictionsInput) -> AcceptPredictionsOutpu
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "DataZone.AcceptPredictions", method: "DataZone/AcceptPredictions", system: "aws-api", attributes: [("url.template", .Str("/v2/domains/{domainIdentifier}/assets/{identifier}/accept-predictions"))] })
+    if distilled.Telemetry.verbose() { op.tell([("domainIdentifier", distilled.to_value(req.domain_identifier)), ("identifier", distilled.to_value(req.identifier)), ("revision", distilled.told(req.revision))], ["editedValue"], [], []) }
     match move distilled.execute(op, to, call, { f => accept_predictions_match(f) }, { res, mode => distilled.json_body<AcceptPredictionsOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -108,6 +109,7 @@ pub fn accept_subscription_request(req: AcceptSubscriptionRequestInput) -> Accep
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "DataZone.AcceptSubscriptionRequest", method: "DataZone/AcceptSubscriptionRequest", system: "aws-api", attributes: [("url.template", .Str("/v2/domains/{domainIdentifier}/subscription-requests/{identifier}/accept"))] })
+    if distilled.Telemetry.verbose() { op.tell([("domainIdentifier", distilled.to_value(req.domain_identifier)), ("identifier", distilled.to_value(req.identifier))], ["decisionComment"], ["decisionComment", "description", "firstName", "lastName", "name", "requestReason", "shortDescription", "typeName", "username"], []) }
     match move distilled.execute(op, to, call, { f => accept_subscription_request_match(f) }, { res, mode => distilled.json_body<AcceptSubscriptionRequestOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -167,6 +169,7 @@ pub fn add_entity_owner(req: AddEntityOwnerInput) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "DataZone.AddEntityOwner", method: "DataZone/AddEntityOwner", system: "aws-api", attributes: [("url.template", .Str("/v2/domains/{domainIdentifier}/entities/{entityType}/{entityIdentifier}/addOwner"))] })
+    if distilled.Telemetry.verbose() { op.tell([("domainIdentifier", distilled.to_value(req.domain_identifier)), ("entityType", distilled.to_value(req.entity_type)), ("entityIdentifier", distilled.to_value(req.entity_identifier))], [], [], []) }
     match move distilled.execute(op, to, call, { f => add_entity_owner_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -227,6 +230,7 @@ pub fn add_policy_grant(req: AddPolicyGrantInput) -> AddPolicyGrantOutput
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "DataZone.AddPolicyGrant", method: "DataZone/AddPolicyGrant", system: "aws-api", attributes: [("url.template", .Str("/v2/domains/{domainIdentifier}/policies/managed/{entityType}/{entityIdentifier}/addGrant"))] })
+    if distilled.Telemetry.verbose() { op.tell([("domainIdentifier", distilled.to_value(req.domain_identifier)), ("entityType", distilled.to_value(req.entity_type)), ("entityIdentifier", distilled.to_value(req.entity_identifier))], [], [], []) }
     match move distilled.execute(op, to, call, { f => add_policy_grant_match(f) }, { res, mode => distilled.json_body<AddPolicyGrantOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -274,6 +278,7 @@ pub fn associate_environment_role(req: AssociateEnvironmentRoleInput) -> ()
     distilled.push_label(mut target, "environmentRoleArn", req.environment_role_arn)?
     let call = distilled.Call { method: http.Method.Put, target, accept: "" }
     let op = described(distilled.Operation { name: "DataZone.AssociateEnvironmentRole", method: "DataZone/AssociateEnvironmentRole", system: "aws-api", attributes: [("url.template", .Str("/v2/domains/{domainIdentifier}/environments/{environmentIdentifier}/roles/{environmentRoleArn}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("domainIdentifier", distilled.to_value(req.domain_identifier)), ("environmentIdentifier", distilled.to_value(req.environment_identifier)), ("environmentRoleArn", distilled.to_value(req.environment_role_arn))], [], [], []) }
     match move distilled.execute(op, to, call, { f => associate_environment_role_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -328,6 +333,7 @@ pub fn associate_governed_terms(req: AssociateGovernedTermsInput) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "DataZone.AssociateGovernedTerms", method: "DataZone/AssociateGovernedTerms", system: "aws-api", attributes: [("url.template", .Str("/v2/domains/{domainIdentifier}/entities/{entityType}/{entityIdentifier}/associate-governed-terms"))] })
+    if distilled.Telemetry.verbose() { op.tell([("domainIdentifier", distilled.to_value(req.domain_identifier)), ("entityIdentifier", distilled.to_value(req.entity_identifier)), ("entityType", distilled.to_value(req.entity_type))], [], [], []) }
     match move distilled.execute(op, to, call, { f => associate_governed_terms_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -378,6 +384,7 @@ pub fn batch_get_attributes_metadata(req: BatchGetAttributesMetadataInput) -> Ba
     for item in req.attribute_identifiers { distilled.push_query(mut target, "attributeIdentifier", item) }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "DataZone.BatchGetAttributesMetadata", method: "DataZone/BatchGetAttributesMetadata", system: "aws-api", attributes: [("url.template", .Str("/v2/domains/{domainIdentifier}/entities/{entityType}/{entityIdentifier}/attributes-metadata"))] })
+    if distilled.Telemetry.verbose() { op.tell([("domainIdentifier", distilled.to_value(req.domain_identifier)), ("entityType", distilled.to_value(req.entity_type)), ("entityIdentifier", distilled.to_value(req.entity_identifier)), ("entityRevision", distilled.told(req.entity_revision)), ("attributeIdentifier", distilled.to_value(req.attribute_identifiers))], [], ["typeName"], []) }
     match move distilled.execute(op, to, call, { f => batch_get_attributes_metadata_match(f) }, { res, mode => distilled.json_body<BatchGetAttributesMetadataOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -433,6 +440,7 @@ pub fn batch_put_attributes_metadata(req: BatchPutAttributesMetadataInput) -> Ba
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "DataZone.BatchPutAttributesMetadata", method: "DataZone/BatchPutAttributesMetadata", system: "aws-api", attributes: [("url.template", .Str("/v2/domains/{domainIdentifier}/entities/{entityType}/{entityIdentifier}/attributes-metadata"))] })
+    if distilled.Telemetry.verbose() { op.tell([("domainIdentifier", distilled.to_value(req.domain_identifier)), ("entityType", distilled.to_value(req.entity_type)), ("entityIdentifier", distilled.to_value(req.entity_identifier))], ["forms"], [], []) }
     match move distilled.execute(op, to, call, { f => batch_put_attributes_metadata_match(f) }, { res, mode => distilled.json_body<BatchPutAttributesMetadataOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -482,6 +490,7 @@ pub fn cancel_metadata_generation_run(req: CancelMetadataGenerationRunInput) -> 
     target.push("/cancel")
     let call = distilled.Call { method: http.Method.Post, target, accept: "" }
     let op = described(distilled.Operation { name: "DataZone.CancelMetadataGenerationRun", method: "DataZone/CancelMetadataGenerationRun", system: "aws-api", attributes: [("url.template", .Str("/v2/domains/{domainIdentifier}/metadata-generation-runs/{identifier}/cancel"))] })
+    if distilled.Telemetry.verbose() { op.tell([("domainIdentifier", distilled.to_value(req.domain_identifier)), ("identifier", distilled.to_value(req.identifier))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cancel_metadata_generation_run_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -528,6 +537,7 @@ pub fn cancel_subscription(req: CancelSubscriptionInput) -> CancelSubscriptionOu
     target.push("/cancel")
     let call = distilled.Call { method: http.Method.Put, target, accept: "" }
     let op = described(distilled.Operation { name: "DataZone.CancelSubscription", method: "DataZone/CancelSubscription", system: "aws-api", attributes: [("url.template", .Str("/v2/domains/{domainIdentifier}/subscriptions/{identifier}/cancel"))] })
+    if distilled.Telemetry.verbose() { op.tell([("domainIdentifier", distilled.to_value(req.domain_identifier)), ("identifier", distilled.to_value(req.identifier))], [], ["description", "firstName", "lastName", "name", "shortDescription", "username"], []) }
     match move distilled.execute(op, to, call, { f => cancel_subscription_match(f) }, { res, mode => distilled.json_body<CancelSubscriptionOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -583,6 +593,7 @@ pub fn create_account_pool(req: CreateAccountPoolInput) -> CreateAccountPoolOutp
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "DataZone.CreateAccountPool", method: "DataZone/CreateAccountPool", system: "aws-api", attributes: [("url.template", .Str("/v2/domains/{domainIdentifier}/account-pools"))] })
+    if distilled.Telemetry.verbose() { op.tell([("domainIdentifier", distilled.to_value(req.domain_identifier))], ["awsAccountName", "description", "name"], ["awsAccountName", "description", "name"], []) }
     match move distilled.execute(op, to, call, { f => create_account_pool_match(f) }, { res, mode => distilled.json_body<CreateAccountPoolOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -663,6 +674,7 @@ pub fn create_asset(req: CreateAssetInput) -> CreateAssetOutput
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "DataZone.CreateAsset", method: "DataZone/CreateAsset", system: "aws-api", attributes: [("url.template", .Str("/v2/domains/{domainIdentifier}/assets"))] })
+    if distilled.Telemetry.verbose() { op.tell([("domainIdentifier", distilled.to_value(req.domain_identifier))], ["description", "formsInput", "name"], ["description", "name", "typeName"], []) }
     match move distilled.execute(op, to, call, { f => create_asset_match(f) }, { res, mode => distilled.json_body<CreateAssetOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -733,6 +745,7 @@ pub fn create_asset_filter(req: CreateAssetFilterInput) -> CreateAssetFilterOutp
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "DataZone.CreateAssetFilter", method: "DataZone/CreateAssetFilter", system: "aws-api", attributes: [("url.template", .Str("/v2/domains/{domainIdentifier}/assets/{assetIdentifier}/filters"))] })
+    if distilled.Telemetry.verbose() { op.tell([("domainIdentifier", distilled.to_value(req.domain_identifier)), ("assetIdentifier", distilled.to_value(req.asset_identifier))], ["description", "name"], ["description", "name"], []) }
     match move distilled.execute(op, to, call, { f => create_asset_filter_match(f) }, { res, mode => distilled.json_body<CreateAssetFilterOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -804,6 +817,7 @@ pub fn create_asset_revision(req: CreateAssetRevisionInput) -> CreateAssetRevisi
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "DataZone.CreateAssetRevision", method: "DataZone/CreateAssetRevision", system: "aws-api", attributes: [("url.template", .Str("/v2/domains/{domainIdentifier}/assets/{identifier}/revisions"))] })
+    if distilled.Telemetry.verbose() { op.tell([("domainIdentifier", distilled.to_value(req.domain_identifier)), ("identifier", distilled.to_value(req.identifier))], ["description", "formsInput", "name"], ["description", "name", "typeName"], []) }
     match move distilled.execute(op, to, call, { f => create_asset_revision_match(f) }, { res, mode => distilled.json_body<CreateAssetRevisionOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -863,6 +877,7 @@ pub fn create_asset_type(req: CreateAssetTypeInput) -> CreateAssetTypeOutput
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "DataZone.CreateAssetType", method: "DataZone/CreateAssetType", system: "aws-api", attributes: [("url.template", .Str("/v2/domains/{domainIdentifier}/asset-types"))] })
+    if distilled.Telemetry.verbose() { op.tell([("domainIdentifier", distilled.to_value(req.domain_identifier))], ["description"], ["description", "typeName"], []) }
     match move distilled.execute(op, to, call, { f => create_asset_type_match(f) }, { res, mode => distilled.json_body<CreateAssetTypeOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -925,6 +940,7 @@ pub fn create_connection(req: CreateConnectionInput) -> CreateConnectionOutput
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "DataZone.CreateConnection", method: "DataZone/CreateConnection", system: "aws-api", attributes: [("url.template", .Str("/v2/domains/{domainIdentifier}/connections"))] })
+    if distilled.Telemetry.verbose() { op.tell([("domainIdentifier", distilled.to_value(req.domain_identifier))], ["basicAuthenticationCredentials", "credentials", "customAuthenticationCredentials", "description", "oAuth2Credentials"], ["credentials", "description", "managedEndpointCredentials", "oAuth2Credentials"], []) }
     match move distilled.execute(op, to, call, { f => create_connection_match(f) }, { res, mode => distilled.json_body<CreateConnectionOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -994,6 +1010,7 @@ pub fn create_data_product(req: CreateDataProductInput) -> CreateDataProductOutp
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "DataZone.CreateDataProduct", method: "DataZone/CreateDataProduct", system: "aws-api", attributes: [("url.template", .Str("/v2/domains/{domainIdentifier}/data-products"))] })
+    if distilled.Telemetry.verbose() { op.tell([("domainIdentifier", distilled.to_value(req.domain_identifier))], ["description", "formsInput", "name"], ["description", "name", "typeName"], []) }
     match move distilled.execute(op, to, call, { f => create_data_product_match(f) }, { res, mode => distilled.json_body<CreateDataProductOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1056,6 +1073,7 @@ pub fn create_data_product_revision(req: CreateDataProductRevisionInput) -> Crea
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "DataZone.CreateDataProductRevision", method: "DataZone/CreateDataProductRevision", system: "aws-api", attributes: [("url.template", .Str("/v2/domains/{domainIdentifier}/data-products/{identifier}/revisions"))] })
+    if distilled.Telemetry.verbose() { op.tell([("domainIdentifier", distilled.to_value(req.domain_identifier)), ("identifier", distilled.to_value(req.identifier))], ["description", "formsInput", "name"], ["description", "name", "typeName"], []) }
     match move distilled.execute(op, to, call, { f => create_data_product_revision_match(f) }, { res, mode => distilled.json_body<CreateDataProductRevisionOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1121,6 +1139,7 @@ pub fn create_data_source(req: CreateDataSourceInput) -> CreateDataSourceOutput
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "DataZone.CreateDataSource", method: "DataZone/CreateDataSource", system: "aws-api", attributes: [("url.template", .Str("/v2/domains/{domainIdentifier}/data-sources"))] })
+    if distilled.Telemetry.verbose() { op.tell([("domainIdentifier", distilled.to_value(req.domain_identifier))], ["assetFormsInput", "description", "name", "schedule"], ["description", "name", "schedule", "typeName"], []) }
     match move distilled.execute(op, to, call, { f => create_data_source_match(f) }, { res, mode => distilled.json_body<CreateDataSourceOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1179,6 +1198,7 @@ pub fn create_designation(req: CreateDesignationInput) -> CreateDesignationOutpu
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "DataZone.CreateDesignation", method: "DataZone/CreateDesignation", system: "aws-api", attributes: [("url.template", .Str("/v2/domains/{domainIdentifier}/designations"))] })
+    if distilled.Telemetry.verbose() { op.tell([("domainIdentifier", distilled.to_value(req.domain_identifier))], ["description"], ["description"], []) }
     match move distilled.execute(op, to, call, { f => create_designation_match(f) }, { res, mode => distilled.json_body<CreateDesignationOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1239,6 +1259,7 @@ pub fn create_domain(req: CreateDomainInput) -> CreateDomainOutput
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "DataZone.CreateDomain", method: "DataZone/CreateDomain", system: "aws-api", attributes: [("url.template", .Str("/v2/domains"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_domain_match(f) }, { res, mode => distilled.json_body<CreateDomainOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1294,6 +1315,7 @@ pub fn create_domain_unit(req: CreateDomainUnitInput) -> CreateDomainUnitOutput
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "DataZone.CreateDomainUnit", method: "DataZone/CreateDomainUnit", system: "aws-api", attributes: [("url.template", .Str("/v2/domains/{domainIdentifier}/domain-units"))] })
+    if distilled.Telemetry.verbose() { op.tell([("domainIdentifier", distilled.to_value(req.domain_identifier))], ["description", "name"], ["description", "name"], []) }
     match move distilled.execute(op, to, call, { f => create_domain_unit_match(f) }, { res, mode => distilled.json_body<CreateDomainUnitOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1355,6 +1377,7 @@ pub fn create_environment(req: CreateEnvironmentInput) -> CreateEnvironmentOutpu
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "DataZone.CreateEnvironment", method: "DataZone/CreateEnvironment", system: "aws-api", attributes: [("url.template", .Str("/v2/domains/{domainIdentifier}/environments"))] })
+    if distilled.Telemetry.verbose() { op.tell([("domainIdentifier", distilled.to_value(req.domain_identifier))], ["environmentConfigurationName"], ["description", "environmentConfigurationId", "environmentConfigurationName", "name"], []) }
     match move distilled.execute(op, to, call, { f => create_environment_match(f) }, { res, mode => distilled.json_body<CreateEnvironmentOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1410,6 +1433,7 @@ pub fn create_environment_action(req: CreateEnvironmentActionInput) -> CreateEnv
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "DataZone.CreateEnvironmentAction", method: "DataZone/CreateEnvironmentAction", system: "aws-api", attributes: [("url.template", .Str("/v2/domains/{domainIdentifier}/environments/{environmentIdentifier}/actions"))] })
+    if distilled.Telemetry.verbose() { op.tell([("domainIdentifier", distilled.to_value(req.domain_identifier)), ("environmentIdentifier", distilled.to_value(req.environment_identifier))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_environment_action_match(f) }, { res, mode => distilled.json_body<CreateEnvironmentActionOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1466,6 +1490,7 @@ pub fn create_environment_blueprint(req: CreateEnvironmentBlueprintInput) -> Cre
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "DataZone.CreateEnvironmentBlueprint", method: "DataZone/CreateEnvironmentBlueprint", system: "aws-api", attributes: [("url.template", .Str("/v2/domains/{domainIdentifier}/environment-blueprints"))] })
+    if distilled.Telemetry.verbose() { op.tell([("domainIdentifier", distilled.to_value(req.domain_identifier))], ["description"], ["description"], []) }
     match move distilled.execute(op, to, call, { f => create_environment_blueprint_match(f) }, { res, mode => distilled.json_body<CreateEnvironmentBlueprintOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1525,6 +1550,7 @@ pub fn create_environment_profile(req: CreateEnvironmentProfileInput) -> CreateE
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "DataZone.CreateEnvironmentProfile", method: "DataZone/CreateEnvironmentProfile", system: "aws-api", attributes: [("url.template", .Str("/v2/domains/{domainIdentifier}/environment-profiles"))] })
+    if distilled.Telemetry.verbose() { op.tell([("domainIdentifier", distilled.to_value(req.domain_identifier))], ["description", "name"], ["description", "name"], []) }
     match move distilled.execute(op, to, call, { f => create_environment_profile_match(f) }, { res, mode => distilled.json_body<CreateEnvironmentProfileOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1596,6 +1622,7 @@ pub fn create_form_type(req: CreateFormTypeInput) -> CreateFormTypeOutput
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "DataZone.CreateFormType", method: "DataZone/CreateFormType", system: "aws-api", attributes: [("url.template", .Str("/v2/domains/{domainIdentifier}/form-types"))] })
+    if distilled.Telemetry.verbose() { op.tell([("domainIdentifier", distilled.to_value(req.domain_identifier))], ["description", "model", "name"], ["description", "name"], []) }
     match move distilled.execute(op, to, call, { f => create_form_type_match(f) }, { res, mode => distilled.json_body<CreateFormTypeOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1661,6 +1688,7 @@ pub fn create_glossary(req: CreateGlossaryInput) -> CreateGlossaryOutput
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "DataZone.CreateGlossary", method: "DataZone/CreateGlossary", system: "aws-api", attributes: [("url.template", .Str("/v2/domains/{domainIdentifier}/glossaries"))] })
+    if distilled.Telemetry.verbose() { op.tell([("domainIdentifier", distilled.to_value(req.domain_identifier))], ["description", "name"], ["description", "name"], []) }
     match move distilled.execute(op, to, call, { f => create_glossary_match(f) }, { res, mode => distilled.json_body<CreateGlossaryOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1730,6 +1758,7 @@ pub fn create_glossary_term(req: CreateGlossaryTermInput) -> CreateGlossaryTermO
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "DataZone.CreateGlossaryTerm", method: "DataZone/CreateGlossaryTerm", system: "aws-api", attributes: [("url.template", .Str("/v2/domains/{domainIdentifier}/glossary-terms"))] })
+    if distilled.Telemetry.verbose() { op.tell([("domainIdentifier", distilled.to_value(req.domain_identifier))], ["longDescription", "name", "shortDescription"], ["longDescription", "name", "shortDescription"], []) }
     match move distilled.execute(op, to, call, { f => create_glossary_term_match(f) }, { res, mode => distilled.json_body<CreateGlossaryTermOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1782,6 +1811,7 @@ pub fn create_group_profile(req: CreateGroupProfileInput) -> CreateGroupProfileO
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "DataZone.CreateGroupProfile", method: "DataZone/CreateGroupProfile", system: "aws-api", attributes: [("url.template", .Str("/v2/domains/{domainIdentifier}/group-profiles"))] })
+    if distilled.Telemetry.verbose() { op.tell([("domainIdentifier", distilled.to_value(req.domain_identifier))], [], ["groupName"], []) }
     match move distilled.execute(op, to, call, { f => create_group_profile_match(f) }, { res, mode => distilled.json_body<CreateGroupProfileOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1839,6 +1869,7 @@ pub fn create_listing_change_set(req: CreateListingChangeSetInput) -> CreateList
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "DataZone.CreateListingChangeSet", method: "DataZone/CreateListingChangeSet", system: "aws-api", attributes: [("url.template", .Str("/v2/domains/{domainIdentifier}/listings/change-set"))] })
+    if distilled.Telemetry.verbose() { op.tell([("domainIdentifier", distilled.to_value(req.domain_identifier))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_listing_change_set_match(f) }, { res, mode => distilled.json_body<CreateListingChangeSetOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1902,6 +1933,7 @@ pub fn create_notebook(req: CreateNotebookInput) -> CreateNotebookOutput
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "DataZone.CreateNotebook", method: "DataZone/CreateNotebook", system: "aws-api", attributes: [("url.template", .Str("/v2/domains/{domainIdentifier}/notebooks"))] })
+    if distilled.Telemetry.verbose() { op.tell([("domainIdentifier", distilled.to_value(req.domain_identifier))], ["description", "metadata", "name", "parameters"], ["branch", "commitMessage", "description", "metadata", "name", "parameters", "repository"], []) }
     match move distilled.execute(op, to, call, { f => create_notebook_match(f) }, { res, mode => distilled.json_body<CreateNotebookOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1964,6 +1996,7 @@ pub fn create_project(req: CreateProjectInput) -> CreateProjectOutput
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "DataZone.CreateProject", method: "DataZone/CreateProject", system: "aws-api", attributes: [("url.template", .Str("/v2/domains/{domainIdentifier}/projects"))] })
+    if distilled.Telemetry.verbose() { op.tell([("domainIdentifier", distilled.to_value(req.domain_identifier))], ["description", "environmentConfigurationName", "name"], ["description", "environmentConfigurationName", "name"], []) }
     match move distilled.execute(op, to, call, { f => create_project_match(f) }, { res, mode => distilled.json_body<CreateProjectOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2017,6 +2050,7 @@ pub fn create_project_membership(req: CreateProjectMembershipInput) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "DataZone.CreateProjectMembership", method: "DataZone/CreateProjectMembership", system: "aws-api", attributes: [("url.template", .Str("/v2/domains/{domainIdentifier}/projects/{projectIdentifier}/createMembership"))] })
+    if distilled.Telemetry.verbose() { op.tell([("domainIdentifier", distilled.to_value(req.domain_identifier)), ("projectIdentifier", distilled.to_value(req.project_identifier))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_project_membership_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2075,6 +2109,7 @@ pub fn create_project_profile(req: CreateProjectProfileInput) -> CreateProjectPr
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "DataZone.CreateProjectProfile", method: "DataZone/CreateProjectProfile", system: "aws-api", attributes: [("url.template", .Str("/v2/domains/{domainIdentifier}/project-profiles"))] })
+    if distilled.Telemetry.verbose() { op.tell([("domainIdentifier", distilled.to_value(req.domain_identifier))], ["description", "id", "name", "projectResourceTagsDescription"], ["description", "id", "name", "projectResourceTagsDescription"], []) }
     match move distilled.execute(op, to, call, { f => create_project_profile_match(f) }, { res, mode => distilled.json_body<CreateProjectProfileOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2141,6 +2176,7 @@ pub fn create_rule(req: CreateRuleInput) -> CreateRuleOutput
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "DataZone.CreateRule", method: "DataZone/CreateRule", system: "aws-api", attributes: [("url.template", .Str("/v2/domains/{domainIdentifier}/rules"))] })
+    if distilled.Telemetry.verbose() { op.tell([("domainIdentifier", distilled.to_value(req.domain_identifier))], ["description", "name"], ["description", "name"], []) }
     match move distilled.execute(op, to, call, { f => create_rule_match(f) }, { res, mode => distilled.json_body<CreateRuleOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2199,6 +2235,7 @@ pub fn create_subscription_grant(req: CreateSubscriptionGrantInput) -> CreateSub
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "DataZone.CreateSubscriptionGrant", method: "DataZone/CreateSubscriptionGrant", system: "aws-api", attributes: [("url.template", .Str("/v2/domains/{domainIdentifier}/subscription-grants"))] })
+    if distilled.Telemetry.verbose() { op.tell([("domainIdentifier", distilled.to_value(req.domain_identifier))], [], ["firstName", "lastName", "name", "username"], []) }
     match move distilled.execute(op, to, call, { f => create_subscription_grant_match(f) }, { res, mode => distilled.json_body<CreateSubscriptionGrantOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2259,6 +2296,7 @@ pub fn create_subscription_request(req: CreateSubscriptionRequestInput) -> Creat
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "DataZone.CreateSubscriptionRequest", method: "DataZone/CreateSubscriptionRequest", system: "aws-api", attributes: [("url.template", .Str("/v2/domains/{domainIdentifier}/subscription-requests"))] })
+    if distilled.Telemetry.verbose() { op.tell([("domainIdentifier", distilled.to_value(req.domain_identifier))], ["metadataForms", "requestReason"], ["decisionComment", "description", "firstName", "lastName", "name", "requestReason", "shortDescription", "typeName", "username"], []) }
     match move distilled.execute(op, to, call, { f => create_subscription_request_match(f) }, { res, mode => distilled.json_body<CreateSubscriptionRequestOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2321,6 +2359,7 @@ pub fn create_subscription_target(req: CreateSubscriptionTargetInput) -> CreateS
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "DataZone.CreateSubscriptionTarget", method: "DataZone/CreateSubscriptionTarget", system: "aws-api", attributes: [("url.template", .Str("/v2/domains/{domainIdentifier}/environments/{environmentIdentifier}/subscription-targets"))] })
+    if distilled.Telemetry.verbose() { op.tell([("domainIdentifier", distilled.to_value(req.domain_identifier)), ("environmentIdentifier", distilled.to_value(req.environment_identifier))], ["name"], ["name"], []) }
     match move distilled.execute(op, to, call, { f => create_subscription_target_match(f) }, { res, mode => distilled.json_body<CreateSubscriptionTargetOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2373,6 +2412,7 @@ pub fn create_user_profile(req: CreateUserProfileInput) -> CreateUserProfileOutp
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "DataZone.CreateUserProfile", method: "DataZone/CreateUserProfile", system: "aws-api", attributes: [("url.template", .Str("/v2/domains/{domainIdentifier}/user-profiles"))] })
+    if distilled.Telemetry.verbose() { op.tell([("domainIdentifier", distilled.to_value(req.domain_identifier))], [], ["firstName", "lastName", "username"], []) }
     match move distilled.execute(op, to, call, { f => create_user_profile_match(f) }, { res, mode => distilled.json_body<CreateUserProfileOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2415,6 +2455,7 @@ pub fn delete_account_pool(req: DeleteAccountPoolInput) -> ()
     distilled.push_label(mut target, "identifier", req.identifier)?
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "DataZone.DeleteAccountPool", method: "DataZone/DeleteAccountPool", system: "aws-api", attributes: [("url.template", .Str("/v2/domains/{domainIdentifier}/account-pools/{identifier}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("domainIdentifier", distilled.to_value(req.domain_identifier)), ("identifier", distilled.to_value(req.identifier))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_account_pool_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2463,6 +2504,7 @@ pub fn delete_asset(req: DeleteAssetInput) -> ()
     distilled.push_label(mut target, "identifier", req.identifier)?
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "DataZone.DeleteAsset", method: "DataZone/DeleteAsset", system: "aws-api", attributes: [("url.template", .Str("/v2/domains/{domainIdentifier}/assets/{identifier}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("domainIdentifier", distilled.to_value(req.domain_identifier)), ("identifier", distilled.to_value(req.identifier))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_asset_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2512,6 +2554,7 @@ pub fn delete_asset_filter(req: DeleteAssetFilterInput) -> ()
     distilled.push_label(mut target, "identifier", req.identifier)?
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "DataZone.DeleteAssetFilter", method: "DataZone/DeleteAssetFilter", system: "aws-api", attributes: [("url.template", .Str("/v2/domains/{domainIdentifier}/assets/{assetIdentifier}/filters/{identifier}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("domainIdentifier", distilled.to_value(req.domain_identifier)), ("assetIdentifier", distilled.to_value(req.asset_identifier)), ("identifier", distilled.to_value(req.identifier))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_asset_filter_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2561,6 +2604,7 @@ pub fn delete_asset_type(req: DeleteAssetTypeInput) -> ()
     distilled.push_label(mut target, "identifier", req.identifier)?
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "DataZone.DeleteAssetType", method: "DataZone/DeleteAssetType", system: "aws-api", attributes: [("url.template", .Str("/v2/domains/{domainIdentifier}/asset-types/{identifier}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("domainIdentifier", distilled.to_value(req.domain_identifier)), ("identifier", distilled.to_value(req.identifier))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_asset_type_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2605,6 +2649,7 @@ pub fn delete_connection(req: DeleteConnectionInput) -> DeleteConnectionOutput
     distilled.push_label(mut target, "identifier", req.identifier)?
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "DataZone.DeleteConnection", method: "DataZone/DeleteConnection", system: "aws-api", attributes: [("url.template", .Str("/v2/domains/{domainIdentifier}/connections/{identifier}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("domainIdentifier", distilled.to_value(req.domain_identifier)), ("identifier", distilled.to_value(req.identifier))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_connection_match(f) }, { res, mode => distilled.json_body<DeleteConnectionOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2652,6 +2697,7 @@ pub fn delete_data_export_configuration(req: DeleteDataExportConfigurationInput)
     target.push("/data-export-configuration")
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "DataZone.DeleteDataExportConfiguration", method: "DataZone/DeleteDataExportConfiguration", system: "aws-api", attributes: [("url.template", .Str("/v2/domains/{domainIdentifier}/data-export-configuration"))] })
+    if distilled.Telemetry.verbose() { op.tell([("domainIdentifier", distilled.to_value(req.domain_identifier))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_data_export_configuration_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2700,6 +2746,7 @@ pub fn delete_data_product(req: DeleteDataProductInput) -> ()
     distilled.push_label(mut target, "identifier", req.identifier)?
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "DataZone.DeleteDataProduct", method: "DataZone/DeleteDataProduct", system: "aws-api", attributes: [("url.template", .Str("/v2/domains/{domainIdentifier}/data-products/{identifier}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("domainIdentifier", distilled.to_value(req.domain_identifier)), ("identifier", distilled.to_value(req.identifier))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_data_product_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2753,6 +2800,7 @@ pub fn delete_data_source(req: DeleteDataSourceInput) -> DeleteDataSourceOutput
     }
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "DataZone.DeleteDataSource", method: "DataZone/DeleteDataSource", system: "aws-api", attributes: [("url.template", .Str("/v2/domains/{domainIdentifier}/data-sources/{identifier}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("domainIdentifier", distilled.to_value(req.domain_identifier)), ("identifier", distilled.to_value(req.identifier)), ("clientToken", distilled.told(req.client_token)), ("retainPermissionsOnRevokeFailure", distilled.told(req.retain_permissions_on_revoke_failure))], [], ["description", "name", "schedule", "typeName"], []) }
     match move distilled.execute(op, to, call, { f => delete_data_source_match(f) }, { res, mode => distilled.json_body<DeleteDataSourceOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2801,6 +2849,7 @@ pub fn delete_designation(req: DeleteDesignationInput) -> ()
     distilled.push_label(mut target, "identifier", req.identifier)?
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "DataZone.DeleteDesignation", method: "DataZone/DeleteDesignation", system: "aws-api", attributes: [("url.template", .Str("/v2/domains/{domainIdentifier}/designations/{identifier}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("domainIdentifier", distilled.to_value(req.domain_identifier)), ("identifier", distilled.to_value(req.identifier))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_designation_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2853,6 +2902,7 @@ pub fn delete_domain(req: DeleteDomainInput) -> DeleteDomainOutput
     }
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "DataZone.DeleteDomain", method: "DataZone/DeleteDomain", system: "aws-api", attributes: [("url.template", .Str("/v2/domains/{identifier}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("identifier", distilled.to_value(req.identifier)), ("clientToken", distilled.told(req.client_token)), ("skipDeletionCheck", distilled.told(req.skip_deletion_check)), ("cascadeDelete", distilled.told(req.cascade_delete))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_domain_match(f) }, { res, mode => distilled.json_body<DeleteDomainOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2898,6 +2948,7 @@ pub fn delete_domain_unit(req: DeleteDomainUnitInput) -> ()
     distilled.push_label(mut target, "identifier", req.identifier)?
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "DataZone.DeleteDomainUnit", method: "DataZone/DeleteDomainUnit", system: "aws-api", attributes: [("url.template", .Str("/v2/domains/{domainIdentifier}/domain-units/{identifier}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("domainIdentifier", distilled.to_value(req.domain_identifier)), ("identifier", distilled.to_value(req.identifier))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_domain_unit_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2941,6 +2992,7 @@ pub fn delete_environment(req: DeleteEnvironmentInput) -> ()
     distilled.push_label(mut target, "identifier", req.identifier)?
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "DataZone.DeleteEnvironment", method: "DataZone/DeleteEnvironment", system: "aws-api", attributes: [("url.template", .Str("/v2/domains/{domainIdentifier}/environments/{identifier}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("domainIdentifier", distilled.to_value(req.domain_identifier)), ("identifier", distilled.to_value(req.identifier))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_environment_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2988,6 +3040,7 @@ pub fn delete_environment_action(req: DeleteEnvironmentActionInput) -> ()
     distilled.push_label(mut target, "identifier", req.identifier)?
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "DataZone.DeleteEnvironmentAction", method: "DataZone/DeleteEnvironmentAction", system: "aws-api", attributes: [("url.template", .Str("/v2/domains/{domainIdentifier}/environments/{environmentIdentifier}/actions/{identifier}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("domainIdentifier", distilled.to_value(req.domain_identifier)), ("environmentIdentifier", distilled.to_value(req.environment_identifier)), ("identifier", distilled.to_value(req.identifier))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_environment_action_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3033,6 +3086,7 @@ pub fn delete_environment_blueprint(req: DeleteEnvironmentBlueprintInput) -> ()
     distilled.push_label(mut target, "identifier", req.identifier)?
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "DataZone.DeleteEnvironmentBlueprint", method: "DataZone/DeleteEnvironmentBlueprint", system: "aws-api", attributes: [("url.template", .Str("/v2/domains/{domainIdentifier}/environment-blueprints/{identifier}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("domainIdentifier", distilled.to_value(req.domain_identifier)), ("identifier", distilled.to_value(req.identifier))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_environment_blueprint_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3077,6 +3131,7 @@ pub fn delete_environment_blueprint_configuration(req: DeleteEnvironmentBlueprin
     distilled.push_label(mut target, "environmentBlueprintIdentifier", req.environment_blueprint_identifier)?
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "DataZone.DeleteEnvironmentBlueprintConfiguration", method: "DataZone/DeleteEnvironmentBlueprintConfiguration", system: "aws-api", attributes: [("url.template", .Str("/v2/domains/{domainIdentifier}/environment-blueprint-configurations/{environmentBlueprintIdentifier}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("domainIdentifier", distilled.to_value(req.domain_identifier)), ("environmentBlueprintIdentifier", distilled.to_value(req.environment_blueprint_identifier))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_environment_blueprint_configuration_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3120,6 +3175,7 @@ pub fn delete_environment_profile(req: DeleteEnvironmentProfileInput) -> ()
     distilled.push_label(mut target, "identifier", req.identifier)?
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "DataZone.DeleteEnvironmentProfile", method: "DataZone/DeleteEnvironmentProfile", system: "aws-api", attributes: [("url.template", .Str("/v2/domains/{domainIdentifier}/environment-profiles/{identifier}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("domainIdentifier", distilled.to_value(req.domain_identifier)), ("identifier", distilled.to_value(req.identifier))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_environment_profile_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3168,6 +3224,7 @@ pub fn delete_form_type(req: DeleteFormTypeInput) -> ()
     distilled.push_label(mut target, "formTypeIdentifier", req.form_type_identifier)?
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "DataZone.DeleteFormType", method: "DataZone/DeleteFormType", system: "aws-api", attributes: [("url.template", .Str("/v2/domains/{domainIdentifier}/form-types/{formTypeIdentifier}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("domainIdentifier", distilled.to_value(req.domain_identifier)), ("formTypeIdentifier", distilled.to_value(req.form_type_identifier))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_form_type_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3218,6 +3275,7 @@ pub fn delete_glossary(req: DeleteGlossaryInput) -> ()
     distilled.push_label(mut target, "identifier", req.identifier)?
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "DataZone.DeleteGlossary", method: "DataZone/DeleteGlossary", system: "aws-api", attributes: [("url.template", .Str("/v2/domains/{domainIdentifier}/glossaries/{identifier}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("domainIdentifier", distilled.to_value(req.domain_identifier)), ("identifier", distilled.to_value(req.identifier))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_glossary_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3267,6 +3325,7 @@ pub fn delete_glossary_term(req: DeleteGlossaryTermInput) -> ()
     distilled.push_label(mut target, "identifier", req.identifier)?
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "DataZone.DeleteGlossaryTerm", method: "DataZone/DeleteGlossaryTerm", system: "aws-api", attributes: [("url.template", .Str("/v2/domains/{domainIdentifier}/glossary-terms/{identifier}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("domainIdentifier", distilled.to_value(req.domain_identifier)), ("identifier", distilled.to_value(req.identifier))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_glossary_term_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3310,6 +3369,7 @@ pub fn delete_lineage_event(req: DeleteLineageEventInput) -> DeleteLineageEventO
     distilled.push_label(mut target, "identifier", req.identifier)?
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "DataZone.DeleteLineageEvent", method: "DataZone/DeleteLineageEvent", system: "aws-api", attributes: [("url.template", .Str("/v2/domains/{domainIdentifier}/lineage/events/{identifier}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("domainIdentifier", distilled.to_value(req.domain_identifier)), ("identifier", distilled.to_value(req.identifier))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_lineage_event_match(f) }, { res, mode => distilled.json_body<DeleteLineageEventOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3354,6 +3414,7 @@ pub fn delete_listing(req: DeleteListingInput) -> ()
     distilled.push_label(mut target, "identifier", req.identifier)?
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "DataZone.DeleteListing", method: "DataZone/DeleteListing", system: "aws-api", attributes: [("url.template", .Str("/v2/domains/{domainIdentifier}/listings/{identifier}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("domainIdentifier", distilled.to_value(req.domain_identifier)), ("identifier", distilled.to_value(req.identifier))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_listing_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3399,6 +3460,7 @@ pub fn delete_notebook(req: DeleteNotebookInput) -> ()
     distilled.push_label(mut target, "identifier", req.identifier)?
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "DataZone.DeleteNotebook", method: "DataZone/DeleteNotebook", system: "aws-api", attributes: [("url.template", .Str("/v2/domains/{domainIdentifier}/notebooks/{identifier}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("domainIdentifier", distilled.to_value(req.domain_identifier)), ("identifier", distilled.to_value(req.identifier))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_notebook_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3444,6 +3506,7 @@ pub fn delete_project(req: DeleteProjectInput) -> ()
     }
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "DataZone.DeleteProject", method: "DataZone/DeleteProject", system: "aws-api", attributes: [("url.template", .Str("/v2/domains/{domainIdentifier}/projects/{identifier}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("domainIdentifier", distilled.to_value(req.domain_identifier)), ("identifier", distilled.to_value(req.identifier)), ("skipDeletionCheck", distilled.told(req.skip_deletion_check))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_project_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3495,6 +3558,7 @@ pub fn delete_project_membership(req: DeleteProjectMembershipInput) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "DataZone.DeleteProjectMembership", method: "DataZone/DeleteProjectMembership", system: "aws-api", attributes: [("url.template", .Str("/v2/domains/{domainIdentifier}/projects/{projectIdentifier}/deleteMembership"))] })
+    if distilled.Telemetry.verbose() { op.tell([("domainIdentifier", distilled.to_value(req.domain_identifier)), ("projectIdentifier", distilled.to_value(req.project_identifier))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_project_membership_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3538,6 +3602,7 @@ pub fn delete_project_profile(req: DeleteProjectProfileInput) -> ()
     distilled.push_label(mut target, "identifier", req.identifier)?
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "DataZone.DeleteProjectProfile", method: "DataZone/DeleteProjectProfile", system: "aws-api", attributes: [("url.template", .Str("/v2/domains/{domainIdentifier}/project-profiles/{identifier}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("domainIdentifier", distilled.to_value(req.domain_identifier)), ("identifier", distilled.to_value(req.identifier))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_project_profile_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3588,6 +3653,7 @@ pub fn delete_rule(req: DeleteRuleInput) -> ()
     distilled.push_label(mut target, "identifier", req.identifier)?
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "DataZone.DeleteRule", method: "DataZone/DeleteRule", system: "aws-api", attributes: [("url.template", .Str("/v2/domains/{domainIdentifier}/rules/{identifier}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("domainIdentifier", distilled.to_value(req.domain_identifier)), ("identifier", distilled.to_value(req.identifier))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_rule_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3633,6 +3699,7 @@ pub fn delete_subscription_grant(req: DeleteSubscriptionGrantInput) -> DeleteSub
     distilled.push_label(mut target, "identifier", req.identifier)?
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "DataZone.DeleteSubscriptionGrant", method: "DataZone/DeleteSubscriptionGrant", system: "aws-api", attributes: [("url.template", .Str("/v2/domains/{domainIdentifier}/subscription-grants/{identifier}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("domainIdentifier", distilled.to_value(req.domain_identifier)), ("identifier", distilled.to_value(req.identifier))], [], ["firstName", "lastName", "name", "username"], []) }
     match move distilled.execute(op, to, call, { f => delete_subscription_grant_match(f) }, { res, mode => distilled.json_body<DeleteSubscriptionGrantOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3678,6 +3745,7 @@ pub fn delete_subscription_request(req: DeleteSubscriptionRequestInput) -> ()
     distilled.push_label(mut target, "identifier", req.identifier)?
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "DataZone.DeleteSubscriptionRequest", method: "DataZone/DeleteSubscriptionRequest", system: "aws-api", attributes: [("url.template", .Str("/v2/domains/{domainIdentifier}/subscription-requests/{identifier}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("domainIdentifier", distilled.to_value(req.domain_identifier)), ("identifier", distilled.to_value(req.identifier))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_subscription_request_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3725,6 +3793,7 @@ pub fn delete_subscription_target(req: DeleteSubscriptionTargetInput) -> ()
     distilled.push_label(mut target, "identifier", req.identifier)?
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "DataZone.DeleteSubscriptionTarget", method: "DataZone/DeleteSubscriptionTarget", system: "aws-api", attributes: [("url.template", .Str("/v2/domains/{domainIdentifier}/environments/{environmentIdentifier}/subscription-targets/{identifier}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("domainIdentifier", distilled.to_value(req.domain_identifier)), ("environmentIdentifier", distilled.to_value(req.environment_identifier)), ("identifier", distilled.to_value(req.identifier))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_subscription_target_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3775,6 +3844,7 @@ pub fn delete_time_series_data_points(req: DeleteTimeSeriesDataPointsInput) -> (
     }
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "DataZone.DeleteTimeSeriesDataPoints", method: "DataZone/DeleteTimeSeriesDataPoints", system: "aws-api", attributes: [("url.template", .Str("/v2/domains/{domainIdentifier}/entities/{entityType}/{entityIdentifier}/time-series-data-points"))] })
+    if distilled.Telemetry.verbose() { op.tell([("domainIdentifier", distilled.to_value(req.domain_identifier)), ("entityIdentifier", distilled.to_value(req.entity_identifier)), ("entityType", distilled.to_value(req.entity_type)), ("formName", distilled.to_value(req.form_name)), ("clientToken", distilled.told(req.client_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_time_series_data_points_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3821,6 +3891,7 @@ pub fn disassociate_environment_role(req: DisassociateEnvironmentRoleInput) -> (
     distilled.push_label(mut target, "environmentRoleArn", req.environment_role_arn)?
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "DataZone.DisassociateEnvironmentRole", method: "DataZone/DisassociateEnvironmentRole", system: "aws-api", attributes: [("url.template", .Str("/v2/domains/{domainIdentifier}/environments/{environmentIdentifier}/roles/{environmentRoleArn}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("domainIdentifier", distilled.to_value(req.domain_identifier)), ("environmentIdentifier", distilled.to_value(req.environment_identifier)), ("environmentRoleArn", distilled.to_value(req.environment_role_arn))], [], [], []) }
     match move distilled.execute(op, to, call, { f => disassociate_environment_role_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3875,6 +3946,7 @@ pub fn disassociate_governed_terms(req: DisassociateGovernedTermsInput) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "DataZone.DisassociateGovernedTerms", method: "DataZone/DisassociateGovernedTerms", system: "aws-api", attributes: [("url.template", .Str("/v2/domains/{domainIdentifier}/entities/{entityType}/{entityIdentifier}/disassociate-governed-terms"))] })
+    if distilled.Telemetry.verbose() { op.tell([("domainIdentifier", distilled.to_value(req.domain_identifier)), ("entityIdentifier", distilled.to_value(req.entity_identifier)), ("entityType", distilled.to_value(req.entity_type))], [], [], []) }
     match move distilled.execute(op, to, call, { f => disassociate_governed_terms_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3918,6 +3990,7 @@ pub fn get_account_pool(req: GetAccountPoolInput) -> GetAccountPoolOutput
     distilled.push_label(mut target, "identifier", req.identifier)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "DataZone.GetAccountPool", method: "DataZone/GetAccountPool", system: "aws-api", attributes: [("url.template", .Str("/v2/domains/{domainIdentifier}/account-pools/{identifier}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("domainIdentifier", distilled.to_value(req.domain_identifier)), ("identifier", distilled.to_value(req.identifier))], [], ["awsAccountName", "description", "name"], []) }
     match move distilled.execute(op, to, call, { f => get_account_pool_match(f) }, { res, mode => distilled.json_body<GetAccountPoolOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3972,6 +4045,7 @@ pub fn get_asset(req: GetAssetInput) -> GetAssetOutput
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "DataZone.GetAsset", method: "DataZone/GetAsset", system: "aws-api", attributes: [("url.template", .Str("/v2/domains/{domainIdentifier}/assets/{identifier}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("domainIdentifier", distilled.to_value(req.domain_identifier)), ("identifier", distilled.to_value(req.identifier)), ("revision", distilled.told(req.revision))], [], ["description", "name", "typeName"], []) }
     match move distilled.execute(op, to, call, { f => get_asset_match(f) }, { res, mode => distilled.json_body<GetAssetOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4020,6 +4094,7 @@ pub fn get_asset_filter(req: GetAssetFilterInput) -> GetAssetFilterOutput
     distilled.push_label(mut target, "identifier", req.identifier)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "DataZone.GetAssetFilter", method: "DataZone/GetAssetFilter", system: "aws-api", attributes: [("url.template", .Str("/v2/domains/{domainIdentifier}/assets/{assetIdentifier}/filters/{identifier}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("domainIdentifier", distilled.to_value(req.domain_identifier)), ("assetIdentifier", distilled.to_value(req.asset_identifier)), ("identifier", distilled.to_value(req.identifier))], [], ["description", "name"], []) }
     match move distilled.execute(op, to, call, { f => get_asset_filter_match(f) }, { res, mode => distilled.json_body<GetAssetFilterOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4074,6 +4149,7 @@ pub fn get_asset_type(req: GetAssetTypeInput) -> GetAssetTypeOutput
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "DataZone.GetAssetType", method: "DataZone/GetAssetType", system: "aws-api", attributes: [("url.template", .Str("/v2/domains/{domainIdentifier}/asset-types/{identifier}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("domainIdentifier", distilled.to_value(req.domain_identifier)), ("identifier", distilled.to_value(req.identifier)), ("revision", distilled.told(req.revision))], [], ["description", "typeName"], []) }
     match move distilled.execute(op, to, call, { f => get_asset_type_match(f) }, { res, mode => distilled.json_body<GetAssetTypeOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4120,6 +4196,7 @@ pub fn get_connection(req: GetConnectionInput) -> GetConnectionOutput
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "DataZone.GetConnection", method: "DataZone/GetConnection", system: "aws-api", attributes: [("url.template", .Str("/v2/domains/{domainIdentifier}/connections/{identifier}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("domainIdentifier", distilled.to_value(req.domain_identifier)), ("identifier", distilled.to_value(req.identifier)), ("withSecret", distilled.told(req.with_secret))], [], ["connectionCredentials", "credentials", "description", "managedEndpointCredentials", "oAuth2Credentials"], []) }
     match move distilled.execute(op, to, call, { f => get_connection_match(f) }, { res, mode => distilled.json_body<GetConnectionOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4161,6 +4238,7 @@ pub fn get_data_export_configuration(req: GetDataExportConfigurationInput) -> Ge
     target.push("/data-export-configuration")
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "DataZone.GetDataExportConfiguration", method: "DataZone/GetDataExportConfiguration", system: "aws-api", attributes: [("url.template", .Str("/v2/domains/{domainIdentifier}/data-export-configuration"))] })
+    if distilled.Telemetry.verbose() { op.tell([("domainIdentifier", distilled.to_value(req.domain_identifier))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_data_export_configuration_match(f) }, { res, mode => distilled.json_body<GetDataExportConfigurationOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4208,6 +4286,7 @@ pub fn get_data_product(req: GetDataProductInput) -> GetDataProductOutput
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "DataZone.GetDataProduct", method: "DataZone/GetDataProduct", system: "aws-api", attributes: [("url.template", .Str("/v2/domains/{domainIdentifier}/data-products/{identifier}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("domainIdentifier", distilled.to_value(req.domain_identifier)), ("identifier", distilled.to_value(req.identifier)), ("revision", distilled.told(req.revision))], [], ["description", "name", "typeName"], []) }
     match move distilled.execute(op, to, call, { f => get_data_product_match(f) }, { res, mode => distilled.json_body<GetDataProductOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4254,6 +4333,7 @@ pub fn get_data_source(req: GetDataSourceInput) -> GetDataSourceOutput
     distilled.push_label(mut target, "identifier", req.identifier)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "DataZone.GetDataSource", method: "DataZone/GetDataSource", system: "aws-api", attributes: [("url.template", .Str("/v2/domains/{domainIdentifier}/data-sources/{identifier}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("domainIdentifier", distilled.to_value(req.domain_identifier)), ("identifier", distilled.to_value(req.identifier))], [], ["description", "name", "schedule", "typeName"], []) }
     match move distilled.execute(op, to, call, { f => get_data_source_match(f) }, { res, mode => distilled.json_body<GetDataSourceOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4302,6 +4382,7 @@ pub fn get_data_source_run(req: GetDataSourceRunInput) -> GetDataSourceRunOutput
     distilled.push_label(mut target, "identifier", req.identifier)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "DataZone.GetDataSourceRun", method: "DataZone/GetDataSourceRun", system: "aws-api", attributes: [("url.template", .Str("/v2/domains/{domainIdentifier}/data-source-runs/{identifier}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("domainIdentifier", distilled.to_value(req.domain_identifier)), ("identifier", distilled.to_value(req.identifier))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_data_source_run_match(f) }, { res, mode => distilled.json_body<GetDataSourceRunOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4347,6 +4428,7 @@ pub fn get_designation(req: GetDesignationInput) -> GetDesignationOutput
     distilled.push_label(mut target, "identifier", req.identifier)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "DataZone.GetDesignation", method: "DataZone/GetDesignation", system: "aws-api", attributes: [("url.template", .Str("/v2/domains/{domainIdentifier}/designations/{identifier}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("domainIdentifier", distilled.to_value(req.domain_identifier)), ("identifier", distilled.to_value(req.identifier))], [], ["description"], []) }
     match move distilled.execute(op, to, call, { f => get_designation_match(f) }, { res, mode => distilled.json_body<GetDesignationOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4389,6 +4471,7 @@ pub fn get_domain(req: GetDomainInput) -> GetDomainOutput
     distilled.push_label(mut target, "identifier", req.identifier)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "DataZone.GetDomain", method: "DataZone/GetDomain", system: "aws-api", attributes: [("url.template", .Str("/v2/domains/{identifier}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("identifier", distilled.to_value(req.identifier))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_domain_match(f) }, { res, mode => distilled.json_body<GetDomainOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4432,6 +4515,7 @@ pub fn get_domain_unit(req: GetDomainUnitInput) -> GetDomainUnitOutput
     distilled.push_label(mut target, "identifier", req.identifier)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "DataZone.GetDomainUnit", method: "DataZone/GetDomainUnit", system: "aws-api", attributes: [("url.template", .Str("/v2/domains/{domainIdentifier}/domain-units/{identifier}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("domainIdentifier", distilled.to_value(req.domain_identifier)), ("identifier", distilled.to_value(req.identifier))], [], ["description", "name"], []) }
     match move distilled.execute(op, to, call, { f => get_domain_unit_match(f) }, { res, mode => distilled.json_body<GetDomainUnitOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4474,6 +4558,7 @@ pub fn get_environment(req: GetEnvironmentInput) -> GetEnvironmentOutput
     distilled.push_label(mut target, "identifier", req.identifier)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "DataZone.GetEnvironment", method: "DataZone/GetEnvironment", system: "aws-api", attributes: [("url.template", .Str("/v2/domains/{domainIdentifier}/environments/{identifier}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("domainIdentifier", distilled.to_value(req.domain_identifier)), ("identifier", distilled.to_value(req.identifier))], [], ["description", "environmentConfigurationId", "environmentConfigurationName", "name"], []) }
     match move distilled.execute(op, to, call, { f => get_environment_match(f) }, { res, mode => distilled.json_body<GetEnvironmentOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4518,6 +4603,7 @@ pub fn get_environment_action(req: GetEnvironmentActionInput) -> GetEnvironmentA
     distilled.push_label(mut target, "identifier", req.identifier)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "DataZone.GetEnvironmentAction", method: "DataZone/GetEnvironmentAction", system: "aws-api", attributes: [("url.template", .Str("/v2/domains/{domainIdentifier}/environments/{environmentIdentifier}/actions/{identifier}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("domainIdentifier", distilled.to_value(req.domain_identifier)), ("environmentIdentifier", distilled.to_value(req.environment_identifier)), ("identifier", distilled.to_value(req.identifier))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_environment_action_match(f) }, { res, mode => distilled.json_body<GetEnvironmentActionOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4560,6 +4646,7 @@ pub fn get_environment_blueprint(req: GetEnvironmentBlueprintInput) -> GetEnviro
     distilled.push_label(mut target, "identifier", req.identifier)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "DataZone.GetEnvironmentBlueprint", method: "DataZone/GetEnvironmentBlueprint", system: "aws-api", attributes: [("url.template", .Str("/v2/domains/{domainIdentifier}/environment-blueprints/{identifier}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("domainIdentifier", distilled.to_value(req.domain_identifier)), ("identifier", distilled.to_value(req.identifier))], [], ["description"], []) }
     match move distilled.execute(op, to, call, { f => get_environment_blueprint_match(f) }, { res, mode => distilled.json_body<GetEnvironmentBlueprintOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4602,6 +4689,7 @@ pub fn get_environment_blueprint_configuration(req: GetEnvironmentBlueprintConfi
     distilled.push_label(mut target, "environmentBlueprintIdentifier", req.environment_blueprint_identifier)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "DataZone.GetEnvironmentBlueprintConfiguration", method: "DataZone/GetEnvironmentBlueprintConfiguration", system: "aws-api", attributes: [("url.template", .Str("/v2/domains/{domainIdentifier}/environment-blueprint-configurations/{environmentBlueprintIdentifier}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("domainIdentifier", distilled.to_value(req.domain_identifier)), ("environmentBlueprintIdentifier", distilled.to_value(req.environment_blueprint_identifier))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_environment_blueprint_configuration_match(f) }, { res, mode => distilled.json_body<GetEnvironmentBlueprintConfigurationOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4645,6 +4733,7 @@ pub fn get_environment_credentials(req: GetEnvironmentCredentialsInput) -> GetEn
     target.push("/credentials")
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "DataZone.GetEnvironmentCredentials", method: "DataZone/GetEnvironmentCredentials", system: "aws-api", attributes: [("url.template", .Str("/v2/domains/{domainIdentifier}/environments/{environmentIdentifier}/credentials"))] })
+    if distilled.Telemetry.verbose() { op.tell([("domainIdentifier", distilled.to_value(req.domain_identifier)), ("environmentIdentifier", distilled.to_value(req.environment_identifier))], [], ["secretAccessKey", "sessionToken"], []) }
     match move distilled.execute(op, to, call, { f => get_environment_credentials_match(f) }, { res, mode => distilled.json_body<GetEnvironmentCredentialsOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4687,6 +4776,7 @@ pub fn get_environment_profile(req: GetEnvironmentProfileInput) -> GetEnvironmen
     distilled.push_label(mut target, "identifier", req.identifier)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "DataZone.GetEnvironmentProfile", method: "DataZone/GetEnvironmentProfile", system: "aws-api", attributes: [("url.template", .Str("/v2/domains/{domainIdentifier}/environment-profiles/{identifier}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("domainIdentifier", distilled.to_value(req.domain_identifier)), ("identifier", distilled.to_value(req.identifier))], [], ["description", "name"], []) }
     match move distilled.execute(op, to, call, { f => get_environment_profile_match(f) }, { res, mode => distilled.json_body<GetEnvironmentProfileOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4749,6 +4839,7 @@ pub fn get_form_type(req: GetFormTypeInput) -> GetFormTypeOutput
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "DataZone.GetFormType", method: "DataZone/GetFormType", system: "aws-api", attributes: [("url.template", .Str("/v2/domains/{domainIdentifier}/form-types/{formTypeIdentifier}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("domainIdentifier", distilled.to_value(req.domain_identifier)), ("formTypeIdentifier", distilled.to_value(req.form_type_identifier)), ("revision", distilled.told(req.revision))], [], ["description", "model", "name"], []) }
     match move distilled.execute(op, to, call, { f => get_form_type_match(f) }, { res, mode => distilled.json_body<GetFormTypeOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4793,6 +4884,7 @@ pub fn get_glossary(req: GetGlossaryInput) -> GetGlossaryOutput
     distilled.push_label(mut target, "identifier", req.identifier)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "DataZone.GetGlossary", method: "DataZone/GetGlossary", system: "aws-api", attributes: [("url.template", .Str("/v2/domains/{domainIdentifier}/glossaries/{identifier}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("domainIdentifier", distilled.to_value(req.domain_identifier)), ("identifier", distilled.to_value(req.identifier))], [], ["description", "name"], []) }
     match move distilled.execute(op, to, call, { f => get_glossary_match(f) }, { res, mode => distilled.json_body<GetGlossaryOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4838,6 +4930,7 @@ pub fn get_glossary_term(req: GetGlossaryTermInput) -> GetGlossaryTermOutput
     distilled.push_label(mut target, "identifier", req.identifier)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "DataZone.GetGlossaryTerm", method: "DataZone/GetGlossaryTerm", system: "aws-api", attributes: [("url.template", .Str("/v2/domains/{domainIdentifier}/glossary-terms/{identifier}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("domainIdentifier", distilled.to_value(req.domain_identifier)), ("identifier", distilled.to_value(req.identifier))], [], ["longDescription", "name", "shortDescription"], []) }
     match move distilled.execute(op, to, call, { f => get_glossary_term_match(f) }, { res, mode => distilled.json_body<GetGlossaryTermOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4880,6 +4973,7 @@ pub fn get_group_profile(req: GetGroupProfileInput) -> GetGroupProfileOutput
     distilled.push_label(mut target, "groupIdentifier", req.group_identifier)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "DataZone.GetGroupProfile", method: "DataZone/GetGroupProfile", system: "aws-api", attributes: [("url.template", .Str("/v2/domains/{domainIdentifier}/group-profiles/{groupIdentifier}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("domainIdentifier", distilled.to_value(req.domain_identifier)), ("groupIdentifier", distilled.to_value(req.group_identifier))], [], ["groupName"], []) }
     match move distilled.execute(op, to, call, { f => get_group_profile_match(f) }, { res, mode => distilled.json_body<GetGroupProfileOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4923,6 +5017,7 @@ pub fn get_iam_portal_login_url(req: GetIamPortalLoginUrlInput) -> GetIamPortalL
     target.push("/get-portal-login-url")
     let call = distilled.Call { method: http.Method.Post, target, accept: "" }
     let op = described(distilled.Operation { name: "DataZone.GetIamPortalLoginUrl", method: "DataZone/GetIamPortalLoginUrl", system: "aws-api", attributes: [("url.template", .Str("/v2/domains/{domainIdentifier}/get-portal-login-url"))] })
+    if distilled.Telemetry.verbose() { op.tell([("domainIdentifier", distilled.to_value(req.domain_identifier))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_iam_portal_login_url_match(f) }, { res, mode => distilled.json_body<GetIamPortalLoginUrlOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4966,6 +5061,7 @@ pub fn get_job_run(req: GetJobRunInput) -> GetJobRunOutput
     distilled.push_label(mut target, "identifier", req.identifier)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "DataZone.GetJobRun", method: "DataZone/GetJobRun", system: "aws-api", attributes: [("url.template", .Str("/v2/domains/{domainIdentifier}/jobRuns/{identifier}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("domainIdentifier", distilled.to_value(req.domain_identifier)), ("identifier", distilled.to_value(req.identifier))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_job_run_match(f) }, { res, mode => distilled.json_body<GetJobRunOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -5009,6 +5105,7 @@ pub fn get_lineage_event(req: GetLineageEventInput, f: ([u8]) -> () fails E) -> 
     distilled.push_label(mut target, "identifier", req.identifier)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "DataZone.GetLineageEvent", method: "DataZone/GetLineageEvent", system: "aws-api", attributes: [("url.template", .Str("/v2/domains/{domainIdentifier}/lineage/events/{identifier}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("domainIdentifier", distilled.to_value(req.domain_identifier)), ("identifier", distilled.to_value(req.identifier))], [], ["*"], [("Domain-Id", "domain-id"), ("Id", "id"), ("Created-By", "created-by"), ("Processing-Status", "processing-status"), ("Event-Time", "event-time"), ("Created-At", "created-at")]) }
     match move distilled.download(op, to, call, { f => get_lineage_event_match(f) }, { chunk => f(chunk)? })? {
         .Done(headers) => headers
         .Failed { failure, found } => match found.id {
@@ -5054,6 +5151,7 @@ pub fn get_lineage_node(req: GetLineageNodeInput) -> GetLineageNodeOutput
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "DataZone.GetLineageNode", method: "DataZone/GetLineageNode", system: "aws-api", attributes: [("url.template", .Str("/v2/domains/{domainIdentifier}/lineage/nodes/{identifier}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("domainIdentifier", distilled.to_value(req.domain_identifier)), ("identifier", distilled.to_value(req.identifier)), ("timestamp", distilled.told(req.event_timestamp))], [], ["typeName"], []) }
     match move distilled.execute(op, to, call, { f => get_lineage_node_match(f) }, { res, mode => distilled.json_body<GetLineageNodeOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -5100,6 +5198,7 @@ pub fn get_listing(req: GetListingInput) -> GetListingOutput
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "DataZone.GetListing", method: "DataZone/GetListing", system: "aws-api", attributes: [("url.template", .Str("/v2/domains/{domainIdentifier}/listings/{identifier}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("domainIdentifier", distilled.to_value(req.domain_identifier)), ("identifier", distilled.to_value(req.identifier)), ("listingRevision", distilled.told(req.listing_revision))], [], ["description", "name", "shortDescription"], []) }
     match move distilled.execute(op, to, call, { f => get_listing_match(f) }, { res, mode => distilled.json_body<GetListingOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -5147,6 +5246,7 @@ pub fn get_metadata_generation_run(req: GetMetadataGenerationRunInput) -> GetMet
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "DataZone.GetMetadataGenerationRun", method: "DataZone/GetMetadataGenerationRun", system: "aws-api", attributes: [("url.template", .Str("/v2/domains/{domainIdentifier}/metadata-generation-runs/{identifier}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("domainIdentifier", distilled.to_value(req.domain_identifier)), ("identifier", distilled.to_value(req.identifier)), ("type", distilled.told(req.r#type))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_metadata_generation_run_match(f) }, { res, mode => distilled.json_body<GetMetadataGenerationRunOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -5191,6 +5291,7 @@ pub fn get_notebook(req: GetNotebookInput) -> GetNotebookOutput
     distilled.push_label(mut target, "identifier", req.identifier)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "DataZone.GetNotebook", method: "DataZone/GetNotebook", system: "aws-api", attributes: [("url.template", .Str("/v2/domains/{domainIdentifier}/notebooks/{identifier}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("domainIdentifier", distilled.to_value(req.domain_identifier)), ("identifier", distilled.to_value(req.identifier))], [], ["branch", "commitMessage", "description", "metadata", "name", "parameters", "repository"], []) }
     match move distilled.execute(op, to, call, { f => get_notebook_match(f) }, { res, mode => distilled.json_body<GetNotebookOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -5233,6 +5334,7 @@ pub fn get_notebook_export(req: GetNotebookExportInput) -> GetNotebookExportOutp
     distilled.push_label(mut target, "identifier", req.identifier)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "DataZone.GetNotebookExport", method: "DataZone/GetNotebookExport", system: "aws-api", attributes: [("url.template", .Str("/v2/domains/{domainIdentifier}/notebook-exports/{identifier}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("domainIdentifier", distilled.to_value(req.domain_identifier)), ("identifier", distilled.to_value(req.identifier))], [], ["uri"], []) }
     match move distilled.execute(op, to, call, { f => get_notebook_export_match(f) }, { res, mode => distilled.json_body<GetNotebookExportOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -5277,6 +5379,7 @@ pub fn get_notebook_run(req: GetNotebookRunInput) -> GetNotebookRunOutput
     distilled.push_label(mut target, "identifier", req.identifier)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "DataZone.GetNotebookRun", method: "DataZone/GetNotebookRun", system: "aws-api", attributes: [("url.template", .Str("/v2/domains/{domainIdentifier}/notebook-runs/{identifier}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("domainIdentifier", distilled.to_value(req.domain_identifier)), ("identifier", distilled.to_value(req.identifier))], [], ["metadata", "parameters"], []) }
     match move distilled.execute(op, to, call, { f => get_notebook_run_match(f) }, { res, mode => distilled.json_body<GetNotebookRunOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -5319,6 +5422,7 @@ pub fn get_project(req: GetProjectInput) -> GetProjectOutput
     distilled.push_label(mut target, "identifier", req.identifier)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "DataZone.GetProject", method: "DataZone/GetProject", system: "aws-api", attributes: [("url.template", .Str("/v2/domains/{domainIdentifier}/projects/{identifier}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("domainIdentifier", distilled.to_value(req.domain_identifier)), ("identifier", distilled.to_value(req.identifier))], [], ["description", "environmentConfigurationName", "name"], []) }
     match move distilled.execute(op, to, call, { f => get_project_match(f) }, { res, mode => distilled.json_body<GetProjectOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -5361,6 +5465,7 @@ pub fn get_project_profile(req: GetProjectProfileInput) -> GetProjectProfileOutp
     distilled.push_label(mut target, "identifier", req.identifier)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "DataZone.GetProjectProfile", method: "DataZone/GetProjectProfile", system: "aws-api", attributes: [("url.template", .Str("/v2/domains/{domainIdentifier}/project-profiles/{identifier}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("domainIdentifier", distilled.to_value(req.domain_identifier)), ("identifier", distilled.to_value(req.identifier))], [], ["description", "id", "name", "projectResourceTagsDescription"], []) }
     match move distilled.execute(op, to, call, { f => get_project_profile_match(f) }, { res, mode => distilled.json_body<GetProjectProfileOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -5412,6 +5517,7 @@ pub fn get_rule(req: GetRuleInput) -> GetRuleOutput
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "DataZone.GetRule", method: "DataZone/GetRule", system: "aws-api", attributes: [("url.template", .Str("/v2/domains/{domainIdentifier}/rules/{identifier}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("domainIdentifier", distilled.to_value(req.domain_identifier)), ("identifier", distilled.to_value(req.identifier)), ("revision", distilled.told(req.revision))], [], ["description", "name"], []) }
     match move distilled.execute(op, to, call, { f => get_rule_match(f) }, { res, mode => distilled.json_body<GetRuleOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -5454,6 +5560,7 @@ pub fn get_subscription(req: GetSubscriptionInput) -> GetSubscriptionOutput
     distilled.push_label(mut target, "identifier", req.identifier)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "DataZone.GetSubscription", method: "DataZone/GetSubscription", system: "aws-api", attributes: [("url.template", .Str("/v2/domains/{domainIdentifier}/subscriptions/{identifier}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("domainIdentifier", distilled.to_value(req.domain_identifier)), ("identifier", distilled.to_value(req.identifier))], [], ["description", "firstName", "lastName", "name", "shortDescription", "username"], []) }
     match move distilled.execute(op, to, call, { f => get_subscription_match(f) }, { res, mode => distilled.json_body<GetSubscriptionOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -5496,6 +5603,7 @@ pub fn get_subscription_grant(req: GetSubscriptionGrantInput) -> GetSubscription
     distilled.push_label(mut target, "identifier", req.identifier)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "DataZone.GetSubscriptionGrant", method: "DataZone/GetSubscriptionGrant", system: "aws-api", attributes: [("url.template", .Str("/v2/domains/{domainIdentifier}/subscription-grants/{identifier}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("domainIdentifier", distilled.to_value(req.domain_identifier)), ("identifier", distilled.to_value(req.identifier))], [], ["firstName", "lastName", "name", "username"], []) }
     match move distilled.execute(op, to, call, { f => get_subscription_grant_match(f) }, { res, mode => distilled.json_body<GetSubscriptionGrantOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -5538,6 +5646,7 @@ pub fn get_subscription_request_details(req: GetSubscriptionRequestDetailsInput)
     distilled.push_label(mut target, "identifier", req.identifier)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "DataZone.GetSubscriptionRequestDetails", method: "DataZone/GetSubscriptionRequestDetails", system: "aws-api", attributes: [("url.template", .Str("/v2/domains/{domainIdentifier}/subscription-requests/{identifier}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("domainIdentifier", distilled.to_value(req.domain_identifier)), ("identifier", distilled.to_value(req.identifier))], [], ["decisionComment", "description", "firstName", "lastName", "name", "requestReason", "shortDescription", "typeName", "username"], []) }
     match move distilled.execute(op, to, call, { f => get_subscription_request_details_match(f) }, { res, mode => distilled.json_body<GetSubscriptionRequestDetailsOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -5582,6 +5691,7 @@ pub fn get_subscription_target(req: GetSubscriptionTargetInput) -> GetSubscripti
     distilled.push_label(mut target, "identifier", req.identifier)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "DataZone.GetSubscriptionTarget", method: "DataZone/GetSubscriptionTarget", system: "aws-api", attributes: [("url.template", .Str("/v2/domains/{domainIdentifier}/environments/{environmentIdentifier}/subscription-targets/{identifier}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("domainIdentifier", distilled.to_value(req.domain_identifier)), ("environmentIdentifier", distilled.to_value(req.environment_identifier)), ("identifier", distilled.to_value(req.identifier))], [], ["name"], []) }
     match move distilled.execute(op, to, call, { f => get_subscription_target_match(f) }, { res, mode => distilled.json_body<GetSubscriptionTargetOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -5629,6 +5739,7 @@ pub fn get_time_series_data_point(req: GetTimeSeriesDataPointInput) -> GetTimeSe
     distilled.push_query(mut target, "formName", req.form_name)
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "DataZone.GetTimeSeriesDataPoint", method: "DataZone/GetTimeSeriesDataPoint", system: "aws-api", attributes: [("url.template", .Str("/v2/domains/{domainIdentifier}/entities/{entityType}/{entityIdentifier}/time-series-data-points/{identifier}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("domainIdentifier", distilled.to_value(req.domain_identifier)), ("entityIdentifier", distilled.to_value(req.entity_identifier)), ("entityType", distilled.to_value(req.entity_type)), ("identifier", distilled.to_value(req.identifier)), ("formName", distilled.to_value(req.form_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_time_series_data_point_match(f) }, { res, mode => distilled.json_body<GetTimeSeriesDataPointOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -5677,6 +5788,7 @@ pub fn get_user_profile(req: GetUserProfileInput) -> GetUserProfileOutput
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "DataZone.GetUserProfile", method: "DataZone/GetUserProfile", system: "aws-api", attributes: [("url.template", .Str("/v2/domains/{domainIdentifier}/user-profiles/{userIdentifier}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("domainIdentifier", distilled.to_value(req.domain_identifier)), ("userIdentifier", distilled.to_value(req.user_identifier)), ("type", distilled.told(req.r#type)), ("sessionName", distilled.told(req.session_name))], [], ["firstName", "lastName", "username"], []) }
     match move distilled.execute(op, to, call, { f => get_user_profile_match(f) }, { res, mode => distilled.json_body<GetUserProfileOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -5731,6 +5843,7 @@ pub fn list_account_pools(req: ListAccountPoolsInput) -> ListAccountPoolsOutput
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "DataZone.ListAccountPools", method: "DataZone/ListAccountPools", system: "aws-api", attributes: [("url.template", .Str("/v2/domains/{domainIdentifier}/account-pools"))] })
+    if distilled.Telemetry.verbose() { op.tell([("domainIdentifier", distilled.to_value(req.domain_identifier)), ("name", distilled.told_secret(req.name is .Some(_))), ("sortBy", distilled.told(req.sort_by)), ("sortOrder", distilled.told(req.sort_order)), ("nextToken", distilled.told(req.next_token)), ("maxResults", distilled.told(req.max_results))], ["name"], ["name"], []) }
     match move distilled.execute(op, to, call, { f => list_account_pools_match(f) }, { res, mode => distilled.json_body<ListAccountPoolsOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -5813,6 +5926,7 @@ pub fn list_accounts_in_account_pool(req: ListAccountsInAccountPoolInput) -> Lis
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "DataZone.ListAccountsInAccountPool", method: "DataZone/ListAccountsInAccountPool", system: "aws-api", attributes: [("url.template", .Str("/v2/domains/{domainIdentifier}/account-pools/{identifier}/accounts"))] })
+    if distilled.Telemetry.verbose() { op.tell([("domainIdentifier", distilled.to_value(req.domain_identifier)), ("identifier", distilled.to_value(req.identifier)), ("nextToken", distilled.told(req.next_token)), ("maxResults", distilled.told(req.max_results))], [], ["awsAccountName"], []) }
     match move distilled.execute(op, to, call, { f => list_accounts_in_account_pool_match(f) }, { res, mode => distilled.json_body<ListAccountsInAccountPoolOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -5901,6 +6015,7 @@ pub fn list_asset_filters(req: ListAssetFiltersInput) -> ListAssetFiltersOutput
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "DataZone.ListAssetFilters", method: "DataZone/ListAssetFilters", system: "aws-api", attributes: [("url.template", .Str("/v2/domains/{domainIdentifier}/assets/{assetIdentifier}/filters"))] })
+    if distilled.Telemetry.verbose() { op.tell([("domainIdentifier", distilled.to_value(req.domain_identifier)), ("assetIdentifier", distilled.to_value(req.asset_identifier)), ("status", distilled.told(req.status)), ("nextToken", distilled.told(req.next_token)), ("maxResults", distilled.told(req.max_results))], [], ["description", "name"], []) }
     match move distilled.execute(op, to, call, { f => list_asset_filters_match(f) }, { res, mode => distilled.json_body<ListAssetFiltersOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -5987,6 +6102,7 @@ pub fn list_asset_revisions(req: ListAssetRevisionsInput) -> ListAssetRevisionsO
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "DataZone.ListAssetRevisions", method: "DataZone/ListAssetRevisions", system: "aws-api", attributes: [("url.template", .Str("/v2/domains/{domainIdentifier}/assets/{identifier}/revisions"))] })
+    if distilled.Telemetry.verbose() { op.tell([("domainIdentifier", distilled.to_value(req.domain_identifier)), ("identifier", distilled.to_value(req.identifier)), ("nextToken", distilled.told(req.next_token)), ("maxResults", distilled.told(req.max_results))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_asset_revisions_match(f) }, { res, mode => distilled.json_body<ListAssetRevisionsOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -6088,6 +6204,7 @@ pub fn list_connections(req: ListConnectionsInput) -> ListConnectionsOutput
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "DataZone.ListConnections", method: "DataZone/ListConnections", system: "aws-api", attributes: [("url.template", .Str("/v2/domains/{domainIdentifier}/connections"))] })
+    if distilled.Telemetry.verbose() { op.tell([("domainIdentifier", distilled.to_value(req.domain_identifier)), ("maxResults", distilled.told(req.max_results)), ("nextToken", distilled.told(req.next_token)), ("sortBy", distilled.told(req.sort_by)), ("sortOrder", distilled.told(req.sort_order)), ("name", distilled.told(req.name)), ("environmentIdentifier", distilled.told(req.environment_identifier)), ("projectIdentifier", distilled.told(req.project_identifier)), ("type", distilled.told(req.r#type)), ("scope", distilled.told(req.r#scope))], [], ["credentials", "managedEndpointCredentials", "oAuth2Credentials"], []) }
     match move distilled.execute(op, to, call, { f => list_connections_match(f) }, { res, mode => distilled.json_body<ListConnectionsOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -6172,6 +6289,7 @@ pub fn list_data_product_revisions(req: ListDataProductRevisionsInput) -> ListDa
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "DataZone.ListDataProductRevisions", method: "DataZone/ListDataProductRevisions", system: "aws-api", attributes: [("url.template", .Str("/v2/domains/{domainIdentifier}/data-products/{identifier}/revisions"))] })
+    if distilled.Telemetry.verbose() { op.tell([("domainIdentifier", distilled.to_value(req.domain_identifier)), ("identifier", distilled.to_value(req.identifier)), ("maxResults", distilled.told(req.max_results)), ("nextToken", distilled.told(req.next_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_data_product_revisions_match(f) }, { res, mode => distilled.json_body<ListDataProductRevisionsOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -6262,6 +6380,7 @@ pub fn list_data_source_run_activities(req: ListDataSourceRunActivitiesInput) ->
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "DataZone.ListDataSourceRunActivities", method: "DataZone/ListDataSourceRunActivities", system: "aws-api", attributes: [("url.template", .Str("/v2/domains/{domainIdentifier}/data-source-runs/{identifier}/activities"))] })
+    if distilled.Telemetry.verbose() { op.tell([("domainIdentifier", distilled.to_value(req.domain_identifier)), ("identifier", distilled.to_value(req.identifier)), ("status", distilled.told(req.status)), ("nextToken", distilled.told(req.next_token)), ("maxResults", distilled.told(req.max_results))], [], ["database", "technicalDescription", "technicalName"], []) }
     match move distilled.execute(op, to, call, { f => list_data_source_run_activities_match(f) }, { res, mode => distilled.json_body<ListDataSourceRunActivitiesOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -6354,6 +6473,7 @@ pub fn list_data_source_runs(req: ListDataSourceRunsInput) -> ListDataSourceRuns
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "DataZone.ListDataSourceRuns", method: "DataZone/ListDataSourceRuns", system: "aws-api", attributes: [("url.template", .Str("/v2/domains/{domainIdentifier}/data-sources/{dataSourceIdentifier}/runs"))] })
+    if distilled.Telemetry.verbose() { op.tell([("domainIdentifier", distilled.to_value(req.domain_identifier)), ("dataSourceIdentifier", distilled.to_value(req.data_source_identifier)), ("status", distilled.told(req.status)), ("nextToken", distilled.told(req.next_token)), ("maxResults", distilled.told(req.max_results))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_data_source_runs_match(f) }, { res, mode => distilled.json_body<ListDataSourceRunsOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -6457,6 +6577,7 @@ pub fn list_data_sources(req: ListDataSourcesInput) -> ListDataSourcesOutput
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "DataZone.ListDataSources", method: "DataZone/ListDataSources", system: "aws-api", attributes: [("url.template", .Str("/v2/domains/{domainIdentifier}/data-sources"))] })
+    if distilled.Telemetry.verbose() { op.tell([("domainIdentifier", distilled.to_value(req.domain_identifier)), ("projectIdentifier", distilled.to_value(req.project_identifier)), ("environmentIdentifier", distilled.told(req.environment_identifier)), ("connectionIdentifier", distilled.told(req.connection_identifier)), ("type", distilled.told(req.r#type)), ("status", distilled.told(req.status)), ("name", distilled.told_secret(req.name is .Some(_))), ("nextToken", distilled.told(req.next_token)), ("maxResults", distilled.told(req.max_results))], ["name"], ["description", "name", "schedule"], []) }
     match move distilled.execute(op, to, call, { f => list_data_sources_match(f) }, { res, mode => distilled.json_body<ListDataSourcesOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -6542,6 +6663,7 @@ pub fn list_designations(req: ListDesignationsInput) -> ListDesignationsOutput
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "DataZone.ListDesignations", method: "DataZone/ListDesignations", system: "aws-api", attributes: [("url.template", .Str("/v2/domains/{domainIdentifier}/designations"))] })
+    if distilled.Telemetry.verbose() { op.tell([("domainIdentifier", distilled.to_value(req.domain_identifier)), ("nextToken", distilled.told(req.next_token)), ("maxResults", distilled.told(req.max_results))], [], ["description"], []) }
     match move distilled.execute(op, to, call, { f => list_designations_match(f) }, { res, mode => distilled.json_body<ListDesignationsOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -6628,6 +6750,7 @@ pub fn list_domains(req: ListDomainsInput) -> ListDomainsOutput
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "DataZone.ListDomains", method: "DataZone/ListDomains", system: "aws-api", attributes: [("url.template", .Str("/v2/domains"))] })
+    if distilled.Telemetry.verbose() { op.tell([("status", distilled.told(req.status)), ("maxResults", distilled.told(req.max_results)), ("nextToken", distilled.told(req.next_token))], [], ["description", "name"], []) }
     match move distilled.execute(op, to, call, { f => list_domains_match(f) }, { res, mode => distilled.json_body<ListDomainsOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -6710,6 +6833,7 @@ pub fn list_domain_units_for_parent(req: ListDomainUnitsForParentInput) -> ListD
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "DataZone.ListDomainUnitsForParent", method: "DataZone/ListDomainUnitsForParent", system: "aws-api", attributes: [("url.template", .Str("/v2/domains/{domainIdentifier}/domain-units"))] })
+    if distilled.Telemetry.verbose() { op.tell([("domainIdentifier", distilled.to_value(req.domain_identifier)), ("parentDomainUnitIdentifier", distilled.to_value(req.parent_domain_unit_identifier)), ("maxResults", distilled.told(req.max_results)), ("nextToken", distilled.told(req.next_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_domain_units_for_parent_match(f) }, { res, mode => distilled.json_body<ListDomainUnitsForParentOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -6792,6 +6916,7 @@ pub fn list_entity_owners(req: ListEntityOwnersInput) -> ListEntityOwnersOutput
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "DataZone.ListEntityOwners", method: "DataZone/ListEntityOwners", system: "aws-api", attributes: [("url.template", .Str("/v2/domains/{domainIdentifier}/entities/{entityType}/{entityIdentifier}/owners"))] })
+    if distilled.Telemetry.verbose() { op.tell([("domainIdentifier", distilled.to_value(req.domain_identifier)), ("entityType", distilled.to_value(req.entity_type)), ("entityIdentifier", distilled.to_value(req.entity_identifier)), ("maxResults", distilled.told(req.max_results)), ("nextToken", distilled.told(req.next_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_entity_owners_match(f) }, { res, mode => distilled.json_body<ListEntityOwnersOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -6872,6 +6997,7 @@ pub fn list_environment_actions(req: ListEnvironmentActionsInput) -> ListEnviron
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "DataZone.ListEnvironmentActions", method: "DataZone/ListEnvironmentActions", system: "aws-api", attributes: [("url.template", .Str("/v2/domains/{domainIdentifier}/environments/{environmentIdentifier}/actions"))] })
+    if distilled.Telemetry.verbose() { op.tell([("domainIdentifier", distilled.to_value(req.domain_identifier)), ("environmentIdentifier", distilled.to_value(req.environment_identifier)), ("nextToken", distilled.told(req.next_token)), ("maxResults", distilled.told(req.max_results))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_environment_actions_match(f) }, { res, mode => distilled.json_body<ListEnvironmentActionsOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -6952,6 +7078,7 @@ pub fn list_environment_blueprint_configurations(req: ListEnvironmentBlueprintCo
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "DataZone.ListEnvironmentBlueprintConfigurations", method: "DataZone/ListEnvironmentBlueprintConfigurations", system: "aws-api", attributes: [("url.template", .Str("/v2/domains/{domainIdentifier}/environment-blueprint-configurations"))] })
+    if distilled.Telemetry.verbose() { op.tell([("domainIdentifier", distilled.to_value(req.domain_identifier)), ("maxResults", distilled.told(req.max_results)), ("nextToken", distilled.told(req.next_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_environment_blueprint_configurations_match(f) }, { res, mode => distilled.json_body<ListEnvironmentBlueprintConfigurationsOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -7039,6 +7166,7 @@ pub fn list_environment_blueprints(req: ListEnvironmentBlueprintsInput) -> ListE
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "DataZone.ListEnvironmentBlueprints", method: "DataZone/ListEnvironmentBlueprints", system: "aws-api", attributes: [("url.template", .Str("/v2/domains/{domainIdentifier}/environment-blueprints"))] })
+    if distilled.Telemetry.verbose() { op.tell([("domainIdentifier", distilled.to_value(req.domain_identifier)), ("maxResults", distilled.told(req.max_results)), ("nextToken", distilled.told(req.next_token)), ("name", distilled.told(req.name)), ("managed", distilled.told(req.managed))], [], ["description"], []) }
     match move distilled.execute(op, to, call, { f => list_environment_blueprints_match(f) }, { res, mode => distilled.json_body<ListEnvironmentBlueprintsOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -7133,6 +7261,7 @@ pub fn list_environment_profiles(req: ListEnvironmentProfilesInput) -> ListEnvir
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "DataZone.ListEnvironmentProfiles", method: "DataZone/ListEnvironmentProfiles", system: "aws-api", attributes: [("url.template", .Str("/v2/domains/{domainIdentifier}/environment-profiles"))] })
+    if distilled.Telemetry.verbose() { op.tell([("domainIdentifier", distilled.to_value(req.domain_identifier)), ("awsAccountId", distilled.told(req.aws_account_id)), ("awsAccountRegion", distilled.told(req.aws_account_region)), ("environmentBlueprintIdentifier", distilled.told(req.environment_blueprint_identifier)), ("projectIdentifier", distilled.told(req.project_identifier)), ("name", distilled.told_secret(req.name is .Some(_))), ("nextToken", distilled.told(req.next_token)), ("maxResults", distilled.told(req.max_results))], ["name"], ["description", "name"], []) }
     match move distilled.execute(op, to, call, { f => list_environment_profiles_match(f) }, { res, mode => distilled.json_body<ListEnvironmentProfilesOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -7235,6 +7364,7 @@ pub fn list_environments(req: ListEnvironmentsInput) -> ListEnvironmentsOutput
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "DataZone.ListEnvironments", method: "DataZone/ListEnvironments", system: "aws-api", attributes: [("url.template", .Str("/v2/domains/{domainIdentifier}/environments"))] })
+    if distilled.Telemetry.verbose() { op.tell([("domainIdentifier", distilled.to_value(req.domain_identifier)), ("awsAccountId", distilled.told(req.aws_account_id)), ("status", distilled.told(req.status)), ("awsAccountRegion", distilled.told(req.aws_account_region)), ("projectIdentifier", distilled.to_value(req.project_identifier)), ("environmentProfileIdentifier", distilled.told(req.environment_profile_identifier)), ("environmentBlueprintIdentifier", distilled.told(req.environment_blueprint_identifier)), ("provider", distilled.told(req.provider)), ("name", distilled.told(req.name)), ("maxResults", distilled.told(req.max_results)), ("nextToken", distilled.told(req.next_token))], [], ["description", "environmentConfigurationId", "environmentConfigurationName", "name"], []) }
     match move distilled.execute(op, to, call, { f => list_environments_match(f) }, { res, mode => distilled.json_body<ListEnvironmentsOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -7324,6 +7454,7 @@ pub fn list_job_runs(req: ListJobRunsInput) -> ListJobRunsOutput
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "DataZone.ListJobRuns", method: "DataZone/ListJobRuns", system: "aws-api", attributes: [("url.template", .Str("/v2/domains/{domainIdentifier}/jobs/{jobIdentifier}/runs"))] })
+    if distilled.Telemetry.verbose() { op.tell([("domainIdentifier", distilled.to_value(req.domain_identifier)), ("jobIdentifier", distilled.to_value(req.job_identifier)), ("status", distilled.told(req.status)), ("sortOrder", distilled.told(req.sort_order)), ("nextToken", distilled.told(req.next_token)), ("maxResults", distilled.told(req.max_results))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_job_runs_match(f) }, { res, mode => distilled.json_body<ListJobRunsOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -7415,6 +7546,7 @@ pub fn list_lineage_events(req: ListLineageEventsInput) -> ListLineageEventsOutp
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "DataZone.ListLineageEvents", method: "DataZone/ListLineageEvents", system: "aws-api", attributes: [("url.template", .Str("/v2/domains/{domainIdentifier}/lineage/events"))] })
+    if distilled.Telemetry.verbose() { op.tell([("domainIdentifier", distilled.to_value(req.domain_identifier)), ("maxResults", distilled.told(req.max_results)), ("timestampAfter", distilled.told(req.timestamp_after)), ("timestampBefore", distilled.told(req.timestamp_before)), ("processingStatus", distilled.told(req.processing_status)), ("sortOrder", distilled.told(req.sort_order)), ("nextToken", distilled.told(req.next_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_lineage_events_match(f) }, { res, mode => distilled.json_body<ListLineageEventsOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -7509,6 +7641,7 @@ pub fn list_lineage_node_history(req: ListLineageNodeHistoryInput) -> ListLineag
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "DataZone.ListLineageNodeHistory", method: "DataZone/ListLineageNodeHistory", system: "aws-api", attributes: [("url.template", .Str("/v2/domains/{domainIdentifier}/lineage/nodes/{identifier}/history"))] })
+    if distilled.Telemetry.verbose() { op.tell([("domainIdentifier", distilled.to_value(req.domain_identifier)), ("maxResults", distilled.told(req.max_results)), ("nextToken", distilled.told(req.next_token)), ("identifier", distilled.to_value(req.identifier)), ("direction", distilled.told(req.direction)), ("timestampGTE", distilled.told(req.event_timestamp_gte)), ("timestampLTE", distilled.told(req.event_timestamp_lte)), ("sortOrder", distilled.told(req.sort_order))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_lineage_node_history_match(f) }, { res, mode => distilled.json_body<ListLineageNodeHistoryOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -7606,6 +7739,7 @@ pub fn list_metadata_generation_runs(req: ListMetadataGenerationRunsInput) -> Li
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "DataZone.ListMetadataGenerationRuns", method: "DataZone/ListMetadataGenerationRuns", system: "aws-api", attributes: [("url.template", .Str("/v2/domains/{domainIdentifier}/metadata-generation-runs"))] })
+    if distilled.Telemetry.verbose() { op.tell([("domainIdentifier", distilled.to_value(req.domain_identifier)), ("status", distilled.told(req.status)), ("type", distilled.told(req.r#type)), ("nextToken", distilled.told(req.next_token)), ("maxResults", distilled.told(req.max_results)), ("targetIdentifier", distilled.told(req.target_identifier))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_metadata_generation_runs_match(f) }, { res, mode => distilled.json_body<ListMetadataGenerationRunsOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -7700,6 +7834,7 @@ pub fn list_notebook_runs(req: ListNotebookRunsInput) -> ListNotebookRunsOutput
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "DataZone.ListNotebookRuns", method: "DataZone/ListNotebookRuns", system: "aws-api", attributes: [("url.template", .Str("/v2/domains/{domainIdentifier}/notebook-runs"))] })
+    if distilled.Telemetry.verbose() { op.tell([("domainIdentifier", distilled.to_value(req.domain_identifier)), ("owningProjectIdentifier", distilled.to_value(req.owning_project_identifier)), ("notebookIdentifier", distilled.told(req.notebook_identifier)), ("status", distilled.told(req.status)), ("scheduleIdentifier", distilled.told(req.schedule_identifier)), ("maxResults", distilled.told(req.max_results)), ("sortOrder", distilled.told(req.sort_order)), ("nextToken", distilled.told(req.next_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_notebook_runs_match(f) }, { res, mode => distilled.json_body<ListNotebookRunsOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -7793,6 +7928,7 @@ pub fn list_notebooks(req: ListNotebooksInput) -> ListNotebooksOutput
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "DataZone.ListNotebooks", method: "DataZone/ListNotebooks", system: "aws-api", attributes: [("url.template", .Str("/v2/domains/{domainIdentifier}/notebooks"))] })
+    if distilled.Telemetry.verbose() { op.tell([("domainIdentifier", distilled.to_value(req.domain_identifier)), ("owningProjectIdentifier", distilled.to_value(req.owning_project_identifier)), ("maxResults", distilled.told(req.max_results)), ("sortOrder", distilled.told(req.sort_order)), ("sortBy", distilled.told(req.sort_by)), ("status", distilled.told(req.status)), ("type", distilled.told(req.r#type)), ("nextToken", distilled.told(req.next_token))], [], ["description", "name"], []) }
     match move distilled.execute(op, to, call, { f => list_notebooks_match(f) }, { res, mode => distilled.json_body<ListNotebooksOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -7886,6 +8022,7 @@ pub fn list_notifications(req: ListNotificationsInput) -> ListNotificationsOutpu
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "DataZone.ListNotifications", method: "DataZone/ListNotifications", system: "aws-api", attributes: [("url.template", .Str("/v2/domains/{domainIdentifier}/notifications"))] })
+    if distilled.Telemetry.verbose() { op.tell([("domainIdentifier", distilled.to_value(req.domain_identifier)), ("type", distilled.to_value(req.r#type)), ("afterTimestamp", distilled.told(req.after_timestamp)), ("beforeTimestamp", distilled.told(req.before_timestamp)), ("subjects", distilled.told(req.subjects)), ("taskStatus", distilled.told(req.task_status)), ("maxResults", distilled.told(req.max_results)), ("nextToken", distilled.told(req.next_token))], [], ["actionLink", "message", "title"], []) }
     match move distilled.execute(op, to, call, { f => list_notifications_match(f) }, { res, mode => distilled.json_body<ListNotificationsOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -7970,6 +8107,7 @@ pub fn list_policy_grants(req: ListPolicyGrantsInput) -> ListPolicyGrantsOutput
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "DataZone.ListPolicyGrants", method: "DataZone/ListPolicyGrants", system: "aws-api", attributes: [("url.template", .Str("/v2/domains/{domainIdentifier}/policies/managed/{entityType}/{entityIdentifier}/grants"))] })
+    if distilled.Telemetry.verbose() { op.tell([("domainIdentifier", distilled.to_value(req.domain_identifier)), ("entityType", distilled.to_value(req.entity_type)), ("entityIdentifier", distilled.to_value(req.entity_identifier)), ("policyType", distilled.to_value(req.policy_type)), ("maxResults", distilled.told(req.max_results)), ("nextToken", distilled.told(req.next_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_policy_grants_match(f) }, { res, mode => distilled.json_body<ListPolicyGrantsOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -8058,6 +8196,7 @@ pub fn list_project_memberships(req: ListProjectMembershipsInput) -> ListProject
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "DataZone.ListProjectMemberships", method: "DataZone/ListProjectMemberships", system: "aws-api", attributes: [("url.template", .Str("/v2/domains/{domainIdentifier}/projects/{projectIdentifier}/memberships"))] })
+    if distilled.Telemetry.verbose() { op.tell([("domainIdentifier", distilled.to_value(req.domain_identifier)), ("projectIdentifier", distilled.to_value(req.project_identifier)), ("sortBy", distilled.told(req.sort_by)), ("sortOrder", distilled.told(req.sort_order)), ("nextToken", distilled.told(req.next_token)), ("maxResults", distilled.told(req.max_results))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_project_memberships_match(f) }, { res, mode => distilled.json_body<ListProjectMembershipsOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -8146,6 +8285,7 @@ pub fn list_project_profiles(req: ListProjectProfilesInput) -> ListProjectProfil
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "DataZone.ListProjectProfiles", method: "DataZone/ListProjectProfiles", system: "aws-api", attributes: [("url.template", .Str("/v2/domains/{domainIdentifier}/project-profiles"))] })
+    if distilled.Telemetry.verbose() { op.tell([("domainIdentifier", distilled.to_value(req.domain_identifier)), ("name", distilled.told_secret(req.name is .Some(_))), ("sortBy", distilled.told(req.sort_by)), ("sortOrder", distilled.told(req.sort_order)), ("nextToken", distilled.told(req.next_token)), ("maxResults", distilled.told(req.max_results))], ["name"], ["description", "name"], []) }
     match move distilled.execute(op, to, call, { f => list_project_profiles_match(f) }, { res, mode => distilled.json_body<ListProjectProfilesOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -8238,6 +8378,7 @@ pub fn list_projects(req: ListProjectsInput) -> ListProjectsOutput
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "DataZone.ListProjects", method: "DataZone/ListProjects", system: "aws-api", attributes: [("url.template", .Str("/v2/domains/{domainIdentifier}/projects"))] })
+    if distilled.Telemetry.verbose() { op.tell([("domainIdentifier", distilled.to_value(req.domain_identifier)), ("userIdentifier", distilled.told(req.user_identifier)), ("groupIdentifier", distilled.told(req.group_identifier)), ("name", distilled.told_secret(req.name is .Some(_))), ("projectCategory", distilled.told(req.project_category)), ("nextToken", distilled.told(req.next_token)), ("maxResults", distilled.told(req.max_results))], ["name"], ["description", "name"], []) }
     match move distilled.execute(op, to, call, { f => list_projects_match(f) }, { res, mode => distilled.json_body<ListProjectsOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -8346,6 +8487,7 @@ pub fn list_rules(req: ListRulesInput) -> ListRulesOutput
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "DataZone.ListRules", method: "DataZone/ListRules", system: "aws-api", attributes: [("url.template", .Str("/v2/domains/{domainIdentifier}/list-rules/{targetType}/{targetIdentifier}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("domainIdentifier", distilled.to_value(req.domain_identifier)), ("targetType", distilled.to_value(req.target_type)), ("targetIdentifier", distilled.to_value(req.target_identifier)), ("ruleType", distilled.told(req.rule_type)), ("ruleAction", distilled.told(req.action)), ("projectIds", distilled.told(req.project_ids)), ("assetTypes", distilled.told(req.asset_types)), ("dataProduct", distilled.told(req.data_product)), ("includeCascaded", distilled.told(req.include_cascaded)), ("maxResults", distilled.told(req.max_results)), ("nextToken", distilled.told(req.next_token))], [], ["name"], []) }
     match move distilled.execute(op, to, call, { f => list_rules_match(f) }, { res, mode => distilled.json_body<ListRulesOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -8460,6 +8602,7 @@ pub fn list_subscription_grants(req: ListSubscriptionGrantsInput) -> ListSubscri
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "DataZone.ListSubscriptionGrants", method: "DataZone/ListSubscriptionGrants", system: "aws-api", attributes: [("url.template", .Str("/v2/domains/{domainIdentifier}/subscription-grants"))] })
+    if distilled.Telemetry.verbose() { op.tell([("domainIdentifier", distilled.to_value(req.domain_identifier)), ("environmentId", distilled.told(req.environment_id)), ("subscriptionTargetId", distilled.told(req.subscription_target_id)), ("subscribedListingId", distilled.told(req.subscribed_listing_id)), ("subscriptionId", distilled.told(req.subscription_id)), ("owningProjectId", distilled.told(req.owning_project_id)), ("owningIamPrincipalArn", distilled.told(req.owning_iam_principal_arn)), ("owningUserId", distilled.told(req.owning_user_id)), ("owningGroupId", distilled.told(req.owning_group_id)), ("requesterId", distilled.told(req.requester_id)), ("sortBy", distilled.told(req.sort_by)), ("sortOrder", distilled.told(req.sort_order)), ("maxResults", distilled.told(req.max_results)), ("nextToken", distilled.told(req.next_token))], [], ["firstName", "lastName", "name", "username"], []) }
     match move distilled.execute(op, to, call, { f => list_subscription_grants_match(f) }, { res, mode => distilled.json_body<ListSubscriptionGrantsOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -8571,6 +8714,7 @@ pub fn list_subscription_requests(req: ListSubscriptionRequestsInput) -> ListSub
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "DataZone.ListSubscriptionRequests", method: "DataZone/ListSubscriptionRequests", system: "aws-api", attributes: [("url.template", .Str("/v2/domains/{domainIdentifier}/subscription-requests"))] })
+    if distilled.Telemetry.verbose() { op.tell([("domainIdentifier", distilled.to_value(req.domain_identifier)), ("status", distilled.told(req.status)), ("subscribedListingId", distilled.told(req.subscribed_listing_id)), ("owningProjectId", distilled.told(req.owning_project_id)), ("owningIamPrincipalArn", distilled.told(req.owning_iam_principal_arn)), ("approverProjectId", distilled.told(req.approver_project_id)), ("owningUserId", distilled.told(req.owning_user_id)), ("owningGroupId", distilled.told(req.owning_group_id)), ("requesterId", distilled.told(req.requester_id)), ("sortBy", distilled.told(req.sort_by)), ("sortOrder", distilled.told(req.sort_order)), ("maxResults", distilled.told(req.max_results)), ("nextToken", distilled.told(req.next_token))], [], ["decisionComment", "description", "firstName", "lastName", "name", "requestReason", "shortDescription", "typeName", "username"], []) }
     match move distilled.execute(op, to, call, { f => list_subscription_requests_match(f) }, { res, mode => distilled.json_body<ListSubscriptionRequestsOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -8685,6 +8829,7 @@ pub fn list_subscriptions(req: ListSubscriptionsInput) -> ListSubscriptionsOutpu
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "DataZone.ListSubscriptions", method: "DataZone/ListSubscriptions", system: "aws-api", attributes: [("url.template", .Str("/v2/domains/{domainIdentifier}/subscriptions"))] })
+    if distilled.Telemetry.verbose() { op.tell([("domainIdentifier", distilled.to_value(req.domain_identifier)), ("subscriptionRequestIdentifier", distilled.told(req.subscription_request_identifier)), ("status", distilled.told(req.status)), ("subscribedListingId", distilled.told(req.subscribed_listing_id)), ("owningProjectId", distilled.told(req.owning_project_id)), ("owningIamPrincipalArn", distilled.told(req.owning_iam_principal_arn)), ("owningUserId", distilled.told(req.owning_user_id)), ("owningGroupId", distilled.told(req.owning_group_id)), ("approverProjectId", distilled.told(req.approver_project_id)), ("requesterId", distilled.told(req.requester_id)), ("sortBy", distilled.told(req.sort_by)), ("sortOrder", distilled.told(req.sort_order)), ("maxResults", distilled.told(req.max_results)), ("nextToken", distilled.told(req.next_token))], [], ["description", "firstName", "lastName", "name", "shortDescription", "username"], []) }
     match move distilled.execute(op, to, call, { f => list_subscriptions_match(f) }, { res, mode => distilled.json_body<ListSubscriptionsOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -8774,6 +8919,7 @@ pub fn list_subscription_targets(req: ListSubscriptionTargetsInput) -> ListSubsc
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "DataZone.ListSubscriptionTargets", method: "DataZone/ListSubscriptionTargets", system: "aws-api", attributes: [("url.template", .Str("/v2/domains/{domainIdentifier}/environments/{environmentIdentifier}/subscription-targets"))] })
+    if distilled.Telemetry.verbose() { op.tell([("domainIdentifier", distilled.to_value(req.domain_identifier)), ("environmentIdentifier", distilled.to_value(req.environment_identifier)), ("sortBy", distilled.told(req.sort_by)), ("sortOrder", distilled.told(req.sort_order)), ("maxResults", distilled.told(req.max_results)), ("nextToken", distilled.told(req.next_token))], [], ["name"], []) }
     match move distilled.execute(op, to, call, { f => list_subscription_targets_match(f) }, { res, mode => distilled.json_body<ListSubscriptionTargetsOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -8848,6 +8994,7 @@ pub fn list_tags_for_resource(req: ListTagsForResourceRequest) -> ListTagsForRes
     distilled.push_label(mut target, "resourceArn", req.resource_arn)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "DataZone.ListTagsForResource", method: "DataZone/ListTagsForResource", system: "aws-api", attributes: [("url.template", .Str("/tags/{resourceArn}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("resourceArn", distilled.to_value(req.resource_arn))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_tags_for_resource_match(f) }, { res, mode => distilled.json_body<ListTagsForResourceResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -8906,6 +9053,7 @@ pub fn list_time_series_data_points(req: ListTimeSeriesDataPointsInput) -> ListT
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "DataZone.ListTimeSeriesDataPoints", method: "DataZone/ListTimeSeriesDataPoints", system: "aws-api", attributes: [("url.template", .Str("/v2/domains/{domainIdentifier}/entities/{entityType}/{entityIdentifier}/time-series-data-points"))] })
+    if distilled.Telemetry.verbose() { op.tell([("domainIdentifier", distilled.to_value(req.domain_identifier)), ("entityIdentifier", distilled.to_value(req.entity_identifier)), ("entityType", distilled.to_value(req.entity_type)), ("formName", distilled.to_value(req.form_name)), ("startedAt", distilled.told(req.started_at)), ("endedAt", distilled.told(req.ended_at)), ("nextToken", distilled.told(req.next_token)), ("maxResults", distilled.told(req.max_results))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_time_series_data_points_match(f) }, { res, mode => distilled.json_body<ListTimeSeriesDataPointsOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -8990,6 +9138,7 @@ pub fn post_lineage_event(req: PostLineageEventInput) -> PostLineageEventOutput
     headers.push(("Client-Token", distilled.idempotency_key(req.client_token)?))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "DataZone.PostLineageEvent", method: "DataZone/PostLineageEvent", system: "aws-api", attributes: [("url.template", .Str("/v2/domains/{domainIdentifier}/lineage/events"))] })
+    if distilled.Telemetry.verbose() { op.tell([("domainIdentifier", distilled.to_value(req.domain_identifier)), ("Client-Token", distilled.told(req.client_token))], ["*"], [], []) }
     match move distilled.execute(op, to, call, { f => post_lineage_event_match(f) }, { res, mode => distilled.json_body<PostLineageEventOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -9049,6 +9198,7 @@ pub fn post_time_series_data_points(req: PostTimeSeriesDataPointsInput) -> PostT
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "DataZone.PostTimeSeriesDataPoints", method: "DataZone/PostTimeSeriesDataPoints", system: "aws-api", attributes: [("url.template", .Str("/v2/domains/{domainIdentifier}/entities/{entityType}/{entityIdentifier}/time-series-data-points"))] })
+    if distilled.Telemetry.verbose() { op.tell([("domainIdentifier", distilled.to_value(req.domain_identifier)), ("entityIdentifier", distilled.to_value(req.entity_identifier)), ("entityType", distilled.to_value(req.entity_type))], [], [], []) }
     match move distilled.execute(op, to, call, { f => post_time_series_data_points_match(f) }, { res, mode => distilled.json_body<PostTimeSeriesDataPointsOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -9114,6 +9264,7 @@ pub fn put_data_export_configuration(req: PutDataExportConfigurationInput) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "DataZone.PutDataExportConfiguration", method: "DataZone/PutDataExportConfiguration", system: "aws-api", attributes: [("url.template", .Str("/v2/domains/{domainIdentifier}/data-export-configuration"))] })
+    if distilled.Telemetry.verbose() { op.tell([("domainIdentifier", distilled.to_value(req.domain_identifier))], [], [], []) }
     match move distilled.execute(op, to, call, { f => put_data_export_configuration_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -9174,6 +9325,7 @@ pub fn put_environment_blueprint_configuration(req: PutEnvironmentBlueprintConfi
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "DataZone.PutEnvironmentBlueprintConfiguration", method: "DataZone/PutEnvironmentBlueprintConfiguration", system: "aws-api", attributes: [("url.template", .Str("/v2/domains/{domainIdentifier}/environment-blueprint-configurations/{environmentBlueprintIdentifier}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("domainIdentifier", distilled.to_value(req.domain_identifier)), ("environmentBlueprintIdentifier", distilled.to_value(req.environment_blueprint_identifier))], [], [], []) }
     match move distilled.execute(op, to, call, { f => put_environment_blueprint_configuration_match(f) }, { res, mode => distilled.json_body<PutEnvironmentBlueprintConfigurationOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -9227,6 +9379,7 @@ pub fn query_graph(req: QueryGraphInput) -> QueryGraphOutput
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "DataZone.QueryGraph", method: "DataZone/QueryGraph", system: "aws-api", attributes: [("url.template", .Str("/v2/domains/{domainIdentifier}/graph/query"))] })
+    if distilled.Telemetry.verbose() { op.tell([("domainIdentifier", distilled.to_value(req.domain_identifier)), ("maxResults", distilled.told(req.max_results)), ("nextToken", distilled.told(req.next_token))], [], ["typeName"], []) }
     match move distilled.execute(op, to, call, { f => query_graph_match(f) }, { res, mode => distilled.json_body<QueryGraphOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -9318,6 +9471,7 @@ pub fn reject_predictions(req: RejectPredictionsInput) -> RejectPredictionsOutpu
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "DataZone.RejectPredictions", method: "DataZone/RejectPredictions", system: "aws-api", attributes: [("url.template", .Str("/v2/domains/{domainIdentifier}/assets/{identifier}/reject-predictions"))] })
+    if distilled.Telemetry.verbose() { op.tell([("domainIdentifier", distilled.to_value(req.domain_identifier)), ("identifier", distilled.to_value(req.identifier)), ("revision", distilled.told(req.revision))], [], [], []) }
     match move distilled.execute(op, to, call, { f => reject_predictions_match(f) }, { res, mode => distilled.json_body<RejectPredictionsOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -9370,6 +9524,7 @@ pub fn reject_subscription_request(req: RejectSubscriptionRequestInput) -> Rejec
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "DataZone.RejectSubscriptionRequest", method: "DataZone/RejectSubscriptionRequest", system: "aws-api", attributes: [("url.template", .Str("/v2/domains/{domainIdentifier}/subscription-requests/{identifier}/reject"))] })
+    if distilled.Telemetry.verbose() { op.tell([("domainIdentifier", distilled.to_value(req.domain_identifier)), ("identifier", distilled.to_value(req.identifier))], ["decisionComment"], ["decisionComment", "description", "firstName", "lastName", "name", "requestReason", "shortDescription", "typeName", "username"], []) }
     match move distilled.execute(op, to, call, { f => reject_subscription_request_match(f) }, { res, mode => distilled.json_body<RejectSubscriptionRequestOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -9424,6 +9579,7 @@ pub fn remove_entity_owner(req: RemoveEntityOwnerInput) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "DataZone.RemoveEntityOwner", method: "DataZone/RemoveEntityOwner", system: "aws-api", attributes: [("url.template", .Str("/v2/domains/{domainIdentifier}/entities/{entityType}/{entityIdentifier}/removeOwner"))] })
+    if distilled.Telemetry.verbose() { op.tell([("domainIdentifier", distilled.to_value(req.domain_identifier)), ("entityType", distilled.to_value(req.entity_type)), ("entityIdentifier", distilled.to_value(req.entity_identifier))], [], [], []) }
     match move distilled.execute(op, to, call, { f => remove_entity_owner_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -9477,6 +9633,7 @@ pub fn remove_policy_grant(req: RemovePolicyGrantInput) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "DataZone.RemovePolicyGrant", method: "DataZone/RemovePolicyGrant", system: "aws-api", attributes: [("url.template", .Str("/v2/domains/{domainIdentifier}/policies/managed/{entityType}/{entityIdentifier}/removeGrant"))] })
+    if distilled.Telemetry.verbose() { op.tell([("domainIdentifier", distilled.to_value(req.domain_identifier)), ("entityType", distilled.to_value(req.entity_type)), ("entityIdentifier", distilled.to_value(req.entity_identifier))], [], [], []) }
     match move distilled.execute(op, to, call, { f => remove_policy_grant_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -9527,6 +9684,7 @@ pub fn revoke_subscription(req: RevokeSubscriptionInput) -> RevokeSubscriptionOu
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "DataZone.RevokeSubscription", method: "DataZone/RevokeSubscription", system: "aws-api", attributes: [("url.template", .Str("/v2/domains/{domainIdentifier}/subscriptions/{identifier}/revoke"))] })
+    if distilled.Telemetry.verbose() { op.tell([("domainIdentifier", distilled.to_value(req.domain_identifier)), ("identifier", distilled.to_value(req.identifier))], [], ["description", "firstName", "lastName", "name", "shortDescription", "username"], []) }
     match move distilled.execute(op, to, call, { f => revoke_subscription_match(f) }, { res, mode => distilled.json_body<RevokeSubscriptionOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -9617,6 +9775,7 @@ pub fn search(req: SearchInput) -> SearchOutput
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "DataZone.Search", method: "DataZone/Search", system: "aws-api", attributes: [("url.template", .Str("/v2/domains/{domainIdentifier}/search"))] })
+    if distilled.Telemetry.verbose() { op.tell([("domainIdentifier", distilled.to_value(req.domain_identifier))], [], ["description", "longDescription", "name", "shortDescription", "typeName"], []) }
     match move distilled.execute(op, to, call, { f => search_match(f) }, { res, mode => distilled.json_body<SearchOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -9700,6 +9859,7 @@ pub fn search_group_profiles(req: SearchGroupProfilesInput) -> SearchGroupProfil
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "DataZone.SearchGroupProfiles", method: "DataZone/SearchGroupProfiles", system: "aws-api", attributes: [("url.template", .Str("/v2/domains/{domainIdentifier}/search-group-profiles"))] })
+    if distilled.Telemetry.verbose() { op.tell([("domainIdentifier", distilled.to_value(req.domain_identifier))], ["searchText"], ["groupName"], []) }
     match move distilled.execute(op, to, call, { f => search_group_profiles_match(f) }, { res, mode => distilled.json_body<SearchGroupProfilesOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -9815,6 +9975,7 @@ pub fn search_listings(req: SearchListingsInput) -> SearchListingsOutput
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "DataZone.SearchListings", method: "DataZone/SearchListings", system: "aws-api", attributes: [("url.template", .Str("/v2/domains/{domainIdentifier}/listings/search"))] })
+    if distilled.Telemetry.verbose() { op.tell([("domainIdentifier", distilled.to_value(req.domain_identifier))], [], ["description", "name", "shortDescription"], []) }
     match move distilled.execute(op, to, call, { f => search_listings_match(f) }, { res, mode => distilled.json_body<SearchListingsOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -9906,6 +10067,7 @@ pub fn search_types(req: SearchTypesInput) -> SearchTypesOutput
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "DataZone.SearchTypes", method: "DataZone/SearchTypes", system: "aws-api", attributes: [("url.template", .Str("/v2/domains/{domainIdentifier}/types-search"))] })
+    if distilled.Telemetry.verbose() { op.tell([("domainIdentifier", distilled.to_value(req.domain_identifier))], [], ["description", "model", "name", "typeName"], []) }
     match move distilled.execute(op, to, call, { f => search_types_match(f) }, { res, mode => distilled.json_body<SearchTypesOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -9989,6 +10151,7 @@ pub fn search_user_profiles(req: SearchUserProfilesInput) -> SearchUserProfilesO
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "DataZone.SearchUserProfiles", method: "DataZone/SearchUserProfiles", system: "aws-api", attributes: [("url.template", .Str("/v2/domains/{domainIdentifier}/search-user-profiles"))] })
+    if distilled.Telemetry.verbose() { op.tell([("domainIdentifier", distilled.to_value(req.domain_identifier))], ["searchText"], ["firstName", "lastName", "username"], []) }
     match move distilled.execute(op, to, call, { f => search_user_profiles_match(f) }, { res, mode => distilled.json_body<SearchUserProfilesOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -10077,6 +10240,7 @@ pub fn start_data_source_run(req: StartDataSourceRunInput) -> StartDataSourceRun
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "DataZone.StartDataSourceRun", method: "DataZone/StartDataSourceRun", system: "aws-api", attributes: [("url.template", .Str("/v2/domains/{domainIdentifier}/data-sources/{dataSourceIdentifier}/runs"))] })
+    if distilled.Telemetry.verbose() { op.tell([("domainIdentifier", distilled.to_value(req.domain_identifier)), ("dataSourceIdentifier", distilled.to_value(req.data_source_identifier))], [], [], []) }
     match move distilled.execute(op, to, call, { f => start_data_source_run_match(f) }, { res, mode => distilled.json_body<StartDataSourceRunOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -10141,6 +10305,7 @@ pub fn start_metadata_generation_run(req: StartMetadataGenerationRunInput) -> St
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "DataZone.StartMetadataGenerationRun", method: "DataZone/StartMetadataGenerationRun", system: "aws-api", attributes: [("url.template", .Str("/v2/domains/{domainIdentifier}/metadata-generation-runs"))] })
+    if distilled.Telemetry.verbose() { op.tell([("domainIdentifier", distilled.to_value(req.domain_identifier))], [], [], []) }
     match move distilled.execute(op, to, call, { f => start_metadata_generation_run_match(f) }, { res, mode => distilled.json_body<StartMetadataGenerationRunOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -10199,6 +10364,7 @@ pub fn start_notebook_export(req: StartNotebookExportInput) -> StartNotebookExpo
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "DataZone.StartNotebookExport", method: "DataZone/StartNotebookExport", system: "aws-api", attributes: [("url.template", .Str("/v2/domains/{domainIdentifier}/notebook-exports"))] })
+    if distilled.Telemetry.verbose() { op.tell([("domainIdentifier", distilled.to_value(req.domain_identifier))], [], [], []) }
     match move distilled.execute(op, to, call, { f => start_notebook_export_match(f) }, { res, mode => distilled.json_body<StartNotebookExportOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -10259,6 +10425,7 @@ pub fn start_notebook_import(req: StartNotebookImportInput) -> StartNotebookImpo
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "DataZone.StartNotebookImport", method: "DataZone/StartNotebookImport", system: "aws-api", attributes: [("url.template", .Str("/v2/domains/{domainIdentifier}/notebook-imports"))] })
+    if distilled.Telemetry.verbose() { op.tell([("domainIdentifier", distilled.to_value(req.domain_identifier))], ["bucket", "description", "key", "name", "s3"], ["bucket", "description", "key", "name", "s3"], []) }
     match move distilled.execute(op, to, call, { f => start_notebook_import_match(f) }, { res, mode => distilled.json_body<StartNotebookImportOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -10327,6 +10494,7 @@ pub fn start_notebook_run(req: StartNotebookRunInput) -> StartNotebookRunOutput
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "DataZone.StartNotebookRun", method: "DataZone/StartNotebookRun", system: "aws-api", attributes: [("url.template", .Str("/v2/domains/{domainIdentifier}/notebook-runs"))] })
+    if distilled.Telemetry.verbose() { op.tell([("domainIdentifier", distilled.to_value(req.domain_identifier))], ["metadata", "parameters"], ["metadata", "parameters"], []) }
     match move distilled.execute(op, to, call, { f => start_notebook_run_match(f) }, { res, mode => distilled.json_body<StartNotebookRunOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -10388,6 +10556,7 @@ pub fn start_notebook_sync(req: StartNotebookSyncInput) -> StartNotebookSyncOutp
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "DataZone.StartNotebookSync", method: "DataZone/StartNotebookSync", system: "aws-api", attributes: [("url.template", .Str("/v2/domains/{domainIdentifier}/notebook-syncs"))] })
+    if distilled.Telemetry.verbose() { op.tell([("domainIdentifier", distilled.to_value(req.domain_identifier))], ["branch", "bucket", "commitMessage", "description", "key", "name", "repository", "s3"], ["branch", "bucket", "commitMessage", "description", "key", "name", "repository", "s3"], []) }
     match move distilled.execute(op, to, call, { f => start_notebook_sync_match(f) }, { res, mode => distilled.json_body<StartNotebookSyncOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -10444,6 +10613,7 @@ pub fn stop_notebook_run(req: StopNotebookRunInput) -> StopNotebookRunOutput
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "DataZone.StopNotebookRun", method: "DataZone/StopNotebookRun", system: "aws-api", attributes: [("url.template", .Str("/v2/domains/{domainIdentifier}/notebook-runs/{identifier}/stop"))] })
+    if distilled.Telemetry.verbose() { op.tell([("domainIdentifier", distilled.to_value(req.domain_identifier)), ("identifier", distilled.to_value(req.identifier))], [], [], []) }
     match move distilled.execute(op, to, call, { f => stop_notebook_run_match(f) }, { res, mode => distilled.json_body<StopNotebookRunOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -10491,6 +10661,7 @@ pub fn tag_resource(req: TagResourceRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "DataZone.TagResource", method: "DataZone/TagResource", system: "aws-api", attributes: [("url.template", .Str("/tags/{resourceArn}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("resourceArn", distilled.to_value(req.resource_arn))], [], [], []) }
     match move distilled.execute(op, to, call, { f => tag_resource_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -10530,6 +10701,7 @@ pub fn untag_resource(req: UntagResourceRequest) -> ()
     for item in req.tag_keys { distilled.push_query(mut target, "tagKeys", item) }
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "DataZone.UntagResource", method: "DataZone/UntagResource", system: "aws-api", attributes: [("url.template", .Str("/tags/{resourceArn}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("resourceArn", distilled.to_value(req.resource_arn)), ("tagKeys", distilled.to_value(req.tag_keys))], [], [], []) }
     match move distilled.execute(op, to, call, { f => untag_resource_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -10584,6 +10756,7 @@ pub fn update_account_pool(req: UpdateAccountPoolInput) -> UpdateAccountPoolOutp
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "DataZone.UpdateAccountPool", method: "DataZone/UpdateAccountPool", system: "aws-api", attributes: [("url.template", .Str("/v2/domains/{domainIdentifier}/account-pools/{identifier}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("domainIdentifier", distilled.to_value(req.domain_identifier)), ("identifier", distilled.to_value(req.identifier))], ["awsAccountName", "description", "name"], ["awsAccountName", "description", "name"], []) }
     match move distilled.execute(op, to, call, { f => update_account_pool_match(f) }, { res, mode => distilled.json_body<UpdateAccountPoolOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -10643,6 +10816,7 @@ pub fn update_asset_filter(req: UpdateAssetFilterInput) -> UpdateAssetFilterOutp
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "DataZone.UpdateAssetFilter", method: "DataZone/UpdateAssetFilter", system: "aws-api", attributes: [("url.template", .Str("/v2/domains/{domainIdentifier}/assets/{assetIdentifier}/filters/{identifier}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("domainIdentifier", distilled.to_value(req.domain_identifier)), ("assetIdentifier", distilled.to_value(req.asset_identifier)), ("identifier", distilled.to_value(req.identifier))], ["description"], ["description", "name"], []) }
     match move distilled.execute(op, to, call, { f => update_asset_filter_match(f) }, { res, mode => distilled.json_body<UpdateAssetFilterOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -10707,6 +10881,7 @@ pub fn update_asset_owner(req: UpdateAssetOwnerInput) -> UpdateAssetOwnerOutput
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "DataZone.UpdateAssetOwner", method: "DataZone/UpdateAssetOwner", system: "aws-api", attributes: [("url.template", .Str("/v2/domains/{domainIdentifier}/assets/{identifier}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("domainIdentifier", distilled.to_value(req.domain_identifier)), ("identifier", distilled.to_value(req.identifier))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_asset_owner_match(f) }, { res, mode => distilled.json_body<UpdateAssetOwnerOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -10765,6 +10940,7 @@ pub fn update_connection(req: UpdateConnectionInput) -> UpdateConnectionOutput
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "DataZone.UpdateConnection", method: "DataZone/UpdateConnection", system: "aws-api", attributes: [("url.template", .Str("/v2/domains/{domainIdentifier}/connections/{identifier}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("domainIdentifier", distilled.to_value(req.domain_identifier)), ("identifier", distilled.to_value(req.identifier))], ["basicAuthenticationCredentials", "credentials", "description"], ["credentials", "description", "managedEndpointCredentials", "oAuth2Credentials"], []) }
     match move distilled.execute(op, to, call, { f => update_connection_match(f) }, { res, mode => distilled.json_body<UpdateConnectionOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -10827,6 +11003,7 @@ pub fn update_data_source(req: UpdateDataSourceInput) -> UpdateDataSourceOutput
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "DataZone.UpdateDataSource", method: "DataZone/UpdateDataSource", system: "aws-api", attributes: [("url.template", .Str("/v2/domains/{domainIdentifier}/data-sources/{identifier}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("domainIdentifier", distilled.to_value(req.domain_identifier)), ("identifier", distilled.to_value(req.identifier))], ["assetFormsInput", "description", "name", "schedule"], ["description", "name", "schedule", "typeName"], []) }
     match move distilled.execute(op, to, call, { f => update_data_source_match(f) }, { res, mode => distilled.json_body<UpdateDataSourceOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -10883,6 +11060,7 @@ pub fn update_designation(req: UpdateDesignationInput) -> UpdateDesignationOutpu
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "DataZone.UpdateDesignation", method: "DataZone/UpdateDesignation", system: "aws-api", attributes: [("url.template", .Str("/v2/domains/{domainIdentifier}/designations/{identifier}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("domainIdentifier", distilled.to_value(req.domain_identifier)), ("identifier", distilled.to_value(req.identifier))], ["description"], ["description"], []) }
     match move distilled.execute(op, to, call, { f => update_designation_match(f) }, { res, mode => distilled.json_body<UpdateDesignationOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -10941,6 +11119,7 @@ pub fn update_domain(req: UpdateDomainInput) -> UpdateDomainOutput
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "DataZone.UpdateDomain", method: "DataZone/UpdateDomain", system: "aws-api", attributes: [("url.template", .Str("/v2/domains/{identifier}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("identifier", distilled.to_value(req.identifier)), ("clientToken", distilled.told(req.client_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_domain_match(f) }, { res, mode => distilled.json_body<UpdateDomainOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -10994,6 +11173,7 @@ pub fn update_domain_unit(req: UpdateDomainUnitInput) -> UpdateDomainUnitOutput
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "DataZone.UpdateDomainUnit", method: "DataZone/UpdateDomainUnit", system: "aws-api", attributes: [("url.template", .Str("/v2/domains/{domainIdentifier}/domain-units/{identifier}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("domainIdentifier", distilled.to_value(req.domain_identifier)), ("identifier", distilled.to_value(req.identifier))], ["description", "name"], ["description", "name"], []) }
     match move distilled.execute(op, to, call, { f => update_domain_unit_match(f) }, { res, mode => distilled.json_body<UpdateDomainUnitOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -11050,6 +11230,7 @@ pub fn update_environment(req: UpdateEnvironmentInput) -> UpdateEnvironmentOutpu
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "DataZone.UpdateEnvironment", method: "DataZone/UpdateEnvironment", system: "aws-api", attributes: [("url.template", .Str("/v2/domains/{domainIdentifier}/environments/{identifier}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("domainIdentifier", distilled.to_value(req.domain_identifier)), ("identifier", distilled.to_value(req.identifier))], ["environmentConfigurationName"], ["description", "environmentConfigurationId", "environmentConfigurationName", "name"], []) }
     match move distilled.execute(op, to, call, { f => update_environment_match(f) }, { res, mode => distilled.json_body<UpdateEnvironmentOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -11105,6 +11286,7 @@ pub fn update_environment_action(req: UpdateEnvironmentActionInput) -> UpdateEnv
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "DataZone.UpdateEnvironmentAction", method: "DataZone/UpdateEnvironmentAction", system: "aws-api", attributes: [("url.template", .Str("/v2/domains/{domainIdentifier}/environments/{environmentIdentifier}/actions/{identifier}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("domainIdentifier", distilled.to_value(req.domain_identifier)), ("environmentIdentifier", distilled.to_value(req.environment_identifier)), ("identifier", distilled.to_value(req.identifier))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_environment_action_match(f) }, { res, mode => distilled.json_body<UpdateEnvironmentActionOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -11161,6 +11343,7 @@ pub fn update_environment_blueprint(req: UpdateEnvironmentBlueprintInput) -> Upd
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "DataZone.UpdateEnvironmentBlueprint", method: "DataZone/UpdateEnvironmentBlueprint", system: "aws-api", attributes: [("url.template", .Str("/v2/domains/{domainIdentifier}/environment-blueprints/{identifier}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("domainIdentifier", distilled.to_value(req.domain_identifier)), ("identifier", distilled.to_value(req.identifier))], ["description"], ["description"], []) }
     match move distilled.execute(op, to, call, { f => update_environment_blueprint_match(f) }, { res, mode => distilled.json_body<UpdateEnvironmentBlueprintOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -11219,6 +11402,7 @@ pub fn update_environment_profile(req: UpdateEnvironmentProfileInput) -> UpdateE
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "DataZone.UpdateEnvironmentProfile", method: "DataZone/UpdateEnvironmentProfile", system: "aws-api", attributes: [("url.template", .Str("/v2/domains/{domainIdentifier}/environment-profiles/{identifier}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("domainIdentifier", distilled.to_value(req.domain_identifier)), ("identifier", distilled.to_value(req.identifier))], ["name"], ["description", "name"], []) }
     match move distilled.execute(op, to, call, { f => update_environment_profile_match(f) }, { res, mode => distilled.json_body<UpdateEnvironmentProfileOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -11279,6 +11463,7 @@ pub fn update_glossary(req: UpdateGlossaryInput) -> UpdateGlossaryOutput
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "DataZone.UpdateGlossary", method: "DataZone/UpdateGlossary", system: "aws-api", attributes: [("url.template", .Str("/v2/domains/{domainIdentifier}/glossaries/{identifier}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("domainIdentifier", distilled.to_value(req.domain_identifier)), ("identifier", distilled.to_value(req.identifier))], ["description", "name"], ["description", "name"], []) }
     match move distilled.execute(op, to, call, { f => update_glossary_match(f) }, { res, mode => distilled.json_body<UpdateGlossaryOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -11338,6 +11523,7 @@ pub fn update_glossary_term(req: UpdateGlossaryTermInput) -> UpdateGlossaryTermO
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "DataZone.UpdateGlossaryTerm", method: "DataZone/UpdateGlossaryTerm", system: "aws-api", attributes: [("url.template", .Str("/v2/domains/{domainIdentifier}/glossary-terms/{identifier}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("domainIdentifier", distilled.to_value(req.domain_identifier)), ("identifier", distilled.to_value(req.identifier))], ["longDescription", "name", "shortDescription"], ["longDescription", "name", "shortDescription"], []) }
     match move distilled.execute(op, to, call, { f => update_glossary_term_match(f) }, { res, mode => distilled.json_body<UpdateGlossaryTermOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -11387,6 +11573,7 @@ pub fn update_group_profile(req: UpdateGroupProfileInput) -> UpdateGroupProfileO
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "DataZone.UpdateGroupProfile", method: "DataZone/UpdateGroupProfile", system: "aws-api", attributes: [("url.template", .Str("/v2/domains/{domainIdentifier}/group-profiles/{groupIdentifier}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("domainIdentifier", distilled.to_value(req.domain_identifier)), ("groupIdentifier", distilled.to_value(req.group_identifier))], [], ["groupName"], []) }
     match move distilled.execute(op, to, call, { f => update_group_profile_match(f) }, { res, mode => distilled.json_body<UpdateGroupProfileOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -11448,6 +11635,7 @@ pub fn update_notebook(req: UpdateNotebookInput) -> UpdateNotebookOutput
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "DataZone.UpdateNotebook", method: "DataZone/UpdateNotebook", system: "aws-api", attributes: [("url.template", .Str("/v2/domains/{domainIdentifier}/notebooks/{identifier}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("domainIdentifier", distilled.to_value(req.domain_identifier)), ("identifier", distilled.to_value(req.identifier))], ["description", "metadata", "name", "parameters"], ["branch", "commitMessage", "description", "metadata", "name", "parameters", "repository"], []) }
     match move distilled.execute(op, to, call, { f => update_notebook_match(f) }, { res, mode => distilled.json_body<UpdateNotebookOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -11509,6 +11697,7 @@ pub fn update_project(req: UpdateProjectInput) -> UpdateProjectOutput
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "DataZone.UpdateProject", method: "DataZone/UpdateProject", system: "aws-api", attributes: [("url.template", .Str("/v2/domains/{domainIdentifier}/projects/{identifier}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("domainIdentifier", distilled.to_value(req.domain_identifier)), ("identifier", distilled.to_value(req.identifier))], ["description", "environmentConfigurationName", "name"], ["description", "environmentConfigurationName", "name"], []) }
     match move distilled.execute(op, to, call, { f => update_project_match(f) }, { res, mode => distilled.json_body<UpdateProjectOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -11570,6 +11759,7 @@ pub fn update_project_profile(req: UpdateProjectProfileInput) -> UpdateProjectPr
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "DataZone.UpdateProjectProfile", method: "DataZone/UpdateProjectProfile", system: "aws-api", attributes: [("url.template", .Str("/v2/domains/{domainIdentifier}/project-profiles/{identifier}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("domainIdentifier", distilled.to_value(req.domain_identifier)), ("identifier", distilled.to_value(req.identifier))], ["description", "id", "name", "projectResourceTagsDescription"], ["description", "id", "name", "projectResourceTagsDescription"], []) }
     match move distilled.execute(op, to, call, { f => update_project_profile_match(f) }, { res, mode => distilled.json_body<UpdateProjectProfileOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -11624,6 +11814,7 @@ pub fn update_root_domain_unit_owner(req: UpdateRootDomainUnitOwnerInput) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "DataZone.UpdateRootDomainUnitOwner", method: "DataZone/UpdateRootDomainUnitOwner", system: "aws-api", attributes: [("url.template", .Str("/v2/domains/{domainIdentifier}/root-domain-unit-owner"))] })
+    if distilled.Telemetry.verbose() { op.tell([("domainIdentifier", distilled.to_value(req.domain_identifier))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_root_domain_unit_owner_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -11687,6 +11878,7 @@ pub fn update_rule(req: UpdateRuleInput) -> UpdateRuleOutput
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "DataZone.UpdateRule", method: "DataZone/UpdateRule", system: "aws-api", attributes: [("url.template", .Str("/v2/domains/{domainIdentifier}/rules/{identifier}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("domainIdentifier", distilled.to_value(req.domain_identifier)), ("identifier", distilled.to_value(req.identifier))], ["description", "name"], ["description", "name"], []) }
     match move distilled.execute(op, to, call, { f => update_rule_match(f) }, { res, mode => distilled.json_body<UpdateRuleOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -11743,6 +11935,7 @@ pub fn update_subscription_grant_status(req: UpdateSubscriptionGrantStatusInput)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "DataZone.UpdateSubscriptionGrantStatus", method: "DataZone/UpdateSubscriptionGrantStatus", system: "aws-api", attributes: [("url.template", .Str("/v2/domains/{domainIdentifier}/subscription-grants/{identifier}/status/{assetIdentifier}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("domainIdentifier", distilled.to_value(req.domain_identifier)), ("identifier", distilled.to_value(req.identifier)), ("assetIdentifier", distilled.to_value(req.asset_identifier))], [], ["firstName", "lastName", "name", "username"], []) }
     match move distilled.execute(op, to, call, { f => update_subscription_grant_status_match(f) }, { res, mode => distilled.json_body<UpdateSubscriptionGrantStatusOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -11794,6 +11987,7 @@ pub fn update_subscription_request(req: UpdateSubscriptionRequestInput) -> Updat
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "DataZone.UpdateSubscriptionRequest", method: "DataZone/UpdateSubscriptionRequest", system: "aws-api", attributes: [("url.template", .Str("/v2/domains/{domainIdentifier}/subscription-requests/{identifier}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("domainIdentifier", distilled.to_value(req.domain_identifier)), ("identifier", distilled.to_value(req.identifier))], ["requestReason"], ["decisionComment", "description", "firstName", "lastName", "name", "requestReason", "shortDescription", "typeName", "username"], []) }
     match move distilled.execute(op, to, call, { f => update_subscription_request_match(f) }, { res, mode => distilled.json_body<UpdateSubscriptionRequestOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -11853,6 +12047,7 @@ pub fn update_subscription_target(req: UpdateSubscriptionTargetInput) -> UpdateS
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "DataZone.UpdateSubscriptionTarget", method: "DataZone/UpdateSubscriptionTarget", system: "aws-api", attributes: [("url.template", .Str("/v2/domains/{domainIdentifier}/environments/{environmentIdentifier}/subscription-targets/{identifier}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("domainIdentifier", distilled.to_value(req.domain_identifier)), ("environmentIdentifier", distilled.to_value(req.environment_identifier)), ("identifier", distilled.to_value(req.identifier))], ["name"], ["name"], []) }
     match move distilled.execute(op, to, call, { f => update_subscription_target_match(f) }, { res, mode => distilled.json_body<UpdateSubscriptionTargetOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -11904,6 +12099,7 @@ pub fn update_user_profile(req: UpdateUserProfileInput) -> UpdateUserProfileOutp
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "DataZone.UpdateUserProfile", method: "DataZone/UpdateUserProfile", system: "aws-api", attributes: [("url.template", .Str("/v2/domains/{domainIdentifier}/user-profiles/{userIdentifier}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("domainIdentifier", distilled.to_value(req.domain_identifier)), ("userIdentifier", distilled.to_value(req.user_identifier))], [], ["firstName", "lastName", "username"], []) }
     match move distilled.execute(op, to, call, { f => update_user_profile_match(f) }, { res, mode => distilled.json_body<UpdateUserProfileOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

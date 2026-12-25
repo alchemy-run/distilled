@@ -49,6 +49,7 @@ pub fn create_cluster(req: CreateClusterRequest) -> CreateClusterResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Route53RecoveryControlConfig.CreateCluster", method: "Route53RecoveryControlConfig/CreateCluster", system: "aws-api", attributes: [("url.template", .Str("/cluster"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_cluster_match(f) }, { res, mode => distilled.json_body<CreateClusterResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -105,6 +106,7 @@ pub fn create_control_panel(req: CreateControlPanelRequest) -> CreateControlPane
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Route53RecoveryControlConfig.CreateControlPanel", method: "Route53RecoveryControlConfig/CreateControlPanel", system: "aws-api", attributes: [("url.template", .Str("/controlpanel"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_control_panel_match(f) }, { res, mode => distilled.json_body<CreateControlPanelResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -161,6 +163,7 @@ pub fn create_routing_control(req: CreateRoutingControlRequest) -> CreateRouting
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Route53RecoveryControlConfig.CreateRoutingControl", method: "Route53RecoveryControlConfig/CreateRoutingControl", system: "aws-api", attributes: [("url.template", .Str("/routingcontrol"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_routing_control_match(f) }, { res, mode => distilled.json_body<CreateRoutingControlResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -214,6 +217,7 @@ pub fn create_safety_rule(req: CreateSafetyRuleRequest) -> CreateSafetyRuleRespo
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Route53RecoveryControlConfig.CreateSafetyRule", method: "Route53RecoveryControlConfig/CreateSafetyRule", system: "aws-api", attributes: [("url.template", .Str("/safetyrule"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_safety_rule_match(f) }, { res, mode => distilled.json_body<CreateSafetyRuleResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -250,6 +254,7 @@ pub fn delete_cluster(req: DeleteClusterRequest) -> ()
     distilled.push_label(mut target, "ClusterArn", req.cluster_arn)?
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "Route53RecoveryControlConfig.DeleteCluster", method: "Route53RecoveryControlConfig/DeleteCluster", system: "aws-api", attributes: [("url.template", .Str("/cluster/{ClusterArn}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("ClusterArn", distilled.to_value(req.cluster_arn))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_cluster_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -290,6 +295,7 @@ pub fn delete_control_panel(req: DeleteControlPanelRequest) -> ()
     distilled.push_label(mut target, "ControlPanelArn", req.control_panel_arn)?
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "Route53RecoveryControlConfig.DeleteControlPanel", method: "Route53RecoveryControlConfig/DeleteControlPanel", system: "aws-api", attributes: [("url.template", .Str("/controlpanel/{ControlPanelArn}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("ControlPanelArn", distilled.to_value(req.control_panel_arn))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_control_panel_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -330,6 +336,7 @@ pub fn delete_routing_control(req: DeleteRoutingControlRequest) -> ()
     distilled.push_label(mut target, "RoutingControlArn", req.routing_control_arn)?
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "Route53RecoveryControlConfig.DeleteRoutingControl", method: "Route53RecoveryControlConfig/DeleteRoutingControl", system: "aws-api", attributes: [("url.template", .Str("/routingcontrol/{RoutingControlArn}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("RoutingControlArn", distilled.to_value(req.routing_control_arn))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_routing_control_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -364,6 +371,7 @@ pub fn delete_safety_rule(req: DeleteSafetyRuleRequest) -> ()
     distilled.push_label(mut target, "SafetyRuleArn", req.safety_rule_arn)?
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "Route53RecoveryControlConfig.DeleteSafetyRule", method: "Route53RecoveryControlConfig/DeleteSafetyRule", system: "aws-api", attributes: [("url.template", .Str("/safetyrule/{SafetyRuleArn}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("SafetyRuleArn", distilled.to_value(req.safety_rule_arn))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_safety_rule_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -402,6 +410,7 @@ pub fn describe_cluster(req: DescribeClusterRequest) -> DescribeClusterResponse
     distilled.push_label(mut target, "ClusterArn", req.cluster_arn)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "Route53RecoveryControlConfig.DescribeCluster", method: "Route53RecoveryControlConfig/DescribeCluster", system: "aws-api", attributes: [("url.template", .Str("/cluster/{ClusterArn}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("ClusterArn", distilled.to_value(req.cluster_arn))], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_cluster_match(f) }, { res, mode => distilled.json_body<DescribeClusterResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -442,6 +451,7 @@ pub fn describe_control_panel(req: DescribeControlPanelRequest) -> DescribeContr
     distilled.push_label(mut target, "ControlPanelArn", req.control_panel_arn)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "Route53RecoveryControlConfig.DescribeControlPanel", method: "Route53RecoveryControlConfig/DescribeControlPanel", system: "aws-api", attributes: [("url.template", .Str("/controlpanel/{ControlPanelArn}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("ControlPanelArn", distilled.to_value(req.control_panel_arn))], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_control_panel_match(f) }, { res, mode => distilled.json_body<DescribeControlPanelResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -486,6 +496,7 @@ pub fn describe_routing_control(req: DescribeRoutingControlRequest) -> DescribeR
     distilled.push_label(mut target, "RoutingControlArn", req.routing_control_arn)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "Route53RecoveryControlConfig.DescribeRoutingControl", method: "Route53RecoveryControlConfig/DescribeRoutingControl", system: "aws-api", attributes: [("url.template", .Str("/routingcontrol/{RoutingControlArn}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("RoutingControlArn", distilled.to_value(req.routing_control_arn))], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_routing_control_match(f) }, { res, mode => distilled.json_body<DescribeRoutingControlResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -518,6 +529,7 @@ pub fn describe_safety_rule(req: DescribeSafetyRuleRequest) -> DescribeSafetyRul
     distilled.push_label(mut target, "SafetyRuleArn", req.safety_rule_arn)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "Route53RecoveryControlConfig.DescribeSafetyRule", method: "Route53RecoveryControlConfig/DescribeSafetyRule", system: "aws-api", attributes: [("url.template", .Str("/safetyrule/{SafetyRuleArn}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("SafetyRuleArn", distilled.to_value(req.safety_rule_arn))], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_safety_rule_match(f) }, { res, mode => distilled.json_body<DescribeSafetyRuleResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -546,6 +558,7 @@ pub fn get_resource_policy(req: GetResourcePolicyRequest) -> GetResourcePolicyRe
     distilled.push_label(mut target, "ResourceArn", req.resource_arn)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "Route53RecoveryControlConfig.GetResourcePolicy", method: "Route53RecoveryControlConfig/GetResourcePolicy", system: "aws-api", attributes: [("url.template", .Str("/resourcePolicy/{ResourceArn}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("ResourceArn", distilled.to_value(req.resource_arn))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_resource_policy_match(f) }, { res, mode => distilled.json_body<GetResourcePolicyResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -584,6 +597,7 @@ pub fn list_associated_route53_health_checks(req: ListAssociatedRoute53HealthChe
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "Route53RecoveryControlConfig.ListAssociatedRoute53HealthChecks", method: "Route53RecoveryControlConfig/ListAssociatedRoute53HealthChecks", system: "aws-api", attributes: [("url.template", .Str("/routingcontrol/{RoutingControlArn}/associatedRoute53HealthChecks"))] })
+    if distilled.Telemetry.verbose() { op.tell([("MaxResults", distilled.told(req.max_results)), ("NextToken", distilled.told(req.next_token)), ("RoutingControlArn", distilled.to_value(req.routing_control_arn))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_associated_route53_health_checks_match(f) }, { res, mode => distilled.json_body<ListAssociatedRoute53HealthChecksResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -658,6 +672,7 @@ pub fn list_clusters(req: ListClustersRequest) -> ListClustersResponse
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "Route53RecoveryControlConfig.ListClusters", method: "Route53RecoveryControlConfig/ListClusters", system: "aws-api", attributes: [("url.template", .Str("/cluster"))] })
+    if distilled.Telemetry.verbose() { op.tell([("MaxResults", distilled.told(req.max_results)), ("NextToken", distilled.told(req.next_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_clusters_match(f) }, { res, mode => distilled.json_body<ListClustersResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -737,6 +752,7 @@ pub fn list_control_panels(req: ListControlPanelsRequest) -> ListControlPanelsRe
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "Route53RecoveryControlConfig.ListControlPanels", method: "Route53RecoveryControlConfig/ListControlPanels", system: "aws-api", attributes: [("url.template", .Str("/controlpanels"))] })
+    if distilled.Telemetry.verbose() { op.tell([("ClusterArn", distilled.told(req.cluster_arn)), ("MaxResults", distilled.told(req.max_results)), ("NextToken", distilled.told(req.next_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_control_panels_match(f) }, { res, mode => distilled.json_body<ListControlPanelsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -818,6 +834,7 @@ pub fn list_routing_controls(req: ListRoutingControlsRequest) -> ListRoutingCont
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "Route53RecoveryControlConfig.ListRoutingControls", method: "Route53RecoveryControlConfig/ListRoutingControls", system: "aws-api", attributes: [("url.template", .Str("/controlpanel/{ControlPanelArn}/routingcontrols"))] })
+    if distilled.Telemetry.verbose() { op.tell([("ControlPanelArn", distilled.to_value(req.control_panel_arn)), ("MaxResults", distilled.told(req.max_results)), ("NextToken", distilled.told(req.next_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_routing_controls_match(f) }, { res, mode => distilled.json_body<ListRoutingControlsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -897,6 +914,7 @@ pub fn list_safety_rules(req: ListSafetyRulesRequest) -> ListSafetyRulesResponse
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "Route53RecoveryControlConfig.ListSafetyRules", method: "Route53RecoveryControlConfig/ListSafetyRules", system: "aws-api", attributes: [("url.template", .Str("/controlpanel/{ControlPanelArn}/safetyrules"))] })
+    if distilled.Telemetry.verbose() { op.tell([("ControlPanelArn", distilled.to_value(req.control_panel_arn)), ("MaxResults", distilled.told(req.max_results)), ("NextToken", distilled.told(req.next_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_safety_rules_match(f) }, { res, mode => distilled.json_body<ListSafetyRulesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -964,6 +982,7 @@ pub fn list_tags_for_resource(req: ListTagsForResourceRequest) -> ListTagsForRes
     distilled.push_label(mut target, "ResourceArn", req.resource_arn)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "Route53RecoveryControlConfig.ListTagsForResource", method: "Route53RecoveryControlConfig/ListTagsForResource", system: "aws-api", attributes: [("url.template", .Str("/tags/{ResourceArn}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("ResourceArn", distilled.to_value(req.resource_arn))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_tags_for_resource_match(f) }, { res, mode => distilled.json_body<ListTagsForResourceResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1001,6 +1020,7 @@ pub fn tag_resource(req: TagResourceRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Route53RecoveryControlConfig.TagResource", method: "Route53RecoveryControlConfig/TagResource", system: "aws-api", attributes: [("url.template", .Str("/tags/{ResourceArn}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("ResourceArn", distilled.to_value(req.resource_arn))], [], [], []) }
     match move distilled.execute(op, to, call, { f => tag_resource_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1033,6 +1053,7 @@ pub fn untag_resource(req: UntagResourceRequest) -> ()
     for item in req.tag_keys { distilled.push_query(mut target, "TagKeys", item) }
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "Route53RecoveryControlConfig.UntagResource", method: "Route53RecoveryControlConfig/UntagResource", system: "aws-api", attributes: [("url.template", .Str("/tags/{ResourceArn}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("ResourceArn", distilled.to_value(req.resource_arn)), ("TagKeys", distilled.to_value(req.tag_keys))], [], [], []) }
     match move distilled.execute(op, to, call, { f => untag_resource_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1076,6 +1097,7 @@ pub fn update_cluster(req: UpdateClusterRequest) -> UpdateClusterResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Route53RecoveryControlConfig.UpdateCluster", method: "Route53RecoveryControlConfig/UpdateCluster", system: "aws-api", attributes: [("url.template", .Str("/cluster"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_cluster_match(f) }, { res, mode => distilled.json_body<UpdateClusterResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1123,6 +1145,7 @@ pub fn update_control_panel(req: UpdateControlPanelRequest) -> UpdateControlPane
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Route53RecoveryControlConfig.UpdateControlPanel", method: "Route53RecoveryControlConfig/UpdateControlPanel", system: "aws-api", attributes: [("url.template", .Str("/controlpanel"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_control_panel_match(f) }, { res, mode => distilled.json_body<UpdateControlPanelResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1171,6 +1194,7 @@ pub fn update_routing_control(req: UpdateRoutingControlRequest) -> UpdateRouting
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Route53RecoveryControlConfig.UpdateRoutingControl", method: "Route53RecoveryControlConfig/UpdateRoutingControl", system: "aws-api", attributes: [("url.template", .Str("/routingcontrol"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_routing_control_match(f) }, { res, mode => distilled.json_body<UpdateRoutingControlResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1213,6 +1237,7 @@ pub fn update_safety_rule(req: UpdateSafetyRuleRequest) -> UpdateSafetyRuleRespo
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Route53RecoveryControlConfig.UpdateSafetyRule", method: "Route53RecoveryControlConfig/UpdateSafetyRule", system: "aws-api", attributes: [("url.template", .Str("/safetyrule"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_safety_rule_match(f) }, { res, mode => distilled.json_body<UpdateSafetyRuleResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

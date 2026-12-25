@@ -38,6 +38,7 @@ pub fn create_saved(req: CreateSavedRequest) -> HeatmapScreenshotResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "PostHog.CreateSaved", method: "Saved/CreateSaved", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/saved/")), ("posthog.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_saved_match(f) }, { res, mode => distilled.json_body<HeatmapScreenshotResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -90,6 +91,7 @@ pub fn create_saved_capture(req: CreateSavedCaptureRequest) -> HeatmapScreenshot
     headers.push(("Content-Type", content_type))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "PostHog.CreateSavedCapture", method: "Saved/CreateSavedCapture", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/saved/capture/")), ("posthog.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { res, mode => distilled.json_body<HeatmapScreenshotResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -120,6 +122,7 @@ pub fn create_saved_preflight(req: CreateSavedPreflightRequest) -> HeatmapPrefli
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "PostHog.CreateSavedPreflight", method: "Saved/CreateSavedPreflight", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/saved/preflight/")), ("posthog.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { res, mode => distilled.json_body<HeatmapPreflightResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -147,6 +150,7 @@ pub fn create_saved_prewarm(req: CreateSavedPrewarmRequest) -> HeatmapScreenshot
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "PostHog.CreateSavedPrewarm", method: "Saved/CreateSavedPrewarm", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/saved/prewarm/")), ("posthog.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { res, mode => distilled.json_body<HeatmapScreenshotResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -173,6 +177,7 @@ pub fn create_saved_screenshot_history_capture(req: CreateSavedScreenshotHistory
     target.push("/screenshot_history/capture/")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "PostHog.CreateSavedScreenshotHistoryCapture", method: "Saved/CreateSavedScreenshotHistoryCapture", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/saved/{short_id}/screenshot_history/capture/")), ("posthog.project_id", .Str(req.project_id.clone())), ("posthog.short_id", .Str(req.short_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("short_id", distilled.to_value(req.short_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_saved_screenshot_history_capture_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -201,6 +206,7 @@ pub fn get_saved(req: GetSavedRequest) -> HeatmapScreenshotResponse
     target.push("/")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "PostHog.GetSaved", method: "Saved/GetSaved", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/saved/{short_id}/")), ("posthog.project_id", .Str(req.project_id.clone())), ("posthog.short_id", .Str(req.short_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("short_id", distilled.to_value(req.short_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_saved_match(f) }, { res, mode => distilled.json_body<HeatmapScreenshotResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -231,6 +237,7 @@ pub fn get_saved_screenshot_history(req: GetSavedScreenshotHistoryRequest) -> He
     target.push("/screenshot_history/")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "PostHog.GetSavedScreenshotHistory", method: "Saved/GetSavedScreenshotHistory", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/saved/{short_id}/screenshot_history/")), ("posthog.project_id", .Str(req.project_id.clone())), ("posthog.short_id", .Str(req.short_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("short_id", distilled.to_value(req.short_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_saved_screenshot_history_match(f) }, { res, mode => distilled.json_body<HeatmapScreenshotHistoryResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -265,6 +272,7 @@ pub fn get_saved_screenshot_history_content(req: GetSavedScreenshotHistoryConten
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "PostHog.GetSavedScreenshotHistoryContent", method: "Saved/GetSavedScreenshotHistoryContent", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/saved/{short_id}/screenshot_history/{history_id}/content/")), ("posthog.project_id", .Str(req.project_id.clone())), ("posthog.short_id", .Str(req.short_id.clone())), ("posthog.history_id", .Str(req.history_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("short_id", distilled.to_value(req.short_id)), ("history_id", distilled.to_value(req.history_id)), ("v", distilled.to_value(req.v)), ("variant", distilled.told(req.variant))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_saved_screenshot_history_content_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -288,6 +296,7 @@ pub fn get_saved_screenshot_history_request2(req: GetSavedScreenshotHistoryReque
     target.push("/")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "PostHog.GetSavedScreenshotHistoryRequest2", method: "Saved/GetSavedScreenshotHistoryRequest2", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/saved/{short_id}/screenshot_history/requests/{request_id}/")), ("posthog.project_id", .Str(req.project_id.clone())), ("posthog.short_id", .Str(req.short_id.clone())), ("posthog.request_id", .Str(req.request_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("short_id", distilled.to_value(req.short_id)), ("request_id", distilled.to_value(req.request_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { res, mode => distilled.json_body<HeatmapCaptureRequest>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -333,6 +342,7 @@ pub fn list_saved(req: ListSavedRequest) -> Vec<SavedHeatmapListResponse>
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "PostHog.ListSaved", method: "Saved/ListSaved", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/saved/")), ("posthog.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("created_by", distilled.told(req.created_by)), ("limit", distilled.told(req.limit)), ("offset", distilled.told(req.offset)), ("order", distilled.told(req.order)), ("search", distilled.told(req.search)), ("status", distilled.told(req.status)), ("type", distilled.told(req.r#type))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_saved_match(f) }, { res, mode => distilled.json_body<Vec<SavedHeatmapListResponse>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -362,6 +372,7 @@ pub fn saved_destroy(req: SavedDestroyRequest) -> ()
     target.push("/")
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "PostHog.SavedDestroy", method: "Saved/SavedDestroy", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/saved/{short_id}/")), ("posthog.project_id", .Str(req.project_id.clone())), ("posthog.short_id", .Str(req.short_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("short_id", distilled.to_value(req.short_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => saved_destroy_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -392,6 +403,7 @@ pub fn saved_regenerate_create(req: SavedRegenerateCreateRequest) -> HeatmapScre
     target.push("/regenerate/")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "PostHog.SavedRegenerateCreate", method: "Saved/SavedRegenerateCreate", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/saved/{short_id}/regenerate/")), ("posthog.project_id", .Str(req.project_id.clone())), ("posthog.short_id", .Str(req.short_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("short_id", distilled.to_value(req.short_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => saved_regenerate_create_match(f) }, { res, mode => distilled.json_body<HeatmapScreenshotResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -435,6 +447,7 @@ pub fn update_saved_partial(req: UpdateSavedPartialRequest) -> HeatmapScreenshot
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "PostHog.UpdateSavedPartial", method: "Saved/UpdateSavedPartial", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/saved/{short_id}/")), ("posthog.project_id", .Str(req.project_id.clone())), ("posthog.short_id", .Str(req.short_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("short_id", distilled.to_value(req.short_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_saved_partial_match(f) }, { res, mode => distilled.json_body<HeatmapScreenshotResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

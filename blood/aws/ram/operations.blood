@@ -52,6 +52,7 @@ pub fn accept_resource_share_invitation(req: AcceptResourceShareInvitationReques
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "RAM.AcceptResourceShareInvitation", method: "RAM/AcceptResourceShareInvitation", system: "aws-api", attributes: [("url.template", .Str("/acceptresourceshareinvitation"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => accept_resource_share_invitation_match(f) }, { res, mode => distilled.json_body<AcceptResourceShareInvitationResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -120,6 +121,7 @@ pub fn associate_resource_share(req: AssociateResourceShareRequest) -> Associate
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "RAM.AssociateResourceShare", method: "RAM/AssociateResourceShare", system: "aws-api", attributes: [("url.template", .Str("/associateresourceshare"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => associate_resource_share_match(f) }, { res, mode => distilled.json_body<AssociateResourceShareResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -182,6 +184,7 @@ pub fn associate_resource_share_permission(req: AssociateResourceSharePermission
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "RAM.AssociateResourceSharePermission", method: "RAM/AssociateResourceSharePermission", system: "aws-api", attributes: [("url.template", .Str("/associateresourcesharepermission"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => associate_resource_share_permission_match(f) }, { res, mode => distilled.json_body<AssociateResourceSharePermissionResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -243,6 +246,7 @@ pub fn create_permission(req: CreatePermissionRequest) -> CreatePermissionRespon
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "RAM.CreatePermission", method: "RAM/CreatePermission", system: "aws-api", attributes: [("url.template", .Str("/createpermission"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_permission_match(f) }, { res, mode => distilled.json_body<CreatePermissionResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -310,6 +314,7 @@ pub fn create_permission_version(req: CreatePermissionVersionRequest) -> CreateP
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "RAM.CreatePermissionVersion", method: "RAM/CreatePermissionVersion", system: "aws-api", attributes: [("url.template", .Str("/createpermissionversion"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_permission_version_match(f) }, { res, mode => distilled.json_body<CreatePermissionVersionResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -392,6 +397,7 @@ pub fn create_resource_share(req: CreateResourceShareRequest) -> CreateResourceS
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "RAM.CreateResourceShare", method: "RAM/CreateResourceShare", system: "aws-api", attributes: [("url.template", .Str("/createresourceshare"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_resource_share_match(f) }, { res, mode => distilled.json_body<CreateResourceShareResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -449,6 +455,7 @@ pub fn delete_permission(req: DeletePermissionRequest) -> DeletePermissionRespon
     }
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "RAM.DeletePermission", method: "RAM/DeletePermission", system: "aws-api", attributes: [("url.template", .Str("/deletepermission"))] })
+    if distilled.Telemetry.verbose() { op.tell([("permissionArn", distilled.to_value(req.permission_arn)), ("clientToken", distilled.told(req.client_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_permission_match(f) }, { res, mode => distilled.json_body<DeletePermissionResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -503,6 +510,7 @@ pub fn delete_permission_version(req: DeletePermissionVersionRequest) -> DeleteP
     }
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "RAM.DeletePermissionVersion", method: "RAM/DeletePermissionVersion", system: "aws-api", attributes: [("url.template", .Str("/deletepermissionversion"))] })
+    if distilled.Telemetry.verbose() { op.tell([("permissionArn", distilled.to_value(req.permission_arn)), ("permissionVersion", distilled.to_value(req.permission_version)), ("clientToken", distilled.told(req.client_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_permission_version_match(f) }, { res, mode => distilled.json_body<DeletePermissionVersionResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -560,6 +568,7 @@ pub fn delete_resource_share(req: DeleteResourceShareRequest) -> DeleteResourceS
     }
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "RAM.DeleteResourceShare", method: "RAM/DeleteResourceShare", system: "aws-api", attributes: [("url.template", .Str("/deleteresourceshare"))] })
+    if distilled.Telemetry.verbose() { op.tell([("resourceShareArn", distilled.to_value(req.resource_share_arn)), ("clientToken", distilled.told(req.client_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_resource_share_match(f) }, { res, mode => distilled.json_body<DeleteResourceShareResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -626,6 +635,7 @@ pub fn disassociate_resource_share(req: DisassociateResourceShareRequest) -> Dis
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "RAM.DisassociateResourceShare", method: "RAM/DisassociateResourceShare", system: "aws-api", attributes: [("url.template", .Str("/disassociateresourceshare"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => disassociate_resource_share_match(f) }, { res, mode => distilled.json_body<DisassociateResourceShareResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -687,6 +697,7 @@ pub fn disassociate_resource_share_permission(req: DisassociateResourceSharePerm
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "RAM.DisassociateResourceSharePermission", method: "RAM/DisassociateResourceSharePermission", system: "aws-api", attributes: [("url.template", .Str("/disassociateresourcesharepermission"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => disassociate_resource_share_permission_match(f) }, { res, mode => distilled.json_body<DisassociateResourceSharePermissionResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -733,6 +744,7 @@ pub fn enable_sharing_with_aws_organization(req: EnableSharingWithAwsOrganizatio
     let target: str = "/enablesharingwithawsorganization"
     let call = distilled.Call { method: http.Method.Post, target, accept: "" }
     let op = described(distilled.Operation { name: "RAM.EnableSharingWithAwsOrganization", method: "RAM/EnableSharingWithAwsOrganization", system: "aws-api", attributes: [("url.template", .Str("/enablesharingwithawsorganization"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => enable_sharing_with_aws_organization_match(f) }, { res, mode => distilled.json_body<EnableSharingWithAwsOrganizationResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -784,6 +796,7 @@ pub fn get_permission(req: GetPermissionRequest) -> GetPermissionResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "RAM.GetPermission", method: "RAM/GetPermission", system: "aws-api", attributes: [("url.template", .Str("/getpermission"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_permission_match(f) }, { res, mode => distilled.json_body<GetPermissionResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -839,6 +852,7 @@ pub fn get_resource_policies(req: GetResourcePoliciesRequest) -> GetResourcePoli
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "RAM.GetResourcePolicies", method: "RAM/GetResourcePolicies", system: "aws-api", attributes: [("url.template", .Str("/getresourcepolicies"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_resource_policies_match(f) }, { res, mode => distilled.json_body<GetResourcePoliciesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -915,6 +929,7 @@ pub fn get_resource_share_associations(req: GetResourceShareAssociationsRequest)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "RAM.GetResourceShareAssociations", method: "RAM/GetResourceShareAssociations", system: "aws-api", attributes: [("url.template", .Str("/getresourceshareassociations"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_resource_share_associations_match(f) }, { res, mode => distilled.json_body<GetResourceShareAssociationsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -990,6 +1005,7 @@ pub fn get_resource_share_invitations(req: GetResourceShareInvitationsRequest) -
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "RAM.GetResourceShareInvitations", method: "RAM/GetResourceShareInvitations", system: "aws-api", attributes: [("url.template", .Str("/getresourceshareinvitations"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_resource_share_invitations_match(f) }, { res, mode => distilled.json_body<GetResourceShareInvitationsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1068,6 +1084,7 @@ pub fn get_resource_shares(req: GetResourceSharesRequest) -> GetResourceSharesRe
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "RAM.GetResourceShares", method: "RAM/GetResourceShares", system: "aws-api", attributes: [("url.template", .Str("/getresourceshares"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_resource_shares_match(f) }, { res, mode => distilled.json_body<GetResourceSharesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1146,6 +1163,7 @@ pub fn list_pending_invitation_resources(req: ListPendingInvitationResourcesRequ
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "RAM.ListPendingInvitationResources", method: "RAM/ListPendingInvitationResources", system: "aws-api", attributes: [("url.template", .Str("/listpendinginvitationresources"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_pending_invitation_resources_match(f) }, { res, mode => distilled.json_body<ListPendingInvitationResourcesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1225,6 +1243,7 @@ pub fn list_permission_associations(req: ListPermissionAssociationsRequest) -> L
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "RAM.ListPermissionAssociations", method: "RAM/ListPermissionAssociations", system: "aws-api", attributes: [("url.template", .Str("/listpermissionassociations"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_permission_associations_match(f) }, { res, mode => distilled.json_body<ListPermissionAssociationsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1295,6 +1314,7 @@ pub fn list_permissions(req: ListPermissionsRequest) -> ListPermissionsResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "RAM.ListPermissions", method: "RAM/ListPermissions", system: "aws-api", attributes: [("url.template", .Str("/listpermissions"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_permissions_match(f) }, { res, mode => distilled.json_body<ListPermissionsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1365,6 +1385,7 @@ pub fn list_permission_versions(req: ListPermissionVersionsRequest) -> ListPermi
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "RAM.ListPermissionVersions", method: "RAM/ListPermissionVersions", system: "aws-api", attributes: [("url.template", .Str("/listpermissionversions"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_permission_versions_match(f) }, { res, mode => distilled.json_body<ListPermissionVersionsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1440,6 +1461,7 @@ pub fn list_principals(req: ListPrincipalsRequest) -> ListPrincipalsResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "RAM.ListPrincipals", method: "RAM/ListPrincipals", system: "aws-api", attributes: [("url.template", .Str("/listprincipals"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_principals_match(f) }, { res, mode => distilled.json_body<ListPrincipalsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1507,6 +1529,7 @@ pub fn list_replace_permission_associations_work(req: ListReplacePermissionAssoc
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "RAM.ListReplacePermissionAssociationsWork", method: "RAM/ListReplacePermissionAssociationsWork", system: "aws-api", attributes: [("url.template", .Str("/listreplacepermissionassociationswork"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_replace_permission_associations_work_match(f) }, { res, mode => distilled.json_body<ListReplacePermissionAssociationsWorkResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1582,6 +1605,7 @@ pub fn list_resources(req: ListResourcesRequest) -> ListResourcesResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "RAM.ListResources", method: "RAM/ListResources", system: "aws-api", attributes: [("url.template", .Str("/listresources"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_resources_match(f) }, { res, mode => distilled.json_body<ListResourcesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1654,6 +1678,7 @@ pub fn list_resource_share_permissions(req: ListResourceSharePermissionsRequest)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "RAM.ListResourceSharePermissions", method: "RAM/ListResourceSharePermissions", system: "aws-api", attributes: [("url.template", .Str("/listresourcesharepermissions"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_resource_share_permissions_match(f) }, { res, mode => distilled.json_body<ListResourceSharePermissionsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1716,6 +1741,7 @@ pub fn list_resource_types(req: ListResourceTypesRequest) -> ListResourceTypesRe
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "RAM.ListResourceTypes", method: "RAM/ListResourceTypes", system: "aws-api", attributes: [("url.template", .Str("/listresourcetypes"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_resource_types_match(f) }, { res, mode => distilled.json_body<ListResourceTypesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1786,6 +1812,7 @@ pub fn list_source_associations(req: ListSourceAssociationsRequest) -> ListSourc
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "RAM.ListSourceAssociations", method: "RAM/ListSourceAssociations", system: "aws-api", attributes: [("url.template", .Str("/listsourceassociations"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_source_associations_match(f) }, { res, mode => distilled.json_body<ListSourceAssociationsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1891,6 +1918,7 @@ pub fn promote_permission_created_from_policy(req: PromotePermissionCreatedFromP
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "RAM.PromotePermissionCreatedFromPolicy", method: "RAM/PromotePermissionCreatedFromPolicy", system: "aws-api", attributes: [("url.template", .Str("/promotepermissioncreatedfrompolicy"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => promote_permission_created_from_policy_match(f) }, { res, mode => distilled.json_body<PromotePermissionCreatedFromPolicyResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1953,6 +1981,7 @@ pub fn promote_resource_share_created_from_policy(req: PromoteResourceShareCreat
     distilled.push_query(mut target, "resourceShareArn", req.resource_share_arn)
     let call = distilled.Call { method: http.Method.Post, target, accept: "" }
     let op = described(distilled.Operation { name: "RAM.PromoteResourceShareCreatedFromPolicy", method: "RAM/PromoteResourceShareCreatedFromPolicy", system: "aws-api", attributes: [("url.template", .Str("/promoteresourcesharecreatedfrompolicy"))] })
+    if distilled.Telemetry.verbose() { op.tell([("resourceShareArn", distilled.to_value(req.resource_share_arn))], [], [], []) }
     match move distilled.execute(op, to, call, { f => promote_resource_share_created_from_policy_match(f) }, { res, mode => distilled.json_body<PromoteResourceShareCreatedFromPolicyResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2013,6 +2042,7 @@ pub fn reject_resource_share_invitation(req: RejectResourceShareInvitationReques
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "RAM.RejectResourceShareInvitation", method: "RAM/RejectResourceShareInvitation", system: "aws-api", attributes: [("url.template", .Str("/rejectresourceshareinvitation"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => reject_resource_share_invitation_match(f) }, { res, mode => distilled.json_body<RejectResourceShareInvitationResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2082,6 +2112,7 @@ pub fn replace_permission_associations(req: ReplacePermissionAssociationsRequest
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "RAM.ReplacePermissionAssociations", method: "RAM/ReplacePermissionAssociations", system: "aws-api", attributes: [("url.template", .Str("/replacepermissionassociations"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => replace_permission_associations_match(f) }, { res, mode => distilled.json_body<ReplacePermissionAssociationsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2138,6 +2169,7 @@ pub fn set_default_permission_version(req: SetDefaultPermissionVersionRequest) -
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "RAM.SetDefaultPermissionVersion", method: "RAM/SetDefaultPermissionVersion", system: "aws-api", attributes: [("url.template", .Str("/setdefaultpermissionversion"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => set_default_permission_version_match(f) }, { res, mode => distilled.json_body<SetDefaultPermissionVersionResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2195,6 +2227,7 @@ pub fn tag_resource(req: TagResourceRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "RAM.TagResource", method: "RAM/TagResource", system: "aws-api", attributes: [("url.template", .Str("/tagresource"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => tag_resource_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2245,6 +2278,7 @@ pub fn untag_resource(req: UntagResourceRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "RAM.UntagResource", method: "RAM/UntagResource", system: "aws-api", attributes: [("url.template", .Str("/untagresource"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => untag_resource_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2301,6 +2335,7 @@ pub fn update_permission(req: UpdatePermissionRequest) -> UpdatePermissionRespon
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "RAM.UpdatePermission", method: "RAM/UpdatePermission", system: "aws-api", attributes: [("url.template", .Str("/updatepermission"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_permission_match(f) }, { res, mode => distilled.json_body<UpdatePermissionResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2360,6 +2395,7 @@ pub fn update_resource_share(req: UpdateResourceShareRequest) -> UpdateResourceS
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "RAM.UpdateResourceShare", method: "RAM/UpdateResourceShare", system: "aws-api", attributes: [("url.template", .Str("/updateresourceshare"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_resource_share_match(f) }, { res, mode => distilled.json_body<UpdateResourceShareResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

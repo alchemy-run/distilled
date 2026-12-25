@@ -63,6 +63,7 @@ pub fn autocomplete(req: AutocompleteRequest) -> AutocompleteResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "GeoPlaces.Autocomplete", method: "GeoPlaces/Autocomplete", system: "aws-api", attributes: [("url.template", .Str("/v2/autocomplete"))] })
+    if distilled.Telemetry.verbose() { op.tell([("key", distilled.told_secret(req.key is .Some(_)))], ["BiasPosition", "BoundingBox", "Circle", "IncludeCountries", "PoliticalView", "QueryText", "key"], ["AddressNumber", "BaseName", "Block", "Building", "Code", "Code2", "Code3", "Designator", "Direction", "Distance", "District", "EstimatedPointAddress", "Label", "Locality", "Name", "Number", "PlaceId", "PlaceType", "PoliticalView", "PostalCode", "Prefix", "Street", "SubBlock", "SubDistrict", "Suffix", "Title", "Type", "Value"], [("x-amz-geo-pricing-bucket", "x-amz-geo-pricing-bucket")]) }
     match move distilled.execute(op, to, call, { f => autocomplete_match(f) }, { res, mode => autocomplete_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -132,6 +133,7 @@ pub fn geocode(req: GeocodeRequest) -> GeocodeResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "GeoPlaces.Geocode", method: "GeoPlaces/Geocode", system: "aws-api", attributes: [("url.template", .Str("/v2/geocode"))] })
+    if distilled.Telemetry.verbose() { op.tell([("key", distilled.told_secret(req.key is .Some(_)))], ["AddressNumber", "BiasPosition", "Country", "District", "IncludeCountries", "IncludePlaceTypes", "Locality", "PoliticalView", "PostalCode", "QueryText", "Region", "Street", "SubRegion", "key"], ["AddressNumber", "AddressNumberCorrected", "BaseName", "Block", "Building", "Code", "Code2", "Code3", "Designator", "Direction", "Distance", "District", "EstimatedPointAddress", "Id", "Label", "Locality", "LocalizedName", "MapView", "Name", "Number", "Offset", "OffsetSeconds", "PlaceId", "PlaceType", "PoliticalView", "Position", "PostalAuthority", "PostalCode", "PostalCodeType", "Prefix", "Primary", "QueryComponent", "RecordTypeCode", "RouteDistance", "Street", "SubBlock", "SubDistrict", "Suffix", "Title", "Transliterated", "Type", "Value", "ZipClassificationCode"], [("x-amz-geo-pricing-bucket", "x-amz-geo-pricing-bucket")]) }
     match move distilled.execute(op, to, call, { f => geocode_match(f) }, { res, mode => geocode_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -194,6 +196,7 @@ pub fn get_place(req: GetPlaceRequest) -> GetPlaceResponse
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "GeoPlaces.GetPlace", method: "GeoPlaces/GetPlace", system: "aws-api", attributes: [("url.template", .Str("/v2/place/{PlaceId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("PlaceId", distilled.told_secret(true)), ("additional-features", distilled.told(req.additional_features)), ("language", distilled.told(req.language)), ("political-view", distilled.told_secret(req.political_view is .Some(_))), ("intended-use", distilled.told(req.intended_use)), ("key", distilled.told_secret(req.key is .Some(_))), ("address-names-mode", distilled.told(req.address_names_mode))], ["PlaceId", "key", "political-view"], ["AddressNumber", "AddressNumberCorrected", "BaseName", "Block", "Building", "Code", "Code2", "Code3", "Designator", "Direction", "Display", "District", "EstimatedPointAddress", "Id", "Label", "Locality", "LocalizedName", "MapView", "Name", "Number", "Offset", "OffsetSeconds", "OpenDuration", "OpenNow", "OpenTime", "PlaceAttributes", "PlaceId", "PlaceType", "PoliticalView", "Position", "PostalAuthority", "PostalCode", "PostalCodeType", "Preferred", "Prefix", "Primary", "RecordTypeCode", "Recurrence", "Restricted", "Source", "SourcePlaceId", "Street", "SubBlock", "SubDistrict", "Suffix", "Title", "Type", "Value", "ZipClassificationCode"], [("x-amz-geo-pricing-bucket", "x-amz-geo-pricing-bucket")]) }
     match move distilled.execute(op, to, call, { f => get_place_match(f) }, { res, mode => get_place_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -259,6 +262,7 @@ pub fn reverse_geocode(req: ReverseGeocodeRequest) -> ReverseGeocodeResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "GeoPlaces.ReverseGeocode", method: "GeoPlaces/ReverseGeocode", system: "aws-api", attributes: [("url.template", .Str("/v2/reverse-geocode"))] })
+    if distilled.Telemetry.verbose() { op.tell([("key", distilled.told_secret(req.key is .Some(_)))], ["Heading", "PoliticalView", "QueryPosition", "QueryRadius", "key"], ["AddressNumber", "AddressNumberCorrected", "BaseName", "Block", "Building", "Code", "Code2", "Code3", "Designator", "Direction", "Distance", "District", "EstimatedPointAddress", "Id", "Label", "Locality", "LocalizedName", "MapView", "Name", "Number", "Offset", "OffsetSeconds", "PlaceId", "PlaceType", "PoliticalView", "Position", "PostalAuthority", "PostalCode", "PostalCodeType", "Prefix", "Primary", "RecordTypeCode", "RouteDistance", "Street", "SubBlock", "SubDistrict", "Suffix", "Title", "Type", "ZipClassificationCode"], [("x-amz-geo-pricing-bucket", "x-amz-geo-pricing-bucket")]) }
     match move distilled.execute(op, to, call, { f => reverse_geocode_match(f) }, { res, mode => reverse_geocode_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -325,6 +329,7 @@ pub fn search_nearby(req: SearchNearbyRequest) -> SearchNearbyResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "GeoPlaces.SearchNearby", method: "GeoPlaces/SearchNearby", system: "aws-api", attributes: [("url.template", .Str("/v2/search-nearby"))] })
+    if distilled.Telemetry.verbose() { op.tell([("key", distilled.told_secret(req.key is .Some(_)))], ["BoundingBox", "ExcludeBusinessChains", "ExcludeCategories", "ExcludeFoodTypes", "IncludeBusinessChains", "IncludeCategories", "IncludeCountries", "IncludeFoodTypes", "PoliticalView", "QueryPosition", "QueryRadius", "key"], ["AddressNumber", "AddressNumberCorrected", "BaseName", "Block", "Building", "Code", "Code2", "Code3", "Designator", "Direction", "Display", "Distance", "District", "Id", "Label", "Locality", "LocalizedName", "MapView", "Name", "Number", "Offset", "OffsetSeconds", "OpenDuration", "OpenNow", "OpenTime", "PlaceAttributes", "PlaceId", "PlaceType", "PoliticalView", "Position", "PostalCode", "Preferred", "Prefix", "Primary", "Recurrence", "Restricted", "Source", "SourcePlaceId", "Street", "SubBlock", "SubDistrict", "Suffix", "Title", "Type", "Value"], [("x-amz-geo-pricing-bucket", "x-amz-geo-pricing-bucket")]) }
     match move distilled.execute(op, to, call, { f => search_nearby_match(f) }, { res, mode => search_nearby_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -388,6 +393,7 @@ pub fn search_text(req: SearchTextRequest) -> SearchTextResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "GeoPlaces.SearchText", method: "GeoPlaces/SearchText", system: "aws-api", attributes: [("url.template", .Str("/v2/search-text"))] })
+    if distilled.Telemetry.verbose() { op.tell([("key", distilled.told_secret(req.key is .Some(_)))], ["BiasPosition", "BoundingBox", "Circle", "IncludeCountries", "PoliticalView", "QueryId", "QueryText", "key"], ["AddressNumber", "AddressNumberCorrected", "BaseName", "Block", "Building", "Code", "Code2", "Code3", "Designator", "Direction", "Display", "Distance", "District", "Id", "Label", "Locality", "LocalizedName", "MapView", "Name", "Number", "Offset", "OffsetSeconds", "OpenDuration", "OpenNow", "OpenTime", "PlaceAttributes", "PlaceId", "PlaceType", "PoliticalView", "Position", "PostalCode", "Preferred", "Prefix", "Primary", "Recurrence", "Restricted", "Source", "SourcePlaceId", "Street", "SubBlock", "SubDistrict", "Suffix", "Title", "Type", "Value"], [("x-amz-geo-pricing-bucket", "x-amz-geo-pricing-bucket")]) }
     match move distilled.execute(op, to, call, { f => search_text_match(f) }, { res, mode => search_text_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -456,6 +462,7 @@ pub fn suggest(req: SuggestRequest) -> SuggestResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "GeoPlaces.Suggest", method: "GeoPlaces/Suggest", system: "aws-api", attributes: [("url.template", .Str("/v2/suggest"))] })
+    if distilled.Telemetry.verbose() { op.tell([("key", distilled.told_secret(req.key is .Some(_)))], ["BiasPosition", "BoundingBox", "Circle", "IncludeCountries", "PoliticalView", "QueryText", "key"], ["AddressNumber", "BaseName", "Block", "Building", "Code", "Code2", "Code3", "Designator", "Direction", "Distance", "District", "Id", "Label", "Locality", "LocalizedName", "MapView", "Name", "Number", "Offset", "OffsetSeconds", "OriginalTerm", "PlaceAttributes", "PlaceId", "PlaceType", "PoliticalView", "Position", "PostalCode", "Preferred", "Prefix", "Primary", "QueryId", "RefinedTerm", "Restricted", "Source", "SourcePlaceId", "Street", "SubBlock", "SubDistrict", "Suffix", "Title", "Type", "Value"], [("x-amz-geo-pricing-bucket", "x-amz-geo-pricing-bucket")]) }
     match move distilled.execute(op, to, call, { f => suggest_match(f) }, { res, mode => suggest_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

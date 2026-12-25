@@ -28,6 +28,7 @@ pub fn create_custom_property_definition(req: CreateCustomPropertyDefinitionRequ
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "PostHog.CreateCustomPropertyDefinition", method: "CustomPropertyDefinitions/CreateCustomPropertyDefinition", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/custom_property_definitions/")), ("posthog.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { res, mode => distilled.json_body<CustomPropertyDefinition>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -45,6 +46,7 @@ pub fn custom_property_definitions_destroy(req: CustomPropertyDefinitionsDestroy
     target.push("/")
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "PostHog.CustomPropertyDefinitionsDestroy", method: "CustomPropertyDefinitions/CustomPropertyDefinitionsDestroy", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/custom_property_definitions/{id}/")), ("posthog.project_id", .Str(req.project_id.clone())), ("posthog.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -62,6 +64,7 @@ pub fn get_custom_property_definition(req: GetCustomPropertyDefinitionRequest) -
     target.push("/")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "PostHog.GetCustomPropertyDefinition", method: "CustomPropertyDefinitions/GetCustomPropertyDefinition", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/custom_property_definitions/{id}/")), ("posthog.project_id", .Str(req.project_id.clone())), ("posthog.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { res, mode => distilled.json_body<CustomPropertyDefinition>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -81,6 +84,7 @@ pub fn get_custom_property_definitions_value(req: GetCustomPropertyDefinitionsVa
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "PostHog.GetCustomPropertyDefinitionsValue", method: "CustomPropertyDefinitions/GetCustomPropertyDefinitionsValue", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/custom_property_definitions/values/")), ("posthog.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("key", distilled.to_value(req.key)), ("value", distilled.told(req.value))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { res, mode => distilled.json_body<CustomPropertyValueSuggestionsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -105,6 +109,7 @@ pub fn list_custom_property_definitions(req: ListCustomPropertyDefinitionsReques
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "PostHog.ListCustomPropertyDefinitions", method: "CustomPropertyDefinitions/ListCustomPropertyDefinitions", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/custom_property_definitions/")), ("posthog.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("limit", distilled.told(req.limit)), ("offset", distilled.told(req.offset)), ("pagination", distilled.told(req.pagination))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { res, mode => distilled.json_body<PaginatedCustomPropertyDefinitionList>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -134,6 +139,7 @@ pub fn update_custom_property_definition(req: UpdateCustomPropertyDefinitionRequ
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "PostHog.UpdateCustomPropertyDefinition", method: "CustomPropertyDefinitions/UpdateCustomPropertyDefinition", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/custom_property_definitions/{id}/")), ("posthog.project_id", .Str(req.project_id.clone())), ("posthog.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { res, mode => distilled.json_body<CustomPropertyDefinition>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -163,6 +169,7 @@ pub fn update_custom_property_definitions_partial(req: UpdateCustomPropertyDefin
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "PostHog.UpdateCustomPropertyDefinitionsPartial", method: "CustomPropertyDefinitions/UpdateCustomPropertyDefinitionsPartial", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/custom_property_definitions/{id}/")), ("posthog.project_id", .Str(req.project_id.clone())), ("posthog.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { res, mode => distilled.json_body<CustomPropertyDefinition>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)

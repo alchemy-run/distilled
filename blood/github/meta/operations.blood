@@ -22,6 +22,7 @@ pub fn get(req: GetRequest) -> ApiOverview
     let target: str = "/meta"
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "GitHub.Get", method: "Meta/Get", system: "github-api", attributes: [("url.template", .Str("/meta"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => github.api_match(f) }, { res, mode => distilled.json_body<ApiOverview>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail github.api_error(found.id, failure)
@@ -36,6 +37,7 @@ pub fn get_all_versions(req: GetAllVersionsRequest) -> Vec<str>
     let target: str = "/versions"
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "GitHub.GetAllVersions", method: "Meta/GetAllVersions", system: "github-api", attributes: [("url.template", .Str("/versions"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => github.api_match(f) }, { res, mode => distilled.json_body<Vec<str>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail github.api_error(found.id, failure)
@@ -53,6 +55,7 @@ pub fn get_octocat(req: GetOctocatRequest) -> ()
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "GitHub.GetOctocat", method: "Meta/GetOctocat", system: "github-api", attributes: [("url.template", .Str("/octocat"))] })
+    if distilled.Telemetry.verbose() { op.tell([("s", distilled.told(req.s))], [], [], []) }
     match move distilled.execute(op, to, call, { f => github.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail github.api_error(found.id, failure)
@@ -67,6 +70,7 @@ pub fn get_zen(req: GetZenRequest) -> ()
     let target: str = "/zen"
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "GitHub.GetZen", method: "Meta/GetZen", system: "github-api", attributes: [("url.template", .Str("/zen"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => github.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail github.api_error(found.id, failure)
@@ -81,6 +85,7 @@ pub fn root2(req: Root2Request) -> Root
     let target: str = "/"
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "GitHub.Root2", method: "Meta/Root2", system: "github-api", attributes: [("url.template", .Str("/"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => github.api_match(f) }, { res, mode => distilled.json_body<Root>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail github.api_error(found.id, failure)

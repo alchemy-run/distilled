@@ -25,6 +25,7 @@ pub fn create_admin_token(req: CreateAdminTokenRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Gitlab.CreateAdminToken", method: "GitLabAccessTokens/CreateAdminToken", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/admin/token"))] })
+    if distilled.Telemetry.verbose() { op.tell([], ["token"], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -55,6 +56,7 @@ pub fn create_group_access_token(req: CreateGroupAccessTokenRequest) -> APIEntit
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Gitlab.CreateGroupAccessToken", method: "GitLabAccessTokens/CreateGroupAccessToken", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/groups/{id}/access_tokens")), ("gitlab.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], ["token"], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => distilled.json_body<APIEntitiesResourceAccessTokenWithToken>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -85,6 +87,7 @@ pub fn create_group_access_token_rotate(req: CreateGroupAccessTokenRotateRequest
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Gitlab.CreateGroupAccessTokenRotate", method: "GitLabAccessTokens/CreateGroupAccessTokenRotate", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/groups/{id}/access_tokens/{token_id}/rotate")), ("gitlab.id", .Str(req.id.clone())), ("gitlab.token_id", .Str(req.token_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("token_id", distilled.to_value(req.token_id))], [], ["token"], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => distilled.json_body<APIEntitiesResourceAccessTokenWithToken>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -107,6 +110,7 @@ pub fn create_group_access_tokens_self_rotate(req: CreateGroupAccessTokensSelfRo
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Gitlab.CreateGroupAccessTokensSelfRotate", method: "GitLabAccessTokens/CreateGroupAccessTokensSelfRotate", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/groups/{id}/access_tokens/self/rotate")), ("gitlab.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], ["token"], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => distilled.json_body<APIEntitiesResourceAccessTokenWithToken>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -140,6 +144,7 @@ pub fn create_group_service_account_personal_access_token(req: CreateGroupServic
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/api/v4/groups/{id}/service_accounts/{user_id}/personal_access_tokens")), ("gitlab.id", .Str(req.id.clone()))]
     distilled.set_fact(mut facts, "gitlab.user_id", .Int(req.user_id))
     let op = described(distilled.Operation { name: "Gitlab.CreateGroupServiceAccountPersonalAccessToken", method: "GitLabAccessTokens/CreateGroupServiceAccountPersonalAccessToken", system: "gitlab-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("user_id", distilled.to_value(req.user_id))], [], ["token"], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => distilled.json_body<APIEntitiesPersonalAccessTokenWithToken>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -175,6 +180,7 @@ pub fn create_group_service_account_personal_access_token_rotate(req: CreateGrou
     distilled.set_fact(mut facts, "gitlab.user_id", .Int(req.user_id))
     distilled.set_fact(mut facts, "gitlab.token_id", .Int(req.token_id))
     let op = described(distilled.Operation { name: "Gitlab.CreateGroupServiceAccountPersonalAccessTokenRotate", method: "GitLabAccessTokens/CreateGroupServiceAccountPersonalAccessTokenRotate", system: "gitlab-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("user_id", distilled.to_value(req.user_id)), ("token_id", distilled.to_value(req.token_id))], [], ["token"], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => distilled.json_body<APIEntitiesPersonalAccessTokenWithToken>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -204,6 +210,7 @@ pub fn create_personal_access_token_rotate(req: CreatePersonalAccessTokenRotateR
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/api/v4/personal_access_tokens/{id}/rotate"))]
     distilled.set_fact(mut facts, "gitlab.id", .Int(req.id))
     let op = described(distilled.Operation { name: "Gitlab.CreatePersonalAccessTokenRotate", method: "GitLabAccessTokens/CreatePersonalAccessTokenRotate", system: "gitlab-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], ["token"], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => distilled.json_body<APIEntitiesPersonalAccessTokenWithToken>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -227,6 +234,7 @@ pub fn create_personal_access_tokens_self_rotate(req: CreatePersonalAccessTokens
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Gitlab.CreatePersonalAccessTokensSelfRotate", method: "GitLabAccessTokens/CreatePersonalAccessTokensSelfRotate", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/personal_access_tokens/self/rotate"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], ["token"], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => distilled.json_body<APIEntitiesPersonalAccessTokenWithToken>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -256,6 +264,7 @@ pub fn create_project_access_token(req: CreateProjectAccessTokenRequest) -> APIE
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Gitlab.CreateProjectAccessToken", method: "GitLabAccessTokens/CreateProjectAccessToken", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/projects/{id}/access_tokens")), ("gitlab.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], ["token"], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => distilled.json_body<APIEntitiesResourceAccessTokenWithToken>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -287,6 +296,7 @@ pub fn create_project_access_token_rotate(req: CreateProjectAccessTokenRotateReq
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Gitlab.CreateProjectAccessTokenRotate", method: "GitLabAccessTokens/CreateProjectAccessTokenRotate", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/projects/{id}/access_tokens/{token_id}/rotate")), ("gitlab.id", .Str(req.id.clone())), ("gitlab.token_id", .Str(req.token_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("token_id", distilled.to_value(req.token_id))], [], ["token"], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => distilled.json_body<APIEntitiesResourceAccessTokenWithToken>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -310,6 +320,7 @@ pub fn create_project_access_tokens_self_rotate(req: CreateProjectAccessTokensSe
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Gitlab.CreateProjectAccessTokensSelfRotate", method: "GitLabAccessTokens/CreateProjectAccessTokensSelfRotate", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/projects/{id}/access_tokens/self/rotate")), ("gitlab.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], ["token"], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => distilled.json_body<APIEntitiesResourceAccessTokenWithToken>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -342,6 +353,7 @@ pub fn create_project_service_account_personal_access_token(req: CreateProjectSe
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/api/v4/projects/{id}/service_accounts/{user_id}/personal_access_tokens")), ("gitlab.id", .Str(req.id.clone()))]
     distilled.set_fact(mut facts, "gitlab.user_id", .Int(req.user_id))
     let op = described(distilled.Operation { name: "Gitlab.CreateProjectServiceAccountPersonalAccessToken", method: "GitLabAccessTokens/CreateProjectServiceAccountPersonalAccessToken", system: "gitlab-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("user_id", distilled.to_value(req.user_id))], [], ["token"], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => distilled.json_body<APIEntitiesPersonalAccessTokenWithToken>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -377,6 +389,7 @@ pub fn create_project_service_account_personal_access_token_rotate(req: CreatePr
     distilled.set_fact(mut facts, "gitlab.user_id", .Int(req.user_id))
     distilled.set_fact(mut facts, "gitlab.token_id", .Int(req.token_id))
     let op = described(distilled.Operation { name: "Gitlab.CreateProjectServiceAccountPersonalAccessTokenRotate", method: "GitLabAccessTokens/CreateProjectServiceAccountPersonalAccessTokenRotate", system: "gitlab-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("user_id", distilled.to_value(req.user_id)), ("token_id", distilled.to_value(req.token_id))], [], ["token"], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => distilled.json_body<APIEntitiesPersonalAccessTokenWithToken>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -417,6 +430,7 @@ pub fn create_user_impersonation_token(req: CreateUserImpersonationTokenRequest)
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/api/v4/users/{user_id}/impersonation_tokens"))]
     distilled.set_fact(mut facts, "gitlab.user_id", .Int(req.user_id))
     let op = described(distilled.Operation { name: "Gitlab.CreateUserImpersonationToken", method: "GitLabAccessTokens/CreateUserImpersonationToken", system: "gitlab-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("user_id", distilled.to_value(req.user_id))], [], ["token"], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => distilled.json_body<APIEntitiesImpersonationTokenWithToken>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -452,6 +466,7 @@ pub fn create_user_personal_access_token(req: CreateUserPersonalAccessTokenReque
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/api/v4/users/{user_id}/personal_access_tokens"))]
     distilled.set_fact(mut facts, "gitlab.user_id", .Int(req.user_id))
     let op = described(distilled.Operation { name: "Gitlab.CreateUserPersonalAccessToken", method: "GitLabAccessTokens/CreateUserPersonalAccessToken", system: "gitlab-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("user_id", distilled.to_value(req.user_id))], [], ["token"], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => distilled.json_body<APIEntitiesPersonalAccessTokenWithToken>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -486,6 +501,7 @@ pub fn create_user_personal_access_token2(req: CreateUserPersonalAccessTokenRequ
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Gitlab.CreateUserPersonalAccessToken2", method: "GitLabAccessTokens/CreateUserPersonalAccessToken2", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/user/personal_access_tokens"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], ["token"], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => distilled.json_body<APIEntitiesPersonalAccessTokenWithToken>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -507,6 +523,7 @@ pub fn delete_admin_token(req: DeleteAdminTokenRequest) -> ()
     distilled.push_query(mut target, "token", "${req.token.expose()}")
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Gitlab.DeleteAdminToken", method: "GitLabAccessTokens/DeleteAdminToken", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/admin/token"))] })
+    if distilled.Telemetry.verbose() { op.tell([("token", distilled.told_secret(true))], ["token"], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -524,6 +541,7 @@ pub fn delete_group_access_token(req: DeleteGroupAccessTokenRequest) -> ()
     distilled.push_label(mut target, "token_id", req.token_id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Gitlab.DeleteGroupAccessToken", method: "GitLabAccessTokens/DeleteGroupAccessToken", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/groups/{id}/access_tokens/{token_id}")), ("gitlab.id", .Str(req.id.clone())), ("gitlab.token_id", .Str(req.token_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("token_id", distilled.to_value(req.token_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -547,6 +565,7 @@ pub fn delete_group_service_account_personal_access_token(req: DeleteGroupServic
     distilled.set_fact(mut facts, "gitlab.user_id", .Int(req.user_id))
     distilled.set_fact(mut facts, "gitlab.token_id", .Int(req.token_id))
     let op = described(distilled.Operation { name: "Gitlab.DeleteGroupServiceAccountPersonalAccessToken", method: "GitLabAccessTokens/DeleteGroupServiceAccountPersonalAccessToken", system: "gitlab-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("user_id", distilled.to_value(req.user_id)), ("token_id", distilled.to_value(req.token_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -565,6 +584,7 @@ pub fn delete_personal_access_token(req: DeletePersonalAccessTokenRequest) -> ()
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/api/v4/personal_access_tokens/{id}"))]
     distilled.set_fact(mut facts, "gitlab.id", .Int(req.id))
     let op = described(distilled.Operation { name: "Gitlab.DeletePersonalAccessToken", method: "GitLabAccessTokens/DeletePersonalAccessToken", system: "gitlab-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -581,6 +601,7 @@ pub fn delete_personal_access_tokens_self(req: DeletePersonalAccessTokensSelfReq
     let target: str = "/api/v4/personal_access_tokens/self"
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Gitlab.DeletePersonalAccessTokensSelf", method: "GitLabAccessTokens/DeletePersonalAccessTokensSelf", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/personal_access_tokens/self"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -598,6 +619,7 @@ pub fn delete_project_access_token(req: DeleteProjectAccessTokenRequest) -> ()
     distilled.push_label(mut target, "token_id", req.token_id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Gitlab.DeleteProjectAccessToken", method: "GitLabAccessTokens/DeleteProjectAccessToken", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/projects/{id}/access_tokens/{token_id}")), ("gitlab.id", .Str(req.id.clone())), ("gitlab.token_id", .Str(req.token_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("token_id", distilled.to_value(req.token_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -621,6 +643,7 @@ pub fn delete_project_service_account_personal_access_token(req: DeleteProjectSe
     distilled.set_fact(mut facts, "gitlab.user_id", .Int(req.user_id))
     distilled.set_fact(mut facts, "gitlab.token_id", .Int(req.token_id))
     let op = described(distilled.Operation { name: "Gitlab.DeleteProjectServiceAccountPersonalAccessToken", method: "GitLabAccessTokens/DeleteProjectServiceAccountPersonalAccessToken", system: "gitlab-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("user_id", distilled.to_value(req.user_id)), ("token_id", distilled.to_value(req.token_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -642,6 +665,7 @@ pub fn delete_user_impersonation_token(req: DeleteUserImpersonationTokenRequest)
     distilled.set_fact(mut facts, "gitlab.user_id", .Int(req.user_id))
     distilled.set_fact(mut facts, "gitlab.impersonation_token_id", .Int(req.impersonation_token_id))
     let op = described(distilled.Operation { name: "Gitlab.DeleteUserImpersonationToken", method: "GitLabAccessTokens/DeleteUserImpersonationToken", system: "gitlab-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("user_id", distilled.to_value(req.user_id)), ("impersonation_token_id", distilled.to_value(req.impersonation_token_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -659,6 +683,7 @@ pub fn get_group_access_token(req: GetGroupAccessTokenRequest) -> APIEntitiesRes
     distilled.push_label(mut target, "token_id", req.token_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Gitlab.GetGroupAccessToken", method: "GitLabAccessTokens/GetGroupAccessToken", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/groups/{id}/access_tokens/{token_id}")), ("gitlab.id", .Str(req.id.clone())), ("gitlab.token_id", .Str(req.token_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("token_id", distilled.to_value(req.token_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => distilled.json_body<APIEntitiesResourceAccessToken>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -708,6 +733,7 @@ pub fn get_group_access_tokens(req: GetGroupAccessTokensRequest) -> Vec<APIEntit
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Gitlab.GetGroupAccessTokens", method: "GitLabAccessTokens/GetGroupAccessTokens", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/groups/{id}/access_tokens")), ("gitlab.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("revoked", distilled.told(req.revoked)), ("state", distilled.told(req.state)), ("created_before", distilled.told(req.created_before)), ("created_after", distilled.told(req.created_after)), ("last_used_before", distilled.told(req.last_used_before)), ("last_used_after", distilled.told(req.last_used_after)), ("expires_before", distilled.told(req.expires_before)), ("expires_after", distilled.told(req.expires_after)), ("search", distilled.told(req.search)), ("sort", distilled.told(req.sort))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => distilled.json_body<Vec<APIEntitiesResourceAccessToken>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -768,6 +794,7 @@ priv fn get_group_service_account_personal_access_tokens_linked(req: GetGroupSer
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/api/v4/groups/{id}/service_accounts/{user_id}/personal_access_tokens")), ("gitlab.id", .Str(req.id.clone()))]
     distilled.set_fact(mut facts, "gitlab.user_id", .Int(req.user_id))
     let op = described(distilled.Operation { name: "Gitlab.GetGroupServiceAccountPersonalAccessTokens", method: "GitLabAccessTokens/GetGroupServiceAccountPersonalAccessTokens", system: "gitlab-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("user_id", distilled.to_value(req.user_id)), ("revoked", distilled.told(req.revoked)), ("state", distilled.told(req.state)), ("created_before", distilled.told(req.created_before)), ("created_after", distilled.told(req.created_after)), ("last_used_before", distilled.told(req.last_used_before)), ("last_used_after", distilled.told(req.last_used_after)), ("expires_before", distilled.told(req.expires_before)), ("expires_after", distilled.told(req.expires_after)), ("search", distilled.told(req.search)), ("sort", distilled.told(req.sort)), ("page", distilled.told(req.page)), ("per_page", distilled.told(req.per_page))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => get_group_service_account_personal_access_tokens_link(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -835,6 +862,7 @@ pub fn get_personal_access_token(req: GetPersonalAccessTokenRequest) -> APIEntit
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/api/v4/personal_access_tokens/{id}"))]
     distilled.set_fact(mut facts, "gitlab.id", .Int(req.id))
     let op = described(distilled.Operation { name: "Gitlab.GetPersonalAccessToken", method: "GitLabAccessTokens/GetPersonalAccessToken", system: "gitlab-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => distilled.json_body<APIEntitiesPersonalAccessToken>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -892,6 +920,7 @@ priv fn get_personal_access_tokens_linked(req: GetPersonalAccessTokensRequest) -
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Gitlab.GetPersonalAccessTokens", method: "GitLabAccessTokens/GetPersonalAccessTokens", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/personal_access_tokens"))] })
+    if distilled.Telemetry.verbose() { op.tell([("user_id", distilled.told(req.user_id)), ("revoked", distilled.told(req.revoked)), ("state", distilled.told(req.state)), ("created_before", distilled.told(req.created_before)), ("created_after", distilled.told(req.created_after)), ("last_used_before", distilled.told(req.last_used_before)), ("last_used_after", distilled.told(req.last_used_after)), ("expires_before", distilled.told(req.expires_before)), ("expires_after", distilled.told(req.expires_after)), ("search", distilled.told(req.search)), ("sort", distilled.told(req.sort)), ("page", distilled.told(req.page)), ("per_page", distilled.told(req.per_page))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => get_personal_access_tokens_link(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -957,6 +986,7 @@ pub fn get_personal_access_tokens_self(req: GetPersonalAccessTokensSelfRequest) 
     let target: str = "/api/v4/personal_access_tokens/self"
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Gitlab.GetPersonalAccessTokensSelf", method: "GitLabAccessTokens/GetPersonalAccessTokensSelf", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/personal_access_tokens/self"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => distilled.json_body<APIEntitiesPersonalAccessToken>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -982,6 +1012,7 @@ pub fn get_personal_access_tokens_self_associations(req: GetPersonalAccessTokens
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Gitlab.GetPersonalAccessTokensSelfAssociations", method: "GitLabAccessTokens/GetPersonalAccessTokensSelfAssociations", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/personal_access_tokens/self/associations"))] })
+    if distilled.Telemetry.verbose() { op.tell([("min_access_level", distilled.told(req.min_access_level)), ("page", distilled.told(req.page)), ("per_page", distilled.told(req.per_page))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => distilled.json_body<APIEntitiesPersonalAccessTokenAssociations>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -1000,6 +1031,7 @@ pub fn get_project_access_token(req: GetProjectAccessTokenRequest) -> APIEntitie
     distilled.push_label(mut target, "token_id", req.token_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Gitlab.GetProjectAccessToken", method: "GitLabAccessTokens/GetProjectAccessToken", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/projects/{id}/access_tokens/{token_id}")), ("gitlab.id", .Str(req.id.clone())), ("gitlab.token_id", .Str(req.token_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("token_id", distilled.to_value(req.token_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => distilled.json_body<APIEntitiesResourceAccessToken>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -1049,6 +1081,7 @@ pub fn get_project_access_tokens(req: GetProjectAccessTokensRequest) -> Vec<APIE
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Gitlab.GetProjectAccessTokens", method: "GitLabAccessTokens/GetProjectAccessTokens", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/projects/{id}/access_tokens")), ("gitlab.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("revoked", distilled.told(req.revoked)), ("state", distilled.told(req.state)), ("created_before", distilled.told(req.created_before)), ("created_after", distilled.told(req.created_after)), ("last_used_before", distilled.told(req.last_used_before)), ("last_used_after", distilled.told(req.last_used_after)), ("expires_before", distilled.told(req.expires_before)), ("expires_after", distilled.told(req.expires_after)), ("search", distilled.told(req.search)), ("sort", distilled.told(req.sort))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => distilled.json_body<Vec<APIEntitiesResourceAccessToken>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -1109,6 +1142,7 @@ priv fn get_project_service_account_personal_access_tokens_linked(req: GetProjec
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/api/v4/projects/{id}/service_accounts/{user_id}/personal_access_tokens")), ("gitlab.id", .Str(req.id.clone()))]
     distilled.set_fact(mut facts, "gitlab.user_id", .Int(req.user_id))
     let op = described(distilled.Operation { name: "Gitlab.GetProjectServiceAccountPersonalAccessTokens", method: "GitLabAccessTokens/GetProjectServiceAccountPersonalAccessTokens", system: "gitlab-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("user_id", distilled.to_value(req.user_id)), ("revoked", distilled.told(req.revoked)), ("state", distilled.told(req.state)), ("created_before", distilled.told(req.created_before)), ("created_after", distilled.told(req.created_after)), ("last_used_before", distilled.told(req.last_used_before)), ("last_used_after", distilled.told(req.last_used_after)), ("expires_before", distilled.told(req.expires_before)), ("expires_after", distilled.told(req.expires_after)), ("search", distilled.told(req.search)), ("sort", distilled.told(req.sort)), ("page", distilled.told(req.page)), ("per_page", distilled.told(req.per_page))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => get_project_service_account_personal_access_tokens_link(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -1179,6 +1213,7 @@ pub fn get_user_impersonation_token(req: GetUserImpersonationTokenRequest) -> AP
     distilled.set_fact(mut facts, "gitlab.user_id", .Int(req.user_id))
     distilled.set_fact(mut facts, "gitlab.impersonation_token_id", .Int(req.impersonation_token_id))
     let op = described(distilled.Operation { name: "Gitlab.GetUserImpersonationToken", method: "GitLabAccessTokens/GetUserImpersonationToken", system: "gitlab-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("user_id", distilled.to_value(req.user_id)), ("impersonation_token_id", distilled.to_value(req.impersonation_token_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => distilled.json_body<APIEntitiesImpersonationToken>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -1237,6 +1272,7 @@ priv fn get_user_impersonation_tokens_linked(req: GetUserImpersonationTokensRequ
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/api/v4/users/{user_id}/impersonation_tokens"))]
     distilled.set_fact(mut facts, "gitlab.user_id", .Int(req.user_id))
     let op = described(distilled.Operation { name: "Gitlab.GetUserImpersonationTokens", method: "GitLabAccessTokens/GetUserImpersonationTokens", system: "gitlab-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("user_id", distilled.to_value(req.user_id)), ("page", distilled.told(req.page)), ("per_page", distilled.told(req.per_page)), ("revoked", distilled.told(req.revoked)), ("state", distilled.told(req.state)), ("created_before", distilled.told(req.created_before)), ("created_after", distilled.told(req.created_after)), ("last_used_before", distilled.told(req.last_used_before)), ("last_used_after", distilled.told(req.last_used_after)), ("expires_before", distilled.told(req.expires_before)), ("expires_after", distilled.told(req.expires_after)), ("search", distilled.told(req.search)), ("sort", distilled.told(req.sort))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => get_user_impersonation_tokens_link(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)

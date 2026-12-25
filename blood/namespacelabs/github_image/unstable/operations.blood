@@ -34,6 +34,7 @@ pub fn list_base_images(req: ListBaseImagesRequest) -> ListBaseImagesResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Namespacelabs.ListBaseImages", method: "ImageService/ListBaseImages", system: "namespacelabs-api", attributes: [("url.template", .Str("/namespace.cloud.github.v1beta.ImageService/ListBaseImages"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_base_images_match(f) }, { res, mode => distilled.json_body<ListBaseImagesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

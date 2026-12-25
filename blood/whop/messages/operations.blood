@@ -48,6 +48,7 @@ pub fn create_message(req: CreateMessageRequest) -> ChatMessage
     headers.push(("Idempotency-Key", distilled.idempotency_key(req.idempotency_key)?))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "Whop.CreateMessage", method: "Messages/CreateMessage", system: "whop-api", attributes: [("url.template", .Str("/messages"))] })
+    if distilled.Telemetry.verbose() { op.tell([("Idempotency-Key", distilled.told(req.idempotency_key))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_message_match(f) }, { res, mode => distilled.json_body<ChatMessage>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -74,6 +75,7 @@ pub fn delete_message(req: DeleteMessageRequest) -> ()
     distilled.push_label(mut target, "id", req.id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Whop.DeleteMessage", method: "Messages/DeleteMessage", system: "whop-api", attributes: [("url.template", .Str("/messages/{id}")), ("whop.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_message_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -101,6 +103,7 @@ pub fn get_message(req: GetMessageRequest) -> ChatMessage
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Whop.GetMessage", method: "Messages/GetMessage", system: "whop-api", attributes: [("url.template", .Str("/messages/{id}")), ("whop.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("include_replying_to_message", distilled.told(req.include_replying_to_message))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_message_match(f) }, { res, mode => distilled.json_body<ChatMessage>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -135,6 +138,7 @@ pub fn list_message_reactions(req: ListMessageReactionsRequest) -> ListMessageRe
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Whop.ListMessageReactions", method: "Messages/ListMessageReactions", system: "whop-api", attributes: [("url.template", .Str("/messages/{id}/reactions")), ("whop.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("first", distilled.told(req.first)), ("after", distilled.told(req.after)), ("last", distilled.told(req.last)), ("before", distilled.told(req.before)), ("emoji", distilled.told(req.emoji))], [], [], []) }
     match move distilled.execute(op, to, call, { f => whop.api_match(f) }, { res, mode => distilled.json_body<ListMessageReactionsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail whop.api_error(found.id, failure)
@@ -252,6 +256,7 @@ pub fn list_messages(req: ListMessagesRequest) -> ListMessagesResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Whop.ListMessages", method: "Messages/ListMessages", system: "whop-api", attributes: [("url.template", .Str("/messages"))] })
+    if distilled.Telemetry.verbose() { op.tell([("channel_id", distilled.to_value(req.channel_id)), ("replying_to_message_id", distilled.told(req.replying_to_message_id)), ("pinned", distilled.told(req.pinned)), ("include_deleted", distilled.told(req.include_deleted)), ("include_replying_to_message", distilled.told(req.include_replying_to_message)), ("created_after", distilled.told(req.created_after)), ("created_before", distilled.told(req.created_before)), ("updated_after", distilled.told(req.updated_after)), ("before_message_id", distilled.told(req.before_message_id)), ("after_message_id", distilled.told(req.after_message_id)), ("around_message_id", distilled.told(req.around_message_id)), ("around_timestamp", distilled.told(req.around_timestamp)), ("order", distilled.told(req.order)), ("direction", distilled.told(req.direction)), ("first", distilled.told(req.first)), ("after", distilled.told(req.after)), ("last", distilled.told(req.last)), ("before", distilled.told(req.before))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_messages_match(f) }, { res, mode => distilled.json_body<ListMessagesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -316,6 +321,7 @@ pub fn pin_message(req: PinMessageRequest) -> ChatMessage
     headers.push(("Idempotency-Key", distilled.idempotency_key(req.idempotency_key)?))
     let call = distilled.Call { method: http.Method.Post, target, headers }
     let op = described(distilled.Operation { name: "Whop.PinMessage", method: "Messages/PinMessage", system: "whop-api", attributes: [("url.template", .Str("/messages/{id}/pin")), ("whop.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("Idempotency-Key", distilled.told(req.idempotency_key))], [], [], []) }
     match move distilled.execute(op, to, call, { f => pin_message_match(f) }, { res, mode => distilled.json_body<ChatMessage>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -351,6 +357,7 @@ pub fn react_to_message(req: ReactToMessageRequest) -> ChatMessage
     headers.push(("Idempotency-Key", distilled.idempotency_key(req.idempotency_key)?))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "Whop.ReactToMessage", method: "Messages/ReactToMessage", system: "whop-api", attributes: [("url.template", .Str("/messages/{id}/react")), ("whop.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("Idempotency-Key", distilled.told(req.idempotency_key))], [], [], []) }
     match move distilled.execute(op, to, call, { f => react_to_message_match(f) }, { res, mode => distilled.json_body<ChatMessage>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -430,6 +437,7 @@ pub fn search_messages(req: SearchMessagesRequest) -> SearchMessagesResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Whop.SearchMessages", method: "Messages/SearchMessages", system: "whop-api", attributes: [("url.template", .Str("/messages/search"))] })
+    if distilled.Telemetry.verbose() { op.tell([("kind", distilled.told(req.kind)), ("query", distilled.told(req.query)), ("account_id", distilled.told(req.account_id)), ("experience_id", distilled.told(req.experience_id)), ("channel_id", distilled.told(req.channel_id)), ("author_user_id", distilled.told(req.author_user_id)), ("mentioned_user_ids", distilled.told(req.mentioned_user_ids)), ("content_types", distilled.told(req.content_types)), ("pinned", distilled.told(req.pinned)), ("message_type", distilled.told(req.message_type)), ("created_after", distilled.told(req.created_after)), ("created_before", distilled.told(req.created_before)), ("order", distilled.told(req.order)), ("direction", distilled.told(req.direction)), ("first", distilled.told(req.first)), ("after", distilled.told(req.after))], [], [], []) }
     match move distilled.execute(op, to, call, { f => search_messages_match(f) }, { res, mode => distilled.json_body<SearchMessagesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -494,6 +502,7 @@ pub fn unpin_message(req: UnpinMessageRequest) -> ChatMessage
     headers.push(("Idempotency-Key", distilled.idempotency_key(req.idempotency_key)?))
     let call = distilled.Call { method: http.Method.Post, target, headers }
     let op = described(distilled.Operation { name: "Whop.UnpinMessage", method: "Messages/UnpinMessage", system: "whop-api", attributes: [("url.template", .Str("/messages/{id}/unpin")), ("whop.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("Idempotency-Key", distilled.told(req.idempotency_key))], [], [], []) }
     match move distilled.execute(op, to, call, { f => unpin_message_match(f) }, { res, mode => distilled.json_body<ChatMessage>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -529,6 +538,7 @@ pub fn unreact_to_message(req: UnreactToMessageRequest) -> ChatMessage
     headers.push(("Idempotency-Key", distilled.idempotency_key(req.idempotency_key)?))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "Whop.UnreactToMessage", method: "Messages/UnreactToMessage", system: "whop-api", attributes: [("url.template", .Str("/messages/{id}/unreact")), ("whop.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("Idempotency-Key", distilled.told(req.idempotency_key))], [], [], []) }
     match move distilled.execute(op, to, call, { f => unreact_to_message_match(f) }, { res, mode => distilled.json_body<ChatMessage>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -563,6 +573,7 @@ pub fn update_message(req: UpdateMessageRequest) -> ChatMessage
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Whop.UpdateMessage", method: "Messages/UpdateMessage", system: "whop-api", attributes: [("url.template", .Str("/messages/{id}")), ("whop.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_message_match(f) }, { res, mode => distilled.json_body<ChatMessage>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -595,6 +606,7 @@ pub fn vote_on_message(req: VoteOnMessageRequest) -> ChatMessage
     headers.push(("Idempotency-Key", distilled.idempotency_key(req.idempotency_key)?))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "Whop.VoteOnMessage", method: "Messages/VoteOnMessage", system: "whop-api", attributes: [("url.template", .Str("/messages/{id}/vote")), ("whop.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("Idempotency-Key", distilled.told(req.idempotency_key))], [], [], []) }
     match move distilled.execute(op, to, call, { f => vote_on_message_match(f) }, { res, mode => distilled.json_body<ChatMessage>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

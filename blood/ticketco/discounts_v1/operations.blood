@@ -31,6 +31,7 @@ pub fn apply_discount(req: ApplyDiscountRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Ticketco.ApplyDiscount", method: "DiscountsV1/ApplyDiscount", system: "ticketco-api", attributes: [("url.template", .Str("/discounts/v1/{account_id}/{discount_id}/apply")), ("ticketco.account_id", .Str(req.account_id.clone())), ("ticketco.discount_id", .Str(req.discount_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("discount_id", distilled.to_value(req.discount_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => apply_discount_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -58,6 +59,7 @@ pub fn get_discount(req: GetDiscountRequest) -> Discount
     distilled.push_label(mut target, "discount_id", req.discount_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Ticketco.GetDiscount", method: "DiscountsV1/GetDiscount", system: "ticketco-api", attributes: [("url.template", .Str("/discounts/v1/{account_id}/{discount_id}")), ("ticketco.account_id", .Str(req.account_id.clone())), ("ticketco.discount_id", .Str(req.discount_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("discount_id", distilled.to_value(req.discount_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_discount_match(f) }, { res, mode => distilled.json_body<Discount>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -86,6 +88,7 @@ pub fn get_discount_usage(req: GetDiscountUsageRequest) -> DiscountUsage
     target.push("/usage")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Ticketco.GetDiscountUsage", method: "DiscountsV1/GetDiscountUsage", system: "ticketco-api", attributes: [("url.template", .Str("/discounts/v1/{account_id}/{discount_id}/usage")), ("ticketco.account_id", .Str(req.account_id.clone())), ("ticketco.discount_id", .Str(req.discount_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("discount_id", distilled.to_value(req.discount_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_discount_usage_match(f) }, { res, mode => distilled.json_body<DiscountUsage>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -128,6 +131,7 @@ pub fn list_discounts(req: ListDiscountsRequest) -> Discounts
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Ticketco.ListDiscounts", method: "DiscountsV1/ListDiscounts", system: "ticketco-api", attributes: [("url.template", .Str("/discounts/v1/{account_id}")), ("ticketco.account_id", .Str(req.account_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("filter[code]", distilled.told(req.filter_code_)), ("filter[from]", distilled.told(req.filter_from_)), ("filter[to]", distilled.told(req.filter_to_)), ("filter[product_ids][]", distilled.told(req.filter_product_ids_)), ("page", distilled.told(req.page)), ("per_page", distilled.told(req.per_page))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_discounts_match(f) }, { res, mode => distilled.json_body<Discounts>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -166,6 +170,7 @@ pub fn release_discount(req: ReleaseDiscountRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Ticketco.ReleaseDiscount", method: "DiscountsV1/ReleaseDiscount", system: "ticketco-api", attributes: [("url.template", .Str("/discounts/v1/{account_id}/{discount_id}/release")), ("ticketco.account_id", .Str(req.account_id.clone())), ("ticketco.discount_id", .Str(req.discount_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("discount_id", distilled.to_value(req.discount_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => release_discount_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

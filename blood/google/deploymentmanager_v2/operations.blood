@@ -36,6 +36,7 @@ pub fn cancel_preview_deployments(req: CancelPreviewDeploymentsRequest) -> Opera
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Deploymentmanager.CancelPreviewDeployments", method: "deploymentmanager/CancelPreviewDeployments", system: "gcp-api", attributes: [("gcp.client.service", .Str("deploymentmanager")), ("url.template", .Str("deploymentmanager/v2/projects/{project}/global/deployments/{deployment}/cancelPreview")), ("gcp.deployment", .Str(req.deployment.clone())), ("gcp.project", .Str(req.project.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("deployment", distilled.to_value(req.deployment)), ("project", distilled.to_value(req.project))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cancel_preview_deployments_match(f) }, { res, mode => distilled.json_body<Operation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -76,6 +77,7 @@ pub fn delete_deployments(req: DeleteDeploymentsRequest) -> Operation
     }
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Deploymentmanager.DeleteDeployments", method: "deploymentmanager/DeleteDeployments", system: "gcp-api", attributes: [("gcp.client.service", .Str("deploymentmanager")), ("url.template", .Str("deploymentmanager/v2/projects/{project}/global/deployments/{deployment}")), ("gcp.project", .Str(req.project.clone())), ("gcp.deployment", .Str(req.deployment.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("project", distilled.to_value(req.project)), ("deployment", distilled.to_value(req.deployment)), ("deletePolicy", distilled.told(req.delete_policy)), ("header.bypassBillingFilter", distilled.told(req.header_bypass_billing_filter))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_deployments_match(f) }, { res, mode => distilled.json_body<Operation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -111,6 +113,7 @@ pub fn get_deployments(req: GetDeploymentsRequest) -> Deployment
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Deploymentmanager.GetDeployments", method: "deploymentmanager/GetDeployments", system: "gcp-api", attributes: [("gcp.client.service", .Str("deploymentmanager")), ("url.template", .Str("deploymentmanager/v2/projects/{project}/global/deployments/{deployment}")), ("gcp.project", .Str(req.project.clone())), ("gcp.deployment", .Str(req.deployment.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("project", distilled.to_value(req.project)), ("header.bypassBillingFilter", distilled.told(req.header_bypass_billing_filter)), ("deployment", distilled.to_value(req.deployment))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_deployments_match(f) }, { res, mode => distilled.json_body<Deployment>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -149,6 +152,7 @@ pub fn get_iam_policy_deployments(req: GetIamPolicyDeploymentsRequest) -> Policy
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Deploymentmanager.GetIamPolicyDeployments", method: "deploymentmanager/GetIamPolicyDeployments", system: "gcp-api", attributes: [("gcp.client.service", .Str("deploymentmanager")), ("url.template", .Str("deploymentmanager/v2/projects/{project}/global/deployments/{resource}/getIamPolicy")), ("gcp.resource", .Str(req.resource.clone())), ("gcp.project", .Str(req.project.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("header.bypassBillingFilter", distilled.told(req.header_bypass_billing_filter)), ("optionsRequestedPolicyVersion", distilled.told(req.options_requested_policy_version)), ("resource", distilled.to_value(req.resource)), ("project", distilled.to_value(req.project))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_iam_policy_deployments_match(f) }, { res, mode => distilled.json_body<Policy>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -184,6 +188,7 @@ pub fn get_manifests(req: GetManifestsRequest) -> Manifest
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Deploymentmanager.GetManifests", method: "deploymentmanager/GetManifests", system: "gcp-api", attributes: [("gcp.client.service", .Str("deploymentmanager")), ("url.template", .Str("deploymentmanager/v2/projects/{project}/global/deployments/{deployment}/manifests/{manifest}")), ("gcp.manifest", .Str(req.manifest.clone())), ("gcp.project", .Str(req.project.clone())), ("gcp.deployment", .Str(req.deployment.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("manifest", distilled.to_value(req.manifest)), ("project", distilled.to_value(req.project)), ("deployment", distilled.to_value(req.deployment)), ("header.bypassBillingFilter", distilled.told(req.header_bypass_billing_filter))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_manifests_match(f) }, { res, mode => distilled.json_body<Manifest>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -217,6 +222,7 @@ pub fn get_operations(req: GetOperationsRequest) -> Operation
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Deploymentmanager.GetOperations", method: "deploymentmanager/GetOperations", system: "gcp-api", attributes: [("gcp.client.service", .Str("deploymentmanager")), ("url.template", .Str("deploymentmanager/v2/projects/{project}/global/operations/{operation}")), ("gcp.operation", .Str(req.operation.clone())), ("gcp.project", .Str(req.project.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("operation", distilled.to_value(req.operation)), ("project", distilled.to_value(req.project)), ("header.bypassBillingFilter", distilled.told(req.header_bypass_billing_filter))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_operations_match(f) }, { res, mode => distilled.json_body<Operation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -252,6 +258,7 @@ pub fn get_resources(req: GetResourcesRequest) -> Resource
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Deploymentmanager.GetResources", method: "deploymentmanager/GetResources", system: "gcp-api", attributes: [("gcp.client.service", .Str("deploymentmanager")), ("url.template", .Str("deploymentmanager/v2/projects/{project}/global/deployments/{deployment}/resources/{resource}")), ("gcp.project", .Str(req.project.clone())), ("gcp.resource", .Str(req.resource.clone())), ("gcp.deployment", .Str(req.deployment.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("header.bypassBillingFilter", distilled.told(req.header_bypass_billing_filter)), ("project", distilled.to_value(req.project)), ("resource", distilled.to_value(req.resource)), ("deployment", distilled.to_value(req.deployment))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_resources_match(f) }, { res, mode => distilled.json_body<Resource>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -309,6 +316,7 @@ pub fn insert_deployments(req: InsertDeploymentsRequest) -> Operation
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Deploymentmanager.InsertDeployments", method: "deploymentmanager/InsertDeployments", system: "gcp-api", attributes: [("gcp.client.service", .Str("deploymentmanager")), ("url.template", .Str("deploymentmanager/v2/projects/{project}/global/deployments")), ("gcp.project", .Str(req.project.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("preview", distilled.told(req.preview)), ("createPolicy", distilled.told(req.create_policy)), ("header.bypassBillingFilter", distilled.told(req.header_bypass_billing_filter)), ("project", distilled.to_value(req.project))], [], [], []) }
     match move distilled.execute(op, to, call, { f => insert_deployments_match(f) }, { res, mode => distilled.json_body<Operation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -352,6 +360,7 @@ pub fn list_deployments(req: ListDeploymentsRequest) -> DeploymentsListResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Deploymentmanager.ListDeployments", method: "deploymentmanager/ListDeployments", system: "gcp-api", attributes: [("gcp.client.service", .Str("deploymentmanager")), ("url.template", .Str("deploymentmanager/v2/projects/{project}/global/deployments")), ("gcp.project", .Str(req.project.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("orderBy", distilled.told(req.order_by)), ("pageToken", distilled.told(req.page_token)), ("filter", distilled.told(req.filter)), ("project", distilled.to_value(req.project)), ("maxResults", distilled.told(req.max_results))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_deployments_match(f) }, { res, mode => distilled.json_body<DeploymentsListResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -411,6 +420,7 @@ pub fn list_manifests(req: ListManifestsRequest) -> ManifestsListResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Deploymentmanager.ListManifests", method: "deploymentmanager/ListManifests", system: "gcp-api", attributes: [("gcp.client.service", .Str("deploymentmanager")), ("url.template", .Str("deploymentmanager/v2/projects/{project}/global/deployments/{deployment}/manifests")), ("gcp.deployment", .Str(req.deployment.clone())), ("gcp.project", .Str(req.project.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("deployment", distilled.to_value(req.deployment)), ("maxResults", distilled.told(req.max_results)), ("orderBy", distilled.told(req.order_by)), ("pageToken", distilled.told(req.page_token)), ("project", distilled.to_value(req.project)), ("filter", distilled.told(req.filter))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_manifests_match(f) }, { res, mode => distilled.json_body<ManifestsListResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -468,6 +478,7 @@ pub fn list_operations(req: ListOperationsRequest) -> OperationsListResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Deploymentmanager.ListOperations", method: "deploymentmanager/ListOperations", system: "gcp-api", attributes: [("gcp.client.service", .Str("deploymentmanager")), ("url.template", .Str("deploymentmanager/v2/projects/{project}/global/operations")), ("gcp.project", .Str(req.project.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("pageToken", distilled.told(req.page_token)), ("maxResults", distilled.told(req.max_results)), ("project", distilled.to_value(req.project)), ("filter", distilled.told(req.filter)), ("orderBy", distilled.told(req.order_by))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_operations_match(f) }, { res, mode => distilled.json_body<OperationsListResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -527,6 +538,7 @@ pub fn list_resources(req: ListResourcesRequest) -> ResourcesListResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Deploymentmanager.ListResources", method: "deploymentmanager/ListResources", system: "gcp-api", attributes: [("gcp.client.service", .Str("deploymentmanager")), ("url.template", .Str("deploymentmanager/v2/projects/{project}/global/deployments/{deployment}/resources")), ("gcp.deployment", .Str(req.deployment.clone())), ("gcp.project", .Str(req.project.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("filter", distilled.told(req.filter)), ("orderBy", distilled.told(req.order_by)), ("deployment", distilled.to_value(req.deployment)), ("maxResults", distilled.told(req.max_results)), ("project", distilled.to_value(req.project)), ("pageToken", distilled.told(req.page_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_resources_match(f) }, { res, mode => distilled.json_body<ResourcesListResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -584,6 +596,7 @@ pub fn list_types(req: ListTypesRequest) -> TypesListResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Deploymentmanager.ListTypes", method: "deploymentmanager/ListTypes", system: "gcp-api", attributes: [("gcp.client.service", .Str("deploymentmanager")), ("url.template", .Str("deploymentmanager/v2/projects/{project}/global/types")), ("gcp.project", .Str(req.project.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("maxResults", distilled.told(req.max_results)), ("project", distilled.to_value(req.project)), ("pageToken", distilled.told(req.page_token)), ("filter", distilled.told(req.filter)), ("orderBy", distilled.told(req.order_by))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_types_match(f) }, { res, mode => distilled.json_body<TypesListResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -661,6 +674,7 @@ pub fn patch_deployments(req: PatchDeploymentsRequest) -> Operation
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Deploymentmanager.PatchDeployments", method: "deploymentmanager/PatchDeployments", system: "gcp-api", attributes: [("gcp.client.service", .Str("deploymentmanager")), ("url.template", .Str("deploymentmanager/v2/projects/{project}/global/deployments/{deployment}")), ("gcp.project", .Str(req.project.clone())), ("gcp.deployment", .Str(req.deployment.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("project", distilled.to_value(req.project)), ("deletePolicy", distilled.told(req.delete_policy)), ("createPolicy", distilled.told(req.create_policy)), ("preview", distilled.told(req.preview)), ("header.bypassBillingFilter", distilled.told(req.header_bypass_billing_filter)), ("deployment", distilled.to_value(req.deployment))], [], [], []) }
     match move distilled.execute(op, to, call, { f => patch_deployments_match(f) }, { res, mode => distilled.json_body<Operation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -705,6 +719,7 @@ pub fn set_iam_policy_deployments(req: SetIamPolicyDeploymentsRequest) -> Policy
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Deploymentmanager.SetIamPolicyDeployments", method: "deploymentmanager/SetIamPolicyDeployments", system: "gcp-api", attributes: [("gcp.client.service", .Str("deploymentmanager")), ("url.template", .Str("deploymentmanager/v2/projects/{project}/global/deployments/{resource}/setIamPolicy")), ("gcp.resource", .Str(req.resource.clone())), ("gcp.project", .Str(req.project.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("resource", distilled.to_value(req.resource)), ("project", distilled.to_value(req.project))], [], [], []) }
     match move distilled.execute(op, to, call, { f => set_iam_policy_deployments_match(f) }, { res, mode => distilled.json_body<Policy>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -747,6 +762,7 @@ pub fn stop_deployments(req: StopDeploymentsRequest) -> Operation
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Deploymentmanager.StopDeployments", method: "deploymentmanager/StopDeployments", system: "gcp-api", attributes: [("gcp.client.service", .Str("deploymentmanager")), ("url.template", .Str("deploymentmanager/v2/projects/{project}/global/deployments/{deployment}/stop")), ("gcp.project", .Str(req.project.clone())), ("gcp.deployment", .Str(req.deployment.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("project", distilled.to_value(req.project)), ("deployment", distilled.to_value(req.deployment))], [], [], []) }
     match move distilled.execute(op, to, call, { f => stop_deployments_match(f) }, { res, mode => distilled.json_body<Operation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -791,6 +807,7 @@ pub fn test_iam_permissions_deployments(req: TestIamPermissionsDeploymentsReques
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Deploymentmanager.TestIamPermissionsDeployments", method: "deploymentmanager/TestIamPermissionsDeployments", system: "gcp-api", attributes: [("gcp.client.service", .Str("deploymentmanager")), ("url.template", .Str("deploymentmanager/v2/projects/{project}/global/deployments/{resource}/testIamPermissions")), ("gcp.resource", .Str(req.resource.clone())), ("gcp.project", .Str(req.project.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("resource", distilled.to_value(req.resource)), ("project", distilled.to_value(req.project)), ("header.bypassBillingFilter", distilled.told(req.header_bypass_billing_filter))], [], [], []) }
     match move distilled.execute(op, to, call, { f => test_iam_permissions_deployments_match(f) }, { res, mode => distilled.json_body<TestPermissionsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -854,6 +871,7 @@ pub fn update_deployments(req: UpdateDeploymentsRequest) -> Operation
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Deploymentmanager.UpdateDeployments", method: "deploymentmanager/UpdateDeployments", system: "gcp-api", attributes: [("gcp.client.service", .Str("deploymentmanager")), ("url.template", .Str("deploymentmanager/v2/projects/{project}/global/deployments/{deployment}")), ("gcp.project", .Str(req.project.clone())), ("gcp.deployment", .Str(req.deployment.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("project", distilled.to_value(req.project)), ("header.bypassBillingFilter", distilled.told(req.header_bypass_billing_filter)), ("preview", distilled.told(req.preview)), ("deployment", distilled.to_value(req.deployment)), ("createPolicy", distilled.told(req.create_policy)), ("deletePolicy", distilled.told(req.delete_policy))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_deployments_match(f) }, { res, mode => distilled.json_body<Operation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

@@ -39,6 +39,7 @@ pub fn lookup_current_conditions(req: LookupCurrentConditionsRequest) -> LookupC
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Airquality.LookupCurrentConditions", method: "airquality/LookupCurrentConditions", system: "gcp-api", attributes: [("gcp.client.service", .Str("airquality")), ("url.template", .Str("v1/currentConditions:lookup"))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields))], [], [], []) }
     match move distilled.execute(op, to, call, { f => lookup_current_conditions_match(f) }, { res, mode => distilled.json_body<LookupCurrentConditionsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -85,6 +86,7 @@ pub fn lookup_forecast(req: LookupForecastRequest) -> LookupForecastResponse
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Airquality.LookupForecast", method: "airquality/LookupForecast", system: "gcp-api", attributes: [("gcp.client.service", .Str("airquality")), ("url.template", .Str("v1/forecast:lookup"))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields))], [], [], []) }
     match move distilled.execute(op, to, call, { f => lookup_forecast_match(f) }, { res, mode => distilled.json_body<LookupForecastResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -126,6 +128,7 @@ pub fn lookup_heatmap_tile_map_types_heatmap_tiles(req: LookupHeatmapTileMapType
     distilled.set_fact(mut facts, "gcp.y", .Int(req.y))
     distilled.set_fact(mut facts, "gcp.zoom", .Int(req.zoom))
     let op = described(distilled.Operation { name: "Airquality.LookupHeatmapTileMapTypesHeatmapTiles", method: "airquality/LookupHeatmapTileMapTypesHeatmapTiles", system: "gcp-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("mapType", distilled.to_value(req.map_type)), ("x", distilled.to_value(req.x)), ("y", distilled.to_value(req.y)), ("zoom", distilled.to_value(req.zoom))], [], [], []) }
     match move distilled.execute(op, to, call, { f => lookup_heatmap_tile_map_types_heatmap_tiles_match(f) }, { res, mode => distilled.json_body<HttpBody>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -171,6 +174,7 @@ pub fn lookup_history(req: LookupHistoryRequest) -> LookupHistoryResponse
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Airquality.LookupHistory", method: "airquality/LookupHistory", system: "gcp-api", attributes: [("gcp.client.service", .Str("airquality")), ("url.template", .Str("v1/history:lookup"))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields))], [], [], []) }
     match move distilled.execute(op, to, call, { f => lookup_history_match(f) }, { res, mode => distilled.json_body<LookupHistoryResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

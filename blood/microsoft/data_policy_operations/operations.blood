@@ -28,6 +28,7 @@ pub fn create_data_policy_operation(req: CreateDataPolicyOperationRequest) -> Cr
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "MicrosoftGraph.CreateDataPolicyOperation", method: "DataPolicyOperations/CreateDataPolicyOperation", system: "microsoft-graph-api", attributes: [("url.template", .Str("/dataPolicyOperations"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { res, mode => distilled.json_body<CreateDataPolicyOperationResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -47,6 +48,7 @@ pub fn delete_data_policy_operation(req: DeleteDataPolicyOperationRequest) -> ()
     }
     let call = distilled.Call { method: http.Method.Delete, target, headers }
     let op = described(distilled.Operation { name: "MicrosoftGraph.DeleteDataPolicyOperation", method: "DataPolicyOperations/DeleteDataPolicyOperation", system: "microsoft-graph-api", attributes: [("url.template", .Str("/dataPolicyOperations/{dataPolicyOperationId}")), ("microsoft_graph.data_policy_operation_id", .Str(req.data_policy_operation_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("dataPolicyOperationId", distilled.to_value(req.data_policy_operation_id)), ("If-Match", distilled.told(req.if_match))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -67,6 +69,7 @@ pub fn get_count(req: GetCountRequest) -> ()
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "MicrosoftGraph.GetCount", method: "DataPolicyOperations/GetCount", system: "microsoft-graph-api", attributes: [("url.template", .Str("/dataPolicyOperations/$$count"))] })
+    if distilled.Telemetry.verbose() { op.tell([("$$search", distilled.told(req.search)), ("$$filter", distilled.told(req.filter))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -92,6 +95,7 @@ pub fn get_data_policy_operation(req: GetDataPolicyOperationRequest) -> GetDataP
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "MicrosoftGraph.GetDataPolicyOperation", method: "DataPolicyOperations/GetDataPolicyOperation", system: "microsoft-graph-api", attributes: [("url.template", .Str("/dataPolicyOperations/{dataPolicyOperationId}")), ("microsoft_graph.data_policy_operation_id", .Str(req.data_policy_operation_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("dataPolicyOperationId", distilled.to_value(req.data_policy_operation_id)), ("$$select", distilled.told(req.select)), ("$$expand", distilled.told(req.expand))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { res, mode => distilled.json_body<GetDataPolicyOperationResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -137,6 +141,7 @@ pub fn list_data_policy_operation(req: ListDataPolicyOperationRequest) -> ListDa
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "")? }
     let op = described(distilled.Operation { name: "MicrosoftGraph.ListDataPolicyOperation", method: "DataPolicyOperations/ListDataPolicyOperation", system: "microsoft-graph-api", attributes: [("url.template", .Str("/dataPolicyOperations"))] })
+    if distilled.Telemetry.verbose() { op.tell([("$$top", distilled.told(req.top)), ("$$skip", distilled.told(req.skip)), ("$$search", distilled.told(req.search)), ("$$filter", distilled.told(req.filter)), ("$$count", distilled.told(req.count)), ("$$orderby", distilled.told(req.orderby)), ("$$select", distilled.told(req.select)), ("$$expand", distilled.told(req.expand)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { res, mode => distilled.json_body<ListDataPolicyOperationResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -199,6 +204,7 @@ pub fn update_data_policy_operation(req: UpdateDataPolicyOperationRequest) -> Up
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "MicrosoftGraph.UpdateDataPolicyOperation", method: "DataPolicyOperations/UpdateDataPolicyOperation", system: "microsoft-graph-api", attributes: [("url.template", .Str("/dataPolicyOperations/{dataPolicyOperationId}")), ("microsoft_graph.data_policy_operation_id", .Str(req.data_policy_operation_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("dataPolicyOperationId", distilled.to_value(req.data_policy_operation_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { res, mode => distilled.json_body<UpdateDataPolicyOperationResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)

@@ -34,6 +34,7 @@ pub fn appeal_ad(req: AppealAdRequest) -> Ad
     headers.push(("Idempotency-Key", distilled.idempotency_key(req.idempotency_key)?))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "Whop.AppealAd", method: "Ads/AppealAd", system: "whop-api", attributes: [("url.template", .Str("/ads/{id}/appeal")), ("whop.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("Idempotency-Key", distilled.told(req.idempotency_key))], [], [], []) }
     match move distilled.execute(op, to, call, { f => appeal_ad_match(f) }, { res, mode => distilled.json_body<Ad>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -64,6 +65,7 @@ pub fn approve_ad(req: ApproveAdRequest) -> Ad
     headers.push(("Idempotency-Key", distilled.idempotency_key(req.idempotency_key)?))
     let call = distilled.Call { method: http.Method.Post, target, headers }
     let op = described(distilled.Operation { name: "Whop.ApproveAd", method: "Ads/ApproveAd", system: "whop-api", attributes: [("url.template", .Str("/ads/{id}/approve")), ("whop.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("Idempotency-Key", distilled.told(req.idempotency_key))], [], [], []) }
     match move distilled.execute(op, to, call, { f => approve_ad_match(f) }, { res, mode => distilled.json_body<Ad>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -109,6 +111,7 @@ pub fn create_ad(req: CreateAdRequest) -> Ad
     headers.push(("Idempotency-Key", distilled.idempotency_key(req.idempotency_key)?))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "Whop.CreateAd", method: "Ads/CreateAd", system: "whop-api", attributes: [("url.template", .Str("/ads"))] })
+    if distilled.Telemetry.verbose() { op.tell([("Idempotency-Key", distilled.told(req.idempotency_key))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_ad_match(f) }, { res, mode => distilled.json_body<Ad>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -162,6 +165,7 @@ pub fn create_ad_stats(req: CreateAdStatsRequest) -> AdStat
     headers.push(("Idempotency-Key", distilled.idempotency_key(req.idempotency_key)?))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "Whop.CreateAdStats", method: "Ads/CreateAdStats", system: "whop-api", attributes: [("url.template", .Str("/ad_stats"))] })
+    if distilled.Telemetry.verbose() { op.tell([("Idempotency-Key", distilled.told(req.idempotency_key))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_ad_stats_match(f) }, { res, mode => distilled.json_body<AdStat>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -200,6 +204,7 @@ pub fn decline_ad(req: DeclineAdRequest) -> Ad
     headers.push(("Idempotency-Key", distilled.idempotency_key(req.idempotency_key)?))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "Whop.DeclineAd", method: "Ads/DeclineAd", system: "whop-api", attributes: [("url.template", .Str("/ads/{id}/decline")), ("whop.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("Idempotency-Key", distilled.told(req.idempotency_key))], [], [], []) }
     match move distilled.execute(op, to, call, { f => decline_ad_match(f) }, { res, mode => distilled.json_body<Ad>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -225,6 +230,7 @@ pub fn delete_ad(req: DeleteAdRequest) -> DeleteAdResponse
     distilled.push_label(mut target, "id", req.id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Whop.DeleteAd", method: "Ads/DeleteAd", system: "whop-api", attributes: [("url.template", .Str("/ads/{id}")), ("whop.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_ad_match(f) }, { res, mode => distilled.json_body<DeleteAdResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -261,6 +267,7 @@ pub fn duplicate_ad(req: DuplicateAdRequest) -> DuplicateAdResponse
     headers.push(("Idempotency-Key", distilled.idempotency_key(req.idempotency_key)?))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "Whop.DuplicateAd", method: "Ads/DuplicateAd", system: "whop-api", attributes: [("url.template", .Str("/ads/{id}/duplicate")), ("whop.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("Idempotency-Key", distilled.told(req.idempotency_key))], [], [], []) }
     match move distilled.execute(op, to, call, { f => duplicate_ad_match(f) }, { res, mode => distilled.json_body<DuplicateAdResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -298,6 +305,7 @@ pub fn get_ad(req: GetAdRequest) -> Ad
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Whop.GetAd", method: "Ads/GetAd", system: "whop-api", attributes: [("url.template", .Str("/ads/{id}")), ("whop.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("stats_from", distilled.told(req.stats_from)), ("stats_to", distilled.told(req.stats_to)), ("time_zone", distilled.told(req.time_zone)), ("attribution_model", distilled.told(req.attribution_model))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_ad_match(f) }, { res, mode => distilled.json_body<Ad>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -380,6 +388,7 @@ pub fn list_ads(req: ListAdsRequest) -> ListAdsResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Whop.ListAds", method: "Ads/ListAds", system: "whop-api", attributes: [("url.template", .Str("/ads"))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.told(req.account_id)), ("ad_campaign_id", distilled.told(req.ad_campaign_id)), ("ad_campaign_ids", distilled.told(req.ad_campaign_ids)), ("ad_group_id", distilled.told(req.ad_group_id)), ("ad_group_ids", distilled.told(req.ad_group_ids)), ("status", distilled.told(req.status)), ("query", distilled.told(req.query)), ("order", distilled.told(req.order)), ("direction", distilled.told(req.direction)), ("created_before", distilled.told(req.created_before)), ("created_after", distilled.told(req.created_after)), ("stats_from", distilled.told(req.stats_from)), ("stats_to", distilled.told(req.stats_to)), ("time_zone", distilled.told(req.time_zone)), ("attribution_model", distilled.told(req.attribution_model)), ("first", distilled.told(req.first)), ("after", distilled.told(req.after)), ("last", distilled.told(req.last)), ("before", distilled.told(req.before)), ("include_total_count", distilled.told(req.include_total_count))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_ads_match(f) }, { res, mode => distilled.json_body<ListAdsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -441,6 +450,7 @@ pub fn pause_ad(req: PauseAdRequest) -> Ad
     headers.push(("Idempotency-Key", distilled.idempotency_key(req.idempotency_key)?))
     let call = distilled.Call { method: http.Method.Post, target, headers }
     let op = described(distilled.Operation { name: "Whop.PauseAd", method: "Ads/PauseAd", system: "whop-api", attributes: [("url.template", .Str("/ads/{id}/pause")), ("whop.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("Idempotency-Key", distilled.told(req.idempotency_key))], [], [], []) }
     match move distilled.execute(op, to, call, { f => pause_ad_match(f) }, { res, mode => distilled.json_body<Ad>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -481,6 +491,7 @@ pub fn report_ad_issues(req: ReportAdIssuesRequest) -> ReportAdIssuesResponse
     headers.push(("Idempotency-Key", distilled.idempotency_key(req.idempotency_key)?))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "Whop.ReportAdIssues", method: "Ads/ReportAdIssues", system: "whop-api", attributes: [("url.template", .Str("/ad_issues"))] })
+    if distilled.Telemetry.verbose() { op.tell([("Idempotency-Key", distilled.told(req.idempotency_key))], [], [], []) }
     match move distilled.execute(op, to, call, { f => report_ad_issues_match(f) }, { res, mode => distilled.json_body<ReportAdIssuesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -511,6 +522,7 @@ pub fn unpause_ad(req: UnpauseAdRequest) -> Ad
     headers.push(("Idempotency-Key", distilled.idempotency_key(req.idempotency_key)?))
     let call = distilled.Call { method: http.Method.Post, target, headers }
     let op = described(distilled.Operation { name: "Whop.UnpauseAd", method: "Ads/UnpauseAd", system: "whop-api", attributes: [("url.template", .Str("/ads/{id}/unpause")), ("whop.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("Idempotency-Key", distilled.told(req.idempotency_key))], [], [], []) }
     match move distilled.execute(op, to, call, { f => unpause_ad_match(f) }, { res, mode => distilled.json_body<Ad>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -543,6 +555,7 @@ pub fn update_ad(req: UpdateAdRequest) -> Ad
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Whop.UpdateAd", method: "Ads/UpdateAd", system: "whop-api", attributes: [("url.template", .Str("/ads/{id}")), ("whop.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => whop.api_match(f) }, { res, mode => distilled.json_body<Ad>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail whop.api_error(found.id, failure)

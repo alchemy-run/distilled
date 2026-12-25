@@ -36,6 +36,7 @@ pub fn clone_receipt_rule_set(req: CloneReceiptRuleSetRequest) -> ()
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "SES.CloneReceiptRuleSet", method: "SES/CloneReceiptRuleSet", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => clone_receipt_rule_set_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -73,6 +74,7 @@ pub fn create_configuration_set(req: CreateConfigurationSetRequest) -> ()
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "SES.CreateConfigurationSet", method: "SES/CreateConfigurationSet", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_configuration_set_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -121,6 +123,7 @@ pub fn create_configuration_set_event_destination(req: CreateConfigurationSetEve
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "SES.CreateConfigurationSetEventDestination", method: "SES/CreateConfigurationSetEventDestination", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_configuration_set_event_destination_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -163,6 +166,7 @@ pub fn create_configuration_set_tracking_options(req: CreateConfigurationSetTrac
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "SES.CreateConfigurationSetTrackingOptions", method: "SES/CreateConfigurationSetTrackingOptions", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_configuration_set_tracking_options_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -208,6 +212,7 @@ pub fn create_custom_verification_email_template(req: CreateCustomVerificationEm
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "SES.CreateCustomVerificationEmailTemplate", method: "SES/CreateCustomVerificationEmailTemplate", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_custom_verification_email_template_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -244,6 +249,7 @@ pub fn create_receipt_filter(req: CreateReceiptFilterRequest) -> ()
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "SES.CreateReceiptFilter", method: "SES/CreateReceiptFilter", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_receipt_filter_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -292,6 +298,7 @@ pub fn create_receipt_rule(req: CreateReceiptRuleRequest) -> ()
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "SES.CreateReceiptRule", method: "SES/CreateReceiptRule", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_receipt_rule_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -334,6 +341,7 @@ pub fn create_receipt_rule_set(req: CreateReceiptRuleSetRequest) -> ()
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "SES.CreateReceiptRuleSet", method: "SES/CreateReceiptRuleSet", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_receipt_rule_set_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -370,6 +378,7 @@ pub fn create_template(req: CreateTemplateRequest) -> ()
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "SES.CreateTemplate", method: "SES/CreateTemplate", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_template_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -403,6 +412,7 @@ pub fn delete_configuration_set(req: DeleteConfigurationSetRequest) -> ()
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "SES.DeleteConfigurationSet", method: "SES/DeleteConfigurationSet", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_configuration_set_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -438,6 +448,7 @@ pub fn delete_configuration_set_event_destination(req: DeleteConfigurationSetEve
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "SES.DeleteConfigurationSetEventDestination", method: "SES/DeleteConfigurationSetEventDestination", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_configuration_set_event_destination_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -475,6 +486,7 @@ pub fn delete_configuration_set_tracking_options(req: DeleteConfigurationSetTrac
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "SES.DeleteConfigurationSetTrackingOptions", method: "SES/DeleteConfigurationSetTrackingOptions", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_configuration_set_tracking_options_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -502,6 +514,7 @@ pub fn delete_custom_verification_email_template(req: DeleteCustomVerificationEm
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "SES.DeleteCustomVerificationEmailTemplate", method: "SES/DeleteCustomVerificationEmailTemplate", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => aws.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail aws.api_error(found.id, failure)
@@ -522,6 +535,7 @@ pub fn delete_identity(req: DeleteIdentityRequest) -> ()
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "SES.DeleteIdentity", method: "SES/DeleteIdentity", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => aws.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail aws.api_error(found.id, failure)
@@ -549,6 +563,7 @@ pub fn delete_identity_policy(req: DeleteIdentityPolicyRequest) -> ()
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "SES.DeleteIdentityPolicy", method: "SES/DeleteIdentityPolicy", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => aws.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail aws.api_error(found.id, failure)
@@ -571,6 +586,7 @@ pub fn delete_receipt_filter(req: DeleteReceiptFilterRequest) -> ()
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "SES.DeleteReceiptFilter", method: "SES/DeleteReceiptFilter", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => aws.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail aws.api_error(found.id, failure)
@@ -600,6 +616,7 @@ pub fn delete_receipt_rule(req: DeleteReceiptRuleRequest) -> ()
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "SES.DeleteReceiptRule", method: "SES/DeleteReceiptRule", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_receipt_rule_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -632,6 +649,7 @@ pub fn delete_receipt_rule_set(req: DeleteReceiptRuleSetRequest) -> ()
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "SES.DeleteReceiptRuleSet", method: "SES/DeleteReceiptRuleSet", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_receipt_rule_set_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -655,6 +673,7 @@ pub fn delete_template(req: DeleteTemplateRequest) -> ()
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "SES.DeleteTemplate", method: "SES/DeleteTemplate", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => aws.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail aws.api_error(found.id, failure)
@@ -675,6 +694,7 @@ pub fn delete_verified_email_address(req: DeleteVerifiedEmailAddressRequest) -> 
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "SES.DeleteVerifiedEmailAddress", method: "SES/DeleteVerifiedEmailAddress", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => aws.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail aws.api_error(found.id, failure)
@@ -696,6 +716,7 @@ pub fn describe_active_receipt_rule_set(req: DescribeActiveReceiptRuleSetRequest
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "SES.DescribeActiveReceiptRuleSet", method: "SES/DescribeActiveReceiptRuleSet", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => aws.api_match(f) }, { res, mode => aws.xml_body<DescribeActiveReceiptRuleSetResponse>(res, ["DescribeActiveReceiptRuleSetResult"]) })? {
         .Done(value) => value
         .Failed { failure, found } => fail aws.api_error(found.id, failure)
@@ -725,6 +746,7 @@ pub fn describe_configuration_set(req: DescribeConfigurationSetRequest) -> Descr
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "SES.DescribeConfigurationSet", method: "SES/DescribeConfigurationSet", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_configuration_set_match(f) }, { res, mode => aws.xml_body<DescribeConfigurationSetResponse>(res, ["DescribeConfigurationSetResult"]) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -759,6 +781,7 @@ pub fn describe_receipt_rule(req: DescribeReceiptRuleRequest) -> DescribeReceipt
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "SES.DescribeReceiptRule", method: "SES/DescribeReceiptRule", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_receipt_rule_match(f) }, { res, mode => aws.xml_body<DescribeReceiptRuleResponse>(res, ["DescribeReceiptRuleResult"]) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -791,6 +814,7 @@ pub fn describe_receipt_rule_set(req: DescribeReceiptRuleSetRequest) -> Describe
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "SES.DescribeReceiptRuleSet", method: "SES/DescribeReceiptRuleSet", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_receipt_rule_set_match(f) }, { res, mode => aws.xml_body<DescribeReceiptRuleSetResponse>(res, ["DescribeReceiptRuleSetResult"]) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -813,6 +837,7 @@ pub fn get_account_sending_enabled(req: GetAccountSendingEnabledRequest) -> GetA
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "SES.GetAccountSendingEnabled", method: "SES/GetAccountSendingEnabled", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => aws.api_match(f) }, { res, mode => aws.xml_body<GetAccountSendingEnabledResponse>(res, ["GetAccountSendingEnabledResult"]) })? {
         .Done(value) => value
         .Failed { failure, found } => fail aws.api_error(found.id, failure)
@@ -842,6 +867,7 @@ pub fn get_custom_verification_email_template(req: GetCustomVerificationEmailTem
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "SES.GetCustomVerificationEmailTemplate", method: "SES/GetCustomVerificationEmailTemplate", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_custom_verification_email_template_match(f) }, { res, mode => aws.xml_body<GetCustomVerificationEmailTemplateResponse>(res, ["GetCustomVerificationEmailTemplateResult"]) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -876,6 +902,7 @@ pub fn get_identity_dkim_attributes(req: GetIdentityDkimAttributesRequest) -> Ge
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "SES.GetIdentityDkimAttributes", method: "SES/GetIdentityDkimAttributes", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => aws.api_match(f) }, { res, mode => aws.xml_body<GetIdentityDkimAttributesResponse>(res, ["GetIdentityDkimAttributesResult"]) })? {
         .Done(value) => value
         .Failed { failure, found } => fail aws.api_error(found.id, failure)
@@ -897,6 +924,7 @@ pub fn get_identity_mail_from_domain_attributes(req: GetIdentityMailFromDomainAt
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "SES.GetIdentityMailFromDomainAttributes", method: "SES/GetIdentityMailFromDomainAttributes", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => aws.api_match(f) }, { res, mode => aws.xml_body<GetIdentityMailFromDomainAttributesResponse>(res, ["GetIdentityMailFromDomainAttributesResult"]) })? {
         .Done(value) => value
         .Failed { failure, found } => fail aws.api_error(found.id, failure)
@@ -921,6 +949,7 @@ pub fn get_identity_notification_attributes(req: GetIdentityNotificationAttribut
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "SES.GetIdentityNotificationAttributes", method: "SES/GetIdentityNotificationAttributes", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => aws.api_match(f) }, { res, mode => aws.xml_body<GetIdentityNotificationAttributesResponse>(res, ["GetIdentityNotificationAttributesResult"]) })? {
         .Done(value) => value
         .Failed { failure, found } => fail aws.api_error(found.id, failure)
@@ -948,6 +977,7 @@ pub fn get_identity_policies(req: GetIdentityPoliciesRequest) -> GetIdentityPoli
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "SES.GetIdentityPolicies", method: "SES/GetIdentityPolicies", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => aws.api_match(f) }, { res, mode => aws.xml_body<GetIdentityPoliciesResponse>(res, ["GetIdentityPoliciesResult"]) })? {
         .Done(value) => value
         .Failed { failure, found } => fail aws.api_error(found.id, failure)
@@ -980,6 +1010,7 @@ pub fn get_identity_verification_attributes(req: GetIdentityVerificationAttribut
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "SES.GetIdentityVerificationAttributes", method: "SES/GetIdentityVerificationAttributes", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => aws.api_match(f) }, { res, mode => aws.xml_body<GetIdentityVerificationAttributesResponse>(res, ["GetIdentityVerificationAttributesResult"]) })? {
         .Done(value) => value
         .Failed { failure, found } => fail aws.api_error(found.id, failure)
@@ -999,6 +1030,7 @@ pub fn get_send_quota(req: GetSendQuotaRequest) -> GetSendQuotaResponse
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "SES.GetSendQuota", method: "SES/GetSendQuota", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => aws.api_match(f) }, { res, mode => aws.xml_body<GetSendQuotaResponse>(res, ["GetSendQuotaResult"]) })? {
         .Done(value) => value
         .Failed { failure, found } => fail aws.api_error(found.id, failure)
@@ -1020,6 +1052,7 @@ pub fn get_send_statistics(req: GetSendStatisticsRequest) -> GetSendStatisticsRe
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "SES.GetSendStatistics", method: "SES/GetSendStatistics", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => aws.api_match(f) }, { res, mode => aws.xml_body<GetSendStatisticsResponse>(res, ["GetSendStatisticsResult"]) })? {
         .Done(value) => value
         .Failed { failure, found } => fail aws.api_error(found.id, failure)
@@ -1047,6 +1080,7 @@ pub fn get_template(req: GetTemplateRequest) -> GetTemplateResponse
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "SES.GetTemplate", method: "SES/GetTemplate", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_template_match(f) }, { res, mode => aws.xml_body<GetTemplateResponse>(res, ["GetTemplateResult"]) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1078,6 +1112,7 @@ pub fn list_configuration_sets(req: ListConfigurationSetsRequest) -> ListConfigu
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "SES.ListConfigurationSets", method: "SES/ListConfigurationSets", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => aws.api_match(f) }, { res, mode => aws.xml_body<ListConfigurationSetsResponse>(res, ["ListConfigurationSetsResult"]) })? {
         .Done(value) => value
         .Failed { failure, found } => fail aws.api_error(found.id, failure)
@@ -1103,6 +1138,7 @@ pub fn list_custom_verification_email_templates(req: ListCustomVerificationEmail
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "SES.ListCustomVerificationEmailTemplates", method: "SES/ListCustomVerificationEmailTemplates", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => aws.api_match(f) }, { res, mode => aws.xml_body<ListCustomVerificationEmailTemplatesResponse>(res, ["ListCustomVerificationEmailTemplatesResult"]) })? {
         .Done(value) => value
         .Failed { failure, found } => fail aws.api_error(found.id, failure)
@@ -1150,6 +1186,7 @@ pub fn list_identities(req: ListIdentitiesRequest) -> ListIdentitiesResponse
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "SES.ListIdentities", method: "SES/ListIdentities", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => aws.api_match(f) }, { res, mode => aws.xml_body<ListIdentitiesResponse>(res, ["ListIdentitiesResult"]) })? {
         .Done(value) => value
         .Failed { failure, found } => fail aws.api_error(found.id, failure)
@@ -1212,6 +1249,7 @@ pub fn list_identity_policies(req: ListIdentityPoliciesRequest) -> ListIdentityP
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "SES.ListIdentityPolicies", method: "SES/ListIdentityPolicies", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => aws.api_match(f) }, { res, mode => aws.xml_body<ListIdentityPoliciesResponse>(res, ["ListIdentityPoliciesResult"]) })? {
         .Done(value) => value
         .Failed { failure, found } => fail aws.api_error(found.id, failure)
@@ -1233,6 +1271,7 @@ pub fn list_receipt_filters(req: ListReceiptFiltersRequest) -> ListReceiptFilter
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "SES.ListReceiptFilters", method: "SES/ListReceiptFilters", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => aws.api_match(f) }, { res, mode => aws.xml_body<ListReceiptFiltersResponse>(res, ["ListReceiptFiltersResult"]) })? {
         .Done(value) => value
         .Failed { failure, found } => fail aws.api_error(found.id, failure)
@@ -1258,6 +1297,7 @@ pub fn list_receipt_rule_sets(req: ListReceiptRuleSetsRequest) -> ListReceiptRul
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "SES.ListReceiptRuleSets", method: "SES/ListReceiptRuleSets", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => aws.api_match(f) }, { res, mode => aws.xml_body<ListReceiptRuleSetsResponse>(res, ["ListReceiptRuleSetsResult"]) })? {
         .Done(value) => value
         .Failed { failure, found } => fail aws.api_error(found.id, failure)
@@ -1279,6 +1319,7 @@ pub fn list_templates(req: ListTemplatesRequest) -> ListTemplatesResponse
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "SES.ListTemplates", method: "SES/ListTemplates", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => aws.api_match(f) }, { res, mode => aws.xml_body<ListTemplatesResponse>(res, ["ListTemplatesResult"]) })? {
         .Done(value) => value
         .Failed { failure, found } => fail aws.api_error(found.id, failure)
@@ -1298,6 +1339,7 @@ pub fn list_verified_email_addresses(req: ListVerifiedEmailAddressesRequest) -> 
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "SES.ListVerifiedEmailAddresses", method: "SES/ListVerifiedEmailAddresses", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => aws.api_match(f) }, { res, mode => aws.xml_body<ListVerifiedEmailAddressesResponse>(res, ["ListVerifiedEmailAddressesResult"]) })? {
         .Done(value) => value
         .Failed { failure, found } => fail aws.api_error(found.id, failure)
@@ -1326,6 +1368,7 @@ pub fn put_configuration_set_delivery_options(req: PutConfigurationSetDeliveryOp
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "SES.PutConfigurationSetDeliveryOptions", method: "SES/PutConfigurationSetDeliveryOptions", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => put_configuration_set_delivery_options_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1363,6 +1406,7 @@ pub fn put_identity_policy(req: PutIdentityPolicyRequest) -> ()
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "SES.PutIdentityPolicy", method: "SES/PutIdentityPolicy", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => put_identity_policy_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1399,6 +1443,7 @@ pub fn reorder_receipt_rule_set(req: ReorderReceiptRuleSetRequest) -> ()
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "SES.ReorderReceiptRuleSet", method: "SES/ReorderReceiptRuleSet", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => reorder_receipt_rule_set_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1437,6 +1482,7 @@ pub fn send_bounce(req: SendBounceRequest) -> SendBounceResponse
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "SES.SendBounce", method: "SES/SendBounce", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => send_bounce_match(f) }, { res, mode => aws.xml_body<SendBounceResponse>(res, ["SendBounceResult"]) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1499,6 +1545,7 @@ pub fn send_bulk_templated_email(req: SendBulkTemplatedEmailRequest) -> SendBulk
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "SES.SendBulkTemplatedEmail", method: "SES/SendBulkTemplatedEmail", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => send_bulk_templated_email_match(f) }, { res, mode => aws.xml_body<SendBulkTemplatedEmailResponse>(res, ["SendBulkTemplatedEmailResult"]) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1548,6 +1595,7 @@ pub fn send_custom_verification_email(req: SendCustomVerificationEmailRequest) -
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "SES.SendCustomVerificationEmail", method: "SES/SendCustomVerificationEmail", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => send_custom_verification_email_match(f) }, { res, mode => aws.xml_body<SendCustomVerificationEmailResponse>(res, ["SendCustomVerificationEmailResult"]) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1614,6 +1662,7 @@ pub fn send_email(req: SendEmailRequest) -> SendEmailResponse
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "SES.SendEmail", method: "SES/SendEmail", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => send_email_match(f) }, { res, mode => aws.xml_body<SendEmailResponse>(res, ["SendEmailResult"]) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1710,6 +1759,7 @@ pub fn send_raw_email(req: SendRawEmailRequest) -> SendRawEmailResponse
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "SES.SendRawEmail", method: "SES/SendRawEmail", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => send_raw_email_match(f) }, { res, mode => aws.xml_body<SendRawEmailResponse>(res, ["SendRawEmailResult"]) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1784,6 +1834,7 @@ pub fn send_templated_email(req: SendTemplatedEmailRequest) -> SendTemplatedEmai
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "SES.SendTemplatedEmail", method: "SES/SendTemplatedEmail", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => send_templated_email_match(f) }, { res, mode => aws.xml_body<SendTemplatedEmailResponse>(res, ["SendTemplatedEmailResult"]) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1822,6 +1873,7 @@ pub fn set_active_receipt_rule_set(req: SetActiveReceiptRuleSetRequest) -> ()
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "SES.SetActiveReceiptRuleSet", method: "SES/SetActiveReceiptRuleSet", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => set_active_receipt_rule_set_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1856,6 +1908,7 @@ pub fn set_identity_dkim_enabled(req: SetIdentityDkimEnabledRequest) -> ()
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "SES.SetIdentityDkimEnabled", method: "SES/SetIdentityDkimEnabled", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => aws.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail aws.api_error(found.id, failure)
@@ -1884,6 +1937,7 @@ pub fn set_identity_feedback_forwarding_enabled(req: SetIdentityFeedbackForwardi
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "SES.SetIdentityFeedbackForwardingEnabled", method: "SES/SetIdentityFeedbackForwardingEnabled", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => aws.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail aws.api_error(found.id, failure)
@@ -1910,6 +1964,7 @@ pub fn set_identity_headers_in_notifications_enabled(req: SetIdentityHeadersInNo
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "SES.SetIdentityHeadersInNotificationsEnabled", method: "SES/SetIdentityHeadersInNotificationsEnabled", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => aws.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail aws.api_error(found.id, failure)
@@ -1937,6 +1992,7 @@ pub fn set_identity_mail_from_domain(req: SetIdentityMailFromDomainRequest) -> (
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "SES.SetIdentityMailFromDomain", method: "SES/SetIdentityMailFromDomain", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => aws.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail aws.api_error(found.id, failure)
@@ -1966,6 +2022,7 @@ pub fn set_identity_notification_topic(req: SetIdentityNotificationTopicRequest)
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "SES.SetIdentityNotificationTopic", method: "SES/SetIdentityNotificationTopic", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => aws.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail aws.api_error(found.id, failure)
@@ -1998,6 +2055,7 @@ pub fn set_receipt_rule_position(req: SetReceiptRulePositionRequest) -> ()
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "SES.SetReceiptRulePosition", method: "SES/SetReceiptRulePosition", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => set_receipt_rule_position_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2033,6 +2091,7 @@ pub fn test_render_template(req: TestRenderTemplateRequest) -> TestRenderTemplat
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "SES.TestRenderTemplate", method: "SES/TestRenderTemplate", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => test_render_template_match(f) }, { res, mode => aws.xml_body<TestRenderTemplateResponse>(res, ["TestRenderTemplateResult"]) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2061,6 +2120,7 @@ pub fn update_account_sending_enabled(req: UpdateAccountSendingEnabledRequest) -
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "SES.UpdateAccountSendingEnabled", method: "SES/UpdateAccountSendingEnabled", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => aws.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail aws.api_error(found.id, failure)
@@ -2104,6 +2164,7 @@ pub fn update_configuration_set_event_destination(req: UpdateConfigurationSetEve
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "SES.UpdateConfigurationSetEventDestination", method: "SES/UpdateConfigurationSetEventDestination", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_configuration_set_event_destination_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2141,6 +2202,7 @@ pub fn update_configuration_set_reputation_metrics_enabled(req: UpdateConfigurat
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "SES.UpdateConfigurationSetReputationMetricsEnabled", method: "SES/UpdateConfigurationSetReputationMetricsEnabled", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_configuration_set_reputation_metrics_enabled_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2174,6 +2236,7 @@ pub fn update_configuration_set_sending_enabled(req: UpdateConfigurationSetSendi
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "SES.UpdateConfigurationSetSendingEnabled", method: "SES/UpdateConfigurationSetSendingEnabled", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_configuration_set_sending_enabled_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2211,6 +2274,7 @@ pub fn update_configuration_set_tracking_options(req: UpdateConfigurationSetTrac
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "SES.UpdateConfigurationSetTrackingOptions", method: "SES/UpdateConfigurationSetTrackingOptions", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_configuration_set_tracking_options_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2254,6 +2318,7 @@ pub fn update_custom_verification_email_template(req: UpdateCustomVerificationEm
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "SES.UpdateCustomVerificationEmailTemplate", method: "SES/UpdateCustomVerificationEmailTemplate", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_custom_verification_email_template_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2300,6 +2365,7 @@ pub fn update_receipt_rule(req: UpdateReceiptRuleRequest) -> ()
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "SES.UpdateReceiptRule", method: "SES/UpdateReceiptRule", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_receipt_rule_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2341,6 +2407,7 @@ pub fn update_template(req: UpdateTemplateRequest) -> ()
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "SES.UpdateTemplate", method: "SES/UpdateTemplate", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_template_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2383,6 +2450,7 @@ pub fn verify_domain_dkim(req: VerifyDomainDkimRequest) -> VerifyDomainDkimRespo
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "SES.VerifyDomainDkim", method: "SES/VerifyDomainDkim", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => aws.api_match(f) }, { res, mode => aws.xml_body<VerifyDomainDkimResponse>(res, ["VerifyDomainDkimResult"]) })? {
         .Done(value) => value
         .Failed { failure, found } => fail aws.api_error(found.id, failure)
@@ -2406,6 +2474,7 @@ pub fn verify_domain_identity(req: VerifyDomainIdentityRequest) -> VerifyDomainI
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "SES.VerifyDomainIdentity", method: "SES/VerifyDomainIdentity", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => aws.api_match(f) }, { res, mode => aws.xml_body<VerifyDomainIdentityResponse>(res, ["VerifyDomainIdentityResult"]) })? {
         .Done(value) => value
         .Failed { failure, found } => fail aws.api_error(found.id, failure)
@@ -2426,6 +2495,7 @@ pub fn verify_email_address(req: VerifyEmailAddressRequest) -> ()
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "SES.VerifyEmailAddress", method: "SES/VerifyEmailAddress", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => aws.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail aws.api_error(found.id, failure)
@@ -2448,6 +2518,7 @@ pub fn verify_email_identity(req: VerifyEmailIdentityRequest) -> ()
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "SES.VerifyEmailIdentity", method: "SES/VerifyEmailIdentity", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => aws.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail aws.api_error(found.id, failure)

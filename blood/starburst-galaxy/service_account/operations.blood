@@ -25,6 +25,7 @@ pub fn create_access_token(req: CreateAccessTokenRequest) -> AccessToken
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "StarburstGalaxy.CreateAccessToken", method: "ServiceAccountService/CreateAccessToken", system: "starburst-galaxy-api", attributes: [("url.template", .Str("/oauth/v2/token"))] })
+    if distilled.Telemetry.verbose() { op.tell([("Authorization", distilled.told_secret(true))], ["Authorization"], ["access_token"], []) }
     match move distilled.execute(op, to, call, { f => starburst_galaxy.api_match(f) }, { res, mode => distilled.json_body<AccessToken>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail starburst_galaxy.api_error(found.id, failure)
@@ -56,6 +57,7 @@ pub fn create_service_account(req: CreateServiceAccountRequest) -> ServiceAccoun
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "StarburstGalaxy.CreateServiceAccount", method: "ServiceAccountService/CreateServiceAccount", system: "starburst-galaxy-api", attributes: [("url.template", .Str("/public/api/v1/serviceAccount"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], ["password", "passwordPrefix"], []) }
     match move distilled.execute(op, to, call, { f => create_service_account_match(f) }, { res, mode => distilled.json_body<ServiceAccount>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -94,6 +96,7 @@ pub fn create_service_account_password(req: CreateServiceAccountPasswordRequest)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "StarburstGalaxy.CreateServiceAccountPassword", method: "ServiceAccountService/CreateServiceAccountPassword", system: "starburst-galaxy-api", attributes: [("url.template", .Str("/public/api/v1/serviceAccount/{serviceAccountId}/serviceAccountPassword")), ("starburst_galaxy.service_account_id", .Str(req.service_account_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceAccountId", distilled.to_value(req.service_account_id))], [], ["password", "passwordPrefix"], []) }
     match move distilled.execute(op, to, call, { f => create_service_account_password_match(f) }, { res, mode => distilled.json_body<ServiceAccountPassword>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -122,6 +125,7 @@ pub fn delete_service_account(req: DeleteServiceAccountRequest) -> ()
     distilled.push_label(mut target, "serviceAccountId", req.service_account_id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "StarburstGalaxy.DeleteServiceAccount", method: "ServiceAccountService/DeleteServiceAccount", system: "starburst-galaxy-api", attributes: [("url.template", .Str("/public/api/v1/serviceAccount/{serviceAccountId}")), ("starburst_galaxy.service_account_id", .Str(req.service_account_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceAccountId", distilled.to_value(req.service_account_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_service_account_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -151,6 +155,7 @@ pub fn delete_service_account_password(req: DeleteServiceAccountPasswordRequest)
     distilled.push_label(mut target, "serviceAccountPasswordId", req.service_account_password_id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "StarburstGalaxy.DeleteServiceAccountPassword", method: "ServiceAccountService/DeleteServiceAccountPassword", system: "starburst-galaxy-api", attributes: [("url.template", .Str("/public/api/v1/serviceAccount/{serviceAccountId}/serviceAccountPassword/{serviceAccountPasswordId}")), ("starburst_galaxy.service_account_id", .Str(req.service_account_id.clone())), ("starburst_galaxy.service_account_password_id", .Str(req.service_account_password_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceAccountId", distilled.to_value(req.service_account_id)), ("serviceAccountPasswordId", distilled.to_value(req.service_account_password_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_service_account_password_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -178,6 +183,7 @@ pub fn get_service_account(req: GetServiceAccountRequest) -> ServiceAccount
     distilled.push_label(mut target, "serviceAccountId", req.service_account_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "StarburstGalaxy.GetServiceAccount", method: "ServiceAccountService/GetServiceAccount", system: "starburst-galaxy-api", attributes: [("url.template", .Str("/public/api/v1/serviceAccount/{serviceAccountId}")), ("starburst_galaxy.service_account_id", .Str(req.service_account_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceAccountId", distilled.to_value(req.service_account_id))], [], ["password", "passwordPrefix"], []) }
     match move distilled.execute(op, to, call, { f => get_service_account_match(f) }, { res, mode => distilled.json_body<ServiceAccount>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -210,6 +216,7 @@ pub fn list_service_accounts(req: ListServiceAccountsRequest) -> PaginatedServic
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "StarburstGalaxy.ListServiceAccounts", method: "ServiceAccountService/ListServiceAccounts", system: "starburst-galaxy-api", attributes: [("url.template", .Str("/public/api/v1/serviceAccount"))] })
+    if distilled.Telemetry.verbose() { op.tell([("pageToken", distilled.told(req.page_token)), ("pageSize", distilled.told(req.page_size))], [], ["password", "passwordPrefix"], []) }
     match move distilled.execute(op, to, call, { f => list_service_accounts_match(f) }, { res, mode => distilled.json_body<PaginatedServiceAccount>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -280,6 +287,7 @@ pub fn update_service_account(req: UpdateServiceAccountRequest) -> ServiceAccoun
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "StarburstGalaxy.UpdateServiceAccount", method: "ServiceAccountService/UpdateServiceAccount", system: "starburst-galaxy-api", attributes: [("url.template", .Str("/public/api/v1/serviceAccount/{serviceAccountId}")), ("starburst_galaxy.service_account_id", .Str(req.service_account_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceAccountId", distilled.to_value(req.service_account_id))], [], ["password", "passwordPrefix"], []) }
     match move distilled.execute(op, to, call, { f => update_service_account_match(f) }, { res, mode => distilled.json_body<ServiceAccount>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

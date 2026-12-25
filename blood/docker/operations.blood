@@ -25,6 +25,7 @@ pub fn archive_container(req: ArchiveContainerRequest) -> ()
     distilled.push_query(mut target, "path", req.path)
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Docker.ArchiveContainer", method: "Docker/ArchiveContainer", system: "docker-api", attributes: [("url.template", .Str("/containers/{id}/archive")), ("docker.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("path", distilled.to_value(req.path))], [], [], []) }
     match move distilled.execute(op, to, call, { f => archive_container_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -100,6 +101,7 @@ pub fn attach_container(req: AttachContainerRequest) -> ()
     }
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Docker.AttachContainer", method: "Docker/AttachContainer", system: "docker-api", attributes: [("url.template", .Str("/containers/{id}/attach")), ("docker.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("detachKeys", distilled.told(req.detach_keys)), ("logs", distilled.told(req.logs)), ("stream", distilled.told(req.stream)), ("stdin", distilled.told(req.stdin)), ("stdout", distilled.told(req.stdout)), ("stderr", distilled.told(req.stderr))], [], [], []) }
     match move distilled.execute(op, to, call, { f => attach_container_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -133,6 +135,7 @@ pub fn build_prune(req: BuildPruneRequest) -> BuildPruneResponse
     }
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Docker.BuildPrune", method: "Docker/BuildPrune", system: "docker-api", attributes: [("url.template", .Str("/build/prune"))] })
+    if distilled.Telemetry.verbose() { op.tell([("reserved-space", distilled.told(req.reserved_space)), ("max-used-space", distilled.told(req.max_used_space)), ("min-free-space", distilled.told(req.min_free_space)), ("all", distilled.told(req.r#all)), ("filters", distilled.told(req.filters))], [], [], []) }
     match move distilled.execute(op, to, call, { f => docker.api_match(f) }, { res, mode => distilled.json_body<BuildPruneResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail docker.api_error(found.id, failure)
@@ -202,6 +205,7 @@ pub fn commit_image(req: CommitImageRequest) -> IDResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Docker.CommitImage", method: "Docker/CommitImage", system: "docker-api", attributes: [("url.template", .Str("/commit"))] })
+    if distilled.Telemetry.verbose() { op.tell([("container", distilled.told(req.container)), ("repo", distilled.told(req.repo)), ("tag", distilled.told(req.tag)), ("comment", distilled.told(req.comment)), ("author", distilled.told(req.author)), ("pause", distilled.told(req.pause)), ("changes", distilled.told(req.changes))], [], [], []) }
     match move distilled.execute(op, to, call, { f => commit_image_match(f) }, { res, mode => distilled.json_body<IDResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -225,6 +229,7 @@ pub fn config_inspect(req: ConfigInspectRequest) -> ConfigShape
     distilled.push_label(mut target, "id", req.id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Docker.ConfigInspect", method: "Docker/ConfigInspect", system: "docker-api", attributes: [("url.template", .Str("/configs/{id}")), ("docker.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => config_inspect_match(f) }, { res, mode => distilled.json_body<ConfigShape>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -260,6 +265,7 @@ pub fn connect_network(req: ConnectNetworkRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Docker.ConnectNetwork", method: "Docker/ConnectNetwork", system: "docker-api", attributes: [("url.template", .Str("/networks/{id}/connect")), ("docker.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => connect_network_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -305,6 +311,7 @@ pub fn container_attach_websocket(req: ContainerAttachWebsocketRequest) -> ()
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Docker.ContainerAttachWebsocket", method: "Docker/ContainerAttachWebsocket", system: "docker-api", attributes: [("url.template", .Str("/containers/{id}/attach/ws")), ("docker.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("detachKeys", distilled.told(req.detach_keys)), ("logs", distilled.told(req.logs)), ("stream", distilled.told(req.stream)), ("stdin", distilled.told(req.stdin)), ("stdout", distilled.told(req.stdout)), ("stderr", distilled.told(req.stderr))], [], [], []) }
     match move distilled.execute(op, to, call, { f => container_attach_websocket_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -332,6 +339,7 @@ pub fn container_changes(req: ContainerChangesRequest) -> Vec<FilesystemChange>
     target.push("/changes")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Docker.ContainerChanges", method: "Docker/ContainerChanges", system: "docker-api", attributes: [("url.template", .Str("/containers/{id}/changes")), ("docker.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => container_changes_match(f) }, { res, mode => distilled.json_body<Vec<FilesystemChange>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -359,6 +367,7 @@ pub fn container_inspect(req: ContainerInspectRequest) -> ContainerInspectRespon
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Docker.ContainerInspect", method: "Docker/ContainerInspect", system: "docker-api", attributes: [("url.template", .Str("/containers/{id}/json")), ("docker.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("size", distilled.told(req.size))], [], [], []) }
     match move distilled.execute(op, to, call, { f => container_inspect_match(f) }, { res, mode => distilled.json_body<ContainerInspectResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -405,6 +414,7 @@ pub fn container_logs(req: ContainerLogsRequest) -> str
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "*/*" }
     let op = described(distilled.Operation { name: "Docker.ContainerLogs", method: "Docker/ContainerLogs", system: "docker-api", attributes: [("url.template", .Str("/containers/{id}/logs")), ("docker.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("follow", distilled.told(req.follow)), ("stdout", distilled.told(req.stdout)), ("stderr", distilled.told(req.stderr)), ("since", distilled.told(req.since)), ("until", distilled.told(req.until)), ("timestamps", distilled.told(req.timestamps)), ("tail", distilled.told(req.tail))], [], [], []) }
     match move distilled.execute(op, to, call, { f => container_logs_match(f) }, { res, mode => distilled.text_body(res) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -425,6 +435,7 @@ pub fn container_prune(req: ContainerPruneRequest) -> ContainerPruneResponse
     }
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Docker.ContainerPrune", method: "Docker/ContainerPrune", system: "docker-api", attributes: [("url.template", .Str("/containers/prune"))] })
+    if distilled.Telemetry.verbose() { op.tell([("filters", distilled.told(req.filters))], [], [], []) }
     match move distilled.execute(op, to, call, { f => docker.api_match(f) }, { res, mode => distilled.json_body<ContainerPruneResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail docker.api_error(found.id, failure)
@@ -467,6 +478,7 @@ pub fn container_stats(req: ContainerStatsRequest) -> ContainerStatsResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Docker.ContainerStats", method: "Docker/ContainerStats", system: "docker-api", attributes: [("url.template", .Str("/containers/{id}/stats")), ("docker.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("stream", distilled.told(req.stream)), ("one-shot", distilled.told(req.one_shot))], [], [], []) }
     match move distilled.execute(op, to, call, { f => container_stats_match(f) }, { res, mode => distilled.json_body<ContainerStatsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -495,6 +507,7 @@ pub fn container_top(req: ContainerTopRequest) -> ContainerTopResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Docker.ContainerTop", method: "Docker/ContainerTop", system: "docker-api", attributes: [("url.template", .Str("/containers/{id}/top")), ("docker.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("ps_args", distilled.told(req.ps_args))], [], [], []) }
     match move distilled.execute(op, to, call, { f => container_top_match(f) }, { res, mode => distilled.json_body<ContainerTopResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -526,6 +539,7 @@ pub fn create_config(req: CreateConfigRequest) -> IDResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Docker.CreateConfig", method: "Docker/CreateConfig", system: "docker-api", attributes: [("url.template", .Str("/configs/create"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_config_match(f) }, { res, mode => distilled.json_body<IDResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -587,6 +601,7 @@ pub fn create_container(req: CreateContainerRequest) -> ContainerCreateResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Docker.CreateContainer", method: "Docker/CreateContainer", system: "docker-api", attributes: [("url.template", .Str("/containers/create"))] })
+    if distilled.Telemetry.verbose() { op.tell([("name", distilled.told(req.name)), ("platform", distilled.told(req.platform))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_container_match(f) }, { res, mode => distilled.json_body<ContainerCreateResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -641,6 +656,7 @@ pub fn create_image(req: CreateImageRequest) -> ()
     }
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "Docker.CreateImage", method: "Docker/CreateImage", system: "docker-api", attributes: [("url.template", .Str("/images/create"))] })
+    if distilled.Telemetry.verbose() { op.tell([("fromImage", distilled.told(req.from_image)), ("fromSrc", distilled.told(req.from_src)), ("repo", distilled.told(req.repo)), ("tag", distilled.told(req.tag)), ("message", distilled.told(req.message)), ("changes", distilled.told(req.changes)), ("platform", distilled.told(req.platform)), ("X-Registry-Auth", distilled.told_secret(req.x_registry_auth is .Some(_)))], ["X-Registry-Auth"], [], []) }
     match move distilled.execute(op, to, call, { f => create_image_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -683,6 +699,7 @@ pub fn create_network(req: CreateNetworkRequest) -> NetworkCreateResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Docker.CreateNetwork", method: "Docker/CreateNetwork", system: "docker-api", attributes: [("url.template", .Str("/networks/create"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_network_match(f) }, { res, mode => distilled.json_body<NetworkCreateResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -708,6 +725,7 @@ pub fn create_plugin(req: CreatePluginRequest) -> ()
     let content = if data.len() == 0 { http.ClientBody.Json { data: "{}" } } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Docker.CreatePlugin", method: "Docker/CreatePlugin", system: "docker-api", attributes: [("url.template", .Str("/plugins/create"))] })
+    if distilled.Telemetry.verbose() { op.tell([("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => docker.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail docker.api_error(found.id, failure)
@@ -737,6 +755,7 @@ pub fn create_secret(req: CreateSecretRequest) -> IDResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Docker.CreateSecret", method: "Docker/CreateSecret", system: "docker-api", attributes: [("url.template", .Str("/secrets/create"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_secret_match(f) }, { res, mode => distilled.json_body<IDResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -778,6 +797,7 @@ pub fn create_service(req: CreateServiceRequest) -> ServiceCreateResponse
     }
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "Docker.CreateService", method: "Docker/CreateService", system: "docker-api", attributes: [("url.template", .Str("/services/create"))] })
+    if distilled.Telemetry.verbose() { op.tell([("X-Registry-Auth", distilled.told_secret(req.x_registry_auth is .Some(_)))], ["X-Registry-Auth"], [], []) }
     match move distilled.execute(op, to, call, { f => create_service_match(f) }, { res, mode => distilled.json_body<ServiceCreateResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -807,6 +827,7 @@ pub fn create_volume(req: CreateVolumeRequest) -> Volume
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Docker.CreateVolume", method: "Docker/CreateVolume", system: "docker-api", attributes: [("url.template", .Str("/volumes/create"))] })
+    if distilled.Telemetry.verbose() { op.tell([], ["Secret"], ["Secret"], []) }
     match move distilled.execute(op, to, call, { f => docker.api_match(f) }, { res, mode => distilled.json_body<Volume>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail docker.api_error(found.id, failure)
@@ -827,6 +848,7 @@ pub fn delete_config(req: DeleteConfigRequest) -> ()
     distilled.push_label(mut target, "id", req.id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Docker.DeleteConfig", method: "Docker/DeleteConfig", system: "docker-api", attributes: [("url.template", .Str("/configs/{id}")), ("docker.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_config_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -861,6 +883,7 @@ pub fn delete_container(req: DeleteContainerRequest) -> ()
     }
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Docker.DeleteContainer", method: "Docker/DeleteContainer", system: "docker-api", attributes: [("url.template", .Str("/containers/{id}")), ("docker.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("v", distilled.told(req.v)), ("force", distilled.told(req.force)), ("link", distilled.told(req.link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_container_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -898,6 +921,7 @@ pub fn delete_image(req: DeleteImageRequest) -> Vec<ImageDeleteResponseItem>
     }
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Docker.DeleteImage", method: "Docker/DeleteImage", system: "docker-api", attributes: [("url.template", .Str("/images/{name}")), ("docker.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("name", distilled.to_value(req.name)), ("force", distilled.told(req.force)), ("noprune", distilled.told(req.noprune)), ("platforms", distilled.told(req.platforms))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_image_match(f) }, { res, mode => distilled.json_body<Vec<ImageDeleteResponseItem>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -923,6 +947,7 @@ pub fn delete_network(req: DeleteNetworkRequest) -> ()
     distilled.push_label(mut target, "id", req.id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Docker.DeleteNetwork", method: "Docker/DeleteNetwork", system: "docker-api", attributes: [("url.template", .Str("/networks/{id}")), ("docker.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_network_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -950,6 +975,7 @@ pub fn delete_node(req: DeleteNodeRequest) -> ()
     }
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Docker.DeleteNode", method: "Docker/DeleteNode", system: "docker-api", attributes: [("url.template", .Str("/nodes/{id}")), ("docker.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("force", distilled.told(req.force))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_node_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -976,6 +1002,7 @@ pub fn delete_plugin(req: DeletePluginRequest) -> Plugin
     }
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Docker.DeletePlugin", method: "Docker/DeletePlugin", system: "docker-api", attributes: [("url.template", .Str("/plugins/{name}")), ("docker.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("name", distilled.to_value(req.name)), ("force", distilled.told(req.force))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_plugin_match(f) }, { res, mode => distilled.json_body<Plugin>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -999,6 +1026,7 @@ pub fn delete_secret(req: DeleteSecretRequest) -> ()
     distilled.push_label(mut target, "id", req.id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Docker.DeleteSecret", method: "Docker/DeleteSecret", system: "docker-api", attributes: [("url.template", .Str("/secrets/{id}")), ("docker.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_secret_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1022,6 +1050,7 @@ pub fn delete_service(req: DeleteServiceRequest) -> ()
     distilled.push_label(mut target, "id", req.id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Docker.DeleteService", method: "Docker/DeleteService", system: "docker-api", attributes: [("url.template", .Str("/services/{id}")), ("docker.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_service_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1049,6 +1078,7 @@ pub fn delete_volume(req: DeleteVolumeRequest) -> ()
     }
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Docker.DeleteVolume", method: "Docker/DeleteVolume", system: "docker-api", attributes: [("url.template", .Str("/volumes/{name}")), ("docker.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("name", distilled.to_value(req.name)), ("force", distilled.told(req.force))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_volume_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1077,6 +1107,7 @@ pub fn disable_plugin(req: DisablePluginRequest) -> ()
     }
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Docker.DisablePlugin", method: "Docker/DisablePlugin", system: "docker-api", attributes: [("url.template", .Str("/plugins/{name}/disable")), ("docker.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("name", distilled.to_value(req.name)), ("force", distilled.told(req.force))], [], [], []) }
     match move distilled.execute(op, to, call, { f => disable_plugin_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1109,6 +1140,7 @@ pub fn disconnect_network(req: DisconnectNetworkRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Docker.DisconnectNetwork", method: "Docker/DisconnectNetwork", system: "docker-api", attributes: [("url.template", .Str("/networks/{id}/disconnect")), ("docker.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => disconnect_network_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1130,6 +1162,7 @@ pub fn distribution_inspect2(req: DistributionInspectRequest) -> DistributionIns
     target.push("/json")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Docker.DistributionInspect2", method: "Docker/DistributionInspect2", system: "docker-api", attributes: [("url.template", .Str("/distribution/{name}/json")), ("docker.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => docker.api_match(f) }, { res, mode => distilled.json_body<DistributionInspect>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail docker.api_error(found.id, failure)
@@ -1154,6 +1187,7 @@ pub fn enable_plugin(req: EnablePluginRequest) -> ()
     }
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Docker.EnablePlugin", method: "Docker/EnablePlugin", system: "docker-api", attributes: [("url.template", .Str("/plugins/{name}/enable")), ("docker.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("name", distilled.to_value(req.name)), ("timeout", distilled.told(req.timeout))], [], [], []) }
     match move distilled.execute(op, to, call, { f => enable_plugin_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1195,6 +1229,7 @@ pub fn exec_container(req: ExecContainerRequest) -> IDResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Docker.ExecContainer", method: "Docker/ExecContainer", system: "docker-api", attributes: [("url.template", .Str("/containers/{id}/exec")), ("docker.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => exec_container_match(f) }, { res, mode => distilled.json_body<IDResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1220,6 +1255,7 @@ pub fn exec_inspect(req: ExecInspectRequest) -> ExecInspectResponse
     target.push("/json")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Docker.ExecInspect", method: "Docker/ExecInspect", system: "docker-api", attributes: [("url.template", .Str("/exec/{id}/json")), ("docker.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => exec_inspect_match(f) }, { res, mode => distilled.json_body<ExecInspectResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1248,6 +1284,7 @@ pub fn exec_resize(req: ExecResizeRequest) -> ()
     distilled.push_query(mut target, "w", "${req.w}")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Docker.ExecResize", method: "Docker/ExecResize", system: "docker-api", attributes: [("url.template", .Str("/exec/{id}/resize")), ("docker.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("h", distilled.to_value(req.h)), ("w", distilled.to_value(req.w))], [], [], []) }
     match move distilled.execute(op, to, call, { f => exec_resize_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1284,6 +1321,7 @@ pub fn exec_start(req: ExecStartRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Docker.ExecStart", method: "Docker/ExecStart", system: "docker-api", attributes: [("url.template", .Str("/exec/{id}/start")), ("docker.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => exec_start_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1309,6 +1347,7 @@ pub fn export_container(req: ExportContainerRequest) -> ()
     target.push("/export")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Docker.ExportContainer", method: "Docker/ExportContainer", system: "docker-api", attributes: [("url.template", .Str("/containers/{id}/export")), ("docker.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => export_container_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1342,6 +1381,7 @@ pub fn get_image(req: GetImageRequest) -> str
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "*/*" }
     let op = described(distilled.Operation { name: "Docker.GetImage", method: "Docker/GetImage", system: "docker-api", attributes: [("url.template", .Str("/images/{name}/get")), ("docker.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("name", distilled.to_value(req.name)), ("platform", distilled.told(req.platform))], [], [], []) }
     match move distilled.execute(op, to, call, { f => docker.api_match(f) }, { res, mode => distilled.text_body(res) })? {
         .Done(value) => value
         .Failed { failure, found } => fail docker.api_error(found.id, failure)
@@ -1357,6 +1397,7 @@ pub fn get_plugin_privileges(req: GetPluginPrivilegesRequest) -> Vec<PluginPrivi
     distilled.push_query(mut target, "remote", req.remote)
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Docker.GetPluginPrivileges", method: "Docker/GetPluginPrivileges", system: "docker-api", attributes: [("url.template", .Str("/plugins/privileges"))] })
+    if distilled.Telemetry.verbose() { op.tell([("remote", distilled.to_value(req.remote))], [], [], []) }
     match move distilled.execute(op, to, call, { f => docker.api_match(f) }, { res, mode => distilled.json_body<Vec<PluginPrivilege>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail docker.api_error(found.id, failure)
@@ -1392,6 +1433,7 @@ pub fn image_attestations(req: ImageAttestationsRequest) -> Vec<AttestationState
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Docker.ImageAttestations", method: "Docker/ImageAttestations", system: "docker-api", attributes: [("url.template", .Str("/images/{name}/attestations")), ("docker.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("name", distilled.to_value(req.name)), ("platform", distilled.told(req.platform)), ("type", distilled.told(req.r#type)), ("statement", distilled.told(req.statement))], [], [], []) }
     match move distilled.execute(op, to, call, { f => image_attestations_match(f) }, { res, mode => distilled.json_body<Vec<AttestationStatement>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1507,6 +1549,7 @@ pub fn image_build(req: ImageBuildRequest) -> ()
     }
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "Docker.ImageBuild", method: "Docker/ImageBuild", system: "docker-api", attributes: [("url.template", .Str("/build"))] })
+    if distilled.Telemetry.verbose() { op.tell([("dockerfile", distilled.told(req.dockerfile)), ("t", distilled.told(req.t)), ("extrahosts", distilled.told(req.extrahosts)), ("remote", distilled.told(req.remote)), ("q", distilled.told(req.q)), ("nocache", distilled.told(req.nocache)), ("cachefrom", distilled.told(req.cachefrom)), ("pull", distilled.told(req.pull)), ("rm", distilled.told(req.rm)), ("forcerm", distilled.told(req.forcerm)), ("memory", distilled.told(req.memory)), ("memswap", distilled.told(req.memswap)), ("cpushares", distilled.told(req.cpushares)), ("cpusetcpus", distilled.told(req.cpusetcpus)), ("cpuperiod", distilled.told(req.cpuperiod)), ("cpuquota", distilled.told(req.cpuquota)), ("buildargs", distilled.told(req.buildargs)), ("shmsize", distilled.told(req.shmsize)), ("squash", distilled.told(req.squash)), ("labels", distilled.told(req.labels)), ("networkmode", distilled.told(req.networkmode)), ("platform", distilled.told(req.platform)), ("target", distilled.told(req.target)), ("outputs", distilled.told(req.outputs)), ("version", distilled.told(req.version)), ("X-Registry-Config", distilled.told(req.x_registry_config))], [], [], []) }
     match move distilled.execute(op, to, call, { f => image_build_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1535,6 +1578,7 @@ pub fn image_get_all(req: ImageGetAllRequest) -> str
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "*/*" }
     let op = described(distilled.Operation { name: "Docker.ImageGetAll", method: "Docker/ImageGetAll", system: "docker-api", attributes: [("url.template", .Str("/images/get"))] })
+    if distilled.Telemetry.verbose() { op.tell([("names", distilled.told(req.names)), ("platform", distilled.told(req.platform))], [], [], []) }
     match move distilled.execute(op, to, call, { f => docker.api_match(f) }, { res, mode => distilled.text_body(res) })? {
         .Done(value) => value
         .Failed { failure, found } => fail docker.api_error(found.id, failure)
@@ -1559,6 +1603,7 @@ pub fn image_history(req: ImageHistoryRequest) -> Vec<ImageHistoryResponseItem>
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Docker.ImageHistory", method: "Docker/ImageHistory", system: "docker-api", attributes: [("url.template", .Str("/images/{name}/history")), ("docker.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("name", distilled.to_value(req.name)), ("platform", distilled.told(req.platform))], [], [], []) }
     match move distilled.execute(op, to, call, { f => image_history_match(f) }, { res, mode => distilled.json_body<Vec<ImageHistoryResponseItem>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1589,6 +1634,7 @@ pub fn image_inspect2(req: ImageInspectRequest) -> ImageInspect
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Docker.ImageInspect2", method: "Docker/ImageInspect2", system: "docker-api", attributes: [("url.template", .Str("/images/{name}/json")), ("docker.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("name", distilled.to_value(req.name)), ("manifests", distilled.told(req.manifests)), ("platform", distilled.told(req.platform))], [], [], []) }
     match move distilled.execute(op, to, call, { f => image_inspect2_match(f) }, { res, mode => distilled.json_body<ImageInspect>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1618,6 +1664,7 @@ pub fn image_load(req: ImageLoadRequest) -> ()
     let content = if data.len() == 0 { http.ClientBody.Json { data: "{}" } } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Docker.ImageLoad", method: "Docker/ImageLoad", system: "docker-api", attributes: [("url.template", .Str("/images/load"))] })
+    if distilled.Telemetry.verbose() { op.tell([("quiet", distilled.told(req.quiet)), ("platform", distilled.told(req.platform))], [], [], []) }
     match move distilled.execute(op, to, call, { f => docker.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail docker.api_error(found.id, failure)
@@ -1635,6 +1682,7 @@ pub fn image_prune(req: ImagePruneRequest) -> ImagePruneResponse
     }
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Docker.ImagePrune", method: "Docker/ImagePrune", system: "docker-api", attributes: [("url.template", .Str("/images/prune"))] })
+    if distilled.Telemetry.verbose() { op.tell([("filters", distilled.told(req.filters))], [], [], []) }
     match move distilled.execute(op, to, call, { f => docker.api_match(f) }, { res, mode => distilled.json_body<ImagePruneResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail docker.api_error(found.id, failure)
@@ -1666,6 +1714,7 @@ pub fn image_push(req: ImagePushRequest) -> ()
     headers.push(("X-Registry-Auth", "${req.x_registry_auth.expose()}".clone()))
     let call = distilled.Call { method: http.Method.Post, target, headers }
     let op = described(distilled.Operation { name: "Docker.ImagePush", method: "Docker/ImagePush", system: "docker-api", attributes: [("url.template", .Str("/images/{name}/push")), ("docker.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("name", distilled.to_value(req.name)), ("tag", distilled.told(req.tag)), ("platform", distilled.told(req.platform)), ("X-Registry-Auth", distilled.told_secret(true))], ["X-Registry-Auth"], [], []) }
     match move distilled.execute(op, to, call, { f => image_push_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1700,6 +1749,7 @@ pub fn image_tag(req: ImageTagRequest) -> ()
     }
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Docker.ImageTag", method: "Docker/ImageTag", system: "docker-api", attributes: [("url.template", .Str("/images/{name}/tag")), ("docker.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("name", distilled.to_value(req.name)), ("repo", distilled.told(req.repo)), ("tag", distilled.told(req.tag))], [], [], []) }
     match move distilled.execute(op, to, call, { f => image_tag_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1734,6 +1784,7 @@ pub fn join_swarm(req: JoinSwarmRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Docker.JoinSwarm", method: "Docker/JoinSwarm", system: "docker-api", attributes: [("url.template", .Str("/swarm/join"))] })
+    if distilled.Telemetry.verbose() { op.tell([], ["JoinToken"], [], []) }
     match move distilled.execute(op, to, call, { f => join_swarm_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1762,6 +1813,7 @@ pub fn kill_container(req: KillContainerRequest) -> ()
     }
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Docker.KillContainer", method: "Docker/KillContainer", system: "docker-api", attributes: [("url.template", .Str("/containers/{id}/kill")), ("docker.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("signal", distilled.told(req.signal))], [], [], []) }
     match move distilled.execute(op, to, call, { f => kill_container_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1783,6 +1835,7 @@ pub fn leave_swarm(req: LeaveSwarmRequest) -> ()
     }
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Docker.LeaveSwarm", method: "Docker/LeaveSwarm", system: "docker-api", attributes: [("url.template", .Str("/swarm/leave"))] })
+    if distilled.Telemetry.verbose() { op.tell([("force", distilled.told(req.force))], [], [], []) }
     match move distilled.execute(op, to, call, { f => docker.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail docker.api_error(found.id, failure)
@@ -1800,6 +1853,7 @@ pub fn list_config(req: ListConfigRequest) -> Vec<ConfigShape>
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Docker.ListConfig", method: "Docker/ListConfig", system: "docker-api", attributes: [("url.template", .Str("/configs"))] })
+    if distilled.Telemetry.verbose() { op.tell([("filters", distilled.told(req.filters))], [], [], []) }
     match move distilled.execute(op, to, call, { f => docker.api_match(f) }, { res, mode => distilled.json_body<Vec<ConfigShape>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail docker.api_error(found.id, failure)
@@ -1834,6 +1888,7 @@ pub fn list_container(req: ListContainerRequest) -> Vec<ContainerSummary>
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Docker.ListContainer", method: "Docker/ListContainer", system: "docker-api", attributes: [("url.template", .Str("/containers/json"))] })
+    if distilled.Telemetry.verbose() { op.tell([("all", distilled.told(req.r#all)), ("limit", distilled.told(req.limit)), ("size", distilled.told(req.size)), ("filters", distilled.told(req.filters))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_container_match(f) }, { res, mode => distilled.json_body<Vec<ContainerSummary>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1870,6 +1925,7 @@ pub fn list_image(req: ListImageRequest) -> Vec<ImageSummary>
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Docker.ListImage", method: "Docker/ListImage", system: "docker-api", attributes: [("url.template", .Str("/images/json"))] })
+    if distilled.Telemetry.verbose() { op.tell([("all", distilled.told(req.r#all)), ("filters", distilled.told(req.filters)), ("shared-size", distilled.told(req.shared_size)), ("digests", distilled.told(req.digests)), ("manifests", distilled.told(req.manifests)), ("identity", distilled.told(req.identity))], [], [], []) }
     match move distilled.execute(op, to, call, { f => docker.api_match(f) }, { res, mode => distilled.json_body<Vec<ImageSummary>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail docker.api_error(found.id, failure)
@@ -1890,6 +1946,7 @@ pub fn list_network(req: ListNetworkRequest) -> Vec<Network>
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Docker.ListNetwork", method: "Docker/ListNetwork", system: "docker-api", attributes: [("url.template", .Str("/networks"))] })
+    if distilled.Telemetry.verbose() { op.tell([("filters", distilled.told(req.filters))], [], [], []) }
     match move distilled.execute(op, to, call, { f => docker.api_match(f) }, { res, mode => distilled.json_body<Vec<Network>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail docker.api_error(found.id, failure)
@@ -1907,6 +1964,7 @@ pub fn list_node(req: ListNodeRequest) -> Vec<Node>
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Docker.ListNode", method: "Docker/ListNode", system: "docker-api", attributes: [("url.template", .Str("/nodes"))] })
+    if distilled.Telemetry.verbose() { op.tell([("filters", distilled.told(req.filters))], [], [], []) }
     match move distilled.execute(op, to, call, { f => docker.api_match(f) }, { res, mode => distilled.json_body<Vec<Node>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail docker.api_error(found.id, failure)
@@ -1924,6 +1982,7 @@ pub fn list_plugin(req: ListPluginRequest) -> Vec<Plugin>
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Docker.ListPlugin", method: "Docker/ListPlugin", system: "docker-api", attributes: [("url.template", .Str("/plugins"))] })
+    if distilled.Telemetry.verbose() { op.tell([("filters", distilled.told(req.filters))], [], [], []) }
     match move distilled.execute(op, to, call, { f => docker.api_match(f) }, { res, mode => distilled.json_body<Vec<Plugin>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail docker.api_error(found.id, failure)
@@ -1941,6 +2000,7 @@ pub fn list_secret(req: ListSecretRequest) -> Vec<Secret>
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Docker.ListSecret", method: "Docker/ListSecret", system: "docker-api", attributes: [("url.template", .Str("/secrets"))] })
+    if distilled.Telemetry.verbose() { op.tell([("filters", distilled.told(req.filters))], [], ["Data"], []) }
     match move distilled.execute(op, to, call, { f => docker.api_match(f) }, { res, mode => distilled.json_body<Vec<Secret>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail docker.api_error(found.id, failure)
@@ -1961,6 +2021,7 @@ pub fn list_service(req: ListServiceRequest) -> Vec<Service>
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Docker.ListService", method: "Docker/ListService", system: "docker-api", attributes: [("url.template", .Str("/services"))] })
+    if distilled.Telemetry.verbose() { op.tell([("filters", distilled.told(req.filters)), ("status", distilled.told(req.status))], [], [], []) }
     match move distilled.execute(op, to, call, { f => docker.api_match(f) }, { res, mode => distilled.json_body<Vec<Service>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail docker.api_error(found.id, failure)
@@ -1978,6 +2039,7 @@ pub fn list_task(req: ListTaskRequest) -> Vec<Task>
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Docker.ListTask", method: "Docker/ListTask", system: "docker-api", attributes: [("url.template", .Str("/tasks"))] })
+    if distilled.Telemetry.verbose() { op.tell([("filters", distilled.told(req.filters))], [], [], []) }
     match move distilled.execute(op, to, call, { f => docker.api_match(f) }, { res, mode => distilled.json_body<Vec<Task>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail docker.api_error(found.id, failure)
@@ -1995,6 +2057,7 @@ pub fn list_volume(req: ListVolumeRequest) -> VolumeListResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Docker.ListVolume", method: "Docker/ListVolume", system: "docker-api", attributes: [("url.template", .Str("/volumes"))] })
+    if distilled.Telemetry.verbose() { op.tell([("filters", distilled.told(req.filters))], [], ["Secret"], []) }
     match move distilled.execute(op, to, call, { f => docker.api_match(f) }, { res, mode => distilled.json_body<VolumeListResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail docker.api_error(found.id, failure)
@@ -2021,6 +2084,7 @@ pub fn network_inspect(req: NetworkInspectRequest) -> NetworkInspectResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Docker.NetworkInspect", method: "Docker/NetworkInspect", system: "docker-api", attributes: [("url.template", .Str("/networks/{id}")), ("docker.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("verbose", distilled.told(req.verbose)), ("scope", distilled.told(req.r#scope))], [], [], []) }
     match move distilled.execute(op, to, call, { f => network_inspect_match(f) }, { res, mode => distilled.json_body<NetworkInspectResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2041,6 +2105,7 @@ pub fn network_prune(req: NetworkPruneRequest) -> NetworkPruneResponse
     }
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Docker.NetworkPrune", method: "Docker/NetworkPrune", system: "docker-api", attributes: [("url.template", .Str("/networks/prune"))] })
+    if distilled.Telemetry.verbose() { op.tell([("filters", distilled.told(req.filters))], [], [], []) }
     match move distilled.execute(op, to, call, { f => docker.api_match(f) }, { res, mode => distilled.json_body<NetworkPruneResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail docker.api_error(found.id, failure)
@@ -2061,6 +2126,7 @@ pub fn node_inspect(req: NodeInspectRequest) -> Node
     distilled.push_label(mut target, "id", req.id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Docker.NodeInspect", method: "Docker/NodeInspect", system: "docker-api", attributes: [("url.template", .Str("/nodes/{id}")), ("docker.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => node_inspect_match(f) }, { res, mode => distilled.json_body<Node>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2088,6 +2154,7 @@ pub fn pause_container(req: PauseContainerRequest) -> ()
     target.push("/pause")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Docker.PauseContainer", method: "Docker/PauseContainer", system: "docker-api", attributes: [("url.template", .Str("/containers/{id}/pause")), ("docker.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => pause_container_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2105,6 +2172,7 @@ pub fn ping_system(req: PingSystemRequest) -> str
     let target: str = "/_ping"
     let call = distilled.Call { method: http.Method.Get, target, accept: "*/*" }
     let op = described(distilled.Operation { name: "Docker.PingSystem", method: "Docker/PingSystem", system: "docker-api", attributes: [("url.template", .Str("/_ping"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => docker.api_match(f) }, { res, mode => distilled.text_body(res) })? {
         .Done(value) => value
         .Failed { failure, found } => fail docker.api_error(found.id, failure)
@@ -2126,6 +2194,7 @@ pub fn plugin_inspect(req: PluginInspectRequest) -> Plugin
     target.push("/json")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Docker.PluginInspect", method: "Docker/PluginInspect", system: "docker-api", attributes: [("url.template", .Str("/plugins/{name}/json")), ("docker.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => plugin_inspect_match(f) }, { res, mode => distilled.json_body<Plugin>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2157,6 +2226,7 @@ pub fn plugin_pull(req: PluginPullRequest) -> ()
     }
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "Docker.PluginPull", method: "Docker/PluginPull", system: "docker-api", attributes: [("url.template", .Str("/plugins/pull"))] })
+    if distilled.Telemetry.verbose() { op.tell([("remote", distilled.to_value(req.remote)), ("name", distilled.told(req.name)), ("X-Registry-Auth", distilled.told_secret(req.x_registry_auth is .Some(_)))], ["X-Registry-Auth"], [], []) }
     match move distilled.execute(op, to, call, { f => docker.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail docker.api_error(found.id, failure)
@@ -2178,6 +2248,7 @@ pub fn plugin_push(req: PluginPushRequest) -> ()
     target.push("/push")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Docker.PluginPush", method: "Docker/PluginPush", system: "docker-api", attributes: [("url.template", .Str("/plugins/{name}/push")), ("docker.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => plugin_push_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2212,6 +2283,7 @@ pub fn plugin_upgrade(req: PluginUpgradeRequest) -> ()
     }
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "Docker.PluginUpgrade", method: "Docker/PluginUpgrade", system: "docker-api", attributes: [("url.template", .Str("/plugins/{name}/upgrade")), ("docker.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("name", distilled.to_value(req.name)), ("remote", distilled.to_value(req.remote)), ("X-Registry-Auth", distilled.told_secret(req.x_registry_auth is .Some(_)))], ["X-Registry-Auth"], [], []) }
     match move distilled.execute(op, to, call, { f => plugin_upgrade_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2250,6 +2322,7 @@ pub fn put_container_archive(req: PutContainerArchiveRequest) -> ()
     let content = if data.len() == 0 { http.ClientBody.Json { data: "{}" } } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Docker.PutContainerArchive", method: "Docker/PutContainerArchive", system: "docker-api", attributes: [("url.template", .Str("/containers/{id}/archive")), ("docker.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("path", distilled.to_value(req.path)), ("noOverwriteDirNonDir", distilled.told(req.no_overwrite_dir_non_dir)), ("copyUIDGID", distilled.told(req.copy_uidgid))], [], [], []) }
     match move distilled.execute(op, to, call, { f => put_container_archive_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2278,6 +2351,7 @@ pub fn rename_container(req: RenameContainerRequest) -> ()
     distilled.push_query(mut target, "name", req.name)
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Docker.RenameContainer", method: "Docker/RenameContainer", system: "docker-api", attributes: [("url.template", .Str("/containers/{id}/rename")), ("docker.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => rename_container_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2305,6 +2379,7 @@ pub fn resize_container(req: ResizeContainerRequest) -> ()
     distilled.push_query(mut target, "w", "${req.w}")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Docker.ResizeContainer", method: "Docker/ResizeContainer", system: "docker-api", attributes: [("url.template", .Str("/containers/{id}/resize")), ("docker.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("h", distilled.to_value(req.h)), ("w", distilled.to_value(req.w))], [], [], []) }
     match move distilled.execute(op, to, call, { f => resize_container_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2335,6 +2410,7 @@ pub fn restart_container(req: RestartContainerRequest) -> ()
     }
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Docker.RestartContainer", method: "Docker/RestartContainer", system: "docker-api", attributes: [("url.template", .Str("/containers/{id}/restart")), ("docker.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("signal", distilled.told(req.signal)), ("t", distilled.told(req.t))], [], [], []) }
     match move distilled.execute(op, to, call, { f => restart_container_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2359,6 +2435,7 @@ pub fn search_image(req: SearchImageRequest) -> Vec<SearchImageResponseBodyItem>
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Docker.SearchImage", method: "Docker/SearchImage", system: "docker-api", attributes: [("url.template", .Str("/images/search"))] })
+    if distilled.Telemetry.verbose() { op.tell([("term", distilled.to_value(req.term)), ("limit", distilled.told(req.limit)), ("filters", distilled.told(req.filters))], [], [], []) }
     match move distilled.execute(op, to, call, { f => docker.api_match(f) }, { res, mode => distilled.json_body<Vec<SearchImageResponseBodyItem>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail docker.api_error(found.id, failure)
@@ -2379,6 +2456,7 @@ pub fn secret_inspect(req: SecretInspectRequest) -> Secret
     distilled.push_label(mut target, "id", req.id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Docker.SecretInspect", method: "Docker/SecretInspect", system: "docker-api", attributes: [("url.template", .Str("/secrets/{id}")), ("docker.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], ["Data"], []) }
     match move distilled.execute(op, to, call, { f => secret_inspect_match(f) }, { res, mode => distilled.json_body<Secret>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2405,6 +2483,7 @@ pub fn service_inspect(req: ServiceInspectRequest) -> Service
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Docker.ServiceInspect", method: "Docker/ServiceInspect", system: "docker-api", attributes: [("url.template", .Str("/services/{id}")), ("docker.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("insertDefaults", distilled.told(req.insert_defaults))], [], [], []) }
     match move distilled.execute(op, to, call, { f => service_inspect_match(f) }, { res, mode => distilled.json_body<Service>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2452,6 +2531,7 @@ pub fn service_logs(req: ServiceLogsRequest) -> str
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "*/*" }
     let op = described(distilled.Operation { name: "Docker.ServiceLogs", method: "Docker/ServiceLogs", system: "docker-api", attributes: [("url.template", .Str("/services/{id}/logs")), ("docker.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("details", distilled.told(req.details)), ("follow", distilled.told(req.follow)), ("stdout", distilled.told(req.stdout)), ("stderr", distilled.told(req.stderr)), ("since", distilled.told(req.since)), ("timestamps", distilled.told(req.timestamps)), ("tail", distilled.told(req.tail))], [], [], []) }
     match move distilled.execute(op, to, call, { f => service_logs_match(f) }, { res, mode => distilled.text_body(res) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2481,6 +2561,7 @@ pub fn session(req: SessionRequest) -> ()
     let target: str = "/session"
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Docker.Session", method: "Docker/Session", system: "docker-api", attributes: [("url.template", .Str("/session"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => session_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2510,6 +2591,7 @@ pub fn set_plugin(req: SetPluginRequest) -> ()
     let content = if data.len() == 0 { http.ClientBody.Json { data: "{}" } } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Docker.SetPlugin", method: "Docker/SetPlugin", system: "docker-api", attributes: [("url.template", .Str("/plugins/{name}/set")), ("docker.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => set_plugin_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2538,6 +2620,7 @@ pub fn start_container(req: StartContainerRequest) -> ()
     }
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Docker.StartContainer", method: "Docker/StartContainer", system: "docker-api", attributes: [("url.template", .Str("/containers/{id}/start")), ("docker.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("detachKeys", distilled.told(req.detach_keys))], [], [], []) }
     match move distilled.execute(op, to, call, { f => start_container_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2569,6 +2652,7 @@ pub fn stop_container(req: StopContainerRequest) -> ()
     }
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Docker.StopContainer", method: "Docker/StopContainer", system: "docker-api", attributes: [("url.template", .Str("/containers/{id}/stop")), ("docker.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("signal", distilled.told(req.signal)), ("t", distilled.told(req.t))], [], [], []) }
     match move distilled.execute(op, to, call, { f => stop_container_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2604,6 +2688,7 @@ pub fn swarm_init(req: SwarmInitRequest) -> str
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "*/*" }
     let op = described(distilled.Operation { name: "Docker.SwarmInit", method: "Docker/SwarmInit", system: "docker-api", attributes: [("url.template", .Str("/swarm/init"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => swarm_init_match(f) }, { res, mode => distilled.text_body(res) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2626,6 +2711,7 @@ pub fn swarm_inspect(req: SwarmInspectRequest) -> SwarmInspectResponse
     let target: str = "/swarm"
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Docker.SwarmInspect", method: "Docker/SwarmInspect", system: "docker-api", attributes: [("url.template", .Str("/swarm"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => swarm_inspect_match(f) }, { res, mode => distilled.json_body<SwarmInspectResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2643,6 +2729,7 @@ pub fn swarm_unlockkey(req: SwarmUnlockkeyRequest) -> SwarmUnlockkeyResponse
     let target: str = "/swarm/unlockkey"
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Docker.SwarmUnlockkey", method: "Docker/SwarmUnlockkey", system: "docker-api", attributes: [("url.template", .Str("/swarm/unlockkey"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => docker.api_match(f) }, { res, mode => distilled.json_body<SwarmUnlockkeyResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail docker.api_error(found.id, failure)
@@ -2666,6 +2753,7 @@ pub fn system_auth(req: SystemAuthRequest) -> AuthResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Docker.SystemAuth", method: "Docker/SystemAuth", system: "docker-api", attributes: [("url.template", .Str("/auth"))] })
+    if distilled.Telemetry.verbose() { op.tell([], ["password"], ["IdentityToken"], []) }
     match move distilled.execute(op, to, call, { f => docker.api_match(f) }, { res, mode => distilled.json_body<AuthResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail docker.api_error(found.id, failure)
@@ -2686,6 +2774,7 @@ pub fn system_data_usage(req: SystemDataUsageRequest) -> SystemDataUsageResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Docker.SystemDataUsage", method: "Docker/SystemDataUsage", system: "docker-api", attributes: [("url.template", .Str("/system/df"))] })
+    if distilled.Telemetry.verbose() { op.tell([("type", distilled.told(req.r#type)), ("verbose", distilled.told(req.verbose))], [], [], []) }
     match move distilled.execute(op, to, call, { f => docker.api_match(f) }, { res, mode => distilled.json_body<SystemDataUsageResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail docker.api_error(found.id, failure)
@@ -2725,6 +2814,7 @@ pub fn system_events(req: SystemEventsRequest) -> EventMessage
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Docker.SystemEvents", method: "Docker/SystemEvents", system: "docker-api", attributes: [("url.template", .Str("/events"))] })
+    if distilled.Telemetry.verbose() { op.tell([("since", distilled.told(req.since)), ("until", distilled.told(req.until)), ("filters", distilled.told(req.filters))], [], [], []) }
     match move distilled.execute(op, to, call, { f => system_events_match(f) }, { res, mode => distilled.json_body<EventMessage>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2742,6 +2832,7 @@ pub fn system_info2(req: SystemInfo2Request) -> SystemInfo
     let target: str = "/info"
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Docker.SystemInfo2", method: "Docker/SystemInfo2", system: "docker-api", attributes: [("url.template", .Str("/info"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => docker.api_match(f) }, { res, mode => distilled.json_body<SystemInfo>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail docker.api_error(found.id, failure)
@@ -2757,6 +2848,7 @@ pub fn system_version2(req: SystemVersion2Request) -> SystemVersion
     let target: str = "/version"
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Docker.SystemVersion2", method: "Docker/SystemVersion2", system: "docker-api", attributes: [("url.template", .Str("/version"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => docker.api_match(f) }, { res, mode => distilled.json_body<SystemVersion>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail docker.api_error(found.id, failure)
@@ -2777,6 +2869,7 @@ pub fn task_inspect(req: TaskInspectRequest) -> Task
     distilled.push_label(mut target, "id", req.id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Docker.TaskInspect", method: "Docker/TaskInspect", system: "docker-api", attributes: [("url.template", .Str("/tasks/{id}")), ("docker.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => task_inspect_match(f) }, { res, mode => distilled.json_body<Task>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2824,6 +2917,7 @@ pub fn task_logs(req: TaskLogsRequest) -> str
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "*/*" }
     let op = described(distilled.Operation { name: "Docker.TaskLogs", method: "Docker/TaskLogs", system: "docker-api", attributes: [("url.template", .Str("/tasks/{id}/logs")), ("docker.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("details", distilled.told(req.details)), ("follow", distilled.told(req.follow)), ("stdout", distilled.told(req.stdout)), ("stderr", distilled.told(req.stderr)), ("since", distilled.told(req.since)), ("timestamps", distilled.told(req.timestamps)), ("tail", distilled.told(req.tail))], [], [], []) }
     match move distilled.execute(op, to, call, { f => task_logs_match(f) }, { res, mode => distilled.text_body(res) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2847,6 +2941,7 @@ pub fn unlock_swarm(req: UnlockSwarmRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Docker.UnlockSwarm", method: "Docker/UnlockSwarm", system: "docker-api", attributes: [("url.template", .Str("/swarm/unlock"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => docker.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail docker.api_error(found.id, failure)
@@ -2868,6 +2963,7 @@ pub fn unpause_container(req: UnpauseContainerRequest) -> ()
     target.push("/unpause")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Docker.UnpauseContainer", method: "Docker/UnpauseContainer", system: "docker-api", attributes: [("url.template", .Str("/containers/{id}/unpause")), ("docker.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => unpause_container_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2903,6 +2999,7 @@ pub fn update_config(req: UpdateConfigRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Docker.UpdateConfig", method: "Docker/UpdateConfig", system: "docker-api", attributes: [("url.template", .Str("/configs/{id}/update")), ("docker.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("version", distilled.to_value(req.version))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_config_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2965,6 +3062,7 @@ pub fn update_container(req: UpdateContainerRequest) -> ContainerUpdateResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Docker.UpdateContainer", method: "Docker/UpdateContainer", system: "docker-api", attributes: [("url.template", .Str("/containers/{id}/update")), ("docker.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_container_match(f) }, { res, mode => distilled.json_body<ContainerUpdateResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3000,6 +3098,7 @@ pub fn update_node(req: UpdateNodeRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Docker.UpdateNode", method: "Docker/UpdateNode", system: "docker-api", attributes: [("url.template", .Str("/nodes/{id}/update")), ("docker.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("version", distilled.to_value(req.version))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_node_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3037,6 +3136,7 @@ pub fn update_secret(req: UpdateSecretRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Docker.UpdateSecret", method: "Docker/UpdateSecret", system: "docker-api", attributes: [("url.template", .Str("/secrets/{id}/update")), ("docker.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("version", distilled.to_value(req.version))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_secret_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3087,6 +3187,7 @@ pub fn update_service(req: UpdateServiceRequest) -> ServiceUpdateResponse
     }
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "Docker.UpdateService", method: "Docker/UpdateService", system: "docker-api", attributes: [("url.template", .Str("/services/{id}/update")), ("docker.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("version", distilled.to_value(req.version)), ("registryAuthFrom", distilled.told(req.registry_auth_from)), ("rollback", distilled.told(req.rollback)), ("X-Registry-Auth", distilled.told_secret(req.x_registry_auth is .Some(_)))], ["X-Registry-Auth"], [], []) }
     match move distilled.execute(op, to, call, { f => update_service_match(f) }, { res, mode => distilled.json_body<ServiceUpdateResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3133,6 +3234,7 @@ pub fn update_swarm(req: UpdateSwarmRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Docker.UpdateSwarm", method: "Docker/UpdateSwarm", system: "docker-api", attributes: [("url.template", .Str("/swarm/update"))] })
+    if distilled.Telemetry.verbose() { op.tell([("version", distilled.to_value(req.version)), ("rotateWorkerToken", distilled.told(req.rotate_worker_token)), ("rotateManagerToken", distilled.told(req.rotate_manager_token)), ("rotateManagerUnlockKey", distilled.told(req.rotate_manager_unlock_key))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_swarm_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3164,6 +3266,7 @@ pub fn update_volume(req: UpdateVolumeRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Docker.UpdateVolume", method: "Docker/UpdateVolume", system: "docker-api", attributes: [("url.template", .Str("/volumes/{name}")), ("docker.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("name", distilled.to_value(req.name)), ("version", distilled.to_value(req.version))], ["Secret"], [], []) }
     match move distilled.execute(op, to, call, { f => update_volume_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3188,6 +3291,7 @@ pub fn volume_inspect(req: VolumeInspectRequest) -> Volume
     distilled.push_label(mut target, "name", req.name)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Docker.VolumeInspect", method: "Docker/VolumeInspect", system: "docker-api", attributes: [("url.template", .Str("/volumes/{name}")), ("docker.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("name", distilled.to_value(req.name))], [], ["Secret"], []) }
     match move distilled.execute(op, to, call, { f => volume_inspect_match(f) }, { res, mode => distilled.json_body<Volume>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3208,6 +3312,7 @@ pub fn volume_prune(req: VolumePruneRequest) -> VolumePruneResponse
     }
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Docker.VolumePrune", method: "Docker/VolumePrune", system: "docker-api", attributes: [("url.template", .Str("/volumes/prune"))] })
+    if distilled.Telemetry.verbose() { op.tell([("filters", distilled.told(req.filters))], [], [], []) }
     match move distilled.execute(op, to, call, { f => docker.api_match(f) }, { res, mode => distilled.json_body<VolumePruneResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail docker.api_error(found.id, failure)
@@ -3233,6 +3338,7 @@ pub fn wait_container(req: WaitContainerRequest) -> ContainerWaitResponse
     }
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Docker.WaitContainer", method: "Docker/WaitContainer", system: "docker-api", attributes: [("url.template", .Str("/containers/{id}/wait")), ("docker.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("condition", distilled.told(req.condition))], [], [], []) }
     match move distilled.execute(op, to, call, { f => wait_container_match(f) }, { res, mode => distilled.json_body<ContainerWaitResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

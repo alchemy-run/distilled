@@ -32,6 +32,7 @@ pub fn create_marketing_analytics_conversion_goals_reorder(req: CreateMarketingA
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "PostHog.CreateMarketingAnalyticsConversionGoalsReorder", method: "MarketingAnalytics/CreateMarketingAnalyticsConversionGoalsReorder", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/marketing_analytics/conversion_goals/reorder/")), ("posthog.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_marketing_analytics_conversion_goals_reorder_match(f) }, { res, mode => distilled.json_body<ConversionGoalReorderResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -51,6 +52,7 @@ pub fn create_marketing_analytics_test_mapping(req: CreateMarketingAnalyticsTest
     target.push("/marketing_analytics/test_mapping/")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "PostHog.CreateMarketingAnalyticsTestMapping", method: "MarketingAnalytics/CreateMarketingAnalyticsTestMapping", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/marketing_analytics/test_mapping/")), ("posthog.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -75,6 +77,7 @@ pub fn delete_marketing_analytics_conversion_goal_destroy(req: DeleteMarketingAn
     target.push("/delete/")
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "PostHog.DeleteMarketingAnalyticsConversionGoalDestroy", method: "MarketingAnalytics/DeleteMarketingAnalyticsConversionGoalDestroy", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/marketing_analytics/conversion_goals/{conversion_goal_id}/delete/")), ("posthog.project_id", .Str(req.project_id.clone())), ("posthog.conversion_goal_id", .Str(req.conversion_goal_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("conversion_goal_id", distilled.to_value(req.conversion_goal_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_marketing_analytics_conversion_goal_destroy_match(f) }, { res, mode => distilled.json_body<ConversionGoalWriteResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -97,6 +100,7 @@ pub fn get_marketing_analytics_conversion_goal(req: GetMarketingAnalyticsConvers
     target.push("/marketing_analytics/conversion_goals/")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "PostHog.GetMarketingAnalyticsConversionGoal", method: "MarketingAnalytics/GetMarketingAnalyticsConversionGoal", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/marketing_analytics/conversion_goals/")), ("posthog.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { res, mode => distilled.json_body<ConversionGoalsListResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -113,6 +117,7 @@ pub fn get_marketing_analytics_conversion_recommendation(req: GetMarketingAnalyt
     target.push("/marketing_analytics/conversion_recommendations/")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "PostHog.GetMarketingAnalyticsConversionRecommendation", method: "MarketingAnalytics/GetMarketingAnalyticsConversionRecommendation", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/marketing_analytics/conversion_recommendations/")), ("posthog.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { res, mode => distilled.json_body<ConversionRecommendationState>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -134,6 +139,7 @@ pub fn get_marketing_analytics_data_source(req: GetMarketingAnalyticsDataSourceR
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "PostHog.GetMarketingAnalyticsDataSource", method: "MarketingAnalytics/GetMarketingAnalyticsDataSource", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/marketing_analytics/data_sources/")), ("posthog.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("source_type", distilled.told(req.source_type))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { res, mode => distilled.json_body<DataSourceHealthResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -161,6 +167,7 @@ pub fn get_marketing_analytics_diagnose(req: GetMarketingAnalyticsDiagnoseReques
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "PostHog.GetMarketingAnalyticsDiagnose", method: "MarketingAnalytics/GetMarketingAnalyticsDiagnose", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/marketing_analytics/diagnose/")), ("posthog.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("attribution_lookback_days", distilled.told(req.attribution_lookback_days)), ("include_conversion_goals", distilled.told(req.include_conversion_goals)), ("source_type", distilled.told(req.source_type))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { res, mode => distilled.json_body<MarketingDiagnosticResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -185,6 +192,7 @@ pub fn get_marketing_analytics_explain_conversion_goal(req: GetMarketingAnalytic
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "PostHog.GetMarketingAnalyticsExplainConversionGoal", method: "MarketingAnalytics/GetMarketingAnalyticsExplainConversionGoal", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/marketing_analytics/explain_conversion_goal/")), ("posthog.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("conversion_goal_id", distilled.to_value(req.conversion_goal_id)), ("date_from", distilled.told(req.date_from)), ("date_to", distilled.told(req.date_to))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { res, mode => distilled.json_body<GoalExplanation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -213,6 +221,7 @@ pub fn get_marketing_analytics_setup_plan(req: GetMarketingAnalyticsSetupPlanReq
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "PostHog.GetMarketingAnalyticsSetupPlan", method: "MarketingAnalytics/GetMarketingAnalyticsSetupPlan", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/marketing_analytics/setup_plan/")), ("posthog.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("date_from", distilled.told(req.date_from)), ("refresh", distilled.told(req.refresh))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { res, mode => distilled.json_body<SetupPlanResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -230,6 +239,7 @@ pub fn get_marketing_analytics_source_validation(req: GetMarketingAnalyticsSourc
     target.push("/marketing_analytics/source_validation/")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "PostHog.GetMarketingAnalyticsSourceValidation", method: "MarketingAnalytics/GetMarketingAnalyticsSourceValidation", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/marketing_analytics/source_validation/")), ("posthog.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { res, mode => distilled.json_body<SourceValidation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -253,6 +263,7 @@ pub fn get_marketing_analytics_suggest_conversion_goal(req: GetMarketingAnalytic
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "PostHog.GetMarketingAnalyticsSuggestConversionGoal", method: "MarketingAnalytics/GetMarketingAnalyticsSuggestConversionGoal", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/marketing_analytics/suggest_conversion_goals/")), ("posthog.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("min_count", distilled.told(req.min_count)), ("top_n", distilled.told(req.top_n))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { res, mode => distilled.json_body<EventSuggestionsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -277,6 +288,7 @@ pub fn get_marketing_analytics_suggest_utm_mapping(req: GetMarketingAnalyticsSug
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "PostHog.GetMarketingAnalyticsSuggestUtmMapping", method: "MarketingAnalytics/GetMarketingAnalyticsSuggestUtmMapping", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/marketing_analytics/suggest_utm_mappings/")), ("posthog.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("lookback_days", distilled.told(req.lookback_days)), ("min_event_count", distilled.told(req.min_event_count))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { res, mode => distilled.json_body<UtmMappingSuggestionsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -300,6 +312,7 @@ pub fn get_marketing_analytics_utm_audit(req: GetMarketingAnalyticsUtmAuditReque
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "PostHog.GetMarketingAnalyticsUtmAudit", method: "MarketingAnalytics/GetMarketingAnalyticsUtmAudit", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/marketing_analytics/utm_audit/")), ("posthog.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("date_from", distilled.told(req.date_from)), ("date_to", distilled.told(req.date_to))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { res, mode => distilled.json_body<UtmAuditResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -328,6 +341,7 @@ pub fn list_marketing_analytics_conversion_recordings(req: ListMarketingAnalytic
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "PostHog.ListMarketingAnalyticsConversionRecordings", method: "MarketingAnalytics/ListMarketingAnalyticsConversionRecordings", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/marketing_analytics/conversion_recordings/")), ("posthog.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { res, mode => distilled.json_body<ConversionRecordingsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -358,6 +372,7 @@ pub fn list_marketing_analytics_entity_ages(req: ListMarketingAnalyticsEntityAge
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "PostHog.ListMarketingAnalyticsEntityAges", method: "MarketingAnalytics/ListMarketingAnalyticsEntityAges", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/marketing_analytics/entity_ages/")), ("posthog.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { res, mode => distilled.json_body<EntityAgesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -384,6 +399,7 @@ pub fn list_marketing_analytics_entity_changes(req: ListMarketingAnalyticsEntity
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "PostHog.ListMarketingAnalyticsEntityChanges", method: "MarketingAnalytics/ListMarketingAnalyticsEntityChanges", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/marketing_analytics/entity_changes/")), ("posthog.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { res, mode => distilled.json_body<EntityChangesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -416,6 +432,7 @@ pub fn marketing_analytics_apply_setup_ops_create(req: MarketingAnalyticsApplySe
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "PostHog.MarketingAnalyticsApplySetupOpsCreate", method: "MarketingAnalytics/MarketingAnalyticsApplySetupOpsCreate", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/marketing_analytics/apply_setup_ops/")), ("posthog.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => marketing_analytics_apply_setup_ops_create_match(f) }, { res, mode => distilled.json_body<ApplySetupOpsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -450,6 +467,7 @@ pub fn marketing_analytics_conversion_goals_create_create(req: MarketingAnalytic
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "PostHog.MarketingAnalyticsConversionGoalsCreateCreate", method: "MarketingAnalytics/MarketingAnalyticsConversionGoalsCreateCreate", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/marketing_analytics/conversion_goals/create/")), ("posthog.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => marketing_analytics_conversion_goals_create_create_match(f) }, { res, mode => distilled.json_body<ConversionGoalWriteResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -487,6 +505,7 @@ pub fn marketing_analytics_conversion_goals_update_partial_update(req: Marketing
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "PostHog.MarketingAnalyticsConversionGoalsUpdatePartialUpdate", method: "MarketingAnalytics/MarketingAnalyticsConversionGoalsUpdatePartialUpdate", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/marketing_analytics/conversion_goals/{conversion_goal_id}/update/")), ("posthog.project_id", .Str(req.project_id.clone())), ("posthog.conversion_goal_id", .Str(req.conversion_goal_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("conversion_goal_id", distilled.to_value(req.conversion_goal_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => marketing_analytics_conversion_goals_update_partial_update_match(f) }, { res, mode => distilled.json_body<ConversionGoalWriteResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -514,6 +533,7 @@ pub fn marketing_analytics_conversion_recommendations_start_create(req: Marketin
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "PostHog.MarketingAnalyticsConversionRecommendationsStartCreate", method: "MarketingAnalytics/MarketingAnalyticsConversionRecommendationsStartCreate", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/marketing_analytics/conversion_recommendations/start/")), ("posthog.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { res, mode => distilled.json_body<ConversionRecommendationState>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)

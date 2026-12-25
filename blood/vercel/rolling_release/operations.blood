@@ -38,6 +38,7 @@ pub fn approve_rolling_release_stage(req: ApproveRollingReleaseStageRequest) -> 
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Vercel.ApproveRollingReleaseStage", method: "RollingRelease/ApproveRollingReleaseStage", system: "vercel-api", attributes: [("url.template", .Str("/v1/projects/{idOrName}/rolling-release/approve-stage")), ("vercel.id_or_name", .Str(req.id_or_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("idOrName", distilled.to_value(req.id_or_name)), ("teamId", distilled.told(req.team_id)), ("slug", distilled.told(req.slug))], [], [], []) }
     match move distilled.execute(op, to, call, { f => approve_rolling_release_stage_match(f) }, { res, mode => distilled.json_body<ApproveRollingReleaseStageResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -79,6 +80,7 @@ pub fn complete_rolling_release(req: CompleteRollingReleaseRequest) -> CompleteR
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Vercel.CompleteRollingRelease", method: "RollingRelease/CompleteRollingRelease", system: "vercel-api", attributes: [("url.template", .Str("/v1/projects/{idOrName}/rolling-release/complete")), ("vercel.id_or_name", .Str(req.id_or_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("idOrName", distilled.to_value(req.id_or_name)), ("teamId", distilled.told(req.team_id)), ("slug", distilled.told(req.slug))], [], [], []) }
     match move distilled.execute(op, to, call, { f => complete_rolling_release_match(f) }, { res, mode => distilled.json_body<CompleteRollingReleaseResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -117,6 +119,7 @@ pub fn delete_rolling_release_config(req: DeleteRollingReleaseConfigRequest) -> 
     }
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Vercel.DeleteRollingReleaseConfig", method: "RollingRelease/DeleteRollingReleaseConfig", system: "vercel-api", attributes: [("url.template", .Str("/v1/projects/{idOrName}/rolling-release/config")), ("vercel.id_or_name", .Str(req.id_or_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("idOrName", distilled.to_value(req.id_or_name)), ("teamId", distilled.told(req.team_id)), ("slug", distilled.told(req.slug))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_rolling_release_config_match(f) }, { res, mode => distilled.json_body<DeleteRollingReleaseConfigResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -156,6 +159,7 @@ pub fn get_rolling_release(req: GetRollingReleaseRequest) -> GetRollingReleaseRe
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Vercel.GetRollingRelease", method: "RollingRelease/GetRollingRelease", system: "vercel-api", attributes: [("url.template", .Str("/v1/projects/{idOrName}/rolling-release")), ("vercel.id_or_name", .Str(req.id_or_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("idOrName", distilled.to_value(req.id_or_name)), ("state", distilled.told(req.state)), ("teamId", distilled.told(req.team_id)), ("slug", distilled.told(req.slug))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_rolling_release_match(f) }, { res, mode => distilled.json_body<GetRollingReleaseResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -192,6 +196,7 @@ pub fn get_rolling_release_billing_status(req: GetRollingReleaseBillingStatusReq
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Vercel.GetRollingReleaseBillingStatus", method: "RollingRelease/GetRollingReleaseBillingStatus", system: "vercel-api", attributes: [("url.template", .Str("/v1/projects/{idOrName}/rolling-release/billing")), ("vercel.id_or_name", .Str(req.id_or_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("idOrName", distilled.to_value(req.id_or_name)), ("teamId", distilled.told(req.team_id)), ("slug", distilled.told(req.slug))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_rolling_release_billing_status_match(f) }, { res, mode => distilled.json_body<GetRollingReleaseBillingStatusResponseBody>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -228,6 +233,7 @@ pub fn get_rolling_release_config(req: GetRollingReleaseConfigRequest) -> GetRol
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Vercel.GetRollingReleaseConfig", method: "RollingRelease/GetRollingReleaseConfig", system: "vercel-api", attributes: [("url.template", .Str("/v1/projects/{idOrName}/rolling-release/config")), ("vercel.id_or_name", .Str(req.id_or_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("idOrName", distilled.to_value(req.id_or_name)), ("teamId", distilled.told(req.team_id)), ("slug", distilled.told(req.slug))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_rolling_release_config_match(f) }, { res, mode => distilled.json_body<GetRollingReleaseConfigResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -275,6 +281,7 @@ pub fn get_rolling_release_health_checks(req: GetRollingReleaseHealthChecksReque
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/v2/projects/{idOrName}/rolling-release/{releaseId}/stages/{stageIndex}/health-checks")), ("vercel.id_or_name", .Str(req.id_or_name.clone())), ("vercel.release_id", .Str(req.release_id.clone()))]
     distilled.set_fact(mut facts, "vercel.stage_index", .Int(req.stage_index))
     let op = described(distilled.Operation { name: "Vercel.GetRollingReleaseHealthChecks", method: "RollingRelease/GetRollingReleaseHealthChecks", system: "vercel-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("idOrName", distilled.to_value(req.id_or_name)), ("releaseId", distilled.to_value(req.release_id)), ("stageIndex", distilled.to_value(req.stage_index)), ("limit", distilled.told(req.limit)), ("until", distilled.told(req.until)), ("teamId", distilled.told(req.team_id)), ("slug", distilled.told(req.slug))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_rolling_release_health_checks_match(f) }, { res, mode => distilled.json_body<GetRollingReleaseHealthChecksResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -310,6 +317,7 @@ pub fn get_rolling_release_v2(req: GetRollingReleaseV2Request) -> GetRollingRele
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Vercel.GetRollingReleaseV2", method: "RollingRelease/GetRollingReleaseV2", system: "vercel-api", attributes: [("url.template", .Str("/v2/projects/{idOrName}/rolling-release")), ("vercel.id_or_name", .Str(req.id_or_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("idOrName", distilled.to_value(req.id_or_name)), ("teamId", distilled.told(req.team_id)), ("slug", distilled.told(req.slug))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_rolling_release_v2_match(f) }, { res, mode => distilled.json_body<GetRollingReleaseV2ResponseBody>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -354,6 +362,7 @@ pub fn start_rolling_release(req: StartRollingReleaseRequest) -> StartRollingRel
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Vercel.StartRollingRelease", method: "RollingRelease/StartRollingRelease", system: "vercel-api", attributes: [("url.template", .Str("/v1/projects/{idOrName}/rolling-release/start")), ("vercel.id_or_name", .Str(req.id_or_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("idOrName", distilled.to_value(req.id_or_name)), ("teamId", distilled.told(req.team_id)), ("slug", distilled.told(req.slug))], [], [], []) }
     match move distilled.execute(op, to, call, { f => start_rolling_release_match(f) }, { res, mode => distilled.json_body<StartRollingReleaseResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -396,6 +405,7 @@ pub fn update_rolling_release_config(req: UpdateRollingReleaseConfigRequest) -> 
     }
     let call = distilled.Call { method: http.Method.Patch, target }
     let op = described(distilled.Operation { name: "Vercel.UpdateRollingReleaseConfig", method: "RollingRelease/UpdateRollingReleaseConfig", system: "vercel-api", attributes: [("url.template", .Str("/v1/projects/{idOrName}/rolling-release/config")), ("vercel.id_or_name", .Str(req.id_or_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("idOrName", distilled.to_value(req.id_or_name)), ("teamId", distilled.told(req.team_id)), ("slug", distilled.told(req.slug))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_rolling_release_config_match(f) }, { res, mode => distilled.json_body<UpdateRollingReleaseConfigResponseBody>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

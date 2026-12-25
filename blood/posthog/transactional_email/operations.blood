@@ -33,6 +33,7 @@ pub fn create_messaging_attachments_upload(req: CreateMessagingAttachmentsUpload
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "PostHog.CreateMessagingAttachmentsUpload", method: "TransactionalEmail/CreateMessagingAttachmentsUpload", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/messaging/attachments/uploads/")), ("posthog.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_messaging_attachments_upload_match(f) }, { res, mode => distilled.json_body<AttachmentUploadsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -70,6 +71,7 @@ pub fn create_messaging_preference(req: CreateMessagingPreferenceRequest) -> Top
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "PostHog.CreateMessagingPreference", method: "TransactionalEmail/CreateMessagingPreference", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/messaging/preferences/")), ("posthog.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_messaging_preference_match(f) }, { res, mode => distilled.json_body<TopicPreferences>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -101,6 +103,7 @@ pub fn get_messaging_email(req: GetMessagingEmailRequest) -> EmailStatus
     target.push("/")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "PostHog.GetMessagingEmail", method: "TransactionalEmail/GetMessagingEmail", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/messaging/emails/{id}/")), ("posthog.project_id", .Str(req.project_id.clone())), ("posthog.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_messaging_email_match(f) }, { res, mode => distilled.json_body<EmailStatus>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -139,6 +142,7 @@ pub fn get_messaging_emails_status(req: GetMessagingEmailsStatusRequest) -> Emai
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "PostHog.GetMessagingEmailsStatus", method: "TransactionalEmail/GetMessagingEmailsStatus", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/messaging/emails/status/")), ("posthog.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("idempotency_key", distilled.told(req.idempotency_key)), ("message_id", distilled.told(req.message_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_messaging_emails_status_match(f) }, { res, mode => distilled.json_body<EmailStatus>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -166,6 +170,7 @@ pub fn get_transactional_code_email(req: GetTransactionalCodeEmailRequest) -> Co
     target.push("/")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "PostHog.GetTransactionalCodeEmail", method: "TransactionalEmail/GetTransactionalCodeEmail", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/transactional_code_emails/{id}/")), ("posthog.project_id", .Str(req.project_id.clone())), ("posthog.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_transactional_code_email_match(f) }, { res, mode => distilled.json_body<CodeEmail>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -195,6 +200,7 @@ pub fn get_transactional_code_emails_source_candidate(req: GetTransactionalCodeE
     target.push("/source_candidates/")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "PostHog.GetTransactionalCodeEmailsSourceCandidate", method: "TransactionalEmail/GetTransactionalCodeEmailsSourceCandidate", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/transactional_code_emails/{id}/source_candidates/")), ("posthog.project_id", .Str(req.project_id.clone())), ("posthog.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_transactional_code_emails_source_candidate_match(f) }, { res, mode => distilled.json_body<CodeEmailSourceCandidates>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -217,6 +223,7 @@ pub fn list_transactional_code_emails(req: ListTransactionalCodeEmailsRequest) -
     target.push("/transactional_code_emails/")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "PostHog.ListTransactionalCodeEmails", method: "TransactionalEmail/ListTransactionalCodeEmails", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/transactional_code_emails/")), ("posthog.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { res, mode => distilled.json_body<Vec<CodeEmail>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -272,6 +279,7 @@ pub fn messaging_send_email_create(req: MessagingSendEmailCreateRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "PostHog.MessagingSendEmailCreate", method: "TransactionalEmail/MessagingSendEmailCreate", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/messaging/send/email/")), ("posthog.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => messaging_send_email_create_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -312,6 +320,7 @@ pub fn update_transactional_code_emails_partial(req: UpdateTransactionalCodeEmai
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "PostHog.UpdateTransactionalCodeEmailsPartial", method: "TransactionalEmail/UpdateTransactionalCodeEmailsPartial", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/transactional_code_emails/{id}/")), ("posthog.project_id", .Str(req.project_id.clone())), ("posthog.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_transactional_code_emails_partial_match(f) }, { res, mode => distilled.json_body<CodeEmail>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

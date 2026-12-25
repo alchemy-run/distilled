@@ -40,6 +40,7 @@ pub fn create_gitea(req: CreateGiteaRequest) -> std.json.Value
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Dokploy.CreateGitea", method: "Gitea/CreateGitea", system: "dokploy-api", attributes: [("url.template", .Str("/gitea.create"))] })
+    if distilled.Telemetry.verbose() { op.tell([], ["accessToken", "clientSecret", "refreshToken"], [], []) }
     match move distilled.execute(op, to, call, { f => create_gitea_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -65,6 +66,7 @@ pub fn get_gitea(req: GetGiteaRequest) -> std.json.Value
     distilled.push_query(mut target, "giteaId", req.gitea_id)
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Dokploy.GetGitea", method: "Gitea/GetGitea", system: "dokploy-api", attributes: [("url.template", .Str("/gitea.one"))] })
+    if distilled.Telemetry.verbose() { op.tell([("giteaId", distilled.to_value(req.gitea_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_gitea_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -95,6 +97,7 @@ pub fn get_gitea_branches(req: GetGiteaBranchesRequest) -> std.json.Value
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Dokploy.GetGiteaBranches", method: "Gitea/GetGiteaBranches", system: "dokploy-api", attributes: [("url.template", .Str("/gitea.getGiteaBranches"))] })
+    if distilled.Telemetry.verbose() { op.tell([("owner", distilled.to_value(req.owner)), ("repositoryName", distilled.to_value(req.repository_name)), ("giteaId", distilled.told(req.gitea_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_gitea_branches_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -120,6 +123,7 @@ pub fn get_gitea_providers(req: GetGiteaProvidersRequest) -> std.json.Value
     let target: str = "/gitea.giteaProviders"
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Dokploy.GetGiteaProviders", method: "Gitea/GetGiteaProviders", system: "dokploy-api", attributes: [("url.template", .Str("/gitea.giteaProviders"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_gitea_providers_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -146,6 +150,7 @@ pub fn get_gitea_repositories(req: GetGiteaRepositoriesRequest) -> std.json.Valu
     distilled.push_query(mut target, "giteaId", req.gitea_id)
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Dokploy.GetGiteaRepositories", method: "Gitea/GetGiteaRepositories", system: "dokploy-api", attributes: [("url.template", .Str("/gitea.getGiteaRepositories"))] })
+    if distilled.Telemetry.verbose() { op.tell([("giteaId", distilled.to_value(req.gitea_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_gitea_repositories_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -172,6 +177,7 @@ pub fn get_gitea_url(req: GetGiteaUrlRequest) -> std.json.Value
     distilled.push_query(mut target, "giteaId", req.gitea_id)
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Dokploy.GetGiteaUrl", method: "Gitea/GetGiteaUrl", system: "dokploy-api", attributes: [("url.template", .Str("/gitea.getGiteaUrl"))] })
+    if distilled.Telemetry.verbose() { op.tell([("giteaId", distilled.to_value(req.gitea_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_gitea_url_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -203,6 +209,7 @@ pub fn test_gitea_connection(req: TestGiteaConnectionRequest) -> std.json.Value
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Dokploy.TestGiteaConnection", method: "Gitea/TestGiteaConnection", system: "dokploy-api", attributes: [("url.template", .Str("/gitea.testConnection"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => test_gitea_connection_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -246,6 +253,7 @@ pub fn update_gitea(req: UpdateGiteaRequest) -> std.json.Value
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Dokploy.UpdateGitea", method: "Gitea/UpdateGitea", system: "dokploy-api", attributes: [("url.template", .Str("/gitea.update"))] })
+    if distilled.Telemetry.verbose() { op.tell([], ["accessToken", "clientSecret", "refreshToken"], [], []) }
     match move distilled.execute(op, to, call, { f => update_gitea_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

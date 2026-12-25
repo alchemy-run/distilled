@@ -16,6 +16,7 @@ pub fn delete_webhook(req: DeleteWebhookRequest) -> ()
     distilled.push_label(mut target, "webhook_id", req.webhook_id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "PayPal.DeleteWebhook", method: "NotificationsWebhooksV1/DeleteWebhook", system: "paypal-api", attributes: [("url.template", .Str("/v1/notifications/webhooks/{webhook_id}")), ("paypal.webhook_id", .Str(req.webhook_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("webhook_id", distilled.to_value(req.webhook_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => paypal.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail paypal.api_error(found.id, failure)
@@ -31,6 +32,7 @@ pub fn delete_webhooks_lookup(req: DeleteWebhooksLookupRequest) -> ()
     distilled.push_label(mut target, "webhook_lookup_id", req.webhook_lookup_id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "PayPal.DeleteWebhooksLookup", method: "NotificationsWebhooksV1/DeleteWebhooksLookup", system: "paypal-api", attributes: [("url.template", .Str("/v1/notifications/webhooks-lookup/{webhook_lookup_id}")), ("paypal.webhook_lookup_id", .Str(req.webhook_lookup_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("webhook_lookup_id", distilled.to_value(req.webhook_lookup_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => paypal.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail paypal.api_error(found.id, failure)
@@ -46,6 +48,7 @@ pub fn get_webhook(req: GetWebhookRequest) -> Webhook
     distilled.push_label(mut target, "webhook_id", req.webhook_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "PayPal.GetWebhook", method: "NotificationsWebhooksV1/GetWebhook", system: "paypal-api", attributes: [("url.template", .Str("/v1/notifications/webhooks/{webhook_id}")), ("paypal.webhook_id", .Str(req.webhook_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("webhook_id", distilled.to_value(req.webhook_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => paypal.api_match(f) }, { res, mode => distilled.json_body<Webhook>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail paypal.api_error(found.id, failure)
@@ -61,6 +64,7 @@ pub fn get_webhooks_event(req: GetWebhooksEventRequest) -> Event
     distilled.push_label(mut target, "event_id", req.event_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "PayPal.GetWebhooksEvent", method: "NotificationsWebhooksV1/GetWebhooksEvent", system: "paypal-api", attributes: [("url.template", .Str("/v1/notifications/webhooks-events/{event_id}")), ("paypal.event_id", .Str(req.event_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("event_id", distilled.to_value(req.event_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => paypal.api_match(f) }, { res, mode => distilled.json_body<Event>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail paypal.api_error(found.id, failure)
@@ -76,6 +80,7 @@ pub fn get_webhooks_lookup(req: GetWebhooksLookupRequest) -> WebhooksLookup
     distilled.push_label(mut target, "webhook_lookup_id", req.webhook_lookup_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "PayPal.GetWebhooksLookup", method: "NotificationsWebhooksV1/GetWebhooksLookup", system: "paypal-api", attributes: [("url.template", .Str("/v1/notifications/webhooks-lookup/{webhook_lookup_id}")), ("paypal.webhook_lookup_id", .Str(req.webhook_lookup_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("webhook_lookup_id", distilled.to_value(req.webhook_lookup_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => paypal.api_match(f) }, { res, mode => distilled.json_body<WebhooksLookup>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail paypal.api_error(found.id, failure)
@@ -92,6 +97,7 @@ pub fn list_event_types(req: ListEventTypesRequest) -> EventTypeList
     target.push("/event-types")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "PayPal.ListEventTypes", method: "NotificationsWebhooksV1/ListEventTypes", system: "paypal-api", attributes: [("url.template", .Str("/v1/notifications/webhooks/{webhook_id}/event-types")), ("paypal.webhook_id", .Str(req.webhook_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("webhook_id", distilled.to_value(req.webhook_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => paypal.api_match(f) }, { res, mode => distilled.json_body<EventTypeList>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail paypal.api_error(found.id, failure)
@@ -109,6 +115,7 @@ pub fn list_webhooks(req: ListWebhooksRequest) -> WebhookList
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "PayPal.ListWebhooks", method: "NotificationsWebhooksV1/ListWebhooks", system: "paypal-api", attributes: [("url.template", .Str("/v1/notifications/webhooks"))] })
+    if distilled.Telemetry.verbose() { op.tell([("anchor_type", distilled.told(req.anchor_type))], [], [], []) }
     match move distilled.execute(op, to, call, { f => paypal.api_match(f) }, { res, mode => distilled.json_body<WebhookList>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail paypal.api_error(found.id, failure)
@@ -139,6 +146,7 @@ pub fn list_webhooks_events(req: ListWebhooksEventsRequest) -> EventList
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "PayPal.ListWebhooksEvents", method: "NotificationsWebhooksV1/ListWebhooksEvents", system: "paypal-api", attributes: [("url.template", .Str("/v1/notifications/webhooks-events"))] })
+    if distilled.Telemetry.verbose() { op.tell([("page_size", distilled.told(req.page_size)), ("start_time", distilled.told(req.start_time)), ("end_time", distilled.told(req.end_time)), ("transaction_id", distilled.told(req.transaction_id)), ("event_type", distilled.told(req.event_type))], [], [], []) }
     match move distilled.execute(op, to, call, { f => paypal.api_match(f) }, { res, mode => distilled.json_body<EventList>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail paypal.api_error(found.id, failure)
@@ -154,6 +162,7 @@ pub fn list_webhooks_event_types(req: ListWebhooksEventTypesRequest) -> EventTyp
     let target: str = "/v1/notifications/webhooks-event-types"
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "PayPal.ListWebhooksEventTypes", method: "NotificationsWebhooksV1/ListWebhooksEventTypes", system: "paypal-api", attributes: [("url.template", .Str("/v1/notifications/webhooks-event-types"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => paypal.api_match(f) }, { res, mode => distilled.json_body<EventTypeList>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail paypal.api_error(found.id, failure)
@@ -168,6 +177,7 @@ pub fn list_webhooks_lookup(req: ListWebhooksLookupRequest) -> WebhookLookupList
     let target: str = "/v1/notifications/webhooks-lookup"
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "PayPal.ListWebhooksLookup", method: "NotificationsWebhooksV1/ListWebhooksLookup", system: "paypal-api", attributes: [("url.template", .Str("/v1/notifications/webhooks-lookup"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => paypal.api_match(f) }, { res, mode => distilled.json_body<WebhookLookupList>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail paypal.api_error(found.id, failure)
@@ -197,6 +207,7 @@ pub fn post_simulate_event(req: PostSimulateEventRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "PayPal.PostSimulateEvent", method: "NotificationsWebhooksV1/PostSimulateEvent", system: "paypal-api", attributes: [("url.template", .Str("/v1/notifications/simulate-event"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => paypal.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail paypal.api_error(found.id, failure)
@@ -218,6 +229,7 @@ pub fn post_webhook(req: PostWebhookRequest) -> Webhook
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "PayPal.PostWebhook", method: "NotificationsWebhooksV1/PostWebhook", system: "paypal-api", attributes: [("url.template", .Str("/v1/notifications/webhooks"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => paypal.api_match(f) }, { res, mode => distilled.json_body<Webhook>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail paypal.api_error(found.id, failure)
@@ -238,6 +250,7 @@ pub fn post_webhooks_lookup(req: PostWebhooksLookupRequest) -> WebhooksLookup
     let target: str = "/v1/notifications/webhooks-lookup"
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "PayPal.PostWebhooksLookup", method: "NotificationsWebhooksV1/PostWebhooksLookup", system: "paypal-api", attributes: [("url.template", .Str("/v1/notifications/webhooks-lookup"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => paypal.api_match(f) }, { res, mode => distilled.json_body<WebhooksLookup>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail paypal.api_error(found.id, failure)
@@ -261,6 +274,7 @@ pub fn resend_webhooks_event(req: ResendWebhooksEventRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "PayPal.ResendWebhooksEvent", method: "NotificationsWebhooksV1/ResendWebhooksEvent", system: "paypal-api", attributes: [("url.template", .Str("/v1/notifications/webhooks-events/{event_id}/resend")), ("paypal.event_id", .Str(req.event_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("event_id", distilled.to_value(req.event_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => paypal.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail paypal.api_error(found.id, failure)
@@ -284,6 +298,7 @@ pub fn update_webhook(req: UpdateWebhookRequest) -> Webhook
     let content = if data.len() == 0 { http.ClientBody.Json { data: "{}" } } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "PayPal.UpdateWebhook", method: "NotificationsWebhooksV1/UpdateWebhook", system: "paypal-api", attributes: [("url.template", .Str("/v1/notifications/webhooks/{webhook_id}")), ("paypal.webhook_id", .Str(req.webhook_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("webhook_id", distilled.to_value(req.webhook_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => paypal.api_match(f) }, { res, mode => distilled.json_body<Webhook>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail paypal.api_error(found.id, failure)
@@ -310,6 +325,7 @@ pub fn verify_webhook_signature_post(req: VerifyWebhookSignaturePostRequest) -> 
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "PayPal.VerifyWebhookSignaturePost", method: "NotificationsWebhooksV1/VerifyWebhookSignaturePost", system: "paypal-api", attributes: [("url.template", .Str("/v1/notifications/verify-webhook-signature"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => paypal.api_match(f) }, { res, mode => distilled.json_body<VerifyWebhookSignatureResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail paypal.api_error(found.id, failure)

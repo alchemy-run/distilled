@@ -38,6 +38,7 @@ pub fn activate_projects_locations_ca_pools_certificate_authorities(req: Activat
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Privateca.ActivateProjectsLocationsCaPoolsCertificateAuthorities", method: "privateca/ActivateProjectsLocationsCaPoolsCertificateAuthorities", system: "gcp-api", attributes: [("gcp.client.service", .Str("privateca")), ("url.template", .Str("v1/{+name}:activate")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => activate_projects_locations_ca_pools_certificate_authorities_match(f) }, { res, mode => distilled.json_body<Operation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -82,6 +83,7 @@ pub fn cancel_projects_locations_operations(req: CancelProjectsLocationsOperatio
     let content = if data.len() == 0 { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Privateca.CancelProjectsLocationsOperations", method: "privateca/CancelProjectsLocationsOperations", system: "gcp-api", attributes: [("gcp.client.service", .Str("privateca")), ("url.template", .Str("v1/{+name}:cancel")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cancel_projects_locations_operations_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -132,6 +134,7 @@ pub fn create_projects_locations_ca_pools(req: CreateProjectsLocationsCaPoolsReq
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Privateca.CreateProjectsLocationsCaPools", method: "privateca/CreateProjectsLocationsCaPools", system: "gcp-api", attributes: [("gcp.client.service", .Str("privateca")), ("url.template", .Str("v1/{+parent}/caPools")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("requestId", distilled.told(req.request_id)), ("parent", distilled.to_value(req.parent)), ("caPoolId", distilled.told(req.ca_pool_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_projects_locations_ca_pools_match(f) }, { res, mode => distilled.json_body<Operation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -196,6 +199,7 @@ pub fn create_projects_locations_ca_pools_certificate_authorities(req: CreatePro
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Privateca.CreateProjectsLocationsCaPoolsCertificateAuthorities", method: "privateca/CreateProjectsLocationsCaPoolsCertificateAuthorities", system: "gcp-api", attributes: [("gcp.client.service", .Str("privateca")), ("url.template", .Str("v1/{+parent}/certificateAuthorities")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("certificateAuthorityId", distilled.told(req.certificate_authority_id)), ("requestId", distilled.told(req.request_id)), ("parent", distilled.to_value(req.parent))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_projects_locations_ca_pools_certificate_authorities_match(f) }, { res, mode => distilled.json_body<Operation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -261,6 +265,7 @@ pub fn create_projects_locations_ca_pools_certificates(req: CreateProjectsLocati
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Privateca.CreateProjectsLocationsCaPoolsCertificates", method: "privateca/CreateProjectsLocationsCaPoolsCertificates", system: "gcp-api", attributes: [("gcp.client.service", .Str("privateca")), ("url.template", .Str("v1/{+parent}/certificates")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("certificateId", distilled.told(req.certificate_id)), ("validateOnly", distilled.told(req.validate_only)), ("requestId", distilled.told(req.request_id)), ("issuingCertificateAuthorityId", distilled.told(req.issuing_certificate_authority_id)), ("parent", distilled.to_value(req.parent))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_projects_locations_ca_pools_certificates_match(f) }, { res, mode => distilled.json_body<Certificate>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -314,6 +319,7 @@ pub fn create_projects_locations_certificate_templates(req: CreateProjectsLocati
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Privateca.CreateProjectsLocationsCertificateTemplates", method: "privateca/CreateProjectsLocationsCertificateTemplates", system: "gcp-api", attributes: [("gcp.client.service", .Str("privateca")), ("url.template", .Str("v1/{+parent}/certificateTemplates")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("certificateTemplateId", distilled.told(req.certificate_template_id)), ("parent", distilled.to_value(req.parent)), ("requestId", distilled.told(req.request_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_projects_locations_certificate_templates_match(f) }, { res, mode => distilled.json_body<Operation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -352,6 +358,7 @@ pub fn delete_projects_locations_ca_pools(req: DeleteProjectsLocationsCaPoolsReq
     }
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Privateca.DeleteProjectsLocationsCaPools", method: "privateca/DeleteProjectsLocationsCaPools", system: "gcp-api", attributes: [("gcp.client.service", .Str("privateca")), ("url.template", .Str("v1/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("ignoreDependentResources", distilled.told(req.ignore_dependent_resources)), ("requestId", distilled.told(req.request_id)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_projects_locations_ca_pools_match(f) }, { res, mode => distilled.json_body<Operation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -396,6 +403,7 @@ pub fn delete_projects_locations_ca_pools_certificate_authorities(req: DeletePro
     }
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Privateca.DeleteProjectsLocationsCaPoolsCertificateAuthorities", method: "privateca/DeleteProjectsLocationsCaPoolsCertificateAuthorities", system: "gcp-api", attributes: [("gcp.client.service", .Str("privateca")), ("url.template", .Str("v1/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("requestId", distilled.told(req.request_id)), ("ignoreActiveCertificates", distilled.told(req.ignore_active_certificates)), ("ignoreDependentResources", distilled.told(req.ignore_dependent_resources)), ("name", distilled.to_value(req.name)), ("skipGracePeriod", distilled.told(req.skip_grace_period))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_projects_locations_ca_pools_certificate_authorities_match(f) }, { res, mode => distilled.json_body<Operation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -431,6 +439,7 @@ pub fn delete_projects_locations_certificate_templates(req: DeleteProjectsLocati
     }
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Privateca.DeleteProjectsLocationsCertificateTemplates", method: "privateca/DeleteProjectsLocationsCertificateTemplates", system: "gcp-api", attributes: [("gcp.client.service", .Str("privateca")), ("url.template", .Str("v1/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("requestId", distilled.told(req.request_id)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_projects_locations_certificate_templates_match(f) }, { res, mode => distilled.json_body<Operation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -465,6 +474,7 @@ pub fn delete_projects_locations_operations(req: DeleteProjectsLocationsOperatio
     }
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Privateca.DeleteProjectsLocationsOperations", method: "privateca/DeleteProjectsLocationsOperations", system: "gcp-api", attributes: [("gcp.client.service", .Str("privateca")), ("url.template", .Str("v1/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_projects_locations_operations_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -505,6 +515,7 @@ pub fn disable_projects_locations_ca_pools_certificate_authorities(req: DisableP
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Privateca.DisableProjectsLocationsCaPoolsCertificateAuthorities", method: "privateca/DisableProjectsLocationsCaPoolsCertificateAuthorities", system: "gcp-api", attributes: [("gcp.client.service", .Str("privateca")), ("url.template", .Str("v1/{+name}:disable")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => disable_projects_locations_ca_pools_certificate_authorities_match(f) }, { res, mode => distilled.json_body<Operation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -544,6 +555,7 @@ pub fn enable_projects_locations_ca_pools_certificate_authorities(req: EnablePro
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Privateca.EnableProjectsLocationsCaPoolsCertificateAuthorities", method: "privateca/EnableProjectsLocationsCaPoolsCertificateAuthorities", system: "gcp-api", attributes: [("gcp.client.service", .Str("privateca")), ("url.template", .Str("v1/{+name}:enable")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => enable_projects_locations_ca_pools_certificate_authorities_match(f) }, { res, mode => distilled.json_body<Operation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -584,6 +596,7 @@ pub fn fetch_ca_certs_projects_locations_ca_pools(req: FetchCaCertsProjectsLocat
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Privateca.FetchCaCertsProjectsLocationsCaPools", method: "privateca/FetchCaCertsProjectsLocationsCaPools", system: "gcp-api", attributes: [("gcp.client.service", .Str("privateca")), ("url.template", .Str("v1/{+caPool}:fetchCaCerts")), ("gcp.ca_pool", .Str(req.ca_pool.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("caPool", distilled.to_value(req.ca_pool))], [], [], []) }
     match move distilled.execute(op, to, call, { f => fetch_ca_certs_projects_locations_ca_pools_match(f) }, { res, mode => distilled.json_body<FetchCaCertsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -618,6 +631,7 @@ pub fn fetch_projects_locations_ca_pools_certificate_authorities(req: FetchProje
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Privateca.FetchProjectsLocationsCaPoolsCertificateAuthorities", method: "privateca/FetchProjectsLocationsCaPoolsCertificateAuthorities", system: "gcp-api", attributes: [("gcp.client.service", .Str("privateca")), ("url.template", .Str("v1/{+name}:fetch")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => fetch_projects_locations_ca_pools_certificate_authorities_match(f) }, { res, mode => distilled.json_body<FetchCertificateAuthorityCsrResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -651,6 +665,7 @@ pub fn get_iam_policy_projects_locations_ca_pools(req: GetIamPolicyProjectsLocat
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Privateca.GetIamPolicyProjectsLocationsCaPools", method: "privateca/GetIamPolicyProjectsLocationsCaPools", system: "gcp-api", attributes: [("gcp.client.service", .Str("privateca")), ("url.template", .Str("v1/{+resource}:getIamPolicy")), ("gcp.resource", .Str(req.resource.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("options.requestedPolicyVersion", distilled.told(req.options_requested_policy_version)), ("resource", distilled.to_value(req.resource))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_iam_policy_projects_locations_ca_pools_match(f) }, { res, mode => distilled.json_body<Policy>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -684,6 +699,7 @@ pub fn get_iam_policy_projects_locations_ca_pools_certificate_authorities_certif
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Privateca.GetIamPolicyProjectsLocationsCaPoolsCertificateAuthoritiesCertificateRevocationLists", method: "privateca/GetIamPolicyProjectsLocationsCaPoolsCertificateAuthoritiesCertificateRevocationLists", system: "gcp-api", attributes: [("gcp.client.service", .Str("privateca")), ("url.template", .Str("v1/{+resource}:getIamPolicy")), ("gcp.resource", .Str(req.resource.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("resource", distilled.to_value(req.resource)), ("options.requestedPolicyVersion", distilled.told(req.options_requested_policy_version))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_iam_policy_projects_locations_ca_pools_certificate_authorities_certificate_revocation_lists_match(f) }, { res, mode => distilled.json_body<Policy>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -717,6 +733,7 @@ pub fn get_iam_policy_projects_locations_certificate_templates(req: GetIamPolicy
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Privateca.GetIamPolicyProjectsLocationsCertificateTemplates", method: "privateca/GetIamPolicyProjectsLocationsCertificateTemplates", system: "gcp-api", attributes: [("gcp.client.service", .Str("privateca")), ("url.template", .Str("v1/{+resource}:getIamPolicy")), ("gcp.resource", .Str(req.resource.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("options.requestedPolicyVersion", distilled.told(req.options_requested_policy_version)), ("resource", distilled.to_value(req.resource))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_iam_policy_projects_locations_certificate_templates_match(f) }, { res, mode => distilled.json_body<Policy>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -745,6 +762,7 @@ pub fn get_projects_locations(req: GetProjectsLocationsRequest) -> Location
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Privateca.GetProjectsLocations", method: "privateca/GetProjectsLocations", system: "gcp-api", attributes: [("gcp.client.service", .Str("privateca")), ("url.template", .Str("v1/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_projects_locations_match(f) }, { res, mode => distilled.json_body<Location>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -773,6 +791,7 @@ pub fn get_projects_locations_ca_pools(req: GetProjectsLocationsCaPoolsRequest) 
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Privateca.GetProjectsLocationsCaPools", method: "privateca/GetProjectsLocationsCaPools", system: "gcp-api", attributes: [("gcp.client.service", .Str("privateca")), ("url.template", .Str("v1/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_projects_locations_ca_pools_match(f) }, { res, mode => distilled.json_body<CaPool>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -801,6 +820,7 @@ pub fn get_projects_locations_ca_pools_certificate_authorities(req: GetProjectsL
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Privateca.GetProjectsLocationsCaPoolsCertificateAuthorities", method: "privateca/GetProjectsLocationsCaPoolsCertificateAuthorities", system: "gcp-api", attributes: [("gcp.client.service", .Str("privateca")), ("url.template", .Str("v1/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_projects_locations_ca_pools_certificate_authorities_match(f) }, { res, mode => distilled.json_body<CertificateAuthority>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -829,6 +849,7 @@ pub fn get_projects_locations_ca_pools_certificate_authorities_certificate_revoc
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Privateca.GetProjectsLocationsCaPoolsCertificateAuthoritiesCertificateRevocationLists", method: "privateca/GetProjectsLocationsCaPoolsCertificateAuthoritiesCertificateRevocationLists", system: "gcp-api", attributes: [("gcp.client.service", .Str("privateca")), ("url.template", .Str("v1/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_projects_locations_ca_pools_certificate_authorities_certificate_revocation_lists_match(f) }, { res, mode => distilled.json_body<CertificateRevocationList>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -857,6 +878,7 @@ pub fn get_projects_locations_ca_pools_certificates(req: GetProjectsLocationsCaP
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Privateca.GetProjectsLocationsCaPoolsCertificates", method: "privateca/GetProjectsLocationsCaPoolsCertificates", system: "gcp-api", attributes: [("gcp.client.service", .Str("privateca")), ("url.template", .Str("v1/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_projects_locations_ca_pools_certificates_match(f) }, { res, mode => distilled.json_body<Certificate>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -885,6 +907,7 @@ pub fn get_projects_locations_certificate_templates(req: GetProjectsLocationsCer
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Privateca.GetProjectsLocationsCertificateTemplates", method: "privateca/GetProjectsLocationsCertificateTemplates", system: "gcp-api", attributes: [("gcp.client.service", .Str("privateca")), ("url.template", .Str("v1/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_projects_locations_certificate_templates_match(f) }, { res, mode => distilled.json_body<CertificateTemplate>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -914,6 +937,7 @@ pub fn get_projects_locations_operations(req: GetProjectsLocationsOperationsRequ
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Privateca.GetProjectsLocationsOperations", method: "privateca/GetProjectsLocationsOperations", system: "gcp-api", attributes: [("gcp.client.service", .Str("privateca")), ("url.template", .Str("v1/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_projects_locations_operations_match(f) }, { res, mode => distilled.json_body<Operation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -963,6 +987,7 @@ pub fn list_projects_locations(req: ListProjectsLocationsRequest) -> ListLocatio
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Privateca.ListProjectsLocations", method: "privateca/ListProjectsLocations", system: "gcp-api", attributes: [("gcp.client.service", .Str("privateca")), ("url.template", .Str("v1/{+name}/locations")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name)), ("pageSize", distilled.told(req.page_size)), ("pageToken", distilled.told(req.page_token)), ("extraLocationTypes", distilled.told(req.extra_location_types)), ("filter", distilled.told(req.filter))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_projects_locations_match(f) }, { res, mode => distilled.json_body<ListLocationsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1020,6 +1045,7 @@ pub fn list_projects_locations_ca_pools(req: ListProjectsLocationsCaPoolsRequest
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Privateca.ListProjectsLocationsCaPools", method: "privateca/ListProjectsLocationsCaPools", system: "gcp-api", attributes: [("gcp.client.service", .Str("privateca")), ("url.template", .Str("v1/{+parent}/caPools")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("pageSize", distilled.told(req.page_size)), ("filter", distilled.told(req.filter)), ("pageToken", distilled.told(req.page_token)), ("parent", distilled.to_value(req.parent)), ("orderBy", distilled.told(req.order_by))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_projects_locations_ca_pools_match(f) }, { res, mode => distilled.json_body<ListCaPoolsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1077,6 +1103,7 @@ pub fn list_projects_locations_ca_pools_certificate_authorities(req: ListProject
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Privateca.ListProjectsLocationsCaPoolsCertificateAuthorities", method: "privateca/ListProjectsLocationsCaPoolsCertificateAuthorities", system: "gcp-api", attributes: [("gcp.client.service", .Str("privateca")), ("url.template", .Str("v1/{+parent}/certificateAuthorities")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("pageSize", distilled.told(req.page_size)), ("filter", distilled.told(req.filter)), ("pageToken", distilled.told(req.page_token)), ("orderBy", distilled.told(req.order_by)), ("parent", distilled.to_value(req.parent))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_projects_locations_ca_pools_certificate_authorities_match(f) }, { res, mode => distilled.json_body<ListCertificateAuthoritiesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1134,6 +1161,7 @@ pub fn list_projects_locations_ca_pools_certificate_authorities_certificate_revo
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Privateca.ListProjectsLocationsCaPoolsCertificateAuthoritiesCertificateRevocationLists", method: "privateca/ListProjectsLocationsCaPoolsCertificateAuthoritiesCertificateRevocationLists", system: "gcp-api", attributes: [("gcp.client.service", .Str("privateca")), ("url.template", .Str("v1/{+parent}/certificateRevocationLists")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("orderBy", distilled.told(req.order_by)), ("pageSize", distilled.told(req.page_size)), ("pageToken", distilled.told(req.page_token)), ("parent", distilled.to_value(req.parent)), ("filter", distilled.told(req.filter))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_projects_locations_ca_pools_certificate_authorities_certificate_revocation_lists_match(f) }, { res, mode => distilled.json_body<ListCertificateRevocationListsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1191,6 +1219,7 @@ pub fn list_projects_locations_ca_pools_certificates(req: ListProjectsLocationsC
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Privateca.ListProjectsLocationsCaPoolsCertificates", method: "privateca/ListProjectsLocationsCaPoolsCertificates", system: "gcp-api", attributes: [("gcp.client.service", .Str("privateca")), ("url.template", .Str("v1/{+parent}/certificates")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("parent", distilled.to_value(req.parent)), ("pageToken", distilled.told(req.page_token)), ("orderBy", distilled.told(req.order_by)), ("filter", distilled.told(req.filter)), ("pageSize", distilled.told(req.page_size))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_projects_locations_ca_pools_certificates_match(f) }, { res, mode => distilled.json_body<ListCertificatesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1248,6 +1277,7 @@ pub fn list_projects_locations_certificate_templates(req: ListProjectsLocationsC
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Privateca.ListProjectsLocationsCertificateTemplates", method: "privateca/ListProjectsLocationsCertificateTemplates", system: "gcp-api", attributes: [("gcp.client.service", .Str("privateca")), ("url.template", .Str("v1/{+parent}/certificateTemplates")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("pageToken", distilled.told(req.page_token)), ("orderBy", distilled.told(req.order_by)), ("parent", distilled.to_value(req.parent)), ("pageSize", distilled.told(req.page_size)), ("filter", distilled.told(req.filter))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_projects_locations_certificate_templates_match(f) }, { res, mode => distilled.json_body<ListCertificateTemplatesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1306,6 +1336,7 @@ pub fn list_projects_locations_operations(req: ListProjectsLocationsOperationsRe
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Privateca.ListProjectsLocationsOperations", method: "privateca/ListProjectsLocationsOperations", system: "gcp-api", attributes: [("gcp.client.service", .Str("privateca")), ("url.template", .Str("v1/{+name}/operations")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("filter", distilled.told(req.filter)), ("pageSize", distilled.told(req.page_size)), ("pageToken", distilled.told(req.page_token)), ("returnPartialSuccess", distilled.told(req.return_partial_success)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_projects_locations_operations_match(f) }, { res, mode => distilled.json_body<ListOperationsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1368,6 +1399,7 @@ pub fn patch_projects_locations_ca_pools(req: PatchProjectsLocationsCaPoolsReque
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Privateca.PatchProjectsLocationsCaPools", method: "privateca/PatchProjectsLocationsCaPools", system: "gcp-api", attributes: [("gcp.client.service", .Str("privateca")), ("url.template", .Str("v1/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("requestId", distilled.told(req.request_id)), ("updateMask", distilled.told(req.update_mask)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => patch_projects_locations_ca_pools_match(f) }, { res, mode => distilled.json_body<Operation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1430,6 +1462,7 @@ pub fn patch_projects_locations_ca_pools_certificate_authorities(req: PatchProje
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Privateca.PatchProjectsLocationsCaPoolsCertificateAuthorities", method: "privateca/PatchProjectsLocationsCaPoolsCertificateAuthorities", system: "gcp-api", attributes: [("gcp.client.service", .Str("privateca")), ("url.template", .Str("v1/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("updateMask", distilled.told(req.update_mask)), ("name", distilled.to_value(req.name)), ("requestId", distilled.told(req.request_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => patch_projects_locations_ca_pools_certificate_authorities_match(f) }, { res, mode => distilled.json_body<Operation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1482,6 +1515,7 @@ pub fn patch_projects_locations_ca_pools_certificate_authorities_certificate_rev
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Privateca.PatchProjectsLocationsCaPoolsCertificateAuthoritiesCertificateRevocationLists", method: "privateca/PatchProjectsLocationsCaPoolsCertificateAuthoritiesCertificateRevocationLists", system: "gcp-api", attributes: [("gcp.client.service", .Str("privateca")), ("url.template", .Str("v1/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("requestId", distilled.told(req.request_id)), ("updateMask", distilled.told(req.update_mask)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => patch_projects_locations_ca_pools_certificate_authorities_certificate_revocation_lists_match(f) }, { res, mode => distilled.json_body<Operation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1539,6 +1573,7 @@ pub fn patch_projects_locations_ca_pools_certificates(req: PatchProjectsLocation
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Privateca.PatchProjectsLocationsCaPoolsCertificates", method: "privateca/PatchProjectsLocationsCaPoolsCertificates", system: "gcp-api", attributes: [("gcp.client.service", .Str("privateca")), ("url.template", .Str("v1/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name)), ("updateMask", distilled.told(req.update_mask)), ("requestId", distilled.told(req.request_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => patch_projects_locations_ca_pools_certificates_match(f) }, { res, mode => distilled.json_body<Certificate>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1590,6 +1625,7 @@ pub fn patch_projects_locations_certificate_templates(req: PatchProjectsLocation
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Privateca.PatchProjectsLocationsCertificateTemplates", method: "privateca/PatchProjectsLocationsCertificateTemplates", system: "gcp-api", attributes: [("gcp.client.service", .Str("privateca")), ("url.template", .Str("v1/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name)), ("requestId", distilled.told(req.request_id)), ("updateMask", distilled.told(req.update_mask))], [], [], []) }
     match move distilled.execute(op, to, call, { f => patch_projects_locations_certificate_templates_match(f) }, { res, mode => distilled.json_body<Operation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1630,6 +1666,7 @@ pub fn revoke_projects_locations_ca_pools_certificates(req: RevokeProjectsLocati
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Privateca.RevokeProjectsLocationsCaPoolsCertificates", method: "privateca/RevokeProjectsLocationsCaPoolsCertificates", system: "gcp-api", attributes: [("gcp.client.service", .Str("privateca")), ("url.template", .Str("v1/{+name}:revoke")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => revoke_projects_locations_ca_pools_certificates_match(f) }, { res, mode => distilled.json_body<Certificate>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1671,6 +1708,7 @@ pub fn set_iam_policy_projects_locations_ca_pools(req: SetIamPolicyProjectsLocat
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Privateca.SetIamPolicyProjectsLocationsCaPools", method: "privateca/SetIamPolicyProjectsLocationsCaPools", system: "gcp-api", attributes: [("gcp.client.service", .Str("privateca")), ("url.template", .Str("v1/{+resource}:setIamPolicy")), ("gcp.resource", .Str(req.resource.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("resource", distilled.to_value(req.resource))], [], [], []) }
     match move distilled.execute(op, to, call, { f => set_iam_policy_projects_locations_ca_pools_match(f) }, { res, mode => distilled.json_body<Policy>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1712,6 +1750,7 @@ pub fn set_iam_policy_projects_locations_ca_pools_certificate_authorities_certif
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Privateca.SetIamPolicyProjectsLocationsCaPoolsCertificateAuthoritiesCertificateRevocationLists", method: "privateca/SetIamPolicyProjectsLocationsCaPoolsCertificateAuthoritiesCertificateRevocationLists", system: "gcp-api", attributes: [("gcp.client.service", .Str("privateca")), ("url.template", .Str("v1/{+resource}:setIamPolicy")), ("gcp.resource", .Str(req.resource.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("resource", distilled.to_value(req.resource))], [], [], []) }
     match move distilled.execute(op, to, call, { f => set_iam_policy_projects_locations_ca_pools_certificate_authorities_certificate_revocation_lists_match(f) }, { res, mode => distilled.json_body<Policy>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1753,6 +1792,7 @@ pub fn set_iam_policy_projects_locations_certificate_templates(req: SetIamPolicy
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Privateca.SetIamPolicyProjectsLocationsCertificateTemplates", method: "privateca/SetIamPolicyProjectsLocationsCertificateTemplates", system: "gcp-api", attributes: [("gcp.client.service", .Str("privateca")), ("url.template", .Str("v1/{+resource}:setIamPolicy")), ("gcp.resource", .Str(req.resource.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("resource", distilled.to_value(req.resource))], [], [], []) }
     match move distilled.execute(op, to, call, { f => set_iam_policy_projects_locations_certificate_templates_match(f) }, { res, mode => distilled.json_body<Policy>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1795,6 +1835,7 @@ pub fn test_iam_permissions_projects_locations_ca_pools(req: TestIamPermissionsP
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Privateca.TestIamPermissionsProjectsLocationsCaPools", method: "privateca/TestIamPermissionsProjectsLocationsCaPools", system: "gcp-api", attributes: [("gcp.client.service", .Str("privateca")), ("url.template", .Str("v1/{+resource}:testIamPermissions")), ("gcp.resource", .Str(req.resource.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("resource", distilled.to_value(req.resource))], [], [], []) }
     match move distilled.execute(op, to, call, { f => test_iam_permissions_projects_locations_ca_pools_match(f) }, { res, mode => distilled.json_body<TestIamPermissionsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1837,6 +1878,7 @@ pub fn test_iam_permissions_projects_locations_ca_pools_certificateauthorities_c
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Privateca.TestIamPermissionsProjectsLocationsCaPoolsCertificateAuthoritiesCertificateRevocationLists", method: "privateca/TestIamPermissionsProjectsLocationsCaPoolsCertificateAuthoritiesCertificateRevocationLists", system: "gcp-api", attributes: [("gcp.client.service", .Str("privateca")), ("url.template", .Str("v1/{+resource}:testIamPermissions")), ("gcp.resource", .Str(req.resource.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("resource", distilled.to_value(req.resource))], [], [], []) }
     match move distilled.execute(op, to, call, { f => test_iam_permissions_projects_locations_ca_pools_certificateauthorities_certificate_revocation_lists_match(f) }, { res, mode => distilled.json_body<TestIamPermissionsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1879,6 +1921,7 @@ pub fn test_iam_permissions_projects_locations_certificate_templates(req: TestIa
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Privateca.TestIamPermissionsProjectsLocationsCertificateTemplates", method: "privateca/TestIamPermissionsProjectsLocationsCertificateTemplates", system: "gcp-api", attributes: [("gcp.client.service", .Str("privateca")), ("url.template", .Str("v1/{+resource}:testIamPermissions")), ("gcp.resource", .Str(req.resource.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("resource", distilled.to_value(req.resource))], [], [], []) }
     match move distilled.execute(op, to, call, { f => test_iam_permissions_projects_locations_certificate_templates_match(f) }, { res, mode => distilled.json_body<TestIamPermissionsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1918,6 +1961,7 @@ pub fn undelete_projects_locations_ca_pools_certificate_authorities(req: Undelet
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Privateca.UndeleteProjectsLocationsCaPoolsCertificateAuthorities", method: "privateca/UndeleteProjectsLocationsCaPoolsCertificateAuthorities", system: "gcp-api", attributes: [("gcp.client.service", .Str("privateca")), ("url.template", .Str("v1/{+name}:undelete")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => undelete_projects_locations_ca_pools_certificate_authorities_match(f) }, { res, mode => distilled.json_body<Operation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

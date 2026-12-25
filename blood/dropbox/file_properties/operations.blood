@@ -43,6 +43,7 @@ pub fn properties_add(req: PropertiesAddRequest) -> ()
     }
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "Dropbox.PropertiesAdd", method: "FileProperties/PropertiesAdd", system: "dropbox-api", attributes: [("url.template", .Str("/2/file_properties/properties/add"))] })
+    if distilled.Telemetry.verbose() { op.tell([("Dropbox-API-Select-User", distilled.told(req.dropbox_api_select_user)), ("Dropbox-API-Path-Root", distilled.told(req.dropbox_api_path_root))], [], [], []) }
     match move distilled.execute(op, to, call, { f => properties_add_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -93,6 +94,7 @@ pub fn properties_overwrite(req: PropertiesOverwriteRequest) -> ()
     }
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "Dropbox.PropertiesOverwrite", method: "FileProperties/PropertiesOverwrite", system: "dropbox-api", attributes: [("url.template", .Str("/2/file_properties/properties/overwrite"))] })
+    if distilled.Telemetry.verbose() { op.tell([("Dropbox-API-Select-User", distilled.told(req.dropbox_api_select_user)), ("Dropbox-API-Path-Root", distilled.told(req.dropbox_api_path_root))], [], [], []) }
     match move distilled.execute(op, to, call, { f => properties_overwrite_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -146,6 +148,7 @@ pub fn properties_remove(req: PropertiesRemoveRequest) -> ()
     }
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "Dropbox.PropertiesRemove", method: "FileProperties/PropertiesRemove", system: "dropbox-api", attributes: [("url.template", .Str("/2/file_properties/properties/remove"))] })
+    if distilled.Telemetry.verbose() { op.tell([("Dropbox-API-Select-User", distilled.told(req.dropbox_api_select_user)), ("Dropbox-API-Path-Root", distilled.told(req.dropbox_api_path_root))], [], [], []) }
     match move distilled.execute(op, to, call, { f => properties_remove_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -191,6 +194,7 @@ pub fn properties_search(req: PropertiesSearchRequest) -> FilePropertiesProperti
     }
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "Dropbox.PropertiesSearch", method: "FileProperties/PropertiesSearch", system: "dropbox-api", attributes: [("url.template", .Str("/2/file_properties/properties/search"))] })
+    if distilled.Telemetry.verbose() { op.tell([("Dropbox-API-Select-User", distilled.told(req.dropbox_api_select_user)), ("Dropbox-API-Path-Root", distilled.told(req.dropbox_api_path_root))], [], [], []) }
     match move distilled.execute(op, to, call, { f => properties_search_match(f) }, { res, mode => distilled.json_body<FilePropertiesPropertiesSearchResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -237,6 +241,7 @@ pub fn properties_search_continue(req: PropertiesSearchContinueRequest) -> FileP
     }
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "Dropbox.PropertiesSearchContinue", method: "FileProperties/PropertiesSearchContinue", system: "dropbox-api", attributes: [("url.template", .Str("/2/file_properties/properties/search/continue"))] })
+    if distilled.Telemetry.verbose() { op.tell([("Dropbox-API-Select-User", distilled.told(req.dropbox_api_select_user)), ("Dropbox-API-Path-Root", distilled.told(req.dropbox_api_path_root))], [], [], []) }
     match move distilled.execute(op, to, call, { f => properties_search_continue_match(f) }, { res, mode => distilled.json_body<FilePropertiesPropertiesSearchResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -288,6 +293,7 @@ pub fn properties_update(req: PropertiesUpdateRequest) -> ()
     }
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "Dropbox.PropertiesUpdate", method: "FileProperties/PropertiesUpdate", system: "dropbox-api", attributes: [("url.template", .Str("/2/file_properties/properties/update"))] })
+    if distilled.Telemetry.verbose() { op.tell([("Dropbox-API-Select-User", distilled.told(req.dropbox_api_select_user)), ("Dropbox-API-Path-Root", distilled.told(req.dropbox_api_path_root))], [], [], []) }
     match move distilled.execute(op, to, call, { f => properties_update_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -328,6 +334,7 @@ pub fn templates_add_for_team(req: TemplatesAddForTeamRequest) -> FileProperties
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Dropbox.TemplatesAddForTeam", method: "FileProperties/TemplatesAddForTeam", system: "dropbox-api", attributes: [("url.template", .Str("/2/file_properties/templates/add_for_team"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => templates_add_for_team_match(f) }, { res, mode => distilled.json_body<FilePropertiesAddTemplateResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -376,6 +383,7 @@ pub fn templates_add_for_user(req: TemplatesAddForUserRequest) -> FileProperties
     }
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "Dropbox.TemplatesAddForUser", method: "FileProperties/TemplatesAddForUser", system: "dropbox-api", attributes: [("url.template", .Str("/2/file_properties/templates/add_for_user"))] })
+    if distilled.Telemetry.verbose() { op.tell([("Dropbox-API-Select-User", distilled.told(req.dropbox_api_select_user)), ("Dropbox-API-Path-Root", distilled.told(req.dropbox_api_path_root))], [], [], []) }
     match move distilled.execute(op, to, call, { f => templates_add_for_user_match(f) }, { res, mode => distilled.json_body<FilePropertiesAddTemplateResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -412,6 +420,7 @@ pub fn templates_get_for_team(req: TemplatesGetForTeamRequest) -> TemplatesGetFo
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Dropbox.TemplatesGetForTeam", method: "FileProperties/TemplatesGetForTeam", system: "dropbox-api", attributes: [("url.template", .Str("/2/file_properties/templates/get_for_team"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => templates_get_for_team_match(f) }, { res, mode => distilled.json_body<TemplatesGetForTeamResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -456,6 +465,7 @@ pub fn templates_get_for_user(req: TemplatesGetForUserRequest) -> TemplatesGetFo
     }
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "Dropbox.TemplatesGetForUser", method: "FileProperties/TemplatesGetForUser", system: "dropbox-api", attributes: [("url.template", .Str("/2/file_properties/templates/get_for_user"))] })
+    if distilled.Telemetry.verbose() { op.tell([("Dropbox-API-Select-User", distilled.told(req.dropbox_api_select_user)), ("Dropbox-API-Path-Root", distilled.told(req.dropbox_api_path_root))], [], [], []) }
     match move distilled.execute(op, to, call, { f => templates_get_for_user_match(f) }, { res, mode => distilled.json_body<TemplatesGetForUserResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -488,6 +498,7 @@ pub fn templates_list_for_team(req: TemplatesListForTeamRequest) -> FileProperti
     let target: str = "/2/file_properties/templates/list_for_team"
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Dropbox.TemplatesListForTeam", method: "FileProperties/TemplatesListForTeam", system: "dropbox-api", attributes: [("url.template", .Str("/2/file_properties/templates/list_for_team"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => templates_list_for_team_match(f) }, { res, mode => distilled.json_body<FilePropertiesListTemplateResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -529,6 +540,7 @@ pub fn templates_list_for_user(req: TemplatesListForUserRequest) -> FileProperti
     }
     let call = distilled.Call { method: http.Method.Post, target, headers }
     let op = described(distilled.Operation { name: "Dropbox.TemplatesListForUser", method: "FileProperties/TemplatesListForUser", system: "dropbox-api", attributes: [("url.template", .Str("/2/file_properties/templates/list_for_user"))] })
+    if distilled.Telemetry.verbose() { op.tell([("Dropbox-API-Select-User", distilled.told(req.dropbox_api_select_user)), ("Dropbox-API-Path-Root", distilled.told(req.dropbox_api_path_root))], [], [], []) }
     match move distilled.execute(op, to, call, { f => templates_list_for_user_match(f) }, { res, mode => distilled.json_body<FilePropertiesListTemplateResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -567,6 +579,7 @@ pub fn templates_remove_for_team(req: TemplatesRemoveForTeamRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Dropbox.TemplatesRemoveForTeam", method: "FileProperties/TemplatesRemoveForTeam", system: "dropbox-api", attributes: [("url.template", .Str("/2/file_properties/templates/remove_for_team"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => templates_remove_for_team_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -613,6 +626,7 @@ pub fn templates_remove_for_user(req: TemplatesRemoveForUserRequest) -> ()
     }
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "Dropbox.TemplatesRemoveForUser", method: "FileProperties/TemplatesRemoveForUser", system: "dropbox-api", attributes: [("url.template", .Str("/2/file_properties/templates/remove_for_user"))] })
+    if distilled.Telemetry.verbose() { op.tell([("Dropbox-API-Select-User", distilled.told(req.dropbox_api_select_user)), ("Dropbox-API-Path-Root", distilled.told(req.dropbox_api_path_root))], [], [], []) }
     match move distilled.execute(op, to, call, { f => templates_remove_for_user_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -653,6 +667,7 @@ pub fn templates_update_for_team(req: TemplatesUpdateForTeamRequest) -> FileProp
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Dropbox.TemplatesUpdateForTeam", method: "FileProperties/TemplatesUpdateForTeam", system: "dropbox-api", attributes: [("url.template", .Str("/2/file_properties/templates/update_for_team"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => templates_update_for_team_match(f) }, { res, mode => distilled.json_body<FilePropertiesUpdateTemplateResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -702,6 +717,7 @@ pub fn templates_update_for_user(req: TemplatesUpdateForUserRequest) -> FileProp
     }
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "Dropbox.TemplatesUpdateForUser", method: "FileProperties/TemplatesUpdateForUser", system: "dropbox-api", attributes: [("url.template", .Str("/2/file_properties/templates/update_for_user"))] })
+    if distilled.Telemetry.verbose() { op.tell([("Dropbox-API-Select-User", distilled.told(req.dropbox_api_select_user)), ("Dropbox-API-Path-Root", distilled.told(req.dropbox_api_path_root))], [], [], []) }
     match move distilled.execute(op, to, call, { f => templates_update_for_user_match(f) }, { res, mode => distilled.json_body<FilePropertiesUpdateTemplateResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

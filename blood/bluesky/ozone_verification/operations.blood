@@ -26,6 +26,7 @@ pub fn grant_verifications(req: GrantVerificationsRequest) -> GrantVerifications
     }
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "Bluesky.GrantVerifications", method: "OzoneVerification/GrantVerifications", system: "bluesky-api", attributes: [("url.template", .Str("/xrpc/tools.ozone.verification.grantVerifications"))] })
+    if distilled.Telemetry.verbose() { op.tell([("atproto-proxy", distilled.told(req.atproto_proxy))], [], [], []) }
     match move distilled.execute(op, to, call, { f => bluesky.api_match(f) }, { res, mode => distilled.json_body<GrantVerificationsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail bluesky.api_error(found.id, failure)
@@ -68,6 +69,7 @@ pub fn list_verifications(req: ListVerificationsRequest) -> ListVerificationsRes
     }
     let call = distilled.Call { method: http.Method.Get, target, headers }
     let op = described(distilled.Operation { name: "Bluesky.ListVerifications", method: "OzoneVerification/ListVerifications", system: "bluesky-api", attributes: [("url.template", .Str("/xrpc/tools.ozone.verification.listVerifications"))] })
+    if distilled.Telemetry.verbose() { op.tell([("cursor", distilled.told(req.cursor)), ("limit", distilled.told(req.limit)), ("createdAfter", distilled.told(req.created_after)), ("createdBefore", distilled.told(req.created_before)), ("issuers", distilled.told(req.issuers)), ("subjects", distilled.told(req.subjects)), ("sortDirection", distilled.told(req.sort_direction)), ("isRevoked", distilled.told(req.is_revoked)), ("atproto-proxy", distilled.told(req.atproto_proxy))], [], [], []) }
     match move distilled.execute(op, to, call, { f => bluesky.api_match(f) }, { res, mode => distilled.json_body<ListVerificationsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail bluesky.api_error(found.id, failure)
@@ -127,6 +129,7 @@ pub fn revoke_verifications(req: RevokeVerificationsRequest) -> RevokeVerificati
     }
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "Bluesky.RevokeVerifications", method: "OzoneVerification/RevokeVerifications", system: "bluesky-api", attributes: [("url.template", .Str("/xrpc/tools.ozone.verification.revokeVerifications"))] })
+    if distilled.Telemetry.verbose() { op.tell([("atproto-proxy", distilled.told(req.atproto_proxy))], [], [], []) }
     match move distilled.execute(op, to, call, { f => bluesky.api_match(f) }, { res, mode => distilled.json_body<RevokeVerificationsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail bluesky.api_error(found.id, failure)

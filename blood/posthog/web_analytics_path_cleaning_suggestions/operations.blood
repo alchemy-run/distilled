@@ -21,6 +21,7 @@ pub fn apply_web_analytics_path_cleaning_suggestion(req: ApplyWebAnalyticsPathCl
     target.push("/apply/")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "PostHog.ApplyWebAnalyticsPathCleaningSuggestion", method: "WebAnalyticsPathCleaningSuggestions/ApplyWebAnalyticsPathCleaningSuggestion", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/web_analytics_path_cleaning_suggestions/{id}/apply/")), ("posthog.project_id", .Str(req.project_id.clone())), ("posthog.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { res, mode => distilled.json_body<ApplyPathCleaningSuggestionResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -41,6 +42,7 @@ pub fn generate_web_analytics_path_cleaning_suggestion(req: GenerateWebAnalytics
     target.push("/web_analytics_path_cleaning_suggestions/generate/")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "PostHog.GenerateWebAnalyticsPathCleaningSuggestion", method: "WebAnalyticsPathCleaningSuggestions/GenerateWebAnalyticsPathCleaningSuggestion", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/web_analytics_path_cleaning_suggestions/generate/")), ("posthog.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { res, mode => distilled.json_body<GeneratePathCleaningSuggestionResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -61,6 +63,7 @@ pub fn preview_web_analytics_path_cleaning_suggestion(req: PreviewWebAnalyticsPa
     target.push("/preview/")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "PostHog.PreviewWebAnalyticsPathCleaningSuggestion", method: "WebAnalyticsPathCleaningSuggestions/PreviewWebAnalyticsPathCleaningSuggestion", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/web_analytics_path_cleaning_suggestions/{id}/preview/")), ("posthog.project_id", .Str(req.project_id.clone())), ("posthog.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { res, mode => distilled.json_body<PreviewPathCleaningSuggestionResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)

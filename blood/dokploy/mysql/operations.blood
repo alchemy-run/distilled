@@ -28,6 +28,7 @@ pub fn change_mysql_password(req: ChangeMysqlPasswordRequest) -> std.json.Value
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Dokploy.ChangeMysqlPassword", method: "Mysql/ChangeMysqlPassword", system: "dokploy-api", attributes: [("url.template", .Str("/mysql.changePassword"))] })
+    if distilled.Telemetry.verbose() { op.tell([], ["password"], [], []) }
     match move distilled.execute(op, to, call, { f => change_mysql_password_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -58,6 +59,7 @@ pub fn change_mysql_status(req: ChangeMysqlStatusRequest) -> std.json.Value
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Dokploy.ChangeMysqlStatus", method: "Mysql/ChangeMysqlStatus", system: "dokploy-api", attributes: [("url.template", .Str("/mysql.changeStatus"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => change_mysql_status_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -96,6 +98,7 @@ pub fn create_mysql(req: CreateMysqlRequest) -> std.json.Value
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Dokploy.CreateMysql", method: "Mysql/CreateMysql", system: "dokploy-api", attributes: [("url.template", .Str("/mysql.create"))] })
+    if distilled.Telemetry.verbose() { op.tell([], ["databasePassword", "databaseRootPassword"], [], []) }
     match move distilled.execute(op, to, call, { f => create_mysql_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -125,6 +128,7 @@ pub fn delete_mysql(req: DeleteMysqlRequest) -> std.json.Value
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Dokploy.DeleteMysql", method: "Mysql/DeleteMysql", system: "dokploy-api", attributes: [("url.template", .Str("/mysql.remove"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_mysql_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -154,6 +158,7 @@ pub fn deploy_mysql(req: DeployMysqlRequest) -> std.json.Value
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Dokploy.DeployMysql", method: "Mysql/DeployMysql", system: "dokploy-api", attributes: [("url.template", .Str("/mysql.deploy"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => deploy_mysql_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -179,6 +184,7 @@ pub fn get_mysql(req: GetMysqlRequest) -> std.json.Value
     distilled.push_query(mut target, "mysqlId", req.mysql_id)
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Dokploy.GetMysql", method: "Mysql/GetMysql", system: "dokploy-api", attributes: [("url.template", .Str("/mysql.one"))] })
+    if distilled.Telemetry.verbose() { op.tell([("mysqlId", distilled.to_value(req.mysql_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_mysql_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -210,6 +216,7 @@ pub fn move_mysql(req: MoveMysqlRequest) -> std.json.Value
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Dokploy.MoveMysql", method: "Mysql/MoveMysql", system: "dokploy-api", attributes: [("url.template", .Str("/mysql.move"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => move_mysql_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -244,6 +251,7 @@ pub fn read_mysql_logs(req: ReadMysqlLogsRequest) -> std.json.Value
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Dokploy.ReadMysqlLogs", method: "Mysql/ReadMysqlLogs", system: "dokploy-api", attributes: [("url.template", .Str("/mysql.readLogs"))] })
+    if distilled.Telemetry.verbose() { op.tell([("mysqlId", distilled.to_value(req.mysql_id)), ("tail", distilled.told(req.tail)), ("since", distilled.told(req.since)), ("search", distilled.told(req.search))], [], [], []) }
     match move distilled.execute(op, to, call, { f => read_mysql_logs_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -274,6 +282,7 @@ pub fn rebuild_mysql(req: RebuildMysqlRequest) -> std.json.Value
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Dokploy.RebuildMysql", method: "Mysql/RebuildMysql", system: "dokploy-api", attributes: [("url.template", .Str("/mysql.rebuild"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => rebuild_mysql_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -304,6 +313,7 @@ pub fn reload_mysql(req: ReloadMysqlRequest) -> std.json.Value
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Dokploy.ReloadMysql", method: "Mysql/ReloadMysql", system: "dokploy-api", attributes: [("url.template", .Str("/mysql.reload"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => reload_mysql_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -334,6 +344,7 @@ pub fn save_mysql_environment(req: SaveMysqlEnvironmentRequest) -> std.json.Valu
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Dokploy.SaveMysqlEnvironment", method: "Mysql/SaveMysqlEnvironment", system: "dokploy-api", attributes: [("url.template", .Str("/mysql.saveEnvironment"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => save_mysql_environment_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -364,6 +375,7 @@ pub fn save_mysql_external_port(req: SaveMysqlExternalPortRequest) -> std.json.V
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Dokploy.SaveMysqlExternalPort", method: "Mysql/SaveMysqlExternalPort", system: "dokploy-api", attributes: [("url.template", .Str("/mysql.saveExternalPort"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => save_mysql_external_port_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -412,6 +424,7 @@ pub fn search_mysql(req: SearchMysqlRequest) -> std.json.Value
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Dokploy.SearchMysql", method: "Mysql/SearchMysql", system: "dokploy-api", attributes: [("url.template", .Str("/mysql.search"))] })
+    if distilled.Telemetry.verbose() { op.tell([("q", distilled.told(req.q)), ("name", distilled.told(req.name)), ("appName", distilled.told(req.app_name)), ("description", distilled.told(req.description)), ("projectId", distilled.told(req.project_id)), ("environmentId", distilled.told(req.environment_id)), ("limit", distilled.told(req.limit)), ("offset", distilled.told(req.offset))], [], [], []) }
     match move distilled.execute(op, to, call, { f => search_mysql_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -442,6 +455,7 @@ pub fn start_mysql(req: StartMysqlRequest) -> std.json.Value
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Dokploy.StartMysql", method: "Mysql/StartMysql", system: "dokploy-api", attributes: [("url.template", .Str("/mysql.start"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => start_mysql_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -471,6 +485,7 @@ pub fn stop_mysql(req: StopMysqlRequest) -> std.json.Value
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Dokploy.StopMysql", method: "Mysql/StopMysql", system: "dokploy-api", attributes: [("url.template", .Str("/mysql.stop"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => stop_mysql_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -534,6 +549,7 @@ pub fn update_mysql(req: UpdateMysqlRequest) -> std.json.Value
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Dokploy.UpdateMysql", method: "Mysql/UpdateMysql", system: "dokploy-api", attributes: [("url.template", .Str("/mysql.update"))] })
+    if distilled.Telemetry.verbose() { op.tell([], ["databasePassword", "databaseRootPassword"], [], []) }
     match move distilled.execute(op, to, call, { f => update_mysql_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

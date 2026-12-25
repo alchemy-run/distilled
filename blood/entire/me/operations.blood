@@ -18,6 +18,7 @@ pub fn delete_dispatch(req: DeleteDispatchRequest) -> ()
     distilled.push_label(mut target, "dispatchId", req.dispatch_id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Entire.DeleteDispatch", method: "Me/DeleteDispatch", system: "entire-api", attributes: [("url.template", .Str("/api/v1/me/dispatches/{dispatchId}")), ("entire.dispatch_id", .Str(req.dispatch_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("dispatchId", distilled.to_value(req.dispatch_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => entire.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail entire.api_error(found.id, failure)
@@ -34,6 +35,7 @@ pub fn delete_dispatch_setup(req: DeleteDispatchSetupRequest) -> ()
     distilled.push_label(mut target, "setupId", req.setup_id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Entire.DeleteDispatchSetup", method: "Me/DeleteDispatchSetup", system: "entire-api", attributes: [("url.template", .Str("/api/v1/me/dispatch-setups/{setupId}")), ("entire.setup_id", .Str(req.setup_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("setupId", distilled.to_value(req.setup_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => entire.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail entire.api_error(found.id, failure)
@@ -65,6 +67,7 @@ pub fn generate_dispatch(req: GenerateDispatchRequest) -> DispatchDetailWire
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Entire.GenerateDispatch", method: "Me/GenerateDispatch", system: "entire-api", attributes: [("url.template", .Str("/api/v1/me/dispatches"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => entire.api_match(f) }, { res, mode => distilled.json_body<DispatchDetailWire>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail entire.api_error(found.id, failure)
@@ -83,6 +86,7 @@ pub fn get_dispatch(req: GetDispatchRequest) -> DispatchDetailWire
     distilled.push_label(mut target, "dispatchId", req.dispatch_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Entire.GetDispatch", method: "Me/GetDispatch", system: "entire-api", attributes: [("url.template", .Str("/api/v1/me/dispatches/{dispatchId}")), ("entire.dispatch_id", .Str(req.dispatch_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("dispatchId", distilled.to_value(req.dispatch_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => entire.api_match(f) }, { res, mode => distilled.json_body<DispatchDetailWire>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail entire.api_error(found.id, failure)
@@ -100,6 +104,7 @@ pub fn get_dispatch_setup(req: GetDispatchSetupRequest) -> DispatchSetupWire
     distilled.push_label(mut target, "setupId", req.setup_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Entire.GetDispatchSetup", method: "Me/GetDispatchSetup", system: "entire-api", attributes: [("url.template", .Str("/api/v1/me/dispatch-setups/{setupId}")), ("entire.setup_id", .Str(req.setup_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("setupId", distilled.to_value(req.setup_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => entire.api_match(f) }, { res, mode => distilled.json_body<DispatchSetupWire>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail entire.api_error(found.id, failure)
@@ -126,6 +131,7 @@ pub fn get_my_activity(req: GetMyActivityRequest) -> MeActivityOutputBody
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Entire.GetMyActivity", method: "Me/GetMyActivity", system: "entire-api", attributes: [("url.template", .Str("/api/v1/me/activity"))] })
+    if distilled.Telemetry.verbose() { op.tell([("timezone", distilled.told(req.timezone)), ("timeframe", distilled.told(req.timeframe)), ("limit", distilled.told(req.limit))], [], [], []) }
     match move distilled.execute(op, to, call, { f => entire.api_match(f) }, { res, mode => distilled.json_body<MeActivityOutputBody>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail entire.api_error(found.id, failure)
@@ -156,6 +162,7 @@ pub fn get_my_recap(req: GetMyRecapRequest) -> MeRecapOutputBody
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Entire.GetMyRecap", method: "Me/GetMyRecap", system: "entire-api", attributes: [("url.template", .Str("/api/v1/me/recap"))] })
+    if distilled.Telemetry.verbose() { op.tell([("timeframe", distilled.told(req.timeframe)), ("repo", distilled.told(req.repo)), ("limit", distilled.told(req.limit)), ("since", distilled.told(req.since)), ("until", distilled.told(req.until))], [], [], []) }
     match move distilled.execute(op, to, call, { f => entire.api_match(f) }, { res, mode => distilled.json_body<MeRecapOutputBody>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail entire.api_error(found.id, failure)
@@ -179,6 +186,7 @@ pub fn list_dispatch_setup_runs(req: ListDispatchSetupRunsRequest) -> DispatchRu
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Entire.ListDispatchSetupRuns", method: "Me/ListDispatchSetupRuns", system: "entire-api", attributes: [("url.template", .Str("/api/v1/me/dispatch-setups/{setupId}/dispatches")), ("entire.setup_id", .Str(req.setup_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("setupId", distilled.to_value(req.setup_id)), ("pageSize", distilled.told(req.page_size)), ("pageToken", distilled.told(req.page_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => entire.api_match(f) }, { res, mode => distilled.json_body<DispatchRunListOutputBody>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail entire.api_error(found.id, failure)
@@ -236,6 +244,7 @@ pub fn list_dispatch_setups(req: ListDispatchSetupsRequest) -> DispatchSetupList
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Entire.ListDispatchSetups", method: "Me/ListDispatchSetups", system: "entire-api", attributes: [("url.template", .Str("/api/v1/me/dispatch-setups"))] })
+    if distilled.Telemetry.verbose() { op.tell([("pageSize", distilled.told(req.page_size)), ("pageToken", distilled.told(req.page_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => entire.api_match(f) }, { res, mode => distilled.json_body<DispatchSetupListOutputBody>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail entire.api_error(found.id, failure)
@@ -292,6 +301,7 @@ pub fn list_my_checkpoints(req: ListMyCheckpointsRequest) -> MeCheckpointsOutput
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Entire.ListMyCheckpoints", method: "Me/ListMyCheckpoints", system: "entire-api", attributes: [("url.template", .Str("/api/v1/me/checkpoints"))] })
+    if distilled.Telemetry.verbose() { op.tell([("timeframe", distilled.told(req.timeframe)), ("limit", distilled.told(req.limit))], [], [], []) }
     match move distilled.execute(op, to, call, { f => entire.api_match(f) }, { res, mode => distilled.json_body<MeCheckpointsOutputBody>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail entire.api_error(found.id, failure)
@@ -315,6 +325,7 @@ pub fn list_my_commits(req: ListMyCommitsRequest) -> MeCommitsOutputBody
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Entire.ListMyCommits", method: "Me/ListMyCommits", system: "entire-api", attributes: [("url.template", .Str("/api/v1/me/commits"))] })
+    if distilled.Telemetry.verbose() { op.tell([("timeframe", distilled.told(req.timeframe)), ("limit", distilled.told(req.limit))], [], [], []) }
     match move distilled.execute(op, to, call, { f => entire.api_match(f) }, { res, mode => distilled.json_body<MeCommitsOutputBody>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail entire.api_error(found.id, failure)
@@ -390,6 +401,7 @@ pub fn list_my_project_trails(req: ListMyProjectTrailsRequest) -> MeProjectTrail
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Entire.ListMyProjectTrails", method: "Me/ListMyProjectTrails", system: "entire-api", attributes: [("url.template", .Str("/api/v1/me/project-trails"))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.told(req.project_id)), ("status", distilled.told(req.status)), ("status_not", distilled.told(req.status_not)), ("phase", distilled.told(req.phase)), ("phase_not", distilled.told(req.phase_not)), ("priority", distilled.told(req.priority)), ("priority_not", distilled.told(req.priority_not)), ("type", distilled.told(req.r#type)), ("type_not", distilled.told(req.type_not)), ("author", distilled.told(req.author)), ("author_not", distilled.told(req.author_not)), ("assignee", distilled.told(req.assignee)), ("assignee_not", distilled.told(req.assignee_not)), ("search", distilled.told(req.search)), ("sort", distilled.told(req.sort)), ("per_page", distilled.told(req.per_page)), ("cursor", distilled.told(req.cursor))], [], [], []) }
     match move distilled.execute(op, to, call, { f => entire.api_match(f) }, { res, mode => distilled.json_body<MeProjectTrailsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail entire.api_error(found.id, failure)
@@ -464,6 +476,7 @@ pub fn list_my_sessions(req: ListMySessionsRequest) -> MeSessionsOutputBody
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Entire.ListMySessions", method: "Me/ListMySessions", system: "entire-api", attributes: [("url.template", .Str("/api/v1/me/sessions"))] })
+    if distilled.Telemetry.verbose() { op.tell([("timeframe", distilled.told(req.timeframe)), ("since", distilled.told(req.since)), ("until", distilled.told(req.until)), ("limit", distilled.told(req.limit)), ("kind[ne]", distilled.told(req.kind_ne_))], [], [], []) }
     match move distilled.execute(op, to, call, { f => entire.api_match(f) }, { res, mode => distilled.json_body<MeSessionsOutputBody>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail entire.api_error(found.id, failure)
@@ -489,6 +502,7 @@ pub fn update_dispatch_setup(req: UpdateDispatchSetupRequest) -> DispatchSetupWi
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Entire.UpdateDispatchSetup", method: "Me/UpdateDispatchSetup", system: "entire-api", attributes: [("url.template", .Str("/api/v1/me/dispatch-setups/{setupId}")), ("entire.setup_id", .Str(req.setup_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("setupId", distilled.to_value(req.setup_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => entire.api_match(f) }, { res, mode => distilled.json_body<DispatchSetupWire>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail entire.api_error(found.id, failure)

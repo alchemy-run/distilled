@@ -36,6 +36,7 @@ pub fn batch_delete_photos(req: BatchDeletePhotosRequest) -> BatchDeletePhotosRe
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Streetviewpublish.BatchDeletePhotos", method: "streetviewpublish/BatchDeletePhotos", system: "gcp-api", attributes: [("gcp.client.service", .Str("streetviewpublish")), ("url.template", .Str("v1/photos:batchDelete"))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields))], [], [], []) }
     match move distilled.execute(op, to, call, { f => batch_delete_photos_match(f) }, { res, mode => distilled.json_body<BatchDeletePhotosResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -78,6 +79,7 @@ pub fn batch_get_photos(req: BatchGetPhotosRequest) -> BatchGetPhotosResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Streetviewpublish.BatchGetPhotos", method: "streetviewpublish/BatchGetPhotos", system: "gcp-api", attributes: [("gcp.client.service", .Str("streetviewpublish")), ("url.template", .Str("v1/photos:batchGet"))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("photoIds", distilled.told(req.photo_ids)), ("languageCode", distilled.told(req.language_code)), ("view", distilled.told(req.r#view))], [], [], []) }
     match move distilled.execute(op, to, call, { f => batch_get_photos_match(f) }, { res, mode => distilled.json_body<BatchGetPhotosResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -121,6 +123,7 @@ pub fn batch_update_photos(req: BatchUpdatePhotosRequest) -> BatchUpdatePhotosRe
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Streetviewpublish.BatchUpdatePhotos", method: "streetviewpublish/BatchUpdatePhotos", system: "gcp-api", attributes: [("gcp.client.service", .Str("streetviewpublish")), ("url.template", .Str("v1/photos:batchUpdate"))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields))], [], [], []) }
     match move distilled.execute(op, to, call, { f => batch_update_photos_match(f) }, { res, mode => distilled.json_body<BatchUpdatePhotosResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -178,6 +181,7 @@ pub fn create_photo(req: CreatePhotoRequest) -> Photo
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Streetviewpublish.CreatePhoto", method: "streetviewpublish/CreatePhoto", system: "gcp-api", attributes: [("gcp.client.service", .Str("streetviewpublish")), ("url.template", .Str("v1/photo"))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_photo_match(f) }, { res, mode => distilled.json_body<Photo>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -237,6 +241,7 @@ pub fn create_photo_sequence(req: CreatePhotoSequenceRequest) -> Operation
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Streetviewpublish.CreatePhotoSequence", method: "streetviewpublish/CreatePhotoSequence", system: "gcp-api", attributes: [("gcp.client.service", .Str("streetviewpublish")), ("url.template", .Str("v1/photoSequence"))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("inputType", distilled.told(req.input_type))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_photo_sequence_match(f) }, { res, mode => distilled.json_body<Operation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -271,6 +276,7 @@ pub fn delete_photo(req: DeletePhotoRequest) -> ()
     }
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Streetviewpublish.DeletePhoto", method: "streetviewpublish/DeletePhoto", system: "gcp-api", attributes: [("gcp.client.service", .Str("streetviewpublish")), ("url.template", .Str("v1/photo/{photoId}")), ("gcp.photo_id", .Str(req.photo_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("photoId", distilled.to_value(req.photo_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_photo_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -306,6 +312,7 @@ pub fn delete_photo_sequence(req: DeletePhotoSequenceRequest) -> ()
     }
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Streetviewpublish.DeletePhotoSequence", method: "streetviewpublish/DeletePhotoSequence", system: "gcp-api", attributes: [("gcp.client.service", .Str("streetviewpublish")), ("url.template", .Str("v1/photoSequence/{sequenceId}")), ("gcp.sequence_id", .Str(req.sequence_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("sequenceId", distilled.to_value(req.sequence_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_photo_sequence_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -345,6 +352,7 @@ pub fn get_photo(req: GetPhotoRequest) -> Photo
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Streetviewpublish.GetPhoto", method: "streetviewpublish/GetPhoto", system: "gcp-api", attributes: [("gcp.client.service", .Str("streetviewpublish")), ("url.template", .Str("v1/photo/{photoId}")), ("gcp.photo_id", .Str(req.photo_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("languageCode", distilled.told(req.language_code)), ("view", distilled.told(req.r#view)), ("photoId", distilled.to_value(req.photo_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_photo_match(f) }, { res, mode => distilled.json_body<Photo>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -385,6 +393,7 @@ pub fn get_photo_sequence(req: GetPhotoSequenceRequest) -> Operation
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Streetviewpublish.GetPhotoSequence", method: "streetviewpublish/GetPhotoSequence", system: "gcp-api", attributes: [("gcp.client.service", .Str("streetviewpublish")), ("url.template", .Str("v1/photoSequence/{sequenceId}")), ("gcp.sequence_id", .Str(req.sequence_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("sequenceId", distilled.to_value(req.sequence_id)), ("filter", distilled.told(req.filter)), ("view", distilled.told(req.r#view))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_photo_sequence_match(f) }, { res, mode => distilled.json_body<Operation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -428,6 +437,7 @@ pub fn list_photos(req: ListPhotosRequest) -> ListPhotosResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Streetviewpublish.ListPhotos", method: "streetviewpublish/ListPhotos", system: "gcp-api", attributes: [("gcp.client.service", .Str("streetviewpublish")), ("url.template", .Str("v1/photos"))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("pageSize", distilled.told(req.page_size)), ("pageToken", distilled.told(req.page_token)), ("view", distilled.told(req.r#view)), ("languageCode", distilled.told(req.language_code)), ("filter", distilled.told(req.filter))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_photos_match(f) }, { res, mode => distilled.json_body<ListPhotosResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -481,6 +491,7 @@ pub fn list_photo_sequences(req: ListPhotoSequencesRequest) -> ListPhotoSequence
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Streetviewpublish.ListPhotoSequences", method: "streetviewpublish/ListPhotoSequences", system: "gcp-api", attributes: [("gcp.client.service", .Str("streetviewpublish")), ("url.template", .Str("v1/photoSequences"))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("pageSize", distilled.told(req.page_size)), ("pageToken", distilled.told(req.page_token)), ("filter", distilled.told(req.filter))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_photo_sequences_match(f) }, { res, mode => distilled.json_body<ListPhotoSequencesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -539,6 +550,7 @@ pub fn start_upload_photo(req: StartUploadPhotoRequest) -> UploadRef
     let content = if data.len() == 0 { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Streetviewpublish.StartUploadPhoto", method: "streetviewpublish/StartUploadPhoto", system: "gcp-api", attributes: [("gcp.client.service", .Str("streetviewpublish")), ("url.template", .Str("v1/photo:startUpload"))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields))], [], [], []) }
     match move distilled.execute(op, to, call, { f => start_upload_photo_match(f) }, { res, mode => distilled.json_body<UploadRef>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -577,6 +589,7 @@ pub fn start_upload_photo_sequence(req: StartUploadPhotoSequenceRequest) -> Uplo
     let content = if data.len() == 0 { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Streetviewpublish.StartUploadPhotoSequence", method: "streetviewpublish/StartUploadPhotoSequence", system: "gcp-api", attributes: [("gcp.client.service", .Str("streetviewpublish")), ("url.template", .Str("v1/photoSequence:startUpload"))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields))], [], [], []) }
     match move distilled.execute(op, to, call, { f => start_upload_photo_sequence_match(f) }, { res, mode => distilled.json_body<UploadRef>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -636,6 +649,7 @@ pub fn update_photo(req: UpdatePhotoRequest) -> Photo
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Streetviewpublish.UpdatePhoto", method: "streetviewpublish/UpdatePhoto", system: "gcp-api", attributes: [("gcp.client.service", .Str("streetviewpublish")), ("url.template", .Str("v1/photo/{id}")), ("gcp.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("id", distilled.to_value(req.id)), ("updateMask", distilled.told(req.update_mask))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_photo_match(f) }, { res, mode => distilled.json_body<Photo>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

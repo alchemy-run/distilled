@@ -15,6 +15,7 @@ pub fn status(req: StatusRequest) -> StatusResponse
     let target: str = "/api/status"
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Technitium.Status", method: "Service/Status", system: "technitium-api", attributes: [("url.template", .Str("/api/status"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => technitium.api_match(f) }, { res, mode => distilled.json_body<StatusResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail technitium.api_error(found.id, failure)

@@ -55,6 +55,7 @@ pub fn audience_and_delivery_estimates(req: AudienceAndDeliveryEstimatesRequest)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Reddit.AudienceAndDeliveryEstimates", method: "RedditAds/AudienceAndDeliveryEstimates", system: "reddit-api", attributes: [("url.template", .Str("/ad_accounts/{ad_account_id}/forecasting/audience_and_delivery_estimates")), ("reddit.ad_account_id", .Str(req.ad_account_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("ad_account_id", distilled.to_value(req.ad_account_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => audience_and_delivery_estimates_match(f) }, { res, mode => distilled.json_body<AudienceAndDeliveryEstimatesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -109,6 +110,7 @@ pub fn campaign_planning_forecast(req: CampaignPlanningForecastRequest) -> Campa
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Reddit.CampaignPlanningForecast", method: "RedditAds/CampaignPlanningForecast", system: "reddit-api", attributes: [("url.template", .Str("/ad_accounts/{ad_account_id}/campaign_planning/forecasts")), ("reddit.ad_account_id", .Str(req.ad_account_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("ad_account_id", distilled.to_value(req.ad_account_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => campaign_planning_forecast_match(f) }, { res, mode => distilled.json_body<CampaignPlanningForecastResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -164,6 +166,7 @@ pub fn create_ad(req: CreateAdRequest) -> CreateAdResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Reddit.CreateAd", method: "RedditAds/CreateAd", system: "reddit-api", attributes: [("url.template", .Str("/ad_accounts/{ad_account_id}/ads")), ("reddit.ad_account_id", .Str(req.ad_account_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("ad_account_id", distilled.to_value(req.ad_account_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_ad_match(f) }, { res, mode => distilled.json_body<CreateAdResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -243,6 +246,7 @@ pub fn create_ad_group(req: CreateAdGroupRequest) -> CreateAdGroupResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Reddit.CreateAdGroup", method: "RedditAds/CreateAdGroup", system: "reddit-api", attributes: [("url.template", .Str("/ad_accounts/{ad_account_id}/ad_groups")), ("reddit.ad_account_id", .Str(req.ad_account_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("ad_account_id", distilled.to_value(req.ad_account_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_ad_group_match(f) }, { res, mode => distilled.json_body<CreateAdGroupResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -299,6 +303,7 @@ pub fn create_campaign(req: CreateCampaignRequest) -> CreateCampaignResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Reddit.CreateCampaign", method: "RedditAds/CreateCampaign", system: "reddit-api", attributes: [("url.template", .Str("/ad_accounts/{ad_account_id}/campaigns")), ("reddit.ad_account_id", .Str(req.ad_account_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("ad_account_id", distilled.to_value(req.ad_account_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_campaign_match(f) }, { res, mode => distilled.json_body<CreateCampaignResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -369,6 +374,7 @@ pub fn create_catalog(req: CreateCatalogRequest) -> CreateCatalogResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Reddit.CreateCatalog", method: "RedditAds/CreateCatalog", system: "reddit-api", attributes: [("url.template", .Str("/businesses/{business_id}/product_catalogs")), ("reddit.business_id", .Str(req.business_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("business_id", distilled.to_value(req.business_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_catalog_match(f) }, { res, mode => distilled.json_body<CreateCatalogResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -426,6 +432,7 @@ pub fn create_creative_asset_uploads(req: CreateCreativeAssetUploadsRequest) -> 
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Reddit.CreateCreativeAssetUploads", method: "RedditAds/CreateCreativeAssetUploads", system: "reddit-api", attributes: [("url.template", .Str("/profiles/{profile_id}/creative_assets/uploads")), ("reddit.profile_id", .Str(req.profile_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("profile_id", distilled.to_value(req.profile_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_creative_asset_uploads_match(f) }, { res, mode => distilled.json_body<CreateCreativeAssetUploadsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -496,6 +503,7 @@ pub fn create_custom_audience(req: CreateCustomAudienceRequest) -> CreateCustomA
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Reddit.CreateCustomAudience", method: "RedditAds/CreateCustomAudience", system: "reddit-api", attributes: [("url.template", .Str("/ad_accounts/{ad_account_id}/custom_audiences")), ("reddit.ad_account_id", .Str(req.ad_account_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("ad_account_id", distilled.to_value(req.ad_account_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_custom_audience_match(f) }, { res, mode => distilled.json_body<CreateCustomAudienceResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -550,6 +558,7 @@ pub fn create_data_deletion_job(req: CreateDataDeletionJobRequest) -> CreateData
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Reddit.CreateDataDeletionJob", method: "RedditAds/CreateDataDeletionJob", system: "reddit-api", attributes: [("url.template", .Str("/ad_accounts/{ad_account_id}/data_deletion_jobs")), ("reddit.ad_account_id", .Str(req.ad_account_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("ad_account_id", distilled.to_value(req.ad_account_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_data_deletion_job_match(f) }, { res, mode => distilled.json_body<CreateDataDeletionJobResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -602,6 +611,7 @@ pub fn create_generated_posters_job(req: CreateGeneratedPostersJobRequest) -> Cr
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Reddit.CreateGeneratedPostersJob", method: "RedditAds/CreateGeneratedPostersJob", system: "reddit-api", attributes: [("url.template", .Str("/generated_content/posters/jobs"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_generated_posters_job_match(f) }, { res, mode => distilled.json_body<CreateGeneratedPostersJobResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -657,6 +667,7 @@ pub fn create_pixel_data_deletion_job(req: CreatePixelDataDeletionJobRequest) ->
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Reddit.CreatePixelDataDeletionJob", method: "RedditAds/CreatePixelDataDeletionJob", system: "reddit-api", attributes: [("url.template", .Str("/pixels/{pixel_id}/data_deletion_jobs")), ("reddit.pixel_id", .Str(req.pixel_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("pixel_id", distilled.to_value(req.pixel_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_pixel_data_deletion_job_match(f) }, { res, mode => distilled.json_body<CreatePixelDataDeletionJobResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -726,6 +737,7 @@ pub fn create_product_feed(req: CreateProductFeedRequest) -> CreateProductFeedRe
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Reddit.CreateProductFeed", method: "RedditAds/CreateProductFeed", system: "reddit-api", attributes: [("url.template", .Str("/product_catalogs/{catalog_id}/product_feeds")), ("reddit.catalog_id", .Str(req.catalog_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("catalog_id", distilled.to_value(req.catalog_id))], ["password"], ["password"], []) }
     match move distilled.execute(op, to, call, { f => create_product_feed_match(f) }, { res, mode => distilled.json_body<CreateProductFeedResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -780,6 +792,7 @@ pub fn create_products(req: CreateProductsRequest) -> CreateProductsResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Reddit.CreateProducts", method: "RedditAds/CreateProducts", system: "reddit-api", attributes: [("url.template", .Str("/product_catalogs/{catalog_id}/products/batch_upsert")), ("reddit.catalog_id", .Str(req.catalog_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("catalog_id", distilled.to_value(req.catalog_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_products_match(f) }, { res, mode => distilled.json_body<CreateProductsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -848,6 +861,7 @@ pub fn create_product_set(req: CreateProductSetRequest) -> CreateProductSetRespo
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Reddit.CreateProductSet", method: "RedditAds/CreateProductSet", system: "reddit-api", attributes: [("url.template", .Str("/product_catalogs/{catalog_id}/product_sets")), ("reddit.catalog_id", .Str(req.catalog_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("catalog_id", distilled.to_value(req.catalog_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_product_set_match(f) }, { res, mode => distilled.json_body<CreateProductSetResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -900,6 +914,7 @@ pub fn create_saved_audience(req: CreateSavedAudienceRequest) -> CreateSavedAudi
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Reddit.CreateSavedAudience", method: "RedditAds/CreateSavedAudience", system: "reddit-api", attributes: [("url.template", .Str("/ad_accounts/{ad_account_id}/saved_audiences")), ("reddit.ad_account_id", .Str(req.ad_account_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("ad_account_id", distilled.to_value(req.ad_account_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_saved_audience_match(f) }, { res, mode => distilled.json_body<CreateSavedAudienceResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -952,6 +967,7 @@ pub fn create_structured_post_creation_job(req: CreateStructuredPostCreationJobR
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Reddit.CreateStructuredPostCreationJob", method: "RedditAds/CreateStructuredPostCreationJob", system: "reddit-api", attributes: [("url.template", .Str("/profiles/{profile_id}/structured_posts/jobs")), ("reddit.profile_id", .Str(req.profile_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("profile_id", distilled.to_value(req.profile_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_structured_post_creation_job_match(f) }, { res, mode => distilled.json_body<CreateStructuredPostCreationJobResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1013,6 +1029,7 @@ pub fn delete_catalog(req: DeleteCatalogRequest) -> ()
     distilled.push_label(mut target, "catalog_id", req.catalog_id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Reddit.DeleteCatalog", method: "RedditAds/DeleteCatalog", system: "reddit-api", attributes: [("url.template", .Str("/product_catalogs/{catalog_id}")), ("reddit.catalog_id", .Str(req.catalog_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("catalog_id", distilled.to_value(req.catalog_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_catalog_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1058,6 +1075,7 @@ pub fn delete_creative_asset(req: DeleteCreativeAssetRequest) -> ()
     distilled.push_label(mut target, "creative_asset_id", req.creative_asset_id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Reddit.DeleteCreativeAsset", method: "RedditAds/DeleteCreativeAsset", system: "reddit-api", attributes: [("url.template", .Str("/creative_assets/{creative_asset_id}")), ("reddit.creative_asset_id", .Str(req.creative_asset_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("creative_asset_id", distilled.to_value(req.creative_asset_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_creative_asset_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1120,6 +1138,7 @@ pub fn delete_custom_audience(req: DeleteCustomAudienceRequest) -> ()
     distilled.push_label(mut target, "audience_id", req.audience_id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Reddit.DeleteCustomAudience", method: "RedditAds/DeleteCustomAudience", system: "reddit-api", attributes: [("url.template", .Str("/custom_audiences/{audience_id}")), ("reddit.audience_id", .Str(req.audience_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("audience_id", distilled.to_value(req.audience_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_custom_audience_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1181,6 +1200,7 @@ pub fn delete_product_feed(req: DeleteProductFeedRequest) -> ()
     distilled.push_label(mut target, "feed_id", req.feed_id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Reddit.DeleteProductFeed", method: "RedditAds/DeleteProductFeed", system: "reddit-api", attributes: [("url.template", .Str("/product_feeds/{feed_id}")), ("reddit.feed_id", .Str(req.feed_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("feed_id", distilled.to_value(req.feed_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_product_feed_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1234,6 +1254,7 @@ pub fn delete_products(req: DeleteProductsRequest) -> DeleteProductsResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Reddit.DeleteProducts", method: "RedditAds/DeleteProducts", system: "reddit-api", attributes: [("url.template", .Str("/product_catalogs/{catalog_id}/products/batch_delete")), ("reddit.catalog_id", .Str(req.catalog_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("catalog_id", distilled.to_value(req.catalog_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_products_match(f) }, { res, mode => distilled.json_body<DeleteProductsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1295,6 +1316,7 @@ pub fn delete_product_set(req: DeleteProductSetRequest) -> ()
     distilled.push_label(mut target, "product_set_id", req.product_set_id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Reddit.DeleteProductSet", method: "RedditAds/DeleteProductSet", system: "reddit-api", attributes: [("url.template", .Str("/product_sets/{product_set_id}")), ("reddit.product_set_id", .Str(req.product_set_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("product_set_id", distilled.to_value(req.product_set_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_product_set_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1345,6 +1367,7 @@ pub fn geolocations_validations(req: GeolocationsValidationsRequest) -> Geolocat
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Reddit.GeolocationsValidations", method: "RedditAds/GeolocationsValidations", system: "reddit-api", attributes: [("url.template", .Str("/targeting/geolocations_validations"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => geolocations_validations_match(f) }, { res, mode => distilled.json_body<GeolocationsValidationsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1389,6 +1412,7 @@ pub fn get_ad(req: GetAdRequest) -> GetAdResponse
     distilled.push_label(mut target, "ad_id", req.ad_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Reddit.GetAd", method: "RedditAds/GetAd", system: "reddit-api", attributes: [("url.template", .Str("/ads/{ad_id}")), ("reddit.ad_id", .Str(req.ad_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("ad_id", distilled.to_value(req.ad_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_ad_match(f) }, { res, mode => distilled.json_body<GetAdResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1434,6 +1458,7 @@ pub fn get_ad_account(req: GetAdAccountRequest) -> GetAdAccountResponse
     distilled.push_label(mut target, "ad_account_id", req.ad_account_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Reddit.GetAdAccount", method: "RedditAds/GetAdAccount", system: "reddit-api", attributes: [("url.template", .Str("/ad_accounts/{ad_account_id}")), ("reddit.ad_account_id", .Str(req.ad_account_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("ad_account_id", distilled.to_value(req.ad_account_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_ad_account_match(f) }, { res, mode => distilled.json_body<GetAdAccountResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1493,6 +1518,7 @@ pub fn get_ad_account_history(req: GetAdAccountHistoryRequest) -> GetAdAccountHi
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Reddit.GetAdAccountHistory", method: "RedditAds/GetAdAccountHistory", system: "reddit-api", attributes: [("url.template", .Str("/ad_accounts/{ad_account_id}/history")), ("reddit.ad_account_id", .Str(req.ad_account_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("ad_account_id", distilled.to_value(req.ad_account_id)), ("page.token", distilled.told(req.page_token)), ("page.size", distilled.told(req.page_size))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_ad_account_history_match(f) }, { res, mode => distilled.json_body<GetAdAccountHistoryResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1538,6 +1564,7 @@ pub fn get_ad_group(req: GetAdGroupRequest) -> GetAdGroupResponse
     distilled.push_label(mut target, "ad_group_id", req.ad_group_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Reddit.GetAdGroup", method: "RedditAds/GetAdGroup", system: "reddit-api", attributes: [("url.template", .Str("/ad_groups/{ad_group_id}")), ("reddit.ad_group_id", .Str(req.ad_group_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("ad_group_id", distilled.to_value(req.ad_group_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_ad_group_match(f) }, { res, mode => distilled.json_body<GetAdGroupResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1585,6 +1612,7 @@ pub fn get_app_last_fired_at(req: GetAppLastFiredAtRequest) -> GetAppLastFiredAt
     target.push("/last_fired_at_report")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Reddit.GetAppLastFiredAt", method: "RedditAds/GetAppLastFiredAt", system: "reddit-api", attributes: [("url.template", .Str("/apps/{app_id}/last_fired_at_report")), ("reddit.app_id", .Str(req.app_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("app_id", distilled.to_value(req.app_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_app_last_fired_at_match(f) }, { res, mode => distilled.json_body<GetAppLastFiredAtResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1630,6 +1658,7 @@ pub fn get_business(req: GetBusinessRequest) -> GetBusinessResponse
     distilled.push_label(mut target, "business_id", req.business_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Reddit.GetBusiness", method: "RedditAds/GetBusiness", system: "reddit-api", attributes: [("url.template", .Str("/businesses/{business_id}")), ("reddit.business_id", .Str(req.business_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("business_id", distilled.to_value(req.business_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_business_match(f) }, { res, mode => distilled.json_body<GetBusinessResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1675,6 +1704,7 @@ pub fn get_campaign(req: GetCampaignRequest) -> GetCampaignResponse
     distilled.push_label(mut target, "campaign_id", req.campaign_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Reddit.GetCampaign", method: "RedditAds/GetCampaign", system: "reddit-api", attributes: [("url.template", .Str("/campaigns/{campaign_id}")), ("reddit.campaign_id", .Str(req.campaign_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("campaign_id", distilled.to_value(req.campaign_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_campaign_match(f) }, { res, mode => distilled.json_body<GetCampaignResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1736,6 +1766,7 @@ pub fn get_catalog(req: GetCatalogRequest) -> GetCatalogResponse
     distilled.push_label(mut target, "catalog_id", req.catalog_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Reddit.GetCatalog", method: "RedditAds/GetCatalog", system: "reddit-api", attributes: [("url.template", .Str("/product_catalogs/{catalog_id}")), ("reddit.catalog_id", .Str(req.catalog_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("catalog_id", distilled.to_value(req.catalog_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_catalog_match(f) }, { res, mode => distilled.json_body<GetCatalogResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1799,6 +1830,7 @@ pub fn get_catalog_import_report(req: GetCatalogImportReportRequest) -> GetCatal
     target.push("/report")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Reddit.GetCatalogImportReport", method: "RedditAds/GetCatalogImportReport", system: "reddit-api", attributes: [("url.template", .Str("/catalog_imports/{import_id}/report")), ("reddit.import_id", .Str(req.import_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("import_id", distilled.to_value(req.import_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_catalog_import_report_match(f) }, { res, mode => distilled.json_body<GetCatalogImportReportResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1859,6 +1891,7 @@ pub fn get_channel_planning_reach(req: GetChannelPlanningReachRequest) -> GetCha
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Reddit.GetChannelPlanningReach", method: "RedditAds/GetChannelPlanningReach", system: "reddit-api", attributes: [("url.template", .Str("/channel_planning/reach"))] })
+    if distilled.Telemetry.verbose() { op.tell([("page.token", distilled.told(req.page_token)), ("page.size", distilled.told(req.page_size)), ("duration_days", distilled.to_value(req.duration_days)), ("geolocation", distilled.to_value(req.geolocation)), ("min_age", distilled.told(req.min_age)), ("max_age", distilled.told(req.max_age)), ("gender", distilled.told(req.gender))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_channel_planning_reach_match(f) }, { res, mode => distilled.json_body<GetChannelPlanningReachResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1910,6 +1943,7 @@ pub fn get_child_funding_instruments(req: GetChildFundingInstrumentsRequest) -> 
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Reddit.GetChildFundingInstruments", method: "RedditAds/GetChildFundingInstruments", system: "reddit-api", attributes: [("url.template", .Str("/funding_instruments/{funding_instrument_id}/allocations")), ("reddit.funding_instrument_id", .Str(req.funding_instrument_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("funding_instrument_id", distilled.to_value(req.funding_instrument_id)), ("page.size", distilled.told(req.page_size)), ("page.token", distilled.told(req.page_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_child_funding_instruments_match(f) }, { res, mode => distilled.json_body<GetChildFundingInstrumentsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1956,6 +1990,7 @@ pub fn get_creative_asset(req: GetCreativeAssetRequest) -> GetCreativeAssetRespo
     distilled.push_label(mut target, "creative_asset_id", req.creative_asset_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Reddit.GetCreativeAsset", method: "RedditAds/GetCreativeAsset", system: "reddit-api", attributes: [("url.template", .Str("/creative_assets/{creative_asset_id}")), ("reddit.creative_asset_id", .Str(req.creative_asset_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("creative_asset_id", distilled.to_value(req.creative_asset_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_creative_asset_match(f) }, { res, mode => distilled.json_body<GetCreativeAssetResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2004,6 +2039,7 @@ pub fn get_creative_asset_upload(req: GetCreativeAssetUploadRequest) -> GetCreat
     distilled.push_label(mut target, "id", req.id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Reddit.GetCreativeAssetUpload", method: "RedditAds/GetCreativeAssetUpload", system: "reddit-api", attributes: [("url.template", .Str("/creative_assets/uploads/{id}")), ("reddit.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_creative_asset_upload_match(f) }, { res, mode => distilled.json_body<GetCreativeAssetUploadResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2049,6 +2085,7 @@ pub fn get_custom_audience(req: GetCustomAudienceRequest) -> GetCustomAudienceRe
     distilled.push_label(mut target, "audience_id", req.audience_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Reddit.GetCustomAudience", method: "RedditAds/GetCustomAudience", system: "reddit-api", attributes: [("url.template", .Str("/custom_audiences/{audience_id}")), ("reddit.audience_id", .Str(req.audience_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("audience_id", distilled.to_value(req.audience_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_custom_audience_match(f) }, { res, mode => distilled.json_body<GetCustomAudienceResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2097,6 +2134,7 @@ pub fn get_data_deletion_job_status(req: GetDataDeletionJobStatusRequest) -> Get
     distilled.push_label(mut target, "job_id", req.job_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Reddit.GetDataDeletionJobStatus", method: "RedditAds/GetDataDeletionJobStatus", system: "reddit-api", attributes: [("url.template", .Str("/data_deletion_jobs/{job_id}")), ("reddit.job_id", .Str(req.job_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("job_id", distilled.to_value(req.job_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_data_deletion_job_status_match(f) }, { res, mode => distilled.json_body<GetDataDeletionJobStatusResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2144,6 +2182,7 @@ pub fn get_generated_posters_job(req: GetGeneratedPostersJobRequest) -> GetGener
     distilled.push_label(mut target, "id", req.id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Reddit.GetGeneratedPostersJob", method: "RedditAds/GetGeneratedPostersJob", system: "reddit-api", attributes: [("url.template", .Str("/generated_content/posters/jobs/{id}")), ("reddit.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_generated_posters_job_match(f) }, { res, mode => distilled.json_body<GetGeneratedPostersJobResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2191,6 +2230,7 @@ pub fn get_last_fired_at(req: GetLastFiredAtRequest) -> GetLastFiredAtResponse
     target.push("/last_fired_at")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Reddit.GetLastFiredAt", method: "RedditAds/GetLastFiredAt", system: "reddit-api", attributes: [("url.template", .Str("/pixels/{pixel_id}/last_fired_at")), ("reddit.pixel_id", .Str(req.pixel_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("pixel_id", distilled.to_value(req.pixel_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_last_fired_at_match(f) }, { res, mode => distilled.json_body<GetLastFiredAtResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2234,6 +2274,7 @@ pub fn get_me(req: GetMeRequest) -> GetMeResponse
     let target: str = "/me"
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Reddit.GetMe", method: "RedditAds/GetMe", system: "reddit-api", attributes: [("url.template", .Str("/me"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_me_match(f) }, { res, mode => distilled.json_body<GetMeResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2286,6 +2327,7 @@ pub fn get_post_creative_assets(req: GetPostCreativeAssetsRequest) -> Components
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Reddit.GetPostCreativeAssets", method: "RedditAds/GetPostCreativeAssets", system: "reddit-api", attributes: [("url.template", .Str("/posts/{post_id}/creative_assets")), ("reddit.post_id", .Str(req.post_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("post_id", distilled.to_value(req.post_id)), ("page.token", distilled.told(req.page_token)), ("page.size", distilled.told(req.page_size))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_post_creative_assets_match(f) }, { res, mode => distilled.json_body<ComponentsSchemaListStructuredPostCreativeAssetsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2347,6 +2389,7 @@ pub fn get_product_feed(req: GetProductFeedRequest) -> GetProductFeedResponse
     distilled.push_label(mut target, "feed_id", req.feed_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Reddit.GetProductFeed", method: "RedditAds/GetProductFeed", system: "reddit-api", attributes: [("url.template", .Str("/product_feeds/{feed_id}")), ("reddit.feed_id", .Str(req.feed_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("feed_id", distilled.to_value(req.feed_id))], [], ["password"], []) }
     match move distilled.execute(op, to, call, { f => get_product_feed_match(f) }, { res, mode => distilled.json_body<GetProductFeedResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2408,6 +2451,7 @@ pub fn get_product_set(req: GetProductSetRequest) -> GetProductSetResponse
     distilled.push_label(mut target, "product_set_id", req.product_set_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Reddit.GetProductSet", method: "RedditAds/GetProductSet", system: "reddit-api", attributes: [("url.template", .Str("/product_sets/{product_set_id}")), ("reddit.product_set_id", .Str(req.product_set_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("product_set_id", distilled.to_value(req.product_set_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_product_set_match(f) }, { res, mode => distilled.json_body<GetProductSetResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2453,6 +2497,7 @@ pub fn get_profile(req: GetProfileRequest) -> GetProfileResponse
     distilled.push_label(mut target, "profile_id", req.profile_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Reddit.GetProfile", method: "RedditAds/GetProfile", system: "reddit-api", attributes: [("url.template", .Str("/profiles/{profile_id}")), ("reddit.profile_id", .Str(req.profile_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("profile_id", distilled.to_value(req.profile_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_profile_match(f) }, { res, mode => distilled.json_body<GetProfileResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2527,6 +2572,7 @@ pub fn get_report(req: GetReportRequest) -> GetReportResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Reddit.GetReport", method: "RedditAds/GetReport", system: "reddit-api", attributes: [("url.template", .Str("/ad_accounts/{ad_account_id}/reports")), ("reddit.ad_account_id", .Str(req.ad_account_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("ad_account_id", distilled.to_value(req.ad_account_id)), ("page.token", distilled.told(req.page_token)), ("page.size", distilled.told(req.page_size))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_report_match(f) }, { res, mode => distilled.json_body<GetReportResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2572,6 +2618,7 @@ pub fn get_saved_audience(req: GetSavedAudienceRequest) -> GetSavedAudienceRespo
     distilled.push_label(mut target, "saved_audience_id", req.saved_audience_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Reddit.GetSavedAudience", method: "RedditAds/GetSavedAudience", system: "reddit-api", attributes: [("url.template", .Str("/saved_audiences/{saved_audience_id}")), ("reddit.saved_audience_id", .Str(req.saved_audience_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("saved_audience_id", distilled.to_value(req.saved_audience_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_saved_audience_match(f) }, { res, mode => distilled.json_body<GetSavedAudienceResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2609,6 +2656,7 @@ pub fn get_skan_availability(req: GetSkanAvailabilityRequest) -> GetSkanAvailabi
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Reddit.GetSkanAvailability", method: "RedditAds/GetSkanAvailability", system: "reddit-api", attributes: [("url.template", .Str("/apps/{app_id}/skan_availability")), ("reddit.app_id", .Str(req.app_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("app_id", distilled.to_value(req.app_id)), ("ad_group_id", distilled.told(req.ad_group_id)), ("campaign_id", distilled.told(req.campaign_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_skan_availability_match(f) }, { res, mode => distilled.json_body<GetSkanAvailabilityResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2654,6 +2702,7 @@ pub fn get_structured_post(req: GetStructuredPostRequest) -> GetStructuredPostRe
     distilled.push_label(mut target, "post_id", req.post_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Reddit.GetStructuredPost", method: "RedditAds/GetStructuredPost", system: "reddit-api", attributes: [("url.template", .Str("/structured_posts/{post_id}")), ("reddit.post_id", .Str(req.post_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("post_id", distilled.to_value(req.post_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_structured_post_match(f) }, { res, mode => distilled.json_body<GetStructuredPostResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2699,6 +2748,7 @@ pub fn get_structured_post_creation_job(req: GetStructuredPostCreationJobRequest
     distilled.push_label(mut target, "post_creation_job_id", req.post_creation_job_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Reddit.GetStructuredPostCreationJob", method: "RedditAds/GetStructuredPostCreationJob", system: "reddit-api", attributes: [("url.template", .Str("/structured_posts/jobs/{post_creation_job_id}")), ("reddit.post_creation_job_id", .Str(req.post_creation_job_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("post_creation_job_id", distilled.to_value(req.post_creation_job_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_structured_post_creation_job_match(f) }, { res, mode => distilled.json_body<GetStructuredPostCreationJobResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2744,6 +2794,7 @@ pub fn get_third_party_trackers(req: GetThirdPartyTrackersRequest) -> GetThirdPa
     let target: str = "/third_party_trackers"
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Reddit.GetThirdPartyTrackers", method: "RedditAds/GetThirdPartyTrackers", system: "reddit-api", attributes: [("url.template", .Str("/third_party_trackers"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_third_party_trackers_match(f) }, { res, mode => distilled.json_body<GetThirdPartyTrackersResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2794,6 +2845,7 @@ pub fn keyword_suggestions(req: KeywordSuggestionsRequest) -> KeywordSuggestions
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Reddit.KeywordSuggestions", method: "RedditAds/KeywordSuggestions", system: "reddit-api", attributes: [("url.template", .Str("/targeting/keyword_suggestions"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => keyword_suggestions_match(f) }, { res, mode => distilled.json_body<KeywordSuggestionsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2844,6 +2896,7 @@ pub fn keyword_validations(req: KeywordValidationsRequest) -> KeywordValidations
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Reddit.KeywordValidations", method: "RedditAds/KeywordValidations", system: "reddit-api", attributes: [("url.template", .Str("/targeting/keyword_validations"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => keyword_validations_match(f) }, { res, mode => distilled.json_body<KeywordValidationsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2920,6 +2973,7 @@ pub fn list_account_funding_instruments(req: ListAccountFundingInstrumentsReques
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Reddit.ListAccountFundingInstruments", method: "RedditAds/ListAccountFundingInstruments", system: "reddit-api", attributes: [("url.template", .Str("/ad_accounts/{ad_account_id}/funding_instruments")), ("reddit.ad_account_id", .Str(req.ad_account_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("ad_account_id", distilled.to_value(req.ad_account_id)), ("funding_instrument_ids", distilled.told(req.funding_instrument_ids)), ("types", distilled.told(req.types)), ("start_time", distilled.told(req.start_time)), ("end_time", distilled.told(req.end_time)), ("search", distilled.told(req.search)), ("mode", distilled.told(req.mode)), ("is_selectable", distilled.told(req.is_selectable)), ("page.token", distilled.told(req.page_token)), ("page.size", distilled.told(req.page_size))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_account_funding_instruments_match(f) }, { res, mode => distilled.json_body<ListAccountFundingInstrumentsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2976,6 +3030,7 @@ pub fn list_ad_accounts_in_business(req: ListAdAccountsInBusinessRequest) -> Lis
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Reddit.ListAdAccountsInBusiness", method: "RedditAds/ListAdAccountsInBusiness", system: "reddit-api", attributes: [("url.template", .Str("/businesses/{business_id}/ad_accounts")), ("reddit.business_id", .Str(req.business_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("business_id", distilled.to_value(req.business_id)), ("ids", distilled.told(req.ids)), ("page.size", distilled.told(req.page_size)), ("page.token", distilled.told(req.page_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_ad_accounts_in_business_match(f) }, { res, mode => distilled.json_body<ListAdAccountsInBusinessResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3033,6 +3088,7 @@ pub fn list_apps_by_ad_account(req: ListAppsByAdAccountRequest) -> ListAppsByAdA
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Reddit.ListAppsByAdAccount", method: "RedditAds/ListAppsByAdAccount", system: "reddit-api", attributes: [("url.template", .Str("/ad_accounts/{ad_account_id}/apps")), ("reddit.ad_account_id", .Str(req.ad_account_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("ad_account_id", distilled.to_value(req.ad_account_id)), ("page.token", distilled.told(req.page_token)), ("page.size", distilled.told(req.page_size))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_apps_by_ad_account_match(f) }, { res, mode => distilled.json_body<ListAppsByAdAccountResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3082,6 +3138,7 @@ pub fn list_carriers(req: ListCarriersRequest) -> ListCarriersResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Reddit.ListCarriers", method: "RedditAds/ListCarriers", system: "reddit-api", attributes: [("url.template", .Str("/targeting/carriers"))] })
+    if distilled.Telemetry.verbose() { op.tell([("page.size", distilled.told(req.page_size)), ("page.token", distilled.told(req.page_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_carriers_match(f) }, { res, mode => distilled.json_body<ListCarriersResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3153,6 +3210,7 @@ pub fn list_catalog_import_issues(req: ListCatalogImportIssuesRequest) -> ListCa
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Reddit.ListCatalogImportIssues", method: "RedditAds/ListCatalogImportIssues", system: "reddit-api", attributes: [("url.template", .Str("/catalog_imports/{import_id}/issues")), ("reddit.import_id", .Str(req.import_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("import_id", distilled.to_value(req.import_id)), ("code", distilled.told(req.code)), ("page.token", distilled.told(req.page_token)), ("page.size", distilled.told(req.page_size))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_catalog_import_issues_match(f) }, { res, mode => distilled.json_body<ListCatalogImportIssuesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3229,6 +3287,7 @@ pub fn list_catalog_imports(req: ListCatalogImportsRequest) -> ListCatalogImport
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Reddit.ListCatalogImports", method: "RedditAds/ListCatalogImports", system: "reddit-api", attributes: [("url.template", .Str("/product_catalogs/{catalog_id}/catalog_imports")), ("reddit.catalog_id", .Str(req.catalog_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("catalog_id", distilled.to_value(req.catalog_id)), ("feed_ids", distilled.told(req.feed_ids)), ("statuses", distilled.told(req.statuses)), ("page.token", distilled.told(req.page_token)), ("page.size", distilled.told(req.page_size))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_catalog_imports_match(f) }, { res, mode => distilled.json_body<ListCatalogImportsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3291,6 +3350,7 @@ pub fn list_catalogs(req: ListCatalogsRequest) -> ListCatalogsResponse
     target.push("/product_catalogs")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Reddit.ListCatalogs", method: "RedditAds/ListCatalogs", system: "reddit-api", attributes: [("url.template", .Str("/businesses/{business_id}/product_catalogs")), ("reddit.business_id", .Str(req.business_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("business_id", distilled.to_value(req.business_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_catalogs_match(f) }, { res, mode => distilled.json_body<ListCatalogsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3345,6 +3405,7 @@ pub fn list_communities(req: ListCommunitiesRequest) -> ListCommunitiesResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Reddit.ListCommunities", method: "RedditAds/ListCommunities", system: "reddit-api", attributes: [("url.template", .Str("/targeting/communities"))] })
+    if distilled.Telemetry.verbose() { op.tell([("names", distilled.told(req.names)), ("page.size", distilled.told(req.page_size)), ("page.token", distilled.told(req.page_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_communities_match(f) }, { res, mode => distilled.json_body<ListCommunitiesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3383,6 +3444,7 @@ pub fn list_communities_suggestions(req: ListCommunitiesSuggestionsRequest) -> L
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Reddit.ListCommunitiesSuggestions", method: "RedditAds/ListCommunitiesSuggestions", system: "reddit-api", attributes: [("url.template", .Str("/targeting/communities/suggestions"))] })
+    if distilled.Telemetry.verbose() { op.tell([("names", distilled.told(req.names)), ("website_url", distilled.told(req.website_url)), ("page.size", distilled.told(req.page_size)), ("page.token", distilled.told(req.page_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_communities_suggestions_match(f) }, { res, mode => distilled.json_body<ListCommunitiesSuggestionsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3453,6 +3515,7 @@ pub fn list_creative_assets(req: ListCreativeAssetsRequest) -> ListCreativeAsset
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Reddit.ListCreativeAssets", method: "RedditAds/ListCreativeAssets", system: "reddit-api", attributes: [("url.template", .Str("/profiles/{profile_id}/creative_assets")), ("reddit.profile_id", .Str(req.profile_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("profile_id", distilled.to_value(req.profile_id)), ("page.token", distilled.told(req.page_token)), ("page.size", distilled.told(req.page_size)), ("mime_type", distilled.told(req.mime_type)), ("creative_asset_ids", distilled.told(req.creative_asset_ids)), ("aspect_ratios", distilled.told(req.aspect_ratios)), ("types", distilled.told(req.types)), ("name", distilled.told(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_creative_assets_match(f) }, { res, mode => distilled.json_body<ListCreativeAssetsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3503,6 +3566,7 @@ pub fn list_creative_asset_uploads(req: ListCreativeAssetUploadsRequest) -> List
     if parts.len() > 0 { distilled.push_query(mut target, "id", std.text.join(parts, ",")) }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Reddit.ListCreativeAssetUploads", method: "RedditAds/ListCreativeAssetUploads", system: "reddit-api", attributes: [("url.template", .Str("/profiles/{profile_id}/creative_assets/uploads")), ("reddit.profile_id", .Str(req.profile_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("profile_id", distilled.to_value(req.profile_id)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_creative_asset_uploads_match(f) }, { res, mode => distilled.json_body<ListCreativeAssetUploadsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3552,6 +3616,7 @@ pub fn list_devices(req: ListDevicesRequest) -> ListDevicesResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Reddit.ListDevices", method: "RedditAds/ListDevices", system: "reddit-api", attributes: [("url.template", .Str("/targeting/devices"))] })
+    if distilled.Telemetry.verbose() { op.tell([("page.size", distilled.told(req.page_size)), ("page.token", distilled.told(req.page_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_devices_match(f) }, { res, mode => distilled.json_body<ListDevicesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3604,6 +3669,7 @@ pub fn list_geolocations(req: ListGeolocationsRequest) -> ListGeolocationsRespon
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Reddit.ListGeolocations", method: "RedditAds/ListGeolocations", system: "reddit-api", attributes: [("url.template", .Str("/targeting/geolocations"))] })
+    if distilled.Telemetry.verbose() { op.tell([("postal_code", distilled.told(req.postal_code)), ("cities_search", distilled.told(req.cities_search)), ("country", distilled.told(req.country))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_geolocations_match(f) }, { res, mode => distilled.json_body<ListGeolocationsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3646,6 +3712,7 @@ pub fn list_industries(req: ListIndustriesRequest) -> ListIndustriesResponse
     let target: str = "/industries"
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Reddit.ListIndustries", method: "RedditAds/ListIndustries", system: "reddit-api", attributes: [("url.template", .Str("/industries"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_industries_match(f) }, { res, mode => distilled.json_body<ListIndustriesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3688,6 +3755,7 @@ pub fn list_interests(req: ListInterestsRequest) -> ListInterestsResponse
     let target: str = "/targeting/interests"
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Reddit.ListInterests", method: "RedditAds/ListInterests", system: "reddit-api", attributes: [("url.template", .Str("/targeting/interests"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_interests_match(f) }, { res, mode => distilled.json_body<ListInterestsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3744,6 +3812,7 @@ pub fn list_my_businesses(req: ListMyBusinessesRequest) -> ListMyBusinessesRespo
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Reddit.ListMyBusinesses", method: "RedditAds/ListMyBusinesses", system: "reddit-api", attributes: [("url.template", .Str("/me/businesses"))] })
+    if distilled.Telemetry.verbose() { op.tell([("ad_account_id", distilled.told(req.ad_account_id)), ("role", distilled.told(req.role)), ("page.token", distilled.told(req.page_token)), ("page.size", distilled.told(req.page_size))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_my_businesses_match(f) }, { res, mode => distilled.json_body<ListMyBusinessesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3799,6 +3868,7 @@ pub fn list_pixels_by_ad_account(req: ListPixelsByAdAccountRequest) -> ListPixel
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Reddit.ListPixelsByAdAccount", method: "RedditAds/ListPixelsByAdAccount", system: "reddit-api", attributes: [("url.template", .Str("/ad_accounts/{ad_account_id}/pixels")), ("reddit.ad_account_id", .Str(req.ad_account_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("ad_account_id", distilled.to_value(req.ad_account_id)), ("page.token", distilled.told(req.page_token)), ("page.size", distilled.told(req.page_size))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_pixels_by_ad_account_match(f) }, { res, mode => distilled.json_body<ListPixelsByAdAccountResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3851,6 +3921,7 @@ pub fn list_pixels_by_business(req: ListPixelsByBusinessRequest) -> ListPixelsBy
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Reddit.ListPixelsByBusiness", method: "RedditAds/ListPixelsByBusiness", system: "reddit-api", attributes: [("url.template", .Str("/businesses/{business_id}/pixels")), ("reddit.business_id", .Str(req.business_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("business_id", distilled.to_value(req.business_id)), ("page.token", distilled.told(req.page_token)), ("page.size", distilled.told(req.page_size))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_pixels_by_business_match(f) }, { res, mode => distilled.json_body<ListPixelsByBusinessResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3913,6 +3984,7 @@ pub fn list_product_feeds(req: ListProductFeedsRequest) -> ListProductFeedsRespo
     target.push("/product_feeds")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Reddit.ListProductFeeds", method: "RedditAds/ListProductFeeds", system: "reddit-api", attributes: [("url.template", .Str("/product_catalogs/{catalog_id}/product_feeds")), ("reddit.catalog_id", .Str(req.catalog_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("catalog_id", distilled.to_value(req.catalog_id))], [], ["password"], []) }
     match move distilled.execute(op, to, call, { f => list_product_feeds_match(f) }, { res, mode => distilled.json_body<ListProductFeedsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3990,6 +4062,7 @@ pub fn list_products_by_catalog(req: ListProductsByCatalogRequest) -> ListProduc
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Reddit.ListProductsByCatalog", method: "RedditAds/ListProductsByCatalog", system: "reddit-api", attributes: [("url.template", .Str("/product_catalogs/{catalog_id}/products")), ("reddit.catalog_id", .Str(req.catalog_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("catalog_id", distilled.to_value(req.catalog_id)), ("ids", distilled.told(req.ids)), ("approval_decision", distilled.told(req.approval_decision)), ("search", distilled.told(req.search)), ("page.token", distilled.told(req.page_token)), ("page.size", distilled.told(req.page_size))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_products_by_catalog_match(f) }, { res, mode => distilled.json_body<ListProductsByCatalogResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4070,6 +4143,7 @@ pub fn list_products_by_product_set(req: ListProductsByProductSetRequest) -> Lis
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Reddit.ListProductsByProductSet", method: "RedditAds/ListProductsByProductSet", system: "reddit-api", attributes: [("url.template", .Str("/product_sets/{product_set_id}/products")), ("reddit.product_set_id", .Str(req.product_set_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("product_set_id", distilled.to_value(req.product_set_id)), ("ids", distilled.told(req.ids)), ("approval_decision", distilled.told(req.approval_decision)), ("search", distilled.told(req.search)), ("issue_code", distilled.told(req.issue_code)), ("page.token", distilled.told(req.page_token)), ("page.size", distilled.told(req.page_size))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_products_by_product_set_match(f) }, { res, mode => distilled.json_body<ListProductsByProductSetResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4138,6 +4212,7 @@ pub fn list_product_sets(req: ListProductSetsRequest) -> ListProductSetsResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Reddit.ListProductSets", method: "RedditAds/ListProductSets", system: "reddit-api", attributes: [("url.template", .Str("/product_catalogs/{catalog_id}/product_sets")), ("reddit.catalog_id", .Str(req.catalog_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("catalog_id", distilled.to_value(req.catalog_id)), ("page.token", distilled.told(req.page_token)), ("page.size", distilled.told(req.page_size))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_product_sets_match(f) }, { res, mode => distilled.json_body<ListProductSetsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4190,6 +4265,7 @@ pub fn list_profiles(req: ListProfilesRequest) -> ListProfilesResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Reddit.ListProfiles", method: "RedditAds/ListProfiles", system: "reddit-api", attributes: [("url.template", .Str("/businesses/{business_id}/profiles")), ("reddit.business_id", .Str(req.business_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("business_id", distilled.to_value(req.business_id)), ("page.token", distilled.told(req.page_token)), ("page.size", distilled.told(req.page_size))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_profiles_match(f) }, { res, mode => distilled.json_body<ListProfilesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4242,6 +4318,7 @@ pub fn list_profiles_by_ad_account(req: ListProfilesByAdAccountRequest) -> ListP
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Reddit.ListProfilesByAdAccount", method: "RedditAds/ListProfilesByAdAccount", system: "reddit-api", attributes: [("url.template", .Str("/ad_accounts/{ad_account_id}/profiles")), ("reddit.ad_account_id", .Str(req.ad_account_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("ad_account_id", distilled.to_value(req.ad_account_id)), ("page.token", distilled.told(req.page_token)), ("page.size", distilled.told(req.page_size))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_profiles_by_ad_account_match(f) }, { res, mode => distilled.json_body<ListProfilesByAdAccountResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4294,6 +4371,7 @@ pub fn list_saved_audiences(req: ListSavedAudiencesRequest) -> ListSavedAudience
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Reddit.ListSavedAudiences", method: "RedditAds/ListSavedAudiences", system: "reddit-api", attributes: [("url.template", .Str("/ad_accounts/{ad_account_id}/saved_audiences")), ("reddit.ad_account_id", .Str(req.ad_account_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("ad_account_id", distilled.to_value(req.ad_account_id)), ("page.token", distilled.told(req.page_token)), ("page.size", distilled.told(req.page_size))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_saved_audiences_match(f) }, { res, mode => distilled.json_body<ListSavedAudiencesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4357,6 +4435,7 @@ pub fn list_structured_posts(req: ListStructuredPostsRequest) -> ListStructuredP
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Reddit.ListStructuredPosts", method: "RedditAds/ListStructuredPosts", system: "reddit-api", attributes: [("url.template", .Str("/profiles/{profile_id}/structured_posts")), ("reddit.profile_id", .Str(req.profile_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("profile_id", distilled.to_value(req.profile_id)), ("id", distilled.told(req.id)), ("type", distilled.told(req.r#type)), ("page.token", distilled.told(req.page_token)), ("page.size", distilled.told(req.page_size)), ("source", distilled.told(req.source))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_structured_posts_match(f) }, { res, mode => distilled.json_body<ListStructuredPostsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4408,6 +4487,7 @@ pub fn list_targeting_languages(req: ListTargetingLanguagesRequest) -> ListTarge
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Reddit.ListTargetingLanguages", method: "RedditAds/ListTargetingLanguages", system: "reddit-api", attributes: [("url.template", .Str("/targeting/languages"))] })
+    if distilled.Telemetry.verbose() { op.tell([("page.size", distilled.told(req.page_size)), ("page.token", distilled.told(req.page_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_targeting_languages_match(f) }, { res, mode => distilled.json_body<ListTargetingLanguagesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4456,6 +4536,7 @@ pub fn list_third_party_audiences(req: ListThirdPartyAudiencesRequest) -> ListTh
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Reddit.ListThirdPartyAudiences", method: "RedditAds/ListThirdPartyAudiences", system: "reddit-api", attributes: [("url.template", .Str("/targeting/third_party_audiences"))] })
+    if distilled.Telemetry.verbose() { op.tell([("page.size", distilled.told(req.page_size)), ("page.token", distilled.told(req.page_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_third_party_audiences_match(f) }, { res, mode => distilled.json_body<ListThirdPartyAudiencesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4504,6 +4585,7 @@ pub fn list_time_zones(req: ListTimeZonesRequest) -> ListTimeZonesResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Reddit.ListTimeZones", method: "RedditAds/ListTimeZones", system: "reddit-api", attributes: [("url.template", .Str("/time_zones"))] })
+    if distilled.Telemetry.verbose() { op.tell([("page.token", distilled.told(req.page_token)), ("page.size", distilled.told(req.page_size))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_time_zones_match(f) }, { res, mode => distilled.json_body<ListTimeZonesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4564,6 +4646,7 @@ pub fn list_user_ad_groups(req: ListUserAdGroupsRequest) -> ListUserAdGroupsResp
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Reddit.ListUserAdGroups", method: "RedditAds/ListUserAdGroups", system: "reddit-api", attributes: [("url.template", .Str("/ad_accounts/{ad_account_id}/ad_groups")), ("reddit.ad_account_id", .Str(req.ad_account_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("ad_account_id", distilled.to_value(req.ad_account_id)), ("campaign_id", distilled.told(req.campaign_id)), ("id", distilled.told(req.id)), ("page.token", distilled.told(req.page_token)), ("page.size", distilled.told(req.page_size))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_user_ad_groups_match(f) }, { res, mode => distilled.json_body<ListUserAdGroupsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4646,6 +4729,7 @@ pub fn list_user_ads(req: ListUserAdsRequest) -> ListUserAdsResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Reddit.ListUserAds", method: "RedditAds/ListUserAds", system: "reddit-api", attributes: [("url.template", .Str("/ad_accounts/{ad_account_id}/ads")), ("reddit.ad_account_id", .Str(req.ad_account_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("ad_account_id", distilled.to_value(req.ad_account_id)), ("id", distilled.told(req.id)), ("ad_group_id", distilled.told(req.ad_group_id)), ("campaign_id", distilled.told(req.campaign_id)), ("configured_status", distilled.told(req.configured_status)), ("effective_status", distilled.told(req.effective_status)), ("page.token", distilled.told(req.page_token)), ("page.size", distilled.told(req.page_size))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_user_ads_match(f) }, { res, mode => distilled.json_body<ListUserAdsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4703,6 +4787,7 @@ pub fn list_user_campaigns(req: ListUserCampaignsRequest) -> ListUserCampaignsRe
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Reddit.ListUserCampaigns", method: "RedditAds/ListUserCampaigns", system: "reddit-api", attributes: [("url.template", .Str("/ad_accounts/{ad_account_id}/campaigns")), ("reddit.ad_account_id", .Str(req.ad_account_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("ad_account_id", distilled.to_value(req.ad_account_id)), ("id", distilled.told(req.id)), ("page.token", distilled.told(req.page_token)), ("page.size", distilled.told(req.page_size))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_user_campaigns_match(f) }, { res, mode => distilled.json_body<ListUserCampaignsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4758,6 +4843,7 @@ pub fn list_user_custom_audiences(req: ListUserCustomAudiencesRequest) -> ListUs
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Reddit.ListUserCustomAudiences", method: "RedditAds/ListUserCustomAudiences", system: "reddit-api", attributes: [("url.template", .Str("/ad_accounts/{ad_account_id}/custom_audiences")), ("reddit.ad_account_id", .Str(req.ad_account_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("ad_account_id", distilled.to_value(req.ad_account_id)), ("name", distilled.told(req.name)), ("page.size", distilled.told(req.page_size)), ("page.token", distilled.told(req.page_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_user_custom_audiences_match(f) }, { res, mode => distilled.json_body<ListUserCustomAudiencesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4832,6 +4918,7 @@ pub fn post_conversion_events(req: PostConversionEventsRequest) -> PostConversio
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Reddit.PostConversionEvents", method: "RedditAds/PostConversionEvents", system: "reddit-api", attributes: [("url.template", .Str("/pixels/{pixel_id}/conversion_events")), ("reddit.pixel_id", .Str(req.pixel_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("pixel_id", distilled.to_value(req.pixel_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => post_conversion_events_match(f) }, { res, mode => distilled.json_body<PostConversionEventsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4890,6 +4977,7 @@ pub fn query_ad_accounts(req: QueryAdAccountsRequest) -> QueryAdAccountsResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Reddit.QueryAdAccounts", method: "RedditAds/QueryAdAccounts", system: "reddit-api", attributes: [("url.template", .Str("/businesses/{business_id}/ad_accounts/query")), ("reddit.business_id", .Str(req.business_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("business_id", distilled.to_value(req.business_id)), ("page.token", distilled.told(req.page_token)), ("page.size", distilled.told(req.page_size))], [], [], []) }
     match move distilled.execute(op, to, call, { f => query_ad_accounts_match(f) }, { res, mode => distilled.json_body<QueryAdAccountsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4951,6 +5039,7 @@ pub fn query_business_funding_instruments(req: QueryBusinessFundingInstrumentsRe
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Reddit.QueryBusinessFundingInstruments", method: "RedditAds/QueryBusinessFundingInstruments", system: "reddit-api", attributes: [("url.template", .Str("/businesses/{business_id}/funding_instruments/query")), ("reddit.business_id", .Str(req.business_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("business_id", distilled.to_value(req.business_id)), ("search", distilled.told(req.search)), ("page.token", distilled.told(req.page_token)), ("page.size", distilled.told(req.page_size))], [], [], []) }
     match move distilled.execute(op, to, call, { f => query_business_funding_instruments_match(f) }, { res, mode => distilled.json_body<QueryBusinessFundingInstrumentsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -5006,6 +5095,7 @@ pub fn search_communities(req: SearchCommunitiesRequest) -> SearchCommunitiesRes
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Reddit.SearchCommunities", method: "RedditAds/SearchCommunities", system: "reddit-api", attributes: [("url.template", .Str("/targeting/communities/search"))] })
+    if distilled.Telemetry.verbose() { op.tell([("query", distilled.told(req.query)), ("page.size", distilled.told(req.page_size)), ("page.token", distilled.told(req.page_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => search_communities_match(f) }, { res, mode => distilled.json_body<SearchCommunitiesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -5057,6 +5147,7 @@ pub fn suggest_bid(req: SuggestBidRequest) -> SuggestBidResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Reddit.SuggestBid", method: "RedditAds/SuggestBid", system: "reddit-api", attributes: [("url.template", .Str("/forecasting/bid_suggestions"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => suggest_bid_match(f) }, { res, mode => distilled.json_body<SuggestBidResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -5109,6 +5200,7 @@ pub fn update_ad(req: UpdateAdRequest) -> UpdateAdResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Reddit.UpdateAd", method: "RedditAds/UpdateAd", system: "reddit-api", attributes: [("url.template", .Str("/ads/{ad_id}")), ("reddit.ad_id", .Str(req.ad_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("ad_id", distilled.to_value(req.ad_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_ad_match(f) }, { res, mode => distilled.json_body<UpdateAdResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -5160,6 +5252,7 @@ pub fn update_ad_account(req: UpdateAdAccountRequest) -> UpdateAdAccountResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Reddit.UpdateAdAccount", method: "RedditAds/UpdateAdAccount", system: "reddit-api", attributes: [("url.template", .Str("/ad_accounts/{ad_account_id}")), ("reddit.ad_account_id", .Str(req.ad_account_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("ad_account_id", distilled.to_value(req.ad_account_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_ad_account_match(f) }, { res, mode => distilled.json_body<UpdateAdAccountResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -5212,6 +5305,7 @@ pub fn update_ad_group(req: UpdateAdGroupRequest) -> UpdateAdGroupResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Reddit.UpdateAdGroup", method: "RedditAds/UpdateAdGroup", system: "reddit-api", attributes: [("url.template", .Str("/ad_groups/{ad_group_id}")), ("reddit.ad_group_id", .Str(req.ad_group_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("ad_group_id", distilled.to_value(req.ad_group_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_ad_group_match(f) }, { res, mode => distilled.json_body<UpdateAdGroupResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -5263,6 +5357,7 @@ pub fn update_business(req: UpdateBusinessRequest) -> UpdateBusinessResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Reddit.UpdateBusiness", method: "RedditAds/UpdateBusiness", system: "reddit-api", attributes: [("url.template", .Str("/businesses/{business_id}")), ("reddit.business_id", .Str(req.business_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("business_id", distilled.to_value(req.business_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_business_match(f) }, { res, mode => distilled.json_body<UpdateBusinessResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -5314,6 +5409,7 @@ pub fn update_campaign(req: UpdateCampaignRequest) -> UpdateCampaignResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Reddit.UpdateCampaign", method: "RedditAds/UpdateCampaign", system: "reddit-api", attributes: [("url.template", .Str("/campaigns/{campaign_id}")), ("reddit.campaign_id", .Str(req.campaign_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("campaign_id", distilled.to_value(req.campaign_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_campaign_match(f) }, { res, mode => distilled.json_body<UpdateCampaignResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -5381,6 +5477,7 @@ pub fn update_catalog(req: UpdateCatalogRequest) -> UpdateCatalogResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Reddit.UpdateCatalog", method: "RedditAds/UpdateCatalog", system: "reddit-api", attributes: [("url.template", .Str("/product_catalogs/{catalog_id}")), ("reddit.catalog_id", .Str(req.catalog_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("catalog_id", distilled.to_value(req.catalog_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_catalog_match(f) }, { res, mode => distilled.json_body<UpdateCatalogResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -5432,6 +5529,7 @@ pub fn update_creative_asset(req: UpdateCreativeAssetRequest) -> UpdateCreativeA
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Reddit.UpdateCreativeAsset", method: "RedditAds/UpdateCreativeAsset", system: "reddit-api", attributes: [("url.template", .Str("/creative_assets/{creative_asset_id}")), ("reddit.creative_asset_id", .Str(req.creative_asset_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("creative_asset_id", distilled.to_value(req.creative_asset_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_creative_asset_match(f) }, { res, mode => distilled.json_body<UpdateCreativeAssetResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -5503,6 +5601,7 @@ pub fn update_custom_audience_users(req: UpdateCustomAudienceUsersRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Reddit.UpdateCustomAudienceUsers", method: "RedditAds/UpdateCustomAudienceUsers", system: "reddit-api", attributes: [("url.template", .Str("/custom_audiences/{audience_id}/users")), ("reddit.audience_id", .Str(req.audience_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("audience_id", distilled.to_value(req.audience_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_custom_audience_users_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -5570,6 +5669,7 @@ pub fn update_product_feed(req: UpdateProductFeedRequest) -> UpdateProductFeedRe
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Reddit.UpdateProductFeed", method: "RedditAds/UpdateProductFeed", system: "reddit-api", attributes: [("url.template", .Str("/product_feeds/{feed_id}")), ("reddit.feed_id", .Str(req.feed_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("feed_id", distilled.to_value(req.feed_id))], ["password"], ["password"], []) }
     match move distilled.execute(op, to, call, { f => update_product_feed_match(f) }, { res, mode => distilled.json_body<UpdateProductFeedResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -5637,6 +5737,7 @@ pub fn update_product_set(req: UpdateProductSetRequest) -> UpdateProductSetRespo
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Reddit.UpdateProductSet", method: "RedditAds/UpdateProductSet", system: "reddit-api", attributes: [("url.template", .Str("/product_sets/{product_set_id}")), ("reddit.product_set_id", .Str(req.product_set_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("product_set_id", distilled.to_value(req.product_set_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_product_set_match(f) }, { res, mode => distilled.json_body<UpdateProductSetResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -5688,6 +5789,7 @@ pub fn update_saved_audience(req: UpdateSavedAudienceRequest) -> UpdateSavedAudi
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Reddit.UpdateSavedAudience", method: "RedditAds/UpdateSavedAudience", system: "reddit-api", attributes: [("url.template", .Str("/saved_audiences/{saved_audience_id}")), ("reddit.saved_audience_id", .Str(req.saved_audience_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("saved_audience_id", distilled.to_value(req.saved_audience_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_saved_audience_match(f) }, { res, mode => distilled.json_body<UpdateSavedAudienceResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -5742,6 +5844,7 @@ pub fn update_structured_post(req: UpdateStructuredPostRequest) -> UpdateStructu
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Reddit.UpdateStructuredPost", method: "RedditAds/UpdateStructuredPost", system: "reddit-api", attributes: [("url.template", .Str("/structured_posts/{post_id}")), ("reddit.post_id", .Str(req.post_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("post_id", distilled.to_value(req.post_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_structured_post_match(f) }, { res, mode => distilled.json_body<UpdateStructuredPostResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

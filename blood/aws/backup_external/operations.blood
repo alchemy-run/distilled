@@ -44,6 +44,7 @@ pub fn associate_disk(req: AssociateDiskInput) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "BackupExternal.AssociateDisk", method: "BackupExternal/AssociateDisk", system: "aws-api", attributes: [("url.template", .Str("/appliances/appliance/{ApplianceArn}/node/{NodeArn}/associate-disk"))] })
+    if distilled.Telemetry.verbose() { op.tell([("ApplianceArn", distilled.to_value(req.appliance_arn)), ("NodeArn", distilled.to_value(req.node_arn))], [], [], []) }
     match move distilled.execute(op, to, call, { f => associate_disk_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -99,6 +100,7 @@ pub fn create_appliance(req: CreateApplianceInput) -> CreateApplianceOutput
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "BackupExternal.CreateAppliance", method: "BackupExternal/CreateAppliance", system: "aws-api", attributes: [("url.template", .Str("/appliances/appliance"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], ["ActivationToken", "AwsOvaImageRootCertificateDownloadUrl", "Image"], []) }
     match move distilled.execute(op, to, call, { f => create_appliance_match(f) }, { res, mode => distilled.json_body<CreateApplianceOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -159,6 +161,7 @@ pub fn create_resource_provider(req: CreateResourceProviderInput) -> CreateResou
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "BackupExternal.CreateResourceProvider", method: "BackupExternal/CreateResourceProvider", system: "aws-api", attributes: [("url.template", .Str("/resources/providers"))] })
+    if distilled.Telemetry.verbose() { op.tell([], ["PostBackupScript", "PreBackupScript"], [], []) }
     match move distilled.execute(op, to, call, { f => create_resource_provider_match(f) }, { res, mode => distilled.json_body<CreateResourceProviderOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -203,6 +206,7 @@ pub fn delete_appliance(req: DeleteApplianceInput) -> DeleteApplianceOutput
     }
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "BackupExternal.DeleteAppliance", method: "BackupExternal/DeleteAppliance", system: "aws-api", attributes: [("url.template", .Str("/appliances/appliance/{ApplianceArn}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("ApplianceArn", distilled.to_value(req.appliance_arn)), ("force", distilled.told(req.force))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_appliance_match(f) }, { res, mode => distilled.json_body<DeleteApplianceOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -245,6 +249,7 @@ pub fn delete_node(req: DeleteNodeInput) -> DeleteNodeOutput
     distilled.push_label(mut target, "NodeArn", req.node_arn)?
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "BackupExternal.DeleteNode", method: "BackupExternal/DeleteNode", system: "aws-api", attributes: [("url.template", .Str("/appliances/appliance/{ApplianceArn}/node/{NodeArn}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("ApplianceArn", distilled.to_value(req.appliance_arn)), ("NodeArn", distilled.to_value(req.node_arn))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_node_match(f) }, { res, mode => distilled.json_body<DeleteNodeOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -285,6 +290,7 @@ pub fn delete_resource_provider(req: DeleteResourceProviderInput) -> ()
     distilled.push_label(mut target, "Arn", req.arn)?
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "BackupExternal.DeleteResourceProvider", method: "BackupExternal/DeleteResourceProvider", system: "aws-api", attributes: [("url.template", .Str("/resources/providers/{Arn}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("Arn", distilled.to_value(req.arn))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_resource_provider_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -325,6 +331,7 @@ pub fn delete_resource_target(req: DeleteResourceTargetInput) -> ()
     distilled.push_label(mut target, "Arn", req.arn)?
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "BackupExternal.DeleteResourceTarget", method: "BackupExternal/DeleteResourceTarget", system: "aws-api", attributes: [("url.template", .Str("/resources/targets/{Arn}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("Arn", distilled.to_value(req.arn))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_resource_target_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -365,6 +372,7 @@ pub fn get_activation_credentials(req: GetActivationCredentialsInput) -> GetActi
     distilled.push_label(mut target, "ApplianceArn", req.appliance_arn)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "BackupExternal.GetActivationCredentials", method: "BackupExternal/GetActivationCredentials", system: "aws-api", attributes: [("url.template", .Str("/appliances/activation-credentials/{ApplianceArn}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("ApplianceArn", distilled.to_value(req.appliance_arn))], [], ["ActivationToken", "AwsOvaImageRootCertificateDownloadUrl", "Image"], []) }
     match move distilled.execute(op, to, call, { f => get_activation_credentials_match(f) }, { res, mode => distilled.json_body<GetActivationCredentialsOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -407,6 +415,7 @@ pub fn get_agent_download(req: GetAgentDownloadInput) -> GetAgentDownloadOutput
     distilled.push_query(mut target, "platform", req.platform.to_str())
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "BackupExternal.GetAgentDownload", method: "BackupExternal/GetAgentDownload", system: "aws-api", attributes: [("url.template", .Str("/appliances/appliance/{ApplianceArn}/agent"))] })
+    if distilled.Telemetry.verbose() { op.tell([("ApplianceArn", distilled.to_value(req.appliance_arn)), ("platform", distilled.to_value(req.platform))], [], ["AgentCertificateBundleDownloadUrl", "AgentDownloadUrl", "SigningCertificateDownloadUrl"], []) }
     match move distilled.execute(op, to, call, { f => get_agent_download_match(f) }, { res, mode => distilled.json_body<GetAgentDownloadOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -448,6 +457,7 @@ pub fn get_agent_upgrade_settings(req: GetAgentUpgradeSettingsInput) -> GetAgent
     target.push("/agent-upgrade-settings")
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "BackupExternal.GetAgentUpgradeSettings", method: "BackupExternal/GetAgentUpgradeSettings", system: "aws-api", attributes: [("url.template", .Str("/appliances/appliance/{ApplianceArn}/agent-upgrade-settings"))] })
+    if distilled.Telemetry.verbose() { op.tell([("ApplianceArn", distilled.to_value(req.appliance_arn))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_agent_upgrade_settings_match(f) }, { res, mode => distilled.json_body<GetAgentUpgradeSettingsOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -489,6 +499,7 @@ pub fn get_appliance(req: GetApplianceInput) -> GetApplianceOutput
     distilled.push_label(mut target, "ApplianceArn", req.appliance_arn)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "BackupExternal.GetAppliance", method: "BackupExternal/GetAppliance", system: "aws-api", attributes: [("url.template", .Str("/appliances/appliance/{ApplianceArn}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("ApplianceArn", distilled.to_value(req.appliance_arn))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_appliance_match(f) }, { res, mode => distilled.json_body<GetApplianceOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -537,6 +548,7 @@ pub fn get_appliance_sizing_recommendation(req: GetApplianceSizingRecommendation
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "BackupExternal.GetApplianceSizingRecommendation", method: "BackupExternal/GetApplianceSizingRecommendation", system: "aws-api", attributes: [("url.template", .Str("/appliances/sizing-recommendation"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_appliance_sizing_recommendation_match(f) }, { res, mode => distilled.json_body<GetApplianceSizingRecommendationOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -579,6 +591,7 @@ pub fn get_node(req: GetNodeInput) -> GetNodeOutput
     distilled.push_label(mut target, "NodeArn", req.node_arn)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "BackupExternal.GetNode", method: "BackupExternal/GetNode", system: "aws-api", attributes: [("url.template", .Str("/appliances/appliance/{ApplianceArn}/node/{NodeArn}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("ApplianceArn", distilled.to_value(req.appliance_arn)), ("NodeArn", distilled.to_value(req.node_arn))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_node_match(f) }, { res, mode => distilled.json_body<GetNodeOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -619,6 +632,7 @@ pub fn get_resource_provider(req: GetResourceProviderInput) -> GetResourceProvid
     distilled.push_label(mut target, "Arn", req.arn)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "BackupExternal.GetResourceProvider", method: "BackupExternal/GetResourceProvider", system: "aws-api", attributes: [("url.template", .Str("/resources/providers/{Arn}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("Arn", distilled.to_value(req.arn))], [], ["PostBackupScript", "PreBackupScript"], []) }
     match move distilled.execute(op, to, call, { f => get_resource_provider_match(f) }, { res, mode => distilled.json_body<GetResourceProviderOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -659,6 +673,7 @@ pub fn get_resource_target(req: GetResourceTargetInput) -> GetResourceTargetOutp
     distilled.push_label(mut target, "Arn", req.arn)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "BackupExternal.GetResourceTarget", method: "BackupExternal/GetResourceTarget", system: "aws-api", attributes: [("url.template", .Str("/resources/targets/{Arn}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("Arn", distilled.to_value(req.arn))], [], ["PostBackupScript", "PreBackupScript"], []) }
     match move distilled.execute(op, to, call, { f => get_resource_target_match(f) }, { res, mode => distilled.json_body<GetResourceTargetOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -704,6 +719,7 @@ pub fn list_appliances(req: ListAppliancesInput) -> ListAppliancesOutput
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "BackupExternal.ListAppliances", method: "BackupExternal/ListAppliances", system: "aws-api", attributes: [("url.template", .Str("/appliances/appliance"))] })
+    if distilled.Telemetry.verbose() { op.tell([("maxResults", distilled.told(req.max_results)), ("nextToken", distilled.told(req.next_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_appliances_match(f) }, { res, mode => distilled.json_body<ListAppliancesOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -788,6 +804,7 @@ pub fn list_disks(req: ListDisksInput) -> ListDisksOutput
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "BackupExternal.ListDisks", method: "BackupExternal/ListDisks", system: "aws-api", attributes: [("url.template", .Str("/appliances/appliance/{ApplianceArn}/node/{NodeArn}/disks"))] })
+    if distilled.Telemetry.verbose() { op.tell([("ApplianceArn", distilled.to_value(req.appliance_arn)), ("NodeArn", distilled.to_value(req.node_arn)), ("maxResults", distilled.told(req.max_results)), ("nextToken", distilled.told(req.next_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_disks_match(f) }, { res, mode => distilled.json_body<ListDisksOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -870,6 +887,7 @@ pub fn list_nodes(req: ListNodesInput) -> ListNodesOutput
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "BackupExternal.ListNodes", method: "BackupExternal/ListNodes", system: "aws-api", attributes: [("url.template", .Str("/appliances/appliance/{ApplianceArn}/nodes"))] })
+    if distilled.Telemetry.verbose() { op.tell([("ApplianceArn", distilled.to_value(req.appliance_arn)), ("maxResults", distilled.told(req.max_results)), ("nextToken", distilled.told(req.next_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_nodes_match(f) }, { res, mode => distilled.json_body<ListNodesOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -956,6 +974,7 @@ pub fn list_resource_providers(req: ListResourceProvidersInput) -> ListResourceP
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "BackupExternal.ListResourceProviders", method: "BackupExternal/ListResourceProviders", system: "aws-api", attributes: [("url.template", .Str("/resources/providers"))] })
+    if distilled.Telemetry.verbose() { op.tell([("applianceArn", distilled.told(req.appliance_arn)), ("maxResults", distilled.told(req.max_results)), ("nextToken", distilled.told(req.next_token)), ("resourceProviderType", distilled.told(req.resource_provider_type))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_resource_providers_match(f) }, { res, mode => distilled.json_body<ListResourceProvidersOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1042,6 +1061,7 @@ pub fn list_resource_targets(req: ListResourceTargetsInput) -> ListResourceTarge
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "BackupExternal.ListResourceTargets", method: "BackupExternal/ListResourceTargets", system: "aws-api", attributes: [("url.template", .Str("/resources/targets"))] })
+    if distilled.Telemetry.verbose() { op.tell([("maxResults", distilled.told(req.max_results)), ("nextToken", distilled.told(req.next_token)), ("resourceProviderArn", distilled.told(req.resource_provider_arn)), ("resourceTargetType", distilled.told(req.resource_target_type))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_resource_targets_match(f) }, { res, mode => distilled.json_body<ListResourceTargetsOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1116,6 +1136,7 @@ pub fn list_tags(req: ListTagsInput) -> ListTagsOutput
     distilled.push_label(mut target, "ResourceArn", req.resource_arn)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "BackupExternal.ListTags", method: "BackupExternal/ListTags", system: "aws-api", attributes: [("url.template", .Str("/tags/{ResourceArn}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("ResourceArn", distilled.to_value(req.resource_arn))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_tags_match(f) }, { res, mode => distilled.json_body<ListTagsOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1171,6 +1192,7 @@ pub fn put_agent_upgrade_settings(req: PutAgentUpgradeSettingsInput) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "BackupExternal.PutAgentUpgradeSettings", method: "BackupExternal/PutAgentUpgradeSettings", system: "aws-api", attributes: [("url.template", .Str("/appliances/appliance/{ApplianceArn}/agent-upgrade-settings"))] })
+    if distilled.Telemetry.verbose() { op.tell([("ApplianceArn", distilled.to_value(req.appliance_arn))], [], [], []) }
     match move distilled.execute(op, to, call, { f => put_agent_upgrade_settings_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1213,6 +1235,7 @@ pub fn start_resource_provider_agent_upgrade(req: StartResourceProviderAgentUpgr
     target.push("/agent-upgrade")
     let call = distilled.Call { method: http.Method.Put, target, accept: "" }
     let op = described(distilled.Operation { name: "BackupExternal.StartResourceProviderAgentUpgrade", method: "BackupExternal/StartResourceProviderAgentUpgrade", system: "aws-api", attributes: [("url.template", .Str("/resources/providers/{Arn}/agent-upgrade"))] })
+    if distilled.Telemetry.verbose() { op.tell([("Arn", distilled.to_value(req.arn))], [], [], []) }
     match move distilled.execute(op, to, call, { f => start_resource_provider_agent_upgrade_match(f) }, { res, mode => distilled.json_body<StartResourceProviderAgentUpgradeOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1261,6 +1284,7 @@ pub fn start_resource_provider_migration(req: StartResourceProviderMigrationInpu
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "BackupExternal.StartResourceProviderMigration", method: "BackupExternal/StartResourceProviderMigration", system: "aws-api", attributes: [("url.template", .Str("/resources/providers/{Arn}/migrate"))] })
+    if distilled.Telemetry.verbose() { op.tell([("Arn", distilled.to_value(req.arn))], [], [], []) }
     match move distilled.execute(op, to, call, { f => start_resource_provider_migration_match(f) }, { res, mode => distilled.json_body<StartResourceProviderMigrationOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1303,6 +1327,7 @@ pub fn start_resource_provider_sync(req: StartResourceProviderSyncInput) -> Star
     target.push("/sync")
     let call = distilled.Call { method: http.Method.Put, target, accept: "" }
     let op = described(distilled.Operation { name: "BackupExternal.StartResourceProviderSync", method: "BackupExternal/StartResourceProviderSync", system: "aws-api", attributes: [("url.template", .Str("/resources/providers/{Arn}/sync"))] })
+    if distilled.Telemetry.verbose() { op.tell([("Arn", distilled.to_value(req.arn))], [], [], []) }
     match move distilled.execute(op, to, call, { f => start_resource_provider_sync_match(f) }, { res, mode => distilled.json_body<StartResourceProviderSyncOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1352,6 +1377,7 @@ pub fn tag_resource(req: TagResourceInput) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "BackupExternal.TagResource", method: "BackupExternal/TagResource", system: "aws-api", attributes: [("url.template", .Str("/tags/{ResourceArn}/add"))] })
+    if distilled.Telemetry.verbose() { op.tell([("ResourceArn", distilled.to_value(req.resource_arn))], [], [], []) }
     match move distilled.execute(op, to, call, { f => tag_resource_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1400,6 +1426,7 @@ pub fn untag_resource(req: UntagResourceInput) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "BackupExternal.UntagResource", method: "BackupExternal/UntagResource", system: "aws-api", attributes: [("url.template", .Str("/tags/{ResourceArn}/remove"))] })
+    if distilled.Telemetry.verbose() { op.tell([("ResourceArn", distilled.to_value(req.resource_arn))], [], [], []) }
     match move distilled.execute(op, to, call, { f => untag_resource_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1450,6 +1477,7 @@ pub fn update_appliance(req: UpdateApplianceInput) -> UpdateApplianceOutput
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "BackupExternal.UpdateAppliance", method: "BackupExternal/UpdateAppliance", system: "aws-api", attributes: [("url.template", .Str("/appliances/appliance/{ApplianceArn}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("ApplianceArn", distilled.to_value(req.appliance_arn))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_appliance_match(f) }, { res, mode => distilled.json_body<UpdateApplianceOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1502,6 +1530,7 @@ pub fn update_resource_provider(req: UpdateResourceProviderInput) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "BackupExternal.UpdateResourceProvider", method: "BackupExternal/UpdateResourceProvider", system: "aws-api", attributes: [("url.template", .Str("/resources/providers/{Arn}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("Arn", distilled.to_value(req.arn))], ["PostBackupScript", "PreBackupScript"], [], []) }
     match move distilled.execute(op, to, call, { f => update_resource_provider_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1550,6 +1579,7 @@ pub fn update_resource_target(req: UpdateResourceTargetInput) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "BackupExternal.UpdateResourceTarget", method: "BackupExternal/UpdateResourceTarget", system: "aws-api", attributes: [("url.template", .Str("/resources/targets/{Arn}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("Arn", distilled.to_value(req.arn))], ["PostBackupScript", "PreBackupScript"], [], []) }
     match move distilled.execute(op, to, call, { f => update_resource_target_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1597,6 +1627,7 @@ pub fn verify_nodes(req: VerifyNodesInput) -> VerifyNodesOutput
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "BackupExternal.VerifyNodes", method: "BackupExternal/VerifyNodes", system: "aws-api", attributes: [("url.template", .Str("/appliances/node/verify-nodes"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => verify_nodes_match(f) }, { res, mode => distilled.json_body<VerifyNodesOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

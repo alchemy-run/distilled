@@ -29,6 +29,7 @@ pub fn add_bc_partner(req: AddBcPartnerRequest) -> AddBcPartnerResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "TiktokBusiness.AddBcPartner", method: "TiktokBusiness/AddBcPartner", system: "tiktok-business-api", attributes: [("url.template", .Str("/bc/partner/add/"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => tiktok_business.api_match(f) }, { res, mode => distilled.json_body<AddBcPartnerResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail tiktok_business.api_error(found.id, failure)
@@ -45,6 +46,7 @@ pub fn adgroup_quota(req: AdgroupQuotaRequest) -> AdgroupQuotaResponse
     distilled.push_query(mut target, "advertiser_id", req.advertiser_id)
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "TiktokBusiness.AdgroupQuota", method: "TiktokBusiness/AdgroupQuota", system: "tiktok-business-api", attributes: [("url.template", .Str("/adgroup/quota/"))] })
+    if distilled.Telemetry.verbose() { op.tell([("advertiser_id", distilled.to_value(req.advertiser_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => tiktok_business.api_match(f) }, { res, mode => distilled.json_body<AdgroupQuotaResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail tiktok_business.api_error(found.id, failure)
@@ -64,6 +66,7 @@ pub fn advertiser_info(req: AdvertiserInfoRequest) -> AdvertiserInfoResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "TiktokBusiness.AdvertiserInfo", method: "TiktokBusiness/AdvertiserInfo", system: "tiktok-business-api", attributes: [("url.template", .Str("/advertiser/info/"))] })
+    if distilled.Telemetry.verbose() { op.tell([("advertiser_ids", distilled.to_value(req.advertiser_ids)), ("fields", distilled.told(req.fields))], [], [], []) }
     match move distilled.execute(op, to, call, { f => tiktok_business.api_match(f) }, { res, mode => distilled.json_body<AdvertiserInfoResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail tiktok_business.api_error(found.id, failure)
@@ -80,6 +83,7 @@ pub fn app_info(req: AppInfoRequest) -> AppInfoResponse
     distilled.push_query(mut target, "app_id", req.app_id)
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "TiktokBusiness.AppInfo", method: "TiktokBusiness/AppInfo", system: "tiktok-business-api", attributes: [("url.template", .Str("/app/info/"))] })
+    if distilled.Telemetry.verbose() { op.tell([("advertiser_id", distilled.to_value(req.advertiser_id)), ("app_id", distilled.to_value(req.app_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => tiktok_business.api_match(f) }, { res, mode => distilled.json_body<AppInfoResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail tiktok_business.api_error(found.id, failure)
@@ -105,6 +109,7 @@ pub fn apply_dmp_custom_audience(req: ApplyDmpCustomAudienceRequest) -> ApplyDmp
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "TiktokBusiness.ApplyDmpCustomAudience", method: "TiktokBusiness/ApplyDmpCustomAudience", system: "tiktok-business-api", attributes: [("url.template", .Str("/dmp/custom_audience/apply/"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => tiktok_business.api_match(f) }, { res, mode => distilled.json_body<ApplyDmpCustomAudienceResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail tiktok_business.api_error(found.id, failure)
@@ -141,6 +146,7 @@ pub fn app_optimization_event(req: AppOptimizationEventRequest) -> AppOptimizati
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "TiktokBusiness.AppOptimizationEvent", method: "TiktokBusiness/AppOptimizationEvent", system: "tiktok-business-api", attributes: [("url.template", .Str("/app/optimization_event/"))] })
+    if distilled.Telemetry.verbose() { op.tell([("app_id", distilled.to_value(req.app_id)), ("advertiser_id", distilled.to_value(req.advertiser_id)), ("placement", distilled.told(req.placement)), ("placement_type", distilled.told(req.placement_type)), ("optimization_goal", distilled.to_value(req.optimization_goal)), ("objective", distilled.told(req.objective)), ("available_only", distilled.told(req.available_only)), ("is_skan", distilled.told(req.is_skan)), ("app_promotion_type", distilled.told(req.app_promotion_type))], [], [], []) }
     match move distilled.execute(op, to, call, { f => tiktok_business.api_match(f) }, { res, mode => distilled.json_body<AppOptimizationEventResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail tiktok_business.api_error(found.id, failure)
@@ -158,6 +164,7 @@ pub fn app_optimization_event_retargeting(req: AppOptimizationEventRetargetingRe
     distilled.push_query(mut target, "advertiser_id", req.advertiser_id)
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "TiktokBusiness.AppOptimizationEventRetargeting", method: "TiktokBusiness/AppOptimizationEventRetargeting", system: "tiktok-business-api", attributes: [("url.template", .Str("/app/optimization_event/retargeting/"))] })
+    if distilled.Telemetry.verbose() { op.tell([("app_id", distilled.to_value(req.app_id)), ("advertiser_id", distilled.to_value(req.advertiser_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => tiktok_business.api_match(f) }, { res, mode => distilled.json_body<AppOptimizationEventRetargetingResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail tiktok_business.api_error(found.id, failure)
@@ -187,6 +194,7 @@ pub fn assign_bc_asset(req: AssignBcAssetRequest) -> AssignBcAssetResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "TiktokBusiness.AssignBcAsset", method: "TiktokBusiness/AssignBcAsset", system: "tiktok-business-api", attributes: [("url.template", .Str("/bc/asset/assign/"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => tiktok_business.api_match(f) }, { res, mode => distilled.json_body<AssignBcAssetResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail tiktok_business.api_error(found.id, failure)
@@ -208,6 +216,7 @@ pub fn assign_bc_member(req: AssignBcMemberRequest) -> AssignBcMemberResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "TiktokBusiness.AssignBcMember", method: "TiktokBusiness/AssignBcMember", system: "tiktok-business-api", attributes: [("url.template", .Str("/bc/member/assign/"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => tiktok_business.api_match(f) }, { res, mode => distilled.json_body<AssignBcMemberResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail tiktok_business.api_error(found.id, failure)
@@ -228,6 +237,7 @@ pub fn audience_insight_overlap(req: AudienceInsightOverlapRequest) -> AudienceI
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "TiktokBusiness.AudienceInsightOverlap", method: "TiktokBusiness/AudienceInsightOverlap", system: "tiktok-business-api", attributes: [("url.template", .Str("/audience/insight/overlap/"))] })
+    if distilled.Telemetry.verbose() { op.tell([("advertiser_id", distilled.to_value(req.advertiser_id)), ("benchmark_custom_audience_id", distilled.to_value(req.benchmark_custom_audience_id)), ("comparison_custom_audience_ids", distilled.told(req.comparison_custom_audience_ids))], [], [], []) }
     match move distilled.execute(op, to, call, { f => tiktok_business.api_match(f) }, { res, mode => distilled.json_body<AudienceInsightOverlapResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail tiktok_business.api_error(found.id, failure)
@@ -245,6 +255,7 @@ pub fn campaign_gmv_max_info(req: CampaignGmvMaxInfoRequest) -> CampaignGmvMaxIn
     distilled.push_query(mut target, "campaign_id", req.campaign_id)
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "TiktokBusiness.CampaignGmvMaxInfo", method: "TiktokBusiness/CampaignGmvMaxInfo", system: "tiktok-business-api", attributes: [("url.template", .Str("/campaign/gmv_max/info/"))] })
+    if distilled.Telemetry.verbose() { op.tell([("advertiser_id", distilled.to_value(req.advertiser_id)), ("campaign_id", distilled.to_value(req.campaign_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => tiktok_business.api_match(f) }, { res, mode => distilled.json_body<CampaignGmvMaxInfoResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail tiktok_business.api_error(found.id, failure)
@@ -268,6 +279,7 @@ pub fn cancel_dmp_custom_audience_share(req: CancelDmpCustomAudienceShareRequest
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "TiktokBusiness.CancelDmpCustomAudienceShare", method: "TiktokBusiness/CancelDmpCustomAudienceShare", system: "tiktok-business-api", attributes: [("url.template", .Str("/dmp/custom_audience/share/cancel/"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => tiktok_business.api_match(f) }, { res, mode => distilled.json_body<CancelDmpCustomAudienceShareResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail tiktok_business.api_error(found.id, failure)
@@ -290,6 +302,7 @@ pub fn cancel_report_task(req: CancelReportTaskRequest) -> CancelReportTaskRespo
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "TiktokBusiness.CancelReportTask", method: "TiktokBusiness/CancelReportTask", system: "tiktok-business-api", attributes: [("url.template", .Str("/report/task/cancel/"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => tiktok_business.api_match(f) }, { res, mode => distilled.json_body<CancelReportTaskResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail tiktok_business.api_error(found.id, failure)
@@ -313,6 +326,7 @@ pub fn catalog_capitalize(req: CatalogCapitalizeRequest) -> CatalogCapitalizeRes
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "TiktokBusiness.CatalogCapitalize", method: "TiktokBusiness/CatalogCapitalize", system: "tiktok-business-api", attributes: [("url.template", .Str("/catalog/capitalize/"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => tiktok_business.api_match(f) }, { res, mode => distilled.json_body<CatalogCapitalizeResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail tiktok_business.api_error(found.id, failure)
@@ -338,6 +352,7 @@ pub fn catalog_eventsource_bind(req: CatalogEventsourceBindRequest) -> CatalogEv
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "TiktokBusiness.CatalogEventsourceBind", method: "TiktokBusiness/CatalogEventsourceBind", system: "tiktok-business-api", attributes: [("url.template", .Str("/catalog/eventsource/bind/"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => tiktok_business.api_match(f) }, { res, mode => distilled.json_body<CatalogEventsourceBindResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail tiktok_business.api_error(found.id, failure)
@@ -363,6 +378,7 @@ pub fn catalog_eventsource_unbind(req: CatalogEventsourceUnbindRequest) -> Catal
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "TiktokBusiness.CatalogEventsourceUnbind", method: "TiktokBusiness/CatalogEventsourceUnbind", system: "tiktok-business-api", attributes: [("url.template", .Str("/catalog/eventsource/unbind/"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => tiktok_business.api_match(f) }, { res, mode => distilled.json_body<CatalogEventsourceUnbindResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail tiktok_business.api_error(found.id, failure)
@@ -384,6 +400,7 @@ pub fn catalog_feed_log(req: CatalogFeedLogRequest) -> CatalogFeedLogResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "TiktokBusiness.CatalogFeedLog", method: "TiktokBusiness/CatalogFeedLog", system: "tiktok-business-api", attributes: [("url.template", .Str("/catalog/feed/log/"))] })
+    if distilled.Telemetry.verbose() { op.tell([("bc_id", distilled.to_value(req.bc_id)), ("catalog_id", distilled.to_value(req.catalog_id)), ("feed_id", distilled.to_value(req.feed_id)), ("context_info", distilled.told(req.context_info))], [], [], []) }
     match move distilled.execute(op, to, call, { f => tiktok_business.api_match(f) }, { res, mode => distilled.json_body<CatalogFeedLogResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail tiktok_business.api_error(found.id, failure)
@@ -401,6 +418,7 @@ pub fn catalog_overview(req: CatalogOverviewRequest) -> CatalogOverviewResponse
     distilled.push_query(mut target, "bc_id", req.bc_id)
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "TiktokBusiness.CatalogOverview", method: "TiktokBusiness/CatalogOverview", system: "tiktok-business-api", attributes: [("url.template", .Str("/catalog/overview/"))] })
+    if distilled.Telemetry.verbose() { op.tell([("catalog_id", distilled.to_value(req.catalog_id)), ("bc_id", distilled.to_value(req.bc_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => tiktok_business.api_match(f) }, { res, mode => distilled.json_body<CatalogOverviewResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail tiktok_business.api_error(found.id, failure)
@@ -426,6 +444,7 @@ pub fn catalog_product_file(req: CatalogProductFileRequest) -> CatalogProductFil
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "TiktokBusiness.CatalogProductFile", method: "TiktokBusiness/CatalogProductFile", system: "tiktok-business-api", attributes: [("url.template", .Str("/catalog/product/file/"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => tiktok_business.api_match(f) }, { res, mode => distilled.json_body<CatalogProductFileResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail tiktok_business.api_error(found.id, failure)
@@ -454,6 +473,7 @@ pub fn catalog_product_log(req: CatalogProductLogRequest) -> CatalogProductLogRe
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "TiktokBusiness.CatalogProductLog", method: "TiktokBusiness/CatalogProductLog", system: "tiktok-business-api", attributes: [("url.template", .Str("/catalog/product/log/"))] })
+    if distilled.Telemetry.verbose() { op.tell([("bc_id", distilled.to_value(req.bc_id)), ("catalog_id", distilled.to_value(req.catalog_id)), ("feed_log_id", distilled.to_value(req.feed_log_id)), ("advertiser_id", distilled.told(req.advertiser_id)), ("language", distilled.told(req.language)), ("context_info", distilled.told(req.context_info))], [], [], []) }
     match move distilled.execute(op, to, call, { f => tiktok_business.api_match(f) }, { res, mode => distilled.json_body<CatalogProductLogResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail tiktok_business.api_error(found.id, failure)
@@ -476,6 +496,7 @@ pub fn catalog_video_file(req: CatalogVideoFileRequest) -> CatalogVideoFileRespo
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "TiktokBusiness.CatalogVideoFile", method: "TiktokBusiness/CatalogVideoFile", system: "tiktok-business-api", attributes: [("url.template", .Str("/catalog/video/file/"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => tiktok_business.api_match(f) }, { res, mode => distilled.json_body<CatalogVideoFileResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail tiktok_business.api_error(found.id, failure)
@@ -493,6 +514,7 @@ pub fn check_blockedword(req: CheckBlockedwordRequest) -> CheckBlockedwordRespon
     distilled.push_query(mut target, "blocked_words", distilled.encode(req.blocked_words))
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "TiktokBusiness.CheckBlockedword", method: "TiktokBusiness/CheckBlockedword", system: "tiktok-business-api", attributes: [("url.template", .Str("/blockedword/check/"))] })
+    if distilled.Telemetry.verbose() { op.tell([("advertiser_id", distilled.to_value(req.advertiser_id)), ("blocked_words", distilled.to_value(req.blocked_words))], [], [], []) }
     match move distilled.execute(op, to, call, { f => tiktok_business.api_match(f) }, { res, mode => distilled.json_body<CheckBlockedwordResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail tiktok_business.api_error(found.id, failure)
@@ -510,6 +532,7 @@ pub fn check_blockedword_task(req: CheckBlockedwordTaskRequest) -> CheckBlockedw
     distilled.push_query(mut target, "advertiser_id", req.advertiser_id)
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "TiktokBusiness.CheckBlockedwordTask", method: "TiktokBusiness/CheckBlockedwordTask", system: "tiktok-business-api", attributes: [("url.template", .Str("/blockedword/task/check/"))] })
+    if distilled.Telemetry.verbose() { op.tell([("task_id", distilled.to_value(req.task_id)), ("advertiser_id", distilled.to_value(req.advertiser_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => tiktok_business.api_match(f) }, { res, mode => distilled.json_body<CheckBlockedwordTaskResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail tiktok_business.api_error(found.id, failure)
@@ -530,6 +553,7 @@ pub fn check_comment_task(req: CheckCommentTaskRequest) -> CheckCommentTaskRespo
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "TiktokBusiness.CheckCommentTask", method: "TiktokBusiness/CheckCommentTask", system: "tiktok-business-api", attributes: [("url.template", .Str("/comment/task/check/"))] })
+    if distilled.Telemetry.verbose() { op.tell([("task_id", distilled.to_value(req.task_id)), ("advertiser_id", distilled.to_value(req.advertiser_id)), ("source", distilled.told(req.source))], [], [], []) }
     match move distilled.execute(op, to, call, { f => tiktok_business.api_match(f) }, { res, mode => distilled.json_body<CheckCommentTaskResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail tiktok_business.api_error(found.id, failure)
@@ -547,6 +571,7 @@ pub fn check_gmv_max_store_shop_ad_usage(req: CheckGmvMaxStoreShopAdUsageRequest
     distilled.push_query(mut target, "store_id", req.store_id)
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "TiktokBusiness.CheckGmvMaxStoreShopAdUsage", method: "TiktokBusiness/CheckGmvMaxStoreShopAdUsage", system: "tiktok-business-api", attributes: [("url.template", .Str("/gmv_max/store/shop_ad_usage_check/"))] })
+    if distilled.Telemetry.verbose() { op.tell([("advertiser_id", distilled.to_value(req.advertiser_id)), ("store_id", distilled.to_value(req.store_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => tiktok_business.api_match(f) }, { res, mode => distilled.json_body<CheckGmvMaxStoreShopAdUsageResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail tiktok_business.api_error(found.id, failure)
@@ -564,6 +589,7 @@ pub fn check_term(req: CheckTermRequest) -> CheckTermResponse
     distilled.push_query(mut target, "term_type", req.term_type)
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "TiktokBusiness.CheckTerm", method: "TiktokBusiness/CheckTerm", system: "tiktok-business-api", attributes: [("url.template", .Str("/term/check/"))] })
+    if distilled.Telemetry.verbose() { op.tell([("advertiser_id", distilled.to_value(req.advertiser_id)), ("term_type", distilled.to_value(req.term_type))], [], [], []) }
     match move distilled.execute(op, to, call, { f => tiktok_business.api_match(f) }, { res, mode => distilled.json_body<CheckTermResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail tiktok_business.api_error(found.id, failure)
@@ -594,6 +620,7 @@ pub fn comment_reference(req: CommentReferenceRequest) -> CommentReferenceRespon
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "TiktokBusiness.CommentReference", method: "TiktokBusiness/CommentReference", system: "tiktok-business-api", attributes: [("url.template", .Str("/comment/reference/"))] })
+    if distilled.Telemetry.verbose() { op.tell([("advertiser_id", distilled.to_value(req.advertiser_id)), ("comment_id", distilled.to_value(req.comment_id)), ("comment_type", distilled.to_value(req.comment_type)), ("original_comment_id", distilled.told(req.original_comment_id)), ("app", distilled.told(req.app)), ("page", distilled.told(req.page)), ("page_size", distilled.told(req.page_size))], [], [], []) }
     match move distilled.execute(op, to, call, { f => tiktok_business.api_match(f) }, { res, mode => distilled.json_body<CommentReferenceResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail tiktok_business.api_error(found.id, failure)
@@ -615,6 +642,7 @@ pub fn confirm_term(req: ConfirmTermRequest) -> ConfirmTermResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "TiktokBusiness.ConfirmTerm", method: "TiktokBusiness/ConfirmTerm", system: "tiktok-business-api", attributes: [("url.template", .Str("/term/confirm/"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => tiktok_business.api_match(f) }, { res, mode => distilled.json_body<ConfirmTermResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail tiktok_business.api_error(found.id, failure)
@@ -639,6 +667,7 @@ pub fn create_app(req: CreateAppRequest) -> CreateAppResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "TiktokBusiness.CreateApp", method: "TiktokBusiness/CreateApp", system: "tiktok-business-api", attributes: [("url.template", .Str("/app/create/"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => tiktok_business.api_match(f) }, { res, mode => distilled.json_body<CreateAppResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail tiktok_business.api_error(found.id, failure)
@@ -665,6 +694,7 @@ pub fn create_bc(req: CreateBcRequest) -> CreateBcResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "TiktokBusiness.CreateBc", method: "TiktokBusiness/CreateBc", system: "tiktok-business-api", attributes: [("url.template", .Str("/bc/create/"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => tiktok_business.api_match(f) }, { res, mode => distilled.json_body<CreateBcResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail tiktok_business.api_error(found.id, failure)
@@ -689,6 +719,7 @@ pub fn create_bc_asset_group(req: CreateBcAssetGroupRequest) -> CreateBcAssetGro
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "TiktokBusiness.CreateBcAssetGroup", method: "TiktokBusiness/CreateBcAssetGroup", system: "tiktok-business-api", attributes: [("url.template", .Str("/bc/asset_group/create/"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => tiktok_business.api_match(f) }, { res, mode => distilled.json_body<CreateBcAssetGroupResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail tiktok_business.api_error(found.id, failure)
@@ -715,6 +746,7 @@ pub fn create_bc_billing_group(req: CreateBcBillingGroupRequest) -> CreateBcBill
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "TiktokBusiness.CreateBcBillingGroup", method: "TiktokBusiness/CreateBcBillingGroup", system: "tiktok-business-api", attributes: [("url.template", .Str("/bc/billing_group/create/"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => tiktok_business.api_match(f) }, { res, mode => distilled.json_body<CreateBcBillingGroupResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail tiktok_business.api_error(found.id, failure)
@@ -737,6 +769,7 @@ pub fn create_blockedword(req: CreateBlockedwordRequest) -> CreateBlockedwordRes
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "TiktokBusiness.CreateBlockedword", method: "TiktokBusiness/CreateBlockedword", system: "tiktok-business-api", attributes: [("url.template", .Str("/blockedword/create/"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => tiktok_business.api_match(f) }, { res, mode => distilled.json_body<CreateBlockedwordResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail tiktok_business.api_error(found.id, failure)
@@ -760,6 +793,7 @@ pub fn create_blockedword_task(req: CreateBlockedwordTaskRequest) -> CreateBlock
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "TiktokBusiness.CreateBlockedwordTask", method: "TiktokBusiness/CreateBlockedwordTask", system: "tiktok-business-api", attributes: [("url.template", .Str("/blockedword/task/create/"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => tiktok_business.api_match(f) }, { res, mode => distilled.json_body<CreateBlockedwordTaskResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail tiktok_business.api_error(found.id, failure)
@@ -785,6 +819,7 @@ pub fn create_business_comment(req: CreateBusinessCommentRequest) -> CreateBusin
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "TiktokBusiness.CreateBusinessComment", method: "TiktokBusiness/CreateBusinessComment", system: "tiktok-business-api", attributes: [("url.template", .Str("/business/comment/create/"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => tiktok_business.api_match(f) }, { res, mode => distilled.json_body<CreateBusinessCommentResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail tiktok_business.api_error(found.id, failure)
@@ -812,6 +847,7 @@ pub fn create_business_comment_reply(req: CreateBusinessCommentReplyRequest) -> 
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "TiktokBusiness.CreateBusinessCommentReply", method: "TiktokBusiness/CreateBusinessCommentReply", system: "tiktok-business-api", attributes: [("url.template", .Str("/business/comment/reply/create/"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => tiktok_business.api_match(f) }, { res, mode => distilled.json_body<CreateBusinessCommentReplyResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail tiktok_business.api_error(found.id, failure)
@@ -854,6 +890,7 @@ pub fn create_campaign_gmv_max(req: CreateCampaignGmvMaxRequest) -> CreateCampai
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "TiktokBusiness.CreateCampaignGmvMax", method: "TiktokBusiness/CreateCampaignGmvMax", system: "tiktok-business-api", attributes: [("url.template", .Str("/campaign/gmv_max/create/"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => tiktok_business.api_match(f) }, { res, mode => distilled.json_body<CreateCampaignGmvMaxResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail tiktok_business.api_error(found.id, failure)
@@ -878,6 +915,7 @@ pub fn create_campaign_gmv_max_session(req: CreateCampaignGmvMaxSessionRequest) 
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "TiktokBusiness.CreateCampaignGmvMaxSession", method: "TiktokBusiness/CreateCampaignGmvMaxSession", system: "tiktok-business-api", attributes: [("url.template", .Str("/campaign/gmv_max/session/create/"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => tiktok_business.api_match(f) }, { res, mode => distilled.json_body<CreateCampaignGmvMaxSessionResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail tiktok_business.api_error(found.id, failure)
@@ -903,6 +941,7 @@ pub fn create_catalog(req: CreateCatalogRequest) -> CreateCatalogResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "TiktokBusiness.CreateCatalog", method: "TiktokBusiness/CreateCatalog", system: "tiktok-business-api", attributes: [("url.template", .Str("/catalog/create/"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => tiktok_business.api_match(f) }, { res, mode => distilled.json_body<CreateCatalogResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail tiktok_business.api_error(found.id, failure)
@@ -928,6 +967,7 @@ pub fn create_catalog_feed(req: CreateCatalogFeedRequest) -> CreateCatalogFeedRe
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "TiktokBusiness.CreateCatalogFeed", method: "TiktokBusiness/CreateCatalogFeed", system: "tiktok-business-api", attributes: [("url.template", .Str("/catalog/feed/create/"))] })
+    if distilled.Telemetry.verbose() { op.tell([], ["password"], [], []) }
     match move distilled.execute(op, to, call, { f => tiktok_business.api_match(f) }, { res, mode => distilled.json_body<CreateCatalogFeedResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail tiktok_business.api_error(found.id, failure)
@@ -959,6 +999,7 @@ pub fn create_comment_task(req: CreateCommentTaskRequest) -> CreateCommentTaskRe
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "TiktokBusiness.CreateCommentTask", method: "TiktokBusiness/CreateCommentTask", system: "tiktok-business-api", attributes: [("url.template", .Str("/comment/task/create/"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => tiktok_business.api_match(f) }, { res, mode => distilled.json_body<CreateCommentTaskResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail tiktok_business.api_error(found.id, failure)
@@ -982,6 +1023,7 @@ pub fn create_creative_portfolio(req: CreateCreativePortfolioRequest) -> CreateC
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "TiktokBusiness.CreateCreativePortfolio", method: "TiktokBusiness/CreateCreativePortfolio", system: "tiktok-business-api", attributes: [("url.template", .Str("/creative/portfolio/create/"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => tiktok_business.api_match(f) }, { res, mode => distilled.json_body<CreateCreativePortfolioResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail tiktok_business.api_error(found.id, failure)
@@ -1002,6 +1044,7 @@ pub fn create_creative_shareable_link(req: CreateCreativeShareableLinkRequest) -
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "TiktokBusiness.CreateCreativeShareableLink", method: "TiktokBusiness/CreateCreativeShareableLink", system: "tiktok-business-api", attributes: [("url.template", .Str("/creative/shareable_link/create/"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => tiktok_business.api_match(f) }, { res, mode => distilled.json_body<CreateCreativeShareableLinkResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail tiktok_business.api_error(found.id, failure)
@@ -1029,6 +1072,7 @@ pub fn create_dmp_custom_audience(req: CreateDmpCustomAudienceRequest) -> Create
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "TiktokBusiness.CreateDmpCustomAudience", method: "TiktokBusiness/CreateDmpCustomAudience", system: "tiktok-business-api", attributes: [("url.template", .Str("/dmp/custom_audience/create/"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => tiktok_business.api_match(f) }, { res, mode => distilled.json_body<CreateDmpCustomAudienceResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail tiktok_business.api_error(found.id, failure)
@@ -1052,6 +1096,7 @@ pub fn create_dmp_custom_audience_lookalike(req: CreateDmpCustomAudienceLookalik
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "TiktokBusiness.CreateDmpCustomAudienceLookalike", method: "TiktokBusiness/CreateDmpCustomAudienceLookalike", system: "tiktok-business-api", attributes: [("url.template", .Str("/dmp/custom_audience/lookalike/create/"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => tiktok_business.api_match(f) }, { res, mode => distilled.json_body<CreateDmpCustomAudienceLookalikeResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail tiktok_business.api_error(found.id, failure)
@@ -1083,6 +1128,7 @@ pub fn create_dmp_custom_audience_rule(req: CreateDmpCustomAudienceRuleRequest) 
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "TiktokBusiness.CreateDmpCustomAudienceRule", method: "TiktokBusiness/CreateDmpCustomAudienceRule", system: "tiktok-business-api", attributes: [("url.template", .Str("/dmp/custom_audience/rule/create/"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => tiktok_business.api_match(f) }, { res, mode => distilled.json_body<CreateDmpCustomAudienceRuleResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail tiktok_business.api_error(found.id, failure)
@@ -1121,6 +1167,7 @@ pub fn create_dmp_saved_audience(req: CreateDmpSavedAudienceRequest) -> CreateDm
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "TiktokBusiness.CreateDmpSavedAudience", method: "TiktokBusiness/CreateDmpSavedAudience", system: "tiktok-business-api", attributes: [("url.template", .Str("/dmp/saved_audience/create/"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => tiktok_business.api_match(f) }, { res, mode => distilled.json_body<CreateDmpSavedAudienceResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail tiktok_business.api_error(found.id, failure)
@@ -1144,6 +1191,7 @@ pub fn create_gmv_max_exclusive_authorization(req: CreateGmvMaxExclusiveAuthoriz
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "TiktokBusiness.CreateGmvMaxExclusiveAuthorization", method: "TiktokBusiness/CreateGmvMaxExclusiveAuthorization", system: "tiktok-business-api", attributes: [("url.template", .Str("/gmv_max/exclusive_authorization/create/"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => tiktok_business.api_match(f) }, { res, mode => distilled.json_body<CreateGmvMaxExclusiveAuthorizationResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail tiktok_business.api_error(found.id, failure)
@@ -1168,6 +1216,7 @@ pub fn create_offline(req: CreateOfflineRequest) -> CreateOfflineResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "TiktokBusiness.CreateOffline", method: "TiktokBusiness/CreateOffline", system: "tiktok-business-api", attributes: [("url.template", .Str("/offline/create/"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => tiktok_business.api_match(f) }, { res, mode => distilled.json_body<CreateOfflineResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail tiktok_business.api_error(found.id, failure)
@@ -1191,6 +1240,7 @@ pub fn create_optimizer_rule(req: CreateOptimizerRuleRequest) -> CreateOptimizer
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "TiktokBusiness.CreateOptimizerRule", method: "TiktokBusiness/CreateOptimizerRule", system: "tiktok-business-api", attributes: [("url.template", .Str("/optimizer/rule/create/"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => tiktok_business.api_match(f) }, { res, mode => distilled.json_body<CreateOptimizerRuleResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail tiktok_business.api_error(found.id, failure)
@@ -1214,6 +1264,7 @@ pub fn create_pixel(req: CreatePixelRequest) -> CreatePixelResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "TiktokBusiness.CreatePixel", method: "TiktokBusiness/CreatePixel", system: "tiktok-business-api", attributes: [("url.template", .Str("/pixel/create/"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => tiktok_business.api_match(f) }, { res, mode => distilled.json_body<CreatePixelResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail tiktok_business.api_error(found.id, failure)
@@ -1237,6 +1288,7 @@ pub fn create_pixel_event(req: CreatePixelEventRequest) -> CreatePixelEventRespo
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "TiktokBusiness.CreatePixelEvent", method: "TiktokBusiness/CreatePixelEvent", system: "tiktok-business-api", attributes: [("url.template", .Str("/pixel/event/create/"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => tiktok_business.api_match(f) }, { res, mode => distilled.json_body<CreatePixelEventResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail tiktok_business.api_error(found.id, failure)
@@ -1271,6 +1323,7 @@ pub fn create_report_task(req: CreateReportTaskRequest) -> CreateReportTaskRespo
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "TiktokBusiness.CreateReportTask", method: "TiktokBusiness/CreateReportTask", system: "tiktok-business-api", attributes: [("url.template", .Str("/report/task/create/"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => tiktok_business.api_match(f) }, { res, mode => distilled.json_body<CreateReportTaskResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail tiktok_business.api_error(found.id, failure)
@@ -1303,6 +1356,7 @@ pub fn create_smart_plus_ad(req: CreateSmartPlusAdRequest) -> CreateSmartPlusAdR
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "TiktokBusiness.CreateSmartPlusAd", method: "TiktokBusiness/CreateSmartPlusAd", system: "tiktok-business-api", attributes: [("url.template", .Str("/smart_plus/ad/create/"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => tiktok_business.api_match(f) }, { res, mode => distilled.json_body<CreateSmartPlusAdResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail tiktok_business.api_error(found.id, failure)
@@ -1379,6 +1433,7 @@ pub fn create_smart_plus_adgroup(req: CreateSmartPlusAdgroupRequest) -> CreateSm
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "TiktokBusiness.CreateSmartPlusAdgroup", method: "TiktokBusiness/CreateSmartPlusAdgroup", system: "tiktok-business-api", attributes: [("url.template", .Str("/smart_plus/adgroup/create/"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => tiktok_business.api_match(f) }, { res, mode => distilled.json_body<CreateSmartPlusAdgroupResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail tiktok_business.api_error(found.id, failure)
@@ -1421,6 +1476,7 @@ pub fn create_smart_plus_campaign(req: CreateSmartPlusCampaignRequest) -> Create
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "TiktokBusiness.CreateSmartPlusCampaign", method: "TiktokBusiness/CreateSmartPlusCampaign", system: "tiktok-business-api", attributes: [("url.template", .Str("/smart_plus/campaign/create/"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => tiktok_business.api_match(f) }, { res, mode => distilled.json_body<CreateSmartPlusCampaignResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail tiktok_business.api_error(found.id, failure)
@@ -1445,6 +1501,7 @@ pub fn delete_bc_asset_admin(req: DeleteBcAssetAdminRequest) -> DeleteBcAssetAdm
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "TiktokBusiness.DeleteBcAssetAdmin", method: "TiktokBusiness/DeleteBcAssetAdmin", system: "tiktok-business-api", attributes: [("url.template", .Str("/bc/asset/admin/delete/"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => tiktok_business.api_match(f) }, { res, mode => distilled.json_body<DeleteBcAssetAdminResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail tiktok_business.api_error(found.id, failure)
@@ -1467,6 +1524,7 @@ pub fn delete_bc_asset_group(req: DeleteBcAssetGroupRequest) -> DeleteBcAssetGro
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "TiktokBusiness.DeleteBcAssetGroup", method: "TiktokBusiness/DeleteBcAssetGroup", system: "tiktok-business-api", attributes: [("url.template", .Str("/bc/asset_group/delete/"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => tiktok_business.api_match(f) }, { res, mode => distilled.json_body<DeleteBcAssetGroupResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail tiktok_business.api_error(found.id, failure)
@@ -1491,6 +1549,7 @@ pub fn delete_bc_member(req: DeleteBcMemberRequest) -> DeleteBcMemberResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "TiktokBusiness.DeleteBcMember", method: "TiktokBusiness/DeleteBcMember", system: "tiktok-business-api", attributes: [("url.template", .Str("/bc/member/delete/"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => tiktok_business.api_match(f) }, { res, mode => distilled.json_body<DeleteBcMemberResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail tiktok_business.api_error(found.id, failure)
@@ -1513,6 +1572,7 @@ pub fn delete_bc_partner(req: DeleteBcPartnerRequest) -> DeleteBcPartnerResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "TiktokBusiness.DeleteBcPartner", method: "TiktokBusiness/DeleteBcPartner", system: "tiktok-business-api", attributes: [("url.template", .Str("/bc/partner/delete/"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => tiktok_business.api_match(f) }, { res, mode => distilled.json_body<DeleteBcPartnerResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail tiktok_business.api_error(found.id, failure)
@@ -1537,6 +1597,7 @@ pub fn delete_bc_partner_asset(req: DeleteBcPartnerAssetRequest) -> DeleteBcPart
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "TiktokBusiness.DeleteBcPartnerAsset", method: "TiktokBusiness/DeleteBcPartnerAsset", system: "tiktok-business-api", attributes: [("url.template", .Str("/bc/partner/asset/delete/"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => tiktok_business.api_match(f) }, { res, mode => distilled.json_body<DeleteBcPartnerAssetResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail tiktok_business.api_error(found.id, failure)
@@ -1559,6 +1620,7 @@ pub fn delete_blockedword(req: DeleteBlockedwordRequest) -> DeleteBlockedwordRes
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "TiktokBusiness.DeleteBlockedword", method: "TiktokBusiness/DeleteBlockedword", system: "tiktok-business-api", attributes: [("url.template", .Str("/blockedword/delete/"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => tiktok_business.api_match(f) }, { res, mode => distilled.json_body<DeleteBlockedwordResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail tiktok_business.api_error(found.id, failure)
@@ -1580,6 +1642,7 @@ pub fn delete_business_comment(req: DeleteBusinessCommentRequest) -> DeleteBusin
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "TiktokBusiness.DeleteBusinessComment", method: "TiktokBusiness/DeleteBusinessComment", system: "tiktok-business-api", attributes: [("url.template", .Str("/business/comment/delete/"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => tiktok_business.api_match(f) }, { res, mode => distilled.json_body<DeleteBusinessCommentResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail tiktok_business.api_error(found.id, failure)
@@ -1602,6 +1665,7 @@ pub fn delete_campaign_gmv_max_session(req: DeleteCampaignGmvMaxSessionRequest) 
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "TiktokBusiness.DeleteCampaignGmvMaxSession", method: "TiktokBusiness/DeleteCampaignGmvMaxSession", system: "tiktok-business-api", attributes: [("url.template", .Str("/campaign/gmv_max/session/delete/"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => tiktok_business.api_match(f) }, { res, mode => distilled.json_body<DeleteCampaignGmvMaxSessionResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail tiktok_business.api_error(found.id, failure)
@@ -1624,6 +1688,7 @@ pub fn delete_catalog(req: DeleteCatalogRequest) -> DeleteCatalogResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "TiktokBusiness.DeleteCatalog", method: "TiktokBusiness/DeleteCatalog", system: "tiktok-business-api", attributes: [("url.template", .Str("/catalog/delete/"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => tiktok_business.api_match(f) }, { res, mode => distilled.json_body<DeleteCatalogResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail tiktok_business.api_error(found.id, failure)
@@ -1647,6 +1712,7 @@ pub fn delete_catalog_feed(req: DeleteCatalogFeedRequest) -> DeleteCatalogFeedRe
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "TiktokBusiness.DeleteCatalogFeed", method: "TiktokBusiness/DeleteCatalogFeed", system: "tiktok-business-api", attributes: [("url.template", .Str("/catalog/feed/delete/"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => tiktok_business.api_match(f) }, { res, mode => distilled.json_body<DeleteCatalogFeedResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail tiktok_business.api_error(found.id, failure)
@@ -1676,6 +1742,7 @@ pub fn delete_catalog_product(req: DeleteCatalogProductRequest) -> DeleteCatalog
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "TiktokBusiness.DeleteCatalogProduct", method: "TiktokBusiness/DeleteCatalogProduct", system: "tiktok-business-api", attributes: [("url.template", .Str("/catalog/product/delete/"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => tiktok_business.api_match(f) }, { res, mode => distilled.json_body<DeleteCatalogProductResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail tiktok_business.api_error(found.id, failure)
@@ -1699,6 +1766,7 @@ pub fn delete_catalog_set(req: DeleteCatalogSetRequest) -> DeleteCatalogSetRespo
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "TiktokBusiness.DeleteCatalogSet", method: "TiktokBusiness/DeleteCatalogSet", system: "tiktok-business-api", attributes: [("url.template", .Str("/catalog/set/delete/"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => tiktok_business.api_match(f) }, { res, mode => distilled.json_body<DeleteCatalogSetResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail tiktok_business.api_error(found.id, failure)
@@ -1722,6 +1790,7 @@ pub fn delete_catalog_video(req: DeleteCatalogVideoRequest) -> DeleteCatalogVide
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "TiktokBusiness.DeleteCatalogVideo", method: "TiktokBusiness/DeleteCatalogVideo", system: "tiktok-business-api", attributes: [("url.template", .Str("/catalog/video/delete/"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => tiktok_business.api_match(f) }, { res, mode => distilled.json_body<DeleteCatalogVideoResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail tiktok_business.api_error(found.id, failure)
@@ -1748,6 +1817,7 @@ pub fn delete_comment(req: DeleteCommentRequest) -> DeleteCommentResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "TiktokBusiness.DeleteComment", method: "TiktokBusiness/DeleteComment", system: "tiktok-business-api", attributes: [("url.template", .Str("/comment/delete/"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => tiktok_business.api_match(f) }, { res, mode => distilled.json_body<DeleteCommentResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail tiktok_business.api_error(found.id, failure)
@@ -1771,6 +1841,7 @@ pub fn delete_creative_asset(req: DeleteCreativeAssetRequest) -> DeleteCreativeA
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "TiktokBusiness.DeleteCreativeAsset", method: "TiktokBusiness/DeleteCreativeAsset", system: "tiktok-business-api", attributes: [("url.template", .Str("/creative/asset/delete/"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => tiktok_business.api_match(f) }, { res, mode => distilled.json_body<DeleteCreativeAssetResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail tiktok_business.api_error(found.id, failure)
@@ -1793,6 +1864,7 @@ pub fn delete_dmp_custom_audience(req: DeleteDmpCustomAudienceRequest) -> Delete
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "TiktokBusiness.DeleteDmpCustomAudience", method: "TiktokBusiness/DeleteDmpCustomAudience", system: "tiktok-business-api", attributes: [("url.template", .Str("/dmp/custom_audience/delete/"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => tiktok_business.api_match(f) }, { res, mode => distilled.json_body<DeleteDmpCustomAudienceResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail tiktok_business.api_error(found.id, failure)
@@ -1815,6 +1887,7 @@ pub fn delete_dmp_saved_audience(req: DeleteDmpSavedAudienceRequest) -> DeleteDm
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "TiktokBusiness.DeleteDmpSavedAudience", method: "TiktokBusiness/DeleteDmpSavedAudience", system: "tiktok-business-api", attributes: [("url.template", .Str("/dmp/saved_audience/delete/"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => tiktok_business.api_match(f) }, { res, mode => distilled.json_body<DeleteDmpSavedAudienceResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail tiktok_business.api_error(found.id, failure)
@@ -1837,6 +1910,7 @@ pub fn delete_offline(req: DeleteOfflineRequest) -> DeleteOfflineResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "TiktokBusiness.DeleteOffline", method: "TiktokBusiness/DeleteOffline", system: "tiktok-business-api", attributes: [("url.template", .Str("/offline/delete/"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => tiktok_business.api_match(f) }, { res, mode => distilled.json_body<DeleteOfflineResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail tiktok_business.api_error(found.id, failure)
@@ -1859,6 +1933,7 @@ pub fn delete_pixel_event(req: DeletePixelEventRequest) -> DeletePixelEventRespo
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "TiktokBusiness.DeletePixelEvent", method: "TiktokBusiness/DeletePixelEvent", system: "tiktok-business-api", attributes: [("url.template", .Str("/pixel/event/delete/"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => tiktok_business.api_match(f) }, { res, mode => distilled.json_body<DeletePixelEventResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail tiktok_business.api_error(found.id, failure)
@@ -1881,6 +1956,7 @@ pub fn delete_playable(req: DeletePlayableRequest) -> DeletePlayableResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "TiktokBusiness.DeletePlayable", method: "TiktokBusiness/DeletePlayable", system: "tiktok-business-api", attributes: [("url.template", .Str("/playable/delete/"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => tiktok_business.api_match(f) }, { res, mode => distilled.json_body<DeletePlayableResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail tiktok_business.api_error(found.id, failure)
@@ -1901,6 +1977,7 @@ pub fn discovery_detail(req: DiscoveryDetailRequest) -> DiscoveryDetailResponse
     distilled.push_query(mut target, "advertiser_id", req.advertiser_id)
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "TiktokBusiness.DiscoveryDetail", method: "TiktokBusiness/DiscoveryDetail", system: "tiktok-business-api", attributes: [("url.template", .Str("/discovery/detail/"))] })
+    if distilled.Telemetry.verbose() { op.tell([("hashtag_id", distilled.to_value(req.hashtag_id)), ("discovery_type", distilled.to_value(req.discovery_type)), ("country_code", distilled.to_value(req.country_code)), ("date_range", distilled.to_value(req.date_range)), ("advertiser_id", distilled.to_value(req.advertiser_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => tiktok_business.api_match(f) }, { res, mode => distilled.json_body<DiscoveryDetailResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail tiktok_business.api_error(found.id, failure)
@@ -1927,6 +2004,7 @@ pub fn dmp_custom_audience_apply_log(req: DmpCustomAudienceApplyLogRequest) -> D
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "TiktokBusiness.DmpCustomAudienceApplyLog", method: "TiktokBusiness/DmpCustomAudienceApplyLog", system: "tiktok-business-api", attributes: [("url.template", .Str("/dmp/custom_audience/apply/log/"))] })
+    if distilled.Telemetry.verbose() { op.tell([("advertiser_id", distilled.to_value(req.advertiser_id)), ("custom_audience_ids", distilled.to_value(req.custom_audience_ids)), ("page", distilled.told(req.page)), ("page_size", distilled.told(req.page_size)), ("timezone", distilled.told(req.timezone))], [], [], []) }
     match move distilled.execute(op, to, call, { f => tiktok_business.api_match(f) }, { res, mode => distilled.json_body<DmpCustomAudienceApplyLogResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail tiktok_business.api_error(found.id, failure)
@@ -1944,6 +2022,7 @@ pub fn dmp_custom_audience_share_log(req: DmpCustomAudienceShareLogRequest) -> D
     distilled.push_query(mut target, "custom_audience_id", req.custom_audience_id)
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "TiktokBusiness.DmpCustomAudienceShareLog", method: "TiktokBusiness/DmpCustomAudienceShareLog", system: "tiktok-business-api", attributes: [("url.template", .Str("/dmp/custom_audience/share/log/"))] })
+    if distilled.Telemetry.verbose() { op.tell([("advertiser_id", distilled.to_value(req.advertiser_id)), ("custom_audience_id", distilled.to_value(req.custom_audience_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => tiktok_business.api_match(f) }, { res, mode => distilled.json_body<DmpCustomAudienceShareLogResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail tiktok_business.api_error(found.id, failure)
@@ -1970,6 +2049,7 @@ pub fn edit_creative_image(req: EditCreativeImageRequest) -> EditCreativeImageRe
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "TiktokBusiness.EditCreativeImage", method: "TiktokBusiness/EditCreativeImage", system: "tiktok-business-api", attributes: [("url.template", .Str("/creative/image/edit/"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => tiktok_business.api_match(f) }, { res, mode => distilled.json_body<EditCreativeImageResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail tiktok_business.api_error(found.id, failure)
@@ -1997,6 +2077,7 @@ pub fn generate_creative_smart_text(req: GenerateCreativeSmartTextRequest) -> Ge
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "TiktokBusiness.GenerateCreativeSmartText", method: "TiktokBusiness/GenerateCreativeSmartText", system: "tiktok-business-api", attributes: [("url.template", .Str("/creative/smart_text/generate/"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => tiktok_business.api_match(f) }, { res, mode => distilled.json_body<GenerateCreativeSmartTextResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail tiktok_business.api_error(found.id, failure)
@@ -2027,6 +2108,7 @@ pub fn get_bc(req: GetBcRequest) -> GetBcResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "TiktokBusiness.GetBc", method: "TiktokBusiness/GetBc", system: "tiktok-business-api", attributes: [("url.template", .Str("/bc/get/"))] })
+    if distilled.Telemetry.verbose() { op.tell([("bc_id", distilled.told(req.bc_id)), ("scene", distilled.told(req.scene)), ("filtering", distilled.told(req.filtering)), ("page", distilled.told(req.page)), ("page_size", distilled.told(req.page_size))], [], [], []) }
     match move distilled.execute(op, to, call, { f => tiktok_business.api_match(f) }, { res, mode => distilled.json_body<GetBcResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail tiktok_business.api_error(found.id, failure)
@@ -2060,6 +2142,7 @@ pub fn get_bc_account_transaction(req: GetBcAccountTransactionRequest) -> GetBcA
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "TiktokBusiness.GetBcAccountTransaction", method: "TiktokBusiness/GetBcAccountTransaction", system: "tiktok-business-api", attributes: [("url.template", .Str("/bc/account/transaction/get/"))] })
+    if distilled.Telemetry.verbose() { op.tell([("bc_id", distilled.told(req.bc_id)), ("child_bc_id", distilled.told(req.child_bc_id)), ("transaction_level", distilled.told(req.transaction_level)), ("filtering", distilled.told(req.filtering)), ("page", distilled.told(req.page)), ("page_size", distilled.told(req.page_size))], [], [], []) }
     match move distilled.execute(op, to, call, { f => tiktok_business.api_match(f) }, { res, mode => distilled.json_body<GetBcAccountTransactionResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail tiktok_business.api_error(found.id, failure)
@@ -2089,6 +2172,7 @@ pub fn get_bc_asset(req: GetBcAssetRequest) -> GetBcAssetResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "TiktokBusiness.GetBcAsset", method: "TiktokBusiness/GetBcAsset", system: "tiktok-business-api", attributes: [("url.template", .Str("/bc/asset/get/"))] })
+    if distilled.Telemetry.verbose() { op.tell([("bc_id", distilled.to_value(req.bc_id)), ("asset_type", distilled.to_value(req.asset_type)), ("child_bc_id", distilled.told(req.child_bc_id)), ("filtering", distilled.told(req.filtering)), ("page", distilled.told(req.page)), ("page_size", distilled.told(req.page_size))], [], [], []) }
     match move distilled.execute(op, to, call, { f => tiktok_business.api_match(f) }, { res, mode => distilled.json_body<GetBcAssetResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail tiktok_business.api_error(found.id, failure)
@@ -2118,6 +2202,7 @@ pub fn get_bc_asset_admin(req: GetBcAssetAdminRequest) -> GetBcAssetAdminRespons
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "TiktokBusiness.GetBcAssetAdmin", method: "TiktokBusiness/GetBcAssetAdmin", system: "tiktok-business-api", attributes: [("url.template", .Str("/bc/asset/admin/get/"))] })
+    if distilled.Telemetry.verbose() { op.tell([("bc_id", distilled.to_value(req.bc_id)), ("child_bc_id", distilled.told(req.child_bc_id)), ("asset_type", distilled.to_value(req.asset_type)), ("filtering", distilled.told(req.filtering)), ("page", distilled.told(req.page)), ("page_size", distilled.told(req.page_size))], [], [], []) }
     match move distilled.execute(op, to, call, { f => tiktok_business.api_match(f) }, { res, mode => distilled.json_body<GetBcAssetAdminResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail tiktok_business.api_error(found.id, failure)
@@ -2145,6 +2230,7 @@ pub fn get_bc_asset_group(req: GetBcAssetGroupRequest) -> GetBcAssetGroupRespons
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "TiktokBusiness.GetBcAssetGroup", method: "TiktokBusiness/GetBcAssetGroup", system: "tiktok-business-api", attributes: [("url.template", .Str("/bc/asset_group/get/"))] })
+    if distilled.Telemetry.verbose() { op.tell([("bc_id", distilled.to_value(req.bc_id)), ("asset_group_id", distilled.to_value(req.asset_group_id)), ("query_entity", distilled.to_value(req.query_entity)), ("filtering", distilled.told(req.filtering)), ("page", distilled.told(req.page)), ("page_size", distilled.told(req.page_size))], [], [], []) }
     match move distilled.execute(op, to, call, { f => tiktok_business.api_match(f) }, { res, mode => distilled.json_body<GetBcAssetGroupResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail tiktok_business.api_error(found.id, failure)
@@ -2172,6 +2258,7 @@ pub fn get_bc_asset_member(req: GetBcAssetMemberRequest) -> GetBcAssetMemberResp
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "TiktokBusiness.GetBcAssetMember", method: "TiktokBusiness/GetBcAssetMember", system: "tiktok-business-api", attributes: [("url.template", .Str("/bc/asset/member/get/"))] })
+    if distilled.Telemetry.verbose() { op.tell([("bc_id", distilled.to_value(req.bc_id)), ("asset_type", distilled.to_value(req.asset_type)), ("asset_id", distilled.to_value(req.asset_id)), ("filtering", distilled.told(req.filtering)), ("page", distilled.told(req.page)), ("page_size", distilled.told(req.page_size))], [], [], []) }
     match move distilled.execute(op, to, call, { f => tiktok_business.api_match(f) }, { res, mode => distilled.json_body<GetBcAssetMemberResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail tiktok_business.api_error(found.id, failure)
@@ -2199,6 +2286,7 @@ pub fn get_bc_asset_partner(req: GetBcAssetPartnerRequest) -> GetBcAssetPartnerR
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "TiktokBusiness.GetBcAssetPartner", method: "TiktokBusiness/GetBcAssetPartner", system: "tiktok-business-api", attributes: [("url.template", .Str("/bc/asset/partner/get/"))] })
+    if distilled.Telemetry.verbose() { op.tell([("bc_id", distilled.to_value(req.bc_id)), ("asset_type", distilled.to_value(req.asset_type)), ("asset_id", distilled.to_value(req.asset_id)), ("filtering", distilled.told(req.filtering)), ("page", distilled.told(req.page)), ("page_size", distilled.told(req.page_size))], [], [], []) }
     match move distilled.execute(op, to, call, { f => tiktok_business.api_match(f) }, { res, mode => distilled.json_body<GetBcAssetPartnerResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail tiktok_business.api_error(found.id, failure)
@@ -2218,6 +2306,7 @@ pub fn get_bc_balance(req: GetBcBalanceRequest) -> GetBcBalanceResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "TiktokBusiness.GetBcBalance", method: "TiktokBusiness/GetBcBalance", system: "tiktok-business-api", attributes: [("url.template", .Str("/bc/balance/get/"))] })
+    if distilled.Telemetry.verbose() { op.tell([("bc_id", distilled.to_value(req.bc_id)), ("child_bc_id", distilled.told(req.child_bc_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => tiktok_business.api_match(f) }, { res, mode => distilled.json_body<GetBcBalanceResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail tiktok_business.api_error(found.id, failure)
@@ -2243,6 +2332,7 @@ pub fn get_bc_billing_group(req: GetBcBillingGroupRequest) -> GetBcBillingGroupR
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "TiktokBusiness.GetBcBillingGroup", method: "TiktokBusiness/GetBcBillingGroup", system: "tiktok-business-api", attributes: [("url.template", .Str("/bc/billing_group/get/"))] })
+    if distilled.Telemetry.verbose() { op.tell([("bc_id", distilled.to_value(req.bc_id)), ("filtering", distilled.told(req.filtering)), ("page", distilled.told(req.page)), ("page_size", distilled.told(req.page_size))], [], [], []) }
     match move distilled.execute(op, to, call, { f => tiktok_business.api_match(f) }, { res, mode => distilled.json_body<GetBcBillingGroupResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail tiktok_business.api_error(found.id, failure)
@@ -2261,6 +2351,7 @@ pub fn get_bc_invoice_unpaid(req: GetBcInvoiceUnpaidRequest) -> GetBcInvoiceUnpa
     distilled.push_query(mut target, "invoice_type", req.invoice_type)
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "TiktokBusiness.GetBcInvoiceUnpaid", method: "TiktokBusiness/GetBcInvoiceUnpaid", system: "tiktok-business-api", attributes: [("url.template", .Str("/bc/invoice/unpaid/get/"))] })
+    if distilled.Telemetry.verbose() { op.tell([("bc_id", distilled.to_value(req.bc_id)), ("invoice_type", distilled.to_value(req.invoice_type))], [], [], []) }
     match move distilled.execute(op, to, call, { f => tiktok_business.api_match(f) }, { res, mode => distilled.json_body<GetBcInvoiceUnpaidResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail tiktok_business.api_error(found.id, failure)
@@ -2288,6 +2379,7 @@ pub fn get_bc_member(req: GetBcMemberRequest) -> GetBcMemberResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "TiktokBusiness.GetBcMember", method: "TiktokBusiness/GetBcMember", system: "tiktok-business-api", attributes: [("url.template", .Str("/bc/member/get/"))] })
+    if distilled.Telemetry.verbose() { op.tell([("bc_id", distilled.to_value(req.bc_id)), ("child_bc_id", distilled.told(req.child_bc_id)), ("filtering", distilled.told(req.filtering)), ("page", distilled.told(req.page)), ("page_size", distilled.told(req.page_size))], [], [], []) }
     match move distilled.execute(op, to, call, { f => tiktok_business.api_match(f) }, { res, mode => distilled.json_body<GetBcMemberResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail tiktok_business.api_error(found.id, failure)
@@ -2312,6 +2404,7 @@ pub fn get_bc_partner(req: GetBcPartnerRequest) -> GetBcPartnerResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "TiktokBusiness.GetBcPartner", method: "TiktokBusiness/GetBcPartner", system: "tiktok-business-api", attributes: [("url.template", .Str("/bc/partner/get/"))] })
+    if distilled.Telemetry.verbose() { op.tell([("bc_id", distilled.to_value(req.bc_id)), ("page", distilled.told(req.page)), ("page_size", distilled.told(req.page_size)), ("filtering", distilled.told(req.filtering))], [], [], []) }
     match move distilled.execute(op, to, call, { f => tiktok_business.api_match(f) }, { res, mode => distilled.json_body<GetBcPartnerResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail tiktok_business.api_error(found.id, failure)
@@ -2340,6 +2433,7 @@ pub fn get_bc_partner_asset(req: GetBcPartnerAssetRequest) -> GetBcPartnerAssetR
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "TiktokBusiness.GetBcPartnerAsset", method: "TiktokBusiness/GetBcPartnerAsset", system: "tiktok-business-api", attributes: [("url.template", .Str("/bc/partner/asset/get/"))] })
+    if distilled.Telemetry.verbose() { op.tell([("bc_id", distilled.to_value(req.bc_id)), ("partner_id", distilled.to_value(req.partner_id)), ("asset_type", distilled.to_value(req.asset_type)), ("share_type", distilled.to_value(req.share_type)), ("filtering", distilled.told(req.filtering)), ("page", distilled.told(req.page)), ("page_size", distilled.told(req.page_size))], [], [], []) }
     match move distilled.execute(op, to, call, { f => tiktok_business.api_match(f) }, { res, mode => distilled.json_body<GetBcPartnerAssetResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail tiktok_business.api_error(found.id, failure)
@@ -2363,6 +2457,7 @@ pub fn get_bc_pixel_link(req: GetBcPixelLinkRequest) -> GetBcPixelLinkResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "TiktokBusiness.GetBcPixelLink", method: "TiktokBusiness/GetBcPixelLink", system: "tiktok-business-api", attributes: [("url.template", .Str("/bc/pixel/link/get/"))] })
+    if distilled.Telemetry.verbose() { op.tell([("bc_id", distilled.to_value(req.bc_id)), ("pixel_code", distilled.to_value(req.pixel_code)), ("page", distilled.told(req.page)), ("page_size", distilled.told(req.page_size))], [], [], []) }
     match move distilled.execute(op, to, call, { f => tiktok_business.api_match(f) }, { res, mode => distilled.json_body<GetBcPixelLinkResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail tiktok_business.api_error(found.id, failure)
@@ -2394,6 +2489,7 @@ pub fn get_bc_transaction(req: GetBcTransactionRequest) -> GetBcTransactionRespo
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "TiktokBusiness.GetBcTransaction", method: "TiktokBusiness/GetBcTransaction", system: "tiktok-business-api", attributes: [("url.template", .Str("/bc/transaction/get/"))] })
+    if distilled.Telemetry.verbose() { op.tell([("bc_id", distilled.to_value(req.bc_id)), ("filtering", distilled.told(req.filtering)), ("start_date", distilled.told(req.start_date)), ("end_date", distilled.told(req.end_date)), ("page", distilled.told(req.page)), ("page_size", distilled.told(req.page_size))], [], [], []) }
     match move distilled.execute(op, to, call, { f => tiktok_business.api_match(f) }, { res, mode => distilled.json_body<GetBcTransactionResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail tiktok_business.api_error(found.id, failure)
@@ -2411,6 +2507,7 @@ pub fn get_campaign_gmv_max_session(req: GetCampaignGmvMaxSessionRequest) -> Get
     distilled.push_query(mut target, "session_ids", distilled.encode(req.session_ids))
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "TiktokBusiness.GetCampaignGmvMaxSession", method: "TiktokBusiness/GetCampaignGmvMaxSession", system: "tiktok-business-api", attributes: [("url.template", .Str("/campaign/gmv_max/session/get/"))] })
+    if distilled.Telemetry.verbose() { op.tell([("advertiser_id", distilled.to_value(req.advertiser_id)), ("session_ids", distilled.to_value(req.session_ids))], [], [], []) }
     match move distilled.execute(op, to, call, { f => tiktok_business.api_match(f) }, { res, mode => distilled.json_body<GetCampaignGmvMaxSessionResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail tiktok_business.api_error(found.id, failure)
@@ -2436,6 +2533,7 @@ pub fn get_catalog(req: GetCatalogRequest) -> GetCatalogResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "TiktokBusiness.GetCatalog", method: "TiktokBusiness/GetCatalog", system: "tiktok-business-api", attributes: [("url.template", .Str("/catalog/get/"))] })
+    if distilled.Telemetry.verbose() { op.tell([("catalog_id", distilled.told(req.catalog_id)), ("bc_id", distilled.to_value(req.bc_id)), ("page", distilled.told(req.page)), ("page_size", distilled.told(req.page_size))], [], [], []) }
     match move distilled.execute(op, to, call, { f => tiktok_business.api_match(f) }, { res, mode => distilled.json_body<GetCatalogResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail tiktok_business.api_error(found.id, failure)
@@ -2452,6 +2550,7 @@ pub fn get_catalog_available_country(req: GetCatalogAvailableCountryRequest) -> 
     distilled.push_query(mut target, "bc_id", req.bc_id)
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "TiktokBusiness.GetCatalogAvailableCountry", method: "TiktokBusiness/GetCatalogAvailableCountry", system: "tiktok-business-api", attributes: [("url.template", .Str("/catalog/available_country/get/"))] })
+    if distilled.Telemetry.verbose() { op.tell([("bc_id", distilled.to_value(req.bc_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => tiktok_business.api_match(f) }, { res, mode => distilled.json_body<GetCatalogAvailableCountryResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail tiktok_business.api_error(found.id, failure)
@@ -2469,6 +2568,7 @@ pub fn get_catalog_eventsource_bind(req: GetCatalogEventsourceBindRequest) -> Ge
     distilled.push_query(mut target, "bc_id", req.bc_id)
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "TiktokBusiness.GetCatalogEventsourceBind", method: "TiktokBusiness/GetCatalogEventsourceBind", system: "tiktok-business-api", attributes: [("url.template", .Str("/catalog/eventsource_bind/get/"))] })
+    if distilled.Telemetry.verbose() { op.tell([("catalog_id", distilled.to_value(req.catalog_id)), ("bc_id", distilled.to_value(req.bc_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => tiktok_business.api_match(f) }, { res, mode => distilled.json_body<GetCatalogEventsourceBindResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail tiktok_business.api_error(found.id, failure)
@@ -2489,6 +2589,7 @@ pub fn get_catalog_feed(req: GetCatalogFeedRequest) -> GetCatalogFeedResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "TiktokBusiness.GetCatalogFeed", method: "TiktokBusiness/GetCatalogFeed", system: "tiktok-business-api", attributes: [("url.template", .Str("/catalog/feed/get/"))] })
+    if distilled.Telemetry.verbose() { op.tell([("bc_id", distilled.to_value(req.bc_id)), ("catalog_id", distilled.to_value(req.catalog_id)), ("feed_id", distilled.told(req.feed_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => tiktok_business.api_match(f) }, { res, mode => distilled.json_body<GetCatalogFeedResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail tiktok_business.api_error(found.id, failure)
@@ -2506,6 +2607,7 @@ pub fn get_catalog_lexicon(req: GetCatalogLexiconRequest) -> GetCatalogLexiconRe
     distilled.push_query(mut target, "bc_id", req.bc_id)
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "TiktokBusiness.GetCatalogLexicon", method: "TiktokBusiness/GetCatalogLexicon", system: "tiktok-business-api", attributes: [("url.template", .Str("/catalog/lexicon/get/"))] })
+    if distilled.Telemetry.verbose() { op.tell([("catalog_id", distilled.to_value(req.catalog_id)), ("bc_id", distilled.to_value(req.bc_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => tiktok_business.api_match(f) }, { res, mode => distilled.json_body<GetCatalogLexiconResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail tiktok_business.api_error(found.id, failure)
@@ -2521,6 +2623,7 @@ pub fn get_catalog_location_currency(req: GetCatalogLocationCurrencyRequest) -> 
     let target: str = "/catalog/location_currency/get/"
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "TiktokBusiness.GetCatalogLocationCurrency", method: "TiktokBusiness/GetCatalogLocationCurrency", system: "tiktok-business-api", attributes: [("url.template", .Str("/catalog/location_currency/get/"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => tiktok_business.api_match(f) }, { res, mode => distilled.json_body<GetCatalogLocationCurrencyResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail tiktok_business.api_error(found.id, failure)
@@ -2544,6 +2647,7 @@ pub fn get_catalog_set(req: GetCatalogSetRequest) -> GetCatalogSetResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "TiktokBusiness.GetCatalogSet", method: "TiktokBusiness/GetCatalogSet", system: "tiktok-business-api", attributes: [("url.template", .Str("/catalog/set/get/"))] })
+    if distilled.Telemetry.verbose() { op.tell([("catalog_id", distilled.to_value(req.catalog_id)), ("bc_id", distilled.to_value(req.bc_id)), ("product_set_id", distilled.told(req.product_set_id)), ("return_product_count", distilled.told(req.return_product_count))], [], [], []) }
     match move distilled.execute(op, to, call, { f => tiktok_business.api_match(f) }, { res, mode => distilled.json_body<GetCatalogSetResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail tiktok_business.api_error(found.id, failure)
@@ -2568,6 +2672,7 @@ pub fn get_catalog_set_product(req: GetCatalogSetProductRequest) -> GetCatalogSe
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "TiktokBusiness.GetCatalogSetProduct", method: "TiktokBusiness/GetCatalogSetProduct", system: "tiktok-business-api", attributes: [("url.template", .Str("/catalog/set/product/get/"))] })
+    if distilled.Telemetry.verbose() { op.tell([("bc_id", distilled.to_value(req.bc_id)), ("catalog_id", distilled.to_value(req.catalog_id)), ("product_set_id", distilled.to_value(req.product_set_id)), ("page", distilled.told(req.page)), ("page_size", distilled.told(req.page_size))], [], [], []) }
     match move distilled.execute(op, to, call, { f => tiktok_business.api_match(f) }, { res, mode => distilled.json_body<GetCatalogSetProductResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail tiktok_business.api_error(found.id, failure)
@@ -2592,6 +2697,7 @@ pub fn get_catalog_video(req: GetCatalogVideoRequest) -> GetCatalogVideoResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "TiktokBusiness.GetCatalogVideo", method: "TiktokBusiness/GetCatalogVideo", system: "tiktok-business-api", attributes: [("url.template", .Str("/catalog/video/get/"))] })
+    if distilled.Telemetry.verbose() { op.tell([("bc_id", distilled.to_value(req.bc_id)), ("catalog_id", distilled.to_value(req.catalog_id)), ("catalog_video_ids", distilled.told(req.catalog_video_ids)), ("page", distilled.told(req.page)), ("page_size", distilled.told(req.page_size))], [], [], []) }
     match move distilled.execute(op, to, call, { f => tiktok_business.api_match(f) }, { res, mode => distilled.json_body<GetCatalogVideoResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail tiktok_business.api_error(found.id, failure)
@@ -2609,6 +2715,7 @@ pub fn get_creative_portfolio(req: GetCreativePortfolioRequest) -> GetCreativePo
     distilled.push_query(mut target, "creative_portfolio_id", req.creative_portfolio_id)
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "TiktokBusiness.GetCreativePortfolio", method: "TiktokBusiness/GetCreativePortfolio", system: "tiktok-business-api", attributes: [("url.template", .Str("/creative/portfolio/get/"))] })
+    if distilled.Telemetry.verbose() { op.tell([("advertiser_id", distilled.to_value(req.advertiser_id)), ("creative_portfolio_id", distilled.to_value(req.creative_portfolio_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => tiktok_business.api_match(f) }, { res, mode => distilled.json_body<GetCreativePortfolioResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail tiktok_business.api_error(found.id, failure)
@@ -2629,6 +2736,7 @@ pub fn get_dmp_custom_audience(req: GetDmpCustomAudienceRequest) -> GetDmpCustom
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "TiktokBusiness.GetDmpCustomAudience", method: "TiktokBusiness/GetDmpCustomAudience", system: "tiktok-business-api", attributes: [("url.template", .Str("/dmp/custom_audience/get/"))] })
+    if distilled.Telemetry.verbose() { op.tell([("advertiser_id", distilled.to_value(req.advertiser_id)), ("custom_audience_ids", distilled.to_value(req.custom_audience_ids)), ("history_size", distilled.told(req.history_size))], [], [], []) }
     match move distilled.execute(op, to, call, { f => tiktok_business.api_match(f) }, { res, mode => distilled.json_body<GetDmpCustomAudienceResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail tiktok_business.api_error(found.id, failure)
@@ -2647,6 +2755,7 @@ pub fn get_gmv_max_exclusive_authorization(req: GetGmvMaxExclusiveAuthorizationR
     distilled.push_query(mut target, "store_authorized_bc_id", req.store_authorized_bc_id)
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "TiktokBusiness.GetGmvMaxExclusiveAuthorization", method: "TiktokBusiness/GetGmvMaxExclusiveAuthorization", system: "tiktok-business-api", attributes: [("url.template", .Str("/gmv_max/exclusive_authorization/get/"))] })
+    if distilled.Telemetry.verbose() { op.tell([("advertiser_id", distilled.to_value(req.advertiser_id)), ("store_id", distilled.to_value(req.store_id)), ("store_authorized_bc_id", distilled.to_value(req.store_authorized_bc_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => tiktok_business.api_match(f) }, { res, mode => distilled.json_body<GetGmvMaxExclusiveAuthorizationResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail tiktok_business.api_error(found.id, failure)
@@ -2665,6 +2774,7 @@ pub fn get_gmv_max_identity(req: GetGmvMaxIdentityRequest) -> GetGmvMaxIdentityR
     distilled.push_query(mut target, "store_authorized_bc_id", req.store_authorized_bc_id)
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "TiktokBusiness.GetGmvMaxIdentity", method: "TiktokBusiness/GetGmvMaxIdentity", system: "tiktok-business-api", attributes: [("url.template", .Str("/gmv_max/identity/get/"))] })
+    if distilled.Telemetry.verbose() { op.tell([("advertiser_id", distilled.to_value(req.advertiser_id)), ("store_id", distilled.to_value(req.store_id)), ("store_authorized_bc_id", distilled.to_value(req.store_authorized_bc_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => tiktok_business.api_match(f) }, { res, mode => distilled.json_body<GetGmvMaxIdentityResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail tiktok_business.api_error(found.id, failure)
@@ -2707,6 +2817,7 @@ pub fn get_gmv_max_report(req: GetGmvMaxReportRequest) -> GetGmvMaxReportRespons
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "TiktokBusiness.GetGmvMaxReport", method: "TiktokBusiness/GetGmvMaxReport", system: "tiktok-business-api", attributes: [("url.template", .Str("/gmv_max/report/get/"))] })
+    if distilled.Telemetry.verbose() { op.tell([("advertiser_id", distilled.to_value(req.advertiser_id)), ("store_ids", distilled.to_value(req.store_ids)), ("dimensions", distilled.to_value(req.dimensions)), ("metrics", distilled.to_value(req.metrics)), ("enable_total_metrics", distilled.told(req.enable_total_metrics)), ("start_date", distilled.to_value(req.start_date)), ("end_date", distilled.to_value(req.end_date)), ("filtering", distilled.told(req.filtering)), ("sort_field", distilled.told(req.sort_field)), ("sort_type", distilled.told(req.sort_type)), ("page", distilled.told(req.page)), ("page_size", distilled.told(req.page_size)), ("context_info", distilled.told(req.context_info))], [], [], []) }
     match move distilled.execute(op, to, call, { f => tiktok_business.api_match(f) }, { res, mode => distilled.json_body<GetGmvMaxReportResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail tiktok_business.api_error(found.id, failure)
@@ -2752,6 +2863,7 @@ pub fn get_gmv_max_video(req: GetGmvMaxVideoRequest) -> GetGmvMaxVideoResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "TiktokBusiness.GetGmvMaxVideo", method: "TiktokBusiness/GetGmvMaxVideo", system: "tiktok-business-api", attributes: [("url.template", .Str("/gmv_max/video/get/"))] })
+    if distilled.Telemetry.verbose() { op.tell([("advertiser_id", distilled.to_value(req.advertiser_id)), ("store_id", distilled.to_value(req.store_id)), ("store_authorized_bc_id", distilled.to_value(req.store_authorized_bc_id)), ("spu_id_list", distilled.told(req.spu_id_list)), ("identity_list", distilled.told(req.identity_list)), ("need_auth_code_video", distilled.told(req.need_auth_code_video)), ("page", distilled.told(req.page)), ("page_size", distilled.told(req.page_size)), ("custom_posts_eligible", distilled.told(req.custom_posts_eligible)), ("sort_field", distilled.told(req.sort_field)), ("sort_type", distilled.told(req.sort_type)), ("keyword", distilled.told(req.keyword))], [], [], []) }
     match move distilled.execute(op, to, call, { f => tiktok_business.api_match(f) }, { res, mode => distilled.json_body<GetGmvMaxVideoResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail tiktok_business.api_error(found.id, failure)
@@ -2776,6 +2888,7 @@ pub fn get_offline(req: GetOfflineRequest) -> GetOfflineResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "TiktokBusiness.GetOffline", method: "TiktokBusiness/GetOffline", system: "tiktok-business-api", attributes: [("url.template", .Str("/offline/get/"))] })
+    if distilled.Telemetry.verbose() { op.tell([("advertiser_id", distilled.told(req.advertiser_id)), ("event_set_ids", distilled.told(req.event_set_ids)), ("name", distilled.told(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => tiktok_business.api_match(f) }, { res, mode => distilled.json_body<GetOfflineResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail tiktok_business.api_error(found.id, failure)
@@ -2793,6 +2906,7 @@ pub fn get_optimizer_rule(req: GetOptimizerRuleRequest) -> GetOptimizerRuleRespo
     distilled.push_query(mut target, "rule_ids", distilled.encode(req.rule_ids))
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "TiktokBusiness.GetOptimizerRule", method: "TiktokBusiness/GetOptimizerRule", system: "tiktok-business-api", attributes: [("url.template", .Str("/optimizer/rule/get/"))] })
+    if distilled.Telemetry.verbose() { op.tell([("advertiser_id", distilled.to_value(req.advertiser_id)), ("rule_ids", distilled.to_value(req.rule_ids))], [], [], []) }
     match move distilled.execute(op, to, call, { f => tiktok_business.api_match(f) }, { res, mode => distilled.json_body<GetOptimizerRuleResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail tiktok_business.api_error(found.id, failure)
@@ -2813,6 +2927,7 @@ pub fn get_optimizer_rule_result(req: GetOptimizerRuleResultRequest) -> GetOptim
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "TiktokBusiness.GetOptimizerRuleResult", method: "TiktokBusiness/GetOptimizerRuleResult", system: "tiktok-business-api", attributes: [("url.template", .Str("/optimizer/rule/result/get/"))] })
+    if distilled.Telemetry.verbose() { op.tell([("advertiser_id", distilled.to_value(req.advertiser_id)), ("result_detail", distilled.to_value(req.result_detail)), ("lang", distilled.told(req.lang))], [], [], []) }
     match move distilled.execute(op, to, call, { f => tiktok_business.api_match(f) }, { res, mode => distilled.json_body<GetOptimizerRuleResultResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail tiktok_business.api_error(found.id, failure)
@@ -2829,6 +2944,7 @@ pub fn get_pangle_audience_package(req: GetPangleAudiencePackageRequest) -> GetP
     distilled.push_query(mut target, "advertiser_id", req.advertiser_id)
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "TiktokBusiness.GetPangleAudiencePackage", method: "TiktokBusiness/GetPangleAudiencePackage", system: "tiktok-business-api", attributes: [("url.template", .Str("/pangle_audience_package/get/"))] })
+    if distilled.Telemetry.verbose() { op.tell([("advertiser_id", distilled.to_value(req.advertiser_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => tiktok_business.api_match(f) }, { res, mode => distilled.json_body<GetPangleAudiencePackageResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail tiktok_business.api_error(found.id, failure)
@@ -2866,6 +2982,7 @@ pub fn get_playable(req: GetPlayableRequest) -> GetPlayableResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "TiktokBusiness.GetPlayable", method: "TiktokBusiness/GetPlayable", system: "tiktok-business-api", attributes: [("url.template", .Str("/playable/get/"))] })
+    if distilled.Telemetry.verbose() { op.tell([("advertiser_id", distilled.to_value(req.advertiser_id)), ("playable_id", distilled.told(req.playable_id)), ("playable_url", distilled.told(req.playable_url)), ("playable_name", distilled.told(req.playable_name)), ("status", distilled.told(req.status)), ("operation_status", distilled.told(req.operation_status)), ("page", distilled.told(req.page)), ("page_size", distilled.told(req.page_size))], [], [], []) }
     match move distilled.execute(op, to, call, { f => tiktok_business.api_match(f) }, { res, mode => distilled.json_body<GetPlayableResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail tiktok_business.api_error(found.id, failure)
@@ -2936,6 +3053,7 @@ pub fn get_report_integrated(req: GetReportIntegratedRequest) -> GetReportIntegr
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "TiktokBusiness.GetReportIntegrated", method: "TiktokBusiness/GetReportIntegrated", system: "tiktok-business-api", attributes: [("url.template", .Str("/report/integrated/get/"))] })
+    if distilled.Telemetry.verbose() { op.tell([("page", distilled.told(req.page)), ("page_size", distilled.told(req.page_size)), ("enable_total_metrics", distilled.told(req.enable_total_metrics)), ("multi_adv_report_in_utc_time", distilled.told(req.multi_adv_report_in_utc_time)), ("query_mode", distilled.told(req.query_mode)), ("advertiser_id", distilled.told(req.advertiser_id)), ("advertiser_ids", distilled.told(req.advertiser_ids)), ("bc_id", distilled.told(req.bc_id)), ("service_type", distilled.told(req.service_type)), ("report_type", distilled.to_value(req.report_type)), ("data_level", distilled.told(req.data_level)), ("dimensions", distilled.told(req.dimensions)), ("metrics", distilled.told(req.metrics)), ("start_date", distilled.told(req.start_date)), ("end_date", distilled.told(req.end_date)), ("query_lifetime", distilled.told(req.query_lifetime)), ("order_field", distilled.told(req.order_field)), ("order_type", distilled.told(req.order_type)), ("filtering", distilled.told(req.filtering))], [], [], []) }
     match move distilled.execute(op, to, call, { f => tiktok_business.api_match(f) }, { res, mode => distilled.json_body<GetReportIntegratedResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail tiktok_business.api_error(found.id, failure)
@@ -2963,6 +3081,7 @@ pub fn get_smart_plus_ad(req: GetSmartPlusAdRequest) -> GetSmartPlusAdResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "TiktokBusiness.GetSmartPlusAd", method: "TiktokBusiness/GetSmartPlusAd", system: "tiktok-business-api", attributes: [("url.template", .Str("/smart_plus/ad/get/"))] })
+    if distilled.Telemetry.verbose() { op.tell([("advertiser_id", distilled.to_value(req.advertiser_id)), ("filtering", distilled.told(req.filtering)), ("page", distilled.told(req.page)), ("page_size", distilled.told(req.page_size)), ("fields", distilled.told(req.fields))], [], [], []) }
     match move distilled.execute(op, to, call, { f => tiktok_business.api_match(f) }, { res, mode => distilled.json_body<GetSmartPlusAdResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail tiktok_business.api_error(found.id, failure)
@@ -2990,6 +3109,7 @@ pub fn get_smart_plus_adgroup(req: GetSmartPlusAdgroupRequest) -> GetSmartPlusAd
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "TiktokBusiness.GetSmartPlusAdgroup", method: "TiktokBusiness/GetSmartPlusAdgroup", system: "tiktok-business-api", attributes: [("url.template", .Str("/smart_plus/adgroup/get/"))] })
+    if distilled.Telemetry.verbose() { op.tell([("advertiser_id", distilled.to_value(req.advertiser_id)), ("filtering", distilled.told(req.filtering)), ("page", distilled.told(req.page)), ("page_size", distilled.told(req.page_size)), ("fields", distilled.told(req.fields))], [], [], []) }
     match move distilled.execute(op, to, call, { f => tiktok_business.api_match(f) }, { res, mode => distilled.json_body<GetSmartPlusAdgroupResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail tiktok_business.api_error(found.id, failure)
@@ -3017,6 +3137,7 @@ pub fn get_smart_plus_campaign(req: GetSmartPlusCampaignRequest) -> GetSmartPlus
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "TiktokBusiness.GetSmartPlusCampaign", method: "TiktokBusiness/GetSmartPlusCampaign", system: "tiktok-business-api", attributes: [("url.template", .Str("/smart_plus/campaign/get/"))] })
+    if distilled.Telemetry.verbose() { op.tell([("advertiser_id", distilled.to_value(req.advertiser_id)), ("fields", distilled.told(req.fields)), ("filtering", distilled.told(req.filtering)), ("page", distilled.told(req.page)), ("page_size", distilled.told(req.page_size))], [], [], []) }
     match move distilled.execute(op, to, call, { f => tiktok_business.api_match(f) }, { res, mode => distilled.json_body<GetSmartPlusCampaignResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail tiktok_business.api_error(found.id, failure)
@@ -3036,6 +3157,7 @@ pub fn get_term(req: GetTermRequest) -> GetTermResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "TiktokBusiness.GetTerm", method: "TiktokBusiness/GetTerm", system: "tiktok-business-api", attributes: [("url.template", .Str("/term/get/"))] })
+    if distilled.Telemetry.verbose() { op.tell([("advertiser_id", distilled.to_value(req.advertiser_id)), ("term_type", distilled.to_value(req.term_type)), ("lang", distilled.told(req.lang))], [], [], []) }
     match move distilled.execute(op, to, call, { f => tiktok_business.api_match(f) }, { res, mode => distilled.json_body<GetTermResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail tiktok_business.api_error(found.id, failure)
@@ -3062,6 +3184,7 @@ pub fn get_tool_contextual_tag(req: GetToolContextualTagRequest) -> GetToolConte
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "TiktokBusiness.GetToolContextualTag", method: "TiktokBusiness/GetToolContextualTag", system: "tiktok-business-api", attributes: [("url.template", .Str("/tool/contextual_tag/get/"))] })
+    if distilled.Telemetry.verbose() { op.tell([("advertiser_id", distilled.to_value(req.advertiser_id)), ("objective_type", distilled.to_value(req.objective_type)), ("region_codes", distilled.told(req.region_codes)), ("brand_safety_type", distilled.told(req.brand_safety_type)), ("rf_campaign_type", distilled.told(req.rf_campaign_type))], [], [], []) }
     match move distilled.execute(op, to, call, { f => tiktok_business.api_match(f) }, { res, mode => distilled.json_body<GetToolContextualTagResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail tiktok_business.api_error(found.id, failure)
@@ -3079,6 +3202,7 @@ pub fn get_tool_hashtag(req: GetToolHashtagRequest) -> GetToolHashtagResponse
     distilled.push_query(mut target, "keyword_ids", distilled.encode(req.keyword_ids))
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "TiktokBusiness.GetToolHashtag", method: "TiktokBusiness/GetToolHashtag", system: "tiktok-business-api", attributes: [("url.template", .Str("/tool/hashtag/get/"))] })
+    if distilled.Telemetry.verbose() { op.tell([("advertiser_id", distilled.to_value(req.advertiser_id)), ("keyword_ids", distilled.to_value(req.keyword_ids))], [], [], []) }
     match move distilled.execute(op, to, call, { f => tiktok_business.api_match(f) }, { res, mode => distilled.json_body<GetToolHashtagResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail tiktok_business.api_error(found.id, failure)
@@ -3101,6 +3225,7 @@ pub fn get_tool_interest_keyword(req: GetToolInterestKeywordRequest) -> GetToolI
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "TiktokBusiness.GetToolInterestKeyword", method: "TiktokBusiness/GetToolInterestKeyword", system: "tiktok-business-api", attributes: [("url.template", .Str("/tool/interest_keyword/get/"))] })
+    if distilled.Telemetry.verbose() { op.tell([("advertiser_id", distilled.to_value(req.advertiser_id)), ("filtering", distilled.told(req.filtering)), ("keyword_query", distilled.told(req.keyword_query))], [], [], []) }
     match move distilled.execute(op, to, call, { f => tiktok_business.api_match(f) }, { res, mode => distilled.json_body<GetToolInterestKeywordResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail tiktok_business.api_error(found.id, failure)
@@ -3126,6 +3251,7 @@ pub fn gmv_max_bid_recommend(req: GmvMaxBidRecommendRequest) -> GmvMaxBidRecomme
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "TiktokBusiness.GmvMaxBidRecommend", method: "TiktokBusiness/GmvMaxBidRecommend", system: "tiktok-business-api", attributes: [("url.template", .Str("/gmv_max/bid/recommend/"))] })
+    if distilled.Telemetry.verbose() { op.tell([("advertiser_id", distilled.to_value(req.advertiser_id)), ("store_id", distilled.to_value(req.store_id)), ("shopping_ads_type", distilled.to_value(req.shopping_ads_type)), ("optimization_goal", distilled.to_value(req.optimization_goal)), ("item_group_ids", distilled.told(req.item_group_ids)), ("identity_id", distilled.told(req.identity_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => tiktok_business.api_match(f) }, { res, mode => distilled.json_body<GmvMaxBidRecommendResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail tiktok_business.api_error(found.id, failure)
@@ -3144,6 +3270,7 @@ pub fn gmv_max_custom_anchor_video_list_get(req: GmvMaxCustomAnchorVideoListGetR
     distilled.push_query(mut target, "custom_anchor_video_list", distilled.encode(req.custom_anchor_video_list))
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "TiktokBusiness.GmvMaxCustomAnchorVideoListGet", method: "TiktokBusiness/GmvMaxCustomAnchorVideoListGet", system: "tiktok-business-api", attributes: [("url.template", .Str("/gmv_max/custom_anchor_video_list/get/"))] })
+    if distilled.Telemetry.verbose() { op.tell([("advertiser_id", distilled.to_value(req.advertiser_id)), ("campaign_custom_anchor_video_id", distilled.to_value(req.campaign_custom_anchor_video_id)), ("custom_anchor_video_list", distilled.to_value(req.custom_anchor_video_list))], [], [], []) }
     match move distilled.execute(op, to, call, { f => tiktok_business.api_match(f) }, { res, mode => distilled.json_body<GmvMaxCustomAnchorVideoListGetResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail tiktok_business.api_error(found.id, failure)
@@ -3167,6 +3294,7 @@ pub fn hide_business_comment(req: HideBusinessCommentRequest) -> HideBusinessCom
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "TiktokBusiness.HideBusinessComment", method: "TiktokBusiness/HideBusinessComment", system: "tiktok-business-api", attributes: [("url.template", .Str("/business/comment/hide/"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => tiktok_business.api_match(f) }, { res, mode => distilled.json_body<HideBusinessCommentResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail tiktok_business.api_error(found.id, failure)
@@ -3194,6 +3322,7 @@ pub fn invite_bc_member(req: InviteBcMemberRequest) -> InviteBcMemberResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "TiktokBusiness.InviteBcMember", method: "TiktokBusiness/InviteBcMember", system: "tiktok-business-api", attributes: [("url.template", .Str("/bc/member/invite/"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => tiktok_business.api_match(f) }, { res, mode => distilled.json_body<InviteBcMemberResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail tiktok_business.api_error(found.id, failure)
@@ -3216,6 +3345,7 @@ pub fn like_business_comment(req: LikeBusinessCommentRequest) -> LikeBusinessCom
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "TiktokBusiness.LikeBusinessComment", method: "TiktokBusiness/LikeBusinessComment", system: "tiktok-business-api", attributes: [("url.template", .Str("/business/comment/like/"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => tiktok_business.api_match(f) }, { res, mode => distilled.json_body<LikeBusinessCommentResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail tiktok_business.api_error(found.id, failure)
@@ -3234,6 +3364,7 @@ pub fn list_app(req: ListAppRequest) -> ListAppResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "TiktokBusiness.ListApp", method: "TiktokBusiness/ListApp", system: "tiktok-business-api", attributes: [("url.template", .Str("/app/list/"))] })
+    if distilled.Telemetry.verbose() { op.tell([("advertiser_id", distilled.to_value(req.advertiser_id)), ("app_platform_ids", distilled.told(req.app_platform_ids))], [], [], []) }
     match move distilled.execute(op, to, call, { f => tiktok_business.api_match(f) }, { res, mode => distilled.json_body<ListAppResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail tiktok_business.api_error(found.id, failure)
@@ -3259,6 +3390,7 @@ pub fn list_bc_asset_group(req: ListBcAssetGroupRequest) -> ListBcAssetGroupResp
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "TiktokBusiness.ListBcAssetGroup", method: "TiktokBusiness/ListBcAssetGroup", system: "tiktok-business-api", attributes: [("url.template", .Str("/bc/asset_group/list/"))] })
+    if distilled.Telemetry.verbose() { op.tell([("bc_id", distilled.to_value(req.bc_id)), ("filtering", distilled.told(req.filtering)), ("page", distilled.told(req.page)), ("page_size", distilled.told(req.page_size))], [], [], []) }
     match move distilled.execute(op, to, call, { f => tiktok_business.api_match(f) }, { res, mode => distilled.json_body<ListBcAssetGroupResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail tiktok_business.api_error(found.id, failure)
@@ -3278,6 +3410,7 @@ pub fn list_blockedword(req: ListBlockedwordRequest) -> ListBlockedwordResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "TiktokBusiness.ListBlockedword", method: "TiktokBusiness/ListBlockedword", system: "tiktok-business-api", attributes: [("url.template", .Str("/blockedword/list/"))] })
+    if distilled.Telemetry.verbose() { op.tell([("advertiser_id", distilled.to_value(req.advertiser_id)), ("page_info", distilled.told(req.page_info))], [], [], []) }
     match move distilled.execute(op, to, call, { f => tiktok_business.api_match(f) }, { res, mode => distilled.json_body<ListBlockedwordResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail tiktok_business.api_error(found.id, failure)
@@ -3310,6 +3443,7 @@ pub fn list_business_comment_replies(req: ListBusinessCommentRepliesRequest) -> 
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "TiktokBusiness.ListBusinessCommentReplies", method: "TiktokBusiness/ListBusinessCommentReplies", system: "tiktok-business-api", attributes: [("url.template", .Str("/business/comment/reply/list/"))] })
+    if distilled.Telemetry.verbose() { op.tell([("business_id", distilled.to_value(req.business_id)), ("video_id", distilled.to_value(req.video_id)), ("comment_id", distilled.to_value(req.comment_id)), ("status", distilled.told(req.status)), ("sort_field", distilled.told(req.sort_field)), ("sort_order", distilled.told(req.sort_order)), ("cursor", distilled.told(req.cursor)), ("max_count", distilled.told(req.max_count))], [], [], []) }
     match move distilled.execute(op, to, call, { f => tiktok_business.api_match(f) }, { res, mode => distilled.json_body<ListBusinessCommentRepliesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail tiktok_business.api_error(found.id, failure)
@@ -3347,6 +3481,7 @@ pub fn list_business_comments(req: ListBusinessCommentsRequest) -> ListBusinessC
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "TiktokBusiness.ListBusinessComments", method: "TiktokBusiness/ListBusinessComments", system: "tiktok-business-api", attributes: [("url.template", .Str("/business/comment/list/"))] })
+    if distilled.Telemetry.verbose() { op.tell([("business_id", distilled.to_value(req.business_id)), ("video_id", distilled.to_value(req.video_id)), ("comment_ids", distilled.told(req.comment_ids)), ("include_replies", distilled.told(req.include_replies)), ("status", distilled.told(req.status)), ("sort_field", distilled.told(req.sort_field)), ("sort_order", distilled.told(req.sort_order)), ("cursor", distilled.told(req.cursor)), ("max_count", distilled.told(req.max_count))], [], [], []) }
     match move distilled.execute(op, to, call, { f => tiktok_business.api_match(f) }, { res, mode => distilled.json_body<ListBusinessCommentsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail tiktok_business.api_error(found.id, failure)
@@ -3364,6 +3499,7 @@ pub fn list_campaign_gmv_max_session(req: ListCampaignGmvMaxSessionRequest) -> L
     distilled.push_query(mut target, "advertiser_id", req.advertiser_id)
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "TiktokBusiness.ListCampaignGmvMaxSession", method: "TiktokBusiness/ListCampaignGmvMaxSession", system: "tiktok-business-api", attributes: [("url.template", .Str("/campaign/gmv_max/session/list/"))] })
+    if distilled.Telemetry.verbose() { op.tell([("campaign_id", distilled.to_value(req.campaign_id)), ("advertiser_id", distilled.to_value(req.advertiser_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => tiktok_business.api_match(f) }, { res, mode => distilled.json_body<ListCampaignGmvMaxSessionResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail tiktok_business.api_error(found.id, failure)
@@ -3402,6 +3538,7 @@ pub fn list_comment(req: ListCommentRequest) -> ListCommentResponse
     distilled.push_query(mut target, "search_value", req.search_value)
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "TiktokBusiness.ListComment", method: "TiktokBusiness/ListComment", system: "tiktok-business-api", attributes: [("url.template", .Str("/comment/list/"))] })
+    if distilled.Telemetry.verbose() { op.tell([("advertiser_id", distilled.to_value(req.advertiser_id)), ("start_time", distilled.to_value(req.start_time)), ("end_time", distilled.to_value(req.end_time)), ("sort_field", distilled.told(req.sort_field)), ("sort_type", distilled.told(req.sort_type)), ("page", distilled.told(req.page)), ("page_size", distilled.told(req.page_size)), ("comment_type", distilled.told(req.comment_type)), ("comment_status", distilled.told(req.comment_status)), ("search_field", distilled.to_value(req.search_field)), ("search_value", distilled.to_value(req.search_value))], [], [], []) }
     match move distilled.execute(op, to, call, { f => tiktok_business.api_match(f) }, { res, mode => distilled.json_body<ListCommentResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail tiktok_business.api_error(found.id, failure)
@@ -3427,6 +3564,7 @@ pub fn list_creative_portfolio(req: ListCreativePortfolioRequest) -> ListCreativ
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "TiktokBusiness.ListCreativePortfolio", method: "TiktokBusiness/ListCreativePortfolio", system: "tiktok-business-api", attributes: [("url.template", .Str("/creative/portfolio/list/"))] })
+    if distilled.Telemetry.verbose() { op.tell([("advertiser_id", distilled.to_value(req.advertiser_id)), ("filtering", distilled.told(req.filtering)), ("page", distilled.told(req.page)), ("page_size", distilled.told(req.page_size))], [], [], []) }
     match move distilled.execute(op, to, call, { f => tiktok_business.api_match(f) }, { res, mode => distilled.json_body<ListCreativePortfolioResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail tiktok_business.api_error(found.id, failure)
@@ -3453,6 +3591,7 @@ pub fn list_discovery_trending(req: ListDiscoveryTrendingRequest) -> ListDiscove
     distilled.push_query(mut target, "advertiser_id", req.advertiser_id)
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "TiktokBusiness.ListDiscoveryTrending", method: "TiktokBusiness/ListDiscoveryTrending", system: "tiktok-business-api", attributes: [("url.template", .Str("/discovery/trending_list/"))] })
+    if distilled.Telemetry.verbose() { op.tell([("discovery_type", distilled.to_value(req.discovery_type)), ("country_code", distilled.told(req.country_code)), ("category_name", distilled.told(req.category_name)), ("date_range", distilled.told(req.date_range)), ("advertiser_id", distilled.to_value(req.advertiser_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => tiktok_business.api_match(f) }, { res, mode => distilled.json_body<ListDiscoveryTrendingResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail tiktok_business.api_error(found.id, failure)
@@ -3478,6 +3617,7 @@ pub fn list_dmp_custom_audience(req: ListDmpCustomAudienceRequest) -> ListDmpCus
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "TiktokBusiness.ListDmpCustomAudience", method: "TiktokBusiness/ListDmpCustomAudience", system: "tiktok-business-api", attributes: [("url.template", .Str("/dmp/custom_audience/list/"))] })
+    if distilled.Telemetry.verbose() { op.tell([("advertiser_id", distilled.to_value(req.advertiser_id)), ("custom_audience_ids", distilled.told(req.custom_audience_ids)), ("page", distilled.told(req.page)), ("page_size", distilled.told(req.page_size))], [], [], []) }
     match move distilled.execute(op, to, call, { f => tiktok_business.api_match(f) }, { res, mode => distilled.json_body<ListDmpCustomAudienceResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail tiktok_business.api_error(found.id, failure)
@@ -3503,6 +3643,7 @@ pub fn list_dmp_saved_audience(req: ListDmpSavedAudienceRequest) -> ListDmpSaved
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "TiktokBusiness.ListDmpSavedAudience", method: "TiktokBusiness/ListDmpSavedAudience", system: "tiktok-business-api", attributes: [("url.template", .Str("/dmp/saved_audience/list/"))] })
+    if distilled.Telemetry.verbose() { op.tell([("advertiser_id", distilled.to_value(req.advertiser_id)), ("saved_audience_ids", distilled.told(req.saved_audience_ids)), ("page", distilled.told(req.page)), ("page_size", distilled.told(req.page_size))], [], [], []) }
     match move distilled.execute(op, to, call, { f => tiktok_business.api_match(f) }, { res, mode => distilled.json_body<ListDmpSavedAudienceResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail tiktok_business.api_error(found.id, failure)
@@ -3522,6 +3663,7 @@ pub fn list_gmv_max_occupied_custom_shop_ads(req: ListGmvMaxOccupiedCustomShopAd
     distilled.push_query(mut target, "occupied_asset_type", req.occupied_asset_type)
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "TiktokBusiness.ListGmvMaxOccupiedCustomShopAds", method: "TiktokBusiness/ListGmvMaxOccupiedCustomShopAds", system: "tiktok-business-api", attributes: [("url.template", .Str("/gmv_max/occupied_custom_shop_ads/list/"))] })
+    if distilled.Telemetry.verbose() { op.tell([("advertiser_id", distilled.to_value(req.advertiser_id)), ("store_id", distilled.to_value(req.store_id)), ("asset_ids", distilled.to_value(req.asset_ids)), ("occupied_asset_type", distilled.to_value(req.occupied_asset_type))], [], [], []) }
     match move distilled.execute(op, to, call, { f => tiktok_business.api_match(f) }, { res, mode => distilled.json_body<ListGmvMaxOccupiedCustomShopAdsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail tiktok_business.api_error(found.id, failure)
@@ -3538,6 +3680,7 @@ pub fn list_gmv_max_store(req: ListGmvMaxStoreRequest) -> ListGmvMaxStoreRespons
     distilled.push_query(mut target, "advertiser_id", req.advertiser_id)
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "TiktokBusiness.ListGmvMaxStore", method: "TiktokBusiness/ListGmvMaxStore", system: "tiktok-business-api", attributes: [("url.template", .Str("/gmv_max/store/list/"))] })
+    if distilled.Telemetry.verbose() { op.tell([("advertiser_id", distilled.to_value(req.advertiser_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => tiktok_business.api_match(f) }, { res, mode => distilled.json_body<ListGmvMaxStoreResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail tiktok_business.api_error(found.id, failure)
@@ -3566,6 +3709,7 @@ pub fn list_optimizer_rule(req: ListOptimizerRuleRequest) -> ListOptimizerRuleRe
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "TiktokBusiness.ListOptimizerRule", method: "TiktokBusiness/ListOptimizerRule", system: "tiktok-business-api", attributes: [("url.template", .Str("/optimizer/rule/list/"))] })
+    if distilled.Telemetry.verbose() { op.tell([("advertiser_id", distilled.to_value(req.advertiser_id)), ("filtering", distilled.told(req.filtering)), ("tzone", distilled.told(req.tzone)), ("page", distilled.told(req.page)), ("page_size", distilled.told(req.page_size))], [], [], []) }
     match move distilled.execute(op, to, call, { f => tiktok_business.api_match(f) }, { res, mode => distilled.json_body<ListOptimizerRuleResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail tiktok_business.api_error(found.id, failure)
@@ -3594,6 +3738,7 @@ pub fn list_optimizer_rule_result(req: ListOptimizerRuleResultRequest) -> ListOp
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "TiktokBusiness.ListOptimizerRuleResult", method: "TiktokBusiness/ListOptimizerRuleResult", system: "tiktok-business-api", attributes: [("url.template", .Str("/optimizer/rule/result/list/"))] })
+    if distilled.Telemetry.verbose() { op.tell([("advertiser_id", distilled.to_value(req.advertiser_id)), ("filtering", distilled.told(req.filtering)), ("lang", distilled.told(req.lang)), ("page", distilled.told(req.page)), ("page_size", distilled.told(req.page_size))], [], [], []) }
     match move distilled.execute(op, to, call, { f => tiktok_business.api_match(f) }, { res, mode => distilled.json_body<ListOptimizerRuleResultResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail tiktok_business.api_error(found.id, failure)
@@ -3631,6 +3776,7 @@ pub fn list_pixel(req: ListPixelRequest) -> ListPixelResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "TiktokBusiness.ListPixel", method: "TiktokBusiness/ListPixel", system: "tiktok-business-api", attributes: [("url.template", .Str("/pixel/list/"))] })
+    if distilled.Telemetry.verbose() { op.tell([("advertiser_id", distilled.to_value(req.advertiser_id)), ("pixel_id", distilled.told(req.pixel_id)), ("code", distilled.told(req.code)), ("name", distilled.told(req.name)), ("order_by", distilled.told(req.order_by)), ("filtering", distilled.told(req.filtering)), ("page", distilled.told(req.page)), ("page_size", distilled.told(req.page_size))], [], [], []) }
     match move distilled.execute(op, to, call, { f => tiktok_business.api_match(f) }, { res, mode => distilled.json_body<ListPixelResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail tiktok_business.api_error(found.id, failure)
@@ -3649,6 +3795,7 @@ pub fn list_tool_targeting(req: ListToolTargetingRequest) -> ListToolTargetingRe
     distilled.push_query(mut target, "scene", req.scene)
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "TiktokBusiness.ListToolTargeting", method: "TiktokBusiness/ListToolTargeting", system: "tiktok-business-api", attributes: [("url.template", .Str("/tool/targeting/list/"))] })
+    if distilled.Telemetry.verbose() { op.tell([("advertiser_id", distilled.to_value(req.advertiser_id)), ("location_ids", distilled.to_value(req.location_ids)), ("scene", distilled.to_value(req.scene))], [], [], []) }
     match move distilled.execute(op, to, call, { f => tiktok_business.api_match(f) }, { res, mode => distilled.json_body<ListToolTargetingResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail tiktok_business.api_error(found.id, failure)
@@ -3672,6 +3819,7 @@ pub fn optimizer_rule_batch_bind(req: OptimizerRuleBatchBindRequest) -> Optimize
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "TiktokBusiness.OptimizerRuleBatchBind", method: "TiktokBusiness/OptimizerRuleBatchBind", system: "tiktok-business-api", attributes: [("url.template", .Str("/optimizer/rule/batch_bind/"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => tiktok_business.api_match(f) }, { res, mode => distilled.json_body<OptimizerRuleBatchBindResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail tiktok_business.api_error(found.id, failure)
@@ -3688,6 +3836,7 @@ pub fn pangle_block_list_get(req: PangleBlockListGetRequest) -> PangleBlockListG
     distilled.push_query(mut target, "advertiser_id", req.advertiser_id)
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "TiktokBusiness.PangleBlockListGet", method: "TiktokBusiness/PangleBlockListGet", system: "tiktok-business-api", attributes: [("url.template", .Str("/pangle_block_list/get/"))] })
+    if distilled.Telemetry.verbose() { op.tell([("advertiser_id", distilled.to_value(req.advertiser_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => tiktok_business.api_match(f) }, { res, mode => distilled.json_body<PangleBlockListGetResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail tiktok_business.api_error(found.id, failure)
@@ -3712,6 +3861,7 @@ pub fn pangle_block_list_update(req: PangleBlockListUpdateRequest) -> PangleBloc
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "TiktokBusiness.PangleBlockListUpdate", method: "TiktokBusiness/PangleBlockListUpdate", system: "tiktok-business-api", attributes: [("url.template", .Str("/pangle_block_list/update/"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => tiktok_business.api_match(f) }, { res, mode => distilled.json_body<PangleBlockListUpdateResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail tiktok_business.api_error(found.id, failure)
@@ -3730,6 +3880,7 @@ pub fn pixel_event_stats(req: PixelEventStatsRequest) -> PixelEventStatsResponse
     distilled.push_query(mut target, "date_range", distilled.encode(req.date_range))
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "TiktokBusiness.PixelEventStats", method: "TiktokBusiness/PixelEventStats", system: "tiktok-business-api", attributes: [("url.template", .Str("/pixel/event/stats/"))] })
+    if distilled.Telemetry.verbose() { op.tell([("advertiser_id", distilled.to_value(req.advertiser_id)), ("pixel_ids", distilled.to_value(req.pixel_ids)), ("date_range", distilled.to_value(req.date_range))], [], [], []) }
     match move distilled.execute(op, to, call, { f => tiktok_business.api_match(f) }, { res, mode => distilled.json_body<PixelEventStatsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail tiktok_business.api_error(found.id, failure)
@@ -3753,6 +3904,7 @@ pub fn playable_save(req: PlayableSaveRequest) -> PlayableSaveResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "TiktokBusiness.PlayableSave", method: "TiktokBusiness/PlayableSave", system: "tiktok-business-api", attributes: [("url.template", .Str("/playable/save/"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => tiktok_business.api_match(f) }, { res, mode => distilled.json_body<PlayableSaveResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail tiktok_business.api_error(found.id, failure)
@@ -3781,6 +3933,7 @@ pub fn post_comment(req: PostCommentRequest) -> PostCommentResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "TiktokBusiness.PostComment", method: "TiktokBusiness/PostComment", system: "tiktok-business-api", attributes: [("url.template", .Str("/comment/post/"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => tiktok_business.api_match(f) }, { res, mode => distilled.json_body<PostCommentResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail tiktok_business.api_error(found.id, failure)
@@ -3798,6 +3951,7 @@ pub fn report_task_check(req: ReportTaskCheckRequest) -> ReportTaskCheckResponse
     distilled.push_query(mut target, "advertiser_id", req.advertiser_id)
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "TiktokBusiness.ReportTaskCheck", method: "TiktokBusiness/ReportTaskCheck", system: "tiktok-business-api", attributes: [("url.template", .Str("/report/task/check/"))] })
+    if distilled.Telemetry.verbose() { op.tell([("task_id", distilled.to_value(req.task_id)), ("advertiser_id", distilled.to_value(req.advertiser_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => tiktok_business.api_match(f) }, { res, mode => distilled.json_body<ReportTaskCheckResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail tiktok_business.api_error(found.id, failure)
@@ -3817,6 +3971,7 @@ pub fn search_region(req: SearchRegionRequest) -> SearchRegionResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "TiktokBusiness.SearchRegion", method: "TiktokBusiness/SearchRegion", system: "tiktok-business-api", attributes: [("url.template", .Str("/search/region/"))] })
+    if distilled.Telemetry.verbose() { op.tell([("advertiser_id", distilled.to_value(req.advertiser_id)), ("language", distilled.told(req.language))], [], [], []) }
     match move distilled.execute(op, to, call, { f => tiktok_business.api_match(f) }, { res, mode => distilled.json_body<SearchRegionResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail tiktok_business.api_error(found.id, failure)
@@ -3848,6 +4003,7 @@ pub fn search_tool_targeting(req: SearchToolTargetingRequest) -> SearchToolTarge
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "TiktokBusiness.SearchToolTargeting", method: "TiktokBusiness/SearchToolTargeting", system: "tiktok-business-api", attributes: [("url.template", .Str("/tool/targeting/search/"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => tiktok_business.api_match(f) }, { res, mode => distilled.json_body<SearchToolTargetingResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail tiktok_business.api_error(found.id, failure)
@@ -3872,6 +4028,7 @@ pub fn share_creative_asset(req: ShareCreativeAssetRequest) -> ShareCreativeAsse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "TiktokBusiness.ShareCreativeAsset", method: "TiktokBusiness/ShareCreativeAsset", system: "tiktok-business-api", attributes: [("url.template", .Str("/creative/asset/share/"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => tiktok_business.api_match(f) }, { res, mode => distilled.json_body<ShareCreativeAssetResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail tiktok_business.api_error(found.id, failure)
@@ -3896,6 +4053,7 @@ pub fn share_dmp_custom_audience(req: ShareDmpCustomAudienceRequest) -> ShareDmp
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "TiktokBusiness.ShareDmpCustomAudience", method: "TiktokBusiness/ShareDmpCustomAudience", system: "tiktok-business-api", attributes: [("url.template", .Str("/dmp/custom_audience/share/"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => tiktok_business.api_match(f) }, { res, mode => distilled.json_body<ShareDmpCustomAudienceResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail tiktok_business.api_error(found.id, failure)
@@ -3919,6 +4077,7 @@ pub fn smart_plus_ad_appeal(req: SmartPlusAdAppealRequest) -> SmartPlusAdAppealR
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "TiktokBusiness.SmartPlusAdAppeal", method: "TiktokBusiness/SmartPlusAdAppeal", system: "tiktok-business-api", attributes: [("url.template", .Str("/smart_plus/ad/appeal/"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => tiktok_business.api_match(f) }, { res, mode => distilled.json_body<SmartPlusAdAppealResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail tiktok_business.api_error(found.id, failure)
@@ -3944,6 +4103,7 @@ pub fn smart_plus_ad_review_info(req: SmartPlusAdReviewInfoRequest) -> SmartPlus
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "TiktokBusiness.SmartPlusAdReviewInfo", method: "TiktokBusiness/SmartPlusAdReviewInfo", system: "tiktok-business-api", attributes: [("url.template", .Str("/smart_plus/ad/review_info/"))] })
+    if distilled.Telemetry.verbose() { op.tell([("advertiser_id", distilled.to_value(req.advertiser_id)), ("smart_plus_ad_ids", distilled.to_value(req.smart_plus_ad_ids)), ("extra_info_setting", distilled.told(req.extra_info_setting)), ("lang", distilled.told(req.lang)), ("context_info", distilled.told(req.context_info))], [], [], []) }
     match move distilled.execute(op, to, call, { f => tiktok_business.api_match(f) }, { res, mode => distilled.json_body<SmartPlusAdReviewInfoResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail tiktok_business.api_error(found.id, failure)
@@ -3980,6 +4140,7 @@ pub fn smart_plus_material_report_breakdown(req: SmartPlusMaterialReportBreakdow
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "TiktokBusiness.SmartPlusMaterialReportBreakdown", method: "TiktokBusiness/SmartPlusMaterialReportBreakdown", system: "tiktok-business-api", attributes: [("url.template", .Str("/smart_plus/material_report/breakdown/"))] })
+    if distilled.Telemetry.verbose() { op.tell([("advertiser_id", distilled.to_value(req.advertiser_id)), ("dimensions", distilled.to_value(req.dimensions)), ("metrics", distilled.told(req.metrics)), ("start_date", distilled.to_value(req.start_date)), ("end_date", distilled.to_value(req.end_date)), ("filtering", distilled.told(req.filtering)), ("sort_field", distilled.told(req.sort_field)), ("sort_type", distilled.told(req.sort_type)), ("page", distilled.told(req.page)), ("page_size", distilled.told(req.page_size))], [], [], []) }
     match move distilled.execute(op, to, call, { f => tiktok_business.api_match(f) }, { res, mode => distilled.json_body<SmartPlusMaterialReportBreakdownResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail tiktok_business.api_error(found.id, failure)
@@ -4023,6 +4184,7 @@ pub fn smart_plus_material_report_overview(req: SmartPlusMaterialReportOverviewR
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "TiktokBusiness.SmartPlusMaterialReportOverview", method: "TiktokBusiness/SmartPlusMaterialReportOverview", system: "tiktok-business-api", attributes: [("url.template", .Str("/smart_plus/material_report/overview/"))] })
+    if distilled.Telemetry.verbose() { op.tell([("advertiser_id", distilled.to_value(req.advertiser_id)), ("dimensions", distilled.to_value(req.dimensions)), ("metrics", distilled.told(req.metrics)), ("start_date", distilled.told(req.start_date)), ("end_date", distilled.told(req.end_date)), ("query_lifetime", distilled.told(req.query_lifetime)), ("filtering", distilled.told(req.filtering)), ("sort_field", distilled.told(req.sort_field)), ("sort_type", distilled.told(req.sort_type)), ("page", distilled.told(req.page)), ("page_size", distilled.told(req.page_size))], [], [], []) }
     match move distilled.execute(op, to, call, { f => tiktok_business.api_match(f) }, { res, mode => distilled.json_body<SmartPlusMaterialReportOverviewResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail tiktok_business.api_error(found.id, failure)
@@ -4048,6 +4210,7 @@ pub fn smart_plus_material_review_info(req: SmartPlusMaterialReviewInfoRequest) 
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "TiktokBusiness.SmartPlusMaterialReviewInfo", method: "TiktokBusiness/SmartPlusMaterialReviewInfo", system: "tiktok-business-api", attributes: [("url.template", .Str("/smart_plus/material/review_info/"))] })
+    if distilled.Telemetry.verbose() { op.tell([("advertiser_id", distilled.to_value(req.advertiser_id)), ("ad_material_ids", distilled.to_value(req.ad_material_ids)), ("extra_info_setting", distilled.told(req.extra_info_setting)), ("lang", distilled.told(req.lang)), ("context_info", distilled.told(req.context_info))], [], [], []) }
     match move distilled.execute(op, to, call, { f => tiktok_business.api_match(f) }, { res, mode => distilled.json_body<SmartPlusMaterialReviewInfoResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail tiktok_business.api_error(found.id, failure)
@@ -4070,6 +4233,7 @@ pub fn tool_action_category(req: ToolActionCategoryRequest) -> ToolActionCategor
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "TiktokBusiness.ToolActionCategory", method: "TiktokBusiness/ToolActionCategory", system: "tiktok-business-api", attributes: [("url.template", .Str("/tool/action_category/"))] })
+    if distilled.Telemetry.verbose() { op.tell([("advertiser_id", distilled.to_value(req.advertiser_id)), ("special_industries", distilled.told(req.special_industries)), ("language", distilled.told(req.language))], [], [], []) }
     match move distilled.execute(op, to, call, { f => tiktok_business.api_match(f) }, { res, mode => distilled.json_body<ToolActionCategoryResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail tiktok_business.api_error(found.id, failure)
@@ -4095,6 +4259,7 @@ pub fn tool_bid_recommend(req: ToolBidRecommendRequest) -> ToolBidRecommendRespo
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "TiktokBusiness.ToolBidRecommend", method: "TiktokBusiness/ToolBidRecommend", system: "tiktok-business-api", attributes: [("url.template", .Str("/tool/bid/recommend/"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => tiktok_business.api_match(f) }, { res, mode => distilled.json_body<ToolBidRecommendResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail tiktok_business.api_error(found.id, failure)
@@ -4112,6 +4277,7 @@ pub fn tool_brand_safety_partner_authorize_status(req: ToolBrandSafetyPartnerAut
     distilled.push_query(mut target, "advertiser_id", req.advertiser_id)
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "TiktokBusiness.ToolBrandSafetyPartnerAuthorizeStatus", method: "TiktokBusiness/ToolBrandSafetyPartnerAuthorizeStatus", system: "tiktok-business-api", attributes: [("url.template", .Str("/tool/brand_safety/partner/authorize/status/"))] })
+    if distilled.Telemetry.verbose() { op.tell([("partner", distilled.to_value(req.partner)), ("advertiser_id", distilled.to_value(req.advertiser_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => tiktok_business.api_match(f) }, { res, mode => distilled.json_body<ToolBrandSafetyPartnerAuthorizeStatusResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail tiktok_business.api_error(found.id, failure)
@@ -4127,6 +4293,7 @@ pub fn tool_carrier(req: ToolCarrierRequest) -> ToolCarrierResponse
     distilled.push_query(mut target, "advertiser_id", req.advertiser_id)
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "TiktokBusiness.ToolCarrier", method: "TiktokBusiness/ToolCarrier", system: "tiktok-business-api", attributes: [("url.template", .Str("/tool/carrier/"))] })
+    if distilled.Telemetry.verbose() { op.tell([("advertiser_id", distilled.to_value(req.advertiser_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => tiktok_business.api_match(f) }, { res, mode => distilled.json_body<ToolCarrierResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail tiktok_business.api_error(found.id, failure)
@@ -4144,6 +4311,7 @@ pub fn tool_contextual_tag_info(req: ToolContextualTagInfoRequest) -> ToolContex
     distilled.push_query(mut target, "contextual_tag_ids", distilled.encode(req.contextual_tag_ids))
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "TiktokBusiness.ToolContextualTagInfo", method: "TiktokBusiness/ToolContextualTagInfo", system: "tiktok-business-api", attributes: [("url.template", .Str("/tool/contextual_tag/info/"))] })
+    if distilled.Telemetry.verbose() { op.tell([("advertiser_id", distilled.to_value(req.advertiser_id)), ("contextual_tag_ids", distilled.to_value(req.contextual_tag_ids))], [], [], []) }
     match move distilled.execute(op, to, call, { f => tiktok_business.api_match(f) }, { res, mode => distilled.json_body<ToolContextualTagInfoResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail tiktok_business.api_error(found.id, failure)
@@ -4164,6 +4332,7 @@ pub fn tool_hashtag_recommend(req: ToolHashtagRecommendRequest) -> ToolHashtagRe
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "TiktokBusiness.ToolHashtagRecommend", method: "TiktokBusiness/ToolHashtagRecommend", system: "tiktok-business-api", attributes: [("url.template", .Str("/tool/hashtag/recommend/"))] })
+    if distilled.Telemetry.verbose() { op.tell([("advertiser_id", distilled.to_value(req.advertiser_id)), ("keywords", distilled.to_value(req.keywords)), ("operator", distilled.told(req.operator))], [], [], []) }
     match move distilled.execute(op, to, call, { f => tiktok_business.api_match(f) }, { res, mode => distilled.json_body<ToolHashtagRecommendResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail tiktok_business.api_error(found.id, failure)
@@ -4182,6 +4351,7 @@ pub fn tool_open_url(req: ToolOpenUrlRequest) -> ToolOpenUrlResponse
     distilled.push_query(mut target, "url_type", req.url_type)
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "TiktokBusiness.ToolOpenUrl", method: "TiktokBusiness/ToolOpenUrl", system: "tiktok-business-api", attributes: [("url.template", .Str("/tool/open_url/"))] })
+    if distilled.Telemetry.verbose() { op.tell([("advertiser_id", distilled.to_value(req.advertiser_id)), ("url", distilled.to_value(req.url)), ("url_type", distilled.to_value(req.url_type))], [], [], []) }
     match move distilled.execute(op, to, call, { f => tiktok_business.api_match(f) }, { res, mode => distilled.json_body<ToolOpenUrlResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail tiktok_business.api_error(found.id, failure)
@@ -4198,6 +4368,7 @@ pub fn tool_os_version(req: ToolOsVersionRequest) -> ToolOsVersionResponse
     distilled.push_query(mut target, "os_type", req.os_type)
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "TiktokBusiness.ToolOsVersion", method: "TiktokBusiness/ToolOsVersion", system: "tiktok-business-api", attributes: [("url.template", .Str("/tool/os_version/"))] })
+    if distilled.Telemetry.verbose() { op.tell([("advertiser_id", distilled.to_value(req.advertiser_id)), ("os_type", distilled.to_value(req.os_type))], [], [], []) }
     match move distilled.execute(op, to, call, { f => tiktok_business.api_match(f) }, { res, mode => distilled.json_body<ToolOsVersionResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail tiktok_business.api_error(found.id, failure)
@@ -4214,6 +4385,7 @@ pub fn tool_phone_region_code(req: ToolPhoneRegionCodeRequest) -> ToolPhoneRegio
     distilled.push_query(mut target, "advertiser_id", req.advertiser_id)
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "TiktokBusiness.ToolPhoneRegionCode", method: "TiktokBusiness/ToolPhoneRegionCode", system: "tiktok-business-api", attributes: [("url.template", .Str("/tool/phone_region_code/"))] })
+    if distilled.Telemetry.verbose() { op.tell([("advertiser_id", distilled.to_value(req.advertiser_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => tiktok_business.api_match(f) }, { res, mode => distilled.json_body<ToolPhoneRegionCodeResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail tiktok_business.api_error(found.id, failure)
@@ -4243,6 +4415,7 @@ pub fn tool_targeting_info(req: ToolTargetingInfoRequest) -> ToolTargetingInfoRe
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "TiktokBusiness.ToolTargetingInfo", method: "TiktokBusiness/ToolTargetingInfo", system: "tiktok-business-api", attributes: [("url.template", .Str("/tool/targeting/info/"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => tiktok_business.api_match(f) }, { res, mode => distilled.json_body<ToolTargetingInfoResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail tiktok_business.api_error(found.id, failure)
@@ -4258,6 +4431,7 @@ pub fn tool_timezone(req: ToolTimezoneRequest) -> ToolTimezoneResponse
     distilled.push_query(mut target, "advertiser_id", req.advertiser_id)
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "TiktokBusiness.ToolTimezone", method: "TiktokBusiness/ToolTimezone", system: "tiktok-business-api", attributes: [("url.template", .Str("/tool/timezone/"))] })
+    if distilled.Telemetry.verbose() { op.tell([("advertiser_id", distilled.to_value(req.advertiser_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => tiktok_business.api_match(f) }, { res, mode => distilled.json_body<ToolTimezoneResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail tiktok_business.api_error(found.id, failure)
@@ -4316,6 +4490,7 @@ pub fn tool_vbo_status(req: ToolVboStatusRequest) -> ToolVboStatusResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "TiktokBusiness.ToolVboStatus", method: "TiktokBusiness/ToolVboStatus", system: "tiktok-business-api", attributes: [("url.template", .Str("/tool/vbo_status/"))] })
+    if distilled.Telemetry.verbose() { op.tell([("advertiser_id", distilled.to_value(req.advertiser_id)), ("objective_type", distilled.to_value(req.objective_type)), ("promotion_type", distilled.to_value(req.promotion_type)), ("placements", distilled.to_value(req.placements)), ("pixel_id", distilled.told(req.pixel_id)), ("app_id", distilled.told(req.app_id)), ("optimization_event", distilled.told(req.optimization_event)), ("ios14_quota_type", distilled.told(req.ios14_quota_type)), ("app_promotion_type", distilled.told(req.app_promotion_type)), ("store_id", distilled.told(req.store_id)), ("campaign_app_profile_page_state", distilled.told(req.campaign_app_profile_page_state)), ("is_smart_performance_campaign", distilled.told(req.is_smart_performance_campaign)), ("budget_optimize_on", distilled.told(req.budget_optimize_on)), ("campaign_type", distilled.told(req.campaign_type)), ("is_advanced_dedicated_campaign", distilled.told(req.is_advanced_dedicated_campaign)), ("disable_skan_campaign", distilled.told(req.disable_skan_campaign)), ("bid_align_type", distilled.told(req.bid_align_type))], [], [], []) }
     match move distilled.execute(op, to, call, { f => tiktok_business.api_match(f) }, { res, mode => distilled.json_body<ToolVboStatusResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail tiktok_business.api_error(found.id, failure)
@@ -4344,6 +4519,7 @@ pub fn transfer_bc(req: TransferBcRequest) -> TransferBcResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "TiktokBusiness.TransferBc", method: "TiktokBusiness/TransferBc", system: "tiktok-business-api", attributes: [("url.template", .Str("/bc/transfer/"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => tiktok_business.api_match(f) }, { res, mode => distilled.json_body<TransferBcResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail tiktok_business.api_error(found.id, failure)
@@ -4366,6 +4542,7 @@ pub fn transfer_bc_pixel(req: TransferBcPixelRequest) -> TransferBcPixelResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "TiktokBusiness.TransferBcPixel", method: "TiktokBusiness/TransferBcPixel", system: "tiktok-business-api", attributes: [("url.template", .Str("/bc/pixel/transfer/"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => tiktok_business.api_match(f) }, { res, mode => distilled.json_body<TransferBcPixelResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail tiktok_business.api_error(found.id, failure)
@@ -4390,6 +4567,7 @@ pub fn unassign_bc_asset(req: UnassignBcAssetRequest) -> UnassignBcAssetResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "TiktokBusiness.UnassignBcAsset", method: "TiktokBusiness/UnassignBcAsset", system: "tiktok-business-api", attributes: [("url.template", .Str("/bc/asset/unassign/"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => tiktok_business.api_match(f) }, { res, mode => distilled.json_body<UnassignBcAssetResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail tiktok_business.api_error(found.id, failure)
@@ -4427,6 +4605,7 @@ pub fn update_advertiser(req: UpdateAdvertiserRequest) -> UpdateAdvertiserRespon
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "TiktokBusiness.UpdateAdvertiser", method: "TiktokBusiness/UpdateAdvertiser", system: "tiktok-business-api", attributes: [("url.template", .Str("/advertiser/update/"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => tiktok_business.api_match(f) }, { res, mode => distilled.json_body<UpdateAdvertiserResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail tiktok_business.api_error(found.id, failure)
@@ -4453,6 +4632,7 @@ pub fn update_app(req: UpdateAppRequest) -> UpdateAppResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "TiktokBusiness.UpdateApp", method: "TiktokBusiness/UpdateApp", system: "tiktok-business-api", attributes: [("url.template", .Str("/app/update/"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => tiktok_business.api_match(f) }, { res, mode => distilled.json_body<UpdateAppResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail tiktok_business.api_error(found.id, failure)
@@ -4480,6 +4660,7 @@ pub fn update_bc_asset_group(req: UpdateBcAssetGroupRequest) -> UpdateBcAssetGro
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "TiktokBusiness.UpdateBcAssetGroup", method: "TiktokBusiness/UpdateBcAssetGroup", system: "tiktok-business-api", attributes: [("url.template", .Str("/bc/asset_group/update/"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => tiktok_business.api_match(f) }, { res, mode => distilled.json_body<UpdateBcAssetGroupResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail tiktok_business.api_error(found.id, failure)
@@ -4507,6 +4688,7 @@ pub fn update_bc_billing_group(req: UpdateBcBillingGroupRequest) -> UpdateBcBill
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "TiktokBusiness.UpdateBcBillingGroup", method: "TiktokBusiness/UpdateBcBillingGroup", system: "tiktok-business-api", attributes: [("url.template", .Str("/bc/billing_group/update/"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => tiktok_business.api_match(f) }, { res, mode => distilled.json_body<UpdateBcBillingGroupResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail tiktok_business.api_error(found.id, failure)
@@ -4533,6 +4715,7 @@ pub fn update_bc_member(req: UpdateBcMemberRequest) -> UpdateBcMemberResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "TiktokBusiness.UpdateBcMember", method: "TiktokBusiness/UpdateBcMember", system: "tiktok-business-api", attributes: [("url.template", .Str("/bc/member/update/"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => tiktok_business.api_match(f) }, { res, mode => distilled.json_body<UpdateBcMemberResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail tiktok_business.api_error(found.id, failure)
@@ -4557,6 +4740,7 @@ pub fn update_bc_pixel_link(req: UpdateBcPixelLinkRequest) -> UpdateBcPixelLinkR
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "TiktokBusiness.UpdateBcPixelLink", method: "TiktokBusiness/UpdateBcPixelLink", system: "tiktok-business-api", attributes: [("url.template", .Str("/bc/pixel/link/update/"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => tiktok_business.api_match(f) }, { res, mode => distilled.json_body<UpdateBcPixelLinkResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail tiktok_business.api_error(found.id, failure)
@@ -4580,6 +4764,7 @@ pub fn update_blockedword(req: UpdateBlockedwordRequest) -> UpdateBlockedwordRes
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "TiktokBusiness.UpdateBlockedword", method: "TiktokBusiness/UpdateBlockedword", system: "tiktok-business-api", attributes: [("url.template", .Str("/blockedword/update/"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => tiktok_business.api_match(f) }, { res, mode => distilled.json_body<UpdateBlockedwordResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail tiktok_business.api_error(found.id, failure)
@@ -4613,6 +4798,7 @@ pub fn update_campaign_gmv_max(req: UpdateCampaignGmvMaxRequest) -> UpdateCampai
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "TiktokBusiness.UpdateCampaignGmvMax", method: "TiktokBusiness/UpdateCampaignGmvMax", system: "tiktok-business-api", attributes: [("url.template", .Str("/campaign/gmv_max/update/"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => tiktok_business.api_match(f) }, { res, mode => distilled.json_body<UpdateCampaignGmvMaxResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail tiktok_business.api_error(found.id, failure)
@@ -4638,6 +4824,7 @@ pub fn update_campaign_gmv_max_session(req: UpdateCampaignGmvMaxSessionRequest) 
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "TiktokBusiness.UpdateCampaignGmvMaxSession", method: "TiktokBusiness/UpdateCampaignGmvMaxSession", system: "tiktok-business-api", attributes: [("url.template", .Str("/campaign/gmv_max/session/update/"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => tiktok_business.api_match(f) }, { res, mode => distilled.json_body<UpdateCampaignGmvMaxSessionResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail tiktok_business.api_error(found.id, failure)
@@ -4661,6 +4848,7 @@ pub fn update_catalog(req: UpdateCatalogRequest) -> UpdateCatalogResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "TiktokBusiness.UpdateCatalog", method: "TiktokBusiness/UpdateCatalog", system: "tiktok-business-api", attributes: [("url.template", .Str("/catalog/update/"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => tiktok_business.api_match(f) }, { res, mode => distilled.json_body<UpdateCatalogResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail tiktok_business.api_error(found.id, failure)
@@ -4687,6 +4875,7 @@ pub fn update_catalog_feed(req: UpdateCatalogFeedRequest) -> UpdateCatalogFeedRe
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "TiktokBusiness.UpdateCatalogFeed", method: "TiktokBusiness/UpdateCatalogFeed", system: "tiktok-business-api", attributes: [("url.template", .Str("/catalog/feed/update/"))] })
+    if distilled.Telemetry.verbose() { op.tell([], ["password"], [], []) }
     match move distilled.execute(op, to, call, { f => tiktok_business.api_match(f) }, { res, mode => distilled.json_body<UpdateCatalogFeedResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail tiktok_business.api_error(found.id, failure)
@@ -4712,6 +4901,7 @@ pub fn update_catalog_set(req: UpdateCatalogSetRequest) -> UpdateCatalogSetRespo
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "TiktokBusiness.UpdateCatalogSet", method: "TiktokBusiness/UpdateCatalogSet", system: "tiktok-business-api", attributes: [("url.template", .Str("/catalog/set/update/"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => tiktok_business.api_match(f) }, { res, mode => distilled.json_body<UpdateCatalogSetResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail tiktok_business.api_error(found.id, failure)
@@ -4736,6 +4926,7 @@ pub fn update_comment_status(req: UpdateCommentStatusRequest) -> UpdateCommentSt
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "TiktokBusiness.UpdateCommentStatus", method: "TiktokBusiness/UpdateCommentStatus", system: "tiktok-business-api", attributes: [("url.template", .Str("/comment/status/update/"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => tiktok_business.api_match(f) }, { res, mode => distilled.json_body<UpdateCommentStatusResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail tiktok_business.api_error(found.id, failure)
@@ -4764,6 +4955,7 @@ pub fn update_dmp_custom_audience(req: UpdateDmpCustomAudienceRequest) -> Update
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "TiktokBusiness.UpdateDmpCustomAudience", method: "TiktokBusiness/UpdateDmpCustomAudience", system: "tiktok-business-api", attributes: [("url.template", .Str("/dmp/custom_audience/update/"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => tiktok_business.api_match(f) }, { res, mode => distilled.json_body<UpdateDmpCustomAudienceResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail tiktok_business.api_error(found.id, failure)
@@ -4786,6 +4978,7 @@ pub fn update_dmp_custom_audience_lookalike(req: UpdateDmpCustomAudienceLookalik
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "TiktokBusiness.UpdateDmpCustomAudienceLookalike", method: "TiktokBusiness/UpdateDmpCustomAudienceLookalike", system: "tiktok-business-api", attributes: [("url.template", .Str("/dmp/custom_audience/lookalike/update/"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => tiktok_business.api_match(f) }, { res, mode => distilled.json_body<UpdateDmpCustomAudienceLookalikeResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail tiktok_business.api_error(found.id, failure)
@@ -4810,6 +5003,7 @@ pub fn update_offline(req: UpdateOfflineRequest) -> UpdateOfflineResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "TiktokBusiness.UpdateOffline", method: "TiktokBusiness/UpdateOffline", system: "tiktok-business-api", attributes: [("url.template", .Str("/offline/update/"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => tiktok_business.api_match(f) }, { res, mode => distilled.json_body<UpdateOfflineResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail tiktok_business.api_error(found.id, failure)
@@ -4833,6 +5027,7 @@ pub fn update_optimizer_rule(req: UpdateOptimizerRuleRequest) -> UpdateOptimizer
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "TiktokBusiness.UpdateOptimizerRule", method: "TiktokBusiness/UpdateOptimizerRule", system: "tiktok-business-api", attributes: [("url.template", .Str("/optimizer/rule/update/"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => tiktok_business.api_match(f) }, { res, mode => distilled.json_body<UpdateOptimizerRuleResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail tiktok_business.api_error(found.id, failure)
@@ -4856,6 +5051,7 @@ pub fn update_pixel(req: UpdatePixelRequest) -> UpdatePixelResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "TiktokBusiness.UpdatePixel", method: "TiktokBusiness/UpdatePixel", system: "tiktok-business-api", attributes: [("url.template", .Str("/pixel/update/"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => tiktok_business.api_match(f) }, { res, mode => distilled.json_body<UpdatePixelResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail tiktok_business.api_error(found.id, failure)
@@ -4881,6 +5077,7 @@ pub fn update_pixel_event(req: UpdatePixelEventRequest) -> UpdatePixelEventRespo
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "TiktokBusiness.UpdatePixelEvent", method: "TiktokBusiness/UpdatePixelEvent", system: "tiktok-business-api", attributes: [("url.template", .Str("/pixel/event/update/"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => tiktok_business.api_match(f) }, { res, mode => distilled.json_body<UpdatePixelEventResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail tiktok_business.api_error(found.id, failure)
@@ -4911,6 +5108,7 @@ pub fn update_smart_plus_ad(req: UpdateSmartPlusAdRequest) -> UpdateSmartPlusAdR
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "TiktokBusiness.UpdateSmartPlusAd", method: "TiktokBusiness/UpdateSmartPlusAd", system: "tiktok-business-api", attributes: [("url.template", .Str("/smart_plus/ad/update/"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => tiktok_business.api_match(f) }, { res, mode => distilled.json_body<UpdateSmartPlusAdResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail tiktok_business.api_error(found.id, failure)
@@ -4948,6 +5146,7 @@ pub fn update_smart_plus_adgroup(req: UpdateSmartPlusAdgroupRequest) -> UpdateSm
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "TiktokBusiness.UpdateSmartPlusAdgroup", method: "TiktokBusiness/UpdateSmartPlusAdgroup", system: "tiktok-business-api", attributes: [("url.template", .Str("/smart_plus/adgroup/update/"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => tiktok_business.api_match(f) }, { res, mode => distilled.json_body<UpdateSmartPlusAdgroupResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail tiktok_business.api_error(found.id, failure)
@@ -4970,6 +5169,7 @@ pub fn update_smart_plus_adgroup_status(req: UpdateSmartPlusAdgroupStatusRequest
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "TiktokBusiness.UpdateSmartPlusAdgroupStatus", method: "TiktokBusiness/UpdateSmartPlusAdgroupStatus", system: "tiktok-business-api", attributes: [("url.template", .Str("/smart_plus/adgroup/status/update/"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => tiktok_business.api_match(f) }, { res, mode => distilled.json_body<UpdateSmartPlusAdgroupStatusResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail tiktok_business.api_error(found.id, failure)
@@ -4993,6 +5193,7 @@ pub fn update_smart_plus_ad_material_status(req: UpdateSmartPlusAdMaterialStatus
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "TiktokBusiness.UpdateSmartPlusAdMaterialStatus", method: "TiktokBusiness/UpdateSmartPlusAdMaterialStatus", system: "tiktok-business-api", attributes: [("url.template", .Str("/smart_plus/ad/material_status/update/"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => tiktok_business.api_match(f) }, { res, mode => distilled.json_body<UpdateSmartPlusAdMaterialStatusResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail tiktok_business.api_error(found.id, failure)
@@ -5015,6 +5216,7 @@ pub fn update_smart_plus_ad_status(req: UpdateSmartPlusAdStatusRequest) -> Updat
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "TiktokBusiness.UpdateSmartPlusAdStatus", method: "TiktokBusiness/UpdateSmartPlusAdStatus", system: "tiktok-business-api", attributes: [("url.template", .Str("/smart_plus/ad/status/update/"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => tiktok_business.api_match(f) }, { res, mode => distilled.json_body<UpdateSmartPlusAdStatusResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail tiktok_business.api_error(found.id, failure)
@@ -5039,6 +5241,7 @@ pub fn update_smart_plus_campaign(req: UpdateSmartPlusCampaignRequest) -> Update
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "TiktokBusiness.UpdateSmartPlusCampaign", method: "TiktokBusiness/UpdateSmartPlusCampaign", system: "tiktok-business-api", attributes: [("url.template", .Str("/smart_plus/campaign/update/"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => tiktok_business.api_match(f) }, { res, mode => distilled.json_body<UpdateSmartPlusCampaignResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail tiktok_business.api_error(found.id, failure)
@@ -5062,6 +5265,7 @@ pub fn update_smart_plus_campaign_status(req: UpdateSmartPlusCampaignStatusReque
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "TiktokBusiness.UpdateSmartPlusCampaignStatus", method: "TiktokBusiness/UpdateSmartPlusCampaignStatus", system: "tiktok-business-api", attributes: [("url.template", .Str("/smart_plus/campaign/status/update/"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => tiktok_business.api_match(f) }, { res, mode => distilled.json_body<UpdateSmartPlusCampaignStatusResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail tiktok_business.api_error(found.id, failure)
@@ -5084,6 +5288,7 @@ pub fn upload_bc_image(req: UploadBcImageRequest) -> UploadBcImageResponse
     headers.push(("Content-Type", content_type))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "TiktokBusiness.UploadBcImage", method: "TiktokBusiness/UploadBcImage", system: "tiktok-business-api", attributes: [("url.template", .Str("/bc/image/upload/"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => tiktok_business.api_match(f) }, { res, mode => distilled.json_body<UploadBcImageResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail tiktok_business.api_error(found.id, failure)
@@ -5111,6 +5316,7 @@ pub fn upload_dmp_custom_audience_file(req: UploadDmpCustomAudienceFileRequest) 
     headers.push(("Content-Type", content_type))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "TiktokBusiness.UploadDmpCustomAudienceFile", method: "TiktokBusiness/UploadDmpCustomAudienceFile", system: "tiktok-business-api", attributes: [("url.template", .Str("/dmp/custom_audience/file/upload/"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => tiktok_business.api_match(f) }, { res, mode => distilled.json_body<UploadDmpCustomAudienceFileResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail tiktok_business.api_error(found.id, failure)
@@ -5141,6 +5347,7 @@ pub fn upload_playable(req: UploadPlayableRequest) -> UploadPlayableResponse
     headers.push(("Content-Type", content_type))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "TiktokBusiness.UploadPlayable", method: "TiktokBusiness/UploadPlayable", system: "tiktok-business-api", attributes: [("url.template", .Str("/playable/upload/"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => tiktok_business.api_match(f) }, { res, mode => distilled.json_body<UploadPlayableResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail tiktok_business.api_error(found.id, failure)
@@ -5158,6 +5365,7 @@ pub fn validate_playable(req: ValidatePlayableRequest) -> ValidatePlayableRespon
     distilled.push_query(mut target, "playable_id", req.playable_id)
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "TiktokBusiness.ValidatePlayable", method: "TiktokBusiness/ValidatePlayable", system: "tiktok-business-api", attributes: [("url.template", .Str("/playable/validate/"))] })
+    if distilled.Telemetry.verbose() { op.tell([("advertiser_id", distilled.to_value(req.advertiser_id)), ("playable_id", distilled.to_value(req.playable_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => tiktok_business.api_match(f) }, { res, mode => distilled.json_body<ValidatePlayableResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail tiktok_business.api_error(found.id, failure)
@@ -5175,6 +5383,7 @@ pub fn validate_tool_url(req: ValidateToolUrlRequest) -> ValidateToolUrlResponse
     distilled.push_query(mut target, "url", req.url)
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "TiktokBusiness.ValidateToolUrl", method: "TiktokBusiness/ValidateToolUrl", system: "tiktok-business-api", attributes: [("url.template", .Str("/tool/url_validate/"))] })
+    if distilled.Telemetry.verbose() { op.tell([("advertiser_id", distilled.to_value(req.advertiser_id)), ("url", distilled.to_value(req.url))], [], [], []) }
     match move distilled.execute(op, to, call, { f => tiktok_business.api_match(f) }, { res, mode => distilled.json_body<ValidateToolUrlResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail tiktok_business.api_error(found.id, failure)

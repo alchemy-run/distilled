@@ -34,6 +34,7 @@ pub fn claim_ad_campaign(req: ClaimAdCampaignRequest) -> AdCampaign
     headers.push(("Idempotency-Key", distilled.idempotency_key(req.idempotency_key)?))
     let call = distilled.Call { method: http.Method.Post, target, headers }
     let op = described(distilled.Operation { name: "Whop.ClaimAdCampaign", method: "AdCampaigns/ClaimAdCampaign", system: "whop-api", attributes: [("url.template", .Str("/ad_campaigns/{id}/claim")), ("whop.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("Idempotency-Key", distilled.told(req.idempotency_key))], [], [], []) }
     match move distilled.execute(op, to, call, { f => claim_ad_campaign_match(f) }, { res, mode => distilled.json_body<AdCampaign>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -81,6 +82,7 @@ pub fn create_ad_campaign(req: CreateAdCampaignRequest) -> AdCampaign
     headers.push(("Idempotency-Key", distilled.idempotency_key(req.idempotency_key)?))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "Whop.CreateAdCampaign", method: "AdCampaigns/CreateAdCampaign", system: "whop-api", attributes: [("url.template", .Str("/ad_campaigns"))] })
+    if distilled.Telemetry.verbose() { op.tell([("Idempotency-Key", distilled.told(req.idempotency_key))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_ad_campaign_match(f) }, { res, mode => distilled.json_body<AdCampaign>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -106,6 +108,7 @@ pub fn delete_ad_campaign(req: DeleteAdCampaignRequest) -> DeleteAdCampaignRespo
     distilled.push_label(mut target, "id", req.id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Whop.DeleteAdCampaign", method: "AdCampaigns/DeleteAdCampaign", system: "whop-api", attributes: [("url.template", .Str("/ad_campaigns/{id}")), ("whop.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_ad_campaign_match(f) }, { res, mode => distilled.json_body<DeleteAdCampaignResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -142,6 +145,7 @@ pub fn duplicate_ad_campaign(req: DuplicateAdCampaignRequest) -> DuplicateAdCamp
     headers.push(("Idempotency-Key", distilled.idempotency_key(req.idempotency_key)?))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "Whop.DuplicateAdCampaign", method: "AdCampaigns/DuplicateAdCampaign", system: "whop-api", attributes: [("url.template", .Str("/ad_campaigns/{id}/duplicate")), ("whop.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("Idempotency-Key", distilled.told(req.idempotency_key))], [], [], []) }
     match move distilled.execute(op, to, call, { f => duplicate_ad_campaign_match(f) }, { res, mode => distilled.json_body<DuplicateAdCampaignResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -179,6 +183,7 @@ pub fn get_ad_campaign(req: GetAdCampaignRequest) -> AdCampaign
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Whop.GetAdCampaign", method: "AdCampaigns/GetAdCampaign", system: "whop-api", attributes: [("url.template", .Str("/ad_campaigns/{id}")), ("whop.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("stats_from", distilled.told(req.stats_from)), ("stats_to", distilled.told(req.stats_to)), ("time_zone", distilled.told(req.time_zone)), ("attribution_model", distilled.told(req.attribution_model))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_ad_campaign_match(f) }, { res, mode => distilled.json_body<AdCampaign>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -251,6 +256,7 @@ pub fn list_ad_campaigns(req: ListAdCampaignsRequest) -> ListAdCampaignsResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Whop.ListAdCampaigns", method: "AdCampaigns/ListAdCampaigns", system: "whop-api", attributes: [("url.template", .Str("/ad_campaigns"))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.told(req.account_id)), ("status", distilled.told(req.status)), ("query", distilled.told(req.query)), ("order", distilled.told(req.order)), ("direction", distilled.told(req.direction)), ("campaign_type", distilled.told(req.campaign_type)), ("created_before", distilled.told(req.created_before)), ("created_after", distilled.told(req.created_after)), ("stats_from", distilled.told(req.stats_from)), ("stats_to", distilled.told(req.stats_to)), ("time_zone", distilled.told(req.time_zone)), ("attribution_model", distilled.told(req.attribution_model)), ("first", distilled.told(req.first)), ("after", distilled.told(req.after)), ("last", distilled.told(req.last)), ("before", distilled.told(req.before))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_ad_campaigns_match(f) }, { res, mode => distilled.json_body<ListAdCampaignsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -311,6 +317,7 @@ pub fn pause_ad_campaign(req: PauseAdCampaignRequest) -> AdCampaign
     headers.push(("Idempotency-Key", distilled.idempotency_key(req.idempotency_key)?))
     let call = distilled.Call { method: http.Method.Post, target, headers }
     let op = described(distilled.Operation { name: "Whop.PauseAdCampaign", method: "AdCampaigns/PauseAdCampaign", system: "whop-api", attributes: [("url.template", .Str("/ad_campaigns/{id}/pause")), ("whop.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("Idempotency-Key", distilled.told(req.idempotency_key))], [], [], []) }
     match move distilled.execute(op, to, call, { f => pause_ad_campaign_match(f) }, { res, mode => distilled.json_body<AdCampaign>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -340,6 +347,7 @@ pub fn unpause_ad_campaign(req: UnpauseAdCampaignRequest) -> AdCampaign
     headers.push(("Idempotency-Key", distilled.idempotency_key(req.idempotency_key)?))
     let call = distilled.Call { method: http.Method.Post, target, headers }
     let op = described(distilled.Operation { name: "Whop.UnpauseAdCampaign", method: "AdCampaigns/UnpauseAdCampaign", system: "whop-api", attributes: [("url.template", .Str("/ad_campaigns/{id}/unpause")), ("whop.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("Idempotency-Key", distilled.told(req.idempotency_key))], [], [], []) }
     match move distilled.execute(op, to, call, { f => unpause_ad_campaign_match(f) }, { res, mode => distilled.json_body<AdCampaign>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -378,6 +386,7 @@ pub fn update_ad_campaign(req: UpdateAdCampaignRequest) -> AdCampaign
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Whop.UpdateAdCampaign", method: "AdCampaigns/UpdateAdCampaign", system: "whop-api", attributes: [("url.template", .Str("/ad_campaigns/{id}")), ("whop.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => whop.api_match(f) }, { res, mode => distilled.json_body<AdCampaign>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail whop.api_error(found.id, failure)

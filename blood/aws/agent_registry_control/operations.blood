@@ -64,6 +64,7 @@ pub fn associate_publisher(req: AssociatePublisherRequest) -> AssociatePublisher
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "AgentRegistryControl.AssociatePublisher", method: "AgentRegistryControl/AssociatePublisher", system: "aws-api", attributes: [("url.template", .Str("/associations"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], ["statusReason"], []) }
     match move distilled.execute(op, to, call, { f => associate_publisher_match(f) }, { res, mode => distilled.json_body<AssociatePublisherResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -123,6 +124,7 @@ pub fn create_publisher(req: CreatePublisherRequest) -> CreatePublisherResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "AgentRegistryControl.CreatePublisher", method: "AgentRegistryControl/CreatePublisher", system: "aws-api", attributes: [("url.template", .Str("/publishers"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], ["statusReason"], []) }
     match move distilled.execute(op, to, call, { f => create_publisher_match(f) }, { res, mode => distilled.json_body<CreatePublisherResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -180,6 +182,7 @@ pub fn create_registry(req: CreateRegistryRequest) -> CreateRegistryResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "AgentRegistryControl.CreateRegistry", method: "AgentRegistryControl/CreateRegistry", system: "aws-api", attributes: [("url.template", .Str("/registries"))] })
+    if distilled.Telemetry.verbose() { op.tell([], ["customMetadataSchemaConfiguration", "description", "recordVisibilityConfiguration"], [], []) }
     match move distilled.execute(op, to, call, { f => create_registry_match(f) }, { res, mode => distilled.json_body<CreateRegistryResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -246,6 +249,7 @@ pub fn create_registry_record(req: CreateRegistryRecordRequest) -> CreateRegistr
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "AgentRegistryControl.CreateRegistryRecord", method: "AgentRegistryControl/CreateRegistryRecord", system: "aws-api", attributes: [("url.template", .Str("/registries/{registryId}/records"))] })
+    if distilled.Telemetry.verbose() { op.tell([("registryId", distilled.to_value(req.registry_id))], ["content", "customMetadata", "customParameters", "data", "description"], ["authorizationUrl", "userId"], []) }
     match move distilled.execute(op, to, call, { f => create_registry_record_match(f) }, { res, mode => distilled.json_body<CreateRegistryRecordResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -293,6 +297,7 @@ pub fn delete_publisher(req: DeletePublisherRequest) -> ()
     distilled.push_label(mut target, "publisherArn", req.publisher_arn)?
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "AgentRegistryControl.DeletePublisher", method: "AgentRegistryControl/DeletePublisher", system: "aws-api", attributes: [("url.template", .Str("/publishers/{publisherArn}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("publisherArn", distilled.to_value(req.publisher_arn))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_publisher_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -334,6 +339,7 @@ pub fn delete_registry(req: DeleteRegistryRequest) -> DeleteRegistryResponse
     distilled.push_label(mut target, "registryId", req.registry_id)?
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "AgentRegistryControl.DeleteRegistry", method: "AgentRegistryControl/DeleteRegistry", system: "aws-api", attributes: [("url.template", .Str("/registries/{registryId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("registryId", distilled.to_value(req.registry_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_registry_match(f) }, { res, mode => distilled.json_body<DeleteRegistryResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -376,6 +382,7 @@ pub fn delete_registry_record(req: DeleteRegistryRecordRequest) -> ()
     distilled.push_label(mut target, "recordId", req.record_id)?
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "AgentRegistryControl.DeleteRegistryRecord", method: "AgentRegistryControl/DeleteRegistryRecord", system: "aws-api", attributes: [("url.template", .Str("/registries/{registryId}/records/{recordId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("registryId", distilled.to_value(req.registry_id)), ("recordId", distilled.to_value(req.record_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_registry_record_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -414,6 +421,7 @@ pub fn disassociate_publisher(req: DisassociatePublisherRequest) -> ()
     distilled.push_greedy_label(mut target, "recordArn", req.record_arn)?
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "AgentRegistryControl.DisassociatePublisher", method: "AgentRegistryControl/DisassociatePublisher", system: "aws-api", attributes: [("url.template", .Str("/associations/{recordArn+}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("recordArn", distilled.to_value(req.record_arn))], [], [], []) }
     match move distilled.execute(op, to, call, { f => disassociate_publisher_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -452,6 +460,7 @@ pub fn get_publisher(req: GetPublisherRequest) -> Publisher
     distilled.push_label(mut target, "publisherArn", req.publisher_arn)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "AgentRegistryControl.GetPublisher", method: "AgentRegistryControl/GetPublisher", system: "aws-api", attributes: [("url.template", .Str("/publishers/{publisherArn}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("publisherArn", distilled.to_value(req.publisher_arn))], [], ["statusReason"], []) }
     match move distilled.execute(op, to, call, { f => get_publisher_match(f) }, { res, mode => distilled.json_body<Publisher>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -489,6 +498,7 @@ pub fn get_registry(req: GetRegistryRequest) -> GetRegistryResponse
     distilled.push_label(mut target, "registryId", req.registry_id)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "AgentRegistryControl.GetRegistry", method: "AgentRegistryControl/GetRegistry", system: "aws-api", attributes: [("url.template", .Str("/registries/{registryId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("registryId", distilled.to_value(req.registry_id))], [], ["customMetadataSchemaConfiguration", "description", "document"], []) }
     match move distilled.execute(op, to, call, { f => get_registry_match(f) }, { res, mode => distilled.json_body<GetRegistryResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -533,6 +543,7 @@ pub fn get_registry_record(req: GetRegistryRecordRequest) -> GetRegistryRecordRe
     distilled.push_label(mut target, "recordId", req.record_id)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "AgentRegistryControl.GetRegistryRecord", method: "AgentRegistryControl/GetRegistryRecord", system: "aws-api", attributes: [("url.template", .Str("/registries/{registryId}/records/{recordId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("registryId", distilled.to_value(req.registry_id)), ("recordId", distilled.to_value(req.record_id))], [], ["customMetadata", "customParameters", "data", "description", "downloadUrl", "quarantineReason", "statusReason", "url"], []) }
     match move distilled.execute(op, to, call, { f => get_registry_record_match(f) }, { res, mode => distilled.json_body<GetRegistryRecordResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -581,6 +592,7 @@ pub fn list_publisher_associations(req: ListPublisherAssociationsRequest) -> Lis
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "AgentRegistryControl.ListPublisherAssociations", method: "AgentRegistryControl/ListPublisherAssociations", system: "aws-api", attributes: [("url.template", .Str("/associations"))] })
+    if distilled.Telemetry.verbose() { op.tell([("publisherArn", distilled.told(req.publisher_arn)), ("maxResults", distilled.told(req.max_results)), ("nextToken", distilled.told(req.next_token))], [], ["statusReason"], []) }
     match move distilled.execute(op, to, call, { f => list_publisher_associations_match(f) }, { res, mode => distilled.json_body<ListPublisherAssociationsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -655,6 +667,7 @@ pub fn list_publishers(req: ListPublishersRequest) -> ListPublishersResponse
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "AgentRegistryControl.ListPublishers", method: "AgentRegistryControl/ListPublishers", system: "aws-api", attributes: [("url.template", .Str("/publishers"))] })
+    if distilled.Telemetry.verbose() { op.tell([("maxResults", distilled.told(req.max_results)), ("nextToken", distilled.told(req.next_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_publishers_match(f) }, { res, mode => distilled.json_body<ListPublishersResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -731,6 +744,7 @@ pub fn list_registries(req: ListRegistriesRequest) -> ListRegistriesResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "AgentRegistryControl.ListRegistries", method: "AgentRegistryControl/ListRegistries", system: "aws-api", attributes: [("url.template", .Str("/registries-list"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], ["description"], []) }
     match move distilled.execute(op, to, call, { f => list_registries_match(f) }, { res, mode => distilled.json_body<ListRegistriesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -813,6 +827,7 @@ pub fn list_registry_records(req: ListRegistryRecordsRequest) -> ListRegistryRec
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "AgentRegistryControl.ListRegistryRecords", method: "AgentRegistryControl/ListRegistryRecords", system: "aws-api", attributes: [("url.template", .Str("/registries/{registryId}/records-list"))] })
+    if distilled.Telemetry.verbose() { op.tell([("registryId", distilled.to_value(req.registry_id))], [], ["description", "statusReason"], []) }
     match move distilled.execute(op, to, call, { f => list_registry_records_match(f) }, { res, mode => distilled.json_body<ListRegistryRecordsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -886,6 +901,7 @@ pub fn list_tags_for_resource(req: ListTagsForResourceRequest) -> ListTagsForRes
     distilled.push_greedy_label(mut target, "resourceArn", req.resource_arn)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "AgentRegistryControl.ListTagsForResource", method: "AgentRegistryControl/ListTagsForResource", system: "aws-api", attributes: [("url.template", .Str("/tags/{resourceArn+}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("resourceArn", distilled.to_value(req.resource_arn))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_tags_for_resource_match(f) }, { res, mode => distilled.json_body<ListTagsForResourceResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -936,6 +952,7 @@ pub fn quarantine_registered_workload(req: QuarantineRegisteredWorkloadRequest) 
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "AgentRegistryControl.QuarantineRegisteredWorkload", method: "AgentRegistryControl/QuarantineRegisteredWorkload", system: "aws-api", attributes: [("url.template", .Str("/registries/{registryId}/records/{recordId}/quarantine"))] })
+    if distilled.Telemetry.verbose() { op.tell([("registryId", distilled.to_value(req.registry_id)), ("recordId", distilled.to_value(req.record_id))], ["reason"], ["reason"], []) }
     match move distilled.execute(op, to, call, { f => quarantine_registered_workload_match(f) }, { res, mode => distilled.json_body<QuarantineRegisteredWorkloadResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -981,6 +998,7 @@ pub fn submit_registry_record_for_approval(req: SubmitRegistryRecordForApprovalR
     target.push("/submit-for-approval")
     let call = distilled.Call { method: http.Method.Post, target, accept: "" }
     let op = described(distilled.Operation { name: "AgentRegistryControl.SubmitRegistryRecordForApproval", method: "AgentRegistryControl/SubmitRegistryRecordForApproval", system: "aws-api", attributes: [("url.template", .Str("/registries/{registryId}/records/{recordId}/submit-for-approval"))] })
+    if distilled.Telemetry.verbose() { op.tell([("registryId", distilled.to_value(req.registry_id)), ("recordId", distilled.to_value(req.record_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => submit_registry_record_for_approval_match(f) }, { res, mode => distilled.json_body<SubmitRegistryRecordForApprovalResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1030,6 +1048,7 @@ pub fn tag_resource(req: TagResourceRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "AgentRegistryControl.TagResource", method: "AgentRegistryControl/TagResource", system: "aws-api", attributes: [("url.template", .Str("/tags/{resourceArn+}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("resourceArn", distilled.to_value(req.resource_arn))], [], [], []) }
     match move distilled.execute(op, to, call, { f => tag_resource_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1076,6 +1095,7 @@ pub fn unquarantine_registered_workload(req: UnquarantineRegisteredWorkloadReque
     target.push("/unquarantine")
     let call = distilled.Call { method: http.Method.Post, target, accept: "" }
     let op = described(distilled.Operation { name: "AgentRegistryControl.UnquarantineRegisteredWorkload", method: "AgentRegistryControl/UnquarantineRegisteredWorkload", system: "aws-api", attributes: [("url.template", .Str("/registries/{registryId}/records/{recordId}/unquarantine"))] })
+    if distilled.Telemetry.verbose() { op.tell([("registryId", distilled.to_value(req.registry_id)), ("recordId", distilled.to_value(req.record_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => unquarantine_registered_workload_match(f) }, { res, mode => distilled.json_body<UnquarantineRegisteredWorkloadResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1117,6 +1137,7 @@ pub fn untag_resource(req: UntagResourceRequest) -> ()
     for item in req.tag_keys { distilled.push_query(mut target, "tagKeys", item) }
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "AgentRegistryControl.UntagResource", method: "AgentRegistryControl/UntagResource", system: "aws-api", attributes: [("url.template", .Str("/tags/{resourceArn+}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("resourceArn", distilled.to_value(req.resource_arn)), ("tagKeys", distilled.to_value(req.tag_keys))], [], [], []) }
     match move distilled.execute(op, to, call, { f => untag_resource_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1168,6 +1189,7 @@ pub fn update_publisher_association_approval_status(req: UpdatePublisherAssociat
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "AgentRegistryControl.UpdatePublisherAssociationApprovalStatus", method: "AgentRegistryControl/UpdatePublisherAssociationApprovalStatus", system: "aws-api", attributes: [("url.template", .Str("/associations/{recordArn+}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("recordArn", distilled.to_value(req.record_arn))], ["approvalStatusReason"], [], []) }
     match move distilled.execute(op, to, call, { f => update_publisher_association_approval_status_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1223,6 +1245,7 @@ pub fn update_registry(req: UpdateRegistryRequest) -> UpdateRegistryResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "AgentRegistryControl.UpdateRegistry", method: "AgentRegistryControl/UpdateRegistry", system: "aws-api", attributes: [("url.template", .Str("/registries/{registryId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("registryId", distilled.to_value(req.registry_id))], ["document", "optionalValue"], ["customMetadataSchemaConfiguration", "description", "document"], []) }
     match move distilled.execute(op, to, call, { f => update_registry_match(f) }, { res, mode => distilled.json_body<UpdateRegistryResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1286,6 +1309,7 @@ pub fn update_registry_record(req: UpdateRegistryRecordRequest) -> UpdateRegistr
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "AgentRegistryControl.UpdateRegistryRecord", method: "AgentRegistryControl/UpdateRegistryRecord", system: "aws-api", attributes: [("url.template", .Str("/registries/{registryId}/records/{recordId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("registryId", distilled.to_value(req.registry_id)), ("recordId", distilled.to_value(req.record_id))], ["content", "customParameters", "optionalValue"], ["authorizationUrl", "customMetadata", "customParameters", "data", "description", "quarantineReason", "userId"], []) }
     match move distilled.execute(op, to, call, { f => update_registry_record_match(f) }, { res, mode => distilled.json_body<UpdateRegistryRecordResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1338,6 +1362,7 @@ pub fn update_registry_record_status(req: UpdateRegistryRecordStatusRequest) -> 
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "AgentRegistryControl.UpdateRegistryRecordStatus", method: "AgentRegistryControl/UpdateRegistryRecordStatus", system: "aws-api", attributes: [("url.template", .Str("/registries/{registryId}/records/{recordId}/status"))] })
+    if distilled.Telemetry.verbose() { op.tell([("registryId", distilled.to_value(req.registry_id)), ("recordId", distilled.to_value(req.record_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_registry_record_status_match(f) }, { res, mode => distilled.json_body<UpdateRegistryRecordStatusResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1383,6 +1408,7 @@ pub fn validate_publisher(req: ValidatePublisherRequest) -> ValidatePublisherRes
     target.push("/verification")
     let call = distilled.Call { method: http.Method.Post, target, accept: "" }
     let op = described(distilled.Operation { name: "AgentRegistryControl.ValidatePublisher", method: "AgentRegistryControl/ValidatePublisher", system: "aws-api", attributes: [("url.template", .Str("/publishers/{publisherArn}/verification"))] })
+    if distilled.Telemetry.verbose() { op.tell([("publisherArn", distilled.to_value(req.publisher_arn))], [], ["statusReason"], []) }
     match move distilled.execute(op, to, call, { f => validate_publisher_match(f) }, { res, mode => distilled.json_body<ValidatePublisherResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

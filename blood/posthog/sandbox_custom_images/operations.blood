@@ -27,6 +27,7 @@ pub fn create_sandbox_custom_image(req: CreateSandboxCustomImageRequest) -> Sand
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "PostHog.CreateSandboxCustomImage", method: "SandboxCustomImages/CreateSandboxCustomImage", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/sandbox_custom_images/")), ("posthog.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { res, mode => distilled.json_body<SandboxCustomImageDTO>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -52,6 +53,7 @@ pub fn create_sandbox_custom_images_build(req: CreateSandboxCustomImagesBuildReq
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "PostHog.CreateSandboxCustomImagesBuild", method: "SandboxCustomImages/CreateSandboxCustomImagesBuild", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/sandbox_custom_images/{id}/build/")), ("posthog.project_id", .Str(req.project_id.clone())), ("posthog.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { res, mode => distilled.json_body<SandboxCustomImageDTO>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -71,6 +73,7 @@ pub fn create_sandbox_custom_images_builder_task(req: CreateSandboxCustomImagesB
     target.push("/builder_task/")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "PostHog.CreateSandboxCustomImagesBuilderTask", method: "SandboxCustomImages/CreateSandboxCustomImagesBuilderTask", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/sandbox_custom_images/{id}/builder_task/")), ("posthog.project_id", .Str(req.project_id.clone())), ("posthog.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { res, mode => distilled.json_body<SandboxCustomImageDTO>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -91,6 +94,7 @@ pub fn get_sandbox_custom_image(req: GetSandboxCustomImageRequest) -> SandboxCus
     target.push("/")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "PostHog.GetSandboxCustomImage", method: "SandboxCustomImages/GetSandboxCustomImage", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/sandbox_custom_images/{id}/")), ("posthog.project_id", .Str(req.project_id.clone())), ("posthog.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { res, mode => distilled.json_body<SandboxCustomImageDTO>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -118,6 +122,7 @@ pub fn list_sandbox_custom_images(req: ListSandboxCustomImagesRequest) -> Pagina
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "PostHog.ListSandboxCustomImages", method: "SandboxCustomImages/ListSandboxCustomImages", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/sandbox_custom_images/")), ("posthog.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("limit", distilled.told(req.limit)), ("offset", distilled.told(req.offset)), ("origin_product", distilled.told(req.origin_product))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { res, mode => distilled.json_body<PaginatedSandboxCustomImageDTOList>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -138,6 +143,7 @@ pub fn sandbox_custom_images_destroy(req: SandboxCustomImagesDestroyRequest) -> 
     target.push("/")
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "PostHog.SandboxCustomImagesDestroy", method: "SandboxCustomImages/SandboxCustomImagesDestroy", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/sandbox_custom_images/{id}/")), ("posthog.project_id", .Str(req.project_id.clone())), ("posthog.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -164,6 +170,7 @@ pub fn update_sandbox_custom_images_partial(req: UpdateSandboxCustomImagesPartia
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "PostHog.UpdateSandboxCustomImagesPartial", method: "SandboxCustomImages/UpdateSandboxCustomImagesPartial", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/sandbox_custom_images/{id}/")), ("posthog.project_id", .Str(req.project_id.clone())), ("posthog.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { res, mode => distilled.json_body<SandboxCustomImageDTO>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)

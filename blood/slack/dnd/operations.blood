@@ -24,6 +24,7 @@ pub fn dnd_info(req: DndInfoRequest) -> DndInfoResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Slack.DndInfo", method: "Dnd/DndInfo", system: "slack-api", attributes: [("url.template", .Str("/dnd.info"))] })
+    if distilled.Telemetry.verbose() { op.tell([("user", distilled.told(req.user)), ("team_id", distilled.told(req.team_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => slack.api_match(f) }, { res, mode => distilled.json_body<DndInfoResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail slack.api_error(found.id, failure)
@@ -40,6 +41,7 @@ pub fn end_dnd(req: EndDndRequest) -> EndDndResponse
     let target: str = "/dnd.endDnd"
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Slack.EndDnd", method: "Dnd/EndDnd", system: "slack-api", attributes: [("url.template", .Str("/dnd.endDnd"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => slack.api_match(f) }, { res, mode => distilled.json_body<EndDndResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail slack.api_error(found.id, failure)
@@ -57,6 +59,7 @@ pub fn end_snooze(req: EndSnoozeRequest) -> EndSnoozeResponse
     let target: str = "/dnd.endSnooze"
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Slack.EndSnooze", method: "Dnd/EndSnooze", system: "slack-api", attributes: [("url.template", .Str("/dnd.endSnooze"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => slack.api_match(f) }, { res, mode => distilled.json_body<EndSnoozeResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail slack.api_error(found.id, failure)
@@ -81,6 +84,7 @@ pub fn set_snooze(req: SetSnoozeRequest) -> SetSnoozeResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Slack.SetSnooze", method: "Dnd/SetSnooze", system: "slack-api", attributes: [("url.template", .Str("/dnd.setSnooze"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => slack.api_match(f) }, { res, mode => distilled.json_body<SetSnoozeResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail slack.api_error(found.id, failure)
@@ -102,6 +106,7 @@ pub fn team_info(req: TeamInfoRequest) -> TeamInfoResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Slack.TeamInfo", method: "Dnd/TeamInfo", system: "slack-api", attributes: [("url.template", .Str("/dnd.teamInfo"))] })
+    if distilled.Telemetry.verbose() { op.tell([("users", distilled.to_value(req.users)), ("team_id", distilled.told(req.team_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => slack.api_match(f) }, { res, mode => distilled.json_body<TeamInfoResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail slack.api_error(found.id, failure)

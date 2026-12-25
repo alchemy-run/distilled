@@ -49,6 +49,7 @@ pub fn create_pipeline(req: CreatePipelineRequest) -> CreatePipelineResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "OSIS.CreatePipeline", method: "OSIS/CreatePipeline", system: "aws-api", attributes: [("url.template", .Str("/2022-01-01/osis/createPipeline"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_pipeline_match(f) }, { res, mode => distilled.json_body<CreatePipelineResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -95,6 +96,7 @@ pub fn create_pipeline_endpoint(req: CreatePipelineEndpointRequest) -> CreatePip
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "OSIS.CreatePipelineEndpoint", method: "OSIS/CreatePipelineEndpoint", system: "aws-api", attributes: [("url.template", .Str("/2022-01-01/osis/createPipelineEndpoint"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_pipeline_endpoint_match(f) }, { res, mode => distilled.json_body<CreatePipelineEndpointResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -135,6 +137,7 @@ pub fn delete_pipeline(req: DeletePipelineRequest) -> ()
     distilled.push_label(mut target, "PipelineName", req.pipeline_name)?
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "OSIS.DeletePipeline", method: "OSIS/DeletePipeline", system: "aws-api", attributes: [("url.template", .Str("/2022-01-01/osis/deletePipeline/{PipelineName}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("PipelineName", distilled.to_value(req.pipeline_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_pipeline_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -171,6 +174,7 @@ pub fn delete_pipeline_endpoint(req: DeletePipelineEndpointRequest) -> ()
     distilled.push_label(mut target, "EndpointId", req.endpoint_id)?
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "OSIS.DeletePipelineEndpoint", method: "OSIS/DeletePipelineEndpoint", system: "aws-api", attributes: [("url.template", .Str("/2022-01-01/osis/deletePipelineEndpoint/{EndpointId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("EndpointId", distilled.to_value(req.endpoint_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_pipeline_endpoint_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -207,6 +211,7 @@ pub fn delete_resource_policy(req: DeleteResourcePolicyRequest) -> ()
     distilled.push_label(mut target, "ResourceArn", req.resource_arn)?
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "OSIS.DeleteResourcePolicy", method: "OSIS/DeleteResourcePolicy", system: "aws-api", attributes: [("url.template", .Str("/2022-01-01/osis/resourcePolicy/{ResourceArn}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("ResourceArn", distilled.to_value(req.resource_arn))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_resource_policy_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -245,6 +250,7 @@ pub fn get_pipeline(req: GetPipelineRequest) -> GetPipelineResponse
     distilled.push_label(mut target, "PipelineName", req.pipeline_name)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "OSIS.GetPipeline", method: "OSIS/GetPipeline", system: "aws-api", attributes: [("url.template", .Str("/2022-01-01/osis/getPipeline/{PipelineName}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("PipelineName", distilled.to_value(req.pipeline_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_pipeline_match(f) }, { res, mode => distilled.json_body<GetPipelineResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -289,6 +295,7 @@ pub fn get_pipeline_blueprint(req: GetPipelineBlueprintRequest) -> GetPipelineBl
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "OSIS.GetPipelineBlueprint", method: "OSIS/GetPipelineBlueprint", system: "aws-api", attributes: [("url.template", .Str("/2022-01-01/osis/getPipelineBlueprint/{BlueprintName}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("BlueprintName", distilled.to_value(req.blueprint_name)), ("format", distilled.told(req.format))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_pipeline_blueprint_match(f) }, { res, mode => distilled.json_body<GetPipelineBlueprintResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -330,6 +337,7 @@ pub fn get_pipeline_change_progress(req: GetPipelineChangeProgressRequest) -> Ge
     distilled.push_label(mut target, "PipelineName", req.pipeline_name)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "OSIS.GetPipelineChangeProgress", method: "OSIS/GetPipelineChangeProgress", system: "aws-api", attributes: [("url.template", .Str("/2022-01-01/osis/getPipelineChangeProgress/{PipelineName}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("PipelineName", distilled.to_value(req.pipeline_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_pipeline_change_progress_match(f) }, { res, mode => distilled.json_body<GetPipelineChangeProgressResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -367,6 +375,7 @@ pub fn get_resource_policy(req: GetResourcePolicyRequest) -> GetResourcePolicyRe
     distilled.push_label(mut target, "ResourceArn", req.resource_arn)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "OSIS.GetResourcePolicy", method: "OSIS/GetResourcePolicy", system: "aws-api", attributes: [("url.template", .Str("/2022-01-01/osis/resourcePolicy/{ResourceArn}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("ResourceArn", distilled.to_value(req.resource_arn))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_resource_policy_match(f) }, { res, mode => distilled.json_body<GetResourcePolicyResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -404,6 +413,7 @@ pub fn list_pipeline_blueprints(req: ListPipelineBlueprintsRequest) -> ListPipel
     let target: str = "/2022-01-01/osis/listPipelineBlueprints"
     let call = distilled.Call { method: http.Method.Post, target, accept: "" }
     let op = described(distilled.Operation { name: "OSIS.ListPipelineBlueprints", method: "OSIS/ListPipelineBlueprints", system: "aws-api", attributes: [("url.template", .Str("/2022-01-01/osis/listPipelineBlueprints"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_pipeline_blueprints_match(f) }, { res, mode => distilled.json_body<ListPipelineBlueprintsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -444,6 +454,7 @@ pub fn list_pipeline_endpoint_connections(req: ListPipelineEndpointConnectionsRe
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "OSIS.ListPipelineEndpointConnections", method: "OSIS/ListPipelineEndpointConnections", system: "aws-api", attributes: [("url.template", .Str("/2022-01-01/osis/listPipelineEndpointConnections"))] })
+    if distilled.Telemetry.verbose() { op.tell([("maxResults", distilled.told(req.max_results)), ("nextToken", distilled.told(req.next_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_pipeline_endpoint_connections_match(f) }, { res, mode => distilled.json_body<ListPipelineEndpointConnectionsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -518,6 +529,7 @@ pub fn list_pipeline_endpoints(req: ListPipelineEndpointsRequest) -> ListPipelin
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "OSIS.ListPipelineEndpoints", method: "OSIS/ListPipelineEndpoints", system: "aws-api", attributes: [("url.template", .Str("/2022-01-01/osis/listPipelineEndpoints"))] })
+    if distilled.Telemetry.verbose() { op.tell([("maxResults", distilled.told(req.max_results)), ("nextToken", distilled.told(req.next_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_pipeline_endpoints_match(f) }, { res, mode => distilled.json_body<ListPipelineEndpointsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -595,6 +607,7 @@ pub fn list_pipelines(req: ListPipelinesRequest) -> ListPipelinesResponse
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "OSIS.ListPipelines", method: "OSIS/ListPipelines", system: "aws-api", attributes: [("url.template", .Str("/2022-01-01/osis/listPipelines"))] })
+    if distilled.Telemetry.verbose() { op.tell([("maxResults", distilled.told(req.max_results)), ("nextToken", distilled.told(req.next_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_pipelines_match(f) }, { res, mode => distilled.json_body<ListPipelinesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -651,6 +664,7 @@ pub fn list_tags_for_resource(req: ListTagsForResourceRequest) -> ListTagsForRes
     distilled.push_query(mut target, "arn", req.arn)
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "OSIS.ListTagsForResource", method: "OSIS/ListTagsForResource", system: "aws-api", attributes: [("url.template", .Str("/2022-01-01/osis/listTagsForResource"))] })
+    if distilled.Telemetry.verbose() { op.tell([("arn", distilled.to_value(req.arn))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_tags_for_resource_match(f) }, { res, mode => distilled.json_body<ListTagsForResourceResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -695,6 +709,7 @@ pub fn put_resource_policy(req: PutResourcePolicyRequest) -> PutResourcePolicyRe
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "OSIS.PutResourcePolicy", method: "OSIS/PutResourcePolicy", system: "aws-api", attributes: [("url.template", .Str("/2022-01-01/osis/resourcePolicy/{ResourceArn}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("ResourceArn", distilled.to_value(req.resource_arn))], [], [], []) }
     match move distilled.execute(op, to, call, { f => put_resource_policy_match(f) }, { res, mode => distilled.json_body<PutResourcePolicyResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -737,6 +752,7 @@ pub fn revoke_pipeline_endpoint_connections(req: RevokePipelineEndpointConnectio
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "OSIS.RevokePipelineEndpointConnections", method: "OSIS/RevokePipelineEndpointConnections", system: "aws-api", attributes: [("url.template", .Str("/2022-01-01/osis/revokePipelineEndpointConnections"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => revoke_pipeline_endpoint_connections_match(f) }, { res, mode => distilled.json_body<RevokePipelineEndpointConnectionsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -776,6 +792,7 @@ pub fn start_pipeline(req: StartPipelineRequest) -> StartPipelineResponse
     distilled.push_label(mut target, "PipelineName", req.pipeline_name)?
     let call = distilled.Call { method: http.Method.Put, target, accept: "" }
     let op = described(distilled.Operation { name: "OSIS.StartPipeline", method: "OSIS/StartPipeline", system: "aws-api", attributes: [("url.template", .Str("/2022-01-01/osis/startPipeline/{PipelineName}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("PipelineName", distilled.to_value(req.pipeline_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => start_pipeline_match(f) }, { res, mode => distilled.json_body<StartPipelineResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -816,6 +833,7 @@ pub fn stop_pipeline(req: StopPipelineRequest) -> StopPipelineResponse
     distilled.push_label(mut target, "PipelineName", req.pipeline_name)?
     let call = distilled.Call { method: http.Method.Put, target, accept: "" }
     let op = described(distilled.Operation { name: "OSIS.StopPipeline", method: "OSIS/StopPipeline", system: "aws-api", attributes: [("url.template", .Str("/2022-01-01/osis/stopPipeline/{PipelineName}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("PipelineName", distilled.to_value(req.pipeline_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => stop_pipeline_match(f) }, { res, mode => distilled.json_body<StopPipelineResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -862,6 +880,7 @@ pub fn tag_resource(req: TagResourceRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "OSIS.TagResource", method: "OSIS/TagResource", system: "aws-api", attributes: [("url.template", .Str("/2022-01-01/osis/tagResource"))] })
+    if distilled.Telemetry.verbose() { op.tell([("arn", distilled.to_value(req.arn))], [], [], []) }
     match move distilled.execute(op, to, call, { f => tag_resource_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -908,6 +927,7 @@ pub fn untag_resource(req: UntagResourceRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "OSIS.UntagResource", method: "OSIS/UntagResource", system: "aws-api", attributes: [("url.template", .Str("/2022-01-01/osis/untagResource"))] })
+    if distilled.Telemetry.verbose() { op.tell([("arn", distilled.to_value(req.arn))], [], [], []) }
     match move distilled.execute(op, to, call, { f => untag_resource_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -959,6 +979,7 @@ pub fn update_pipeline(req: UpdatePipelineRequest) -> UpdatePipelineResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "OSIS.UpdatePipeline", method: "OSIS/UpdatePipeline", system: "aws-api", attributes: [("url.template", .Str("/2022-01-01/osis/updatePipeline/{PipelineName}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("PipelineName", distilled.to_value(req.pipeline_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_pipeline_match(f) }, { res, mode => distilled.json_body<UpdatePipelineResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1003,6 +1024,7 @@ pub fn validate_pipeline(req: ValidatePipelineRequest) -> ValidatePipelineRespon
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "OSIS.ValidatePipeline", method: "OSIS/ValidatePipeline", system: "aws-api", attributes: [("url.template", .Str("/2022-01-01/osis/validatePipeline"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => validate_pipeline_match(f) }, { res, mode => distilled.json_body<ValidatePipelineResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

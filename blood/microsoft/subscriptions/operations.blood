@@ -45,6 +45,7 @@ pub fn create_subscription(req: CreateSubscriptionRequest) -> CreateSubscription
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "MicrosoftGraph.CreateSubscription", method: "Subscriptions/CreateSubscription", system: "microsoft-graph-api", attributes: [("url.template", .Str("/subscriptions"))] })
+    if distilled.Telemetry.verbose() { op.tell([], ["webPushEncryptionSecret"], ["webPushEncryptionSecret"], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { res, mode => distilled.json_body<CreateSubscriptionResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -65,6 +66,7 @@ pub fn delete_subscription(req: DeleteSubscriptionRequest) -> ()
     }
     let call = distilled.Call { method: http.Method.Delete, target, headers }
     let op = described(distilled.Operation { name: "MicrosoftGraph.DeleteSubscription", method: "Subscriptions/DeleteSubscription", system: "microsoft-graph-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}")), ("microsoft_graph.subscription_id", .Str(req.subscription_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("If-Match", distilled.told(req.if_match))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -87,6 +89,7 @@ pub fn get_subscription(req: GetSubscriptionRequest) -> GetSubscriptionResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "MicrosoftGraph.GetSubscription", method: "Subscriptions/GetSubscription", system: "microsoft-graph-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}")), ("microsoft_graph.subscription_id", .Str(req.subscription_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("$$select", distilled.told(req.select))], [], ["webPushEncryptionSecret"], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { res, mode => distilled.json_body<GetSubscriptionResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -102,6 +105,7 @@ pub fn get_vapid_public_key(req: GetVapidPublicKeyRequest) -> GetVapidPublicKeyR
     let target: str = "/subscriptions/getVapidPublicKey()"
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "MicrosoftGraph.GetVapidPublicKey", method: "Subscriptions/GetVapidPublicKey", system: "microsoft-graph-api", attributes: [("url.template", .Str("/subscriptions/getVapidPublicKey()"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { res, mode => distilled.json_body<GetVapidPublicKeyResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -150,6 +154,7 @@ pub fn list_subscription(req: ListSubscriptionRequest) -> ListSubscriptionRespon
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "")? }
     let op = described(distilled.Operation { name: "MicrosoftGraph.ListSubscription", method: "Subscriptions/ListSubscription", system: "microsoft-graph-api", attributes: [("url.template", .Str("/subscriptions"))] })
+    if distilled.Telemetry.verbose() { op.tell([("$$top", distilled.told(req.top)), ("$$skip", distilled.told(req.skip)), ("$$search", distilled.told(req.search)), ("$$filter", distilled.told(req.filter)), ("$$count", distilled.told(req.count)), ("$$orderby", distilled.told(req.orderby)), ("$$select", distilled.told(req.select)), ("$$expand", distilled.told(req.expand)), ("nextLink", distilled.told(req.next_link))], [], ["webPushEncryptionSecret"], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { res, mode => distilled.json_body<ListSubscriptionResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -201,6 +206,7 @@ pub fn reauthorize(req: ReauthorizeRequest) -> ()
     target.push("/reauthorize")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "MicrosoftGraph.Reauthorize", method: "Subscriptions/Reauthorize", system: "microsoft-graph-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/reauthorize")), ("microsoft_graph.subscription_id", .Str(req.subscription_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -244,6 +250,7 @@ pub fn update_subscription(req: UpdateSubscriptionRequest) -> UpdateSubscription
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "MicrosoftGraph.UpdateSubscription", method: "Subscriptions/UpdateSubscription", system: "microsoft-graph-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}")), ("microsoft_graph.subscription_id", .Str(req.subscription_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id))], ["webPushEncryptionSecret"], ["webPushEncryptionSecret"], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { res, mode => distilled.json_body<UpdateSubscriptionResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)

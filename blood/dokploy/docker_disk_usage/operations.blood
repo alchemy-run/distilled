@@ -24,6 +24,7 @@ pub fn get_docker_disk_usage(req: GetDockerDiskUsageRequest) -> std.json.Value
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Dokploy.GetDockerDiskUsage", method: "DockerDiskUsage/GetDockerDiskUsage", system: "dokploy-api", attributes: [("url.template", .Str("/dockerDiskUsage.getDiskUsage"))] })
+    if distilled.Telemetry.verbose() { op.tell([("serverId", distilled.told(req.server_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_docker_disk_usage_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -52,6 +53,7 @@ pub fn get_docker_disk_usage_build_cache(req: GetDockerDiskUsageBuildCacheReques
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Dokploy.GetDockerDiskUsageBuildCache", method: "DockerDiskUsage/GetDockerDiskUsageBuildCache", system: "dokploy-api", attributes: [("url.template", .Str("/dockerDiskUsage.getBuildCache"))] })
+    if distilled.Telemetry.verbose() { op.tell([("serverId", distilled.told(req.server_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_docker_disk_usage_build_cache_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -82,6 +84,7 @@ pub fn prune_docker_disk_usage_build_cache(req: PruneDockerDiskUsageBuildCacheRe
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Dokploy.PruneDockerDiskUsageBuildCache", method: "DockerDiskUsage/PruneDockerDiskUsageBuildCache", system: "dokploy-api", attributes: [("url.template", .Str("/dockerDiskUsage.pruneBuildCache"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => prune_docker_disk_usage_build_cache_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

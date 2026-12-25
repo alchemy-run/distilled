@@ -23,6 +23,7 @@ pub fn add_listener(req: AddListenerRequest) -> AddListenerResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "YandexCloud.AddListener", method: "NetworkLoadBalancerService/AddListener", system: "yandex-cloud-api", attributes: [("url.template", .Str("/load-balancer/v1/networkLoadBalancers/{networkLoadBalancerId}:addListener")), ("yandex_cloud.network_load_balancer_id", .Str(req.network_load_balancer_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("networkLoadBalancerId", distilled.to_value(req.network_load_balancer_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<AddListenerResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)
@@ -45,6 +46,7 @@ pub fn attach_target_group(req: AttachTargetGroupRequest) -> AttachTargetGroupRe
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "YandexCloud.AttachTargetGroup", method: "NetworkLoadBalancerService/AttachTargetGroup", system: "yandex-cloud-api", attributes: [("url.template", .Str("/load-balancer/v1/networkLoadBalancers/{networkLoadBalancerId}:attachTargetGroup")), ("yandex_cloud.network_load_balancer_id", .Str(req.network_load_balancer_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("networkLoadBalancerId", distilled.to_value(req.network_load_balancer_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<AttachTargetGroupResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)
@@ -74,6 +76,7 @@ pub fn create_network_load_balancer(req: CreateNetworkLoadBalancerRequest) -> Cr
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "YandexCloud.CreateNetworkLoadBalancer", method: "NetworkLoadBalancerService/CreateNetworkLoadBalancer", system: "yandex-cloud-api", attributes: [("url.template", .Str("/load-balancer/v1/networkLoadBalancers"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<CreateNetworkLoadBalancerResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)
@@ -89,6 +92,7 @@ pub fn delete_network_load_balancer(req: DeleteNetworkLoadBalancerRequest) -> De
     distilled.push_label(mut target, "networkLoadBalancerId", req.network_load_balancer_id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "YandexCloud.DeleteNetworkLoadBalancer", method: "NetworkLoadBalancerService/DeleteNetworkLoadBalancer", system: "yandex-cloud-api", attributes: [("url.template", .Str("/load-balancer/v1/networkLoadBalancers/{networkLoadBalancerId}")), ("yandex_cloud.network_load_balancer_id", .Str(req.network_load_balancer_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("networkLoadBalancerId", distilled.to_value(req.network_load_balancer_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<DeleteNetworkLoadBalancerResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)
@@ -111,6 +115,7 @@ pub fn detach_target_group(req: DetachTargetGroupRequest) -> DetachTargetGroupRe
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "YandexCloud.DetachTargetGroup", method: "NetworkLoadBalancerService/DetachTargetGroup", system: "yandex-cloud-api", attributes: [("url.template", .Str("/load-balancer/v1/networkLoadBalancers/{networkLoadBalancerId}:detachTargetGroup")), ("yandex_cloud.network_load_balancer_id", .Str(req.network_load_balancer_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("networkLoadBalancerId", distilled.to_value(req.network_load_balancer_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<DetachTargetGroupResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)
@@ -134,6 +139,7 @@ pub fn disable_zones(req: DisableZonesRequest) -> DisableZonesResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "YandexCloud.DisableZones", method: "NetworkLoadBalancerService/DisableZones", system: "yandex-cloud-api", attributes: [("url.template", .Str("/load-balancer/v1/networkLoadBalancers/{networkLoadBalancerId}:disableZones")), ("yandex_cloud.network_load_balancer_id", .Str(req.network_load_balancer_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("networkLoadBalancerId", distilled.to_value(req.network_load_balancer_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<DisableZonesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)
@@ -156,6 +162,7 @@ pub fn enable_zones(req: EnableZonesRequest) -> EnableZonesResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "YandexCloud.EnableZones", method: "NetworkLoadBalancerService/EnableZones", system: "yandex-cloud-api", attributes: [("url.template", .Str("/load-balancer/v1/networkLoadBalancers/{networkLoadBalancerId}:enableZones")), ("yandex_cloud.network_load_balancer_id", .Str(req.network_load_balancer_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("networkLoadBalancerId", distilled.to_value(req.network_load_balancer_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<EnableZonesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)
@@ -172,6 +179,7 @@ pub fn get_network_load_balancer(req: GetNetworkLoadBalancerRequest) -> GetNetwo
     distilled.push_label(mut target, "networkLoadBalancerId", req.network_load_balancer_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "YandexCloud.GetNetworkLoadBalancer", method: "NetworkLoadBalancerService/GetNetworkLoadBalancer", system: "yandex-cloud-api", attributes: [("url.template", .Str("/load-balancer/v1/networkLoadBalancers/{networkLoadBalancerId}")), ("yandex_cloud.network_load_balancer_id", .Str(req.network_load_balancer_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("networkLoadBalancerId", distilled.to_value(req.network_load_balancer_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<GetNetworkLoadBalancerResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)
@@ -191,6 +199,7 @@ pub fn get_target_states(req: GetTargetStatesRequest) -> GetTargetStatesResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "YandexCloud.GetTargetStates", method: "NetworkLoadBalancerService/GetTargetStates", system: "yandex-cloud-api", attributes: [("url.template", .Str("/load-balancer/v1/networkLoadBalancers/{networkLoadBalancerId}:getTargetStates")), ("yandex_cloud.network_load_balancer_id", .Str(req.network_load_balancer_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("networkLoadBalancerId", distilled.to_value(req.network_load_balancer_id)), ("targetGroupId", distilled.told(req.target_group_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<GetTargetStatesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)
@@ -217,6 +226,7 @@ pub fn list_network_load_balancers(req: ListNetworkLoadBalancersRequest) -> List
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "YandexCloud.ListNetworkLoadBalancers", method: "NetworkLoadBalancerService/ListNetworkLoadBalancers", system: "yandex-cloud-api", attributes: [("url.template", .Str("/load-balancer/v1/networkLoadBalancers"))] })
+    if distilled.Telemetry.verbose() { op.tell([("folderId", distilled.told(req.folder_id)), ("pageSize", distilled.told(req.page_size)), ("pageToken", distilled.told(req.page_token)), ("filter", distilled.told(req.filter))], [], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<ListNetworkLoadBalancersResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)
@@ -273,6 +283,7 @@ pub fn list_operations(req: ListOperationsRequest) -> ListOperationsResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "YandexCloud.ListOperations", method: "NetworkLoadBalancerService/ListOperations", system: "yandex-cloud-api", attributes: [("url.template", .Str("/load-balancer/v1/networkLoadBalancers/{networkLoadBalancerId}/operations")), ("yandex_cloud.network_load_balancer_id", .Str(req.network_load_balancer_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("networkLoadBalancerId", distilled.to_value(req.network_load_balancer_id)), ("pageSize", distilled.told(req.page_size)), ("pageToken", distilled.told(req.page_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<ListOperationsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)
@@ -329,6 +340,7 @@ pub fn remove_listener(req: RemoveListenerRequest) -> RemoveListenerResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "YandexCloud.RemoveListener", method: "NetworkLoadBalancerService/RemoveListener", system: "yandex-cloud-api", attributes: [("url.template", .Str("/load-balancer/v1/networkLoadBalancers/{networkLoadBalancerId}:removeListener")), ("yandex_cloud.network_load_balancer_id", .Str(req.network_load_balancer_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("networkLoadBalancerId", distilled.to_value(req.network_load_balancer_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<RemoveListenerResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)
@@ -346,6 +358,7 @@ pub fn start_network_load_balancer(req: StartNetworkLoadBalancerRequest) -> Star
     target.push(":start")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "YandexCloud.StartNetworkLoadBalancer", method: "NetworkLoadBalancerService/StartNetworkLoadBalancer", system: "yandex-cloud-api", attributes: [("url.template", .Str("/load-balancer/v1/networkLoadBalancers/{networkLoadBalancerId}:start")), ("yandex_cloud.network_load_balancer_id", .Str(req.network_load_balancer_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("networkLoadBalancerId", distilled.to_value(req.network_load_balancer_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<StartNetworkLoadBalancerResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)
@@ -363,6 +376,7 @@ pub fn stop_network_load_balancer(req: StopNetworkLoadBalancerRequest) -> StopNe
     target.push(":stop")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "YandexCloud.StopNetworkLoadBalancer", method: "NetworkLoadBalancerService/StopNetworkLoadBalancer", system: "yandex-cloud-api", attributes: [("url.template", .Str("/load-balancer/v1/networkLoadBalancers/{networkLoadBalancerId}:stop")), ("yandex_cloud.network_load_balancer_id", .Str(req.network_load_balancer_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("networkLoadBalancerId", distilled.to_value(req.network_load_balancer_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<StopNetworkLoadBalancerResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)
@@ -391,6 +405,7 @@ pub fn update_network_load_balancer(req: UpdateNetworkLoadBalancerRequest) -> Up
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "YandexCloud.UpdateNetworkLoadBalancer", method: "NetworkLoadBalancerService/UpdateNetworkLoadBalancer", system: "yandex-cloud-api", attributes: [("url.template", .Str("/load-balancer/v1/networkLoadBalancers/{networkLoadBalancerId}")), ("yandex_cloud.network_load_balancer_id", .Str(req.network_load_balancer_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("networkLoadBalancerId", distilled.to_value(req.network_load_balancer_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<UpdateNetworkLoadBalancerResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)

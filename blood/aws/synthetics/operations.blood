@@ -41,6 +41,7 @@ pub fn associate_resource(req: AssociateResourceRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "synthetics.AssociateResource", method: "synthetics/AssociateResource", system: "aws-api", attributes: [("url.template", .Str("/group/{GroupIdentifier}/associate"))] })
+    if distilled.Telemetry.verbose() { op.tell([("GroupIdentifier", distilled.to_value(req.group_identifier))], [], [], []) }
     match move distilled.execute(op, to, call, { f => associate_resource_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -110,6 +111,7 @@ pub fn create_canary(req: CreateCanaryRequest) -> CreateCanaryResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "synthetics.CreateCanary", method: "synthetics/CreateCanary", system: "aws-api", attributes: [("url.template", .Str("/canary"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_canary_match(f) }, { res, mode => distilled.json_body<CreateCanaryResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -161,6 +163,7 @@ pub fn create_group(req: CreateGroupRequest) -> CreateGroupResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "synthetics.CreateGroup", method: "synthetics/CreateGroup", system: "aws-api", attributes: [("url.template", .Str("/group"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_group_match(f) }, { res, mode => distilled.json_body<CreateGroupResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -214,6 +217,7 @@ pub fn delete_canary(req: DeleteCanaryRequest) -> ()
     }
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "synthetics.DeleteCanary", method: "synthetics/DeleteCanary", system: "aws-api", attributes: [("url.template", .Str("/canary/{Name}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("Name", distilled.to_value(req.name)), ("deleteLambda", distilled.told(req.delete_lambda))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_canary_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -251,6 +255,7 @@ pub fn delete_group(req: DeleteGroupRequest) -> ()
     distilled.push_label(mut target, "GroupIdentifier", req.group_identifier)?
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "synthetics.DeleteGroup", method: "synthetics/DeleteGroup", system: "aws-api", attributes: [("url.template", .Str("/group/{GroupIdentifier}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("GroupIdentifier", distilled.to_value(req.group_identifier))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_group_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -297,6 +302,7 @@ pub fn describe_canaries(req: DescribeCanariesRequest) -> DescribeCanariesRespon
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "synthetics.DescribeCanaries", method: "synthetics/DescribeCanaries", system: "aws-api", attributes: [("url.template", .Str("/canaries"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_canaries_match(f) }, { res, mode => distilled.json_body<DescribeCanariesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -358,6 +364,7 @@ pub fn describe_canaries_last_run(req: DescribeCanariesLastRunRequest) -> Descri
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "synthetics.DescribeCanariesLastRun", method: "synthetics/DescribeCanariesLastRun", system: "aws-api", attributes: [("url.template", .Str("/canaries/last-run"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_canaries_last_run_match(f) }, { res, mode => distilled.json_body<DescribeCanariesLastRunResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -410,6 +417,7 @@ pub fn describe_runtime_versions(req: DescribeRuntimeVersionsRequest) -> Describ
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "synthetics.DescribeRuntimeVersions", method: "synthetics/DescribeRuntimeVersions", system: "aws-api", attributes: [("url.template", .Str("/runtime-versions"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_runtime_versions_match(f) }, { res, mode => distilled.json_body<DescribeRuntimeVersionsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -466,6 +474,7 @@ pub fn disassociate_resource(req: DisassociateResourceRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "synthetics.DisassociateResource", method: "synthetics/DisassociateResource", system: "aws-api", attributes: [("url.template", .Str("/group/{GroupIdentifier}/disassociate"))] })
+    if distilled.Telemetry.verbose() { op.tell([("GroupIdentifier", distilled.to_value(req.group_identifier))], [], [], []) }
     match move distilled.execute(op, to, call, { f => disassociate_resource_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -503,6 +512,7 @@ pub fn get_canary(req: GetCanaryRequest) -> GetCanaryResponse
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "synthetics.GetCanary", method: "synthetics/GetCanary", system: "aws-api", attributes: [("url.template", .Str("/canary/{Name}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("Name", distilled.to_value(req.name)), ("dryRunId", distilled.told(req.dry_run_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_canary_match(f) }, { res, mode => distilled.json_body<GetCanaryResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -544,6 +554,7 @@ pub fn get_canary_runs(req: GetCanaryRunsRequest) -> GetCanaryRunsResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "synthetics.GetCanaryRuns", method: "synthetics/GetCanaryRuns", system: "aws-api", attributes: [("url.template", .Str("/canary/{Name}/runs"))] })
+    if distilled.Telemetry.verbose() { op.tell([("Name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_canary_runs_match(f) }, { res, mode => distilled.json_body<GetCanaryRunsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -594,6 +605,7 @@ pub fn get_group(req: GetGroupRequest) -> GetGroupResponse
     distilled.push_label(mut target, "GroupIdentifier", req.group_identifier)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "synthetics.GetGroup", method: "synthetics/GetGroup", system: "aws-api", attributes: [("url.template", .Str("/group/{GroupIdentifier}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("GroupIdentifier", distilled.to_value(req.group_identifier))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_group_match(f) }, { res, mode => distilled.json_body<GetGroupResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -635,6 +647,7 @@ pub fn list_associated_groups(req: ListAssociatedGroupsRequest) -> ListAssociate
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "synthetics.ListAssociatedGroups", method: "synthetics/ListAssociatedGroups", system: "aws-api", attributes: [("url.template", .Str("/resource/{ResourceArn}/groups"))] })
+    if distilled.Telemetry.verbose() { op.tell([("ResourceArn", distilled.to_value(req.resource_arn))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_associated_groups_match(f) }, { res, mode => distilled.json_body<ListAssociatedGroupsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -693,6 +706,7 @@ pub fn list_group_resources(req: ListGroupResourcesRequest) -> ListGroupResource
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "synthetics.ListGroupResources", method: "synthetics/ListGroupResources", system: "aws-api", attributes: [("url.template", .Str("/group/{GroupIdentifier}/resources"))] })
+    if distilled.Telemetry.verbose() { op.tell([("GroupIdentifier", distilled.to_value(req.group_identifier))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_group_resources_match(f) }, { res, mode => distilled.json_body<ListGroupResourcesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -746,6 +760,7 @@ pub fn list_groups(req: ListGroupsRequest) -> ListGroupsResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "synthetics.ListGroups", method: "synthetics/ListGroups", system: "aws-api", attributes: [("url.template", .Str("/groups"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_groups_match(f) }, { res, mode => distilled.json_body<ListGroupsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -796,6 +811,7 @@ pub fn list_tags_for_resource(req: ListTagsForResourceRequest) -> ListTagsForRes
     distilled.push_label(mut target, "ResourceArn", req.resource_arn)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "synthetics.ListTagsForResource", method: "synthetics/ListTagsForResource", system: "aws-api", attributes: [("url.template", .Str("/tags/{ResourceArn}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("ResourceArn", distilled.to_value(req.resource_arn))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_tags_for_resource_match(f) }, { res, mode => distilled.json_body<ListTagsForResourceResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -835,6 +851,7 @@ pub fn start_canary(req: StartCanaryRequest) -> ()
     target.push("/start")
     let call = distilled.Call { method: http.Method.Post, target, accept: "" }
     let op = described(distilled.Operation { name: "synthetics.StartCanary", method: "synthetics/StartCanary", system: "aws-api", attributes: [("url.template", .Str("/canary/{Name}/start"))] })
+    if distilled.Telemetry.verbose() { op.tell([("Name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => start_canary_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -890,6 +907,7 @@ pub fn start_canary_dry_run(req: StartCanaryDryRunRequest) -> StartCanaryDryRunR
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "synthetics.StartCanaryDryRun", method: "synthetics/StartCanaryDryRun", system: "aws-api", attributes: [("url.template", .Str("/canary/{Name}/dry-run/start"))] })
+    if distilled.Telemetry.verbose() { op.tell([("Name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => start_canary_dry_run_match(f) }, { res, mode => distilled.json_body<StartCanaryDryRunResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -929,6 +947,7 @@ pub fn stop_canary(req: StopCanaryRequest) -> ()
     target.push("/stop")
     let call = distilled.Call { method: http.Method.Post, target, accept: "" }
     let op = described(distilled.Operation { name: "synthetics.StopCanary", method: "synthetics/StopCanary", system: "aws-api", attributes: [("url.template", .Str("/canary/{Name}/stop"))] })
+    if distilled.Telemetry.verbose() { op.tell([("Name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => stop_canary_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -979,6 +998,7 @@ pub fn tag_resource(req: TagResourceRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "synthetics.TagResource", method: "synthetics/TagResource", system: "aws-api", attributes: [("url.template", .Str("/tags/{ResourceArn}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("ResourceArn", distilled.to_value(req.resource_arn))], [], [], []) }
     match move distilled.execute(op, to, call, { f => tag_resource_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1017,6 +1037,7 @@ pub fn untag_resource(req: UntagResourceRequest) -> ()
     for item in req.tag_keys { distilled.push_query(mut target, "tagKeys", item) }
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "synthetics.UntagResource", method: "synthetics/UntagResource", system: "aws-api", attributes: [("url.template", .Str("/tags/{ResourceArn}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("ResourceArn", distilled.to_value(req.resource_arn)), ("tagKeys", distilled.to_value(req.tag_keys))], [], [], []) }
     match move distilled.execute(op, to, call, { f => untag_resource_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1088,6 +1109,7 @@ pub fn update_canary(req: UpdateCanaryRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "synthetics.UpdateCanary", method: "synthetics/UpdateCanary", system: "aws-api", attributes: [("url.template", .Str("/canary/{Name}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("Name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_canary_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

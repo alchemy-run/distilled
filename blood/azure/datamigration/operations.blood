@@ -30,6 +30,7 @@ pub fn cancel_database_migrations_sql_db(req: CancelDatabaseMigrationsSqlDbReque
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Datamigration.CancelDatabaseMigrationsSqlDb", method: "Datamigration/CancelDatabaseMigrationsSqlDb", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Sql/servers/{sqlDbInstanceName}/providers/Microsoft.DataMigration/databaseMigrations/{targetDbName}/cancel")), ("azure.resource_provider.namespace", .Str("Microsoft.DataMigration")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.sql_db_instance_name", .Str(req.sql_db_instance_name.clone())), ("azure.target_db_name", .Str(req.target_db_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("sqlDbInstanceName", distilled.to_value(req.sql_db_instance_name)), ("targetDbName", distilled.to_value(req.target_db_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -59,6 +60,7 @@ pub fn cancel_database_migrations_sql_mi(req: CancelDatabaseMigrationsSqlMiReque
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Datamigration.CancelDatabaseMigrationsSqlMi", method: "Datamigration/CancelDatabaseMigrationsSqlMi", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Sql/managedInstances/{managedInstanceName}/providers/Microsoft.DataMigration/databaseMigrations/{targetDbName}/cancel")), ("azure.resource_provider.namespace", .Str("Microsoft.DataMigration")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.managed_instance_name", .Str(req.managed_instance_name.clone())), ("azure.target_db_name", .Str(req.target_db_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("managedInstanceName", distilled.to_value(req.managed_instance_name)), ("targetDbName", distilled.to_value(req.target_db_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -88,6 +90,7 @@ pub fn cancel_database_migrations_sql_vm(req: CancelDatabaseMigrationsSqlVmReque
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Datamigration.CancelDatabaseMigrationsSqlVm", method: "Datamigration/CancelDatabaseMigrationsSqlVm", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.SqlVirtualMachine/sqlVirtualMachines/{sqlVirtualMachineName}/providers/Microsoft.DataMigration/databaseMigrations/{targetDbName}/cancel")), ("azure.resource_provider.namespace", .Str("Microsoft.DataMigration")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.sql_virtual_machine_name", .Str(req.sql_virtual_machine_name.clone())), ("azure.target_db_name", .Str(req.target_db_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("sqlVirtualMachineName", distilled.to_value(req.sql_virtual_machine_name)), ("targetDbName", distilled.to_value(req.target_db_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -113,6 +116,7 @@ pub fn cancel_service_task(req: CancelServiceTaskRequest) -> CancelServiceTaskRe
     distilled.push_query(mut target, "api-version", "2025-06-30")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Datamigration.CancelServiceTask", method: "Datamigration/CancelServiceTask", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{groupName}/providers/Microsoft.DataMigration/services/{serviceName}/serviceTasks/{taskName}/cancel")), ("azure.resource_provider.namespace", .Str("Microsoft.DataMigration")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.group_name", .Str(req.group_name.clone())), ("azure.service_name", .Str(req.service_name.clone())), ("azure.task_name", .Str(req.task_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("groupName", distilled.to_value(req.group_name)), ("serviceName", distilled.to_value(req.service_name)), ("taskName", distilled.to_value(req.task_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<CancelServiceTaskResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -139,6 +143,7 @@ pub fn cancel_task(req: CancelTaskRequest) -> CancelTaskResponse
     distilled.push_query(mut target, "api-version", "2025-06-30")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Datamigration.CancelTask", method: "Datamigration/CancelTask", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{groupName}/providers/Microsoft.DataMigration/services/{serviceName}/projects/{projectName}/tasks/{taskName}/cancel")), ("azure.resource_provider.namespace", .Str("Microsoft.DataMigration")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.group_name", .Str(req.group_name.clone())), ("azure.service_name", .Str(req.service_name.clone())), ("azure.project_name", .Str(req.project_name.clone())), ("azure.task_name", .Str(req.task_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("groupName", distilled.to_value(req.group_name)), ("serviceName", distilled.to_value(req.service_name)), ("projectName", distilled.to_value(req.project_name)), ("taskName", distilled.to_value(req.task_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<CancelTaskResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -168,6 +173,7 @@ pub fn check_service_children_name_availability(req: CheckServiceChildrenNameAva
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Datamigration.CheckServiceChildrenNameAvailability", method: "Datamigration/CheckServiceChildrenNameAvailability", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{groupName}/providers/Microsoft.DataMigration/services/{serviceName}/checkNameAvailability")), ("azure.resource_provider.namespace", .Str("Microsoft.DataMigration")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.group_name", .Str(req.group_name.clone())), ("azure.service_name", .Str(req.service_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("groupName", distilled.to_value(req.group_name)), ("serviceName", distilled.to_value(req.service_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<CheckServiceChildrenNameAvailabilityResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -195,6 +201,7 @@ pub fn check_service_name_availability(req: CheckServiceNameAvailabilityRequest)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Datamigration.CheckServiceNameAvailability", method: "Datamigration/CheckServiceNameAvailability", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/providers/Microsoft.DataMigration/locations/{location}/checkNameAvailability")), ("azure.resource_provider.namespace", .Str("Microsoft.DataMigration")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.location", .Str(req.location.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("location", distilled.to_value(req.location))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<CheckServiceNameAvailabilityResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -218,6 +225,7 @@ pub fn check_service_status(req: CheckServiceStatusRequest) -> CheckServiceStatu
     distilled.push_query(mut target, "api-version", "2025-06-30")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Datamigration.CheckServiceStatus", method: "Datamigration/CheckServiceStatus", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{groupName}/providers/Microsoft.DataMigration/services/{serviceName}/checkStatus")), ("azure.resource_provider.namespace", .Str("Microsoft.DataMigration")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.group_name", .Str(req.group_name.clone())), ("azure.service_name", .Str(req.service_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("groupName", distilled.to_value(req.group_name)), ("serviceName", distilled.to_value(req.service_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<CheckServiceStatusResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -246,6 +254,7 @@ pub fn create_database_migrations_mongo_to_cosmos_db_ru_mongo(req: CreateDatabas
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Datamigration.CreateDatabaseMigrationsMongoToCosmosDbRUMongo", method: "Datamigration/CreateDatabaseMigrationsMongoToCosmosDbRUMongo", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DocumentDB/databaseAccounts/{targetResourceName}/providers/Microsoft.DataMigration/databaseMigrations/{migrationName}")), ("azure.resource_provider.namespace", .Str("Microsoft.DataMigration")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.target_resource_name", .Str(req.target_resource_name.clone())), ("azure.migration_name", .Str(req.migration_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("targetResourceName", distilled.to_value(req.target_resource_name)), ("migrationName", distilled.to_value(req.migration_name))], ["connectionString", "password"], ["connectionString", "password"], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<CreateDatabaseMigrationsMongoToCosmosDbRUMongoResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -274,6 +283,7 @@ pub fn create_database_migrations_mongo_to_cosmos_dbv_core_mongo(req: CreateData
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Datamigration.CreateDatabaseMigrationsMongoToCosmosDbvCoreMongo", method: "Datamigration/CreateDatabaseMigrationsMongoToCosmosDbvCoreMongo", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DocumentDB/mongoClusters/{targetResourceName}/providers/Microsoft.DataMigration/databaseMigrations/{migrationName}")), ("azure.resource_provider.namespace", .Str("Microsoft.DataMigration")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.target_resource_name", .Str(req.target_resource_name.clone())), ("azure.migration_name", .Str(req.migration_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("targetResourceName", distilled.to_value(req.target_resource_name)), ("migrationName", distilled.to_value(req.migration_name))], ["connectionString", "password"], ["connectionString", "password"], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<CreateDatabaseMigrationsMongoToCosmosDbvCoreMongoResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -302,6 +312,7 @@ pub fn database_migrations_sql_db_create_or_update(req: DatabaseMigrationsSqlDbC
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Datamigration.DatabaseMigrationsSqlDbCreateOrUpdate", method: "Datamigration/DatabaseMigrationsSqlDbCreateOrUpdate", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Sql/servers/{sqlDbInstanceName}/providers/Microsoft.DataMigration/databaseMigrations/{targetDbName}")), ("azure.resource_provider.namespace", .Str("Microsoft.DataMigration")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.sql_db_instance_name", .Str(req.sql_db_instance_name.clone())), ("azure.target_db_name", .Str(req.target_db_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("sqlDbInstanceName", distilled.to_value(req.sql_db_instance_name)), ("targetDbName", distilled.to_value(req.target_db_name))], ["password"], ["password"], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<DatabaseMigrationsSqlDbCreateOrUpdateResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -330,6 +341,7 @@ pub fn database_migrations_sql_mi_create_or_update(req: DatabaseMigrationsSqlMiC
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Datamigration.DatabaseMigrationsSqlMiCreateOrUpdate", method: "Datamigration/DatabaseMigrationsSqlMiCreateOrUpdate", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Sql/managedInstances/{managedInstanceName}/providers/Microsoft.DataMigration/databaseMigrations/{targetDbName}")), ("azure.resource_provider.namespace", .Str("Microsoft.DataMigration")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.managed_instance_name", .Str(req.managed_instance_name.clone())), ("azure.target_db_name", .Str(req.target_db_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("managedInstanceName", distilled.to_value(req.managed_instance_name)), ("targetDbName", distilled.to_value(req.target_db_name))], ["accountKey", "password"], ["accountKey", "password"], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<DatabaseMigrationsSqlMiCreateOrUpdateResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -359,6 +371,7 @@ pub fn database_migrations_sql_mi_cutover(req: DatabaseMigrationsSqlMiCutoverReq
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Datamigration.DatabaseMigrationsSqlMiCutover", method: "Datamigration/DatabaseMigrationsSqlMiCutover", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Sql/managedInstances/{managedInstanceName}/providers/Microsoft.DataMigration/databaseMigrations/{targetDbName}/cutover")), ("azure.resource_provider.namespace", .Str("Microsoft.DataMigration")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.managed_instance_name", .Str(req.managed_instance_name.clone())), ("azure.target_db_name", .Str(req.target_db_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("managedInstanceName", distilled.to_value(req.managed_instance_name)), ("targetDbName", distilled.to_value(req.target_db_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -387,6 +400,7 @@ pub fn database_migrations_sql_vm_create_or_update(req: DatabaseMigrationsSqlVmC
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Datamigration.DatabaseMigrationsSqlVmCreateOrUpdate", method: "Datamigration/DatabaseMigrationsSqlVmCreateOrUpdate", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.SqlVirtualMachine/sqlVirtualMachines/{sqlVirtualMachineName}/providers/Microsoft.DataMigration/databaseMigrations/{targetDbName}")), ("azure.resource_provider.namespace", .Str("Microsoft.DataMigration")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.sql_virtual_machine_name", .Str(req.sql_virtual_machine_name.clone())), ("azure.target_db_name", .Str(req.target_db_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("sqlVirtualMachineName", distilled.to_value(req.sql_virtual_machine_name)), ("targetDbName", distilled.to_value(req.target_db_name))], ["accountKey", "password"], ["accountKey", "password"], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<DatabaseMigrationsSqlVmCreateOrUpdateResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -416,6 +430,7 @@ pub fn database_migrations_sql_vm_cutover(req: DatabaseMigrationsSqlVmCutoverReq
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Datamigration.DatabaseMigrationsSqlVmCutover", method: "Datamigration/DatabaseMigrationsSqlVmCutover", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.SqlVirtualMachine/sqlVirtualMachines/{sqlVirtualMachineName}/providers/Microsoft.DataMigration/databaseMigrations/{targetDbName}/cutover")), ("azure.resource_provider.namespace", .Str("Microsoft.DataMigration")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.sql_virtual_machine_name", .Str(req.sql_virtual_machine_name.clone())), ("azure.target_db_name", .Str(req.target_db_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("sqlVirtualMachineName", distilled.to_value(req.sql_virtual_machine_name)), ("targetDbName", distilled.to_value(req.target_db_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -447,6 +462,7 @@ pub fn delete_database_migrations_mongo_to_cosmos_db_ru_mongo(req: DeleteDatabas
     distilled.push_query(mut target, "api-version", "2025-06-30")
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Datamigration.DeleteDatabaseMigrationsMongoToCosmosDbRUMongo", method: "Datamigration/DeleteDatabaseMigrationsMongoToCosmosDbRUMongo", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DocumentDB/databaseAccounts/{targetResourceName}/providers/Microsoft.DataMigration/databaseMigrations/{migrationName}")), ("azure.resource_provider.namespace", .Str("Microsoft.DataMigration")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.target_resource_name", .Str(req.target_resource_name.clone())), ("azure.migration_name", .Str(req.migration_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("targetResourceName", distilled.to_value(req.target_resource_name)), ("migrationName", distilled.to_value(req.migration_name)), ("force", distilled.told(req.force))], [], [], [("Location", "location")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => delete_database_migrations_mongo_to_cosmos_db_ru_mongo_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -478,6 +494,7 @@ pub fn delete_database_migrations_mongo_to_cosmos_dbv_core_mongo(req: DeleteData
     distilled.push_query(mut target, "api-version", "2025-06-30")
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Datamigration.DeleteDatabaseMigrationsMongoToCosmosDbvCoreMongo", method: "Datamigration/DeleteDatabaseMigrationsMongoToCosmosDbvCoreMongo", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DocumentDB/mongoClusters/{targetResourceName}/providers/Microsoft.DataMigration/databaseMigrations/{migrationName}")), ("azure.resource_provider.namespace", .Str("Microsoft.DataMigration")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.target_resource_name", .Str(req.target_resource_name.clone())), ("azure.migration_name", .Str(req.migration_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("targetResourceName", distilled.to_value(req.target_resource_name)), ("migrationName", distilled.to_value(req.migration_name)), ("force", distilled.told(req.force))], [], [], [("Location", "location")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => delete_database_migrations_mongo_to_cosmos_dbv_core_mongo_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -503,6 +520,7 @@ pub fn delete_database_migrations_sql_db(req: DeleteDatabaseMigrationsSqlDbReque
     distilled.push_query(mut target, "api-version", "2025-06-30")
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Datamigration.DeleteDatabaseMigrationsSqlDb", method: "Datamigration/DeleteDatabaseMigrationsSqlDb", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Sql/servers/{sqlDbInstanceName}/providers/Microsoft.DataMigration/databaseMigrations/{targetDbName}")), ("azure.resource_provider.namespace", .Str("Microsoft.DataMigration")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.sql_db_instance_name", .Str(req.sql_db_instance_name.clone())), ("azure.target_db_name", .Str(req.target_db_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("sqlDbInstanceName", distilled.to_value(req.sql_db_instance_name)), ("targetDbName", distilled.to_value(req.target_db_name)), ("force", distilled.told(req.force))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -528,6 +546,7 @@ pub fn delete_database_migrations_sql_mi(req: DeleteDatabaseMigrationsSqlMiReque
     distilled.push_query(mut target, "api-version", "2025-06-30")
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Datamigration.DeleteDatabaseMigrationsSqlMi", method: "Datamigration/DeleteDatabaseMigrationsSqlMi", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Sql/managedInstances/{managedInstanceName}/providers/Microsoft.DataMigration/databaseMigrations/{targetDbName}")), ("azure.resource_provider.namespace", .Str("Microsoft.DataMigration")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.managed_instance_name", .Str(req.managed_instance_name.clone())), ("azure.target_db_name", .Str(req.target_db_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("managedInstanceName", distilled.to_value(req.managed_instance_name)), ("targetDbName", distilled.to_value(req.target_db_name)), ("force", distilled.told(req.force))], [], ["accountKey", "password"], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<DeleteDatabaseMigrationsSqlMiResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -553,6 +572,7 @@ pub fn delete_database_migrations_sql_vm(req: DeleteDatabaseMigrationsSqlVmReque
     distilled.push_query(mut target, "api-version", "2025-06-30")
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Datamigration.DeleteDatabaseMigrationsSqlVm", method: "Datamigration/DeleteDatabaseMigrationsSqlVm", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.SqlVirtualMachine/sqlVirtualMachines/{sqlVirtualMachineName}/providers/Microsoft.DataMigration/databaseMigrations/{targetDbName}")), ("azure.resource_provider.namespace", .Str("Microsoft.DataMigration")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.sql_virtual_machine_name", .Str(req.sql_virtual_machine_name.clone())), ("azure.target_db_name", .Str(req.target_db_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("sqlVirtualMachineName", distilled.to_value(req.sql_virtual_machine_name)), ("targetDbName", distilled.to_value(req.target_db_name)), ("force", distilled.told(req.force))], [], ["accountKey", "password"], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<DeleteDatabaseMigrationsSqlVmResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -577,6 +597,7 @@ pub fn delete_file(req: DeleteFileRequest) -> ()
     distilled.push_query(mut target, "api-version", "2025-06-30")
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Datamigration.DeleteFile", method: "Datamigration/DeleteFile", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{groupName}/providers/Microsoft.DataMigration/services/{serviceName}/projects/{projectName}/files/{fileName}")), ("azure.resource_provider.namespace", .Str("Microsoft.DataMigration")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.group_name", .Str(req.group_name.clone())), ("azure.service_name", .Str(req.service_name.clone())), ("azure.project_name", .Str(req.project_name.clone())), ("azure.file_name", .Str(req.file_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("groupName", distilled.to_value(req.group_name)), ("serviceName", distilled.to_value(req.service_name)), ("projectName", distilled.to_value(req.project_name)), ("fileName", distilled.to_value(req.file_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -603,6 +624,7 @@ pub fn delete_migration_service(req: DeleteMigrationServiceRequest) -> DeleteMig
     distilled.push_query(mut target, "api-version", "2025-06-30")
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Datamigration.DeleteMigrationService", method: "Datamigration/DeleteMigrationService", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DataMigration/migrationServices/{migrationServiceName}")), ("azure.resource_provider.namespace", .Str("Microsoft.DataMigration")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.migration_service_name", .Str(req.migration_service_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("migrationServiceName", distilled.to_value(req.migration_service_name))], [], [], [("Location", "location")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => delete_migration_service_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -629,6 +651,7 @@ pub fn delete_project(req: DeleteProjectRequest) -> ()
     distilled.push_query(mut target, "api-version", "2025-06-30")
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Datamigration.DeleteProject", method: "Datamigration/DeleteProject", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{groupName}/providers/Microsoft.DataMigration/services/{serviceName}/projects/{projectName}")), ("azure.resource_provider.namespace", .Str("Microsoft.DataMigration")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.group_name", .Str(req.group_name.clone())), ("azure.service_name", .Str(req.service_name.clone())), ("azure.project_name", .Str(req.project_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("groupName", distilled.to_value(req.group_name)), ("serviceName", distilled.to_value(req.service_name)), ("projectName", distilled.to_value(req.project_name)), ("deleteRunningTasks", distilled.told(req.delete_running_tasks))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -654,6 +677,7 @@ pub fn delete_service(req: DeleteServiceRequest) -> ()
     distilled.push_query(mut target, "api-version", "2025-06-30")
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Datamigration.DeleteService", method: "Datamigration/DeleteService", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{groupName}/providers/Microsoft.DataMigration/services/{serviceName}")), ("azure.resource_provider.namespace", .Str("Microsoft.DataMigration")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.group_name", .Str(req.group_name.clone())), ("azure.service_name", .Str(req.service_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("groupName", distilled.to_value(req.group_name)), ("serviceName", distilled.to_value(req.service_name)), ("deleteRunningTasks", distilled.told(req.delete_running_tasks))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -681,6 +705,7 @@ pub fn delete_service_task(req: DeleteServiceTaskRequest) -> ()
     distilled.push_query(mut target, "api-version", "2025-06-30")
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Datamigration.DeleteServiceTask", method: "Datamigration/DeleteServiceTask", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{groupName}/providers/Microsoft.DataMigration/services/{serviceName}/serviceTasks/{taskName}")), ("azure.resource_provider.namespace", .Str("Microsoft.DataMigration")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.group_name", .Str(req.group_name.clone())), ("azure.service_name", .Str(req.service_name.clone())), ("azure.task_name", .Str(req.task_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("groupName", distilled.to_value(req.group_name)), ("serviceName", distilled.to_value(req.service_name)), ("taskName", distilled.to_value(req.task_name)), ("deleteRunningTasks", distilled.told(req.delete_running_tasks))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -701,6 +726,7 @@ pub fn delete_sql_migration_service(req: DeleteSqlMigrationServiceRequest) -> ()
     distilled.push_query(mut target, "api-version", "2025-06-30")
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Datamigration.DeleteSqlMigrationService", method: "Datamigration/DeleteSqlMigrationService", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DataMigration/sqlMigrationServices/{sqlMigrationServiceName}")), ("azure.resource_provider.namespace", .Str("Microsoft.DataMigration")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.sql_migration_service_name", .Str(req.sql_migration_service_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("sqlMigrationServiceName", distilled.to_value(req.sql_migration_service_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -729,6 +755,7 @@ pub fn delete_sql_migration_service_node(req: DeleteSqlMigrationServiceNodeReque
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Datamigration.DeleteSqlMigrationServiceNode", method: "Datamigration/DeleteSqlMigrationServiceNode", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DataMigration/sqlMigrationServices/{sqlMigrationServiceName}/deleteNode")), ("azure.resource_provider.namespace", .Str("Microsoft.DataMigration")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.sql_migration_service_name", .Str(req.sql_migration_service_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("sqlMigrationServiceName", distilled.to_value(req.sql_migration_service_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<DeleteNode>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -757,6 +784,7 @@ pub fn delete_task(req: DeleteTaskRequest) -> ()
     distilled.push_query(mut target, "api-version", "2025-06-30")
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Datamigration.DeleteTask", method: "Datamigration/DeleteTask", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{groupName}/providers/Microsoft.DataMigration/services/{serviceName}/projects/{projectName}/tasks/{taskName}")), ("azure.resource_provider.namespace", .Str("Microsoft.DataMigration")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.group_name", .Str(req.group_name.clone())), ("azure.service_name", .Str(req.service_name.clone())), ("azure.project_name", .Str(req.project_name.clone())), ("azure.task_name", .Str(req.task_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("groupName", distilled.to_value(req.group_name)), ("serviceName", distilled.to_value(req.service_name)), ("projectName", distilled.to_value(req.project_name)), ("taskName", distilled.to_value(req.task_name)), ("deleteRunningTasks", distilled.told(req.delete_running_tasks))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -788,6 +816,7 @@ pub fn files_create_or_update(req: FilesCreateOrUpdateRequest) -> FilesCreateOrU
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Datamigration.FilesCreateOrUpdate", method: "Datamigration/FilesCreateOrUpdate", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{groupName}/providers/Microsoft.DataMigration/services/{serviceName}/projects/{projectName}/files/{fileName}")), ("azure.resource_provider.namespace", .Str("Microsoft.DataMigration")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.group_name", .Str(req.group_name.clone())), ("azure.service_name", .Str(req.service_name.clone())), ("azure.project_name", .Str(req.project_name.clone())), ("azure.file_name", .Str(req.file_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("groupName", distilled.to_value(req.group_name)), ("serviceName", distilled.to_value(req.service_name)), ("projectName", distilled.to_value(req.project_name)), ("fileName", distilled.to_value(req.file_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<FilesCreateOrUpdateResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -810,6 +839,7 @@ pub fn get_database_migrations_mongo_to_cosmos_db_ru_mongo(req: GetDatabaseMigra
     distilled.push_query(mut target, "api-version", "2025-06-30")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Datamigration.GetDatabaseMigrationsMongoToCosmosDbRUMongo", method: "Datamigration/GetDatabaseMigrationsMongoToCosmosDbRUMongo", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DocumentDB/databaseAccounts/{targetResourceName}/providers/Microsoft.DataMigration/databaseMigrations/{migrationName}")), ("azure.resource_provider.namespace", .Str("Microsoft.DataMigration")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.target_resource_name", .Str(req.target_resource_name.clone())), ("azure.migration_name", .Str(req.migration_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("targetResourceName", distilled.to_value(req.target_resource_name)), ("migrationName", distilled.to_value(req.migration_name))], [], ["connectionString", "password"], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<GetDatabaseMigrationsMongoToCosmosDbRUMongoResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -832,6 +862,7 @@ pub fn get_database_migrations_mongo_to_cosmos_db_ru_mongo_for_scope(req: GetDat
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2025-06-30")? }
     let op = described(distilled.Operation { name: "Datamigration.GetDatabaseMigrationsMongoToCosmosDbRUMongoForScope", method: "Datamigration/GetDatabaseMigrationsMongoToCosmosDbRUMongoForScope", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DocumentDB/databaseAccounts/{targetResourceName}/providers/Microsoft.DataMigration/databaseMigrations")), ("azure.resource_provider.namespace", .Str("Microsoft.DataMigration")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.target_resource_name", .Str(req.target_resource_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("targetResourceName", distilled.to_value(req.target_resource_name)), ("nextLink", distilled.told(req.next_link))], [], ["connectionString", "password"], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<DatabaseMigrationCosmosDbMongoListResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -888,6 +919,7 @@ pub fn get_database_migrations_mongo_to_cosmos_dbv_core_mongo(req: GetDatabaseMi
     distilled.push_query(mut target, "api-version", "2025-06-30")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Datamigration.GetDatabaseMigrationsMongoToCosmosDbvCoreMongo", method: "Datamigration/GetDatabaseMigrationsMongoToCosmosDbvCoreMongo", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DocumentDB/mongoClusters/{targetResourceName}/providers/Microsoft.DataMigration/databaseMigrations/{migrationName}")), ("azure.resource_provider.namespace", .Str("Microsoft.DataMigration")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.target_resource_name", .Str(req.target_resource_name.clone())), ("azure.migration_name", .Str(req.migration_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("targetResourceName", distilled.to_value(req.target_resource_name)), ("migrationName", distilled.to_value(req.migration_name))], [], ["connectionString", "password"], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<GetDatabaseMigrationsMongoToCosmosDbvCoreMongoResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -910,6 +942,7 @@ pub fn get_database_migrations_mongo_to_cosmos_dbv_core_mongo_for_scope(req: Get
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2025-06-30")? }
     let op = described(distilled.Operation { name: "Datamigration.GetDatabaseMigrationsMongoToCosmosDbvCoreMongoForScope", method: "Datamigration/GetDatabaseMigrationsMongoToCosmosDbvCoreMongoForScope", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DocumentDB/mongoClusters/{targetResourceName}/providers/Microsoft.DataMigration/databaseMigrations")), ("azure.resource_provider.namespace", .Str("Microsoft.DataMigration")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.target_resource_name", .Str(req.target_resource_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("targetResourceName", distilled.to_value(req.target_resource_name)), ("nextLink", distilled.told(req.next_link))], [], ["connectionString", "password"], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<DatabaseMigrationCosmosDbMongoListResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -972,6 +1005,7 @@ pub fn get_database_migrations_sql_db(req: GetDatabaseMigrationsSqlDbRequest) ->
     distilled.push_query(mut target, "api-version", "2025-06-30")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Datamigration.GetDatabaseMigrationsSqlDb", method: "Datamigration/GetDatabaseMigrationsSqlDb", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Sql/servers/{sqlDbInstanceName}/providers/Microsoft.DataMigration/databaseMigrations/{targetDbName}")), ("azure.resource_provider.namespace", .Str("Microsoft.DataMigration")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.sql_db_instance_name", .Str(req.sql_db_instance_name.clone())), ("azure.target_db_name", .Str(req.target_db_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("sqlDbInstanceName", distilled.to_value(req.sql_db_instance_name)), ("targetDbName", distilled.to_value(req.target_db_name)), ("migrationOperationId", distilled.told(req.migration_operation_id)), ("$$expand", distilled.told(req.expand))], [], ["password"], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<GetDatabaseMigrationsSqlDbResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1000,6 +1034,7 @@ pub fn get_database_migrations_sql_mi(req: GetDatabaseMigrationsSqlMiRequest) ->
     distilled.push_query(mut target, "api-version", "2025-06-30")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Datamigration.GetDatabaseMigrationsSqlMi", method: "Datamigration/GetDatabaseMigrationsSqlMi", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Sql/managedInstances/{managedInstanceName}/providers/Microsoft.DataMigration/databaseMigrations/{targetDbName}")), ("azure.resource_provider.namespace", .Str("Microsoft.DataMigration")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.managed_instance_name", .Str(req.managed_instance_name.clone())), ("azure.target_db_name", .Str(req.target_db_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("managedInstanceName", distilled.to_value(req.managed_instance_name)), ("targetDbName", distilled.to_value(req.target_db_name)), ("migrationOperationId", distilled.told(req.migration_operation_id)), ("$$expand", distilled.told(req.expand))], [], ["accountKey", "password"], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<GetDatabaseMigrationsSqlMiResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1028,6 +1063,7 @@ pub fn get_database_migrations_sql_vm(req: GetDatabaseMigrationsSqlVmRequest) ->
     distilled.push_query(mut target, "api-version", "2025-06-30")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Datamigration.GetDatabaseMigrationsSqlVm", method: "Datamigration/GetDatabaseMigrationsSqlVm", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.SqlVirtualMachine/sqlVirtualMachines/{sqlVirtualMachineName}/providers/Microsoft.DataMigration/databaseMigrations/{targetDbName}")), ("azure.resource_provider.namespace", .Str("Microsoft.DataMigration")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.sql_virtual_machine_name", .Str(req.sql_virtual_machine_name.clone())), ("azure.target_db_name", .Str(req.target_db_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("sqlVirtualMachineName", distilled.to_value(req.sql_virtual_machine_name)), ("targetDbName", distilled.to_value(req.target_db_name)), ("migrationOperationId", distilled.told(req.migration_operation_id)), ("$$expand", distilled.told(req.expand))], [], ["accountKey", "password"], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<GetDatabaseMigrationsSqlVmResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1053,6 +1089,7 @@ pub fn get_file(req: GetFileRequest) -> GetFileResponse
     distilled.push_query(mut target, "api-version", "2025-06-30")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Datamigration.GetFile", method: "Datamigration/GetFile", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{groupName}/providers/Microsoft.DataMigration/services/{serviceName}/projects/{projectName}/files/{fileName}")), ("azure.resource_provider.namespace", .Str("Microsoft.DataMigration")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.group_name", .Str(req.group_name.clone())), ("azure.service_name", .Str(req.service_name.clone())), ("azure.project_name", .Str(req.project_name.clone())), ("azure.file_name", .Str(req.file_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("groupName", distilled.to_value(req.group_name)), ("serviceName", distilled.to_value(req.service_name)), ("projectName", distilled.to_value(req.project_name)), ("fileName", distilled.to_value(req.file_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<GetFileResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1073,6 +1110,7 @@ pub fn get_migration_service(req: GetMigrationServiceRequest) -> GetMigrationSer
     distilled.push_query(mut target, "api-version", "2025-06-30")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Datamigration.GetMigrationService", method: "Datamigration/GetMigrationService", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DataMigration/migrationServices/{migrationServiceName}")), ("azure.resource_provider.namespace", .Str("Microsoft.DataMigration")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.migration_service_name", .Str(req.migration_service_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("migrationServiceName", distilled.to_value(req.migration_service_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<GetMigrationServiceResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1096,6 +1134,7 @@ pub fn get_project(req: GetProjectRequest) -> GetProjectResponse
     distilled.push_query(mut target, "api-version", "2025-06-30")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Datamigration.GetProject", method: "Datamigration/GetProject", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{groupName}/providers/Microsoft.DataMigration/services/{serviceName}/projects/{projectName}")), ("azure.resource_provider.namespace", .Str("Microsoft.DataMigration")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.group_name", .Str(req.group_name.clone())), ("azure.service_name", .Str(req.service_name.clone())), ("azure.project_name", .Str(req.project_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("groupName", distilled.to_value(req.group_name)), ("serviceName", distilled.to_value(req.service_name)), ("projectName", distilled.to_value(req.project_name))], [], ["password"], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<GetProjectResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1118,6 +1157,7 @@ pub fn get_service(req: GetServiceRequest) -> GetServiceResponse
     distilled.push_query(mut target, "api-version", "2025-06-30")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Datamigration.GetService", method: "Datamigration/GetService", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{groupName}/providers/Microsoft.DataMigration/services/{serviceName}")), ("azure.resource_provider.namespace", .Str("Microsoft.DataMigration")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.group_name", .Str(req.group_name.clone())), ("azure.service_name", .Str(req.service_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("groupName", distilled.to_value(req.group_name)), ("serviceName", distilled.to_value(req.service_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<GetServiceResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1145,6 +1185,7 @@ pub fn get_service_task(req: GetServiceTaskRequest) -> GetServiceTaskResponse
     distilled.push_query(mut target, "api-version", "2025-06-30")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Datamigration.GetServiceTask", method: "Datamigration/GetServiceTask", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{groupName}/providers/Microsoft.DataMigration/services/{serviceName}/serviceTasks/{taskName}")), ("azure.resource_provider.namespace", .Str("Microsoft.DataMigration")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.group_name", .Str(req.group_name.clone())), ("azure.service_name", .Str(req.service_name.clone())), ("azure.task_name", .Str(req.task_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("groupName", distilled.to_value(req.group_name)), ("serviceName", distilled.to_value(req.service_name)), ("taskName", distilled.to_value(req.task_name)), ("$$expand", distilled.told(req.expand))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<GetServiceTaskResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1165,6 +1206,7 @@ pub fn get_sql_migration_service(req: GetSqlMigrationServiceRequest) -> GetSqlMi
     distilled.push_query(mut target, "api-version", "2025-06-30")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Datamigration.GetSqlMigrationService", method: "Datamigration/GetSqlMigrationService", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DataMigration/sqlMigrationServices/{sqlMigrationServiceName}")), ("azure.resource_provider.namespace", .Str("Microsoft.DataMigration")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.sql_migration_service_name", .Str(req.sql_migration_service_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("sqlMigrationServiceName", distilled.to_value(req.sql_migration_service_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<GetSqlMigrationServiceResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1193,6 +1235,7 @@ pub fn get_task(req: GetTaskRequest) -> GetTaskResponse
     distilled.push_query(mut target, "api-version", "2025-06-30")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Datamigration.GetTask", method: "Datamigration/GetTask", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{groupName}/providers/Microsoft.DataMigration/services/{serviceName}/projects/{projectName}/tasks/{taskName}")), ("azure.resource_provider.namespace", .Str("Microsoft.DataMigration")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.group_name", .Str(req.group_name.clone())), ("azure.service_name", .Str(req.service_name.clone())), ("azure.project_name", .Str(req.project_name.clone())), ("azure.task_name", .Str(req.task_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("groupName", distilled.to_value(req.group_name)), ("serviceName", distilled.to_value(req.service_name)), ("projectName", distilled.to_value(req.project_name)), ("taskName", distilled.to_value(req.task_name)), ("$$expand", distilled.told(req.expand))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<GetTaskResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1218,6 +1261,7 @@ pub fn list_files(req: ListFilesRequest) -> ListFilesResponse
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2025-06-30")? }
     let op = described(distilled.Operation { name: "Datamigration.ListFiles", method: "Datamigration/ListFiles", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{groupName}/providers/Microsoft.DataMigration/services/{serviceName}/projects/{projectName}/files")), ("azure.resource_provider.namespace", .Str("Microsoft.DataMigration")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.group_name", .Str(req.group_name.clone())), ("azure.service_name", .Str(req.service_name.clone())), ("azure.project_name", .Str(req.project_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("groupName", distilled.to_value(req.group_name)), ("serviceName", distilled.to_value(req.service_name)), ("projectName", distilled.to_value(req.project_name)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<ListFilesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1272,6 +1316,7 @@ pub fn list_migration_service_by_resource_group(req: ListMigrationServiceByResou
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2025-06-30")? }
     let op = described(distilled.Operation { name: "Datamigration.ListMigrationServiceByResourceGroup", method: "Datamigration/ListMigrationServiceByResourceGroup", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DataMigration/migrationServices")), ("azure.resource_provider.namespace", .Str("Microsoft.DataMigration")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<MigrationServiceListResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1324,6 +1369,7 @@ pub fn list_migration_service_by_subscription(req: ListMigrationServiceBySubscri
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2025-06-30")? }
     let op = described(distilled.Operation { name: "Datamigration.ListMigrationServiceBySubscription", method: "Datamigration/ListMigrationServiceBySubscription", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/providers/Microsoft.DataMigration/migrationServices")), ("azure.resource_provider.namespace", .Str("Microsoft.DataMigration")), ("azure.subscription_id", .Str(req.subscription_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<MigrationServiceListResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1380,6 +1426,7 @@ pub fn list_migration_service_migrations(req: ListMigrationServiceMigrationsRequ
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2025-06-30")? }
     let op = described(distilled.Operation { name: "Datamigration.ListMigrationServiceMigrations", method: "Datamigration/ListMigrationServiceMigrations", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DataMigration/migrationServices/{migrationServiceName}/listMigrations")), ("azure.resource_provider.namespace", .Str("Microsoft.DataMigration")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.migration_service_name", .Str(req.migration_service_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("migrationServiceName", distilled.to_value(req.migration_service_name)), ("nextLink", distilled.told(req.next_link))], [], ["accountKey", "connectionString", "password"], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<DatabaseMigrationBaseListResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1430,6 +1477,7 @@ pub fn list_operations(req: ListOperationsRequest) -> OperationListResult
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2025-06-30")? }
     let op = described(distilled.Operation { name: "Datamigration.ListOperations", method: "Datamigration/ListOperations", system: "azure-api", attributes: [("url.template", .Str("/providers/Microsoft.DataMigration/operations")), ("azure.resource_provider.namespace", .Str("Microsoft.DataMigration"))] })
+    if distilled.Telemetry.verbose() { op.tell([("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<OperationListResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1487,6 +1535,7 @@ pub fn list_projects(req: ListProjectsRequest) -> ListProjectsResponse
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2025-06-30")? }
     let op = described(distilled.Operation { name: "Datamigration.ListProjects", method: "Datamigration/ListProjects", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{groupName}/providers/Microsoft.DataMigration/services/{serviceName}/projects")), ("azure.resource_provider.namespace", .Str("Microsoft.DataMigration")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.group_name", .Str(req.group_name.clone())), ("azure.service_name", .Str(req.service_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("groupName", distilled.to_value(req.group_name)), ("serviceName", distilled.to_value(req.service_name)), ("nextLink", distilled.told(req.next_link))], [], ["password"], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<ListProjectsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1539,6 +1588,7 @@ pub fn list_resource_skus_skus(req: ListResourceSkusSkusRequest) -> ListResource
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2025-06-30")? }
     let op = described(distilled.Operation { name: "Datamigration.ListResourceSkusSkus", method: "Datamigration/ListResourceSkusSkus", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/providers/Microsoft.DataMigration/skus")), ("azure.resource_provider.namespace", .Str("Microsoft.DataMigration")), ("azure.subscription_id", .Str(req.subscription_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<ListResourceSkusSkusResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1595,6 +1645,7 @@ pub fn list_service_by_resource_group(req: ListServiceByResourceGroupRequest) ->
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2025-06-30")? }
     let op = described(distilled.Operation { name: "Datamigration.ListServiceByResourceGroup", method: "Datamigration/ListServiceByResourceGroup", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{groupName}/providers/Microsoft.DataMigration/services")), ("azure.resource_provider.namespace", .Str("Microsoft.DataMigration")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.group_name", .Str(req.group_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("groupName", distilled.to_value(req.group_name)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<ListServiceByResourceGroupResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1649,6 +1700,7 @@ pub fn list_services(req: ListServicesRequest) -> ListServicesResponse
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2025-06-30")? }
     let op = described(distilled.Operation { name: "Datamigration.ListServices", method: "Datamigration/ListServices", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/providers/Microsoft.DataMigration/services")), ("azure.resource_provider.namespace", .Str("Microsoft.DataMigration")), ("azure.subscription_id", .Str(req.subscription_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<ListServicesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1707,6 +1759,7 @@ pub fn list_service_skus(req: ListServiceSkusRequest) -> ListServiceSkusResponse
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2025-06-30")? }
     let op = described(distilled.Operation { name: "Datamigration.ListServiceSkus", method: "Datamigration/ListServiceSkus", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{groupName}/providers/Microsoft.DataMigration/services/{serviceName}/skus")), ("azure.resource_provider.namespace", .Str("Microsoft.DataMigration")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.group_name", .Str(req.group_name.clone())), ("azure.service_name", .Str(req.service_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("groupName", distilled.to_value(req.group_name)), ("serviceName", distilled.to_value(req.service_name)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<ListServiceSkusResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1769,6 +1822,7 @@ pub fn list_service_tasks(req: ListServiceTasksRequest) -> ListServiceTasksRespo
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2025-06-30")? }
     let op = described(distilled.Operation { name: "Datamigration.ListServiceTasks", method: "Datamigration/ListServiceTasks", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{groupName}/providers/Microsoft.DataMigration/services/{serviceName}/serviceTasks")), ("azure.resource_provider.namespace", .Str("Microsoft.DataMigration")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.group_name", .Str(req.group_name.clone())), ("azure.service_name", .Str(req.service_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("groupName", distilled.to_value(req.group_name)), ("serviceName", distilled.to_value(req.service_name)), ("taskType", distilled.told(req.task_type)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<ListServiceTasksResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1824,6 +1878,7 @@ pub fn list_sql_migration_service_auth_keys(req: ListSqlMigrationServiceAuthKeys
     distilled.push_query(mut target, "api-version", "2025-06-30")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Datamigration.ListSqlMigrationServiceAuthKeys", method: "Datamigration/ListSqlMigrationServiceAuthKeys", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DataMigration/sqlMigrationServices/{sqlMigrationServiceName}/listAuthKeys")), ("azure.resource_provider.namespace", .Str("Microsoft.DataMigration")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.sql_migration_service_name", .Str(req.sql_migration_service_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("sqlMigrationServiceName", distilled.to_value(req.sql_migration_service_name))], [], ["authKey1", "authKey2"], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<AuthenticationKeys>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1844,6 +1899,7 @@ pub fn list_sql_migration_service_by_resource_group(req: ListSqlMigrationService
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2025-06-30")? }
     let op = described(distilled.Operation { name: "Datamigration.ListSqlMigrationServiceByResourceGroup", method: "Datamigration/ListSqlMigrationServiceByResourceGroup", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DataMigration/sqlMigrationServices")), ("azure.resource_provider.namespace", .Str("Microsoft.DataMigration")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<SqlMigrationListResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1896,6 +1952,7 @@ pub fn list_sql_migration_service_by_subscription(req: ListSqlMigrationServiceBy
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2025-06-30")? }
     let op = described(distilled.Operation { name: "Datamigration.ListSqlMigrationServiceBySubscription", method: "Datamigration/ListSqlMigrationServiceBySubscription", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/providers/Microsoft.DataMigration/sqlMigrationServices")), ("azure.resource_provider.namespace", .Str("Microsoft.DataMigration")), ("azure.subscription_id", .Str(req.subscription_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<SqlMigrationListResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1952,6 +2009,7 @@ pub fn list_sql_migration_service_migrations(req: ListSqlMigrationServiceMigrati
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2025-06-30")? }
     let op = described(distilled.Operation { name: "Datamigration.ListSqlMigrationServiceMigrations", method: "Datamigration/ListSqlMigrationServiceMigrations", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DataMigration/sqlMigrationServices/{sqlMigrationServiceName}/listMigrations")), ("azure.resource_provider.namespace", .Str("Microsoft.DataMigration")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.sql_migration_service_name", .Str(req.sql_migration_service_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("sqlMigrationServiceName", distilled.to_value(req.sql_migration_service_name)), ("nextLink", distilled.told(req.next_link))], [], ["accountKey", "password"], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<DatabaseMigrationListResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -2008,6 +2066,7 @@ pub fn list_sql_migration_service_monitoring_data(req: ListSqlMigrationServiceMo
     distilled.push_query(mut target, "api-version", "2025-06-30")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Datamigration.ListSqlMigrationServiceMonitoringData", method: "Datamigration/ListSqlMigrationServiceMonitoringData", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DataMigration/sqlMigrationServices/{sqlMigrationServiceName}/listMonitoringData")), ("azure.resource_provider.namespace", .Str("Microsoft.DataMigration")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.sql_migration_service_name", .Str(req.sql_migration_service_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("sqlMigrationServiceName", distilled.to_value(req.sql_migration_service_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<IntegrationRuntimeMonitoringData>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -2038,6 +2097,7 @@ pub fn list_tasks(req: ListTasksRequest) -> ListTasksResponse
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2025-06-30")? }
     let op = described(distilled.Operation { name: "Datamigration.ListTasks", method: "Datamigration/ListTasks", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{groupName}/providers/Microsoft.DataMigration/services/{serviceName}/projects/{projectName}/tasks")), ("azure.resource_provider.namespace", .Str("Microsoft.DataMigration")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.group_name", .Str(req.group_name.clone())), ("azure.service_name", .Str(req.service_name.clone())), ("azure.project_name", .Str(req.project_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("groupName", distilled.to_value(req.group_name)), ("serviceName", distilled.to_value(req.service_name)), ("projectName", distilled.to_value(req.project_name)), ("taskType", distilled.told(req.task_type)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<ListTasksResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -2093,6 +2153,7 @@ pub fn list_usages(req: ListUsagesRequest) -> ListUsagesResponse
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2025-06-30")? }
     let op = described(distilled.Operation { name: "Datamigration.ListUsages", method: "Datamigration/ListUsages", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/providers/Microsoft.DataMigration/locations/{location}/usages")), ("azure.resource_provider.namespace", .Str("Microsoft.DataMigration")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.location", .Str(req.location.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("location", distilled.to_value(req.location)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<ListUsagesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -2155,6 +2216,7 @@ pub fn migration_services_create_or_update(req: MigrationServicesCreateOrUpdateR
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Datamigration.MigrationServicesCreateOrUpdate", method: "Datamigration/MigrationServicesCreateOrUpdate", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DataMigration/migrationServices/{migrationServiceName}")), ("azure.resource_provider.namespace", .Str("Microsoft.DataMigration")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.migration_service_name", .Str(req.migration_service_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("migrationServiceName", distilled.to_value(req.migration_service_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<MigrationServicesCreateOrUpdateResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -2187,6 +2249,7 @@ pub fn projects_create_or_update(req: ProjectsCreateOrUpdateRequest) -> Projects
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Datamigration.ProjectsCreateOrUpdate", method: "Datamigration/ProjectsCreateOrUpdate", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{groupName}/providers/Microsoft.DataMigration/services/{serviceName}/projects/{projectName}")), ("azure.resource_provider.namespace", .Str("Microsoft.DataMigration")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.group_name", .Str(req.group_name.clone())), ("azure.service_name", .Str(req.service_name.clone())), ("azure.project_name", .Str(req.project_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("groupName", distilled.to_value(req.group_name)), ("serviceName", distilled.to_value(req.service_name)), ("projectName", distilled.to_value(req.project_name))], ["password"], ["password"], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<ProjectsCreateOrUpdateResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -2213,6 +2276,7 @@ pub fn read_file(req: ReadFileRequest) -> ReadFileResponse
     distilled.push_query(mut target, "api-version", "2025-06-30")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Datamigration.ReadFile", method: "Datamigration/ReadFile", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{groupName}/providers/Microsoft.DataMigration/services/{serviceName}/projects/{projectName}/files/{fileName}/read")), ("azure.resource_provider.namespace", .Str("Microsoft.DataMigration")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.group_name", .Str(req.group_name.clone())), ("azure.service_name", .Str(req.service_name.clone())), ("azure.project_name", .Str(req.project_name.clone())), ("azure.file_name", .Str(req.file_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("groupName", distilled.to_value(req.group_name)), ("serviceName", distilled.to_value(req.service_name)), ("projectName", distilled.to_value(req.project_name)), ("fileName", distilled.to_value(req.file_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<ReadFileResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -2239,6 +2303,7 @@ pub fn read_file_write(req: ReadFileWriteRequest) -> ReadFileWriteResponse
     distilled.push_query(mut target, "api-version", "2025-06-30")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Datamigration.ReadFileWrite", method: "Datamigration/ReadFileWrite", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{groupName}/providers/Microsoft.DataMigration/services/{serviceName}/projects/{projectName}/files/{fileName}/readwrite")), ("azure.resource_provider.namespace", .Str("Microsoft.DataMigration")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.group_name", .Str(req.group_name.clone())), ("azure.service_name", .Str(req.service_name.clone())), ("azure.project_name", .Str(req.project_name.clone())), ("azure.file_name", .Str(req.file_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("groupName", distilled.to_value(req.group_name)), ("serviceName", distilled.to_value(req.service_name)), ("projectName", distilled.to_value(req.project_name)), ("fileName", distilled.to_value(req.file_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<ReadFileWriteResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -2268,6 +2333,7 @@ pub fn regenerate_sql_migration_service_auth_keys(req: RegenerateSqlMigrationSer
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Datamigration.RegenerateSqlMigrationServiceAuthKeys", method: "Datamigration/RegenerateSqlMigrationServiceAuthKeys", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DataMigration/sqlMigrationServices/{sqlMigrationServiceName}/regenerateAuthKeys")), ("azure.resource_provider.namespace", .Str("Microsoft.DataMigration")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.sql_migration_service_name", .Str(req.sql_migration_service_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("sqlMigrationServiceName", distilled.to_value(req.sql_migration_service_name))], ["authKey1", "authKey2"], ["authKey1", "authKey2"], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<RegenAuthKeys>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -2297,6 +2363,7 @@ pub fn retry_database_migrations_sql_db(req: RetryDatabaseMigrationsSqlDbRequest
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Datamigration.RetryDatabaseMigrationsSqlDb", method: "Datamigration/RetryDatabaseMigrationsSqlDb", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Sql/servers/{sqlDbInstanceName}/providers/Microsoft.DataMigration/databaseMigrations/{targetDbName}/retry")), ("azure.resource_provider.namespace", .Str("Microsoft.DataMigration")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.sql_db_instance_name", .Str(req.sql_db_instance_name.clone())), ("azure.target_db_name", .Str(req.target_db_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("sqlDbInstanceName", distilled.to_value(req.sql_db_instance_name)), ("targetDbName", distilled.to_value(req.target_db_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -2335,6 +2402,7 @@ pub fn services_create_or_update(req: ServicesCreateOrUpdateRequest) -> Services
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Datamigration.ServicesCreateOrUpdate", method: "Datamigration/ServicesCreateOrUpdate", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{groupName}/providers/Microsoft.DataMigration/services/{serviceName}")), ("azure.resource_provider.namespace", .Str("Microsoft.DataMigration")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.group_name", .Str(req.group_name.clone())), ("azure.service_name", .Str(req.service_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("groupName", distilled.to_value(req.group_name)), ("serviceName", distilled.to_value(req.service_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<ServicesCreateOrUpdateResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -2367,6 +2435,7 @@ pub fn service_tasks_create_or_update(req: ServiceTasksCreateOrUpdateRequest) ->
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Datamigration.ServiceTasksCreateOrUpdate", method: "Datamigration/ServiceTasksCreateOrUpdate", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{groupName}/providers/Microsoft.DataMigration/services/{serviceName}/serviceTasks/{taskName}")), ("azure.resource_provider.namespace", .Str("Microsoft.DataMigration")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.group_name", .Str(req.group_name.clone())), ("azure.service_name", .Str(req.service_name.clone())), ("azure.task_name", .Str(req.task_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("groupName", distilled.to_value(req.group_name)), ("serviceName", distilled.to_value(req.service_name)), ("taskName", distilled.to_value(req.task_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<ServiceTasksCreateOrUpdateResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -2395,6 +2464,7 @@ pub fn sql_migration_services_create_or_update(req: SqlMigrationServicesCreateOr
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Datamigration.SqlMigrationServicesCreateOrUpdate", method: "Datamigration/SqlMigrationServicesCreateOrUpdate", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DataMigration/sqlMigrationServices/{sqlMigrationServiceName}")), ("azure.resource_provider.namespace", .Str("Microsoft.DataMigration")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.sql_migration_service_name", .Str(req.sql_migration_service_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("sqlMigrationServiceName", distilled.to_value(req.sql_migration_service_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<SqlMigrationServicesCreateOrUpdateResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -2418,6 +2488,7 @@ pub fn start_service(req: StartServiceRequest) -> ()
     distilled.push_query(mut target, "api-version", "2025-06-30")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Datamigration.StartService", method: "Datamigration/StartService", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{groupName}/providers/Microsoft.DataMigration/services/{serviceName}/start")), ("azure.resource_provider.namespace", .Str("Microsoft.DataMigration")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.group_name", .Str(req.group_name.clone())), ("azure.service_name", .Str(req.service_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("groupName", distilled.to_value(req.group_name)), ("serviceName", distilled.to_value(req.service_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -2441,6 +2512,7 @@ pub fn stop_service(req: StopServiceRequest) -> ()
     distilled.push_query(mut target, "api-version", "2025-06-30")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Datamigration.StopService", method: "Datamigration/StopService", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{groupName}/providers/Microsoft.DataMigration/services/{serviceName}/stop")), ("azure.resource_provider.namespace", .Str("Microsoft.DataMigration")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.group_name", .Str(req.group_name.clone())), ("azure.service_name", .Str(req.service_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("groupName", distilled.to_value(req.group_name)), ("serviceName", distilled.to_value(req.service_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -2473,6 +2545,7 @@ pub fn tasks_command(req: TasksCommandRequest) -> TasksCommandResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Datamigration.TasksCommand", method: "Datamigration/TasksCommand", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{groupName}/providers/Microsoft.DataMigration/services/{serviceName}/projects/{projectName}/tasks/{taskName}/command")), ("azure.resource_provider.namespace", .Str("Microsoft.DataMigration")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.group_name", .Str(req.group_name.clone())), ("azure.service_name", .Str(req.service_name.clone())), ("azure.project_name", .Str(req.project_name.clone())), ("azure.task_name", .Str(req.task_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("groupName", distilled.to_value(req.group_name)), ("serviceName", distilled.to_value(req.service_name)), ("projectName", distilled.to_value(req.project_name)), ("taskName", distilled.to_value(req.task_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<TasksCommandResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -2507,6 +2580,7 @@ pub fn tasks_create_or_update(req: TasksCreateOrUpdateRequest) -> TasksCreateOrU
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Datamigration.TasksCreateOrUpdate", method: "Datamigration/TasksCreateOrUpdate", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{groupName}/providers/Microsoft.DataMigration/services/{serviceName}/projects/{projectName}/tasks/{taskName}")), ("azure.resource_provider.namespace", .Str("Microsoft.DataMigration")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.group_name", .Str(req.group_name.clone())), ("azure.service_name", .Str(req.service_name.clone())), ("azure.project_name", .Str(req.project_name.clone())), ("azure.task_name", .Str(req.task_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("groupName", distilled.to_value(req.group_name)), ("serviceName", distilled.to_value(req.service_name)), ("projectName", distilled.to_value(req.project_name)), ("taskName", distilled.to_value(req.task_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<TasksCreateOrUpdateResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -2538,6 +2612,7 @@ pub fn update_file(req: UpdateFileRequest) -> UpdateFileResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Datamigration.UpdateFile", method: "Datamigration/UpdateFile", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{groupName}/providers/Microsoft.DataMigration/services/{serviceName}/projects/{projectName}/files/{fileName}")), ("azure.resource_provider.namespace", .Str("Microsoft.DataMigration")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.group_name", .Str(req.group_name.clone())), ("azure.service_name", .Str(req.service_name.clone())), ("azure.project_name", .Str(req.project_name.clone())), ("azure.file_name", .Str(req.file_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("groupName", distilled.to_value(req.group_name)), ("serviceName", distilled.to_value(req.service_name)), ("projectName", distilled.to_value(req.project_name)), ("fileName", distilled.to_value(req.file_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<UpdateFileResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -2571,6 +2646,7 @@ pub fn update_migration_service(req: UpdateMigrationServiceRequest) -> UpdateMig
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Datamigration.UpdateMigrationService", method: "Datamigration/UpdateMigrationService", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DataMigration/migrationServices/{migrationServiceName}")), ("azure.resource_provider.namespace", .Str("Microsoft.DataMigration")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.migration_service_name", .Str(req.migration_service_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("migrationServiceName", distilled.to_value(req.migration_service_name))], [], [], [("Location", "location")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => update_migration_service_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -2603,6 +2679,7 @@ pub fn update_project(req: UpdateProjectRequest) -> UpdateProjectResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Datamigration.UpdateProject", method: "Datamigration/UpdateProject", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{groupName}/providers/Microsoft.DataMigration/services/{serviceName}/projects/{projectName}")), ("azure.resource_provider.namespace", .Str("Microsoft.DataMigration")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.group_name", .Str(req.group_name.clone())), ("azure.service_name", .Str(req.service_name.clone())), ("azure.project_name", .Str(req.project_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("groupName", distilled.to_value(req.group_name)), ("serviceName", distilled.to_value(req.service_name)), ("projectName", distilled.to_value(req.project_name))], ["password"], ["password"], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<UpdateProjectResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -2638,6 +2715,7 @@ pub fn update_service(req: UpdateServiceRequest) -> UpdateServiceResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Datamigration.UpdateService", method: "Datamigration/UpdateService", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{groupName}/providers/Microsoft.DataMigration/services/{serviceName}")), ("azure.resource_provider.namespace", .Str("Microsoft.DataMigration")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.group_name", .Str(req.group_name.clone())), ("azure.service_name", .Str(req.service_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("groupName", distilled.to_value(req.group_name)), ("serviceName", distilled.to_value(req.service_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<UpdateServiceResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -2670,6 +2748,7 @@ pub fn update_service_task(req: UpdateServiceTaskRequest) -> UpdateServiceTaskRe
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Datamigration.UpdateServiceTask", method: "Datamigration/UpdateServiceTask", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{groupName}/providers/Microsoft.DataMigration/services/{serviceName}/serviceTasks/{taskName}")), ("azure.resource_provider.namespace", .Str("Microsoft.DataMigration")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.group_name", .Str(req.group_name.clone())), ("azure.service_name", .Str(req.service_name.clone())), ("azure.task_name", .Str(req.task_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("groupName", distilled.to_value(req.group_name)), ("serviceName", distilled.to_value(req.service_name)), ("taskName", distilled.to_value(req.task_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<UpdateServiceTaskResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -2696,6 +2775,7 @@ pub fn update_sql_migration_service(req: UpdateSqlMigrationServiceRequest) -> Up
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Datamigration.UpdateSqlMigrationService", method: "Datamigration/UpdateSqlMigrationService", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DataMigration/sqlMigrationServices/{sqlMigrationServiceName}")), ("azure.resource_provider.namespace", .Str("Microsoft.DataMigration")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.sql_migration_service_name", .Str(req.sql_migration_service_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("sqlMigrationServiceName", distilled.to_value(req.sql_migration_service_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<UpdateSqlMigrationServiceResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -2729,6 +2809,7 @@ pub fn update_task(req: UpdateTaskRequest) -> UpdateTaskResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Datamigration.UpdateTask", method: "Datamigration/UpdateTask", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{groupName}/providers/Microsoft.DataMigration/services/{serviceName}/projects/{projectName}/tasks/{taskName}")), ("azure.resource_provider.namespace", .Str("Microsoft.DataMigration")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.group_name", .Str(req.group_name.clone())), ("azure.service_name", .Str(req.service_name.clone())), ("azure.project_name", .Str(req.project_name.clone())), ("azure.task_name", .Str(req.task_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("groupName", distilled.to_value(req.group_name)), ("serviceName", distilled.to_value(req.service_name)), ("projectName", distilled.to_value(req.project_name)), ("taskName", distilled.to_value(req.task_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<UpdateTaskResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)

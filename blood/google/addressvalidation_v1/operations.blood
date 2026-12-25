@@ -36,6 +36,7 @@ pub fn provide_validation_feedback_v1(req: ProvideValidationFeedbackV1Request) -
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Addressvalidation.ProvideValidationFeedbackV1", method: "addressvalidation/ProvideValidationFeedbackV1", system: "gcp-api", attributes: [("gcp.client.service", .Str("addressvalidation")), ("url.template", .Str("v1:provideValidationFeedback"))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields))], [], [], []) }
     match move distilled.execute(op, to, call, { f => provide_validation_feedback_v1_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -77,6 +78,7 @@ pub fn validate_address_v1(req: ValidateAddressV1Request) -> GoogleMapsAddressva
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Addressvalidation.ValidateAddressV1", method: "addressvalidation/ValidateAddressV1", system: "gcp-api", attributes: [("gcp.client.service", .Str("addressvalidation")), ("url.template", .Str("v1:validateAddress"))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields))], [], [], []) }
     match move distilled.execute(op, to, call, { f => validate_address_v1_match(f) }, { res, mode => distilled.json_body<GoogleMapsAddressvalidationV1ValidateAddressResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

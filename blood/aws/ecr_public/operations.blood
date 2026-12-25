@@ -42,6 +42,7 @@ pub fn associate_repositories(req: AssociateRepositoriesRequest) -> AssociateRep
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ECRPUBLIC.AssociateRepositories", method: "ECRPUBLIC/AssociateRepositories", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => associate_repositories_match(f) }, { res, mode => distilled.json_body<AssociateRepositoriesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -90,6 +91,7 @@ pub fn batch_check_layer_availability(req: BatchCheckLayerAvailabilityRequest) -
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ECRPUBLIC.BatchCheckLayerAvailability", method: "ECRPUBLIC/BatchCheckLayerAvailability", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => batch_check_layer_availability_match(f) }, { res, mode => distilled.json_body<BatchCheckLayerAvailabilityResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -136,6 +138,7 @@ pub fn batch_delete_image(req: BatchDeleteImageRequest) -> BatchDeleteImageRespo
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ECRPUBLIC.BatchDeleteImage", method: "ECRPUBLIC/BatchDeleteImage", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => batch_delete_image_match(f) }, { res, mode => distilled.json_body<BatchDeleteImageResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -190,6 +193,7 @@ pub fn complete_layer_upload(req: CompleteLayerUploadRequest) -> CompleteLayerUp
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ECRPUBLIC.CompleteLayerUpload", method: "ECRPUBLIC/CompleteLayerUpload", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => complete_layer_upload_match(f) }, { res, mode => distilled.json_body<CompleteLayerUploadResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -244,6 +248,7 @@ pub fn create_premium_repository(req: CreatePremiumRepositoryRequest) -> CreateP
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ECRPUBLIC.CreatePremiumRepository", method: "ECRPUBLIC/CreatePremiumRepository", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_premium_repository_match(f) }, { res, mode => distilled.json_body<CreatePremiumRepositoryResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -292,6 +297,7 @@ pub fn create_repository(req: CreateRepositoryRequest) -> CreateRepositoryRespon
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ECRPUBLIC.CreateRepository", method: "ECRPUBLIC/CreateRepository", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_repository_match(f) }, { res, mode => distilled.json_body<CreateRepositoryResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -338,6 +344,7 @@ pub fn delete_premium_repository(req: DeletePremiumRepositoryRequest) -> DeleteP
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ECRPUBLIC.DeletePremiumRepository", method: "ECRPUBLIC/DeletePremiumRepository", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_premium_repository_match(f) }, { res, mode => distilled.json_body<DeletePremiumRepositoryResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -380,6 +387,7 @@ pub fn delete_premium_repository_policy(req: DeletePremiumRepositoryPolicyReques
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ECRPUBLIC.DeletePremiumRepositoryPolicy", method: "ECRPUBLIC/DeletePremiumRepositoryPolicy", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_premium_repository_policy_match(f) }, { res, mode => distilled.json_body<DeletePremiumRepositoryPolicyResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -424,6 +432,7 @@ pub fn delete_repository(req: DeleteRepositoryRequest) -> DeleteRepositoryRespon
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ECRPUBLIC.DeleteRepository", method: "ECRPUBLIC/DeleteRepository", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_repository_match(f) }, { res, mode => distilled.json_body<DeleteRepositoryResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -464,6 +473,7 @@ pub fn delete_repository_policy(req: DeleteRepositoryPolicyRequest) -> DeleteRep
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ECRPUBLIC.DeleteRepositoryPolicy", method: "ECRPUBLIC/DeleteRepositoryPolicy", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_repository_policy_match(f) }, { res, mode => distilled.json_body<DeleteRepositoryPolicyResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -509,6 +519,7 @@ pub fn describe_entitled_images(req: DescribeEntitledImagesRequest) -> DescribeE
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ECRPUBLIC.DescribeEntitledImages", method: "ECRPUBLIC/DescribeEntitledImages", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_entitled_images_match(f) }, { res, mode => distilled.json_body<DescribeEntitledImagesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -587,6 +598,7 @@ pub fn describe_entitled_image_tags(req: DescribeEntitledImageTagsRequest) -> De
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ECRPUBLIC.DescribeEntitledImageTags", method: "ECRPUBLIC/DescribeEntitledImageTags", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_entitled_image_tags_match(f) }, { res, mode => distilled.json_body<DescribeEntitledImageTagsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -664,6 +676,7 @@ pub fn describe_entitled_repositories(req: DescribeEntitledRepositoriesRequest) 
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ECRPUBLIC.DescribeEntitledRepositories", method: "ECRPUBLIC/DescribeEntitledRepositories", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_entitled_repositories_match(f) }, { res, mode => distilled.json_body<DescribeEntitledRepositoriesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -745,6 +758,7 @@ pub fn describe_images(req: DescribeImagesRequest) -> DescribeImagesResponse
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ECRPUBLIC.DescribeImages", method: "ECRPUBLIC/DescribeImages", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_images_match(f) }, { res, mode => distilled.json_body<DescribeImagesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -827,6 +841,7 @@ pub fn describe_image_scan_findings(req: DescribeImageScanFindingsRequest) -> De
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ECRPUBLIC.DescribeImageScanFindings", method: "ECRPUBLIC/DescribeImageScanFindings", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_image_scan_findings_match(f) }, { res, mode => distilled.json_body<DescribeImageScanFindingsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -904,6 +919,7 @@ pub fn describe_image_tags(req: DescribeImageTagsRequest) -> DescribeImageTagsRe
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ECRPUBLIC.DescribeImageTags", method: "ECRPUBLIC/DescribeImageTags", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_image_tags_match(f) }, { res, mode => distilled.json_body<DescribeImageTagsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -981,6 +997,7 @@ pub fn describe_premium_repositories(req: DescribePremiumRepositoriesRequest) ->
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ECRPUBLIC.DescribePremiumRepositories", method: "ECRPUBLIC/DescribePremiumRepositories", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_premium_repositories_match(f) }, { res, mode => distilled.json_body<DescribePremiumRepositoriesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1053,6 +1070,7 @@ pub fn describe_registries(req: DescribeRegistriesRequest) -> DescribeRegistries
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ECRPUBLIC.DescribeRegistries", method: "ECRPUBLIC/DescribeRegistries", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_registries_match(f) }, { res, mode => distilled.json_body<DescribeRegistriesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1126,6 +1144,7 @@ pub fn describe_repositories(req: DescribeRepositoriesRequest) -> DescribeReposi
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ECRPUBLIC.DescribeRepositories", method: "ECRPUBLIC/DescribeRepositories", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_repositories_match(f) }, { res, mode => distilled.json_body<DescribeRepositoriesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1204,6 +1223,7 @@ pub fn disassociate_repositories(req: DisassociateRepositoriesRequest) -> Disass
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ECRPUBLIC.DisassociateRepositories", method: "ECRPUBLIC/DisassociateRepositories", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => disassociate_repositories_match(f) }, { res, mode => distilled.json_body<DisassociateRepositoriesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1241,6 +1261,7 @@ pub fn get_authorization_token(req: GetAuthorizationTokenRequest) -> GetAuthoriz
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ECRPUBLIC.GetAuthorizationToken", method: "ECRPUBLIC/GetAuthorizationToken", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], ["authorizationToken"], []) }
     match move distilled.execute(op, to, call, { f => get_authorization_token_match(f) }, { res, mode => distilled.json_body<GetAuthorizationTokenResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1280,6 +1301,7 @@ pub fn get_download_url_for_publisher_report(req: GetDownloadUrlForPublisherRepo
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ECRPUBLIC.GetDownloadUrlForPublisherReport", method: "ECRPUBLIC/GetDownloadUrlForPublisherReport", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_download_url_for_publisher_report_match(f) }, { res, mode => distilled.json_body<GetDownloadUrlForPublisherReportResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1321,6 +1343,7 @@ pub fn get_premium_repository_catalog_data(req: GetPremiumRepositoryCatalogDataR
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ECRPUBLIC.GetPremiumRepositoryCatalogData", method: "ECRPUBLIC/GetPremiumRepositoryCatalogData", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_premium_repository_catalog_data_match(f) }, { res, mode => distilled.json_body<GetPremiumRepositoryCatalogDataResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1363,6 +1386,7 @@ pub fn get_premium_repository_policy(req: GetPremiumRepositoryPolicyRequest) -> 
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ECRPUBLIC.GetPremiumRepositoryPolicy", method: "ECRPUBLIC/GetPremiumRepositoryPolicy", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_premium_repository_policy_match(f) }, { res, mode => distilled.json_body<GetPremiumRepositoryPolicyResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1395,6 +1419,7 @@ pub fn get_registry_catalog_data(req: GetRegistryCatalogDataRequest) -> GetRegis
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ECRPUBLIC.GetRegistryCatalogData", method: "ECRPUBLIC/GetRegistryCatalogData", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_registry_catalog_data_match(f) }, { res, mode => distilled.json_body<GetRegistryCatalogDataResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1433,6 +1458,7 @@ pub fn get_repository_catalog_data(req: GetRepositoryCatalogDataRequest) -> GetR
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ECRPUBLIC.GetRepositoryCatalogData", method: "ECRPUBLIC/GetRepositoryCatalogData", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_repository_catalog_data_match(f) }, { res, mode => distilled.json_body<GetRepositoryCatalogDataResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1473,6 +1499,7 @@ pub fn get_repository_policy(req: GetRepositoryPolicyRequest) -> GetRepositoryPo
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ECRPUBLIC.GetRepositoryPolicy", method: "ECRPUBLIC/GetRepositoryPolicy", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_repository_policy_match(f) }, { res, mode => distilled.json_body<GetRepositoryPolicyResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1519,6 +1546,7 @@ pub fn initiate_layer_upload(req: InitiateLayerUploadRequest) -> InitiateLayerUp
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ECRPUBLIC.InitiateLayerUpload", method: "ECRPUBLIC/InitiateLayerUpload", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => initiate_layer_upload_match(f) }, { res, mode => distilled.json_body<InitiateLayerUploadResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1562,6 +1590,7 @@ pub fn list_publisher_reports(req: ListPublisherReportsRequest) -> ListPublisher
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ECRPUBLIC.ListPublisherReports", method: "ECRPUBLIC/ListPublisherReports", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_publisher_reports_match(f) }, { res, mode => distilled.json_body<ListPublisherReportsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1633,6 +1662,7 @@ pub fn list_tags_for_resource(req: ListTagsForResourceRequest) -> ListTagsForRes
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ECRPUBLIC.ListTagsForResource", method: "ECRPUBLIC/ListTagsForResource", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_tags_for_resource_match(f) }, { res, mode => distilled.json_body<ListTagsForResourceResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1690,6 +1720,7 @@ pub fn put_image(req: PutImageRequest) -> PutImageResponse
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ECRPUBLIC.PutImage", method: "ECRPUBLIC/PutImage", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => put_image_match(f) }, { res, mode => distilled.json_body<PutImageResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1742,6 +1773,7 @@ pub fn put_premium_repository_catalog_data(req: PutPremiumRepositoryCatalogDataR
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ECRPUBLIC.PutPremiumRepositoryCatalogData", method: "ECRPUBLIC/PutPremiumRepositoryCatalogData", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => put_premium_repository_catalog_data_match(f) }, { res, mode => distilled.json_body<PutPremiumRepositoryCatalogDataResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1788,6 +1820,7 @@ pub fn put_premium_repository_products(req: PutPremiumRepositoryProductsRequest)
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ECRPUBLIC.PutPremiumRepositoryProducts", method: "ECRPUBLIC/PutPremiumRepositoryProducts", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => put_premium_repository_products_match(f) }, { res, mode => distilled.json_body<PutPremiumRepositoryProductsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1827,6 +1860,7 @@ pub fn put_registry_catalog_data(req: PutRegistryCatalogDataRequest) -> PutRegis
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ECRPUBLIC.PutRegistryCatalogData", method: "ECRPUBLIC/PutRegistryCatalogData", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => put_registry_catalog_data_match(f) }, { res, mode => distilled.json_body<PutRegistryCatalogDataResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1865,6 +1899,7 @@ pub fn put_repository_catalog_data(req: PutRepositoryCatalogDataRequest) -> PutR
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ECRPUBLIC.PutRepositoryCatalogData", method: "ECRPUBLIC/PutRepositoryCatalogData", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => put_repository_catalog_data_match(f) }, { res, mode => distilled.json_body<PutRepositoryCatalogDataResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1913,6 +1948,7 @@ pub fn set_image_status(req: SetImageStatusRequest) -> SetImageStatusResponse
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ECRPUBLIC.SetImageStatus", method: "ECRPUBLIC/SetImageStatus", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => set_image_status_match(f) }, { res, mode => distilled.json_body<SetImageStatusResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1961,6 +1997,7 @@ pub fn set_premium_repository_policy(req: SetPremiumRepositoryPolicyRequest) -> 
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ECRPUBLIC.SetPremiumRepositoryPolicy", method: "ECRPUBLIC/SetPremiumRepositoryPolicy", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => set_premium_repository_policy_match(f) }, { res, mode => distilled.json_body<SetPremiumRepositoryPolicyResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2006,6 +2043,7 @@ pub fn set_repository_policy(req: SetRepositoryPolicyRequest) -> SetRepositoryPo
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ECRPUBLIC.SetRepositoryPolicy", method: "ECRPUBLIC/SetRepositoryPolicy", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => set_repository_policy_match(f) }, { res, mode => distilled.json_body<SetRepositoryPolicyResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2050,6 +2088,7 @@ pub fn set_repository_state(req: SetRepositoryStateRequest) -> SetRepositoryStat
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ECRPUBLIC.SetRepositoryState", method: "ECRPUBLIC/SetRepositoryState", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => set_repository_state_match(f) }, { res, mode => distilled.json_body<SetRepositoryStateResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2093,6 +2132,7 @@ pub fn tag_resource(req: TagResourceRequest) -> ()
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ECRPUBLIC.TagResource", method: "ECRPUBLIC/TagResource", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => tag_resource_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2135,6 +2175,7 @@ pub fn untag_resource(req: UntagResourceRequest) -> ()
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ECRPUBLIC.UntagResource", method: "ECRPUBLIC/UntagResource", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => untag_resource_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2189,6 +2230,7 @@ pub fn upload_layer_part(req: UploadLayerPartRequest) -> UploadLayerPartResponse
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ECRPUBLIC.UploadLayerPart", method: "ECRPUBLIC/UploadLayerPart", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => upload_layer_part_match(f) }, { res, mode => distilled.json_body<UploadLayerPartResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

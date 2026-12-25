@@ -23,6 +23,7 @@ pub fn create_certificate_based_auth_configuration(req: CreateCertificateBasedAu
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "MicrosoftGraph.CreateCertificateBasedAuthConfiguration", method: "CertificateBasedAuthConfiguration/CreateCertificateBasedAuthConfiguration", system: "microsoft-graph-api", attributes: [("url.template", .Str("/certificateBasedAuthConfiguration"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { res, mode => distilled.json_body<CreateCertificateBasedAuthConfigurationResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -42,6 +43,7 @@ pub fn delete_certificate_based_auth_configuration(req: DeleteCertificateBasedAu
     }
     let call = distilled.Call { method: http.Method.Delete, target, headers }
     let op = described(distilled.Operation { name: "MicrosoftGraph.DeleteCertificateBasedAuthConfiguration", method: "CertificateBasedAuthConfiguration/DeleteCertificateBasedAuthConfiguration", system: "microsoft-graph-api", attributes: [("url.template", .Str("/certificateBasedAuthConfiguration/{certificateBasedAuthConfigurationId}")), ("microsoft_graph.certificate_based_auth_configuration_id", .Str(req.certificate_based_auth_configuration_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("certificateBasedAuthConfigurationId", distilled.to_value(req.certificate_based_auth_configuration_id)), ("If-Match", distilled.told(req.if_match))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -67,6 +69,7 @@ pub fn get_certificate_based_auth_configuration(req: GetCertificateBasedAuthConf
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "MicrosoftGraph.GetCertificateBasedAuthConfiguration", method: "CertificateBasedAuthConfiguration/GetCertificateBasedAuthConfiguration", system: "microsoft-graph-api", attributes: [("url.template", .Str("/certificateBasedAuthConfiguration/{certificateBasedAuthConfigurationId}")), ("microsoft_graph.certificate_based_auth_configuration_id", .Str(req.certificate_based_auth_configuration_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("certificateBasedAuthConfigurationId", distilled.to_value(req.certificate_based_auth_configuration_id)), ("$$select", distilled.told(req.select)), ("$$expand", distilled.told(req.expand))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { res, mode => distilled.json_body<GetCertificateBasedAuthConfigurationResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -87,6 +90,7 @@ pub fn get_count(req: GetCountRequest) -> ()
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "MicrosoftGraph.GetCount", method: "CertificateBasedAuthConfiguration/GetCount", system: "microsoft-graph-api", attributes: [("url.template", .Str("/certificateBasedAuthConfiguration/$$count"))] })
+    if distilled.Telemetry.verbose() { op.tell([("$$search", distilled.told(req.search)), ("$$filter", distilled.told(req.filter))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -132,6 +136,7 @@ pub fn list_certificate_based_auth_configuration(req: ListCertificateBasedAuthCo
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "")? }
     let op = described(distilled.Operation { name: "MicrosoftGraph.ListCertificateBasedAuthConfiguration", method: "CertificateBasedAuthConfiguration/ListCertificateBasedAuthConfiguration", system: "microsoft-graph-api", attributes: [("url.template", .Str("/certificateBasedAuthConfiguration"))] })
+    if distilled.Telemetry.verbose() { op.tell([("$$top", distilled.told(req.top)), ("$$skip", distilled.told(req.skip)), ("$$search", distilled.told(req.search)), ("$$filter", distilled.told(req.filter)), ("$$count", distilled.told(req.count)), ("$$orderby", distilled.told(req.orderby)), ("$$select", distilled.told(req.select)), ("$$expand", distilled.told(req.expand)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { res, mode => distilled.json_body<ListCertificateBasedAuthConfigurationResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -189,6 +194,7 @@ pub fn update_certificate_based_auth_configuration(req: UpdateCertificateBasedAu
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "MicrosoftGraph.UpdateCertificateBasedAuthConfiguration", method: "CertificateBasedAuthConfiguration/UpdateCertificateBasedAuthConfiguration", system: "microsoft-graph-api", attributes: [("url.template", .Str("/certificateBasedAuthConfiguration/{certificateBasedAuthConfigurationId}")), ("microsoft_graph.certificate_based_auth_configuration_id", .Str(req.certificate_based_auth_configuration_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("certificateBasedAuthConfigurationId", distilled.to_value(req.certificate_based_auth_configuration_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { res, mode => distilled.json_body<UpdateCertificateBasedAuthConfigurationResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)

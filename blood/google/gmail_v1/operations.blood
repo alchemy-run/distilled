@@ -35,6 +35,7 @@ pub fn batch_delete_users_messages(req: BatchDeleteUsersMessagesRequest) -> ()
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Gmail.BatchDeleteUsersMessages", method: "gmail/BatchDeleteUsersMessages", system: "gcp-api", attributes: [("gcp.client.service", .Str("gmail")), ("url.template", .Str("gmail/v1/users/{userId}/messages/batchDelete")), ("gcp.user_id", .Str(req.user_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("userId", distilled.to_value(req.user_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => batch_delete_users_messages_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -84,6 +85,7 @@ pub fn batch_modify_users_messages(req: BatchModifyUsersMessagesRequest) -> ()
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Gmail.BatchModifyUsersMessages", method: "gmail/BatchModifyUsersMessages", system: "gcp-api", attributes: [("gcp.client.service", .Str("gmail")), ("url.template", .Str("gmail/v1/users/{userId}/messages/batchModify")), ("gcp.user_id", .Str(req.user_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("userId", distilled.to_value(req.user_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => batch_modify_users_messages_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -131,6 +133,7 @@ pub fn create_users_drafts(req: CreateUsersDraftsRequest) -> Draft
         call = distilled.media_call(mut to, call, media_target, distilled.Media { root: "https://gmail.googleapis.com/", resumable: true, data: v.clone(), content_type: req.media_content_type.clone() })?
     }
     let op = described(distilled.Operation { name: "Gmail.CreateUsersDrafts", method: "gmail/CreateUsersDrafts", system: "gcp-api", attributes: [("gcp.client.service", .Str("gmail")), ("url.template", .Str("gmail/v1/users/{userId}/drafts")), ("gcp.user_id", .Str(req.user_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("userId", distilled.to_value(req.user_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_users_drafts_match(f) }, { res, mode => distilled.json_body<Draft>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -168,6 +171,7 @@ pub fn create_users_drafts_open(req: CreateUsersDraftsRequest, file: distilled.S
     media_target.push("/drafts")
     call = distilled.open_session_call(mut to, call, media_target, "https://gmail.googleapis.com/", file)
     let op = described(distilled.Operation { name: "Gmail.CreateUsersDrafts", method: "gmail/CreateUsersDrafts", system: "gcp-api", attributes: [("gcp.client.service", .Str("gmail")), ("url.template", .Str("gmail/v1/users/{userId}/drafts")), ("gcp.user_id", .Str(req.user_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("userId", distilled.to_value(req.user_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_users_drafts_match(f) }, { res, _ => distilled.opened_session(res) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -234,6 +238,7 @@ pub fn create_users_labels(req: CreateUsersLabelsRequest) -> Label
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Gmail.CreateUsersLabels", method: "gmail/CreateUsersLabels", system: "gcp-api", attributes: [("gcp.client.service", .Str("gmail")), ("url.template", .Str("gmail/v1/users/{userId}/labels")), ("gcp.user_id", .Str(req.user_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("userId", distilled.to_value(req.user_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_users_labels_match(f) }, { res, mode => distilled.json_body<Label>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -285,6 +290,7 @@ pub fn create_users_settings_cse_identities(req: CreateUsersSettingsCseIdentitie
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Gmail.CreateUsersSettingsCseIdentities", method: "gmail/CreateUsersSettingsCseIdentities", system: "gcp-api", attributes: [("gcp.client.service", .Str("gmail")), ("url.template", .Str("gmail/v1/users/{userId}/settings/cse/identities")), ("gcp.user_id", .Str(req.user_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("userId", distilled.to_value(req.user_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_users_settings_cse_identities_match(f) }, { res, mode => distilled.json_body<CseIdentity>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -341,6 +347,7 @@ pub fn create_users_settings_cse_keypairs(req: CreateUsersSettingsCseKeypairsReq
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Gmail.CreateUsersSettingsCseKeypairs", method: "gmail/CreateUsersSettingsCseKeypairs", system: "gcp-api", attributes: [("gcp.client.service", .Str("gmail")), ("url.template", .Str("gmail/v1/users/{userId}/settings/cse/keypairs")), ("gcp.user_id", .Str(req.user_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("userId", distilled.to_value(req.user_id)), ("chainValidation", distilled.told(req.chain_validation))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_users_settings_cse_keypairs_match(f) }, { res, mode => distilled.json_body<CseKeyPair>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -390,6 +397,7 @@ pub fn create_users_settings_delegates(req: CreateUsersSettingsDelegatesRequest)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Gmail.CreateUsersSettingsDelegates", method: "gmail/CreateUsersSettingsDelegates", system: "gcp-api", attributes: [("gcp.client.service", .Str("gmail")), ("url.template", .Str("gmail/v1/users/{userId}/settings/delegates")), ("gcp.user_id", .Str(req.user_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("userId", distilled.to_value(req.user_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_users_settings_delegates_match(f) }, { res, mode => distilled.json_body<Delegate>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -433,6 +441,7 @@ pub fn create_users_settings_filters(req: CreateUsersSettingsFiltersRequest) -> 
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Gmail.CreateUsersSettingsFilters", method: "gmail/CreateUsersSettingsFilters", system: "gcp-api", attributes: [("gcp.client.service", .Str("gmail")), ("url.template", .Str("gmail/v1/users/{userId}/settings/filters")), ("gcp.user_id", .Str(req.user_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("userId", distilled.to_value(req.user_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_users_settings_filters_match(f) }, { res, mode => distilled.json_body<Filter>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -479,6 +488,7 @@ pub fn create_users_settings_forwarding_addresses(req: CreateUsersSettingsForwar
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Gmail.CreateUsersSettingsForwardingAddresses", method: "gmail/CreateUsersSettingsForwardingAddresses", system: "gcp-api", attributes: [("gcp.client.service", .Str("gmail")), ("url.template", .Str("gmail/v1/users/{userId}/settings/forwardingAddresses")), ("gcp.user_id", .Str(req.user_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("userId", distilled.to_value(req.user_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_users_settings_forwarding_addresses_match(f) }, { res, mode => distilled.json_body<ForwardingAddress>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -535,6 +545,7 @@ pub fn create_users_settings_send_as(req: CreateUsersSettingsSendAsRequest) -> S
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Gmail.CreateUsersSettingsSendAs", method: "gmail/CreateUsersSettingsSendAs", system: "gcp-api", attributes: [("gcp.client.service", .Str("gmail")), ("url.template", .Str("gmail/v1/users/{userId}/settings/sendAs")), ("gcp.user_id", .Str(req.user_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("userId", distilled.to_value(req.user_id))], ["password"], ["password"], []) }
     match move distilled.execute(op, to, call, { f => create_users_settings_send_as_match(f) }, { res, mode => distilled.json_body<SendAs>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -571,6 +582,7 @@ pub fn delete_users_drafts(req: DeleteUsersDraftsRequest) -> ()
     }
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Gmail.DeleteUsersDrafts", method: "gmail/DeleteUsersDrafts", system: "gcp-api", attributes: [("gcp.client.service", .Str("gmail")), ("url.template", .Str("gmail/v1/users/{userId}/drafts/{id}")), ("gcp.id", .Str(req.id.clone())), ("gcp.user_id", .Str(req.user_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("id", distilled.to_value(req.id)), ("userId", distilled.to_value(req.user_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_users_drafts_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -607,6 +619,7 @@ pub fn delete_users_labels(req: DeleteUsersLabelsRequest) -> ()
     }
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Gmail.DeleteUsersLabels", method: "gmail/DeleteUsersLabels", system: "gcp-api", attributes: [("gcp.client.service", .Str("gmail")), ("url.template", .Str("gmail/v1/users/{userId}/labels/{id}")), ("gcp.id", .Str(req.id.clone())), ("gcp.user_id", .Str(req.user_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("id", distilled.to_value(req.id)), ("userId", distilled.to_value(req.user_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_users_labels_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -642,6 +655,7 @@ pub fn delete_users_messages(req: DeleteUsersMessagesRequest) -> ()
     }
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Gmail.DeleteUsersMessages", method: "gmail/DeleteUsersMessages", system: "gcp-api", attributes: [("gcp.client.service", .Str("gmail")), ("url.template", .Str("gmail/v1/users/{userId}/messages/{id}")), ("gcp.id", .Str(req.id.clone())), ("gcp.user_id", .Str(req.user_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("id", distilled.to_value(req.id)), ("userId", distilled.to_value(req.user_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_users_messages_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -686,6 +700,7 @@ pub fn delete_users_settings_cse_identities(req: DeleteUsersSettingsCseIdentitie
     }
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Gmail.DeleteUsersSettingsCseIdentities", method: "gmail/DeleteUsersSettingsCseIdentities", system: "gcp-api", attributes: [("gcp.client.service", .Str("gmail")), ("url.template", .Str("gmail/v1/users/{userId}/settings/cse/identities/{cseEmailAddress}")), ("gcp.cse_email_address", .Str(req.cse_email_address.clone())), ("gcp.user_id", .Str(req.user_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("cseEmailAddress", distilled.to_value(req.cse_email_address)), ("userId", distilled.to_value(req.user_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_users_settings_cse_identities_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -725,6 +740,7 @@ pub fn delete_users_settings_delegates(req: DeleteUsersSettingsDelegatesRequest)
     }
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Gmail.DeleteUsersSettingsDelegates", method: "gmail/DeleteUsersSettingsDelegates", system: "gcp-api", attributes: [("gcp.client.service", .Str("gmail")), ("url.template", .Str("gmail/v1/users/{userId}/settings/delegates/{delegateEmail}")), ("gcp.user_id", .Str(req.user_id.clone())), ("gcp.delegate_email", .Str(req.delegate_email.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("userId", distilled.to_value(req.user_id)), ("delegateEmail", distilled.to_value(req.delegate_email))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_users_settings_delegates_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -760,6 +776,7 @@ pub fn delete_users_settings_filters(req: DeleteUsersSettingsFiltersRequest) -> 
     }
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Gmail.DeleteUsersSettingsFilters", method: "gmail/DeleteUsersSettingsFilters", system: "gcp-api", attributes: [("gcp.client.service", .Str("gmail")), ("url.template", .Str("gmail/v1/users/{userId}/settings/filters/{id}")), ("gcp.id", .Str(req.id.clone())), ("gcp.user_id", .Str(req.user_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("id", distilled.to_value(req.id)), ("userId", distilled.to_value(req.user_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_users_settings_filters_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -798,6 +815,7 @@ pub fn delete_users_settings_forwarding_addresses(req: DeleteUsersSettingsForwar
     }
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Gmail.DeleteUsersSettingsForwardingAddresses", method: "gmail/DeleteUsersSettingsForwardingAddresses", system: "gcp-api", attributes: [("gcp.client.service", .Str("gmail")), ("url.template", .Str("gmail/v1/users/{userId}/settings/forwardingAddresses/{forwardingEmail}")), ("gcp.forwarding_email", .Str(req.forwarding_email.clone())), ("gcp.user_id", .Str(req.user_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("forwardingEmail", distilled.to_value(req.forwarding_email)), ("userId", distilled.to_value(req.user_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_users_settings_forwarding_addresses_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -836,6 +854,7 @@ pub fn delete_users_settings_send_as(req: DeleteUsersSettingsSendAsRequest) -> (
     }
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Gmail.DeleteUsersSettingsSendAs", method: "gmail/DeleteUsersSettingsSendAs", system: "gcp-api", attributes: [("gcp.client.service", .Str("gmail")), ("url.template", .Str("gmail/v1/users/{userId}/settings/sendAs/{sendAsEmail}")), ("gcp.user_id", .Str(req.user_id.clone())), ("gcp.send_as_email", .Str(req.send_as_email.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("userId", distilled.to_value(req.user_id)), ("sendAsEmail", distilled.to_value(req.send_as_email))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_users_settings_send_as_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -874,6 +893,7 @@ pub fn delete_users_settings_send_as_smime_info(req: DeleteUsersSettingsSendAsSm
     }
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Gmail.DeleteUsersSettingsSendAsSmimeInfo", method: "gmail/DeleteUsersSettingsSendAsSmimeInfo", system: "gcp-api", attributes: [("gcp.client.service", .Str("gmail")), ("url.template", .Str("gmail/v1/users/{userId}/settings/sendAs/{sendAsEmail}/smimeInfo/{id}")), ("gcp.send_as_email", .Str(req.send_as_email.clone())), ("gcp.user_id", .Str(req.user_id.clone())), ("gcp.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("sendAsEmail", distilled.to_value(req.send_as_email)), ("userId", distilled.to_value(req.user_id)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_users_settings_send_as_smime_info_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -911,6 +931,7 @@ pub fn delete_users_threads(req: DeleteUsersThreadsRequest) -> ()
     }
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Gmail.DeleteUsersThreads", method: "gmail/DeleteUsersThreads", system: "gcp-api", attributes: [("gcp.client.service", .Str("gmail")), ("url.template", .Str("gmail/v1/users/{userId}/threads/{id}")), ("gcp.user_id", .Str(req.user_id.clone())), ("gcp.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("userId", distilled.to_value(req.user_id)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_users_threads_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -961,6 +982,7 @@ pub fn disable_users_settings_cse_keypairs(req: DisableUsersSettingsCseKeypairsR
     let content = if data.len() == 0 { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Gmail.DisableUsersSettingsCseKeypairs", method: "gmail/DisableUsersSettingsCseKeypairs", system: "gcp-api", attributes: [("gcp.client.service", .Str("gmail")), ("url.template", .Str("gmail/v1/users/{userId}/settings/cse/keypairs/{keyPairId}:disable")), ("gcp.user_id", .Str(req.user_id.clone())), ("gcp.key_pair_id", .Str(req.key_pair_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("userId", distilled.to_value(req.user_id)), ("keyPairId", distilled.to_value(req.key_pair_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => disable_users_settings_cse_keypairs_match(f) }, { res, mode => distilled.json_body<CseKeyPair>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1009,6 +1031,7 @@ pub fn enable_users_settings_cse_keypairs(req: EnableUsersSettingsCseKeypairsReq
     let content = if data.len() == 0 { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Gmail.EnableUsersSettingsCseKeypairs", method: "gmail/EnableUsersSettingsCseKeypairs", system: "gcp-api", attributes: [("gcp.client.service", .Str("gmail")), ("url.template", .Str("gmail/v1/users/{userId}/settings/cse/keypairs/{keyPairId}:enable")), ("gcp.user_id", .Str(req.user_id.clone())), ("gcp.key_pair_id", .Str(req.key_pair_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("userId", distilled.to_value(req.user_id)), ("keyPairId", distilled.to_value(req.key_pair_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => enable_users_settings_cse_keypairs_match(f) }, { res, mode => distilled.json_body<CseKeyPair>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1041,6 +1064,7 @@ pub fn get_auto_forwarding_users_settings(req: GetAutoForwardingUsersSettingsReq
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Gmail.GetAutoForwardingUsersSettings", method: "gmail/GetAutoForwardingUsersSettings", system: "gcp-api", attributes: [("gcp.client.service", .Str("gmail")), ("url.template", .Str("gmail/v1/users/{userId}/settings/autoForwarding")), ("gcp.user_id", .Str(req.user_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("userId", distilled.to_value(req.user_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_auto_forwarding_users_settings_match(f) }, { res, mode => distilled.json_body<AutoForwarding>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1071,6 +1095,7 @@ pub fn get_imap_users_settings(req: GetImapUsersSettingsRequest) -> ImapSettings
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Gmail.GetImapUsersSettings", method: "gmail/GetImapUsersSettings", system: "gcp-api", attributes: [("gcp.client.service", .Str("gmail")), ("url.template", .Str("gmail/v1/users/{userId}/settings/imap")), ("gcp.user_id", .Str(req.user_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("userId", distilled.to_value(req.user_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_imap_users_settings_match(f) }, { res, mode => distilled.json_body<ImapSettings>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1101,6 +1126,7 @@ pub fn get_language_users_settings(req: GetLanguageUsersSettingsRequest) -> Lang
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Gmail.GetLanguageUsersSettings", method: "gmail/GetLanguageUsersSettings", system: "gcp-api", attributes: [("gcp.client.service", .Str("gmail")), ("url.template", .Str("gmail/v1/users/{userId}/settings/language")), ("gcp.user_id", .Str(req.user_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("userId", distilled.to_value(req.user_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_language_users_settings_match(f) }, { res, mode => distilled.json_body<LanguageSettings>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1131,6 +1157,7 @@ pub fn get_pop_users_settings(req: GetPopUsersSettingsRequest) -> PopSettings
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Gmail.GetPopUsersSettings", method: "gmail/GetPopUsersSettings", system: "gcp-api", attributes: [("gcp.client.service", .Str("gmail")), ("url.template", .Str("gmail/v1/users/{userId}/settings/pop")), ("gcp.user_id", .Str(req.user_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("userId", distilled.to_value(req.user_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_pop_users_settings_match(f) }, { res, mode => distilled.json_body<PopSettings>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1160,6 +1187,7 @@ pub fn get_profile_users(req: GetProfileUsersRequest) -> Profile
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Gmail.GetProfileUsers", method: "gmail/GetProfileUsers", system: "gcp-api", attributes: [("gcp.client.service", .Str("gmail")), ("url.template", .Str("gmail/v1/users/{userId}/profile")), ("gcp.user_id", .Str(req.user_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("userId", distilled.to_value(req.user_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_profile_users_match(f) }, { res, mode => distilled.json_body<Profile>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1194,6 +1222,7 @@ pub fn get_users_drafts(req: GetUsersDraftsRequest) -> Draft
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Gmail.GetUsersDrafts", method: "gmail/GetUsersDrafts", system: "gcp-api", attributes: [("gcp.client.service", .Str("gmail")), ("url.template", .Str("gmail/v1/users/{userId}/drafts/{id}")), ("gcp.user_id", .Str(req.user_id.clone())), ("gcp.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("userId", distilled.to_value(req.user_id)), ("id", distilled.to_value(req.id)), ("format", distilled.told(req.format))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_users_drafts_match(f) }, { res, mode => distilled.json_body<Draft>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1225,6 +1254,7 @@ pub fn get_users_labels(req: GetUsersLabelsRequest) -> Label
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Gmail.GetUsersLabels", method: "gmail/GetUsersLabels", system: "gcp-api", attributes: [("gcp.client.service", .Str("gmail")), ("url.template", .Str("gmail/v1/users/{userId}/labels/{id}")), ("gcp.user_id", .Str(req.user_id.clone())), ("gcp.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("userId", distilled.to_value(req.user_id)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_users_labels_match(f) }, { res, mode => distilled.json_body<Label>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1261,6 +1291,7 @@ pub fn get_users_messages(req: GetUsersMessagesRequest) -> Message
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Gmail.GetUsersMessages", method: "gmail/GetUsersMessages", system: "gcp-api", attributes: [("gcp.client.service", .Str("gmail")), ("url.template", .Str("gmail/v1/users/{userId}/messages/{id}")), ("gcp.user_id", .Str(req.user_id.clone())), ("gcp.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("metadataHeaders", distilled.told(req.metadata_headers)), ("userId", distilled.to_value(req.user_id)), ("id", distilled.to_value(req.id)), ("format", distilled.told(req.format))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_users_messages_match(f) }, { res, mode => distilled.json_body<Message>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1293,6 +1324,7 @@ pub fn get_users_messages_attachments(req: GetUsersMessagesAttachmentsRequest) -
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Gmail.GetUsersMessagesAttachments", method: "gmail/GetUsersMessagesAttachments", system: "gcp-api", attributes: [("gcp.client.service", .Str("gmail")), ("url.template", .Str("gmail/v1/users/{userId}/messages/{messageId}/attachments/{id}")), ("gcp.message_id", .Str(req.message_id.clone())), ("gcp.id", .Str(req.id.clone())), ("gcp.user_id", .Str(req.user_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("messageId", distilled.to_value(req.message_id)), ("id", distilled.to_value(req.id)), ("userId", distilled.to_value(req.user_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_users_messages_attachments_match(f) }, { res, mode => distilled.json_body<MessagePartBody>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1330,6 +1362,7 @@ pub fn get_users_settings_cse_identities(req: GetUsersSettingsCseIdentitiesReque
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Gmail.GetUsersSettingsCseIdentities", method: "gmail/GetUsersSettingsCseIdentities", system: "gcp-api", attributes: [("gcp.client.service", .Str("gmail")), ("url.template", .Str("gmail/v1/users/{userId}/settings/cse/identities/{cseEmailAddress}")), ("gcp.user_id", .Str(req.user_id.clone())), ("gcp.cse_email_address", .Str(req.cse_email_address.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("userId", distilled.to_value(req.user_id)), ("cseEmailAddress", distilled.to_value(req.cse_email_address))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_users_settings_cse_identities_match(f) }, { res, mode => distilled.json_body<CseIdentity>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1367,6 +1400,7 @@ pub fn get_users_settings_cse_keypairs(req: GetUsersSettingsCseKeypairsRequest) 
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Gmail.GetUsersSettingsCseKeypairs", method: "gmail/GetUsersSettingsCseKeypairs", system: "gcp-api", attributes: [("gcp.client.service", .Str("gmail")), ("url.template", .Str("gmail/v1/users/{userId}/settings/cse/keypairs/{keyPairId}")), ("gcp.key_pair_id", .Str(req.key_pair_id.clone())), ("gcp.user_id", .Str(req.user_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("keyPairId", distilled.to_value(req.key_pair_id)), ("userId", distilled.to_value(req.user_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_users_settings_cse_keypairs_match(f) }, { res, mode => distilled.json_body<CseKeyPair>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1401,6 +1435,7 @@ pub fn get_users_settings_delegates(req: GetUsersSettingsDelegatesRequest) -> De
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Gmail.GetUsersSettingsDelegates", method: "gmail/GetUsersSettingsDelegates", system: "gcp-api", attributes: [("gcp.client.service", .Str("gmail")), ("url.template", .Str("gmail/v1/users/{userId}/settings/delegates/{delegateEmail}")), ("gcp.user_id", .Str(req.user_id.clone())), ("gcp.delegate_email", .Str(req.delegate_email.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("userId", distilled.to_value(req.user_id)), ("delegateEmail", distilled.to_value(req.delegate_email))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_users_settings_delegates_match(f) }, { res, mode => distilled.json_body<Delegate>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1432,6 +1467,7 @@ pub fn get_users_settings_filters(req: GetUsersSettingsFiltersRequest) -> Filter
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Gmail.GetUsersSettingsFilters", method: "gmail/GetUsersSettingsFilters", system: "gcp-api", attributes: [("gcp.client.service", .Str("gmail")), ("url.template", .Str("gmail/v1/users/{userId}/settings/filters/{id}")), ("gcp.user_id", .Str(req.user_id.clone())), ("gcp.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("userId", distilled.to_value(req.user_id)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_users_settings_filters_match(f) }, { res, mode => distilled.json_body<Filter>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1463,6 +1499,7 @@ pub fn get_users_settings_forwarding_addresses(req: GetUsersSettingsForwardingAd
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Gmail.GetUsersSettingsForwardingAddresses", method: "gmail/GetUsersSettingsForwardingAddresses", system: "gcp-api", attributes: [("gcp.client.service", .Str("gmail")), ("url.template", .Str("gmail/v1/users/{userId}/settings/forwardingAddresses/{forwardingEmail}")), ("gcp.forwarding_email", .Str(req.forwarding_email.clone())), ("gcp.user_id", .Str(req.user_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("forwardingEmail", distilled.to_value(req.forwarding_email)), ("userId", distilled.to_value(req.user_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_users_settings_forwarding_addresses_match(f) }, { res, mode => distilled.json_body<ForwardingAddress>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1496,6 +1533,7 @@ pub fn get_users_settings_send_as(req: GetUsersSettingsSendAsRequest) -> SendAs
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Gmail.GetUsersSettingsSendAs", method: "gmail/GetUsersSettingsSendAs", system: "gcp-api", attributes: [("gcp.client.service", .Str("gmail")), ("url.template", .Str("gmail/v1/users/{userId}/settings/sendAs/{sendAsEmail}")), ("gcp.user_id", .Str(req.user_id.clone())), ("gcp.send_as_email", .Str(req.send_as_email.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("userId", distilled.to_value(req.user_id)), ("sendAsEmail", distilled.to_value(req.send_as_email))], [], ["password"], []) }
     match move distilled.execute(op, to, call, { f => get_users_settings_send_as_match(f) }, { res, mode => distilled.json_body<SendAs>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1530,6 +1568,7 @@ pub fn get_users_settings_send_as_smime_info(req: GetUsersSettingsSendAsSmimeInf
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Gmail.GetUsersSettingsSendAsSmimeInfo", method: "gmail/GetUsersSettingsSendAsSmimeInfo", system: "gcp-api", attributes: [("gcp.client.service", .Str("gmail")), ("url.template", .Str("gmail/v1/users/{userId}/settings/sendAs/{sendAsEmail}/smimeInfo/{id}")), ("gcp.id", .Str(req.id.clone())), ("gcp.send_as_email", .Str(req.send_as_email.clone())), ("gcp.user_id", .Str(req.user_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("id", distilled.to_value(req.id)), ("sendAsEmail", distilled.to_value(req.send_as_email)), ("userId", distilled.to_value(req.user_id))], [], ["encryptedKeyPassword"], []) }
     match move distilled.execute(op, to, call, { f => get_users_settings_send_as_smime_info_match(f) }, { res, mode => distilled.json_body<SmimeInfo>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1567,6 +1606,7 @@ pub fn get_users_threads(req: GetUsersThreadsRequest) -> Thread
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Gmail.GetUsersThreads", method: "gmail/GetUsersThreads", system: "gcp-api", attributes: [("gcp.client.service", .Str("gmail")), ("url.template", .Str("gmail/v1/users/{userId}/threads/{id}")), ("gcp.user_id", .Str(req.user_id.clone())), ("gcp.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("format", distilled.told(req.format)), ("metadataHeaders", distilled.told(req.metadata_headers)), ("userId", distilled.to_value(req.user_id)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_users_threads_match(f) }, { res, mode => distilled.json_body<Thread>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1597,6 +1637,7 @@ pub fn get_vacation_users_settings(req: GetVacationUsersSettingsRequest) -> Vaca
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Gmail.GetVacationUsersSettings", method: "gmail/GetVacationUsersSettings", system: "gcp-api", attributes: [("gcp.client.service", .Str("gmail")), ("url.template", .Str("gmail/v1/users/{userId}/settings/vacation")), ("gcp.user_id", .Str(req.user_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("userId", distilled.to_value(req.user_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_vacation_users_settings_match(f) }, { res, mode => distilled.json_body<VacationSettings>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1664,6 +1705,7 @@ pub fn import_users_messages(req: ImportUsersMessagesRequest) -> Message
         call = distilled.media_call(mut to, call, media_target, distilled.Media { root: "https://gmail.googleapis.com/", resumable: true, data: v.clone(), content_type: req.media_content_type.clone() })?
     }
     let op = described(distilled.Operation { name: "Gmail.ImportUsersMessages", method: "gmail/ImportUsersMessages", system: "gcp-api", attributes: [("gcp.client.service", .Str("gmail")), ("url.template", .Str("gmail/v1/users/{userId}/messages/import")), ("gcp.user_id", .Str(req.user_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("deleted", distilled.told(req.deleted)), ("neverMarkSpam", distilled.told(req.never_mark_spam)), ("processForCalendar", distilled.told(req.process_for_calendar)), ("internalDateSource", distilled.told(req.internal_date_source)), ("userId", distilled.to_value(req.user_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => import_users_messages_match(f) }, { res, mode => distilled.json_body<Message>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1721,6 +1763,7 @@ pub fn import_users_messages_open(req: ImportUsersMessagesRequest, file: distill
     media_target.push("/messages/import")
     call = distilled.open_session_call(mut to, call, media_target, "https://gmail.googleapis.com/", file)
     let op = described(distilled.Operation { name: "Gmail.ImportUsersMessages", method: "gmail/ImportUsersMessages", system: "gcp-api", attributes: [("gcp.client.service", .Str("gmail")), ("url.template", .Str("gmail/v1/users/{userId}/messages/import")), ("gcp.user_id", .Str(req.user_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("deleted", distilled.told(req.deleted)), ("neverMarkSpam", distilled.told(req.never_mark_spam)), ("processForCalendar", distilled.told(req.process_for_calendar)), ("internalDateSource", distilled.told(req.internal_date_source)), ("userId", distilled.to_value(req.user_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => import_users_messages_match(f) }, { res, _ => distilled.opened_session(res) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1800,6 +1843,7 @@ pub fn insert_users_messages(req: InsertUsersMessagesRequest) -> Message
         call = distilled.media_call(mut to, call, media_target, distilled.Media { root: "https://gmail.googleapis.com/", resumable: true, data: v.clone(), content_type: req.media_content_type.clone() })?
     }
     let op = described(distilled.Operation { name: "Gmail.InsertUsersMessages", method: "gmail/InsertUsersMessages", system: "gcp-api", attributes: [("gcp.client.service", .Str("gmail")), ("url.template", .Str("gmail/v1/users/{userId}/messages")), ("gcp.user_id", .Str(req.user_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("internalDateSource", distilled.told(req.internal_date_source)), ("deleted", distilled.told(req.deleted)), ("userId", distilled.to_value(req.user_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => insert_users_messages_match(f) }, { res, mode => distilled.json_body<Message>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1851,6 +1895,7 @@ pub fn insert_users_messages_open(req: InsertUsersMessagesRequest, file: distill
     media_target.push("/messages")
     call = distilled.open_session_call(mut to, call, media_target, "https://gmail.googleapis.com/", file)
     let op = described(distilled.Operation { name: "Gmail.InsertUsersMessages", method: "gmail/InsertUsersMessages", system: "gcp-api", attributes: [("gcp.client.service", .Str("gmail")), ("url.template", .Str("gmail/v1/users/{userId}/messages")), ("gcp.user_id", .Str(req.user_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("internalDateSource", distilled.told(req.internal_date_source)), ("deleted", distilled.told(req.deleted)), ("userId", distilled.to_value(req.user_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => insert_users_messages_match(f) }, { res, _ => distilled.opened_session(res) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1917,6 +1962,7 @@ pub fn insert_users_settings_send_as_smime_info(req: InsertUsersSettingsSendAsSm
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Gmail.InsertUsersSettingsSendAsSmimeInfo", method: "gmail/InsertUsersSettingsSendAsSmimeInfo", system: "gcp-api", attributes: [("gcp.client.service", .Str("gmail")), ("url.template", .Str("gmail/v1/users/{userId}/settings/sendAs/{sendAsEmail}/smimeInfo")), ("gcp.send_as_email", .Str(req.send_as_email.clone())), ("gcp.user_id", .Str(req.user_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("sendAsEmail", distilled.to_value(req.send_as_email)), ("userId", distilled.to_value(req.user_id))], ["encryptedKeyPassword"], ["encryptedKeyPassword"], []) }
     match move distilled.execute(op, to, call, { f => insert_users_settings_send_as_smime_info_match(f) }, { res, mode => distilled.json_body<SmimeInfo>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1961,6 +2007,7 @@ pub fn list_users_drafts(req: ListUsersDraftsRequest) -> ListDraftsResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Gmail.ListUsersDrafts", method: "gmail/ListUsersDrafts", system: "gcp-api", attributes: [("gcp.client.service", .Str("gmail")), ("url.template", .Str("gmail/v1/users/{userId}/drafts")), ("gcp.user_id", .Str(req.user_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("pageToken", distilled.told(req.page_token)), ("userId", distilled.to_value(req.user_id)), ("q", distilled.told(req.q)), ("maxResults", distilled.told(req.max_results)), ("includeSpamTrash", distilled.told(req.include_spam_trash))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_users_drafts_match(f) }, { res, mode => distilled.json_body<ListDraftsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2023,6 +2070,7 @@ pub fn list_users_history(req: ListUsersHistoryRequest) -> ListHistoryResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Gmail.ListUsersHistory", method: "gmail/ListUsersHistory", system: "gcp-api", attributes: [("gcp.client.service", .Str("gmail")), ("url.template", .Str("gmail/v1/users/{userId}/history")), ("gcp.user_id", .Str(req.user_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("startHistoryId", distilled.told(req.start_history_id)), ("historyTypes", distilled.told(req.history_types)), ("labelId", distilled.told(req.label_id)), ("userId", distilled.to_value(req.user_id)), ("maxResults", distilled.told(req.max_results)), ("pageToken", distilled.told(req.page_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_users_history_match(f) }, { res, mode => distilled.json_body<ListHistoryResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2069,6 +2117,7 @@ pub fn list_users_labels(req: ListUsersLabelsRequest) -> ListLabelsResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Gmail.ListUsersLabels", method: "gmail/ListUsersLabels", system: "gcp-api", attributes: [("gcp.client.service", .Str("gmail")), ("url.template", .Str("gmail/v1/users/{userId}/labels")), ("gcp.user_id", .Str(req.user_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("userId", distilled.to_value(req.user_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_users_labels_match(f) }, { res, mode => distilled.json_body<ListLabelsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2114,6 +2163,7 @@ pub fn list_users_messages(req: ListUsersMessagesRequest) -> ListMessagesRespons
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Gmail.ListUsersMessages", method: "gmail/ListUsersMessages", system: "gcp-api", attributes: [("gcp.client.service", .Str("gmail")), ("url.template", .Str("gmail/v1/users/{userId}/messages")), ("gcp.user_id", .Str(req.user_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("pageToken", distilled.told(req.page_token)), ("userId", distilled.to_value(req.user_id)), ("labelIds", distilled.told(req.label_ids)), ("q", distilled.told(req.q)), ("includeSpamTrash", distilled.told(req.include_spam_trash)), ("maxResults", distilled.told(req.max_results))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_users_messages_match(f) }, { res, mode => distilled.json_body<ListMessagesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2172,6 +2222,7 @@ pub fn list_users_settings_cse_identities(req: ListUsersSettingsCseIdentitiesReq
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Gmail.ListUsersSettingsCseIdentities", method: "gmail/ListUsersSettingsCseIdentities", system: "gcp-api", attributes: [("gcp.client.service", .Str("gmail")), ("url.template", .Str("gmail/v1/users/{userId}/settings/cse/identities")), ("gcp.user_id", .Str(req.user_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("userId", distilled.to_value(req.user_id)), ("pageSize", distilled.told(req.page_size)), ("pageToken", distilled.told(req.page_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_users_settings_cse_identities_match(f) }, { res, mode => distilled.json_body<ListCseIdentitiesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2230,6 +2281,7 @@ pub fn list_users_settings_cse_keypairs(req: ListUsersSettingsCseKeypairsRequest
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Gmail.ListUsersSettingsCseKeypairs", method: "gmail/ListUsersSettingsCseKeypairs", system: "gcp-api", attributes: [("gcp.client.service", .Str("gmail")), ("url.template", .Str("gmail/v1/users/{userId}/settings/cse/keypairs")), ("gcp.user_id", .Str(req.user_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("pageToken", distilled.told(req.page_token)), ("pageSize", distilled.told(req.page_size)), ("userId", distilled.to_value(req.user_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_users_settings_cse_keypairs_match(f) }, { res, mode => distilled.json_body<ListCseKeyPairsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2278,6 +2330,7 @@ pub fn list_users_settings_delegates(req: ListUsersSettingsDelegatesRequest) -> 
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Gmail.ListUsersSettingsDelegates", method: "gmail/ListUsersSettingsDelegates", system: "gcp-api", attributes: [("gcp.client.service", .Str("gmail")), ("url.template", .Str("gmail/v1/users/{userId}/settings/delegates")), ("gcp.user_id", .Str(req.user_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("userId", distilled.to_value(req.user_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_users_settings_delegates_match(f) }, { res, mode => distilled.json_body<ListDelegatesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2308,6 +2361,7 @@ pub fn list_users_settings_filters(req: ListUsersSettingsFiltersRequest) -> List
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Gmail.ListUsersSettingsFilters", method: "gmail/ListUsersSettingsFilters", system: "gcp-api", attributes: [("gcp.client.service", .Str("gmail")), ("url.template", .Str("gmail/v1/users/{userId}/settings/filters")), ("gcp.user_id", .Str(req.user_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("userId", distilled.to_value(req.user_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_users_settings_filters_match(f) }, { res, mode => distilled.json_body<ListFiltersResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2338,6 +2392,7 @@ pub fn list_users_settings_forwarding_addresses(req: ListUsersSettingsForwarding
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Gmail.ListUsersSettingsForwardingAddresses", method: "gmail/ListUsersSettingsForwardingAddresses", system: "gcp-api", attributes: [("gcp.client.service", .Str("gmail")), ("url.template", .Str("gmail/v1/users/{userId}/settings/forwardingAddresses")), ("gcp.user_id", .Str(req.user_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("userId", distilled.to_value(req.user_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_users_settings_forwarding_addresses_match(f) }, { res, mode => distilled.json_body<ListForwardingAddressesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2370,6 +2425,7 @@ pub fn list_users_settings_send_as(req: ListUsersSettingsSendAsRequest) -> ListS
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Gmail.ListUsersSettingsSendAs", method: "gmail/ListUsersSettingsSendAs", system: "gcp-api", attributes: [("gcp.client.service", .Str("gmail")), ("url.template", .Str("gmail/v1/users/{userId}/settings/sendAs")), ("gcp.user_id", .Str(req.user_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("userId", distilled.to_value(req.user_id))], [], ["password"], []) }
     match move distilled.execute(op, to, call, { f => list_users_settings_send_as_match(f) }, { res, mode => distilled.json_body<ListSendAsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2403,6 +2459,7 @@ pub fn list_users_settings_send_as_smime_info(req: ListUsersSettingsSendAsSmimeI
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Gmail.ListUsersSettingsSendAsSmimeInfo", method: "gmail/ListUsersSettingsSendAsSmimeInfo", system: "gcp-api", attributes: [("gcp.client.service", .Str("gmail")), ("url.template", .Str("gmail/v1/users/{userId}/settings/sendAs/{sendAsEmail}/smimeInfo")), ("gcp.user_id", .Str(req.user_id.clone())), ("gcp.send_as_email", .Str(req.send_as_email.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("userId", distilled.to_value(req.user_id)), ("sendAsEmail", distilled.to_value(req.send_as_email))], [], ["encryptedKeyPassword"], []) }
     match move distilled.execute(op, to, call, { f => list_users_settings_send_as_smime_info_match(f) }, { res, mode => distilled.json_body<ListSmimeInfoResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2448,6 +2505,7 @@ pub fn list_users_threads(req: ListUsersThreadsRequest) -> ListThreadsResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Gmail.ListUsersThreads", method: "gmail/ListUsersThreads", system: "gcp-api", attributes: [("gcp.client.service", .Str("gmail")), ("url.template", .Str("gmail/v1/users/{userId}/threads")), ("gcp.user_id", .Str(req.user_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("includeSpamTrash", distilled.told(req.include_spam_trash)), ("userId", distilled.to_value(req.user_id)), ("maxResults", distilled.told(req.max_results)), ("pageToken", distilled.told(req.page_token)), ("labelIds", distilled.told(req.label_ids)), ("q", distilled.told(req.q))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_users_threads_match(f) }, { res, mode => distilled.json_body<ListThreadsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2511,6 +2569,7 @@ pub fn modify_users_messages(req: ModifyUsersMessagesRequest) -> Message
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Gmail.ModifyUsersMessages", method: "gmail/ModifyUsersMessages", system: "gcp-api", attributes: [("gcp.client.service", .Str("gmail")), ("url.template", .Str("gmail/v1/users/{userId}/messages/{id}/modify")), ("gcp.user_id", .Str(req.user_id.clone())), ("gcp.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("userId", distilled.to_value(req.user_id)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => modify_users_messages_match(f) }, { res, mode => distilled.json_body<Message>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2555,6 +2614,7 @@ pub fn modify_users_threads(req: ModifyUsersThreadsRequest) -> Thread
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Gmail.ModifyUsersThreads", method: "gmail/ModifyUsersThreads", system: "gcp-api", attributes: [("gcp.client.service", .Str("gmail")), ("url.template", .Str("gmail/v1/users/{userId}/threads/{id}/modify")), ("gcp.user_id", .Str(req.user_id.clone())), ("gcp.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("userId", distilled.to_value(req.user_id)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => modify_users_threads_match(f) }, { res, mode => distilled.json_body<Thread>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2606,6 +2666,7 @@ pub fn obliterate_users_settings_cse_keypairs(req: ObliterateUsersSettingsCseKey
     let content = if data.len() == 0 { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Gmail.ObliterateUsersSettingsCseKeypairs", method: "gmail/ObliterateUsersSettingsCseKeypairs", system: "gcp-api", attributes: [("gcp.client.service", .Str("gmail")), ("url.template", .Str("gmail/v1/users/{userId}/settings/cse/keypairs/{keyPairId}:obliterate")), ("gcp.key_pair_id", .Str(req.key_pair_id.clone())), ("gcp.user_id", .Str(req.user_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("keyPairId", distilled.to_value(req.key_pair_id)), ("userId", distilled.to_value(req.user_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => obliterate_users_settings_cse_keypairs_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2655,6 +2716,7 @@ pub fn patch_users_labels(req: PatchUsersLabelsRequest) -> Label
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Gmail.PatchUsersLabels", method: "gmail/PatchUsersLabels", system: "gcp-api", attributes: [("gcp.client.service", .Str("gmail")), ("url.template", .Str("gmail/v1/users/{userId}/labels/{id}")), ("gcp.user_id", .Str(req.user_id.clone())), ("gcp.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("userId", distilled.to_value(req.user_id)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => patch_users_labels_match(f) }, { res, mode => distilled.json_body<Label>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2705,6 +2767,7 @@ pub fn patch_users_settings_cse_identities(req: PatchUsersSettingsCseIdentitiesR
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Gmail.PatchUsersSettingsCseIdentities", method: "gmail/PatchUsersSettingsCseIdentities", system: "gcp-api", attributes: [("gcp.client.service", .Str("gmail")), ("url.template", .Str("gmail/v1/users/{userId}/settings/cse/identities/{emailAddress}")), ("gcp.user_id", .Str(req.user_id.clone())), ("gcp.email_address", .Str(req.email_address.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("userId", distilled.to_value(req.user_id)), ("emailAddress", distilled.to_value(req.email_address))], [], [], []) }
     match move distilled.execute(op, to, call, { f => patch_users_settings_cse_identities_match(f) }, { res, mode => distilled.json_body<CseIdentity>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2754,6 +2817,7 @@ pub fn patch_users_settings_send_as(req: PatchUsersSettingsSendAsRequest) -> Sen
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Gmail.PatchUsersSettingsSendAs", method: "gmail/PatchUsersSettingsSendAs", system: "gcp-api", attributes: [("gcp.client.service", .Str("gmail")), ("url.template", .Str("gmail/v1/users/{userId}/settings/sendAs/{sendAsEmail}")), ("gcp.send_as_email", .Str(req.send_as_email.clone())), ("gcp.user_id", .Str(req.user_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("sendAsEmail", distilled.to_value(req.send_as_email)), ("userId", distilled.to_value(req.user_id))], ["password"], ["password"], []) }
     match move distilled.execute(op, to, call, { f => patch_users_settings_send_as_match(f) }, { res, mode => distilled.json_body<SendAs>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2802,6 +2866,7 @@ pub fn send_users_drafts(req: SendUsersDraftsRequest) -> Message
         call = distilled.media_call(mut to, call, media_target, distilled.Media { root: "https://gmail.googleapis.com/", resumable: true, data: v.clone(), content_type: req.media_content_type.clone() })?
     }
     let op = described(distilled.Operation { name: "Gmail.SendUsersDrafts", method: "gmail/SendUsersDrafts", system: "gcp-api", attributes: [("gcp.client.service", .Str("gmail")), ("url.template", .Str("gmail/v1/users/{userId}/drafts/send")), ("gcp.user_id", .Str(req.user_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("userId", distilled.to_value(req.user_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => send_users_drafts_match(f) }, { res, mode => distilled.json_body<Message>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2839,6 +2904,7 @@ pub fn send_users_drafts_open(req: SendUsersDraftsRequest, file: distilled.Sessi
     media_target.push("/drafts/send")
     call = distilled.open_session_call(mut to, call, media_target, "https://gmail.googleapis.com/", file)
     let op = described(distilled.Operation { name: "Gmail.SendUsersDrafts", method: "gmail/SendUsersDrafts", system: "gcp-api", attributes: [("gcp.client.service", .Str("gmail")), ("url.template", .Str("gmail/v1/users/{userId}/drafts/send")), ("gcp.user_id", .Str(req.user_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("userId", distilled.to_value(req.user_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => send_users_drafts_match(f) }, { res, _ => distilled.opened_session(res) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2912,6 +2978,7 @@ pub fn send_users_messages(req: SendUsersMessagesRequest) -> Message
         call = distilled.media_call(mut to, call, media_target, distilled.Media { root: "https://gmail.googleapis.com/", resumable: true, data: v.clone(), content_type: req.media_content_type.clone() })?
     }
     let op = described(distilled.Operation { name: "Gmail.SendUsersMessages", method: "gmail/SendUsersMessages", system: "gcp-api", attributes: [("gcp.client.service", .Str("gmail")), ("url.template", .Str("gmail/v1/users/{userId}/messages/send")), ("gcp.user_id", .Str(req.user_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("userId", distilled.to_value(req.user_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => send_users_messages_match(f) }, { res, mode => distilled.json_body<Message>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2957,6 +3024,7 @@ pub fn send_users_messages_open(req: SendUsersMessagesRequest, file: distilled.S
     media_target.push("/messages/send")
     call = distilled.open_session_call(mut to, call, media_target, "https://gmail.googleapis.com/", file)
     let op = described(distilled.Operation { name: "Gmail.SendUsersMessages", method: "gmail/SendUsersMessages", system: "gcp-api", attributes: [("gcp.client.service", .Str("gmail")), ("url.template", .Str("gmail/v1/users/{userId}/messages/send")), ("gcp.user_id", .Str(req.user_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("userId", distilled.to_value(req.user_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => send_users_messages_match(f) }, { res, _ => distilled.opened_session(res) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3013,6 +3081,7 @@ pub fn set_default_users_settings_send_as_smime_info(req: SetDefaultUsersSetting
     }
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Gmail.SetDefaultUsersSettingsSendAsSmimeInfo", method: "gmail/SetDefaultUsersSettingsSendAsSmimeInfo", system: "gcp-api", attributes: [("gcp.client.service", .Str("gmail")), ("url.template", .Str("gmail/v1/users/{userId}/settings/sendAs/{sendAsEmail}/smimeInfo/{id}/setDefault")), ("gcp.id", .Str(req.id.clone())), ("gcp.send_as_email", .Str(req.send_as_email.clone())), ("gcp.user_id", .Str(req.user_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("id", distilled.to_value(req.id)), ("sendAsEmail", distilled.to_value(req.send_as_email)), ("userId", distilled.to_value(req.user_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => set_default_users_settings_send_as_smime_info_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3048,6 +3117,7 @@ pub fn stop_users(req: StopUsersRequest) -> ()
     }
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Gmail.StopUsers", method: "gmail/StopUsers", system: "gcp-api", attributes: [("gcp.client.service", .Str("gmail")), ("url.template", .Str("gmail/v1/users/{userId}/stop")), ("gcp.user_id", .Str(req.user_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("userId", distilled.to_value(req.user_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => stop_users_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3083,6 +3153,7 @@ pub fn trash_users_messages(req: TrashUsersMessagesRequest) -> Message
     }
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Gmail.TrashUsersMessages", method: "gmail/TrashUsersMessages", system: "gcp-api", attributes: [("gcp.client.service", .Str("gmail")), ("url.template", .Str("gmail/v1/users/{userId}/messages/{id}/trash")), ("gcp.id", .Str(req.id.clone())), ("gcp.user_id", .Str(req.user_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("id", distilled.to_value(req.id)), ("userId", distilled.to_value(req.user_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => trash_users_messages_match(f) }, { res, mode => distilled.json_body<Message>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3120,6 +3191,7 @@ pub fn trash_users_threads(req: TrashUsersThreadsRequest) -> Thread
     }
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Gmail.TrashUsersThreads", method: "gmail/TrashUsersThreads", system: "gcp-api", attributes: [("gcp.client.service", .Str("gmail")), ("url.template", .Str("gmail/v1/users/{userId}/threads/{id}/trash")), ("gcp.id", .Str(req.id.clone())), ("gcp.user_id", .Str(req.user_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("id", distilled.to_value(req.id)), ("userId", distilled.to_value(req.user_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => trash_users_threads_match(f) }, { res, mode => distilled.json_body<Thread>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3155,6 +3227,7 @@ pub fn untrash_users_messages(req: UntrashUsersMessagesRequest) -> Message
     }
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Gmail.UntrashUsersMessages", method: "gmail/UntrashUsersMessages", system: "gcp-api", attributes: [("gcp.client.service", .Str("gmail")), ("url.template", .Str("gmail/v1/users/{userId}/messages/{id}/untrash")), ("gcp.id", .Str(req.id.clone())), ("gcp.user_id", .Str(req.user_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("id", distilled.to_value(req.id)), ("userId", distilled.to_value(req.user_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => untrash_users_messages_match(f) }, { res, mode => distilled.json_body<Message>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3192,6 +3265,7 @@ pub fn untrash_users_threads(req: UntrashUsersThreadsRequest) -> Thread
     }
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Gmail.UntrashUsersThreads", method: "gmail/UntrashUsersThreads", system: "gcp-api", attributes: [("gcp.client.service", .Str("gmail")), ("url.template", .Str("gmail/v1/users/{userId}/threads/{id}/untrash")), ("gcp.user_id", .Str(req.user_id.clone())), ("gcp.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("userId", distilled.to_value(req.user_id)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => untrash_users_threads_match(f) }, { res, mode => distilled.json_body<Thread>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3237,6 +3311,7 @@ pub fn update_auto_forwarding_users_settings(req: UpdateAutoForwardingUsersSetti
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Gmail.UpdateAutoForwardingUsersSettings", method: "gmail/UpdateAutoForwardingUsersSettings", system: "gcp-api", attributes: [("gcp.client.service", .Str("gmail")), ("url.template", .Str("gmail/v1/users/{userId}/settings/autoForwarding")), ("gcp.user_id", .Str(req.user_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("userId", distilled.to_value(req.user_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_auto_forwarding_users_settings_match(f) }, { res, mode => distilled.json_body<AutoForwarding>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3280,6 +3355,7 @@ pub fn update_imap_users_settings(req: UpdateImapUsersSettingsRequest) -> ImapSe
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Gmail.UpdateImapUsersSettings", method: "gmail/UpdateImapUsersSettings", system: "gcp-api", attributes: [("gcp.client.service", .Str("gmail")), ("url.template", .Str("gmail/v1/users/{userId}/settings/imap")), ("gcp.user_id", .Str(req.user_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("userId", distilled.to_value(req.user_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_imap_users_settings_match(f) }, { res, mode => distilled.json_body<ImapSettings>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3324,6 +3400,7 @@ pub fn update_language_users_settings(req: UpdateLanguageUsersSettingsRequest) -
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Gmail.UpdateLanguageUsersSettings", method: "gmail/UpdateLanguageUsersSettings", system: "gcp-api", attributes: [("gcp.client.service", .Str("gmail")), ("url.template", .Str("gmail/v1/users/{userId}/settings/language")), ("gcp.user_id", .Str(req.user_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("userId", distilled.to_value(req.user_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_language_users_settings_match(f) }, { res, mode => distilled.json_body<LanguageSettings>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3365,6 +3442,7 @@ pub fn update_pop_users_settings(req: UpdatePopUsersSettingsRequest) -> PopSetti
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Gmail.UpdatePopUsersSettings", method: "gmail/UpdatePopUsersSettings", system: "gcp-api", attributes: [("gcp.client.service", .Str("gmail")), ("url.template", .Str("gmail/v1/users/{userId}/settings/pop")), ("gcp.user_id", .Str(req.user_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("userId", distilled.to_value(req.user_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_pop_users_settings_match(f) }, { res, mode => distilled.json_body<PopSettings>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3413,6 +3491,7 @@ pub fn update_users_drafts(req: UpdateUsersDraftsRequest) -> Draft
         call = distilled.media_call(mut to, call, media_target, distilled.Media { root: "https://gmail.googleapis.com/", resumable: true, data: v.clone(), content_type: req.media_content_type.clone() })?
     }
     let op = described(distilled.Operation { name: "Gmail.UpdateUsersDrafts", method: "gmail/UpdateUsersDrafts", system: "gcp-api", attributes: [("gcp.client.service", .Str("gmail")), ("url.template", .Str("gmail/v1/users/{userId}/drafts/{id}")), ("gcp.id", .Str(req.id.clone())), ("gcp.user_id", .Str(req.user_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("id", distilled.to_value(req.id)), ("userId", distilled.to_value(req.user_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_users_drafts_match(f) }, { res, mode => distilled.json_body<Draft>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3451,6 +3530,7 @@ pub fn update_users_drafts_open(req: UpdateUsersDraftsRequest, file: distilled.S
     distilled.push_label(mut media_target, "id", req.id)?
     call = distilled.open_session_call(mut to, call, media_target, "https://gmail.googleapis.com/", file)
     let op = described(distilled.Operation { name: "Gmail.UpdateUsersDrafts", method: "gmail/UpdateUsersDrafts", system: "gcp-api", attributes: [("gcp.client.service", .Str("gmail")), ("url.template", .Str("gmail/v1/users/{userId}/drafts/{id}")), ("gcp.id", .Str(req.id.clone())), ("gcp.user_id", .Str(req.user_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("id", distilled.to_value(req.id)), ("userId", distilled.to_value(req.user_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_users_drafts_match(f) }, { res, _ => distilled.opened_session(res) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3517,6 +3597,7 @@ pub fn update_users_labels(req: UpdateUsersLabelsRequest) -> Label
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Gmail.UpdateUsersLabels", method: "gmail/UpdateUsersLabels", system: "gcp-api", attributes: [("gcp.client.service", .Str("gmail")), ("url.template", .Str("gmail/v1/users/{userId}/labels/{id}")), ("gcp.user_id", .Str(req.user_id.clone())), ("gcp.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("userId", distilled.to_value(req.user_id)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_users_labels_match(f) }, { res, mode => distilled.json_body<Label>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3568,6 +3649,7 @@ pub fn update_users_settings_send_as(req: UpdateUsersSettingsSendAsRequest) -> S
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Gmail.UpdateUsersSettingsSendAs", method: "gmail/UpdateUsersSettingsSendAs", system: "gcp-api", attributes: [("gcp.client.service", .Str("gmail")), ("url.template", .Str("gmail/v1/users/{userId}/settings/sendAs/{sendAsEmail}")), ("gcp.send_as_email", .Str(req.send_as_email.clone())), ("gcp.user_id", .Str(req.user_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("sendAsEmail", distilled.to_value(req.send_as_email)), ("userId", distilled.to_value(req.user_id))], ["password"], ["password"], []) }
     match move distilled.execute(op, to, call, { f => update_users_settings_send_as_match(f) }, { res, mode => distilled.json_body<SendAs>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3615,6 +3697,7 @@ pub fn update_vacation_users_settings(req: UpdateVacationUsersSettingsRequest) -
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Gmail.UpdateVacationUsersSettings", method: "gmail/UpdateVacationUsersSettings", system: "gcp-api", attributes: [("gcp.client.service", .Str("gmail")), ("url.template", .Str("gmail/v1/users/{userId}/settings/vacation")), ("gcp.user_id", .Str(req.user_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("userId", distilled.to_value(req.user_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_vacation_users_settings_match(f) }, { res, mode => distilled.json_body<VacationSettings>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3654,6 +3737,7 @@ pub fn verify_users_settings_send_as(req: VerifyUsersSettingsSendAsRequest) -> (
     }
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Gmail.VerifyUsersSettingsSendAs", method: "gmail/VerifyUsersSettingsSendAs", system: "gcp-api", attributes: [("gcp.client.service", .Str("gmail")), ("url.template", .Str("gmail/v1/users/{userId}/settings/sendAs/{sendAsEmail}/verify")), ("gcp.user_id", .Str(req.user_id.clone())), ("gcp.send_as_email", .Str(req.send_as_email.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("userId", distilled.to_value(req.user_id)), ("sendAsEmail", distilled.to_value(req.send_as_email))], [], [], []) }
     match move distilled.execute(op, to, call, { f => verify_users_settings_send_as_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3698,6 +3782,7 @@ pub fn watch_users(req: WatchUsersRequest) -> WatchResponse
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Gmail.WatchUsers", method: "gmail/WatchUsers", system: "gcp-api", attributes: [("gcp.client.service", .Str("gmail")), ("url.template", .Str("gmail/v1/users/{userId}/watch")), ("gcp.user_id", .Str(req.user_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("userId", distilled.to_value(req.user_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => watch_users_match(f) }, { res, mode => distilled.json_body<WatchResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

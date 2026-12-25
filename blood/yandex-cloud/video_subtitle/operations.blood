@@ -26,6 +26,7 @@ pub fn create_subtitle(req: CreateSubtitleRequest) -> CreateSubtitleResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "YandexCloud.CreateSubtitle", method: "SubtitleService/CreateSubtitle", system: "yandex-cloud-api", attributes: [("url.template", .Str("/video/v1/subtitles"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<CreateSubtitleResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)
@@ -42,6 +43,7 @@ pub fn delete_subtitle(req: DeleteSubtitleRequest) -> DeleteSubtitleResponse
     distilled.push_label(mut target, "subtitleId", req.subtitle_id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "YandexCloud.DeleteSubtitle", method: "SubtitleService/DeleteSubtitle", system: "yandex-cloud-api", attributes: [("url.template", .Str("/video/v1/subtitles/{subtitleId}")), ("yandex_cloud.subtitle_id", .Str(req.subtitle_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subtitleId", distilled.to_value(req.subtitle_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<DeleteSubtitleResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)
@@ -60,6 +62,7 @@ pub fn generate_download_url(req: GenerateDownloadURLRequest) -> GenerateDownloa
     target.push(":generateDownloadURL")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "YandexCloud.GenerateDownloadURL", method: "SubtitleService/GenerateDownloadURL", system: "yandex-cloud-api", attributes: [("url.template", .Str("/video/v1/subtitles/{subtitleId}:generateDownloadURL")), ("yandex_cloud.subtitle_id", .Str(req.subtitle_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subtitleId", distilled.to_value(req.subtitle_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<GenerateDownloadURLResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)
@@ -78,6 +81,7 @@ pub fn generate_upload_url(req: GenerateUploadURLRequest) -> GenerateUploadURLRe
     target.push(":generateUploadURL")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "YandexCloud.GenerateUploadURL", method: "SubtitleService/GenerateUploadURL", system: "yandex-cloud-api", attributes: [("url.template", .Str("/video/v1/subtitles/{subtitleId}:generateUploadURL")), ("yandex_cloud.subtitle_id", .Str(req.subtitle_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subtitleId", distilled.to_value(req.subtitle_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<GenerateUploadURLResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)
@@ -94,6 +98,7 @@ pub fn get_subtitle(req: GetSubtitleRequest) -> GetSubtitleResponse
     distilled.push_label(mut target, "subtitleId", req.subtitle_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "YandexCloud.GetSubtitle", method: "SubtitleService/GetSubtitle", system: "yandex-cloud-api", attributes: [("url.template", .Str("/video/v1/subtitles/{subtitleId}")), ("yandex_cloud.subtitle_id", .Str(req.subtitle_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subtitleId", distilled.to_value(req.subtitle_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<GetSubtitleResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)
@@ -118,6 +123,7 @@ pub fn list_subtitles(req: ListSubtitlesRequest) -> ListSubtitlesResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "YandexCloud.ListSubtitles", method: "SubtitleService/ListSubtitles", system: "yandex-cloud-api", attributes: [("url.template", .Str("/video/v1/subtitles"))] })
+    if distilled.Telemetry.verbose() { op.tell([("pageSize", distilled.told(req.page_size)), ("pageToken", distilled.told(req.page_token)), ("videoId", distilled.told(req.video_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<ListSubtitlesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)

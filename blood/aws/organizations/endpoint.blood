@@ -4,12 +4,12 @@ namespace aws.organizations
 /// Where the service is in the caller's region.
 pub fn endpoint() -> distilled.Endpoint needs { aws.Credentials } fails { distilled.CredentialsError } {
     let at = aws.current_region()?
-    if at.starts_with("us-gov-") || at == "aws-us-gov-global" { return aws.json(aws.endpoint_at("organizations", "https://organizations.us-gov-west-1.amazonaws.com", "us-gov-west-1")?) }
-    if at.starts_with("cn-") || at == "aws-cn-global" { return aws.json(aws.endpoint_at("organizations", "https://organizations.cn-northwest-1.amazonaws.com.cn", "cn-northwest-1")?) }
-    if at.starts_with("us-iso-") || at == "aws-iso-global" { return aws.json(aws.endpoint_at("organizations", "https://organizations.us-iso-east-1.c2s.ic.gov", "us-iso-east-1")?) }
-    if at.starts_with("us-isob-") || at == "aws-iso-b-global" { return aws.json(aws.endpoint_at("organizations", "https://organizations.us-isob-east-1.sc2s.sgov.gov", "us-isob-east-1")?) }
-    if at.starts_with("us-isof-") || at == "aws-iso-f-global" { return aws.json(aws.endpoint_at("organizations", "https://organizations.us-isof-south-1.csp.hci.ic.gov", "us-isof-south-1")?) }
-    if at.starts_with("eu-isoe-") || at == "aws-iso-e-global" { return aws.json(aws.endpoint_at("organizations", "https://organizations.eu-isoe-west-1.cloud.adc-e.uk", "eu-isoe-west-1")?) }
-    if at.starts_with("eusc-") || at == "aws-eusc-global" { return aws.json(aws.endpoint_at("organizations", "https://organizations.eusc-de-east-1.amazonaws.eu", "eusc-de-east-1")?) }
-    aws.json(aws.endpoint_at("organizations", "https://organizations.us-east-1.amazonaws.com", "us-east-1")?)
+    if at.starts_with("us-gov-") || at == "aws-us-gov-global" { return aws.json_rpc(aws.endpoint_at("organizations", "https://organizations.us-gov-west-1.amazonaws.com", "us-gov-west-1")?) }
+    if at.starts_with("cn-") || at == "aws-cn-global" { return aws.json_rpc(aws.endpoint_at("organizations", "https://organizations.cn-northwest-1.amazonaws.com.cn", "cn-northwest-1")?) }
+    if at.starts_with("us-iso-") || at == "aws-iso-global" { return aws.json_rpc(aws.endpoint_at("organizations", "https://organizations.us-iso-east-1.c2s.ic.gov", "us-iso-east-1")?) }
+    if at.starts_with("us-isob-") || at == "aws-iso-b-global" { return aws.json_rpc(aws.endpoint_at("organizations", "https://organizations.us-isob-east-1.sc2s.sgov.gov", "us-isob-east-1")?) }
+    if at.starts_with("us-isof-") || at == "aws-iso-f-global" { return aws.json_rpc(aws.endpoint_at("organizations", "https://organizations.us-isof-south-1.csp.hci.ic.gov", "us-isof-south-1")?) }
+    if at.starts_with("eu-isoe-") || at == "aws-iso-e-global" { return aws.json_rpc(aws.endpoint_at("organizations", "https://organizations.eu-isoe-west-1.cloud.adc-e.uk", "eu-isoe-west-1")?) }
+    if at.starts_with("eusc-") || at == "aws-eusc-global" { return aws.json_rpc(aws.endpoint_at("organizations", "https://organizations.eusc-de-east-1.amazonaws.eu", "eusc-de-east-1")?) }
+    aws.json_rpc(aws.endpoint_at("organizations", "https://organizations.us-east-1.amazonaws.com", "us-east-1")?)
 }

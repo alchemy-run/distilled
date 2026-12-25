@@ -31,6 +31,7 @@ pub fn add_disk_user(req: AddDiskUserRequest) -> ApiResponseAuthorizedUser
     let content = if data.len() == 0 { http.ClientBody.Json { data: "{}" } } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Archil.AddDiskUser", method: "Archil/AddDiskUser", system: "archil-api", attributes: [("url.template", .Str("/api/disks/{id}/users")), ("archil.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], ["s3SecretKey", "token"], []) }
     match move distilled.execute(op, to, call, { f => add_disk_user_match(f) }, { res, mode => distilled.json_body<ApiResponseAuthorizedUser>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -62,6 +63,7 @@ pub fn create_api_token(req: CreateApiTokenRequest) -> ApiResponseTokenCreated
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Archil.CreateApiToken", method: "Archil/CreateApiToken", system: "archil-api", attributes: [("url.template", .Str("/api/tokens"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], ["token"], []) }
     match move distilled.execute(op, to, call, { f => create_api_token_match(f) }, { res, mode => distilled.json_body<ApiResponseTokenCreated>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -97,6 +99,7 @@ pub fn create_app_instance(req: CreateAppInstanceRequest) -> AppInstanceApiRespo
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Archil.CreateAppInstance", method: "Archil/CreateAppInstance", system: "archil-api", attributes: [("url.template", .Str("/api/apps/{app}/instances")), ("archil.app", .Str(req.app.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("app", distilled.to_value(req.app))], [], ["outputs"], []) }
     match move distilled.execute(op, to, call, { f => create_app_instance_match(f) }, { res, mode => distilled.json_body<AppInstanceApiResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -136,6 +139,7 @@ pub fn create_branch(req: CreateBranchRequest) -> BranchApiResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Archil.CreateBranch", method: "Archil/CreateBranch", system: "archil-api", attributes: [("url.template", .Str("/api/disks/{id}/branches")), ("archil.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_branch_match(f) }, { res, mode => distilled.json_body<BranchApiResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -174,6 +178,7 @@ pub fn create_disk(req: CreateDiskRequest) -> ApiResponseCreateDisk
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Archil.CreateDisk", method: "Archil/CreateDisk", system: "archil-api", attributes: [("url.template", .Str("/api/disks"))] })
+    if distilled.Telemetry.verbose() { op.tell([], ["accessKeyId", "clientSecret", "secretAccessKey", "sessionToken"], ["s3SecretKey", "token"], []) }
     match move distilled.execute(op, to, call, { f => create_disk_match(f) }, { res, mode => distilled.json_body<ApiResponseCreateDisk>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -210,6 +215,7 @@ pub fn create_image(req: CreateImageRequest) -> ApiResponseImage
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Archil.CreateImage", method: "Archil/CreateImage", system: "archil-api", attributes: [("url.template", .Str("/api/images"))] })
+    if distilled.Telemetry.verbose() { op.tell([], ["password"], [], []) }
     match move distilled.execute(op, to, call, { f => create_image_match(f) }, { res, mode => distilled.json_body<ApiResponseImage>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -265,6 +271,7 @@ pub fn create_sandbox(req: CreateSandboxRequest) -> ApiResponseSandbox
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Archil.CreateSandbox", method: "Archil/CreateSandbox", system: "archil-api", attributes: [("url.template", .Str("/api/sandboxes"))] })
+    if distilled.Telemetry.verbose() { op.tell([("wait", distilled.told(req.wait))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_sandbox_match(f) }, { res, mode => distilled.json_body<ApiResponseSandbox>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -296,6 +303,7 @@ pub fn create_sandbox_connection(req: CreateSandboxConnectionRequest) -> ApiResp
     target.push("/connections")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Archil.CreateSandboxConnection", method: "Archil/CreateSandboxConnection", system: "archil-api", attributes: [("url.template", .Str("/api/sandboxes/{sid}/connections")), ("archil.sid", .Str(req.sid.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("sid", distilled.to_value(req.sid))], [], ["url"], []) }
     match move distilled.execute(op, to, call, { f => create_sandbox_connection_match(f) }, { res, mode => distilled.json_body<ApiResponseSandboxConnection>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -332,6 +340,7 @@ pub fn create_sandbox_port_token(req: CreateSandboxPortTokenRequest) -> ApiRespo
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Archil.CreateSandboxPortToken", method: "Archil/CreateSandboxPortToken", system: "archil-api", attributes: [("url.template", .Str("/api/sandboxes/{sid}/port-tokens")), ("archil.sid", .Str(req.sid.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("sid", distilled.to_value(req.sid))], [], ["token"], []) }
     match move distilled.execute(op, to, call, { f => create_sandbox_port_token_match(f) }, { res, mode => distilled.json_body<ApiResponseCreatedSandboxPortToken>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -370,6 +379,7 @@ pub fn create_share_url(req: CreateShareUrlRequest) -> ApiResponseShareUrl
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Archil.CreateShareUrl", method: "Archil/CreateShareUrl", system: "archil-api", attributes: [("url.template", .Str("/api/disks/{id}/share")), ("archil.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], ["url"], []) }
     match move distilled.execute(op, to, call, { f => create_share_url_match(f) }, { res, mode => distilled.json_body<ApiResponseShareUrl>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -394,6 +404,7 @@ pub fn delete_app_instance(req: DeleteAppInstanceRequest) -> ()
     distilled.push_label(mut target, "instance_id", req.instance_id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Archil.DeleteAppInstance", method: "Archil/DeleteAppInstance", system: "archil-api", attributes: [("url.template", .Str("/api/app-instances/{instance_id}")), ("archil.instance_id", .Str(req.instance_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("instance_id", distilled.to_value(req.instance_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_app_instance_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -418,6 +429,7 @@ pub fn delete_disk(req: DeleteDiskRequest) -> ApiResponseEmpty
     distilled.push_label(mut target, "id", req.id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Archil.DeleteDisk", method: "Archil/DeleteDisk", system: "archil-api", attributes: [("url.template", .Str("/api/disks/{id}")), ("archil.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_disk_match(f) }, { res, mode => distilled.json_body<ApiResponseEmpty>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -446,6 +458,7 @@ pub fn delete_sandbox(req: DeleteSandboxRequest) -> ()
     distilled.push_label(mut target, "sid", req.sid)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Archil.DeleteSandbox", method: "Archil/DeleteSandbox", system: "archil-api", attributes: [("url.template", .Str("/api/sandboxes/{sid}")), ("archil.sid", .Str(req.sid.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("sid", distilled.to_value(req.sid))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_sandbox_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -477,6 +490,7 @@ pub fn delete_sandbox_port(req: DeleteSandboxPortRequest) -> ()
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/api/sandboxes/{sid}/ports/{port}")), ("archil.sid", .Str(req.sid.clone()))]
     distilled.set_fact(mut facts, "archil.port", .Int(req.port))
     let op = described(distilled.Operation { name: "Archil.DeleteSandboxPort", method: "Archil/DeleteSandboxPort", system: "archil-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("sid", distilled.to_value(req.sid)), ("port", distilled.to_value(req.port))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_sandbox_port_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -504,6 +518,7 @@ pub fn delete_sandbox_port_token(req: DeleteSandboxPortTokenRequest) -> ()
     distilled.push_label(mut target, "token_id", req.token_id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Archil.DeleteSandboxPortToken", method: "Archil/DeleteSandboxPortToken", system: "archil-api", attributes: [("url.template", .Str("/api/sandboxes/{sid}/port-tokens/{token_id}")), ("archil.sid", .Str(req.sid.clone())), ("archil.token_id", .Str(req.token_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("sid", distilled.to_value(req.sid)), ("token_id", distilled.to_value(req.token_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_sandbox_port_token_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -527,6 +542,7 @@ pub fn delete_token(req: DeleteTokenRequest) -> ApiResponseMessage
     distilled.push_label(mut target, "id", req.id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Archil.DeleteToken", method: "Archil/DeleteToken", system: "archil-api", attributes: [("url.template", .Str("/api/tokens/{id}")), ("archil.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_token_match(f) }, { res, mode => distilled.json_body<ApiResponseMessage>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -568,6 +584,7 @@ pub fn exec(req: ExecRequest) -> ApiResponseExec
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Archil.Exec", method: "Archil/Exec", system: "archil-api", attributes: [("url.template", .Str("/api/exec"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => exec_match(f) }, { res, mode => distilled.json_body<ApiResponseExec>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -608,6 +625,7 @@ pub fn exec_disk(req: ExecDiskRequest) -> ApiResponseExecDisk
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Archil.ExecDisk", method: "Archil/ExecDisk", system: "archil-api", attributes: [("url.template", .Str("/api/disks/{id}/exec")), ("archil.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => exec_disk_match(f) }, { res, mode => distilled.json_body<ApiResponseExecDisk>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -637,6 +655,7 @@ pub fn expose_sandbox_port(req: ExposeSandboxPortRequest) -> ApiResponseSandboxP
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/api/sandboxes/{sid}/ports/{port}")), ("archil.sid", .Str(req.sid.clone()))]
     distilled.set_fact(mut facts, "archil.port", .Int(req.port))
     let op = described(distilled.Operation { name: "Archil.ExposeSandboxPort", method: "Archil/ExposeSandboxPort", system: "archil-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("sid", distilled.to_value(req.sid)), ("port", distilled.to_value(req.port))], [], [], []) }
     match move distilled.execute(op, to, call, { f => expose_sandbox_port_match(f) }, { res, mode => distilled.json_body<ApiResponseSandboxPort>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -687,6 +706,7 @@ pub fn fork_sandbox(req: ForkSandboxRequest) -> ApiResponseSandbox
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Archil.ForkSandbox", method: "Archil/ForkSandbox", system: "archil-api", attributes: [("url.template", .Str("/api/sandboxes/{sid}/fork")), ("archil.sid", .Str(req.sid.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("sid", distilled.to_value(req.sid)), ("wait", distilled.told(req.wait))], [], [], []) }
     match move distilled.execute(op, to, call, { f => fork_sandbox_match(f) }, { res, mode => distilled.json_body<ApiResponseSandbox>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -717,6 +737,7 @@ pub fn get_allowed_ips(req: GetAllowedIpsRequest) -> ApiResponseAllowedIps
     target.push("/allowed-ips")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Archil.GetAllowedIps", method: "Archil/GetAllowedIps", system: "archil-api", attributes: [("url.template", .Str("/api/disks/{id}/allowed-ips")), ("archil.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_allowed_ips_match(f) }, { res, mode => distilled.json_body<ApiResponseAllowedIps>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -745,6 +766,7 @@ pub fn get_app_instance(req: GetAppInstanceRequest) -> AppInstanceApiResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Archil.GetAppInstance", method: "Archil/GetAppInstance", system: "archil-api", attributes: [("url.template", .Str("/api/app-instances/{instance_id}")), ("archil.instance_id", .Str(req.instance_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("instance_id", distilled.to_value(req.instance_id)), ("include_secrets", distilled.told(req.include_secrets))], [], ["outputs"], []) }
     match move distilled.execute(op, to, call, { f => get_app_instance_match(f) }, { res, mode => distilled.json_body<AppInstanceApiResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -768,6 +790,7 @@ pub fn get_billing_subscription(req: GetBillingSubscriptionRequest) -> ApiRespon
     let target: str = "/api/billing/subscription"
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Archil.GetBillingSubscription", method: "Archil/GetBillingSubscription", system: "archil-api", attributes: [("url.template", .Str("/api/billing/subscription"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => archil.api_match(f) }, { res, mode => distilled.json_body<ApiResponseBillingSubscription>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail archil.api_error(found.id, failure)
@@ -800,6 +823,7 @@ pub fn get_billing_summary(req: GetBillingSummaryRequest) -> ApiResponseBillingS
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Archil.GetBillingSummary", method: "Archil/GetBillingSummary", system: "archil-api", attributes: [("url.template", .Str("/api/billing/summary"))] })
+    if distilled.Telemetry.verbose() { op.tell([("period", distilled.told(req.period))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_billing_summary_match(f) }, { res, mode => distilled.json_body<ApiResponseBillingSummary>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -849,6 +873,7 @@ pub fn get_billing_usage(req: GetBillingUsageRequest) -> ApiResponseBillingUsage
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Archil.GetBillingUsage", method: "Archil/GetBillingUsage", system: "archil-api", attributes: [("url.template", .Str("/api/billing/usage"))] })
+    if distilled.Telemetry.verbose() { op.tell([("start", distilled.told(req.start)), ("end", distilled.told(req.end)), ("for", distilled.told(req.r#for)), ("granularity", distilled.told(req.granularity)), ("timezone", distilled.told(req.timezone))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_billing_usage_match(f) }, { res, mode => distilled.json_body<ApiResponseBillingUsage>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -875,6 +900,7 @@ pub fn get_branch(req: GetBranchRequest) -> BranchApiResponse
     distilled.push_label(mut target, "name", req.name)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Archil.GetBranch", method: "Archil/GetBranch", system: "archil-api", attributes: [("url.template", .Str("/api/disks/{id}/branches/{name}")), ("archil.id", .Str(req.id.clone())), ("archil.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_branch_match(f) }, { res, mode => distilled.json_body<BranchApiResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -926,6 +952,7 @@ pub fn get_checkpoint_diff(req: GetCheckpointDiffRequest) -> ApiResponseCheckpoi
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Archil.GetCheckpointDiff", method: "Archil/GetCheckpointDiff", system: "archil-api", attributes: [("url.template", .Str("/api/disks/{id}/checkpoints/{from}/diff/{to}")), ("archil.id", .Str(req.id.clone())), ("archil.from", .Str(req.r#from.clone())), ("archil.to", .Str(req.to.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("from", distilled.to_value(req.r#from)), ("to", distilled.to_value(req.to)), ("branch", distilled.told(req.branch)), ("continuation-token", distilled.told(req.continuation_token)), ("max-keys", distilled.told(req.max_keys))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_checkpoint_diff_match(f) }, { res, mode => distilled.json_body<ApiResponseCheckpointDiff>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -951,6 +978,7 @@ pub fn get_disk(req: GetDiskRequest) -> ApiResponseDisk
     distilled.push_label(mut target, "id", req.id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Archil.GetDisk", method: "Archil/GetDisk", system: "archil-api", attributes: [("url.template", .Str("/api/disks/{id}")), ("archil.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], ["s3SecretKey", "token"], []) }
     match move distilled.execute(op, to, call, { f => get_disk_match(f) }, { res, mode => distilled.json_body<ApiResponseDisk>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -978,6 +1006,7 @@ pub fn get_image(req: GetImageRequest) -> ApiResponseImage
     distilled.push_label(mut target, "image_id", req.image_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Archil.GetImage", method: "Archil/GetImage", system: "archil-api", attributes: [("url.template", .Str("/api/images/{image_id}")), ("archil.image_id", .Str(req.image_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("image_id", distilled.to_value(req.image_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_image_match(f) }, { res, mode => distilled.json_body<ApiResponseImage>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1002,6 +1031,7 @@ pub fn get_sandbox(req: GetSandboxRequest) -> ApiResponseSandbox
     distilled.push_label(mut target, "sid", req.sid)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Archil.GetSandbox", method: "Archil/GetSandbox", system: "archil-api", attributes: [("url.template", .Str("/api/sandboxes/{sid}")), ("archil.sid", .Str(req.sid.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("sid", distilled.to_value(req.sid))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_sandbox_match(f) }, { res, mode => distilled.json_body<ApiResponseSandbox>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1026,6 +1056,7 @@ pub fn get_sandbox_mount(req: GetSandboxMountRequest) -> ApiResponseSandboxMount
     target.push("/sandbox-mount")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Archil.GetSandboxMount", method: "Archil/GetSandboxMount", system: "archil-api", attributes: [("url.template", .Str("/api/disks/{id}/sandbox-mount")), ("archil.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_sandbox_mount_match(f) }, { res, mode => distilled.json_body<ApiResponseSandboxMount>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1051,6 +1082,7 @@ pub fn get_sandbox_network(req: GetSandboxNetworkRequest) -> ApiResponseSandboxN
     target.push("/network")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Archil.GetSandboxNetwork", method: "Archil/GetSandboxNetwork", system: "archil-api", attributes: [("url.template", .Str("/api/sandboxes/{sid}/network")), ("archil.sid", .Str(req.sid.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("sid", distilled.to_value(req.sid))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_sandbox_network_match(f) }, { res, mode => distilled.json_body<ApiResponseSandboxNetwork>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1077,6 +1109,7 @@ pub fn get_sandbox_port_token(req: GetSandboxPortTokenRequest) -> ApiResponseSan
     distilled.push_label(mut target, "token_id", req.token_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Archil.GetSandboxPortToken", method: "Archil/GetSandboxPortToken", system: "archil-api", attributes: [("url.template", .Str("/api/sandboxes/{sid}/port-tokens/{token_id}")), ("archil.sid", .Str(req.sid.clone())), ("archil.token_id", .Str(req.token_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("sid", distilled.to_value(req.sid)), ("token_id", distilled.to_value(req.token_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_sandbox_port_token_match(f) }, { res, mode => distilled.json_body<ApiResponseSandboxPortToken>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1104,6 +1137,7 @@ pub fn get_sandbox_usage(req: GetSandboxUsageRequest) -> ApiResponseSandboxUsage
     target.push("/usage")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Archil.GetSandboxUsage", method: "Archil/GetSandboxUsage", system: "archil-api", attributes: [("url.template", .Str("/api/sandboxes/{sid}/usage")), ("archil.sid", .Str(req.sid.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("sid", distilled.to_value(req.sid))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_sandbox_usage_match(f) }, { res, mode => distilled.json_body<ApiResponseSandboxUsage>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1162,6 +1196,7 @@ pub fn grep_disk(req: GrepDiskRequest) -> ApiResponseGrepDisk
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Archil.GrepDisk", method: "Archil/GrepDisk", system: "archil-api", attributes: [("url.template", .Str("/api/disks/{id}/grep")), ("archil.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => grep_disk_match(f) }, { res, mode => distilled.json_body<ApiResponseGrepDisk>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1186,6 +1221,7 @@ pub fn list_api_tokens(req: ListApiTokensRequest) -> ApiResponseTokenList
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Archil.ListApiTokens", method: "Archil/ListApiTokens", system: "archil-api", attributes: [("url.template", .Str("/api/tokens"))] })
+    if distilled.Telemetry.verbose() { op.tell([("limit", distilled.told(req.limit)), ("cursor", distilled.told(req.cursor))], [], [], []) }
     match move distilled.execute(op, to, call, { f => archil.api_match(f) }, { res, mode => distilled.json_body<ApiResponseTokenList>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail archil.api_error(found.id, failure)
@@ -1200,6 +1236,7 @@ pub fn list_app_instances(req: ListAppInstancesRequest) -> AppInstanceListApiRes
     let target: str = "/api/app-instances"
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Archil.ListAppInstances", method: "Archil/ListAppInstances", system: "archil-api", attributes: [("url.template", .Str("/api/app-instances"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], ["outputs"], []) }
     match move distilled.execute(op, to, call, { f => archil.api_match(f) }, { res, mode => distilled.json_body<AppInstanceListApiResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail archil.api_error(found.id, failure)
@@ -1221,6 +1258,7 @@ pub fn list_app_instances_of_app(req: ListAppInstancesOfAppRequest) -> AppInstan
     target.push("/instances")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Archil.ListAppInstancesOfApp", method: "Archil/ListAppInstancesOfApp", system: "archil-api", attributes: [("url.template", .Str("/api/apps/{app}/instances")), ("archil.app", .Str(req.app.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("app", distilled.to_value(req.app))], [], ["outputs"], []) }
     match move distilled.execute(op, to, call, { f => list_app_instances_of_app_match(f) }, { res, mode => distilled.json_body<AppInstanceListApiResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1239,6 +1277,7 @@ pub fn list_apps(req: ListAppsRequest) -> AppListApiResponse
     let target: str = "/api/apps"
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Archil.ListApps", method: "Archil/ListApps", system: "archil-api", attributes: [("url.template", .Str("/api/apps"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => archil.api_match(f) }, { res, mode => distilled.json_body<AppListApiResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail archil.api_error(found.id, failure)
@@ -1262,6 +1301,7 @@ pub fn list_branches(req: ListBranchesRequest) -> BranchListApiResponse
     target.push("/branches")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Archil.ListBranches", method: "Archil/ListBranches", system: "archil-api", attributes: [("url.template", .Str("/api/disks/{id}/branches")), ("archil.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_branches_match(f) }, { res, mode => distilled.json_body<BranchListApiResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1289,6 +1329,7 @@ pub fn list_delegations(req: ListDelegationsRequest) -> ApiResponseDelegations
     target.push("/delegations")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Archil.ListDelegations", method: "Archil/ListDelegations", system: "archil-api", attributes: [("url.template", .Str("/api/disks/{id}/delegations")), ("archil.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_delegations_match(f) }, { res, mode => distilled.json_body<ApiResponseDelegations>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1315,6 +1356,7 @@ pub fn list_disks(req: ListDisksRequest) -> ApiResponseDiskList
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Archil.ListDisks", method: "Archil/ListDisks", system: "archil-api", attributes: [("url.template", .Str("/api/disks"))] })
+    if distilled.Telemetry.verbose() { op.tell([("limit", distilled.told(req.limit)), ("cursor", distilled.told(req.cursor)), ("name", distilled.told(req.name))], [], ["s3SecretKey", "token"], []) }
     match move distilled.execute(op, to, call, { f => archil.api_match(f) }, { res, mode => distilled.json_body<ApiResponseDiskList>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail archil.api_error(found.id, failure)
@@ -1353,6 +1395,7 @@ pub fn list_sandboxes(req: ListSandboxesRequest) -> ApiResponseSandboxList
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Archil.ListSandboxes", method: "Archil/ListSandboxes", system: "archil-api", attributes: [("url.template", .Str("/api/sandboxes"))] })
+    if distilled.Telemetry.verbose() { op.tell([("filesystem", distilled.told(req.filesystem)), ("label", distilled.told(req.label)), ("name", distilled.told(req.name)), ("name_prefix", distilled.told(req.name_prefix)), ("limit", distilled.told(req.limit)), ("cursor", distilled.told(req.cursor))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_sandboxes_match(f) }, { res, mode => distilled.json_body<ApiResponseSandboxList>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1377,6 +1420,7 @@ pub fn list_sandbox_ports(req: ListSandboxPortsRequest) -> ApiResponseSandboxPor
     target.push("/ports")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Archil.ListSandboxPorts", method: "Archil/ListSandboxPorts", system: "archil-api", attributes: [("url.template", .Str("/api/sandboxes/{sid}/ports")), ("archil.sid", .Str(req.sid.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("sid", distilled.to_value(req.sid))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_sandbox_ports_match(f) }, { res, mode => distilled.json_body<ApiResponseSandboxPortList>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1409,6 +1453,7 @@ pub fn list_sandbox_port_tokens(req: ListSandboxPortTokensRequest) -> ApiRespons
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Archil.ListSandboxPortTokens", method: "Archil/ListSandboxPortTokens", system: "archil-api", attributes: [("url.template", .Str("/api/sandboxes/{sid}/port-tokens")), ("archil.sid", .Str(req.sid.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("sid", distilled.to_value(req.sid)), ("limit", distilled.told(req.limit)), ("cursor", distilled.told(req.cursor))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_sandbox_port_tokens_match(f) }, { res, mode => distilled.json_body<ApiResponseSandboxPortTokenList>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1440,6 +1485,7 @@ pub fn pause_sandbox(req: PauseSandboxRequest) -> ApiResponseSandbox
     target.push("/pause")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Archil.PauseSandbox", method: "Archil/PauseSandbox", system: "archil-api", attributes: [("url.template", .Str("/api/sandboxes/{sid}/pause")), ("archil.sid", .Str(req.sid.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("sid", distilled.to_value(req.sid))], [], [], []) }
     match move distilled.execute(op, to, call, { f => pause_sandbox_match(f) }, { res, mode => distilled.json_body<ApiResponseSandbox>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1482,6 +1528,7 @@ pub fn prefetch_disk(req: PrefetchDiskRequest) -> ApiResponsePrefetch
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Archil.PrefetchDisk", method: "Archil/PrefetchDisk", system: "archil-api", attributes: [("url.template", .Str("/api/disks/{id}/prefetch")), ("archil.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => prefetch_disk_match(f) }, { res, mode => distilled.json_body<ApiResponsePrefetch>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1517,6 +1564,7 @@ pub fn remove_disk_user(req: RemoveDiskUserRequest) -> ApiResponseMessage
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/api/disks/{id}/users/{userType}")), ("archil.id", .Str(req.id.clone()))]
     distilled.set_fact(mut facts, "archil.user_type", .Str(req.user_type.to_str()))
     let op = described(distilled.Operation { name: "Archil.RemoveDiskUser", method: "Archil/RemoveDiskUser", system: "archil-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("userType", distilled.to_value(req.user_type)), ("identifier", distilled.told(req.identifier)), ("principal", distilled.told(req.principal))], [], [], []) }
     match move distilled.execute(op, to, call, { f => remove_disk_user_match(f) }, { res, mode => distilled.json_body<ApiResponseMessage>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1550,6 +1598,7 @@ pub fn resume_sandbox(req: ResumeSandboxRequest) -> ApiResponseSandbox
     }
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Archil.ResumeSandbox", method: "Archil/ResumeSandbox", system: "archil-api", attributes: [("url.template", .Str("/api/sandboxes/{sid}/resume")), ("archil.sid", .Str(req.sid.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("sid", distilled.to_value(req.sid)), ("wait", distilled.told(req.wait))], [], [], []) }
     match move distilled.execute(op, to, call, { f => resume_sandbox_match(f) }, { res, mode => distilled.json_body<ApiResponseSandbox>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1585,6 +1634,7 @@ pub fn revoke_delegation(req: RevokeDelegationRequest) -> ApiResponseMessage
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Archil.RevokeDelegation", method: "Archil/RevokeDelegation", system: "archil-api", attributes: [("url.template", .Str("/api/disks/{id}/revoke-delegation")), ("archil.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => revoke_delegation_match(f) }, { res, mode => distilled.json_body<ApiResponseMessage>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1617,6 +1667,7 @@ pub fn set_allowed_ips(req: SetAllowedIpsRequest) -> ApiResponseAllowedIps
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Archil.SetAllowedIps", method: "Archil/SetAllowedIps", system: "archil-api", attributes: [("url.template", .Str("/api/disks/{id}/allowed-ips")), ("archil.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => set_allowed_ips_match(f) }, { res, mode => distilled.json_body<ApiResponseAllowedIps>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1649,6 +1700,7 @@ pub fn set_sandbox_mount(req: SetSandboxMountRequest) -> ApiResponseSandboxMount
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Archil.SetSandboxMount", method: "Archil/SetSandboxMount", system: "archil-api", attributes: [("url.template", .Str("/api/disks/{id}/sandbox-mount")), ("archil.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => set_sandbox_mount_match(f) }, { res, mode => distilled.json_body<ApiResponseSandboxMount>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1688,6 +1740,7 @@ pub fn set_sandbox_timeout(req: SetSandboxTimeoutRequest) -> ApiResponseSandbox
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Archil.SetSandboxTimeout", method: "Archil/SetSandboxTimeout", system: "archil-api", attributes: [("url.template", .Str("/api/sandboxes/{sid}/timeout")), ("archil.sid", .Str(req.sid.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("sid", distilled.to_value(req.sid))], [], [], []) }
     match move distilled.execute(op, to, call, { f => set_sandbox_timeout_match(f) }, { res, mode => distilled.json_body<ApiResponseSandbox>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1733,6 +1786,7 @@ pub fn start_sandbox(req: StartSandboxRequest) -> ApiResponseSandbox
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Archil.StartSandbox", method: "Archil/StartSandbox", system: "archil-api", attributes: [("url.template", .Str("/api/sandboxes/{sid}/start")), ("archil.sid", .Str(req.sid.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("sid", distilled.to_value(req.sid)), ("wait", distilled.told(req.wait))], [], [], []) }
     match move distilled.execute(op, to, call, { f => start_sandbox_match(f) }, { res, mode => distilled.json_body<ApiResponseSandbox>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1768,6 +1822,7 @@ pub fn stop_sandbox(req: StopSandboxRequest) -> ApiResponseSandbox
     target.push("/stop")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Archil.StopSandbox", method: "Archil/StopSandbox", system: "archil-api", attributes: [("url.template", .Str("/api/sandboxes/{sid}/stop")), ("archil.sid", .Str(req.sid.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("sid", distilled.to_value(req.sid))], [], [], []) }
     match move distilled.execute(op, to, call, { f => stop_sandbox_match(f) }, { res, mode => distilled.json_body<ApiResponseSandbox>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1809,6 +1864,7 @@ pub fn update_sandbox_network(req: UpdateSandboxNetworkRequest) -> ApiResponseSa
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Archil.UpdateSandboxNetwork", method: "Archil/UpdateSandboxNetwork", system: "archil-api", attributes: [("url.template", .Str("/api/sandboxes/{sid}/network")), ("archil.sid", .Str(req.sid.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("sid", distilled.to_value(req.sid))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_sandbox_network_match(f) }, { res, mode => distilled.json_body<ApiResponseSandboxNetwork>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

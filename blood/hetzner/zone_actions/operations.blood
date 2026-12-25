@@ -24,6 +24,7 @@ pub fn change_zone_primary_nameservers(req: ChangeZonePrimaryNameserversRequest)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Hetzner.ChangeZonePrimaryNameservers", method: "ZoneActions/ChangeZonePrimaryNameservers", system: "hetzner-api", attributes: [("url.template", .Str("/zones/{id_or_name}/actions/change_primary_nameservers")), ("hetzner.id_or_name", .Str(req.id_or_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id_or_name", distilled.to_value(req.id_or_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => hetzner.api_match(f) }, { res, mode => distilled.json_body<ChangeZonePrimaryNameserversResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail hetzner.api_error(found.id, failure)
@@ -46,6 +47,7 @@ pub fn change_zone_protection(req: ChangeZoneProtectionRequest) -> ChangeZonePro
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Hetzner.ChangeZoneProtection", method: "ZoneActions/ChangeZoneProtection", system: "hetzner-api", attributes: [("url.template", .Str("/zones/{id_or_name}/actions/change_protection")), ("hetzner.id_or_name", .Str(req.id_or_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id_or_name", distilled.to_value(req.id_or_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => hetzner.api_match(f) }, { res, mode => distilled.json_body<ChangeZoneProtectionResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail hetzner.api_error(found.id, failure)
@@ -70,6 +72,7 @@ pub fn change_zone_ttl(req: ChangeZoneTtlRequest) -> ChangeZoneTtlResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Hetzner.ChangeZoneTtl", method: "ZoneActions/ChangeZoneTtl", system: "hetzner-api", attributes: [("url.template", .Str("/zones/{id_or_name}/actions/change_ttl")), ("hetzner.id_or_name", .Str(req.id_or_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id_or_name", distilled.to_value(req.id_or_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => hetzner.api_match(f) }, { res, mode => distilled.json_body<ChangeZoneTtlResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail hetzner.api_error(found.id, failure)
@@ -87,6 +90,7 @@ pub fn get_zones_action(req: GetZonesActionRequest) -> GetZonesActionResponse
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/zones/actions/{id}"))]
     distilled.set_fact(mut facts, "hetzner.id", .Int(req.id))
     let op = described(distilled.Operation { name: "Hetzner.GetZonesAction", method: "ZoneActions/GetZonesAction", system: "hetzner-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => hetzner.api_match(f) }, { res, mode => distilled.json_body<GetZonesActionResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail hetzner.api_error(found.id, failure)
@@ -112,6 +116,7 @@ pub fn import_zone_zonefile(req: ImportZoneZonefileRequest) -> ImportZoneZonefil
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Hetzner.ImportZoneZonefile", method: "ZoneActions/ImportZoneZonefile", system: "hetzner-api", attributes: [("url.template", .Str("/zones/{id_or_name}/actions/import_zonefile")), ("hetzner.id_or_name", .Str(req.id_or_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id_or_name", distilled.to_value(req.id_or_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => hetzner.api_match(f) }, { res, mode => distilled.json_body<ImportZoneZonefileResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail hetzner.api_error(found.id, failure)
@@ -141,6 +146,7 @@ pub fn list_zone_actions(req: ListZoneActionsRequest) -> ListZoneActionsResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Hetzner.ListZoneActions", method: "ZoneActions/ListZoneActions", system: "hetzner-api", attributes: [("url.template", .Str("/zones/{id_or_name}/actions")), ("hetzner.id_or_name", .Str(req.id_or_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id_or_name", distilled.to_value(req.id_or_name)), ("sort", distilled.told(req.sort)), ("status", distilled.told(req.status)), ("page", distilled.told(req.page)), ("per_page", distilled.told(req.per_page))], [], [], []) }
     match move distilled.execute(op, to, call, { f => hetzner.api_match(f) }, { res, mode => distilled.json_body<ListZoneActionsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail hetzner.api_error(found.id, failure)
@@ -205,6 +211,7 @@ pub fn list_zones_actions(req: ListZonesActionsRequest) -> ListZonesActionsRespo
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Hetzner.ListZonesActions", method: "ZoneActions/ListZonesActions", system: "hetzner-api", attributes: [("url.template", .Str("/zones/actions"))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.told(req.id)), ("sort", distilled.told(req.sort)), ("status", distilled.told(req.status)), ("page", distilled.told(req.page)), ("per_page", distilled.told(req.per_page))], [], [], []) }
     match move distilled.execute(op, to, call, { f => hetzner.api_match(f) }, { res, mode => distilled.json_body<ListZonesActionsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail hetzner.api_error(found.id, failure)

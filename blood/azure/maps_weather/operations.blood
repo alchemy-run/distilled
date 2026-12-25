@@ -40,6 +40,7 @@ pub fn get_weather_air_quality_daily_forecasts(req: GetWeatherAirQualityDailyFor
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/weather/airQuality/forecasts/daily/{format}"))]
     distilled.set_fact(mut facts, "azure.format", .Str(req.format.to_str()))
     let op = described(distilled.Operation { name: "MapsWeather.GetWeatherAirQualityDailyForecasts", method: "MapsWeather/GetWeatherAirQualityDailyForecasts", system: "azure-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.told(req.endpoint)), ("format", distilled.to_value(req.format)), ("language", distilled.told(req.language)), ("query", distilled.to_value(req.query)), ("duration", distilled.told(req.duration)), ("x-ms-client-id", distilled.told(req.x_ms_client_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<DailyAirQualityForecastResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -82,6 +83,7 @@ pub fn get_weather_air_quality_hourly_forecasts(req: GetWeatherAirQualityHourlyF
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/weather/airQuality/forecasts/hourly/{format}"))]
     distilled.set_fact(mut facts, "azure.format", .Str(req.format.to_str()))
     let op = described(distilled.Operation { name: "MapsWeather.GetWeatherAirQualityHourlyForecasts", method: "MapsWeather/GetWeatherAirQualityHourlyForecasts", system: "azure-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.told(req.endpoint)), ("format", distilled.to_value(req.format)), ("language", distilled.told(req.language)), ("query", distilled.to_value(req.query)), ("duration", distilled.told(req.duration)), ("pollutants", distilled.told(req.pollutants)), ("x-ms-client-id", distilled.told(req.x_ms_client_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<AirQualityResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -119,6 +121,7 @@ pub fn get_weather_current_air_quality(req: GetWeatherCurrentAirQualityRequest) 
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/weather/airQuality/current/{format}"))]
     distilled.set_fact(mut facts, "azure.format", .Str(req.format.to_str()))
     let op = described(distilled.Operation { name: "MapsWeather.GetWeatherCurrentAirQuality", method: "MapsWeather/GetWeatherCurrentAirQuality", system: "azure-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.told(req.endpoint)), ("format", distilled.to_value(req.format)), ("language", distilled.told(req.language)), ("query", distilled.to_value(req.query)), ("pollutants", distilled.told(req.pollutants)), ("x-ms-client-id", distilled.told(req.x_ms_client_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<AirQualityResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -165,6 +168,7 @@ pub fn get_weather_current_conditions(req: GetWeatherCurrentConditionsRequest) -
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/weather/currentConditions/{format}"))]
     distilled.set_fact(mut facts, "azure.format", .Str(req.format.to_str()))
     let op = described(distilled.Operation { name: "MapsWeather.GetWeatherCurrentConditions", method: "MapsWeather/GetWeatherCurrentConditions", system: "azure-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.told(req.endpoint)), ("format", distilled.to_value(req.format)), ("query", distilled.to_value(req.query)), ("unit", distilled.told(req.unit)), ("details", distilled.told(req.details)), ("duration", distilled.told(req.duration)), ("language", distilled.told(req.language)), ("x-ms-client-id", distilled.told(req.x_ms_client_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<CurrentConditionsResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -206,6 +210,7 @@ pub fn get_weather_daily_forecast(req: GetWeatherDailyForecastRequest) -> DailyF
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/weather/forecast/daily/{format}"))]
     distilled.set_fact(mut facts, "azure.format", .Str(req.format.to_str()))
     let op = described(distilled.Operation { name: "MapsWeather.GetWeatherDailyForecast", method: "MapsWeather/GetWeatherDailyForecast", system: "azure-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.told(req.endpoint)), ("format", distilled.to_value(req.format)), ("query", distilled.to_value(req.query)), ("unit", distilled.told(req.unit)), ("duration", distilled.told(req.duration)), ("language", distilled.told(req.language)), ("x-ms-client-id", distilled.told(req.x_ms_client_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<DailyForecastResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -244,6 +249,7 @@ pub fn get_weather_daily_historical_actuals(req: GetWeatherDailyHistoricalActual
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/weather/historical/actuals/daily/{format}"))]
     distilled.set_fact(mut facts, "azure.format", .Str(req.format.to_str()))
     let op = described(distilled.Operation { name: "MapsWeather.GetWeatherDailyHistoricalActuals", method: "MapsWeather/GetWeatherDailyHistoricalActuals", system: "azure-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.told(req.endpoint)), ("format", distilled.to_value(req.format)), ("query", distilled.to_value(req.query)), ("startDate", distilled.to_value(req.start_date)), ("endDate", distilled.to_value(req.end_date)), ("unit", distilled.told(req.unit)), ("x-ms-client-id", distilled.told(req.x_ms_client_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<DailyHistoricalActualsResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -284,6 +290,7 @@ pub fn get_weather_daily_historical_normals(req: GetWeatherDailyHistoricalNormal
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/weather/historical/normals/daily/{format}"))]
     distilled.set_fact(mut facts, "azure.format", .Str(req.format.to_str()))
     let op = described(distilled.Operation { name: "MapsWeather.GetWeatherDailyHistoricalNormals", method: "MapsWeather/GetWeatherDailyHistoricalNormals", system: "azure-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.told(req.endpoint)), ("format", distilled.to_value(req.format)), ("query", distilled.to_value(req.query)), ("startDate", distilled.to_value(req.start_date)), ("endDate", distilled.to_value(req.end_date)), ("unit", distilled.told(req.unit)), ("x-ms-client-id", distilled.told(req.x_ms_client_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<DailyHistoricalNormalsResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -321,6 +328,7 @@ pub fn get_weather_daily_historical_records(req: GetWeatherDailyHistoricalRecord
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/weather/historical/records/daily/{format}"))]
     distilled.set_fact(mut facts, "azure.format", .Str(req.format.to_str()))
     let op = described(distilled.Operation { name: "MapsWeather.GetWeatherDailyHistoricalRecords", method: "MapsWeather/GetWeatherDailyHistoricalRecords", system: "azure-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.told(req.endpoint)), ("format", distilled.to_value(req.format)), ("query", distilled.to_value(req.query)), ("startDate", distilled.to_value(req.start_date)), ("endDate", distilled.to_value(req.end_date)), ("unit", distilled.told(req.unit)), ("x-ms-client-id", distilled.told(req.x_ms_client_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<DailyHistoricalRecordsResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -367,6 +375,7 @@ pub fn get_weather_daily_indices(req: GetWeatherDailyIndicesRequest) -> DailyInd
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/weather/indices/daily/{format}"))]
     distilled.set_fact(mut facts, "azure.format", .Str(req.format.to_str()))
     let op = described(distilled.Operation { name: "MapsWeather.GetWeatherDailyIndices", method: "MapsWeather/GetWeatherDailyIndices", system: "azure-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.told(req.endpoint)), ("format", distilled.to_value(req.format)), ("query", distilled.to_value(req.query)), ("language", distilled.told(req.language)), ("duration", distilled.told(req.duration)), ("indexId", distilled.told(req.index_id)), ("indexGroupId", distilled.told(req.index_group_id)), ("x-ms-client-id", distilled.told(req.x_ms_client_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<DailyIndicesResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -409,6 +418,7 @@ pub fn get_weather_hourly_forecast(req: GetWeatherHourlyForecastRequest) -> Hour
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/weather/forecast/hourly/{format}"))]
     distilled.set_fact(mut facts, "azure.format", .Str(req.format.to_str()))
     let op = described(distilled.Operation { name: "MapsWeather.GetWeatherHourlyForecast", method: "MapsWeather/GetWeatherHourlyForecast", system: "azure-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.told(req.endpoint)), ("format", distilled.to_value(req.format)), ("query", distilled.to_value(req.query)), ("unit", distilled.told(req.unit)), ("duration", distilled.told(req.duration)), ("language", distilled.told(req.language)), ("x-ms-client-id", distilled.told(req.x_ms_client_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<HourlyForecastResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -448,6 +458,7 @@ pub fn get_weather_minute_forecast(req: GetWeatherMinuteForecastRequest) -> Minu
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/weather/forecast/minute/{format}"))]
     distilled.set_fact(mut facts, "azure.format", .Str(req.format.to_str()))
     let op = described(distilled.Operation { name: "MapsWeather.GetWeatherMinuteForecast", method: "MapsWeather/GetWeatherMinuteForecast", system: "azure-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.told(req.endpoint)), ("format", distilled.to_value(req.format)), ("query", distilled.to_value(req.query)), ("interval", distilled.told(req.interval)), ("language", distilled.told(req.language)), ("x-ms-client-id", distilled.told(req.x_ms_client_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<MinuteForecastResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -488,6 +499,7 @@ pub fn get_weather_quarter_day_forecast(req: GetWeatherQuarterDayForecastRequest
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/weather/forecast/quarterDay/{format}"))]
     distilled.set_fact(mut facts, "azure.format", .Str(req.format.to_str()))
     let op = described(distilled.Operation { name: "MapsWeather.GetWeatherQuarterDayForecast", method: "MapsWeather/GetWeatherQuarterDayForecast", system: "azure-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.told(req.endpoint)), ("format", distilled.to_value(req.format)), ("query", distilled.to_value(req.query)), ("unit", distilled.told(req.unit)), ("duration", distilled.told(req.duration)), ("language", distilled.told(req.language)), ("x-ms-client-id", distilled.told(req.x_ms_client_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<QuarterDayForecastResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -532,6 +544,7 @@ pub fn get_weather_severe_weather_alerts(req: GetWeatherSevereWeatherAlertsReque
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/weather/severe/alerts/{format}"))]
     distilled.set_fact(mut facts, "azure.format", .Str(req.format.to_str()))
     let op = described(distilled.Operation { name: "MapsWeather.GetWeatherSevereWeatherAlerts", method: "MapsWeather/GetWeatherSevereWeatherAlerts", system: "azure-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.told(req.endpoint)), ("format", distilled.to_value(req.format)), ("query", distilled.to_value(req.query)), ("language", distilled.told(req.language)), ("details", distilled.told(req.details)), ("x-ms-client-id", distilled.told(req.x_ms_client_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<SevereWeatherAlertsResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -559,6 +572,7 @@ pub fn get_weather_tropical_storm_active(req: GetWeatherTropicalStormActiveReque
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/weather/tropical/storms/active/{format}"))]
     distilled.set_fact(mut facts, "azure.format", .Str(req.format.to_str()))
     let op = described(distilled.Operation { name: "MapsWeather.GetWeatherTropicalStormActive", method: "MapsWeather/GetWeatherTropicalStormActive", system: "azure-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.told(req.endpoint)), ("format", distilled.to_value(req.format)), ("x-ms-client-id", distilled.told(req.x_ms_client_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<ActiveStormResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -601,6 +615,7 @@ pub fn get_weather_tropical_storm_forecast(req: GetWeatherTropicalStormForecastR
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/weather/tropical/storms/forecasts/{format}"))]
     distilled.set_fact(mut facts, "azure.format", .Str(req.format.to_str()))
     let op = described(distilled.Operation { name: "MapsWeather.GetWeatherTropicalStormForecast", method: "MapsWeather/GetWeatherTropicalStormForecast", system: "azure-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.told(req.endpoint)), ("format", distilled.to_value(req.format)), ("year", distilled.to_value(req.year)), ("basinId", distilled.to_value(req.basin_id)), ("govId", distilled.to_value(req.gov_id)), ("unit", distilled.told(req.unit)), ("details", distilled.told(req.details)), ("radiiGeometry", distilled.told(req.radii_geometry)), ("windowGeometry", distilled.told(req.window_geometry)), ("x-ms-client-id", distilled.told(req.x_ms_client_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<StormForecastResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -643,6 +658,7 @@ pub fn get_weather_tropical_storm_locations(req: GetWeatherTropicalStormLocation
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/weather/tropical/storms/locations/{format}"))]
     distilled.set_fact(mut facts, "azure.format", .Str(req.format.to_str()))
     let op = described(distilled.Operation { name: "MapsWeather.GetWeatherTropicalStormLocations", method: "MapsWeather/GetWeatherTropicalStormLocations", system: "azure-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.told(req.endpoint)), ("format", distilled.to_value(req.format)), ("year", distilled.to_value(req.year)), ("basinId", distilled.to_value(req.basin_id)), ("govId", distilled.to_value(req.gov_id)), ("details", distilled.told(req.details)), ("radiiGeometry", distilled.told(req.radii_geometry)), ("unit", distilled.told(req.unit)), ("current", distilled.told(req.current)), ("x-ms-client-id", distilled.told(req.x_ms_client_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<StormLocationsResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -690,6 +706,7 @@ pub fn get_weather_weather_along_route(req: GetWeatherWeatherAlongRouteRequest) 
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/weather/route/{format}"))]
     distilled.set_fact(mut facts, "azure.format", .Str(req.format.to_str()))
     let op = described(distilled.Operation { name: "MapsWeather.GetWeatherWeatherAlongRoute", method: "MapsWeather/GetWeatherWeatherAlongRoute", system: "azure-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.told(req.endpoint)), ("format", distilled.to_value(req.format)), ("query", distilled.to_value(req.query)), ("language", distilled.told(req.language)), ("x-ms-client-id", distilled.told(req.x_ms_client_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<WeatherAlongRouteResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -724,6 +741,7 @@ pub fn weather_get_tropical_storm_search(req: WeatherGetTropicalStormSearchReque
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/weather/tropical/storms/{format}"))]
     distilled.set_fact(mut facts, "azure.format", .Str(req.format.to_str()))
     let op = described(distilled.Operation { name: "MapsWeather.WeatherGetTropicalStormSearch", method: "MapsWeather/WeatherGetTropicalStormSearch", system: "azure-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.told(req.endpoint)), ("format", distilled.to_value(req.format)), ("year", distilled.to_value(req.year)), ("basinId", distilled.told(req.basin_id)), ("govId", distilled.told(req.gov_id)), ("x-ms-client-id", distilled.told(req.x_ms_client_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<StormSearchResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)

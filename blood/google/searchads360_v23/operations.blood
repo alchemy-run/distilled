@@ -37,6 +37,7 @@ pub fn add_operations_customers_batch_jobs(req: AddOperationsCustomersBatchJobsR
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Searchads360.AddOperationsCustomersBatchJobs", method: "searchads360/AddOperationsCustomersBatchJobs", system: "gcp-api", attributes: [("gcp.client.service", .Str("searchads360")), ("url.template", .Str("v23/{+resourceName}:addOperations")), ("gcp.resource_name", .Str(req.resource_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("resourceName", distilled.to_value(req.resource_name))], ["googleSecret", "httpAuthorizationToken"], [], []) }
     match move distilled.execute(op, to, call, { f => add_operations_customers_batch_jobs_match(f) }, { res, mode => distilled.json_body<GoogleAdsSearchads360V23ServicesAddBatchJobOperationsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -76,6 +77,7 @@ pub fn append_lead_conversation_customers_local_services(req: AppendLeadConversa
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Searchads360.AppendLeadConversationCustomersLocalServices", method: "searchads360/AppendLeadConversationCustomersLocalServices", system: "gcp-api", attributes: [("gcp.client.service", .Str("searchads360")), ("url.template", .Str("v23/customers/{+customerId}/localServices:appendLeadConversation")), ("gcp.customer_id", .Str(req.customer_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("customerId", distilled.to_value(req.customer_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => append_lead_conversation_customers_local_services_match(f) }, { res, mode => distilled.json_body<GoogleAdsSearchads360V23ServicesAppendLeadConversationResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -118,6 +120,7 @@ pub fn configure_campaign_lifecycle_goals_customers_campaign_lifecycle_goal(req:
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Searchads360.ConfigureCampaignLifecycleGoalsCustomersCampaignLifecycleGoal", method: "searchads360/ConfigureCampaignLifecycleGoalsCustomersCampaignLifecycleGoal", system: "gcp-api", attributes: [("gcp.client.service", .Str("searchads360")), ("url.template", .Str("v23/customers/{+customerId}/campaignLifecycleGoal:configureCampaignLifecycleGoals")), ("gcp.customer_id", .Str(req.customer_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("customerId", distilled.to_value(req.customer_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => configure_campaign_lifecycle_goals_customers_campaign_lifecycle_goal_match(f) }, { res, mode => distilled.json_body<GoogleAdsSearchads360V23ServicesConfigureCampaignLifecycleGoalsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -160,6 +163,7 @@ pub fn configure_customer_lifecycle_goals_customers_customer_lifecycle_goal(req:
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Searchads360.ConfigureCustomerLifecycleGoalsCustomersCustomerLifecycleGoal", method: "searchads360/ConfigureCustomerLifecycleGoalsCustomersCustomerLifecycleGoal", system: "gcp-api", attributes: [("gcp.client.service", .Str("searchads360")), ("url.template", .Str("v23/customers/{+customerId}/customerLifecycleGoal:configureCustomerLifecycleGoals")), ("gcp.customer_id", .Str(req.customer_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("customerId", distilled.to_value(req.customer_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => configure_customer_lifecycle_goals_customers_customer_lifecycle_goal_match(f) }, { res, mode => distilled.json_body<GoogleAdsSearchads360V23ServicesConfigureCustomerLifecycleGoalsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -205,6 +209,7 @@ pub fn create_customer_client_customers(req: CreateCustomerClientCustomersReques
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Searchads360.CreateCustomerClientCustomers", method: "searchads360/CreateCustomerClientCustomers", system: "gcp-api", attributes: [("gcp.client.service", .Str("searchads360")), ("url.template", .Str("v23/customers/{+customerId}:createCustomerClient")), ("gcp.customer_id", .Str(req.customer_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("customerId", distilled.to_value(req.customer_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_customer_client_customers_match(f) }, { res, mode => distilled.json_body<GoogleAdsSearchads360V23ServicesCreateCustomerClientResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -247,6 +252,7 @@ pub fn enable_p_max_brand_guidelines_customers_campaigns(req: EnablePMaxBrandGui
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Searchads360.EnablePMaxBrandGuidelinesCustomersCampaigns", method: "searchads360/EnablePMaxBrandGuidelinesCustomersCampaigns", system: "gcp-api", attributes: [("gcp.client.service", .Str("searchads360")), ("url.template", .Str("v23/customers/{+customerId}/campaigns:enablePMaxBrandGuidelines")), ("gcp.customer_id", .Str(req.customer_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("customerId", distilled.to_value(req.customer_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => enable_p_max_brand_guidelines_customers_campaigns_match(f) }, { res, mode => distilled.json_body<GoogleAdsSearchads360V23ServicesEnablePMaxBrandGuidelinesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -289,6 +295,7 @@ pub fn end_experiment_customers_experiments(req: EndExperimentCustomersExperimen
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Searchads360.EndExperimentCustomersExperiments", method: "searchads360/EndExperimentCustomersExperiments", system: "gcp-api", attributes: [("gcp.client.service", .Str("searchads360")), ("url.template", .Str("v23/{+experiment}:endExperiment")), ("gcp.experiment", .Str(req.experiment.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("experiment", distilled.to_value(req.experiment))], [], [], []) }
     match move distilled.execute(op, to, call, { f => end_experiment_customers_experiments_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -319,6 +326,7 @@ pub fn get_customers_custom_columns(req: GetCustomersCustomColumnsRequest) -> Go
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Searchads360.GetCustomersCustomColumns", method: "searchads360/GetCustomersCustomColumns", system: "gcp-api", attributes: [("gcp.client.service", .Str("searchads360")), ("url.template", .Str("v23/{+resourceName}")), ("gcp.resource_name", .Str(req.resource_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("resourceName", distilled.to_value(req.resource_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_customers_custom_columns_match(f) }, { res, mode => distilled.json_body<GoogleAdsSearchads360V23ResourcesCustomColumn>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -348,6 +356,7 @@ pub fn get_customers_operations(req: GetCustomersOperationsRequest) -> GoogleLon
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Searchads360.GetCustomersOperations", method: "searchads360/GetCustomersOperations", system: "gcp-api", attributes: [("gcp.client.service", .Str("searchads360")), ("url.template", .Str("v23/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_customers_operations_match(f) }, { res, mode => distilled.json_body<GoogleLongrunningOperation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -377,6 +386,7 @@ pub fn get_search_ads360_fields(req: GetSearchAds360FieldsRequest) -> GoogleAdsS
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Searchads360.GetSearchAds360Fields", method: "searchads360/GetSearchAds360Fields", system: "gcp-api", attributes: [("gcp.client.service", .Str("searchads360")), ("url.template", .Str("v23/{+resourceName}")), ("gcp.resource_name", .Str(req.resource_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("resourceName", distilled.to_value(req.resource_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_search_ads360_fields_match(f) }, { res, mode => distilled.json_body<GoogleAdsSearchads360V23ResourcesSearchAds360Field>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -417,6 +427,7 @@ pub fn graduate_experiment_customers_experiments(req: GraduateExperimentCustomer
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Searchads360.GraduateExperimentCustomersExperiments", method: "searchads360/GraduateExperimentCustomersExperiments", system: "gcp-api", attributes: [("gcp.client.service", .Str("searchads360")), ("url.template", .Str("v23/{+experiment}:graduateExperiment")), ("gcp.experiment", .Str(req.experiment.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("experiment", distilled.to_value(req.experiment))], [], [], []) }
     match move distilled.execute(op, to, call, { f => graduate_experiment_customers_experiments_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -448,6 +459,7 @@ pub fn list_accessible_customers_customers(req: ListAccessibleCustomersCustomers
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Searchads360.ListAccessibleCustomersCustomers", method: "searchads360/ListAccessibleCustomersCustomers", system: "gcp-api", attributes: [("gcp.client.service", .Str("searchads360")), ("url.template", .Str("v23/customers:listAccessibleCustomers"))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_accessible_customers_customers_match(f) }, { res, mode => distilled.json_body<GoogleAdsSearchads360V23ServicesListAccessibleCustomersResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -486,6 +498,7 @@ pub fn list_async_errors_customers_campaign_drafts(req: ListAsyncErrorsCustomers
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Searchads360.ListAsyncErrorsCustomersCampaignDrafts", method: "searchads360/ListAsyncErrorsCustomersCampaignDrafts", system: "gcp-api", attributes: [("gcp.client.service", .Str("searchads360")), ("url.template", .Str("v23/{+resourceName}:listAsyncErrors")), ("gcp.resource_name", .Str(req.resource_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("pageToken", distilled.told(req.page_token)), ("pageSize", distilled.told(req.page_size)), ("resourceName", distilled.to_value(req.resource_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_async_errors_customers_campaign_drafts_match(f) }, { res, mode => distilled.json_body<GoogleAdsSearchads360V23ServicesListCampaignDraftAsyncErrorsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -531,6 +544,7 @@ pub fn list_customers_custom_columns(req: ListCustomersCustomColumnsRequest) -> 
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Searchads360.ListCustomersCustomColumns", method: "searchads360/ListCustomersCustomColumns", system: "gcp-api", attributes: [("gcp.client.service", .Str("searchads360")), ("url.template", .Str("v23/customers/{+customerId}/customColumns")), ("gcp.customer_id", .Str(req.customer_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("customerId", distilled.to_value(req.customer_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_customers_custom_columns_match(f) }, { res, mode => distilled.json_body<GoogleAdsSearchads360V23ServicesListCustomColumnsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -568,6 +582,7 @@ pub fn list_experiment_async_errors_customers_experiments(req: ListExperimentAsy
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Searchads360.ListExperimentAsyncErrorsCustomersExperiments", method: "searchads360/ListExperimentAsyncErrorsCustomersExperiments", system: "gcp-api", attributes: [("gcp.client.service", .Str("searchads360")), ("url.template", .Str("v23/{+resourceName}:listExperimentAsyncErrors")), ("gcp.resource_name", .Str(req.resource_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("resourceName", distilled.to_value(req.resource_name)), ("pageToken", distilled.told(req.page_token)), ("pageSize", distilled.told(req.page_size))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_experiment_async_errors_customers_experiments_match(f) }, { res, mode => distilled.json_body<GoogleAdsSearchads360V23ServicesListExperimentAsyncErrorsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -624,6 +639,7 @@ pub fn list_results_customers_batch_jobs(req: ListResultsCustomersBatchJobsReque
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Searchads360.ListResultsCustomersBatchJobs", method: "searchads360/ListResultsCustomersBatchJobs", system: "gcp-api", attributes: [("gcp.client.service", .Str("searchads360")), ("url.template", .Str("v23/{+resourceName}:listResults")), ("gcp.resource_name", .Str(req.resource_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("resourceName", distilled.to_value(req.resource_name)), ("responseContentType", distilled.told(req.response_content_type)), ("pageToken", distilled.told(req.page_token)), ("pageSize", distilled.told(req.page_size))], [], ["googleSecret", "httpAuthorizationToken"], []) }
     match move distilled.execute(op, to, call, { f => list_results_customers_batch_jobs_match(f) }, { res, mode => distilled.json_body<GoogleAdsSearchads360V23ServicesListBatchJobResultsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -684,6 +700,7 @@ pub fn move_manager_link_customers_customer_manager_links(req: MoveManagerLinkCu
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Searchads360.MoveManagerLinkCustomersCustomerManagerLinks", method: "searchads360/MoveManagerLinkCustomersCustomerManagerLinks", system: "gcp-api", attributes: [("gcp.client.service", .Str("searchads360")), ("url.template", .Str("v23/customers/{+customerId}/customerManagerLinks:moveManagerLink")), ("gcp.customer_id", .Str(req.customer_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("customerId", distilled.to_value(req.customer_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => move_manager_link_customers_customer_manager_links_match(f) }, { res, mode => distilled.json_body<GoogleAdsSearchads360V23ServicesMoveManagerLinkResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -727,6 +744,7 @@ pub fn mutate_customers(req: MutateCustomersRequest) -> GoogleAdsSearchads360V23
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Searchads360.MutateCustomers", method: "searchads360/MutateCustomers", system: "gcp-api", attributes: [("gcp.client.service", .Str("searchads360")), ("url.template", .Str("v23/customers/{+customerId}:mutate")), ("gcp.customer_id", .Str(req.customer_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("customerId", distilled.to_value(req.customer_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => mutate_customers_match(f) }, { res, mode => distilled.json_body<GoogleAdsSearchads360V23ServicesMutateCustomerResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -771,6 +789,7 @@ pub fn mutate_customers_ad_group_ad_labels(req: MutateCustomersAdGroupAdLabelsRe
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Searchads360.MutateCustomersAdGroupAdLabels", method: "searchads360/MutateCustomersAdGroupAdLabels", system: "gcp-api", attributes: [("gcp.client.service", .Str("searchads360")), ("url.template", .Str("v23/customers/{+customerId}/adGroupAdLabels:mutate")), ("gcp.customer_id", .Str(req.customer_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("customerId", distilled.to_value(req.customer_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => mutate_customers_ad_group_ad_labels_match(f) }, { res, mode => distilled.json_body<GoogleAdsSearchads360V23ServicesMutateAdGroupAdLabelsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -824,6 +843,7 @@ pub fn mutate_customers_ad_group_ads(req: MutateCustomersAdGroupAdsRequest) -> G
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Searchads360.MutateCustomersAdGroupAds", method: "searchads360/MutateCustomersAdGroupAds", system: "gcp-api", attributes: [("gcp.client.service", .Str("searchads360")), ("url.template", .Str("v23/customers/{+customerId}/adGroupAds:mutate")), ("gcp.customer_id", .Str(req.customer_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("customerId", distilled.to_value(req.customer_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => mutate_customers_ad_group_ads_match(f) }, { res, mode => distilled.json_body<GoogleAdsSearchads360V23ServicesMutateAdGroupAdsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -869,6 +889,7 @@ pub fn mutate_customers_ad_group_assets(req: MutateCustomersAdGroupAssetsRequest
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Searchads360.MutateCustomersAdGroupAssets", method: "searchads360/MutateCustomersAdGroupAssets", system: "gcp-api", attributes: [("gcp.client.service", .Str("searchads360")), ("url.template", .Str("v23/customers/{+customerId}/adGroupAssets:mutate")), ("gcp.customer_id", .Str(req.customer_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("customerId", distilled.to_value(req.customer_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => mutate_customers_ad_group_assets_match(f) }, { res, mode => distilled.json_body<GoogleAdsSearchads360V23ServicesMutateAdGroupAssetsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -911,6 +932,7 @@ pub fn mutate_customers_ad_group_asset_sets(req: MutateCustomersAdGroupAssetSets
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Searchads360.MutateCustomersAdGroupAssetSets", method: "searchads360/MutateCustomersAdGroupAssetSets", system: "gcp-api", attributes: [("gcp.client.service", .Str("searchads360")), ("url.template", .Str("v23/customers/{+customerId}/adGroupAssetSets:mutate")), ("gcp.customer_id", .Str(req.customer_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("customerId", distilled.to_value(req.customer_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => mutate_customers_ad_group_asset_sets_match(f) }, { res, mode => distilled.json_body<GoogleAdsSearchads360V23ServicesMutateAdGroupAssetSetsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -959,6 +981,7 @@ pub fn mutate_customers_ad_group_bid_modifiers(req: MutateCustomersAdGroupBidMod
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Searchads360.MutateCustomersAdGroupBidModifiers", method: "searchads360/MutateCustomersAdGroupBidModifiers", system: "gcp-api", attributes: [("gcp.client.service", .Str("searchads360")), ("url.template", .Str("v23/customers/{+customerId}/adGroupBidModifiers:mutate")), ("gcp.customer_id", .Str(req.customer_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("customerId", distilled.to_value(req.customer_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => mutate_customers_ad_group_bid_modifiers_match(f) }, { res, mode => distilled.json_body<GoogleAdsSearchads360V23ServicesMutateAdGroupBidModifiersResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1009,6 +1032,7 @@ pub fn mutate_customers_ad_group_criteria(req: MutateCustomersAdGroupCriteriaReq
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Searchads360.MutateCustomersAdGroupCriteria", method: "searchads360/MutateCustomersAdGroupCriteria", system: "gcp-api", attributes: [("gcp.client.service", .Str("searchads360")), ("url.template", .Str("v23/customers/{+customerId}/adGroupCriteria:mutate")), ("gcp.customer_id", .Str(req.customer_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("customerId", distilled.to_value(req.customer_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => mutate_customers_ad_group_criteria_match(f) }, { res, mode => distilled.json_body<GoogleAdsSearchads360V23ServicesMutateAdGroupCriteriaResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1051,6 +1075,7 @@ pub fn mutate_customers_ad_group_criterion_customizers(req: MutateCustomersAdGro
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Searchads360.MutateCustomersAdGroupCriterionCustomizers", method: "searchads360/MutateCustomersAdGroupCriterionCustomizers", system: "gcp-api", attributes: [("gcp.client.service", .Str("searchads360")), ("url.template", .Str("v23/customers/{+customerId}/AdGroupCriterionCustomizers:mutate")), ("gcp.customer_id", .Str(req.customer_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("customerId", distilled.to_value(req.customer_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => mutate_customers_ad_group_criterion_customizers_match(f) }, { res, mode => distilled.json_body<GoogleAdsSearchads360V23ServicesMutateAdGroupCriterionCustomizersResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1094,6 +1119,7 @@ pub fn mutate_customers_ad_group_criterion_labels(req: MutateCustomersAdGroupCri
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Searchads360.MutateCustomersAdGroupCriterionLabels", method: "searchads360/MutateCustomersAdGroupCriterionLabels", system: "gcp-api", attributes: [("gcp.client.service", .Str("searchads360")), ("url.template", .Str("v23/customers/{+customerId}/adGroupCriterionLabels:mutate")), ("gcp.customer_id", .Str(req.customer_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("customerId", distilled.to_value(req.customer_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => mutate_customers_ad_group_criterion_labels_match(f) }, { res, mode => distilled.json_body<GoogleAdsSearchads360V23ServicesMutateAdGroupCriterionLabelsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1136,6 +1162,7 @@ pub fn mutate_customers_ad_group_customizers(req: MutateCustomersAdGroupCustomiz
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Searchads360.MutateCustomersAdGroupCustomizers", method: "searchads360/MutateCustomersAdGroupCustomizers", system: "gcp-api", attributes: [("gcp.client.service", .Str("searchads360")), ("url.template", .Str("v23/customers/{+customerId}/adGroupCustomizers:mutate")), ("gcp.customer_id", .Str(req.customer_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("customerId", distilled.to_value(req.customer_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => mutate_customers_ad_group_customizers_match(f) }, { res, mode => distilled.json_body<GoogleAdsSearchads360V23ServicesMutateAdGroupCustomizersResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1180,6 +1207,7 @@ pub fn mutate_customers_ad_group_labels(req: MutateCustomersAdGroupLabelsRequest
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Searchads360.MutateCustomersAdGroupLabels", method: "searchads360/MutateCustomersAdGroupLabels", system: "gcp-api", attributes: [("gcp.client.service", .Str("searchads360")), ("url.template", .Str("v23/customers/{+customerId}/adGroupLabels:mutate")), ("gcp.customer_id", .Str(req.customer_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("customerId", distilled.to_value(req.customer_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => mutate_customers_ad_group_labels_match(f) }, { res, mode => distilled.json_body<GoogleAdsSearchads360V23ServicesMutateAdGroupLabelsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1229,6 +1257,7 @@ pub fn mutate_customers_ad_groups(req: MutateCustomersAdGroupsRequest) -> Google
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Searchads360.MutateCustomersAdGroups", method: "searchads360/MutateCustomersAdGroups", system: "gcp-api", attributes: [("gcp.client.service", .Str("searchads360")), ("url.template", .Str("v23/customers/{+customerId}/adGroups:mutate")), ("gcp.customer_id", .Str(req.customer_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("customerId", distilled.to_value(req.customer_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => mutate_customers_ad_groups_match(f) }, { res, mode => distilled.json_body<GoogleAdsSearchads360V23ServicesMutateAdGroupsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1274,6 +1303,7 @@ pub fn mutate_customers_ad_parameters(req: MutateCustomersAdParametersRequest) -
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Searchads360.MutateCustomersAdParameters", method: "searchads360/MutateCustomersAdParameters", system: "gcp-api", attributes: [("gcp.client.service", .Str("searchads360")), ("url.template", .Str("v23/customers/{+customerId}/adParameters:mutate")), ("gcp.customer_id", .Str(req.customer_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("customerId", distilled.to_value(req.customer_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => mutate_customers_ad_parameters_match(f) }, { res, mode => distilled.json_body<GoogleAdsSearchads360V23ServicesMutateAdParametersResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1325,6 +1355,7 @@ pub fn mutate_customers_ads(req: MutateCustomersAdsRequest) -> GoogleAdsSearchad
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Searchads360.MutateCustomersAds", method: "searchads360/MutateCustomersAds", system: "gcp-api", attributes: [("gcp.client.service", .Str("searchads360")), ("url.template", .Str("v23/customers/{+customerId}/ads:mutate")), ("gcp.customer_id", .Str(req.customer_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("customerId", distilled.to_value(req.customer_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => mutate_customers_ads_match(f) }, { res, mode => distilled.json_body<GoogleAdsSearchads360V23ServicesMutateAdsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1366,6 +1397,7 @@ pub fn mutate_customers_asset_group_assets(req: MutateCustomersAssetGroupAssetsR
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Searchads360.MutateCustomersAssetGroupAssets", method: "searchads360/MutateCustomersAssetGroupAssets", system: "gcp-api", attributes: [("gcp.client.service", .Str("searchads360")), ("url.template", .Str("v23/customers/{+customerId}/assetGroupAssets:mutate")), ("gcp.customer_id", .Str(req.customer_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("customerId", distilled.to_value(req.customer_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => mutate_customers_asset_group_assets_match(f) }, { res, mode => distilled.json_body<GoogleAdsSearchads360V23ServicesMutateAssetGroupAssetsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1407,6 +1439,7 @@ pub fn mutate_customers_asset_group_listing_group_filters(req: MutateCustomersAs
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Searchads360.MutateCustomersAssetGroupListingGroupFilters", method: "searchads360/MutateCustomersAssetGroupListingGroupFilters", system: "gcp-api", attributes: [("gcp.client.service", .Str("searchads360")), ("url.template", .Str("v23/customers/{+customerId}/assetGroupListingGroupFilters:mutate")), ("gcp.customer_id", .Str(req.customer_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("customerId", distilled.to_value(req.customer_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => mutate_customers_asset_group_listing_group_filters_match(f) }, { res, mode => distilled.json_body<GoogleAdsSearchads360V23ServicesMutateAssetGroupListingGroupFiltersResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1447,6 +1480,7 @@ pub fn mutate_customers_asset_groups(req: MutateCustomersAssetGroupsRequest) -> 
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Searchads360.MutateCustomersAssetGroups", method: "searchads360/MutateCustomersAssetGroups", system: "gcp-api", attributes: [("gcp.client.service", .Str("searchads360")), ("url.template", .Str("v23/customers/{+customerId}/assetGroups:mutate")), ("gcp.customer_id", .Str(req.customer_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("customerId", distilled.to_value(req.customer_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => mutate_customers_asset_groups_match(f) }, { res, mode => distilled.json_body<GoogleAdsSearchads360V23ServicesMutateAssetGroupsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1489,6 +1523,7 @@ pub fn mutate_customers_asset_group_signals(req: MutateCustomersAssetGroupSignal
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Searchads360.MutateCustomersAssetGroupSignals", method: "searchads360/MutateCustomersAssetGroupSignals", system: "gcp-api", attributes: [("gcp.client.service", .Str("searchads360")), ("url.template", .Str("v23/customers/{+customerId}/assetGroupSignals:mutate")), ("gcp.customer_id", .Str(req.customer_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("customerId", distilled.to_value(req.customer_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => mutate_customers_asset_group_signals_match(f) }, { res, mode => distilled.json_body<GoogleAdsSearchads360V23ServicesMutateAssetGroupSignalsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1537,6 +1572,7 @@ pub fn mutate_customers_assets(req: MutateCustomersAssetsRequest) -> GoogleAdsSe
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Searchads360.MutateCustomersAssets", method: "searchads360/MutateCustomersAssets", system: "gcp-api", attributes: [("gcp.client.service", .Str("searchads360")), ("url.template", .Str("v23/customers/{+customerId}/assets:mutate")), ("gcp.customer_id", .Str(req.customer_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("customerId", distilled.to_value(req.customer_id))], ["googleSecret"], ["googleSecret"], []) }
     match move distilled.execute(op, to, call, { f => mutate_customers_assets_match(f) }, { res, mode => distilled.json_body<GoogleAdsSearchads360V23ServicesMutateAssetsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1579,6 +1615,7 @@ pub fn mutate_customers_asset_set_assets(req: MutateCustomersAssetSetAssetsReque
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Searchads360.MutateCustomersAssetSetAssets", method: "searchads360/MutateCustomersAssetSetAssets", system: "gcp-api", attributes: [("gcp.client.service", .Str("searchads360")), ("url.template", .Str("v23/customers/{+customerId}/assetSetAssets:mutate")), ("gcp.customer_id", .Str(req.customer_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("customerId", distilled.to_value(req.customer_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => mutate_customers_asset_set_assets_match(f) }, { res, mode => distilled.json_body<GoogleAdsSearchads360V23ServicesMutateAssetSetAssetsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1621,6 +1658,7 @@ pub fn mutate_customers_asset_sets(req: MutateCustomersAssetSetsRequest) -> Goog
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Searchads360.MutateCustomersAssetSets", method: "searchads360/MutateCustomersAssetSets", system: "gcp-api", attributes: [("gcp.client.service", .Str("searchads360")), ("url.template", .Str("v23/customers/{+customerId}/assetSets:mutate")), ("gcp.customer_id", .Str(req.customer_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("customerId", distilled.to_value(req.customer_id))], ["httpAuthorizationToken"], ["httpAuthorizationToken"], []) }
     match move distilled.execute(op, to, call, { f => mutate_customers_asset_sets_match(f) }, { res, mode => distilled.json_body<GoogleAdsSearchads360V23ServicesMutateAssetSetsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1663,6 +1701,7 @@ pub fn mutate_customers_audiences(req: MutateCustomersAudiencesRequest) -> Googl
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Searchads360.MutateCustomersAudiences", method: "searchads360/MutateCustomersAudiences", system: "gcp-api", attributes: [("gcp.client.service", .Str("searchads360")), ("url.template", .Str("v23/customers/{+customerId}/audiences:mutate")), ("gcp.customer_id", .Str(req.customer_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("customerId", distilled.to_value(req.customer_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => mutate_customers_audiences_match(f) }, { res, mode => distilled.json_body<GoogleAdsSearchads360V23ServicesMutateAudiencesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1704,6 +1743,7 @@ pub fn mutate_customers_batch_jobs(req: MutateCustomersBatchJobsRequest) -> Goog
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Searchads360.MutateCustomersBatchJobs", method: "searchads360/MutateCustomersBatchJobs", system: "gcp-api", attributes: [("gcp.client.service", .Str("searchads360")), ("url.template", .Str("v23/customers/{+customerId}/batchJobs:mutate")), ("gcp.customer_id", .Str(req.customer_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("customerId", distilled.to_value(req.customer_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => mutate_customers_batch_jobs_match(f) }, { res, mode => distilled.json_body<GoogleAdsSearchads360V23ServicesMutateBatchJobResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1746,6 +1786,7 @@ pub fn mutate_customers_bidding_data_exclusions(req: MutateCustomersBiddingDataE
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Searchads360.MutateCustomersBiddingDataExclusions", method: "searchads360/MutateCustomersBiddingDataExclusions", system: "gcp-api", attributes: [("gcp.client.service", .Str("searchads360")), ("url.template", .Str("v23/customers/{+customerId}/biddingDataExclusions:mutate")), ("gcp.customer_id", .Str(req.customer_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("customerId", distilled.to_value(req.customer_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => mutate_customers_bidding_data_exclusions_match(f) }, { res, mode => distilled.json_body<GoogleAdsSearchads360V23ServicesMutateBiddingDataExclusionsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1788,6 +1829,7 @@ pub fn mutate_customers_bidding_seasonality_adjustments(req: MutateCustomersBidd
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Searchads360.MutateCustomersBiddingSeasonalityAdjustments", method: "searchads360/MutateCustomersBiddingSeasonalityAdjustments", system: "gcp-api", attributes: [("gcp.client.service", .Str("searchads360")), ("url.template", .Str("v23/customers/{+customerId}/biddingSeasonalityAdjustments:mutate")), ("gcp.customer_id", .Str(req.customer_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("customerId", distilled.to_value(req.customer_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => mutate_customers_bidding_seasonality_adjustments_match(f) }, { res, mode => distilled.json_body<GoogleAdsSearchads360V23ServicesMutateBiddingSeasonalityAdjustmentsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1836,6 +1878,7 @@ pub fn mutate_customers_bidding_strategies(req: MutateCustomersBiddingStrategies
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Searchads360.MutateCustomersBiddingStrategies", method: "searchads360/MutateCustomersBiddingStrategies", system: "gcp-api", attributes: [("gcp.client.service", .Str("searchads360")), ("url.template", .Str("v23/customers/{+customerId}/biddingStrategies:mutate")), ("gcp.customer_id", .Str(req.customer_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("customerId", distilled.to_value(req.customer_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => mutate_customers_bidding_strategies_match(f) }, { res, mode => distilled.json_body<GoogleAdsSearchads360V23ServicesMutateBiddingStrategiesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1881,6 +1924,7 @@ pub fn mutate_customers_campaign_assets(req: MutateCustomersCampaignAssetsReques
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Searchads360.MutateCustomersCampaignAssets", method: "searchads360/MutateCustomersCampaignAssets", system: "gcp-api", attributes: [("gcp.client.service", .Str("searchads360")), ("url.template", .Str("v23/customers/{+customerId}/campaignAssets:mutate")), ("gcp.customer_id", .Str(req.customer_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("customerId", distilled.to_value(req.customer_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => mutate_customers_campaign_assets_match(f) }, { res, mode => distilled.json_body<GoogleAdsSearchads360V23ServicesMutateCampaignAssetsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1923,6 +1967,7 @@ pub fn mutate_customers_campaign_asset_sets(req: MutateCustomersCampaignAssetSet
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Searchads360.MutateCustomersCampaignAssetSets", method: "searchads360/MutateCustomersCampaignAssetSets", system: "gcp-api", attributes: [("gcp.client.service", .Str("searchads360")), ("url.template", .Str("v23/customers/{+customerId}/campaignAssetSets:mutate")), ("gcp.customer_id", .Str(req.customer_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("customerId", distilled.to_value(req.customer_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => mutate_customers_campaign_asset_sets_match(f) }, { res, mode => distilled.json_body<GoogleAdsSearchads360V23ServicesMutateCampaignAssetSetsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1970,6 +2015,7 @@ pub fn mutate_customers_campaign_bid_modifiers(req: MutateCustomersCampaignBidMo
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Searchads360.MutateCustomersCampaignBidModifiers", method: "searchads360/MutateCustomersCampaignBidModifiers", system: "gcp-api", attributes: [("gcp.client.service", .Str("searchads360")), ("url.template", .Str("v23/customers/{+customerId}/campaignBidModifiers:mutate")), ("gcp.customer_id", .Str(req.customer_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("customerId", distilled.to_value(req.customer_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => mutate_customers_campaign_bid_modifiers_match(f) }, { res, mode => distilled.json_body<GoogleAdsSearchads360V23ServicesMutateCampaignBidModifiersResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2016,6 +2062,7 @@ pub fn mutate_customers_campaign_budgets(req: MutateCustomersCampaignBudgetsRequ
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Searchads360.MutateCustomersCampaignBudgets", method: "searchads360/MutateCustomersCampaignBudgets", system: "gcp-api", attributes: [("gcp.client.service", .Str("searchads360")), ("url.template", .Str("v23/customers/{+customerId}/campaignBudgets:mutate")), ("gcp.customer_id", .Str(req.customer_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("customerId", distilled.to_value(req.customer_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => mutate_customers_campaign_budgets_match(f) }, { res, mode => distilled.json_body<GoogleAdsSearchads360V23ServicesMutateCampaignBudgetsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2056,6 +2103,7 @@ pub fn mutate_customers_campaign_conversion_goals(req: MutateCustomersCampaignCo
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Searchads360.MutateCustomersCampaignConversionGoals", method: "searchads360/MutateCustomersCampaignConversionGoals", system: "gcp-api", attributes: [("gcp.client.service", .Str("searchads360")), ("url.template", .Str("v23/customers/{+customerId}/campaignConversionGoals:mutate")), ("gcp.customer_id", .Str(req.customer_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("customerId", distilled.to_value(req.customer_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => mutate_customers_campaign_conversion_goals_match(f) }, { res, mode => distilled.json_body<GoogleAdsSearchads360V23ServicesMutateCampaignConversionGoalsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2105,6 +2153,7 @@ pub fn mutate_customers_campaign_criteria(req: MutateCustomersCampaignCriteriaRe
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Searchads360.MutateCustomersCampaignCriteria", method: "searchads360/MutateCustomersCampaignCriteria", system: "gcp-api", attributes: [("gcp.client.service", .Str("searchads360")), ("url.template", .Str("v23/customers/{+customerId}/campaignCriteria:mutate")), ("gcp.customer_id", .Str(req.customer_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("customerId", distilled.to_value(req.customer_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => mutate_customers_campaign_criteria_match(f) }, { res, mode => distilled.json_body<GoogleAdsSearchads360V23ServicesMutateCampaignCriteriaResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2147,6 +2196,7 @@ pub fn mutate_customers_campaign_customizers(req: MutateCustomersCampaignCustomi
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Searchads360.MutateCustomersCampaignCustomizers", method: "searchads360/MutateCustomersCampaignCustomizers", system: "gcp-api", attributes: [("gcp.client.service", .Str("searchads360")), ("url.template", .Str("v23/customers/{+customerId}/campaignCustomizers:mutate")), ("gcp.customer_id", .Str(req.customer_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("customerId", distilled.to_value(req.customer_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => mutate_customers_campaign_customizers_match(f) }, { res, mode => distilled.json_body<GoogleAdsSearchads360V23ServicesMutateCampaignCustomizersResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2191,6 +2241,7 @@ pub fn mutate_customers_campaign_drafts(req: MutateCustomersCampaignDraftsReques
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Searchads360.MutateCustomersCampaignDrafts", method: "searchads360/MutateCustomersCampaignDrafts", system: "gcp-api", attributes: [("gcp.client.service", .Str("searchads360")), ("url.template", .Str("v23/customers/{+customerId}/campaignDrafts:mutate")), ("gcp.customer_id", .Str(req.customer_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("customerId", distilled.to_value(req.customer_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => mutate_customers_campaign_drafts_match(f) }, { res, mode => distilled.json_body<GoogleAdsSearchads360V23ServicesMutateCampaignDraftsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2234,6 +2285,7 @@ pub fn mutate_customers_campaign_goal_configs(req: MutateCustomersCampaignGoalCo
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Searchads360.MutateCustomersCampaignGoalConfigs", method: "searchads360/MutateCustomersCampaignGoalConfigs", system: "gcp-api", attributes: [("gcp.client.service", .Str("searchads360")), ("url.template", .Str("v23/customers/{+customerId}/CampaignGoalConfigs:mutate")), ("gcp.customer_id", .Str(req.customer_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("customerId", distilled.to_value(req.customer_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => mutate_customers_campaign_goal_configs_match(f) }, { res, mode => distilled.json_body<GoogleAdsSearchads360V23ServicesMutateCampaignGoalConfigsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2276,6 +2328,7 @@ pub fn mutate_customers_campaign_groups(req: MutateCustomersCampaignGroupsReques
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Searchads360.MutateCustomersCampaignGroups", method: "searchads360/MutateCustomersCampaignGroups", system: "gcp-api", attributes: [("gcp.client.service", .Str("searchads360")), ("url.template", .Str("v23/customers/{+customerId}/campaignGroups:mutate")), ("gcp.customer_id", .Str(req.customer_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("customerId", distilled.to_value(req.customer_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => mutate_customers_campaign_groups_match(f) }, { res, mode => distilled.json_body<GoogleAdsSearchads360V23ServicesMutateCampaignGroupsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2320,6 +2373,7 @@ pub fn mutate_customers_campaign_labels(req: MutateCustomersCampaignLabelsReques
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Searchads360.MutateCustomersCampaignLabels", method: "searchads360/MutateCustomersCampaignLabels", system: "gcp-api", attributes: [("gcp.client.service", .Str("searchads360")), ("url.template", .Str("v23/customers/{+customerId}/campaignLabels:mutate")), ("gcp.customer_id", .Str(req.customer_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("customerId", distilled.to_value(req.customer_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => mutate_customers_campaign_labels_match(f) }, { res, mode => distilled.json_body<GoogleAdsSearchads360V23ServicesMutateCampaignLabelsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2370,6 +2424,7 @@ pub fn mutate_customers_campaigns(req: MutateCustomersCampaignsRequest) -> Googl
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Searchads360.MutateCustomersCampaigns", method: "searchads360/MutateCustomersCampaigns", system: "gcp-api", attributes: [("gcp.client.service", .Str("searchads360")), ("url.template", .Str("v23/customers/{+customerId}/campaigns:mutate")), ("gcp.customer_id", .Str(req.customer_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("customerId", distilled.to_value(req.customer_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => mutate_customers_campaigns_match(f) }, { res, mode => distilled.json_body<GoogleAdsSearchads360V23ServicesMutateCampaignsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2417,6 +2472,7 @@ pub fn mutate_customers_campaign_shared_sets(req: MutateCustomersCampaignSharedS
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Searchads360.MutateCustomersCampaignSharedSets", method: "searchads360/MutateCustomersCampaignSharedSets", system: "gcp-api", attributes: [("gcp.client.service", .Str("searchads360")), ("url.template", .Str("v23/customers/{+customerId}/campaignSharedSets:mutate")), ("gcp.customer_id", .Str(req.customer_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("customerId", distilled.to_value(req.customer_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => mutate_customers_campaign_shared_sets_match(f) }, { res, mode => distilled.json_body<GoogleAdsSearchads360V23ServicesMutateCampaignSharedSetsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2463,6 +2519,7 @@ pub fn mutate_customers_conversion_actions(req: MutateCustomersConversionActions
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Searchads360.MutateCustomersConversionActions", method: "searchads360/MutateCustomersConversionActions", system: "gcp-api", attributes: [("gcp.client.service", .Str("searchads360")), ("url.template", .Str("v23/customers/{+customerId}/conversionActions:mutate")), ("gcp.customer_id", .Str(req.customer_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("customerId", distilled.to_value(req.customer_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => mutate_customers_conversion_actions_match(f) }, { res, mode => distilled.json_body<GoogleAdsSearchads360V23ServicesMutateConversionActionsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2507,6 +2564,7 @@ pub fn mutate_customers_conversion_custom_variables(req: MutateCustomersConversi
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Searchads360.MutateCustomersConversionCustomVariables", method: "searchads360/MutateCustomersConversionCustomVariables", system: "gcp-api", attributes: [("gcp.client.service", .Str("searchads360")), ("url.template", .Str("v23/customers/{+customerId}/conversionCustomVariables:mutate")), ("gcp.customer_id", .Str(req.customer_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("customerId", distilled.to_value(req.customer_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => mutate_customers_conversion_custom_variables_match(f) }, { res, mode => distilled.json_body<GoogleAdsSearchads360V23ServicesMutateConversionCustomVariablesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2548,6 +2606,7 @@ pub fn mutate_customers_conversion_goal_campaign_configs(req: MutateCustomersCon
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Searchads360.MutateCustomersConversionGoalCampaignConfigs", method: "searchads360/MutateCustomersConversionGoalCampaignConfigs", system: "gcp-api", attributes: [("gcp.client.service", .Str("searchads360")), ("url.template", .Str("v23/customers/{+customerId}/conversionGoalCampaignConfigs:mutate")), ("gcp.customer_id", .Str(req.customer_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("customerId", distilled.to_value(req.customer_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => mutate_customers_conversion_goal_campaign_configs_match(f) }, { res, mode => distilled.json_body<GoogleAdsSearchads360V23ServicesMutateConversionGoalCampaignConfigsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2590,6 +2649,7 @@ pub fn mutate_customers_conversion_value_rules(req: MutateCustomersConversionVal
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Searchads360.MutateCustomersConversionValueRules", method: "searchads360/MutateCustomersConversionValueRules", system: "gcp-api", attributes: [("gcp.client.service", .Str("searchads360")), ("url.template", .Str("v23/customers/{+customerId}/conversionValueRules:mutate")), ("gcp.customer_id", .Str(req.customer_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("customerId", distilled.to_value(req.customer_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => mutate_customers_conversion_value_rules_match(f) }, { res, mode => distilled.json_body<GoogleAdsSearchads360V23ServicesMutateConversionValueRulesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2632,6 +2692,7 @@ pub fn mutate_customers_conversion_value_rule_sets(req: MutateCustomersConversio
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Searchads360.MutateCustomersConversionValueRuleSets", method: "searchads360/MutateCustomersConversionValueRuleSets", system: "gcp-api", attributes: [("gcp.client.service", .Str("searchads360")), ("url.template", .Str("v23/customers/{+customerId}/conversionValueRuleSets:mutate")), ("gcp.customer_id", .Str(req.customer_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("customerId", distilled.to_value(req.customer_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => mutate_customers_conversion_value_rule_sets_match(f) }, { res, mode => distilled.json_body<GoogleAdsSearchads360V23ServicesMutateConversionValueRuleSetsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2675,6 +2736,7 @@ pub fn mutate_customers_custom_audiences(req: MutateCustomersCustomAudiencesRequ
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Searchads360.MutateCustomersCustomAudiences", method: "searchads360/MutateCustomersCustomAudiences", system: "gcp-api", attributes: [("gcp.client.service", .Str("searchads360")), ("url.template", .Str("v23/customers/{+customerId}/customAudiences:mutate")), ("gcp.customer_id", .Str(req.customer_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("customerId", distilled.to_value(req.customer_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => mutate_customers_custom_audiences_match(f) }, { res, mode => distilled.json_body<GoogleAdsSearchads360V23ServicesMutateCustomAudiencesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2716,6 +2778,7 @@ pub fn mutate_customers_custom_conversion_goals(req: MutateCustomersCustomConver
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Searchads360.MutateCustomersCustomConversionGoals", method: "searchads360/MutateCustomersCustomConversionGoals", system: "gcp-api", attributes: [("gcp.client.service", .Str("searchads360")), ("url.template", .Str("v23/customers/{+customerId}/customConversionGoals:mutate")), ("gcp.customer_id", .Str(req.customer_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("customerId", distilled.to_value(req.customer_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => mutate_customers_custom_conversion_goals_match(f) }, { res, mode => distilled.json_body<GoogleAdsSearchads360V23ServicesMutateCustomConversionGoalsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2760,6 +2823,7 @@ pub fn mutate_customers_customer_assets(req: MutateCustomersCustomerAssetsReques
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Searchads360.MutateCustomersCustomerAssets", method: "searchads360/MutateCustomersCustomerAssets", system: "gcp-api", attributes: [("gcp.client.service", .Str("searchads360")), ("url.template", .Str("v23/customers/{+customerId}/customerAssets:mutate")), ("gcp.customer_id", .Str(req.customer_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("customerId", distilled.to_value(req.customer_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => mutate_customers_customer_assets_match(f) }, { res, mode => distilled.json_body<GoogleAdsSearchads360V23ServicesMutateCustomerAssetsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2802,6 +2866,7 @@ pub fn mutate_customers_customer_asset_sets(req: MutateCustomersCustomerAssetSet
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Searchads360.MutateCustomersCustomerAssetSets", method: "searchads360/MutateCustomersCustomerAssetSets", system: "gcp-api", attributes: [("gcp.client.service", .Str("searchads360")), ("url.template", .Str("v23/customers/{+customerId}/customerAssetSets:mutate")), ("gcp.customer_id", .Str(req.customer_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("customerId", distilled.to_value(req.customer_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => mutate_customers_customer_asset_sets_match(f) }, { res, mode => distilled.json_body<GoogleAdsSearchads360V23ServicesMutateCustomerAssetSetsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2845,6 +2910,7 @@ pub fn mutate_customers_customer_client_links(req: MutateCustomersCustomerClient
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Searchads360.MutateCustomersCustomerClientLinks", method: "searchads360/MutateCustomersCustomerClientLinks", system: "gcp-api", attributes: [("gcp.client.service", .Str("searchads360")), ("url.template", .Str("v23/customers/{+customerId}/customerClientLinks:mutate")), ("gcp.customer_id", .Str(req.customer_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("customerId", distilled.to_value(req.customer_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => mutate_customers_customer_client_links_match(f) }, { res, mode => distilled.json_body<GoogleAdsSearchads360V23ServicesMutateCustomerClientLinkResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2885,6 +2951,7 @@ pub fn mutate_customers_customer_conversion_goals(req: MutateCustomersCustomerCo
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Searchads360.MutateCustomersCustomerConversionGoals", method: "searchads360/MutateCustomersCustomerConversionGoals", system: "gcp-api", attributes: [("gcp.client.service", .Str("searchads360")), ("url.template", .Str("v23/customers/{+customerId}/customerConversionGoals:mutate")), ("gcp.customer_id", .Str(req.customer_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("customerId", distilled.to_value(req.customer_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => mutate_customers_customer_conversion_goals_match(f) }, { res, mode => distilled.json_body<GoogleAdsSearchads360V23ServicesMutateCustomerConversionGoalsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2927,6 +2994,7 @@ pub fn mutate_customers_customer_customizers(req: MutateCustomersCustomerCustomi
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Searchads360.MutateCustomersCustomerCustomizers", method: "searchads360/MutateCustomersCustomerCustomizers", system: "gcp-api", attributes: [("gcp.client.service", .Str("searchads360")), ("url.template", .Str("v23/customers/{+customerId}/CustomerCustomizers:mutate")), ("gcp.customer_id", .Str(req.customer_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("customerId", distilled.to_value(req.customer_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => mutate_customers_customer_customizers_match(f) }, { res, mode => distilled.json_body<GoogleAdsSearchads360V23ServicesMutateCustomerCustomizersResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2970,6 +3038,7 @@ pub fn mutate_customers_customer_labels(req: MutateCustomersCustomerLabelsReques
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Searchads360.MutateCustomersCustomerLabels", method: "searchads360/MutateCustomersCustomerLabels", system: "gcp-api", attributes: [("gcp.client.service", .Str("searchads360")), ("url.template", .Str("v23/customers/{+customerId}/customerLabels:mutate")), ("gcp.customer_id", .Str(req.customer_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("customerId", distilled.to_value(req.customer_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => mutate_customers_customer_labels_match(f) }, { res, mode => distilled.json_body<GoogleAdsSearchads360V23ServicesMutateCustomerLabelsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3013,6 +3082,7 @@ pub fn mutate_customers_customer_manager_links(req: MutateCustomersCustomerManag
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Searchads360.MutateCustomersCustomerManagerLinks", method: "searchads360/MutateCustomersCustomerManagerLinks", system: "gcp-api", attributes: [("gcp.client.service", .Str("searchads360")), ("url.template", .Str("v23/customers/{+customerId}/customerManagerLinks:mutate")), ("gcp.customer_id", .Str(req.customer_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("customerId", distilled.to_value(req.customer_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => mutate_customers_customer_manager_links_match(f) }, { res, mode => distilled.json_body<GoogleAdsSearchads360V23ServicesMutateCustomerManagerLinkResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3057,6 +3127,7 @@ pub fn mutate_customers_customer_negative_criteria(req: MutateCustomersCustomerN
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Searchads360.MutateCustomersCustomerNegativeCriteria", method: "searchads360/MutateCustomersCustomerNegativeCriteria", system: "gcp-api", attributes: [("gcp.client.service", .Str("searchads360")), ("url.template", .Str("v23/customers/{+customerId}/customerNegativeCriteria:mutate")), ("gcp.customer_id", .Str(req.customer_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("customerId", distilled.to_value(req.customer_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => mutate_customers_customer_negative_criteria_match(f) }, { res, mode => distilled.json_body<GoogleAdsSearchads360V23ServicesMutateCustomerNegativeCriteriaResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3099,6 +3170,7 @@ pub fn mutate_customers_customer_sk_ad_network_conversion_value_schemas(req: Mut
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Searchads360.MutateCustomersCustomerSkAdNetworkConversionValueSchemas", method: "searchads360/MutateCustomersCustomerSkAdNetworkConversionValueSchemas", system: "gcp-api", attributes: [("gcp.client.service", .Str("searchads360")), ("url.template", .Str("v23/customers/{+customerId}/customerSkAdNetworkConversionValueSchemas:mutate")), ("gcp.customer_id", .Str(req.customer_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("customerId", distilled.to_value(req.customer_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => mutate_customers_customer_sk_ad_network_conversion_value_schemas_match(f) }, { res, mode => distilled.json_body<GoogleAdsSearchads360V23ServicesMutateCustomerSkAdNetworkConversionValueSchemaResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3142,6 +3214,7 @@ pub fn mutate_customers_custom_interests(req: MutateCustomersCustomInterestsRequ
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Searchads360.MutateCustomersCustomInterests", method: "searchads360/MutateCustomersCustomInterests", system: "gcp-api", attributes: [("gcp.client.service", .Str("searchads360")), ("url.template", .Str("v23/customers/{+customerId}/customInterests:mutate")), ("gcp.customer_id", .Str(req.customer_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("customerId", distilled.to_value(req.customer_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => mutate_customers_custom_interests_match(f) }, { res, mode => distilled.json_body<GoogleAdsSearchads360V23ServicesMutateCustomInterestsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3184,6 +3257,7 @@ pub fn mutate_customers_customizer_attributes(req: MutateCustomersCustomizerAttr
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Searchads360.MutateCustomersCustomizerAttributes", method: "searchads360/MutateCustomersCustomizerAttributes", system: "gcp-api", attributes: [("gcp.client.service", .Str("searchads360")), ("url.template", .Str("v23/customers/{+customerId}/customizerAttributes:mutate")), ("gcp.customer_id", .Str(req.customer_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("customerId", distilled.to_value(req.customer_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => mutate_customers_customizer_attributes_match(f) }, { res, mode => distilled.json_body<GoogleAdsSearchads360V23ServicesMutateCustomizerAttributesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3228,6 +3302,7 @@ pub fn mutate_customers_experiment_arms(req: MutateCustomersExperimentArmsReques
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Searchads360.MutateCustomersExperimentArms", method: "searchads360/MutateCustomersExperimentArms", system: "gcp-api", attributes: [("gcp.client.service", .Str("searchads360")), ("url.template", .Str("v23/customers/{+customerId}/experimentArms:mutate")), ("gcp.customer_id", .Str(req.customer_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("customerId", distilled.to_value(req.customer_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => mutate_customers_experiment_arms_match(f) }, { res, mode => distilled.json_body<GoogleAdsSearchads360V23ServicesMutateExperimentArmsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3271,6 +3346,7 @@ pub fn mutate_customers_experiments(req: MutateCustomersExperimentsRequest) -> G
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Searchads360.MutateCustomersExperiments", method: "searchads360/MutateCustomersExperiments", system: "gcp-api", attributes: [("gcp.client.service", .Str("searchads360")), ("url.template", .Str("v23/customers/{+customerId}/experiments:mutate")), ("gcp.customer_id", .Str(req.customer_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("customerId", distilled.to_value(req.customer_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => mutate_customers_experiments_match(f) }, { res, mode => distilled.json_body<GoogleAdsSearchads360V23ServicesMutateExperimentsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3314,6 +3390,7 @@ pub fn mutate_customers_goals(req: MutateCustomersGoalsRequest) -> GoogleAdsSear
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Searchads360.MutateCustomersGoals", method: "searchads360/MutateCustomersGoals", system: "gcp-api", attributes: [("gcp.client.service", .Str("searchads360")), ("url.template", .Str("v23/customers/{+customerId}/Goals:mutate")), ("gcp.customer_id", .Str(req.customer_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("customerId", distilled.to_value(req.customer_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => mutate_customers_goals_match(f) }, { res, mode => distilled.json_body<GoogleAdsSearchads360V23ServicesMutateGoalsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3361,6 +3438,7 @@ pub fn mutate_customers_labels(req: MutateCustomersLabelsRequest) -> GoogleAdsSe
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Searchads360.MutateCustomersLabels", method: "searchads360/MutateCustomersLabels", system: "gcp-api", attributes: [("gcp.client.service", .Str("searchads360")), ("url.template", .Str("v23/customers/{+customerId}/labels:mutate")), ("gcp.customer_id", .Str(req.customer_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("customerId", distilled.to_value(req.customer_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => mutate_customers_labels_match(f) }, { res, mode => distilled.json_body<GoogleAdsSearchads360V23ServicesMutateLabelsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3404,6 +3482,7 @@ pub fn mutate_customers_remarketing_actions(req: MutateCustomersRemarketingActio
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Searchads360.MutateCustomersRemarketingActions", method: "searchads360/MutateCustomersRemarketingActions", system: "gcp-api", attributes: [("gcp.client.service", .Str("searchads360")), ("url.template", .Str("v23/customers/{+customerId}/remarketingActions:mutate")), ("gcp.customer_id", .Str(req.customer_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("customerId", distilled.to_value(req.customer_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => mutate_customers_remarketing_actions_match(f) }, { res, mode => distilled.json_body<GoogleAdsSearchads360V23ServicesMutateRemarketingActionsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3479,6 +3558,7 @@ pub fn mutate_customers_search_ads360(req: MutateCustomersSearchAds360Request) -
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Searchads360.MutateCustomersSearchAds360", method: "searchads360/MutateCustomersSearchAds360", system: "gcp-api", attributes: [("gcp.client.service", .Str("searchads360")), ("url.template", .Str("v23/customers/{+customerId}/searchAds360:mutate")), ("gcp.customer_id", .Str(req.customer_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("customerId", distilled.to_value(req.customer_id))], ["googleSecret", "httpAuthorizationToken"], ["googleSecret", "httpAuthorizationToken"], []) }
     match move distilled.execute(op, to, call, { f => mutate_customers_search_ads360_match(f) }, { res, mode => distilled.json_body<GoogleAdsSearchads360V23ServicesMutateSearchAds360Response>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3523,6 +3603,7 @@ pub fn mutate_customers_search_ads360_campaigns(req: MutateCustomersSearchAds360
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Searchads360.MutateCustomersSearchAds360Campaigns", method: "searchads360/MutateCustomersSearchAds360Campaigns", system: "gcp-api", attributes: [("gcp.client.service", .Str("searchads360")), ("url.template", .Str("v23/customers/{+customerId}/searchAds360Campaigns:mutate")), ("gcp.customer_id", .Str(req.customer_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("customerId", distilled.to_value(req.customer_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => mutate_customers_search_ads360_campaigns_match(f) }, { res, mode => distilled.json_body<GoogleAdsSearchads360V23ServicesMutateSearchAds360CampaignsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3570,6 +3651,7 @@ pub fn mutate_customers_shared_criteria(req: MutateCustomersSharedCriteriaReques
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Searchads360.MutateCustomersSharedCriteria", method: "searchads360/MutateCustomersSharedCriteria", system: "gcp-api", attributes: [("gcp.client.service", .Str("searchads360")), ("url.template", .Str("v23/customers/{+customerId}/sharedCriteria:mutate")), ("gcp.customer_id", .Str(req.customer_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("customerId", distilled.to_value(req.customer_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => mutate_customers_shared_criteria_match(f) }, { res, mode => distilled.json_body<GoogleAdsSearchads360V23ServicesMutateSharedCriteriaResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3618,6 +3700,7 @@ pub fn mutate_customers_shared_sets(req: MutateCustomersSharedSetsRequest) -> Go
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Searchads360.MutateCustomersSharedSets", method: "searchads360/MutateCustomersSharedSets", system: "gcp-api", attributes: [("gcp.client.service", .Str("searchads360")), ("url.template", .Str("v23/customers/{+customerId}/sharedSets:mutate")), ("gcp.customer_id", .Str(req.customer_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("customerId", distilled.to_value(req.customer_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => mutate_customers_shared_sets_match(f) }, { res, mode => distilled.json_body<GoogleAdsSearchads360V23ServicesMutateSharedSetsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3661,6 +3744,7 @@ pub fn mutate_customers_user_list_customer_types(req: MutateCustomersUserListCus
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Searchads360.MutateCustomersUserListCustomerTypes", method: "searchads360/MutateCustomersUserListCustomerTypes", system: "gcp-api", attributes: [("gcp.client.service", .Str("searchads360")), ("url.template", .Str("v23/customers/{+customerId}/userListCustomerTypes:mutate")), ("gcp.customer_id", .Str(req.customer_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("customerId", distilled.to_value(req.customer_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => mutate_customers_user_list_customer_types_match(f) }, { res, mode => distilled.json_body<GoogleAdsSearchads360V23ServicesMutateUserListCustomerTypesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3707,6 +3791,7 @@ pub fn mutate_customers_user_lists(req: MutateCustomersUserListsRequest) -> Goog
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Searchads360.MutateCustomersUserLists", method: "searchads360/MutateCustomersUserLists", system: "gcp-api", attributes: [("gcp.client.service", .Str("searchads360")), ("url.template", .Str("v23/customers/{+customerId}/userLists:mutate")), ("gcp.customer_id", .Str(req.customer_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("customerId", distilled.to_value(req.customer_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => mutate_customers_user_lists_match(f) }, { res, mode => distilled.json_body<GoogleAdsSearchads360V23ServicesMutateUserListsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3752,6 +3837,7 @@ pub fn mutate_recommendation_subscription_customers_recommendation_subscriptions
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Searchads360.MutateRecommendationSubscriptionCustomersRecommendationSubscriptions", method: "searchads360/MutateRecommendationSubscriptionCustomersRecommendationSubscriptions", system: "gcp-api", attributes: [("gcp.client.service", .Str("searchads360")), ("url.template", .Str("v23/customers/{+customerId}/recommendationSubscriptions:mutateRecommendationSubscription")), ("gcp.customer_id", .Str(req.customer_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("customerId", distilled.to_value(req.customer_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => mutate_recommendation_subscription_customers_recommendation_subscriptions_match(f) }, { res, mode => distilled.json_body<GoogleAdsSearchads360V23ServicesMutateRecommendationSubscriptionResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3798,6 +3884,7 @@ pub fn promote_customers_campaign_drafts(req: PromoteCustomersCampaignDraftsRequ
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Searchads360.PromoteCustomersCampaignDrafts", method: "searchads360/PromoteCustomersCampaignDrafts", system: "gcp-api", attributes: [("gcp.client.service", .Str("searchads360")), ("url.template", .Str("v23/{+campaignDraft}:promote")), ("gcp.campaign_draft", .Str(req.campaign_draft.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("campaignDraft", distilled.to_value(req.campaign_draft))], [], [], []) }
     match move distilled.execute(op, to, call, { f => promote_customers_campaign_drafts_match(f) }, { res, mode => distilled.json_body<GoogleLongrunningOperation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3842,6 +3929,7 @@ pub fn promote_experiment_customers_experiments(req: PromoteExperimentCustomersE
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Searchads360.PromoteExperimentCustomersExperiments", method: "searchads360/PromoteExperimentCustomersExperiments", system: "gcp-api", attributes: [("gcp.client.service", .Str("searchads360")), ("url.template", .Str("v23/{+resourceName}:promoteExperiment")), ("gcp.resource_name", .Str(req.resource_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("resourceName", distilled.to_value(req.resource_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => promote_experiment_customers_experiments_match(f) }, { res, mode => distilled.json_body<GoogleLongrunningOperation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3883,6 +3971,7 @@ pub fn provide_lead_feedback_customers_local_services_leads(req: ProvideLeadFeed
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Searchads360.ProvideLeadFeedbackCustomersLocalServicesLeads", method: "searchads360/ProvideLeadFeedbackCustomersLocalServicesLeads", system: "gcp-api", attributes: [("gcp.client.service", .Str("searchads360")), ("url.template", .Str("v23/{+resourceName}:provideLeadFeedback")), ("gcp.resource_name", .Str(req.resource_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("resourceName", distilled.to_value(req.resource_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => provide_lead_feedback_customers_local_services_leads_match(f) }, { res, mode => distilled.json_body<GoogleAdsSearchads360V23ServicesProvideLeadFeedbackResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3924,6 +4013,7 @@ pub fn remove_automatically_created_assets_customers_ad_group_ads(req: RemoveAut
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Searchads360.RemoveAutomaticallyCreatedAssetsCustomersAdGroupAds", method: "searchads360/RemoveAutomaticallyCreatedAssetsCustomersAdGroupAds", system: "gcp-api", attributes: [("gcp.client.service", .Str("searchads360")), ("url.template", .Str("v23/{+adGroupAd}:removeAutomaticallyCreatedAssets")), ("gcp.ad_group_ad", .Str(req.ad_group_ad.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("adGroupAd", distilled.to_value(req.ad_group_ad))], [], [], []) }
     match move distilled.execute(op, to, call, { f => remove_automatically_created_assets_customers_ad_group_ads_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3966,6 +4056,7 @@ pub fn remove_campaign_automatically_created_asset_customers(req: RemoveCampaign
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Searchads360.RemoveCampaignAutomaticallyCreatedAssetCustomers", method: "searchads360/RemoveCampaignAutomaticallyCreatedAssetCustomers", system: "gcp-api", attributes: [("gcp.client.service", .Str("searchads360")), ("url.template", .Str("v23/customers/{+customerId}:removeCampaignAutomaticallyCreatedAsset")), ("gcp.customer_id", .Str(req.customer_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("customerId", distilled.to_value(req.customer_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => remove_campaign_automatically_created_asset_customers_match(f) }, { res, mode => distilled.json_body<GoogleAdsSearchads360V23ServicesRemoveCampaignAutomaticallyCreatedAssetResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4008,6 +4099,7 @@ pub fn run_customers_batch_jobs(req: RunCustomersBatchJobsRequest) -> GoogleLong
     let content = if data.len() == 0 { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Searchads360.RunCustomersBatchJobs", method: "searchads360/RunCustomersBatchJobs", system: "gcp-api", attributes: [("gcp.client.service", .Str("searchads360")), ("url.template", .Str("v23/{+resourceName}:run")), ("gcp.resource_name", .Str(req.resource_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("resourceName", distilled.to_value(req.resource_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => run_customers_batch_jobs_match(f) }, { res, mode => distilled.json_body<GoogleLongrunningOperation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4055,6 +4147,7 @@ pub fn schedule_experiment_customers_experiments(req: ScheduleExperimentCustomer
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Searchads360.ScheduleExperimentCustomersExperiments", method: "searchads360/ScheduleExperimentCustomersExperiments", system: "gcp-api", attributes: [("gcp.client.service", .Str("searchads360")), ("url.template", .Str("v23/{+resourceName}:scheduleExperiment")), ("gcp.resource_name", .Str(req.resource_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("resourceName", distilled.to_value(req.resource_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => schedule_experiment_customers_experiments_match(f) }, { res, mode => distilled.json_body<GoogleLongrunningOperation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4100,6 +4193,7 @@ pub fn search_customers_search_ads360(req: SearchCustomersSearchAds360Request) -
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Searchads360.SearchCustomersSearchAds360", method: "searchads360/SearchCustomersSearchAds360", system: "gcp-api", attributes: [("gcp.client.service", .Str("searchads360")), ("url.template", .Str("v23/customers/{+customerId}/searchAds360:search")), ("gcp.customer_id", .Str(req.customer_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("customerId", distilled.to_value(req.customer_id))], [], ["googleSecret", "httpAuthorizationToken"], []) }
     match move distilled.execute(op, to, call, { f => search_customers_search_ads360_match(f) }, { res, mode => distilled.json_body<GoogleAdsSearchads360V23ServicesSearchSearchAds360Response>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4142,6 +4236,7 @@ pub fn search_search_ads360_fields(req: SearchSearchAds360FieldsRequest) -> Goog
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Searchads360.SearchSearchAds360Fields", method: "searchads360/SearchSearchAds360Fields", system: "gcp-api", attributes: [("gcp.client.service", .Str("searchads360")), ("url.template", .Str("v23/searchAds360Fields:search"))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields))], [], [], []) }
     match move distilled.execute(op, to, call, { f => search_search_ads360_fields_match(f) }, { res, mode => distilled.json_body<GoogleAdsSearchads360V23ServicesSearchSearchAds360FieldsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4184,6 +4279,7 @@ pub fn suggest_geo_target_constants(req: SuggestGeoTargetConstantsRequest) -> Go
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Searchads360.SuggestGeoTargetConstants", method: "searchads360/SuggestGeoTargetConstants", system: "gcp-api", attributes: [("gcp.client.service", .Str("searchads360")), ("url.template", .Str("v23/geoTargetConstants:suggest"))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields))], [], [], []) }
     match move distilled.execute(op, to, call, { f => suggest_geo_target_constants_match(f) }, { res, mode => distilled.json_body<GoogleAdsSearchads360V23ServicesSuggestGeoTargetConstantsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4225,6 +4321,7 @@ pub fn suggest_travel_assets_customers(req: SuggestTravelAssetsCustomersRequest)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Searchads360.SuggestTravelAssetsCustomers", method: "searchads360/SuggestTravelAssetsCustomers", system: "gcp-api", attributes: [("gcp.client.service", .Str("searchads360")), ("url.template", .Str("v23/customers/{+customerId}:suggestTravelAssets")), ("gcp.customer_id", .Str(req.customer_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("customerId", distilled.to_value(req.customer_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => suggest_travel_assets_customers_match(f) }, { res, mode => distilled.json_body<GoogleAdsSearchads360V23ServicesSuggestTravelAssetsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4268,6 +4365,7 @@ pub fn upload_call_conversions_customers(req: UploadCallConversionsCustomersRequ
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Searchads360.UploadCallConversionsCustomers", method: "searchads360/UploadCallConversionsCustomers", system: "gcp-api", attributes: [("gcp.client.service", .Str("searchads360")), ("url.template", .Str("v23/customers/{+customerId}:uploadCallConversions")), ("gcp.customer_id", .Str(req.customer_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("customerId", distilled.to_value(req.customer_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => upload_call_conversions_customers_match(f) }, { res, mode => distilled.json_body<GoogleAdsSearchads360V23ServicesUploadCallConversionsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4312,6 +4410,7 @@ pub fn upload_click_conversions_customers(req: UploadClickConversionsCustomersRe
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Searchads360.UploadClickConversionsCustomers", method: "searchads360/UploadClickConversionsCustomers", system: "gcp-api", attributes: [("gcp.client.service", .Str("searchads360")), ("url.template", .Str("v23/customers/{+customerId}:uploadClickConversions")), ("gcp.customer_id", .Str(req.customer_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("customerId", distilled.to_value(req.customer_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => upload_click_conversions_customers_match(f) }, { res, mode => distilled.json_body<GoogleAdsSearchads360V23ServicesUploadClickConversionsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4356,6 +4455,7 @@ pub fn upload_conversion_adjustments_customers(req: UploadConversionAdjustmentsC
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Searchads360.UploadConversionAdjustmentsCustomers", method: "searchads360/UploadConversionAdjustmentsCustomers", system: "gcp-api", attributes: [("gcp.client.service", .Str("searchads360")), ("url.template", .Str("v23/customers/{+customerId}:uploadConversionAdjustments")), ("gcp.customer_id", .Str(req.customer_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("customerId", distilled.to_value(req.customer_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => upload_conversion_adjustments_customers_match(f) }, { res, mode => distilled.json_body<GoogleAdsSearchads360V23ServicesUploadConversionAdjustmentsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

@@ -27,6 +27,7 @@ pub fn add_selected_repo_to_org_secret(req: AddSelectedRepoToOrgSecretRequest) -
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/orgs/{org}/dependabot/secrets/{secret_name}/repositories/{repository_id}")), ("github.org", .Str(req.org.clone())), ("github.secret_name", .Str(req.secret_name.clone()))]
     distilled.set_fact(mut facts, "github.repository_id", .Int(req.repository_id))
     let op = described(distilled.Operation { name: "GitHub.AddSelectedRepoToOrgSecret", method: "Dependabot/AddSelectedRepoToOrgSecret", system: "github-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("org", distilled.to_value(req.org)), ("secret_name", distilled.to_value(req.secret_name)), ("repository_id", distilled.to_value(req.repository_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => github.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail github.api_error(found.id, failure)
@@ -58,6 +59,7 @@ pub fn create_or_update_org_secret(req: CreateOrUpdateOrgSecretRequest) -> std.j
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "GitHub.CreateOrUpdateOrgSecret", method: "Dependabot/CreateOrUpdateOrgSecret", system: "github-api", attributes: [("url.template", .Str("/orgs/{org}/dependabot/secrets/{secret_name}")), ("github.org", .Str(req.org.clone())), ("github.secret_name", .Str(req.secret_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("org", distilled.to_value(req.org)), ("secret_name", distilled.to_value(req.secret_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => github.api_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail github.api_error(found.id, failure)
@@ -89,6 +91,7 @@ pub fn create_or_update_repo_secret(req: CreateOrUpdateRepoSecretRequest) -> std
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "GitHub.CreateOrUpdateRepoSecret", method: "Dependabot/CreateOrUpdateRepoSecret", system: "github-api", attributes: [("url.template", .Str("/repos/{owner}/{repo}/dependabot/secrets/{secret_name}")), ("github.owner", .Str(req.owner.clone())), ("github.repo", .Str(req.repo.clone())), ("github.secret_name", .Str(req.secret_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("owner", distilled.to_value(req.owner)), ("repo", distilled.to_value(req.repo)), ("secret_name", distilled.to_value(req.secret_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => github.api_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail github.api_error(found.id, failure)
@@ -107,6 +110,7 @@ pub fn delete_org_secret(req: DeleteOrgSecretRequest) -> ()
     distilled.push_label(mut target, "secret_name", req.secret_name)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "GitHub.DeleteOrgSecret", method: "Dependabot/DeleteOrgSecret", system: "github-api", attributes: [("url.template", .Str("/orgs/{org}/dependabot/secrets/{secret_name}")), ("github.org", .Str(req.org.clone())), ("github.secret_name", .Str(req.secret_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("org", distilled.to_value(req.org)), ("secret_name", distilled.to_value(req.secret_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => github.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail github.api_error(found.id, failure)
@@ -127,6 +131,7 @@ pub fn delete_repo_secret(req: DeleteRepoSecretRequest) -> ()
     distilled.push_label(mut target, "secret_name", req.secret_name)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "GitHub.DeleteRepoSecret", method: "Dependabot/DeleteRepoSecret", system: "github-api", attributes: [("url.template", .Str("/repos/{owner}/{repo}/dependabot/secrets/{secret_name}")), ("github.owner", .Str(req.owner.clone())), ("github.repo", .Str(req.repo.clone())), ("github.secret_name", .Str(req.secret_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("owner", distilled.to_value(req.owner)), ("repo", distilled.to_value(req.repo)), ("secret_name", distilled.to_value(req.secret_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => github.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail github.api_error(found.id, failure)
@@ -150,6 +155,7 @@ pub fn get_alert(req: GetAlertRequest) -> DependabotAlert
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/repos/{owner}/{repo}/dependabot/alerts/{alert_number}")), ("github.owner", .Str(req.owner.clone())), ("github.repo", .Str(req.repo.clone()))]
     distilled.set_fact(mut facts, "github.alert_number", .Int(req.alert_number))
     let op = described(distilled.Operation { name: "GitHub.GetAlert", method: "Dependabot/GetAlert", system: "github-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("owner", distilled.to_value(req.owner)), ("repo", distilled.to_value(req.repo)), ("alert_number", distilled.to_value(req.alert_number))], [], [], []) }
     match move distilled.execute(op, to, call, { f => github.api_match(f) }, { res, mode => distilled.json_body<DependabotAlert>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail github.api_error(found.id, failure)
@@ -168,6 +174,7 @@ pub fn get_org_public_key(req: GetOrgPublicKeyRequest) -> DependabotPublicKey
     target.push("/dependabot/secrets/public-key")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "GitHub.GetOrgPublicKey", method: "Dependabot/GetOrgPublicKey", system: "github-api", attributes: [("url.template", .Str("/orgs/{org}/dependabot/secrets/public-key")), ("github.org", .Str(req.org.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("org", distilled.to_value(req.org))], [], [], []) }
     match move distilled.execute(op, to, call, { f => github.api_match(f) }, { res, mode => distilled.json_body<DependabotPublicKey>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail github.api_error(found.id, failure)
@@ -187,6 +194,7 @@ pub fn get_org_secret(req: GetOrgSecretRequest) -> OrganizationDependabotSecret
     distilled.push_label(mut target, "secret_name", req.secret_name)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "GitHub.GetOrgSecret", method: "Dependabot/GetOrgSecret", system: "github-api", attributes: [("url.template", .Str("/orgs/{org}/dependabot/secrets/{secret_name}")), ("github.org", .Str(req.org.clone())), ("github.secret_name", .Str(req.secret_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("org", distilled.to_value(req.org)), ("secret_name", distilled.to_value(req.secret_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => github.api_match(f) }, { res, mode => distilled.json_body<OrganizationDependabotSecret>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail github.api_error(found.id, failure)
@@ -208,6 +216,7 @@ pub fn get_repo_public_key(req: GetRepoPublicKeyRequest) -> DependabotPublicKey
     target.push("/dependabot/secrets/public-key")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "GitHub.GetRepoPublicKey", method: "Dependabot/GetRepoPublicKey", system: "github-api", attributes: [("url.template", .Str("/repos/{owner}/{repo}/dependabot/secrets/public-key")), ("github.owner", .Str(req.owner.clone())), ("github.repo", .Str(req.repo.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("owner", distilled.to_value(req.owner)), ("repo", distilled.to_value(req.repo))], [], [], []) }
     match move distilled.execute(op, to, call, { f => github.api_match(f) }, { res, mode => distilled.json_body<DependabotPublicKey>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail github.api_error(found.id, failure)
@@ -229,6 +238,7 @@ pub fn get_repo_secret(req: GetRepoSecretRequest) -> DependabotSecret
     distilled.push_label(mut target, "secret_name", req.secret_name)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "GitHub.GetRepoSecret", method: "Dependabot/GetRepoSecret", system: "github-api", attributes: [("url.template", .Str("/repos/{owner}/{repo}/dependabot/secrets/{secret_name}")), ("github.owner", .Str(req.owner.clone())), ("github.repo", .Str(req.repo.clone())), ("github.secret_name", .Str(req.secret_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("owner", distilled.to_value(req.owner)), ("repo", distilled.to_value(req.repo)), ("secret_name", distilled.to_value(req.secret_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => github.api_match(f) }, { res, mode => distilled.json_body<DependabotSecret>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail github.api_error(found.id, failure)
@@ -255,6 +265,7 @@ pub fn get_repository_runner_settings(req: GetRepositoryRunnerSettingsRequest) -
     target.push("/dependabot/runner-settings")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "GitHub.GetRepositoryRunnerSettings", method: "Dependabot/GetRepositoryRunnerSettings", system: "github-api", attributes: [("url.template", .Str("/repos/{owner}/{repo}/dependabot/runner-settings")), ("github.owner", .Str(req.owner.clone())), ("github.repo", .Str(req.repo.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("owner", distilled.to_value(req.owner)), ("repo", distilled.to_value(req.repo))], [], [], []) }
     match move distilled.execute(op, to, call, { f => github.api_match(f) }, { res, mode => distilled.json_body<DependabotRunnerSettings>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail github.api_error(found.id, failure)
@@ -279,6 +290,7 @@ pub fn get_update_job(req: GetUpdateJobRequest) -> DependabotUpdateJob
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/repos/{owner}/{repo}/dependabot/updates/{update_job_id}")), ("github.owner", .Str(req.owner.clone())), ("github.repo", .Str(req.repo.clone()))]
     distilled.set_fact(mut facts, "github.update_job_id", .Int(req.update_job_id))
     let op = described(distilled.Operation { name: "GitHub.GetUpdateJob", method: "Dependabot/GetUpdateJob", system: "github-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("owner", distilled.to_value(req.owner)), ("repo", distilled.to_value(req.repo)), ("update_job_id", distilled.to_value(req.update_job_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => github.api_match(f) }, { res, mode => distilled.json_body<DependabotUpdateJob>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail github.api_error(found.id, failure)
@@ -347,6 +359,7 @@ pub fn list_alerts_for_enterprise(req: ListAlertsForEnterpriseRequest) -> Vec<De
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "GitHub.ListAlertsForEnterprise", method: "Dependabot/ListAlertsForEnterprise", system: "github-api", attributes: [("url.template", .Str("/enterprises/{enterprise}/dependabot/alerts")), ("github.enterprise", .Str(req.enterprise.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("enterprise", distilled.to_value(req.enterprise)), ("classification", distilled.told(req.classification)), ("state", distilled.told(req.state)), ("severity", distilled.told(req.severity)), ("ecosystem", distilled.told(req.ecosystem)), ("package", distilled.told(req.package)), ("epss_percentage", distilled.told(req.epss_percentage)), ("has", distilled.told(req.has)), ("assignee", distilled.told(req.assignee)), ("scope", distilled.told(req.r#scope)), ("relationship", distilled.told(req.relationship)), ("sort", distilled.told(req.sort)), ("direction", distilled.told(req.direction)), ("before", distilled.told(req.before)), ("after", distilled.told(req.after)), ("per_page", distilled.told(req.per_page))], [], [], []) }
     match move distilled.execute(op, to, call, { f => github.api_match(f) }, { res, mode => distilled.json_body<Vec<DependabotAlertWithRepository>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail github.api_error(found.id, failure)
@@ -421,6 +434,7 @@ pub fn list_alerts_for_org(req: ListAlertsForOrgRequest) -> Vec<DependabotAlertW
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "GitHub.ListAlertsForOrg", method: "Dependabot/ListAlertsForOrg", system: "github-api", attributes: [("url.template", .Str("/orgs/{org}/dependabot/alerts")), ("github.org", .Str(req.org.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("org", distilled.to_value(req.org)), ("classification", distilled.told(req.classification)), ("state", distilled.told(req.state)), ("severity", distilled.told(req.severity)), ("ecosystem", distilled.told(req.ecosystem)), ("package", distilled.told(req.package)), ("epss_percentage", distilled.told(req.epss_percentage)), ("artifact_registry_url", distilled.told(req.artifact_registry_url)), ("artifact_registry", distilled.told(req.artifact_registry)), ("has", distilled.told(req.has)), ("assignee", distilled.told(req.assignee)), ("runtime_risk", distilled.told(req.runtime_risk)), ("scope", distilled.told(req.r#scope)), ("relationship", distilled.told(req.relationship)), ("sort", distilled.told(req.sort)), ("direction", distilled.told(req.direction)), ("before", distilled.told(req.before)), ("after", distilled.told(req.after)), ("per_page", distilled.told(req.per_page))], [], [], []) }
     match move distilled.execute(op, to, call, { f => github.api_match(f) }, { res, mode => distilled.json_body<Vec<DependabotAlertWithRepository>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail github.api_error(found.id, failure)
@@ -489,6 +503,7 @@ pub fn list_alerts_for_repo(req: ListAlertsForRepoRequest) -> Vec<DependabotAler
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "GitHub.ListAlertsForRepo", method: "Dependabot/ListAlertsForRepo", system: "github-api", attributes: [("url.template", .Str("/repos/{owner}/{repo}/dependabot/alerts")), ("github.owner", .Str(req.owner.clone())), ("github.repo", .Str(req.repo.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("owner", distilled.to_value(req.owner)), ("repo", distilled.to_value(req.repo)), ("classification", distilled.told(req.classification)), ("state", distilled.told(req.state)), ("severity", distilled.told(req.severity)), ("ecosystem", distilled.told(req.ecosystem)), ("package", distilled.told(req.package)), ("manifest", distilled.told(req.manifest)), ("epss_percentage", distilled.told(req.epss_percentage)), ("has", distilled.told(req.has)), ("assignee", distilled.told(req.assignee)), ("scope", distilled.told(req.r#scope)), ("relationship", distilled.told(req.relationship)), ("sort", distilled.told(req.sort)), ("direction", distilled.told(req.direction)), ("before", distilled.told(req.before)), ("after", distilled.told(req.after)), ("per_page", distilled.told(req.per_page))], [], [], []) }
     match move distilled.execute(op, to, call, { f => github.api_match(f) }, { res, mode => distilled.json_body<Vec<DependabotAlert>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail github.api_error(found.id, failure)
@@ -515,6 +530,7 @@ priv fn list_org_secrets_linked(req: ListOrgSecretsRequest) -> (ListOrgSecretsRe
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "GitHub.ListOrgSecrets", method: "Dependabot/ListOrgSecrets", system: "github-api", attributes: [("url.template", .Str("/orgs/{org}/dependabot/secrets")), ("github.org", .Str(req.org.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("org", distilled.to_value(req.org)), ("per_page", distilled.told(req.per_page)), ("page", distilled.told(req.page))], [], [], []) }
     match move distilled.execute(op, to, call, { f => github.api_match(f) }, { res, mode => list_org_secrets_link(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail github.api_error(found.id, failure)
@@ -586,6 +602,7 @@ priv fn list_repo_secrets_linked(req: ListRepoSecretsRequest) -> (ListRepoSecret
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "GitHub.ListRepoSecrets", method: "Dependabot/ListRepoSecrets", system: "github-api", attributes: [("url.template", .Str("/repos/{owner}/{repo}/dependabot/secrets")), ("github.owner", .Str(req.owner.clone())), ("github.repo", .Str(req.repo.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("owner", distilled.to_value(req.owner)), ("repo", distilled.to_value(req.repo)), ("per_page", distilled.told(req.per_page)), ("page", distilled.told(req.page))], [], [], []) }
     match move distilled.execute(op, to, call, { f => github.api_match(f) }, { res, mode => list_repo_secrets_link(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail github.api_error(found.id, failure)
@@ -657,6 +674,7 @@ priv fn list_selected_repos_for_org_secret_linked(req: ListSelectedReposForOrgSe
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "GitHub.ListSelectedReposForOrgSecret", method: "Dependabot/ListSelectedReposForOrgSecret", system: "github-api", attributes: [("url.template", .Str("/orgs/{org}/dependabot/secrets/{secret_name}/repositories")), ("github.org", .Str(req.org.clone())), ("github.secret_name", .Str(req.secret_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("org", distilled.to_value(req.org)), ("secret_name", distilled.to_value(req.secret_name)), ("page", distilled.told(req.page)), ("per_page", distilled.told(req.per_page))], [], ["temp_clone_token"], []) }
     match move distilled.execute(op, to, call, { f => github.api_match(f) }, { res, mode => list_selected_repos_for_org_secret_link(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail github.api_error(found.id, failure)
@@ -726,6 +744,7 @@ pub fn remove_selected_repo_from_org_secret(req: RemoveSelectedRepoFromOrgSecret
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/orgs/{org}/dependabot/secrets/{secret_name}/repositories/{repository_id}")), ("github.org", .Str(req.org.clone())), ("github.secret_name", .Str(req.secret_name.clone()))]
     distilled.set_fact(mut facts, "github.repository_id", .Int(req.repository_id))
     let op = described(distilled.Operation { name: "GitHub.RemoveSelectedRepoFromOrgSecret", method: "Dependabot/RemoveSelectedRepoFromOrgSecret", system: "github-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("org", distilled.to_value(req.org)), ("secret_name", distilled.to_value(req.secret_name)), ("repository_id", distilled.to_value(req.repository_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => github.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail github.api_error(found.id, failure)
@@ -752,6 +771,7 @@ priv fn repository_access_for_enterprise_linked(req: RepositoryAccessForEnterpri
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "GitHub.RepositoryAccessForEnterprise", method: "Dependabot/RepositoryAccessForEnterprise", system: "github-api", attributes: [("url.template", .Str("/enterprises/{enterprise}/dependabot/repository-access")), ("github.enterprise", .Str(req.enterprise.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("enterprise", distilled.to_value(req.enterprise)), ("page", distilled.told(req.page)), ("per_page", distilled.told(req.per_page))], [], [], []) }
     match move distilled.execute(op, to, call, { f => github.api_match(f) }, { res, mode => repository_access_for_enterprise_link(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail github.api_error(found.id, failure)
@@ -821,6 +841,7 @@ priv fn repository_access_for_org_linked(req: RepositoryAccessForOrgRequest) -> 
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "GitHub.RepositoryAccessForOrg", method: "Dependabot/RepositoryAccessForOrg", system: "github-api", attributes: [("url.template", .Str("/orgs/{org}/dependabot/repository-access")), ("github.org", .Str(req.org.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("org", distilled.to_value(req.org)), ("page", distilled.told(req.page)), ("per_page", distilled.told(req.per_page))], [], [], []) }
     match move distilled.execute(op, to, call, { f => github.api_match(f) }, { res, mode => repository_access_for_org_link(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail github.api_error(found.id, failure)
@@ -894,6 +915,7 @@ pub fn set_repository_access_default_level(req: SetRepositoryAccessDefaultLevelR
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "GitHub.SetRepositoryAccessDefaultLevel", method: "Dependabot/SetRepositoryAccessDefaultLevel", system: "github-api", attributes: [("url.template", .Str("/orgs/{org}/dependabot/repository-access/default-level")), ("github.org", .Str(req.org.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("org", distilled.to_value(req.org))], [], [], []) }
     match move distilled.execute(op, to, call, { f => github.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail github.api_error(found.id, failure)
@@ -922,6 +944,7 @@ pub fn set_repository_access_default_level_for_enterprise(req: SetRepositoryAcce
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "GitHub.SetRepositoryAccessDefaultLevelForEnterprise", method: "Dependabot/SetRepositoryAccessDefaultLevelForEnterprise", system: "github-api", attributes: [("url.template", .Str("/enterprises/{enterprise}/dependabot/repository-access/default-level")), ("github.enterprise", .Str(req.enterprise.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("enterprise", distilled.to_value(req.enterprise))], [], [], []) }
     match move distilled.execute(op, to, call, { f => github.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail github.api_error(found.id, failure)
@@ -957,6 +980,7 @@ pub fn set_repository_runner_settings(req: SetRepositoryRunnerSettingsRequest) -
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "GitHub.SetRepositoryRunnerSettings", method: "Dependabot/SetRepositoryRunnerSettings", system: "github-api", attributes: [("url.template", .Str("/repos/{owner}/{repo}/dependabot/runner-settings")), ("github.owner", .Str(req.owner.clone())), ("github.repo", .Str(req.repo.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("owner", distilled.to_value(req.owner)), ("repo", distilled.to_value(req.repo))], [], [], []) }
     match move distilled.execute(op, to, call, { f => github.api_match(f) }, { res, mode => distilled.json_body<DependabotRunnerSettings>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail github.api_error(found.id, failure)
@@ -986,6 +1010,7 @@ pub fn set_selected_repos_for_org_secret(req: SetSelectedReposForOrgSecretReques
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "GitHub.SetSelectedReposForOrgSecret", method: "Dependabot/SetSelectedReposForOrgSecret", system: "github-api", attributes: [("url.template", .Str("/orgs/{org}/dependabot/secrets/{secret_name}/repositories")), ("github.org", .Str(req.org.clone())), ("github.secret_name", .Str(req.secret_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("org", distilled.to_value(req.org)), ("secret_name", distilled.to_value(req.secret_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => github.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail github.api_error(found.id, failure)
@@ -1010,6 +1035,7 @@ pub fn trigger_multi_ecosystem_group_update(req: TriggerMultiEcosystemGroupUpdat
     distilled.push_label(mut target, "group_name", req.group_name)?
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "GitHub.TriggerMultiEcosystemGroupUpdate", method: "Dependabot/TriggerMultiEcosystemGroupUpdate", system: "github-api", attributes: [("url.template", .Str("/repos/{owner}/{repo}/dependabot/updates/multi-ecosystem-groups/{group_name}")), ("github.owner", .Str(req.owner.clone())), ("github.repo", .Str(req.repo.clone())), ("github.group_name", .Str(req.group_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("owner", distilled.to_value(req.owner)), ("repo", distilled.to_value(req.repo)), ("group_name", distilled.to_value(req.group_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => github.api_match(f) }, { res, mode => distilled.json_body<DependabotMultiEcosystemGroupUpdate>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail github.api_error(found.id, failure)
@@ -1044,6 +1070,7 @@ pub fn trigger_version_update(req: TriggerVersionUpdateRequest) -> DependabotUpd
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "GitHub.TriggerVersionUpdate", method: "Dependabot/TriggerVersionUpdate", system: "github-api", attributes: [("url.template", .Str("/repos/{owner}/{repo}/dependabot/updates")), ("github.owner", .Str(req.owner.clone())), ("github.repo", .Str(req.repo.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("owner", distilled.to_value(req.owner)), ("repo", distilled.to_value(req.repo))], [], [], []) }
     match move distilled.execute(op, to, call, { f => github.api_match(f) }, { res, mode => distilled.json_body<DependabotUpdateJob>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail github.api_error(found.id, failure)
@@ -1080,6 +1107,7 @@ pub fn update_alert(req: UpdateAlertRequest) -> DependabotAlert
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/repos/{owner}/{repo}/dependabot/alerts/{alert_number}")), ("github.owner", .Str(req.owner.clone())), ("github.repo", .Str(req.repo.clone()))]
     distilled.set_fact(mut facts, "github.alert_number", .Int(req.alert_number))
     let op = described(distilled.Operation { name: "GitHub.UpdateAlert", method: "Dependabot/UpdateAlert", system: "github-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("owner", distilled.to_value(req.owner)), ("repo", distilled.to_value(req.repo)), ("alert_number", distilled.to_value(req.alert_number))], [], [], []) }
     match move distilled.execute(op, to, call, { f => github.api_match(f) }, { res, mode => distilled.json_body<DependabotAlert>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail github.api_error(found.id, failure)
@@ -1107,6 +1135,7 @@ pub fn update_repository_access_for_enterprise(req: UpdateRepositoryAccessForEnt
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "GitHub.UpdateRepositoryAccessForEnterprise", method: "Dependabot/UpdateRepositoryAccessForEnterprise", system: "github-api", attributes: [("url.template", .Str("/enterprises/{enterprise}/dependabot/repository-access")), ("github.enterprise", .Str(req.enterprise.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("enterprise", distilled.to_value(req.enterprise))], [], [], []) }
     match move distilled.execute(op, to, call, { f => github.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail github.api_error(found.id, failure)
@@ -1136,6 +1165,7 @@ pub fn update_repository_access_for_org(req: UpdateRepositoryAccessForOrgRequest
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "GitHub.UpdateRepositoryAccessForOrg", method: "Dependabot/UpdateRepositoryAccessForOrg", system: "github-api", attributes: [("url.template", .Str("/orgs/{org}/dependabot/repository-access")), ("github.org", .Str(req.org.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("org", distilled.to_value(req.org))], [], [], []) }
     match move distilled.execute(op, to, call, { f => github.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail github.api_error(found.id, failure)

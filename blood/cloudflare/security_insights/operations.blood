@@ -26,6 +26,7 @@ pub fn dismiss_insight_for_account(req: DismissInsightForAccountRequest) -> Dism
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Cloudflare.DismissInsightForAccount", method: "SecurityInsights/DismissInsightForAccount", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/security-center/insights/{issue_id}/dismiss")), ("cloudflare.account_id", .Str(req.account_id.clone())), ("cloudflare.issue_id", .Str(req.issue_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("issue_id", distilled.to_value(req.issue_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<DismissInsightForAccountResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -51,6 +52,7 @@ pub fn dismiss_insight_for_zone(req: DismissInsightForZoneRequest) -> DismissIns
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Cloudflare.DismissInsightForZone", method: "SecurityInsights/DismissInsightForZone", system: "cloudflare-api", attributes: [("url.template", .Str("/zones/{zone_id}/security-center/insights/{issue_id}/dismiss")), ("cloudflare.zone_id", .Str(req.zone_id.clone())), ("cloudflare.issue_id", .Str(req.issue_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("zone_id", distilled.to_value(req.zone_id)), ("issue_id", distilled.to_value(req.issue_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<DismissInsightForZoneResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -78,6 +80,7 @@ pub fn edit_insight_classification_for_account(req: EditInsightClassificationFor
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Cloudflare.EditInsightClassificationForAccount", method: "SecurityInsights/EditInsightClassificationForAccount", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/security-center/insights/{issue_id}/classification")), ("cloudflare.account_id", .Str(req.account_id.clone())), ("cloudflare.issue_id", .Str(req.issue_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("issue_id", distilled.to_value(req.issue_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<EditInsightClassificationForAccountResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -106,6 +109,7 @@ pub fn edit_insight_classification_for_zone(req: EditInsightClassificationForZon
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Cloudflare.EditInsightClassificationForZone", method: "SecurityInsights/EditInsightClassificationForZone", system: "cloudflare-api", attributes: [("url.template", .Str("/zones/{zone_id}/security-center/insights/{issue_id}/classification")), ("cloudflare.zone_id", .Str(req.zone_id.clone())), ("cloudflare.issue_id", .Str(req.issue_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("zone_id", distilled.to_value(req.zone_id)), ("issue_id", distilled.to_value(req.issue_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<EditInsightClassificationForZoneResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -126,6 +130,7 @@ pub fn get_context(req: GetContextRequest) -> Option<Map<str, std.json.Value>>
     target.push("/context")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudflare.GetContext", method: "SecurityInsights/GetContext", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/security-center/insights/{issue_id}/context")), ("cloudflare.account_id", .Str(req.account_id.clone())), ("cloudflare.issue_id", .Str(req.issue_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("issue_id", distilled.to_value(req.issue_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<Option<Map<str, std.json.Value>>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -179,6 +184,7 @@ pub fn get_insight_counts_by_class_for_account(req: GetInsightCountsByClassForAc
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudflare.GetInsightCountsByClassForAccount", method: "SecurityInsights/GetInsightCountsByClassForAccount", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/security-center/insights/class")), ("cloudflare.account_id", .Str(req.account_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("dismissed", distilled.told(req.dismissed)), ("issue_class", distilled.told(req.issue_class)), ("issue_type", distilled.told(req.issue_type)), ("product", distilled.told(req.product)), ("source", distilled.told(req.source)), ("severity", distilled.told(req.severity)), ("subject", distilled.told(req.subject)), ("issue_class~neq", distilled.told(req.issue_class_neq)), ("issue_type~neq", distilled.told(req.issue_type_neq)), ("product~neq", distilled.told(req.product_neq)), ("severity~neq", distilled.told(req.severity_neq)), ("subject~neq", distilled.told(req.subject_neq))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<Option<Vec<GetInsightCountsByClassForAccountResponseResultItem>>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -232,6 +238,7 @@ pub fn get_insight_counts_by_class_for_zone(req: GetInsightCountsByClassForZoneR
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudflare.GetInsightCountsByClassForZone", method: "SecurityInsights/GetInsightCountsByClassForZone", system: "cloudflare-api", attributes: [("url.template", .Str("/zones/{zone_id}/security-center/insights/class")), ("cloudflare.zone_id", .Str(req.zone_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("zone_id", distilled.to_value(req.zone_id)), ("dismissed", distilled.told(req.dismissed)), ("issue_class", distilled.told(req.issue_class)), ("issue_type", distilled.told(req.issue_type)), ("product", distilled.told(req.product)), ("source", distilled.told(req.source)), ("severity", distilled.told(req.severity)), ("subject", distilled.told(req.subject)), ("issue_class~neq", distilled.told(req.issue_class_neq)), ("issue_type~neq", distilled.told(req.issue_type_neq)), ("product~neq", distilled.told(req.product_neq)), ("severity~neq", distilled.told(req.severity_neq)), ("subject~neq", distilled.told(req.subject_neq))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<Option<Vec<GetInsightCountsByClassForZoneResponseResultItem>>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -285,6 +292,7 @@ pub fn get_insight_counts_by_severity_for_account(req: GetInsightCountsBySeverit
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudflare.GetInsightCountsBySeverityForAccount", method: "SecurityInsights/GetInsightCountsBySeverityForAccount", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/security-center/insights/severity")), ("cloudflare.account_id", .Str(req.account_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("dismissed", distilled.told(req.dismissed)), ("issue_class", distilled.told(req.issue_class)), ("issue_type", distilled.told(req.issue_type)), ("product", distilled.told(req.product)), ("source", distilled.told(req.source)), ("severity", distilled.told(req.severity)), ("subject", distilled.told(req.subject)), ("issue_class~neq", distilled.told(req.issue_class_neq)), ("issue_type~neq", distilled.told(req.issue_type_neq)), ("product~neq", distilled.told(req.product_neq)), ("severity~neq", distilled.told(req.severity_neq)), ("subject~neq", distilled.told(req.subject_neq))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<Option<Vec<GetInsightCountsBySeverityForAccountResponseResultItem>>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -338,6 +346,7 @@ pub fn get_insight_counts_by_severity_for_zone(req: GetInsightCountsBySeverityFo
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudflare.GetInsightCountsBySeverityForZone", method: "SecurityInsights/GetInsightCountsBySeverityForZone", system: "cloudflare-api", attributes: [("url.template", .Str("/zones/{zone_id}/security-center/insights/severity")), ("cloudflare.zone_id", .Str(req.zone_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("zone_id", distilled.to_value(req.zone_id)), ("dismissed", distilled.told(req.dismissed)), ("issue_class", distilled.told(req.issue_class)), ("issue_type", distilled.told(req.issue_type)), ("product", distilled.told(req.product)), ("source", distilled.told(req.source)), ("severity", distilled.told(req.severity)), ("subject", distilled.told(req.subject)), ("issue_class~neq", distilled.told(req.issue_class_neq)), ("issue_type~neq", distilled.told(req.issue_type_neq)), ("product~neq", distilled.told(req.product_neq)), ("severity~neq", distilled.told(req.severity_neq)), ("subject~neq", distilled.told(req.subject_neq))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<Option<Vec<GetInsightCountsBySeverityForZoneResponseResultItem>>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -391,6 +400,7 @@ pub fn get_insight_counts_by_type_for_account(req: GetInsightCountsByTypeForAcco
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudflare.GetInsightCountsByTypeForAccount", method: "SecurityInsights/GetInsightCountsByTypeForAccount", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/security-center/insights/type")), ("cloudflare.account_id", .Str(req.account_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("dismissed", distilled.told(req.dismissed)), ("issue_class", distilled.told(req.issue_class)), ("issue_type", distilled.told(req.issue_type)), ("product", distilled.told(req.product)), ("source", distilled.told(req.source)), ("severity", distilled.told(req.severity)), ("subject", distilled.told(req.subject)), ("issue_class~neq", distilled.told(req.issue_class_neq)), ("issue_type~neq", distilled.told(req.issue_type_neq)), ("product~neq", distilled.told(req.product_neq)), ("severity~neq", distilled.told(req.severity_neq)), ("subject~neq", distilled.told(req.subject_neq))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<Option<Vec<GetInsightCountsByTypeForAccountResponseResultItem>>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -444,6 +454,7 @@ pub fn get_insight_counts_by_type_for_zone(req: GetInsightCountsByTypeForZoneReq
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudflare.GetInsightCountsByTypeForZone", method: "SecurityInsights/GetInsightCountsByTypeForZone", system: "cloudflare-api", attributes: [("url.template", .Str("/zones/{zone_id}/security-center/insights/type")), ("cloudflare.zone_id", .Str(req.zone_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("zone_id", distilled.to_value(req.zone_id)), ("dismissed", distilled.told(req.dismissed)), ("issue_class", distilled.told(req.issue_class)), ("issue_type", distilled.told(req.issue_type)), ("product", distilled.told(req.product)), ("source", distilled.told(req.source)), ("severity", distilled.told(req.severity)), ("subject", distilled.told(req.subject)), ("issue_class~neq", distilled.told(req.issue_class_neq)), ("issue_type~neq", distilled.told(req.issue_type_neq)), ("product~neq", distilled.told(req.product_neq)), ("severity~neq", distilled.told(req.severity_neq)), ("subject~neq", distilled.told(req.subject_neq))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<Option<Vec<GetInsightCountsByTypeForZoneResponseResultItem>>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -461,6 +472,7 @@ pub fn get_state(req: GetStateRequest) -> GetStateResponse
     target.push("/security-center/state")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudflare.GetState", method: "SecurityInsights/GetState", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/security-center/state")), ("cloudflare.account_id", .Str(req.account_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<GetStateResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -502,6 +514,7 @@ priv fn list_insight_audit_logs_for_account_linked(req: ListInsightAuditLogsForA
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudflare.ListInsightAuditLogsForAccount", method: "SecurityInsights/ListInsightAuditLogsForAccount", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/security-center/insights/audit-log")), ("cloudflare.account_id", .Str(req.account_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("per_page", distilled.told(req.per_page)), ("cursor", distilled.told(req.cursor)), ("field_changed", distilled.told(req.field_changed)), ("changed_by", distilled.told(req.changed_by)), ("since", distilled.told(req.since)), ("before", distilled.told(req.before)), ("order", distilled.told(req.order))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => list_insight_audit_logs_for_account_link(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -585,6 +598,7 @@ priv fn list_insight_audit_logs_for_zone_linked(req: ListInsightAuditLogsForZone
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudflare.ListInsightAuditLogsForZone", method: "SecurityInsights/ListInsightAuditLogsForZone", system: "cloudflare-api", attributes: [("url.template", .Str("/zones/{zone_id}/security-center/insights/audit-log")), ("cloudflare.zone_id", .Str(req.zone_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("zone_id", distilled.to_value(req.zone_id)), ("per_page", distilled.told(req.per_page)), ("cursor", distilled.told(req.cursor)), ("field_changed", distilled.told(req.field_changed)), ("changed_by", distilled.told(req.changed_by)), ("since", distilled.told(req.since)), ("before", distilled.told(req.before)), ("order", distilled.told(req.order))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => list_insight_audit_logs_for_zone_link(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -670,6 +684,7 @@ priv fn list_insight_issue_audit_logs_for_account_linked(req: ListInsightIssueAu
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudflare.ListInsightIssueAuditLogsForAccount", method: "SecurityInsights/ListInsightIssueAuditLogsForAccount", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/security-center/insights/{issue_id}/audit-log")), ("cloudflare.account_id", .Str(req.account_id.clone())), ("cloudflare.issue_id", .Str(req.issue_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("issue_id", distilled.to_value(req.issue_id)), ("per_page", distilled.told(req.per_page)), ("cursor", distilled.told(req.cursor)), ("field_changed", distilled.told(req.field_changed)), ("changed_by", distilled.told(req.changed_by)), ("since", distilled.told(req.since)), ("before", distilled.told(req.before)), ("order", distilled.told(req.order))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => list_insight_issue_audit_logs_for_account_link(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -755,6 +770,7 @@ priv fn list_insight_issue_audit_logs_for_zone_linked(req: ListInsightIssueAudit
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudflare.ListInsightIssueAuditLogsForZone", method: "SecurityInsights/ListInsightIssueAuditLogsForZone", system: "cloudflare-api", attributes: [("url.template", .Str("/zones/{zone_id}/security-center/insights/{issue_id}/audit-log")), ("cloudflare.zone_id", .Str(req.zone_id.clone())), ("cloudflare.issue_id", .Str(req.issue_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("zone_id", distilled.to_value(req.zone_id)), ("issue_id", distilled.to_value(req.issue_id)), ("per_page", distilled.told(req.per_page)), ("cursor", distilled.told(req.cursor)), ("field_changed", distilled.told(req.field_changed)), ("changed_by", distilled.told(req.changed_by)), ("since", distilled.told(req.since)), ("before", distilled.told(req.before)), ("order", distilled.told(req.order))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => list_insight_issue_audit_logs_for_zone_link(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -816,6 +832,7 @@ pub fn list_insight_scans_for_account(req: ListInsightScansForAccountRequest) ->
     target.push("/security-center/insights/scans")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudflare.ListInsightScansForAccount", method: "SecurityInsights/ListInsightScansForAccount", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/security-center/insights/scans")), ("cloudflare.account_id", .Str(req.account_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<ListInsightScansForAccountResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -836,6 +853,7 @@ pub fn list_insight_scans_for_zone(req: ListInsightScansForZoneRequest) -> ListI
     target.push("/security-center/insights/scans")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudflare.ListInsightScansForZone", method: "SecurityInsights/ListInsightScansForZone", system: "cloudflare-api", attributes: [("url.template", .Str("/zones/{zone_id}/security-center/insights/scans")), ("cloudflare.zone_id", .Str(req.zone_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("zone_id", distilled.to_value(req.zone_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<ListInsightScansForZoneResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -898,6 +916,7 @@ priv fn list_insights_for_account_linked(req: ListInsightsForAccountRequest) -> 
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudflare.ListInsightsForAccount", method: "SecurityInsights/ListInsightsForAccount", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/security-center/insights")), ("cloudflare.account_id", .Str(req.account_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("dismissed", distilled.told(req.dismissed)), ("issue_class", distilled.told(req.issue_class)), ("issue_type", distilled.told(req.issue_type)), ("product", distilled.told(req.product)), ("source", distilled.told(req.source)), ("severity", distilled.told(req.severity)), ("subject", distilled.told(req.subject)), ("issue_class~neq", distilled.told(req.issue_class_neq)), ("issue_type~neq", distilled.told(req.issue_type_neq)), ("product~neq", distilled.told(req.product_neq)), ("severity~neq", distilled.told(req.severity_neq)), ("subject~neq", distilled.told(req.subject_neq)), ("page", distilled.told(req.page)), ("per_page", distilled.told(req.per_page))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => list_insights_for_account_link(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -984,6 +1003,7 @@ priv fn list_insights_for_zone_linked(req: ListInsightsForZoneRequest) -> (ListI
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudflare.ListInsightsForZone", method: "SecurityInsights/ListInsightsForZone", system: "cloudflare-api", attributes: [("url.template", .Str("/zones/{zone_id}/security-center/insights")), ("cloudflare.zone_id", .Str(req.zone_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("zone_id", distilled.to_value(req.zone_id)), ("dismissed", distilled.told(req.dismissed)), ("issue_class", distilled.told(req.issue_class)), ("issue_type", distilled.told(req.issue_type)), ("product", distilled.told(req.product)), ("source", distilled.told(req.source)), ("severity", distilled.told(req.severity)), ("subject", distilled.told(req.subject)), ("issue_class~neq", distilled.told(req.issue_class_neq)), ("issue_type~neq", distilled.told(req.issue_type_neq)), ("product~neq", distilled.told(req.product_neq)), ("severity~neq", distilled.told(req.severity_neq)), ("subject~neq", distilled.told(req.subject_neq)), ("page", distilled.told(req.page)), ("per_page", distilled.told(req.per_page))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => list_insights_for_zone_link(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -1029,6 +1049,7 @@ pub fn start_insight_scan_for_account(req: StartInsightScanForAccountRequest) ->
     let content = if data.len() == 0 { http.ClientBody.Json { data: "{}" } } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Cloudflare.StartInsightScanForAccount", method: "SecurityInsights/StartInsightScanForAccount", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/security-center/insights/scans")), ("cloudflare.account_id", .Str(req.account_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<StartInsightScanForAccountResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -1049,6 +1070,7 @@ pub fn start_insight_scan_for_zone(req: StartInsightScanForZoneRequest) -> Start
     let content = if data.len() == 0 { http.ClientBody.Json { data: "{}" } } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Cloudflare.StartInsightScanForZone", method: "SecurityInsights/StartInsightScanForZone", system: "cloudflare-api", attributes: [("url.template", .Str("/zones/{zone_id}/security-center/insights/scans")), ("cloudflare.zone_id", .Str(req.zone_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("zone_id", distilled.to_value(req.zone_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<StartInsightScanForZoneResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -1072,6 +1094,7 @@ pub fn update_state(req: UpdateStateRequest) -> UpdateStateResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Cloudflare.UpdateState", method: "SecurityInsights/UpdateState", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/security-center/state")), ("cloudflare.account_id", .Str(req.account_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<UpdateStateResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)

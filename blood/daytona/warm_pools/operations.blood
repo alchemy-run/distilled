@@ -33,6 +33,7 @@ pub fn create_warm_pool(req: CreateWarmPoolRequest) -> WarmPool
     }
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "Daytona.CreateWarmPool", method: "WarmPools/CreateWarmPool", system: "daytona-api", attributes: [("url.template", .Str("/warm-pools"))] })
+    if distilled.Telemetry.verbose() { op.tell([("X-Daytona-Organization-ID", distilled.told(req.x_daytona_organization_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_warm_pool_match(f) }, { res, mode => distilled.json_body<WarmPool>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -62,6 +63,7 @@ pub fn delete_warm_pool(req: DeleteWarmPoolRequest) -> ()
     }
     let call = distilled.Call { method: http.Method.Delete, target, headers }
     let op = described(distilled.Operation { name: "Daytona.DeleteWarmPool", method: "WarmPools/DeleteWarmPool", system: "daytona-api", attributes: [("url.template", .Str("/warm-pools/{id}")), ("daytona.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("X-Daytona-Organization-ID", distilled.told(req.x_daytona_organization_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_warm_pool_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -89,6 +91,7 @@ pub fn list_warm_pools(req: ListWarmPoolsRequest) -> Vec<WarmPool>
     }
     let call = distilled.Call { method: http.Method.Get, target, headers }
     let op = described(distilled.Operation { name: "Daytona.ListWarmPools", method: "WarmPools/ListWarmPools", system: "daytona-api", attributes: [("url.template", .Str("/warm-pools"))] })
+    if distilled.Telemetry.verbose() { op.tell([("X-Daytona-Organization-ID", distilled.told(req.x_daytona_organization_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_warm_pools_match(f) }, { res, mode => distilled.json_body<Vec<WarmPool>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -123,6 +126,7 @@ pub fn update_warm_pool(req: UpdateWarmPoolRequest) -> WarmPool
     }
     let call = distilled.Call { method: http.Method.Patch, target, headers, body: content }
     let op = described(distilled.Operation { name: "Daytona.UpdateWarmPool", method: "WarmPools/UpdateWarmPool", system: "daytona-api", attributes: [("url.template", .Str("/warm-pools/{id}")), ("daytona.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("X-Daytona-Organization-ID", distilled.told(req.x_daytona_organization_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_warm_pool_match(f) }, { res, mode => distilled.json_body<WarmPool>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

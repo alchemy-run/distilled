@@ -36,6 +36,7 @@ pub fn generate_access_token_projects_service_accounts(req: GenerateAccessTokenP
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Iamcredentials.GenerateAccessTokenProjectsServiceAccounts", method: "iamcredentials/GenerateAccessTokenProjectsServiceAccounts", system: "gcp-api", attributes: [("gcp.client.service", .Str("iamcredentials")), ("url.template", .Str("v1/{+name}:generateAccessToken")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], ["accessToken"], []) }
     match move distilled.execute(op, to, call, { f => generate_access_token_projects_service_accounts_match(f) }, { res, mode => distilled.json_body<GenerateAccessTokenResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -78,6 +79,7 @@ pub fn generate_id_token_projects_service_accounts(req: GenerateIdTokenProjectsS
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Iamcredentials.GenerateIdTokenProjectsServiceAccounts", method: "iamcredentials/GenerateIdTokenProjectsServiceAccounts", system: "gcp-api", attributes: [("gcp.client.service", .Str("iamcredentials")), ("url.template", .Str("v1/{+name}:generateIdToken")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], ["token"], []) }
     match move distilled.execute(op, to, call, { f => generate_id_token_projects_service_accounts_match(f) }, { res, mode => distilled.json_body<GenerateIdTokenResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -109,6 +111,7 @@ pub fn get_allowed_locations_locations_workforce_pools(req: GetAllowedLocationsL
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Iamcredentials.GetAllowedLocationsLocationsWorkforcePools", method: "iamcredentials/GetAllowedLocationsLocationsWorkforcePools", system: "gcp-api", attributes: [("gcp.client.service", .Str("iamcredentials")), ("url.template", .Str("v1/{+name}/allowedLocations")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_allowed_locations_locations_workforce_pools_match(f) }, { res, mode => distilled.json_body<WorkforcePoolAllowedLocations>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -138,6 +141,7 @@ pub fn get_allowed_locations_projects_locations_workload_identity_pools(req: Get
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Iamcredentials.GetAllowedLocationsProjectsLocationsWorkloadIdentityPools", method: "iamcredentials/GetAllowedLocationsProjectsLocationsWorkloadIdentityPools", system: "gcp-api", attributes: [("gcp.client.service", .Str("iamcredentials")), ("url.template", .Str("v1/{+name}/allowedLocations")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_allowed_locations_projects_locations_workload_identity_pools_match(f) }, { res, mode => distilled.json_body<WorkloadIdentityPoolAllowedLocations>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -167,6 +171,7 @@ pub fn get_allowed_locations_projects_service_accounts(req: GetAllowedLocationsP
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Iamcredentials.GetAllowedLocationsProjectsServiceAccounts", method: "iamcredentials/GetAllowedLocationsProjectsServiceAccounts", system: "gcp-api", attributes: [("gcp.client.service", .Str("iamcredentials")), ("url.template", .Str("v1/{+name}/allowedLocations")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_allowed_locations_projects_service_accounts_match(f) }, { res, mode => distilled.json_body<ServiceAccountAllowedLocations>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -205,6 +210,7 @@ pub fn sign_blob_projects_service_accounts(req: SignBlobProjectsServiceAccountsR
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Iamcredentials.SignBlobProjectsServiceAccounts", method: "iamcredentials/SignBlobProjectsServiceAccounts", system: "gcp-api", attributes: [("gcp.client.service", .Str("iamcredentials")), ("url.template", .Str("v1/{+name}:signBlob")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => sign_blob_projects_service_accounts_match(f) }, { res, mode => distilled.json_body<SignBlobResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -245,6 +251,7 @@ pub fn sign_jwt_projects_service_accounts(req: SignJwtProjectsServiceAccountsReq
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Iamcredentials.SignJwtProjectsServiceAccounts", method: "iamcredentials/SignJwtProjectsServiceAccounts", system: "gcp-api", attributes: [("gcp.client.service", .Str("iamcredentials")), ("url.template", .Str("v1/{+name}:signJwt")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => sign_jwt_projects_service_accounts_match(f) }, { res, mode => distilled.json_body<SignJwtResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

@@ -28,6 +28,7 @@ pub fn create_thread(req: CreateThreadRequest) -> CreateThreadResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "YandexCloud.CreateThread", method: "ThreadService/CreateThread", system: "yandex-cloud-api", attributes: [("url.template", .Str("/assistants/v1/threads"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<CreateThreadResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)
@@ -43,6 +44,7 @@ pub fn delete_thread(req: DeleteThreadRequest) -> ()
     distilled.push_label(mut target, "threadId", req.thread_id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "YandexCloud.DeleteThread", method: "ThreadService/DeleteThread", system: "yandex-cloud-api", attributes: [("url.template", .Str("/assistants/v1/threads/{threadId}")), ("yandex_cloud.thread_id", .Str(req.thread_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("threadId", distilled.to_value(req.thread_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)
@@ -58,6 +60,7 @@ pub fn get_thread(req: GetThreadRequest) -> GetThreadResponse
     distilled.push_label(mut target, "threadId", req.thread_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "YandexCloud.GetThread", method: "ThreadService/GetThread", system: "yandex-cloud-api", attributes: [("url.template", .Str("/assistants/v1/threads/{threadId}")), ("yandex_cloud.thread_id", .Str(req.thread_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("threadId", distilled.to_value(req.thread_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<GetThreadResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)
@@ -81,6 +84,7 @@ pub fn list_threads(req: ListThreadsRequest) -> ListThreadsResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "YandexCloud.ListThreads", method: "ThreadService/ListThreads", system: "yandex-cloud-api", attributes: [("url.template", .Str("/assistants/v1/threads"))] })
+    if distilled.Telemetry.verbose() { op.tell([("folderId", distilled.told(req.folder_id)), ("pageSize", distilled.told(req.page_size)), ("pageToken", distilled.told(req.page_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<ListThreadsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)
@@ -141,6 +145,7 @@ pub fn update_thread(req: UpdateThreadRequest) -> UpdateThreadResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "YandexCloud.UpdateThread", method: "ThreadService/UpdateThread", system: "yandex-cloud-api", attributes: [("url.template", .Str("/assistants/v1/threads/{threadId}")), ("yandex_cloud.thread_id", .Str(req.thread_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("threadId", distilled.to_value(req.thread_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<UpdateThreadResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)

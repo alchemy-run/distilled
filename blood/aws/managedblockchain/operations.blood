@@ -41,6 +41,7 @@ pub fn create_accessor(req: CreateAccessorInput) -> CreateAccessorOutput
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ManagedBlockchain.CreateAccessor", method: "ManagedBlockchain/CreateAccessor", system: "aws-api", attributes: [("url.template", .Str("/accessors"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_accessor_match(f) }, { res, mode => distilled.json_body<CreateAccessorOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -92,6 +93,7 @@ pub fn create_member(req: CreateMemberInput) -> CreateMemberOutput
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ManagedBlockchain.CreateMember", method: "ManagedBlockchain/CreateMember", system: "aws-api", attributes: [("url.template", .Str("/networks/{NetworkId}/members"))] })
+    if distilled.Telemetry.verbose() { op.tell([("NetworkId", distilled.to_value(req.network_id))], ["AdminPassword"], [], []) }
     match move distilled.execute(op, to, call, { f => create_member_match(f) }, { res, mode => distilled.json_body<CreateMemberOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -147,6 +149,7 @@ pub fn create_network(req: CreateNetworkInput) -> CreateNetworkOutput
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ManagedBlockchain.CreateNetwork", method: "ManagedBlockchain/CreateNetwork", system: "aws-api", attributes: [("url.template", .Str("/networks"))] })
+    if distilled.Telemetry.verbose() { op.tell([], ["AdminPassword"], [], []) }
     match move distilled.execute(op, to, call, { f => create_network_match(f) }, { res, mode => distilled.json_body<CreateNetworkOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -199,6 +202,7 @@ pub fn create_node(req: CreateNodeInput) -> CreateNodeOutput
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ManagedBlockchain.CreateNode", method: "ManagedBlockchain/CreateNode", system: "aws-api", attributes: [("url.template", .Str("/networks/{NetworkId}/nodes"))] })
+    if distilled.Telemetry.verbose() { op.tell([("NetworkId", distilled.to_value(req.network_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_node_match(f) }, { res, mode => distilled.json_body<CreateNodeOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -255,6 +259,7 @@ pub fn create_proposal(req: CreateProposalInput) -> CreateProposalOutput
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ManagedBlockchain.CreateProposal", method: "ManagedBlockchain/CreateProposal", system: "aws-api", attributes: [("url.template", .Str("/networks/{NetworkId}/proposals"))] })
+    if distilled.Telemetry.verbose() { op.tell([("NetworkId", distilled.to_value(req.network_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_proposal_match(f) }, { res, mode => distilled.json_body<CreateProposalOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -300,6 +305,7 @@ pub fn delete_accessor(req: DeleteAccessorInput) -> ()
     distilled.push_label(mut target, "AccessorId", req.accessor_id)?
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "ManagedBlockchain.DeleteAccessor", method: "ManagedBlockchain/DeleteAccessor", system: "aws-api", attributes: [("url.template", .Str("/accessors/{AccessorId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("AccessorId", distilled.to_value(req.accessor_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_accessor_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -347,6 +353,7 @@ pub fn delete_member(req: DeleteMemberInput) -> ()
     distilled.push_label(mut target, "MemberId", req.member_id)?
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "ManagedBlockchain.DeleteMember", method: "ManagedBlockchain/DeleteMember", system: "aws-api", attributes: [("url.template", .Str("/networks/{NetworkId}/members/{MemberId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("NetworkId", distilled.to_value(req.network_id)), ("MemberId", distilled.to_value(req.member_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_member_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -393,6 +400,7 @@ pub fn delete_node(req: DeleteNodeInput) -> ()
     }
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "ManagedBlockchain.DeleteNode", method: "ManagedBlockchain/DeleteNode", system: "aws-api", attributes: [("url.template", .Str("/networks/{NetworkId}/nodes/{NodeId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("NetworkId", distilled.to_value(req.network_id)), ("memberId", distilled.told(req.member_id)), ("NodeId", distilled.to_value(req.node_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_node_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -432,6 +440,7 @@ pub fn get_accessor(req: GetAccessorInput) -> GetAccessorOutput
     distilled.push_label(mut target, "AccessorId", req.accessor_id)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "ManagedBlockchain.GetAccessor", method: "ManagedBlockchain/GetAccessor", system: "aws-api", attributes: [("url.template", .Str("/accessors/{AccessorId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("AccessorId", distilled.to_value(req.accessor_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_accessor_match(f) }, { res, mode => distilled.json_body<GetAccessorOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -471,6 +480,7 @@ pub fn get_member(req: GetMemberInput) -> GetMemberOutput
     distilled.push_label(mut target, "MemberId", req.member_id)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "ManagedBlockchain.GetMember", method: "ManagedBlockchain/GetMember", system: "aws-api", attributes: [("url.template", .Str("/networks/{NetworkId}/members/{MemberId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("NetworkId", distilled.to_value(req.network_id)), ("MemberId", distilled.to_value(req.member_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_member_match(f) }, { res, mode => distilled.json_body<GetMemberOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -509,6 +519,7 @@ pub fn get_network(req: GetNetworkInput) -> GetNetworkOutput
     distilled.push_label(mut target, "NetworkId", req.network_id)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "ManagedBlockchain.GetNetwork", method: "ManagedBlockchain/GetNetwork", system: "aws-api", attributes: [("url.template", .Str("/networks/{NetworkId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("NetworkId", distilled.to_value(req.network_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_network_match(f) }, { res, mode => distilled.json_body<GetNetworkOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -552,6 +563,7 @@ pub fn get_node(req: GetNodeInput) -> GetNodeOutput
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "ManagedBlockchain.GetNode", method: "ManagedBlockchain/GetNode", system: "aws-api", attributes: [("url.template", .Str("/networks/{NetworkId}/nodes/{NodeId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("NetworkId", distilled.to_value(req.network_id)), ("memberId", distilled.told(req.member_id)), ("NodeId", distilled.to_value(req.node_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_node_match(f) }, { res, mode => distilled.json_body<GetNodeOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -591,6 +603,7 @@ pub fn get_proposal(req: GetProposalInput) -> GetProposalOutput
     distilled.push_label(mut target, "ProposalId", req.proposal_id)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "ManagedBlockchain.GetProposal", method: "ManagedBlockchain/GetProposal", system: "aws-api", attributes: [("url.template", .Str("/networks/{NetworkId}/proposals/{ProposalId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("NetworkId", distilled.to_value(req.network_id)), ("ProposalId", distilled.to_value(req.proposal_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_proposal_match(f) }, { res, mode => distilled.json_body<GetProposalOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -635,6 +648,7 @@ pub fn list_accessors(req: ListAccessorsInput) -> ListAccessorsOutput
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "ManagedBlockchain.ListAccessors", method: "ManagedBlockchain/ListAccessors", system: "aws-api", attributes: [("url.template", .Str("/accessors"))] })
+    if distilled.Telemetry.verbose() { op.tell([("maxResults", distilled.told(req.max_results)), ("nextToken", distilled.told(req.next_token)), ("networkType", distilled.told(req.network_type))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_accessors_match(f) }, { res, mode => distilled.json_body<ListAccessorsOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -711,6 +725,7 @@ pub fn list_invitations(req: ListInvitationsInput) -> ListInvitationsOutput
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "ManagedBlockchain.ListInvitations", method: "ManagedBlockchain/ListInvitations", system: "aws-api", attributes: [("url.template", .Str("/invitations"))] })
+    if distilled.Telemetry.verbose() { op.tell([("maxResults", distilled.told(req.max_results)), ("nextToken", distilled.told(req.next_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_invitations_match(f) }, { res, mode => distilled.json_body<ListInvitationsOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -780,6 +795,7 @@ pub fn list_members(req: ListMembersInput) -> ListMembersOutput
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "ManagedBlockchain.ListMembers", method: "ManagedBlockchain/ListMembers", system: "aws-api", attributes: [("url.template", .Str("/networks/{NetworkId}/members"))] })
+    if distilled.Telemetry.verbose() { op.tell([("NetworkId", distilled.to_value(req.network_id)), ("name", distilled.told(req.name)), ("status", distilled.told(req.status)), ("isOwned", distilled.told(req.is_owned)), ("maxResults", distilled.told(req.max_results)), ("nextToken", distilled.told(req.next_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_members_match(f) }, { res, mode => distilled.json_body<ListMembersOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -845,6 +861,7 @@ pub fn list_networks(req: ListNetworksInput) -> ListNetworksOutput
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "ManagedBlockchain.ListNetworks", method: "ManagedBlockchain/ListNetworks", system: "aws-api", attributes: [("url.template", .Str("/networks"))] })
+    if distilled.Telemetry.verbose() { op.tell([("name", distilled.told(req.name)), ("framework", distilled.told(req.framework)), ("status", distilled.told(req.status)), ("maxResults", distilled.told(req.max_results)), ("nextToken", distilled.told(req.next_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_networks_match(f) }, { res, mode => distilled.json_body<ListNetworksOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -909,6 +926,7 @@ pub fn list_nodes(req: ListNodesInput) -> ListNodesOutput
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "ManagedBlockchain.ListNodes", method: "ManagedBlockchain/ListNodes", system: "aws-api", attributes: [("url.template", .Str("/networks/{NetworkId}/nodes"))] })
+    if distilled.Telemetry.verbose() { op.tell([("NetworkId", distilled.to_value(req.network_id)), ("memberId", distilled.told(req.member_id)), ("status", distilled.told(req.status)), ("maxResults", distilled.told(req.max_results)), ("nextToken", distilled.told(req.next_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_nodes_match(f) }, { res, mode => distilled.json_body<ListNodesOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -968,6 +986,7 @@ pub fn list_proposals(req: ListProposalsInput) -> ListProposalsOutput
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "ManagedBlockchain.ListProposals", method: "ManagedBlockchain/ListProposals", system: "aws-api", attributes: [("url.template", .Str("/networks/{NetworkId}/proposals"))] })
+    if distilled.Telemetry.verbose() { op.tell([("NetworkId", distilled.to_value(req.network_id)), ("maxResults", distilled.told(req.max_results)), ("nextToken", distilled.told(req.next_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_proposals_match(f) }, { res, mode => distilled.json_body<ListProposalsOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1030,6 +1049,7 @@ pub fn list_proposal_votes(req: ListProposalVotesInput) -> ListProposalVotesOutp
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "ManagedBlockchain.ListProposalVotes", method: "ManagedBlockchain/ListProposalVotes", system: "aws-api", attributes: [("url.template", .Str("/networks/{NetworkId}/proposals/{ProposalId}/votes"))] })
+    if distilled.Telemetry.verbose() { op.tell([("NetworkId", distilled.to_value(req.network_id)), ("ProposalId", distilled.to_value(req.proposal_id)), ("maxResults", distilled.told(req.max_results)), ("nextToken", distilled.told(req.next_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_proposal_votes_match(f) }, { res, mode => distilled.json_body<ListProposalVotesOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1085,6 +1105,7 @@ pub fn list_tags_for_resource(req: ListTagsForResourceRequest) -> ListTagsForRes
     distilled.push_label(mut target, "ResourceArn", req.resource_arn)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "ManagedBlockchain.ListTagsForResource", method: "ManagedBlockchain/ListTagsForResource", system: "aws-api", attributes: [("url.template", .Str("/tags/{ResourceArn}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("ResourceArn", distilled.to_value(req.resource_arn))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_tags_for_resource_match(f) }, { res, mode => distilled.json_body<ListTagsForResourceResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1123,6 +1144,7 @@ pub fn reject_invitation(req: RejectInvitationInput) -> ()
     distilled.push_label(mut target, "InvitationId", req.invitation_id)?
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "ManagedBlockchain.RejectInvitation", method: "ManagedBlockchain/RejectInvitation", system: "aws-api", attributes: [("url.template", .Str("/invitations/{InvitationId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("InvitationId", distilled.to_value(req.invitation_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => reject_invitation_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1174,6 +1196,7 @@ pub fn tag_resource(req: TagResourceRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ManagedBlockchain.TagResource", method: "ManagedBlockchain/TagResource", system: "aws-api", attributes: [("url.template", .Str("/tags/{ResourceArn}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("ResourceArn", distilled.to_value(req.resource_arn))], [], [], []) }
     match move distilled.execute(op, to, call, { f => tag_resource_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1215,6 +1238,7 @@ pub fn untag_resource(req: UntagResourceRequest) -> ()
     for item in req.tag_keys { distilled.push_query(mut target, "tagKeys", item) }
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "ManagedBlockchain.UntagResource", method: "ManagedBlockchain/UntagResource", system: "aws-api", attributes: [("url.template", .Str("/tags/{ResourceArn}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("ResourceArn", distilled.to_value(req.resource_arn)), ("tagKeys", distilled.to_value(req.tag_keys))], [], [], []) }
     match move distilled.execute(op, to, call, { f => untag_resource_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1260,6 +1284,7 @@ pub fn update_member(req: UpdateMemberInput) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ManagedBlockchain.UpdateMember", method: "ManagedBlockchain/UpdateMember", system: "aws-api", attributes: [("url.template", .Str("/networks/{NetworkId}/members/{MemberId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("NetworkId", distilled.to_value(req.network_id)), ("MemberId", distilled.to_value(req.member_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_member_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1307,6 +1332,7 @@ pub fn update_node(req: UpdateNodeInput) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ManagedBlockchain.UpdateNode", method: "ManagedBlockchain/UpdateNode", system: "aws-api", attributes: [("url.template", .Str("/networks/{NetworkId}/nodes/{NodeId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("NetworkId", distilled.to_value(req.network_id)), ("NodeId", distilled.to_value(req.node_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_node_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1356,6 +1382,7 @@ pub fn vote_on_proposal(req: VoteOnProposalInput) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ManagedBlockchain.VoteOnProposal", method: "ManagedBlockchain/VoteOnProposal", system: "aws-api", attributes: [("url.template", .Str("/networks/{NetworkId}/proposals/{ProposalId}/votes"))] })
+    if distilled.Telemetry.verbose() { op.tell([("NetworkId", distilled.to_value(req.network_id)), ("ProposalId", distilled.to_value(req.proposal_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => vote_on_proposal_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

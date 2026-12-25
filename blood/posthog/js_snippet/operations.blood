@@ -23,6 +23,7 @@ pub fn get_js_snippet_resolve(req: GetJsSnippetResolveRequest) -> Map<str, std.j
     target.push("/js-snippet/resolve/")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "PostHog.GetJsSnippetResolve", method: "JsSnippet/GetJsSnippetResolve", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/js-snippet/resolve/")), ("posthog.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_js_snippet_resolve_match(f) }, { res, mode => distilled.json_body<Map<str, std.json.Value>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -49,6 +50,7 @@ pub fn get_js_snippet_version(req: GetJsSnippetVersionRequest) -> Map<str, std.j
     target.push("/js-snippet/version/")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "PostHog.GetJsSnippetVersion", method: "JsSnippet/GetJsSnippetVersion", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/js-snippet/version/")), ("posthog.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_js_snippet_version_match(f) }, { res, mode => distilled.json_body<Map<str, std.json.Value>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -82,6 +84,7 @@ pub fn update_js_snippet_version_partial(req: UpdateJsSnippetVersionPartialReque
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "PostHog.UpdateJsSnippetVersionPartial", method: "JsSnippet/UpdateJsSnippetVersionPartial", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/js-snippet/version/")), ("posthog.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_js_snippet_version_partial_match(f) }, { res, mode => distilled.json_body<Map<str, std.json.Value>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

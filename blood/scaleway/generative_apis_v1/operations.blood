@@ -33,6 +33,7 @@ pub fn list_consumption_limits(req: ListConsumptionLimitsRequest) -> ListConsump
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Scaleway.ListConsumptionLimits", method: "GenerativeApisV1/ListConsumptionLimits", system: "scaleway-api", attributes: [("url.template", .Str("/generative-apis/v1/consumption-limits"))] })
+    if distilled.Telemetry.verbose() { op.tell([("model_id", distilled.told(req.model_id)), ("order_by", distilled.told(req.order_by)), ("page", distilled.told(req.page)), ("page_size", distilled.told(req.page_size)), ("organization_id", distilled.told(req.organization_id)), ("project_id", distilled.told(req.project_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => scaleway.api_match(f) }, { res, mode => distilled.json_body<ListConsumptionLimitsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail scaleway.api_error(found.id, failure)
@@ -89,6 +90,7 @@ pub fn set_consumption_limits(req: SetConsumptionLimitsRequest) -> ConsumptionLi
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Scaleway.SetConsumptionLimits", method: "GenerativeApisV1/SetConsumptionLimits", system: "scaleway-api", attributes: [("url.template", .Str("/generative-apis/v1/consumption-limits"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => scaleway.api_match(f) }, { res, mode => distilled.json_body<ConsumptionLimitsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail scaleway.api_error(found.id, failure)

@@ -34,6 +34,7 @@ pub fn addmessage_eventticketclass(req: AddmessageEventticketclassRequest) -> Ev
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Walletobjects.AddmessageEventticketclass", method: "walletobjects/AddmessageEventticketclass", system: "gcp-api", attributes: [("gcp.client.service", .Str("walletobjects")), ("url.template", .Str("walletobjects/v1/eventTicketClass/{resourceId}/addMessage")), ("gcp.resource_id", .Str(req.resource_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("resourceId", distilled.to_value(req.resource_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => addmessage_eventticketclass_match(f) }, { res, mode => distilled.json_body<EventTicketClassAddMessageResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -73,6 +74,7 @@ pub fn addmessage_eventticketobject(req: AddmessageEventticketobjectRequest) -> 
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Walletobjects.AddmessageEventticketobject", method: "walletobjects/AddmessageEventticketobject", system: "gcp-api", attributes: [("gcp.client.service", .Str("walletobjects")), ("url.template", .Str("walletobjects/v1/eventTicketObject/{resourceId}/addMessage")), ("gcp.resource_id", .Str(req.resource_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("resourceId", distilled.to_value(req.resource_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => addmessage_eventticketobject_match(f) }, { res, mode => distilled.json_body<EventTicketObjectAddMessageResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -112,6 +114,7 @@ pub fn addmessage_flightclass(req: AddmessageFlightclassRequest) -> FlightClassA
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Walletobjects.AddmessageFlightclass", method: "walletobjects/AddmessageFlightclass", system: "gcp-api", attributes: [("gcp.client.service", .Str("walletobjects")), ("url.template", .Str("walletobjects/v1/flightClass/{resourceId}/addMessage")), ("gcp.resource_id", .Str(req.resource_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("resourceId", distilled.to_value(req.resource_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => addmessage_flightclass_match(f) }, { res, mode => distilled.json_body<FlightClassAddMessageResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -151,6 +154,7 @@ pub fn addmessage_flightobject(req: AddmessageFlightobjectRequest) -> FlightObje
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Walletobjects.AddmessageFlightobject", method: "walletobjects/AddmessageFlightobject", system: "gcp-api", attributes: [("gcp.client.service", .Str("walletobjects")), ("url.template", .Str("walletobjects/v1/flightObject/{resourceId}/addMessage")), ("gcp.resource_id", .Str(req.resource_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("resourceId", distilled.to_value(req.resource_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => addmessage_flightobject_match(f) }, { res, mode => distilled.json_body<FlightObjectAddMessageResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -190,6 +194,7 @@ pub fn addmessage_genericclass(req: AddmessageGenericclassRequest) -> GenericCla
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Walletobjects.AddmessageGenericclass", method: "walletobjects/AddmessageGenericclass", system: "gcp-api", attributes: [("gcp.client.service", .Str("walletobjects")), ("url.template", .Str("walletobjects/v1/genericClass/{resourceId}/addMessage")), ("gcp.resource_id", .Str(req.resource_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("resourceId", distilled.to_value(req.resource_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => addmessage_genericclass_match(f) }, { res, mode => distilled.json_body<GenericClassAddMessageResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -229,6 +234,7 @@ pub fn addmessage_genericobject(req: AddmessageGenericobjectRequest) -> GenericO
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Walletobjects.AddmessageGenericobject", method: "walletobjects/AddmessageGenericobject", system: "gcp-api", attributes: [("gcp.client.service", .Str("walletobjects")), ("url.template", .Str("walletobjects/v1/genericObject/{resourceId}/addMessage")), ("gcp.resource_id", .Str(req.resource_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("resourceId", distilled.to_value(req.resource_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => addmessage_genericobject_match(f) }, { res, mode => distilled.json_body<GenericObjectAddMessageResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -268,6 +274,7 @@ pub fn addmessage_giftcardclass(req: AddmessageGiftcardclassRequest) -> GiftCard
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Walletobjects.AddmessageGiftcardclass", method: "walletobjects/AddmessageGiftcardclass", system: "gcp-api", attributes: [("gcp.client.service", .Str("walletobjects")), ("url.template", .Str("walletobjects/v1/giftCardClass/{resourceId}/addMessage")), ("gcp.resource_id", .Str(req.resource_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("resourceId", distilled.to_value(req.resource_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => addmessage_giftcardclass_match(f) }, { res, mode => distilled.json_body<GiftCardClassAddMessageResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -307,6 +314,7 @@ pub fn addmessage_giftcardobject(req: AddmessageGiftcardobjectRequest) -> GiftCa
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Walletobjects.AddmessageGiftcardobject", method: "walletobjects/AddmessageGiftcardobject", system: "gcp-api", attributes: [("gcp.client.service", .Str("walletobjects")), ("url.template", .Str("walletobjects/v1/giftCardObject/{resourceId}/addMessage")), ("gcp.resource_id", .Str(req.resource_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("resourceId", distilled.to_value(req.resource_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => addmessage_giftcardobject_match(f) }, { res, mode => distilled.json_body<GiftCardObjectAddMessageResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -346,6 +354,7 @@ pub fn addmessage_loyaltyclass(req: AddmessageLoyaltyclassRequest) -> LoyaltyCla
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Walletobjects.AddmessageLoyaltyclass", method: "walletobjects/AddmessageLoyaltyclass", system: "gcp-api", attributes: [("gcp.client.service", .Str("walletobjects")), ("url.template", .Str("walletobjects/v1/loyaltyClass/{resourceId}/addMessage")), ("gcp.resource_id", .Str(req.resource_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("resourceId", distilled.to_value(req.resource_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => addmessage_loyaltyclass_match(f) }, { res, mode => distilled.json_body<LoyaltyClassAddMessageResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -385,6 +394,7 @@ pub fn addmessage_loyaltyobject(req: AddmessageLoyaltyobjectRequest) -> LoyaltyO
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Walletobjects.AddmessageLoyaltyobject", method: "walletobjects/AddmessageLoyaltyobject", system: "gcp-api", attributes: [("gcp.client.service", .Str("walletobjects")), ("url.template", .Str("walletobjects/v1/loyaltyObject/{resourceId}/addMessage")), ("gcp.resource_id", .Str(req.resource_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("resourceId", distilled.to_value(req.resource_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => addmessage_loyaltyobject_match(f) }, { res, mode => distilled.json_body<LoyaltyObjectAddMessageResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -424,6 +434,7 @@ pub fn addmessage_offerclass(req: AddmessageOfferclassRequest) -> OfferClassAddM
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Walletobjects.AddmessageOfferclass", method: "walletobjects/AddmessageOfferclass", system: "gcp-api", attributes: [("gcp.client.service", .Str("walletobjects")), ("url.template", .Str("walletobjects/v1/offerClass/{resourceId}/addMessage")), ("gcp.resource_id", .Str(req.resource_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("resourceId", distilled.to_value(req.resource_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => addmessage_offerclass_match(f) }, { res, mode => distilled.json_body<OfferClassAddMessageResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -463,6 +474,7 @@ pub fn addmessage_offerobject(req: AddmessageOfferobjectRequest) -> OfferObjectA
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Walletobjects.AddmessageOfferobject", method: "walletobjects/AddmessageOfferobject", system: "gcp-api", attributes: [("gcp.client.service", .Str("walletobjects")), ("url.template", .Str("walletobjects/v1/offerObject/{resourceId}/addMessage")), ("gcp.resource_id", .Str(req.resource_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("resourceId", distilled.to_value(req.resource_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => addmessage_offerobject_match(f) }, { res, mode => distilled.json_body<OfferObjectAddMessageResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -502,6 +514,7 @@ pub fn addmessage_transitclass(req: AddmessageTransitclassRequest) -> TransitCla
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Walletobjects.AddmessageTransitclass", method: "walletobjects/AddmessageTransitclass", system: "gcp-api", attributes: [("gcp.client.service", .Str("walletobjects")), ("url.template", .Str("walletobjects/v1/transitClass/{resourceId}/addMessage")), ("gcp.resource_id", .Str(req.resource_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("resourceId", distilled.to_value(req.resource_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => addmessage_transitclass_match(f) }, { res, mode => distilled.json_body<TransitClassAddMessageResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -541,6 +554,7 @@ pub fn addmessage_transitobject(req: AddmessageTransitobjectRequest) -> TransitO
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Walletobjects.AddmessageTransitobject", method: "walletobjects/AddmessageTransitobject", system: "gcp-api", attributes: [("gcp.client.service", .Str("walletobjects")), ("url.template", .Str("walletobjects/v1/transitObject/{resourceId}/addMessage")), ("gcp.resource_id", .Str(req.resource_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("resourceId", distilled.to_value(req.resource_id))], [], ["deviceToken"], []) }
     match move distilled.execute(op, to, call, { f => addmessage_transitobject_match(f) }, { res, mode => distilled.json_body<TransitObjectAddMessageResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -572,6 +586,7 @@ pub fn download_media(req: DownloadMediaRequest) -> Media
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Walletobjects.DownloadMedia", method: "walletobjects/DownloadMedia", system: "gcp-api", attributes: [("gcp.client.service", .Str("walletobjects")), ("url.template", .Str("walletobjects/v1/transitObject/{resourceId}/downloadRotatingBarcodeValues")), ("gcp.resource_id", .Str(req.resource_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("resourceId", distilled.to_value(req.resource_id))], [], ["downloadExternalReadToken", "readToken"], []) }
     match move distilled.execute(op, to, call, { f => download_media_match(f) }, { res, mode => distilled.json_body<Media>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -600,6 +615,7 @@ pub fn get_eventticketclass(req: GetEventticketclassRequest) -> EventTicketClass
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Walletobjects.GetEventticketclass", method: "walletobjects/GetEventticketclass", system: "gcp-api", attributes: [("gcp.client.service", .Str("walletobjects")), ("url.template", .Str("walletobjects/v1/eventTicketClass/{resourceId}")), ("gcp.resource_id", .Str(req.resource_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("resourceId", distilled.to_value(req.resource_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_eventticketclass_match(f) }, { res, mode => distilled.json_body<EventTicketClass>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -628,6 +644,7 @@ pub fn get_eventticketobject(req: GetEventticketobjectRequest) -> EventTicketObj
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Walletobjects.GetEventticketobject", method: "walletobjects/GetEventticketobject", system: "gcp-api", attributes: [("gcp.client.service", .Str("walletobjects")), ("url.template", .Str("walletobjects/v1/eventTicketObject/{resourceId}")), ("gcp.resource_id", .Str(req.resource_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("resourceId", distilled.to_value(req.resource_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_eventticketobject_match(f) }, { res, mode => distilled.json_body<EventTicketObject>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -656,6 +673,7 @@ pub fn get_flightclass(req: GetFlightclassRequest) -> FlightClass
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Walletobjects.GetFlightclass", method: "walletobjects/GetFlightclass", system: "gcp-api", attributes: [("gcp.client.service", .Str("walletobjects")), ("url.template", .Str("walletobjects/v1/flightClass/{resourceId}")), ("gcp.resource_id", .Str(req.resource_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("resourceId", distilled.to_value(req.resource_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_flightclass_match(f) }, { res, mode => distilled.json_body<FlightClass>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -684,6 +702,7 @@ pub fn get_flightobject(req: GetFlightobjectRequest) -> FlightObject
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Walletobjects.GetFlightobject", method: "walletobjects/GetFlightobject", system: "gcp-api", attributes: [("gcp.client.service", .Str("walletobjects")), ("url.template", .Str("walletobjects/v1/flightObject/{resourceId}")), ("gcp.resource_id", .Str(req.resource_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("resourceId", distilled.to_value(req.resource_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_flightobject_match(f) }, { res, mode => distilled.json_body<FlightObject>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -712,6 +731,7 @@ pub fn get_genericclass(req: GetGenericclassRequest) -> GenericClass
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Walletobjects.GetGenericclass", method: "walletobjects/GetGenericclass", system: "gcp-api", attributes: [("gcp.client.service", .Str("walletobjects")), ("url.template", .Str("walletobjects/v1/genericClass/{resourceId}")), ("gcp.resource_id", .Str(req.resource_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("resourceId", distilled.to_value(req.resource_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_genericclass_match(f) }, { res, mode => distilled.json_body<GenericClass>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -740,6 +760,7 @@ pub fn get_genericobject(req: GetGenericobjectRequest) -> GenericObject
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Walletobjects.GetGenericobject", method: "walletobjects/GetGenericobject", system: "gcp-api", attributes: [("gcp.client.service", .Str("walletobjects")), ("url.template", .Str("walletobjects/v1/genericObject/{resourceId}")), ("gcp.resource_id", .Str(req.resource_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("resourceId", distilled.to_value(req.resource_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_genericobject_match(f) }, { res, mode => distilled.json_body<GenericObject>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -768,6 +789,7 @@ pub fn get_giftcardclass(req: GetGiftcardclassRequest) -> GiftCardClass
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Walletobjects.GetGiftcardclass", method: "walletobjects/GetGiftcardclass", system: "gcp-api", attributes: [("gcp.client.service", .Str("walletobjects")), ("url.template", .Str("walletobjects/v1/giftCardClass/{resourceId}")), ("gcp.resource_id", .Str(req.resource_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("resourceId", distilled.to_value(req.resource_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_giftcardclass_match(f) }, { res, mode => distilled.json_body<GiftCardClass>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -796,6 +818,7 @@ pub fn get_giftcardobject(req: GetGiftcardobjectRequest) -> GiftCardObject
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Walletobjects.GetGiftcardobject", method: "walletobjects/GetGiftcardobject", system: "gcp-api", attributes: [("gcp.client.service", .Str("walletobjects")), ("url.template", .Str("walletobjects/v1/giftCardObject/{resourceId}")), ("gcp.resource_id", .Str(req.resource_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("resourceId", distilled.to_value(req.resource_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_giftcardobject_match(f) }, { res, mode => distilled.json_body<GiftCardObject>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -824,6 +847,7 @@ pub fn get_issuer(req: GetIssuerRequest) -> Issuer
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Walletobjects.GetIssuer", method: "walletobjects/GetIssuer", system: "gcp-api", attributes: [("gcp.client.service", .Str("walletobjects")), ("url.template", .Str("walletobjects/v1/issuer/{resourceId}")), ("gcp.resource_id", .Str(req.resource_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("resourceId", distilled.to_value(req.resource_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_issuer_match(f) }, { res, mode => distilled.json_body<Issuer>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -852,6 +876,7 @@ pub fn get_loyaltyclass(req: GetLoyaltyclassRequest) -> LoyaltyClass
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Walletobjects.GetLoyaltyclass", method: "walletobjects/GetLoyaltyclass", system: "gcp-api", attributes: [("gcp.client.service", .Str("walletobjects")), ("url.template", .Str("walletobjects/v1/loyaltyClass/{resourceId}")), ("gcp.resource_id", .Str(req.resource_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("resourceId", distilled.to_value(req.resource_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_loyaltyclass_match(f) }, { res, mode => distilled.json_body<LoyaltyClass>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -880,6 +905,7 @@ pub fn get_loyaltyobject(req: GetLoyaltyobjectRequest) -> LoyaltyObject
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Walletobjects.GetLoyaltyobject", method: "walletobjects/GetLoyaltyobject", system: "gcp-api", attributes: [("gcp.client.service", .Str("walletobjects")), ("url.template", .Str("walletobjects/v1/loyaltyObject/{resourceId}")), ("gcp.resource_id", .Str(req.resource_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("resourceId", distilled.to_value(req.resource_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_loyaltyobject_match(f) }, { res, mode => distilled.json_body<LoyaltyObject>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -908,6 +934,7 @@ pub fn get_offerclass(req: GetOfferclassRequest) -> OfferClass
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Walletobjects.GetOfferclass", method: "walletobjects/GetOfferclass", system: "gcp-api", attributes: [("gcp.client.service", .Str("walletobjects")), ("url.template", .Str("walletobjects/v1/offerClass/{resourceId}")), ("gcp.resource_id", .Str(req.resource_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("resourceId", distilled.to_value(req.resource_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_offerclass_match(f) }, { res, mode => distilled.json_body<OfferClass>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -936,6 +963,7 @@ pub fn get_offerobject(req: GetOfferobjectRequest) -> OfferObject
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Walletobjects.GetOfferobject", method: "walletobjects/GetOfferobject", system: "gcp-api", attributes: [("gcp.client.service", .Str("walletobjects")), ("url.template", .Str("walletobjects/v1/offerObject/{resourceId}")), ("gcp.resource_id", .Str(req.resource_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("resourceId", distilled.to_value(req.resource_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_offerobject_match(f) }, { res, mode => distilled.json_body<OfferObject>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -964,6 +992,7 @@ pub fn get_permissions(req: GetPermissionsRequest) -> Permissions
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Walletobjects.GetPermissions", method: "walletobjects/GetPermissions", system: "gcp-api", attributes: [("gcp.client.service", .Str("walletobjects")), ("url.template", .Str("walletobjects/v1/permissions/{resourceId}")), ("gcp.resource_id", .Str(req.resource_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("resourceId", distilled.to_value(req.resource_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_permissions_match(f) }, { res, mode => distilled.json_body<Permissions>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -992,6 +1021,7 @@ pub fn get_transitclass(req: GetTransitclassRequest) -> TransitClass
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Walletobjects.GetTransitclass", method: "walletobjects/GetTransitclass", system: "gcp-api", attributes: [("gcp.client.service", .Str("walletobjects")), ("url.template", .Str("walletobjects/v1/transitClass/{resourceId}")), ("gcp.resource_id", .Str(req.resource_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("resourceId", distilled.to_value(req.resource_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_transitclass_match(f) }, { res, mode => distilled.json_body<TransitClass>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1020,6 +1050,7 @@ pub fn get_transitobject(req: GetTransitobjectRequest) -> TransitObject
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Walletobjects.GetTransitobject", method: "walletobjects/GetTransitobject", system: "gcp-api", attributes: [("gcp.client.service", .Str("walletobjects")), ("url.template", .Str("walletobjects/v1/transitObject/{resourceId}")), ("gcp.resource_id", .Str(req.resource_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("resourceId", distilled.to_value(req.resource_id))], [], ["deviceToken"], []) }
     match move distilled.execute(op, to, call, { f => get_transitobject_match(f) }, { res, mode => distilled.json_body<TransitObject>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1101,6 +1132,7 @@ pub fn insert_eventticketclass(req: InsertEventticketclassRequest) -> EventTicke
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Walletobjects.InsertEventticketclass", method: "walletobjects/InsertEventticketclass", system: "gcp-api", attributes: [("gcp.client.service", .Str("walletobjects")), ("url.template", .Str("walletobjects/v1/eventTicketClass"))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields))], [], [], []) }
     match move distilled.execute(op, to, call, { f => insert_eventticketclass_match(f) }, { res, mode => distilled.json_body<EventTicketClass>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1173,6 +1205,7 @@ pub fn insert_eventticketobject(req: InsertEventticketobjectRequest) -> EventTic
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Walletobjects.InsertEventticketobject", method: "walletobjects/InsertEventticketobject", system: "gcp-api", attributes: [("gcp.client.service", .Str("walletobjects")), ("url.template", .Str("walletobjects/v1/eventTicketObject"))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields))], [], [], []) }
     match move distilled.execute(op, to, call, { f => insert_eventticketobject_match(f) }, { res, mode => distilled.json_body<EventTicketObject>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1251,6 +1284,7 @@ pub fn insert_flightclass(req: InsertFlightclassRequest) -> FlightClass
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Walletobjects.InsertFlightclass", method: "walletobjects/InsertFlightclass", system: "gcp-api", attributes: [("gcp.client.service", .Str("walletobjects")), ("url.template", .Str("walletobjects/v1/flightClass"))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields))], [], [], []) }
     match move distilled.execute(op, to, call, { f => insert_flightclass_match(f) }, { res, mode => distilled.json_body<FlightClass>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1320,6 +1354,7 @@ pub fn insert_flightobject(req: InsertFlightobjectRequest) -> FlightObject
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Walletobjects.InsertFlightobject", method: "walletobjects/InsertFlightobject", system: "gcp-api", attributes: [("gcp.client.service", .Str("walletobjects")), ("url.template", .Str("walletobjects/v1/flightObject"))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields))], [], [], []) }
     match move distilled.execute(op, to, call, { f => insert_flightobject_match(f) }, { res, mode => distilled.json_body<FlightObject>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1371,6 +1406,7 @@ pub fn insert_genericclass(req: InsertGenericclassRequest) -> GenericClass
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Walletobjects.InsertGenericclass", method: "walletobjects/InsertGenericclass", system: "gcp-api", attributes: [("gcp.client.service", .Str("walletobjects")), ("url.template", .Str("walletobjects/v1/genericClass"))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields))], [], [], []) }
     match move distilled.execute(op, to, call, { f => insert_genericclass_match(f) }, { res, mode => distilled.json_body<GenericClass>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1435,6 +1471,7 @@ pub fn insert_genericobject(req: InsertGenericobjectRequest) -> GenericObject
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Walletobjects.InsertGenericobject", method: "walletobjects/InsertGenericobject", system: "gcp-api", attributes: [("gcp.client.service", .Str("walletobjects")), ("url.template", .Str("walletobjects/v1/genericObject"))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields))], [], [], []) }
     match move distilled.execute(op, to, call, { f => insert_genericobject_match(f) }, { res, mode => distilled.json_body<GenericObject>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1512,6 +1549,7 @@ pub fn insert_giftcardclass(req: InsertGiftcardclassRequest) -> GiftCardClass
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Walletobjects.InsertGiftcardclass", method: "walletobjects/InsertGiftcardclass", system: "gcp-api", attributes: [("gcp.client.service", .Str("walletobjects")), ("url.template", .Str("walletobjects/v1/giftCardClass"))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields))], [], [], []) }
     match move distilled.execute(op, to, call, { f => insert_giftcardclass_match(f) }, { res, mode => distilled.json_body<GiftCardClass>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1581,6 +1619,7 @@ pub fn insert_giftcardobject(req: InsertGiftcardobjectRequest) -> GiftCardObject
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Walletobjects.InsertGiftcardobject", method: "walletobjects/InsertGiftcardobject", system: "gcp-api", attributes: [("gcp.client.service", .Str("walletobjects")), ("url.template", .Str("walletobjects/v1/giftCardObject"))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields))], [], [], []) }
     match move distilled.execute(op, to, call, { f => insert_giftcardobject_match(f) }, { res, mode => distilled.json_body<GiftCardObject>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1623,6 +1662,7 @@ pub fn insert_issuer(req: InsertIssuerRequest) -> Issuer
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Walletobjects.InsertIssuer", method: "walletobjects/InsertIssuer", system: "gcp-api", attributes: [("gcp.client.service", .Str("walletobjects")), ("url.template", .Str("walletobjects/v1/issuer"))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields))], [], [], []) }
     match move distilled.execute(op, to, call, { f => insert_issuer_match(f) }, { res, mode => distilled.json_body<Issuer>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1660,6 +1700,7 @@ pub fn insert_jwt(req: InsertJwtRequest) -> JwtInsertResponse
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Walletobjects.InsertJwt", method: "walletobjects/InsertJwt", system: "gcp-api", attributes: [("gcp.client.service", .Str("walletobjects")), ("url.template", .Str("walletobjects/v1/jwt"))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields))], [], ["deviceToken"], []) }
     match move distilled.execute(op, to, call, { f => insert_jwt_match(f) }, { res, mode => distilled.json_body<JwtInsertResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1743,6 +1784,7 @@ pub fn insert_loyaltyclass(req: InsertLoyaltyclassRequest) -> LoyaltyClass
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Walletobjects.InsertLoyaltyclass", method: "walletobjects/InsertLoyaltyclass", system: "gcp-api", attributes: [("gcp.client.service", .Str("walletobjects")), ("url.template", .Str("walletobjects/v1/loyaltyClass"))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields))], [], [], []) }
     match move distilled.execute(op, to, call, { f => insert_loyaltyclass_match(f) }, { res, mode => distilled.json_body<LoyaltyClass>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1812,6 +1854,7 @@ pub fn insert_loyaltyobject(req: InsertLoyaltyobjectRequest) -> LoyaltyObject
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Walletobjects.InsertLoyaltyobject", method: "walletobjects/InsertLoyaltyobject", system: "gcp-api", attributes: [("gcp.client.service", .Str("walletobjects")), ("url.template", .Str("walletobjects/v1/loyaltyObject"))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields))], [], [], []) }
     match move distilled.execute(op, to, call, { f => insert_loyaltyobject_match(f) }, { res, mode => distilled.json_body<LoyaltyObject>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1892,6 +1935,7 @@ pub fn insert_offerclass(req: InsertOfferclassRequest) -> OfferClass
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Walletobjects.InsertOfferclass", method: "walletobjects/InsertOfferclass", system: "gcp-api", attributes: [("gcp.client.service", .Str("walletobjects")), ("url.template", .Str("walletobjects/v1/offerClass"))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields))], [], [], []) }
     match move distilled.execute(op, to, call, { f => insert_offerclass_match(f) }, { res, mode => distilled.json_body<OfferClass>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1956,6 +2000,7 @@ pub fn insert_offerobject(req: InsertOfferobjectRequest) -> OfferObject
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Walletobjects.InsertOfferobject", method: "walletobjects/InsertOfferobject", system: "gcp-api", attributes: [("gcp.client.service", .Str("walletobjects")), ("url.template", .Str("walletobjects/v1/offerObject"))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields))], [], [], []) }
     match move distilled.execute(op, to, call, { f => insert_offerobject_match(f) }, { res, mode => distilled.json_body<OfferObject>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1996,6 +2041,7 @@ pub fn insert_smarttap(req: InsertSmarttapRequest) -> SmartTap
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Walletobjects.InsertSmarttap", method: "walletobjects/InsertSmarttap", system: "gcp-api", attributes: [("gcp.client.service", .Str("walletobjects")), ("url.template", .Str("walletobjects/v1/smartTap"))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields))], [], [], []) }
     match move distilled.execute(op, to, call, { f => insert_smarttap_match(f) }, { res, mode => distilled.json_body<SmartTap>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2088,6 +2134,7 @@ pub fn insert_transitclass(req: InsertTransitclassRequest) -> TransitClass
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Walletobjects.InsertTransitclass", method: "walletobjects/InsertTransitclass", system: "gcp-api", attributes: [("gcp.client.service", .Str("walletobjects")), ("url.template", .Str("walletobjects/v1/transitClass"))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields))], [], [], []) }
     match move distilled.execute(op, to, call, { f => insert_transitclass_match(f) }, { res, mode => distilled.json_body<TransitClass>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2167,6 +2214,7 @@ pub fn insert_transitobject(req: InsertTransitobjectRequest) -> TransitObject
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Walletobjects.InsertTransitobject", method: "walletobjects/InsertTransitobject", system: "gcp-api", attributes: [("gcp.client.service", .Str("walletobjects")), ("url.template", .Str("walletobjects/v1/transitObject"))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields))], ["deviceToken"], ["deviceToken"], []) }
     match move distilled.execute(op, to, call, { f => insert_transitobject_match(f) }, { res, mode => distilled.json_body<TransitObject>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2205,6 +2253,7 @@ pub fn list_eventticketclass(req: ListEventticketclassRequest) -> EventTicketCla
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Walletobjects.ListEventticketclass", method: "walletobjects/ListEventticketclass", system: "gcp-api", attributes: [("gcp.client.service", .Str("walletobjects")), ("url.template", .Str("walletobjects/v1/eventTicketClass"))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("token", distilled.told(req.token)), ("maxResults", distilled.told(req.max_results)), ("issuerId", distilled.told(req.issuer_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_eventticketclass_match(f) }, { res, mode => distilled.json_body<EventTicketClassListResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2241,6 +2290,7 @@ pub fn list_eventticketobject(req: ListEventticketobjectRequest) -> EventTicketO
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Walletobjects.ListEventticketobject", method: "walletobjects/ListEventticketobject", system: "gcp-api", attributes: [("gcp.client.service", .Str("walletobjects")), ("url.template", .Str("walletobjects/v1/eventTicketObject"))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("token", distilled.told(req.token)), ("maxResults", distilled.told(req.max_results)), ("classId", distilled.told(req.class_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_eventticketobject_match(f) }, { res, mode => distilled.json_body<EventTicketObjectListResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2277,6 +2327,7 @@ pub fn list_flightclass(req: ListFlightclassRequest) -> FlightClassListResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Walletobjects.ListFlightclass", method: "walletobjects/ListFlightclass", system: "gcp-api", attributes: [("gcp.client.service", .Str("walletobjects")), ("url.template", .Str("walletobjects/v1/flightClass"))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("issuerId", distilled.told(req.issuer_id)), ("maxResults", distilled.told(req.max_results)), ("token", distilled.told(req.token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_flightclass_match(f) }, { res, mode => distilled.json_body<FlightClassListResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2313,6 +2364,7 @@ pub fn list_flightobject(req: ListFlightobjectRequest) -> FlightObjectListRespon
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Walletobjects.ListFlightobject", method: "walletobjects/ListFlightobject", system: "gcp-api", attributes: [("gcp.client.service", .Str("walletobjects")), ("url.template", .Str("walletobjects/v1/flightObject"))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("maxResults", distilled.told(req.max_results)), ("classId", distilled.told(req.class_id)), ("token", distilled.told(req.token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_flightobject_match(f) }, { res, mode => distilled.json_body<FlightObjectListResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2349,6 +2401,7 @@ pub fn list_genericclass(req: ListGenericclassRequest) -> GenericClassListRespon
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Walletobjects.ListGenericclass", method: "walletobjects/ListGenericclass", system: "gcp-api", attributes: [("gcp.client.service", .Str("walletobjects")), ("url.template", .Str("walletobjects/v1/genericClass"))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("token", distilled.told(req.token)), ("maxResults", distilled.told(req.max_results)), ("issuerId", distilled.told(req.issuer_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_genericclass_match(f) }, { res, mode => distilled.json_body<GenericClassListResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2385,6 +2438,7 @@ pub fn list_genericobject(req: ListGenericobjectRequest) -> GenericObjectListRes
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Walletobjects.ListGenericobject", method: "walletobjects/ListGenericobject", system: "gcp-api", attributes: [("gcp.client.service", .Str("walletobjects")), ("url.template", .Str("walletobjects/v1/genericObject"))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("classId", distilled.told(req.class_id)), ("maxResults", distilled.told(req.max_results)), ("token", distilled.told(req.token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_genericobject_match(f) }, { res, mode => distilled.json_body<GenericObjectListResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2421,6 +2475,7 @@ pub fn list_giftcardclass(req: ListGiftcardclassRequest) -> GiftCardClassListRes
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Walletobjects.ListGiftcardclass", method: "walletobjects/ListGiftcardclass", system: "gcp-api", attributes: [("gcp.client.service", .Str("walletobjects")), ("url.template", .Str("walletobjects/v1/giftCardClass"))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("token", distilled.told(req.token)), ("maxResults", distilled.told(req.max_results)), ("issuerId", distilled.told(req.issuer_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_giftcardclass_match(f) }, { res, mode => distilled.json_body<GiftCardClassListResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2457,6 +2512,7 @@ pub fn list_giftcardobject(req: ListGiftcardobjectRequest) -> GiftCardObjectList
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Walletobjects.ListGiftcardobject", method: "walletobjects/ListGiftcardobject", system: "gcp-api", attributes: [("gcp.client.service", .Str("walletobjects")), ("url.template", .Str("walletobjects/v1/giftCardObject"))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("classId", distilled.told(req.class_id)), ("token", distilled.told(req.token)), ("maxResults", distilled.told(req.max_results))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_giftcardobject_match(f) }, { res, mode => distilled.json_body<GiftCardObjectListResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2484,6 +2540,7 @@ pub fn list_issuer(req: ListIssuerRequest) -> IssuerListResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Walletobjects.ListIssuer", method: "walletobjects/ListIssuer", system: "gcp-api", attributes: [("gcp.client.service", .Str("walletobjects")), ("url.template", .Str("walletobjects/v1/issuer"))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_issuer_match(f) }, { res, mode => distilled.json_body<IssuerListResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2520,6 +2577,7 @@ pub fn list_loyaltyclass(req: ListLoyaltyclassRequest) -> LoyaltyClassListRespon
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Walletobjects.ListLoyaltyclass", method: "walletobjects/ListLoyaltyclass", system: "gcp-api", attributes: [("gcp.client.service", .Str("walletobjects")), ("url.template", .Str("walletobjects/v1/loyaltyClass"))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("maxResults", distilled.told(req.max_results)), ("token", distilled.told(req.token)), ("issuerId", distilled.told(req.issuer_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_loyaltyclass_match(f) }, { res, mode => distilled.json_body<LoyaltyClassListResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2556,6 +2614,7 @@ pub fn list_loyaltyobject(req: ListLoyaltyobjectRequest) -> LoyaltyObjectListRes
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Walletobjects.ListLoyaltyobject", method: "walletobjects/ListLoyaltyobject", system: "gcp-api", attributes: [("gcp.client.service", .Str("walletobjects")), ("url.template", .Str("walletobjects/v1/loyaltyObject"))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("maxResults", distilled.told(req.max_results)), ("token", distilled.told(req.token)), ("classId", distilled.told(req.class_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_loyaltyobject_match(f) }, { res, mode => distilled.json_body<LoyaltyObjectListResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2592,6 +2651,7 @@ pub fn list_offerclass(req: ListOfferclassRequest) -> OfferClassListResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Walletobjects.ListOfferclass", method: "walletobjects/ListOfferclass", system: "gcp-api", attributes: [("gcp.client.service", .Str("walletobjects")), ("url.template", .Str("walletobjects/v1/offerClass"))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("maxResults", distilled.told(req.max_results)), ("token", distilled.told(req.token)), ("issuerId", distilled.told(req.issuer_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_offerclass_match(f) }, { res, mode => distilled.json_body<OfferClassListResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2628,6 +2688,7 @@ pub fn list_offerobject(req: ListOfferobjectRequest) -> OfferObjectListResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Walletobjects.ListOfferobject", method: "walletobjects/ListOfferobject", system: "gcp-api", attributes: [("gcp.client.service", .Str("walletobjects")), ("url.template", .Str("walletobjects/v1/offerObject"))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("token", distilled.told(req.token)), ("classId", distilled.told(req.class_id)), ("maxResults", distilled.told(req.max_results))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_offerobject_match(f) }, { res, mode => distilled.json_body<OfferObjectListResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2664,6 +2725,7 @@ pub fn list_transitclass(req: ListTransitclassRequest) -> TransitClassListRespon
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Walletobjects.ListTransitclass", method: "walletobjects/ListTransitclass", system: "gcp-api", attributes: [("gcp.client.service", .Str("walletobjects")), ("url.template", .Str("walletobjects/v1/transitClass"))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("token", distilled.told(req.token)), ("maxResults", distilled.told(req.max_results)), ("issuerId", distilled.told(req.issuer_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_transitclass_match(f) }, { res, mode => distilled.json_body<TransitClassListResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2700,6 +2762,7 @@ pub fn list_transitobject(req: ListTransitobjectRequest) -> TransitObjectListRes
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Walletobjects.ListTransitobject", method: "walletobjects/ListTransitobject", system: "gcp-api", attributes: [("gcp.client.service", .Str("walletobjects")), ("url.template", .Str("walletobjects/v1/transitObject"))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("token", distilled.told(req.token)), ("maxResults", distilled.told(req.max_results)), ("classId", distilled.told(req.class_id))], [], ["deviceToken"], []) }
     match move distilled.execute(op, to, call, { f => list_transitobject_match(f) }, { res, mode => distilled.json_body<TransitObjectListResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2738,6 +2801,7 @@ pub fn modifylinkedofferobjects_eventticketobject(req: ModifylinkedofferobjectsE
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Walletobjects.ModifylinkedofferobjectsEventticketobject", method: "walletobjects/ModifylinkedofferobjectsEventticketobject", system: "gcp-api", attributes: [("gcp.client.service", .Str("walletobjects")), ("url.template", .Str("walletobjects/v1/eventTicketObject/{resourceId}/modifyLinkedOfferObjects")), ("gcp.resource_id", .Str(req.resource_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("resourceId", distilled.to_value(req.resource_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => modifylinkedofferobjects_eventticketobject_match(f) }, { res, mode => distilled.json_body<EventTicketObject>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2778,6 +2842,7 @@ pub fn modifylinkedofferobjects_loyaltyobject(req: ModifylinkedofferobjectsLoyal
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Walletobjects.ModifylinkedofferobjectsLoyaltyobject", method: "walletobjects/ModifylinkedofferobjectsLoyaltyobject", system: "gcp-api", attributes: [("gcp.client.service", .Str("walletobjects")), ("url.template", .Str("walletobjects/v1/loyaltyObject/{resourceId}/modifyLinkedOfferObjects")), ("gcp.resource_id", .Str(req.resource_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("resourceId", distilled.to_value(req.resource_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => modifylinkedofferobjects_loyaltyobject_match(f) }, { res, mode => distilled.json_body<LoyaltyObject>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2863,6 +2928,7 @@ pub fn patch_eventticketclass(req: PatchEventticketclassRequest) -> EventTicketC
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Walletobjects.PatchEventticketclass", method: "walletobjects/PatchEventticketclass", system: "gcp-api", attributes: [("gcp.client.service", .Str("walletobjects")), ("url.template", .Str("walletobjects/v1/eventTicketClass/{resourceId}")), ("gcp.resource_id", .Str(req.resource_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("resourceId", distilled.to_value(req.resource_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => patch_eventticketclass_match(f) }, { res, mode => distilled.json_body<EventTicketClass>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2937,6 +3003,7 @@ pub fn patch_eventticketobject(req: PatchEventticketobjectRequest) -> EventTicke
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Walletobjects.PatchEventticketobject", method: "walletobjects/PatchEventticketobject", system: "gcp-api", attributes: [("gcp.client.service", .Str("walletobjects")), ("url.template", .Str("walletobjects/v1/eventTicketObject/{resourceId}")), ("gcp.resource_id", .Str(req.resource_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("resourceId", distilled.to_value(req.resource_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => patch_eventticketobject_match(f) }, { res, mode => distilled.json_body<EventTicketObject>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3016,6 +3083,7 @@ pub fn patch_flightclass(req: PatchFlightclassRequest) -> FlightClass
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Walletobjects.PatchFlightclass", method: "walletobjects/PatchFlightclass", system: "gcp-api", attributes: [("gcp.client.service", .Str("walletobjects")), ("url.template", .Str("walletobjects/v1/flightClass/{resourceId}")), ("gcp.resource_id", .Str(req.resource_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("resourceId", distilled.to_value(req.resource_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => patch_flightclass_match(f) }, { res, mode => distilled.json_body<FlightClass>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3087,6 +3155,7 @@ pub fn patch_flightobject(req: PatchFlightobjectRequest) -> FlightObject
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Walletobjects.PatchFlightobject", method: "walletobjects/PatchFlightobject", system: "gcp-api", attributes: [("gcp.client.service", .Str("walletobjects")), ("url.template", .Str("walletobjects/v1/flightObject/{resourceId}")), ("gcp.resource_id", .Str(req.resource_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("resourceId", distilled.to_value(req.resource_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => patch_flightobject_match(f) }, { res, mode => distilled.json_body<FlightObject>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3140,6 +3209,7 @@ pub fn patch_genericclass(req: PatchGenericclassRequest) -> GenericClass
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Walletobjects.PatchGenericclass", method: "walletobjects/PatchGenericclass", system: "gcp-api", attributes: [("gcp.client.service", .Str("walletobjects")), ("url.template", .Str("walletobjects/v1/genericClass/{resourceId}")), ("gcp.resource_id", .Str(req.resource_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("resourceId", distilled.to_value(req.resource_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => patch_genericclass_match(f) }, { res, mode => distilled.json_body<GenericClass>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3206,6 +3276,7 @@ pub fn patch_genericobject(req: PatchGenericobjectRequest) -> GenericObject
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Walletobjects.PatchGenericobject", method: "walletobjects/PatchGenericobject", system: "gcp-api", attributes: [("gcp.client.service", .Str("walletobjects")), ("url.template", .Str("walletobjects/v1/genericObject/{resourceId}")), ("gcp.resource_id", .Str(req.resource_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("resourceId", distilled.to_value(req.resource_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => patch_genericobject_match(f) }, { res, mode => distilled.json_body<GenericObject>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3285,6 +3356,7 @@ pub fn patch_giftcardclass(req: PatchGiftcardclassRequest) -> GiftCardClass
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Walletobjects.PatchGiftcardclass", method: "walletobjects/PatchGiftcardclass", system: "gcp-api", attributes: [("gcp.client.service", .Str("walletobjects")), ("url.template", .Str("walletobjects/v1/giftCardClass/{resourceId}")), ("gcp.resource_id", .Str(req.resource_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("resourceId", distilled.to_value(req.resource_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => patch_giftcardclass_match(f) }, { res, mode => distilled.json_body<GiftCardClass>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3356,6 +3428,7 @@ pub fn patch_giftcardobject(req: PatchGiftcardobjectRequest) -> GiftCardObject
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Walletobjects.PatchGiftcardobject", method: "walletobjects/PatchGiftcardobject", system: "gcp-api", attributes: [("gcp.client.service", .Str("walletobjects")), ("url.template", .Str("walletobjects/v1/giftCardObject/{resourceId}")), ("gcp.resource_id", .Str(req.resource_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("resourceId", distilled.to_value(req.resource_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => patch_giftcardobject_match(f) }, { res, mode => distilled.json_body<GiftCardObject>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3399,6 +3472,7 @@ pub fn patch_issuer(req: PatchIssuerRequest) -> Issuer
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Walletobjects.PatchIssuer", method: "walletobjects/PatchIssuer", system: "gcp-api", attributes: [("gcp.client.service", .Str("walletobjects")), ("url.template", .Str("walletobjects/v1/issuer/{resourceId}")), ("gcp.resource_id", .Str(req.resource_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("resourceId", distilled.to_value(req.resource_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => patch_issuer_match(f) }, { res, mode => distilled.json_body<Issuer>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3484,6 +3558,7 @@ pub fn patch_loyaltyclass(req: PatchLoyaltyclassRequest) -> LoyaltyClass
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Walletobjects.PatchLoyaltyclass", method: "walletobjects/PatchLoyaltyclass", system: "gcp-api", attributes: [("gcp.client.service", .Str("walletobjects")), ("url.template", .Str("walletobjects/v1/loyaltyClass/{resourceId}")), ("gcp.resource_id", .Str(req.resource_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("resourceId", distilled.to_value(req.resource_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => patch_loyaltyclass_match(f) }, { res, mode => distilled.json_body<LoyaltyClass>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3555,6 +3630,7 @@ pub fn patch_loyaltyobject(req: PatchLoyaltyobjectRequest) -> LoyaltyObject
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Walletobjects.PatchLoyaltyobject", method: "walletobjects/PatchLoyaltyobject", system: "gcp-api", attributes: [("gcp.client.service", .Str("walletobjects")), ("url.template", .Str("walletobjects/v1/loyaltyObject/{resourceId}")), ("gcp.resource_id", .Str(req.resource_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("resourceId", distilled.to_value(req.resource_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => patch_loyaltyobject_match(f) }, { res, mode => distilled.json_body<LoyaltyObject>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3636,6 +3712,7 @@ pub fn patch_offerclass(req: PatchOfferclassRequest) -> OfferClass
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Walletobjects.PatchOfferclass", method: "walletobjects/PatchOfferclass", system: "gcp-api", attributes: [("gcp.client.service", .Str("walletobjects")), ("url.template", .Str("walletobjects/v1/offerClass/{resourceId}")), ("gcp.resource_id", .Str(req.resource_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("resourceId", distilled.to_value(req.resource_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => patch_offerclass_match(f) }, { res, mode => distilled.json_body<OfferClass>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3702,6 +3779,7 @@ pub fn patch_offerobject(req: PatchOfferobjectRequest) -> OfferObject
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Walletobjects.PatchOfferobject", method: "walletobjects/PatchOfferobject", system: "gcp-api", attributes: [("gcp.client.service", .Str("walletobjects")), ("url.template", .Str("walletobjects/v1/offerObject/{resourceId}")), ("gcp.resource_id", .Str(req.resource_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("resourceId", distilled.to_value(req.resource_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => patch_offerobject_match(f) }, { res, mode => distilled.json_body<OfferObject>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3796,6 +3874,7 @@ pub fn patch_transitclass(req: PatchTransitclassRequest) -> TransitClass
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Walletobjects.PatchTransitclass", method: "walletobjects/PatchTransitclass", system: "gcp-api", attributes: [("gcp.client.service", .Str("walletobjects")), ("url.template", .Str("walletobjects/v1/transitClass/{resourceId}")), ("gcp.resource_id", .Str(req.resource_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("resourceId", distilled.to_value(req.resource_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => patch_transitclass_match(f) }, { res, mode => distilled.json_body<TransitClass>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3877,6 +3956,7 @@ pub fn patch_transitobject(req: PatchTransitobjectRequest) -> TransitObject
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Walletobjects.PatchTransitobject", method: "walletobjects/PatchTransitobject", system: "gcp-api", attributes: [("gcp.client.service", .Str("walletobjects")), ("url.template", .Str("walletobjects/v1/transitObject/{resourceId}")), ("gcp.resource_id", .Str(req.resource_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("resourceId", distilled.to_value(req.resource_id))], ["deviceToken"], ["deviceToken"], []) }
     match move distilled.execute(op, to, call, { f => patch_transitobject_match(f) }, { res, mode => distilled.json_body<TransitObject>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3928,6 +4008,7 @@ pub fn query_analytics_analytics(req: QueryAnalyticsAnalyticsRequest) -> QueryAn
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Walletobjects.QueryAnalyticsAnalytics", method: "walletobjects/QueryAnalyticsAnalytics", system: "gcp-api", attributes: [("gcp.client.service", .Str("walletobjects")), ("url.template", .Str("walletobjects/v1/analytics/{issuerId}")), ("gcp.issuer_id", .Str(req.issuer_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("startDate.month", distilled.told(req.start_date_month)), ("classId", distilled.told(req.class_id)), ("endDate.day", distilled.told(req.end_date_day)), ("startDate.year", distilled.told(req.start_date_year)), ("startDate.day", distilled.told(req.start_date_day)), ("issuerId", distilled.to_value(req.issuer_id)), ("endDate.year", distilled.told(req.end_date_year)), ("endDate.month", distilled.told(req.end_date_month))], [], [], []) }
     match move distilled.execute(op, to, call, { f => query_analytics_analytics_match(f) }, { res, mode => distilled.json_body<QueryAnalyticsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3966,6 +4047,7 @@ pub fn set_pass_update_notice_walletobjects_v1_private_content(req: SetPassUpdat
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Walletobjects.SetPassUpdateNoticeWalletobjectsV1PrivateContent", method: "walletobjects/SetPassUpdateNoticeWalletobjectsV1PrivateContent", system: "gcp-api", attributes: [("gcp.client.service", .Str("walletobjects")), ("url.template", .Str("walletobjects/v1/privateContent/setPassUpdateNotice"))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields))], [], [], []) }
     match move distilled.execute(op, to, call, { f => set_pass_update_notice_walletobjects_v1_private_content_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4050,6 +4132,7 @@ pub fn update_eventticketclass(req: UpdateEventticketclassRequest) -> EventTicke
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Walletobjects.UpdateEventticketclass", method: "walletobjects/UpdateEventticketclass", system: "gcp-api", attributes: [("gcp.client.service", .Str("walletobjects")), ("url.template", .Str("walletobjects/v1/eventTicketClass/{resourceId}")), ("gcp.resource_id", .Str(req.resource_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("resourceId", distilled.to_value(req.resource_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_eventticketclass_match(f) }, { res, mode => distilled.json_body<EventTicketClass>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4123,6 +4206,7 @@ pub fn update_eventticketobject(req: UpdateEventticketobjectRequest) -> EventTic
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Walletobjects.UpdateEventticketobject", method: "walletobjects/UpdateEventticketobject", system: "gcp-api", attributes: [("gcp.client.service", .Str("walletobjects")), ("url.template", .Str("walletobjects/v1/eventTicketObject/{resourceId}")), ("gcp.resource_id", .Str(req.resource_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("resourceId", distilled.to_value(req.resource_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_eventticketobject_match(f) }, { res, mode => distilled.json_body<EventTicketObject>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4202,6 +4286,7 @@ pub fn update_flightclass(req: UpdateFlightclassRequest) -> FlightClass
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Walletobjects.UpdateFlightclass", method: "walletobjects/UpdateFlightclass", system: "gcp-api", attributes: [("gcp.client.service", .Str("walletobjects")), ("url.template", .Str("walletobjects/v1/flightClass/{resourceId}")), ("gcp.resource_id", .Str(req.resource_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("resourceId", distilled.to_value(req.resource_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_flightclass_match(f) }, { res, mode => distilled.json_body<FlightClass>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4272,6 +4357,7 @@ pub fn update_flightobject(req: UpdateFlightobjectRequest) -> FlightObject
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Walletobjects.UpdateFlightobject", method: "walletobjects/UpdateFlightobject", system: "gcp-api", attributes: [("gcp.client.service", .Str("walletobjects")), ("url.template", .Str("walletobjects/v1/flightObject/{resourceId}")), ("gcp.resource_id", .Str(req.resource_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("resourceId", distilled.to_value(req.resource_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_flightobject_match(f) }, { res, mode => distilled.json_body<FlightObject>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4324,6 +4410,7 @@ pub fn update_genericclass(req: UpdateGenericclassRequest) -> GenericClass
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Walletobjects.UpdateGenericclass", method: "walletobjects/UpdateGenericclass", system: "gcp-api", attributes: [("gcp.client.service", .Str("walletobjects")), ("url.template", .Str("walletobjects/v1/genericClass/{resourceId}")), ("gcp.resource_id", .Str(req.resource_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("resourceId", distilled.to_value(req.resource_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_genericclass_match(f) }, { res, mode => distilled.json_body<GenericClass>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4389,6 +4476,7 @@ pub fn update_genericobject(req: UpdateGenericobjectRequest) -> GenericObject
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Walletobjects.UpdateGenericobject", method: "walletobjects/UpdateGenericobject", system: "gcp-api", attributes: [("gcp.client.service", .Str("walletobjects")), ("url.template", .Str("walletobjects/v1/genericObject/{resourceId}")), ("gcp.resource_id", .Str(req.resource_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("resourceId", distilled.to_value(req.resource_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_genericobject_match(f) }, { res, mode => distilled.json_body<GenericObject>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4467,6 +4555,7 @@ pub fn update_giftcardclass(req: UpdateGiftcardclassRequest) -> GiftCardClass
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Walletobjects.UpdateGiftcardclass", method: "walletobjects/UpdateGiftcardclass", system: "gcp-api", attributes: [("gcp.client.service", .Str("walletobjects")), ("url.template", .Str("walletobjects/v1/giftCardClass/{resourceId}")), ("gcp.resource_id", .Str(req.resource_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("resourceId", distilled.to_value(req.resource_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_giftcardclass_match(f) }, { res, mode => distilled.json_body<GiftCardClass>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4537,6 +4626,7 @@ pub fn update_giftcardobject(req: UpdateGiftcardobjectRequest) -> GiftCardObject
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Walletobjects.UpdateGiftcardobject", method: "walletobjects/UpdateGiftcardobject", system: "gcp-api", attributes: [("gcp.client.service", .Str("walletobjects")), ("url.template", .Str("walletobjects/v1/giftCardObject/{resourceId}")), ("gcp.resource_id", .Str(req.resource_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("resourceId", distilled.to_value(req.resource_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_giftcardobject_match(f) }, { res, mode => distilled.json_body<GiftCardObject>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4580,6 +4670,7 @@ pub fn update_issuer(req: UpdateIssuerRequest) -> Issuer
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Walletobjects.UpdateIssuer", method: "walletobjects/UpdateIssuer", system: "gcp-api", attributes: [("gcp.client.service", .Str("walletobjects")), ("url.template", .Str("walletobjects/v1/issuer/{resourceId}")), ("gcp.resource_id", .Str(req.resource_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("resourceId", distilled.to_value(req.resource_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_issuer_match(f) }, { res, mode => distilled.json_body<Issuer>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4664,6 +4755,7 @@ pub fn update_loyaltyclass(req: UpdateLoyaltyclassRequest) -> LoyaltyClass
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Walletobjects.UpdateLoyaltyclass", method: "walletobjects/UpdateLoyaltyclass", system: "gcp-api", attributes: [("gcp.client.service", .Str("walletobjects")), ("url.template", .Str("walletobjects/v1/loyaltyClass/{resourceId}")), ("gcp.resource_id", .Str(req.resource_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("resourceId", distilled.to_value(req.resource_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_loyaltyclass_match(f) }, { res, mode => distilled.json_body<LoyaltyClass>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4734,6 +4826,7 @@ pub fn update_loyaltyobject(req: UpdateLoyaltyobjectRequest) -> LoyaltyObject
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Walletobjects.UpdateLoyaltyobject", method: "walletobjects/UpdateLoyaltyobject", system: "gcp-api", attributes: [("gcp.client.service", .Str("walletobjects")), ("url.template", .Str("walletobjects/v1/loyaltyObject/{resourceId}")), ("gcp.resource_id", .Str(req.resource_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("resourceId", distilled.to_value(req.resource_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_loyaltyobject_match(f) }, { res, mode => distilled.json_body<LoyaltyObject>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4815,6 +4908,7 @@ pub fn update_offerclass(req: UpdateOfferclassRequest) -> OfferClass
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Walletobjects.UpdateOfferclass", method: "walletobjects/UpdateOfferclass", system: "gcp-api", attributes: [("gcp.client.service", .Str("walletobjects")), ("url.template", .Str("walletobjects/v1/offerClass/{resourceId}")), ("gcp.resource_id", .Str(req.resource_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("resourceId", distilled.to_value(req.resource_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_offerclass_match(f) }, { res, mode => distilled.json_body<OfferClass>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4880,6 +4974,7 @@ pub fn update_offerobject(req: UpdateOfferobjectRequest) -> OfferObject
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Walletobjects.UpdateOfferobject", method: "walletobjects/UpdateOfferobject", system: "gcp-api", attributes: [("gcp.client.service", .Str("walletobjects")), ("url.template", .Str("walletobjects/v1/offerObject/{resourceId}")), ("gcp.resource_id", .Str(req.resource_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("resourceId", distilled.to_value(req.resource_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_offerobject_match(f) }, { res, mode => distilled.json_body<OfferObject>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4919,6 +5014,7 @@ pub fn update_permissions(req: UpdatePermissionsRequest) -> Permissions
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Walletobjects.UpdatePermissions", method: "walletobjects/UpdatePermissions", system: "gcp-api", attributes: [("gcp.client.service", .Str("walletobjects")), ("url.template", .Str("walletobjects/v1/permissions/{resourceId}")), ("gcp.resource_id", .Str(req.resource_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("resourceId", distilled.to_value(req.resource_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_permissions_match(f) }, { res, mode => distilled.json_body<Permissions>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -5012,6 +5108,7 @@ pub fn update_transitclass(req: UpdateTransitclassRequest) -> TransitClass
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Walletobjects.UpdateTransitclass", method: "walletobjects/UpdateTransitclass", system: "gcp-api", attributes: [("gcp.client.service", .Str("walletobjects")), ("url.template", .Str("walletobjects/v1/transitClass/{resourceId}")), ("gcp.resource_id", .Str(req.resource_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("resourceId", distilled.to_value(req.resource_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_transitclass_match(f) }, { res, mode => distilled.json_body<TransitClass>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -5092,6 +5189,7 @@ pub fn update_transitobject(req: UpdateTransitobjectRequest) -> TransitObject
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Walletobjects.UpdateTransitobject", method: "walletobjects/UpdateTransitobject", system: "gcp-api", attributes: [("gcp.client.service", .Str("walletobjects")), ("url.template", .Str("walletobjects/v1/transitObject/{resourceId}")), ("gcp.resource_id", .Str(req.resource_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("resourceId", distilled.to_value(req.resource_id))], ["deviceToken"], ["deviceToken"], []) }
     match move distilled.execute(op, to, call, { f => update_transitobject_match(f) }, { res, mode => distilled.json_body<TransitObject>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -5141,6 +5239,7 @@ pub fn upload_media(req: UploadMediaRequest) -> ()
         call = distilled.media_call(mut to, call, media_target, distilled.Media { root: "https://walletobjects.googleapis.com/", resumable: false, data: v.clone(), content_type: req.media_content_type.clone() })?
     }
     let op = described(distilled.Operation { name: "Walletobjects.UploadMedia", method: "walletobjects/UploadMedia", system: "gcp-api", attributes: [("gcp.client.service", .Str("walletobjects")), ("url.template", .Str("walletobjects/v1/transitObject/{resourceId}/uploadRotatingBarcodeValues")), ("gcp.resource_id", .Str(req.resource_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("resourceId", distilled.to_value(req.resource_id))], ["downloadExternalReadToken", "readToken"], [], []) }
     match move distilled.execute(op, to, call, { f => upload_media_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -5179,6 +5278,7 @@ pub fn validate_jwt(req: ValidateJwtRequest) -> ()
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Walletobjects.ValidateJwt", method: "walletobjects/ValidateJwt", system: "gcp-api", attributes: [("gcp.client.service", .Str("walletobjects")), ("url.template", .Str("walletobjects/v1/jwt/validate"))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields))], [], [], []) }
     match move distilled.execute(op, to, call, { f => validate_jwt_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

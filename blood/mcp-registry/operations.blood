@@ -35,6 +35,7 @@ pub fn edit_server(req: EditServerRequest) -> ServerResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "McpRegistry.EditServer", method: "McpRegistry/EditServer", system: "mcp-registry-api", attributes: [("url.template", .Str("/v0.1/servers/{serverName}/versions/{version}")), ("mcp_registry.server_name", .Str(req.server_name.clone())), ("mcp_registry.version", .Str(req.version.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serverName", distilled.to_value(req.server_name)), ("version", distilled.to_value(req.version))], [], [], []) }
     match move distilled.execute(op, to, call, { f => mcp_registry.api_match(f) }, { res, mode => distilled.json_body<ServerResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail mcp_registry.api_error(found.id, failure)
@@ -69,6 +70,7 @@ pub fn edit_server_v0(req: EditServerV0Request) -> ServerResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "McpRegistry.EditServerV0", method: "McpRegistry/EditServerV0", system: "mcp-registry-api", attributes: [("url.template", .Str("/v0/servers/{serverName}/versions/{version}")), ("mcp_registry.server_name", .Str(req.server_name.clone())), ("mcp_registry.version", .Str(req.version.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serverName", distilled.to_value(req.server_name)), ("version", distilled.to_value(req.version))], [], [], []) }
     match move distilled.execute(op, to, call, { f => mcp_registry.api_match(f) }, { res, mode => distilled.json_body<ServerResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail mcp_registry.api_error(found.id, failure)
@@ -92,6 +94,7 @@ pub fn exchange_dns_token(req: ExchangeDnsTokenRequest) -> TokenResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "McpRegistry.ExchangeDnsToken", method: "McpRegistry/ExchangeDnsToken", system: "mcp-registry-api", attributes: [("url.template", .Str("/v0.1/auth/dns"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], ["registry_token"], []) }
     match move distilled.execute(op, to, call, { f => mcp_registry.api_match(f) }, { res, mode => distilled.json_body<TokenResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail mcp_registry.api_error(found.id, failure)
@@ -115,6 +118,7 @@ pub fn exchange_dns_token_v0(req: ExchangeDnsTokenV0Request) -> TokenResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "McpRegistry.ExchangeDnsTokenV0", method: "McpRegistry/ExchangeDnsTokenV0", system: "mcp-registry-api", attributes: [("url.template", .Str("/v0/auth/dns"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], ["registry_token"], []) }
     match move distilled.execute(op, to, call, { f => mcp_registry.api_match(f) }, { res, mode => distilled.json_body<TokenResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail mcp_registry.api_error(found.id, failure)
@@ -136,6 +140,7 @@ pub fn exchange_github_oidc_token(req: ExchangeGithubOidcTokenRequest) -> TokenR
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "McpRegistry.ExchangeGithubOidcToken", method: "McpRegistry/ExchangeGithubOidcToken", system: "mcp-registry-api", attributes: [("url.template", .Str("/v0.1/auth/github-oidc"))] })
+    if distilled.Telemetry.verbose() { op.tell([], ["oidc_token"], ["registry_token"], []) }
     match move distilled.execute(op, to, call, { f => mcp_registry.api_match(f) }, { res, mode => distilled.json_body<TokenResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail mcp_registry.api_error(found.id, failure)
@@ -157,6 +162,7 @@ pub fn exchange_github_oidc_token_v0(req: ExchangeGithubOidcTokenV0Request) -> T
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "McpRegistry.ExchangeGithubOidcTokenV0", method: "McpRegistry/ExchangeGithubOidcTokenV0", system: "mcp-registry-api", attributes: [("url.template", .Str("/v0/auth/github-oidc"))] })
+    if distilled.Telemetry.verbose() { op.tell([], ["oidc_token"], ["registry_token"], []) }
     match move distilled.execute(op, to, call, { f => mcp_registry.api_match(f) }, { res, mode => distilled.json_body<TokenResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail mcp_registry.api_error(found.id, failure)
@@ -178,6 +184,7 @@ pub fn exchange_github_token(req: ExchangeGithubTokenRequest) -> TokenResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "McpRegistry.ExchangeGithubToken", method: "McpRegistry/ExchangeGithubToken", system: "mcp-registry-api", attributes: [("url.template", .Str("/v0.1/auth/github-at"))] })
+    if distilled.Telemetry.verbose() { op.tell([], ["github_token"], ["registry_token"], []) }
     match move distilled.execute(op, to, call, { f => mcp_registry.api_match(f) }, { res, mode => distilled.json_body<TokenResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail mcp_registry.api_error(found.id, failure)
@@ -199,6 +206,7 @@ pub fn exchange_github_token_v0(req: ExchangeGithubTokenV0Request) -> TokenRespo
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "McpRegistry.ExchangeGithubTokenV0", method: "McpRegistry/ExchangeGithubTokenV0", system: "mcp-registry-api", attributes: [("url.template", .Str("/v0/auth/github-at"))] })
+    if distilled.Telemetry.verbose() { op.tell([], ["github_token"], ["registry_token"], []) }
     match move distilled.execute(op, to, call, { f => mcp_registry.api_match(f) }, { res, mode => distilled.json_body<TokenResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail mcp_registry.api_error(found.id, failure)
@@ -222,6 +230,7 @@ pub fn exchange_http_token(req: ExchangeHttpTokenRequest) -> TokenResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "McpRegistry.ExchangeHttpToken", method: "McpRegistry/ExchangeHttpToken", system: "mcp-registry-api", attributes: [("url.template", .Str("/v0.1/auth/http"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], ["registry_token"], []) }
     match move distilled.execute(op, to, call, { f => mcp_registry.api_match(f) }, { res, mode => distilled.json_body<TokenResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail mcp_registry.api_error(found.id, failure)
@@ -245,6 +254,7 @@ pub fn exchange_http_token_v0(req: ExchangeHttpTokenV0Request) -> TokenResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "McpRegistry.ExchangeHttpTokenV0", method: "McpRegistry/ExchangeHttpTokenV0", system: "mcp-registry-api", attributes: [("url.template", .Str("/v0/auth/http"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], ["registry_token"], []) }
     match move distilled.execute(op, to, call, { f => mcp_registry.api_match(f) }, { res, mode => distilled.json_body<TokenResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail mcp_registry.api_error(found.id, failure)
@@ -266,6 +276,7 @@ pub fn exchange_oidc_token(req: ExchangeOidcTokenRequest) -> TokenResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "McpRegistry.ExchangeOidcToken", method: "McpRegistry/ExchangeOidcToken", system: "mcp-registry-api", attributes: [("url.template", .Str("/v0.1/auth/oidc"))] })
+    if distilled.Telemetry.verbose() { op.tell([], ["oidc_token"], ["registry_token"], []) }
     match move distilled.execute(op, to, call, { f => mcp_registry.api_match(f) }, { res, mode => distilled.json_body<TokenResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail mcp_registry.api_error(found.id, failure)
@@ -287,6 +298,7 @@ pub fn exchange_oidc_token_v0(req: ExchangeOidcTokenV0Request) -> TokenResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "McpRegistry.ExchangeOidcTokenV0", method: "McpRegistry/ExchangeOidcTokenV0", system: "mcp-registry-api", attributes: [("url.template", .Str("/v0/auth/oidc"))] })
+    if distilled.Telemetry.verbose() { op.tell([], ["oidc_token"], ["registry_token"], []) }
     match move distilled.execute(op, to, call, { f => mcp_registry.api_match(f) }, { res, mode => distilled.json_body<TokenResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail mcp_registry.api_error(found.id, failure)
@@ -301,6 +313,7 @@ pub fn get_health(req: GetHealthRequest) -> HealthBody
     let target: str = "/v0.1/health"
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "McpRegistry.GetHealth", method: "McpRegistry/GetHealth", system: "mcp-registry-api", attributes: [("url.template", .Str("/v0.1/health"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => mcp_registry.api_match(f) }, { res, mode => distilled.json_body<HealthBody>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail mcp_registry.api_error(found.id, failure)
@@ -315,6 +328,7 @@ pub fn get_health_v0(req: GetHealthV0Request) -> HealthBody
     let target: str = "/v0/health"
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "McpRegistry.GetHealthV0", method: "McpRegistry/GetHealthV0", system: "mcp-registry-api", attributes: [("url.template", .Str("/v0/health"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => mcp_registry.api_match(f) }, { res, mode => distilled.json_body<HealthBody>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail mcp_registry.api_error(found.id, failure)
@@ -336,6 +350,7 @@ pub fn get_server_version(req: GetServerVersionRequest) -> ServerResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "McpRegistry.GetServerVersion", method: "McpRegistry/GetServerVersion", system: "mcp-registry-api", attributes: [("url.template", .Str("/v0.1/servers/{serverName}/versions/{version}")), ("mcp_registry.server_name", .Str(req.server_name.clone())), ("mcp_registry.version", .Str(req.version.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serverName", distilled.to_value(req.server_name)), ("version", distilled.to_value(req.version)), ("include_deleted", distilled.told(req.include_deleted))], [], [], []) }
     match move distilled.execute(op, to, call, { f => mcp_registry.api_match(f) }, { res, mode => distilled.json_body<ServerResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail mcp_registry.api_error(found.id, failure)
@@ -355,6 +370,7 @@ pub fn get_server_versions(req: GetServerVersionsRequest) -> ServerListResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "McpRegistry.GetServerVersions", method: "McpRegistry/GetServerVersions", system: "mcp-registry-api", attributes: [("url.template", .Str("/v0.1/servers/{serverName}/versions")), ("mcp_registry.server_name", .Str(req.server_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serverName", distilled.to_value(req.server_name)), ("include_deleted", distilled.told(req.include_deleted))], [], [], []) }
     match move distilled.execute(op, to, call, { f => mcp_registry.api_match(f) }, { res, mode => distilled.json_body<ServerListResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail mcp_registry.api_error(found.id, failure)
@@ -374,6 +390,7 @@ pub fn get_server_versions_v0(req: GetServerVersionsV0Request) -> ServerListResp
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "McpRegistry.GetServerVersionsV0", method: "McpRegistry/GetServerVersionsV0", system: "mcp-registry-api", attributes: [("url.template", .Str("/v0/servers/{serverName}/versions")), ("mcp_registry.server_name", .Str(req.server_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serverName", distilled.to_value(req.server_name)), ("include_deleted", distilled.told(req.include_deleted))], [], [], []) }
     match move distilled.execute(op, to, call, { f => mcp_registry.api_match(f) }, { res, mode => distilled.json_body<ServerListResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail mcp_registry.api_error(found.id, failure)
@@ -395,6 +412,7 @@ pub fn get_server_version_v0(req: GetServerVersionV0Request) -> ServerResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "McpRegistry.GetServerVersionV0", method: "McpRegistry/GetServerVersionV0", system: "mcp-registry-api", attributes: [("url.template", .Str("/v0/servers/{serverName}/versions/{version}")), ("mcp_registry.server_name", .Str(req.server_name.clone())), ("mcp_registry.version", .Str(req.version.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serverName", distilled.to_value(req.server_name)), ("version", distilled.to_value(req.version)), ("include_deleted", distilled.told(req.include_deleted))], [], [], []) }
     match move distilled.execute(op, to, call, { f => mcp_registry.api_match(f) }, { res, mode => distilled.json_body<ServerResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail mcp_registry.api_error(found.id, failure)
@@ -410,6 +428,7 @@ pub fn get_version(req: GetVersionRequest) -> VersionBody
     let target: str = "/v0.1/version"
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "McpRegistry.GetVersion", method: "McpRegistry/GetVersion", system: "mcp-registry-api", attributes: [("url.template", .Str("/v0.1/version"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => mcp_registry.api_match(f) }, { res, mode => distilled.json_body<VersionBody>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail mcp_registry.api_error(found.id, failure)
@@ -425,6 +444,7 @@ pub fn get_version_v0(req: GetVersionV0Request) -> VersionBody
     let target: str = "/v0/version"
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "McpRegistry.GetVersionV0", method: "McpRegistry/GetVersionV0", system: "mcp-registry-api", attributes: [("url.template", .Str("/v0/version"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => mcp_registry.api_match(f) }, { res, mode => distilled.json_body<VersionBody>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail mcp_registry.api_error(found.id, failure)
@@ -462,6 +482,7 @@ pub fn list_servers(req: ListServersRequest) -> ServerListResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "McpRegistry.ListServers", method: "McpRegistry/ListServers", system: "mcp-registry-api", attributes: [("url.template", .Str("/v0.1/servers"))] })
+    if distilled.Telemetry.verbose() { op.tell([("cursor", distilled.told(req.cursor)), ("limit", distilled.told(req.limit)), ("updated_since", distilled.told(req.updated_since)), ("search", distilled.told(req.search)), ("version", distilled.told(req.version)), ("include_deleted", distilled.told(req.include_deleted))], [], [], []) }
     match move distilled.execute(op, to, call, { f => mcp_registry.api_match(f) }, { res, mode => distilled.json_body<ServerListResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail mcp_registry.api_error(found.id, failure)
@@ -533,6 +554,7 @@ pub fn list_servers_v0(req: ListServersV0Request) -> ServerListResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "McpRegistry.ListServersV0", method: "McpRegistry/ListServersV0", system: "mcp-registry-api", attributes: [("url.template", .Str("/v0/servers"))] })
+    if distilled.Telemetry.verbose() { op.tell([("cursor", distilled.told(req.cursor)), ("limit", distilled.told(req.limit)), ("updated_since", distilled.told(req.updated_since)), ("search", distilled.told(req.search)), ("version", distilled.told(req.version)), ("include_deleted", distilled.told(req.include_deleted))], [], [], []) }
     match move distilled.execute(op, to, call, { f => mcp_registry.api_match(f) }, { res, mode => distilled.json_body<ServerListResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail mcp_registry.api_error(found.id, failure)
@@ -581,6 +603,7 @@ pub fn ping(req: PingRequest) -> PingBody
     let target: str = "/v0.1/ping"
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "McpRegistry.Ping", method: "McpRegistry/Ping", system: "mcp-registry-api", attributes: [("url.template", .Str("/v0.1/ping"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => mcp_registry.api_match(f) }, { res, mode => distilled.json_body<PingBody>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail mcp_registry.api_error(found.id, failure)
@@ -595,6 +618,7 @@ pub fn ping_v0(req: PingV0Request) -> PingBody
     let target: str = "/v0/ping"
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "McpRegistry.PingV0", method: "McpRegistry/PingV0", system: "mcp-registry-api", attributes: [("url.template", .Str("/v0/ping"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => mcp_registry.api_match(f) }, { res, mode => distilled.json_body<PingBody>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail mcp_registry.api_error(found.id, failure)
@@ -625,6 +649,7 @@ pub fn publish_server(req: PublishServerRequest) -> ServerResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "McpRegistry.PublishServer", method: "McpRegistry/PublishServer", system: "mcp-registry-api", attributes: [("url.template", .Str("/v0.1/publish"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => mcp_registry.api_match(f) }, { res, mode => distilled.json_body<ServerResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail mcp_registry.api_error(found.id, failure)
@@ -655,6 +680,7 @@ pub fn publish_server_v0(req: PublishServerV0Request) -> ServerResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "McpRegistry.PublishServerV0", method: "McpRegistry/PublishServerV0", system: "mcp-registry-api", attributes: [("url.template", .Str("/v0/publish"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => mcp_registry.api_match(f) }, { res, mode => distilled.json_body<ServerResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail mcp_registry.api_error(found.id, failure)
@@ -680,6 +706,7 @@ pub fn update_server_all_versions_status(req: UpdateServerAllVersionsStatusReque
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "McpRegistry.UpdateServerAllVersionsStatus", method: "McpRegistry/UpdateServerAllVersionsStatus", system: "mcp-registry-api", attributes: [("url.template", .Str("/v0.1/servers/{serverName}/status")), ("mcp_registry.server_name", .Str(req.server_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serverName", distilled.to_value(req.server_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => mcp_registry.api_match(f) }, { res, mode => distilled.json_body<UpdateAllVersionsStatusResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail mcp_registry.api_error(found.id, failure)
@@ -705,6 +732,7 @@ pub fn update_server_all_versions_status_v0(req: UpdateServerAllVersionsStatusV0
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "McpRegistry.UpdateServerAllVersionsStatusV0", method: "McpRegistry/UpdateServerAllVersionsStatusV0", system: "mcp-registry-api", attributes: [("url.template", .Str("/v0/servers/{serverName}/status")), ("mcp_registry.server_name", .Str(req.server_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serverName", distilled.to_value(req.server_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => mcp_registry.api_match(f) }, { res, mode => distilled.json_body<UpdateAllVersionsStatusResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail mcp_registry.api_error(found.id, failure)
@@ -732,6 +760,7 @@ pub fn update_server_status(req: UpdateServerStatusRequest) -> ServerResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "McpRegistry.UpdateServerStatus", method: "McpRegistry/UpdateServerStatus", system: "mcp-registry-api", attributes: [("url.template", .Str("/v0.1/servers/{serverName}/versions/{version}/status")), ("mcp_registry.server_name", .Str(req.server_name.clone())), ("mcp_registry.version", .Str(req.version.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serverName", distilled.to_value(req.server_name)), ("version", distilled.to_value(req.version))], [], [], []) }
     match move distilled.execute(op, to, call, { f => mcp_registry.api_match(f) }, { res, mode => distilled.json_body<ServerResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail mcp_registry.api_error(found.id, failure)
@@ -759,6 +788,7 @@ pub fn update_server_status_v0(req: UpdateServerStatusV0Request) -> ServerRespon
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "McpRegistry.UpdateServerStatusV0", method: "McpRegistry/UpdateServerStatusV0", system: "mcp-registry-api", attributes: [("url.template", .Str("/v0/servers/{serverName}/versions/{version}/status")), ("mcp_registry.server_name", .Str(req.server_name.clone())), ("mcp_registry.version", .Str(req.version.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serverName", distilled.to_value(req.server_name)), ("version", distilled.to_value(req.version))], [], [], []) }
     match move distilled.execute(op, to, call, { f => mcp_registry.api_match(f) }, { res, mode => distilled.json_body<ServerResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail mcp_registry.api_error(found.id, failure)
@@ -789,6 +819,7 @@ pub fn validate_server(req: ValidateServerRequest) -> ValidationResult
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "McpRegistry.ValidateServer", method: "McpRegistry/ValidateServer", system: "mcp-registry-api", attributes: [("url.template", .Str("/v0.1/validate"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => mcp_registry.api_match(f) }, { res, mode => distilled.json_body<ValidationResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail mcp_registry.api_error(found.id, failure)
@@ -819,6 +850,7 @@ pub fn validate_server_v0(req: ValidateServerV0Request) -> ValidationResult
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "McpRegistry.ValidateServerV0", method: "McpRegistry/ValidateServerV0", system: "mcp-registry-api", attributes: [("url.template", .Str("/v0/validate"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => mcp_registry.api_match(f) }, { res, mode => distilled.json_body<ValidationResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail mcp_registry.api_error(found.id, failure)

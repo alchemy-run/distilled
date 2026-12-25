@@ -41,6 +41,7 @@ pub fn list_accounts_aggregate_product_statuses(req: ListAccountsAggregateProduc
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Merchantapi.ListAccountsAggregateProductStatuses", method: "merchantapi/ListAccountsAggregateProductStatuses", system: "gcp-api", attributes: [("gcp.client.service", .Str("merchantapi")), ("url.template", .Str("issueresolution/v1/{+parent}/aggregateProductStatuses")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("parent", distilled.to_value(req.parent)), ("pageSize", distilled.told(req.page_size)), ("pageToken", distilled.told(req.page_token)), ("filter", distilled.told(req.filter))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_accounts_aggregate_product_statuses_match(f) }, { res, mode => distilled.json_body<ListAggregateProductStatusesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -104,6 +105,7 @@ pub fn renderaccountissues_issueresolution(req: RenderaccountissuesIssueresoluti
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Merchantapi.RenderaccountissuesIssueresolution", method: "merchantapi/RenderaccountissuesIssueresolution", system: "gcp-api", attributes: [("gcp.client.service", .Str("merchantapi")), ("url.template", .Str("issueresolution/v1/{+name}:renderaccountissues")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name)), ("timeZone", distilled.told(req.time_zone)), ("languageCode", distilled.told(req.language_code))], [], [], []) }
     match move distilled.execute(op, to, call, { f => renderaccountissues_issueresolution_match(f) }, { res, mode => distilled.json_body<RenderAccountIssuesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -153,6 +155,7 @@ pub fn renderproductissues_issueresolution(req: RenderproductissuesIssueresoluti
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Merchantapi.RenderproductissuesIssueresolution", method: "merchantapi/RenderproductissuesIssueresolution", system: "gcp-api", attributes: [("gcp.client.service", .Str("merchantapi")), ("url.template", .Str("issueresolution/v1/{+name}:renderproductissues")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("timeZone", distilled.told(req.time_zone)), ("name", distilled.to_value(req.name)), ("languageCode", distilled.told(req.language_code))], [], [], []) }
     match move distilled.execute(op, to, call, { f => renderproductissues_issueresolution_match(f) }, { res, mode => distilled.json_body<RenderProductIssuesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -206,6 +209,7 @@ pub fn triggeraction_issueresolution(req: TriggeractionIssueresolutionRequest) -
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Merchantapi.TriggeractionIssueresolution", method: "merchantapi/TriggeractionIssueresolution", system: "gcp-api", attributes: [("gcp.client.service", .Str("merchantapi")), ("url.template", .Str("issueresolution/v1/{+name}:triggeraction")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name)), ("languageCode", distilled.told(req.language_code))], [], [], []) }
     match move distilled.execute(op, to, call, { f => triggeraction_issueresolution_match(f) }, { res, mode => distilled.json_body<TriggerActionResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

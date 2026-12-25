@@ -39,6 +39,7 @@ pub fn create_event(req: CreateEventRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Vercel.CreateEvent", method: "Marketplace/CreateEvent", system: "vercel-api", attributes: [("url.template", .Str("/v1/installations/{integrationConfigurationId}/events")), ("vercel.integration_configuration_id", .Str(req.integration_configuration_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("integrationConfigurationId", distilled.to_value(req.integration_configuration_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_event_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -75,6 +76,7 @@ pub fn create_installations_by_integration_configuration_id_resources_by_resourc
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Vercel.CreateInstallationsByIntegrationConfigurationIdResourcesByResourceIdExperimentationItems", method: "Marketplace/CreateInstallationsByIntegrationConfigurationIdResourcesByResourceIdExperimentationItems", system: "vercel-api", attributes: [("url.template", .Str("/v1/installations/{integrationConfigurationId}/resources/{resourceId}/experimentation/items")), ("vercel.integration_configuration_id", .Str(req.integration_configuration_id.clone())), ("vercel.resource_id", .Str(req.resource_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("integrationConfigurationId", distilled.to_value(req.integration_configuration_id)), ("resourceId", distilled.to_value(req.resource_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_installations_by_integration_configuration_id_resources_by_resource_id_experimentation_items_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -106,6 +108,7 @@ pub fn delete_installation_resource_experimentation_item(req: DeleteInstallation
     distilled.push_label(mut target, "itemId", req.item_id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Vercel.DeleteInstallationResourceExperimentationItem", method: "Marketplace/DeleteInstallationResourceExperimentationItem", system: "vercel-api", attributes: [("url.template", .Str("/v1/installations/{integrationConfigurationId}/resources/{resourceId}/experimentation/items/{itemId}")), ("vercel.integration_configuration_id", .Str(req.integration_configuration_id.clone())), ("vercel.resource_id", .Str(req.resource_id.clone())), ("vercel.item_id", .Str(req.item_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("integrationConfigurationId", distilled.to_value(req.integration_configuration_id)), ("resourceId", distilled.to_value(req.resource_id)), ("itemId", distilled.to_value(req.item_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_installation_resource_experimentation_item_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -135,6 +138,7 @@ pub fn delete_integration_resource(req: DeleteIntegrationResourceRequest) -> ()
     distilled.push_label(mut target, "resourceId", req.resource_id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Vercel.DeleteIntegrationResource", method: "Marketplace/DeleteIntegrationResource", system: "vercel-api", attributes: [("url.template", .Str("/v1/installations/{integrationConfigurationId}/resources/{resourceId}")), ("vercel.integration_configuration_id", .Str(req.integration_configuration_id.clone())), ("vercel.resource_id", .Str(req.resource_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("integrationConfigurationId", distilled.to_value(req.integration_configuration_id)), ("resourceId", distilled.to_value(req.resource_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_integration_resource_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -166,6 +170,7 @@ pub fn finalize_installation(req: FinalizeInstallationRequest) -> ()
     target.push("/billing/finalize")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Vercel.FinalizeInstallation", method: "Marketplace/FinalizeInstallation", system: "vercel-api", attributes: [("url.template", .Str("/v1/installations/{integrationConfigurationId}/billing/finalize")), ("vercel.integration_configuration_id", .Str(req.integration_configuration_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("integrationConfigurationId", distilled.to_value(req.integration_configuration_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => finalize_installation_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -194,6 +199,7 @@ pub fn get_account_info(req: GetAccountInfoRequest) -> GetAccountInfoResponse
     target.push("/account")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Vercel.GetAccountInfo", method: "Marketplace/GetAccountInfo", system: "vercel-api", attributes: [("url.template", .Str("/v1/installations/{integrationConfigurationId}/account")), ("vercel.integration_configuration_id", .Str(req.integration_configuration_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("integrationConfigurationId", distilled.to_value(req.integration_configuration_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_account_info_match(f) }, { res, mode => distilled.json_body<GetAccountInfoResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -225,6 +231,7 @@ pub fn get_installation_resource_experimentation_global_config(req: GetInstallat
     target.push("/experimentation/global-config")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Vercel.GetInstallationResourceExperimentationGlobalConfig", method: "Marketplace/GetInstallationResourceExperimentationGlobalConfig", system: "vercel-api", attributes: [("url.template", .Str("/v1/installations/{integrationConfigurationId}/resources/{resourceId}/experimentation/global-config")), ("vercel.integration_configuration_id", .Str(req.integration_configuration_id.clone())), ("vercel.resource_id", .Str(req.resource_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("integrationConfigurationId", distilled.to_value(req.integration_configuration_id)), ("resourceId", distilled.to_value(req.resource_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_installation_resource_experimentation_global_config_match(f) }, { res, mode => distilled.json_body<GetInstallationResourceExperimentationGlobalConfigResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -254,6 +261,7 @@ pub fn get_integration_resource(req: GetIntegrationResourceRequest) -> GetIntegr
     distilled.push_label(mut target, "resourceId", req.resource_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Vercel.GetIntegrationResource", method: "Marketplace/GetIntegrationResource", system: "vercel-api", attributes: [("url.template", .Str("/v1/installations/{integrationConfigurationId}/resources/{resourceId}")), ("vercel.integration_configuration_id", .Str(req.integration_configuration_id.clone())), ("vercel.resource_id", .Str(req.resource_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("integrationConfigurationId", distilled.to_value(req.integration_configuration_id)), ("resourceId", distilled.to_value(req.resource_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_integration_resource_match(f) }, { res, mode => distilled.json_body<GetIntegrationResourceResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -282,6 +290,7 @@ pub fn get_integration_resources(req: GetIntegrationResourcesRequest) -> GetInte
     target.push("/resources")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Vercel.GetIntegrationResources", method: "Marketplace/GetIntegrationResources", system: "vercel-api", attributes: [("url.template", .Str("/v1/installations/{integrationConfigurationId}/resources")), ("vercel.integration_configuration_id", .Str(req.integration_configuration_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("integrationConfigurationId", distilled.to_value(req.integration_configuration_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_integration_resources_match(f) }, { res, mode => distilled.json_body<GetIntegrationResourcesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -314,6 +323,7 @@ pub fn get_invoice(req: GetInvoiceRequest) -> GetInvoiceResponse
     distilled.push_label(mut target, "invoiceId", req.invoice_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Vercel.GetInvoice", method: "Marketplace/GetInvoice", system: "vercel-api", attributes: [("url.template", .Str("/v1/installations/{integrationConfigurationId}/billing/invoices/{invoiceId}")), ("vercel.integration_configuration_id", .Str(req.integration_configuration_id.clone())), ("vercel.invoice_id", .Str(req.invoice_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("integrationConfigurationId", distilled.to_value(req.integration_configuration_id)), ("invoiceId", distilled.to_value(req.invoice_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_invoice_match(f) }, { res, mode => distilled.json_body<GetInvoiceResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -344,6 +354,7 @@ pub fn get_member(req: GetMemberRequest) -> GetMemberResponse
     distilled.push_label(mut target, "memberId", req.member_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Vercel.GetMember", method: "Marketplace/GetMember", system: "vercel-api", attributes: [("url.template", .Str("/v1/installations/{integrationConfigurationId}/member/{memberId}")), ("vercel.integration_configuration_id", .Str(req.integration_configuration_id.clone())), ("vercel.member_id", .Str(req.member_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("integrationConfigurationId", distilled.to_value(req.integration_configuration_id)), ("memberId", distilled.to_value(req.member_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_member_match(f) }, { res, mode => distilled.json_body<GetMemberResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -375,6 +386,7 @@ pub fn head_installation_resource_experimentation_global_config(req: HeadInstall
     target.push("/experimentation/global-config")
     let call = distilled.Call { method: http.Method.Head, target }
     let op = described(distilled.Operation { name: "Vercel.HeadInstallationResourceExperimentationGlobalConfig", method: "Marketplace/HeadInstallationResourceExperimentationGlobalConfig", system: "vercel-api", attributes: [("url.template", .Str("/v1/installations/{integrationConfigurationId}/resources/{resourceId}/experimentation/global-config")), ("vercel.integration_configuration_id", .Str(req.integration_configuration_id.clone())), ("vercel.resource_id", .Str(req.resource_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("integrationConfigurationId", distilled.to_value(req.integration_configuration_id)), ("resourceId", distilled.to_value(req.resource_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => head_installation_resource_experimentation_global_config_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -426,6 +438,7 @@ pub fn import_resource(req: ImportResourceRequest) -> ImportResourceResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Vercel.ImportResource", method: "Marketplace/ImportResource", system: "vercel-api", attributes: [("url.template", .Str("/v1/installations/{integrationConfigurationId}/resources/{resourceId}")), ("vercel.integration_configuration_id", .Str(req.integration_configuration_id.clone())), ("vercel.resource_id", .Str(req.resource_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("integrationConfigurationId", distilled.to_value(req.integration_configuration_id)), ("resourceId", distilled.to_value(req.resource_id))], ["value"], [], []) }
     match move distilled.execute(op, to, call, { f => import_resource_match(f) }, { res, mode => distilled.json_body<ImportResourceResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -466,6 +479,7 @@ pub fn replace_installations_by_integration_configuration_id_resouresource_id_ex
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Vercel.ReplaceInstallationsByIntegrationConfigurationIdResourcesByResourceIdExperimentationGlobalConfig", method: "Marketplace/ReplaceInstallationsByIntegrationConfigurationIdResourcesByResourceIdExperimentationGlobalConfig", system: "vercel-api", attributes: [("url.template", .Str("/v1/installations/{integrationConfigurationId}/resources/{resourceId}/experimentation/global-config")), ("vercel.integration_configuration_id", .Str(req.integration_configuration_id.clone())), ("vercel.resource_id", .Str(req.resource_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("integrationConfigurationId", distilled.to_value(req.integration_configuration_id)), ("resourceId", distilled.to_value(req.resource_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => replace_installations_by_integration_configuration_id_resouresource_id_experimentation_global_config_match(f) }, { res, mode => distilled.json_body<ReplaceInstallationsByIntegrationConfiguesourcesByResourceIdExperimentationGlobalConfigResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -511,6 +525,7 @@ pub fn revoke_installation_credential(req: RevokeInstallationCredentialRequest) 
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Vercel.RevokeInstallationCredential", method: "Marketplace/RevokeInstallationCredential", system: "vercel-api", attributes: [("url.template", .Str("/v1/installations/{integrationConfigurationId}/credentials/revoke")), ("vercel.integration_configuration_id", .Str(req.integration_configuration_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("integrationConfigurationId", distilled.to_value(req.integration_configuration_id))], ["client_secret", "token"], [], []) }
     match move distilled.execute(op, to, call, { f => revoke_installation_credential_match(f) }, { res, mode => distilled.json_body<RevokeInstallationCredentialResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -554,6 +569,7 @@ pub fn rotate_installation_credential(req: RotateInstallationCredentialRequest) 
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Vercel.RotateInstallationCredential", method: "Marketplace/RotateInstallationCredential", system: "vercel-api", attributes: [("url.template", .Str("/v1/installations/{integrationConfigurationId}/credentials/rotate")), ("vercel.integration_configuration_id", .Str(req.integration_configuration_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("integrationConfigurationId", distilled.to_value(req.integration_configuration_id))], ["client_secret"], ["access_token"], []) }
     match move distilled.execute(op, to, call, { f => rotate_installation_credential_match(f) }, { res, mode => distilled.json_body<RotateInstallationCredentialResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -594,6 +610,7 @@ pub fn submit_billing_data(req: SubmitBillingDataRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Vercel.SubmitBillingData", method: "Marketplace/SubmitBillingData", system: "vercel-api", attributes: [("url.template", .Str("/v1/installations/{integrationConfigurationId}/billing")), ("vercel.integration_configuration_id", .Str(req.integration_configuration_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("integrationConfigurationId", distilled.to_value(req.integration_configuration_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => submit_billing_data_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -646,6 +663,7 @@ pub fn submit_invoice(req: SubmitInvoiceRequest) -> SubmitInvoiceResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Vercel.SubmitInvoice", method: "Marketplace/SubmitInvoice", system: "vercel-api", attributes: [("url.template", .Str("/v1/installations/{integrationConfigurationId}/billing/invoices")), ("vercel.integration_configuration_id", .Str(req.integration_configuration_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("integrationConfigurationId", distilled.to_value(req.integration_configuration_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => submit_invoice_match(f) }, { res, mode => distilled.json_body<SubmitInvoiceResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -683,6 +701,7 @@ pub fn submit_prepayment_balances(req: SubmitPrepaymentBalancesRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Vercel.SubmitPrepaymentBalances", method: "Marketplace/SubmitPrepaymentBalances", system: "vercel-api", attributes: [("url.template", .Str("/v1/installations/{integrationConfigurationId}/billing/balance")), ("vercel.integration_configuration_id", .Str(req.integration_configuration_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("integrationConfigurationId", distilled.to_value(req.integration_configuration_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => submit_prepayment_balances_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -719,6 +738,7 @@ pub fn update_installation(req: UpdateInstallationRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Vercel.UpdateInstallation", method: "Marketplace/UpdateInstallation", system: "vercel-api", attributes: [("url.template", .Str("/v1/installations/{integrationConfigurationId}")), ("vercel.integration_configuration_id", .Str(req.integration_configuration_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("integrationConfigurationId", distilled.to_value(req.integration_configuration_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_installation_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -763,6 +783,7 @@ pub fn update_installations_by_integration_configuration_id_resourcurce_id_exper
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Vercel.UpdateInstallationsByIntegrationConfigurationIdResourcesByResourceIdExperimentationItemsByItemId", method: "Marketplace/UpdateInstallationsByIntegrationConfigurationIdResourcesByResourceIdExperimentationItemsByItemId", system: "vercel-api", attributes: [("url.template", .Str("/v1/installations/{integrationConfigurationId}/resources/{resourceId}/experimentation/items/{itemId}")), ("vercel.integration_configuration_id", .Str(req.integration_configuration_id.clone())), ("vercel.resource_id", .Str(req.resource_id.clone())), ("vercel.item_id", .Str(req.item_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("integrationConfigurationId", distilled.to_value(req.integration_configuration_id)), ("resourceId", distilled.to_value(req.resource_id)), ("itemId", distilled.to_value(req.item_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_installations_by_integration_configuration_id_resourcurce_id_experimentation_items_by_item_id_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -802,6 +823,7 @@ pub fn update_invoice(req: UpdateInvoiceRequest) -> ()
     let content = if data.len() == 0 { http.ClientBody.Json { data: "{}" } } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Vercel.UpdateInvoice", method: "Marketplace/UpdateInvoice", system: "vercel-api", attributes: [("url.template", .Str("/v1/installations/{integrationConfigurationId}/billing/invoices/{invoiceId}/actions")), ("vercel.integration_configuration_id", .Str(req.integration_configuration_id.clone())), ("vercel.invoice_id", .Str(req.invoice_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("integrationConfigurationId", distilled.to_value(req.integration_configuration_id)), ("invoiceId", distilled.to_value(req.invoice_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_invoice_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -850,6 +872,7 @@ pub fn update_resource(req: UpdateResourceRequest) -> UpdateResourceResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Vercel.UpdateResource", method: "Marketplace/UpdateResource", system: "vercel-api", attributes: [("url.template", .Str("/v1/installations/{integrationConfigurationId}/resources/{resourceId}")), ("vercel.integration_configuration_id", .Str(req.integration_configuration_id.clone())), ("vercel.resource_id", .Str(req.resource_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("integrationConfigurationId", distilled.to_value(req.integration_configuration_id)), ("resourceId", distilled.to_value(req.resource_id))], ["value"], [], []) }
     match move distilled.execute(op, to, call, { f => update_resource_match(f) }, { res, mode => distilled.json_body<UpdateResourceResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -897,6 +920,7 @@ pub fn update_resource_secrets_by_id(req: UpdateResourceSecretsByIdRequest) -> (
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Vercel.UpdateResourceSecretsById", method: "Marketplace/UpdateResourceSecretsById", system: "vercel-api", attributes: [("url.template", .Str("/v1/installations/{integrationConfigurationId}/resources/{resourceId}/secrets")), ("vercel.integration_configuration_id", .Str(req.integration_configuration_id.clone())), ("vercel.resource_id", .Str(req.resource_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("integrationConfigurationId", distilled.to_value(req.integration_configuration_id)), ("resourceId", distilled.to_value(req.resource_id))], ["value"], [], []) }
     match move distilled.execute(op, to, call, { f => update_resource_secrets_by_id_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

@@ -43,6 +43,7 @@ pub fn analyze_image(req: AnalyzeImageRequest) -> ImageAnalysisResult
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "CognitiveservicesUnifiedVision.AnalyzeImage", method: "CognitiveservicesUnifiedVision/AnalyzeImage", system: "azure-api", attributes: [("url.template", .Str("/imageanalysis:analyze"))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("features", distilled.told(req.features)), ("language", distilled.told(req.language)), ("model-version", distilled.told(req.model_version)), ("smartcrops-aspect-ratios", distilled.told(req.smartcrops_aspect_ratios)), ("gender-neutral-caption", distilled.told(req.gender_neutral_caption))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<ImageAnalysisResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -78,6 +79,7 @@ pub fn analyze_image_stream(req: AnalyzeImageStreamRequest) -> ImageAnalysisResu
     let content = if data.len() == 0 { http.ClientBody.Json { data: "{}" } } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "CognitiveservicesUnifiedVision.AnalyzeImageStream", method: "CognitiveservicesUnifiedVision/AnalyzeImageStream", system: "azure-api", attributes: [("url.template", .Str("/imageanalysis:analyze"))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("features", distilled.told(req.features)), ("language", distilled.told(req.language)), ("smartcrops-aspect-ratios", distilled.told(req.smartcrops_aspect_ratios)), ("gender-neutral-caption", distilled.told(req.gender_neutral_caption))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<ImageAnalysisResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -102,6 +104,7 @@ pub fn vectorize_image(req: VectorizeImageRequest) -> SingleVectorResult
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "CognitiveservicesUnifiedVision.VectorizeImage", method: "CognitiveservicesUnifiedVision/VectorizeImage", system: "azure-api", attributes: [("url.template", .Str("/retrieval:vectorizeImage"))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("model-version", distilled.to_value(req.model_version))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<SingleVectorResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -123,6 +126,7 @@ pub fn vectorize_image_stream(req: VectorizeImageStreamRequest) -> SingleVectorR
     let content = if data.len() == 0 { http.ClientBody.Json { data: "{}" } } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "CognitiveservicesUnifiedVision.VectorizeImageStream", method: "CognitiveservicesUnifiedVision/VectorizeImageStream", system: "azure-api", attributes: [("url.template", .Str("/retrieval:vectorizeImage"))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("model-version", distilled.to_value(req.model_version))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<SingleVectorResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -147,6 +151,7 @@ pub fn vectorize_text(req: VectorizeTextRequest) -> SingleVectorResult
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "CognitiveservicesUnifiedVision.VectorizeText", method: "CognitiveservicesUnifiedVision/VectorizeText", system: "azure-api", attributes: [("url.template", .Str("/retrieval:vectorizeText"))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("model-version", distilled.to_value(req.model_version))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<SingleVectorResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)

@@ -22,6 +22,7 @@ pub fn get_github(req: GetGithubRequest) -> std.json.Value
     distilled.push_query(mut target, "githubId", req.github_id)
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Dokploy.GetGithub", method: "Github/GetGithub", system: "dokploy-api", attributes: [("url.template", .Str("/github.one"))] })
+    if distilled.Telemetry.verbose() { op.tell([("githubId", distilled.to_value(req.github_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_github_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -52,6 +53,7 @@ pub fn get_github_branches(req: GetGithubBranchesRequest) -> std.json.Value
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Dokploy.GetGithubBranches", method: "Github/GetGithubBranches", system: "dokploy-api", attributes: [("url.template", .Str("/github.getGithubBranches"))] })
+    if distilled.Telemetry.verbose() { op.tell([("repo", distilled.to_value(req.repo)), ("owner", distilled.to_value(req.owner)), ("githubId", distilled.told(req.github_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_github_branches_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -77,6 +79,7 @@ pub fn get_github_providers(req: GetGithubProvidersRequest) -> std.json.Value
     let target: str = "/github.githubProviders"
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Dokploy.GetGithubProviders", method: "Github/GetGithubProviders", system: "dokploy-api", attributes: [("url.template", .Str("/github.githubProviders"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_github_providers_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -103,6 +106,7 @@ pub fn get_github_repositories(req: GetGithubRepositoriesRequest) -> std.json.Va
     distilled.push_query(mut target, "githubId", req.github_id)
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Dokploy.GetGithubRepositories", method: "Github/GetGithubRepositories", system: "dokploy-api", attributes: [("url.template", .Str("/github.getGithubRepositories"))] })
+    if distilled.Telemetry.verbose() { op.tell([("githubId", distilled.to_value(req.github_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_github_repositories_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -133,6 +137,7 @@ pub fn test_github_connection(req: TestGithubConnectionRequest) -> std.json.Valu
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Dokploy.TestGithubConnection", method: "Github/TestGithubConnection", system: "dokploy-api", attributes: [("url.template", .Str("/github.testConnection"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => test_github_connection_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -165,6 +170,7 @@ pub fn update_github(req: UpdateGithubRequest) -> std.json.Value
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Dokploy.UpdateGithub", method: "Github/UpdateGithub", system: "dokploy-api", attributes: [("url.template", .Str("/github.update"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_github_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

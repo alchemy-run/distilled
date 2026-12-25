@@ -48,6 +48,7 @@ pub fn batch_update_rule(req: BatchUpdateRuleRequest) -> BatchUpdateRuleResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "VPCLattice.BatchUpdateRule", method: "VPCLattice/BatchUpdateRule", system: "aws-api", attributes: [("url.template", .Str("/services/{serviceIdentifier}/listeners/{listenerIdentifier}/rules"))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceIdentifier", distilled.to_value(req.service_identifier)), ("listenerIdentifier", distilled.to_value(req.listener_identifier))], [], [], []) }
     match move distilled.execute(op, to, call, { f => batch_update_rule_match(f) }, { res, mode => distilled.json_body<BatchUpdateRuleResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -104,6 +105,7 @@ pub fn create_access_log_subscription(req: CreateAccessLogSubscriptionRequest) -
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "VPCLattice.CreateAccessLogSubscription", method: "VPCLattice/CreateAccessLogSubscription", system: "aws-api", attributes: [("url.template", .Str("/accesslogsubscriptions"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_access_log_subscription_match(f) }, { res, mode => distilled.json_body<CreateAccessLogSubscriptionResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -163,6 +165,7 @@ pub fn create_listener(req: CreateListenerRequest) -> CreateListenerResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "VPCLattice.CreateListener", method: "VPCLattice/CreateListener", system: "aws-api", attributes: [("url.template", .Str("/services/{serviceIdentifier}/listeners"))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceIdentifier", distilled.to_value(req.service_identifier))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_listener_match(f) }, { res, mode => distilled.json_body<CreateListenerResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -225,6 +228,7 @@ pub fn create_resource_configuration(req: CreateResourceConfigurationRequest) ->
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "VPCLattice.CreateResourceConfiguration", method: "VPCLattice/CreateResourceConfiguration", system: "aws-api", attributes: [("url.template", .Str("/resourceconfigurations"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_resource_configuration_match(f) }, { res, mode => distilled.json_body<CreateResourceConfigurationResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -285,6 +289,7 @@ pub fn create_resource_gateway(req: CreateResourceGatewayRequest) -> CreateResou
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "VPCLattice.CreateResourceGateway", method: "VPCLattice/CreateResourceGateway", system: "aws-api", attributes: [("url.template", .Str("/resourcegateways"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_resource_gateway_match(f) }, { res, mode => distilled.json_body<CreateResourceGatewayResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -347,6 +352,7 @@ pub fn create_rule(req: CreateRuleRequest) -> CreateRuleResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "VPCLattice.CreateRule", method: "VPCLattice/CreateRule", system: "aws-api", attributes: [("url.template", .Str("/services/{serviceIdentifier}/listeners/{listenerIdentifier}/rules"))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceIdentifier", distilled.to_value(req.service_identifier)), ("listenerIdentifier", distilled.to_value(req.listener_identifier))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_rule_match(f) }, { res, mode => distilled.json_body<CreateRuleResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -407,6 +413,7 @@ pub fn create_service(req: CreateServiceRequest) -> CreateServiceResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "VPCLattice.CreateService", method: "VPCLattice/CreateService", system: "aws-api", attributes: [("url.template", .Str("/services"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_service_match(f) }, { res, mode => distilled.json_body<CreateServiceResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -464,6 +471,7 @@ pub fn create_service_network(req: CreateServiceNetworkRequest) -> CreateService
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "VPCLattice.CreateServiceNetwork", method: "VPCLattice/CreateServiceNetwork", system: "aws-api", attributes: [("url.template", .Str("/servicenetworks"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_service_network_match(f) }, { res, mode => distilled.json_body<CreateServiceNetworkResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -519,6 +527,7 @@ pub fn create_service_network_resource_association(req: CreateServiceNetworkReso
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "VPCLattice.CreateServiceNetworkResourceAssociation", method: "VPCLattice/CreateServiceNetworkResourceAssociation", system: "aws-api", attributes: [("url.template", .Str("/servicenetworkresourceassociations"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_service_network_resource_association_match(f) }, { res, mode => distilled.json_body<CreateServiceNetworkResourceAssociationResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -580,6 +589,7 @@ pub fn create_service_network_service_association(req: CreateServiceNetworkServi
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "VPCLattice.CreateServiceNetworkServiceAssociation", method: "VPCLattice/CreateServiceNetworkServiceAssociation", system: "aws-api", attributes: [("url.template", .Str("/servicenetworkserviceassociations"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_service_network_service_association_match(f) }, { res, mode => distilled.json_body<CreateServiceNetworkServiceAssociationResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -646,6 +656,7 @@ pub fn create_service_network_vpc_association(req: CreateServiceNetworkVpcAssoci
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "VPCLattice.CreateServiceNetworkVpcAssociation", method: "VPCLattice/CreateServiceNetworkVpcAssociation", system: "aws-api", attributes: [("url.template", .Str("/servicenetworkvpcassociations"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_service_network_vpc_association_match(f) }, { res, mode => distilled.json_body<CreateServiceNetworkVpcAssociationResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -703,6 +714,7 @@ pub fn create_target_group(req: CreateTargetGroupRequest) -> CreateTargetGroupRe
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "VPCLattice.CreateTargetGroup", method: "VPCLattice/CreateTargetGroup", system: "aws-api", attributes: [("url.template", .Str("/targetgroups"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_target_group_match(f) }, { res, mode => distilled.json_body<CreateTargetGroupResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -742,6 +754,7 @@ pub fn delete_access_log_subscription(req: DeleteAccessLogSubscriptionRequest) -
     distilled.push_label(mut target, "accessLogSubscriptionIdentifier", req.access_log_subscription_identifier)?
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "VPCLattice.DeleteAccessLogSubscription", method: "VPCLattice/DeleteAccessLogSubscription", system: "aws-api", attributes: [("url.template", .Str("/accesslogsubscriptions/{accessLogSubscriptionIdentifier}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("accessLogSubscriptionIdentifier", distilled.to_value(req.access_log_subscription_identifier))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_access_log_subscription_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -782,6 +795,7 @@ pub fn delete_auth_policy(req: DeleteAuthPolicyRequest) -> ()
     distilled.push_label(mut target, "resourceIdentifier", req.resource_identifier)?
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "VPCLattice.DeleteAuthPolicy", method: "VPCLattice/DeleteAuthPolicy", system: "aws-api", attributes: [("url.template", .Str("/authpolicy/{resourceIdentifier}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("resourceIdentifier", distilled.to_value(req.resource_identifier))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_auth_policy_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -819,6 +833,7 @@ pub fn delete_domain_verification(req: DeleteDomainVerificationRequest) -> ()
     distilled.push_label(mut target, "domainVerificationIdentifier", req.domain_verification_identifier)?
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "VPCLattice.DeleteDomainVerification", method: "VPCLattice/DeleteDomainVerification", system: "aws-api", attributes: [("url.template", .Str("/domainverifications/{domainVerificationIdentifier}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("domainVerificationIdentifier", distilled.to_value(req.domain_verification_identifier))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_domain_verification_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -860,6 +875,7 @@ pub fn delete_listener(req: DeleteListenerRequest) -> ()
     distilled.push_label(mut target, "listenerIdentifier", req.listener_identifier)?
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "VPCLattice.DeleteListener", method: "VPCLattice/DeleteListener", system: "aws-api", attributes: [("url.template", .Str("/services/{serviceIdentifier}/listeners/{listenerIdentifier}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceIdentifier", distilled.to_value(req.service_identifier)), ("listenerIdentifier", distilled.to_value(req.listener_identifier))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_listener_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -900,6 +916,7 @@ pub fn delete_resource_configuration(req: DeleteResourceConfigurationRequest) ->
     distilled.push_label(mut target, "resourceConfigurationIdentifier", req.resource_configuration_identifier)?
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "VPCLattice.DeleteResourceConfiguration", method: "VPCLattice/DeleteResourceConfiguration", system: "aws-api", attributes: [("url.template", .Str("/resourceconfigurations/{resourceConfigurationIdentifier}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("resourceConfigurationIdentifier", distilled.to_value(req.resource_configuration_identifier))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_resource_configuration_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -938,6 +955,7 @@ pub fn delete_resource_endpoint_association(req: DeleteResourceEndpointAssociati
     distilled.push_label(mut target, "resourceEndpointAssociationIdentifier", req.resource_endpoint_association_identifier)?
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "VPCLattice.DeleteResourceEndpointAssociation", method: "VPCLattice/DeleteResourceEndpointAssociation", system: "aws-api", attributes: [("url.template", .Str("/resourceendpointassociations/{resourceEndpointAssociationIdentifier}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("resourceEndpointAssociationIdentifier", distilled.to_value(req.resource_endpoint_association_identifier))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_resource_endpoint_association_match(f) }, { res, mode => distilled.json_body<DeleteResourceEndpointAssociationResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -977,6 +995,7 @@ pub fn delete_resource_gateway(req: DeleteResourceGatewayRequest) -> DeleteResou
     distilled.push_label(mut target, "resourceGatewayIdentifier", req.resource_gateway_identifier)?
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "VPCLattice.DeleteResourceGateway", method: "VPCLattice/DeleteResourceGateway", system: "aws-api", attributes: [("url.template", .Str("/resourcegateways/{resourceGatewayIdentifier}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("resourceGatewayIdentifier", distilled.to_value(req.resource_gateway_identifier))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_resource_gateway_match(f) }, { res, mode => distilled.json_body<DeleteResourceGatewayResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1015,6 +1034,7 @@ pub fn delete_resource_policy(req: DeleteResourcePolicyRequest) -> ()
     distilled.push_label(mut target, "resourceArn", req.resource_arn)?
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "VPCLattice.DeleteResourcePolicy", method: "VPCLattice/DeleteResourcePolicy", system: "aws-api", attributes: [("url.template", .Str("/resourcepolicy/{resourceArn}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("resourceArn", distilled.to_value(req.resource_arn))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_resource_policy_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1063,6 +1083,7 @@ pub fn delete_rule(req: DeleteRuleRequest) -> ()
     distilled.push_label(mut target, "ruleIdentifier", req.rule_identifier)?
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "VPCLattice.DeleteRule", method: "VPCLattice/DeleteRule", system: "aws-api", attributes: [("url.template", .Str("/services/{serviceIdentifier}/listeners/{listenerIdentifier}/rules/{ruleIdentifier}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceIdentifier", distilled.to_value(req.service_identifier)), ("listenerIdentifier", distilled.to_value(req.listener_identifier)), ("ruleIdentifier", distilled.to_value(req.rule_identifier))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_rule_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1108,6 +1129,7 @@ pub fn delete_service(req: DeleteServiceRequest) -> DeleteServiceResponse
     distilled.push_label(mut target, "serviceIdentifier", req.service_identifier)?
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "VPCLattice.DeleteService", method: "VPCLattice/DeleteService", system: "aws-api", attributes: [("url.template", .Str("/services/{serviceIdentifier}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceIdentifier", distilled.to_value(req.service_identifier))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_service_match(f) }, { res, mode => distilled.json_body<DeleteServiceResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1155,6 +1177,7 @@ pub fn delete_service_network(req: DeleteServiceNetworkRequest) -> ()
     distilled.push_label(mut target, "serviceNetworkIdentifier", req.service_network_identifier)?
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "VPCLattice.DeleteServiceNetwork", method: "VPCLattice/DeleteServiceNetwork", system: "aws-api", attributes: [("url.template", .Str("/servicenetworks/{serviceNetworkIdentifier}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceNetworkIdentifier", distilled.to_value(req.service_network_identifier))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_service_network_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1195,6 +1218,7 @@ pub fn delete_service_network_resource_association(req: DeleteServiceNetworkReso
     distilled.push_label(mut target, "serviceNetworkResourceAssociationIdentifier", req.service_network_resource_association_identifier)?
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "VPCLattice.DeleteServiceNetworkResourceAssociation", method: "VPCLattice/DeleteServiceNetworkResourceAssociation", system: "aws-api", attributes: [("url.template", .Str("/servicenetworkresourceassociations/{serviceNetworkResourceAssociationIdentifier}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceNetworkResourceAssociationIdentifier", distilled.to_value(req.service_network_resource_association_identifier))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_service_network_resource_association_match(f) }, { res, mode => distilled.json_body<DeleteServiceNetworkResourceAssociationResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1236,6 +1260,7 @@ pub fn delete_service_network_service_association(req: DeleteServiceNetworkServi
     distilled.push_label(mut target, "serviceNetworkServiceAssociationIdentifier", req.service_network_service_association_identifier)?
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "VPCLattice.DeleteServiceNetworkServiceAssociation", method: "VPCLattice/DeleteServiceNetworkServiceAssociation", system: "aws-api", attributes: [("url.template", .Str("/servicenetworkserviceassociations/{serviceNetworkServiceAssociationIdentifier}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceNetworkServiceAssociationIdentifier", distilled.to_value(req.service_network_service_association_identifier))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_service_network_service_association_match(f) }, { res, mode => distilled.json_body<DeleteServiceNetworkServiceAssociationResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1277,6 +1302,7 @@ pub fn delete_service_network_vpc_association(req: DeleteServiceNetworkVpcAssoci
     distilled.push_label(mut target, "serviceNetworkVpcAssociationIdentifier", req.service_network_vpc_association_identifier)?
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "VPCLattice.DeleteServiceNetworkVpcAssociation", method: "VPCLattice/DeleteServiceNetworkVpcAssociation", system: "aws-api", attributes: [("url.template", .Str("/servicenetworkvpcassociations/{serviceNetworkVpcAssociationIdentifier}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceNetworkVpcAssociationIdentifier", distilled.to_value(req.service_network_vpc_association_identifier))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_service_network_vpc_association_match(f) }, { res, mode => distilled.json_body<DeleteServiceNetworkVpcAssociationResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1316,6 +1342,7 @@ pub fn delete_target_group(req: DeleteTargetGroupRequest) -> DeleteTargetGroupRe
     distilled.push_label(mut target, "targetGroupIdentifier", req.target_group_identifier)?
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "VPCLattice.DeleteTargetGroup", method: "VPCLattice/DeleteTargetGroup", system: "aws-api", attributes: [("url.template", .Str("/targetgroups/{targetGroupIdentifier}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("targetGroupIdentifier", distilled.to_value(req.target_group_identifier))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_target_group_match(f) }, { res, mode => distilled.json_body<DeleteTargetGroupResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1362,6 +1389,7 @@ pub fn deregister_targets(req: DeregisterTargetsRequest) -> DeregisterTargetsRes
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "VPCLattice.DeregisterTargets", method: "VPCLattice/DeregisterTargets", system: "aws-api", attributes: [("url.template", .Str("/targetgroups/{targetGroupIdentifier}/deregistertargets"))] })
+    if distilled.Telemetry.verbose() { op.tell([("targetGroupIdentifier", distilled.to_value(req.target_group_identifier))], [], [], []) }
     match move distilled.execute(op, to, call, { f => deregister_targets_match(f) }, { res, mode => distilled.json_body<DeregisterTargetsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1400,6 +1428,7 @@ pub fn get_access_log_subscription(req: GetAccessLogSubscriptionRequest) -> GetA
     distilled.push_label(mut target, "accessLogSubscriptionIdentifier", req.access_log_subscription_identifier)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "VPCLattice.GetAccessLogSubscription", method: "VPCLattice/GetAccessLogSubscription", system: "aws-api", attributes: [("url.template", .Str("/accesslogsubscriptions/{accessLogSubscriptionIdentifier}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("accessLogSubscriptionIdentifier", distilled.to_value(req.access_log_subscription_identifier))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_access_log_subscription_match(f) }, { res, mode => distilled.json_body<GetAccessLogSubscriptionResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1437,6 +1466,7 @@ pub fn get_auth_policy(req: GetAuthPolicyRequest) -> GetAuthPolicyResponse
     distilled.push_label(mut target, "resourceIdentifier", req.resource_identifier)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "VPCLattice.GetAuthPolicy", method: "VPCLattice/GetAuthPolicy", system: "aws-api", attributes: [("url.template", .Str("/authpolicy/{resourceIdentifier}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("resourceIdentifier", distilled.to_value(req.resource_identifier))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_auth_policy_match(f) }, { res, mode => distilled.json_body<GetAuthPolicyResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1474,6 +1504,7 @@ pub fn get_domain_verification(req: GetDomainVerificationRequest) -> GetDomainVe
     distilled.push_label(mut target, "domainVerificationIdentifier", req.domain_verification_identifier)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "VPCLattice.GetDomainVerification", method: "VPCLattice/GetDomainVerification", system: "aws-api", attributes: [("url.template", .Str("/domainverifications/{domainVerificationIdentifier}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("domainVerificationIdentifier", distilled.to_value(req.domain_verification_identifier))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_domain_verification_match(f) }, { res, mode => distilled.json_body<GetDomainVerificationResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1513,6 +1544,7 @@ pub fn get_listener(req: GetListenerRequest) -> GetListenerResponse
     distilled.push_label(mut target, "listenerIdentifier", req.listener_identifier)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "VPCLattice.GetListener", method: "VPCLattice/GetListener", system: "aws-api", attributes: [("url.template", .Str("/services/{serviceIdentifier}/listeners/{listenerIdentifier}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceIdentifier", distilled.to_value(req.service_identifier)), ("listenerIdentifier", distilled.to_value(req.listener_identifier))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_listener_match(f) }, { res, mode => distilled.json_body<GetListenerResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1550,6 +1582,7 @@ pub fn get_resource_configuration(req: GetResourceConfigurationRequest) -> GetRe
     distilled.push_label(mut target, "resourceConfigurationIdentifier", req.resource_configuration_identifier)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "VPCLattice.GetResourceConfiguration", method: "VPCLattice/GetResourceConfiguration", system: "aws-api", attributes: [("url.template", .Str("/resourceconfigurations/{resourceConfigurationIdentifier}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("resourceConfigurationIdentifier", distilled.to_value(req.resource_configuration_identifier))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_resource_configuration_match(f) }, { res, mode => distilled.json_body<GetResourceConfigurationResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1587,6 +1620,7 @@ pub fn get_resource_gateway(req: GetResourceGatewayRequest) -> GetResourceGatewa
     distilled.push_label(mut target, "resourceGatewayIdentifier", req.resource_gateway_identifier)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "VPCLattice.GetResourceGateway", method: "VPCLattice/GetResourceGateway", system: "aws-api", attributes: [("url.template", .Str("/resourcegateways/{resourceGatewayIdentifier}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("resourceGatewayIdentifier", distilled.to_value(req.resource_gateway_identifier))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_resource_gateway_match(f) }, { res, mode => distilled.json_body<GetResourceGatewayResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1625,6 +1659,7 @@ pub fn get_resource_policy(req: GetResourcePolicyRequest) -> GetResourcePolicyRe
     distilled.push_label(mut target, "resourceArn", req.resource_arn)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "VPCLattice.GetResourcePolicy", method: "VPCLattice/GetResourcePolicy", system: "aws-api", attributes: [("url.template", .Str("/resourcepolicy/{resourceArn}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("resourceArn", distilled.to_value(req.resource_arn))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_resource_policy_match(f) }, { res, mode => distilled.json_body<GetResourcePolicyResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1669,6 +1704,7 @@ pub fn get_rule(req: GetRuleRequest) -> GetRuleResponse
     distilled.push_label(mut target, "ruleIdentifier", req.rule_identifier)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "VPCLattice.GetRule", method: "VPCLattice/GetRule", system: "aws-api", attributes: [("url.template", .Str("/services/{serviceIdentifier}/listeners/{listenerIdentifier}/rules/{ruleIdentifier}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceIdentifier", distilled.to_value(req.service_identifier)), ("listenerIdentifier", distilled.to_value(req.listener_identifier)), ("ruleIdentifier", distilled.to_value(req.rule_identifier))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_rule_match(f) }, { res, mode => distilled.json_body<GetRuleResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1706,6 +1742,7 @@ pub fn get_service(req: GetServiceRequest) -> GetServiceResponse
     distilled.push_label(mut target, "serviceIdentifier", req.service_identifier)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "VPCLattice.GetService", method: "VPCLattice/GetService", system: "aws-api", attributes: [("url.template", .Str("/services/{serviceIdentifier}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceIdentifier", distilled.to_value(req.service_identifier))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_service_match(f) }, { res, mode => distilled.json_body<GetServiceResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1743,6 +1780,7 @@ pub fn get_service_network(req: GetServiceNetworkRequest) -> GetServiceNetworkRe
     distilled.push_label(mut target, "serviceNetworkIdentifier", req.service_network_identifier)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "VPCLattice.GetServiceNetwork", method: "VPCLattice/GetServiceNetwork", system: "aws-api", attributes: [("url.template", .Str("/servicenetworks/{serviceNetworkIdentifier}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceNetworkIdentifier", distilled.to_value(req.service_network_identifier))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_service_network_match(f) }, { res, mode => distilled.json_body<GetServiceNetworkResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1781,6 +1819,7 @@ pub fn get_service_network_resource_association(req: GetServiceNetworkResourceAs
     distilled.push_label(mut target, "serviceNetworkResourceAssociationIdentifier", req.service_network_resource_association_identifier)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "VPCLattice.GetServiceNetworkResourceAssociation", method: "VPCLattice/GetServiceNetworkResourceAssociation", system: "aws-api", attributes: [("url.template", .Str("/servicenetworkresourceassociations/{serviceNetworkResourceAssociationIdentifier}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceNetworkResourceAssociationIdentifier", distilled.to_value(req.service_network_resource_association_identifier))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_service_network_resource_association_match(f) }, { res, mode => distilled.json_body<GetServiceNetworkResourceAssociationResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1819,6 +1858,7 @@ pub fn get_service_network_service_association(req: GetServiceNetworkServiceAsso
     distilled.push_label(mut target, "serviceNetworkServiceAssociationIdentifier", req.service_network_service_association_identifier)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "VPCLattice.GetServiceNetworkServiceAssociation", method: "VPCLattice/GetServiceNetworkServiceAssociation", system: "aws-api", attributes: [("url.template", .Str("/servicenetworkserviceassociations/{serviceNetworkServiceAssociationIdentifier}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceNetworkServiceAssociationIdentifier", distilled.to_value(req.service_network_service_association_identifier))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_service_network_service_association_match(f) }, { res, mode => distilled.json_body<GetServiceNetworkServiceAssociationResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1857,6 +1897,7 @@ pub fn get_service_network_vpc_association(req: GetServiceNetworkVpcAssociationR
     distilled.push_label(mut target, "serviceNetworkVpcAssociationIdentifier", req.service_network_vpc_association_identifier)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "VPCLattice.GetServiceNetworkVpcAssociation", method: "VPCLattice/GetServiceNetworkVpcAssociation", system: "aws-api", attributes: [("url.template", .Str("/servicenetworkvpcassociations/{serviceNetworkVpcAssociationIdentifier}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceNetworkVpcAssociationIdentifier", distilled.to_value(req.service_network_vpc_association_identifier))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_service_network_vpc_association_match(f) }, { res, mode => distilled.json_body<GetServiceNetworkVpcAssociationResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1894,6 +1935,7 @@ pub fn get_target_group(req: GetTargetGroupRequest) -> GetTargetGroupResponse
     distilled.push_label(mut target, "targetGroupIdentifier", req.target_group_identifier)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "VPCLattice.GetTargetGroup", method: "VPCLattice/GetTargetGroup", system: "aws-api", attributes: [("url.template", .Str("/targetgroups/{targetGroupIdentifier}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("targetGroupIdentifier", distilled.to_value(req.target_group_identifier))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_target_group_match(f) }, { res, mode => distilled.json_body<GetTargetGroupResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1937,6 +1979,7 @@ pub fn list_access_log_subscriptions(req: ListAccessLogSubscriptionsRequest) -> 
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "VPCLattice.ListAccessLogSubscriptions", method: "VPCLattice/ListAccessLogSubscriptions", system: "aws-api", attributes: [("url.template", .Str("/accesslogsubscriptions"))] })
+    if distilled.Telemetry.verbose() { op.tell([("resourceIdentifier", distilled.to_value(req.resource_identifier)), ("maxResults", distilled.told(req.max_results)), ("nextToken", distilled.told(req.next_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_access_log_subscriptions_match(f) }, { res, mode => distilled.json_body<ListAccessLogSubscriptionsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2013,6 +2056,7 @@ pub fn list_domain_verifications(req: ListDomainVerificationsRequest) -> ListDom
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "VPCLattice.ListDomainVerifications", method: "VPCLattice/ListDomainVerifications", system: "aws-api", attributes: [("url.template", .Str("/domainverifications"))] })
+    if distilled.Telemetry.verbose() { op.tell([("maxResults", distilled.told(req.max_results)), ("nextToken", distilled.told(req.next_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_domain_verifications_match(f) }, { res, mode => distilled.json_body<ListDomainVerificationsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2091,6 +2135,7 @@ pub fn list_listeners(req: ListListenersRequest) -> ListListenersResponse
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "VPCLattice.ListListeners", method: "VPCLattice/ListListeners", system: "aws-api", attributes: [("url.template", .Str("/services/{serviceIdentifier}/listeners"))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceIdentifier", distilled.to_value(req.service_identifier)), ("maxResults", distilled.told(req.max_results)), ("nextToken", distilled.told(req.next_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_listeners_match(f) }, { res, mode => distilled.json_body<ListListenersResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2174,6 +2219,7 @@ pub fn list_resource_configurations(req: ListResourceConfigurationsRequest) -> L
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "VPCLattice.ListResourceConfigurations", method: "VPCLattice/ListResourceConfigurations", system: "aws-api", attributes: [("url.template", .Str("/resourceconfigurations"))] })
+    if distilled.Telemetry.verbose() { op.tell([("resourceGatewayIdentifier", distilled.told(req.resource_gateway_identifier)), ("resourceConfigurationGroupIdentifier", distilled.told(req.resource_configuration_group_identifier)), ("domainVerificationIdentifier", distilled.told(req.domain_verification_identifier)), ("maxResults", distilled.told(req.max_results)), ("nextToken", distilled.told(req.next_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_resource_configurations_match(f) }, { res, mode => distilled.json_body<ListResourceConfigurationsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2257,6 +2303,7 @@ pub fn list_resource_endpoint_associations(req: ListResourceEndpointAssociations
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "VPCLattice.ListResourceEndpointAssociations", method: "VPCLattice/ListResourceEndpointAssociations", system: "aws-api", attributes: [("url.template", .Str("/resourceendpointassociations"))] })
+    if distilled.Telemetry.verbose() { op.tell([("resourceConfigurationIdentifier", distilled.to_value(req.resource_configuration_identifier)), ("resourceEndpointAssociationIdentifier", distilled.told(req.resource_endpoint_association_identifier)), ("vpcEndpointId", distilled.told(req.vpc_endpoint_id)), ("vpcEndpointOwner", distilled.told(req.vpc_endpoint_owner)), ("maxResults", distilled.told(req.max_results)), ("nextToken", distilled.told(req.next_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_resource_endpoint_associations_match(f) }, { res, mode => distilled.json_body<ListResourceEndpointAssociationsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2330,6 +2377,7 @@ pub fn list_resource_gateways(req: ListResourceGatewaysRequest) -> ListResourceG
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "VPCLattice.ListResourceGateways", method: "VPCLattice/ListResourceGateways", system: "aws-api", attributes: [("url.template", .Str("/resourcegateways"))] })
+    if distilled.Telemetry.verbose() { op.tell([("maxResults", distilled.told(req.max_results)), ("nextToken", distilled.told(req.next_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_resource_gateways_match(f) }, { res, mode => distilled.json_body<ListResourceGatewaysResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2409,6 +2457,7 @@ pub fn list_rules(req: ListRulesRequest) -> ListRulesResponse
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "VPCLattice.ListRules", method: "VPCLattice/ListRules", system: "aws-api", attributes: [("url.template", .Str("/services/{serviceIdentifier}/listeners/{listenerIdentifier}/rules"))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceIdentifier", distilled.to_value(req.service_identifier)), ("listenerIdentifier", distilled.to_value(req.listener_identifier)), ("maxResults", distilled.told(req.max_results)), ("nextToken", distilled.told(req.next_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_rules_match(f) }, { res, mode => distilled.json_body<ListRulesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2492,6 +2541,7 @@ pub fn list_service_network_resource_associations(req: ListServiceNetworkResourc
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "VPCLattice.ListServiceNetworkResourceAssociations", method: "VPCLattice/ListServiceNetworkResourceAssociations", system: "aws-api", attributes: [("url.template", .Str("/servicenetworkresourceassociations"))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceNetworkIdentifier", distilled.told(req.service_network_identifier)), ("resourceConfigurationIdentifier", distilled.told(req.resource_configuration_identifier)), ("maxResults", distilled.told(req.max_results)), ("nextToken", distilled.told(req.next_token)), ("includeChildren", distilled.told(req.include_children))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_service_network_resource_associations_match(f) }, { res, mode => distilled.json_body<ListServiceNetworkResourceAssociationsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2566,6 +2616,7 @@ pub fn list_service_networks(req: ListServiceNetworksRequest) -> ListServiceNetw
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "VPCLattice.ListServiceNetworks", method: "VPCLattice/ListServiceNetworks", system: "aws-api", attributes: [("url.template", .Str("/servicenetworks"))] })
+    if distilled.Telemetry.verbose() { op.tell([("maxResults", distilled.told(req.max_results)), ("nextToken", distilled.told(req.next_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_service_networks_match(f) }, { res, mode => distilled.json_body<ListServiceNetworksResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2650,6 +2701,7 @@ pub fn list_service_network_service_associations(req: ListServiceNetworkServiceA
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "VPCLattice.ListServiceNetworkServiceAssociations", method: "VPCLattice/ListServiceNetworkServiceAssociations", system: "aws-api", attributes: [("url.template", .Str("/servicenetworkserviceassociations"))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceNetworkIdentifier", distilled.told(req.service_network_identifier)), ("serviceIdentifier", distilled.told(req.service_identifier)), ("maxResults", distilled.told(req.max_results)), ("nextToken", distilled.told(req.next_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_service_network_service_associations_match(f) }, { res, mode => distilled.json_body<ListServiceNetworkServiceAssociationsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2731,6 +2783,7 @@ pub fn list_service_network_vpc_associations(req: ListServiceNetworkVpcAssociati
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "VPCLattice.ListServiceNetworkVpcAssociations", method: "VPCLattice/ListServiceNetworkVpcAssociations", system: "aws-api", attributes: [("url.template", .Str("/servicenetworkvpcassociations"))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceNetworkIdentifier", distilled.told(req.service_network_identifier)), ("vpcIdentifier", distilled.told(req.vpc_identifier)), ("maxResults", distilled.told(req.max_results)), ("nextToken", distilled.told(req.next_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_service_network_vpc_associations_match(f) }, { res, mode => distilled.json_body<ListServiceNetworkVpcAssociationsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2805,6 +2858,7 @@ pub fn list_service_network_vpc_endpoint_associations(req: ListServiceNetworkVpc
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "VPCLattice.ListServiceNetworkVpcEndpointAssociations", method: "VPCLattice/ListServiceNetworkVpcEndpointAssociations", system: "aws-api", attributes: [("url.template", .Str("/servicenetworkvpcendpointassociations"))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceNetworkIdentifier", distilled.to_value(req.service_network_identifier)), ("maxResults", distilled.told(req.max_results)), ("nextToken", distilled.told(req.next_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_service_network_vpc_endpoint_associations_match(f) }, { res, mode => distilled.json_body<ListServiceNetworkVpcEndpointAssociationsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2878,6 +2932,7 @@ pub fn list_services(req: ListServicesRequest) -> ListServicesResponse
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "VPCLattice.ListServices", method: "VPCLattice/ListServices", system: "aws-api", attributes: [("url.template", .Str("/services"))] })
+    if distilled.Telemetry.verbose() { op.tell([("maxResults", distilled.told(req.max_results)), ("nextToken", distilled.told(req.next_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_services_match(f) }, { res, mode => distilled.json_body<ListServicesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2946,6 +3001,7 @@ pub fn list_tags_for_resource(req: ListTagsForResourceRequest) -> ListTagsForRes
     distilled.push_label(mut target, "resourceArn", req.resource_arn)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "VPCLattice.ListTagsForResource", method: "VPCLattice/ListTagsForResource", system: "aws-api", attributes: [("url.template", .Str("/tags/{resourceArn}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("resourceArn", distilled.to_value(req.resource_arn))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_tags_for_resource_match(f) }, { res, mode => distilled.json_body<ListTagsForResourceResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2992,6 +3048,7 @@ pub fn list_target_groups(req: ListTargetGroupsRequest) -> ListTargetGroupsRespo
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "VPCLattice.ListTargetGroups", method: "VPCLattice/ListTargetGroups", system: "aws-api", attributes: [("url.template", .Str("/targetgroups"))] })
+    if distilled.Telemetry.verbose() { op.tell([("maxResults", distilled.told(req.max_results)), ("nextToken", distilled.told(req.next_token)), ("vpcIdentifier", distilled.told(req.vpc_identifier)), ("targetGroupType", distilled.told(req.target_group_type))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_target_groups_match(f) }, { res, mode => distilled.json_body<ListTargetGroupsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3076,6 +3133,7 @@ pub fn list_targets(req: ListTargetsRequest) -> ListTargetsResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "VPCLattice.ListTargets", method: "VPCLattice/ListTargets", system: "aws-api", attributes: [("url.template", .Str("/targetgroups/{targetGroupIdentifier}/listtargets"))] })
+    if distilled.Telemetry.verbose() { op.tell([("targetGroupIdentifier", distilled.to_value(req.target_group_identifier)), ("maxResults", distilled.told(req.max_results)), ("nextToken", distilled.told(req.next_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_targets_match(f) }, { res, mode => distilled.json_body<ListTargetsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3156,6 +3214,7 @@ pub fn put_auth_policy(req: PutAuthPolicyRequest) -> PutAuthPolicyResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "VPCLattice.PutAuthPolicy", method: "VPCLattice/PutAuthPolicy", system: "aws-api", attributes: [("url.template", .Str("/authpolicy/{resourceIdentifier}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("resourceIdentifier", distilled.to_value(req.resource_identifier))], [], [], []) }
     match move distilled.execute(op, to, call, { f => put_auth_policy_match(f) }, { res, mode => distilled.json_body<PutAuthPolicyResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3201,6 +3260,7 @@ pub fn put_resource_policy(req: PutResourcePolicyRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "VPCLattice.PutResourcePolicy", method: "VPCLattice/PutResourcePolicy", system: "aws-api", attributes: [("url.template", .Str("/resourcepolicy/{resourceArn}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("resourceArn", distilled.to_value(req.resource_arn))], [], [], []) }
     match move distilled.execute(op, to, call, { f => put_resource_policy_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3250,6 +3310,7 @@ pub fn register_targets(req: RegisterTargetsRequest) -> RegisterTargetsResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "VPCLattice.RegisterTargets", method: "VPCLattice/RegisterTargets", system: "aws-api", attributes: [("url.template", .Str("/targetgroups/{targetGroupIdentifier}/registertargets"))] })
+    if distilled.Telemetry.verbose() { op.tell([("targetGroupIdentifier", distilled.to_value(req.target_group_identifier))], [], [], []) }
     match move distilled.execute(op, to, call, { f => register_targets_match(f) }, { res, mode => distilled.json_body<RegisterTargetsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3299,6 +3360,7 @@ pub fn start_domain_verification(req: StartDomainVerificationRequest) -> StartDo
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "VPCLattice.StartDomainVerification", method: "VPCLattice/StartDomainVerification", system: "aws-api", attributes: [("url.template", .Str("/domainverifications"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => start_domain_verification_match(f) }, { res, mode => distilled.json_body<StartDomainVerificationResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3343,6 +3405,7 @@ pub fn tag_resource(req: TagResourceRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "VPCLattice.TagResource", method: "VPCLattice/TagResource", system: "aws-api", attributes: [("url.template", .Str("/tags/{resourceArn}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("resourceArn", distilled.to_value(req.resource_arn))], [], [], []) }
     match move distilled.execute(op, to, call, { f => tag_resource_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3379,6 +3442,7 @@ pub fn untag_resource(req: UntagResourceRequest) -> ()
     for item in req.tag_keys { distilled.push_query(mut target, "tagKeys", item) }
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "VPCLattice.UntagResource", method: "VPCLattice/UntagResource", system: "aws-api", attributes: [("url.template", .Str("/tags/{resourceArn}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("resourceArn", distilled.to_value(req.resource_arn)), ("tagKeys", distilled.to_value(req.tag_keys))], [], [], []) }
     match move distilled.execute(op, to, call, { f => untag_resource_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3423,6 +3487,7 @@ pub fn update_access_log_subscription(req: UpdateAccessLogSubscriptionRequest) -
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "VPCLattice.UpdateAccessLogSubscription", method: "VPCLattice/UpdateAccessLogSubscription", system: "aws-api", attributes: [("url.template", .Str("/accesslogsubscriptions/{accessLogSubscriptionIdentifier}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("accessLogSubscriptionIdentifier", distilled.to_value(req.access_log_subscription_identifier))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_access_log_subscription_match(f) }, { res, mode => distilled.json_body<UpdateAccessLogSubscriptionResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3473,6 +3538,7 @@ pub fn update_listener(req: UpdateListenerRequest) -> UpdateListenerResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "VPCLattice.UpdateListener", method: "VPCLattice/UpdateListener", system: "aws-api", attributes: [("url.template", .Str("/services/{serviceIdentifier}/listeners/{listenerIdentifier}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceIdentifier", distilled.to_value(req.service_identifier)), ("listenerIdentifier", distilled.to_value(req.listener_identifier))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_listener_match(f) }, { res, mode => distilled.json_body<UpdateListenerResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3524,6 +3590,7 @@ pub fn update_resource_configuration(req: UpdateResourceConfigurationRequest) ->
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "VPCLattice.UpdateResourceConfiguration", method: "VPCLattice/UpdateResourceConfiguration", system: "aws-api", attributes: [("url.template", .Str("/resourceconfigurations/{resourceConfigurationIdentifier}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("resourceConfigurationIdentifier", distilled.to_value(req.resource_configuration_identifier))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_resource_configuration_match(f) }, { res, mode => distilled.json_body<UpdateResourceConfigurationResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3572,6 +3639,7 @@ pub fn update_resource_gateway(req: UpdateResourceGatewayRequest) -> UpdateResou
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "VPCLattice.UpdateResourceGateway", method: "VPCLattice/UpdateResourceGateway", system: "aws-api", attributes: [("url.template", .Str("/resourcegateways/{resourceGatewayIdentifier}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("resourceGatewayIdentifier", distilled.to_value(req.resource_gateway_identifier))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_resource_gateway_match(f) }, { res, mode => distilled.json_body<UpdateResourceGatewayResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3627,6 +3695,7 @@ pub fn update_rule(req: UpdateRuleRequest) -> UpdateRuleResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "VPCLattice.UpdateRule", method: "VPCLattice/UpdateRule", system: "aws-api", attributes: [("url.template", .Str("/services/{serviceIdentifier}/listeners/{listenerIdentifier}/rules/{ruleIdentifier}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceIdentifier", distilled.to_value(req.service_identifier)), ("listenerIdentifier", distilled.to_value(req.listener_identifier)), ("ruleIdentifier", distilled.to_value(req.rule_identifier))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_rule_match(f) }, { res, mode => distilled.json_body<UpdateRuleResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3679,6 +3748,7 @@ pub fn update_service(req: UpdateServiceRequest) -> UpdateServiceResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "VPCLattice.UpdateService", method: "VPCLattice/UpdateService", system: "aws-api", attributes: [("url.template", .Str("/services/{serviceIdentifier}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceIdentifier", distilled.to_value(req.service_identifier))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_service_match(f) }, { res, mode => distilled.json_body<UpdateServiceResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3726,6 +3796,7 @@ pub fn update_service_network(req: UpdateServiceNetworkRequest) -> UpdateService
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "VPCLattice.UpdateServiceNetwork", method: "VPCLattice/UpdateServiceNetwork", system: "aws-api", attributes: [("url.template", .Str("/servicenetworks/{serviceNetworkIdentifier}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceNetworkIdentifier", distilled.to_value(req.service_network_identifier))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_service_network_match(f) }, { res, mode => distilled.json_body<UpdateServiceNetworkResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3777,6 +3848,7 @@ pub fn update_service_network_vpc_association(req: UpdateServiceNetworkVpcAssoci
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "VPCLattice.UpdateServiceNetworkVpcAssociation", method: "VPCLattice/UpdateServiceNetworkVpcAssociation", system: "aws-api", attributes: [("url.template", .Str("/servicenetworkvpcassociations/{serviceNetworkVpcAssociationIdentifier}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceNetworkVpcAssociationIdentifier", distilled.to_value(req.service_network_vpc_association_identifier))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_service_network_vpc_association_match(f) }, { res, mode => distilled.json_body<UpdateServiceNetworkVpcAssociationResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3825,6 +3897,7 @@ pub fn update_target_group(req: UpdateTargetGroupRequest) -> UpdateTargetGroupRe
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "VPCLattice.UpdateTargetGroup", method: "VPCLattice/UpdateTargetGroup", system: "aws-api", attributes: [("url.template", .Str("/targetgroups/{targetGroupIdentifier}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("targetGroupIdentifier", distilled.to_value(req.target_group_identifier))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_target_group_match(f) }, { res, mode => distilled.json_body<UpdateTargetGroupResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

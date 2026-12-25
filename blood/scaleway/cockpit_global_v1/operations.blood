@@ -18,6 +18,7 @@ pub fn get_grafana(req: GetGrafanaRequest) -> Grafana
     distilled.push_query(mut target, "project_id", req.project_id)
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Scaleway.GetGrafana", method: "CockpitGlobalV1/GetGrafana", system: "scaleway-api", attributes: [("url.template", .Str("/cockpit/v1/grafana"))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => scaleway.api_match(f) }, { res, mode => distilled.json_body<Grafana>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail scaleway.api_error(found.id, failure)
@@ -36,6 +37,7 @@ pub fn get_grafana_product_dashboard(req: GetGrafanaProductDashboardRequest) -> 
     distilled.push_query(mut target, "project_id", req.project_id)
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Scaleway.GetGrafanaProductDashboard", method: "CockpitGlobalV1/GetGrafanaProductDashboard", system: "scaleway-api", attributes: [("url.template", .Str("/cockpit/v1/grafana/product-dashboards/{dashboard_name}")), ("scaleway.dashboard_name", .Str(req.dashboard_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("dashboard_name", distilled.to_value(req.dashboard_name)), ("project_id", distilled.to_value(req.project_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => scaleway.api_match(f) }, { res, mode => distilled.json_body<GrafanaProductDashboard>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail scaleway.api_error(found.id, failure)
@@ -61,6 +63,7 @@ pub fn list_grafana_product_dashboards(req: ListGrafanaProductDashboardsRequest)
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Scaleway.ListGrafanaProductDashboards", method: "CockpitGlobalV1/ListGrafanaProductDashboards", system: "scaleway-api", attributes: [("url.template", .Str("/cockpit/v1/grafana/product-dashboards"))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("page", distilled.told(req.page)), ("page_size", distilled.told(req.page_size)), ("tags", distilled.told(req.tags))], [], [], []) }
     match move distilled.execute(op, to, call, { f => scaleway.api_match(f) }, { res, mode => distilled.json_body<ListGrafanaProductDashboardsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail scaleway.api_error(found.id, failure)
@@ -117,6 +120,7 @@ pub fn sync_grafana_data_sources(req: SyncGrafanaDataSourcesRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Scaleway.SyncGrafanaDataSources", method: "CockpitGlobalV1/SyncGrafanaDataSources", system: "scaleway-api", attributes: [("url.template", .Str("/cockpit/v1/grafana/sync-data-sources"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => scaleway.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail scaleway.api_error(found.id, failure)

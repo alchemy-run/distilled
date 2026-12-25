@@ -34,6 +34,7 @@ pub fn cancel_vercel_ci_invocation(req: CancelVercelCiInvocationRequest) -> Canc
     }
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Vercel.CancelVercelCiInvocation", method: "VercelCi/CancelVercelCiInvocation", system: "vercel-api", attributes: [("url.template", .Str("/v1/vercel-ci/invocations/{invocationId}/attempts/{attempt}/cancel")), ("vercel.invocation_id", .Str(req.invocation_id.clone())), ("vercel.attempt", .Str(req.attempt.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("invocationId", distilled.to_value(req.invocation_id)), ("attempt", distilled.to_value(req.attempt)), ("slug", distilled.told(req.slug)), ("teamId", distilled.told(req.team_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cancel_vercel_ci_invocation_match(f) }, { res, mode => distilled.json_body<CancelVercelCiInvocationResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -76,6 +77,7 @@ pub fn create_vercel_ci_task_analysis(req: CreateVercelCiTaskAnalysisRequest) ->
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Vercel.CreateVercelCiTaskAnalysis", method: "VercelCi/CreateVercelCiTaskAnalysis", system: "vercel-api", attributes: [("url.template", .Str("/v1/vercel-ci/task-analyses"))] })
+    if distilled.Telemetry.verbose() { op.tell([("teamId", distilled.told(req.team_id)), ("slug", distilled.told(req.slug))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_vercel_ci_task_analysis_match(f) }, { res, mode => distilled.json_body<CreateVercelCiTaskAnalysisResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -120,6 +122,7 @@ pub fn create_vercel_ci_task_configuration_pull_request(req: CreateVercelCiTaskC
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Vercel.CreateVercelCiTaskConfigurationPullRequest", method: "VercelCi/CreateVercelCiTaskConfigurationPullRequest", system: "vercel-api", attributes: [("url.template", .Str("/v1/vercel-ci/task-analyses/{analysisId}/pull-request")), ("vercel.analysis_id", .Str(req.analysis_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("analysisId", distilled.to_value(req.analysis_id)), ("teamId", distilled.told(req.team_id)), ("slug", distilled.told(req.slug))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_vercel_ci_task_configuration_pull_request_match(f) }, { res, mode => distilled.json_body<CreateVercelCiTaskConfigurationPullRequestResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -156,6 +159,7 @@ pub fn get_vercel_ci_invocation(req: GetVercelCiInvocationRequest) -> GetVercelC
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Vercel.GetVercelCiInvocation", method: "VercelCi/GetVercelCiInvocation", system: "vercel-api", attributes: [("url.template", .Str("/v1/vercel-ci/invocations/{invocationId}/attempts/{attempt}")), ("vercel.invocation_id", .Str(req.invocation_id.clone())), ("vercel.attempt", .Str(req.attempt.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("invocationId", distilled.to_value(req.invocation_id)), ("attempt", distilled.to_value(req.attempt)), ("teamId", distilled.told(req.team_id)), ("slug", distilled.told(req.slug))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_vercel_ci_invocation_match(f) }, { res, mode => distilled.json_body<GetVercelCiInvocationResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -195,6 +199,7 @@ pub fn get_vercel_ci_invocation_logs(req: GetVercelCiInvocationLogsRequest) -> G
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Vercel.GetVercelCiInvocationLogs", method: "VercelCi/GetVercelCiInvocationLogs", system: "vercel-api", attributes: [("url.template", .Str("/v1/vercel-ci/invocations/{invocationId}/attempts/{attempt}/logs")), ("vercel.invocation_id", .Str(req.invocation_id.clone())), ("vercel.attempt", .Str(req.attempt.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("invocationId", distilled.to_value(req.invocation_id)), ("attempt", distilled.to_value(req.attempt)), ("level", distilled.told(req.level)), ("teamId", distilled.told(req.team_id)), ("slug", distilled.told(req.slug))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_vercel_ci_invocation_logs_match(f) }, { res, mode => distilled.json_body<GetVercelCiInvocationLogsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -241,6 +246,7 @@ pub fn get_vercel_ci_invocation_tree(req: GetVercelCiInvocationTreeRequest) -> G
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Vercel.GetVercelCiInvocationTree", method: "VercelCi/GetVercelCiInvocationTree", system: "vercel-api", attributes: [("url.template", .Str("/v1/vercel-ci/invocations/{invocationId}/tree")), ("vercel.invocation_id", .Str(req.invocation_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("invocationId", distilled.to_value(req.invocation_id)), ("attempt", distilled.told(req.attempt)), ("follow", distilled.told(req.follow)), ("teamId", distilled.told(req.team_id)), ("slug", distilled.told(req.slug))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_vercel_ci_invocation_tree_match(f) }, { res, mode => distilled.json_body<GetVercelCiInvocationTreeResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -278,6 +284,7 @@ pub fn get_vercel_ci_job_definition(req: GetVercelCiJobDefinitionRequest) -> Get
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Vercel.GetVercelCiJobDefinition", method: "VercelCi/GetVercelCiJobDefinition", system: "vercel-api", attributes: [("url.template", .Str("/v1/vercel-ci/invocations/{invocationId}/attempts/{attempt}/job-definitions/{jobDefinitionId}")), ("vercel.invocation_id", .Str(req.invocation_id.clone())), ("vercel.attempt", .Str(req.attempt.clone())), ("vercel.job_definition_id", .Str(req.job_definition_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("invocationId", distilled.to_value(req.invocation_id)), ("attempt", distilled.to_value(req.attempt)), ("jobDefinitionId", distilled.to_value(req.job_definition_id)), ("teamId", distilled.told(req.team_id)), ("slug", distilled.told(req.slug))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_vercel_ci_job_definition_match(f) }, { res, mode => distilled.json_body<GetVercelCiJobDefinitionResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -317,6 +324,7 @@ pub fn get_vercel_ci_job_run(req: GetVercelCiJobRunRequest) -> GetVercelCiJobRun
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Vercel.GetVercelCiJobRun", method: "VercelCi/GetVercelCiJobRun", system: "vercel-api", attributes: [("url.template", .Str("/v1/vercel-ci/invocations/{invocationId}/attempts/{attempt}/job-definitions/{jobDefinitionId}/runs/{runAttempt}")), ("vercel.invocation_id", .Str(req.invocation_id.clone())), ("vercel.attempt", .Str(req.attempt.clone())), ("vercel.job_definition_id", .Str(req.job_definition_id.clone())), ("vercel.run_attempt", .Str(req.run_attempt.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("invocationId", distilled.to_value(req.invocation_id)), ("attempt", distilled.to_value(req.attempt)), ("jobDefinitionId", distilled.to_value(req.job_definition_id)), ("runAttempt", distilled.to_value(req.run_attempt)), ("teamId", distilled.told(req.team_id)), ("slug", distilled.told(req.slug))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_vercel_ci_job_run_match(f) }, { res, mode => distilled.json_body<GetVercelCiJobRunResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -366,6 +374,7 @@ pub fn get_vercel_ci_job_run_logs(req: GetVercelCiJobRunLogsRequest) -> GetVerce
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Vercel.GetVercelCiJobRunLogs", method: "VercelCi/GetVercelCiJobRunLogs", system: "vercel-api", attributes: [("url.template", .Str("/v1/vercel-ci/invocations/{invocationId}/attempts/{attempt}/job-definitions/{jobDefinitionId}/runs/{runAttempt}/logs")), ("vercel.invocation_id", .Str(req.invocation_id.clone())), ("vercel.attempt", .Str(req.attempt.clone())), ("vercel.job_definition_id", .Str(req.job_definition_id.clone())), ("vercel.run_attempt", .Str(req.run_attempt.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("invocationId", distilled.to_value(req.invocation_id)), ("attempt", distilled.to_value(req.attempt)), ("jobDefinitionId", distilled.to_value(req.job_definition_id)), ("runAttempt", distilled.to_value(req.run_attempt)), ("follow", distilled.told(req.follow)), ("since", distilled.told(req.since)), ("level", distilled.told(req.level)), ("teamId", distilled.told(req.team_id)), ("slug", distilled.told(req.slug))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_vercel_ci_job_run_logs_match(f) }, { res, mode => distilled.json_body<GetVercelCiJobRunLogsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -402,6 +411,7 @@ pub fn get_vercel_ci_repository_settings(req: GetVercelCiRepositorySettingsReque
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Vercel.GetVercelCiRepositorySettings", method: "VercelCi/GetVercelCiRepositorySettings", system: "vercel-api", attributes: [("url.template", .Str("/v1/vercel-ci/repository-settings"))] })
+    if distilled.Telemetry.verbose() { op.tell([("provider", distilled.to_value(req.provider)), ("organizationId", distilled.to_value(req.organization_id)), ("repository", distilled.to_value(req.repository)), ("teamId", distilled.told(req.team_id)), ("slug", distilled.told(req.slug))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_vercel_ci_repository_settings_match(f) }, { res, mode => distilled.json_body<GetVercelCiRepositorySettingsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -436,6 +446,7 @@ pub fn get_vercel_ci_task_analysis(req: GetVercelCiTaskAnalysisRequest) -> GetVe
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Vercel.GetVercelCiTaskAnalysis", method: "VercelCi/GetVercelCiTaskAnalysis", system: "vercel-api", attributes: [("url.template", .Str("/v1/vercel-ci/task-analyses/{analysisId}")), ("vercel.analysis_id", .Str(req.analysis_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("analysisId", distilled.to_value(req.analysis_id)), ("teamId", distilled.told(req.team_id)), ("slug", distilled.told(req.slug))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_vercel_ci_task_analysis_match(f) }, { res, mode => distilled.json_body<GetVercelCiTaskAnalysisResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -492,6 +503,7 @@ pub fn get_vercel_ci_task_logs(req: GetVercelCiTaskLogsRequest) -> GetVercelCiTa
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Vercel.GetVercelCiTaskLogs", method: "VercelCi/GetVercelCiTaskLogs", system: "vercel-api", attributes: [("url.template", .Str("/v1/vercel-ci/invocations/{invocationId}/attempts/{attempt}/task-logs")), ("vercel.invocation_id", .Str(req.invocation_id.clone())), ("vercel.attempt", .Str(req.attempt.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("invocationId", distilled.to_value(req.invocation_id)), ("attempt", distilled.to_value(req.attempt)), ("task", distilled.told(req.task)), ("conclusion", distilled.told(req.conclusion)), ("level", distilled.told(req.level)), ("search", distilled.told(req.search)), ("limit", distilled.told(req.limit)), ("teamId", distilled.told(req.team_id)), ("slug", distilled.told(req.slug))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_vercel_ci_task_logs_match(f) }, { res, mode => distilled.json_body<GetVercelCiTaskLogsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -549,6 +561,7 @@ pub fn get_vercel_ci_task_run_logs(req: GetVercelCiTaskRunLogsRequest) -> GetVer
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Vercel.GetVercelCiTaskRunLogs", method: "VercelCi/GetVercelCiTaskRunLogs", system: "vercel-api", attributes: [("url.template", .Str("/v1/vercel-ci/invocations/{invocationId}/attempts/{attempt}/job-definitions/{jobDefinitionId}/runs/{runAttempt}/task-definitions/{taskDefinitionId}/runs/{taskRunAttempt}/logs")), ("vercel.invocation_id", .Str(req.invocation_id.clone())), ("vercel.attempt", .Str(req.attempt.clone())), ("vercel.job_definition_id", .Str(req.job_definition_id.clone())), ("vercel.run_attempt", .Str(req.run_attempt.clone())), ("vercel.task_definition_id", .Str(req.task_definition_id.clone())), ("vercel.task_run_attempt", .Str(req.task_run_attempt.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("invocationId", distilled.to_value(req.invocation_id)), ("attempt", distilled.to_value(req.attempt)), ("jobDefinitionId", distilled.to_value(req.job_definition_id)), ("runAttempt", distilled.to_value(req.run_attempt)), ("taskDefinitionId", distilled.to_value(req.task_definition_id)), ("taskRunAttempt", distilled.to_value(req.task_run_attempt)), ("follow", distilled.told(req.follow)), ("since", distilled.told(req.since)), ("level", distilled.told(req.level)), ("teamId", distilled.told(req.team_id)), ("slug", distilled.told(req.slug))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_vercel_ci_task_run_logs_match(f) }, { res, mode => distilled.json_body<GetVercelCiTaskRunLogsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -587,6 +600,7 @@ pub fn list_vercel_ci_branches(req: ListVercelCiBranchesRequest) -> ListVercelCi
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Vercel.ListVercelCiBranches", method: "VercelCi/ListVercelCiBranches", system: "vercel-api", attributes: [("url.template", .Str("/v2/vercel-ci/branches"))] })
+    if distilled.Telemetry.verbose() { op.tell([("query", distilled.told(req.query)), ("limit", distilled.told(req.limit)), ("teamId", distilled.told(req.team_id)), ("slug", distilled.told(req.slug))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_vercel_ci_branches_match(f) }, { res, mode => distilled.json_body<ListVercelCiBranchesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -621,6 +635,7 @@ pub fn list_vercel_ci_invocation_attempts(req: ListVercelCiInvocationAttemptsReq
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Vercel.ListVercelCiInvocationAttempts", method: "VercelCi/ListVercelCiInvocationAttempts", system: "vercel-api", attributes: [("url.template", .Str("/v1/vercel-ci/invocations/{invocationId}/attempts")), ("vercel.invocation_id", .Str(req.invocation_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("invocationId", distilled.to_value(req.invocation_id)), ("teamId", distilled.told(req.team_id)), ("slug", distilled.told(req.slug))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_vercel_ci_invocation_attempts_match(f) }, { res, mode => distilled.json_body<ListVercelCiInvocationAttemptsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -693,6 +708,7 @@ pub fn list_vercel_ci_invocations(req: ListVercelCiInvocationsRequest) -> ListVe
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Vercel.ListVercelCiInvocations", method: "VercelCi/ListVercelCiInvocations", system: "vercel-api", attributes: [("url.template", .Str("/v2/vercel-ci/invocations"))] })
+    if distilled.Telemetry.verbose() { op.tell([("provider", distilled.told(req.provider)), ("repository", distilled.told(req.repository)), ("branchName", distilled.told(req.branch_name)), ("snapshot", distilled.told(req.snapshot)), ("status", distilled.told(req.status)), ("conclusion", distilled.told(req.conclusion)), ("source", distilled.told(req.source)), ("authorGitHubId", distilled.told(req.author_git_hub_id)), ("author", distilled.told(req.author)), ("createdAfter", distilled.told(req.created_after)), ("createdBefore", distilled.told(req.created_before)), ("limit", distilled.told(req.limit)), ("cursor", distilled.told(req.cursor)), ("teamId", distilled.told(req.team_id)), ("slug", distilled.told(req.slug))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_vercel_ci_invocations_match(f) }, { res, mode => distilled.json_body<ListVercelCiInvocationsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -729,6 +745,7 @@ pub fn list_vercel_ci_job_definitions(req: ListVercelCiJobDefinitionsRequest) ->
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Vercel.ListVercelCiJobDefinitions", method: "VercelCi/ListVercelCiJobDefinitions", system: "vercel-api", attributes: [("url.template", .Str("/v1/vercel-ci/invocations/{invocationId}/attempts/{attempt}/job-definitions")), ("vercel.invocation_id", .Str(req.invocation_id.clone())), ("vercel.attempt", .Str(req.attempt.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("invocationId", distilled.to_value(req.invocation_id)), ("attempt", distilled.to_value(req.attempt)), ("teamId", distilled.told(req.team_id)), ("slug", distilled.told(req.slug))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_vercel_ci_job_definitions_match(f) }, { res, mode => distilled.json_body<ListVercelCiJobDefinitionsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -767,6 +784,7 @@ pub fn list_vercel_ci_job_runs(req: ListVercelCiJobRunsRequest) -> ListVercelCiJ
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Vercel.ListVercelCiJobRuns", method: "VercelCi/ListVercelCiJobRuns", system: "vercel-api", attributes: [("url.template", .Str("/v1/vercel-ci/invocations/{invocationId}/attempts/{attempt}/job-definitions/{jobDefinitionId}/runs")), ("vercel.invocation_id", .Str(req.invocation_id.clone())), ("vercel.attempt", .Str(req.attempt.clone())), ("vercel.job_definition_id", .Str(req.job_definition_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("invocationId", distilled.to_value(req.invocation_id)), ("attempt", distilled.to_value(req.attempt)), ("jobDefinitionId", distilled.to_value(req.job_definition_id)), ("teamId", distilled.told(req.team_id)), ("slug", distilled.told(req.slug))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_vercel_ci_job_runs_match(f) }, { res, mode => distilled.json_body<ListVercelCiJobRunsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -808,6 +826,7 @@ pub fn list_vercel_ci_task_analysis_tasks(req: ListVercelCiTaskAnalysisTasksRequ
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Vercel.ListVercelCiTaskAnalysisTasks", method: "VercelCi/ListVercelCiTaskAnalysisTasks", system: "vercel-api", attributes: [("url.template", .Str("/v1/vercel-ci/task-analyses/{analysisId}/tasks")), ("vercel.analysis_id", .Str(req.analysis_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("analysisId", distilled.to_value(req.analysis_id)), ("cursor", distilled.told(req.cursor)), ("limit", distilled.told(req.limit)), ("teamId", distilled.told(req.team_id)), ("slug", distilled.told(req.slug))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_vercel_ci_task_analysis_tasks_match(f) }, { res, mode => distilled.json_body<ListVercelCiTaskAnalysisTasksResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -849,6 +868,7 @@ pub fn list_vercel_ci_task_definitions(req: ListVercelCiTaskDefinitionsRequest) 
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Vercel.ListVercelCiTaskDefinitions", method: "VercelCi/ListVercelCiTaskDefinitions", system: "vercel-api", attributes: [("url.template", .Str("/v1/vercel-ci/invocations/{invocationId}/attempts/{attempt}/job-definitions/{jobDefinitionId}/runs/{runAttempt}/task-definitions")), ("vercel.invocation_id", .Str(req.invocation_id.clone())), ("vercel.attempt", .Str(req.attempt.clone())), ("vercel.job_definition_id", .Str(req.job_definition_id.clone())), ("vercel.run_attempt", .Str(req.run_attempt.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("invocationId", distilled.to_value(req.invocation_id)), ("attempt", distilled.to_value(req.attempt)), ("jobDefinitionId", distilled.to_value(req.job_definition_id)), ("runAttempt", distilled.to_value(req.run_attempt)), ("teamId", distilled.told(req.team_id)), ("slug", distilled.told(req.slug))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_vercel_ci_task_definitions_match(f) }, { res, mode => distilled.json_body<ListVercelCiTaskDefinitionsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -892,6 +912,7 @@ pub fn list_vercel_ci_task_runs(req: ListVercelCiTaskRunsRequest) -> ListVercelC
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Vercel.ListVercelCiTaskRuns", method: "VercelCi/ListVercelCiTaskRuns", system: "vercel-api", attributes: [("url.template", .Str("/v1/vercel-ci/invocations/{invocationId}/attempts/{attempt}/job-definitions/{jobDefinitionId}/runs/{runAttempt}/task-runs")), ("vercel.invocation_id", .Str(req.invocation_id.clone())), ("vercel.attempt", .Str(req.attempt.clone())), ("vercel.job_definition_id", .Str(req.job_definition_id.clone())), ("vercel.run_attempt", .Str(req.run_attempt.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("invocationId", distilled.to_value(req.invocation_id)), ("attempt", distilled.to_value(req.attempt)), ("jobDefinitionId", distilled.to_value(req.job_definition_id)), ("runAttempt", distilled.to_value(req.run_attempt)), ("taskRunAttempt", distilled.told(req.task_run_attempt)), ("teamId", distilled.told(req.team_id)), ("slug", distilled.told(req.slug))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_vercel_ci_task_runs_match(f) }, { res, mode => distilled.json_body<ListVercelCiTaskRunsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -930,6 +951,7 @@ pub fn retry_vercel_ci_invocation(req: RetryVercelCiInvocationRequest) -> RetryV
     }
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Vercel.RetryVercelCiInvocation", method: "VercelCi/RetryVercelCiInvocation", system: "vercel-api", attributes: [("url.template", .Str("/v1/vercel-ci/invocations/{invocationId}/attempts/{attempt}/retry")), ("vercel.invocation_id", .Str(req.invocation_id.clone())), ("vercel.attempt", .Str(req.attempt.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("invocationId", distilled.to_value(req.invocation_id)), ("attempt", distilled.to_value(req.attempt)), ("teamId", distilled.told(req.team_id)), ("slug", distilled.told(req.slug))], [], [], []) }
     match move distilled.execute(op, to, call, { f => retry_vercel_ci_invocation_match(f) }, { res, mode => distilled.json_body<RetryVercelCiInvocationResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -973,6 +995,7 @@ pub fn search_vercel_ci_logs(req: SearchVercelCiLogsRequest) -> SearchVercelCiLo
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Vercel.SearchVercelCiLogs", method: "VercelCi/SearchVercelCiLogs", system: "vercel-api", attributes: [("url.template", .Str("/v1/vercel-ci/log-search"))] })
+    if distilled.Telemetry.verbose() { op.tell([("invocation", distilled.to_value(req.invocation)), ("search", distilled.to_value(req.search)), ("level", distilled.told(req.level)), ("teamId", distilled.told(req.team_id)), ("slug", distilled.told(req.slug))], [], [], []) }
     match move distilled.execute(op, to, call, { f => search_vercel_ci_logs_match(f) }, { res, mode => distilled.json_body<SearchVercelCiLogsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1011,6 +1034,7 @@ pub fn stop_vercel_ci_invocation(req: StopVercelCiInvocationRequest) -> StopVerc
     }
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Vercel.StopVercelCiInvocation", method: "VercelCi/StopVercelCiInvocation", system: "vercel-api", attributes: [("url.template", .Str("/v1/vercel-ci/invocations/{invocationId}/attempts/{attempt}/stop")), ("vercel.invocation_id", .Str(req.invocation_id.clone())), ("vercel.attempt", .Str(req.attempt.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("invocationId", distilled.to_value(req.invocation_id)), ("attempt", distilled.to_value(req.attempt)), ("slug", distilled.told(req.slug)), ("teamId", distilled.told(req.team_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => stop_vercel_ci_invocation_match(f) }, { res, mode => distilled.json_body<StopVercelCiInvocationResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1054,6 +1078,7 @@ pub fn update_vercel_ci_repository_settings(req: UpdateVercelCiRepositorySetting
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Vercel.UpdateVercelCiRepositorySettings", method: "VercelCi/UpdateVercelCiRepositorySettings", system: "vercel-api", attributes: [("url.template", .Str("/v1/vercel-ci/repository-settings"))] })
+    if distilled.Telemetry.verbose() { op.tell([("provider", distilled.to_value(req.provider)), ("organizationId", distilled.to_value(req.organization_id)), ("repository", distilled.to_value(req.repository)), ("teamId", distilled.told(req.team_id)), ("slug", distilled.told(req.slug))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_vercel_ci_repository_settings_match(f) }, { res, mode => distilled.json_body<UpdateVercelCiRepositorySettingsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

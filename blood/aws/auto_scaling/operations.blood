@@ -38,6 +38,7 @@ pub fn attach_instances(req: AttachInstancesQuery) -> ()
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "AutoScaling.AttachInstances", method: "AutoScaling/AttachInstances", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => attach_instances_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -87,6 +88,7 @@ pub fn attach_load_balancers(req: AttachLoadBalancersType) -> ()
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "AutoScaling.AttachLoadBalancers", method: "AutoScaling/AttachLoadBalancers", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => attach_load_balancers_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -141,6 +143,7 @@ pub fn attach_load_balancer_target_groups(req: AttachLoadBalancerTargetGroupsTyp
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "AutoScaling.AttachLoadBalancerTargetGroups", method: "AutoScaling/AttachLoadBalancerTargetGroups", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => attach_load_balancer_target_groups_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -186,6 +189,7 @@ pub fn attach_traffic_sources(req: AttachTrafficSourcesType) -> ()
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "AutoScaling.AttachTrafficSources", method: "AutoScaling/AttachTrafficSources", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => attach_traffic_sources_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -217,6 +221,7 @@ pub fn batch_delete_scheduled_action(req: BatchDeleteScheduledActionType) -> Bat
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "AutoScaling.BatchDeleteScheduledAction", method: "AutoScaling/BatchDeleteScheduledAction", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => batch_delete_scheduled_action_match(f) }, { res, mode => aws.xml_body<BatchDeleteScheduledActionAnswer>(res, ["BatchDeleteScheduledActionResult"]) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -250,6 +255,7 @@ pub fn batch_put_scheduled_update_group_action(req: BatchPutScheduledUpdateGroup
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "AutoScaling.BatchPutScheduledUpdateGroupAction", method: "AutoScaling/BatchPutScheduledUpdateGroupAction", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => batch_put_scheduled_update_group_action_match(f) }, { res, mode => aws.xml_body<BatchPutScheduledUpdateGroupActionAnswer>(res, ["BatchPutScheduledUpdateGroupActionResult"]) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -293,6 +299,7 @@ pub fn cancel_instance_refresh(req: CancelInstanceRefreshType) -> CancelInstance
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "AutoScaling.CancelInstanceRefresh", method: "AutoScaling/CancelInstanceRefresh", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => cancel_instance_refresh_match(f) }, { res, mode => aws.xml_body<CancelInstanceRefreshAnswer>(res, ["CancelInstanceRefreshResult"]) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -343,6 +350,7 @@ pub fn complete_lifecycle_action(req: CompleteLifecycleActionType) -> ()
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "AutoScaling.CompleteLifecycleAction", method: "AutoScaling/CompleteLifecycleAction", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => complete_lifecycle_action_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -427,6 +435,7 @@ pub fn create_auto_scaling_group(req: CreateAutoScalingGroupType) -> ()
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "AutoScaling.CreateAutoScalingGroup", method: "AutoScaling/CreateAutoScalingGroup", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_auto_scaling_group_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -495,6 +504,7 @@ pub fn create_launch_configuration(req: CreateLaunchConfigurationType) -> ()
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "AutoScaling.CreateLaunchConfiguration", method: "AutoScaling/CreateLaunchConfiguration", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_launch_configuration_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -535,6 +545,7 @@ pub fn create_or_update_tags(req: CreateOrUpdateTagsType) -> ()
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "AutoScaling.CreateOrUpdateTags", method: "AutoScaling/CreateOrUpdateTags", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_or_update_tags_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -585,6 +596,7 @@ pub fn delete_auto_scaling_group(req: DeleteAutoScalingGroupType) -> ()
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "AutoScaling.DeleteAutoScalingGroup", method: "AutoScaling/DeleteAutoScalingGroup", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_auto_scaling_group_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -619,6 +631,7 @@ pub fn delete_launch_configuration(req: LaunchConfigurationNameType) -> ()
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "AutoScaling.DeleteLaunchConfiguration", method: "AutoScaling/DeleteLaunchConfiguration", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_launch_configuration_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -652,6 +665,7 @@ pub fn delete_lifecycle_hook(req: DeleteLifecycleHookType) -> ()
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "AutoScaling.DeleteLifecycleHook", method: "AutoScaling/DeleteLifecycleHook", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_lifecycle_hook_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -682,6 +696,7 @@ pub fn delete_notification_configuration(req: DeleteNotificationConfigurationTyp
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "AutoScaling.DeleteNotificationConfiguration", method: "AutoScaling/DeleteNotificationConfiguration", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_notification_configuration_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -716,6 +731,7 @@ pub fn delete_policy(req: DeletePolicyType) -> ()
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "AutoScaling.DeletePolicy", method: "AutoScaling/DeletePolicy", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_policy_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -747,6 +763,7 @@ pub fn delete_scheduled_action(req: DeleteScheduledActionType) -> ()
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "AutoScaling.DeleteScheduledAction", method: "AutoScaling/DeleteScheduledAction", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_scheduled_action_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -778,6 +795,7 @@ pub fn delete_tags(req: DeleteTagsType) -> ()
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "AutoScaling.DeleteTags", method: "AutoScaling/DeleteTags", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_tags_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -817,6 +835,7 @@ pub fn delete_warm_pool(req: DeleteWarmPoolType) -> ()
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "AutoScaling.DeleteWarmPool", method: "AutoScaling/DeleteWarmPool", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_warm_pool_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -852,6 +871,7 @@ pub fn describe_account_limits(req: DescribeAccountLimitsRequest) -> DescribeAcc
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "AutoScaling.DescribeAccountLimits", method: "AutoScaling/DescribeAccountLimits", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_account_limits_match(f) }, { res, mode => aws.xml_body<DescribeAccountLimitsAnswer>(res, ["DescribeAccountLimitsResult"]) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -884,6 +904,7 @@ pub fn describe_account_settings(req: DescribeAccountSettingsType) -> DescribeAc
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "AutoScaling.DescribeAccountSettings", method: "AutoScaling/DescribeAccountSettings", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_account_settings_match(f) }, { res, mode => aws.xml_body<DescribeAccountSettingsAnswer>(res, ["DescribeAccountSettingsResult"]) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -914,6 +935,7 @@ pub fn describe_adjustment_types(req: DescribeAdjustmentTypesRequest) -> Describ
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "AutoScaling.DescribeAdjustmentTypes", method: "AutoScaling/DescribeAdjustmentTypes", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_adjustment_types_match(f) }, { res, mode => aws.xml_body<DescribeAdjustmentTypesAnswer>(res, ["DescribeAdjustmentTypesResult"]) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -956,6 +978,7 @@ pub fn describe_auto_scaling_groups(req: AutoScalingGroupNamesType) -> AutoScali
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "AutoScaling.DescribeAutoScalingGroups", method: "AutoScaling/DescribeAutoScalingGroups", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_auto_scaling_groups_match(f) }, { res, mode => aws.xml_body<AutoScalingGroupsType>(res, ["DescribeAutoScalingGroupsResult"]) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1025,6 +1048,7 @@ pub fn describe_auto_scaling_instances(req: DescribeAutoScalingInstancesType) ->
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "AutoScaling.DescribeAutoScalingInstances", method: "AutoScaling/DescribeAutoScalingInstances", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_auto_scaling_instances_match(f) }, { res, mode => aws.xml_body<AutoScalingInstancesType>(res, ["DescribeAutoScalingInstancesResult"]) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1091,6 +1115,7 @@ pub fn describe_auto_scaling_notification_types(req: DescribeAutoScalingNotifica
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "AutoScaling.DescribeAutoScalingNotificationTypes", method: "AutoScaling/DescribeAutoScalingNotificationTypes", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_auto_scaling_notification_types_match(f) }, { res, mode => aws.xml_body<DescribeAutoScalingNotificationTypesAnswer>(res, ["DescribeAutoScalingNotificationTypesResult"]) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1133,6 +1158,7 @@ pub fn describe_instance_refreshes(req: DescribeInstanceRefreshesType) -> Descri
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "AutoScaling.DescribeInstanceRefreshes", method: "AutoScaling/DescribeInstanceRefreshes", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_instance_refreshes_match(f) }, { res, mode => aws.xml_body<DescribeInstanceRefreshesAnswer>(res, ["DescribeInstanceRefreshesResult"]) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1182,6 +1208,7 @@ pub fn describe_launch_configurations(req: LaunchConfigurationNamesType) -> Laun
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "AutoScaling.DescribeLaunchConfigurations", method: "AutoScaling/DescribeLaunchConfigurations", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_launch_configurations_match(f) }, { res, mode => aws.xml_body<LaunchConfigurationsType>(res, ["DescribeLaunchConfigurationsResult"]) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1249,6 +1276,7 @@ pub fn describe_lifecycle_hooks(req: DescribeLifecycleHooksType) -> DescribeLife
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "AutoScaling.DescribeLifecycleHooks", method: "AutoScaling/DescribeLifecycleHooks", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_lifecycle_hooks_match(f) }, { res, mode => aws.xml_body<DescribeLifecycleHooksAnswer>(res, ["DescribeLifecycleHooksResult"]) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1279,6 +1307,7 @@ pub fn describe_lifecycle_hook_types(req: DescribeLifecycleHookTypesRequest) -> 
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "AutoScaling.DescribeLifecycleHookTypes", method: "AutoScaling/DescribeLifecycleHookTypes", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_lifecycle_hook_types_match(f) }, { res, mode => aws.xml_body<DescribeLifecycleHookTypesAnswer>(res, ["DescribeLifecycleHookTypesResult"]) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1342,6 +1371,7 @@ pub fn describe_load_balancers(req: DescribeLoadBalancersRequest) -> DescribeLoa
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "AutoScaling.DescribeLoadBalancers", method: "AutoScaling/DescribeLoadBalancers", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_load_balancers_match(f) }, { res, mode => aws.xml_body<DescribeLoadBalancersResponse>(res, ["DescribeLoadBalancersResult"]) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1424,6 +1454,7 @@ pub fn describe_load_balancer_target_groups(req: DescribeLoadBalancerTargetGroup
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "AutoScaling.DescribeLoadBalancerTargetGroups", method: "AutoScaling/DescribeLoadBalancerTargetGroups", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_load_balancer_target_groups_match(f) }, { res, mode => aws.xml_body<DescribeLoadBalancerTargetGroupsResponse>(res, ["DescribeLoadBalancerTargetGroupsResult"]) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1469,6 +1500,7 @@ pub fn describe_metric_collection_types(req: DescribeMetricCollectionTypesReques
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "AutoScaling.DescribeMetricCollectionTypes", method: "AutoScaling/DescribeMetricCollectionTypes", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_metric_collection_types_match(f) }, { res, mode => aws.xml_body<DescribeMetricCollectionTypesAnswer>(res, ["DescribeMetricCollectionTypesResult"]) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1502,6 +1534,7 @@ pub fn describe_notification_configurations(req: DescribeNotificationConfigurati
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "AutoScaling.DescribeNotificationConfigurations", method: "AutoScaling/DescribeNotificationConfigurations", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_notification_configurations_match(f) }, { res, mode => aws.xml_body<DescribeNotificationConfigurationsAnswer>(res, ["DescribeNotificationConfigurationsResult"]) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1574,6 +1607,7 @@ pub fn describe_policies(req: DescribePoliciesType) -> PoliciesType
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "AutoScaling.DescribePolicies", method: "AutoScaling/DescribePolicies", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_policies_match(f) }, { res, mode => aws.xml_body<PoliciesType>(res, ["DescribePoliciesResult"]) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1660,6 +1694,7 @@ pub fn describe_scaling_activities(req: DescribeScalingActivitiesType) -> Activi
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "AutoScaling.DescribeScalingActivities", method: "AutoScaling/DescribeScalingActivities", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_scaling_activities_match(f) }, { res, mode => aws.xml_body<ActivitiesType>(res, ["DescribeScalingActivitiesResult"]) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1728,6 +1763,7 @@ pub fn describe_scaling_process_types(req: DescribeScalingProcessTypesRequest) -
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "AutoScaling.DescribeScalingProcessTypes", method: "AutoScaling/DescribeScalingProcessTypes", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_scaling_process_types_match(f) }, { res, mode => aws.xml_body<ProcessesType>(res, ["DescribeScalingProcessTypesResult"]) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1768,6 +1804,7 @@ pub fn describe_scheduled_actions(req: DescribeScheduledActionsType) -> Schedule
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "AutoScaling.DescribeScheduledActions", method: "AutoScaling/DescribeScheduledActions", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_scheduled_actions_match(f) }, { res, mode => aws.xml_body<ScheduledActionsType>(res, ["DescribeScheduledActionsResult"]) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1847,6 +1884,7 @@ pub fn describe_tags(req: DescribeTagsType) -> TagsType
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "AutoScaling.DescribeTags", method: "AutoScaling/DescribeTags", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_tags_match(f) }, { res, mode => aws.xml_body<TagsType>(res, ["DescribeTagsResult"]) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1917,6 +1955,7 @@ pub fn describe_termination_policy_types(req: DescribeTerminationPolicyTypesRequ
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "AutoScaling.DescribeTerminationPolicyTypes", method: "AutoScaling/DescribeTerminationPolicyTypes", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_termination_policy_types_match(f) }, { res, mode => aws.xml_body<DescribeTerminationPolicyTypesAnswer>(res, ["DescribeTerminationPolicyTypesResult"]) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1953,6 +1992,7 @@ pub fn describe_traffic_sources(req: DescribeTrafficSourcesRequest) -> DescribeT
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "AutoScaling.DescribeTrafficSources", method: "AutoScaling/DescribeTrafficSources", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_traffic_sources_match(f) }, { res, mode => aws.xml_body<DescribeTrafficSourcesResponse>(res, ["DescribeTrafficSourcesResult"]) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2006,6 +2046,7 @@ pub fn describe_warm_pool(req: DescribeWarmPoolType) -> DescribeWarmPoolAnswer
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "AutoScaling.DescribeWarmPool", method: "AutoScaling/DescribeWarmPool", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_warm_pool_match(f) }, { res, mode => aws.xml_body<DescribeWarmPoolAnswer>(res, ["DescribeWarmPoolResult"]) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2084,6 +2125,7 @@ pub fn detach_instances(req: DetachInstancesQuery) -> DetachInstancesAnswer
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "AutoScaling.DetachInstances", method: "AutoScaling/DetachInstances", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => detach_instances_match(f) }, { res, mode => aws.xml_body<DetachInstancesAnswer>(res, ["DetachInstancesResult"]) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2127,6 +2169,7 @@ pub fn detach_load_balancers(req: DetachLoadBalancersType) -> ()
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "AutoScaling.DetachLoadBalancers", method: "AutoScaling/DetachLoadBalancers", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => detach_load_balancers_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2172,6 +2215,7 @@ pub fn detach_load_balancer_target_groups(req: DetachLoadBalancerTargetGroupsTyp
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "AutoScaling.DetachLoadBalancerTargetGroups", method: "AutoScaling/DetachLoadBalancerTargetGroups", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => detach_load_balancer_target_groups_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2206,6 +2250,7 @@ pub fn detach_traffic_sources(req: DetachTrafficSourcesType) -> ()
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "AutoScaling.DetachTrafficSources", method: "AutoScaling/DetachTrafficSources", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => detach_traffic_sources_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2235,6 +2280,7 @@ pub fn disable_metrics_collection(req: DisableMetricsCollectionQuery) -> ()
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "AutoScaling.DisableMetricsCollection", method: "AutoScaling/DisableMetricsCollection", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => disable_metrics_collection_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2271,6 +2317,7 @@ pub fn enable_metrics_collection(req: EnableMetricsCollectionQuery) -> ()
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "AutoScaling.EnableMetricsCollection", method: "AutoScaling/EnableMetricsCollection", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => enable_metrics_collection_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2309,6 +2356,7 @@ pub fn enter_standby(req: EnterStandbyQuery) -> EnterStandbyAnswer
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "AutoScaling.EnterStandby", method: "AutoScaling/EnterStandby", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => enter_standby_match(f) }, { res, mode => aws.xml_body<EnterStandbyAnswer>(res, ["EnterStandbyResult"]) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2344,6 +2392,7 @@ pub fn execute_policy(req: ExecutePolicyType) -> ()
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "AutoScaling.ExecutePolicy", method: "AutoScaling/ExecutePolicy", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => execute_policy_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2378,6 +2427,7 @@ pub fn exit_standby(req: ExitStandbyQuery) -> ExitStandbyAnswer
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "AutoScaling.ExitStandby", method: "AutoScaling/ExitStandby", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => exit_standby_match(f) }, { res, mode => aws.xml_body<ExitStandbyAnswer>(res, ["ExitStandbyResult"]) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2416,6 +2466,7 @@ pub fn get_predictive_scaling_forecast(req: GetPredictiveScalingForecastType) ->
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "AutoScaling.GetPredictiveScalingForecast", method: "AutoScaling/GetPredictiveScalingForecast", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_predictive_scaling_forecast_match(f) }, { res, mode => aws.xml_body<GetPredictiveScalingForecastAnswer>(res, ["GetPredictiveScalingForecastResult"]) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2455,6 +2506,7 @@ pub fn launch_instances(req: LaunchInstancesRequest) -> LaunchInstancesResult
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "AutoScaling.LaunchInstances", method: "AutoScaling/LaunchInstances", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => launch_instances_match(f) }, { res, mode => aws.xml_body<LaunchInstancesResult>(res, ["LaunchInstancesResult"]) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2485,6 +2537,7 @@ pub fn put_account_setting(req: PutAccountSettingType) -> ()
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "AutoScaling.PutAccountSetting", method: "AutoScaling/PutAccountSetting", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => aws.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail aws.api_error(found.id, failure)
@@ -2546,6 +2599,7 @@ pub fn put_lifecycle_hook(req: PutLifecycleHookType) -> ()
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "AutoScaling.PutLifecycleHook", method: "AutoScaling/PutLifecycleHook", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => put_lifecycle_hook_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2588,6 +2642,7 @@ pub fn put_notification_configuration(req: PutNotificationConfigurationType) -> 
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "AutoScaling.PutNotificationConfiguration", method: "AutoScaling/PutNotificationConfiguration", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => put_notification_configuration_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2649,6 +2704,7 @@ pub fn put_scaling_policy(req: PutScalingPolicyType) -> PolicyARNType
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "AutoScaling.PutScalingPolicy", method: "AutoScaling/PutScalingPolicy", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => put_scaling_policy_match(f) }, { res, mode => aws.xml_body<PolicyARNType>(res, ["PutScalingPolicyResult"]) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2702,6 +2758,7 @@ pub fn put_scheduled_update_group_action(req: PutScheduledUpdateGroupActionType)
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "AutoScaling.PutScheduledUpdateGroupAction", method: "AutoScaling/PutScheduledUpdateGroupAction", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => put_scheduled_update_group_action_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2751,6 +2808,7 @@ pub fn put_warm_pool(req: PutWarmPoolType) -> ()
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "AutoScaling.PutWarmPool", method: "AutoScaling/PutWarmPool", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => put_warm_pool_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2802,6 +2860,7 @@ pub fn record_lifecycle_action_heartbeat(req: RecordLifecycleActionHeartbeatType
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "AutoScaling.RecordLifecycleActionHeartbeat", method: "AutoScaling/RecordLifecycleActionHeartbeat", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => record_lifecycle_action_heartbeat_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2837,6 +2896,7 @@ pub fn resume_processes(req: ScalingProcessQuery) -> ()
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "AutoScaling.ResumeProcesses", method: "AutoScaling/ResumeProcesses", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => resume_processes_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2887,6 +2947,7 @@ pub fn rollback_instance_refresh(req: RollbackInstanceRefreshType) -> RollbackIn
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "AutoScaling.RollbackInstanceRefresh", method: "AutoScaling/RollbackInstanceRefresh", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => rollback_instance_refresh_match(f) }, { res, mode => aws.xml_body<RollbackInstanceRefreshAnswer>(res, ["RollbackInstanceRefreshResult"]) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2927,6 +2988,7 @@ pub fn set_desired_capacity(req: SetDesiredCapacityType) -> ()
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "AutoScaling.SetDesiredCapacity", method: "AutoScaling/SetDesiredCapacity", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => set_desired_capacity_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2961,6 +3023,7 @@ pub fn set_instance_health(req: SetInstanceHealthQuery) -> ()
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "AutoScaling.SetInstanceHealth", method: "AutoScaling/SetInstanceHealth", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => set_instance_health_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2998,6 +3061,7 @@ pub fn set_instance_protection(req: SetInstanceProtectionQuery) -> ()
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "AutoScaling.SetInstanceProtection", method: "AutoScaling/SetInstanceProtection", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => set_instance_protection_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3057,6 +3121,7 @@ pub fn start_instance_refresh(req: StartInstanceRefreshType) -> StartInstanceRef
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "AutoScaling.StartInstanceRefresh", method: "AutoScaling/StartInstanceRefresh", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => start_instance_refresh_match(f) }, { res, mode => aws.xml_body<StartInstanceRefreshAnswer>(res, ["StartInstanceRefreshResult"]) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3098,6 +3163,7 @@ pub fn suspend_processes(req: ScalingProcessQuery) -> ()
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "AutoScaling.SuspendProcesses", method: "AutoScaling/SuspendProcesses", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => suspend_processes_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3147,6 +3213,7 @@ pub fn terminate_instance_in_auto_scaling_group(req: TerminateInstanceInAutoScal
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "AutoScaling.TerminateInstanceInAutoScalingGroup", method: "AutoScaling/TerminateInstanceInAutoScalingGroup", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => terminate_instance_in_auto_scaling_group_match(f) }, { res, mode => aws.xml_body<ActivityType>(res, ["TerminateInstanceInAutoScalingGroupResult"]) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3239,6 +3306,7 @@ pub fn update_auto_scaling_group(req: UpdateAutoScalingGroupType) -> ()
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "AutoScaling.UpdateAutoScalingGroup", method: "AutoScaling/UpdateAutoScalingGroup", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_auto_scaling_group_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

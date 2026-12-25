@@ -16,6 +16,7 @@ pub fn get_public_prefix_pool(req: GetPublicPrefixPoolRequest) -> GetPublicPrefi
     distilled.push_label(mut target, "publicPrefixPoolId", req.public_prefix_pool_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "YandexCloud.GetPublicPrefixPool", method: "PublicPrefixPoolService/GetPublicPrefixPool", system: "yandex-cloud-api", attributes: [("url.template", .Str("/baremetal/v1alpha/publicPrefixPools/{publicPrefixPoolId}")), ("yandex_cloud.public_prefix_pool_id", .Str(req.public_prefix_pool_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("publicPrefixPoolId", distilled.to_value(req.public_prefix_pool_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<GetPublicPrefixPoolResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)
@@ -38,6 +39,7 @@ pub fn list_operations(req: ListOperationsRequest) -> ListOperationsResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "YandexCloud.ListOperations", method: "PublicPrefixPoolService/ListOperations", system: "yandex-cloud-api", attributes: [("url.template", .Str("/baremetal/v1alpha/publicPrefixPools/{publicPrefixPoolId}/operations")), ("yandex_cloud.public_prefix_pool_id", .Str(req.public_prefix_pool_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("publicPrefixPoolId", distilled.to_value(req.public_prefix_pool_id)), ("pageSize", distilled.told(req.page_size)), ("pageToken", distilled.told(req.page_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<ListOperationsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)
@@ -101,6 +103,7 @@ pub fn list_public_prefix_pool(req: ListPublicPrefixPoolRequest) -> ListPublicPr
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "YandexCloud.ListPublicPrefixPool", method: "PublicPrefixPoolService/ListPublicPrefixPool", system: "yandex-cloud-api", attributes: [("url.template", .Str("/baremetal/v1alpha/publicPrefixPools"))] })
+    if distilled.Telemetry.verbose() { op.tell([("folderId", distilled.told(req.folder_id)), ("pageSize", distilled.told(req.page_size)), ("pageToken", distilled.told(req.page_token)), ("orderBy", distilled.told(req.order_by)), ("filter", distilled.told(req.filter))], [], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<ListPublicPrefixPoolResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)
@@ -159,6 +162,7 @@ pub fn update_public_prefix_pool(req: UpdatePublicPrefixPoolRequest) -> UpdatePu
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "YandexCloud.UpdatePublicPrefixPool", method: "PublicPrefixPoolService/UpdatePublicPrefixPool", system: "yandex-cloud-api", attributes: [("url.template", .Str("/baremetal/v1alpha/publicPrefixPools/{publicPrefixPoolId}")), ("yandex_cloud.public_prefix_pool_id", .Str(req.public_prefix_pool_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("publicPrefixPoolId", distilled.to_value(req.public_prefix_pool_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<UpdatePublicPrefixPoolResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)

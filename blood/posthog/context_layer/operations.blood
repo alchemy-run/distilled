@@ -26,6 +26,7 @@ pub fn context_layer_dreams_pending_apply_create(req: ContextLayerDreamsPendingA
     target.push("/apply/")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "PostHog.ContextLayerDreamsPendingApplyCreate", method: "ContextLayer/ContextLayerDreamsPendingApplyCreate", system: "posthog-api", attributes: [("url.template", .Str("/api/organizations/{organization_id}/context_layer/dreams/pending/{pending_id}/apply/")), ("posthog.organization_id", .Str(req.organization_id.clone())), ("posthog.pending_id", .Str(req.pending_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("organization_id", distilled.to_value(req.organization_id)), ("pending_id", distilled.to_value(req.pending_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => context_layer_dreams_pending_apply_create_match(f) }, { res, mode => distilled.json_body<ContextLayerStatus>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -48,6 +49,7 @@ pub fn context_layer_enable_create(req: ContextLayerEnableCreateRequest) -> Cont
     target.push("/context_layer/enable/")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "PostHog.ContextLayerEnableCreate", method: "ContextLayer/ContextLayerEnableCreate", system: "posthog-api", attributes: [("url.template", .Str("/api/organizations/{organization_id}/context_layer/enable/")), ("posthog.organization_id", .Str(req.organization_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("organization_id", distilled.to_value(req.organization_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { res, mode => distilled.json_body<ContextLayerStatus>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -65,6 +67,7 @@ pub fn context_layer_export_retrieve(req: ContextLayerExportRetrieveRequest) -> 
     target.push("/context_layer/export/")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "PostHog.ContextLayerExportRetrieve", method: "ContextLayer/ContextLayerExportRetrieve", system: "posthog-api", attributes: [("url.template", .Str("/api/organizations/{organization_id}/context_layer/export/")), ("posthog.organization_id", .Str(req.organization_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("organization_id", distilled.to_value(req.organization_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { res, mode => distilled.json_body<WikiExport>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -90,6 +93,7 @@ pub fn context_layer_proposals_apply_create(req: ContextLayerProposalsApplyCreat
     target.push("/apply/")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "PostHog.ContextLayerProposalsApplyCreate", method: "ContextLayer/ContextLayerProposalsApplyCreate", system: "posthog-api", attributes: [("url.template", .Str("/api/organizations/{organization_id}/context_layer/proposals/{proposal_id}/apply/")), ("posthog.organization_id", .Str(req.organization_id.clone())), ("posthog.proposal_id", .Str(req.proposal_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("organization_id", distilled.to_value(req.organization_id)), ("proposal_id", distilled.to_value(req.proposal_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => context_layer_proposals_apply_create_match(f) }, { res, mode => distilled.json_body<ContextLayerStatus>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -119,6 +123,7 @@ pub fn create_context_layer_dreams_pending_discard(req: CreateContextLayerDreams
     target.push("/discard/")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "PostHog.CreateContextLayerDreamsPendingDiscard", method: "ContextLayer/CreateContextLayerDreamsPendingDiscard", system: "posthog-api", attributes: [("url.template", .Str("/api/organizations/{organization_id}/context_layer/dreams/pending/{pending_id}/discard/")), ("posthog.organization_id", .Str(req.organization_id.clone())), ("posthog.pending_id", .Str(req.pending_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("organization_id", distilled.to_value(req.organization_id)), ("pending_id", distilled.to_value(req.pending_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_context_layer_dreams_pending_discard_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -147,6 +152,7 @@ pub fn get_context_layer_channel_page(req: GetContextLayerChannelPageRequest) ->
     target.push("/")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "PostHog.GetContextLayerChannelPage", method: "ContextLayer/GetContextLayerChannelPage", system: "posthog-api", attributes: [("url.template", .Str("/api/organizations/{organization_id}/context_layer/channel-pages/{channel_id}/")), ("posthog.organization_id", .Str(req.organization_id.clone())), ("posthog.channel_id", .Str(req.channel_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("organization_id", distilled.to_value(req.organization_id)), ("channel_id", distilled.to_value(req.channel_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_context_layer_channel_page_match(f) }, { res, mode => distilled.json_body<ChannelWikiPage>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -173,6 +179,7 @@ pub fn get_context_layer_dream(req: GetContextLayerDreamRequest) -> DreamRunDeta
     target.push("/")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "PostHog.GetContextLayerDream", method: "ContextLayer/GetContextLayerDream", system: "posthog-api", attributes: [("url.template", .Str("/api/organizations/{organization_id}/context_layer/dreams/{sha}/")), ("posthog.organization_id", .Str(req.organization_id.clone())), ("posthog.sha", .Str(req.sha.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("organization_id", distilled.to_value(req.organization_id)), ("sha", distilled.to_value(req.sha))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_context_layer_dream_match(f) }, { res, mode => distilled.json_body<DreamRunDetail>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -200,6 +207,7 @@ pub fn get_context_layer_dreams_pending(req: GetContextLayerDreamsPendingRequest
     target.push("/")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "PostHog.GetContextLayerDreamsPending", method: "ContextLayer/GetContextLayerDreamsPending", system: "posthog-api", attributes: [("url.template", .Str("/api/organizations/{organization_id}/context_layer/dreams/pending/{pending_id}/")), ("posthog.organization_id", .Str(req.organization_id.clone())), ("posthog.pending_id", .Str(req.pending_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("organization_id", distilled.to_value(req.organization_id)), ("pending_id", distilled.to_value(req.pending_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_context_layer_dreams_pending_match(f) }, { res, mode => distilled.json_body<PendingDreamDetail>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -237,6 +245,7 @@ pub fn get_context_layer_page(req: GetContextLayerPageRequest) -> WikiPage
     distilled.push_query(mut target, "path", req.path)
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "PostHog.GetContextLayerPage", method: "ContextLayer/GetContextLayerPage", system: "posthog-api", attributes: [("url.template", .Str("/api/organizations/{organization_id}/context_layer/pages/")), ("posthog.organization_id", .Str(req.organization_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("organization_id", distilled.to_value(req.organization_id)), ("head_sha", distilled.told(req.head_sha)), ("limit", distilled.told(req.limit)), ("offset", distilled.told(req.offset)), ("path", distilled.to_value(req.path))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_context_layer_page_match(f) }, { res, mode => distilled.json_body<WikiPage>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -264,6 +273,7 @@ pub fn get_context_layer_status(req: GetContextLayerStatusRequest) -> ContextLay
     target.push("/context_layer/status/")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "PostHog.GetContextLayerStatus", method: "ContextLayer/GetContextLayerStatus", system: "posthog-api", attributes: [("url.template", .Str("/api/organizations/{organization_id}/context_layer/status/")), ("posthog.organization_id", .Str(req.organization_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("organization_id", distilled.to_value(req.organization_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_context_layer_status_match(f) }, { res, mode => distilled.json_body<ContextLayerStatus>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -288,6 +298,7 @@ pub fn get_context_layer_tree(req: GetContextLayerTreeRequest) -> WikiTree
     target.push("/context_layer/tree/")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "PostHog.GetContextLayerTree", method: "ContextLayer/GetContextLayerTree", system: "posthog-api", attributes: [("url.template", .Str("/api/organizations/{organization_id}/context_layer/tree/")), ("posthog.organization_id", .Str(req.organization_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("organization_id", distilled.to_value(req.organization_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_context_layer_tree_match(f) }, { res, mode => distilled.json_body<WikiTree>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -308,6 +319,7 @@ pub fn get_context_layer_wiki_report(req: GetContextLayerWikiReportRequest) -> W
     target.push("/context_layer/wiki/report/")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "PostHog.GetContextLayerWikiReport", method: "ContextLayer/GetContextLayerWikiReport", system: "posthog-api", attributes: [("url.template", .Str("/api/organizations/{organization_id}/context_layer/wiki/report/")), ("posthog.organization_id", .Str(req.organization_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("organization_id", distilled.to_value(req.organization_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { res, mode => distilled.json_body<WikiHealthReport>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -331,6 +343,7 @@ pub fn list_context_layer_dreams(req: ListContextLayerDreamsRequest) -> DreamRun
     target.push("/context_layer/dreams/")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "PostHog.ListContextLayerDreams", method: "ContextLayer/ListContextLayerDreams", system: "posthog-api", attributes: [("url.template", .Str("/api/organizations/{organization_id}/context_layer/dreams/")), ("posthog.organization_id", .Str(req.organization_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("organization_id", distilled.to_value(req.organization_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_context_layer_dreams_match(f) }, { res, mode => distilled.json_body<DreamRunList>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -357,6 +370,7 @@ pub fn list_context_layer_proposals(req: ListContextLayerProposalsRequest) -> Pa
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "PostHog.ListContextLayerProposals", method: "ContextLayer/ListContextLayerProposals", system: "posthog-api", attributes: [("url.template", .Str("/api/organizations/{organization_id}/context_layer/proposals/")), ("posthog.organization_id", .Str(req.organization_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("organization_id", distilled.to_value(req.organization_id)), ("limit", distilled.told(req.limit)), ("offset", distilled.told(req.offset))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { res, mode => distilled.json_body<PaginatedWikiPageProposalList>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -389,6 +403,7 @@ pub fn update_context_layer_page(req: UpdateContextLayerPageRequest) -> ContextL
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "PostHog.UpdateContextLayerPage", method: "ContextLayer/UpdateContextLayerPage", system: "posthog-api", attributes: [("url.template", .Str("/api/organizations/{organization_id}/context_layer/pages/")), ("posthog.organization_id", .Str(req.organization_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("organization_id", distilled.to_value(req.organization_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_context_layer_page_match(f) }, { res, mode => distilled.json_body<ContextLayerStatus>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

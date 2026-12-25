@@ -40,6 +40,7 @@ pub fn abort_document_version_upload(req: AbortDocumentVersionUploadRequest) -> 
     }
     let call = distilled.Call { method: http.Method.Delete, target, headers, accept: "" }
     let op = described(distilled.Operation { name: "WorkDocs.AbortDocumentVersionUpload", method: "WorkDocs/AbortDocumentVersionUpload", system: "aws-api", attributes: [("url.template", .Str("/api/v1/documents/{DocumentId}/versions/{VersionId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("Authentication", distilled.told_secret(req.authentication_token is .Some(_))), ("DocumentId", distilled.to_value(req.document_id)), ("VersionId", distilled.to_value(req.version_id))], ["Authentication"], [], []) }
     match move distilled.execute(op, to, call, { f => abort_document_version_upload_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -82,6 +83,7 @@ pub fn activate_user(req: ActivateUserRequest) -> ActivateUserResponse
     }
     let call = distilled.Call { method: http.Method.Post, target, headers, accept: "" }
     let op = described(distilled.Operation { name: "WorkDocs.ActivateUser", method: "WorkDocs/ActivateUser", system: "aws-api", attributes: [("url.template", .Str("/api/v1/users/{UserId}/activation"))] })
+    if distilled.Telemetry.verbose() { op.tell([("UserId", distilled.to_value(req.user_id)), ("Authentication", distilled.told_secret(req.authentication_token is .Some(_)))], ["Authentication"], ["EmailAddress", "GivenName", "Surname", "Username"], []) }
     match move distilled.execute(op, to, call, { f => activate_user_match(f) }, { res, mode => distilled.json_body<ActivateUserResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -132,6 +134,7 @@ pub fn add_resource_permissions(req: AddResourcePermissionsRequest) -> AddResour
     }
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "WorkDocs.AddResourcePermissions", method: "WorkDocs/AddResourcePermissions", system: "aws-api", attributes: [("url.template", .Str("/api/v1/resources/{ResourceId}/permissions"))] })
+    if distilled.Telemetry.verbose() { op.tell([("Authentication", distilled.told_secret(req.authentication_token is .Some(_))), ("ResourceId", distilled.to_value(req.resource_id))], ["Authentication", "EmailMessage"], ["StatusMessage"], []) }
     match move distilled.execute(op, to, call, { f => add_resource_permissions_match(f) }, { res, mode => distilled.json_body<AddResourcePermissionsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -187,6 +190,7 @@ pub fn create_comment(req: CreateCommentRequest) -> CreateCommentResponse
     }
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "WorkDocs.CreateComment", method: "WorkDocs/CreateComment", system: "aws-api", attributes: [("url.template", .Str("/api/v1/documents/{DocumentId}/versions/{VersionId}/comment"))] })
+    if distilled.Telemetry.verbose() { op.tell([("Authentication", distilled.told_secret(req.authentication_token is .Some(_))), ("DocumentId", distilled.to_value(req.document_id)), ("VersionId", distilled.to_value(req.version_id))], ["Authentication", "Text"], ["EmailAddress", "GivenName", "Surname", "Text", "Username"], []) }
     match move distilled.execute(op, to, call, { f => create_comment_match(f) }, { res, mode => distilled.json_body<CreateCommentResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -244,6 +248,7 @@ pub fn create_custom_metadata(req: CreateCustomMetadataRequest) -> ()
     }
     let call = distilled.Call { method: http.Method.Put, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "WorkDocs.CreateCustomMetadata", method: "WorkDocs/CreateCustomMetadata", system: "aws-api", attributes: [("url.template", .Str("/api/v1/resources/{ResourceId}/customMetadata"))] })
+    if distilled.Telemetry.verbose() { op.tell([("Authentication", distilled.told_secret(req.authentication_token is .Some(_))), ("ResourceId", distilled.to_value(req.resource_id)), ("versionid", distilled.told(req.version_id))], ["Authentication"], [], []) }
     match move distilled.execute(op, to, call, { f => create_custom_metadata_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -296,6 +301,7 @@ pub fn create_folder(req: CreateFolderRequest) -> CreateFolderResponse
     }
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "WorkDocs.CreateFolder", method: "WorkDocs/CreateFolder", system: "aws-api", attributes: [("url.template", .Str("/api/v1/folders"))] })
+    if distilled.Telemetry.verbose() { op.tell([("Authentication", distilled.told_secret(req.authentication_token is .Some(_)))], ["Authentication", "Name"], ["Name"], []) }
     match move distilled.execute(op, to, call, { f => create_folder_match(f) }, { res, mode => distilled.json_body<CreateFolderResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -349,6 +355,7 @@ pub fn create_labels(req: CreateLabelsRequest) -> ()
     }
     let call = distilled.Call { method: http.Method.Put, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "WorkDocs.CreateLabels", method: "WorkDocs/CreateLabels", system: "aws-api", attributes: [("url.template", .Str("/api/v1/resources/{ResourceId}/labels"))] })
+    if distilled.Telemetry.verbose() { op.tell([("ResourceId", distilled.to_value(req.resource_id)), ("Authentication", distilled.told_secret(req.authentication_token is .Some(_)))], ["Authentication"], [], []) }
     match move distilled.execute(op, to, call, { f => create_labels_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -397,6 +404,7 @@ pub fn create_notification_subscription(req: CreateNotificationSubscriptionReque
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "WorkDocs.CreateNotificationSubscription", method: "WorkDocs/CreateNotificationSubscription", system: "aws-api", attributes: [("url.template", .Str("/api/v1/organizations/{OrganizationId}/subscriptions"))] })
+    if distilled.Telemetry.verbose() { op.tell([("OrganizationId", distilled.to_value(req.organization_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_notification_subscription_match(f) }, { res, mode => distilled.json_body<CreateNotificationSubscriptionResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -450,6 +458,7 @@ pub fn create_user(req: CreateUserRequest) -> CreateUserResponse
     }
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "WorkDocs.CreateUser", method: "WorkDocs/CreateUser", system: "aws-api", attributes: [("url.template", .Str("/api/v1/users"))] })
+    if distilled.Telemetry.verbose() { op.tell([("Authentication", distilled.told_secret(req.authentication_token is .Some(_)))], ["Authentication", "EmailAddress", "GivenName", "Password", "Surname", "Username"], ["EmailAddress", "GivenName", "Surname", "Username"], []) }
     match move distilled.execute(op, to, call, { f => create_user_match(f) }, { res, mode => distilled.json_body<CreateUserResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -490,6 +499,7 @@ pub fn deactivate_user(req: DeactivateUserRequest) -> ()
     }
     let call = distilled.Call { method: http.Method.Delete, target, headers, accept: "" }
     let op = described(distilled.Operation { name: "WorkDocs.DeactivateUser", method: "WorkDocs/DeactivateUser", system: "aws-api", attributes: [("url.template", .Str("/api/v1/users/{UserId}/activation"))] })
+    if distilled.Telemetry.verbose() { op.tell([("UserId", distilled.to_value(req.user_id)), ("Authentication", distilled.told_secret(req.authentication_token is .Some(_)))], ["Authentication"], [], []) }
     match move distilled.execute(op, to, call, { f => deactivate_user_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -535,6 +545,7 @@ pub fn delete_comment(req: DeleteCommentRequest) -> ()
     }
     let call = distilled.Call { method: http.Method.Delete, target, headers, accept: "" }
     let op = described(distilled.Operation { name: "WorkDocs.DeleteComment", method: "WorkDocs/DeleteComment", system: "aws-api", attributes: [("url.template", .Str("/api/v1/documents/{DocumentId}/versions/{VersionId}/comment/{CommentId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("Authentication", distilled.told_secret(req.authentication_token is .Some(_))), ("DocumentId", distilled.to_value(req.document_id)), ("VersionId", distilled.to_value(req.version_id)), ("CommentId", distilled.to_value(req.comment_id))], ["Authentication"], [], []) }
     match move distilled.execute(op, to, call, { f => delete_comment_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -588,6 +599,7 @@ pub fn delete_custom_metadata(req: DeleteCustomMetadataRequest) -> ()
     }
     let call = distilled.Call { method: http.Method.Delete, target, headers, accept: "" }
     let op = described(distilled.Operation { name: "WorkDocs.DeleteCustomMetadata", method: "WorkDocs/DeleteCustomMetadata", system: "aws-api", attributes: [("url.template", .Str("/api/v1/resources/{ResourceId}/customMetadata"))] })
+    if distilled.Telemetry.verbose() { op.tell([("Authentication", distilled.told_secret(req.authentication_token is .Some(_))), ("ResourceId", distilled.to_value(req.resource_id)), ("versionId", distilled.told(req.version_id)), ("keys", distilled.told(req.keys)), ("deleteAll", distilled.told(req.delete_all))], ["Authentication"], [], []) }
     match move distilled.execute(op, to, call, { f => delete_custom_metadata_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -632,6 +644,7 @@ pub fn delete_document(req: DeleteDocumentRequest) -> ()
     }
     let call = distilled.Call { method: http.Method.Delete, target, headers, accept: "" }
     let op = described(distilled.Operation { name: "WorkDocs.DeleteDocument", method: "WorkDocs/DeleteDocument", system: "aws-api", attributes: [("url.template", .Str("/api/v1/documents/{DocumentId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("Authentication", distilled.told_secret(req.authentication_token is .Some(_))), ("DocumentId", distilled.to_value(req.document_id))], ["Authentication"], [], []) }
     match move distilled.execute(op, to, call, { f => delete_document_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -681,6 +694,7 @@ pub fn delete_document_version(req: DeleteDocumentVersionRequest) -> ()
     }
     let call = distilled.Call { method: http.Method.Delete, target, headers, accept: "" }
     let op = described(distilled.Operation { name: "WorkDocs.DeleteDocumentVersion", method: "WorkDocs/DeleteDocumentVersion", system: "aws-api", attributes: [("url.template", .Str("/api/v1/documentVersions/{DocumentId}/versions/{VersionId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("Authentication", distilled.told_secret(req.authentication_token is .Some(_))), ("DocumentId", distilled.to_value(req.document_id)), ("VersionId", distilled.to_value(req.version_id)), ("deletePriorVersions", distilled.to_value(req.delete_prior_versions))], ["Authentication"], [], []) }
     match move distilled.execute(op, to, call, { f => delete_document_version_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -727,6 +741,7 @@ pub fn delete_folder(req: DeleteFolderRequest) -> ()
     }
     let call = distilled.Call { method: http.Method.Delete, target, headers, accept: "" }
     let op = described(distilled.Operation { name: "WorkDocs.DeleteFolder", method: "WorkDocs/DeleteFolder", system: "aws-api", attributes: [("url.template", .Str("/api/v1/folders/{FolderId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("Authentication", distilled.told_secret(req.authentication_token is .Some(_))), ("FolderId", distilled.to_value(req.folder_id))], ["Authentication"], [], []) }
     match move distilled.execute(op, to, call, { f => delete_folder_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -773,6 +788,7 @@ pub fn delete_folder_contents(req: DeleteFolderContentsRequest) -> ()
     }
     let call = distilled.Call { method: http.Method.Delete, target, headers, accept: "" }
     let op = described(distilled.Operation { name: "WorkDocs.DeleteFolderContents", method: "WorkDocs/DeleteFolderContents", system: "aws-api", attributes: [("url.template", .Str("/api/v1/folders/{FolderId}/contents"))] })
+    if distilled.Telemetry.verbose() { op.tell([("Authentication", distilled.told_secret(req.authentication_token is .Some(_))), ("FolderId", distilled.to_value(req.folder_id))], ["Authentication"], [], []) }
     match move distilled.execute(op, to, call, { f => delete_folder_contents_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -823,6 +839,7 @@ pub fn delete_labels(req: DeleteLabelsRequest) -> ()
     }
     let call = distilled.Call { method: http.Method.Delete, target, headers, accept: "" }
     let op = described(distilled.Operation { name: "WorkDocs.DeleteLabels", method: "WorkDocs/DeleteLabels", system: "aws-api", attributes: [("url.template", .Str("/api/v1/resources/{ResourceId}/labels"))] })
+    if distilled.Telemetry.verbose() { op.tell([("ResourceId", distilled.to_value(req.resource_id)), ("Authentication", distilled.told_secret(req.authentication_token is .Some(_))), ("labels", distilled.told(req.labels)), ("deleteAll", distilled.told(req.delete_all))], ["Authentication"], [], []) }
     match move distilled.execute(op, to, call, { f => delete_labels_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -859,6 +876,7 @@ pub fn delete_notification_subscription(req: DeleteNotificationSubscriptionReque
     distilled.push_label(mut target, "SubscriptionId", req.subscription_id)?
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "WorkDocs.DeleteNotificationSubscription", method: "WorkDocs/DeleteNotificationSubscription", system: "aws-api", attributes: [("url.template", .Str("/api/v1/organizations/{OrganizationId}/subscriptions/{SubscriptionId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("SubscriptionId", distilled.to_value(req.subscription_id)), ("OrganizationId", distilled.to_value(req.organization_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_notification_subscription_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -899,6 +917,7 @@ pub fn delete_user(req: DeleteUserRequest) -> ()
     }
     let call = distilled.Call { method: http.Method.Delete, target, headers, accept: "" }
     let op = described(distilled.Operation { name: "WorkDocs.DeleteUser", method: "WorkDocs/DeleteUser", system: "aws-api", attributes: [("url.template", .Str("/api/v1/users/{UserId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("Authentication", distilled.told_secret(req.authentication_token is .Some(_))), ("UserId", distilled.to_value(req.user_id))], ["Authentication"], [], []) }
     match move distilled.execute(op, to, call, { f => delete_user_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -966,6 +985,7 @@ pub fn describe_activities(req: DescribeActivitiesRequest) -> DescribeActivities
     }
     let call = distilled.Call { method: http.Method.Get, target, headers, accept: "" }
     let op = described(distilled.Operation { name: "WorkDocs.DescribeActivities", method: "WorkDocs/DescribeActivities", system: "aws-api", attributes: [("url.template", .Str("/api/v1/activities"))] })
+    if distilled.Telemetry.verbose() { op.tell([("Authentication", distilled.told_secret(req.authentication_token is .Some(_))), ("startTime", distilled.told(req.start_time)), ("endTime", distilled.told(req.end_time)), ("organizationId", distilled.told(req.organization_id)), ("activityTypes", distilled.told(req.activity_types)), ("resourceId", distilled.told(req.resource_id)), ("userId", distilled.told(req.user_id)), ("includeIndirectActivities", distilled.told(req.include_indirect_activities)), ("limit", distilled.told(req.limit)), ("marker", distilled.told(req.marker))], ["Authentication"], ["EmailAddress", "GivenName", "Name", "OriginalName", "Surname", "Username"], []) }
     match move distilled.execute(op, to, call, { f => describe_activities_match(f) }, { res, mode => distilled.json_body<DescribeActivitiesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1050,6 +1070,7 @@ pub fn describe_comments(req: DescribeCommentsRequest) -> DescribeCommentsRespon
     }
     let call = distilled.Call { method: http.Method.Get, target, headers, accept: "" }
     let op = described(distilled.Operation { name: "WorkDocs.DescribeComments", method: "WorkDocs/DescribeComments", system: "aws-api", attributes: [("url.template", .Str("/api/v1/documents/{DocumentId}/versions/{VersionId}/comments"))] })
+    if distilled.Telemetry.verbose() { op.tell([("Authentication", distilled.told_secret(req.authentication_token is .Some(_))), ("DocumentId", distilled.to_value(req.document_id)), ("VersionId", distilled.to_value(req.version_id)), ("limit", distilled.told(req.limit)), ("marker", distilled.told(req.marker))], ["Authentication"], ["EmailAddress", "GivenName", "Surname", "Text", "Username"], []) }
     match move distilled.execute(op, to, call, { f => describe_comments_match(f) }, { res, mode => distilled.json_body<DescribeCommentsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1144,6 +1165,7 @@ pub fn describe_document_versions(req: DescribeDocumentVersionsRequest) -> Descr
     }
     let call = distilled.Call { method: http.Method.Get, target, headers, accept: "" }
     let op = described(distilled.Operation { name: "WorkDocs.DescribeDocumentVersions", method: "WorkDocs/DescribeDocumentVersions", system: "aws-api", attributes: [("url.template", .Str("/api/v1/documents/{DocumentId}/versions"))] })
+    if distilled.Telemetry.verbose() { op.tell([("Authentication", distilled.told_secret(req.authentication_token is .Some(_))), ("DocumentId", distilled.to_value(req.document_id)), ("marker", distilled.told(req.marker)), ("limit", distilled.told(req.limit)), ("include", distilled.told(req.include)), ("fields", distilled.told(req.fields))], ["Authentication"], ["Name", "Source", "Thumbnail"], []) }
     match move distilled.execute(op, to, call, { f => describe_document_versions_match(f) }, { res, mode => distilled.json_body<DescribeDocumentVersionsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1244,6 +1266,7 @@ pub fn describe_folder_contents(req: DescribeFolderContentsRequest) -> DescribeF
     }
     let call = distilled.Call { method: http.Method.Get, target, headers, accept: "" }
     let op = described(distilled.Operation { name: "WorkDocs.DescribeFolderContents", method: "WorkDocs/DescribeFolderContents", system: "aws-api", attributes: [("url.template", .Str("/api/v1/folders/{FolderId}/contents"))] })
+    if distilled.Telemetry.verbose() { op.tell([("Authentication", distilled.told_secret(req.authentication_token is .Some(_))), ("FolderId", distilled.to_value(req.folder_id)), ("sort", distilled.told(req.sort)), ("order", distilled.told(req.order)), ("limit", distilled.told(req.limit)), ("marker", distilled.told(req.marker)), ("type", distilled.told(req.r#type)), ("include", distilled.told(req.include))], ["Authentication"], ["Name", "Source", "Thumbnail"], []) }
     match move distilled.execute(op, to, call, { f => describe_folder_contents_match(f) }, { res, mode => distilled.json_body<DescribeFolderContentsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1310,6 +1333,7 @@ pub fn describe_groups(req: DescribeGroupsRequest) -> DescribeGroupsResponse
     }
     let call = distilled.Call { method: http.Method.Get, target, headers, accept: "" }
     let op = described(distilled.Operation { name: "WorkDocs.DescribeGroups", method: "WorkDocs/DescribeGroups", system: "aws-api", attributes: [("url.template", .Str("/api/v1/groups"))] })
+    if distilled.Telemetry.verbose() { op.tell([("Authentication", distilled.told_secret(req.authentication_token is .Some(_))), ("searchQuery", distilled.told_secret(true)), ("organizationId", distilled.told(req.organization_id)), ("marker", distilled.told(req.marker)), ("limit", distilled.told(req.limit))], ["Authentication", "searchQuery"], [], []) }
     match move distilled.execute(op, to, call, { f => describe_groups_match(f) }, { res, mode => distilled.json_body<DescribeGroupsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1381,6 +1405,7 @@ pub fn describe_notification_subscriptions(req: DescribeNotificationSubscription
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "WorkDocs.DescribeNotificationSubscriptions", method: "WorkDocs/DescribeNotificationSubscriptions", system: "aws-api", attributes: [("url.template", .Str("/api/v1/organizations/{OrganizationId}/subscriptions"))] })
+    if distilled.Telemetry.verbose() { op.tell([("OrganizationId", distilled.to_value(req.organization_id)), ("marker", distilled.told(req.marker)), ("limit", distilled.told(req.limit))], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_notification_subscriptions_match(f) }, { res, mode => distilled.json_body<DescribeNotificationSubscriptionsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1464,6 +1489,7 @@ pub fn describe_resource_permissions(req: DescribeResourcePermissionsRequest) ->
     }
     let call = distilled.Call { method: http.Method.Get, target, headers, accept: "" }
     let op = described(distilled.Operation { name: "WorkDocs.DescribeResourcePermissions", method: "WorkDocs/DescribeResourcePermissions", system: "aws-api", attributes: [("url.template", .Str("/api/v1/resources/{ResourceId}/permissions"))] })
+    if distilled.Telemetry.verbose() { op.tell([("Authentication", distilled.told_secret(req.authentication_token is .Some(_))), ("ResourceId", distilled.to_value(req.resource_id)), ("principalId", distilled.told(req.principal_id)), ("limit", distilled.told(req.limit)), ("marker", distilled.told(req.marker))], ["Authentication"], [], []) }
     match move distilled.execute(op, to, call, { f => describe_resource_permissions_match(f) }, { res, mode => distilled.json_body<DescribeResourcePermissionsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1548,6 +1574,7 @@ pub fn describe_root_folders(req: DescribeRootFoldersRequest) -> DescribeRootFol
     headers.push(("Authentication", "${req.authentication_token.expose()}".clone()))
     let call = distilled.Call { method: http.Method.Get, target, headers, accept: "" }
     let op = described(distilled.Operation { name: "WorkDocs.DescribeRootFolders", method: "WorkDocs/DescribeRootFolders", system: "aws-api", attributes: [("url.template", .Str("/api/v1/me/root"))] })
+    if distilled.Telemetry.verbose() { op.tell([("Authentication", distilled.told_secret(true)), ("limit", distilled.told(req.limit)), ("marker", distilled.told(req.marker))], ["Authentication"], ["Name"], []) }
     match move distilled.execute(op, to, call, { f => describe_root_folders_match(f) }, { res, mode => distilled.json_body<DescribeRootFoldersResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1654,6 +1681,7 @@ pub fn describe_users(req: DescribeUsersRequest) -> DescribeUsersResponse
     }
     let call = distilled.Call { method: http.Method.Get, target, headers, accept: "" }
     let op = described(distilled.Operation { name: "WorkDocs.DescribeUsers", method: "WorkDocs/DescribeUsers", system: "aws-api", attributes: [("url.template", .Str("/api/v1/users"))] })
+    if distilled.Telemetry.verbose() { op.tell([("Authentication", distilled.told_secret(req.authentication_token is .Some(_))), ("organizationId", distilled.told(req.organization_id)), ("userIds", distilled.told(req.user_ids)), ("query", distilled.told_secret(req.query is .Some(_))), ("include", distilled.told(req.include)), ("order", distilled.told(req.order)), ("sort", distilled.told(req.sort)), ("marker", distilled.told(req.marker)), ("limit", distilled.told(req.limit)), ("fields", distilled.told(req.fields))], ["Authentication", "query"], ["EmailAddress", "GivenName", "Surname", "Username"], []) }
     match move distilled.execute(op, to, call, { f => describe_users_match(f) }, { res, mode => distilled.json_body<DescribeUsersResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1731,6 +1759,7 @@ pub fn get_current_user(req: GetCurrentUserRequest) -> GetCurrentUserResponse
     headers.push(("Authentication", "${req.authentication_token.expose()}".clone()))
     let call = distilled.Call { method: http.Method.Get, target, headers, accept: "" }
     let op = described(distilled.Operation { name: "WorkDocs.GetCurrentUser", method: "WorkDocs/GetCurrentUser", system: "aws-api", attributes: [("url.template", .Str("/api/v1/me"))] })
+    if distilled.Telemetry.verbose() { op.tell([("Authentication", distilled.told_secret(true))], ["Authentication"], ["EmailAddress", "GivenName", "Surname", "Username"], []) }
     match move distilled.execute(op, to, call, { f => get_current_user_match(f) }, { res, mode => distilled.json_body<GetCurrentUserResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1777,6 +1806,7 @@ pub fn get_document(req: GetDocumentRequest) -> GetDocumentResponse
     }
     let call = distilled.Call { method: http.Method.Get, target, headers, accept: "" }
     let op = described(distilled.Operation { name: "WorkDocs.GetDocument", method: "WorkDocs/GetDocument", system: "aws-api", attributes: [("url.template", .Str("/api/v1/documents/{DocumentId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("Authentication", distilled.told_secret(req.authentication_token is .Some(_))), ("DocumentId", distilled.to_value(req.document_id)), ("includeCustomMetadata", distilled.told(req.include_custom_metadata))], ["Authentication"], ["Name", "Source", "Thumbnail"], []) }
     match move distilled.execute(op, to, call, { f => get_document_match(f) }, { res, mode => distilled.json_body<GetDocumentResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1831,6 +1861,7 @@ pub fn get_document_path(req: GetDocumentPathRequest) -> GetDocumentPathResponse
     }
     let call = distilled.Call { method: http.Method.Get, target, headers, accept: "" }
     let op = described(distilled.Operation { name: "WorkDocs.GetDocumentPath", method: "WorkDocs/GetDocumentPath", system: "aws-api", attributes: [("url.template", .Str("/api/v1/documents/{DocumentId}/path"))] })
+    if distilled.Telemetry.verbose() { op.tell([("Authentication", distilled.told_secret(req.authentication_token is .Some(_))), ("DocumentId", distilled.to_value(req.document_id)), ("limit", distilled.told(req.limit)), ("fields", distilled.told(req.fields)), ("marker", distilled.told(req.marker))], ["Authentication"], ["Name"], []) }
     match move distilled.execute(op, to, call, { f => get_document_path_match(f) }, { res, mode => distilled.json_body<GetDocumentPathResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1882,6 +1913,7 @@ pub fn get_document_version(req: GetDocumentVersionRequest) -> GetDocumentVersio
     }
     let call = distilled.Call { method: http.Method.Get, target, headers, accept: "" }
     let op = described(distilled.Operation { name: "WorkDocs.GetDocumentVersion", method: "WorkDocs/GetDocumentVersion", system: "aws-api", attributes: [("url.template", .Str("/api/v1/documents/{DocumentId}/versions/{VersionId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("Authentication", distilled.told_secret(req.authentication_token is .Some(_))), ("DocumentId", distilled.to_value(req.document_id)), ("VersionId", distilled.to_value(req.version_id)), ("fields", distilled.told(req.fields)), ("includeCustomMetadata", distilled.told(req.include_custom_metadata))], ["Authentication"], ["Name", "Source", "Thumbnail"], []) }
     match move distilled.execute(op, to, call, { f => get_document_version_match(f) }, { res, mode => distilled.json_body<GetDocumentVersionResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1930,6 +1962,7 @@ pub fn get_folder(req: GetFolderRequest) -> GetFolderResponse
     }
     let call = distilled.Call { method: http.Method.Get, target, headers, accept: "" }
     let op = described(distilled.Operation { name: "WorkDocs.GetFolder", method: "WorkDocs/GetFolder", system: "aws-api", attributes: [("url.template", .Str("/api/v1/folders/{FolderId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("Authentication", distilled.told_secret(req.authentication_token is .Some(_))), ("FolderId", distilled.to_value(req.folder_id)), ("includeCustomMetadata", distilled.told(req.include_custom_metadata))], ["Authentication"], ["Name"], []) }
     match move distilled.execute(op, to, call, { f => get_folder_match(f) }, { res, mode => distilled.json_body<GetFolderResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1984,6 +2017,7 @@ pub fn get_folder_path(req: GetFolderPathRequest) -> GetFolderPathResponse
     }
     let call = distilled.Call { method: http.Method.Get, target, headers, accept: "" }
     let op = described(distilled.Operation { name: "WorkDocs.GetFolderPath", method: "WorkDocs/GetFolderPath", system: "aws-api", attributes: [("url.template", .Str("/api/v1/folders/{FolderId}/path"))] })
+    if distilled.Telemetry.verbose() { op.tell([("Authentication", distilled.told_secret(req.authentication_token is .Some(_))), ("FolderId", distilled.to_value(req.folder_id)), ("limit", distilled.told(req.limit)), ("fields", distilled.told(req.fields)), ("marker", distilled.told(req.marker))], ["Authentication"], ["Name"], []) }
     match move distilled.execute(op, to, call, { f => get_folder_path_match(f) }, { res, mode => distilled.json_body<GetFolderPathResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2037,6 +2071,7 @@ pub fn get_resources(req: GetResourcesRequest) -> GetResourcesResponse
     }
     let call = distilled.Call { method: http.Method.Get, target, headers, accept: "" }
     let op = described(distilled.Operation { name: "WorkDocs.GetResources", method: "WorkDocs/GetResources", system: "aws-api", attributes: [("url.template", .Str("/api/v1/resources"))] })
+    if distilled.Telemetry.verbose() { op.tell([("Authentication", distilled.told_secret(req.authentication_token is .Some(_))), ("userId", distilled.told(req.user_id)), ("collectionType", distilled.told(req.collection_type)), ("limit", distilled.told(req.limit)), ("marker", distilled.told(req.marker))], ["Authentication"], ["Name", "Source", "Thumbnail"], []) }
     match move distilled.execute(op, to, call, { f => get_resources_match(f) }, { res, mode => distilled.json_body<GetResourcesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2103,6 +2138,7 @@ pub fn initiate_document_version_upload(req: InitiateDocumentVersionUploadReques
     }
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "WorkDocs.InitiateDocumentVersionUpload", method: "WorkDocs/InitiateDocumentVersionUpload", system: "aws-api", attributes: [("url.template", .Str("/api/v1/documents"))] })
+    if distilled.Telemetry.verbose() { op.tell([("Authentication", distilled.told_secret(req.authentication_token is .Some(_)))], ["Authentication", "Name"], ["Name", "Source", "Thumbnail", "UploadUrl"], []) }
     match move distilled.execute(op, to, call, { f => initiate_document_version_upload_match(f) }, { res, mode => distilled.json_body<InitiateDocumentVersionUploadResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2152,6 +2188,7 @@ pub fn remove_all_resource_permissions(req: RemoveAllResourcePermissionsRequest)
     }
     let call = distilled.Call { method: http.Method.Delete, target, headers, accept: "" }
     let op = described(distilled.Operation { name: "WorkDocs.RemoveAllResourcePermissions", method: "WorkDocs/RemoveAllResourcePermissions", system: "aws-api", attributes: [("url.template", .Str("/api/v1/resources/{ResourceId}/permissions"))] })
+    if distilled.Telemetry.verbose() { op.tell([("Authentication", distilled.told_secret(req.authentication_token is .Some(_))), ("ResourceId", distilled.to_value(req.resource_id))], ["Authentication"], [], []) }
     match move distilled.execute(op, to, call, { f => remove_all_resource_permissions_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2195,6 +2232,7 @@ pub fn remove_resource_permission(req: RemoveResourcePermissionRequest) -> ()
     }
     let call = distilled.Call { method: http.Method.Delete, target, headers, accept: "" }
     let op = described(distilled.Operation { name: "WorkDocs.RemoveResourcePermission", method: "WorkDocs/RemoveResourcePermission", system: "aws-api", attributes: [("url.template", .Str("/api/v1/resources/{ResourceId}/permissions/{PrincipalId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("Authentication", distilled.told_secret(req.authentication_token is .Some(_))), ("ResourceId", distilled.to_value(req.resource_id)), ("PrincipalId", distilled.to_value(req.principal_id)), ("type", distilled.told(req.principal_type))], ["Authentication"], [], []) }
     match move distilled.execute(op, to, call, { f => remove_resource_permission_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2236,6 +2274,7 @@ pub fn restore_document_versions(req: RestoreDocumentVersionsRequest) -> ()
     }
     let call = distilled.Call { method: http.Method.Post, target, headers, accept: "" }
     let op = described(distilled.Operation { name: "WorkDocs.RestoreDocumentVersions", method: "WorkDocs/RestoreDocumentVersions", system: "aws-api", attributes: [("url.template", .Str("/api/v1/documentVersions/restore/{DocumentId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("Authentication", distilled.told_secret(req.authentication_token is .Some(_))), ("DocumentId", distilled.to_value(req.document_id))], ["Authentication"], [], []) }
     match move distilled.execute(op, to, call, { f => restore_document_versions_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2290,6 +2329,7 @@ pub fn search_resources(req: SearchResourcesRequest) -> SearchResourcesResponse
     }
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "WorkDocs.SearchResources", method: "WorkDocs/SearchResources", system: "aws-api", attributes: [("url.template", .Str("/api/v1/search"))] })
+    if distilled.Telemetry.verbose() { op.tell([("Authentication", distilled.told_secret(req.authentication_token is .Some(_)))], ["Authentication", "QueryText"], ["EmailAddress", "GivenName", "Name", "Source", "Surname", "Thumbnail", "Username", "WebUrl"], []) }
     match move distilled.execute(op, to, call, { f => search_resources_match(f) }, { res, mode => distilled.json_body<SearchResourcesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2376,6 +2416,7 @@ pub fn update_document(req: UpdateDocumentRequest) -> ()
     }
     let call = distilled.Call { method: http.Method.Patch, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "WorkDocs.UpdateDocument", method: "WorkDocs/UpdateDocument", system: "aws-api", attributes: [("url.template", .Str("/api/v1/documents/{DocumentId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("Authentication", distilled.told_secret(req.authentication_token is .Some(_))), ("DocumentId", distilled.to_value(req.document_id))], ["Authentication", "Name"], [], []) }
     match move distilled.execute(op, to, call, { f => update_document_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2435,6 +2476,7 @@ pub fn update_document_version(req: UpdateDocumentVersionRequest) -> ()
     }
     let call = distilled.Call { method: http.Method.Patch, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "WorkDocs.UpdateDocumentVersion", method: "WorkDocs/UpdateDocumentVersion", system: "aws-api", attributes: [("url.template", .Str("/api/v1/documents/{DocumentId}/versions/{VersionId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("Authentication", distilled.told_secret(req.authentication_token is .Some(_))), ("DocumentId", distilled.to_value(req.document_id)), ("VersionId", distilled.to_value(req.version_id))], ["Authentication"], [], []) }
     match move distilled.execute(op, to, call, { f => update_document_version_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2491,6 +2533,7 @@ pub fn update_folder(req: UpdateFolderRequest) -> ()
     }
     let call = distilled.Call { method: http.Method.Patch, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "WorkDocs.UpdateFolder", method: "WorkDocs/UpdateFolder", system: "aws-api", attributes: [("url.template", .Str("/api/v1/folders/{FolderId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("Authentication", distilled.told_secret(req.authentication_token is .Some(_))), ("FolderId", distilled.to_value(req.folder_id))], ["Authentication", "Name"], [], []) }
     match move distilled.execute(op, to, call, { f => update_folder_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2553,6 +2596,7 @@ pub fn update_user(req: UpdateUserRequest) -> UpdateUserResponse
     }
     let call = distilled.Call { method: http.Method.Patch, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "WorkDocs.UpdateUser", method: "WorkDocs/UpdateUser", system: "aws-api", attributes: [("url.template", .Str("/api/v1/users/{UserId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("Authentication", distilled.told_secret(req.authentication_token is .Some(_))), ("UserId", distilled.to_value(req.user_id))], ["Authentication", "GivenName", "Surname"], ["EmailAddress", "GivenName", "Surname", "Username"], []) }
     match move distilled.execute(op, to, call, { f => update_user_match(f) }, { res, mode => distilled.json_body<UpdateUserResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

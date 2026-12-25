@@ -45,6 +45,7 @@ pub fn configure_trusted_publisher(req: ConfigureTrustedPublisherRequest) -> Vec
     headers.push(("npm-otp", "${req.npm_otp.expose()}".clone()))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "Npm.ConfigureTrustedPublisher", method: "Trust/ConfigureTrustedPublisher", system: "npm-api", attributes: [("url.template", .Str("/-/package/{package}/trust")), ("npm.package", .Str(req.package.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("package", distilled.to_value(req.package)), ("npm-otp", distilled.told_secret(true))], ["npm-otp"], [], []) }
     match move distilled.execute(op, to, call, { f => configure_trusted_publisher_match(f) }, { res, mode => distilled.json_body<Vec<OidcConfigsItem>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -83,6 +84,7 @@ pub fn delete_trusted_publisher(req: DeleteTrustedPublisherRequest) -> ()
     headers.push(("npm-otp", "${req.npm_otp.expose()}".clone()))
     let call = distilled.Call { method: http.Method.Delete, target, headers }
     let op = described(distilled.Operation { name: "Npm.DeleteTrustedPublisher", method: "Trust/DeleteTrustedPublisher", system: "npm-api", attributes: [("url.template", .Str("/-/package/{package}/trust/{config_uuid}")), ("npm.package", .Str(req.package.clone())), ("npm.config_uuid", .Str(req.config_uuid.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("package", distilled.to_value(req.package)), ("config_uuid", distilled.to_value(req.config_uuid)), ("npm-otp", distilled.told_secret(true))], ["npm-otp"], [], []) }
     match move distilled.execute(op, to, call, { f => delete_trusted_publisher_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -127,6 +129,7 @@ pub fn get_trusted_publishers(req: GetTrustedPublishersRequest) -> Vec<OidcConfi
     headers.push(("npm-otp", "${req.npm_otp.expose()}".clone()))
     let call = distilled.Call { method: http.Method.Get, target, headers }
     let op = described(distilled.Operation { name: "Npm.GetTrustedPublishers", method: "Trust/GetTrustedPublishers", system: "npm-api", attributes: [("url.template", .Str("/-/package/{package}/trust")), ("npm.package", .Str(req.package.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("package", distilled.to_value(req.package)), ("npm-otp", distilled.told_secret(true))], ["npm-otp"], [], []) }
     match move distilled.execute(op, to, call, { f => get_trusted_publishers_match(f) }, { res, mode => distilled.json_body<Vec<OidcConfigsItem>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

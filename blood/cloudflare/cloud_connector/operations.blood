@@ -24,6 +24,7 @@ pub fn list_rules(req: ListRulesRequest) -> Option<Vec<CloudConnectorRule>>
     target.push("/cloud_connector/rules")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudflare.ListRules", method: "CloudConnector/ListRules", system: "cloudflare-api", attributes: [("url.template", .Str("/zones/{zone_id}/cloud_connector/rules")), ("cloudflare.zone_id", .Str(req.zone_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("zone_id", distilled.to_value(req.zone_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_rules_match(f) }, { res, mode => distilled.json_body<Option<Vec<CloudConnectorRule>>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -52,6 +53,7 @@ pub fn update_rule(req: UpdateRuleRequest) -> Option<Vec<CloudConnectorRule>>
     let content = if data.len() == 0 { http.ClientBody.Json { data: "{}" } } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Cloudflare.UpdateRule", method: "CloudConnector/UpdateRule", system: "cloudflare-api", attributes: [("url.template", .Str("/zones/{zone_id}/cloud_connector/rules")), ("cloudflare.zone_id", .Str(req.zone_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("zone_id", distilled.to_value(req.zone_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_rule_match(f) }, { res, mode => distilled.json_body<Option<Vec<CloudConnectorRule>>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

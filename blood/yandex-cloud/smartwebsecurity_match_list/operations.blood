@@ -27,6 +27,7 @@ pub fn create_match_list(req: CreateMatchListRequest) -> CreateMatchListResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "YandexCloud.CreateMatchList", method: "MatchListService/CreateMatchList", system: "yandex-cloud-api", attributes: [("url.template", .Str("/smartwebsecurity/v1/matchLists"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<CreateMatchListResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)
@@ -42,6 +43,7 @@ pub fn get_match_list(req: GetMatchListRequest) -> GetMatchListResponse
     distilled.push_label(mut target, "listId", req.list_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "YandexCloud.GetMatchList", method: "MatchListService/GetMatchList", system: "yandex-cloud-api", attributes: [("url.template", .Str("/smartwebsecurity/v1/matchLists/{listId}")), ("yandex_cloud.list_id", .Str(req.list_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("listId", distilled.to_value(req.list_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<GetMatchListResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)
@@ -59,6 +61,7 @@ pub fn list_match_lists(req: ListMatchListsRequest) -> ListMatchListsResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "YandexCloud.ListMatchLists", method: "MatchListService/ListMatchLists", system: "yandex-cloud-api", attributes: [("url.template", .Str("/smartwebsecurity/v1/matchLists"))] })
+    if distilled.Telemetry.verbose() { op.tell([("folderId", distilled.told(req.folder_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<ListMatchListsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)
@@ -84,6 +87,7 @@ pub fn update_match_list(req: UpdateMatchListRequest) -> UpdateMatchListResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "YandexCloud.UpdateMatchList", method: "MatchListService/UpdateMatchList", system: "yandex-cloud-api", attributes: [("url.template", .Str("/smartwebsecurity/v1/matchLists/{listId}")), ("yandex_cloud.list_id", .Str(req.list_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("listId", distilled.to_value(req.list_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<UpdateMatchListResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)

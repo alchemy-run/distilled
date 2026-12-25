@@ -15,6 +15,7 @@ pub fn get_user_home_dir(req: GetUserHomeDirRequest) -> UserHomeDirResponse
     let target: str = "/user-home-dir"
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Daytona.GetUserHomeDir", method: "Info/GetUserHomeDir", system: "daytona-api", attributes: [("url.template", .Str("/user-home-dir"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => daytona.api_match(f) }, { res, mode => distilled.json_body<UserHomeDirResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail daytona.api_error(found.id, failure)
@@ -29,6 +30,7 @@ pub fn get_version(req: GetVersionRequest) -> Map<str, str>
     let target: str = "/version"
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Daytona.GetVersion", method: "Info/GetVersion", system: "daytona-api", attributes: [("url.template", .Str("/version"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => daytona.api_match(f) }, { res, mode => distilled.json_body<Map<str, str>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail daytona.api_error(found.id, failure)
@@ -44,6 +46,7 @@ pub fn get_work_dir(req: GetWorkDirRequest) -> WorkDirResponse
     let target: str = "/work-dir"
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Daytona.GetWorkDir", method: "Info/GetWorkDir", system: "daytona-api", attributes: [("url.template", .Str("/work-dir"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => daytona.api_match(f) }, { res, mode => distilled.json_body<WorkDirResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail daytona.api_error(found.id, failure)

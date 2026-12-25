@@ -35,6 +35,7 @@ pub fn revoke_leaked_key_create(req: RevokeLeakedKeyCreateRequest) -> LeakedKeyR
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "PostHog.RevokeLeakedKeyCreate", method: "RevokeLeakedKey/RevokeLeakedKeyCreate", system: "posthog-api", attributes: [("url.template", .Str("/api/revoke_leaked_key/"))] })
+    if distilled.Telemetry.verbose() { op.tell([], ["token"], [], []) }
     match move distilled.execute(op, to, call, { f => revoke_leaked_key_create_match(f) }, { res, mode => distilled.json_body<LeakedKeyReportResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

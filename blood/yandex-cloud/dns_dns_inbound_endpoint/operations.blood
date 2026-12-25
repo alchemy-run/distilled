@@ -27,6 +27,7 @@ pub fn create_dns_inbound_endpoint(req: CreateDnsInboundEndpointRequest) -> Crea
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "YandexCloud.CreateDnsInboundEndpoint", method: "DnsInboundEndpointService/CreateDnsInboundEndpoint", system: "yandex-cloud-api", attributes: [("url.template", .Str("/dns/v1/inboundEndpoints"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<CreateDnsInboundEndpointResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)
@@ -42,6 +43,7 @@ pub fn delete_dns_inbound_endpoint(req: DeleteDnsInboundEndpointRequest) -> Dele
     distilled.push_label(mut target, "dnsInboundEndpointId", req.dns_inbound_endpoint_id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "YandexCloud.DeleteDnsInboundEndpoint", method: "DnsInboundEndpointService/DeleteDnsInboundEndpoint", system: "yandex-cloud-api", attributes: [("url.template", .Str("/dns/v1/inboundEndpoints/{dnsInboundEndpointId}")), ("yandex_cloud.dns_inbound_endpoint_id", .Str(req.dns_inbound_endpoint_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("dnsInboundEndpointId", distilled.to_value(req.dns_inbound_endpoint_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<DeleteDnsInboundEndpointResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)
@@ -58,6 +60,7 @@ pub fn get_dns_inbound_endpoint(req: GetDnsInboundEndpointRequest) -> GetDnsInbo
     distilled.push_label(mut target, "dnsInboundEndpointId", req.dns_inbound_endpoint_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "YandexCloud.GetDnsInboundEndpoint", method: "DnsInboundEndpointService/GetDnsInboundEndpoint", system: "yandex-cloud-api", attributes: [("url.template", .Str("/dns/v1/inboundEndpoints/{dnsInboundEndpointId}")), ("yandex_cloud.dns_inbound_endpoint_id", .Str(req.dns_inbound_endpoint_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("dnsInboundEndpointId", distilled.to_value(req.dns_inbound_endpoint_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<GetDnsInboundEndpointResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)
@@ -80,6 +83,7 @@ pub fn list_access_bindings(req: ListAccessBindingsRequest) -> ListAccessBinding
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "YandexCloud.ListAccessBindings", method: "DnsInboundEndpointService/ListAccessBindings", system: "yandex-cloud-api", attributes: [("url.template", .Str("/dns/v1/inboundEndpoints/{resourceId}:listAccessBindings")), ("yandex_cloud.resource_id", .Str(req.resource_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("resourceId", distilled.to_value(req.resource_id)), ("pageSize", distilled.told(req.page_size)), ("pageToken", distilled.told(req.page_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<ListAccessBindingsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)
@@ -140,6 +144,7 @@ pub fn list_dns_inbound_endpoints(req: ListDnsInboundEndpointsRequest) -> ListDn
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "YandexCloud.ListDnsInboundEndpoints", method: "DnsInboundEndpointService/ListDnsInboundEndpoints", system: "yandex-cloud-api", attributes: [("url.template", .Str("/dns/v1/inboundEndpoints"))] })
+    if distilled.Telemetry.verbose() { op.tell([("folderId", distilled.told(req.folder_id)), ("pageSize", distilled.told(req.page_size)), ("pageToken", distilled.told(req.page_token)), ("filter", distilled.told(req.filter))], [], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<ListDnsInboundEndpointsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)
@@ -199,6 +204,7 @@ pub fn list_operations(req: ListOperationsRequest) -> ListOperationsResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "YandexCloud.ListOperations", method: "DnsInboundEndpointService/ListOperations", system: "yandex-cloud-api", attributes: [("url.template", .Str("/dns/v1/inboundEndpoints/{dnsInboundEndpointId}/operations")), ("yandex_cloud.dns_inbound_endpoint_id", .Str(req.dns_inbound_endpoint_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("dnsInboundEndpointId", distilled.to_value(req.dns_inbound_endpoint_id)), ("pageSize", distilled.told(req.page_size)), ("pageToken", distilled.told(req.page_token)), ("filter", distilled.told(req.filter))], [], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<ListOperationsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)
@@ -255,6 +261,7 @@ pub fn set_access_bindings(req: SetAccessBindingsRequest) -> SetAccessBindingsRe
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "YandexCloud.SetAccessBindings", method: "DnsInboundEndpointService/SetAccessBindings", system: "yandex-cloud-api", attributes: [("url.template", .Str("/dns/v1/inboundEndpoints/{resourceId}:setAccessBindings")), ("yandex_cloud.resource_id", .Str(req.resource_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("resourceId", distilled.to_value(req.resource_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<SetAccessBindingsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)
@@ -277,6 +284,7 @@ pub fn update_access_bindings(req: UpdateAccessBindingsRequest) -> UpdateAccessB
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "YandexCloud.UpdateAccessBindings", method: "DnsInboundEndpointService/UpdateAccessBindings", system: "yandex-cloud-api", attributes: [("url.template", .Str("/dns/v1/inboundEndpoints/{resourceId}:updateAccessBindings")), ("yandex_cloud.resource_id", .Str(req.resource_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("resourceId", distilled.to_value(req.resource_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<UpdateAccessBindingsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)
@@ -303,6 +311,7 @@ pub fn update_dns_inbound_endpoint(req: UpdateDnsInboundEndpointRequest) -> Upda
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "YandexCloud.UpdateDnsInboundEndpoint", method: "DnsInboundEndpointService/UpdateDnsInboundEndpoint", system: "yandex-cloud-api", attributes: [("url.template", .Str("/dns/v1/inboundEndpoints/{dnsInboundEndpointId}")), ("yandex_cloud.dns_inbound_endpoint_id", .Str(req.dns_inbound_endpoint_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("dnsInboundEndpointId", distilled.to_value(req.dns_inbound_endpoint_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<UpdateDnsInboundEndpointResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)

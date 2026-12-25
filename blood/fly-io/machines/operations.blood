@@ -28,6 +28,7 @@ pub fn authenticate_token(req: AuthenticateTokenRequest) -> Vec<RootVerifiedToke
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Fly.AuthenticateToken", method: "FlyMachines/AuthenticateToken", system: "fly-io-api", attributes: [("url.template", .Str("/v1/tokens/authenticate"))] })
+    if distilled.Telemetry.verbose() { op.tell([], ["header"], ["header", "nonce", "permission_token"], []) }
     match move distilled.execute(op, to, call, { f => authenticate_token_match(f) }, { res, mode => distilled.json_body<Vec<RootVerifiedToken>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -60,6 +61,7 @@ pub fn authorize_token(req: AuthorizeTokenRequest) -> AuthorizeResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Fly.AuthorizeToken", method: "FlyMachines/AuthorizeToken", system: "fly-io-api", attributes: [("url.template", .Str("/v1/tokens/authorize"))] })
+    if distilled.Telemetry.verbose() { op.tell([], ["header"], ["header", "nonce", "permission_token"], []) }
     match move distilled.execute(op, to, call, { f => authorize_token_match(f) }, { res, mode => distilled.json_body<AuthorizeResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -90,6 +92,7 @@ pub fn check_app_certificate(req: CheckAppCertificateRequest) -> CertificateChec
     target.push("/check")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Fly.CheckAppCertificate", method: "FlyMachines/CheckAppCertificate", system: "fly-io-api", attributes: [("url.template", .Str("/v1/apps/{app_name}/certificates/{hostname}/check")), ("fly_io.app_name", .Str(req.app_name.clone())), ("fly_io.hostname", .Str(req.hostname.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("app_name", distilled.to_value(req.app_name)), ("hostname", distilled.to_value(req.hostname))], [], [], []) }
     match move distilled.execute(op, to, call, { f => check_app_certificate_match(f) }, { res, mode => distilled.json_body<CertificateCheckResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -130,6 +133,7 @@ pub fn cordon_machine(req: CordonMachineRequest) -> OkResponse
     }
     let call = distilled.Call { method: http.Method.Post, target, headers }
     let op = described(distilled.Operation { name: "Fly.CordonMachine", method: "FlyMachines/CordonMachine", system: "fly-io-api", attributes: [("url.template", .Str("/v1/apps/{app_name}/machines/{machine_id}/cordon")), ("fly_io.app_name", .Str(req.app_name.clone())), ("fly_io.machine_id", .Str(req.machine_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("app_name", distilled.to_value(req.app_name)), ("machine_id", distilled.to_value(req.machine_id)), ("fly-machine-lease-nonce", distilled.told(req.lease_nonce))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cordon_machine_match(f) }, { res, mode => distilled.json_body<OkResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -172,6 +176,7 @@ pub fn create_app(req: CreateAppRequest) -> CreateAppResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Fly.CreateApp", method: "FlyMachines/CreateApp", system: "fly-io-api", attributes: [("url.template", .Str("/v1/apps"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_app_match(f) }, { res, mode => distilled.json_body<CreateAppResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -214,6 +219,7 @@ pub fn create_app_acme_certificate(req: CreateAppAcmeCertificateRequest) -> Cert
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Fly.CreateAppAcmeCertificate", method: "FlyMachines/CreateAppAcmeCertificate", system: "fly-io-api", attributes: [("url.template", .Str("/v1/apps/{app_name}/certificates/acme")), ("fly_io.app_name", .Str(req.app_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("app_name", distilled.to_value(req.app_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_app_acme_certificate_match(f) }, { res, mode => distilled.json_body<CertificateDetail>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -256,6 +262,7 @@ pub fn create_app_custom_certificate(req: CreateAppCustomCertificateRequest) -> 
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Fly.CreateAppCustomCertificate", method: "FlyMachines/CreateAppCustomCertificate", system: "fly-io-api", attributes: [("url.template", .Str("/v1/apps/{app_name}/certificates/custom")), ("fly_io.app_name", .Str(req.app_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("app_name", distilled.to_value(req.app_name))], ["private_key"], [], []) }
     match move distilled.execute(op, to, call, { f => create_app_custom_certificate_match(f) }, { res, mode => distilled.json_body<CertificateDetail>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -294,6 +301,7 @@ pub fn create_app_deploy_token(req: CreateAppDeployTokenRequest) -> CreateAppDep
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Fly.CreateAppDeployToken", method: "FlyMachines/CreateAppDeployToken", system: "fly-io-api", attributes: [("url.template", .Str("/v1/apps/{app_name}/deploy_token")), ("fly_io.app_name", .Str(req.app_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("app_name", distilled.to_value(req.app_name))], [], ["token"], []) }
     match move distilled.execute(op, to, call, { f => create_app_deploy_token_match(f) }, { res, mode => distilled.json_body<CreateAppDeployTokenResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -336,6 +344,7 @@ pub fn create_app_ip_assignment(req: CreateAppIPAssignmentRequest) -> AssignIPRe
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Fly.CreateAppIPAssignment", method: "FlyMachines/CreateAppIPAssignment", system: "fly-io-api", attributes: [("url.template", .Str("/v1/apps/{app_name}/ip_assignments")), ("fly_io.app_name", .Str(req.app_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("app_name", distilled.to_value(req.app_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_app_ip_assignment_match(f) }, { res, mode => distilled.json_body<AssignIPResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -389,6 +398,7 @@ pub fn create_machine(req: CreateMachineRequest) -> Machine
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Fly.CreateMachine", method: "FlyMachines/CreateMachine", system: "fly-io-api", attributes: [("url.template", .Str("/v1/apps/{app_name}/machines")), ("fly_io.app_name", .Str(req.app_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("app_name", distilled.to_value(req.app_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_machine_match(f) }, { res, mode => distilled.json_body<Machine>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -439,6 +449,7 @@ pub fn create_machine_lease(req: CreateMachineLeaseRequest) -> MachineLease
     }
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "Fly.CreateMachineLease", method: "FlyMachines/CreateMachineLease", system: "fly-io-api", attributes: [("url.template", .Str("/v1/apps/{app_name}/machines/{machine_id}/lease")), ("fly_io.app_name", .Str(req.app_name.clone())), ("fly_io.machine_id", .Str(req.machine_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("app_name", distilled.to_value(req.app_name)), ("machine_id", distilled.to_value(req.machine_id)), ("ttl", distilled.told(req.ttl)), ("fly-machine-lease-nonce", distilled.told(req.lease_nonce))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_machine_lease_match(f) }, { res, mode => distilled.json_body<MachineLease>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -483,6 +494,7 @@ pub fn create_postgres(req: CreatePostgresRequest) -> ShowPostgresClusterRespons
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Fly.CreatePostgres", method: "FlyMachines/CreatePostgres", system: "fly-io-api", attributes: [("url.template", .Str("/v1/postgres"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_postgres_match(f) }, { res, mode => distilled.json_body<ShowPostgresClusterResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -519,6 +531,7 @@ pub fn create_postgres_attachment(req: CreatePostgresAttachmentRequest) -> Creat
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Fly.CreatePostgresAttachment", method: "FlyMachines/CreatePostgresAttachment", system: "fly-io-api", attributes: [("url.template", .Str("/v1/postgres/{postgres_cluster_id}/attachments")), ("fly_io.postgres_cluster_id", .Str(req.postgres_cluster_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("postgres_cluster_id", distilled.to_value(req.postgres_cluster_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_postgres_attachment_match(f) }, { res, mode => distilled.json_body<CreatePostgresAttachmentResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -553,6 +566,7 @@ pub fn create_postgres_backup(req: CreatePostgresBackupRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Fly.CreatePostgresBackup", method: "FlyMachines/CreatePostgresBackup", system: "fly-io-api", attributes: [("url.template", .Str("/v1/postgres/{postgres_cluster_id}/backups")), ("fly_io.postgres_cluster_id", .Str(req.postgres_cluster_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("postgres_cluster_id", distilled.to_value(req.postgres_cluster_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_postgres_backup_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -588,6 +602,7 @@ pub fn create_postgres_database(req: CreatePostgresDatabaseRequest) -> PostgresD
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Fly.CreatePostgresDatabase", method: "FlyMachines/CreatePostgresDatabase", system: "fly-io-api", attributes: [("url.template", .Str("/v1/postgres/{postgres_cluster_id}/databases")), ("fly_io.postgres_cluster_id", .Str(req.postgres_cluster_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("postgres_cluster_id", distilled.to_value(req.postgres_cluster_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_postgres_database_match(f) }, { res, mode => distilled.json_body<PostgresDatabaseResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -627,6 +642,7 @@ pub fn create_postgres_user(req: CreatePostgresUserRequest) -> CreatePostgresUse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Fly.CreatePostgresUser", method: "FlyMachines/CreatePostgresUser", system: "fly-io-api", attributes: [("url.template", .Str("/v1/postgres/{postgres_cluster_id}/users")), ("fly_io.postgres_cluster_id", .Str(req.postgres_cluster_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("postgres_cluster_id", distilled.to_value(req.postgres_cluster_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_postgres_user_match(f) }, { res, mode => distilled.json_body<CreatePostgresUserResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -667,6 +683,7 @@ pub fn create_secret(req: CreateSecretRequest) -> SetAppSecretResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Fly.CreateSecret", method: "FlyMachines/CreateSecret", system: "fly-io-api", attributes: [("url.template", .Str("/v1/apps/{app_name}/secrets/{secret_name}")), ("fly_io.app_name", .Str(req.app_name.clone())), ("fly_io.secret_name", .Str(req.secret_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("app_name", distilled.to_value(req.app_name)), ("secret_name", distilled.to_value(req.secret_name))], ["value"], ["value"], []) }
     match move distilled.execute(op, to, call, { f => create_secret_match(f) }, { res, mode => distilled.json_body<SetAppSecretResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -705,6 +722,7 @@ pub fn create_secret_only(req: CreateSecretOnlyRequest) -> SetAppSecretResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Fly.CreateSecretOnly", method: "FlyMachines/CreateSecretOnly", system: "fly-io-api", attributes: [("url.template", .Str("/v1/apps/{app_name}/secrets/{secret_name}/create")), ("fly_io.app_name", .Str(req.app_name.clone())), ("fly_io.secret_name", .Str(req.secret_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("app_name", distilled.to_value(req.app_name)), ("secret_name", distilled.to_value(req.secret_name))], ["value"], ["value"], []) }
     match move distilled.execute(op, to, call, { f => create_secret_only_match(f) }, { res, mode => distilled.json_body<SetAppSecretResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -755,6 +773,7 @@ pub fn create_volume(req: CreateVolumeRequest) -> Volume
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Fly.CreateVolume", method: "FlyMachines/CreateVolume", system: "fly-io-api", attributes: [("url.template", .Str("/v1/apps/{app_name}/volumes")), ("fly_io.app_name", .Str(req.app_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("app_name", distilled.to_value(req.app_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_volume_match(f) }, { res, mode => distilled.json_body<Volume>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -790,6 +809,7 @@ pub fn create_volume_snapshot(req: CreateVolumeSnapshotRequest) -> CreateVolumeS
     target.push("/snapshots")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Fly.CreateVolumeSnapshot", method: "FlyMachines/CreateVolumeSnapshot", system: "fly-io-api", attributes: [("url.template", .Str("/v1/apps/{app_name}/volumes/{volume_id}/snapshots")), ("fly_io.app_name", .Str(req.app_name.clone())), ("fly_io.volume_id", .Str(req.volume_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("app_name", distilled.to_value(req.app_name)), ("volume_id", distilled.to_value(req.volume_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_volume_snapshot_match(f) }, { res, mode => distilled.json_body<CreateVolumeSnapshotResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -834,6 +854,7 @@ pub fn decrypt_secret_key(req: DecryptSecretKeyRequest) -> DecryptSecretkeyRespo
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Fly.DecryptSecretKey", method: "FlyMachines/DecryptSecretKey", system: "fly-io-api", attributes: [("url.template", .Str("/v1/apps/{app_name}/secretkeys/{secret_name}/decrypt")), ("fly_io.app_name", .Str(req.app_name.clone())), ("fly_io.secret_name", .Str(req.secret_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("app_name", distilled.to_value(req.app_name)), ("secret_name", distilled.to_value(req.secret_name)), ("min_version", distilled.told(req.min_version))], [], ["plaintext"], []) }
     match move distilled.execute(op, to, call, { f => decrypt_secret_key_match(f) }, { res, mode => distilled.json_body<DecryptSecretkeyResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -865,6 +886,7 @@ pub fn delete_app(req: DeleteAppRequest) -> ()
     }
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Fly.DeleteApp", method: "FlyMachines/DeleteApp", system: "fly-io-api", attributes: [("url.template", .Str("/v1/apps/{app_name}")), ("fly_io.app_name", .Str(req.app_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("app_name", distilled.to_value(req.app_name)), ("force", distilled.told(req.force))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_app_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -895,6 +917,7 @@ pub fn delete_app_acme_certificate(req: DeleteAppAcmeCertificateRequest) -> Cert
     target.push("/acme")
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Fly.DeleteAppAcmeCertificate", method: "FlyMachines/DeleteAppAcmeCertificate", system: "fly-io-api", attributes: [("url.template", .Str("/v1/apps/{app_name}/certificates/{hostname}/acme")), ("fly_io.app_name", .Str(req.app_name.clone())), ("fly_io.hostname", .Str(req.hostname.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("app_name", distilled.to_value(req.app_name)), ("hostname", distilled.to_value(req.hostname))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_app_acme_certificate_match(f) }, { res, mode => distilled.json_body<CertificateDetail>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -924,6 +947,7 @@ pub fn delete_app_certificate(req: DeleteAppCertificateRequest) -> ()
     distilled.push_label(mut target, "hostname", req.hostname)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Fly.DeleteAppCertificate", method: "FlyMachines/DeleteAppCertificate", system: "fly-io-api", attributes: [("url.template", .Str("/v1/apps/{app_name}/certificates/{hostname}")), ("fly_io.app_name", .Str(req.app_name.clone())), ("fly_io.hostname", .Str(req.hostname.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("app_name", distilled.to_value(req.app_name)), ("hostname", distilled.to_value(req.hostname))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_app_certificate_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -954,6 +978,7 @@ pub fn delete_app_custom_certificate(req: DeleteAppCustomCertificateRequest) -> 
     target.push("/custom")
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Fly.DeleteAppCustomCertificate", method: "FlyMachines/DeleteAppCustomCertificate", system: "fly-io-api", attributes: [("url.template", .Str("/v1/apps/{app_name}/certificates/{hostname}/custom")), ("fly_io.app_name", .Str(req.app_name.clone())), ("fly_io.hostname", .Str(req.hostname.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("app_name", distilled.to_value(req.app_name)), ("hostname", distilled.to_value(req.hostname))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_app_custom_certificate_match(f) }, { res, mode => distilled.json_body<DestroyCustomCertificateResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -983,6 +1008,7 @@ pub fn delete_app_ip_assignment(req: DeleteAppIPAssignmentRequest) -> ()
     distilled.push_label(mut target, "ip", req.ip)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Fly.DeleteAppIPAssignment", method: "FlyMachines/DeleteAppIPAssignment", system: "fly-io-api", attributes: [("url.template", .Str("/v1/apps/{app_name}/ip_assignments/{ip}")), ("fly_io.app_name", .Str(req.app_name.clone())), ("fly_io.ip", .Str(req.ip.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("app_name", distilled.to_value(req.app_name)), ("ip", distilled.to_value(req.ip))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_app_ip_assignment_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1026,6 +1052,7 @@ pub fn delete_machine(req: DeleteMachineRequest) -> OkResponse
     }
     let call = distilled.Call { method: http.Method.Delete, target, headers }
     let op = described(distilled.Operation { name: "Fly.DeleteMachine", method: "FlyMachines/DeleteMachine", system: "fly-io-api", attributes: [("url.template", .Str("/v1/apps/{app_name}/machines/{machine_id}")), ("fly_io.app_name", .Str(req.app_name.clone())), ("fly_io.machine_id", .Str(req.machine_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("app_name", distilled.to_value(req.app_name)), ("machine_id", distilled.to_value(req.machine_id)), ("force", distilled.told(req.force)), ("fly-machine-lease-nonce", distilled.told(req.lease_nonce))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_machine_match(f) }, { res, mode => distilled.json_body<OkResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1059,6 +1086,7 @@ pub fn delete_machine_metadata(req: DeleteMachineMetadataRequest) -> ()
     distilled.push_label(mut target, "key", req.key)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Fly.DeleteMachineMetadata", method: "FlyMachines/DeleteMachineMetadata", system: "fly-io-api", attributes: [("url.template", .Str("/v1/apps/{app_name}/machines/{machine_id}/metadata/{key}")), ("fly_io.app_name", .Str(req.app_name.clone())), ("fly_io.machine_id", .Str(req.machine_id.clone())), ("fly_io.key", .Str(req.key.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("app_name", distilled.to_value(req.app_name)), ("machine_id", distilled.to_value(req.machine_id)), ("key", distilled.to_value(req.key))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_machine_metadata_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1087,6 +1115,7 @@ pub fn delete_postgres(req: DeletePostgresRequest) -> ()
     distilled.push_label(mut target, "postgres_cluster_id", req.postgres_cluster_id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Fly.DeletePostgres", method: "FlyMachines/DeletePostgres", system: "fly-io-api", attributes: [("url.template", .Str("/v1/postgres/{postgres_cluster_id}")), ("fly_io.postgres_cluster_id", .Str(req.postgres_cluster_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("postgres_cluster_id", distilled.to_value(req.postgres_cluster_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_postgres_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1116,6 +1145,7 @@ pub fn delete_postgres_attachment(req: DeletePostgresAttachmentRequest) -> ()
     distilled.push_label(mut target, "app_name", req.app_name)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Fly.DeletePostgresAttachment", method: "FlyMachines/DeletePostgresAttachment", system: "fly-io-api", attributes: [("url.template", .Str("/v1/postgres/{postgres_cluster_id}/attachments/{app_name}")), ("fly_io.postgres_cluster_id", .Str(req.postgres_cluster_id.clone())), ("fly_io.app_name", .Str(req.app_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("postgres_cluster_id", distilled.to_value(req.postgres_cluster_id)), ("app_name", distilled.to_value(req.app_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_postgres_attachment_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1146,6 +1176,7 @@ pub fn delete_postgres_database(req: DeletePostgresDatabaseRequest) -> PostgresD
     distilled.push_label(mut target, "database_name", req.database_name)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Fly.DeletePostgresDatabase", method: "FlyMachines/DeletePostgresDatabase", system: "fly-io-api", attributes: [("url.template", .Str("/v1/postgres/{postgres_cluster_id}/databases/{database_name}")), ("fly_io.postgres_cluster_id", .Str(req.postgres_cluster_id.clone())), ("fly_io.database_name", .Str(req.database_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("postgres_cluster_id", distilled.to_value(req.postgres_cluster_id)), ("database_name", distilled.to_value(req.database_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_postgres_database_match(f) }, { res, mode => distilled.json_body<PostgresDatabaseResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1177,6 +1208,7 @@ pub fn delete_postgres_user(req: DeletePostgresUserRequest) -> ()
     distilled.push_label(mut target, "username", req.username)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Fly.DeletePostgresUser", method: "FlyMachines/DeletePostgresUser", system: "fly-io-api", attributes: [("url.template", .Str("/v1/postgres/{postgres_cluster_id}/users/{username}")), ("fly_io.postgres_cluster_id", .Str(req.postgres_cluster_id.clone())), ("fly_io.username", .Str(req.username.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("postgres_cluster_id", distilled.to_value(req.postgres_cluster_id)), ("username", distilled.to_value(req.username))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_postgres_user_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1208,6 +1240,7 @@ pub fn delete_secret(req: DeleteSecretRequest) -> DeleteAppSecretResponse
     distilled.push_label(mut target, "secret_name", req.secret_name)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Fly.DeleteSecret", method: "FlyMachines/DeleteSecret", system: "fly-io-api", attributes: [("url.template", .Str("/v1/apps/{app_name}/secrets/{secret_name}")), ("fly_io.app_name", .Str(req.app_name.clone())), ("fly_io.secret_name", .Str(req.secret_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("app_name", distilled.to_value(req.app_name)), ("secret_name", distilled.to_value(req.secret_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_secret_match(f) }, { res, mode => distilled.json_body<DeleteAppSecretResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1237,6 +1270,7 @@ pub fn delete_secret_key(req: DeleteSecretKeyRequest) -> DeleteSecretkeyResponse
     distilled.push_label(mut target, "secret_name", req.secret_name)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Fly.DeleteSecretKey", method: "FlyMachines/DeleteSecretKey", system: "fly-io-api", attributes: [("url.template", .Str("/v1/apps/{app_name}/secretkeys/{secret_name}")), ("fly_io.app_name", .Str(req.app_name.clone())), ("fly_io.secret_name", .Str(req.secret_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("app_name", distilled.to_value(req.app_name)), ("secret_name", distilled.to_value(req.secret_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_secret_key_match(f) }, { res, mode => distilled.json_body<DeleteSecretkeyResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1269,6 +1303,7 @@ pub fn delete_volume(req: DeleteVolumeRequest) -> Volume
     distilled.push_label(mut target, "volume_id", req.volume_id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Fly.DeleteVolume", method: "FlyMachines/DeleteVolume", system: "fly-io-api", attributes: [("url.template", .Str("/v1/apps/{app_name}/volumes/{volume_id}")), ("fly_io.app_name", .Str(req.app_name.clone())), ("fly_io.volume_id", .Str(req.volume_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("app_name", distilled.to_value(req.app_name)), ("volume_id", distilled.to_value(req.volume_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_volume_match(f) }, { res, mode => distilled.json_body<Volume>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1309,6 +1344,7 @@ pub fn disable_postgres_extension(req: DisablePostgresExtensionRequest) -> ()
     }
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Fly.DisablePostgresExtension", method: "FlyMachines/DisablePostgresExtension", system: "fly-io-api", attributes: [("url.template", .Str("/v1/postgres/{postgres_cluster_id}/databases/{database_name}/extensions/{extension_name}")), ("fly_io.postgres_cluster_id", .Str(req.postgres_cluster_id.clone())), ("fly_io.database_name", .Str(req.database_name.clone())), ("fly_io.extension_name", .Str(req.extension_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("postgres_cluster_id", distilled.to_value(req.postgres_cluster_id)), ("database_name", distilled.to_value(req.database_name)), ("extension_name", distilled.to_value(req.extension_name)), ("force", distilled.told(req.force))], [], [], []) }
     match move distilled.execute(op, to, call, { f => disable_postgres_extension_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1352,6 +1388,7 @@ pub fn enable_postgres_extension(req: EnablePostgresExtensionRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Fly.EnablePostgresExtension", method: "FlyMachines/EnablePostgresExtension", system: "fly-io-api", attributes: [("url.template", .Str("/v1/postgres/{postgres_cluster_id}/databases/{database_name}/extensions")), ("fly_io.postgres_cluster_id", .Str(req.postgres_cluster_id.clone())), ("fly_io.database_name", .Str(req.database_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("postgres_cluster_id", distilled.to_value(req.postgres_cluster_id)), ("database_name", distilled.to_value(req.database_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => enable_postgres_extension_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1396,6 +1433,7 @@ pub fn encrypt_secret_key(req: EncryptSecretKeyRequest) -> EncryptSecretkeyRespo
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Fly.EncryptSecretKey", method: "FlyMachines/EncryptSecretKey", system: "fly-io-api", attributes: [("url.template", .Str("/v1/apps/{app_name}/secretkeys/{secret_name}/encrypt")), ("fly_io.app_name", .Str(req.app_name.clone())), ("fly_io.secret_name", .Str(req.secret_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("app_name", distilled.to_value(req.app_name)), ("secret_name", distilled.to_value(req.secret_name)), ("min_version", distilled.told(req.min_version))], ["plaintext"], [], []) }
     match move distilled.execute(op, to, call, { f => encrypt_secret_key_match(f) }, { res, mode => distilled.json_body<EncryptSecretkeyResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1450,6 +1488,7 @@ pub fn exec_machine(req: ExecMachineRequest) -> ExecResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Fly.ExecMachine", method: "FlyMachines/ExecMachine", system: "fly-io-api", attributes: [("url.template", .Str("/v1/apps/{app_name}/machines/{machine_id}/exec")), ("fly_io.app_name", .Str(req.app_name.clone())), ("fly_io.machine_id", .Str(req.machine_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("app_name", distilled.to_value(req.app_name)), ("machine_id", distilled.to_value(req.machine_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => exec_machine_match(f) }, { res, mode => distilled.json_body<ExecResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1490,6 +1529,7 @@ pub fn extend_volume(req: ExtendVolumeRequest) -> ExtendVolumeResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Fly.ExtendVolume", method: "FlyMachines/ExtendVolume", system: "fly-io-api", attributes: [("url.template", .Str("/v1/apps/{app_name}/volumes/{volume_id}/extend")), ("fly_io.app_name", .Str(req.app_name.clone())), ("fly_io.volume_id", .Str(req.volume_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("app_name", distilled.to_value(req.app_name)), ("volume_id", distilled.to_value(req.volume_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => extend_volume_match(f) }, { res, mode => distilled.json_body<ExtendVolumeResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1530,6 +1570,7 @@ pub fn fork_postgres(req: ForkPostgresRequest) -> ShowPostgresClusterResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Fly.ForkPostgres", method: "FlyMachines/ForkPostgres", system: "fly-io-api", attributes: [("url.template", .Str("/v1/postgres/{postgres_cluster_id}/fork")), ("fly_io.postgres_cluster_id", .Str(req.postgres_cluster_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("postgres_cluster_id", distilled.to_value(req.postgres_cluster_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => fork_postgres_match(f) }, { res, mode => distilled.json_body<ShowPostgresClusterResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1571,6 +1612,7 @@ pub fn generate_secret_key(req: GenerateSecretKeyRequest) -> SetSecretkeyRespons
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Fly.GenerateSecretKey", method: "FlyMachines/GenerateSecretKey", system: "fly-io-api", attributes: [("url.template", .Str("/v1/apps/{app_name}/secretkeys/{secret_name}/generate")), ("fly_io.app_name", .Str(req.app_name.clone())), ("fly_io.secret_name", .Str(req.secret_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("app_name", distilled.to_value(req.app_name)), ("secret_name", distilled.to_value(req.secret_name))], ["value"], [], []) }
     match move distilled.execute(op, to, call, { f => generate_secret_key_match(f) }, { res, mode => distilled.json_body<SetSecretkeyResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1600,6 +1642,7 @@ pub fn get_app(req: GetAppRequest) -> App
     distilled.push_label(mut target, "app_name", req.app_name)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Fly.GetApp", method: "FlyMachines/GetApp", system: "fly-io-api", attributes: [("url.template", .Str("/v1/apps/{app_name}")), ("fly_io.app_name", .Str(req.app_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("app_name", distilled.to_value(req.app_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_app_match(f) }, { res, mode => distilled.json_body<App>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1629,6 +1672,7 @@ pub fn get_app_certificate(req: GetAppCertificateRequest) -> CertificateDetail
     distilled.push_label(mut target, "hostname", req.hostname)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Fly.GetAppCertificate", method: "FlyMachines/GetAppCertificate", system: "fly-io-api", attributes: [("url.template", .Str("/v1/apps/{app_name}/certificates/{hostname}")), ("fly_io.app_name", .Str(req.app_name.clone())), ("fly_io.hostname", .Str(req.hostname.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("app_name", distilled.to_value(req.app_name)), ("hostname", distilled.to_value(req.hostname))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_app_certificate_match(f) }, { res, mode => distilled.json_body<CertificateDetail>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1655,6 +1699,7 @@ pub fn get_current_token(req: GetCurrentTokenRequest) -> CurrentTokenResponse
     let target: str = "/v1/tokens/current"
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Fly.GetCurrentToken", method: "FlyMachines/GetCurrentToken", system: "fly-io-api", attributes: [("url.template", .Str("/v1/tokens/current"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_current_token_match(f) }, { res, mode => distilled.json_body<CurrentTokenResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1689,6 +1734,7 @@ pub fn get_machine(req: GetMachineRequest) -> Machine
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Fly.GetMachine", method: "FlyMachines/GetMachine", system: "fly-io-api", attributes: [("url.template", .Str("/v1/apps/{app_name}/machines/{machine_id}")), ("fly_io.app_name", .Str(req.app_name.clone())), ("fly_io.machine_id", .Str(req.machine_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("app_name", distilled.to_value(req.app_name)), ("machine_id", distilled.to_value(req.machine_id)), ("version", distilled.told(req.version)), ("include_leases", distilled.told(req.include_leases))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_machine_match(f) }, { res, mode => distilled.json_body<Machine>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1720,6 +1766,7 @@ pub fn get_machine_lease(req: GetMachineLeaseRequest) -> MachineLease
     target.push("/lease")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Fly.GetMachineLease", method: "FlyMachines/GetMachineLease", system: "fly-io-api", attributes: [("url.template", .Str("/v1/apps/{app_name}/machines/{machine_id}/lease")), ("fly_io.app_name", .Str(req.app_name.clone())), ("fly_io.machine_id", .Str(req.machine_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("app_name", distilled.to_value(req.app_name)), ("machine_id", distilled.to_value(req.machine_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_machine_lease_match(f) }, { res, mode => distilled.json_body<MachineLease>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1751,6 +1798,7 @@ pub fn get_machine_memory(req: GetMachineMemoryRequest) -> MainMemoryResponse
     target.push("/memory")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Fly.GetMachineMemory", method: "FlyMachines/GetMachineMemory", system: "fly-io-api", attributes: [("url.template", .Str("/v1/apps/{app_name}/machines/{machine_id}/memory")), ("fly_io.app_name", .Str(req.app_name.clone())), ("fly_io.machine_id", .Str(req.machine_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("app_name", distilled.to_value(req.app_name)), ("machine_id", distilled.to_value(req.machine_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_machine_memory_match(f) }, { res, mode => distilled.json_body<MainMemoryResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1781,6 +1829,7 @@ pub fn get_machine_metadata(req: GetMachineMetadataRequest) -> Map<str, str>
     target.push("/metadata")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Fly.GetMachineMetadata", method: "FlyMachines/GetMachineMetadata", system: "fly-io-api", attributes: [("url.template", .Str("/v1/apps/{app_name}/machines/{machine_id}/metadata")), ("fly_io.app_name", .Str(req.app_name.clone())), ("fly_io.machine_id", .Str(req.machine_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("app_name", distilled.to_value(req.app_name)), ("machine_id", distilled.to_value(req.machine_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_machine_metadata_match(f) }, { res, mode => distilled.json_body<Map<str, str>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1811,6 +1860,7 @@ pub fn get_machine_metadata_key(req: GetMachineMetadataKeyRequest) -> MetadataVa
     distilled.push_label(mut target, "key", req.key)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Fly.GetMachineMetadataKey", method: "FlyMachines/GetMachineMetadataKey", system: "fly-io-api", attributes: [("url.template", .Str("/v1/apps/{app_name}/machines/{machine_id}/metadata/{key}")), ("fly_io.app_name", .Str(req.app_name.clone())), ("fly_io.machine_id", .Str(req.machine_id.clone())), ("fly_io.key", .Str(req.key.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("app_name", distilled.to_value(req.app_name)), ("machine_id", distilled.to_value(req.machine_id)), ("key", distilled.to_value(req.key))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_machine_metadata_key_match(f) }, { res, mode => distilled.json_body<MetadataValueResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1849,6 +1899,7 @@ pub fn get_placements(req: GetPlacementsRequest) -> MainGetPlacementsResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Fly.GetPlacements", method: "FlyMachines/GetPlacements", system: "fly-io-api", attributes: [("url.template", .Str("/v1/platform/placements"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_placements_match(f) }, { res, mode => distilled.json_body<MainGetPlacementsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1875,6 +1926,7 @@ pub fn get_postgres(req: GetPostgresRequest) -> ShowPostgresClusterResponse
     distilled.push_label(mut target, "postgres_cluster_id", req.postgres_cluster_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Fly.GetPostgres", method: "FlyMachines/GetPostgres", system: "fly-io-api", attributes: [("url.template", .Str("/v1/postgres/{postgres_cluster_id}")), ("fly_io.postgres_cluster_id", .Str(req.postgres_cluster_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("postgres_cluster_id", distilled.to_value(req.postgres_cluster_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_postgres_match(f) }, { res, mode => distilled.json_body<ShowPostgresClusterResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1904,6 +1956,7 @@ pub fn get_postgres_maintenance_window(req: GetPostgresMaintenanceWindowRequest)
     target.push("/maintenance_window")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Fly.GetPostgresMaintenanceWindow", method: "FlyMachines/GetPostgresMaintenanceWindow", system: "fly-io-api", attributes: [("url.template", .Str("/v1/postgres/{postgres_cluster_id}/maintenance_window")), ("fly_io.postgres_cluster_id", .Str(req.postgres_cluster_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("postgres_cluster_id", distilled.to_value(req.postgres_cluster_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_postgres_maintenance_window_match(f) }, { res, mode => distilled.json_body<ShowPostgresMaintenanceWindowResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1928,6 +1981,7 @@ pub fn get_regions(req: GetRegionsRequest) -> MainRegionResponse
     let target: str = "/v1/platform/regions"
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Fly.GetRegions", method: "FlyMachines/GetRegions", system: "fly-io-api", attributes: [("url.template", .Str("/v1/platform/regions"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_regions_match(f) }, { res, mode => distilled.json_body<MainRegionResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1962,6 +2016,7 @@ pub fn get_secret(req: GetSecretRequest) -> AppSecret
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Fly.GetSecret", method: "FlyMachines/GetSecret", system: "fly-io-api", attributes: [("url.template", .Str("/v1/apps/{app_name}/secrets/{secret_name}")), ("fly_io.app_name", .Str(req.app_name.clone())), ("fly_io.secret_name", .Str(req.secret_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("app_name", distilled.to_value(req.app_name)), ("secret_name", distilled.to_value(req.secret_name)), ("min_version", distilled.told(req.min_version)), ("show_secrets", distilled.told(req.show_secrets))], [], ["value"], []) }
     match move distilled.execute(op, to, call, { f => get_secret_match(f) }, { res, mode => distilled.json_body<AppSecret>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1994,6 +2049,7 @@ pub fn get_secret_key(req: GetSecretKeyRequest) -> SecretKey
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Fly.GetSecretKey", method: "FlyMachines/GetSecretKey", system: "fly-io-api", attributes: [("url.template", .Str("/v1/apps/{app_name}/secretkeys/{secret_name}")), ("fly_io.app_name", .Str(req.app_name.clone())), ("fly_io.secret_name", .Str(req.secret_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("app_name", distilled.to_value(req.app_name)), ("secret_name", distilled.to_value(req.secret_name)), ("min_version", distilled.told(req.min_version))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_secret_key_match(f) }, { res, mode => distilled.json_body<SecretKey>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2023,6 +2079,7 @@ pub fn get_volume_by_id(req: GetVolumeByIdRequest) -> Volume
     distilled.push_label(mut target, "volume_id", req.volume_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Fly.GetVolumeById", method: "FlyMachines/GetVolumeById", system: "fly-io-api", attributes: [("url.template", .Str("/v1/apps/{app_name}/volumes/{volume_id}")), ("fly_io.app_name", .Str(req.app_name.clone())), ("fly_io.volume_id", .Str(req.volume_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("app_name", distilled.to_value(req.app_name)), ("volume_id", distilled.to_value(req.volume_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_volume_by_id_match(f) }, { res, mode => distilled.json_body<Volume>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2060,6 +2117,7 @@ pub fn list_app_certificates(req: ListAppCertificatesRequest) -> ListCertificate
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Fly.ListAppCertificates", method: "FlyMachines/ListAppCertificates", system: "fly-io-api", attributes: [("url.template", .Str("/v1/apps/{app_name}/certificates")), ("fly_io.app_name", .Str(req.app_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("app_name", distilled.to_value(req.app_name)), ("filter", distilled.told(req.filter)), ("cursor", distilled.told(req.cursor)), ("limit", distilled.told(req.limit))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_app_certificates_match(f) }, { res, mode => distilled.json_body<ListCertificatesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2122,6 +2180,7 @@ pub fn list_app_ip_assignments(req: ListAppIPAssignmentsRequest) -> ListIPAssign
     target.push("/ip_assignments")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Fly.ListAppIPAssignments", method: "FlyMachines/ListAppIPAssignments", system: "fly-io-api", attributes: [("url.template", .Str("/v1/apps/{app_name}/ip_assignments")), ("fly_io.app_name", .Str(req.app_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("app_name", distilled.to_value(req.app_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_app_ip_assignments_match(f) }, { res, mode => distilled.json_body<ListIPAssignmentsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2157,6 +2216,7 @@ pub fn list_apps(req: ListAppsRequest) -> ListAppsResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Fly.ListApps", method: "FlyMachines/ListApps", system: "fly-io-api", attributes: [("url.template", .Str("/v1/apps"))] })
+    if distilled.Telemetry.verbose() { op.tell([("org_slug", distilled.to_value(req.org_slug)), ("app_role", distilled.told(req.app_role)), ("limit", distilled.told(req.limit)), ("cursor", distilled.told(req.cursor))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_apps_match(f) }, { res, mode => distilled.json_body<ListAppsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2223,6 +2283,7 @@ pub fn list_machine_events(req: ListMachineEventsRequest) -> Vec<MachineEvent>
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Fly.ListMachineEvents", method: "FlyMachines/ListMachineEvents", system: "fly-io-api", attributes: [("url.template", .Str("/v1/apps/{app_name}/machines/{machine_id}/events")), ("fly_io.app_name", .Str(req.app_name.clone())), ("fly_io.machine_id", .Str(req.machine_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("app_name", distilled.to_value(req.app_name)), ("machine_id", distilled.to_value(req.machine_id)), ("limit", distilled.told(req.limit))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_machine_events_match(f) }, { res, mode => distilled.json_body<Vec<MachineEvent>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2261,6 +2322,7 @@ pub fn list_machine_processes(req: ListMachineProcessesRequest) -> Vec<ProcessSt
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Fly.ListMachineProcesses", method: "FlyMachines/ListMachineProcesses", system: "fly-io-api", attributes: [("url.template", .Str("/v1/apps/{app_name}/machines/{machine_id}/ps")), ("fly_io.app_name", .Str(req.app_name.clone())), ("fly_io.machine_id", .Str(req.machine_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("app_name", distilled.to_value(req.app_name)), ("machine_id", distilled.to_value(req.machine_id)), ("sort_by", distilled.told(req.sort_by)), ("order", distilled.told(req.order))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_machine_processes_match(f) }, { res, mode => distilled.json_body<Vec<ProcessStat>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2315,6 +2377,7 @@ pub fn list_machines(req: ListMachinesRequest) -> Vec<Machine>
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Fly.ListMachines", method: "FlyMachines/ListMachines", system: "fly-io-api", attributes: [("url.template", .Str("/v1/apps/{app_name}/machines")), ("fly_io.app_name", .Str(req.app_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("app_name", distilled.to_value(req.app_name)), ("include_deleted", distilled.told(req.include_deleted)), ("include_leases", distilled.told(req.include_leases)), ("region", distilled.told(req.r#region)), ("state", distilled.told(req.state)), ("summary", distilled.told(req.summary)), ("metadata.{key}", distilled.told(req.metadata_key_)), ("cursor", distilled.told(req.cursor)), ("limit", distilled.told(req.limit))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_machines_match(f) }, { res, mode => distilled.json_body<Vec<Machine>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2369,6 +2432,7 @@ pub fn list_machines_org(req: ListMachinesOrgRequest) -> OrgMachinesResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Fly.ListMachinesOrg", method: "FlyMachines/ListMachinesOrg", system: "fly-io-api", attributes: [("url.template", .Str("/v1/orgs/{org_slug}/machines")), ("fly_io.org_slug", .Str(req.org_slug.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("org_slug", distilled.to_value(req.org_slug)), ("include_deleted", distilled.told(req.include_deleted)), ("region", distilled.told(req.r#region)), ("state", distilled.told(req.state)), ("summary", distilled.told(req.summary)), ("updated_after", distilled.told(req.updated_after)), ("cursor", distilled.told(req.cursor)), ("limit", distilled.told(req.limit))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_machines_org_match(f) }, { res, mode => distilled.json_body<OrgMachinesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2399,6 +2463,7 @@ pub fn list_machine_versions(req: ListMachineVersionsRequest) -> Vec<MachineVers
     target.push("/versions")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Fly.ListMachineVersions", method: "FlyMachines/ListMachineVersions", system: "fly-io-api", attributes: [("url.template", .Str("/v1/apps/{app_name}/machines/{machine_id}/versions")), ("fly_io.app_name", .Str(req.app_name.clone())), ("fly_io.machine_id", .Str(req.machine_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("app_name", distilled.to_value(req.app_name)), ("machine_id", distilled.to_value(req.machine_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_machine_versions_match(f) }, { res, mode => distilled.json_body<Vec<MachineVersion>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2430,6 +2495,7 @@ pub fn list_postgres(req: ListPostgresRequest) -> ListPostgresClustersResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Fly.ListPostgres", method: "FlyMachines/ListPostgres", system: "fly-io-api", attributes: [("url.template", .Str("/v1/postgres"))] })
+    if distilled.Telemetry.verbose() { op.tell([("org_slug", distilled.to_value(req.org_slug)), ("include_deleted", distilled.told(req.include_deleted))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_postgres_match(f) }, { res, mode => distilled.json_body<ListPostgresClustersResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2458,6 +2524,7 @@ pub fn list_postgres_backups(req: ListPostgresBackupsRequest) -> ListPostgresBac
     target.push("/backups")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Fly.ListPostgresBackups", method: "FlyMachines/ListPostgresBackups", system: "fly-io-api", attributes: [("url.template", .Str("/v1/postgres/{postgres_cluster_id}/backups")), ("fly_io.postgres_cluster_id", .Str(req.postgres_cluster_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("postgres_cluster_id", distilled.to_value(req.postgres_cluster_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_postgres_backups_match(f) }, { res, mode => distilled.json_body<ListPostgresBackupsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2485,6 +2552,7 @@ pub fn list_postgres_databases(req: ListPostgresDatabasesRequest) -> ListPostgre
     target.push("/databases")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Fly.ListPostgresDatabases", method: "FlyMachines/ListPostgresDatabases", system: "fly-io-api", attributes: [("url.template", .Str("/v1/postgres/{postgres_cluster_id}/databases")), ("fly_io.postgres_cluster_id", .Str(req.postgres_cluster_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("postgres_cluster_id", distilled.to_value(req.postgres_cluster_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_postgres_databases_match(f) }, { res, mode => distilled.json_body<ListPostgresDatabasesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2517,6 +2585,7 @@ pub fn list_postgres_extensions(req: ListPostgresExtensionsRequest) -> ListPostg
     target.push("/extensions")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Fly.ListPostgresExtensions", method: "FlyMachines/ListPostgresExtensions", system: "fly-io-api", attributes: [("url.template", .Str("/v1/postgres/{postgres_cluster_id}/databases/{database_name}/extensions")), ("fly_io.postgres_cluster_id", .Str(req.postgres_cluster_id.clone())), ("fly_io.database_name", .Str(req.database_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("postgres_cluster_id", distilled.to_value(req.postgres_cluster_id)), ("database_name", distilled.to_value(req.database_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_postgres_extensions_match(f) }, { res, mode => distilled.json_body<ListPostgresExtensionsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2546,6 +2615,7 @@ pub fn list_postgres_plans(req: ListPostgresPlansRequest) -> ListPostgresPlansRe
     distilled.push_query(mut target, "org_slug", req.org_slug)
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Fly.ListPostgresPlans", method: "FlyMachines/ListPostgresPlans", system: "fly-io-api", attributes: [("url.template", .Str("/v1/postgres/plans"))] })
+    if distilled.Telemetry.verbose() { op.tell([("org_slug", distilled.to_value(req.org_slug))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_postgres_plans_match(f) }, { res, mode => distilled.json_body<ListPostgresPlansResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2574,6 +2644,7 @@ pub fn list_postgres_users(req: ListPostgresUsersRequest) -> ListPostgresUsersRe
     target.push("/users")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Fly.ListPostgresUsers", method: "FlyMachines/ListPostgresUsers", system: "fly-io-api", attributes: [("url.template", .Str("/v1/postgres/{postgres_cluster_id}/users")), ("fly_io.postgres_cluster_id", .Str(req.postgres_cluster_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("postgres_cluster_id", distilled.to_value(req.postgres_cluster_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_postgres_users_match(f) }, { res, mode => distilled.json_body<ListPostgresUsersResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2608,6 +2679,7 @@ pub fn list_secret_keys(req: ListSecretKeysRequest) -> SecretKeys
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Fly.ListSecretKeys", method: "FlyMachines/ListSecretKeys", system: "fly-io-api", attributes: [("url.template", .Str("/v1/apps/{app_name}/secretkeys")), ("fly_io.app_name", .Str(req.app_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("app_name", distilled.to_value(req.app_name)), ("min_version", distilled.told(req.min_version)), ("types", distilled.told(req.types))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_secret_keys_match(f) }, { res, mode => distilled.json_body<SecretKeys>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2642,6 +2714,7 @@ pub fn list_secrets(req: ListSecretsRequest) -> AppSecrets
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Fly.ListSecrets", method: "FlyMachines/ListSecrets", system: "fly-io-api", attributes: [("url.template", .Str("/v1/apps/{app_name}/secrets")), ("fly_io.app_name", .Str(req.app_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("app_name", distilled.to_value(req.app_name)), ("min_version", distilled.told(req.min_version)), ("show_secrets", distilled.told(req.show_secrets))], [], ["value"], []) }
     match move distilled.execute(op, to, call, { f => list_secrets_match(f) }, { res, mode => distilled.json_body<AppSecrets>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2679,6 +2752,7 @@ pub fn list_volumes(req: ListVolumesRequest) -> Vec<Volume>
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Fly.ListVolumes", method: "FlyMachines/ListVolumes", system: "fly-io-api", attributes: [("url.template", .Str("/v1/apps/{app_name}/volumes")), ("fly_io.app_name", .Str(req.app_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("app_name", distilled.to_value(req.app_name)), ("summary", distilled.told(req.summary)), ("cursor", distilled.told(req.cursor)), ("limit", distilled.told(req.limit))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_volumes_match(f) }, { res, mode => distilled.json_body<Vec<Volume>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2709,6 +2783,7 @@ pub fn list_volume_snapshots(req: ListVolumeSnapshotsRequest) -> Vec<VolumeSnaps
     target.push("/snapshots")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Fly.ListVolumeSnapshots", method: "FlyMachines/ListVolumeSnapshots", system: "fly-io-api", attributes: [("url.template", .Str("/v1/apps/{app_name}/volumes/{volume_id}/snapshots")), ("fly_io.app_name", .Str(req.app_name.clone())), ("fly_io.volume_id", .Str(req.volume_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("app_name", distilled.to_value(req.app_name)), ("volume_id", distilled.to_value(req.volume_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_volume_snapshots_match(f) }, { res, mode => distilled.json_body<Vec<VolumeSnapshot>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2751,6 +2826,7 @@ pub fn list_volumes_org(req: ListVolumesOrgRequest) -> OrgVolumesResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Fly.ListVolumesOrg", method: "FlyMachines/ListVolumesOrg", system: "fly-io-api", attributes: [("url.template", .Str("/v1/orgs/{org_slug}/volumes")), ("fly_io.org_slug", .Str(req.org_slug.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("org_slug", distilled.to_value(req.org_slug)), ("include_deleted", distilled.told(req.include_deleted)), ("region", distilled.told(req.r#region)), ("state", distilled.told(req.state)), ("summary", distilled.told(req.summary)), ("updated_after", distilled.told(req.updated_after)), ("cursor", distilled.told(req.cursor)), ("limit", distilled.told(req.limit))], [], [], []) }
     match move distilled.execute(op, to, call, { f => fly_io.api_match(f) }, { res, mode => distilled.json_body<OrgVolumesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail fly_io.api_error(found.id, failure)
@@ -2814,6 +2890,7 @@ pub fn machines_release_lease(req: MachinesReleaseLeaseRequest) -> LeaseOkRespon
     headers.push(("fly-machine-lease-nonce", req.lease_nonce.clone()))
     let call = distilled.Call { method: http.Method.Delete, target, headers }
     let op = described(distilled.Operation { name: "Fly.MachinesReleaseLease", method: "FlyMachines/MachinesReleaseLease", system: "fly-io-api", attributes: [("url.template", .Str("/v1/apps/{app_name}/machines/{machine_id}/lease")), ("fly_io.app_name", .Str(req.app_name.clone())), ("fly_io.machine_id", .Str(req.machine_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("app_name", distilled.to_value(req.app_name)), ("machine_id", distilled.to_value(req.machine_id)), ("fly-machine-lease-nonce", distilled.to_value(req.lease_nonce))], [], [], []) }
     match move distilled.execute(op, to, call, { f => machines_release_lease_match(f) }, { res, mode => distilled.json_body<LeaseOkResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2856,6 +2933,7 @@ pub fn patch_machine_metadata(req: PatchMachineMetadataRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Fly.PatchMachineMetadata", method: "FlyMachines/PatchMachineMetadata", system: "fly-io-api", attributes: [("url.template", .Str("/v1/apps/{app_name}/machines/{machine_id}/metadata")), ("fly_io.app_name", .Str(req.app_name.clone())), ("fly_io.machine_id", .Str(req.machine_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("app_name", distilled.to_value(req.app_name)), ("machine_id", distilled.to_value(req.machine_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => patch_machine_metadata_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2899,6 +2977,7 @@ pub fn postgres_databases_query(req: PostgresDatabasesQueryRequest) -> PostgresQ
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Fly.PostgresDatabasesQuery", method: "FlyMachines/PostgresDatabasesQuery", system: "fly-io-api", attributes: [("url.template", .Str("/v1/postgres/{postgres_cluster_id}/databases/{database_name}/query")), ("fly_io.postgres_cluster_id", .Str(req.postgres_cluster_id.clone())), ("fly_io.database_name", .Str(req.database_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("postgres_cluster_id", distilled.to_value(req.postgres_cluster_id)), ("database_name", distilled.to_value(req.database_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => postgres_databases_query_match(f) }, { res, mode => distilled.json_body<PostgresQueryResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2933,6 +3012,7 @@ pub fn postgres_queries_active(req: PostgresQueriesActiveRequest) -> ListPostgre
     distilled.push_query(mut target, "database", req.database)
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Fly.PostgresQueriesActive", method: "FlyMachines/PostgresQueriesActive", system: "fly-io-api", attributes: [("url.template", .Str("/v1/postgres/{postgres_cluster_id}/queries/active")), ("fly_io.postgres_cluster_id", .Str(req.postgres_cluster_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("postgres_cluster_id", distilled.to_value(req.postgres_cluster_id)), ("database", distilled.to_value(req.database))], [], [], []) }
     match move distilled.execute(op, to, call, { f => postgres_queries_active_match(f) }, { res, mode => distilled.json_body<ListPostgresActiveQueriesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2968,6 +3048,7 @@ pub fn postgres_queries_slow(req: PostgresQueriesSlowRequest) -> ListPostgresSlo
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Fly.PostgresQueriesSlow", method: "FlyMachines/PostgresQueriesSlow", system: "fly-io-api", attributes: [("url.template", .Str("/v1/postgres/{postgres_cluster_id}/queries/slow")), ("fly_io.postgres_cluster_id", .Str(req.postgres_cluster_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("postgres_cluster_id", distilled.to_value(req.postgres_cluster_id)), ("range", distilled.told(req.range))], [], [], []) }
     match move distilled.execute(op, to, call, { f => postgres_queries_slow_match(f) }, { res, mode => distilled.json_body<ListPostgresSlowQueriesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3000,6 +3081,7 @@ pub fn postgres_users_credentials(req: PostgresUsersCredentialsRequest) -> GetPo
     target.push("/credentials")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Fly.PostgresUsersCredentials", method: "FlyMachines/PostgresUsersCredentials", system: "fly-io-api", attributes: [("url.template", .Str("/v1/postgres/{postgres_cluster_id}/users/{username}/credentials")), ("fly_io.postgres_cluster_id", .Str(req.postgres_cluster_id.clone())), ("fly_io.username", .Str(req.username.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("postgres_cluster_id", distilled.to_value(req.postgres_cluster_id)), ("username", distilled.to_value(req.username))], [], ["password"], []) }
     match move distilled.execute(op, to, call, { f => postgres_users_credentials_match(f) }, { res, mode => distilled.json_body<GetPostgresUserCredentialsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3041,6 +3123,7 @@ pub fn reclaim_machine_memory(req: ReclaimMachineMemoryRequest) -> MainReclaimMe
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Fly.ReclaimMachineMemory", method: "FlyMachines/ReclaimMachineMemory", system: "fly-io-api", attributes: [("url.template", .Str("/v1/apps/{app_name}/machines/{machine_id}/memory/reclaim")), ("fly_io.app_name", .Str(req.app_name.clone())), ("fly_io.machine_id", .Str(req.machine_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("app_name", distilled.to_value(req.app_name)), ("machine_id", distilled.to_value(req.machine_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => reclaim_machine_memory_match(f) }, { res, mode => distilled.json_body<MainReclaimMemoryResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3069,6 +3152,7 @@ pub fn request_kms_token(req: RequestKmsTokenRequest) -> ()
     let target: str = "/v1/tokens/kms"
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Fly.RequestKmsToken", method: "FlyMachines/RequestKmsToken", system: "fly-io-api", attributes: [("url.template", .Str("/v1/tokens/kms"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => request_kms_token_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3106,6 +3190,7 @@ pub fn request_oidc_token(req: RequestOidcTokenRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Fly.RequestOidcToken", method: "FlyMachines/RequestOidcToken", system: "fly-io-api", attributes: [("url.template", .Str("/v1/tokens/oidc"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => request_oidc_token_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3149,6 +3234,7 @@ pub fn restart_machine(req: RestartMachineRequest) -> OkResponse
     }
     let call = distilled.Call { method: http.Method.Post, target, headers }
     let op = described(distilled.Operation { name: "Fly.RestartMachine", method: "FlyMachines/RestartMachine", system: "fly-io-api", attributes: [("url.template", .Str("/v1/apps/{app_name}/machines/{machine_id}/restart")), ("fly_io.app_name", .Str(req.app_name.clone())), ("fly_io.machine_id", .Str(req.machine_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("app_name", distilled.to_value(req.app_name)), ("machine_id", distilled.to_value(req.machine_id)), ("timeout", distilled.told(req.timeout)), ("signal", distilled.told(req.signal)), ("fly-machine-lease-nonce", distilled.told(req.lease_nonce))], [], [], []) }
     match move distilled.execute(op, to, call, { f => restart_machine_match(f) }, { res, mode => distilled.json_body<OkResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3190,6 +3276,7 @@ pub fn restore_postgres(req: RestorePostgresRequest) -> ShowPostgresClusterRespo
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Fly.RestorePostgres", method: "FlyMachines/RestorePostgres", system: "fly-io-api", attributes: [("url.template", .Str("/v1/postgres/{postgres_cluster_id}/restore")), ("fly_io.postgres_cluster_id", .Str(req.postgres_cluster_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("postgres_cluster_id", distilled.to_value(req.postgres_cluster_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => restore_postgres_match(f) }, { res, mode => distilled.json_body<ShowPostgresClusterResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3229,6 +3316,7 @@ pub fn rotate_postgres_user_password(req: RotatePostgresUserPasswordRequest) -> 
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Fly.RotatePostgresUserPassword", method: "FlyMachines/RotatePostgresUserPassword", system: "fly-io-api", attributes: [("url.template", .Str("/v1/postgres/{postgres_cluster_id}/users/{username}/rotate_password")), ("fly_io.postgres_cluster_id", .Str(req.postgres_cluster_id.clone())), ("fly_io.username", .Str(req.username.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("postgres_cluster_id", distilled.to_value(req.postgres_cluster_id)), ("username", distilled.to_value(req.username))], [], ["password"], []) }
     match move distilled.execute(op, to, call, { f => rotate_postgres_user_password_match(f) }, { res, mode => distilled.json_body<RotatePostgresPasswordResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3269,6 +3357,7 @@ pub fn set_machine_memory_limit(req: SetMachineMemoryLimitRequest) -> MainMemory
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Fly.SetMachineMemoryLimit", method: "FlyMachines/SetMachineMemoryLimit", system: "fly-io-api", attributes: [("url.template", .Str("/v1/apps/{app_name}/machines/{machine_id}/memory")), ("fly_io.app_name", .Str(req.app_name.clone())), ("fly_io.machine_id", .Str(req.machine_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("app_name", distilled.to_value(req.app_name)), ("machine_id", distilled.to_value(req.machine_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => set_machine_memory_limit_match(f) }, { res, mode => distilled.json_body<MainMemoryResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3308,6 +3397,7 @@ pub fn set_secret_key(req: SetSecretKeyRequest) -> SetSecretkeyResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Fly.SetSecretKey", method: "FlyMachines/SetSecretKey", system: "fly-io-api", attributes: [("url.template", .Str("/v1/apps/{app_name}/secretkeys/{secret_name}")), ("fly_io.app_name", .Str(req.app_name.clone())), ("fly_io.secret_name", .Str(req.secret_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("app_name", distilled.to_value(req.app_name)), ("secret_name", distilled.to_value(req.secret_name))], ["value"], [], []) }
     match move distilled.execute(op, to, call, { f => set_secret_key_match(f) }, { res, mode => distilled.json_body<SetSecretkeyResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3348,6 +3438,7 @@ pub fn signal_machine(req: SignalMachineRequest) -> OkResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Fly.SignalMachine", method: "FlyMachines/SignalMachine", system: "fly-io-api", attributes: [("url.template", .Str("/v1/apps/{app_name}/machines/{machine_id}/signal")), ("fly_io.app_name", .Str(req.app_name.clone())), ("fly_io.machine_id", .Str(req.machine_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("app_name", distilled.to_value(req.app_name)), ("machine_id", distilled.to_value(req.machine_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => signal_machine_match(f) }, { res, mode => distilled.json_body<OkResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3390,6 +3481,7 @@ pub fn sign_secret_key(req: SignSecretKeyRequest) -> SignSecretkeyResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Fly.SignSecretKey", method: "FlyMachines/SignSecretKey", system: "fly-io-api", attributes: [("url.template", .Str("/v1/apps/{app_name}/secretkeys/{secret_name}/sign")), ("fly_io.app_name", .Str(req.app_name.clone())), ("fly_io.secret_name", .Str(req.secret_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("app_name", distilled.to_value(req.app_name)), ("secret_name", distilled.to_value(req.secret_name)), ("min_version", distilled.told(req.min_version))], ["plaintext"], [], []) }
     match move distilled.execute(op, to, call, { f => sign_secret_key_match(f) }, { res, mode => distilled.json_body<SignSecretkeyResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3429,6 +3521,7 @@ pub fn start_machine(req: StartMachineRequest) -> StartMachineResponse
     }
     let call = distilled.Call { method: http.Method.Post, target, headers }
     let op = described(distilled.Operation { name: "Fly.StartMachine", method: "FlyMachines/StartMachine", system: "fly-io-api", attributes: [("url.template", .Str("/v1/apps/{app_name}/machines/{machine_id}/start")), ("fly_io.app_name", .Str(req.app_name.clone())), ("fly_io.machine_id", .Str(req.machine_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("app_name", distilled.to_value(req.app_name)), ("machine_id", distilled.to_value(req.machine_id)), ("fly-machine-lease-nonce", distilled.told(req.lease_nonce))], [], [], []) }
     match move distilled.execute(op, to, call, { f => start_machine_match(f) }, { res, mode => distilled.json_body<StartMachineResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3477,6 +3570,7 @@ pub fn stop_machine(req: StopMachineRequest) -> OkResponse
     }
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "Fly.StopMachine", method: "FlyMachines/StopMachine", system: "fly-io-api", attributes: [("url.template", .Str("/v1/apps/{app_name}/machines/{machine_id}/stop")), ("fly_io.app_name", .Str(req.app_name.clone())), ("fly_io.machine_id", .Str(req.machine_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("app_name", distilled.to_value(req.app_name)), ("machine_id", distilled.to_value(req.machine_id)), ("fly-machine-lease-nonce", distilled.told(req.lease_nonce))], [], [], []) }
     match move distilled.execute(op, to, call, { f => stop_machine_match(f) }, { res, mode => distilled.json_body<OkResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3517,6 +3611,7 @@ pub fn suspend_machine(req: SuspendMachineRequest) -> OkResponse
     }
     let call = distilled.Call { method: http.Method.Post, target, headers }
     let op = described(distilled.Operation { name: "Fly.SuspendMachine", method: "FlyMachines/SuspendMachine", system: "fly-io-api", attributes: [("url.template", .Str("/v1/apps/{app_name}/machines/{machine_id}/suspend")), ("fly_io.app_name", .Str(req.app_name.clone())), ("fly_io.machine_id", .Str(req.machine_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("app_name", distilled.to_value(req.app_name)), ("machine_id", distilled.to_value(req.machine_id)), ("fly-machine-lease-nonce", distilled.told(req.lease_nonce))], [], [], []) }
     match move distilled.execute(op, to, call, { f => suspend_machine_match(f) }, { res, mode => distilled.json_body<OkResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3558,6 +3653,7 @@ pub fn uncordon_machine(req: UncordonMachineRequest) -> OkResponse
     }
     let call = distilled.Call { method: http.Method.Post, target, headers }
     let op = described(distilled.Operation { name: "Fly.UncordonMachine", method: "FlyMachines/UncordonMachine", system: "fly-io-api", attributes: [("url.template", .Str("/v1/apps/{app_name}/machines/{machine_id}/uncordon")), ("fly_io.app_name", .Str(req.app_name.clone())), ("fly_io.machine_id", .Str(req.machine_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("app_name", distilled.to_value(req.app_name)), ("machine_id", distilled.to_value(req.machine_id)), ("fly-machine-lease-nonce", distilled.told(req.lease_nonce))], [], [], []) }
     match move distilled.execute(op, to, call, { f => uncordon_machine_match(f) }, { res, mode => distilled.json_body<OkResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3595,6 +3691,7 @@ pub fn update_app_certificate(req: UpdateAppCertificateRequest) -> CertificateDe
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Fly.UpdateAppCertificate", method: "FlyMachines/UpdateAppCertificate", system: "fly-io-api", attributes: [("url.template", .Str("/v1/apps/{app_name}/certificates/{hostname}")), ("fly_io.app_name", .Str(req.app_name.clone())), ("fly_io.hostname", .Str(req.hostname.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("app_name", distilled.to_value(req.app_name)), ("hostname", distilled.to_value(req.hostname))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_app_certificate_match(f) }, { res, mode => distilled.json_body<CertificateDetail>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3645,6 +3742,7 @@ pub fn update_machine(req: UpdateMachineRequest) -> Machine
     }
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "Fly.UpdateMachine", method: "FlyMachines/UpdateMachine", system: "fly-io-api", attributes: [("url.template", .Str("/v1/apps/{app_name}/machines/{machine_id}")), ("fly_io.app_name", .Str(req.app_name.clone())), ("fly_io.machine_id", .Str(req.machine_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("app_name", distilled.to_value(req.app_name)), ("machine_id", distilled.to_value(req.machine_id)), ("fly-machine-lease-nonce", distilled.told(req.lease_nonce))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_machine_match(f) }, { res, mode => distilled.json_body<Machine>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3689,6 +3787,7 @@ pub fn update_postgres_maintenance_window(req: UpdatePostgresMaintenanceWindowRe
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Fly.UpdatePostgresMaintenanceWindow", method: "FlyMachines/UpdatePostgresMaintenanceWindow", system: "fly-io-api", attributes: [("url.template", .Str("/v1/postgres/{postgres_cluster_id}/maintenance_window")), ("fly_io.postgres_cluster_id", .Str(req.postgres_cluster_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("postgres_cluster_id", distilled.to_value(req.postgres_cluster_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_postgres_maintenance_window_match(f) }, { res, mode => distilled.json_body<ShowPostgresMaintenanceWindowResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3726,6 +3825,7 @@ pub fn update_postgres_user_role(req: UpdatePostgresUserRoleRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Fly.UpdatePostgresUserRole", method: "FlyMachines/UpdatePostgresUserRole", system: "fly-io-api", attributes: [("url.template", .Str("/v1/postgres/{postgres_cluster_id}/users/{username}")), ("fly_io.postgres_cluster_id", .Str(req.postgres_cluster_id.clone())), ("fly_io.username", .Str(req.username.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("postgres_cluster_id", distilled.to_value(req.postgres_cluster_id)), ("username", distilled.to_value(req.username))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_postgres_user_role_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3765,6 +3865,7 @@ pub fn update_secrets(req: UpdateSecretsRequest) -> AppSecretsUpdateResp
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Fly.UpdateSecrets", method: "FlyMachines/UpdateSecrets", system: "fly-io-api", attributes: [("url.template", .Str("/v1/apps/{app_name}/secrets")), ("fly_io.app_name", .Str(req.app_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("app_name", distilled.to_value(req.app_name))], ["values"], ["value"], []) }
     match move distilled.execute(op, to, call, { f => update_secrets_match(f) }, { res, mode => distilled.json_body<AppSecretsUpdateResp>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3804,6 +3905,7 @@ pub fn update_volume(req: UpdateVolumeRequest) -> Volume
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Fly.UpdateVolume", method: "FlyMachines/UpdateVolume", system: "fly-io-api", attributes: [("url.template", .Str("/v1/apps/{app_name}/volumes/{volume_id}")), ("fly_io.app_name", .Str(req.app_name.clone())), ("fly_io.volume_id", .Str(req.volume_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("app_name", distilled.to_value(req.app_name)), ("volume_id", distilled.to_value(req.volume_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_volume_match(f) }, { res, mode => distilled.json_body<Volume>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3845,6 +3947,7 @@ pub fn upsert_machine_metadata(req: UpsertMachineMetadataRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Fly.UpsertMachineMetadata", method: "FlyMachines/UpsertMachineMetadata", system: "fly-io-api", attributes: [("url.template", .Str("/v1/apps/{app_name}/machines/{machine_id}/metadata/{key}")), ("fly_io.app_name", .Str(req.app_name.clone())), ("fly_io.machine_id", .Str(req.machine_id.clone())), ("fly_io.key", .Str(req.key.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("app_name", distilled.to_value(req.app_name)), ("machine_id", distilled.to_value(req.machine_id)), ("key", distilled.to_value(req.key))], [], [], []) }
     match move distilled.execute(op, to, call, { f => upsert_machine_metadata_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3888,6 +3991,7 @@ pub fn verify_secret_key(req: VerifySecretKeyRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Fly.VerifySecretKey", method: "FlyMachines/VerifySecretKey", system: "fly-io-api", attributes: [("url.template", .Str("/v1/apps/{app_name}/secretkeys/{secret_name}/verify")), ("fly_io.app_name", .Str(req.app_name.clone())), ("fly_io.secret_name", .Str(req.secret_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("app_name", distilled.to_value(req.app_name)), ("secret_name", distilled.to_value(req.secret_name)), ("min_version", distilled.told(req.min_version))], ["plaintext"], [], []) }
     match move distilled.execute(op, to, call, { f => verify_secret_key_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3941,6 +4045,7 @@ pub fn wait_machine(req: WaitMachineRequest) -> WaitMachineResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Fly.WaitMachine", method: "FlyMachines/WaitMachine", system: "fly-io-api", attributes: [("url.template", .Str("/v1/apps/{app_name}/machines/{machine_id}/wait")), ("fly_io.app_name", .Str(req.app_name.clone())), ("fly_io.machine_id", .Str(req.machine_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("app_name", distilled.to_value(req.app_name)), ("machine_id", distilled.to_value(req.machine_id)), ("version", distilled.told(req.version)), ("instance_id", distilled.told(req.instance_id)), ("from_event_id", distilled.told(req.from_event_id)), ("timeout", distilled.told(req.timeout)), ("state", distilled.told(req.state))], [], [], []) }
     match move distilled.execute(op, to, call, { f => wait_machine_match(f) }, { res, mode => distilled.json_body<WaitMachineResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

@@ -36,6 +36,7 @@ pub fn archive_application(req: ArchiveApplicationRequest) -> Application
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "mgn.ArchiveApplication", method: "mgn/ArchiveApplication", system: "aws-api", attributes: [("url.template", .Str("/ArchiveApplication"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], ["tags"], []) }
     match move distilled.execute(op, to, call, { f => archive_application_match(f) }, { res, mode => distilled.json_body<Application>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -76,6 +77,7 @@ pub fn archive_wave(req: ArchiveWaveRequest) -> Wave
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "mgn.ArchiveWave", method: "mgn/ArchiveWave", system: "aws-api", attributes: [("url.template", .Str("/ArchiveWave"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], ["tags"], []) }
     match move distilled.execute(op, to, call, { f => archive_wave_match(f) }, { res, mode => distilled.json_body<Wave>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -117,6 +119,7 @@ pub fn associate_applications(req: AssociateApplicationsRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "mgn.AssociateApplications", method: "mgn/AssociateApplications", system: "aws-api", attributes: [("url.template", .Str("/AssociateApplications"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => associate_applications_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -158,6 +161,7 @@ pub fn associate_source_servers(req: AssociateSourceServersRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "mgn.AssociateSourceServers", method: "mgn/AssociateSourceServers", system: "aws-api", attributes: [("url.template", .Str("/AssociateSourceServers"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => associate_source_servers_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -199,6 +203,7 @@ pub fn change_server_life_cycle_state(req: ChangeServerLifeCycleStateRequest) ->
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "mgn.ChangeServerLifeCycleState", method: "mgn/ChangeServerLifeCycleState", system: "aws-api", attributes: [("url.template", .Str("/ChangeServerLifeCycleState"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], ["tags"], []) }
     match move distilled.execute(op, to, call, { f => change_server_life_cycle_state_match(f) }, { res, mode => distilled.json_body<SourceServer>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -239,6 +244,7 @@ pub fn create_application(req: CreateApplicationRequest) -> Application
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "mgn.CreateApplication", method: "mgn/CreateApplication", system: "aws-api", attributes: [("url.template", .Str("/CreateApplication"))] })
+    if distilled.Telemetry.verbose() { op.tell([], ["tags"], ["tags"], []) }
     match move distilled.execute(op, to, call, { f => create_application_match(f) }, { res, mode => distilled.json_body<Application>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -273,6 +279,7 @@ pub fn create_connector(req: CreateConnectorRequest) -> Connector
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "mgn.CreateConnector", method: "mgn/CreateConnector", system: "aws-api", attributes: [("url.template", .Str("/CreateConnector"))] })
+    if distilled.Telemetry.verbose() { op.tell([], ["tags"], ["tags"], []) }
     match move distilled.execute(op, to, call, { f => create_connector_match(f) }, { res, mode => distilled.json_body<Connector>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -322,6 +329,7 @@ pub fn create_launch_configuration_template(req: CreateLaunchConfigurationTempla
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "mgn.CreateLaunchConfigurationTemplate", method: "mgn/CreateLaunchConfigurationTemplate", system: "aws-api", attributes: [("url.template", .Str("/CreateLaunchConfigurationTemplate"))] })
+    if distilled.Telemetry.verbose() { op.tell([], ["tags"], ["tags"], []) }
     match move distilled.execute(op, to, call, { f => create_launch_configuration_template_match(f) }, { res, mode => distilled.json_body<LaunchConfigurationTemplate>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -369,6 +377,7 @@ pub fn create_network_migration_definition(req: CreateNetworkMigrationDefinition
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "mgn.CreateNetworkMigrationDefinition", method: "mgn/CreateNetworkMigrationDefinition", system: "aws-api", attributes: [("url.template", .Str("/network-migration/CreateNetworkMigrationDefinition"))] })
+    if distilled.Telemetry.verbose() { op.tell([], ["scopeTags", "tags"], ["scopeTags", "tags"], []) }
     match move distilled.execute(op, to, call, { f => create_network_migration_definition_match(f) }, { res, mode => distilled.json_body<NetworkMigrationDefinition>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -411,6 +420,7 @@ pub fn create_remote_source_action(req: CreateRemoteSourceActionRequest) -> Crea
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "mgn.CreateRemoteSourceAction", method: "mgn/CreateRemoteSourceAction", system: "aws-api", attributes: [("url.template", .Str("/CreateRemoteSourceAction"))] })
+    if distilled.Telemetry.verbose() { op.tell([], ["tags"], ["tags"], []) }
     match move distilled.execute(op, to, call, { f => create_remote_source_action_match(f) }, { res, mode => distilled.json_body<CreateRemoteSourceActionResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -463,6 +473,7 @@ pub fn create_replication_configuration_template(req: CreateReplicationConfigura
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "mgn.CreateReplicationConfigurationTemplate", method: "mgn/CreateReplicationConfigurationTemplate", system: "aws-api", attributes: [("url.template", .Str("/CreateReplicationConfigurationTemplate"))] })
+    if distilled.Telemetry.verbose() { op.tell([], ["stagingAreaTags", "tags"], ["stagingAreaTags", "tags"], []) }
     match move distilled.execute(op, to, call, { f => create_replication_configuration_template_match(f) }, { res, mode => distilled.json_body<ReplicationConfigurationTemplate>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -502,6 +513,7 @@ pub fn create_wave(req: CreateWaveRequest) -> Wave
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "mgn.CreateWave", method: "mgn/CreateWave", system: "aws-api", attributes: [("url.template", .Str("/CreateWave"))] })
+    if distilled.Telemetry.verbose() { op.tell([], ["tags"], ["tags"], []) }
     match move distilled.execute(op, to, call, { f => create_wave_match(f) }, { res, mode => distilled.json_body<Wave>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -539,6 +551,7 @@ pub fn delete_application(req: DeleteApplicationRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "mgn.DeleteApplication", method: "mgn/DeleteApplication", system: "aws-api", attributes: [("url.template", .Str("/DeleteApplication"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_application_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -573,6 +586,7 @@ pub fn delete_connector(req: DeleteConnectorRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "mgn.DeleteConnector", method: "mgn/DeleteConnector", system: "aws-api", attributes: [("url.template", .Str("/DeleteConnector"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_connector_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -610,6 +624,7 @@ pub fn delete_job(req: DeleteJobRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "mgn.DeleteJob", method: "mgn/DeleteJob", system: "aws-api", attributes: [("url.template", .Str("/DeleteJob"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_job_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -646,6 +661,7 @@ pub fn delete_launch_configuration_template(req: DeleteLaunchConfigurationTempla
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "mgn.DeleteLaunchConfigurationTemplate", method: "mgn/DeleteLaunchConfigurationTemplate", system: "aws-api", attributes: [("url.template", .Str("/DeleteLaunchConfigurationTemplate"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_launch_configuration_template_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -683,6 +699,7 @@ pub fn delete_network_migration_definition(req: DeleteNetworkMigrationDefinition
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "mgn.DeleteNetworkMigrationDefinition", method: "mgn/DeleteNetworkMigrationDefinition", system: "aws-api", attributes: [("url.template", .Str("/network-migration/DeleteNetworkMigrationDefinition"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_network_migration_definition_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -721,6 +738,7 @@ pub fn delete_remote_source_action(req: DeleteRemoteSourceActionRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "mgn.DeleteRemoteSourceAction", method: "mgn/DeleteRemoteSourceAction", system: "aws-api", attributes: [("url.template", .Str("/DeleteRemoteSourceAction"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_remote_source_action_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -758,6 +776,7 @@ pub fn delete_replication_configuration_template(req: DeleteReplicationConfigura
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "mgn.DeleteReplicationConfigurationTemplate", method: "mgn/DeleteReplicationConfigurationTemplate", system: "aws-api", attributes: [("url.template", .Str("/DeleteReplicationConfigurationTemplate"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_replication_configuration_template_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -795,6 +814,7 @@ pub fn delete_source_server(req: DeleteSourceServerRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "mgn.DeleteSourceServer", method: "mgn/DeleteSourceServer", system: "aws-api", attributes: [("url.template", .Str("/DeleteSourceServer"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_source_server_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -829,6 +849,7 @@ pub fn delete_vcenter_client(req: DeleteVcenterClientRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "mgn.DeleteVcenterClient", method: "mgn/DeleteVcenterClient", system: "aws-api", attributes: [("url.template", .Str("/DeleteVcenterClient"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_vcenter_client_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -866,6 +887,7 @@ pub fn delete_wave(req: DeleteWaveRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "mgn.DeleteWave", method: "mgn/DeleteWave", system: "aws-api", attributes: [("url.template", .Str("/DeleteWave"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_wave_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -900,6 +922,7 @@ pub fn describe_job_log_items(req: DescribeJobLogItemsRequest) -> DescribeJobLog
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "mgn.DescribeJobLogItems", method: "mgn/DescribeJobLogItems", system: "aws-api", attributes: [("url.template", .Str("/DescribeJobLogItems"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_job_log_items_match(f) }, { res, mode => distilled.json_body<DescribeJobLogItemsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -971,6 +994,7 @@ pub fn describe_jobs(req: DescribeJobsRequest) -> DescribeJobsResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "mgn.DescribeJobs", method: "mgn/DescribeJobs", system: "aws-api", attributes: [("url.template", .Str("/DescribeJobs"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], ["tags"], []) }
     match move distilled.execute(op, to, call, { f => describe_jobs_match(f) }, { res, mode => distilled.json_body<DescribeJobsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1040,6 +1064,7 @@ pub fn describe_launch_configuration_templates(req: DescribeLaunchConfigurationT
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "mgn.DescribeLaunchConfigurationTemplates", method: "mgn/DescribeLaunchConfigurationTemplates", system: "aws-api", attributes: [("url.template", .Str("/DescribeLaunchConfigurationTemplates"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], ["tags"], []) }
     match move distilled.execute(op, to, call, { f => describe_launch_configuration_templates_match(f) }, { res, mode => distilled.json_body<DescribeLaunchConfigurationTemplatesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1111,6 +1136,7 @@ pub fn describe_replication_configuration_templates(req: DescribeReplicationConf
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "mgn.DescribeReplicationConfigurationTemplates", method: "mgn/DescribeReplicationConfigurationTemplates", system: "aws-api", attributes: [("url.template", .Str("/DescribeReplicationConfigurationTemplates"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], ["stagingAreaTags", "tags"], []) }
     match move distilled.execute(op, to, call, { f => describe_replication_configuration_templates_match(f) }, { res, mode => distilled.json_body<DescribeReplicationConfigurationTemplatesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1179,6 +1205,7 @@ pub fn describe_source_servers(req: DescribeSourceServersRequest) -> DescribeSou
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "mgn.DescribeSourceServers", method: "mgn/DescribeSourceServers", system: "aws-api", attributes: [("url.template", .Str("/DescribeSourceServers"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], ["tags"], []) }
     match move distilled.execute(op, to, call, { f => describe_source_servers_match(f) }, { res, mode => distilled.json_body<DescribeSourceServersResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1246,6 +1273,7 @@ pub fn describe_vcenter_clients(req: DescribeVcenterClientsRequest) -> DescribeV
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "mgn.DescribeVcenterClients", method: "mgn/DescribeVcenterClients", system: "aws-api", attributes: [("url.template", .Str("/DescribeVcenterClients"))] })
+    if distilled.Telemetry.verbose() { op.tell([("maxResults", distilled.told(req.max_results)), ("nextToken", distilled.told(req.next_token))], [], ["sourceServerTags", "tags"], []) }
     match move distilled.execute(op, to, call, { f => describe_vcenter_clients_match(f) }, { res, mode => distilled.json_body<DescribeVcenterClientsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1318,6 +1346,7 @@ pub fn disassociate_applications(req: DisassociateApplicationsRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "mgn.DisassociateApplications", method: "mgn/DisassociateApplications", system: "aws-api", attributes: [("url.template", .Str("/DisassociateApplications"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => disassociate_applications_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1356,6 +1385,7 @@ pub fn disassociate_source_servers(req: DisassociateSourceServersRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "mgn.DisassociateSourceServers", method: "mgn/DisassociateSourceServers", system: "aws-api", attributes: [("url.template", .Str("/DisassociateSourceServers"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => disassociate_source_servers_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1402,6 +1432,7 @@ pub fn disconnect_from_service(req: DisconnectFromServiceRequest) -> SourceServe
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "mgn.DisconnectFromService", method: "mgn/DisconnectFromService", system: "aws-api", attributes: [("url.template", .Str("/DisconnectFromService"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], ["tags"], []) }
     match move distilled.execute(op, to, call, { f => disconnect_from_service_match(f) }, { res, mode => distilled.json_body<SourceServer>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1447,6 +1478,7 @@ pub fn finalize_cutover(req: FinalizeCutoverRequest) -> SourceServer
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "mgn.FinalizeCutover", method: "mgn/FinalizeCutover", system: "aws-api", attributes: [("url.template", .Str("/FinalizeCutover"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], ["tags"], []) }
     match move distilled.execute(op, to, call, { f => finalize_cutover_match(f) }, { res, mode => distilled.json_body<SourceServer>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1483,6 +1515,7 @@ pub fn get_launch_configuration(req: GetLaunchConfigurationRequest) -> LaunchCon
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "mgn.GetLaunchConfiguration", method: "mgn/GetLaunchConfiguration", system: "aws-api", attributes: [("url.template", .Str("/GetLaunchConfiguration"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_launch_configuration_match(f) }, { res, mode => distilled.json_body<LaunchConfiguration>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1519,6 +1552,7 @@ pub fn get_launch_configuration_defaults(req: GetLaunchConfigurationDefaultsRequ
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "mgn.GetLaunchConfigurationDefaults", method: "mgn/GetLaunchConfigurationDefaults", system: "aws-api", attributes: [("url.template", .Str("/GetLaunchConfigurationDefaults"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_launch_configuration_defaults_match(f) }, { res, mode => distilled.json_body<GetLaunchConfigurationDefaultsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1554,6 +1588,7 @@ pub fn get_network_migration_definition(req: GetNetworkMigrationDefinitionReques
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "mgn.GetNetworkMigrationDefinition", method: "mgn/GetNetworkMigrationDefinition", system: "aws-api", attributes: [("url.template", .Str("/network-migration/GetNetworkMigrationDefinition"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], ["scopeTags", "tags"], []) }
     match move distilled.execute(op, to, call, { f => get_network_migration_definition_match(f) }, { res, mode => distilled.json_body<NetworkMigrationDefinition>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1593,6 +1628,7 @@ pub fn get_network_migration_mapper_segment_construct(req: GetNetworkMigrationMa
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "mgn.GetNetworkMigrationMapperSegmentConstruct", method: "mgn/GetNetworkMigrationMapperSegmentConstruct", system: "aws-api", attributes: [("url.template", .Str("/network-migration/GetNetworkMigrationMapperSegmentConstruct"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_network_migration_mapper_segment_construct_match(f) }, { res, mode => distilled.json_body<GetNetworkMigrationMapperSegmentConstructResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1628,6 +1664,7 @@ pub fn get_replication_configuration(req: GetReplicationConfigurationRequest) ->
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "mgn.GetReplicationConfiguration", method: "mgn/GetReplicationConfiguration", system: "aws-api", attributes: [("url.template", .Str("/GetReplicationConfiguration"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], ["stagingAreaTags"], []) }
     match move distilled.execute(op, to, call, { f => get_replication_configuration_match(f) }, { res, mode => distilled.json_body<ReplicationConfiguration>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1655,6 +1692,7 @@ pub fn initialize_service(req: InitializeServiceRequest) -> ()
     let target: str = "/InitializeService"
     let call = distilled.Call { method: http.Method.Post, target, accept: "" }
     let op = described(distilled.Operation { name: "mgn.InitializeService", method: "mgn/InitializeService", system: "aws-api", attributes: [("url.template", .Str("/InitializeService"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => initialize_service_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1689,6 +1727,7 @@ pub fn list_applications(req: ListApplicationsRequest) -> ListApplicationsRespon
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "mgn.ListApplications", method: "mgn/ListApplications", system: "aws-api", attributes: [("url.template", .Str("/ListApplications"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], ["tags"], []) }
     match move distilled.execute(op, to, call, { f => list_applications_match(f) }, { res, mode => distilled.json_body<ListApplicationsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1754,6 +1793,7 @@ pub fn list_connectors(req: ListConnectorsRequest) -> ListConnectorsResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "mgn.ListConnectors", method: "mgn/ListConnectors", system: "aws-api", attributes: [("url.template", .Str("/ListConnectors"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], ["tags"], []) }
     match move distilled.execute(op, to, call, { f => list_connectors_match(f) }, { res, mode => distilled.json_body<ListConnectorsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1820,6 +1860,7 @@ pub fn list_export_errors(req: ListExportErrorsRequest) -> ListExportErrorsRespo
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "mgn.ListExportErrors", method: "mgn/ListExportErrors", system: "aws-api", attributes: [("url.template", .Str("/ListExportErrors"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_export_errors_match(f) }, { res, mode => distilled.json_body<ListExportErrorsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1887,6 +1928,7 @@ pub fn list_exports(req: ListExportsRequest) -> ListExportsResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "mgn.ListExports", method: "mgn/ListExports", system: "aws-api", attributes: [("url.template", .Str("/ListExports"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], ["tags"], []) }
     match move distilled.execute(op, to, call, { f => list_exports_match(f) }, { res, mode => distilled.json_body<ListExportsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1952,6 +1994,7 @@ pub fn list_import_errors(req: ListImportErrorsRequest) -> ListImportErrorsRespo
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "mgn.ListImportErrors", method: "mgn/ListImportErrors", system: "aws-api", attributes: [("url.template", .Str("/ListImportErrors"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_import_errors_match(f) }, { res, mode => distilled.json_body<ListImportErrorsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2019,6 +2062,7 @@ pub fn list_import_file_enrichments(req: ListImportFileEnrichmentsRequest) -> Li
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "mgn.ListImportFileEnrichments", method: "mgn/ListImportFileEnrichments", system: "aws-api", attributes: [("url.template", .Str("/network-migration/ListImportFileEnrichments"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_import_file_enrichments_match(f) }, { res, mode => distilled.json_body<ListImportFileEnrichmentsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2084,6 +2128,7 @@ pub fn list_imports(req: ListImportsRequest) -> ListImportsResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "mgn.ListImports", method: "mgn/ListImports", system: "aws-api", attributes: [("url.template", .Str("/ListImports"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], ["tags"], []) }
     match move distilled.execute(op, to, call, { f => list_imports_match(f) }, { res, mode => distilled.json_body<ListImportsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2149,6 +2194,7 @@ pub fn list_managed_accounts(req: ListManagedAccountsRequest) -> ListManagedAcco
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "mgn.ListManagedAccounts", method: "mgn/ListManagedAccounts", system: "aws-api", attributes: [("url.template", .Str("/ListManagedAccounts"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_managed_accounts_match(f) }, { res, mode => distilled.json_body<ListManagedAccountsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2225,6 +2271,7 @@ pub fn list_network_migration_analyses(req: ListNetworkMigrationAnalysesRequest)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "mgn.ListNetworkMigrationAnalyses", method: "mgn/ListNetworkMigrationAnalyses", system: "aws-api", attributes: [("url.template", .Str("/network-migration/ListNetworkMigrationAnalyses"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_network_migration_analyses_match(f) }, { res, mode => distilled.json_body<ListNetworkMigrationAnalysesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2303,6 +2350,7 @@ pub fn list_network_migration_analysis_results(req: ListNetworkMigrationAnalysis
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "mgn.ListNetworkMigrationAnalysisResults", method: "mgn/ListNetworkMigrationAnalysisResults", system: "aws-api", attributes: [("url.template", .Str("/network-migration/ListNetworkMigrationAnalysisResults"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_network_migration_analysis_results_match(f) }, { res, mode => distilled.json_body<ListNetworkMigrationAnalysisResultsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2381,6 +2429,7 @@ pub fn list_network_migration_code_generations(req: ListNetworkMigrationCodeGene
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "mgn.ListNetworkMigrationCodeGenerations", method: "mgn/ListNetworkMigrationCodeGenerations", system: "aws-api", attributes: [("url.template", .Str("/network-migration/ListNetworkMigrationCodeGenerations"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_network_migration_code_generations_match(f) }, { res, mode => distilled.json_body<ListNetworkMigrationCodeGenerationsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2459,6 +2508,7 @@ pub fn list_network_migration_code_generation_segments(req: ListNetworkMigration
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "mgn.ListNetworkMigrationCodeGenerationSegments", method: "mgn/ListNetworkMigrationCodeGenerationSegments", system: "aws-api", attributes: [("url.template", .Str("/network-migration/ListNetworkMigrationCodeGenerationSegments"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_network_migration_code_generation_segments_match(f) }, { res, mode => distilled.json_body<ListNetworkMigrationCodeGenerationSegmentsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2528,6 +2578,7 @@ pub fn list_network_migration_definitions(req: ListNetworkMigrationDefinitionsRe
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "mgn.ListNetworkMigrationDefinitions", method: "mgn/ListNetworkMigrationDefinitions", system: "aws-api", attributes: [("url.template", .Str("/network-migration/ListNetworkMigrationDefinitions"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], ["scopeTags", "tags"], []) }
     match move distilled.execute(op, to, call, { f => list_network_migration_definitions_match(f) }, { res, mode => distilled.json_body<ListNetworkMigrationDefinitionsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2601,6 +2652,7 @@ pub fn list_network_migration_deployed_stacks(req: ListNetworkMigrationDeployedS
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "mgn.ListNetworkMigrationDeployedStacks", method: "mgn/ListNetworkMigrationDeployedStacks", system: "aws-api", attributes: [("url.template", .Str("/network-migration/ListNetworkMigrationDeployedStacks"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_network_migration_deployed_stacks_match(f) }, { res, mode => distilled.json_body<ListNetworkMigrationDeployedStacksResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2678,6 +2730,7 @@ pub fn list_network_migration_deployments(req: ListNetworkMigrationDeploymentsRe
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "mgn.ListNetworkMigrationDeployments", method: "mgn/ListNetworkMigrationDeployments", system: "aws-api", attributes: [("url.template", .Str("/network-migration/ListNetworkMigrationDeployments"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_network_migration_deployments_match(f) }, { res, mode => distilled.json_body<ListNetworkMigrationDeployerJobResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2751,6 +2804,7 @@ pub fn list_network_migration_executions(req: ListNetworkMigrationExecutionsRequ
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "mgn.ListNetworkMigrationExecutions", method: "mgn/ListNetworkMigrationExecutions", system: "aws-api", attributes: [("url.template", .Str("/network-migration/ListNetworkMigrationExecutions"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], ["tags"], []) }
     match move distilled.execute(op, to, call, { f => list_network_migration_executions_match(f) }, { res, mode => distilled.json_body<ListNetworkMigrationExecutionsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2829,6 +2883,7 @@ pub fn list_network_migration_insights(req: ListNetworkMigrationInsightsRequest)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "mgn.ListNetworkMigrationInsights", method: "mgn/ListNetworkMigrationInsights", system: "aws-api", attributes: [("url.template", .Str("/network-migration/ListNetworkMigrationInsights"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_network_migration_insights_match(f) }, { res, mode => distilled.json_body<ListNetworkMigrationInsightsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2910,6 +2965,7 @@ pub fn list_network_migration_mapper_segment_constructs(req: ListNetworkMigratio
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "mgn.ListNetworkMigrationMapperSegmentConstructs", method: "mgn/ListNetworkMigrationMapperSegmentConstructs", system: "aws-api", attributes: [("url.template", .Str("/network-migration/ListNetworkMigrationMapperSegmentConstructs"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_network_migration_mapper_segment_constructs_match(f) }, { res, mode => distilled.json_body<ListNetworkMigrationMapperSegmentConstructsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2988,6 +3044,7 @@ pub fn list_network_migration_mapper_segments(req: ListNetworkMigrationMapperSeg
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "mgn.ListNetworkMigrationMapperSegments", method: "mgn/ListNetworkMigrationMapperSegments", system: "aws-api", attributes: [("url.template", .Str("/network-migration/ListNetworkMigrationMapperSegments"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], ["scopeTags"], []) }
     match move distilled.execute(op, to, call, { f => list_network_migration_mapper_segments_match(f) }, { res, mode => distilled.json_body<ListNetworkMigrationMapperSegmentsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3066,6 +3123,7 @@ pub fn list_network_migration_mappings(req: ListNetworkMigrationMappingsRequest)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "mgn.ListNetworkMigrationMappings", method: "mgn/ListNetworkMigrationMappings", system: "aws-api", attributes: [("url.template", .Str("/network-migration/ListNetworkMigrationMappings"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_network_migration_mappings_match(f) }, { res, mode => distilled.json_body<ListNetworkMigrationMappingsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3144,6 +3202,7 @@ pub fn list_network_migration_mapping_updates(req: ListNetworkMigrationMappingUp
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "mgn.ListNetworkMigrationMappingUpdates", method: "mgn/ListNetworkMigrationMappingUpdates", system: "aws-api", attributes: [("url.template", .Str("/network-migration/ListNetworkMigrationMappingUpdates"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_network_migration_mapping_updates_match(f) }, { res, mode => distilled.json_body<ListNetworkMigrationMappingUpdatesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3216,6 +3275,7 @@ pub fn list_remote_source_action_invocation_results(req: ListRemoteSourceActionI
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "mgn.ListRemoteSourceActionInvocationResults", method: "mgn/ListRemoteSourceActionInvocationResults", system: "aws-api", attributes: [("url.template", .Str("/ListRemoteSourceActionInvocationResults"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_remote_source_action_invocation_results_match(f) }, { res, mode => distilled.json_body<ListRemoteSourceActionInvocationResultsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3289,6 +3349,7 @@ pub fn list_remote_source_action_invocations(req: ListRemoteSourceActionInvocati
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "mgn.ListRemoteSourceActionInvocations", method: "mgn/ListRemoteSourceActionInvocations", system: "aws-api", attributes: [("url.template", .Str("/ListRemoteSourceActionInvocations"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_remote_source_action_invocations_match(f) }, { res, mode => distilled.json_body<ListRemoteSourceActionInvocationsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3357,6 +3418,7 @@ pub fn list_remote_source_action_jobs(req: ListRemoteSourceActionJobsRequest) ->
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "mgn.ListRemoteSourceActionJobs", method: "mgn/ListRemoteSourceActionJobs", system: "aws-api", attributes: [("url.template", .Str("/ListRemoteSourceActionJobs"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], ["tags"], []) }
     match move distilled.execute(op, to, call, { f => list_remote_source_action_jobs_match(f) }, { res, mode => distilled.json_body<ListRemoteSourceActionJobsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3424,6 +3486,7 @@ pub fn list_remote_source_actions(req: ListRemoteSourceActionsRequest) -> ListRe
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "mgn.ListRemoteSourceActions", method: "mgn/ListRemoteSourceActions", system: "aws-api", attributes: [("url.template", .Str("/ListRemoteSourceActions"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], ["tags"], []) }
     match move distilled.execute(op, to, call, { f => list_remote_source_actions_match(f) }, { res, mode => distilled.json_body<ListRemoteSourceActionsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3495,6 +3558,7 @@ pub fn list_source_server_actions(req: ListSourceServerActionsRequest) -> ListSo
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "mgn.ListSourceServerActions", method: "mgn/ListSourceServerActions", system: "aws-api", attributes: [("url.template", .Str("/ListSourceServerActions"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_source_server_actions_match(f) }, { res, mode => distilled.json_body<ListSourceServerActionsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3563,6 +3627,7 @@ pub fn list_tags_for_resource(req: ListTagsForResourceRequest) -> ListTagsForRes
     distilled.push_label(mut target, "resourceArn", req.resource_arn)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "mgn.ListTagsForResource", method: "mgn/ListTagsForResource", system: "aws-api", attributes: [("url.template", .Str("/tags/{resourceArn}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("resourceArn", distilled.to_value(req.resource_arn))], [], ["tags"], []) }
     match move distilled.execute(op, to, call, { f => list_tags_for_resource_match(f) }, { res, mode => distilled.json_body<ListTagsForResourceResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3602,6 +3667,7 @@ pub fn list_template_actions(req: ListTemplateActionsRequest) -> ListTemplateAct
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "mgn.ListTemplateActions", method: "mgn/ListTemplateActions", system: "aws-api", attributes: [("url.template", .Str("/ListTemplateActions"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_template_actions_match(f) }, { res, mode => distilled.json_body<ListTemplateActionsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3670,6 +3736,7 @@ pub fn list_waves(req: ListWavesRequest) -> ListWavesResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "mgn.ListWaves", method: "mgn/ListWaves", system: "aws-api", attributes: [("url.template", .Str("/ListWaves"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], ["tags"], []) }
     match move distilled.execute(op, to, call, { f => list_waves_match(f) }, { res, mode => distilled.json_body<ListWavesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3741,6 +3808,7 @@ pub fn mark_as_archived(req: MarkAsArchivedRequest) -> SourceServer
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "mgn.MarkAsArchived", method: "mgn/MarkAsArchived", system: "aws-api", attributes: [("url.template", .Str("/MarkAsArchived"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], ["tags"], []) }
     match move distilled.execute(op, to, call, { f => mark_as_archived_match(f) }, { res, mode => distilled.json_body<SourceServer>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3780,6 +3848,7 @@ pub fn pause_replication(req: PauseReplicationRequest) -> SourceServer
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "mgn.PauseReplication", method: "mgn/PauseReplication", system: "aws-api", attributes: [("url.template", .Str("/PauseReplication"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], ["tags"], []) }
     match move distilled.execute(op, to, call, { f => pause_replication_match(f) }, { res, mode => distilled.json_body<SourceServer>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3831,6 +3900,7 @@ pub fn put_source_server_action(req: PutSourceServerActionRequest) -> SourceServ
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "mgn.PutSourceServerAction", method: "mgn/PutSourceServerAction", system: "aws-api", attributes: [("url.template", .Str("/PutSourceServerAction"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => put_source_server_action_match(f) }, { res, mode => distilled.json_body<SourceServerActionDocument>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3881,6 +3951,7 @@ pub fn put_template_action(req: PutTemplateActionRequest) -> TemplateActionDocum
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "mgn.PutTemplateAction", method: "mgn/PutTemplateAction", system: "aws-api", attributes: [("url.template", .Str("/PutTemplateAction"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => put_template_action_match(f) }, { res, mode => distilled.json_body<TemplateActionDocument>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3918,6 +3989,7 @@ pub fn remove_source_server_action(req: RemoveSourceServerActionRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "mgn.RemoveSourceServerAction", method: "mgn/RemoveSourceServerAction", system: "aws-api", attributes: [("url.template", .Str("/RemoveSourceServerAction"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => remove_source_server_action_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3953,6 +4025,7 @@ pub fn remove_template_action(req: RemoveTemplateActionRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "mgn.RemoveTemplateAction", method: "mgn/RemoveTemplateAction", system: "aws-api", attributes: [("url.template", .Str("/RemoveTemplateAction"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => remove_template_action_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3992,6 +4065,7 @@ pub fn resume_replication(req: ResumeReplicationRequest) -> SourceServer
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "mgn.ResumeReplication", method: "mgn/ResumeReplication", system: "aws-api", attributes: [("url.template", .Str("/ResumeReplication"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], ["tags"], []) }
     match move distilled.execute(op, to, call, { f => resume_replication_match(f) }, { res, mode => distilled.json_body<SourceServer>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4031,6 +4105,7 @@ pub fn retry_data_replication(req: RetryDataReplicationRequest) -> SourceServer
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "mgn.RetryDataReplication", method: "mgn/RetryDataReplication", system: "aws-api", attributes: [("url.template", .Str("/RetryDataReplication"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], ["tags"], []) }
     match move distilled.execute(op, to, call, { f => retry_data_replication_match(f) }, { res, mode => distilled.json_body<SourceServer>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4069,6 +4144,7 @@ pub fn start_cutover(req: StartCutoverRequest) -> StartCutoverResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "mgn.StartCutover", method: "mgn/StartCutover", system: "aws-api", attributes: [("url.template", .Str("/StartCutover"))] })
+    if distilled.Telemetry.verbose() { op.tell([], ["tags"], ["tags"], []) }
     match move distilled.execute(op, to, call, { f => start_cutover_match(f) }, { res, mode => distilled.json_body<StartCutoverResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4106,6 +4182,7 @@ pub fn start_export(req: StartExportRequest) -> StartExportResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "mgn.StartExport", method: "mgn/StartExport", system: "aws-api", attributes: [("url.template", .Str("/StartExport"))] })
+    if distilled.Telemetry.verbose() { op.tell([], ["tags"], ["tags"], []) }
     match move distilled.execute(op, to, call, { f => start_export_match(f) }, { res, mode => distilled.json_body<StartExportResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4147,6 +4224,7 @@ pub fn start_import(req: StartImportRequest) -> StartImportResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "mgn.StartImport", method: "mgn/StartImport", system: "aws-api", attributes: [("url.template", .Str("/StartImport"))] })
+    if distilled.Telemetry.verbose() { op.tell([], ["tags"], ["tags"], []) }
     match move distilled.execute(op, to, call, { f => start_import_match(f) }, { res, mode => distilled.json_body<StartImportResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4194,6 +4272,7 @@ pub fn start_import_file_enrichment(req: StartImportFileEnrichmentRequest) -> St
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "mgn.StartImportFileEnrichment", method: "mgn/StartImportFileEnrichment", system: "aws-api", attributes: [("url.template", .Str("/network-migration/StartImportFileEnrichment"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => start_import_file_enrichment_match(f) }, { res, mode => distilled.json_body<StartImportFileEnrichmentResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4240,6 +4319,7 @@ pub fn start_network_migration_analysis(req: StartNetworkMigrationAnalysisReques
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "mgn.StartNetworkMigrationAnalysis", method: "mgn/StartNetworkMigrationAnalysis", system: "aws-api", attributes: [("url.template", .Str("/network-migration/StartNetworkMigrationAnalysis"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => start_network_migration_analysis_match(f) }, { res, mode => distilled.json_body<StartNetworkMigrationAnalysisResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4288,6 +4368,7 @@ pub fn start_network_migration_code_generation(req: StartNetworkMigrationCodeGen
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "mgn.StartNetworkMigrationCodeGeneration", method: "mgn/StartNetworkMigrationCodeGeneration", system: "aws-api", attributes: [("url.template", .Str("/network-migration/StartNetworkMigrationCodeGeneration"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => start_network_migration_code_generation_match(f) }, { res, mode => distilled.json_body<StartNetworkMigrationCodeGenerationResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4335,6 +4416,7 @@ pub fn start_network_migration_deployment(req: StartNetworkMigrationDeploymentRe
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "mgn.StartNetworkMigrationDeployment", method: "mgn/StartNetworkMigrationDeployment", system: "aws-api", attributes: [("url.template", .Str("/network-migration/StartNetworkMigrationDeployment"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => start_network_migration_deployment_match(f) }, { res, mode => distilled.json_body<StartNetworkMigrationDeployerJobResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4382,6 +4464,7 @@ pub fn start_network_migration_mapping(req: StartNetworkMigrationMappingRequest)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "mgn.StartNetworkMigrationMapping", method: "mgn/StartNetworkMigrationMapping", system: "aws-api", attributes: [("url.template", .Str("/network-migration/StartNetworkMigrationMapping"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => start_network_migration_mapping_match(f) }, { res, mode => distilled.json_body<StartNetworkMigrationMappingResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4431,6 +4514,7 @@ pub fn start_network_migration_mapping_update(req: StartNetworkMigrationMappingU
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "mgn.StartNetworkMigrationMappingUpdate", method: "mgn/StartNetworkMigrationMappingUpdate", system: "aws-api", attributes: [("url.template", .Str("/network-migration/StartNetworkMigrationMappingUpdate"))] })
+    if distilled.Telemetry.verbose() { op.tell([], ["scopeTags"], [], []) }
     match move distilled.execute(op, to, call, { f => start_network_migration_mapping_update_match(f) }, { res, mode => distilled.json_body<StartNetworkMigrationMappingUpdateResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4478,6 +4562,7 @@ pub fn start_remote_source_action_job(req: StartRemoteSourceActionJobRequest) ->
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "mgn.StartRemoteSourceActionJob", method: "mgn/StartRemoteSourceActionJob", system: "aws-api", attributes: [("url.template", .Str("/StartRemoteSourceActionJob"))] })
+    if distilled.Telemetry.verbose() { op.tell([], ["tags"], ["tags"], []) }
     match move distilled.execute(op, to, call, { f => start_remote_source_action_job_match(f) }, { res, mode => distilled.json_body<StartRemoteSourceActionJobResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4519,6 +4604,7 @@ pub fn start_replication(req: StartReplicationRequest) -> SourceServer
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "mgn.StartReplication", method: "mgn/StartReplication", system: "aws-api", attributes: [("url.template", .Str("/StartReplication"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], ["tags"], []) }
     match move distilled.execute(op, to, call, { f => start_replication_match(f) }, { res, mode => distilled.json_body<SourceServer>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4559,6 +4645,7 @@ pub fn start_test(req: StartTestRequest) -> StartTestResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "mgn.StartTest", method: "mgn/StartTest", system: "aws-api", attributes: [("url.template", .Str("/StartTest"))] })
+    if distilled.Telemetry.verbose() { op.tell([], ["tags"], ["tags"], []) }
     match move distilled.execute(op, to, call, { f => start_test_match(f) }, { res, mode => distilled.json_body<StartTestResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4598,6 +4685,7 @@ pub fn stop_replication(req: StopReplicationRequest) -> SourceServer
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "mgn.StopReplication", method: "mgn/StopReplication", system: "aws-api", attributes: [("url.template", .Str("/StopReplication"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], ["tags"], []) }
     match move distilled.execute(op, to, call, { f => stop_replication_match(f) }, { res, mode => distilled.json_body<SourceServer>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4644,6 +4732,7 @@ pub fn tag_resource(req: TagResourceRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "mgn.TagResource", method: "mgn/TagResource", system: "aws-api", attributes: [("url.template", .Str("/tags/{resourceArn}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("resourceArn", distilled.to_value(req.resource_arn))], ["tags"], [], []) }
     match move distilled.execute(op, to, call, { f => tag_resource_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4684,6 +4773,7 @@ pub fn terminate_target_instances(req: TerminateTargetInstancesRequest) -> Termi
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "mgn.TerminateTargetInstances", method: "mgn/TerminateTargetInstances", system: "aws-api", attributes: [("url.template", .Str("/TerminateTargetInstances"))] })
+    if distilled.Telemetry.verbose() { op.tell([], ["tags"], ["tags"], []) }
     match move distilled.execute(op, to, call, { f => terminate_target_instances_match(f) }, { res, mode => distilled.json_body<TerminateTargetInstancesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4721,6 +4811,7 @@ pub fn unarchive_application(req: UnarchiveApplicationRequest) -> Application
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "mgn.UnarchiveApplication", method: "mgn/UnarchiveApplication", system: "aws-api", attributes: [("url.template", .Str("/UnarchiveApplication"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], ["tags"], []) }
     match move distilled.execute(op, to, call, { f => unarchive_application_match(f) }, { res, mode => distilled.json_body<Application>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4758,6 +4849,7 @@ pub fn unarchive_wave(req: UnarchiveWaveRequest) -> Wave
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "mgn.UnarchiveWave", method: "mgn/UnarchiveWave", system: "aws-api", attributes: [("url.template", .Str("/UnarchiveWave"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], ["tags"], []) }
     match move distilled.execute(op, to, call, { f => unarchive_wave_match(f) }, { res, mode => distilled.json_body<Wave>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4795,6 +4887,7 @@ pub fn untag_resource(req: UntagResourceRequest) -> ()
     for item in req.tag_keys { distilled.push_query(mut target, "tagKeys", item) }
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "mgn.UntagResource", method: "mgn/UntagResource", system: "aws-api", attributes: [("url.template", .Str("/tags/{resourceArn}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("resourceArn", distilled.to_value(req.resource_arn)), ("tagKeys", distilled.told_secret(true))], ["tagKeys"], [], []) }
     match move distilled.execute(op, to, call, { f => untag_resource_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4836,6 +4929,7 @@ pub fn update_application(req: UpdateApplicationRequest) -> Application
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "mgn.UpdateApplication", method: "mgn/UpdateApplication", system: "aws-api", attributes: [("url.template", .Str("/UpdateApplication"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], ["tags"], []) }
     match move distilled.execute(op, to, call, { f => update_application_match(f) }, { res, mode => distilled.json_body<Application>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4872,6 +4966,7 @@ pub fn update_connector(req: UpdateConnectorRequest) -> Connector
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "mgn.UpdateConnector", method: "mgn/UpdateConnector", system: "aws-api", attributes: [("url.template", .Str("/UpdateConnector"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], ["tags"], []) }
     match move distilled.execute(op, to, call, { f => update_connector_match(f) }, { res, mode => distilled.json_body<Connector>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4921,6 +5016,7 @@ pub fn update_launch_configuration(req: UpdateLaunchConfigurationRequest) -> Lau
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "mgn.UpdateLaunchConfiguration", method: "mgn/UpdateLaunchConfiguration", system: "aws-api", attributes: [("url.template", .Str("/UpdateLaunchConfiguration"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_launch_configuration_match(f) }, { res, mode => distilled.json_body<LaunchConfiguration>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4962,6 +5058,7 @@ pub fn update_launch_configuration_defaults(req: UpdateLaunchConfigurationDefaul
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "mgn.UpdateLaunchConfigurationDefaults", method: "mgn/UpdateLaunchConfigurationDefaults", system: "aws-api", attributes: [("url.template", .Str("/UpdateLaunchConfigurationDefaults"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_launch_configuration_defaults_match(f) }, { res, mode => distilled.json_body<UpdateLaunchConfigurationDefaultsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -5014,6 +5111,7 @@ pub fn update_launch_configuration_template(req: UpdateLaunchConfigurationTempla
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "mgn.UpdateLaunchConfigurationTemplate", method: "mgn/UpdateLaunchConfigurationTemplate", system: "aws-api", attributes: [("url.template", .Str("/UpdateLaunchConfigurationTemplate"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], ["tags"], []) }
     match move distilled.execute(op, to, call, { f => update_launch_configuration_template_match(f) }, { res, mode => distilled.json_body<LaunchConfigurationTemplate>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -5062,6 +5160,7 @@ pub fn update_network_migration_definition(req: UpdateNetworkMigrationDefinition
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "mgn.UpdateNetworkMigrationDefinition", method: "mgn/UpdateNetworkMigrationDefinition", system: "aws-api", attributes: [("url.template", .Str("/network-migration/UpdateNetworkMigrationDefinition"))] })
+    if distilled.Telemetry.verbose() { op.tell([], ["scopeTags"], ["scopeTags", "tags"], []) }
     match move distilled.execute(op, to, call, { f => update_network_migration_definition_match(f) }, { res, mode => distilled.json_body<NetworkMigrationDefinition>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -5101,6 +5200,7 @@ pub fn update_network_migration_mapper_segment(req: UpdateNetworkMigrationMapper
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "mgn.UpdateNetworkMigrationMapperSegment", method: "mgn/UpdateNetworkMigrationMapperSegment", system: "aws-api", attributes: [("url.template", .Str("/network-migration/UpdateNetworkMigrationMapperSegment"))] })
+    if distilled.Telemetry.verbose() { op.tell([], ["scopeTags"], ["scopeTags"], []) }
     match move distilled.execute(op, to, call, { f => update_network_migration_mapper_segment_match(f) }, { res, mode => distilled.json_body<NetworkMigrationMapperSegment>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -5143,6 +5243,7 @@ pub fn update_remote_source_action(req: UpdateRemoteSourceActionRequest) -> Upda
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "mgn.UpdateRemoteSourceAction", method: "mgn/UpdateRemoteSourceAction", system: "aws-api", attributes: [("url.template", .Str("/UpdateRemoteSourceAction"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], ["tags"], []) }
     match move distilled.execute(op, to, call, { f => update_remote_source_action_match(f) }, { res, mode => distilled.json_body<UpdateRemoteSourceActionResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -5202,6 +5303,7 @@ pub fn update_replication_configuration(req: UpdateReplicationConfigurationReque
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "mgn.UpdateReplicationConfiguration", method: "mgn/UpdateReplicationConfiguration", system: "aws-api", attributes: [("url.template", .Str("/UpdateReplicationConfiguration"))] })
+    if distilled.Telemetry.verbose() { op.tell([], ["stagingAreaTags"], ["stagingAreaTags"], []) }
     match move distilled.execute(op, to, call, { f => update_replication_configuration_match(f) }, { res, mode => distilled.json_body<ReplicationConfiguration>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -5258,6 +5360,7 @@ pub fn update_replication_configuration_template(req: UpdateReplicationConfigura
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "mgn.UpdateReplicationConfigurationTemplate", method: "mgn/UpdateReplicationConfigurationTemplate", system: "aws-api", attributes: [("url.template", .Str("/UpdateReplicationConfigurationTemplate"))] })
+    if distilled.Telemetry.verbose() { op.tell([], ["stagingAreaTags"], ["stagingAreaTags", "tags"], []) }
     match move distilled.execute(op, to, call, { f => update_replication_configuration_template_match(f) }, { res, mode => distilled.json_body<ReplicationConfigurationTemplate>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -5300,6 +5403,7 @@ pub fn update_source_server(req: UpdateSourceServerRequest) -> SourceServer
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "mgn.UpdateSourceServer", method: "mgn/UpdateSourceServer", system: "aws-api", attributes: [("url.template", .Str("/UpdateSourceServer"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], ["tags"], []) }
     match move distilled.execute(op, to, call, { f => update_source_server_match(f) }, { res, mode => distilled.json_body<SourceServer>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -5339,6 +5443,7 @@ pub fn update_source_server_replication_type(req: UpdateSourceServerReplicationT
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "mgn.UpdateSourceServerReplicationType", method: "mgn/UpdateSourceServerReplicationType", system: "aws-api", attributes: [("url.template", .Str("/UpdateSourceServerReplicationType"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], ["tags"], []) }
     match move distilled.execute(op, to, call, { f => update_source_server_replication_type_match(f) }, { res, mode => distilled.json_body<SourceServer>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -5379,6 +5484,7 @@ pub fn update_wave(req: UpdateWaveRequest) -> Wave
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "mgn.UpdateWave", method: "mgn/UpdateWave", system: "aws-api", attributes: [("url.template", .Str("/UpdateWave"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], ["tags"], []) }
     match move distilled.execute(op, to, call, { f => update_wave_match(f) }, { res, mode => distilled.json_body<Wave>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

@@ -21,6 +21,7 @@ pub fn delete_api_v4_projects_id_ml_mlflow_api20_mlflow_registered_models_delete
     }
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Gitlab.DeleteApiV4ProjectsIdMlMlflowApi20MlflowRegisteredModelsDelete", method: "GitLabMlops/DeleteApiV4ProjectsIdMlMlflowApi20MlflowRegisteredModelsDelete", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/projects/{id}/ml/mlflow/api/2.0/mlflow/registered-models/delete")), ("gitlab.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("name", distilled.told(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => distilled.json_body<APIEntitiesMlMlflowRegisteredModel>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -40,6 +41,7 @@ pub fn get_api_v4_projects_id_ml_mlflow_api20_mlflow_artifacts_artifacts(req: Ge
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Gitlab.GetApiV4ProjectsIdMlMlflowApi20MlflowArtifactsArtifacts", method: "GitLabMlops/GetApiV4ProjectsIdMlMlflowApi20MlflowArtifactsArtifacts", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/projects/{id}/ml/mlflow/api/2.0/mlflow-artifacts/artifacts")), ("gitlab.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("path", distilled.told(req.path))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => distilled.json_body<APIEntitiesMlMlflowArtifactsArtifactsList>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -59,6 +61,7 @@ pub fn get_api_v4_projects_id_ml_mlflow_api20_mlflow_artifacts_artifacts_model_v
     distilled.push_label(mut target, "file_path", req.file_path)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Gitlab.GetApiV4ProjectsIdMlMlflowApi20MlflowArtifactsArtifactsModelVersionFilePath", method: "GitLabMlops/GetApiV4ProjectsIdMlMlflowApi20MlflowArtifactsArtifactsModelVersionFilePath", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/projects/{id}/ml/mlflow/api/2.0/mlflow-artifacts/artifacts/{model_version}/{file_path}")), ("gitlab.id", .Str(req.id.clone())), ("gitlab.model_version", .Str(req.model_version.clone())), ("gitlab.file_path", .Str(req.file_path.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("model_version", distilled.to_value(req.model_version)), ("file_path", distilled.to_value(req.file_path))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -79,6 +82,7 @@ pub fn get_api_v4_projects_id_ml_mlflow_api20_mlflow_experiments_get(req: GetApi
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Gitlab.GetApiV4ProjectsIdMlMlflowApi20MlflowExperimentsGet", method: "GitLabMlops/GetApiV4ProjectsIdMlMlflowApi20MlflowExperimentsGet", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/projects/{id}/ml/mlflow/api/2.0/mlflow/experiments/get")), ("gitlab.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("experiment_id", distilled.told(req.experiment_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => distilled.json_body<APIEntitiesMlMlflowGetExperiment>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -99,6 +103,7 @@ pub fn get_api_v4_projects_id_ml_mlflow_api20_mlflow_experiments_get_by_name(req
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Gitlab.GetApiV4ProjectsIdMlMlflowApi20MlflowExperimentsGetByName", method: "GitLabMlops/GetApiV4ProjectsIdMlMlflowApi20MlflowExperimentsGetByName", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/projects/{id}/ml/mlflow/api/2.0/mlflow/experiments/get-by-name")), ("gitlab.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("experiment_name", distilled.told(req.experiment_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => distilled.json_body<APIEntitiesMlMlflowGetExperiment>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -121,6 +126,7 @@ pub fn get_api_v4_projects_id_ml_mlflow_api20_mlflow_experiments_list(req: GetAp
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Gitlab.GetApiV4ProjectsIdMlMlflowApi20MlflowExperimentsList", method: "GitLabMlops/GetApiV4ProjectsIdMlMlflowApi20MlflowExperimentsList", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/projects/{id}/ml/mlflow/api/2.0/mlflow/experiments/list")), ("gitlab.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("max_results", distilled.told(req.max_results)), ("page_token", distilled.told(req.page_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => distilled.json_body<APIEntitiesMlMlflowListExperiment>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -146,6 +152,7 @@ pub fn get_api_v4_projects_id_ml_mlflow_api20_mlflow_metrics_get_history(req: Ge
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Gitlab.GetApiV4ProjectsIdMlMlflowApi20MlflowMetricsGetHistory", method: "GitLabMlops/GetApiV4ProjectsIdMlMlflowApi20MlflowMetricsGetHistory", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/projects/{id}/ml/mlflow/api/2.0/mlflow/metrics/get-history")), ("gitlab.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("run_id", distilled.to_value(req.run_id)), ("metric_key", distilled.to_value(req.metric_key)), ("max_results", distilled.told(req.max_results)), ("page_token", distilled.told(req.page_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => distilled.json_body<APIEntitiesMlMlflowGetMetricHistory>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -165,6 +172,7 @@ pub fn get_api_v4_projects_id_ml_mlflow_api20_mlflow_model_versions_get(req: Get
     distilled.push_query(mut target, "version", req.version)
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Gitlab.GetApiV4ProjectsIdMlMlflowApi20MlflowModelVersionsGet", method: "GitLabMlops/GetApiV4ProjectsIdMlMlflowApi20MlflowModelVersionsGet", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/projects/{id}/ml/mlflow/api/2.0/mlflow/model-versions/get")), ("gitlab.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("name", distilled.to_value(req.name)), ("version", distilled.to_value(req.version))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => distilled.json_body<APIEntitiesMlMlflowGetModelVersion>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -185,6 +193,7 @@ pub fn get_api_v4_projects_id_ml_mlflow_api20_mlflow_model_versions_get_download
     distilled.push_query(mut target, "version", "${req.version}")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Gitlab.GetApiV4ProjectsIdMlMlflowApi20MlflowModelVersionsGetDownloadUri", method: "GitLabMlops/GetApiV4ProjectsIdMlMlflowApi20MlflowModelVersionsGetDownloadUri", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/projects/{id}/ml/mlflow/api/2.0/mlflow/model-versions/get-download-uri")), ("gitlab.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("name", distilled.to_value(req.name)), ("version", distilled.to_value(req.version))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => distilled.json_body<APIEntitiesMlMlflowGetDownload>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -208,6 +217,7 @@ pub fn get_api_v4_projects_id_ml_mlflow_api20_mlflow_registered_models_alias(req
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Gitlab.GetApiV4ProjectsIdMlMlflowApi20MlflowRegisteredModelsAlias", method: "GitLabMlops/GetApiV4ProjectsIdMlMlflowApi20MlflowRegisteredModelsAlias", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/projects/{id}/ml/mlflow/api/2.0/mlflow/registered-models/alias")), ("gitlab.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("name", distilled.told(req.name)), ("alias", distilled.told(req.alias))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => distilled.json_body<APIEntitiesMlMlflowGetModelVersion>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -228,6 +238,7 @@ pub fn get_api_v4_projects_id_ml_mlflow_api20_mlflow_registered_models_get(req: 
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Gitlab.GetApiV4ProjectsIdMlMlflowApi20MlflowRegisteredModelsGet", method: "GitLabMlops/GetApiV4ProjectsIdMlMlflowApi20MlflowRegisteredModelsGet", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/projects/{id}/ml/mlflow/api/2.0/mlflow/registered-models/get")), ("gitlab.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("name", distilled.told(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => distilled.json_body<APIEntitiesMlMlflowGetRegisteredModel>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -257,6 +268,7 @@ pub fn get_api_v4_projects_id_ml_mlflow_api20_mlflow_registered_models_search(re
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Gitlab.GetApiV4ProjectsIdMlMlflowApi20MlflowRegisteredModelsSearch", method: "GitLabMlops/GetApiV4ProjectsIdMlMlflowApi20MlflowRegisteredModelsSearch", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/projects/{id}/ml/mlflow/api/2.0/mlflow/registered-models/search")), ("gitlab.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("filter", distilled.told(req.filter)), ("max_results", distilled.told(req.max_results)), ("order_by", distilled.told(req.order_by)), ("page_token", distilled.told(req.page_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => distilled.json_body<APIEntitiesMlMlflowListRegisteredModels>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -278,6 +290,7 @@ pub fn get_api_v4_projects_id_ml_mlflow_api20_mlflow_runs_get(req: GetApiV4Proje
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Gitlab.GetApiV4ProjectsIdMlMlflowApi20MlflowRunsGet", method: "GitLabMlops/GetApiV4ProjectsIdMlMlflowApi20MlflowRunsGet", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/projects/{id}/ml/mlflow/api/2.0/mlflow/runs/get")), ("gitlab.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("run_id", distilled.to_value(req.run_id)), ("run_uuid", distilled.told(req.run_uuid))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => distilled.json_body<APIEntitiesMlMlflowGetRun>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -302,6 +315,7 @@ pub fn patch_api_v4_projects_id_ml_mlflow_api20_mlflow_model_versions_update(req
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Gitlab.PatchApiV4ProjectsIdMlMlflowApi20MlflowModelVersionsUpdate", method: "GitLabMlops/PatchApiV4ProjectsIdMlMlflowApi20MlflowModelVersionsUpdate", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/projects/{id}/ml/mlflow/api/2.0/mlflow/model-versions/update")), ("gitlab.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => distilled.json_body<APIEntitiesMlMlflowGetModelVersion>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -326,6 +340,7 @@ pub fn patch_api_v4_projects_id_ml_mlflow_api20_mlflow_registered_models_update(
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Gitlab.PatchApiV4ProjectsIdMlMlflowApi20MlflowRegisteredModelsUpdate", method: "GitLabMlops/PatchApiV4ProjectsIdMlMlflowApi20MlflowRegisteredModelsUpdate", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/projects/{id}/ml/mlflow/api/2.0/mlflow/registered-models/update")), ("gitlab.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => distilled.json_body<APIEntitiesMlMlflowGetRegisteredModel>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -350,6 +365,7 @@ pub fn post_api_v4_projects_id_ml_mlflow_api20_mlflow_experiments_create(req: Po
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Gitlab.PostApiV4ProjectsIdMlMlflowApi20MlflowExperimentsCreate", method: "GitLabMlops/PostApiV4ProjectsIdMlMlflowApi20MlflowExperimentsCreate", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/projects/{id}/ml/mlflow/api/2.0/mlflow/experiments/create")), ("gitlab.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => distilled.json_body<APIEntitiesMlMlflowNewExperiment>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -372,6 +388,7 @@ pub fn post_api_v4_projects_id_ml_mlflow_api20_mlflow_experiments_delete(req: Po
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Gitlab.PostApiV4ProjectsIdMlMlflowApi20MlflowExperimentsDelete", method: "GitLabMlops/PostApiV4ProjectsIdMlMlflowApi20MlflowExperimentsDelete", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/projects/{id}/ml/mlflow/api/2.0/mlflow/experiments/delete")), ("gitlab.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -397,6 +414,7 @@ pub fn post_api_v4_projects_id_ml_mlflow_api20_mlflow_experiments_search(req: Po
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Gitlab.PostApiV4ProjectsIdMlMlflowApi20MlflowExperimentsSearch", method: "GitLabMlops/PostApiV4ProjectsIdMlMlflowApi20MlflowExperimentsSearch", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/projects/{id}/ml/mlflow/api/2.0/mlflow/experiments/search")), ("gitlab.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => distilled.json_body<APIEntitiesMlMlflowSearchExperiments>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -422,6 +440,7 @@ pub fn post_api_v4_projects_id_ml_mlflow_api20_mlflow_experiments_set_experiment
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Gitlab.PostApiV4ProjectsIdMlMlflowApi20MlflowExperimentsSetExperimentTag", method: "GitLabMlops/PostApiV4ProjectsIdMlMlflowApi20MlflowExperimentsSetExperimentTag", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/projects/{id}/ml/mlflow/api/2.0/mlflow/experiments/set-experiment-tag")), ("gitlab.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -448,6 +467,7 @@ pub fn post_api_v4_projects_id_ml_mlflow_api20_mlflow_model_versions_create(req:
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Gitlab.PostApiV4ProjectsIdMlMlflowApi20MlflowModelVersionsCreate", method: "GitLabMlops/PostApiV4ProjectsIdMlMlflowApi20MlflowModelVersionsCreate", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/projects/{id}/ml/mlflow/api/2.0/mlflow/model-versions/create")), ("gitlab.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => distilled.json_body<APIEntitiesMlMlflowGetModelVersion>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -473,6 +493,7 @@ pub fn post_api_v4_projects_id_ml_mlflow_api20_mlflow_registered_models_create(r
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Gitlab.PostApiV4ProjectsIdMlMlflowApi20MlflowRegisteredModelsCreate", method: "GitLabMlops/PostApiV4ProjectsIdMlMlflowApi20MlflowRegisteredModelsCreate", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/projects/{id}/ml/mlflow/api/2.0/mlflow/registered-models/create")), ("gitlab.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => distilled.json_body<APIEntitiesMlMlflowGetRegisteredModel>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -496,6 +517,7 @@ pub fn post_api_v4_projects_id_ml_mlflow_api20_mlflow_registered_models_get_late
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Gitlab.PostApiV4ProjectsIdMlMlflowApi20MlflowRegisteredModelsGetLatestVersions", method: "GitLabMlops/PostApiV4ProjectsIdMlMlflowApi20MlflowRegisteredModelsGetLatestVersions", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/projects/{id}/ml/mlflow/api/2.0/mlflow/registered-models/get-latest-versions")), ("gitlab.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => distilled.json_body<APIEntitiesMlMlflowGetLatestVersions>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -523,6 +545,7 @@ pub fn post_api_v4_projects_id_ml_mlflow_api20_mlflow_runs_create(req: PostApiV4
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Gitlab.PostApiV4ProjectsIdMlMlflowApi20MlflowRunsCreate", method: "GitLabMlops/PostApiV4ProjectsIdMlMlflowApi20MlflowRunsCreate", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/projects/{id}/ml/mlflow/api/2.0/mlflow/runs/create")), ("gitlab.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => distilled.json_body<APIEntitiesMlMlflowGetRun>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -545,6 +568,7 @@ pub fn post_api_v4_projects_id_ml_mlflow_api20_mlflow_runs_delete(req: PostApiV4
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Gitlab.PostApiV4ProjectsIdMlMlflowApi20MlflowRunsDelete", method: "GitLabMlops/PostApiV4ProjectsIdMlMlflowApi20MlflowRunsDelete", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/projects/{id}/ml/mlflow/api/2.0/mlflow/runs/delete")), ("gitlab.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -570,6 +594,7 @@ pub fn post_api_v4_projects_id_ml_mlflow_api20_mlflow_runs_log_batch(req: PostAp
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Gitlab.PostApiV4ProjectsIdMlMlflowApi20MlflowRunsLogBatch", method: "GitLabMlops/PostApiV4ProjectsIdMlMlflowApi20MlflowRunsLogBatch", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/projects/{id}/ml/mlflow/api/2.0/mlflow/runs/log-batch")), ("gitlab.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -596,6 +621,7 @@ pub fn post_api_v4_projects_id_ml_mlflow_api20_mlflow_runs_log_metric(req: PostA
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Gitlab.PostApiV4ProjectsIdMlMlflowApi20MlflowRunsLogMetric", method: "GitLabMlops/PostApiV4ProjectsIdMlMlflowApi20MlflowRunsLogMetric", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/projects/{id}/ml/mlflow/api/2.0/mlflow/runs/log-metric")), ("gitlab.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -620,6 +646,7 @@ pub fn post_api_v4_projects_id_ml_mlflow_api20_mlflow_runs_log_parameter(req: Po
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Gitlab.PostApiV4ProjectsIdMlMlflowApi20MlflowRunsLogParameter", method: "GitLabMlops/PostApiV4ProjectsIdMlMlflowApi20MlflowRunsLogParameter", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/projects/{id}/ml/mlflow/api/2.0/mlflow/runs/log-parameter")), ("gitlab.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -647,6 +674,7 @@ pub fn post_api_v4_projects_id_ml_mlflow_api20_mlflow_runs_search(req: PostApiV4
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Gitlab.PostApiV4ProjectsIdMlMlflowApi20MlflowRunsSearch", method: "GitLabMlops/PostApiV4ProjectsIdMlMlflowApi20MlflowRunsSearch", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/projects/{id}/ml/mlflow/api/2.0/mlflow/runs/search")), ("gitlab.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => distilled.json_body<APIEntitiesMlMlflowSearchRuns>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -671,6 +699,7 @@ pub fn post_api_v4_projects_id_ml_mlflow_api20_mlflow_runs_set_tag(req: PostApiV
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Gitlab.PostApiV4ProjectsIdMlMlflowApi20MlflowRunsSetTag", method: "GitLabMlops/PostApiV4ProjectsIdMlMlflowApi20MlflowRunsSetTag", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/projects/{id}/ml/mlflow/api/2.0/mlflow/runs/set-tag")), ("gitlab.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -696,6 +725,7 @@ pub fn post_api_v4_projects_id_ml_mlflow_api20_mlflow_runs_update(req: PostApiV4
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Gitlab.PostApiV4ProjectsIdMlMlflowApi20MlflowRunsUpdate", method: "GitLabMlops/PostApiV4ProjectsIdMlMlflowApi20MlflowRunsUpdate", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/projects/{id}/ml/mlflow/api/2.0/mlflow/runs/update")), ("gitlab.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => distilled.json_body<APIEntitiesMlMlflowUpdateRun>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)

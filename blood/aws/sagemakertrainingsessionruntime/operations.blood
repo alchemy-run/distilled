@@ -42,6 +42,7 @@ pub fn execute_sampling_operation(req: ExecuteSamplingOperationInput) -> Execute
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "SageMakerTrainingSessionRuntime.ExecuteSamplingOperation", method: "SageMakerTrainingSessionRuntime/ExecuteSamplingOperation", system: "aws-api", attributes: [("url.template", .Str("/v1/training-sessions/{trainingSessionName}/sampling-operations"))] })
+    if distilled.Telemetry.verbose() { op.tell([("trainingSessionName", distilled.to_value(req.training_session_name))], ["prompt"], [], []) }
     match move distilled.execute(op, to, call, { f => execute_sampling_operation_match(f) }, { res, mode => distilled.json_body<ExecuteSamplingOperationOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -93,6 +94,7 @@ pub fn execute_training_operation(req: ExecuteTrainingOperationInput) -> Execute
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "SageMakerTrainingSessionRuntime.ExecuteTrainingOperation", method: "SageMakerTrainingSessionRuntime/ExecuteTrainingOperation", system: "aws-api", attributes: [("url.template", .Str("/v1/training-sessions/{trainingSessionName}/operations"))] })
+    if distilled.Telemetry.verbose() { op.tell([("trainingSessionName", distilled.to_value(req.training_session_name))], ["datumList"], [], []) }
     match move distilled.execute(op, to, call, { f => execute_training_operation_match(f) }, { res, mode => distilled.json_body<ExecuteTrainingOperationOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -131,6 +133,7 @@ pub fn get_sampling_operation_result(req: GetSamplingOperationResultInput) -> Ge
     distilled.push_label(mut target, "operationId", req.operation_id)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "SageMakerTrainingSessionRuntime.GetSamplingOperationResult", method: "SageMakerTrainingSessionRuntime/GetSamplingOperationResult", system: "aws-api", attributes: [("url.template", .Str("/v1/training-sessions/{trainingSessionName}/sampling-operations/{operationId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("trainingSessionName", distilled.to_value(req.training_session_name)), ("operationId", distilled.to_value(req.operation_id))], [], ["sample"], []) }
     match move distilled.execute(op, to, call, { f => get_sampling_operation_result_match(f) }, { res, mode => distilled.json_body<GetSamplingOperationResultOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -168,6 +171,7 @@ pub fn get_training_operation_result(req: GetTrainingOperationResultInput) -> Ge
     distilled.push_label(mut target, "operationId", req.operation_id)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "SageMakerTrainingSessionRuntime.GetTrainingOperationResult", method: "SageMakerTrainingSessionRuntime/GetTrainingOperationResult", system: "aws-api", attributes: [("url.template", .Str("/v1/training-sessions/{trainingSessionName}/operations/{operationId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("trainingSessionName", distilled.to_value(req.training_session_name)), ("operationId", distilled.to_value(req.operation_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_training_operation_result_match(f) }, { res, mode => distilled.json_body<GetTrainingOperationResultOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -223,6 +227,7 @@ pub fn sample_training_session(req: SampleTrainingSessionInput, f: ([u8]) -> () 
     }
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "SageMakerTrainingSessionRuntime.SampleTrainingSession", method: "SageMakerTrainingSessionRuntime/SampleTrainingSession", system: "aws-api", attributes: [("url.template", .Str("/training-sessions/{trainingSessionName}/sample"))] })
+    if distilled.Telemetry.verbose() { op.tell([("trainingSessionName", distilled.to_value(req.training_session_name)), ("Content-Type", distilled.told(req.content_type)), ("Accept", distilled.told(req.accept)), ("X-Amzn-SageMaker-Model-Package", distilled.told(req.model_package_arn))], ["*"], ["*"], [("Content-Type", "content-type")]) }
     match move distilled.download(op, to, call, { f => sample_training_session_match(f) }, { chunk => f(chunk)? })? {
         .Done(headers) => headers
         .Failed { failure, found } => match found.id {
@@ -279,6 +284,7 @@ pub fn sample_training_session_with_response_stream(req: SampleTrainingSessionWi
     }
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "SageMakerTrainingSessionRuntime.SampleTrainingSessionWithResponseStream", method: "SageMakerTrainingSessionRuntime/SampleTrainingSessionWithResponseStream", system: "aws-api", attributes: [("url.template", .Str("/training-sessions/{trainingSessionName}/sample-with-response-stream"))] })
+    if distilled.Telemetry.verbose() { op.tell([("trainingSessionName", distilled.to_value(req.training_session_name)), ("Content-Type", distilled.told(req.content_type)), ("Accept", distilled.told(req.accept)), ("X-Amzn-SageMaker-Model-Package", distilled.told(req.model_package_arn))], ["*"], ["*"], [("Content-Type", "content-type")]) }
     match move distilled.download(op, to, call, { f => sample_training_session_with_response_stream_match(f) }, { chunk => f(chunk)? })? {
         .Done(headers) => headers
         .Failed { failure, found } => match found.id {

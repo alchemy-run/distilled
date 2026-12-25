@@ -38,6 +38,7 @@ pub fn add_project_services_tenancy_units(req: AddProjectServicesTenancyUnitsReq
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Serviceconsumermanagement.AddProjectServicesTenancyUnits", method: "serviceconsumermanagement/AddProjectServicesTenancyUnits", system: "gcp-api", attributes: [("gcp.client.service", .Str("serviceconsumermanagement")), ("url.template", .Str("v1/{+parent}:addProject")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("parent", distilled.to_value(req.parent))], [], [], []) }
     match move distilled.execute(op, to, call, { f => add_project_services_tenancy_units_match(f) }, { res, mode => distilled.json_body<Operation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -88,6 +89,7 @@ pub fn apply_project_config_services_tenancy_units(req: ApplyProjectConfigServic
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Serviceconsumermanagement.ApplyProjectConfigServicesTenancyUnits", method: "serviceconsumermanagement/ApplyProjectConfigServicesTenancyUnits", system: "gcp-api", attributes: [("gcp.client.service", .Str("serviceconsumermanagement")), ("url.template", .Str("v1/{+name}:applyProjectConfig")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => apply_project_config_services_tenancy_units_match(f) }, { res, mode => distilled.json_body<Operation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -136,6 +138,7 @@ pub fn attach_project_services_tenancy_units(req: AttachProjectServicesTenancyUn
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Serviceconsumermanagement.AttachProjectServicesTenancyUnits", method: "serviceconsumermanagement/AttachProjectServicesTenancyUnits", system: "gcp-api", attributes: [("gcp.client.service", .Str("serviceconsumermanagement")), ("url.template", .Str("v1/{+name}:attachProject")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => attach_project_services_tenancy_units_match(f) }, { res, mode => distilled.json_body<Operation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -180,6 +183,7 @@ pub fn cancel_operations(req: CancelOperationsRequest) -> ()
     let content = if data.len() == 0 { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Serviceconsumermanagement.CancelOperations", method: "serviceconsumermanagement/CancelOperations", system: "gcp-api", attributes: [("gcp.client.service", .Str("serviceconsumermanagement")), ("url.template", .Str("v1/{+name}:cancel")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cancel_operations_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -221,6 +225,7 @@ pub fn create_services_tenancy_units(req: CreateServicesTenancyUnitsRequest) -> 
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Serviceconsumermanagement.CreateServicesTenancyUnits", method: "serviceconsumermanagement/CreateServicesTenancyUnits", system: "gcp-api", attributes: [("gcp.client.service", .Str("serviceconsumermanagement")), ("url.template", .Str("v1/{+parent}/tenancyUnits")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("parent", distilled.to_value(req.parent))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_services_tenancy_units_match(f) }, { res, mode => distilled.json_body<TenancyUnit>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -255,6 +260,7 @@ pub fn delete_operations(req: DeleteOperationsRequest) -> ()
     }
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Serviceconsumermanagement.DeleteOperations", method: "serviceconsumermanagement/DeleteOperations", system: "gcp-api", attributes: [("gcp.client.service", .Str("serviceconsumermanagement")), ("url.template", .Str("v1/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_operations_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -299,6 +305,7 @@ pub fn delete_project_services_tenancy_units(req: DeleteProjectServicesTenancyUn
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Serviceconsumermanagement.DeleteProjectServicesTenancyUnits", method: "serviceconsumermanagement/DeleteProjectServicesTenancyUnits", system: "gcp-api", attributes: [("gcp.client.service", .Str("serviceconsumermanagement")), ("url.template", .Str("v1/{+name}:deleteProject")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_project_services_tenancy_units_match(f) }, { res, mode => distilled.json_body<Operation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -332,6 +339,7 @@ pub fn delete_services_tenancy_units(req: DeleteServicesTenancyUnitsRequest) -> 
     }
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Serviceconsumermanagement.DeleteServicesTenancyUnits", method: "serviceconsumermanagement/DeleteServicesTenancyUnits", system: "gcp-api", attributes: [("gcp.client.service", .Str("serviceconsumermanagement")), ("url.template", .Str("v1/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_services_tenancy_units_match(f) }, { res, mode => distilled.json_body<Operation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -363,6 +371,7 @@ pub fn get_operations(req: GetOperationsRequest) -> Operation
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Serviceconsumermanagement.GetOperations", method: "serviceconsumermanagement/GetOperations", system: "gcp-api", attributes: [("gcp.client.service", .Str("serviceconsumermanagement")), ("url.template", .Str("v1/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_operations_match(f) }, { res, mode => distilled.json_body<Operation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -404,6 +413,7 @@ pub fn list_operations(req: ListOperationsRequest) -> ListOperationsResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Serviceconsumermanagement.ListOperations", method: "serviceconsumermanagement/ListOperations", system: "gcp-api", attributes: [("gcp.client.service", .Str("serviceconsumermanagement")), ("url.template", .Str("v1/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("returnPartialSuccess", distilled.told(req.return_partial_success)), ("filter", distilled.told(req.filter)), ("pageToken", distilled.told(req.page_token)), ("pageSize", distilled.told(req.page_size)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_operations_match(f) }, { res, mode => distilled.json_body<ListOperationsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -461,6 +471,7 @@ pub fn list_services_tenancy_units(req: ListServicesTenancyUnitsRequest) -> List
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Serviceconsumermanagement.ListServicesTenancyUnits", method: "serviceconsumermanagement/ListServicesTenancyUnits", system: "gcp-api", attributes: [("gcp.client.service", .Str("serviceconsumermanagement")), ("url.template", .Str("v1/{+parent}/tenancyUnits")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("pageSize", distilled.told(req.page_size)), ("pageToken", distilled.told(req.page_token)), ("parent", distilled.to_value(req.parent)), ("filter", distilled.told(req.filter))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_services_tenancy_units_match(f) }, { res, mode => distilled.json_body<ListTenancyUnitsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -518,6 +529,7 @@ pub fn remove_project_services_tenancy_units(req: RemoveProjectServicesTenancyUn
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Serviceconsumermanagement.RemoveProjectServicesTenancyUnits", method: "serviceconsumermanagement/RemoveProjectServicesTenancyUnits", system: "gcp-api", attributes: [("gcp.client.service", .Str("serviceconsumermanagement")), ("url.template", .Str("v1/{+name}:removeProject")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => remove_project_services_tenancy_units_match(f) }, { res, mode => distilled.json_body<Operation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -558,6 +570,7 @@ pub fn search_services(req: SearchServicesRequest) -> SearchTenancyUnitsResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Serviceconsumermanagement.SearchServices", method: "serviceconsumermanagement/SearchServices", system: "gcp-api", attributes: [("gcp.client.service", .Str("serviceconsumermanagement")), ("url.template", .Str("v1/{+parent}:search")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("pageSize", distilled.told(req.page_size)), ("query", distilled.told(req.query)), ("parent", distilled.to_value(req.parent)), ("pageToken", distilled.told(req.page_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => search_services_match(f) }, { res, mode => distilled.json_body<SearchTenancyUnitsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -614,6 +627,7 @@ pub fn undelete_project_services_tenancy_units(req: UndeleteProjectServicesTenan
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Serviceconsumermanagement.UndeleteProjectServicesTenancyUnits", method: "serviceconsumermanagement/UndeleteProjectServicesTenancyUnits", system: "gcp-api", attributes: [("gcp.client.service", .Str("serviceconsumermanagement")), ("url.template", .Str("v1/{+name}:undeleteProject")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => undelete_project_services_tenancy_units_match(f) }, { res, mode => distilled.json_body<Operation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

@@ -21,6 +21,7 @@ pub fn list_volume_dir(req: ListVolumeDirRequest) -> Vec<VolumeEntryStat>
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "E2b.ListVolumeDir", method: "VolumeContent/ListVolumeDir", system: "e2b-api", attributes: [("url.template", .Str("/volumecontent/{volumeID}/dir")), ("e2b.volume_id", .Str(req.volume_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("volumeID", distilled.to_value(req.volume_id)), ("path", distilled.to_value(req.path)), ("depth", distilled.told(req.depth))], [], [], []) }
     match move distilled.execute(op, to, call, { f => e2b.api_match(f) }, { res, mode => distilled.json_body<Vec<VolumeEntryStat>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail e2b.api_error(found.id, failure)
@@ -50,6 +51,7 @@ pub fn make_volume_dir(req: MakeVolumeDirRequest) -> VolumeEntryStat
     }
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "E2b.MakeVolumeDir", method: "VolumeContent/MakeVolumeDir", system: "e2b-api", attributes: [("url.template", .Str("/volumecontent/{volumeID}/dir")), ("e2b.volume_id", .Str(req.volume_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("volumeID", distilled.to_value(req.volume_id)), ("path", distilled.to_value(req.path)), ("uid", distilled.told(req.uid)), ("gid", distilled.told(req.gid)), ("mode", distilled.told(req.mode)), ("force", distilled.told(req.force))], [], [], []) }
     match move distilled.execute(op, to, call, { f => e2b.api_match(f) }, { res, mode => distilled.json_body<VolumeEntryStat>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail e2b.api_error(found.id, failure)
@@ -68,6 +70,7 @@ pub fn read_volume_file(req: ReadVolumeFileRequest, f: ([u8]) -> () fails E) -> 
     distilled.push_query(mut target, "path", req.path)
     let call = distilled.Call { method: http.Method.Get, target, accept: "*/*" }
     let op = described(distilled.Operation { name: "E2b.ReadVolumeFile", method: "VolumeContent/ReadVolumeFile", system: "e2b-api", attributes: [("url.template", .Str("/volumecontent/{volumeID}/file")), ("e2b.volume_id", .Str(req.volume_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("volumeID", distilled.to_value(req.volume_id)), ("path", distilled.to_value(req.path))], [], [], [("Content-Type", "content-type")]) }
     match move distilled.download(op, to, call, { f => e2b.api_match(f) }, { chunk => f(chunk)? })? {
         .Done(headers) => headers
         .Failed { failure, found } => fail e2b.api_error(found.id, failure)
@@ -85,6 +88,7 @@ pub fn remove_volume_path(req: RemoveVolumePathRequest) -> ()
     distilled.push_query(mut target, "path", req.path)
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "E2b.RemoveVolumePath", method: "VolumeContent/RemoveVolumePath", system: "e2b-api", attributes: [("url.template", .Str("/volumecontent/{volumeID}/path")), ("e2b.volume_id", .Str(req.volume_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("volumeID", distilled.to_value(req.volume_id)), ("path", distilled.to_value(req.path))], [], [], []) }
     match move distilled.execute(op, to, call, { f => e2b.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail e2b.api_error(found.id, failure)
@@ -102,6 +106,7 @@ pub fn stat_volume_path(req: StatVolumePathRequest) -> VolumeEntryStat
     distilled.push_query(mut target, "path", req.path)
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "E2b.StatVolumePath", method: "VolumeContent/StatVolumePath", system: "e2b-api", attributes: [("url.template", .Str("/volumecontent/{volumeID}/path")), ("e2b.volume_id", .Str(req.volume_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("volumeID", distilled.to_value(req.volume_id)), ("path", distilled.to_value(req.path))], [], [], []) }
     match move distilled.execute(op, to, call, { f => e2b.api_match(f) }, { res, mode => distilled.json_body<VolumeEntryStat>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail e2b.api_error(found.id, failure)
@@ -127,6 +132,7 @@ pub fn update_volume_path(req: UpdateVolumePathRequest) -> VolumeEntryStat
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "E2b.UpdateVolumePath", method: "VolumeContent/UpdateVolumePath", system: "e2b-api", attributes: [("url.template", .Str("/volumecontent/{volumeID}/path")), ("e2b.volume_id", .Str(req.volume_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("volumeID", distilled.to_value(req.volume_id)), ("path", distilled.to_value(req.path))], [], [], []) }
     match move distilled.execute(op, to, call, { f => e2b.api_match(f) }, { res, mode => distilled.json_body<VolumeEntryStat>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail e2b.api_error(found.id, failure)
@@ -161,6 +167,7 @@ pub fn write_volume_file(req: WriteVolumeFileRequest) -> VolumeEntryStat
     headers.push(("Content-Type", "application/octet-stream"))
     let call = distilled.Call { method: http.Method.Put, target, headers, body: content }
     let op = described(distilled.Operation { name: "E2b.WriteVolumeFile", method: "VolumeContent/WriteVolumeFile", system: "e2b-api", attributes: [("url.template", .Str("/volumecontent/{volumeID}/file")), ("e2b.volume_id", .Str(req.volume_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("volumeID", distilled.to_value(req.volume_id)), ("path", distilled.to_value(req.path)), ("uid", distilled.told(req.uid)), ("gid", distilled.told(req.gid)), ("mode", distilled.told(req.mode)), ("force", distilled.told(req.force))], [], [], []) }
     match move distilled.execute(op, to, call, { f => e2b.api_match(f) }, { res, mode => distilled.json_body<VolumeEntryStat>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail e2b.api_error(found.id, failure)

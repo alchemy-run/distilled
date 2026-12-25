@@ -30,6 +30,7 @@ pub fn connect_sandbox(req: ConnectSandboxRequest) -> Sandbox
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "E2b.ConnectSandbox", method: "Sandboxes/ConnectSandbox", system: "e2b-api", attributes: [("url.template", .Str("/v2/sandboxes/{sandboxID}/connect")), ("e2b.sandbox_id", .Str(req.sandbox_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("sandboxID", distilled.to_value(req.sandbox_id))], [], ["envdAccessToken", "trafficAccessToken"], []) }
     match move distilled.execute(op, to, call, { f => e2b.api_match(f) }, { res, mode => distilled.json_body<Sandbox>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail e2b.api_error(found.id, failure)
@@ -65,6 +66,7 @@ pub fn create_sandbox(req: CreateSandboxRequest) -> Sandbox
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "E2b.CreateSandbox", method: "Sandboxes/CreateSandbox", system: "e2b-api", attributes: [("url.template", .Str("/v2/sandboxes"))] })
+    if distilled.Telemetry.verbose() { op.tell([], ["password"], ["envdAccessToken", "trafficAccessToken"], []) }
     match move distilled.execute(op, to, call, { f => e2b.api_match(f) }, { res, mode => distilled.json_body<Sandbox>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail e2b.api_error(found.id, failure)
@@ -89,6 +91,7 @@ pub fn create_sandbox_snapshot(req: CreateSandboxSnapshotRequest) -> SnapshotInf
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "E2b.CreateSandboxSnapshot", method: "Sandboxes/CreateSandboxSnapshot", system: "e2b-api", attributes: [("url.template", .Str("/sandboxes/{sandboxID}/snapshots")), ("e2b.sandbox_id", .Str(req.sandbox_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("sandboxID", distilled.to_value(req.sandbox_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => e2b.api_match(f) }, { res, mode => distilled.json_body<SnapshotInfo>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail e2b.api_error(found.id, failure)
@@ -104,6 +107,7 @@ pub fn delete_sandbox(req: DeleteSandboxRequest) -> ()
     distilled.push_label(mut target, "sandboxID", req.sandbox_id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "E2b.DeleteSandbox", method: "Sandboxes/DeleteSandbox", system: "e2b-api", attributes: [("url.template", .Str("/sandboxes/{sandboxID}")), ("e2b.sandbox_id", .Str(req.sandbox_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("sandboxID", distilled.to_value(req.sandbox_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => e2b.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail e2b.api_error(found.id, failure)
@@ -131,6 +135,7 @@ pub fn fork_sandbox(req: ForkSandboxRequest) -> Vec<SandboxForkResult>
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "E2b.ForkSandbox", method: "Sandboxes/ForkSandbox", system: "e2b-api", attributes: [("url.template", .Str("/sandboxes/{sandboxID}/fork")), ("e2b.sandbox_id", .Str(req.sandbox_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("sandboxID", distilled.to_value(req.sandbox_id))], [], ["envdAccessToken", "trafficAccessToken"], []) }
     match move distilled.execute(op, to, call, { f => e2b.api_match(f) }, { res, mode => distilled.json_body<Vec<SandboxForkResult>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail e2b.api_error(found.id, failure)
@@ -146,6 +151,7 @@ pub fn get_sandbox(req: GetSandboxRequest) -> SandboxDetail
     distilled.push_label(mut target, "sandboxID", req.sandbox_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "E2b.GetSandbox", method: "Sandboxes/GetSandbox", system: "e2b-api", attributes: [("url.template", .Str("/sandboxes/{sandboxID}")), ("e2b.sandbox_id", .Str(req.sandbox_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("sandboxID", distilled.to_value(req.sandbox_id))], [], ["envdAccessToken", "password"], []) }
     match move distilled.execute(op, to, call, { f => e2b.api_match(f) }, { res, mode => distilled.json_body<SandboxDetail>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail e2b.api_error(found.id, failure)
@@ -190,6 +196,7 @@ pub fn list_sandboxes(req: ListSandboxesRequest) -> ListSandboxesResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "E2b.ListSandboxes", method: "Sandboxes/ListSandboxes", system: "e2b-api", attributes: [("url.template", .Str("/v2/sandboxes"))] })
+    if distilled.Telemetry.verbose() { op.tell([("metadata", distilled.told(req.metadata)), ("state", distilled.told(req.state)), ("order", distilled.told(req.order)), ("startedAfter", distilled.told(req.started_after)), ("template", distilled.told(req.template)), ("nextToken", distilled.told(req.next_token)), ("limit", distilled.told(req.limit))], [], [], [("X-Next-Token", "x-next-token")]) }
     match move distilled.execute(op, to, call, { f => e2b.api_match(f) }, { res, mode => list_sandboxes_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail e2b.api_error(found.id, failure)
@@ -241,6 +248,7 @@ pub fn list_sandboxes_metrics(req: ListSandboxesMetricsRequest) -> SandboxesWith
     if parts.len() > 0 { distilled.push_query(mut target, "sandbox_ids", std.text.join(parts, ",")) }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "E2b.ListSandboxesMetrics", method: "Sandboxes/ListSandboxesMetrics", system: "e2b-api", attributes: [("url.template", .Str("/sandboxes/metrics"))] })
+    if distilled.Telemetry.verbose() { op.tell([("sandbox_ids", distilled.to_value(req.sandbox_ids))], [], [], []) }
     match move distilled.execute(op, to, call, { f => e2b.api_match(f) }, { res, mode => distilled.json_body<SandboxesWithMetrics>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail e2b.api_error(found.id, failure)
@@ -272,6 +280,7 @@ pub fn list_sandbox_logs(req: ListSandboxLogsRequest) -> SandboxLogsV2Response
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "E2b.ListSandboxLogs", method: "Sandboxes/ListSandboxLogs", system: "e2b-api", attributes: [("url.template", .Str("/v2/sandboxes/{sandboxID}/logs")), ("e2b.sandbox_id", .Str(req.sandbox_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("sandboxID", distilled.to_value(req.sandbox_id)), ("cursor", distilled.told(req.cursor)), ("limit", distilled.told(req.limit)), ("direction", distilled.told(req.direction)), ("level", distilled.told(req.level)), ("search", distilled.told(req.search))], [], [], []) }
     match move distilled.execute(op, to, call, { f => e2b.api_match(f) }, { res, mode => distilled.json_body<SandboxLogsV2Response>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail e2b.api_error(found.id, failure)
@@ -294,6 +303,7 @@ pub fn list_sandbox_metrics(req: ListSandboxMetricsRequest) -> Vec<SandboxMetric
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "E2b.ListSandboxMetrics", method: "Sandboxes/ListSandboxMetrics", system: "e2b-api", attributes: [("url.template", .Str("/sandboxes/{sandboxID}/metrics")), ("e2b.sandbox_id", .Str(req.sandbox_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("sandboxID", distilled.to_value(req.sandbox_id)), ("start", distilled.told(req.start)), ("end", distilled.told(req.end))], [], [], []) }
     match move distilled.execute(op, to, call, { f => e2b.api_match(f) }, { res, mode => distilled.json_body<Vec<SandboxMetric>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail e2b.api_error(found.id, failure)
@@ -319,6 +329,7 @@ pub fn pause_sandbox(req: PauseSandboxRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "E2b.PauseSandbox", method: "Sandboxes/PauseSandbox", system: "e2b-api", attributes: [("url.template", .Str("/sandboxes/{sandboxID}/pause")), ("e2b.sandbox_id", .Str(req.sandbox_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("sandboxID", distilled.to_value(req.sandbox_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => e2b.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail e2b.api_error(found.id, failure)
@@ -344,6 +355,7 @@ pub fn put_sandbox_paused_retention(req: PutSandboxPausedRetentionRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "E2b.PutSandboxPausedRetention", method: "Sandboxes/PutSandboxPausedRetention", system: "e2b-api", attributes: [("url.template", .Str("/sandboxes/{sandboxID}/paused-retention")), ("e2b.sandbox_id", .Str(req.sandbox_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("sandboxID", distilled.to_value(req.sandbox_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => e2b.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail e2b.api_error(found.id, failure)
@@ -366,6 +378,7 @@ pub fn refresh_sandbox(req: RefreshSandboxRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "E2b.RefreshSandbox", method: "Sandboxes/RefreshSandbox", system: "e2b-api", attributes: [("url.template", .Str("/sandboxes/{sandboxID}/refreshes")), ("e2b.sandbox_id", .Str(req.sandbox_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("sandboxID", distilled.to_value(req.sandbox_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => e2b.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail e2b.api_error(found.id, failure)
@@ -390,6 +403,7 @@ pub fn set_sandbox_timeout(req: SetSandboxTimeoutRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "E2b.SetSandboxTimeout", method: "Sandboxes/SetSandboxTimeout", system: "e2b-api", attributes: [("url.template", .Str("/sandboxes/{sandboxID}/timeout")), ("e2b.sandbox_id", .Str(req.sandbox_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("sandboxID", distilled.to_value(req.sandbox_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => e2b.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail e2b.api_error(found.id, failure)
@@ -418,6 +432,7 @@ pub fn update_sandbox_network(req: UpdateSandboxNetworkRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "E2b.UpdateSandboxNetwork", method: "Sandboxes/UpdateSandboxNetwork", system: "e2b-api", attributes: [("url.template", .Str("/sandboxes/{sandboxID}/network")), ("e2b.sandbox_id", .Str(req.sandbox_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("sandboxID", distilled.to_value(req.sandbox_id))], ["password"], [], []) }
     match move distilled.execute(op, to, call, { f => e2b.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail e2b.api_error(found.id, failure)

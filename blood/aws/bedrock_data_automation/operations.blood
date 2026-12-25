@@ -42,6 +42,7 @@ pub fn copy_blueprint_stage(req: CopyBlueprintStageRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "BedrockDataAutomation.CopyBlueprintStage", method: "BedrockDataAutomation/CopyBlueprintStage", system: "aws-api", attributes: [("url.template", .Str("/blueprints/{blueprintArn}/copy-stage"))] })
+    if distilled.Telemetry.verbose() { op.tell([("blueprintArn", distilled.to_value(req.blueprint_arn))], [], [], []) }
     match move distilled.execute(op, to, call, { f => copy_blueprint_stage_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -93,6 +94,7 @@ pub fn create_blueprint(req: CreateBlueprintRequest) -> CreateBlueprintResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "BedrockDataAutomation.CreateBlueprint", method: "BedrockDataAutomation/CreateBlueprint", system: "aws-api", attributes: [("url.template", .Str("/blueprints/"))] })
+    if distilled.Telemetry.verbose() { op.tell([], ["blueprintName", "schema"], ["blueprintName", "schema"], []) }
     match move distilled.execute(op, to, call, { f => create_blueprint_match(f) }, { res, mode => distilled.json_body<CreateBlueprintResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -141,6 +143,7 @@ pub fn create_blueprint_version(req: CreateBlueprintVersionRequest) -> CreateBlu
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "BedrockDataAutomation.CreateBlueprintVersion", method: "BedrockDataAutomation/CreateBlueprintVersion", system: "aws-api", attributes: [("url.template", .Str("/blueprints/{blueprintArn}/versions/"))] })
+    if distilled.Telemetry.verbose() { op.tell([("blueprintArn", distilled.to_value(req.blueprint_arn))], [], ["blueprintName", "schema"], []) }
     match move distilled.execute(op, to, call, { f => create_blueprint_version_match(f) }, { res, mode => distilled.json_body<CreateBlueprintVersionResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -191,6 +194,7 @@ pub fn create_data_automation_library(req: CreateDataAutomationLibraryRequest) -
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "BedrockDataAutomation.CreateDataAutomationLibrary", method: "BedrockDataAutomation/CreateDataAutomationLibrary", system: "aws-api", attributes: [("url.template", .Str("/data-automation-libraries/"))] })
+    if distilled.Telemetry.verbose() { op.tell([], ["libraryDescription", "libraryName"], [], []) }
     match move distilled.execute(op, to, call, { f => create_data_automation_library_match(f) }, { res, mode => distilled.json_body<CreateDataAutomationLibraryResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -247,6 +251,7 @@ pub fn create_data_automation_project(req: CreateDataAutomationProjectRequest) -
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "BedrockDataAutomation.CreateDataAutomationProject", method: "BedrockDataAutomation/CreateDataAutomationProject", system: "aws-api", attributes: [("url.template", .Str("/data-automation-projects/"))] })
+    if distilled.Telemetry.verbose() { op.tell([], ["projectDescription", "projectName"], [], []) }
     match move distilled.execute(op, to, call, { f => create_data_automation_project_match(f) }, { res, mode => distilled.json_body<CreateDataAutomationProjectResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -289,6 +294,7 @@ pub fn delete_blueprint(req: DeleteBlueprintRequest) -> ()
     }
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "BedrockDataAutomation.DeleteBlueprint", method: "BedrockDataAutomation/DeleteBlueprint", system: "aws-api", attributes: [("url.template", .Str("/blueprints/{blueprintArn}/"))] })
+    if distilled.Telemetry.verbose() { op.tell([("blueprintArn", distilled.to_value(req.blueprint_arn)), ("blueprintVersion", distilled.told(req.blueprint_version))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_blueprint_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -330,6 +336,7 @@ pub fn delete_data_automation_library(req: DeleteDataAutomationLibraryRequest) -
     target.push("/")
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "BedrockDataAutomation.DeleteDataAutomationLibrary", method: "BedrockDataAutomation/DeleteDataAutomationLibrary", system: "aws-api", attributes: [("url.template", .Str("/data-automation-libraries/{libraryArn}/"))] })
+    if distilled.Telemetry.verbose() { op.tell([("libraryArn", distilled.to_value(req.library_arn))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_data_automation_library_match(f) }, { res, mode => distilled.json_body<DeleteDataAutomationLibraryResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -370,6 +377,7 @@ pub fn delete_data_automation_project(req: DeleteDataAutomationProjectRequest) -
     target.push("/")
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "BedrockDataAutomation.DeleteDataAutomationProject", method: "BedrockDataAutomation/DeleteDataAutomationProject", system: "aws-api", attributes: [("url.template", .Str("/data-automation-projects/{projectArn}/"))] })
+    if distilled.Telemetry.verbose() { op.tell([("projectArn", distilled.to_value(req.project_arn))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_data_automation_project_match(f) }, { res, mode => distilled.json_body<DeleteDataAutomationProjectResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -415,6 +423,7 @@ pub fn get_blueprint(req: GetBlueprintRequest) -> GetBlueprintResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "BedrockDataAutomation.GetBlueprint", method: "BedrockDataAutomation/GetBlueprint", system: "aws-api", attributes: [("url.template", .Str("/blueprints/{blueprintArn}/"))] })
+    if distilled.Telemetry.verbose() { op.tell([("blueprintArn", distilled.to_value(req.blueprint_arn))], [], ["blueprintName", "schema"], []) }
     match move distilled.execute(op, to, call, { f => get_blueprint_match(f) }, { res, mode => distilled.json_body<GetBlueprintResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -452,6 +461,7 @@ pub fn get_blueprint_optimization_status(req: GetBlueprintOptimizationStatusRequ
     distilled.push_label(mut target, "invocationArn", req.invocation_arn)?
     let call = distilled.Call { method: http.Method.Post, target, accept: "" }
     let op = described(distilled.Operation { name: "BedrockDataAutomation.GetBlueprintOptimizationStatus", method: "BedrockDataAutomation/GetBlueprintOptimizationStatus", system: "aws-api", attributes: [("url.template", .Str("/getBlueprintOptimizationStatus/{invocationArn}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("invocationArn", distilled.to_value(req.invocation_arn))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_blueprint_optimization_status_match(f) }, { res, mode => distilled.json_body<GetBlueprintOptimizationStatusResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -490,6 +500,7 @@ pub fn get_data_automation_library(req: GetDataAutomationLibraryRequest) -> GetD
     target.push("/")
     let call = distilled.Call { method: http.Method.Post, target, accept: "" }
     let op = described(distilled.Operation { name: "BedrockDataAutomation.GetDataAutomationLibrary", method: "BedrockDataAutomation/GetDataAutomationLibrary", system: "aws-api", attributes: [("url.template", .Str("/data-automation-libraries/{libraryArn}/"))] })
+    if distilled.Telemetry.verbose() { op.tell([("libraryArn", distilled.to_value(req.library_arn))], [], ["libraryDescription", "libraryName"], []) }
     match move distilled.execute(op, to, call, { f => get_data_automation_library_match(f) }, { res, mode => distilled.json_body<GetDataAutomationLibraryResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -531,6 +542,7 @@ pub fn get_data_automation_library_entity(req: GetDataAutomationLibraryEntityReq
     distilled.push_label(mut target, "entityId", req.entity_id)?
     let call = distilled.Call { method: http.Method.Post, target, accept: "" }
     let op = described(distilled.Operation { name: "BedrockDataAutomation.GetDataAutomationLibraryEntity", method: "BedrockDataAutomation/GetDataAutomationLibraryEntity", system: "aws-api", attributes: [("url.template", .Str("/data-automation-libraries/{libraryArn}/entityType/{entityType}/entities/{entityId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("libraryArn", distilled.to_value(req.library_arn)), ("entityType", distilled.to_value(req.entity_type)), ("entityId", distilled.to_value(req.entity_id))], [], ["description", "displayAsText", "text"], []) }
     match move distilled.execute(op, to, call, { f => get_data_automation_library_entity_match(f) }, { res, mode => distilled.json_body<GetDataAutomationLibraryEntityResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -570,6 +582,7 @@ pub fn get_data_automation_library_ingestion_job(req: GetDataAutomationLibraryIn
     distilled.push_label(mut target, "jobArn", req.job_arn)?
     let call = distilled.Call { method: http.Method.Post, target, accept: "" }
     let op = described(distilled.Operation { name: "BedrockDataAutomation.GetDataAutomationLibraryIngestionJob", method: "BedrockDataAutomation/GetDataAutomationLibraryIngestionJob", system: "aws-api", attributes: [("url.template", .Str("/data-automation-libraries/{libraryArn}/library-ingestion-jobs/{jobArn}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("libraryArn", distilled.to_value(req.library_arn)), ("jobArn", distilled.to_value(req.job_arn))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_data_automation_library_ingestion_job_match(f) }, { res, mode => distilled.json_body<GetDataAutomationLibraryIngestionJobResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -614,6 +627,7 @@ pub fn get_data_automation_project(req: GetDataAutomationProjectRequest) -> GetD
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "BedrockDataAutomation.GetDataAutomationProject", method: "BedrockDataAutomation/GetDataAutomationProject", system: "aws-api", attributes: [("url.template", .Str("/data-automation-projects/{projectArn}/"))] })
+    if distilled.Telemetry.verbose() { op.tell([("projectArn", distilled.to_value(req.project_arn))], [], ["projectDescription", "projectName"], []) }
     match move distilled.execute(op, to, call, { f => get_data_automation_project_match(f) }, { res, mode => distilled.json_body<GetDataAutomationProjectResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -663,6 +677,7 @@ pub fn invoke_blueprint_optimization_async(req: InvokeBlueprintOptimizationAsync
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "BedrockDataAutomation.InvokeBlueprintOptimizationAsync", method: "BedrockDataAutomation/InvokeBlueprintOptimizationAsync", system: "aws-api", attributes: [("url.template", .Str("/invokeBlueprintOptimizationAsync"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => invoke_blueprint_optimization_async_match(f) }, { res, mode => distilled.json_body<InvokeBlueprintOptimizationAsyncResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -719,6 +734,7 @@ pub fn invoke_data_automation_library_ingestion_job(req: InvokeDataAutomationLib
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "BedrockDataAutomation.InvokeDataAutomationLibraryIngestionJob", method: "BedrockDataAutomation/InvokeDataAutomationLibraryIngestionJob", system: "aws-api", attributes: [("url.template", .Str("/data-automation-libraries/{libraryArn}/library-ingestion-jobs/"))] })
+    if distilled.Telemetry.verbose() { op.tell([("libraryArn", distilled.to_value(req.library_arn))], ["description", "displayAsText", "text"], [], []) }
     match move distilled.execute(op, to, call, { f => invoke_data_automation_library_ingestion_job_match(f) }, { res, mode => distilled.json_body<InvokeDataAutomationLibraryIngestionJobResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -768,6 +784,7 @@ pub fn list_blueprints(req: ListBlueprintsRequest) -> ListBlueprintsResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "BedrockDataAutomation.ListBlueprints", method: "BedrockDataAutomation/ListBlueprints", system: "aws-api", attributes: [("url.template", .Str("/blueprints/"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], ["blueprintName"], []) }
     match move distilled.execute(op, to, call, { f => list_blueprints_match(f) }, { res, mode => distilled.json_body<ListBlueprintsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -844,6 +861,7 @@ pub fn list_data_automation_libraries(req: ListDataAutomationLibrariesRequest) -
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "BedrockDataAutomation.ListDataAutomationLibraries", method: "BedrockDataAutomation/ListDataAutomationLibraries", system: "aws-api", attributes: [("url.template", .Str("/data-automation-libraries/"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], ["libraryName"], []) }
     match move distilled.execute(op, to, call, { f => list_data_automation_libraries_match(f) }, { res, mode => distilled.json_body<ListDataAutomationLibrariesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -924,6 +942,7 @@ pub fn list_data_automation_library_entities(req: ListDataAutomationLibraryEntit
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "BedrockDataAutomation.ListDataAutomationLibraryEntities", method: "BedrockDataAutomation/ListDataAutomationLibraryEntities", system: "aws-api", attributes: [("url.template", .Str("/data-automation-libraries/{libraryArn}/entityType/{entityType}/entities/"))] })
+    if distilled.Telemetry.verbose() { op.tell([("libraryArn", distilled.to_value(req.library_arn)), ("entityType", distilled.to_value(req.entity_type))], [], ["description"], []) }
     match move distilled.execute(op, to, call, { f => list_data_automation_library_entities_match(f) }, { res, mode => distilled.json_body<ListDataAutomationLibraryEntitiesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1003,6 +1022,7 @@ pub fn list_data_automation_library_ingestion_jobs(req: ListDataAutomationLibrar
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "BedrockDataAutomation.ListDataAutomationLibraryIngestionJobs", method: "BedrockDataAutomation/ListDataAutomationLibraryIngestionJobs", system: "aws-api", attributes: [("url.template", .Str("/data-automation-libraries/{libraryArn}/library-ingestion-jobs/"))] })
+    if distilled.Telemetry.verbose() { op.tell([("libraryArn", distilled.to_value(req.library_arn))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_data_automation_library_ingestion_jobs_match(f) }, { res, mode => distilled.json_body<ListDataAutomationLibraryIngestionJobsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1084,6 +1104,7 @@ pub fn list_data_automation_projects(req: ListDataAutomationProjectsRequest) -> 
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "BedrockDataAutomation.ListDataAutomationProjects", method: "BedrockDataAutomation/ListDataAutomationProjects", system: "aws-api", attributes: [("url.template", .Str("/data-automation-projects/"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], ["projectName"], []) }
     match move distilled.execute(op, to, call, { f => list_data_automation_projects_match(f) }, { res, mode => distilled.json_body<ListDataAutomationProjectsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1160,6 +1181,7 @@ pub fn list_tags_for_resource(req: ListTagsForResourceRequest) -> ListTagsForRes
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "BedrockDataAutomation.ListTagsForResource", method: "BedrockDataAutomation/ListTagsForResource", system: "aws-api", attributes: [("url.template", .Str("/listTagsForResource"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_tags_for_resource_match(f) }, { res, mode => distilled.json_body<ListTagsForResourceResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1205,6 +1227,7 @@ pub fn tag_resource(req: TagResourceRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "BedrockDataAutomation.TagResource", method: "BedrockDataAutomation/TagResource", system: "aws-api", attributes: [("url.template", .Str("/tagResource"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => tag_resource_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1249,6 +1272,7 @@ pub fn untag_resource(req: UntagResourceRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "BedrockDataAutomation.UntagResource", method: "BedrockDataAutomation/UntagResource", system: "aws-api", attributes: [("url.template", .Str("/untagResource"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => untag_resource_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1297,6 +1321,7 @@ pub fn update_blueprint(req: UpdateBlueprintRequest) -> UpdateBlueprintResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "BedrockDataAutomation.UpdateBlueprint", method: "BedrockDataAutomation/UpdateBlueprint", system: "aws-api", attributes: [("url.template", .Str("/blueprints/{blueprintArn}/"))] })
+    if distilled.Telemetry.verbose() { op.tell([("blueprintArn", distilled.to_value(req.blueprint_arn))], ["schema"], ["blueprintName", "schema"], []) }
     match move distilled.execute(op, to, call, { f => update_blueprint_match(f) }, { res, mode => distilled.json_body<UpdateBlueprintResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1346,6 +1371,7 @@ pub fn update_data_automation_library(req: UpdateDataAutomationLibraryRequest) -
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "BedrockDataAutomation.UpdateDataAutomationLibrary", method: "BedrockDataAutomation/UpdateDataAutomationLibrary", system: "aws-api", attributes: [("url.template", .Str("/data-automation-libraries/{libraryArn}/"))] })
+    if distilled.Telemetry.verbose() { op.tell([("libraryArn", distilled.to_value(req.library_arn))], ["libraryDescription"], [], []) }
     match move distilled.execute(op, to, call, { f => update_data_automation_library_match(f) }, { res, mode => distilled.json_body<UpdateDataAutomationLibraryResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1401,6 +1427,7 @@ pub fn update_data_automation_project(req: UpdateDataAutomationProjectRequest) -
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "BedrockDataAutomation.UpdateDataAutomationProject", method: "BedrockDataAutomation/UpdateDataAutomationProject", system: "aws-api", attributes: [("url.template", .Str("/data-automation-projects/{projectArn}/"))] })
+    if distilled.Telemetry.verbose() { op.tell([("projectArn", distilled.to_value(req.project_arn))], ["projectDescription"], [], []) }
     match move distilled.execute(op, to, call, { f => update_data_automation_project_match(f) }, { res, mode => distilled.json_body<UpdateDataAutomationProjectResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

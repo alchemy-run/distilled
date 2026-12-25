@@ -23,6 +23,7 @@ pub fn check_name_availability(req: CheckNameAvailabilityRequest) -> CheckNameAv
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Management.CheckNameAvailability", method: "Management/CheckNameAvailability", system: "azure-api", attributes: [("url.template", .Str("/providers/Microsoft.Management/checkNameAvailability")), ("azure.resource_provider.namespace", .Str("Microsoft.Management"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<CheckNameAvailabilityResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -41,6 +42,7 @@ pub fn create_management_group_subscription(req: CreateManagementGroupSubscripti
     distilled.push_query(mut target, "api-version", "2023-04-01")
     let call = distilled.Call { method: http.Method.Put, target }
     let op = described(distilled.Operation { name: "Management.CreateManagementGroupSubscription", method: "Management/CreateManagementGroupSubscription", system: "azure-api", attributes: [("url.template", .Str("/providers/Microsoft.Management/managementGroups/{groupId}/subscriptions/{subscriptionId}")), ("azure.resource_provider.namespace", .Str("Microsoft.Management")), ("azure.group_id", .Str(req.group_id.clone())), ("azure.subscription_id", .Str(req.subscription_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("groupId", distilled.to_value(req.group_id)), ("subscriptionId", distilled.to_value(req.subscription_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<CreateManagementGroupSubscriptionResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -73,6 +75,7 @@ pub fn create_or_update_service_group(req: CreateOrUpdateServiceGroupRequest) ->
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Management.CreateOrUpdateServiceGroup", method: "Management/CreateOrUpdateServiceGroup", system: "azure-api", attributes: [("url.template", .Str("/providers/Microsoft.Management/serviceGroups/{serviceGroupName}")), ("azure.resource_provider.namespace", .Str("Microsoft.Management")), ("azure.service_group_name", .Str(req.service_group_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceGroupName", distilled.to_value(req.service_group_name))], [], [], [("Azure-AsyncOperation", "azure-asyncoperation"), ("Retry-After", "retry-after")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => create_or_update_service_group_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -90,6 +93,7 @@ pub fn delete_hierarchy_settings(req: DeleteHierarchySettingsRequest) -> ()
     distilled.push_query(mut target, "api-version", "2023-04-01")
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Management.DeleteHierarchySettings", method: "Management/DeleteHierarchySettings", system: "azure-api", attributes: [("url.template", .Str("/providers/Microsoft.Management/managementGroups/{groupId}/settings/default")), ("azure.resource_provider.namespace", .Str("Microsoft.Management")), ("azure.group_id", .Str(req.group_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("groupId", distilled.to_value(req.group_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -114,6 +118,7 @@ pub fn delete_management_group(req: DeleteManagementGroupRequest) -> DeleteManag
     distilled.push_query(mut target, "api-version", "2023-04-01")
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Management.DeleteManagementGroup", method: "Management/DeleteManagementGroup", system: "azure-api", attributes: [("url.template", .Str("/providers/Microsoft.Management/managementGroups/{groupId}")), ("azure.resource_provider.namespace", .Str("Microsoft.Management")), ("azure.group_id", .Str(req.group_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("groupId", distilled.to_value(req.group_id))], [], [], [("Azure-AsyncOperation", "azure-asyncoperation"), ("Location", "location"), ("Retry-After", "retry-after")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => delete_management_group_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -132,6 +137,7 @@ pub fn delete_management_group_subscription(req: DeleteManagementGroupSubscripti
     distilled.push_query(mut target, "api-version", "2023-04-01")
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Management.DeleteManagementGroupSubscription", method: "Management/DeleteManagementGroupSubscription", system: "azure-api", attributes: [("url.template", .Str("/providers/Microsoft.Management/managementGroups/{groupId}/subscriptions/{subscriptionId}")), ("azure.resource_provider.namespace", .Str("Microsoft.Management")), ("azure.group_id", .Str(req.group_id.clone())), ("azure.subscription_id", .Str(req.subscription_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("groupId", distilled.to_value(req.group_id)), ("subscriptionId", distilled.to_value(req.subscription_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -156,6 +162,7 @@ pub fn delete_service_group(req: DeleteServiceGroupRequest) -> DeleteServiceGrou
     distilled.push_query(mut target, "api-version", "2026-08-01")
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Management.DeleteServiceGroup", method: "Management/DeleteServiceGroup", system: "azure-api", attributes: [("url.template", .Str("/providers/Microsoft.Management/serviceGroups/{serviceGroupName}")), ("azure.resource_provider.namespace", .Str("Microsoft.Management")), ("azure.service_group_name", .Str(req.service_group_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceGroupName", distilled.to_value(req.service_group_name))], [], [], [("Azure-AsyncOperation", "azure-asyncoperation"), ("Location", "location"), ("Retry-After", "retry-after")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => delete_service_group_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -174,6 +181,7 @@ pub fn get_hierarchy_settings(req: GetHierarchySettingsRequest) -> GetHierarchyS
     distilled.push_query(mut target, "api-version", "2023-04-01")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Management.GetHierarchySettings", method: "Management/GetHierarchySettings", system: "azure-api", attributes: [("url.template", .Str("/providers/Microsoft.Management/managementGroups/{groupId}/settings/default")), ("azure.resource_provider.namespace", .Str("Microsoft.Management")), ("azure.group_id", .Str(req.group_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("groupId", distilled.to_value(req.group_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<GetHierarchySettingsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -199,6 +207,7 @@ pub fn get_management_group(req: GetManagementGroupRequest) -> GetManagementGrou
     distilled.push_query(mut target, "api-version", "2023-04-01")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Management.GetManagementGroup", method: "Management/GetManagementGroup", system: "azure-api", attributes: [("url.template", .Str("/providers/Microsoft.Management/managementGroups/{groupId}")), ("azure.resource_provider.namespace", .Str("Microsoft.Management")), ("azure.group_id", .Str(req.group_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("groupId", distilled.to_value(req.group_id)), ("$$expand", distilled.told(req.expand)), ("$$recurse", distilled.told(req.recurse)), ("$$filter", distilled.told(req.filter))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<GetManagementGroupResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -223,6 +232,7 @@ pub fn get_management_group_descendants(req: GetManagementGroupDescendantsReques
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2023-04-01")? }
     let op = described(distilled.Operation { name: "Management.GetManagementGroupDescendants", method: "Management/GetManagementGroupDescendants", system: "azure-api", attributes: [("url.template", .Str("/providers/Microsoft.Management/managementGroups/{groupId}/descendants")), ("azure.resource_provider.namespace", .Str("Microsoft.Management")), ("azure.group_id", .Str(req.group_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("groupId", distilled.to_value(req.group_id)), ("$$skiptoken", distilled.told(req.skiptoken)), ("$$top", distilled.told(req.top)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<DescendantListResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -275,6 +285,7 @@ pub fn get_management_group_subscription_subscription(req: GetManagementGroupSub
     distilled.push_query(mut target, "api-version", "2023-04-01")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Management.GetManagementGroupSubscriptionSubscription", method: "Management/GetManagementGroupSubscriptionSubscription", system: "azure-api", attributes: [("url.template", .Str("/providers/Microsoft.Management/managementGroups/{groupId}/subscriptions/{subscriptionId}")), ("azure.resource_provider.namespace", .Str("Microsoft.Management")), ("azure.group_id", .Str(req.group_id.clone())), ("azure.subscription_id", .Str(req.subscription_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("groupId", distilled.to_value(req.group_id)), ("subscriptionId", distilled.to_value(req.subscription_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<GetManagementGroupSubscriptionSubscriptionResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -296,6 +307,7 @@ pub fn get_management_group_subscription_subscriptions_under_management_group(re
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2023-04-01")? }
     let op = described(distilled.Operation { name: "Management.GetManagementGroupSubscriptionSubscriptionsUnderManagementGroup", method: "Management/GetManagementGroupSubscriptionSubscriptionsUnderManagementGroup", system: "azure-api", attributes: [("url.template", .Str("/providers/Microsoft.Management/managementGroups/{groupId}/subscriptions")), ("azure.resource_provider.namespace", .Str("Microsoft.Management")), ("azure.group_id", .Str(req.group_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("groupId", distilled.to_value(req.group_id)), ("$$skiptoken", distilled.told(req.skiptoken)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<ListSubscriptionUnderManagementGroup>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -346,6 +358,7 @@ pub fn get_service_group(req: GetServiceGroupRequest) -> GetServiceGroupResponse
     distilled.push_query(mut target, "api-version", "2026-08-01")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Management.GetServiceGroup", method: "Management/GetServiceGroup", system: "azure-api", attributes: [("url.template", .Str("/providers/Microsoft.Management/serviceGroups/{serviceGroupName}")), ("azure.resource_provider.namespace", .Str("Microsoft.Management")), ("azure.service_group_name", .Str(req.service_group_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceGroupName", distilled.to_value(req.service_group_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<GetServiceGroupResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -369,6 +382,7 @@ pub fn hierarchy_settings_create_or_update(req: HierarchySettingsCreateOrUpdateR
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Management.HierarchySettingsCreateOrUpdate", method: "Management/HierarchySettingsCreateOrUpdate", system: "azure-api", attributes: [("url.template", .Str("/providers/Microsoft.Management/managementGroups/{groupId}/settings/default")), ("azure.resource_provider.namespace", .Str("Microsoft.Management")), ("azure.group_id", .Str(req.group_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("groupId", distilled.to_value(req.group_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<HierarchySettingsCreateOrUpdateResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -409,6 +423,7 @@ pub fn list_entities(req: ListEntitiesRequest) -> EntityListResult
     let call = distilled.Call { method: http.Method.Post, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2023-04-01")? }
     let op = described(distilled.Operation { name: "Management.ListEntities", method: "Management/ListEntities", system: "azure-api", attributes: [("url.template", .Str("/providers/Microsoft.Management/getEntities")), ("azure.resource_provider.namespace", .Str("Microsoft.Management"))] })
+    if distilled.Telemetry.verbose() { op.tell([("$$skiptoken", distilled.told(req.skiptoken)), ("$$skip", distilled.told(req.skip)), ("$$top", distilled.told(req.top)), ("$$select", distilled.told(req.select)), ("$$search", distilled.told(req.search)), ("$$filter", distilled.told(req.filter)), ("$$view", distilled.told(req.r#view)), ("groupName", distilled.told(req.group_name)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<EntityListResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -461,6 +476,7 @@ pub fn list_hierarchy_settings(req: ListHierarchySettingsRequest) -> HierarchySe
     distilled.push_query(mut target, "api-version", "2023-04-01")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Management.ListHierarchySettings", method: "Management/ListHierarchySettings", system: "azure-api", attributes: [("url.template", .Str("/providers/Microsoft.Management/managementGroups/{groupId}/settings")), ("azure.resource_provider.namespace", .Str("Microsoft.Management")), ("azure.group_id", .Str(req.group_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("groupId", distilled.to_value(req.group_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<HierarchySettingsList>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -480,6 +496,7 @@ pub fn list_management_groups(req: ListManagementGroupsRequest) -> ManagementGro
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2023-04-01")? }
     let op = described(distilled.Operation { name: "Management.ListManagementGroups", method: "Management/ListManagementGroups", system: "azure-api", attributes: [("url.template", .Str("/providers/Microsoft.Management/managementGroups")), ("azure.resource_provider.namespace", .Str("Microsoft.Management"))] })
+    if distilled.Telemetry.verbose() { op.tell([("$$skiptoken", distilled.told(req.skiptoken)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<ManagementGroupListResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -530,6 +547,7 @@ pub fn list_operations(req: ListOperationsRequest) -> ListOperationsResponse
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2023-04-01")? }
     let op = described(distilled.Operation { name: "Management.ListOperations", method: "Management/ListOperations", system: "azure-api", attributes: [("url.template", .Str("/providers/Microsoft.Management/operations")), ("azure.resource_provider.namespace", .Str("Microsoft.Management"))] })
+    if distilled.Telemetry.verbose() { op.tell([("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<ListOperationsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -597,6 +615,7 @@ pub fn management_groups_create_or_update(req: ManagementGroupsCreateOrUpdateReq
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Management.ManagementGroupsCreateOrUpdate", method: "Management/ManagementGroupsCreateOrUpdate", system: "azure-api", attributes: [("url.template", .Str("/providers/Microsoft.Management/managementGroups/{groupId}")), ("azure.resource_provider.namespace", .Str("Microsoft.Management")), ("azure.group_id", .Str(req.group_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("groupId", distilled.to_value(req.group_id))], [], [], [("Azure-AsyncOperation", "azure-asyncoperation"), ("Location", "location")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => management_groups_create_or_update_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -612,6 +631,7 @@ pub fn start_tenant_backfill(req: StartTenantBackfillRequest) -> TenantBackfillS
     distilled.push_query(mut target, "api-version", "2023-04-01")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Management.StartTenantBackfill", method: "Management/StartTenantBackfill", system: "azure-api", attributes: [("url.template", .Str("/providers/Microsoft.Management/startTenantBackfill")), ("azure.resource_provider.namespace", .Str("Microsoft.Management"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<TenantBackfillStatusResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -627,6 +647,7 @@ pub fn tenant_backfill_status(req: TenantBackfillStatusRequest) -> TenantBackfil
     distilled.push_query(mut target, "api-version", "2023-04-01")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Management.TenantBackfillStatus", method: "Management/TenantBackfillStatus", system: "azure-api", attributes: [("url.template", .Str("/providers/Microsoft.Management/tenantBackfillStatus")), ("azure.resource_provider.namespace", .Str("Microsoft.Management"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<TenantBackfillStatusResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -650,6 +671,7 @@ pub fn update_hierarchy_settings(req: UpdateHierarchySettingsRequest) -> UpdateH
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Management.UpdateHierarchySettings", method: "Management/UpdateHierarchySettings", system: "azure-api", attributes: [("url.template", .Str("/providers/Microsoft.Management/managementGroups/{groupId}/settings/default")), ("azure.resource_provider.namespace", .Str("Microsoft.Management")), ("azure.group_id", .Str(req.group_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("groupId", distilled.to_value(req.group_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<UpdateHierarchySettingsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -673,6 +695,7 @@ pub fn update_management_group(req: UpdateManagementGroupRequest) -> UpdateManag
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Management.UpdateManagementGroup", method: "Management/UpdateManagementGroup", system: "azure-api", attributes: [("url.template", .Str("/providers/Microsoft.Management/managementGroups/{groupId}")), ("azure.resource_provider.namespace", .Str("Microsoft.Management")), ("azure.group_id", .Str(req.group_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("groupId", distilled.to_value(req.group_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<UpdateManagementGroupResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -706,6 +729,7 @@ pub fn update_service_group(req: UpdateServiceGroupRequest) -> UpdateServiceGrou
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Management.UpdateServiceGroup", method: "Management/UpdateServiceGroup", system: "azure-api", attributes: [("url.template", .Str("/providers/Microsoft.Management/serviceGroups/{serviceGroupName}")), ("azure.resource_provider.namespace", .Str("Microsoft.Management")), ("azure.service_group_name", .Str(req.service_group_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceGroupName", distilled.to_value(req.service_group_name))], [], [], [("Azure-AsyncOperation", "azure-asyncoperation"), ("Location", "location"), ("Retry-After", "retry-after")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => update_service_group_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)

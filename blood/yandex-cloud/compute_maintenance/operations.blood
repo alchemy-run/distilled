@@ -16,6 +16,7 @@ pub fn get_maintenance(req: GetMaintenanceRequest) -> GetMaintenanceResponse
     distilled.push_label(mut target, "maintenanceId", req.maintenance_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "YandexCloud.GetMaintenance", method: "MaintenanceService/GetMaintenance", system: "yandex-cloud-api", attributes: [("url.template", .Str("/compute/v1/maintenances/{maintenanceId}")), ("yandex_cloud.maintenance_id", .Str(req.maintenance_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("maintenanceId", distilled.to_value(req.maintenance_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<GetMaintenanceResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)
@@ -51,6 +52,7 @@ pub fn list_maintenances(req: ListMaintenancesRequest) -> ListMaintenancesRespon
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "YandexCloud.ListMaintenances", method: "MaintenanceService/ListMaintenances", system: "yandex-cloud-api", attributes: [("url.template", .Str("/compute/v1/maintenances"))] })
+    if distilled.Telemetry.verbose() { op.tell([("cloudId", distilled.told(req.cloud_id)), ("folderId", distilled.told(req.folder_id)), ("resourceId", distilled.told(req.resource_id)), ("pageSize", distilled.told(req.page_size)), ("pageToken", distilled.told(req.page_token)), ("orderBy", distilled.told(req.order_by)), ("filter", distilled.told(req.filter))], [], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<ListMaintenancesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)
@@ -108,6 +110,7 @@ pub fn reschedule_maintenance(req: RescheduleMaintenanceRequest) -> RescheduleMa
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "YandexCloud.RescheduleMaintenance", method: "MaintenanceService/RescheduleMaintenance", system: "yandex-cloud-api", attributes: [("url.template", .Str("/compute/v1/maintenances/{maintenanceId}:reschedule")), ("yandex_cloud.maintenance_id", .Str(req.maintenance_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("maintenanceId", distilled.to_value(req.maintenance_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<RescheduleMaintenanceResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)

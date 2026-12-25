@@ -44,6 +44,7 @@ pub fn generate_data_set(req: GenerateDataSetRequest) -> GenerateDataSetResult
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "MarketplaceCommerceAnalytics.GenerateDataSet", method: "MarketplaceCommerceAnalytics/GenerateDataSet", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => generate_data_set_match(f) }, { res, mode => distilled.json_body<GenerateDataSetResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -90,6 +91,7 @@ pub fn start_support_data_export(req: StartSupportDataExportRequest) -> StartSup
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "MarketplaceCommerceAnalytics.StartSupportDataExport", method: "MarketplaceCommerceAnalytics/StartSupportDataExport", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => start_support_data_export_match(f) }, { res, mode => distilled.json_body<StartSupportDataExportResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

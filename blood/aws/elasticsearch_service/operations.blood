@@ -26,6 +26,7 @@ pub fn accept_inbound_cross_cluster_search_connection(req: AcceptInboundCrossClu
     target.push("/accept")
     let call = distilled.Call { method: http.Method.Put, target, accept: "" }
     let op = described(distilled.Operation { name: "ElasticsearchService.AcceptInboundCrossClusterSearchConnection", method: "ElasticsearchService/AcceptInboundCrossClusterSearchConnection", system: "aws-api", attributes: [("url.template", .Str("/2015-01-01/es/ccs/inboundConnection/{CrossClusterSearchConnectionId}/accept"))] })
+    if distilled.Telemetry.verbose() { op.tell([("CrossClusterSearchConnectionId", distilled.to_value(req.cross_cluster_search_connection_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => accept_inbound_cross_cluster_search_connection_match(f) }, { res, mode => distilled.json_body<AcceptInboundCrossClusterSearchConnectionResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -67,6 +68,7 @@ pub fn add_tags(req: AddTagsRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ElasticsearchService.AddTags", method: "ElasticsearchService/AddTags", system: "aws-api", attributes: [("url.template", .Str("/2015-01-01/tags"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => add_tags_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -104,6 +106,7 @@ pub fn associate_package(req: AssociatePackageRequest) -> AssociatePackageRespon
     distilled.push_label(mut target, "DomainName", req.domain_name)?
     let call = distilled.Call { method: http.Method.Post, target, accept: "" }
     let op = described(distilled.Operation { name: "ElasticsearchService.AssociatePackage", method: "ElasticsearchService/AssociatePackage", system: "aws-api", attributes: [("url.template", .Str("/2015-01-01/packages/associate/{PackageID}/{DomainName}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("PackageID", distilled.to_value(req.package_id)), ("DomainName", distilled.to_value(req.domain_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => associate_package_match(f) }, { res, mode => distilled.json_body<AssociatePackageResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -148,6 +151,7 @@ pub fn authorize_vpc_endpoint_access(req: AuthorizeVpcEndpointAccessRequest) -> 
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ElasticsearchService.AuthorizeVpcEndpointAccess", method: "ElasticsearchService/AuthorizeVpcEndpointAccess", system: "aws-api", attributes: [("url.template", .Str("/2015-01-01/es/domain/{DomainName}/authorizeVpcEndpointAccess"))] })
+    if distilled.Telemetry.verbose() { op.tell([("DomainName", distilled.to_value(req.domain_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => authorize_vpc_endpoint_access_match(f) }, { res, mode => distilled.json_body<AuthorizeVpcEndpointAccessResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -190,6 +194,7 @@ pub fn cancel_domain_config_change(req: CancelDomainConfigChangeRequest) -> Canc
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ElasticsearchService.CancelDomainConfigChange", method: "ElasticsearchService/CancelDomainConfigChange", system: "aws-api", attributes: [("url.template", .Str("/2015-01-01/es/domain/{DomainName}/config/cancel"))] })
+    if distilled.Telemetry.verbose() { op.tell([("DomainName", distilled.to_value(req.domain_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cancel_domain_config_change_match(f) }, { res, mode => distilled.json_body<CancelDomainConfigChangeResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -231,6 +236,7 @@ pub fn cancel_elasticsearch_service_software_update(req: CancelElasticsearchServ
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ElasticsearchService.CancelElasticsearchServiceSoftwareUpdate", method: "ElasticsearchService/CancelElasticsearchServiceSoftwareUpdate", system: "aws-api", attributes: [("url.template", .Str("/2015-01-01/es/serviceSoftwareUpdate/cancel"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => cancel_elasticsearch_service_software_update_match(f) }, { res, mode => distilled.json_body<CancelElasticsearchServiceSoftwareUpdateResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -294,6 +300,7 @@ pub fn create_elasticsearch_domain(req: CreateElasticsearchDomainRequest) -> Cre
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ElasticsearchService.CreateElasticsearchDomain", method: "ElasticsearchService/CreateElasticsearchDomain", system: "aws-api", attributes: [("url.template", .Str("/2015-01-01/es/domain"))] })
+    if distilled.Telemetry.verbose() { op.tell([], ["MasterUserName", "MasterUserPassword"], [], []) }
     match move distilled.execute(op, to, call, { f => create_elasticsearch_domain_match(f) }, { res, mode => distilled.json_body<CreateElasticsearchDomainResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -336,6 +343,7 @@ pub fn create_outbound_cross_cluster_search_connection(req: CreateOutboundCrossC
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ElasticsearchService.CreateOutboundCrossClusterSearchConnection", method: "ElasticsearchService/CreateOutboundCrossClusterSearchConnection", system: "aws-api", attributes: [("url.template", .Str("/2015-01-01/es/ccs/outboundConnection"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_outbound_cross_cluster_search_connection_match(f) }, { res, mode => distilled.json_body<CreateOutboundCrossClusterSearchConnectionResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -380,6 +388,7 @@ pub fn create_package(req: CreatePackageRequest) -> CreatePackageResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ElasticsearchService.CreatePackage", method: "ElasticsearchService/CreatePackage", system: "aws-api", attributes: [("url.template", .Str("/2015-01-01/packages"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_package_match(f) }, { res, mode => distilled.json_body<CreatePackageResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -424,6 +433,7 @@ pub fn create_vpc_endpoint(req: CreateVpcEndpointRequest) -> CreateVpcEndpointRe
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ElasticsearchService.CreateVpcEndpoint", method: "ElasticsearchService/CreateVpcEndpoint", system: "aws-api", attributes: [("url.template", .Str("/2015-01-01/es/vpcEndpoints"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_vpc_endpoint_match(f) }, { res, mode => distilled.json_body<CreateVpcEndpointResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -460,6 +470,7 @@ pub fn delete_elasticsearch_domain(req: DeleteElasticsearchDomainRequest) -> Del
     distilled.push_label(mut target, "DomainName", req.domain_name)?
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "ElasticsearchService.DeleteElasticsearchDomain", method: "ElasticsearchService/DeleteElasticsearchDomain", system: "aws-api", attributes: [("url.template", .Str("/2015-01-01/es/domain/{DomainName}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("DomainName", distilled.to_value(req.domain_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_elasticsearch_domain_match(f) }, { res, mode => distilled.json_body<DeleteElasticsearchDomainResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -495,6 +506,7 @@ pub fn delete_elasticsearch_service_role(req: DeleteElasticsearchServiceRoleRequ
     let target: str = "/2015-01-01/es/role"
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "ElasticsearchService.DeleteElasticsearchServiceRole", method: "ElasticsearchService/DeleteElasticsearchServiceRole", system: "aws-api", attributes: [("url.template", .Str("/2015-01-01/es/role"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_elasticsearch_service_role_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -522,6 +534,7 @@ pub fn delete_inbound_cross_cluster_search_connection(req: DeleteInboundCrossClu
     distilled.push_label(mut target, "CrossClusterSearchConnectionId", req.cross_cluster_search_connection_id)?
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "ElasticsearchService.DeleteInboundCrossClusterSearchConnection", method: "ElasticsearchService/DeleteInboundCrossClusterSearchConnection", system: "aws-api", attributes: [("url.template", .Str("/2015-01-01/es/ccs/inboundConnection/{CrossClusterSearchConnectionId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("CrossClusterSearchConnectionId", distilled.to_value(req.cross_cluster_search_connection_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_inbound_cross_cluster_search_connection_match(f) }, { res, mode => distilled.json_body<DeleteInboundCrossClusterSearchConnectionResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -548,6 +561,7 @@ pub fn delete_outbound_cross_cluster_search_connection(req: DeleteOutboundCrossC
     distilled.push_label(mut target, "CrossClusterSearchConnectionId", req.cross_cluster_search_connection_id)?
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "ElasticsearchService.DeleteOutboundCrossClusterSearchConnection", method: "ElasticsearchService/DeleteOutboundCrossClusterSearchConnection", system: "aws-api", attributes: [("url.template", .Str("/2015-01-01/es/ccs/outboundConnection/{CrossClusterSearchConnectionId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("CrossClusterSearchConnectionId", distilled.to_value(req.cross_cluster_search_connection_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_outbound_cross_cluster_search_connection_match(f) }, { res, mode => distilled.json_body<DeleteOutboundCrossClusterSearchConnectionResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -581,6 +595,7 @@ pub fn delete_package(req: DeletePackageRequest) -> DeletePackageResponse
     distilled.push_label(mut target, "PackageID", req.package_id)?
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "ElasticsearchService.DeletePackage", method: "ElasticsearchService/DeletePackage", system: "aws-api", attributes: [("url.template", .Str("/2015-01-01/packages/{PackageID}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("PackageID", distilled.to_value(req.package_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_package_match(f) }, { res, mode => distilled.json_body<DeletePackageResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -614,6 +629,7 @@ pub fn delete_vpc_endpoint(req: DeleteVpcEndpointRequest) -> DeleteVpcEndpointRe
     distilled.push_label(mut target, "VpcEndpointId", req.vpc_endpoint_id)?
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "ElasticsearchService.DeleteVpcEndpoint", method: "ElasticsearchService/DeleteVpcEndpoint", system: "aws-api", attributes: [("url.template", .Str("/2015-01-01/es/vpcEndpoints/{VpcEndpointId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("VpcEndpointId", distilled.to_value(req.vpc_endpoint_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_vpc_endpoint_match(f) }, { res, mode => distilled.json_body<DeleteVpcEndpointResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -655,6 +671,7 @@ pub fn describe_domain_auto_tunes(req: DescribeDomainAutoTunesRequest) -> Descri
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "ElasticsearchService.DescribeDomainAutoTunes", method: "ElasticsearchService/DescribeDomainAutoTunes", system: "aws-api", attributes: [("url.template", .Str("/2015-01-01/es/domain/{DomainName}/autoTunes"))] })
+    if distilled.Telemetry.verbose() { op.tell([("DomainName", distilled.to_value(req.domain_name)), ("maxResults", distilled.told(req.max_results)), ("nextToken", distilled.told(req.next_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_domain_auto_tunes_match(f) }, { res, mode => distilled.json_body<DescribeDomainAutoTunesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -709,6 +726,7 @@ pub fn describe_domain_change_progress(req: DescribeDomainChangeProgressRequest)
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "ElasticsearchService.DescribeDomainChangeProgress", method: "ElasticsearchService/DescribeDomainChangeProgress", system: "aws-api", attributes: [("url.template", .Str("/2015-01-01/es/domain/{DomainName}/progress"))] })
+    if distilled.Telemetry.verbose() { op.tell([("DomainName", distilled.to_value(req.domain_name)), ("changeid", distilled.told(req.change_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_domain_change_progress_match(f) }, { res, mode => distilled.json_body<DescribeDomainChangeProgressResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -743,6 +761,7 @@ pub fn describe_elasticsearch_domain(req: DescribeElasticsearchDomainRequest) ->
     distilled.push_label(mut target, "DomainName", req.domain_name)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "ElasticsearchService.DescribeElasticsearchDomain", method: "ElasticsearchService/DescribeElasticsearchDomain", system: "aws-api", attributes: [("url.template", .Str("/2015-01-01/es/domain/{DomainName}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("DomainName", distilled.to_value(req.domain_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_elasticsearch_domain_match(f) }, { res, mode => distilled.json_body<DescribeElasticsearchDomainResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -778,6 +797,7 @@ pub fn describe_elasticsearch_domain_config(req: DescribeElasticsearchDomainConf
     target.push("/config")
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "ElasticsearchService.DescribeElasticsearchDomainConfig", method: "ElasticsearchService/DescribeElasticsearchDomainConfig", system: "aws-api", attributes: [("url.template", .Str("/2015-01-01/es/domain/{DomainName}/config"))] })
+    if distilled.Telemetry.verbose() { op.tell([("DomainName", distilled.to_value(req.domain_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_elasticsearch_domain_config_match(f) }, { res, mode => distilled.json_body<DescribeElasticsearchDomainConfigResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -815,6 +835,7 @@ pub fn describe_elasticsearch_domains(req: DescribeElasticsearchDomainsRequest) 
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ElasticsearchService.DescribeElasticsearchDomains", method: "ElasticsearchService/DescribeElasticsearchDomains", system: "aws-api", attributes: [("url.template", .Str("/2015-01-01/es/domain-info"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_elasticsearch_domains_match(f) }, { res, mode => distilled.json_body<DescribeElasticsearchDomainsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -855,6 +876,7 @@ pub fn describe_elasticsearch_instance_type_limits(req: DescribeElasticsearchIns
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "ElasticsearchService.DescribeElasticsearchInstanceTypeLimits", method: "ElasticsearchService/DescribeElasticsearchInstanceTypeLimits", system: "aws-api", attributes: [("url.template", .Str("/2015-01-01/es/instanceTypeLimits/{ElasticsearchVersion}/{InstanceType}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("domainName", distilled.told(req.domain_name)), ("InstanceType", distilled.to_value(req.instance_type)), ("ElasticsearchVersion", distilled.to_value(req.elasticsearch_version))], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_elasticsearch_instance_type_limits_match(f) }, { res, mode => distilled.json_body<DescribeElasticsearchInstanceTypeLimitsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -894,6 +916,7 @@ pub fn describe_inbound_cross_cluster_search_connections(req: DescribeInboundCro
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ElasticsearchService.DescribeInboundCrossClusterSearchConnections", method: "ElasticsearchService/DescribeInboundCrossClusterSearchConnections", system: "aws-api", attributes: [("url.template", .Str("/2015-01-01/es/ccs/inboundConnection/search"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_inbound_cross_cluster_search_connections_match(f) }, { res, mode => distilled.json_body<DescribeInboundCrossClusterSearchConnectionsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -945,6 +968,7 @@ pub fn describe_outbound_cross_cluster_search_connections(req: DescribeOutboundC
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ElasticsearchService.DescribeOutboundCrossClusterSearchConnections", method: "ElasticsearchService/DescribeOutboundCrossClusterSearchConnections", system: "aws-api", attributes: [("url.template", .Str("/2015-01-01/es/ccs/outboundConnection/search"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_outbound_cross_cluster_search_connections_match(f) }, { res, mode => distilled.json_body<DescribeOutboundCrossClusterSearchConnectionsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1002,6 +1026,7 @@ pub fn describe_packages(req: DescribePackagesRequest) -> DescribePackagesRespon
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ElasticsearchService.DescribePackages", method: "ElasticsearchService/DescribePackages", system: "aws-api", attributes: [("url.template", .Str("/2015-01-01/packages/describe"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_packages_match(f) }, { res, mode => distilled.json_body<DescribePackagesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1059,6 +1084,7 @@ pub fn describe_reserved_elasticsearch_instance_offerings(req: DescribeReservedE
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "ElasticsearchService.DescribeReservedElasticsearchInstanceOfferings", method: "ElasticsearchService/DescribeReservedElasticsearchInstanceOfferings", system: "aws-api", attributes: [("url.template", .Str("/2015-01-01/es/reservedInstanceOfferings"))] })
+    if distilled.Telemetry.verbose() { op.tell([("offeringId", distilled.told(req.reserved_elasticsearch_instance_offering_id)), ("maxResults", distilled.told(req.max_results)), ("nextToken", distilled.told(req.next_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_reserved_elasticsearch_instance_offerings_match(f) }, { res, mode => distilled.json_body<DescribeReservedElasticsearchInstanceOfferingsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1115,6 +1141,7 @@ pub fn describe_reserved_elasticsearch_instances(req: DescribeReservedElasticsea
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "ElasticsearchService.DescribeReservedElasticsearchInstances", method: "ElasticsearchService/DescribeReservedElasticsearchInstances", system: "aws-api", attributes: [("url.template", .Str("/2015-01-01/es/reservedInstances"))] })
+    if distilled.Telemetry.verbose() { op.tell([("reservationId", distilled.told(req.reserved_elasticsearch_instance_id)), ("maxResults", distilled.told(req.max_results)), ("nextToken", distilled.told(req.next_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_reserved_elasticsearch_instances_match(f) }, { res, mode => distilled.json_body<DescribeReservedElasticsearchInstancesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1169,6 +1196,7 @@ pub fn describe_vpc_endpoints(req: DescribeVpcEndpointsRequest) -> DescribeVpcEn
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ElasticsearchService.DescribeVpcEndpoints", method: "ElasticsearchService/DescribeVpcEndpoints", system: "aws-api", attributes: [("url.template", .Str("/2015-01-01/es/vpcEndpoints/describe"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_vpc_endpoints_match(f) }, { res, mode => distilled.json_body<DescribeVpcEndpointsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1206,6 +1234,7 @@ pub fn dissociate_package(req: DissociatePackageRequest) -> DissociatePackageRes
     distilled.push_label(mut target, "DomainName", req.domain_name)?
     let call = distilled.Call { method: http.Method.Post, target, accept: "" }
     let op = described(distilled.Operation { name: "ElasticsearchService.DissociatePackage", method: "ElasticsearchService/DissociatePackage", system: "aws-api", attributes: [("url.template", .Str("/2015-01-01/packages/dissociate/{PackageID}/{DomainName}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("PackageID", distilled.to_value(req.package_id)), ("DomainName", distilled.to_value(req.domain_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => dissociate_package_match(f) }, { res, mode => distilled.json_body<DissociatePackageResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1245,6 +1274,7 @@ pub fn get_compatible_elasticsearch_versions(req: GetCompatibleElasticsearchVers
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "ElasticsearchService.GetCompatibleElasticsearchVersions", method: "ElasticsearchService/GetCompatibleElasticsearchVersions", system: "aws-api", attributes: [("url.template", .Str("/2015-01-01/es/compatibleVersions"))] })
+    if distilled.Telemetry.verbose() { op.tell([("domainName", distilled.told(req.domain_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_compatible_elasticsearch_versions_match(f) }, { res, mode => distilled.json_body<GetCompatibleElasticsearchVersionsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1289,6 +1319,7 @@ pub fn get_package_version_history(req: GetPackageVersionHistoryRequest) -> GetP
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "ElasticsearchService.GetPackageVersionHistory", method: "ElasticsearchService/GetPackageVersionHistory", system: "aws-api", attributes: [("url.template", .Str("/2015-01-01/packages/{PackageID}/history"))] })
+    if distilled.Telemetry.verbose() { op.tell([("PackageID", distilled.to_value(req.package_id)), ("maxResults", distilled.told(req.max_results)), ("nextToken", distilled.told(req.next_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_package_version_history_match(f) }, { res, mode => distilled.json_body<GetPackageVersionHistoryResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1346,6 +1377,7 @@ pub fn get_upgrade_history(req: GetUpgradeHistoryRequest) -> GetUpgradeHistoryRe
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "ElasticsearchService.GetUpgradeHistory", method: "ElasticsearchService/GetUpgradeHistory", system: "aws-api", attributes: [("url.template", .Str("/2015-01-01/es/upgradeDomain/{DomainName}/history"))] })
+    if distilled.Telemetry.verbose() { op.tell([("DomainName", distilled.to_value(req.domain_name)), ("maxResults", distilled.told(req.max_results)), ("nextToken", distilled.told(req.next_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_upgrade_history_match(f) }, { res, mode => distilled.json_body<GetUpgradeHistoryResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1398,6 +1430,7 @@ pub fn get_upgrade_status(req: GetUpgradeStatusRequest) -> GetUpgradeStatusRespo
     target.push("/status")
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "ElasticsearchService.GetUpgradeStatus", method: "ElasticsearchService/GetUpgradeStatus", system: "aws-api", attributes: [("url.template", .Str("/2015-01-01/es/upgradeDomain/{DomainName}/status"))] })
+    if distilled.Telemetry.verbose() { op.tell([("DomainName", distilled.to_value(req.domain_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_upgrade_status_match(f) }, { res, mode => distilled.json_body<GetUpgradeStatusResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1430,6 +1463,7 @@ pub fn list_domain_names(req: ListDomainNamesRequest) -> ListDomainNamesResponse
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "ElasticsearchService.ListDomainNames", method: "ElasticsearchService/ListDomainNames", system: "aws-api", attributes: [("url.template", .Str("/2015-01-01/domain"))] })
+    if distilled.Telemetry.verbose() { op.tell([("engineType", distilled.told(req.engine_type))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_domain_names_match(f) }, { res, mode => distilled.json_body<ListDomainNamesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1470,6 +1504,7 @@ pub fn list_domains_for_package(req: ListDomainsForPackageRequest) -> ListDomain
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "ElasticsearchService.ListDomainsForPackage", method: "ElasticsearchService/ListDomainsForPackage", system: "aws-api", attributes: [("url.template", .Str("/2015-01-01/packages/{PackageID}/domains"))] })
+    if distilled.Telemetry.verbose() { op.tell([("PackageID", distilled.to_value(req.package_id)), ("maxResults", distilled.told(req.max_results)), ("nextToken", distilled.told(req.next_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_domains_for_package_match(f) }, { res, mode => distilled.json_body<ListDomainsForPackageResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1529,6 +1564,7 @@ pub fn list_elasticsearch_instance_types(req: ListElasticsearchInstanceTypesRequ
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "ElasticsearchService.ListElasticsearchInstanceTypes", method: "ElasticsearchService/ListElasticsearchInstanceTypes", system: "aws-api", attributes: [("url.template", .Str("/2015-01-01/es/instanceTypes/{ElasticsearchVersion}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("ElasticsearchVersion", distilled.to_value(req.elasticsearch_version)), ("domainName", distilled.told(req.domain_name)), ("maxResults", distilled.told(req.max_results)), ("nextToken", distilled.told(req.next_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_elasticsearch_instance_types_match(f) }, { res, mode => distilled.json_body<ListElasticsearchInstanceTypesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1583,6 +1619,7 @@ pub fn list_elasticsearch_versions(req: ListElasticsearchVersionsRequest) -> Lis
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "ElasticsearchService.ListElasticsearchVersions", method: "ElasticsearchService/ListElasticsearchVersions", system: "aws-api", attributes: [("url.template", .Str("/2015-01-01/es/versions"))] })
+    if distilled.Telemetry.verbose() { op.tell([("maxResults", distilled.told(req.max_results)), ("nextToken", distilled.told(req.next_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_elasticsearch_versions_match(f) }, { res, mode => distilled.json_body<ListElasticsearchVersionsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1641,6 +1678,7 @@ pub fn list_packages_for_domain(req: ListPackagesForDomainRequest) -> ListPackag
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "ElasticsearchService.ListPackagesForDomain", method: "ElasticsearchService/ListPackagesForDomain", system: "aws-api", attributes: [("url.template", .Str("/2015-01-01/domain/{DomainName}/packages"))] })
+    if distilled.Telemetry.verbose() { op.tell([("DomainName", distilled.to_value(req.domain_name)), ("maxResults", distilled.told(req.max_results)), ("nextToken", distilled.told(req.next_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_packages_for_domain_match(f) }, { res, mode => distilled.json_body<ListPackagesForDomainResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1691,6 +1729,7 @@ pub fn list_tags(req: ListTagsRequest) -> ListTagsResponse
     distilled.push_query(mut target, "arn", req.arn)
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "ElasticsearchService.ListTags", method: "ElasticsearchService/ListTags", system: "aws-api", attributes: [("url.template", .Str("/2015-01-01/tags"))] })
+    if distilled.Telemetry.verbose() { op.tell([("arn", distilled.to_value(req.arn))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_tags_match(f) }, { res, mode => distilled.json_body<ListTagsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1727,6 +1766,7 @@ pub fn list_vpc_endpoint_access(req: ListVpcEndpointAccessRequest) -> ListVpcEnd
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "ElasticsearchService.ListVpcEndpointAccess", method: "ElasticsearchService/ListVpcEndpointAccess", system: "aws-api", attributes: [("url.template", .Str("/2015-01-01/es/domain/{DomainName}/listVpcEndpointAccess"))] })
+    if distilled.Telemetry.verbose() { op.tell([("DomainName", distilled.to_value(req.domain_name)), ("nextToken", distilled.told(req.next_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_vpc_endpoint_access_match(f) }, { res, mode => distilled.json_body<ListVpcEndpointAccessResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1761,6 +1801,7 @@ pub fn list_vpc_endpoints(req: ListVpcEndpointsRequest) -> ListVpcEndpointsRespo
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "ElasticsearchService.ListVpcEndpoints", method: "ElasticsearchService/ListVpcEndpoints", system: "aws-api", attributes: [("url.template", .Str("/2015-01-01/es/vpcEndpoints"))] })
+    if distilled.Telemetry.verbose() { op.tell([("nextToken", distilled.told(req.next_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_vpc_endpoints_match(f) }, { res, mode => distilled.json_body<ListVpcEndpointsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1796,6 +1837,7 @@ pub fn list_vpc_endpoints_for_domain(req: ListVpcEndpointsForDomainRequest) -> L
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "ElasticsearchService.ListVpcEndpointsForDomain", method: "ElasticsearchService/ListVpcEndpointsForDomain", system: "aws-api", attributes: [("url.template", .Str("/2015-01-01/es/domain/{DomainName}/vpcEndpoints"))] })
+    if distilled.Telemetry.verbose() { op.tell([("DomainName", distilled.to_value(req.domain_name)), ("nextToken", distilled.told(req.next_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_vpc_endpoints_for_domain_match(f) }, { res, mode => distilled.json_body<ListVpcEndpointsForDomainResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1837,6 +1879,7 @@ pub fn purchase_reserved_elasticsearch_instance_offering(req: PurchaseReservedEl
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ElasticsearchService.PurchaseReservedElasticsearchInstanceOffering", method: "ElasticsearchService/PurchaseReservedElasticsearchInstanceOffering", system: "aws-api", attributes: [("url.template", .Str("/2015-01-01/es/purchaseReservedInstanceOffering"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => purchase_reserved_elasticsearch_instance_offering_match(f) }, { res, mode => distilled.json_body<PurchaseReservedElasticsearchInstanceOfferingResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1868,6 +1911,7 @@ pub fn reject_inbound_cross_cluster_search_connection(req: RejectInboundCrossClu
     target.push("/reject")
     let call = distilled.Call { method: http.Method.Put, target, accept: "" }
     let op = described(distilled.Operation { name: "ElasticsearchService.RejectInboundCrossClusterSearchConnection", method: "ElasticsearchService/RejectInboundCrossClusterSearchConnection", system: "aws-api", attributes: [("url.template", .Str("/2015-01-01/es/ccs/inboundConnection/{CrossClusterSearchConnectionId}/reject"))] })
+    if distilled.Telemetry.verbose() { op.tell([("CrossClusterSearchConnectionId", distilled.to_value(req.cross_cluster_search_connection_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => reject_inbound_cross_cluster_search_connection_match(f) }, { res, mode => distilled.json_body<RejectInboundCrossClusterSearchConnectionResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1903,6 +1947,7 @@ pub fn remove_tags(req: RemoveTagsRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ElasticsearchService.RemoveTags", method: "ElasticsearchService/RemoveTags", system: "aws-api", attributes: [("url.template", .Str("/2015-01-01/tags-removal"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => remove_tags_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1943,6 +1988,7 @@ pub fn revoke_vpc_endpoint_access(req: RevokeVpcEndpointAccessRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ElasticsearchService.RevokeVpcEndpointAccess", method: "ElasticsearchService/RevokeVpcEndpointAccess", system: "aws-api", attributes: [("url.template", .Str("/2015-01-01/es/domain/{DomainName}/revokeVpcEndpointAccess"))] })
+    if distilled.Telemetry.verbose() { op.tell([("DomainName", distilled.to_value(req.domain_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => revoke_vpc_endpoint_access_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1982,6 +2028,7 @@ pub fn start_elasticsearch_service_software_update(req: StartElasticsearchServic
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ElasticsearchService.StartElasticsearchServiceSoftwareUpdate", method: "ElasticsearchService/StartElasticsearchServiceSoftwareUpdate", system: "aws-api", attributes: [("url.template", .Str("/2015-01-01/es/serviceSoftwareUpdate/start"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => start_elasticsearch_service_software_update_match(f) }, { res, mode => distilled.json_body<StartElasticsearchServiceSoftwareUpdateResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2028,6 +2075,7 @@ pub fn update_clone(req: UpdateCloneRequest) -> UpdateCloneResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ElasticsearchService.UpdateClone", method: "ElasticsearchService/UpdateClone", system: "aws-api", attributes: [("url.template", .Str("/2015-01-01/es/domain/{DomainName}/clone"))] })
+    if distilled.Telemetry.verbose() { op.tell([("DomainName", distilled.to_value(req.domain_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_clone_match(f) }, { res, mode => distilled.json_body<UpdateCloneResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2089,6 +2137,7 @@ pub fn update_elasticsearch_domain_config(req: UpdateElasticsearchDomainConfigRe
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ElasticsearchService.UpdateElasticsearchDomainConfig", method: "ElasticsearchService/UpdateElasticsearchDomainConfig", system: "aws-api", attributes: [("url.template", .Str("/2015-01-01/es/domain/{DomainName}/config"))] })
+    if distilled.Telemetry.verbose() { op.tell([("DomainName", distilled.to_value(req.domain_name))], ["MasterUserName", "MasterUserPassword"], [], []) }
     match move distilled.execute(op, to, call, { f => update_elasticsearch_domain_config_match(f) }, { res, mode => distilled.json_body<UpdateElasticsearchDomainConfigResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2134,6 +2183,7 @@ pub fn update_package(req: UpdatePackageRequest) -> UpdatePackageResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ElasticsearchService.UpdatePackage", method: "ElasticsearchService/UpdatePackage", system: "aws-api", attributes: [("url.template", .Str("/2015-01-01/packages/update"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_package_match(f) }, { res, mode => distilled.json_body<UpdatePackageResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2176,6 +2226,7 @@ pub fn update_vpc_endpoint(req: UpdateVpcEndpointRequest) -> UpdateVpcEndpointRe
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ElasticsearchService.UpdateVpcEndpoint", method: "ElasticsearchService/UpdateVpcEndpoint", system: "aws-api", attributes: [("url.template", .Str("/2015-01-01/es/vpcEndpoints/update"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_vpc_endpoint_match(f) }, { res, mode => distilled.json_body<UpdateVpcEndpointResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2221,6 +2272,7 @@ pub fn upgrade_elasticsearch_domain(req: UpgradeElasticsearchDomainRequest) -> U
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ElasticsearchService.UpgradeElasticsearchDomain", method: "ElasticsearchService/UpgradeElasticsearchDomain", system: "aws-api", attributes: [("url.template", .Str("/2015-01-01/es/upgradeDomain"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => upgrade_elasticsearch_domain_match(f) }, { res, mode => distilled.json_body<UpgradeElasticsearchDomainResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

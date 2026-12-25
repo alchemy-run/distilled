@@ -33,6 +33,7 @@ pub fn client_status_discovery(req: ClientStatusDiscoveryRequest) -> ClientStatu
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Trafficdirector.Client_statusDiscovery", method: "trafficdirector/Client_statusDiscovery", system: "gcp-api", attributes: [("gcp.client.service", .Str("trafficdirector")), ("url.template", .Str("v3/discovery:client_status"))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields))], [], [], []) }
     match move distilled.execute(op, to, call, { f => client_status_discovery_match(f) }, { res, mode => distilled.json_body<ClientStatusResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

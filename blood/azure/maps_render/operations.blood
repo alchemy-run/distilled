@@ -29,6 +29,7 @@ pub fn get_render_copyright_caption(req: GetRenderCopyrightCaptionRequest) -> Co
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/map/copyright/caption/{format}"))]
     distilled.set_fact(mut facts, "azure.format", .Str(req.format.to_str()))
     let op = described(distilled.Operation { name: "MapsRender.GetRenderCopyrightCaption", method: "MapsRender/GetRenderCopyrightCaption", system: "azure-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.told(req.endpoint)), ("format", distilled.to_value(req.format)), ("x-ms-client-id", distilled.told(req.x_ms_client_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<CopyrightCaption>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -63,6 +64,7 @@ pub fn get_render_copyright_for_tile(req: GetRenderCopyrightForTileRequest) -> C
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/map/copyright/tile/{format}"))]
     distilled.set_fact(mut facts, "azure.format", .Str(req.format.to_str()))
     let op = described(distilled.Operation { name: "MapsRender.GetRenderCopyrightForTile", method: "MapsRender/GetRenderCopyrightForTile", system: "azure-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.told(req.endpoint)), ("format", distilled.to_value(req.format)), ("zoom", distilled.to_value(req.zoom)), ("x", distilled.to_value(req.x)), ("y", distilled.to_value(req.y)), ("text", distilled.told(req.text)), ("x-ms-client-id", distilled.told(req.x_ms_client_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<Copyright>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -94,6 +96,7 @@ pub fn get_render_copyright_for_world(req: GetRenderCopyrightForWorldRequest) ->
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/map/copyright/world/{format}"))]
     distilled.set_fact(mut facts, "azure.format", .Str(req.format.to_str()))
     let op = described(distilled.Operation { name: "MapsRender.GetRenderCopyrightForWorld", method: "MapsRender/GetRenderCopyrightForWorld", system: "azure-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.told(req.endpoint)), ("format", distilled.to_value(req.format)), ("text", distilled.told(req.text)), ("x-ms-client-id", distilled.told(req.x_ms_client_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<Copyright>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -129,6 +132,7 @@ pub fn get_render_copyright_from_bounding_box(req: GetRenderCopyrightFromBoundin
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/map/copyright/bounding/{format}"))]
     distilled.set_fact(mut facts, "azure.format", .Str(req.format.to_str()))
     let op = described(distilled.Operation { name: "MapsRender.GetRenderCopyrightFromBoundingBox", method: "MapsRender/GetRenderCopyrightFromBoundingBox", system: "azure-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.told(req.endpoint)), ("format", distilled.to_value(req.format)), ("mincoordinates", distilled.to_value(req.mincoordinates)), ("maxcoordinates", distilled.to_value(req.maxcoordinates)), ("text", distilled.told(req.text)), ("x-ms-client-id", distilled.told(req.x_ms_client_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<Copyright>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -156,6 +160,7 @@ pub fn get_render_map_attribution(req: GetRenderMapAttributionRequest) -> MapAtt
     }
     let call = distilled.Call { method: http.Method.Get, target, headers }
     let op = described(distilled.Operation { name: "MapsRender.GetRenderMapAttribution", method: "MapsRender/GetRenderMapAttribution", system: "azure-api", attributes: [("url.template", .Str("/map/attribution"))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.told(req.endpoint)), ("tilesetId", distilled.to_value(req.tileset_id)), ("zoom", distilled.to_value(req.zoom)), ("bounds", distilled.to_value(req.bounds)), ("x-ms-client-id", distilled.told(req.x_ms_client_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<MapAttribution>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -186,6 +191,7 @@ pub fn get_render_map_state_tile(req: GetRenderMapStateTileRequest, f: ([u8]) ->
     }
     let call = distilled.Call { method: http.Method.Get, target, headers }
     let op = described(distilled.Operation { name: "MapsRender.GetRenderMapStateTile", method: "MapsRender/GetRenderMapStateTile", system: "azure-api", attributes: [("url.template", .Str("/map/statetile"))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.told(req.endpoint)), ("zoom", distilled.to_value(req.zoom)), ("x", distilled.to_value(req.x)), ("y", distilled.to_value(req.y)), ("statesetId", distilled.to_value(req.stateset_id)), ("x-ms-client-id", distilled.told(req.x_ms_client_id))], [], [], []) }
     match move distilled.download(op, to, call, { f => azure.api_match(f) }, { chunk => f(chunk)? })? {
         .Done(headers) => headers
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -269,6 +275,7 @@ pub fn get_render_map_static_image(req: GetRenderMapStaticImageRequest, f: ([u8]
     }
     let call = distilled.Call { method: http.Method.Get, target, headers }
     let op = described(distilled.Operation { name: "MapsRender.GetRenderMapStaticImage", method: "MapsRender/GetRenderMapStaticImage", system: "azure-api", attributes: [("url.template", .Str("/map/static"))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.told(req.endpoint)), ("tilesetId", distilled.told(req.tileset_id)), ("trafficLayer", distilled.told(req.traffic_layer)), ("zoom", distilled.told(req.zoom)), ("center", distilled.told(req.center)), ("bbox", distilled.told(req.bbox)), ("height", distilled.told(req.height)), ("width", distilled.told(req.width)), ("language", distilled.told(req.language)), ("view", distilled.told(req.r#view)), ("pins", distilled.told(req.pins)), ("path", distilled.told(req.path)), ("x-ms-client-id", distilled.told(req.x_ms_client_id))], [], [], []) }
     match move distilled.download(op, to, call, { f => azure.api_match(f) }, { chunk => f(chunk)? })? {
         .Done(headers) => headers
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -316,6 +323,7 @@ pub fn get_render_map_tile(req: GetRenderMapTileRequest, f: ([u8]) -> () fails E
     }
     let call = distilled.Call { method: http.Method.Get, target, headers }
     let op = described(distilled.Operation { name: "MapsRender.GetRenderMapTile", method: "MapsRender/GetRenderMapTile", system: "azure-api", attributes: [("url.template", .Str("/map/tile"))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.told(req.endpoint)), ("tilesetId", distilled.to_value(req.tileset_id)), ("zoom", distilled.to_value(req.zoom)), ("x", distilled.to_value(req.x)), ("y", distilled.to_value(req.y)), ("timeStamp", distilled.told(req.time_stamp)), ("tileSize", distilled.told(req.tile_size)), ("language", distilled.told(req.language)), ("view", distilled.told(req.r#view)), ("x-ms-client-id", distilled.told(req.x_ms_client_id))], [], [], []) }
     match move distilled.download(op, to, call, { f => azure.api_match(f) }, { chunk => f(chunk)? })? {
         .Done(headers) => headers
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -339,6 +347,7 @@ pub fn get_render_map_tileset(req: GetRenderMapTilesetRequest) -> MapTileset
     }
     let call = distilled.Call { method: http.Method.Get, target, headers }
     let op = described(distilled.Operation { name: "MapsRender.GetRenderMapTileset", method: "MapsRender/GetRenderMapTileset", system: "azure-api", attributes: [("url.template", .Str("/map/tileset"))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.told(req.endpoint)), ("tilesetId", distilled.to_value(req.tileset_id)), ("x-ms-client-id", distilled.told(req.x_ms_client_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<MapTileset>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)

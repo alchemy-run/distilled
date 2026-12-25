@@ -32,6 +32,7 @@ pub fn check_in_ticket(req: CheckInTicketRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Ticketco.CheckInTicket", method: "TicketsV1/CheckInTicket", system: "ticketco-api", attributes: [("url.template", .Str("/tickets/v1/{account_id}/{ticket_id}/checkin")), ("ticketco.account_id", .Str(req.account_id.clone())), ("ticketco.ticket_id", .Str(req.ticket_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("ticket_id", distilled.to_value(req.ticket_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => check_in_ticket_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -60,6 +61,7 @@ pub fn distribute_ticket(req: DistributeTicketRequest) -> ()
     target.push("/distribute")
     let call = distilled.Call { method: http.Method.Put, target }
     let op = described(distilled.Operation { name: "Ticketco.DistributeTicket", method: "TicketsV1/DistributeTicket", system: "ticketco-api", attributes: [("url.template", .Str("/tickets/v1/{account_id}/{ticket_id}/distribute")), ("ticketco.account_id", .Str(req.account_id.clone())), ("ticketco.ticket_id", .Str(req.ticket_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("ticket_id", distilled.to_value(req.ticket_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => distribute_ticket_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -86,6 +88,7 @@ pub fn get_ticket(req: GetTicketRequest) -> Ticket
     distilled.push_label(mut target, "ticket_id", req.ticket_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Ticketco.GetTicket", method: "TicketsV1/GetTicket", system: "ticketco-api", attributes: [("url.template", .Str("/tickets/v1/{account_id}/{ticket_id}")), ("ticketco.account_id", .Str(req.account_id.clone())), ("ticketco.ticket_id", .Str(req.ticket_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("ticket_id", distilled.to_value(req.ticket_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_ticket_match(f) }, { res, mode => distilled.json_body<Ticket>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -116,6 +119,7 @@ pub fn list_ticket_upgrades(req: ListTicketUpgradesRequest) -> UpgradeVariants
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Ticketco.ListTicketUpgrades", method: "TicketsV1/ListTicketUpgrades", system: "ticketco-api", attributes: [("url.template", .Str("/tickets/v1/{account_id}/{ticket_id}/upgrades")), ("ticketco.account_id", .Str(req.account_id.clone())), ("ticketco.ticket_id", .Str(req.ticket_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("ticket_id", distilled.to_value(req.ticket_id)), ("channel", distilled.told(req.channel))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_ticket_upgrades_match(f) }, { res, mode => distilled.json_body<UpgradeVariants>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -149,6 +153,7 @@ pub fn request_ticket_refund(req: RequestTicketRefundRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Ticketco.RequestTicketRefund", method: "TicketsV1/RequestTicketRefund", system: "ticketco-api", attributes: [("url.template", .Str("/tickets/v1/{account_id}/{ticket_id}/request-refund")), ("ticketco.account_id", .Str(req.account_id.clone())), ("ticketco.ticket_id", .Str(req.ticket_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("ticket_id", distilled.to_value(req.ticket_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => request_ticket_refund_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -191,6 +196,7 @@ pub fn search_tickets2(req: SearchTicketsRequest) -> SearchTickets
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Ticketco.SearchTickets2", method: "TicketsV1/SearchTickets2", system: "ticketco-api", attributes: [("url.template", .Str("/tickets/v1/{account_id}/search")), ("ticketco.account_id", .Str(req.account_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("filter[email]", distilled.told(req.filter_email_)), ("filter[phone]", distilled.told(req.filter_phone_)), ("filter[holder_email]", distilled.told(req.filter_holder_email_)), ("page", distilled.told(req.page)), ("per_page", distilled.told(req.per_page))], [], [], []) }
     match move distilled.execute(op, to, call, { f => search_tickets2_match(f) }, { res, mode => distilled.json_body<SearchTickets>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -227,6 +233,7 @@ pub fn update_ticket_holder(req: UpdateTicketHolderRequest) -> Ticket
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Ticketco.UpdateTicketHolder", method: "TicketsV1/UpdateTicketHolder", system: "ticketco-api", attributes: [("url.template", .Str("/tickets/v1/{account_id}/{ticket_id}/update-holder")), ("ticketco.account_id", .Str(req.account_id.clone())), ("ticketco.ticket_id", .Str(req.ticket_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("ticket_id", distilled.to_value(req.ticket_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_ticket_holder_match(f) }, { res, mode => distilled.json_body<Ticket>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

@@ -39,6 +39,7 @@ pub fn create_data_product(req: CreateDataProductRequest) -> DataProductV2
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "StarburstGalaxy.CreateDataProduct", method: "DataProductService/CreateDataProduct", system: "starburst-galaxy-api", attributes: [("url.template", .Str("/public/api/v2/dataProduct"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_data_product_match(f) }, { res, mode => distilled.json_body<DataProductV2>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -68,6 +69,7 @@ pub fn delete_data_product(req: DeleteDataProductRequest) -> ()
     distilled.push_label(mut target, "dataProductId", req.data_product_id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "StarburstGalaxy.DeleteDataProduct", method: "DataProductService/DeleteDataProduct", system: "starburst-galaxy-api", attributes: [("url.template", .Str("/public/api/v2/dataProduct/{dataProductId}")), ("starburst_galaxy.data_product_id", .Str(req.data_product_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("dataProductId", distilled.to_value(req.data_product_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_data_product_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -96,6 +98,7 @@ pub fn get_data_product(req: GetDataProductRequest) -> DataProductV2
     distilled.push_label(mut target, "dataProductId", req.data_product_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "StarburstGalaxy.GetDataProduct", method: "DataProductService/GetDataProduct", system: "starburst-galaxy-api", attributes: [("url.template", .Str("/public/api/v2/dataProduct/{dataProductId}")), ("starburst_galaxy.data_product_id", .Str(req.data_product_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("dataProductId", distilled.to_value(req.data_product_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_data_product_match(f) }, { res, mode => distilled.json_body<DataProductV2>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -124,6 +127,7 @@ pub fn get_data_product_data_domain(req: GetDataProductDataDomainRequest) -> Dat
     target.push("/dataDomain")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "StarburstGalaxy.GetDataProductDataDomain", method: "DataProductService/GetDataProductDataDomain", system: "starburst-galaxy-api", attributes: [("url.template", .Str("/public/api/v1/dataProduct/{dataProductId}/dataDomain")), ("starburst_galaxy.data_product_id", .Str(req.data_product_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("dataProductId", distilled.to_value(req.data_product_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_data_product_data_domain_match(f) }, { res, mode => distilled.json_body<DataDomainIdAndName>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -157,6 +161,7 @@ pub fn list_data_products(req: ListDataProductsRequest) -> PaginatedDataProductV
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "StarburstGalaxy.ListDataProducts", method: "DataProductService/ListDataProducts", system: "starburst-galaxy-api", attributes: [("url.template", .Str("/public/api/v2/dataProduct"))] })
+    if distilled.Telemetry.verbose() { op.tell([("pageToken", distilled.told(req.page_token)), ("pageSize", distilled.told(req.page_size))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_data_products_match(f) }, { res, mode => distilled.json_body<PaginatedDataProductV2>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -234,6 +239,7 @@ pub fn update_data_product(req: UpdateDataProductRequest) -> DataProductV2
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "StarburstGalaxy.UpdateDataProduct", method: "DataProductService/UpdateDataProduct", system: "starburst-galaxy-api", attributes: [("url.template", .Str("/public/api/v2/dataProduct/{dataProductId}")), ("starburst_galaxy.data_product_id", .Str(req.data_product_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("dataProductId", distilled.to_value(req.data_product_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_data_product_match(f) }, { res, mode => distilled.json_body<DataProductV2>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

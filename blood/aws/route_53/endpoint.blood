@@ -4,12 +4,12 @@ namespace aws.route_53
 /// Where the service is in the caller's region.
 pub fn endpoint() -> distilled.Endpoint needs { aws.Credentials } fails { distilled.CredentialsError } {
     let at = aws.current_region()?
-    if at.starts_with("us-gov-") || at == "aws-us-gov-global" { return aws.endpoint_at("route53", "https://route53.us-gov.amazonaws.com", "us-gov-west-1")? }
-    if at.starts_with("cn-") || at == "aws-cn-global" { return aws.endpoint_at("route53", "https://route53.amazonaws.com.cn", "cn-northwest-1")? }
-    if at.starts_with("us-iso-") || at == "aws-iso-global" { return aws.endpoint_at("route53", "https://route53.c2s.ic.gov", "us-iso-east-1")? }
-    if at.starts_with("us-isob-") || at == "aws-iso-b-global" { return aws.endpoint_at("route53", "https://route53.sc2s.sgov.gov", "us-isob-east-1")? }
-    if at.starts_with("us-isof-") || at == "aws-iso-f-global" { return aws.endpoint_at("route53", "https://route53.csp.hci.ic.gov", "us-isof-south-1")? }
-    if at.starts_with("eu-isoe-") || at == "aws-iso-e-global" { return aws.endpoint_at("route53", "https://route53.cloud.adc-e.uk", "eu-isoe-west-1")? }
-    if at.starts_with("eusc-") || at == "aws-eusc-global" { return aws.endpoint_at("route53", "https://route53.amazonaws.eu", "eusc-de-east-1")? }
-    aws.endpoint_at("route53", "https://route53.amazonaws.com", "us-east-1")?
+    if at.starts_with("us-gov-") || at == "aws-us-gov-global" { return aws.rest_xml(aws.endpoint_at("route53", "https://route53.us-gov.amazonaws.com", "us-gov-west-1")?) }
+    if at.starts_with("cn-") || at == "aws-cn-global" { return aws.rest_xml(aws.endpoint_at("route53", "https://route53.amazonaws.com.cn", "cn-northwest-1")?) }
+    if at.starts_with("us-iso-") || at == "aws-iso-global" { return aws.rest_xml(aws.endpoint_at("route53", "https://route53.c2s.ic.gov", "us-iso-east-1")?) }
+    if at.starts_with("us-isob-") || at == "aws-iso-b-global" { return aws.rest_xml(aws.endpoint_at("route53", "https://route53.sc2s.sgov.gov", "us-isob-east-1")?) }
+    if at.starts_with("us-isof-") || at == "aws-iso-f-global" { return aws.rest_xml(aws.endpoint_at("route53", "https://route53.csp.hci.ic.gov", "us-isof-south-1")?) }
+    if at.starts_with("eu-isoe-") || at == "aws-iso-e-global" { return aws.rest_xml(aws.endpoint_at("route53", "https://route53.cloud.adc-e.uk", "eu-isoe-west-1")?) }
+    if at.starts_with("eusc-") || at == "aws-eusc-global" { return aws.rest_xml(aws.endpoint_at("route53", "https://route53.amazonaws.eu", "eusc-de-east-1")?) }
+    aws.rest_xml(aws.endpoint_at("route53", "https://route53.amazonaws.com", "us-east-1")?)
 }

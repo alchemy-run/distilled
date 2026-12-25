@@ -30,6 +30,7 @@ pub fn create_project_secret_api_key(req: CreateProjectSecretApiKeyRequest) -> P
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "PostHog.CreateProjectSecretApiKey", method: "ProjectSecretApiKeys/CreateProjectSecretApiKey", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/project_secret_api_keys/")), ("posthog.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id))], [], ["ai_credential"], []) }
     match move distilled.execute(op, to, call, { f => create_project_secret_api_key_match(f) }, { res, mode => distilled.json_body<ProjectSecretAPIKey>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -59,6 +60,7 @@ pub fn create_project_secret_api_keys_roll(req: CreateProjectSecretApiKeysRollRe
     target.push("/roll/")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "PostHog.CreateProjectSecretApiKeysRoll", method: "ProjectSecretApiKeys/CreateProjectSecretApiKeysRoll", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/project_secret_api_keys/{id}/roll/")), ("posthog.project_id", .Str(req.project_id.clone())), ("posthog.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("id", distilled.to_value(req.id))], [], ["ai_credential"], []) }
     match move distilled.execute(op, to, call, { f => create_project_secret_api_keys_roll_match(f) }, { res, mode => distilled.json_body<ProjectSecretAPIKey>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -86,6 +88,7 @@ pub fn get_project_secret_api_key(req: GetProjectSecretApiKeyRequest) -> Project
     target.push("/")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "PostHog.GetProjectSecretApiKey", method: "ProjectSecretApiKeys/GetProjectSecretApiKey", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/project_secret_api_keys/{id}/")), ("posthog.project_id", .Str(req.project_id.clone())), ("posthog.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("id", distilled.to_value(req.id))], [], ["ai_credential"], []) }
     match move distilled.execute(op, to, call, { f => get_project_secret_api_key_match(f) }, { res, mode => distilled.json_body<ProjectSecretAPIKey>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -118,6 +121,7 @@ pub fn list_project_secret_api_keys(req: ListProjectSecretApiKeysRequest) -> Pag
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "PostHog.ListProjectSecretApiKeys", method: "ProjectSecretApiKeys/ListProjectSecretApiKeys", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/project_secret_api_keys/")), ("posthog.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("limit", distilled.told(req.limit)), ("offset", distilled.told(req.offset))], [], ["ai_credential"], []) }
     match move distilled.execute(op, to, call, { f => list_project_secret_api_keys_match(f) }, { res, mode => distilled.json_body<PaginatedProjectSecretAPIKeyList>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -146,6 +150,7 @@ pub fn project_secret_api_keys_destroy(req: ProjectSecretApiKeysDestroyRequest) 
     target.push("/")
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "PostHog.ProjectSecretApiKeysDestroy", method: "ProjectSecretApiKeys/ProjectSecretApiKeysDestroy", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/project_secret_api_keys/{id}/")), ("posthog.project_id", .Str(req.project_id.clone())), ("posthog.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => project_secret_api_keys_destroy_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -181,6 +186,7 @@ pub fn update_project_secret_api_key(req: UpdateProjectSecretApiKeyRequest) -> P
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "PostHog.UpdateProjectSecretApiKey", method: "ProjectSecretApiKeys/UpdateProjectSecretApiKey", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/project_secret_api_keys/{id}/")), ("posthog.project_id", .Str(req.project_id.clone())), ("posthog.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("id", distilled.to_value(req.id))], [], ["ai_credential"], []) }
     match move distilled.execute(op, to, call, { f => update_project_secret_api_key_match(f) }, { res, mode => distilled.json_body<ProjectSecretAPIKey>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -217,6 +223,7 @@ pub fn update_project_secret_api_keys_partial(req: UpdateProjectSecretApiKeysPar
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "PostHog.UpdateProjectSecretApiKeysPartial", method: "ProjectSecretApiKeys/UpdateProjectSecretApiKeysPartial", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/project_secret_api_keys/{id}/")), ("posthog.project_id", .Str(req.project_id.clone())), ("posthog.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("id", distilled.to_value(req.id))], [], ["ai_credential"], []) }
     match move distilled.execute(op, to, call, { f => update_project_secret_api_keys_partial_match(f) }, { res, mode => distilled.json_body<ProjectSecretAPIKey>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

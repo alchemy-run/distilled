@@ -49,6 +49,7 @@ pub fn get_ice_server_config(req: GetIceServerConfigRequest) -> GetIceServerConf
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "KinesisVideoSignaling.GetIceServerConfig", method: "KinesisVideoSignaling/GetIceServerConfig", system: "aws-api", attributes: [("url.template", .Str("/v1/get-ice-server-config"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], ["Password"], []) }
     match move distilled.execute(op, to, call, { f => get_ice_server_config_match(f) }, { res, mode => distilled.json_body<GetIceServerConfigResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -94,6 +95,7 @@ pub fn send_alexa_offer_to_master(req: SendAlexaOfferToMasterRequest) -> SendAle
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "KinesisVideoSignaling.SendAlexaOfferToMaster", method: "KinesisVideoSignaling/SendAlexaOfferToMaster", system: "aws-api", attributes: [("url.template", .Str("/v1/send-alexa-offer-to-master"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => send_alexa_offer_to_master_match(f) }, { res, mode => distilled.json_body<SendAlexaOfferToMasterResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

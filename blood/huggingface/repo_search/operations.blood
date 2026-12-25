@@ -64,6 +64,7 @@ pub fn quick_search_post(req: QuickSearchPostRequest) -> QuickSearchPostResponse
     }
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "HuggingFace.QuickSearchPost", method: "RepoSearch/QuickSearchPost", system: "huggingface-api", attributes: [("url.template", .Str("/api/quicksearch"))] })
+    if distilled.Telemetry.verbose() { op.tell([("q", distilled.told(req.q)), ("limit", distilled.told(req.limit)), ("lang", distilled.told(req.lang)), ("library", distilled.told(req.library)), ("type", distilled.told(req.r#type)), ("orgsFilter", distilled.told(req.orgs_filter)), ("reposFilter", distilled.told(req.repos_filter)), ("pipelines", distilled.told(req.pipelines)), ("exclude", distilled.told(req.exclude)), ("namespace", distilled.told(req.r#namespace)), ("includeInvitees", distilled.told(req.include_invitees)), ("repoName", distilled.told(req.repo_name)), ("repoType", distilled.told(req.repo_type)), ("discussionId", distilled.told(req.discussion_id)), ("discussionCollectionName", distilled.told(req.discussion_collection_name)), ("spacesTags", distilled.told(req.spaces_tags))], [], [], []) }
     match move distilled.execute(op, to, call, { f => huggingface.api_match(f) }, { res, mode => distilled.json_body<QuickSearchPostResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail huggingface.api_error(found.id, failure)
@@ -93,6 +94,7 @@ pub fn search_full_text(req: SearchFullTextRequest) -> ()
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "HuggingFace.SearchFullText", method: "RepoSearch/SearchFullText", system: "huggingface-api", attributes: [("url.template", .Str("/api/search/full-text"))] })
+    if distilled.Telemetry.verbose() { op.tell([("q", distilled.told(req.q)), ("limit", distilled.told(req.limit)), ("skip", distilled.told(req.skip)), ("type", distilled.told(req.r#type)), ("filter", distilled.told(req.filter))], [], [], []) }
     match move distilled.execute(op, to, call, { f => huggingface.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail huggingface.api_error(found.id, failure)
@@ -156,6 +158,7 @@ pub fn search_quick(req: SearchQuickRequest) -> SearchQuickResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "HuggingFace.SearchQuick", method: "RepoSearch/SearchQuick", system: "huggingface-api", attributes: [("url.template", .Str("/api/quicksearch"))] })
+    if distilled.Telemetry.verbose() { op.tell([("q", distilled.told(req.q)), ("limit", distilled.told(req.limit)), ("lang", distilled.told(req.lang)), ("library", distilled.told(req.library)), ("type", distilled.told(req.r#type)), ("orgsFilter", distilled.told(req.orgs_filter)), ("reposFilter", distilled.told(req.repos_filter)), ("pipelines", distilled.told(req.pipelines)), ("exclude", distilled.told(req.exclude)), ("namespace", distilled.told(req.r#namespace)), ("includeInvitees", distilled.told(req.include_invitees)), ("repoName", distilled.told(req.repo_name)), ("repoType", distilled.told(req.repo_type)), ("discussionId", distilled.told(req.discussion_id)), ("discussionCollectionName", distilled.told(req.discussion_collection_name)), ("spacesTags", distilled.told(req.spaces_tags))], [], [], []) }
     match move distilled.execute(op, to, call, { f => huggingface.api_match(f) }, { res, mode => distilled.json_body<SearchQuickResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail huggingface.api_error(found.id, failure)

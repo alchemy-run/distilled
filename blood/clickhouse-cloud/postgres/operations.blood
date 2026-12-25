@@ -29,6 +29,7 @@ pub fn create_postgres_service_read_replica(req: CreatePostgresServiceReadReplic
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "ClickhouseCloud.CreatePostgresServiceReadReplica", method: "Postgres/CreatePostgresServiceReadReplica", system: "clickhouse-cloud-api", attributes: [("url.template", .Str("/v1/organizations/{organizationId}/postgres/{postgresId}/readReplica")), ("clickhouse_cloud.organization_id", .Str(req.organization_id.clone())), ("clickhouse_cloud.postgres_id", .Str(req.postgres_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("organizationId", distilled.to_value(req.organization_id)), ("postgresId", distilled.to_value(req.postgres_id))], [], ["connectionString", "password"], []) }
     match move distilled.execute(op, to, call, { f => clickhouse_cloud.api_match(f) }, { res, mode => distilled.json_body<PostgresService>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail clickhouse_cloud.api_error(found.id, failure)
@@ -47,6 +48,7 @@ pub fn delete_postgres_service(req: DeletePostgresServiceRequest) -> DeletePostg
     distilled.push_label(mut target, "postgresId", req.postgres_id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "ClickhouseCloud.DeletePostgresService", method: "Postgres/DeletePostgresService", system: "clickhouse-cloud-api", attributes: [("url.template", .Str("/v1/organizations/{organizationId}/postgres/{postgresId}")), ("clickhouse_cloud.organization_id", .Str(req.organization_id.clone())), ("clickhouse_cloud.postgres_id", .Str(req.postgres_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("organizationId", distilled.to_value(req.organization_id)), ("postgresId", distilled.to_value(req.postgres_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => clickhouse_cloud.api_match(f) }, { res, mode => distilled.json_body<DeletePostgresServiceResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail clickhouse_cloud.api_error(found.id, failure)
@@ -64,6 +66,7 @@ pub fn get_postgres_service(req: GetPostgresServiceRequest) -> PostgresService
     distilled.push_label(mut target, "postgresId", req.postgres_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "ClickhouseCloud.GetPostgresService", method: "Postgres/GetPostgresService", system: "clickhouse-cloud-api", attributes: [("url.template", .Str("/v1/organizations/{organizationId}/postgres/{postgresId}")), ("clickhouse_cloud.organization_id", .Str(req.organization_id.clone())), ("clickhouse_cloud.postgres_id", .Str(req.postgres_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("organizationId", distilled.to_value(req.organization_id)), ("postgresId", distilled.to_value(req.postgres_id))], [], ["connectionString", "password"], []) }
     match move distilled.execute(op, to, call, { f => clickhouse_cloud.api_match(f) }, { res, mode => distilled.json_body<PostgresService>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail clickhouse_cloud.api_error(found.id, failure)
@@ -82,6 +85,7 @@ pub fn get_postgres_service_ca_certificates(req: GetPostgresServiceCaCertificate
     target.push("/caCertificates")
     let call = distilled.Call { method: http.Method.Get, target, accept: "*/*" }
     let op = described(distilled.Operation { name: "ClickhouseCloud.GetPostgresServiceCaCertificates", method: "Postgres/GetPostgresServiceCaCertificates", system: "clickhouse-cloud-api", attributes: [("url.template", .Str("/v1/organizations/{organizationId}/postgres/{postgresId}/caCertificates")), ("clickhouse_cloud.organization_id", .Str(req.organization_id.clone())), ("clickhouse_cloud.postgres_id", .Str(req.postgres_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("organizationId", distilled.to_value(req.organization_id)), ("postgresId", distilled.to_value(req.postgres_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => clickhouse_cloud.api_match(f) }, { res, mode => distilled.text_body(res) })? {
         .Done(value) => value
         .Failed { failure, found } => fail clickhouse_cloud.api_error(found.id, failure)
@@ -101,6 +105,7 @@ pub fn get_postgres_service_config(req: GetPostgresServiceConfigRequest) -> Post
     target.push("/config")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "ClickhouseCloud.GetPostgresServiceConfig", method: "Postgres/GetPostgresServiceConfig", system: "clickhouse-cloud-api", attributes: [("url.template", .Str("/v1/organizations/{organizationId}/postgres/{postgresId}/config")), ("clickhouse_cloud.organization_id", .Str(req.organization_id.clone())), ("clickhouse_cloud.postgres_id", .Str(req.postgres_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("organizationId", distilled.to_value(req.organization_id)), ("postgresId", distilled.to_value(req.postgres_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => clickhouse_cloud.api_match(f) }, { res, mode => distilled.json_body<PostgresInstanceConfig>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail clickhouse_cloud.api_error(found.id, failure)
@@ -127,6 +132,7 @@ pub fn get_postgres_service_metrics(req: GetPostgresServiceMetricsRequest) -> Po
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "ClickhouseCloud.GetPostgresServiceMetrics", method: "Postgres/GetPostgresServiceMetrics", system: "clickhouse-cloud-api", attributes: [("url.template", .Str("/v1/organizations/{organizationId}/postgres/{postgresId}/metrics")), ("clickhouse_cloud.organization_id", .Str(req.organization_id.clone())), ("clickhouse_cloud.postgres_id", .Str(req.postgres_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("organizationId", distilled.to_value(req.organization_id)), ("postgresId", distilled.to_value(req.postgres_id)), ("from_date", distilled.to_value(req.from_date)), ("to_date", distilled.to_value(req.to_date)), ("bucket_size_seconds", distilled.told(req.bucket_size_seconds))], [], [], []) }
     match move distilled.execute(op, to, call, { f => clickhouse_cloud.api_match(f) }, { res, mode => distilled.json_body<PostgresMetrics>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail clickhouse_cloud.api_error(found.id, failure)
@@ -156,6 +162,7 @@ pub fn get_postgres_slow_query_pattern(req: GetPostgresSlowQueryPatternRequest) 
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "ClickhouseCloud.GetPostgresSlowQueryPattern", method: "Postgres/GetPostgresSlowQueryPattern", system: "clickhouse-cloud-api", attributes: [("url.template", .Str("/v1/organizations/{organizationId}/postgres/{postgresId}/slowQueryPatterns/{queryId}")), ("clickhouse_cloud.organization_id", .Str(req.organization_id.clone())), ("clickhouse_cloud.postgres_id", .Str(req.postgres_id.clone())), ("clickhouse_cloud.query_id", .Str(req.query_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("organizationId", distilled.to_value(req.organization_id)), ("postgresId", distilled.to_value(req.postgres_id)), ("queryId", distilled.to_value(req.query_id)), ("db_name", distilled.to_value(req.db_name)), ("db_user", distilled.to_value(req.db_user)), ("db_operation", distilled.to_value(req.db_operation)), ("app", distilled.told(req.app)), ("timestamp", distilled.told(req.timestamp))], [], [], []) }
     match move distilled.execute(op, to, call, { f => clickhouse_cloud.api_match(f) }, { res, mode => distilled.json_body<PostgresSlowQueryPatternDetail>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail clickhouse_cloud.api_error(found.id, failure)
@@ -195,6 +202,7 @@ pub fn list_postgres_logs(req: ListPostgresLogsRequest) -> Vec<PostgresLogEntry>
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "ClickhouseCloud.ListPostgresLogs", method: "Postgres/ListPostgresLogs", system: "clickhouse-cloud-api", attributes: [("url.template", .Str("/v1/organizations/{organizationId}/postgres/{postgresId}/logs")), ("clickhouse_cloud.organization_id", .Str(req.organization_id.clone())), ("clickhouse_cloud.postgres_id", .Str(req.postgres_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("organizationId", distilled.to_value(req.organization_id)), ("postgresId", distilled.to_value(req.postgres_id)), ("from_date", distilled.to_value(req.from_date)), ("to_date", distilled.to_value(req.to_date)), ("body_contains", distilled.told(req.body_contains)), ("severity", distilled.told(req.severity)), ("sort_order", distilled.told(req.sort_order)), ("limit", distilled.told(req.limit)), ("offset", distilled.told(req.offset))], [], [], []) }
     match move distilled.execute(op, to, call, { f => clickhouse_cloud.api_match(f) }, { res, mode => distilled.json_body<Vec<PostgresLogEntry>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail clickhouse_cloud.api_error(found.id, failure)
@@ -226,6 +234,7 @@ pub fn list_postgres_service_backups(req: ListPostgresServiceBackupsRequest) -> 
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "ClickhouseCloud.ListPostgresServiceBackups", method: "Postgres/ListPostgresServiceBackups", system: "clickhouse-cloud-api", attributes: [("url.template", .Str("/v1/organizations/{organizationId}/postgres/{postgresId}/backups")), ("clickhouse_cloud.organization_id", .Str(req.organization_id.clone())), ("clickhouse_cloud.postgres_id", .Str(req.postgres_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("organizationId", distilled.to_value(req.organization_id)), ("postgresId", distilled.to_value(req.postgres_id)), ("limit", distilled.told(req.limit)), ("cursor", distilled.told(req.cursor))], [], [], []) }
     match move distilled.execute(op, to, call, { f => clickhouse_cloud.api_match(f) }, { res, mode => distilled.json_body<ListPostgresServiceBackupsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail clickhouse_cloud.api_error(found.id, failure)
@@ -277,6 +286,7 @@ pub fn list_postgres_services(req: ListPostgresServicesRequest) -> Vec<PostgresS
     target.push("/postgres")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "ClickhouseCloud.ListPostgresServices", method: "Postgres/ListPostgresServices", system: "clickhouse-cloud-api", attributes: [("url.template", .Str("/v1/organizations/{organizationId}/postgres")), ("clickhouse_cloud.organization_id", .Str(req.organization_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("organizationId", distilled.to_value(req.organization_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => clickhouse_cloud.api_match(f) }, { res, mode => distilled.json_body<Vec<PostgresServiceListItem>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail clickhouse_cloud.api_error(found.id, failure)
@@ -323,6 +333,7 @@ pub fn list_postgres_slow_query_patterns(req: ListPostgresSlowQueryPatternsReque
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "ClickhouseCloud.ListPostgresSlowQueryPatterns", method: "Postgres/ListPostgresSlowQueryPatterns", system: "clickhouse-cloud-api", attributes: [("url.template", .Str("/v1/organizations/{organizationId}/postgres/{postgresId}/slowQueryPatterns")), ("clickhouse_cloud.organization_id", .Str(req.organization_id.clone())), ("clickhouse_cloud.postgres_id", .Str(req.postgres_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("organizationId", distilled.to_value(req.organization_id)), ("postgresId", distilled.to_value(req.postgres_id)), ("from_date", distilled.to_value(req.from_date)), ("to_date", distilled.to_value(req.to_date)), ("db_name", distilled.told(req.db_name)), ("db_user", distilled.told(req.db_user)), ("db_operation", distilled.told(req.db_operation)), ("app", distilled.told(req.app)), ("sort_by", distilled.told(req.sort_by)), ("sort_order", distilled.told(req.sort_order)), ("limit", distilled.told(req.limit)), ("offset", distilled.told(req.offset))], [], [], []) }
     match move distilled.execute(op, to, call, { f => clickhouse_cloud.api_match(f) }, { res, mode => distilled.json_body<Vec<PostgresSlowQueryPattern>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail clickhouse_cloud.api_error(found.id, failure)
@@ -349,6 +360,7 @@ pub fn replace_postgres_service_config(req: ReplacePostgresServiceConfigRequest)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "ClickhouseCloud.ReplacePostgresServiceConfig", method: "Postgres/ReplacePostgresServiceConfig", system: "clickhouse-cloud-api", attributes: [("url.template", .Str("/v1/organizations/{organizationId}/postgres/{postgresId}/config")), ("clickhouse_cloud.organization_id", .Str(req.organization_id.clone())), ("clickhouse_cloud.postgres_id", .Str(req.postgres_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("organizationId", distilled.to_value(req.organization_id)), ("postgresId", distilled.to_value(req.postgres_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => clickhouse_cloud.api_match(f) }, { res, mode => distilled.json_body<PostgresInstanceUpdateConfigResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail clickhouse_cloud.api_error(found.id, failure)
@@ -378,6 +390,7 @@ pub fn restore_postgres_service(req: RestorePostgresServiceRequest) -> PostgresS
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "ClickhouseCloud.RestorePostgresService", method: "Postgres/RestorePostgresService", system: "clickhouse-cloud-api", attributes: [("url.template", .Str("/v1/organizations/{organizationId}/postgres/{postgresId}/restoredService")), ("clickhouse_cloud.organization_id", .Str(req.organization_id.clone())), ("clickhouse_cloud.postgres_id", .Str(req.postgres_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("organizationId", distilled.to_value(req.organization_id)), ("postgresId", distilled.to_value(req.postgres_id))], [], ["connectionString", "password"], []) }
     match move distilled.execute(op, to, call, { f => clickhouse_cloud.api_match(f) }, { res, mode => distilled.json_body<PostgresService>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail clickhouse_cloud.api_error(found.id, failure)
@@ -414,6 +427,7 @@ pub fn update_postgres_service(req: UpdatePostgresServiceRequest) -> PostgresSer
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "ClickhouseCloud.UpdatePostgresService", method: "Postgres/UpdatePostgresService", system: "clickhouse-cloud-api", attributes: [("url.template", .Str("/v1/organizations/{organizationId}/postgres/{postgresId}")), ("clickhouse_cloud.organization_id", .Str(req.organization_id.clone())), ("clickhouse_cloud.postgres_id", .Str(req.postgres_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("organizationId", distilled.to_value(req.organization_id)), ("postgresId", distilled.to_value(req.postgres_id))], [], ["connectionString", "password"], []) }
     match move distilled.execute(op, to, call, { f => update_postgres_service_match(f) }, { res, mode => distilled.json_body<PostgresService>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -443,6 +457,7 @@ pub fn update_postgres_service_config(req: UpdatePostgresServiceConfigRequest) -
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "ClickhouseCloud.UpdatePostgresServiceConfig", method: "Postgres/UpdatePostgresServiceConfig", system: "clickhouse-cloud-api", attributes: [("url.template", .Str("/v1/organizations/{organizationId}/postgres/{postgresId}/config")), ("clickhouse_cloud.organization_id", .Str(req.organization_id.clone())), ("clickhouse_cloud.postgres_id", .Str(req.postgres_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("organizationId", distilled.to_value(req.organization_id)), ("postgresId", distilled.to_value(req.postgres_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => clickhouse_cloud.api_match(f) }, { res, mode => distilled.json_body<PostgresInstanceUpdateConfigResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail clickhouse_cloud.api_error(found.id, failure)
@@ -468,6 +483,7 @@ pub fn update_postgres_service_password(req: UpdatePostgresServicePasswordReques
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "ClickhouseCloud.UpdatePostgresServicePassword", method: "Postgres/UpdatePostgresServicePassword", system: "clickhouse-cloud-api", attributes: [("url.template", .Str("/v1/organizations/{organizationId}/postgres/{postgresId}/password")), ("clickhouse_cloud.organization_id", .Str(req.organization_id.clone())), ("clickhouse_cloud.postgres_id", .Str(req.postgres_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("organizationId", distilled.to_value(req.organization_id)), ("postgresId", distilled.to_value(req.postgres_id))], ["password"], ["password"], []) }
     match move distilled.execute(op, to, call, { f => clickhouse_cloud.api_match(f) }, { res, mode => distilled.json_body<PostgresServicePasswordResource>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail clickhouse_cloud.api_error(found.id, failure)
@@ -495,6 +511,7 @@ pub fn update_postgres_service_state(req: UpdatePostgresServiceStateRequest) -> 
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "ClickhouseCloud.UpdatePostgresServiceState", method: "Postgres/UpdatePostgresServiceState", system: "clickhouse-cloud-api", attributes: [("url.template", .Str("/v1/organizations/{organizationId}/postgres/{postgresId}/state")), ("clickhouse_cloud.organization_id", .Str(req.organization_id.clone())), ("clickhouse_cloud.postgres_id", .Str(req.postgres_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("organizationId", distilled.to_value(req.organization_id)), ("postgresId", distilled.to_value(req.postgres_id))], [], ["connectionString", "password"], []) }
     match move distilled.execute(op, to, call, { f => clickhouse_cloud.api_match(f) }, { res, mode => distilled.json_body<PostgresService>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail clickhouse_cloud.api_error(found.id, failure)

@@ -24,6 +24,7 @@ pub fn download_impact_report(req: DownloadImpactReportRequest) -> ScalewayStdFi
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Scaleway.DownloadImpactReport", method: "EnvironmentalFootprintUserV1alpha1/DownloadImpactReport", system: "scaleway-api", attributes: [("url.template", .Str("/environmental-footprint/v1alpha1/reports/download"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => scaleway.api_match(f) }, { res, mode => distilled.json_body<ScalewayStdFile>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail scaleway.api_error(found.id, failure)
@@ -48,6 +49,7 @@ pub fn download_impact_report_raw(req: DownloadImpactReportRawRequest, f: ([u8])
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "*/*" }
     let op = described(distilled.Operation { name: "Scaleway.DownloadImpactReportRaw", method: "EnvironmentalFootprintUserV1alpha1/DownloadImpactReportRaw", system: "scaleway-api", attributes: [("url.template", .Str("/environmental-footprint/v1alpha1/reports/download"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], [("Content-Type", "content-type")]) }
     match move distilled.download(op, to, call, { f => scaleway.api_match(f) }, { chunk => f(chunk)? })? {
         .Done(headers) => headers
         .Failed { failure, found } => fail scaleway.api_error(found.id, failure)
@@ -86,6 +88,7 @@ pub fn get_impact_data(req: GetImpactDataRequest) -> ImpactDataResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Scaleway.GetImpactData", method: "EnvironmentalFootprintUserV1alpha1/GetImpactData", system: "scaleway-api", attributes: [("url.template", .Str("/environmental-footprint/v1alpha1/data/query"))] })
+    if distilled.Telemetry.verbose() { op.tell([("organization_id", distilled.to_value(req.organization_id)), ("start_date", distilled.told(req.start_date)), ("end_date", distilled.told(req.end_date)), ("regions", distilled.told(req.regions)), ("zones", distilled.told(req.zones)), ("project_ids", distilled.told(req.project_ids)), ("service_categories", distilled.told(req.service_categories)), ("product_categories", distilled.told(req.product_categories))], [], [], []) }
     match move distilled.execute(op, to, call, { f => scaleway.api_match(f) }, { res, mode => distilled.json_body<ImpactDataResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail scaleway.api_error(found.id, failure)
@@ -107,6 +110,7 @@ pub fn get_impact_report_availability(req: GetImpactReportAvailabilityRequest) -
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Scaleway.GetImpactReportAvailability", method: "EnvironmentalFootprintUserV1alpha1/GetImpactReportAvailability", system: "scaleway-api", attributes: [("url.template", .Str("/environmental-footprint/v1alpha1/reports/availability"))] })
+    if distilled.Telemetry.verbose() { op.tell([("organization_id", distilled.to_value(req.organization_id)), ("start_date", distilled.told(req.start_date)), ("end_date", distilled.told(req.end_date))], [], [], []) }
     match move distilled.execute(op, to, call, { f => scaleway.api_match(f) }, { res, mode => distilled.json_body<ImpactReportAvailability>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail scaleway.api_error(found.id, failure)

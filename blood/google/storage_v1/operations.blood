@@ -40,6 +40,7 @@ pub fn advance_relocate_bucket_operations(req: AdvanceRelocateBucketOperationsRe
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Storage.AdvanceRelocateBucketOperations", method: "storage/AdvanceRelocateBucketOperations", system: "gcp-api", attributes: [("gcp.client.service", .Str("storage")), ("url.template", .Str("b/{bucket}/operations/{operationId}/advanceRelocateBucket")), ("gcp.bucket", .Str(req.bucket.clone())), ("gcp.operation_id", .Str(req.operation_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("bucket", distilled.to_value(req.bucket)), ("operationId", distilled.to_value(req.operation_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => advance_relocate_bucket_operations_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -85,6 +86,7 @@ pub fn bulk_restore_objects(req: BulkRestoreObjectsRequest) -> GoogleLongrunning
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Storage.BulkRestoreObjects", method: "storage/BulkRestoreObjects", system: "gcp-api", attributes: [("gcp.client.service", .Str("storage")), ("url.template", .Str("b/{bucket}/o/bulkRestore")), ("gcp.bucket", .Str(req.bucket.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("bucket", distilled.to_value(req.bucket))], [], [], []) }
     match move distilled.execute(op, to, call, { f => bulk_restore_objects_match(f) }, { res, mode => distilled.json_body<GoogleLongrunningOperation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -121,6 +123,7 @@ pub fn cancel_operations(req: CancelOperationsRequest) -> ()
     }
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Storage.CancelOperations", method: "storage/CancelOperations", system: "gcp-api", attributes: [("gcp.client.service", .Str("storage")), ("url.template", .Str("b/{bucket}/operations/{operationId}/cancel")), ("gcp.bucket", .Str(req.bucket.clone())), ("gcp.operation_id", .Str(req.operation_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("bucket", distilled.to_value(req.bucket)), ("operationId", distilled.to_value(req.operation_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cancel_operations_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -183,6 +186,7 @@ pub fn compose_objects(req: ComposeObjectsRequest) -> StorageObject
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Storage.ComposeObjects", method: "storage/ComposeObjects", system: "gcp-api", attributes: [("gcp.client.service", .Str("storage")), ("url.template", .Str("b/{destinationBucket}/o/{destinationObject}/compose")), ("gcp.destination_bucket", .Str(req.destination_bucket.clone())), ("gcp.destination_object", .Str(req.destination_object.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("destinationBucket", distilled.to_value(req.destination_bucket)), ("destinationObject", distilled.to_value(req.destination_object)), ("destinationPredefinedAcl", distilled.told(req.destination_predefined_acl)), ("dropContextGroups", distilled.told(req.drop_context_groups)), ("ifGenerationMatch", distilled.told(req.if_generation_match)), ("ifMetagenerationMatch", distilled.told(req.if_metageneration_match)), ("kmsKeyName", distilled.told(req.kms_key_name)), ("userProject", distilled.told(req.user_project))], [], [], []) }
     match move distilled.execute(op, to, call, { f => compose_objects_match(f) }, { res, mode => distilled.json_body<StorageObject>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -304,6 +308,7 @@ pub fn copy_objects(req: CopyObjectsRequest) -> StorageObject
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Storage.CopyObjects", method: "storage/CopyObjects", system: "gcp-api", attributes: [("gcp.client.service", .Str("storage")), ("url.template", .Str("b/{sourceBucket}/o/{sourceObject}/copyTo/b/{destinationBucket}/o/{destinationObject}")), ("gcp.destination_bucket", .Str(req.destination_bucket.clone())), ("gcp.destination_object", .Str(req.destination_object.clone())), ("gcp.source_bucket", .Str(req.source_bucket.clone())), ("gcp.source_object", .Str(req.source_object.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("destinationBucket", distilled.to_value(req.destination_bucket)), ("destinationKmsKeyName", distilled.told(req.destination_kms_key_name)), ("destinationObject", distilled.to_value(req.destination_object)), ("destinationPredefinedAcl", distilled.told(req.destination_predefined_acl)), ("ifGenerationMatch", distilled.told(req.if_generation_match)), ("ifGenerationNotMatch", distilled.told(req.if_generation_not_match)), ("ifMetagenerationMatch", distilled.told(req.if_metageneration_match)), ("ifMetagenerationNotMatch", distilled.told(req.if_metageneration_not_match)), ("ifSourceGenerationMatch", distilled.told(req.if_source_generation_match)), ("ifSourceGenerationNotMatch", distilled.told(req.if_source_generation_not_match)), ("ifSourceMetagenerationMatch", distilled.told(req.if_source_metageneration_match)), ("ifSourceMetagenerationNotMatch", distilled.told(req.if_source_metageneration_not_match)), ("projection", distilled.told(req.projection)), ("sourceBucket", distilled.to_value(req.source_bucket)), ("sourceGeneration", distilled.told(req.source_generation)), ("sourceObject", distilled.to_value(req.source_object)), ("userProject", distilled.told(req.user_project))], [], [], []) }
     match move distilled.execute(op, to, call, { f => copy_objects_match(f) }, { res, mode => distilled.json_body<StorageObject>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -341,6 +346,7 @@ pub fn create_projects_hmac_keys(req: CreateProjectsHmacKeysRequest) -> HmacKey
     }
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Storage.CreateProjectsHmacKeys", method: "storage/CreateProjectsHmacKeys", system: "gcp-api", attributes: [("gcp.client.service", .Str("storage")), ("url.template", .Str("projects/{projectId}/hmacKeys")), ("gcp.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("projectId", distilled.to_value(req.project_id)), ("serviceAccountEmail", distilled.to_value(req.service_account_email)), ("userProject", distilled.told(req.user_project))], [], ["secret"], []) }
     match move distilled.execute(op, to, call, { f => create_projects_hmac_keys_match(f) }, { res, mode => distilled.json_body<HmacKey>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -378,6 +384,7 @@ pub fn delete_bucket_access_controls(req: DeleteBucketAccessControlsRequest) -> 
     }
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Storage.DeleteBucketAccessControls", method: "storage/DeleteBucketAccessControls", system: "gcp-api", attributes: [("gcp.client.service", .Str("storage")), ("url.template", .Str("b/{bucket}/acl/{entity}")), ("gcp.bucket", .Str(req.bucket.clone())), ("gcp.entity", .Str(req.entity.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("bucket", distilled.to_value(req.bucket)), ("entity", distilled.to_value(req.entity)), ("userProject", distilled.told(req.user_project))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_bucket_access_controls_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -419,6 +426,7 @@ pub fn delete_buckets(req: DeleteBucketsRequest) -> ()
     }
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Storage.DeleteBuckets", method: "storage/DeleteBuckets", system: "gcp-api", attributes: [("gcp.client.service", .Str("storage")), ("url.template", .Str("b/{bucket}")), ("gcp.bucket", .Str(req.bucket.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("bucket", distilled.to_value(req.bucket)), ("ifMetagenerationMatch", distilled.told(req.if_metageneration_match)), ("ifMetagenerationNotMatch", distilled.told(req.if_metageneration_not_match)), ("userProject", distilled.told(req.user_project))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_buckets_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -457,6 +465,7 @@ pub fn delete_default_object_access_controls(req: DeleteDefaultObjectAccessContr
     }
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Storage.DeleteDefaultObjectAccessControls", method: "storage/DeleteDefaultObjectAccessControls", system: "gcp-api", attributes: [("gcp.client.service", .Str("storage")), ("url.template", .Str("b/{bucket}/defaultObjectAcl/{entity}")), ("gcp.bucket", .Str(req.bucket.clone())), ("gcp.entity", .Str(req.entity.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("bucket", distilled.to_value(req.bucket)), ("entity", distilled.to_value(req.entity)), ("userProject", distilled.told(req.user_project))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_default_object_access_controls_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -497,6 +506,7 @@ pub fn delete_folders(req: DeleteFoldersRequest) -> ()
     }
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Storage.DeleteFolders", method: "storage/DeleteFolders", system: "gcp-api", attributes: [("gcp.client.service", .Str("storage")), ("url.template", .Str("b/{bucket}/folders/{folder}")), ("gcp.bucket", .Str(req.bucket.clone())), ("gcp.folder", .Str(req.folder.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("bucket", distilled.to_value(req.bucket)), ("folder", distilled.to_value(req.folder)), ("ifMetagenerationMatch", distilled.told(req.if_metageneration_match)), ("ifMetagenerationNotMatch", distilled.told(req.if_metageneration_not_match))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_folders_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -540,6 +550,7 @@ pub fn delete_managed_folders(req: DeleteManagedFoldersRequest) -> ()
     }
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Storage.DeleteManagedFolders", method: "storage/DeleteManagedFolders", system: "gcp-api", attributes: [("gcp.client.service", .Str("storage")), ("url.template", .Str("b/{bucket}/managedFolders/{managedFolder}")), ("gcp.bucket", .Str(req.bucket.clone())), ("gcp.managed_folder", .Str(req.managed_folder.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("bucket", distilled.to_value(req.bucket)), ("managedFolder", distilled.to_value(req.managed_folder)), ("ifMetagenerationMatch", distilled.told(req.if_metageneration_match)), ("ifMetagenerationNotMatch", distilled.told(req.if_metageneration_not_match)), ("allowNonEmpty", distilled.told(req.allow_non_empty))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_managed_folders_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -577,6 +588,7 @@ pub fn delete_notifications(req: DeleteNotificationsRequest) -> ()
     }
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Storage.DeleteNotifications", method: "storage/DeleteNotifications", system: "gcp-api", attributes: [("gcp.client.service", .Str("storage")), ("url.template", .Str("b/{bucket}/notificationConfigs/{notification}")), ("gcp.bucket", .Str(req.bucket.clone())), ("gcp.notification", .Str(req.notification.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("bucket", distilled.to_value(req.bucket)), ("notification", distilled.to_value(req.notification)), ("userProject", distilled.told(req.user_project))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_notifications_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -620,6 +632,7 @@ pub fn delete_object_access_controls(req: DeleteObjectAccessControlsRequest) -> 
     }
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Storage.DeleteObjectAccessControls", method: "storage/DeleteObjectAccessControls", system: "gcp-api", attributes: [("gcp.client.service", .Str("storage")), ("url.template", .Str("b/{bucket}/o/{object}/acl/{entity}")), ("gcp.bucket", .Str(req.bucket.clone())), ("gcp.entity", .Str(req.entity.clone())), ("gcp.object", .Str(req.object.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("bucket", distilled.to_value(req.bucket)), ("entity", distilled.to_value(req.entity)), ("generation", distilled.told(req.generation)), ("object", distilled.to_value(req.object)), ("userProject", distilled.told(req.user_project))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_object_access_controls_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -675,6 +688,7 @@ pub fn delete_objects(req: DeleteObjectsRequest) -> ()
     }
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Storage.DeleteObjects", method: "storage/DeleteObjects", system: "gcp-api", attributes: [("gcp.client.service", .Str("storage")), ("url.template", .Str("b/{bucket}/o/{object}")), ("gcp.bucket", .Str(req.bucket.clone())), ("gcp.object", .Str(req.object.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("bucket", distilled.to_value(req.bucket)), ("generation", distilled.told(req.generation)), ("ifGenerationMatch", distilled.told(req.if_generation_match)), ("ifGenerationNotMatch", distilled.told(req.if_generation_not_match)), ("ifMetagenerationMatch", distilled.told(req.if_metageneration_match)), ("ifMetagenerationNotMatch", distilled.told(req.if_metageneration_not_match)), ("object", distilled.to_value(req.object)), ("userProject", distilled.told(req.user_project))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_objects_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -713,6 +727,7 @@ pub fn delete_projects_hmac_keys(req: DeleteProjectsHmacKeysRequest) -> ()
     }
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Storage.DeleteProjectsHmacKeys", method: "storage/DeleteProjectsHmacKeys", system: "gcp-api", attributes: [("gcp.client.service", .Str("storage")), ("url.template", .Str("projects/{projectId}/hmacKeys/{accessId}")), ("gcp.access_id", .Str(req.access_id.clone())), ("gcp.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("accessId", distilled.to_value(req.access_id)), ("projectId", distilled.to_value(req.project_id)), ("userProject", distilled.told(req.user_project))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_projects_hmac_keys_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -754,6 +769,7 @@ pub fn delete_recursive_folders(req: DeleteRecursiveFoldersRequest) -> GoogleLon
     }
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Storage.DeleteRecursiveFolders", method: "storage/DeleteRecursiveFolders", system: "gcp-api", attributes: [("gcp.client.service", .Str("storage")), ("url.template", .Str("b/{bucket}/folders/{folder}/deleteRecursive")), ("gcp.bucket", .Str(req.bucket.clone())), ("gcp.folder", .Str(req.folder.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("bucket", distilled.to_value(req.bucket)), ("folder", distilled.to_value(req.folder)), ("ifMetagenerationMatch", distilled.told(req.if_metageneration_match)), ("ifMetagenerationNotMatch", distilled.told(req.if_metageneration_not_match))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_recursive_folders_match(f) }, { res, mode => distilled.json_body<GoogleLongrunningOperation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -789,6 +805,7 @@ pub fn disable_anywhere_caches(req: DisableAnywhereCachesRequest) -> AnywhereCac
     }
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Storage.DisableAnywhereCaches", method: "storage/DisableAnywhereCaches", system: "gcp-api", attributes: [("gcp.client.service", .Str("storage")), ("url.template", .Str("b/{bucket}/anywhereCaches/{anywhereCacheId}/disable")), ("gcp.bucket", .Str(req.bucket.clone())), ("gcp.anywhere_cache_id", .Str(req.anywhere_cache_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("bucket", distilled.to_value(req.bucket)), ("anywhereCacheId", distilled.to_value(req.anywhere_cache_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => disable_anywhere_caches_match(f) }, { res, mode => distilled.json_body<AnywhereCache>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -824,6 +841,7 @@ pub fn disable_rapid_caches(req: DisableRapidCachesRequest) -> GoogleLongrunning
     }
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Storage.DisableRapidCaches", method: "storage/DisableRapidCaches", system: "gcp-api", attributes: [("gcp.client.service", .Str("storage")), ("url.template", .Str("b/{bucket}/rapidCaches/{rapidCacheId}/disable")), ("gcp.bucket", .Str(req.bucket.clone())), ("gcp.rapid_cache_id", .Str(req.rapid_cache_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("bucket", distilled.to_value(req.bucket)), ("rapidCacheId", distilled.to_value(req.rapid_cache_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => disable_rapid_caches_match(f) }, { res, mode => distilled.json_body<GoogleLongrunningOperation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -856,6 +874,7 @@ pub fn get_anywhere_caches(req: GetAnywhereCachesRequest) -> AnywhereCache
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Storage.GetAnywhereCaches", method: "storage/GetAnywhereCaches", system: "gcp-api", attributes: [("gcp.client.service", .Str("storage")), ("url.template", .Str("b/{bucket}/anywhereCaches/{anywhereCacheId}")), ("gcp.bucket", .Str(req.bucket.clone())), ("gcp.anywhere_cache_id", .Str(req.anywhere_cache_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("bucket", distilled.to_value(req.bucket)), ("anywhereCacheId", distilled.to_value(req.anywhere_cache_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_anywhere_caches_match(f) }, { res, mode => distilled.json_body<AnywhereCache>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -889,6 +908,7 @@ pub fn get_bucket_access_controls(req: GetBucketAccessControlsRequest) -> Bucket
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Storage.GetBucketAccessControls", method: "storage/GetBucketAccessControls", system: "gcp-api", attributes: [("gcp.client.service", .Str("storage")), ("url.template", .Str("b/{bucket}/acl/{entity}")), ("gcp.bucket", .Str(req.bucket.clone())), ("gcp.entity", .Str(req.entity.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("bucket", distilled.to_value(req.bucket)), ("entity", distilled.to_value(req.entity)), ("userProject", distilled.told(req.user_project))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_bucket_access_controls_match(f) }, { res, mode => distilled.json_body<BucketAccessControl>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -935,6 +955,7 @@ pub fn get_buckets(req: GetBucketsRequest) -> Bucket
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Storage.GetBuckets", method: "storage/GetBuckets", system: "gcp-api", attributes: [("gcp.client.service", .Str("storage")), ("url.template", .Str("b/{bucket}")), ("gcp.bucket", .Str(req.bucket.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("bucket", distilled.to_value(req.bucket)), ("generation", distilled.told(req.generation)), ("softDeleted", distilled.told(req.soft_deleted)), ("ifMetagenerationMatch", distilled.told(req.if_metageneration_match)), ("ifMetagenerationNotMatch", distilled.told(req.if_metageneration_not_match)), ("projection", distilled.told(req.projection)), ("userProject", distilled.told(req.user_project))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_buckets_match(f) }, { res, mode => distilled.json_body<Bucket>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -968,6 +989,7 @@ pub fn get_default_object_access_controls(req: GetDefaultObjectAccessControlsReq
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Storage.GetDefaultObjectAccessControls", method: "storage/GetDefaultObjectAccessControls", system: "gcp-api", attributes: [("gcp.client.service", .Str("storage")), ("url.template", .Str("b/{bucket}/defaultObjectAcl/{entity}")), ("gcp.bucket", .Str(req.bucket.clone())), ("gcp.entity", .Str(req.entity.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("bucket", distilled.to_value(req.bucket)), ("entity", distilled.to_value(req.entity)), ("userProject", distilled.told(req.user_project))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_default_object_access_controls_match(f) }, { res, mode => distilled.json_body<ObjectAccessControl>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1005,6 +1027,7 @@ pub fn get_folders(req: GetFoldersRequest) -> Folder
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Storage.GetFolders", method: "storage/GetFolders", system: "gcp-api", attributes: [("gcp.client.service", .Str("storage")), ("url.template", .Str("b/{bucket}/folders/{folder}")), ("gcp.bucket", .Str(req.bucket.clone())), ("gcp.folder", .Str(req.folder.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("bucket", distilled.to_value(req.bucket)), ("folder", distilled.to_value(req.folder)), ("ifMetagenerationMatch", distilled.told(req.if_metageneration_match)), ("ifMetagenerationNotMatch", distilled.told(req.if_metageneration_not_match))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_folders_match(f) }, { res, mode => distilled.json_body<Folder>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1040,6 +1063,7 @@ pub fn get_iam_policy_buckets(req: GetIamPolicyBucketsRequest) -> Policy
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Storage.GetIamPolicyBuckets", method: "storage/GetIamPolicyBuckets", system: "gcp-api", attributes: [("gcp.client.service", .Str("storage")), ("url.template", .Str("b/{bucket}/iam")), ("gcp.bucket", .Str(req.bucket.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("bucket", distilled.to_value(req.bucket)), ("optionsRequestedPolicyVersion", distilled.told(req.options_requested_policy_version)), ("userProject", distilled.told(req.user_project))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_iam_policy_buckets_match(f) }, { res, mode => distilled.json_body<Policy>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1077,6 +1101,7 @@ pub fn get_iam_policy_managed_folders(req: GetIamPolicyManagedFoldersRequest) ->
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Storage.GetIamPolicyManagedFolders", method: "storage/GetIamPolicyManagedFolders", system: "gcp-api", attributes: [("gcp.client.service", .Str("storage")), ("url.template", .Str("b/{bucket}/managedFolders/{managedFolder}/iam")), ("gcp.bucket", .Str(req.bucket.clone())), ("gcp.managed_folder", .Str(req.managed_folder.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("bucket", distilled.to_value(req.bucket)), ("optionsRequestedPolicyVersion", distilled.told(req.options_requested_policy_version)), ("managedFolder", distilled.to_value(req.managed_folder)), ("userProject", distilled.told(req.user_project))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_iam_policy_managed_folders_match(f) }, { res, mode => distilled.json_body<Policy>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1114,6 +1139,7 @@ pub fn get_iam_policy_objects(req: GetIamPolicyObjectsRequest) -> Policy
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Storage.GetIamPolicyObjects", method: "storage/GetIamPolicyObjects", system: "gcp-api", attributes: [("gcp.client.service", .Str("storage")), ("url.template", .Str("b/{bucket}/o/{object}/iam")), ("gcp.bucket", .Str(req.bucket.clone())), ("gcp.object", .Str(req.object.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("bucket", distilled.to_value(req.bucket)), ("generation", distilled.told(req.generation)), ("object", distilled.to_value(req.object)), ("userProject", distilled.told(req.user_project))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_iam_policy_objects_match(f) }, { res, mode => distilled.json_body<Policy>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1150,6 +1176,7 @@ pub fn get_managed_folders(req: GetManagedFoldersRequest) -> ManagedFolder
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Storage.GetManagedFolders", method: "storage/GetManagedFolders", system: "gcp-api", attributes: [("gcp.client.service", .Str("storage")), ("url.template", .Str("b/{bucket}/managedFolders/{managedFolder}")), ("gcp.bucket", .Str(req.bucket.clone())), ("gcp.managed_folder", .Str(req.managed_folder.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("bucket", distilled.to_value(req.bucket)), ("managedFolder", distilled.to_value(req.managed_folder)), ("ifMetagenerationMatch", distilled.told(req.if_metageneration_match)), ("ifMetagenerationNotMatch", distilled.told(req.if_metageneration_not_match))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_managed_folders_match(f) }, { res, mode => distilled.json_body<ManagedFolder>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1183,6 +1210,7 @@ pub fn get_notifications(req: GetNotificationsRequest) -> Notification
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Storage.GetNotifications", method: "storage/GetNotifications", system: "gcp-api", attributes: [("gcp.client.service", .Str("storage")), ("url.template", .Str("b/{bucket}/notificationConfigs/{notification}")), ("gcp.bucket", .Str(req.bucket.clone())), ("gcp.notification", .Str(req.notification.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("bucket", distilled.to_value(req.bucket)), ("notification", distilled.to_value(req.notification)), ("userProject", distilled.told(req.user_project))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_notifications_match(f) }, { res, mode => distilled.json_body<Notification>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1221,6 +1249,7 @@ pub fn get_object_access_controls(req: GetObjectAccessControlsRequest) -> Object
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Storage.GetObjectAccessControls", method: "storage/GetObjectAccessControls", system: "gcp-api", attributes: [("gcp.client.service", .Str("storage")), ("url.template", .Str("b/{bucket}/o/{object}/acl/{entity}")), ("gcp.bucket", .Str(req.bucket.clone())), ("gcp.entity", .Str(req.entity.clone())), ("gcp.object", .Str(req.object.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("bucket", distilled.to_value(req.bucket)), ("entity", distilled.to_value(req.entity)), ("generation", distilled.told(req.generation)), ("object", distilled.to_value(req.object)), ("userProject", distilled.told(req.user_project))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_object_access_controls_match(f) }, { res, mode => distilled.json_body<ObjectAccessControl>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1278,6 +1307,7 @@ pub fn get_objects(req: GetObjectsRequest) -> StorageObject
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Storage.GetObjects", method: "storage/GetObjects", system: "gcp-api", attributes: [("gcp.client.service", .Str("storage")), ("url.template", .Str("b/{bucket}/o/{object}")), ("gcp.bucket", .Str(req.bucket.clone())), ("gcp.object", .Str(req.object.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("bucket", distilled.to_value(req.bucket)), ("generation", distilled.told(req.generation)), ("ifGenerationMatch", distilled.told(req.if_generation_match)), ("ifGenerationNotMatch", distilled.told(req.if_generation_not_match)), ("ifMetagenerationMatch", distilled.told(req.if_metageneration_match)), ("ifMetagenerationNotMatch", distilled.told(req.if_metageneration_not_match)), ("object", distilled.to_value(req.object)), ("projection", distilled.told(req.projection)), ("userProject", distilled.told(req.user_project)), ("softDeleted", distilled.told(req.soft_deleted)), ("restoreToken", distilled.told(req.restore_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_objects_match(f) }, { res, mode => distilled.json_body<StorageObject>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1308,6 +1338,7 @@ pub fn get_operations(req: GetOperationsRequest) -> GoogleLongrunningOperation
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Storage.GetOperations", method: "storage/GetOperations", system: "gcp-api", attributes: [("gcp.client.service", .Str("storage")), ("url.template", .Str("b/{bucket}/operations/{operationId}")), ("gcp.bucket", .Str(req.bucket.clone())), ("gcp.operation_id", .Str(req.operation_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("bucket", distilled.to_value(req.bucket)), ("operationId", distilled.to_value(req.operation_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_operations_match(f) }, { res, mode => distilled.json_body<GoogleLongrunningOperation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1341,6 +1372,7 @@ pub fn get_projects_hmac_keys(req: GetProjectsHmacKeysRequest) -> HmacKeyMetadat
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Storage.GetProjectsHmacKeys", method: "storage/GetProjectsHmacKeys", system: "gcp-api", attributes: [("gcp.client.service", .Str("storage")), ("url.template", .Str("projects/{projectId}/hmacKeys/{accessId}")), ("gcp.access_id", .Str(req.access_id.clone())), ("gcp.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("accessId", distilled.to_value(req.access_id)), ("projectId", distilled.to_value(req.project_id)), ("userProject", distilled.told(req.user_project))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_projects_hmac_keys_match(f) }, { res, mode => distilled.json_body<HmacKeyMetadata>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1373,6 +1405,7 @@ pub fn get_projects_service_account(req: GetProjectsServiceAccountRequest) -> Se
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Storage.GetProjectsServiceAccount", method: "storage/GetProjectsServiceAccount", system: "gcp-api", attributes: [("gcp.client.service", .Str("storage")), ("url.template", .Str("projects/{projectId}/serviceAccount")), ("gcp.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("projectId", distilled.to_value(req.project_id)), ("userProject", distilled.told(req.user_project))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_projects_service_account_match(f) }, { res, mode => distilled.json_body<ServiceAccount>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1403,6 +1436,7 @@ pub fn get_rapid_caches(req: GetRapidCachesRequest) -> RapidCache
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Storage.GetRapidCaches", method: "storage/GetRapidCaches", system: "gcp-api", attributes: [("gcp.client.service", .Str("storage")), ("url.template", .Str("b/{bucket}/rapidCaches/{rapidCacheId}")), ("gcp.bucket", .Str(req.bucket.clone())), ("gcp.rapid_cache_id", .Str(req.rapid_cache_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("bucket", distilled.to_value(req.bucket)), ("rapidCacheId", distilled.to_value(req.rapid_cache_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_rapid_caches_match(f) }, { res, mode => distilled.json_body<RapidCache>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1436,6 +1470,7 @@ pub fn get_storage_layout_buckets(req: GetStorageLayoutBucketsRequest) -> Bucket
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Storage.GetStorageLayoutBuckets", method: "storage/GetStorageLayoutBuckets", system: "gcp-api", attributes: [("gcp.client.service", .Str("storage")), ("url.template", .Str("b/{bucket}/storageLayout")), ("gcp.bucket", .Str(req.bucket.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("bucket", distilled.to_value(req.bucket)), ("prefix", distilled.told(req.prefix))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_storage_layout_buckets_match(f) }, { res, mode => distilled.json_body<BucketStorageLayout>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1484,6 +1519,7 @@ pub fn insert_anywhere_caches(req: InsertAnywhereCachesRequest) -> GoogleLongrun
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Storage.InsertAnywhereCaches", method: "storage/InsertAnywhereCaches", system: "gcp-api", attributes: [("gcp.client.service", .Str("storage")), ("url.template", .Str("b/{bucket}/anywhereCaches")), ("gcp.bucket", .Str(req.bucket.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("bucket", distilled.to_value(req.bucket))], [], [], []) }
     match move distilled.execute(op, to, call, { f => insert_anywhere_caches_match(f) }, { res, mode => distilled.json_body<GoogleLongrunningOperation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1535,6 +1571,7 @@ pub fn insert_bucket_access_controls(req: InsertBucketAccessControlsRequest) -> 
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Storage.InsertBucketAccessControls", method: "storage/InsertBucketAccessControls", system: "gcp-api", attributes: [("gcp.client.service", .Str("storage")), ("url.template", .Str("b/{bucket}/acl")), ("gcp.bucket", .Str(req.bucket.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("bucket", distilled.to_value(req.bucket)), ("userProject", distilled.told(req.user_project))], [], [], []) }
     match move distilled.execute(op, to, call, { f => insert_bucket_access_controls_match(f) }, { res, mode => distilled.json_body<BucketAccessControl>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1625,6 +1662,7 @@ pub fn insert_buckets(req: InsertBucketsRequest) -> Bucket
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Storage.InsertBuckets", method: "storage/InsertBuckets", system: "gcp-api", attributes: [("gcp.client.service", .Str("storage")), ("url.template", .Str("b"))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("predefinedAcl", distilled.told(req.predefined_acl)), ("predefinedDefaultObjectAcl", distilled.told(req.predefined_default_object_acl)), ("project", distilled.to_value(req.project)), ("projection", distilled.told(req.projection)), ("userProject", distilled.told(req.user_project)), ("enableObjectRetention", distilled.told(req.enable_object_retention))], [], [], []) }
     match move distilled.execute(op, to, call, { f => insert_buckets_match(f) }, { res, mode => distilled.json_body<Bucket>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1678,6 +1716,7 @@ pub fn insert_default_object_access_controls(req: InsertDefaultObjectAccessContr
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Storage.InsertDefaultObjectAccessControls", method: "storage/InsertDefaultObjectAccessControls", system: "gcp-api", attributes: [("gcp.client.service", .Str("storage")), ("url.template", .Str("b/{bucket}/defaultObjectAcl")), ("gcp.bucket", .Str(req.bucket.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("bucket", distilled.to_value(req.bucket)), ("userProject", distilled.told(req.user_project))], [], [], []) }
     match move distilled.execute(op, to, call, { f => insert_default_object_access_controls_match(f) }, { res, mode => distilled.json_body<ObjectAccessControl>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1727,6 +1766,7 @@ pub fn insert_folders(req: InsertFoldersRequest) -> Folder
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Storage.InsertFolders", method: "storage/InsertFolders", system: "gcp-api", attributes: [("gcp.client.service", .Str("storage")), ("url.template", .Str("b/{bucket}/folders")), ("gcp.bucket", .Str(req.bucket.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("bucket", distilled.to_value(req.bucket)), ("recursive", distilled.told(req.recursive))], [], [], []) }
     match move distilled.execute(op, to, call, { f => insert_folders_match(f) }, { res, mode => distilled.json_body<Folder>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1773,6 +1813,7 @@ pub fn insert_managed_folders(req: InsertManagedFoldersRequest) -> ManagedFolder
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Storage.InsertManagedFolders", method: "storage/InsertManagedFolders", system: "gcp-api", attributes: [("gcp.client.service", .Str("storage")), ("url.template", .Str("b/{bucket}/managedFolders")), ("gcp.bucket", .Str(req.bucket.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("bucket", distilled.to_value(req.bucket))], [], [], []) }
     match move distilled.execute(op, to, call, { f => insert_managed_folders_match(f) }, { res, mode => distilled.json_body<ManagedFolder>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1824,6 +1865,7 @@ pub fn insert_notifications(req: InsertNotificationsRequest) -> Notification
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Storage.InsertNotifications", method: "storage/InsertNotifications", system: "gcp-api", attributes: [("gcp.client.service", .Str("storage")), ("url.template", .Str("b/{bucket}/notificationConfigs")), ("gcp.bucket", .Str(req.bucket.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("bucket", distilled.to_value(req.bucket)), ("userProject", distilled.told(req.user_project))], [], [], []) }
     match move distilled.execute(op, to, call, { f => insert_notifications_match(f) }, { res, mode => distilled.json_body<Notification>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1881,6 +1923,7 @@ pub fn insert_object_access_controls(req: InsertObjectAccessControlsRequest) -> 
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Storage.InsertObjectAccessControls", method: "storage/InsertObjectAccessControls", system: "gcp-api", attributes: [("gcp.client.service", .Str("storage")), ("url.template", .Str("b/{bucket}/o/{object}/acl")), ("gcp.bucket", .Str(req.bucket.clone())), ("gcp.object", .Str(req.object.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("bucket", distilled.to_value(req.bucket)), ("generation", distilled.told(req.generation)), ("object", distilled.to_value(req.object)), ("userProject", distilled.told(req.user_project))], [], [], []) }
     match move distilled.execute(op, to, call, { f => insert_object_access_controls_match(f) }, { res, mode => distilled.json_body<ObjectAccessControl>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1990,6 +2033,7 @@ pub fn insert_objects(req: InsertObjectsRequest) -> StorageObject
         call = distilled.media_call(mut to, call, media_target, distilled.Media { root: "https://storage.googleapis.com/", resumable: true, data: v.clone(), content_type: req.media_content_type.clone() })?
     }
     let op = described(distilled.Operation { name: "Storage.InsertObjects", method: "storage/InsertObjects", system: "gcp-api", attributes: [("gcp.client.service", .Str("storage")), ("url.template", .Str("b/{bucket}/o")), ("gcp.bucket", .Str(req.bucket.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("bucket", distilled.to_value(req.bucket)), ("contentEncoding", distilled.told(req.content_encoding)), ("ifGenerationMatch", distilled.told(req.if_generation_match)), ("ifGenerationNotMatch", distilled.told(req.if_generation_not_match)), ("ifMetagenerationMatch", distilled.told(req.if_metageneration_match)), ("ifMetagenerationNotMatch", distilled.told(req.if_metageneration_not_match)), ("kmsKeyName", distilled.told(req.kms_key_name)), ("name", distilled.told(req.name)), ("predefinedAcl", distilled.told(req.predefined_acl)), ("projection", distilled.told(req.projection)), ("userProject", distilled.told(req.user_project))], [], [], []) }
     match move distilled.execute(op, to, call, { f => insert_objects_match(f) }, { res, mode => distilled.json_body<StorageObject>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2090,6 +2134,7 @@ pub fn insert_objects_open(req: InsertObjectsRequest, file: distilled.SessionFil
     media_target.push("/o")
     call = distilled.open_session_call(mut to, call, media_target, "https://storage.googleapis.com/", file)
     let op = described(distilled.Operation { name: "Storage.InsertObjects", method: "storage/InsertObjects", system: "gcp-api", attributes: [("gcp.client.service", .Str("storage")), ("url.template", .Str("b/{bucket}/o")), ("gcp.bucket", .Str(req.bucket.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("bucket", distilled.to_value(req.bucket)), ("contentEncoding", distilled.told(req.content_encoding)), ("ifGenerationMatch", distilled.told(req.if_generation_match)), ("ifGenerationNotMatch", distilled.told(req.if_generation_not_match)), ("ifMetagenerationMatch", distilled.told(req.if_metageneration_match)), ("ifMetagenerationNotMatch", distilled.told(req.if_metageneration_not_match)), ("kmsKeyName", distilled.told(req.kms_key_name)), ("name", distilled.told(req.name)), ("predefinedAcl", distilled.told(req.predefined_acl)), ("projection", distilled.told(req.projection)), ("userProject", distilled.told(req.user_project))], [], [], []) }
     match move distilled.execute(op, to, call, { f => insert_objects_match(f) }, { res, _ => distilled.opened_session(res) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2158,6 +2203,7 @@ pub fn insert_rapid_caches(req: InsertRapidCachesRequest) -> GoogleLongrunningOp
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Storage.InsertRapidCaches", method: "storage/InsertRapidCaches", system: "gcp-api", attributes: [("gcp.client.service", .Str("storage")), ("url.template", .Str("b/{bucket}/rapidCaches")), ("gcp.bucket", .Str(req.bucket.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("bucket", distilled.to_value(req.bucket))], [], [], []) }
     match move distilled.execute(op, to, call, { f => insert_rapid_caches_match(f) }, { res, mode => distilled.json_body<GoogleLongrunningOperation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2195,6 +2241,7 @@ pub fn list_anywhere_caches(req: ListAnywhereCachesRequest) -> AnywhereCaches
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Storage.ListAnywhereCaches", method: "storage/ListAnywhereCaches", system: "gcp-api", attributes: [("gcp.client.service", .Str("storage")), ("url.template", .Str("b/{bucket}/anywhereCaches")), ("gcp.bucket", .Str(req.bucket.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("bucket", distilled.to_value(req.bucket)), ("pageSize", distilled.told(req.page_size)), ("pageToken", distilled.told(req.page_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_anywhere_caches_match(f) }, { res, mode => distilled.json_body<AnywhereCaches>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2261,6 +2308,7 @@ pub fn list_bucket_access_controls(req: ListBucketAccessControlsRequest) -> Buck
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Storage.ListBucketAccessControls", method: "storage/ListBucketAccessControls", system: "gcp-api", attributes: [("gcp.client.service", .Str("storage")), ("url.template", .Str("b/{bucket}/acl")), ("gcp.bucket", .Str(req.bucket.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("bucket", distilled.to_value(req.bucket)), ("userProject", distilled.told(req.user_project))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_bucket_access_controls_match(f) }, { res, mode => distilled.json_body<BucketAccessControls>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2310,6 +2358,7 @@ pub fn list_buckets(req: ListBucketsRequest) -> Buckets
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Storage.ListBuckets", method: "storage/ListBuckets", system: "gcp-api", attributes: [("gcp.client.service", .Str("storage")), ("url.template", .Str("b"))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("maxResults", distilled.told(req.max_results)), ("pageToken", distilled.told(req.page_token)), ("prefix", distilled.told(req.prefix)), ("softDeleted", distilled.told(req.soft_deleted)), ("project", distilled.to_value(req.project)), ("projection", distilled.told(req.projection)), ("userProject", distilled.told(req.user_project)), ("returnPartialSuccess", distilled.told(req.return_partial_success))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_buckets_match(f) }, { res, mode => distilled.json_body<Buckets>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2382,6 +2431,7 @@ pub fn list_default_object_access_controls(req: ListDefaultObjectAccessControlsR
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Storage.ListDefaultObjectAccessControls", method: "storage/ListDefaultObjectAccessControls", system: "gcp-api", attributes: [("gcp.client.service", .Str("storage")), ("url.template", .Str("b/{bucket}/defaultObjectAcl")), ("gcp.bucket", .Str(req.bucket.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("bucket", distilled.to_value(req.bucket)), ("ifMetagenerationMatch", distilled.told(req.if_metageneration_match)), ("ifMetagenerationNotMatch", distilled.told(req.if_metageneration_not_match)), ("userProject", distilled.told(req.user_project))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_default_object_access_controls_match(f) }, { res, mode => distilled.json_body<ObjectAccessControls>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2430,6 +2480,7 @@ pub fn list_folders(req: ListFoldersRequest) -> Folders
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Storage.ListFolders", method: "storage/ListFolders", system: "gcp-api", attributes: [("gcp.client.service", .Str("storage")), ("url.template", .Str("b/{bucket}/folders")), ("gcp.bucket", .Str(req.bucket.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("bucket", distilled.to_value(req.bucket)), ("delimiter", distilled.told(req.delimiter)), ("endOffset", distilled.told(req.end_offset)), ("pageSize", distilled.told(req.page_size)), ("pageToken", distilled.told(req.page_token)), ("prefix", distilled.told(req.prefix)), ("startOffset", distilled.told(req.start_offset))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_folders_match(f) }, { res, mode => distilled.json_body<Folders>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2502,6 +2553,7 @@ pub fn list_managed_folders(req: ListManagedFoldersRequest) -> ManagedFolders
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Storage.ListManagedFolders", method: "storage/ListManagedFolders", system: "gcp-api", attributes: [("gcp.client.service", .Str("storage")), ("url.template", .Str("b/{bucket}/managedFolders")), ("gcp.bucket", .Str(req.bucket.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("bucket", distilled.to_value(req.bucket)), ("pageSize", distilled.told(req.page_size)), ("pageToken", distilled.told(req.page_token)), ("prefix", distilled.told(req.prefix))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_managed_folders_match(f) }, { res, mode => distilled.json_body<ManagedFolders>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2568,6 +2620,7 @@ pub fn list_notifications(req: ListNotificationsRequest) -> Notifications
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Storage.ListNotifications", method: "storage/ListNotifications", system: "gcp-api", attributes: [("gcp.client.service", .Str("storage")), ("url.template", .Str("b/{bucket}/notificationConfigs")), ("gcp.bucket", .Str(req.bucket.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("bucket", distilled.to_value(req.bucket)), ("userProject", distilled.told(req.user_project))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_notifications_match(f) }, { res, mode => distilled.json_body<Notifications>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2605,6 +2658,7 @@ pub fn list_object_access_controls(req: ListObjectAccessControlsRequest) -> Obje
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Storage.ListObjectAccessControls", method: "storage/ListObjectAccessControls", system: "gcp-api", attributes: [("gcp.client.service", .Str("storage")), ("url.template", .Str("b/{bucket}/o/{object}/acl")), ("gcp.bucket", .Str(req.bucket.clone())), ("gcp.object", .Str(req.object.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("bucket", distilled.to_value(req.bucket)), ("generation", distilled.told(req.generation)), ("object", distilled.to_value(req.object)), ("userProject", distilled.told(req.user_project))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_object_access_controls_match(f) }, { res, mode => distilled.json_body<ObjectAccessControls>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2676,6 +2730,7 @@ pub fn list_objects(req: ListObjectsRequest) -> Objects
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Storage.ListObjects", method: "storage/ListObjects", system: "gcp-api", attributes: [("gcp.client.service", .Str("storage")), ("url.template", .Str("b/{bucket}/o")), ("gcp.bucket", .Str(req.bucket.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("bucket", distilled.to_value(req.bucket)), ("delimiter", distilled.told(req.delimiter)), ("endOffset", distilled.told(req.end_offset)), ("includeTrailingDelimiter", distilled.told(req.include_trailing_delimiter)), ("maxResults", distilled.told(req.max_results)), ("pageToken", distilled.told(req.page_token)), ("prefix", distilled.told(req.prefix)), ("projection", distilled.told(req.projection)), ("startOffset", distilled.told(req.start_offset)), ("userProject", distilled.told(req.user_project)), ("versions", distilled.told(req.versions)), ("matchGlob", distilled.told(req.match_glob)), ("filter", distilled.told(req.filter)), ("softDeleted", distilled.told(req.soft_deleted)), ("includeFoldersAsPrefixes", distilled.told(req.include_folders_as_prefixes))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_objects_match(f) }, { res, mode => distilled.json_body<Objects>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2748,6 +2803,7 @@ pub fn list_operations(req: ListOperationsRequest) -> GoogleLongrunningListOpera
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Storage.ListOperations", method: "storage/ListOperations", system: "gcp-api", attributes: [("gcp.client.service", .Str("storage")), ("url.template", .Str("b/{bucket}/operations")), ("gcp.bucket", .Str(req.bucket.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("filter", distilled.told(req.filter)), ("bucket", distilled.to_value(req.bucket)), ("pageSize", distilled.told(req.page_size)), ("pageToken", distilled.told(req.page_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_operations_match(f) }, { res, mode => distilled.json_body<GoogleLongrunningListOperationsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2808,6 +2864,7 @@ pub fn list_projects_hmac_keys(req: ListProjectsHmacKeysRequest) -> HmacKeysMeta
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Storage.ListProjectsHmacKeys", method: "storage/ListProjectsHmacKeys", system: "gcp-api", attributes: [("gcp.client.service", .Str("storage")), ("url.template", .Str("projects/{projectId}/hmacKeys")), ("gcp.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("maxResults", distilled.told(req.max_results)), ("pageToken", distilled.told(req.page_token)), ("projectId", distilled.to_value(req.project_id)), ("serviceAccountEmail", distilled.told(req.service_account_email)), ("showDeletedKeys", distilled.told(req.show_deleted_keys)), ("userProject", distilled.told(req.user_project))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_projects_hmac_keys_match(f) }, { res, mode => distilled.json_body<HmacKeysMetadata>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2877,6 +2934,7 @@ pub fn list_rapid_caches(req: ListRapidCachesRequest) -> RapidCaches
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Storage.ListRapidCaches", method: "storage/ListRapidCaches", system: "gcp-api", attributes: [("gcp.client.service", .Str("storage")), ("url.template", .Str("b/{bucket}/rapidCaches")), ("gcp.bucket", .Str(req.bucket.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("bucket", distilled.to_value(req.bucket)), ("pageSize", distilled.told(req.page_size)), ("pageToken", distilled.told(req.page_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_rapid_caches_match(f) }, { res, mode => distilled.json_body<RapidCaches>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2946,6 +3004,7 @@ pub fn lock_retention_policy_buckets(req: LockRetentionPolicyBucketsRequest) -> 
     }
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Storage.LockRetentionPolicyBuckets", method: "storage/LockRetentionPolicyBuckets", system: "gcp-api", attributes: [("gcp.client.service", .Str("storage")), ("url.template", .Str("b/{bucket}/lockRetentionPolicy")), ("gcp.bucket", .Str(req.bucket.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("bucket", distilled.to_value(req.bucket)), ("ifMetagenerationMatch", distilled.to_value(req.if_metageneration_match)), ("userProject", distilled.told(req.user_project))], [], [], []) }
     match move distilled.execute(op, to, call, { f => lock_retention_policy_buckets_match(f) }, { res, mode => distilled.json_body<Bucket>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3012,6 +3071,7 @@ pub fn move_objects(req: MoveObjectsRequest) -> StorageObject
     }
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Storage.MoveObjects", method: "storage/MoveObjects", system: "gcp-api", attributes: [("gcp.client.service", .Str("storage")), ("url.template", .Str("b/{bucket}/o/{sourceObject}/moveTo/o/{destinationObject}")), ("gcp.bucket", .Str(req.bucket.clone())), ("gcp.source_object", .Str(req.source_object.clone())), ("gcp.destination_object", .Str(req.destination_object.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("bucket", distilled.to_value(req.bucket)), ("sourceObject", distilled.to_value(req.source_object)), ("destinationObject", distilled.to_value(req.destination_object)), ("ifSourceGenerationMatch", distilled.told(req.if_source_generation_match)), ("ifSourceGenerationNotMatch", distilled.told(req.if_source_generation_not_match)), ("ifSourceMetagenerationMatch", distilled.told(req.if_source_metageneration_match)), ("ifSourceMetagenerationNotMatch", distilled.told(req.if_source_metageneration_not_match)), ("ifGenerationMatch", distilled.told(req.if_generation_match)), ("ifGenerationNotMatch", distilled.told(req.if_generation_not_match)), ("ifMetagenerationMatch", distilled.told(req.if_metageneration_match)), ("ifMetagenerationNotMatch", distilled.told(req.if_metageneration_not_match)), ("projection", distilled.told(req.projection)), ("userProject", distilled.told(req.user_project))], [], [], []) }
     match move distilled.execute(op, to, call, { f => move_objects_match(f) }, { res, mode => distilled.json_body<StorageObject>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3063,6 +3123,7 @@ pub fn patch_bucket_access_controls(req: PatchBucketAccessControlsRequest) -> Bu
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Storage.PatchBucketAccessControls", method: "storage/PatchBucketAccessControls", system: "gcp-api", attributes: [("gcp.client.service", .Str("storage")), ("url.template", .Str("b/{bucket}/acl/{entity}")), ("gcp.bucket", .Str(req.bucket.clone())), ("gcp.entity", .Str(req.entity.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("bucket", distilled.to_value(req.bucket)), ("entity", distilled.to_value(req.entity)), ("userProject", distilled.told(req.user_project))], [], [], []) }
     match move distilled.execute(op, to, call, { f => patch_bucket_access_controls_match(f) }, { res, mode => distilled.json_body<BucketAccessControl>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3157,6 +3218,7 @@ pub fn patch_buckets(req: PatchBucketsRequest) -> Bucket
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Storage.PatchBuckets", method: "storage/PatchBuckets", system: "gcp-api", attributes: [("gcp.client.service", .Str("storage")), ("url.template", .Str("b/{bucket}")), ("gcp.bucket", .Str(req.bucket.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("bucket", distilled.to_value(req.bucket)), ("ifMetagenerationMatch", distilled.told(req.if_metageneration_match)), ("ifMetagenerationNotMatch", distilled.told(req.if_metageneration_not_match)), ("predefinedAcl", distilled.told(req.predefined_acl)), ("predefinedDefaultObjectAcl", distilled.told(req.predefined_default_object_acl)), ("projection", distilled.told(req.projection)), ("userProject", distilled.told(req.user_project))], [], [], []) }
     match move distilled.execute(op, to, call, { f => patch_buckets_match(f) }, { res, mode => distilled.json_body<Bucket>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3210,6 +3272,7 @@ pub fn patch_default_object_access_controls(req: PatchDefaultObjectAccessControl
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Storage.PatchDefaultObjectAccessControls", method: "storage/PatchDefaultObjectAccessControls", system: "gcp-api", attributes: [("gcp.client.service", .Str("storage")), ("url.template", .Str("b/{bucket}/defaultObjectAcl/{entity}")), ("gcp.bucket", .Str(req.bucket.clone())), ("gcp.entity", .Str(req.entity.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("bucket", distilled.to_value(req.bucket)), ("entity", distilled.to_value(req.entity)), ("userProject", distilled.told(req.user_project))], [], [], []) }
     match move distilled.execute(op, to, call, { f => patch_default_object_access_controls_match(f) }, { res, mode => distilled.json_body<ObjectAccessControl>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3266,6 +3329,7 @@ pub fn patch_object_access_controls(req: PatchObjectAccessControlsRequest) -> Ob
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Storage.PatchObjectAccessControls", method: "storage/PatchObjectAccessControls", system: "gcp-api", attributes: [("gcp.client.service", .Str("storage")), ("url.template", .Str("b/{bucket}/o/{object}/acl/{entity}")), ("gcp.bucket", .Str(req.bucket.clone())), ("gcp.entity", .Str(req.entity.clone())), ("gcp.object", .Str(req.object.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("bucket", distilled.to_value(req.bucket)), ("entity", distilled.to_value(req.entity)), ("generation", distilled.told(req.generation)), ("object", distilled.to_value(req.object)), ("userProject", distilled.told(req.user_project))], [], [], []) }
     match move distilled.execute(op, to, call, { f => patch_object_access_controls_match(f) }, { res, mode => distilled.json_body<ObjectAccessControl>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3370,6 +3434,7 @@ pub fn patch_objects(req: PatchObjectsRequest) -> StorageObject
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Storage.PatchObjects", method: "storage/PatchObjects", system: "gcp-api", attributes: [("gcp.client.service", .Str("storage")), ("url.template", .Str("b/{bucket}/o/{object}")), ("gcp.bucket", .Str(req.bucket.clone())), ("gcp.object", .Str(req.object.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("bucket", distilled.to_value(req.bucket)), ("generation", distilled.told(req.generation)), ("ifGenerationMatch", distilled.told(req.if_generation_match)), ("ifGenerationNotMatch", distilled.told(req.if_generation_not_match)), ("ifMetagenerationMatch", distilled.told(req.if_metageneration_match)), ("ifMetagenerationNotMatch", distilled.told(req.if_metageneration_not_match)), ("overrideUnlockedRetention", distilled.told(req.override_unlocked_retention)), ("object", distilled.to_value(req.object)), ("predefinedAcl", distilled.told(req.predefined_acl)), ("projection", distilled.told(req.projection)), ("userProject", distilled.told(req.user_project))], [], [], []) }
     match move distilled.execute(op, to, call, { f => patch_objects_match(f) }, { res, mode => distilled.json_body<StorageObject>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3413,6 +3478,7 @@ pub fn relocate_buckets(req: RelocateBucketsRequest) -> GoogleLongrunningOperati
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Storage.RelocateBuckets", method: "storage/RelocateBuckets", system: "gcp-api", attributes: [("gcp.client.service", .Str("storage")), ("url.template", .Str("b/{bucket}/relocate")), ("gcp.bucket", .Str(req.bucket.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("bucket", distilled.to_value(req.bucket))], [], [], []) }
     match move distilled.execute(op, to, call, { f => relocate_buckets_match(f) }, { res, mode => distilled.json_body<GoogleLongrunningOperation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3456,6 +3522,7 @@ pub fn rename_folders(req: RenameFoldersRequest) -> GoogleLongrunningOperation
     }
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Storage.RenameFolders", method: "storage/RenameFolders", system: "gcp-api", attributes: [("gcp.client.service", .Str("storage")), ("url.template", .Str("b/{bucket}/folders/{sourceFolder}/renameTo/folders/{destinationFolder}")), ("gcp.bucket", .Str(req.bucket.clone())), ("gcp.destination_folder", .Str(req.destination_folder.clone())), ("gcp.source_folder", .Str(req.source_folder.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("bucket", distilled.to_value(req.bucket)), ("destinationFolder", distilled.to_value(req.destination_folder)), ("ifSourceMetagenerationMatch", distilled.told(req.if_source_metageneration_match)), ("ifSourceMetagenerationNotMatch", distilled.told(req.if_source_metageneration_not_match)), ("sourceFolder", distilled.to_value(req.source_folder))], [], [], []) }
     match move distilled.execute(op, to, call, { f => rename_folders_match(f) }, { res, mode => distilled.json_body<GoogleLongrunningOperation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3496,6 +3563,7 @@ pub fn restore_buckets(req: RestoreBucketsRequest) -> Bucket
     }
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Storage.RestoreBuckets", method: "storage/RestoreBuckets", system: "gcp-api", attributes: [("gcp.client.service", .Str("storage")), ("url.template", .Str("b/{bucket}/restore")), ("gcp.bucket", .Str(req.bucket.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("bucket", distilled.to_value(req.bucket)), ("generation", distilled.to_value(req.generation)), ("projection", distilled.told(req.projection)), ("userProject", distilled.told(req.user_project))], [], [], []) }
     match move distilled.execute(op, to, call, { f => restore_buckets_match(f) }, { res, mode => distilled.json_body<Bucket>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3556,6 +3624,7 @@ pub fn restore_objects(req: RestoreObjectsRequest) -> StorageObject
     }
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Storage.RestoreObjects", method: "storage/RestoreObjects", system: "gcp-api", attributes: [("gcp.client.service", .Str("storage")), ("url.template", .Str("b/{bucket}/o/{object}/restore")), ("gcp.bucket", .Str(req.bucket.clone())), ("gcp.object", .Str(req.object.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("bucket", distilled.to_value(req.bucket)), ("generation", distilled.to_value(req.generation)), ("object", distilled.to_value(req.object)), ("ifGenerationMatch", distilled.told(req.if_generation_match)), ("ifGenerationNotMatch", distilled.told(req.if_generation_not_match)), ("ifMetagenerationMatch", distilled.told(req.if_metageneration_match)), ("ifMetagenerationNotMatch", distilled.told(req.if_metageneration_not_match)), ("copySourceAcl", distilled.told(req.copy_source_acl)), ("projection", distilled.told(req.projection)), ("userProject", distilled.told(req.user_project)), ("restoreToken", distilled.told(req.restore_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => restore_objects_match(f) }, { res, mode => distilled.json_body<StorageObject>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3591,6 +3660,7 @@ pub fn resume_anywhere_caches(req: ResumeAnywhereCachesRequest) -> AnywhereCache
     }
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Storage.ResumeAnywhereCaches", method: "storage/ResumeAnywhereCaches", system: "gcp-api", attributes: [("gcp.client.service", .Str("storage")), ("url.template", .Str("b/{bucket}/anywhereCaches/{anywhereCacheId}/resume")), ("gcp.bucket", .Str(req.bucket.clone())), ("gcp.anywhere_cache_id", .Str(req.anywhere_cache_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("bucket", distilled.to_value(req.bucket)), ("anywhereCacheId", distilled.to_value(req.anywhere_cache_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => resume_anywhere_caches_match(f) }, { res, mode => distilled.json_body<AnywhereCache>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3721,6 +3791,7 @@ pub fn rewrite_objects(req: RewriteObjectsRequest) -> RewriteResponse
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Storage.RewriteObjects", method: "storage/RewriteObjects", system: "gcp-api", attributes: [("gcp.client.service", .Str("storage")), ("url.template", .Str("b/{sourceBucket}/o/{sourceObject}/rewriteTo/b/{destinationBucket}/o/{destinationObject}")), ("gcp.destination_bucket", .Str(req.destination_bucket.clone())), ("gcp.destination_object", .Str(req.destination_object.clone())), ("gcp.source_bucket", .Str(req.source_bucket.clone())), ("gcp.source_object", .Str(req.source_object.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("destinationBucket", distilled.to_value(req.destination_bucket)), ("destinationKmsKeyName", distilled.told(req.destination_kms_key_name)), ("destinationObject", distilled.to_value(req.destination_object)), ("destinationPredefinedAcl", distilled.told(req.destination_predefined_acl)), ("dropContextGroups", distilled.told(req.drop_context_groups)), ("ifGenerationMatch", distilled.told(req.if_generation_match)), ("ifGenerationNotMatch", distilled.told(req.if_generation_not_match)), ("ifMetagenerationMatch", distilled.told(req.if_metageneration_match)), ("ifMetagenerationNotMatch", distilled.told(req.if_metageneration_not_match)), ("ifSourceGenerationMatch", distilled.told(req.if_source_generation_match)), ("ifSourceGenerationNotMatch", distilled.told(req.if_source_generation_not_match)), ("ifSourceMetagenerationMatch", distilled.told(req.if_source_metageneration_match)), ("ifSourceMetagenerationNotMatch", distilled.told(req.if_source_metageneration_not_match)), ("maxBytesRewrittenPerCall", distilled.told(req.max_bytes_rewritten_per_call)), ("projection", distilled.told(req.projection)), ("rewriteToken", distilled.told(req.rewrite_token)), ("sourceBucket", distilled.to_value(req.source_bucket)), ("sourceGeneration", distilled.told(req.source_generation)), ("sourceObject", distilled.to_value(req.source_object)), ("userProject", distilled.told(req.user_project))], [], [], []) }
     match move distilled.execute(op, to, call, { f => rewrite_objects_match(f) }, { res, mode => distilled.json_body<RewriteResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3768,6 +3839,7 @@ pub fn set_iam_policy_buckets(req: SetIamPolicyBucketsRequest) -> Policy
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Storage.SetIamPolicyBuckets", method: "storage/SetIamPolicyBuckets", system: "gcp-api", attributes: [("gcp.client.service", .Str("storage")), ("url.template", .Str("b/{bucket}/iam")), ("gcp.bucket", .Str(req.bucket.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("bucket", distilled.to_value(req.bucket)), ("userProject", distilled.told(req.user_project))], [], [], []) }
     match move distilled.execute(op, to, call, { f => set_iam_policy_buckets_match(f) }, { res, mode => distilled.json_body<Policy>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3817,6 +3889,7 @@ pub fn set_iam_policy_managed_folders(req: SetIamPolicyManagedFoldersRequest) ->
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Storage.SetIamPolicyManagedFolders", method: "storage/SetIamPolicyManagedFolders", system: "gcp-api", attributes: [("gcp.client.service", .Str("storage")), ("url.template", .Str("b/{bucket}/managedFolders/{managedFolder}/iam")), ("gcp.bucket", .Str(req.bucket.clone())), ("gcp.managed_folder", .Str(req.managed_folder.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("bucket", distilled.to_value(req.bucket)), ("managedFolder", distilled.to_value(req.managed_folder)), ("userProject", distilled.told(req.user_project))], [], [], []) }
     match move distilled.execute(op, to, call, { f => set_iam_policy_managed_folders_match(f) }, { res, mode => distilled.json_body<Policy>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3868,6 +3941,7 @@ pub fn set_iam_policy_objects(req: SetIamPolicyObjectsRequest) -> Policy
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Storage.SetIamPolicyObjects", method: "storage/SetIamPolicyObjects", system: "gcp-api", attributes: [("gcp.client.service", .Str("storage")), ("url.template", .Str("b/{bucket}/o/{object}/iam")), ("gcp.bucket", .Str(req.bucket.clone())), ("gcp.object", .Str(req.object.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("bucket", distilled.to_value(req.bucket)), ("generation", distilled.told(req.generation)), ("object", distilled.to_value(req.object)), ("userProject", distilled.told(req.user_project))], [], [], []) }
     match move distilled.execute(op, to, call, { f => set_iam_policy_objects_match(f) }, { res, mode => distilled.json_body<Policy>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3903,6 +3977,7 @@ pub fn test_iam_permissions_buckets(req: TestIamPermissionsBucketsRequest) -> Te
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Storage.TestIamPermissionsBuckets", method: "storage/TestIamPermissionsBuckets", system: "gcp-api", attributes: [("gcp.client.service", .Str("storage")), ("url.template", .Str("b/{bucket}/iam/testPermissions")), ("gcp.bucket", .Str(req.bucket.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("bucket", distilled.to_value(req.bucket)), ("permissions", distilled.to_value(req.permissions)), ("userProject", distilled.told(req.user_project))], [], [], []) }
     match move distilled.execute(op, to, call, { f => test_iam_permissions_buckets_match(f) }, { res, mode => distilled.json_body<TestIamPermissionsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3939,6 +4014,7 @@ pub fn test_iam_permissions_managed_folders(req: TestIamPermissionsManagedFolder
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Storage.TestIamPermissionsManagedFolders", method: "storage/TestIamPermissionsManagedFolders", system: "gcp-api", attributes: [("gcp.client.service", .Str("storage")), ("url.template", .Str("b/{bucket}/managedFolders/{managedFolder}/iam/testPermissions")), ("gcp.bucket", .Str(req.bucket.clone())), ("gcp.managed_folder", .Str(req.managed_folder.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("bucket", distilled.to_value(req.bucket)), ("managedFolder", distilled.to_value(req.managed_folder)), ("permissions", distilled.to_value(req.permissions)), ("userProject", distilled.told(req.user_project))], [], [], []) }
     match move distilled.execute(op, to, call, { f => test_iam_permissions_managed_folders_match(f) }, { res, mode => distilled.json_body<TestIamPermissionsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3977,6 +4053,7 @@ pub fn test_iam_permissions_objects(req: TestIamPermissionsObjectsRequest) -> Te
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Storage.TestIamPermissionsObjects", method: "storage/TestIamPermissionsObjects", system: "gcp-api", attributes: [("gcp.client.service", .Str("storage")), ("url.template", .Str("b/{bucket}/o/{object}/iam/testPermissions")), ("gcp.bucket", .Str(req.bucket.clone())), ("gcp.object", .Str(req.object.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("bucket", distilled.to_value(req.bucket)), ("generation", distilled.told(req.generation)), ("object", distilled.to_value(req.object)), ("permissions", distilled.to_value(req.permissions)), ("userProject", distilled.told(req.user_project))], [], [], []) }
     match move distilled.execute(op, to, call, { f => test_iam_permissions_objects_match(f) }, { res, mode => distilled.json_body<TestIamPermissionsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4025,6 +4102,7 @@ pub fn update_anywhere_caches(req: UpdateAnywhereCachesRequest) -> GoogleLongrun
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Storage.UpdateAnywhereCaches", method: "storage/UpdateAnywhereCaches", system: "gcp-api", attributes: [("gcp.client.service", .Str("storage")), ("url.template", .Str("b/{bucket}/anywhereCaches/{anywhereCacheId}")), ("gcp.bucket", .Str(req.bucket.clone())), ("gcp.anywhere_cache_id", .Str(req.anywhere_cache_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("bucket", distilled.to_value(req.bucket)), ("anywhereCacheId", distilled.to_value(req.anywhere_cache_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_anywhere_caches_match(f) }, { res, mode => distilled.json_body<GoogleLongrunningOperation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4076,6 +4154,7 @@ pub fn update_bucket_access_controls(req: UpdateBucketAccessControlsRequest) -> 
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Storage.UpdateBucketAccessControls", method: "storage/UpdateBucketAccessControls", system: "gcp-api", attributes: [("gcp.client.service", .Str("storage")), ("url.template", .Str("b/{bucket}/acl/{entity}")), ("gcp.bucket", .Str(req.bucket.clone())), ("gcp.entity", .Str(req.entity.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("bucket", distilled.to_value(req.bucket)), ("entity", distilled.to_value(req.entity)), ("userProject", distilled.told(req.user_project))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_bucket_access_controls_match(f) }, { res, mode => distilled.json_body<BucketAccessControl>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4170,6 +4249,7 @@ pub fn update_buckets(req: UpdateBucketsRequest) -> Bucket
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Storage.UpdateBuckets", method: "storage/UpdateBuckets", system: "gcp-api", attributes: [("gcp.client.service", .Str("storage")), ("url.template", .Str("b/{bucket}")), ("gcp.bucket", .Str(req.bucket.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("bucket", distilled.to_value(req.bucket)), ("ifMetagenerationMatch", distilled.told(req.if_metageneration_match)), ("ifMetagenerationNotMatch", distilled.told(req.if_metageneration_not_match)), ("predefinedAcl", distilled.told(req.predefined_acl)), ("predefinedDefaultObjectAcl", distilled.told(req.predefined_default_object_acl)), ("projection", distilled.told(req.projection)), ("userProject", distilled.told(req.user_project))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_buckets_match(f) }, { res, mode => distilled.json_body<Bucket>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4223,6 +4303,7 @@ pub fn update_default_object_access_controls(req: UpdateDefaultObjectAccessContr
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Storage.UpdateDefaultObjectAccessControls", method: "storage/UpdateDefaultObjectAccessControls", system: "gcp-api", attributes: [("gcp.client.service", .Str("storage")), ("url.template", .Str("b/{bucket}/defaultObjectAcl/{entity}")), ("gcp.bucket", .Str(req.bucket.clone())), ("gcp.entity", .Str(req.entity.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("bucket", distilled.to_value(req.bucket)), ("entity", distilled.to_value(req.entity)), ("userProject", distilled.told(req.user_project))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_default_object_access_controls_match(f) }, { res, mode => distilled.json_body<ObjectAccessControl>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4276,6 +4357,7 @@ pub fn update_managed_folders(req: UpdateManagedFoldersRequest) -> ManagedFolder
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Storage.UpdateManagedFolders", method: "storage/UpdateManagedFolders", system: "gcp-api", attributes: [("gcp.client.service", .Str("storage")), ("url.template", .Str("b/{bucket}/managedFolders/{managedFolder}")), ("gcp.bucket", .Str(req.bucket.clone())), ("gcp.managed_folder", .Str(req.managed_folder.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("bucket", distilled.to_value(req.bucket)), ("managedFolder", distilled.to_value(req.managed_folder)), ("ifMetagenerationMatch", distilled.told(req.if_metageneration_match)), ("ifMetagenerationNotMatch", distilled.told(req.if_metageneration_not_match))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_managed_folders_match(f) }, { res, mode => distilled.json_body<ManagedFolder>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4332,6 +4414,7 @@ pub fn update_object_access_controls(req: UpdateObjectAccessControlsRequest) -> 
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Storage.UpdateObjectAccessControls", method: "storage/UpdateObjectAccessControls", system: "gcp-api", attributes: [("gcp.client.service", .Str("storage")), ("url.template", .Str("b/{bucket}/o/{object}/acl/{entity}")), ("gcp.bucket", .Str(req.bucket.clone())), ("gcp.entity", .Str(req.entity.clone())), ("gcp.object", .Str(req.object.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("bucket", distilled.to_value(req.bucket)), ("entity", distilled.to_value(req.entity)), ("generation", distilled.told(req.generation)), ("object", distilled.to_value(req.object)), ("userProject", distilled.told(req.user_project))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_object_access_controls_match(f) }, { res, mode => distilled.json_body<ObjectAccessControl>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4435,6 +4518,7 @@ pub fn update_objects(req: UpdateObjectsRequest) -> StorageObject
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Storage.UpdateObjects", method: "storage/UpdateObjects", system: "gcp-api", attributes: [("gcp.client.service", .Str("storage")), ("url.template", .Str("b/{bucket}/o/{object}")), ("gcp.bucket", .Str(req.bucket.clone())), ("gcp.object", .Str(req.object.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("bucket", distilled.to_value(req.bucket)), ("generation", distilled.told(req.generation)), ("ifGenerationMatch", distilled.told(req.if_generation_match)), ("ifGenerationNotMatch", distilled.told(req.if_generation_not_match)), ("ifMetagenerationMatch", distilled.told(req.if_metageneration_match)), ("ifMetagenerationNotMatch", distilled.told(req.if_metageneration_not_match)), ("overrideUnlockedRetention", distilled.told(req.override_unlocked_retention)), ("object", distilled.to_value(req.object)), ("predefinedAcl", distilled.told(req.predefined_acl)), ("projection", distilled.told(req.projection)), ("userProject", distilled.told(req.user_project))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_objects_match(f) }, { res, mode => distilled.json_body<StorageObject>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4487,6 +4571,7 @@ pub fn update_projects_hmac_keys(req: UpdateProjectsHmacKeysRequest) -> HmacKeyM
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Storage.UpdateProjectsHmacKeys", method: "storage/UpdateProjectsHmacKeys", system: "gcp-api", attributes: [("gcp.client.service", .Str("storage")), ("url.template", .Str("projects/{projectId}/hmacKeys/{accessId}")), ("gcp.access_id", .Str(req.access_id.clone())), ("gcp.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("accessId", distilled.to_value(req.access_id)), ("projectId", distilled.to_value(req.project_id)), ("userProject", distilled.told(req.user_project))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_projects_hmac_keys_match(f) }, { res, mode => distilled.json_body<HmacKeyMetadata>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4538,6 +4623,7 @@ pub fn update_rapid_caches(req: UpdateRapidCachesRequest) -> GoogleLongrunningOp
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Storage.UpdateRapidCaches", method: "storage/UpdateRapidCaches", system: "gcp-api", attributes: [("gcp.client.service", .Str("storage")), ("url.template", .Str("b/{bucket}/rapidCaches/{rapidCacheId}")), ("gcp.bucket", .Str(req.bucket.clone())), ("gcp.rapid_cache_id", .Str(req.rapid_cache_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("bucket", distilled.to_value(req.bucket)), ("rapidCacheId", distilled.to_value(req.rapid_cache_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_rapid_caches_match(f) }, { res, mode => distilled.json_body<GoogleLongrunningOperation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4578,6 +4664,7 @@ pub fn view_full_context_objects(req: ViewFullContextObjectsRequest) -> ObjectFu
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Storage.ViewFullContextObjects", method: "storage/ViewFullContextObjects", system: "gcp-api", attributes: [("gcp.client.service", .Str("storage")), ("url.template", .Str("b/{bucket}/o/{object}/viewFullContext")), ("gcp.bucket", .Str(req.bucket.clone())), ("gcp.object", .Str(req.object.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("bucket", distilled.to_value(req.bucket)), ("object", distilled.to_value(req.object)), ("generation", distilled.told(req.generation)), ("contextKey", distilled.to_value(req.context_key)), ("userProject", distilled.told(req.user_project))], [], [], []) }
     match move distilled.execute(op, to, call, { f => view_full_context_objects_match(f) }, { res, mode => distilled.json_body<ObjectFullContext>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

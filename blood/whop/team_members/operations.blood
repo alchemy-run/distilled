@@ -37,6 +37,7 @@ pub fn create_team_member(req: CreateTeamMemberRequest) -> TeamMember
     headers.push(("Idempotency-Key", distilled.idempotency_key(req.idempotency_key)?))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "Whop.CreateTeamMember", method: "TeamMembers/CreateTeamMember", system: "whop-api", attributes: [("url.template", .Str("/team_members"))] })
+    if distilled.Telemetry.verbose() { op.tell([("Idempotency-Key", distilled.told(req.idempotency_key))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_team_member_match(f) }, { res, mode => distilled.json_body<TeamMember>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -66,6 +67,7 @@ pub fn delete_team_member(req: DeleteTeamMemberRequest) -> DeleteTeamMemberRespo
     distilled.push_label(mut target, "id", req.id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Whop.DeleteTeamMember", method: "TeamMembers/DeleteTeamMember", system: "whop-api", attributes: [("url.template", .Str("/team_members/{id}")), ("whop.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_team_member_match(f) }, { res, mode => distilled.json_body<DeleteTeamMemberResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -91,6 +93,7 @@ pub fn get_team_member(req: GetTeamMemberRequest) -> TeamMember
     distilled.push_label(mut target, "id", req.id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Whop.GetTeamMember", method: "TeamMembers/GetTeamMember", system: "whop-api", attributes: [("url.template", .Str("/team_members/{id}")), ("whop.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_team_member_match(f) }, { res, mode => distilled.json_body<TeamMember>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -184,6 +187,7 @@ pub fn list_team_members(req: ListTeamMembersRequest) -> ListTeamMembersResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Whop.ListTeamMembers", method: "TeamMembers/ListTeamMembers", system: "whop-api", attributes: [("url.template", .Str("/team_members"))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.told(req.account_id)), ("status", distilled.told(req.status)), ("user_id", distilled.told(req.user_id)), ("user_ids", distilled.told(req.user_ids)), ("role", distilled.told(req.role)), ("query", distilled.told(req.query)), ("reports_to_id", distilled.told(req.reports_to_id)), ("direct_reports_min", distilled.told(req.direct_reports_min)), ("direct_reports_max", distilled.told(req.direct_reports_max)), ("team_lead_id", distilled.told(req.team_lead_id)), ("has_referred_businesses", distilled.told(req.has_referred_businesses)), ("is_partner", distilled.told(req.is_partner)), ("created_before", distilled.told(req.created_before)), ("created_after", distilled.told(req.created_after)), ("order", distilled.told(req.order)), ("direction", distilled.told(req.direction)), ("first", distilled.told(req.first)), ("after", distilled.told(req.after)), ("last", distilled.told(req.last)), ("before", distilled.told(req.before))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_team_members_match(f) }, { res, mode => distilled.json_body<ListTeamMembersResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -252,6 +256,7 @@ pub fn update_team_member(req: UpdateTeamMemberRequest) -> TeamMember
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Whop.UpdateTeamMember", method: "TeamMembers/UpdateTeamMember", system: "whop-api", attributes: [("url.template", .Str("/team_members/{id}")), ("whop.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_team_member_match(f) }, { res, mode => distilled.json_body<TeamMember>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

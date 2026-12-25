@@ -107,6 +107,9 @@ pub fn endpoint_with(token: Option<distilled.Secret>) -> distilled.Endpoint need
     if token is .Some(_) { endpoint_from(Credentials.unsigned()) } else { endpoint()? }
 }
 
+/// [[endpoint]], for a call that takes no credentials: nothing is signed in for it.
+pub fn endpoint_unsigned() -> distilled.Endpoint needs { Credentials } { endpoint_from(Credentials.unsigned()) }
+
 priv fn endpoint_from(config: Config) -> distilled.Endpoint {
     let to = distilled.Endpoint {
         base_url: config.base(),
@@ -127,6 +130,14 @@ priv fn endpoint_from(config: Config) -> distilled.Endpoint {
 /// [[endpoint]], for operations served from `place`: a host the API names, or a base URL.
 pub fn endpoint_at(place: str) -> distilled.Endpoint needs { Credentials } fails { distilled.CredentialsError } {
     let to = endpoint()?
+
+    if place.starts_with("https://") && place != "https://api.weixin.qq.com" { to.base_url = place.clone() }
+    to
+}
+
+/// [[endpoint_at]], for a call that takes no credentials: nothing is signed in for it.
+pub fn endpoint_at_unsigned(place: str) -> distilled.Endpoint needs { Credentials } {
+    let to = endpoint_unsigned()
 
     if place.starts_with("https://") && place != "https://api.weixin.qq.com" { to.base_url = place.clone() }
     to

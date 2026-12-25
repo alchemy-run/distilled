@@ -20,6 +20,7 @@ pub fn activate_account(req: ActivateAccountRequest) -> ()
     }
     let call = distilled.Call { method: http.Method.Post, target, headers }
     let op = described(distilled.Operation { name: "Bluesky.ActivateAccount", method: "AtprotoServer/ActivateAccount", system: "bluesky-api", attributes: [("url.template", .Str("/xrpc/com.atproto.server.activateAccount"))] })
+    if distilled.Telemetry.verbose() { op.tell([("atproto-proxy", distilled.told(req.atproto_proxy))], [], [], []) }
     match move distilled.execute(op, to, call, { f => bluesky.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail bluesky.api_error(found.id, failure)
@@ -40,6 +41,7 @@ pub fn check_account_status(req: CheckAccountStatusRequest) -> CheckAccountStatu
     }
     let call = distilled.Call { method: http.Method.Get, target, headers }
     let op = described(distilled.Operation { name: "Bluesky.CheckAccountStatus", method: "AtprotoServer/CheckAccountStatus", system: "bluesky-api", attributes: [("url.template", .Str("/xrpc/com.atproto.server.checkAccountStatus"))] })
+    if distilled.Telemetry.verbose() { op.tell([("atproto-proxy", distilled.told(req.atproto_proxy))], [], [], []) }
     match move distilled.execute(op, to, call, { f => bluesky.api_match(f) }, { res, mode => distilled.json_body<CheckAccountStatusResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail bluesky.api_error(found.id, failure)
@@ -73,6 +75,7 @@ pub fn confirm_email(req: ConfirmEmailRequest) -> ()
     }
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "Bluesky.ConfirmEmail", method: "AtprotoServer/ConfirmEmail", system: "bluesky-api", attributes: [("url.template", .Str("/xrpc/com.atproto.server.confirmEmail"))] })
+    if distilled.Telemetry.verbose() { op.tell([("atproto-proxy", distilled.told(req.atproto_proxy))], ["token"], [], []) }
     match move distilled.execute(op, to, call, { f => confirm_email_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -122,6 +125,7 @@ pub fn create_account(req: CreateAccountRequest) -> CreateAccountResponse
     }
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "Bluesky.CreateAccount", method: "AtprotoServer/CreateAccount", system: "bluesky-api", attributes: [("url.template", .Str("/xrpc/com.atproto.server.createAccount"))] })
+    if distilled.Telemetry.verbose() { op.tell([("atproto-proxy", distilled.told(req.atproto_proxy))], ["password"], ["accessJwt", "refreshJwt"], []) }
     match move distilled.execute(op, to, call, { f => create_account_match(f) }, { res, mode => distilled.json_body<CreateAccountResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -161,6 +165,7 @@ pub fn create_app_password(req: CreateAppPasswordRequest) -> CreateAppPasswordAp
     }
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "Bluesky.CreateAppPassword", method: "AtprotoServer/CreateAppPassword", system: "bluesky-api", attributes: [("url.template", .Str("/xrpc/com.atproto.server.createAppPassword"))] })
+    if distilled.Telemetry.verbose() { op.tell([("atproto-proxy", distilled.told(req.atproto_proxy))], [], ["password"], []) }
     match move distilled.execute(op, to, call, { f => create_app_password_match(f) }, { res, mode => distilled.json_body<CreateAppPasswordAppPassword>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -189,6 +194,7 @@ pub fn create_invite_code(req: CreateInviteCodeRequest) -> CreateInviteCodeRespo
     }
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "Bluesky.CreateInviteCode", method: "AtprotoServer/CreateInviteCode", system: "bluesky-api", attributes: [("url.template", .Str("/xrpc/com.atproto.server.createInviteCode"))] })
+    if distilled.Telemetry.verbose() { op.tell([("atproto-proxy", distilled.told(req.atproto_proxy))], [], [], []) }
     match move distilled.execute(op, to, call, { f => bluesky.api_match(f) }, { res, mode => distilled.json_body<CreateInviteCodeResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail bluesky.api_error(found.id, failure)
@@ -215,6 +221,7 @@ pub fn create_invite_codes(req: CreateInviteCodesRequest) -> CreateInviteCodesRe
     }
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "Bluesky.CreateInviteCodes", method: "AtprotoServer/CreateInviteCodes", system: "bluesky-api", attributes: [("url.template", .Str("/xrpc/com.atproto.server.createInviteCodes"))] })
+    if distilled.Telemetry.verbose() { op.tell([("atproto-proxy", distilled.told(req.atproto_proxy))], [], [], []) }
     match move distilled.execute(op, to, call, { f => bluesky.api_match(f) }, { res, mode => distilled.json_body<CreateInviteCodesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail bluesky.api_error(found.id, failure)
@@ -248,6 +255,7 @@ pub fn create_session(req: CreateSessionRequest) -> CreateSessionResponse
     }
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "Bluesky.CreateSession", method: "AtprotoServer/CreateSession", system: "bluesky-api", attributes: [("url.template", .Str("/xrpc/com.atproto.server.createSession"))] })
+    if distilled.Telemetry.verbose() { op.tell([("atproto-proxy", distilled.told(req.atproto_proxy))], ["authFactorToken", "password"], ["accessJwt", "refreshJwt"], []) }
     match move distilled.execute(op, to, call, { f => create_session_match(f) }, { res, mode => distilled.json_body<CreateSessionResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -278,6 +286,7 @@ pub fn deactivate_account(req: DeactivateAccountRequest) -> ()
     }
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "Bluesky.DeactivateAccount", method: "AtprotoServer/DeactivateAccount", system: "bluesky-api", attributes: [("url.template", .Str("/xrpc/com.atproto.server.deactivateAccount"))] })
+    if distilled.Telemetry.verbose() { op.tell([("atproto-proxy", distilled.told(req.atproto_proxy))], [], [], []) }
     match move distilled.execute(op, to, call, { f => bluesky.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail bluesky.api_error(found.id, failure)
@@ -311,6 +320,7 @@ pub fn delete_account(req: DeleteAccountRequest) -> ()
     }
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "Bluesky.DeleteAccount", method: "AtprotoServer/DeleteAccount", system: "bluesky-api", attributes: [("url.template", .Str("/xrpc/com.atproto.server.deleteAccount"))] })
+    if distilled.Telemetry.verbose() { op.tell([("atproto-proxy", distilled.told(req.atproto_proxy))], ["password", "token"], [], []) }
     match move distilled.execute(op, to, call, { f => delete_account_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -339,6 +349,7 @@ pub fn delete_session(req: DeleteSessionRequest) -> ()
     }
     let call = distilled.Call { method: http.Method.Post, target, headers }
     let op = described(distilled.Operation { name: "Bluesky.DeleteSession", method: "AtprotoServer/DeleteSession", system: "bluesky-api", attributes: [("url.template", .Str("/xrpc/com.atproto.server.deleteSession"))] })
+    if distilled.Telemetry.verbose() { op.tell([("atproto-proxy", distilled.told(req.atproto_proxy))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_session_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -361,6 +372,7 @@ pub fn describe_server(req: DescribeServerRequest) -> DescribeServerResponse
     }
     let call = distilled.Call { method: http.Method.Get, target, headers }
     let op = described(distilled.Operation { name: "Bluesky.DescribeServer", method: "AtprotoServer/DescribeServer", system: "bluesky-api", attributes: [("url.template", .Str("/xrpc/com.atproto.server.describeServer"))] })
+    if distilled.Telemetry.verbose() { op.tell([("atproto-proxy", distilled.told(req.atproto_proxy))], [], [], []) }
     match move distilled.execute(op, to, call, { f => bluesky.api_match(f) }, { res, mode => distilled.json_body<DescribeServerResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail bluesky.api_error(found.id, failure)
@@ -390,6 +402,7 @@ pub fn get_account_invite_codes(req: GetAccountInviteCodesRequest) -> GetAccount
     }
     let call = distilled.Call { method: http.Method.Get, target, headers }
     let op = described(distilled.Operation { name: "Bluesky.GetAccountInviteCodes", method: "AtprotoServer/GetAccountInviteCodes", system: "bluesky-api", attributes: [("url.template", .Str("/xrpc/com.atproto.server.getAccountInviteCodes"))] })
+    if distilled.Telemetry.verbose() { op.tell([("includeUsed", distilled.told(req.include_used)), ("createAvailable", distilled.told(req.create_available)), ("atproto-proxy", distilled.told(req.atproto_proxy))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_account_invite_codes_match(f) }, { res, mode => distilled.json_body<GetAccountInviteCodesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -423,6 +436,7 @@ pub fn get_service_auth(req: GetServiceAuthRequest) -> GetServiceAuthResponse
     }
     let call = distilled.Call { method: http.Method.Get, target, headers }
     let op = described(distilled.Operation { name: "Bluesky.GetServiceAuth", method: "AtprotoServer/GetServiceAuth", system: "bluesky-api", attributes: [("url.template", .Str("/xrpc/com.atproto.server.getServiceAuth"))] })
+    if distilled.Telemetry.verbose() { op.tell([("aud", distilled.to_value(req.aud)), ("exp", distilled.told(req.exp)), ("lxm", distilled.told(req.lxm)), ("atproto-proxy", distilled.told(req.atproto_proxy))], [], ["token"], []) }
     match move distilled.execute(op, to, call, { f => get_service_auth_match(f) }, { res, mode => distilled.json_body<GetServiceAuthResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -444,6 +458,7 @@ pub fn get_session(req: GetSessionRequest) -> GetSessionResponse
     }
     let call = distilled.Call { method: http.Method.Get, target, headers }
     let op = described(distilled.Operation { name: "Bluesky.GetSession", method: "AtprotoServer/GetSession", system: "bluesky-api", attributes: [("url.template", .Str("/xrpc/com.atproto.server.getSession"))] })
+    if distilled.Telemetry.verbose() { op.tell([("atproto-proxy", distilled.told(req.atproto_proxy))], [], [], []) }
     match move distilled.execute(op, to, call, { f => bluesky.api_match(f) }, { res, mode => distilled.json_body<GetSessionResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail bluesky.api_error(found.id, failure)
@@ -467,6 +482,7 @@ pub fn list_app_passwords(req: ListAppPasswordsRequest) -> ListAppPasswordsRespo
     }
     let call = distilled.Call { method: http.Method.Get, target, headers }
     let op = described(distilled.Operation { name: "Bluesky.ListAppPasswords", method: "AtprotoServer/ListAppPasswords", system: "bluesky-api", attributes: [("url.template", .Str("/xrpc/com.atproto.server.listAppPasswords"))] })
+    if distilled.Telemetry.verbose() { op.tell([("atproto-proxy", distilled.told(req.atproto_proxy))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_app_passwords_match(f) }, { res, mode => distilled.json_body<ListAppPasswordsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -495,6 +511,7 @@ pub fn refresh_session(req: RefreshSessionRequest) -> RefreshSessionResponse
     }
     let call = distilled.Call { method: http.Method.Post, target, headers }
     let op = described(distilled.Operation { name: "Bluesky.RefreshSession", method: "AtprotoServer/RefreshSession", system: "bluesky-api", attributes: [("url.template", .Str("/xrpc/com.atproto.server.refreshSession"))] })
+    if distilled.Telemetry.verbose() { op.tell([("atproto-proxy", distilled.told(req.atproto_proxy))], [], ["accessJwt", "refreshJwt"], []) }
     match move distilled.execute(op, to, call, { f => refresh_session_match(f) }, { res, mode => distilled.json_body<RefreshSessionResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -518,6 +535,7 @@ pub fn request_account_delete(req: RequestAccountDeleteRequest) -> ()
     }
     let call = distilled.Call { method: http.Method.Post, target, headers }
     let op = described(distilled.Operation { name: "Bluesky.RequestAccountDelete", method: "AtprotoServer/RequestAccountDelete", system: "bluesky-api", attributes: [("url.template", .Str("/xrpc/com.atproto.server.requestAccountDelete"))] })
+    if distilled.Telemetry.verbose() { op.tell([("atproto-proxy", distilled.told(req.atproto_proxy))], [], [], []) }
     match move distilled.execute(op, to, call, { f => bluesky.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail bluesky.api_error(found.id, failure)
@@ -536,6 +554,7 @@ pub fn request_email_confirmation(req: RequestEmailConfirmationRequest) -> ()
     }
     let call = distilled.Call { method: http.Method.Post, target, headers }
     let op = described(distilled.Operation { name: "Bluesky.RequestEmailConfirmation", method: "AtprotoServer/RequestEmailConfirmation", system: "bluesky-api", attributes: [("url.template", .Str("/xrpc/com.atproto.server.requestEmailConfirmation"))] })
+    if distilled.Telemetry.verbose() { op.tell([("atproto-proxy", distilled.told(req.atproto_proxy))], [], [], []) }
     match move distilled.execute(op, to, call, { f => bluesky.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail bluesky.api_error(found.id, failure)
@@ -554,6 +573,7 @@ pub fn request_email_update(req: RequestEmailUpdateRequest) -> RequestEmailUpdat
     }
     let call = distilled.Call { method: http.Method.Post, target, headers }
     let op = described(distilled.Operation { name: "Bluesky.RequestEmailUpdate", method: "AtprotoServer/RequestEmailUpdate", system: "bluesky-api", attributes: [("url.template", .Str("/xrpc/com.atproto.server.requestEmailUpdate"))] })
+    if distilled.Telemetry.verbose() { op.tell([("atproto-proxy", distilled.told(req.atproto_proxy))], [], [], []) }
     match move distilled.execute(op, to, call, { f => bluesky.api_match(f) }, { res, mode => distilled.json_body<RequestEmailUpdateResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail bluesky.api_error(found.id, failure)
@@ -578,6 +598,7 @@ pub fn request_password_reset(req: RequestPasswordResetRequest) -> ()
     }
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "Bluesky.RequestPasswordReset", method: "AtprotoServer/RequestPasswordReset", system: "bluesky-api", attributes: [("url.template", .Str("/xrpc/com.atproto.server.requestPasswordReset"))] })
+    if distilled.Telemetry.verbose() { op.tell([("atproto-proxy", distilled.told(req.atproto_proxy))], [], [], []) }
     match move distilled.execute(op, to, call, { f => bluesky.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail bluesky.api_error(found.id, failure)
@@ -605,6 +626,7 @@ pub fn reserve_kem_key(req: ReserveKemKeyRequest) -> ReserveKemKeyResponse
     }
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "Bluesky.ReserveKemKey", method: "AtprotoServer/ReserveKemKey", system: "bluesky-api", attributes: [("url.template", .Str("/xrpc/com.atproto.server.reserveKemKey"))] })
+    if distilled.Telemetry.verbose() { op.tell([("atproto-proxy", distilled.told(req.atproto_proxy))], [], [], []) }
     match move distilled.execute(op, to, call, { f => bluesky.api_match(f) }, { res, mode => distilled.json_body<ReserveKemKeyResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail bluesky.api_error(found.id, failure)
@@ -631,6 +653,7 @@ pub fn reserve_signing_key(req: ReserveSigningKeyRequest) -> ReserveSigningKeyRe
     }
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "Bluesky.ReserveSigningKey", method: "AtprotoServer/ReserveSigningKey", system: "bluesky-api", attributes: [("url.template", .Str("/xrpc/com.atproto.server.reserveSigningKey"))] })
+    if distilled.Telemetry.verbose() { op.tell([("atproto-proxy", distilled.told(req.atproto_proxy))], [], ["signingKey"], []) }
     match move distilled.execute(op, to, call, { f => bluesky.api_match(f) }, { res, mode => distilled.json_body<ReserveSigningKeyResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail bluesky.api_error(found.id, failure)
@@ -662,6 +685,7 @@ pub fn reset_password(req: ResetPasswordRequest) -> ()
     }
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "Bluesky.ResetPassword", method: "AtprotoServer/ResetPassword", system: "bluesky-api", attributes: [("url.template", .Str("/xrpc/com.atproto.server.resetPassword"))] })
+    if distilled.Telemetry.verbose() { op.tell([("atproto-proxy", distilled.told(req.atproto_proxy))], ["password", "token"], [], []) }
     match move distilled.execute(op, to, call, { f => reset_password_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -690,6 +714,7 @@ pub fn revoke_app_password(req: RevokeAppPasswordRequest) -> ()
     }
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "Bluesky.RevokeAppPassword", method: "AtprotoServer/RevokeAppPassword", system: "bluesky-api", attributes: [("url.template", .Str("/xrpc/com.atproto.server.revokeAppPassword"))] })
+    if distilled.Telemetry.verbose() { op.tell([("atproto-proxy", distilled.told(req.atproto_proxy))], [], [], []) }
     match move distilled.execute(op, to, call, { f => bluesky.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail bluesky.api_error(found.id, failure)
@@ -723,6 +748,7 @@ pub fn update_email(req: UpdateEmailRequest) -> ()
     }
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "Bluesky.UpdateEmail", method: "AtprotoServer/UpdateEmail", system: "bluesky-api", attributes: [("url.template", .Str("/xrpc/com.atproto.server.updateEmail"))] })
+    if distilled.Telemetry.verbose() { op.tell([("atproto-proxy", distilled.told(req.atproto_proxy))], ["token"], [], []) }
     match move distilled.execute(op, to, call, { f => update_email_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

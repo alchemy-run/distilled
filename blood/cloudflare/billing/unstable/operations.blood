@@ -29,6 +29,7 @@ pub fn create_spend_policy(req: CreateSpendPolicyRequest) -> CreateSpendPolicyRe
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Cloudflare.CreateSpendPolicy", method: "Billing/CreateSpendPolicy", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/billing/spend-policies")), ("cloudflare.account_id", .Str(req.account_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<CreateSpendPolicyResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -50,6 +51,7 @@ pub fn delete_spend_policy(req: DeleteSpendPolicyRequest) -> DeleteSpendPolicyRe
     headers.push(("If-Match", req.if_match.clone()))
     let call = distilled.Call { method: http.Method.Delete, target, headers }
     let op = described(distilled.Operation { name: "Cloudflare.DeleteSpendPolicy", method: "Billing/DeleteSpendPolicy", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/billing/spend-policies/{policy_id}")), ("cloudflare.account_id", .Str(req.account_id.clone())), ("cloudflare.policy_id", .Str(req.policy_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("policy_id", distilled.to_value(req.policy_id)), ("If-Match", distilled.to_value(req.if_match))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<DeleteSpendPolicyResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -68,6 +70,7 @@ pub fn get_spend_policy(req: GetSpendPolicyRequest) -> GetSpendPolicyResponse
     distilled.push_label(mut target, "policy_id", req.policy_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudflare.GetSpendPolicy", method: "Billing/GetSpendPolicy", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/billing/spend-policies/{policy_id}")), ("cloudflare.account_id", .Str(req.account_id.clone())), ("cloudflare.policy_id", .Str(req.policy_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("policy_id", distilled.to_value(req.policy_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<GetSpendPolicyResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -85,6 +88,7 @@ pub fn list_spend_policies(req: ListSpendPoliciesRequest) -> Option<Vec<BillingS
     target.push("/billing/spend-policies")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudflare.ListSpendPolicies", method: "Billing/ListSpendPolicies", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/billing/spend-policies")), ("cloudflare.account_id", .Str(req.account_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<Option<Vec<BillingSpendPolicy>>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -114,6 +118,7 @@ priv fn list_spend_policy_activity_linked(req: ListSpendPolicyActivityRequest) -
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudflare.ListSpendPolicyActivity", method: "Billing/ListSpendPolicyActivity", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/billing/spend-policies/activity")), ("cloudflare.account_id", .Str(req.account_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("limit", distilled.told(req.limit)), ("period", distilled.told(req.period)), ("cursor", distilled.told(req.cursor))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => list_spend_policy_activity_link(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -197,6 +202,7 @@ pub fn list_spend_policy_audit(req: ListSpendPolicyAuditRequest) -> Option<Vec<P
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudflare.ListSpendPolicyAudit", method: "Billing/ListSpendPolicyAudit", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/billing/spend-policies/{policy_id}/audit")), ("cloudflare.account_id", .Str(req.account_id.clone())), ("cloudflare.policy_id", .Str(req.policy_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("policy_id", distilled.to_value(req.policy_id)), ("limit", distilled.told(req.limit)), ("period", distilled.told(req.period))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<Option<Vec<PolicyAuditEntry>>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -230,6 +236,7 @@ pub fn update_spend_policy(req: UpdateSpendPolicyRequest) -> UpdateSpendPolicyRe
     headers.push(("If-Match", req.if_match.clone()))
     let call = distilled.Call { method: http.Method.Put, target, headers, body: content }
     let op = described(distilled.Operation { name: "Cloudflare.UpdateSpendPolicy", method: "Billing/UpdateSpendPolicy", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/billing/spend-policies/{policy_id}")), ("cloudflare.account_id", .Str(req.account_id.clone())), ("cloudflare.policy_id", .Str(req.policy_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("policy_id", distilled.to_value(req.policy_id)), ("If-Match", distilled.to_value(req.if_match))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<UpdateSpendPolicyResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)

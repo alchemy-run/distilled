@@ -31,6 +31,7 @@ pub fn create_project(req: CreateProjectRequest) -> CreatedProject
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Entire.CreateProject", method: "Projects/CreateProject", system: "entire-api", attributes: [("url.template", .Str("/api/v1/projects"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_project_match(f) }, { res, mode => distilled.json_body<CreatedProject>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -58,6 +59,7 @@ pub fn create_project_invitation(req: CreateProjectInvitationRequest) -> Resourc
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Entire.CreateProjectInvitation", method: "Projects/CreateProjectInvitation", system: "entire-api", attributes: [("url.template", .Str("/api/v1/projects/{projectId}/invitations")), ("entire.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("projectId", distilled.to_value(req.project_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => entire.api_match(f) }, { res, mode => distilled.json_body<ResourceInvitation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail entire.api_error(found.id, failure)
@@ -73,6 +75,7 @@ pub fn delete_project(req: DeleteProjectRequest) -> ()
     distilled.push_label(mut target, "projectId", req.project_id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Entire.DeleteProject", method: "Projects/DeleteProject", system: "entire-api", attributes: [("url.template", .Str("/api/v1/projects/{projectId}")), ("entire.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("projectId", distilled.to_value(req.project_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => entire.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail entire.api_error(found.id, failure)
@@ -94,6 +97,7 @@ pub fn get_project(req: GetProjectRequest) -> Project
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Entire.GetProject", method: "Projects/GetProject", system: "entire-api", attributes: [("url.template", .Str("/api/v1/projects/{projectId}")), ("entire.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("projectId", distilled.to_value(req.project_id)), ("capabilities", distilled.told(req.capabilities)), ("commitToken", distilled.told(req.commit_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => entire.api_match(f) }, { res, mode => distilled.json_body<Project>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail entire.api_error(found.id, failure)
@@ -125,6 +129,7 @@ pub fn get_project_person_access(req: GetProjectPersonAccessRequest) -> GetProje
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Entire.GetProjectPersonAccess", method: "Projects/GetProjectPersonAccess", system: "entire-api", attributes: [("url.template", .Str("/api/v1/projects/{projectId}/people/{accountId}/access")), ("entire.project_id", .Str(req.project_id.clone())), ("entire.account_id", .Str(req.account_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("projectId", distilled.to_value(req.project_id)), ("accountId", distilled.to_value(req.account_id)), ("cursor", distilled.told(req.cursor)), ("per_page", distilled.told(req.per_page))], [], [], []) }
     match move distilled.execute(op, to, call, { f => entire.api_match(f) }, { res, mode => distilled.json_body<GetProjectPersonAccessOutputBody>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail entire.api_error(found.id, failure)
@@ -188,6 +193,7 @@ pub fn get_project_team_access(req: GetProjectTeamAccessRequest) -> TeamAccessGr
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Entire.GetProjectTeamAccess", method: "Projects/GetProjectTeamAccess", system: "entire-api", attributes: [("url.template", .Str("/api/v1/projects/{projectId}/teams/{team_id}/access")), ("entire.project_id", .Str(req.project_id.clone())), ("entire.team_id", .Str(req.team_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("projectId", distilled.to_value(req.project_id)), ("team_id", distilled.to_value(req.team_id)), ("cursor", distilled.told(req.cursor)), ("per_page", distilled.told(req.per_page)), ("resource_type", distilled.told(req.resource_type))], [], [], []) }
     match move distilled.execute(op, to, call, { f => entire.api_match(f) }, { res, mode => distilled.json_body<TeamAccessGrantsOutputBody>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail entire.api_error(found.id, failure)
@@ -264,6 +270,7 @@ pub fn grant_project_access(req: GrantProjectAccessRequest) -> GrantProjectAcces
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Entire.GrantProjectAccess", method: "Projects/GrantProjectAccess", system: "entire-api", attributes: [("url.template", .Str("/api/v1/projects/{projectId}/grants")), ("entire.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("projectId", distilled.to_value(req.project_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => entire.api_match(f) }, { res, mode => distilled.json_body<GrantProjectAccessOutputBody>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail entire.api_error(found.id, failure)
@@ -289,6 +296,7 @@ pub fn list_org_projects(req: ListOrgProjectsRequest) -> ListOrgProjectsOutputBo
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Entire.ListOrgProjects", method: "Projects/ListOrgProjects", system: "entire-api", attributes: [("url.template", .Str("/api/v1/orgs/{orgId}/projects")), ("entire.org_id", .Str(req.org_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("orgId", distilled.to_value(req.org_id)), ("pageSize", distilled.told(req.page_size)), ("pageToken", distilled.told(req.page_token)), ("name", distilled.told(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => entire.api_match(f) }, { res, mode => distilled.json_body<ListOrgProjectsOutputBody>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail entire.api_error(found.id, failure)
@@ -364,6 +372,7 @@ pub fn list_project_collaborators(req: ListProjectCollaboratorsRequest) -> ListP
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Entire.ListProjectCollaborators", method: "Projects/ListProjectCollaborators", system: "entire-api", attributes: [("url.template", .Str("/api/v1/projects/{projectId}/collaborators")), ("entire.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("projectId", distilled.to_value(req.project_id)), ("per_page", distilled.told(req.per_page)), ("cursor", distilled.told(req.cursor)), ("pageSize", distilled.told(req.page_size)), ("pageToken", distilled.told(req.page_token)), ("repoId", distilled.told(req.repo_id)), ("search", distilled.told(req.search))], [], [], []) }
     match move distilled.execute(op, to, call, { f => entire.api_match(f) }, { res, mode => distilled.json_body<ListProjectCollaboratorsOutputBody>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail entire.api_error(found.id, failure)
@@ -432,6 +441,7 @@ pub fn list_project_invitations(req: ListProjectInvitationsRequest) -> ListResou
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Entire.ListProjectInvitations", method: "Projects/ListProjectInvitations", system: "entire-api", attributes: [("url.template", .Str("/api/v1/projects/{projectId}/invitations")), ("entire.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("projectId", distilled.to_value(req.project_id)), ("per_page", distilled.told(req.per_page)), ("cursor", distilled.told(req.cursor)), ("pageSize", distilled.told(req.page_size)), ("pageToken", distilled.told(req.page_token)), ("sort", distilled.told(req.sort)), ("status", distilled.told(req.status))], [], [], []) }
     match move distilled.execute(op, to, call, { f => entire.api_match(f) }, { res, mode => distilled.json_body<ListResourceInvitationsOutputBody>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail entire.api_error(found.id, failure)
@@ -488,6 +498,7 @@ pub fn list_project_members(req: ListProjectMembersRequest) -> ListProjectMember
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Entire.ListProjectMembers", method: "Projects/ListProjectMembers", system: "entire-api", attributes: [("url.template", .Str("/api/v1/projects/{projectId}/members")), ("entire.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("projectId", distilled.to_value(req.project_id)), ("pageSize", distilled.told(req.page_size)), ("pageToken", distilled.told(req.page_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => entire.api_match(f) }, { res, mode => distilled.json_body<ListProjectMembersOutputBody>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail entire.api_error(found.id, failure)
@@ -570,6 +581,7 @@ pub fn list_project_people(req: ListProjectPeopleRequest) -> ResourcePeopleOutpu
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Entire.ListProjectPeople", method: "Projects/ListProjectPeople", system: "entire-api", attributes: [("url.template", .Str("/api/v1/projects/{projectId}/people")), ("entire.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("projectId", distilled.to_value(req.project_id)), ("per_page", distilled.told(req.per_page)), ("cursor", distilled.told(req.cursor)), ("pageSize", distilled.told(req.page_size)), ("pageToken", distilled.told(req.page_token)), ("search", distilled.told(req.search)), ("role", distilled.told(req.role)), ("sort", distilled.told(req.sort)), ("order", distilled.told(req.order)), ("include_source_admin", distilled.told(req.include_source_admin))], [], [], []) }
     match move distilled.execute(op, to, call, { f => entire.api_match(f) }, { res, mode => distilled.json_body<ResourcePeopleOutputBody>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail entire.api_error(found.id, failure)
@@ -652,6 +664,7 @@ pub fn list_project_person_repositories(req: ListProjectPersonRepositoriesReques
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Entire.ListProjectPersonRepositories", method: "Projects/ListProjectPersonRepositories", system: "entire-api", attributes: [("url.template", .Str("/api/v1/projects/{projectId}/people/{accountId}/repositories")), ("entire.project_id", .Str(req.project_id.clone())), ("entire.account_id", .Str(req.account_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("projectId", distilled.to_value(req.project_id)), ("accountId", distilled.to_value(req.account_id)), ("q", distilled.told(req.q)), ("has_access", distilled.told(req.has_access)), ("cursor", distilled.told(req.cursor)), ("per_page", distilled.told(req.per_page))], [], [], []) }
     match move distilled.execute(op, to, call, { f => entire.api_match(f) }, { res, mode => distilled.json_body<ListProjectPersonRepositoriesOutputBody>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail entire.api_error(found.id, failure)
@@ -723,6 +736,7 @@ pub fn list_project_person_repository_candidates(req: ListProjectPersonRepositor
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Entire.ListProjectPersonRepositoryCandidates", method: "Projects/ListProjectPersonRepositoryCandidates", system: "entire-api", attributes: [("url.template", .Str("/api/v1/projects/{projectId}/people/{accountId}/repository-candidates")), ("entire.project_id", .Str(req.project_id.clone())), ("entire.account_id", .Str(req.account_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("projectId", distilled.to_value(req.project_id)), ("accountId", distilled.to_value(req.account_id)), ("q", distilled.told(req.q)), ("sort", distilled.told(req.sort)), ("cursor", distilled.told(req.cursor)), ("per_page", distilled.told(req.per_page))], [], [], []) }
     match move distilled.execute(op, to, call, { f => entire.api_match(f) }, { res, mode => distilled.json_body<ListProjectRepositoryCandidatesOutputBody>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail entire.api_error(found.id, failure)
@@ -786,6 +800,7 @@ pub fn list_projects(req: ListProjectsRequest) -> ListProjectsOutputBody
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Entire.ListProjects", method: "Projects/ListProjects", system: "entire-api", attributes: [("url.template", .Str("/api/v1/projects"))] })
+    if distilled.Telemetry.verbose() { op.tell([("pageSize", distilled.told(req.page_size)), ("pageToken", distilled.told(req.page_token)), ("name", distilled.told(req.name)), ("capabilities", distilled.told(req.capabilities)), ("commitToken", distilled.told(req.commit_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => entire.api_match(f) }, { res, mode => distilled.json_body<ListProjectsOutputBody>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail entire.api_error(found.id, failure)
@@ -860,6 +875,7 @@ pub fn list_project_team_repositories(req: ListProjectTeamRepositoriesRequest) -
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Entire.ListProjectTeamRepositories", method: "Projects/ListProjectTeamRepositories", system: "entire-api", attributes: [("url.template", .Str("/api/v1/projects/{projectId}/teams/{team_id}/repositories")), ("entire.project_id", .Str(req.project_id.clone())), ("entire.team_id", .Str(req.team_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("projectId", distilled.to_value(req.project_id)), ("team_id", distilled.to_value(req.team_id)), ("q", distilled.told(req.q)), ("has_access", distilled.told(req.has_access)), ("cursor", distilled.told(req.cursor)), ("per_page", distilled.told(req.per_page))], [], [], []) }
     match move distilled.execute(op, to, call, { f => entire.api_match(f) }, { res, mode => distilled.json_body<ListProjectTeamRepositoriesOutputBody>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail entire.api_error(found.id, failure)
@@ -932,6 +948,7 @@ pub fn list_project_team_repository_candidates(req: ListProjectTeamRepositoryCan
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Entire.ListProjectTeamRepositoryCandidates", method: "Projects/ListProjectTeamRepositoryCandidates", system: "entire-api", attributes: [("url.template", .Str("/api/v1/projects/{projectId}/teams/{team_id}/repository-candidates")), ("entire.project_id", .Str(req.project_id.clone())), ("entire.team_id", .Str(req.team_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("projectId", distilled.to_value(req.project_id)), ("team_id", distilled.to_value(req.team_id)), ("q", distilled.told(req.q)), ("sort", distilled.told(req.sort)), ("cursor", distilled.told(req.cursor)), ("per_page", distilled.told(req.per_page))], [], [], []) }
     match move distilled.execute(op, to, call, { f => entire.api_match(f) }, { res, mode => distilled.json_body<ListProjectRepositoryCandidatesOutputBody>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail entire.api_error(found.id, failure)
@@ -1003,6 +1020,7 @@ pub fn list_project_teams(req: ListProjectTeamsRequest) -> ListProjectTeamsOutpu
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Entire.ListProjectTeams", method: "Projects/ListProjectTeams", system: "entire-api", attributes: [("url.template", .Str("/api/v1/projects/{projectId}/teams")), ("entire.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("projectId", distilled.to_value(req.project_id)), ("q", distilled.told(req.q)), ("role", distilled.told(req.role)), ("source", distilled.told(req.source)), ("sort", distilled.told(req.sort)), ("cursor", distilled.told(req.cursor)), ("per_page", distilled.told(req.per_page))], [], [], []) }
     match move distilled.execute(op, to, call, { f => entire.api_match(f) }, { res, mode => distilled.json_body<ListProjectTeamsOutputBody>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail entire.api_error(found.id, failure)
@@ -1056,6 +1074,7 @@ pub fn lookup_project_by_slug(req: LookupProjectBySlugRequest) -> LookupProjectB
     distilled.push_query(mut target, "slug", req.slug)
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Entire.LookupProjectBySlug", method: "Projects/LookupProjectBySlug", system: "entire-api", attributes: [("url.template", .Str("/api/v1/projects/lookup-by-slug"))] })
+    if distilled.Telemetry.verbose() { op.tell([("slug", distilled.to_value(req.slug))], [], [], []) }
     match move distilled.execute(op, to, call, { f => entire.api_match(f) }, { res, mode => distilled.json_body<LookupProjectBySlugOutputBody>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail entire.api_error(found.id, failure)
@@ -1082,6 +1101,7 @@ pub fn resolve_project(req: ResolveProjectRequest) -> ResolveProjectOutputBody
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/api/v1/project-resolver/{forge_prefix}/{project}")), ("entire.project", .Str(req.project.clone()))]
     distilled.set_fact(mut facts, "entire.forge_prefix", .Str(req.forge_prefix.to_str()))
     let op = described(distilled.Operation { name: "Entire.ResolveProject", method: "Projects/ResolveProject", system: "entire-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("forge_prefix", distilled.to_value(req.forge_prefix)), ("project", distilled.to_value(req.project)), ("capabilities", distilled.told(req.capabilities))], [], [], []) }
     match move distilled.execute(op, to, call, { f => entire.api_match(f) }, { res, mode => distilled.json_body<ResolveProjectOutputBody>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail entire.api_error(found.id, failure)
@@ -1101,6 +1121,7 @@ pub fn revoke_project_access(req: RevokeProjectAccessRequest) -> ()
     distilled.push_label(mut target, "granteeId", req.grantee_id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Entire.RevokeProjectAccess", method: "Projects/RevokeProjectAccess", system: "entire-api", attributes: [("url.template", .Str("/api/v1/projects/{projectId}/grants/{granteeType}/{granteeId}")), ("entire.project_id", .Str(req.project_id.clone())), ("entire.grantee_type", .Str(req.grantee_type.clone())), ("entire.grantee_id", .Str(req.grantee_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("projectId", distilled.to_value(req.project_id)), ("granteeType", distilled.to_value(req.grantee_type)), ("granteeId", distilled.to_value(req.grantee_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => entire.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail entire.api_error(found.id, failure)
@@ -1120,6 +1141,7 @@ pub fn revoke_project_access_by_provider(req: RevokeProjectAccessByProviderReque
     distilled.push_label(mut target, "providerUserId", req.provider_user_id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Entire.RevokeProjectAccessByProvider", method: "Projects/RevokeProjectAccessByProvider", system: "entire-api", attributes: [("url.template", .Str("/api/v1/projects/{projectId}/grants/account/{provider}/{providerUserId}")), ("entire.project_id", .Str(req.project_id.clone())), ("entire.provider", .Str(req.provider.clone())), ("entire.provider_user_id", .Str(req.provider_user_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("projectId", distilled.to_value(req.project_id)), ("provider", distilled.to_value(req.provider)), ("providerUserId", distilled.to_value(req.provider_user_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => entire.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail entire.api_error(found.id, failure)
@@ -1137,6 +1159,7 @@ pub fn revoke_project_invitation(req: RevokeProjectInvitationRequest) -> ()
     distilled.push_label(mut target, "id", req.id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Entire.RevokeProjectInvitation", method: "Projects/RevokeProjectInvitation", system: "entire-api", attributes: [("url.template", .Str("/api/v1/projects/{projectId}/invitations/{id}")), ("entire.project_id", .Str(req.project_id.clone())), ("entire.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("projectId", distilled.to_value(req.project_id)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => entire.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail entire.api_error(found.id, failure)

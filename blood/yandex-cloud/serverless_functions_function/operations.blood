@@ -24,6 +24,7 @@ pub fn create_function(req: CreateFunctionRequest) -> CreateFunctionResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "YandexCloud.CreateFunction", method: "FunctionService/CreateFunction", system: "yandex-cloud-api", attributes: [("url.template", .Str("/functions/v1/functions"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<CreateFunctionResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)
@@ -65,6 +66,7 @@ pub fn create_version(req: CreateVersionRequest) -> CreateVersionResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "YandexCloud.CreateVersion", method: "FunctionService/CreateVersion", system: "yandex-cloud-api", attributes: [("url.template", .Str("/functions/v1/versions"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<CreateVersionResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)
@@ -80,6 +82,7 @@ pub fn delete_function(req: DeleteFunctionRequest) -> DeleteFunctionResponse
     distilled.push_label(mut target, "functionId", req.function_id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "YandexCloud.DeleteFunction", method: "FunctionService/DeleteFunction", system: "yandex-cloud-api", attributes: [("url.template", .Str("/functions/v1/functions/{functionId}")), ("yandex_cloud.function_id", .Str(req.function_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("functionId", distilled.to_value(req.function_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<DeleteFunctionResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)
@@ -99,6 +102,7 @@ pub fn delete_version(req: DeleteVersionRequest) -> DeleteVersionResponse
     }
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "YandexCloud.DeleteVersion", method: "FunctionService/DeleteVersion", system: "yandex-cloud-api", attributes: [("url.template", .Str("/functions/v1/versions/{functionVersionId}")), ("yandex_cloud.function_version_id", .Str(req.function_version_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("functionVersionId", distilled.to_value(req.function_version_id)), ("force", distilled.told(req.force))], [], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<DeleteVersionResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)
@@ -115,6 +119,7 @@ pub fn get_function(req: GetFunctionRequest) -> GetFunctionResponse
     distilled.push_label(mut target, "functionId", req.function_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "YandexCloud.GetFunction", method: "FunctionService/GetFunction", system: "yandex-cloud-api", attributes: [("url.template", .Str("/functions/v1/functions/{functionId}")), ("yandex_cloud.function_id", .Str(req.function_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("functionId", distilled.to_value(req.function_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<GetFunctionResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)
@@ -131,6 +136,7 @@ pub fn get_version(req: GetVersionRequest) -> GetVersionResponse
     distilled.push_label(mut target, "functionVersionId", req.function_version_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "YandexCloud.GetVersion", method: "FunctionService/GetVersion", system: "yandex-cloud-api", attributes: [("url.template", .Str("/functions/v1/versions/{functionVersionId}")), ("yandex_cloud.function_version_id", .Str(req.function_version_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("functionVersionId", distilled.to_value(req.function_version_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<GetVersionResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)
@@ -152,6 +158,7 @@ pub fn get_version_by_tag(req: GetVersionByTagRequest) -> GetVersionByTagRespons
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "YandexCloud.GetVersionByTag", method: "FunctionService/GetVersionByTag", system: "yandex-cloud-api", attributes: [("url.template", .Str("/functions/v1/versions:byTag"))] })
+    if distilled.Telemetry.verbose() { op.tell([("functionId", distilled.told(req.function_id)), ("tag", distilled.told(req.tag))], [], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<GetVersionByTagResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)
@@ -174,6 +181,7 @@ pub fn list_access_bindings(req: ListAccessBindingsRequest) -> ListAccessBinding
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "YandexCloud.ListAccessBindings", method: "FunctionService/ListAccessBindings", system: "yandex-cloud-api", attributes: [("url.template", .Str("/functions/v1/functions/{resourceId}:listAccessBindings")), ("yandex_cloud.resource_id", .Str(req.resource_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("resourceId", distilled.to_value(req.resource_id)), ("pageSize", distilled.told(req.page_size)), ("pageToken", distilled.told(req.page_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<ListAccessBindingsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)
@@ -234,6 +242,7 @@ pub fn list_functions(req: ListFunctionsRequest) -> ListFunctionsResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "YandexCloud.ListFunctions", method: "FunctionService/ListFunctions", system: "yandex-cloud-api", attributes: [("url.template", .Str("/functions/v1/functions"))] })
+    if distilled.Telemetry.verbose() { op.tell([("folderId", distilled.told(req.folder_id)), ("pageSize", distilled.told(req.page_size)), ("pageToken", distilled.told(req.page_token)), ("filter", distilled.told(req.filter))], [], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<ListFunctionsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)
@@ -293,6 +302,7 @@ pub fn list_operations(req: ListOperationsRequest) -> ListOperationsResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "YandexCloud.ListOperations", method: "FunctionService/ListOperations", system: "yandex-cloud-api", attributes: [("url.template", .Str("/functions/v1/functions/{functionId}/operations")), ("yandex_cloud.function_id", .Str(req.function_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("functionId", distilled.to_value(req.function_id)), ("pageSize", distilled.told(req.page_size)), ("pageToken", distilled.told(req.page_token)), ("filter", distilled.told(req.filter))], [], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<ListOperationsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)
@@ -341,6 +351,7 @@ pub fn list_runtimes(req: ListRuntimesRequest) -> ListRuntimesResponse
     let target: str = "/functions/v1/runtimes"
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "YandexCloud.ListRuntimes", method: "FunctionService/ListRuntimes", system: "yandex-cloud-api", attributes: [("url.template", .Str("/functions/v1/runtimes"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<ListRuntimesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)
@@ -363,6 +374,7 @@ pub fn list_scaling_policies(req: ListScalingPoliciesRequest) -> ListScalingPoli
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "YandexCloud.ListScalingPolicies", method: "FunctionService/ListScalingPolicies", system: "yandex-cloud-api", attributes: [("url.template", .Str("/functions/v1/functions/{functionId}/scalingPolicies")), ("yandex_cloud.function_id", .Str(req.function_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("functionId", distilled.to_value(req.function_id)), ("pageSize", distilled.told(req.page_size)), ("pageToken", distilled.told(req.page_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<ListScalingPoliciesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)
@@ -425,6 +437,7 @@ pub fn list_tag_history(req: ListTagHistoryRequest) -> ListTagHistoryResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "YandexCloud.ListTagHistory", method: "FunctionService/ListTagHistory", system: "yandex-cloud-api", attributes: [("url.template", .Str("/functions/v1/functions/{functionId}:tagHistory")), ("yandex_cloud.function_id", .Str(req.function_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("functionId", distilled.to_value(req.function_id)), ("tag", distilled.told(req.tag)), ("pageSize", distilled.told(req.page_size)), ("pageToken", distilled.told(req.page_token)), ("filter", distilled.told(req.filter))], [], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<ListTagHistoryResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)
@@ -489,6 +502,7 @@ pub fn list_versions(req: ListVersionsRequest) -> ListVersionsResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "YandexCloud.ListVersions", method: "FunctionService/ListVersions", system: "yandex-cloud-api", attributes: [("url.template", .Str("/functions/v1/versions"))] })
+    if distilled.Telemetry.verbose() { op.tell([("folderId", distilled.told(req.folder_id)), ("functionId", distilled.told(req.function_id)), ("pageSize", distilled.told(req.page_size)), ("pageToken", distilled.told(req.page_token)), ("filter", distilled.told(req.filter))], [], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<ListVersionsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)
@@ -545,6 +559,7 @@ pub fn remove_scaling_policy(req: RemoveScalingPolicyRequest) -> RemoveScalingPo
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "YandexCloud.RemoveScalingPolicy", method: "FunctionService/RemoveScalingPolicy", system: "yandex-cloud-api", attributes: [("url.template", .Str("/functions/v1/functions/{functionId}:removeScalingPolicy")), ("yandex_cloud.function_id", .Str(req.function_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("functionId", distilled.to_value(req.function_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<RemoveScalingPolicyResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)
@@ -567,6 +582,7 @@ pub fn remove_tag(req: RemoveTagRequest) -> RemoveTagResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "YandexCloud.RemoveTag", method: "FunctionService/RemoveTag", system: "yandex-cloud-api", attributes: [("url.template", .Str("/functions/v1/versions/{functionVersionId}:removeTag")), ("yandex_cloud.function_version_id", .Str(req.function_version_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("functionVersionId", distilled.to_value(req.function_version_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<RemoveTagResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)
@@ -589,6 +605,7 @@ pub fn set_access_bindings(req: SetAccessBindingsRequest) -> SetAccessBindingsRe
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "YandexCloud.SetAccessBindings", method: "FunctionService/SetAccessBindings", system: "yandex-cloud-api", attributes: [("url.template", .Str("/functions/v1/functions/{resourceId}:setAccessBindings")), ("yandex_cloud.resource_id", .Str(req.resource_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("resourceId", distilled.to_value(req.resource_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<SetAccessBindingsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)
@@ -614,6 +631,7 @@ pub fn set_scaling_policy(req: SetScalingPolicyRequest) -> SetScalingPolicyRespo
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "YandexCloud.SetScalingPolicy", method: "FunctionService/SetScalingPolicy", system: "yandex-cloud-api", attributes: [("url.template", .Str("/functions/v1/functions/{functionId}:setScalingPolicy")), ("yandex_cloud.function_id", .Str(req.function_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("functionId", distilled.to_value(req.function_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<SetScalingPolicyResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)
@@ -636,6 +654,7 @@ pub fn set_tag(req: SetTagRequest) -> SetTagResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "YandexCloud.SetTag", method: "FunctionService/SetTag", system: "yandex-cloud-api", attributes: [("url.template", .Str("/functions/v1/versions/{functionVersionId}:setTag")), ("yandex_cloud.function_version_id", .Str(req.function_version_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("functionVersionId", distilled.to_value(req.function_version_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<SetTagResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)
@@ -658,6 +677,7 @@ pub fn update_access_bindings(req: UpdateAccessBindingsRequest) -> UpdateAccessB
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "YandexCloud.UpdateAccessBindings", method: "FunctionService/UpdateAccessBindings", system: "yandex-cloud-api", attributes: [("url.template", .Str("/functions/v1/functions/{resourceId}:updateAccessBindings")), ("yandex_cloud.resource_id", .Str(req.resource_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("resourceId", distilled.to_value(req.resource_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<UpdateAccessBindingsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)
@@ -682,6 +702,7 @@ pub fn update_function(req: UpdateFunctionRequest) -> UpdateFunctionResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "YandexCloud.UpdateFunction", method: "FunctionService/UpdateFunction", system: "yandex-cloud-api", attributes: [("url.template", .Str("/functions/v1/functions/{functionId}")), ("yandex_cloud.function_id", .Str(req.function_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("functionId", distilled.to_value(req.function_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<UpdateFunctionResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)

@@ -24,6 +24,7 @@ pub fn create_data_source(req: CreateDataSourceRequest) -> CreateDataSourceRespo
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Notion.CreateDataSource", method: "DataSources/CreateDataSource", system: "notion-api", attributes: [("url.template", .Str("/v1/data_sources"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], ["plain_text"], []) }
     match move distilled.execute(op, to, call, { f => notion.api_match(f) }, { res, mode => distilled.json_body<CreateDataSourceResponseBody>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail notion.api_error(found.id, failure)
@@ -39,6 +40,7 @@ pub fn get_data_source(req: GetDataSourceRequest) -> GetDataSourceResponseBody
     distilled.push_label(mut target, "data_source_id", req.data_source_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Notion.GetDataSource", method: "DataSources/GetDataSource", system: "notion-api", attributes: [("url.template", .Str("/v1/data_sources/{data_source_id}")), ("notion.data_source_id", .Str(req.data_source_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("data_source_id", distilled.to_value(req.data_source_id))], [], ["plain_text"], []) }
     match move distilled.execute(op, to, call, { f => notion.api_match(f) }, { res, mode => distilled.json_body<GetDataSourceResponseBody>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail notion.api_error(found.id, failure)
@@ -64,6 +66,7 @@ pub fn list_data_source_templates(req: ListDataSourceTemplatesRequest) -> ListDa
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Notion.ListDataSourceTemplates", method: "DataSources/ListDataSourceTemplates", system: "notion-api", attributes: [("url.template", .Str("/v1/data_sources/{data_source_id}/templates")), ("notion.data_source_id", .Str(req.data_source_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("data_source_id", distilled.to_value(req.data_source_id)), ("name", distilled.told(req.name)), ("start_cursor", distilled.told(req.start_cursor)), ("page_size", distilled.told(req.page_size))], [], [], []) }
     match move distilled.execute(op, to, call, { f => notion.api_match(f) }, { res, mode => distilled.json_body<ListDataSourceTemplatesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail notion.api_error(found.id, failure)
@@ -129,6 +132,7 @@ pub fn query_data_source(req: QueryDataSourceRequest) -> PageOrDataSourceListRes
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Notion.QueryDataSource", method: "DataSources/QueryDataSource", system: "notion-api", attributes: [("url.template", .Str("/v1/data_sources/{data_source_id}/query")), ("notion.data_source_id", .Str(req.data_source_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("data_source_id", distilled.to_value(req.data_source_id)), ("filter_properties", distilled.told(req.filter_properties))], [], ["plain_text"], []) }
     match move distilled.execute(op, to, call, { f => notion.api_match(f) }, { res, mode => distilled.json_body<PageOrDataSourceListResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail notion.api_error(found.id, failure)
@@ -188,6 +192,7 @@ pub fn update_data_source(req: UpdateDataSourceRequest) -> UpdateDataSourceRespo
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Notion.UpdateDataSource", method: "DataSources/UpdateDataSource", system: "notion-api", attributes: [("url.template", .Str("/v1/data_sources/{data_source_id}")), ("notion.data_source_id", .Str(req.data_source_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("data_source_id", distilled.to_value(req.data_source_id))], [], ["plain_text"], []) }
     match move distilled.execute(op, to, call, { f => notion.api_match(f) }, { res, mode => distilled.json_body<UpdateDataSourceResponseBody>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail notion.api_error(found.id, failure)

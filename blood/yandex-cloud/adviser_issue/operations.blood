@@ -28,6 +28,7 @@ pub fn dismiss_issue(req: DismissIssueRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "YandexCloud.DismissIssue", method: "IssueService/DismissIssue", system: "yandex-cloud-api", attributes: [("url.template", .Str("/adviser/v1/resourceIssues/{id}:dismiss")), ("yandex_cloud.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)
@@ -44,6 +45,7 @@ pub fn get_dismissal_info(req: GetDismissalInfoRequest) -> GetDismissalInfoRespo
     distilled.push_label(mut target, "dismissalId", req.dismissal_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "YandexCloud.GetDismissalInfo", method: "IssueService/GetDismissalInfo", system: "yandex-cloud-api", attributes: [("url.template", .Str("/adviser/v1/dismissals/{dismissalId}")), ("yandex_cloud.dismissal_id", .Str(req.dismissal_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("dismissalId", distilled.to_value(req.dismissal_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<GetDismissalInfoResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)
@@ -89,6 +91,7 @@ pub fn list_resource_issues(req: ListResourceIssuesRequest) -> ListResourceIssue
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "YandexCloud.ListResourceIssues", method: "IssueService/ListResourceIssues", system: "yandex-cloud-api", attributes: [("url.template", .Str("/adviser/v1/resourceIssues"))] })
+    if distilled.Telemetry.verbose() { op.tell([("pageSize", distilled.told(req.page_size)), ("pageToken", distilled.told(req.page_token)), ("resourceId", distilled.told(req.resource_id)), ("folderId", distilled.told(req.folder_id)), ("cloudId", distilled.told(req.cloud_id)), ("stateFilter", distilled.told(req.state_filter)), ("severityFilter", distilled.told(req.severity_filter)), ("categoryFilter", distilled.told(req.category_filter)), ("lang", distilled.told(req.lang)), ("visibilityFilter", distilled.told(req.visibility_filter))], [], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<ListResourceIssuesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)

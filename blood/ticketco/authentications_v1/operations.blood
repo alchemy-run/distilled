@@ -27,6 +27,7 @@ pub fn authenticate_device_code(req: AuthenticateDeviceCodeRequest) -> DeviceAut
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Ticketco.AuthenticateDeviceCode", method: "AuthenticationsV1/AuthenticateDeviceCode", system: "ticketco-api", attributes: [("url.template", .Str("/authentications/v1/code"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], ["token"], []) }
     match move distilled.execute(op, to, call, { f => authenticate_device_code_match(f) }, { res, mode => distilled.json_body<DeviceAuth>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -53,6 +54,7 @@ pub fn authenticate_user(req: AuthenticateUserRequest) -> Authentication
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Ticketco.AuthenticateUser", method: "AuthenticationsV1/AuthenticateUser", system: "ticketco-api", attributes: [("url.template", .Str("/authentications/v1/credentials"))] })
+    if distilled.Telemetry.verbose() { op.tell([], ["password"], ["access_token"], []) }
     match move distilled.execute(op, to, call, { f => ticketco.api_match(f) }, { res, mode => distilled.json_body<Authentication>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ticketco.api_error(found.id, failure)

@@ -31,6 +31,7 @@ pub fn broadcast(req: BroadcastRequest) -> std.json.Value
     headers.push(("X-Line-Retry-Key", distilled.idempotency_key(req.x_line_retry_key)?))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "Line.Broadcast", method: "LineMessaging/Broadcast", system: "line-api", attributes: [("url.template", .Str("/v2/bot/message/broadcast"))] })
+    if distilled.Telemetry.verbose() { op.tell([("X-Line-Retry-Key", distilled.told(req.x_line_retry_key))], ["quoteToken"], [], []) }
     match move distilled.execute(op, to, call, { f => broadcast_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -50,6 +51,7 @@ pub fn cancel_default_rich_menu(req: CancelDefaultRichMenuRequest) -> ()
     let target: str = "/v2/bot/user/all/richmenu"
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Line.CancelDefaultRichMenu", method: "LineMessaging/CancelDefaultRichMenu", system: "line-api", attributes: [("url.template", .Str("/v2/bot/user/all/richmenu"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => line.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail line.api_error(found.id, failure)
@@ -72,6 +74,7 @@ pub fn close_coupon(req: CloseCouponRequest) -> ()
     target.push("/close")
     let call = distilled.Call { method: http.Method.Put, target }
     let op = described(distilled.Operation { name: "Line.CloseCoupon", method: "LineMessaging/CloseCoupon", system: "line-api", attributes: [("url.template", .Str("/v2/bot/coupon/{couponId}/close")), ("line.coupon_id", .Str(req.coupon_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("couponId", distilled.to_value(req.coupon_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => close_coupon_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -113,6 +116,7 @@ pub fn create_coupon(req: CreateCouponRequest) -> CouponCreateResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Line.CreateCoupon", method: "LineMessaging/CreateCoupon", system: "line-api", attributes: [("url.template", .Str("/v2/bot/coupon"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_coupon_match(f) }, { res, mode => distilled.json_body<CouponCreateResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -140,6 +144,7 @@ pub fn create_rich_menu(req: CreateRichMenuRequest) -> RichMenuIdResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Line.CreateRichMenu", method: "LineMessaging/CreateRichMenu", system: "line-api", attributes: [("url.template", .Str("/v2/bot/richmenu"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => line.api_match(f) }, { res, mode => distilled.json_body<RichMenuIdResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail line.api_error(found.id, failure)
@@ -166,6 +171,7 @@ pub fn create_rich_menu_alias(req: CreateRichMenuAliasRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Line.CreateRichMenuAlias", method: "LineMessaging/CreateRichMenuAlias", system: "line-api", attributes: [("url.template", .Str("/v2/bot/richmenu/alias"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_rich_menu_alias_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -184,6 +190,7 @@ pub fn delete_rich_menu(req: DeleteRichMenuRequest) -> ()
     distilled.push_label(mut target, "richMenuId", req.rich_menu_id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Line.DeleteRichMenu", method: "LineMessaging/DeleteRichMenu", system: "line-api", attributes: [("url.template", .Str("/v2/bot/richmenu/{richMenuId}")), ("line.rich_menu_id", .Str(req.rich_menu_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("richMenuId", distilled.to_value(req.rich_menu_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => line.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail line.api_error(found.id, failure)
@@ -204,6 +211,7 @@ pub fn delete_rich_menu_alias(req: DeleteRichMenuAliasRequest) -> ()
     distilled.push_label(mut target, "richMenuAliasId", req.rich_menu_alias_id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Line.DeleteRichMenuAlias", method: "LineMessaging/DeleteRichMenuAlias", system: "line-api", attributes: [("url.template", .Str("/v2/bot/richmenu/alias/{richMenuAliasId}")), ("line.rich_menu_alias_id", .Str(req.rich_menu_alias_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("richMenuAliasId", distilled.to_value(req.rich_menu_alias_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_rich_menu_alias_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -227,6 +235,7 @@ pub fn get_aggregation_unit_name_list(req: GetAggregationUnitNameListRequest) ->
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Line.GetAggregationUnitNameList", method: "LineMessaging/GetAggregationUnitNameList", system: "line-api", attributes: [("url.template", .Str("/v2/bot/message/aggregation/list"))] })
+    if distilled.Telemetry.verbose() { op.tell([("limit", distilled.told(req.limit)), ("start", distilled.told(req.start))], [], [], []) }
     match move distilled.execute(op, to, call, { f => line.api_match(f) }, { res, mode => distilled.json_body<GetAggregationUnitNameListResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail line.api_error(found.id, failure)
@@ -275,6 +284,7 @@ pub fn get_aggregation_unit_usage(req: GetAggregationUnitUsageRequest) -> GetAgg
     let target: str = "/v2/bot/message/aggregation/info"
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Line.GetAggregationUnitUsage", method: "LineMessaging/GetAggregationUnitUsage", system: "line-api", attributes: [("url.template", .Str("/v2/bot/message/aggregation/info"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => line.api_match(f) }, { res, mode => distilled.json_body<GetAggregationUnitUsageResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail line.api_error(found.id, failure)
@@ -289,6 +299,7 @@ pub fn get_bot_info(req: GetBotInfoRequest) -> BotInfoResponse
     let target: str = "/v2/bot/info"
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Line.GetBotInfo", method: "LineMessaging/GetBotInfo", system: "line-api", attributes: [("url.template", .Str("/v2/bot/info"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => line.api_match(f) }, { res, mode => distilled.json_body<BotInfoResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail line.api_error(found.id, failure)
@@ -310,6 +321,7 @@ pub fn get_coupon_detail(req: GetCouponDetailRequest) -> CouponResponse
     distilled.push_label(mut target, "couponId", req.coupon_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Line.GetCouponDetail", method: "LineMessaging/GetCouponDetail", system: "line-api", attributes: [("url.template", .Str("/v2/bot/coupon/{couponId}")), ("line.coupon_id", .Str(req.coupon_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("couponId", distilled.to_value(req.coupon_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_coupon_detail_match(f) }, { res, mode => distilled.json_body<CouponResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -328,6 +340,7 @@ pub fn get_default_rich_menu_id(req: GetDefaultRichMenuIdRequest) -> RichMenuIdR
     let target: str = "/v2/bot/user/all/richmenu"
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Line.GetDefaultRichMenuId", method: "LineMessaging/GetDefaultRichMenuId", system: "line-api", attributes: [("url.template", .Str("/v2/bot/user/all/richmenu"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => line.api_match(f) }, { res, mode => distilled.json_body<RichMenuIdResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail line.api_error(found.id, failure)
@@ -348,6 +361,7 @@ pub fn get_followers(req: GetFollowersRequest) -> GetFollowersResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Line.GetFollowers", method: "LineMessaging/GetFollowers", system: "line-api", attributes: [("url.template", .Str("/v2/bot/followers/ids"))] })
+    if distilled.Telemetry.verbose() { op.tell([("start", distilled.told(req.start)), ("limit", distilled.told(req.limit))], [], [], []) }
     match move distilled.execute(op, to, call, { f => line.api_match(f) }, { res, mode => distilled.json_body<GetFollowersResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail line.api_error(found.id, failure)
@@ -398,6 +412,7 @@ pub fn get_group_member_count(req: GetGroupMemberCountRequest) -> GroupMemberCou
     target.push("/members/count")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Line.GetGroupMemberCount", method: "LineMessaging/GetGroupMemberCount", system: "line-api", attributes: [("url.template", .Str("/v2/bot/group/{groupId}/members/count")), ("line.group_id", .Str(req.group_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("groupId", distilled.to_value(req.group_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => line.api_match(f) }, { res, mode => distilled.json_body<GroupMemberCountResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail line.api_error(found.id, failure)
@@ -415,6 +430,7 @@ pub fn get_group_member_profile(req: GetGroupMemberProfileRequest) -> GroupUserP
     distilled.push_label(mut target, "userId", req.user_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Line.GetGroupMemberProfile", method: "LineMessaging/GetGroupMemberProfile", system: "line-api", attributes: [("url.template", .Str("/v2/bot/group/{groupId}/member/{userId}")), ("line.group_id", .Str(req.group_id.clone())), ("line.user_id", .Str(req.user_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("groupId", distilled.to_value(req.group_id)), ("userId", distilled.to_value(req.user_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => line.api_match(f) }, { res, mode => distilled.json_body<GroupUserProfileResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail line.api_error(found.id, failure)
@@ -434,6 +450,7 @@ pub fn get_group_members_ids(req: GetGroupMembersIdsRequest) -> MembersIdsRespon
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Line.GetGroupMembersIds", method: "LineMessaging/GetGroupMembersIds", system: "line-api", attributes: [("url.template", .Str("/v2/bot/group/{groupId}/members/ids")), ("line.group_id", .Str(req.group_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("groupId", distilled.to_value(req.group_id)), ("start", distilled.told(req.start))], [], [], []) }
     match move distilled.execute(op, to, call, { f => line.api_match(f) }, { res, mode => distilled.json_body<MembersIdsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail line.api_error(found.id, failure)
@@ -484,6 +501,7 @@ pub fn get_group_summary(req: GetGroupSummaryRequest) -> GroupSummaryResponse
     target.push("/summary")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Line.GetGroupSummary", method: "LineMessaging/GetGroupSummary", system: "line-api", attributes: [("url.template", .Str("/v2/bot/group/{groupId}/summary")), ("line.group_id", .Str(req.group_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("groupId", distilled.to_value(req.group_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => line.api_match(f) }, { res, mode => distilled.json_body<GroupSummaryResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail line.api_error(found.id, failure)
@@ -514,6 +532,7 @@ pub fn get_joined_membership_users(req: GetJoinedMembershipUsersRequest) -> GetJ
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/v2/bot/membership/{membershipId}/users/ids"))]
     distilled.set_fact(mut facts, "line.membership_id", .Int(req.membership_id))
     let op = described(distilled.Operation { name: "Line.GetJoinedMembershipUsers", method: "LineMessaging/GetJoinedMembershipUsers", system: "line-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("membershipId", distilled.to_value(req.membership_id)), ("start", distilled.told(req.start)), ("limit", distilled.told(req.limit))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_joined_membership_users_match(f) }, { res, mode => distilled.json_body<GetJoinedMembershipUsersResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -571,6 +590,7 @@ pub fn get_membership_list(req: GetMembershipListRequest) -> MembershipListRespo
     let target: str = "/v2/bot/membership/list"
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Line.GetMembershipList", method: "LineMessaging/GetMembershipList", system: "line-api", attributes: [("url.template", .Str("/v2/bot/membership/list"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_membership_list_match(f) }, { res, mode => distilled.json_body<MembershipListResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -595,6 +615,7 @@ pub fn get_membership_subscription(req: GetMembershipSubscriptionRequest) -> Get
     distilled.push_label(mut target, "userId", req.user_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Line.GetMembershipSubscription", method: "LineMessaging/GetMembershipSubscription", system: "line-api", attributes: [("url.template", .Str("/v2/bot/membership/subscription/{userId}")), ("line.user_id", .Str(req.user_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("userId", distilled.to_value(req.user_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_membership_subscription_match(f) }, { res, mode => distilled.json_body<GetMembershipSubscriptionResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -616,6 +637,7 @@ pub fn get_message_content(req: GetMessageContentRequest, f: ([u8]) -> () fails 
     target.push("/content")
     let call = distilled.Call { method: http.Method.Get, target, accept: "*/*" }
     let op = described(distilled.Operation { name: "Line.GetMessageContent", method: "LineMessaging/GetMessageContent", system: "line-api", attributes: [("url.template", .Str("/v2/bot/message/{messageId}/content")), ("line.message_id", .Str(req.message_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("messageId", distilled.to_value(req.message_id))], [], [], [("Content-Type", "content-type")]) }
     match move distilled.download(op, to, call, { f => line.api_match(f) }, { chunk => f(chunk)? })? {
         .Done(headers) => headers
         .Failed { failure, found } => fail line.api_error(found.id, failure)
@@ -633,6 +655,7 @@ pub fn get_message_content_preview(req: GetMessageContentPreviewRequest, f: ([u8
     target.push("/content/preview")
     let call = distilled.Call { method: http.Method.Get, target, accept: "*/*" }
     let op = described(distilled.Operation { name: "Line.GetMessageContentPreview", method: "LineMessaging/GetMessageContentPreview", system: "line-api", attributes: [("url.template", .Str("/v2/bot/message/{messageId}/content/preview")), ("line.message_id", .Str(req.message_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("messageId", distilled.to_value(req.message_id))], [], [], [("Content-Type", "content-type")]) }
     match move distilled.download(op, to, call, { f => line.api_match(f) }, { chunk => f(chunk)? })? {
         .Done(headers) => headers
         .Failed { failure, found } => fail line.api_error(found.id, failure)
@@ -649,6 +672,7 @@ pub fn get_message_content_transcoding_by_message_id(req: GetMessageContentTrans
     target.push("/content/transcoding")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Line.GetMessageContentTranscodingByMessageId", method: "LineMessaging/GetMessageContentTranscodingByMessageId", system: "line-api", attributes: [("url.template", .Str("/v2/bot/message/{messageId}/content/transcoding")), ("line.message_id", .Str(req.message_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("messageId", distilled.to_value(req.message_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => line.api_match(f) }, { res, mode => distilled.json_body<GetMessageContentTranscodingResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail line.api_error(found.id, failure)
@@ -664,6 +688,7 @@ pub fn get_message_quota(req: GetMessageQuotaRequest) -> MessageQuotaResponse
     let target: str = "/v2/bot/message/quota"
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Line.GetMessageQuota", method: "LineMessaging/GetMessageQuota", system: "line-api", attributes: [("url.template", .Str("/v2/bot/message/quota"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => line.api_match(f) }, { res, mode => distilled.json_body<MessageQuotaResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail line.api_error(found.id, failure)
@@ -678,6 +703,7 @@ pub fn get_message_quota_consumption(req: GetMessageQuotaConsumptionRequest) -> 
     let target: str = "/v2/bot/message/quota/consumption"
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Line.GetMessageQuotaConsumption", method: "LineMessaging/GetMessageQuotaConsumption", system: "line-api", attributes: [("url.template", .Str("/v2/bot/message/quota/consumption"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => line.api_match(f) }, { res, mode => distilled.json_body<QuotaConsumptionResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail line.api_error(found.id, failure)
@@ -693,6 +719,7 @@ pub fn get_narrowcast_progress(req: GetNarrowcastProgressRequest) -> NarrowcastP
     distilled.push_query(mut target, "requestId", req.request_id)
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Line.GetNarrowcastProgress", method: "LineMessaging/GetNarrowcastProgress", system: "line-api", attributes: [("url.template", .Str("/v2/bot/message/progress/narrowcast"))] })
+    if distilled.Telemetry.verbose() { op.tell([("requestId", distilled.to_value(req.request_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => line.api_match(f) }, { res, mode => distilled.json_body<NarrowcastProgressResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail line.api_error(found.id, failure)
@@ -708,6 +735,7 @@ pub fn get_number_of_sent_broadcast_messages(req: GetNumberOfSentBroadcastMessag
     distilled.push_query(mut target, "date", req.date)
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Line.GetNumberOfSentBroadcastMessages", method: "LineMessaging/GetNumberOfSentBroadcastMessages", system: "line-api", attributes: [("url.template", .Str("/v2/bot/message/delivery/broadcast"))] })
+    if distilled.Telemetry.verbose() { op.tell([("date", distilled.to_value(req.date))], [], [], []) }
     match move distilled.execute(op, to, call, { f => line.api_match(f) }, { res, mode => distilled.json_body<NumberOfMessagesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail line.api_error(found.id, failure)
@@ -723,6 +751,7 @@ pub fn get_number_of_sent_multicast_messages(req: GetNumberOfSentMulticastMessag
     distilled.push_query(mut target, "date", req.date)
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Line.GetNumberOfSentMulticastMessages", method: "LineMessaging/GetNumberOfSentMulticastMessages", system: "line-api", attributes: [("url.template", .Str("/v2/bot/message/delivery/multicast"))] })
+    if distilled.Telemetry.verbose() { op.tell([("date", distilled.to_value(req.date))], [], [], []) }
     match move distilled.execute(op, to, call, { f => line.api_match(f) }, { res, mode => distilled.json_body<NumberOfMessagesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail line.api_error(found.id, failure)
@@ -738,6 +767,7 @@ pub fn get_number_of_sent_push_messages(req: GetNumberOfSentPushMessagesRequest)
     distilled.push_query(mut target, "date", req.date)
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Line.GetNumberOfSentPushMessages", method: "LineMessaging/GetNumberOfSentPushMessages", system: "line-api", attributes: [("url.template", .Str("/v2/bot/message/delivery/push"))] })
+    if distilled.Telemetry.verbose() { op.tell([("date", distilled.to_value(req.date))], [], [], []) }
     match move distilled.execute(op, to, call, { f => line.api_match(f) }, { res, mode => distilled.json_body<NumberOfMessagesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail line.api_error(found.id, failure)
@@ -753,6 +783,7 @@ pub fn get_number_of_sent_reply_messages(req: GetNumberOfSentReplyMessagesReques
     distilled.push_query(mut target, "date", req.date)
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Line.GetNumberOfSentReplyMessages", method: "LineMessaging/GetNumberOfSentReplyMessages", system: "line-api", attributes: [("url.template", .Str("/v2/bot/message/delivery/reply"))] })
+    if distilled.Telemetry.verbose() { op.tell([("date", distilled.to_value(req.date))], [], [], []) }
     match move distilled.execute(op, to, call, { f => line.api_match(f) }, { res, mode => distilled.json_body<NumberOfMessagesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail line.api_error(found.id, failure)
@@ -768,6 +799,7 @@ pub fn get_pnp_message_statistics(req: GetPNPMessageStatisticsRequest) -> Number
     distilled.push_query(mut target, "date", req.date)
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Line.GetPNPMessageStatistics", method: "LineMessaging/GetPNPMessageStatistics", system: "line-api", attributes: [("url.template", .Str("/v2/bot/message/delivery/pnp"))] })
+    if distilled.Telemetry.verbose() { op.tell([("date", distilled.to_value(req.date))], [], [], []) }
     match move distilled.execute(op, to, call, { f => line.api_match(f) }, { res, mode => distilled.json_body<NumberOfMessagesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail line.api_error(found.id, failure)
@@ -783,6 +815,7 @@ pub fn get_pnp_templated_message_statistics(req: GetPNPTemplatedMessageStatistic
     distilled.push_query(mut target, "date", req.date)
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Line.GetPNPTemplatedMessageStatistics", method: "LineMessaging/GetPNPTemplatedMessageStatistics", system: "line-api", attributes: [("url.template", .Str("/v2/bot/message/delivery/pnp/templated"))] })
+    if distilled.Telemetry.verbose() { op.tell([("date", distilled.to_value(req.date))], [], [], []) }
     match move distilled.execute(op, to, call, { f => line.api_match(f) }, { res, mode => distilled.json_body<NumberOfMessagesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail line.api_error(found.id, failure)
@@ -798,6 +831,7 @@ pub fn get_profile(req: GetProfileRequest) -> UserProfileResponse
     distilled.push_label(mut target, "userId", req.user_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Line.GetProfile", method: "LineMessaging/GetProfile", system: "line-api", attributes: [("url.template", .Str("/v2/bot/profile/{userId}")), ("line.user_id", .Str(req.user_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("userId", distilled.to_value(req.user_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => line.api_match(f) }, { res, mode => distilled.json_body<UserProfileResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail line.api_error(found.id, failure)
@@ -813,6 +847,7 @@ pub fn get_rich_menu(req: GetRichMenuRequest) -> RichMenuResponse
     distilled.push_label(mut target, "richMenuId", req.rich_menu_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Line.GetRichMenu", method: "LineMessaging/GetRichMenu", system: "line-api", attributes: [("url.template", .Str("/v2/bot/richmenu/{richMenuId}")), ("line.rich_menu_id", .Str(req.rich_menu_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("richMenuId", distilled.to_value(req.rich_menu_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => line.api_match(f) }, { res, mode => distilled.json_body<RichMenuResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail line.api_error(found.id, failure)
@@ -828,6 +863,7 @@ pub fn get_rich_menu_alias(req: GetRichMenuAliasRequest) -> RichMenuAliasRespons
     distilled.push_label(mut target, "richMenuAliasId", req.rich_menu_alias_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Line.GetRichMenuAlias", method: "LineMessaging/GetRichMenuAlias", system: "line-api", attributes: [("url.template", .Str("/v2/bot/richmenu/alias/{richMenuAliasId}")), ("line.rich_menu_alias_id", .Str(req.rich_menu_alias_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("richMenuAliasId", distilled.to_value(req.rich_menu_alias_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => line.api_match(f) }, { res, mode => distilled.json_body<RichMenuAliasResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail line.api_error(found.id, failure)
@@ -842,6 +878,7 @@ pub fn get_rich_menu_alias_list(req: GetRichMenuAliasListRequest) -> RichMenuAli
     let target: str = "/v2/bot/richmenu/alias/list"
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Line.GetRichMenuAliasList", method: "LineMessaging/GetRichMenuAliasList", system: "line-api", attributes: [("url.template", .Str("/v2/bot/richmenu/alias/list"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => line.api_match(f) }, { res, mode => distilled.json_body<RichMenuAliasListResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail line.api_error(found.id, failure)
@@ -857,6 +894,7 @@ pub fn get_rich_menu_batch_progress(req: GetRichMenuBatchProgressRequest) -> Ric
     distilled.push_query(mut target, "requestId", req.request_id)
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Line.GetRichMenuBatchProgress", method: "LineMessaging/GetRichMenuBatchProgress", system: "line-api", attributes: [("url.template", .Str("/v2/bot/richmenu/progress/batch"))] })
+    if distilled.Telemetry.verbose() { op.tell([("requestId", distilled.to_value(req.request_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => line.api_match(f) }, { res, mode => distilled.json_body<RichMenuBatchProgressResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail line.api_error(found.id, failure)
@@ -873,6 +911,7 @@ pub fn get_rich_menu_id_of_user(req: GetRichMenuIdOfUserRequest) -> RichMenuIdRe
     target.push("/richmenu")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Line.GetRichMenuIdOfUser", method: "LineMessaging/GetRichMenuIdOfUser", system: "line-api", attributes: [("url.template", .Str("/v2/bot/user/{userId}/richmenu")), ("line.user_id", .Str(req.user_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("userId", distilled.to_value(req.user_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => line.api_match(f) }, { res, mode => distilled.json_body<RichMenuIdResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail line.api_error(found.id, failure)
@@ -890,6 +929,7 @@ pub fn get_rich_menu_image(req: GetRichMenuImageRequest, f: ([u8]) -> () fails E
     target.push("/content")
     let call = distilled.Call { method: http.Method.Get, target, accept: "*/*" }
     let op = described(distilled.Operation { name: "Line.GetRichMenuImage", method: "LineMessaging/GetRichMenuImage", system: "line-api", attributes: [("url.template", .Str("/v2/bot/richmenu/{richMenuId}/content")), ("line.rich_menu_id", .Str(req.rich_menu_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("richMenuId", distilled.to_value(req.rich_menu_id))], [], [], [("Content-Type", "content-type")]) }
     match move distilled.download(op, to, call, { f => line.api_match(f) }, { chunk => f(chunk)? })? {
         .Done(headers) => headers
         .Failed { failure, found } => fail line.api_error(found.id, failure)
@@ -904,6 +944,7 @@ pub fn get_rich_menu_list(req: GetRichMenuListRequest) -> RichMenuListResponse
     let target: str = "/v2/bot/richmenu/list"
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Line.GetRichMenuList", method: "LineMessaging/GetRichMenuList", system: "line-api", attributes: [("url.template", .Str("/v2/bot/richmenu/list"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => line.api_match(f) }, { res, mode => distilled.json_body<RichMenuListResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail line.api_error(found.id, failure)
@@ -920,6 +961,7 @@ pub fn get_room_member_count(req: GetRoomMemberCountRequest) -> RoomMemberCountR
     target.push("/members/count")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Line.GetRoomMemberCount", method: "LineMessaging/GetRoomMemberCount", system: "line-api", attributes: [("url.template", .Str("/v2/bot/room/{roomId}/members/count")), ("line.room_id", .Str(req.room_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("roomId", distilled.to_value(req.room_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => line.api_match(f) }, { res, mode => distilled.json_body<RoomMemberCountResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail line.api_error(found.id, failure)
@@ -937,6 +979,7 @@ pub fn get_room_member_profile(req: GetRoomMemberProfileRequest) -> RoomUserProf
     distilled.push_label(mut target, "userId", req.user_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Line.GetRoomMemberProfile", method: "LineMessaging/GetRoomMemberProfile", system: "line-api", attributes: [("url.template", .Str("/v2/bot/room/{roomId}/member/{userId}")), ("line.room_id", .Str(req.room_id.clone())), ("line.user_id", .Str(req.user_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("roomId", distilled.to_value(req.room_id)), ("userId", distilled.to_value(req.user_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => line.api_match(f) }, { res, mode => distilled.json_body<RoomUserProfileResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail line.api_error(found.id, failure)
@@ -956,6 +999,7 @@ pub fn get_room_members_ids(req: GetRoomMembersIdsRequest) -> MembersIdsResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Line.GetRoomMembersIds", method: "LineMessaging/GetRoomMembersIds", system: "line-api", attributes: [("url.template", .Str("/v2/bot/room/{roomId}/members/ids")), ("line.room_id", .Str(req.room_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("roomId", distilled.to_value(req.room_id)), ("start", distilled.told(req.start))], [], [], []) }
     match move distilled.execute(op, to, call, { f => line.api_match(f) }, { res, mode => distilled.json_body<MembersIdsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail line.api_error(found.id, failure)
@@ -1004,6 +1048,7 @@ pub fn get_webhook_endpoint(req: GetWebhookEndpointRequest) -> GetWebhookEndpoin
     let target: str = "/v2/bot/channel/webhook/endpoint"
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Line.GetWebhookEndpoint", method: "LineMessaging/GetWebhookEndpoint", system: "line-api", attributes: [("url.template", .Str("/v2/bot/channel/webhook/endpoint"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => line.api_match(f) }, { res, mode => distilled.json_body<GetWebhookEndpointResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail line.api_error(found.id, failure)
@@ -1020,6 +1065,7 @@ pub fn issue_link_token(req: IssueLinkTokenRequest) -> IssueLinkTokenResponse
     target.push("/linkToken")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Line.IssueLinkToken", method: "LineMessaging/IssueLinkToken", system: "line-api", attributes: [("url.template", .Str("/v2/bot/user/{userId}/linkToken")), ("line.user_id", .Str(req.user_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("userId", distilled.to_value(req.user_id))], [], ["linkToken"], []) }
     match move distilled.execute(op, to, call, { f => line.api_match(f) }, { res, mode => distilled.json_body<IssueLinkTokenResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail line.api_error(found.id, failure)
@@ -1042,6 +1088,7 @@ pub fn leave_group(req: LeaveGroupRequest) -> ()
     target.push("/leave")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Line.LeaveGroup", method: "LineMessaging/LeaveGroup", system: "line-api", attributes: [("url.template", .Str("/v2/bot/group/{groupId}/leave")), ("line.group_id", .Str(req.group_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("groupId", distilled.to_value(req.group_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => leave_group_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1062,6 +1109,7 @@ pub fn leave_room(req: LeaveRoomRequest) -> ()
     target.push("/leave")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Line.LeaveRoom", method: "LineMessaging/LeaveRoom", system: "line-api", attributes: [("url.template", .Str("/v2/bot/room/{roomId}/leave")), ("line.room_id", .Str(req.room_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("roomId", distilled.to_value(req.room_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => line.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail line.api_error(found.id, failure)
@@ -1079,6 +1127,7 @@ pub fn link_rich_menu_id_to_user(req: LinkRichMenuIdToUserRequest) -> ()
     distilled.push_label(mut target, "richMenuId", req.rich_menu_id)?
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Line.LinkRichMenuIdToUser", method: "LineMessaging/LinkRichMenuIdToUser", system: "line-api", attributes: [("url.template", .Str("/v2/bot/user/{userId}/richmenu/{richMenuId}")), ("line.user_id", .Str(req.user_id.clone())), ("line.rich_menu_id", .Str(req.rich_menu_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("userId", distilled.to_value(req.user_id)), ("richMenuId", distilled.to_value(req.rich_menu_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => line.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail line.api_error(found.id, failure)
@@ -1100,6 +1149,7 @@ pub fn link_rich_menu_id_to_users(req: LinkRichMenuIdToUsersRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Line.LinkRichMenuIdToUsers", method: "LineMessaging/LinkRichMenuIdToUsers", system: "line-api", attributes: [("url.template", .Str("/v2/bot/richmenu/bulk/link"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => line.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail line.api_error(found.id, failure)
@@ -1128,6 +1178,7 @@ pub fn list_coupon(req: ListCouponRequest) -> MessagingApiPagerCouponListRespons
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Line.ListCoupon", method: "LineMessaging/ListCoupon", system: "line-api", attributes: [("url.template", .Str("/v2/bot/coupon"))] })
+    if distilled.Telemetry.verbose() { op.tell([("status", distilled.told(req.status)), ("start", distilled.told(req.start)), ("limit", distilled.told(req.limit))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_coupon_match(f) }, { res, mode => distilled.json_body<MessagingApiPagerCouponListResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1185,6 +1236,7 @@ pub fn mark_messages_as_read(req: MarkMessagesAsReadRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Line.MarkMessagesAsRead", method: "LineMessaging/MarkMessagesAsRead", system: "line-api", attributes: [("url.template", .Str("/v2/bot/message/markAsRead"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => line.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail line.api_error(found.id, failure)
@@ -1210,6 +1262,7 @@ pub fn mark_messages_as_read_by_token(req: MarkMessagesAsReadByTokenRequest) -> 
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Line.MarkMessagesAsReadByToken", method: "LineMessaging/MarkMessagesAsReadByToken", system: "line-api", attributes: [("url.template", .Str("/v2/bot/chat/markAsRead"))] })
+    if distilled.Telemetry.verbose() { op.tell([], ["markAsReadToken"], [], []) }
     match move distilled.execute(op, to, call, { f => mark_messages_as_read_by_token_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1246,6 +1299,7 @@ pub fn multicast(req: MulticastRequest) -> std.json.Value
     headers.push(("X-Line-Retry-Key", distilled.idempotency_key(req.x_line_retry_key)?))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "Line.Multicast", method: "LineMessaging/Multicast", system: "line-api", attributes: [("url.template", .Str("/v2/bot/message/multicast"))] })
+    if distilled.Telemetry.verbose() { op.tell([("X-Line-Retry-Key", distilled.told(req.x_line_retry_key))], ["quoteToken"], [], []) }
     match move distilled.execute(op, to, call, { f => multicast_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1284,6 +1338,7 @@ pub fn narrowcast(req: NarrowcastRequest) -> std.json.Value
     headers.push(("X-Line-Retry-Key", distilled.idempotency_key(req.x_line_retry_key)?))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "Line.Narrowcast", method: "LineMessaging/Narrowcast", system: "line-api", attributes: [("url.template", .Str("/v2/bot/message/narrowcast"))] })
+    if distilled.Telemetry.verbose() { op.tell([("X-Line-Retry-Key", distilled.told(req.x_line_retry_key))], ["quoteToken"], [], []) }
     match move distilled.execute(op, to, call, { f => narrowcast_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1321,6 +1376,7 @@ pub fn push_message(req: PushMessageRequest) -> PushMessageResponse
     headers.push(("X-Line-Retry-Key", distilled.idempotency_key(req.x_line_retry_key)?))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "Line.PushMessage", method: "LineMessaging/PushMessage", system: "line-api", attributes: [("url.template", .Str("/v2/bot/message/push"))] })
+    if distilled.Telemetry.verbose() { op.tell([("X-Line-Retry-Key", distilled.told(req.x_line_retry_key))], ["quoteToken"], ["quoteToken"], []) }
     match move distilled.execute(op, to, call, { f => push_message_match(f) }, { res, mode => distilled.json_body<PushMessageResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1358,6 +1414,7 @@ pub fn push_messages_by_phone(req: PushMessagesByPhoneRequest) -> ()
     }
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "Line.PushMessagesByPhone", method: "LineMessaging/PushMessagesByPhone", system: "line-api", attributes: [("url.template", .Str("/bot/pnp/push"))] })
+    if distilled.Telemetry.verbose() { op.tell([("X-Line-Delivery-Tag", distilled.told(req.x_line_delivery_tag))], ["quoteToken"], [], []) }
     match move distilled.execute(op, to, call, { f => push_messages_by_phone_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1393,6 +1450,7 @@ pub fn push_templated_messages_by_phone(req: PushTemplatedMessagesByPhoneRequest
     }
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "Line.PushTemplatedMessagesByPhone", method: "LineMessaging/PushTemplatedMessagesByPhone", system: "line-api", attributes: [("url.template", .Str("/v2/bot/message/pnp/templated/push"))] })
+    if distilled.Telemetry.verbose() { op.tell([("X-Line-Delivery-Tag", distilled.told(req.x_line_delivery_tag))], [], [], []) }
     match move distilled.execute(op, to, call, { f => push_templated_messages_by_phone_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1423,6 +1481,7 @@ pub fn reply_message(req: ReplyMessageRequest) -> ReplyMessageResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Line.ReplyMessage", method: "LineMessaging/ReplyMessage", system: "line-api", attributes: [("url.template", .Str("/v2/bot/message/reply"))] })
+    if distilled.Telemetry.verbose() { op.tell([], ["quoteToken", "replyToken"], ["quoteToken"], []) }
     match move distilled.execute(op, to, call, { f => reply_message_match(f) }, { res, mode => distilled.json_body<ReplyMessageResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1451,6 +1510,7 @@ pub fn rich_menu_batch(req: RichMenuBatchRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Line.RichMenuBatch", method: "LineMessaging/RichMenuBatch", system: "line-api", attributes: [("url.template", .Str("/v2/bot/richmenu/batch"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => line.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail line.api_error(found.id, failure)
@@ -1466,6 +1526,7 @@ pub fn set_default_rich_menu(req: SetDefaultRichMenuRequest) -> ()
     distilled.push_label(mut target, "richMenuId", req.rich_menu_id)?
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Line.SetDefaultRichMenu", method: "LineMessaging/SetDefaultRichMenu", system: "line-api", attributes: [("url.template", .Str("/v2/bot/user/all/richmenu/{richMenuId}")), ("line.rich_menu_id", .Str(req.rich_menu_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("richMenuId", distilled.to_value(req.rich_menu_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => line.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail line.api_error(found.id, failure)
@@ -1487,6 +1548,7 @@ pub fn set_rich_menu_image(req: SetRichMenuImageRequest) -> ()
     headers.push(("Content-Type", req.content_type.clone()))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "Line.SetRichMenuImage", method: "LineMessaging/SetRichMenuImage", system: "line-api", attributes: [("url.template", .Str("/v2/bot/richmenu/{richMenuId}/content")), ("line.rich_menu_id", .Str(req.rich_menu_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("richMenuId", distilled.to_value(req.rich_menu_id)), ("Content-Type", distilled.to_value(req.content_type))], [], [], []) }
     match move distilled.execute(op, to, call, { f => line.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail line.api_error(found.id, failure)
@@ -1507,6 +1569,7 @@ pub fn set_webhook_endpoint(req: SetWebhookEndpointRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Line.SetWebhookEndpoint", method: "LineMessaging/SetWebhookEndpoint", system: "line-api", attributes: [("url.template", .Str("/v2/bot/channel/webhook/endpoint"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => line.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail line.api_error(found.id, failure)
@@ -1533,6 +1596,7 @@ pub fn show_loading_animation(req: ShowLoadingAnimationRequest) -> std.json.Valu
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Line.ShowLoadingAnimation", method: "LineMessaging/ShowLoadingAnimation", system: "line-api", attributes: [("url.template", .Str("/v2/bot/chat/loading/start"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => show_loading_animation_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1556,6 +1620,7 @@ pub fn test_webhook_endpoint(req: TestWebhookEndpointRequest) -> TestWebhookEndp
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Line.TestWebhookEndpoint", method: "LineMessaging/TestWebhookEndpoint", system: "line-api", attributes: [("url.template", .Str("/v2/bot/channel/webhook/test"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => line.api_match(f) }, { res, mode => distilled.json_body<TestWebhookEndpointResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail line.api_error(found.id, failure)
@@ -1572,6 +1637,7 @@ pub fn unlink_rich_menu_id_from_user(req: UnlinkRichMenuIdFromUserRequest) -> ()
     target.push("/richmenu")
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Line.UnlinkRichMenuIdFromUser", method: "LineMessaging/UnlinkRichMenuIdFromUser", system: "line-api", attributes: [("url.template", .Str("/v2/bot/user/{userId}/richmenu")), ("line.user_id", .Str(req.user_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("userId", distilled.to_value(req.user_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => line.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail line.api_error(found.id, failure)
@@ -1592,6 +1658,7 @@ pub fn unlink_rich_menu_id_from_users(req: UnlinkRichMenuIdFromUsersRequest) -> 
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Line.UnlinkRichMenuIdFromUsers", method: "LineMessaging/UnlinkRichMenuIdFromUsers", system: "line-api", attributes: [("url.template", .Str("/v2/bot/richmenu/bulk/unlink"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => line.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail line.api_error(found.id, failure)
@@ -1618,6 +1685,7 @@ pub fn update_rich_menu_alias(req: UpdateRichMenuAliasRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Line.UpdateRichMenuAlias", method: "LineMessaging/UpdateRichMenuAlias", system: "line-api", attributes: [("url.template", .Str("/v2/bot/richmenu/alias/{richMenuAliasId}")), ("line.rich_menu_alias_id", .Str(req.rich_menu_alias_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("richMenuAliasId", distilled.to_value(req.rich_menu_alias_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_rich_menu_alias_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1641,6 +1709,7 @@ pub fn validate_broadcast(req: ValidateBroadcastRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Line.ValidateBroadcast", method: "LineMessaging/ValidateBroadcast", system: "line-api", attributes: [("url.template", .Str("/v2/bot/message/validate/broadcast"))] })
+    if distilled.Telemetry.verbose() { op.tell([], ["quoteToken"], [], []) }
     match move distilled.execute(op, to, call, { f => line.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail line.api_error(found.id, failure)
@@ -1661,6 +1730,7 @@ pub fn validate_multicast(req: ValidateMulticastRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Line.ValidateMulticast", method: "LineMessaging/ValidateMulticast", system: "line-api", attributes: [("url.template", .Str("/v2/bot/message/validate/multicast"))] })
+    if distilled.Telemetry.verbose() { op.tell([], ["quoteToken"], [], []) }
     match move distilled.execute(op, to, call, { f => line.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail line.api_error(found.id, failure)
@@ -1681,6 +1751,7 @@ pub fn validate_narrowcast(req: ValidateNarrowcastRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Line.ValidateNarrowcast", method: "LineMessaging/ValidateNarrowcast", system: "line-api", attributes: [("url.template", .Str("/v2/bot/message/validate/narrowcast"))] })
+    if distilled.Telemetry.verbose() { op.tell([], ["quoteToken"], [], []) }
     match move distilled.execute(op, to, call, { f => line.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail line.api_error(found.id, failure)
@@ -1701,6 +1772,7 @@ pub fn validate_push(req: ValidatePushRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Line.ValidatePush", method: "LineMessaging/ValidatePush", system: "line-api", attributes: [("url.template", .Str("/v2/bot/message/validate/push"))] })
+    if distilled.Telemetry.verbose() { op.tell([], ["quoteToken"], [], []) }
     match move distilled.execute(op, to, call, { f => line.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail line.api_error(found.id, failure)
@@ -1721,6 +1793,7 @@ pub fn validate_reply(req: ValidateReplyRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Line.ValidateReply", method: "LineMessaging/ValidateReply", system: "line-api", attributes: [("url.template", .Str("/v2/bot/message/validate/reply"))] })
+    if distilled.Telemetry.verbose() { op.tell([], ["quoteToken"], [], []) }
     match move distilled.execute(op, to, call, { f => line.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail line.api_error(found.id, failure)
@@ -1742,6 +1815,7 @@ pub fn validate_rich_menu_batch_request(req: ValidateRichMenuBatchRequestRequest
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Line.ValidateRichMenuBatchRequest", method: "LineMessaging/ValidateRichMenuBatchRequest", system: "line-api", attributes: [("url.template", .Str("/v2/bot/richmenu/validate/batch"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => line.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail line.api_error(found.id, failure)
@@ -1766,6 +1840,7 @@ pub fn validate_rich_menu_object(req: ValidateRichMenuObjectRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Line.ValidateRichMenuObject", method: "LineMessaging/ValidateRichMenuObject", system: "line-api", attributes: [("url.template", .Str("/v2/bot/richmenu/validate"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => line.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail line.api_error(found.id, failure)

@@ -34,6 +34,7 @@ pub fn create_workflow_definition(req: CreateWorkflowDefinitionRequest) -> Workf
         distilled.set_fact(mut facts, "scaleway.region", .Str(v.to_str()))
     }
     let op = described(distilled.Operation { name: "Scaleway.CreateWorkflowDefinition", method: "DataOrchestratorV1alpha2/CreateWorkflowDefinition", system: "scaleway-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("region", distilled.told(req.r#region))], [], [], []) }
     match move distilled.execute(op, to, call, { f => scaleway.api_match(f) }, { res, mode => distilled.json_body<WorkflowDefinition>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail scaleway.api_error(found.id, failure)
@@ -56,6 +57,7 @@ pub fn delete_workflow_definition(req: DeleteWorkflowDefinitionRequest) -> ()
         distilled.set_fact(mut facts, "scaleway.region", .Str(v.to_str()))
     }
     let op = described(distilled.Operation { name: "Scaleway.DeleteWorkflowDefinition", method: "DataOrchestratorV1alpha2/DeleteWorkflowDefinition", system: "scaleway-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("region", distilled.told(req.r#region)), ("workflow_definition_id", distilled.to_value(req.workflow_definition_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => scaleway.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail scaleway.api_error(found.id, failure)
@@ -78,6 +80,7 @@ pub fn delete_workflow_run(req: DeleteWorkflowRunRequest) -> ()
         distilled.set_fact(mut facts, "scaleway.region", .Str(v.to_str()))
     }
     let op = described(distilled.Operation { name: "Scaleway.DeleteWorkflowRun", method: "DataOrchestratorV1alpha2/DeleteWorkflowRun", system: "scaleway-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("region", distilled.told(req.r#region)), ("workflow_run_id", distilled.to_value(req.workflow_run_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => scaleway.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail scaleway.api_error(found.id, failure)
@@ -100,6 +103,7 @@ pub fn get_workflow_definition(req: GetWorkflowDefinitionRequest) -> WorkflowDef
         distilled.set_fact(mut facts, "scaleway.region", .Str(v.to_str()))
     }
     let op = described(distilled.Operation { name: "Scaleway.GetWorkflowDefinition", method: "DataOrchestratorV1alpha2/GetWorkflowDefinition", system: "scaleway-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("region", distilled.told(req.r#region)), ("workflow_definition_id", distilled.to_value(req.workflow_definition_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => scaleway.api_match(f) }, { res, mode => distilled.json_body<WorkflowDefinition>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail scaleway.api_error(found.id, failure)
@@ -122,6 +126,7 @@ pub fn get_workflow_run(req: GetWorkflowRunRequest) -> WorkflowRun
         distilled.set_fact(mut facts, "scaleway.region", .Str(v.to_str()))
     }
     let op = described(distilled.Operation { name: "Scaleway.GetWorkflowRun", method: "DataOrchestratorV1alpha2/GetWorkflowRun", system: "scaleway-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("region", distilled.told(req.r#region)), ("workflow_run_id", distilled.to_value(req.workflow_run_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => scaleway.api_match(f) }, { res, mode => distilled.json_body<WorkflowRun>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail scaleway.api_error(found.id, failure)
@@ -173,6 +178,7 @@ pub fn list_workflow_definitions(req: ListWorkflowDefinitionsRequest) -> ListWor
         distilled.set_fact(mut facts, "scaleway.region", .Str(v.to_str()))
     }
     let op = described(distilled.Operation { name: "Scaleway.ListWorkflowDefinitions", method: "DataOrchestratorV1alpha2/ListWorkflowDefinitions", system: "scaleway-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("region", distilled.told(req.r#region)), ("page", distilled.told(req.page)), ("page_size", distilled.told(req.page_size)), ("order_by", distilled.told(req.order_by)), ("name", distilled.told(req.name)), ("statuses", distilled.told(req.statuses)), ("created_after", distilled.told(req.created_after)), ("created_before", distilled.told(req.created_before)), ("trigger_types", distilled.told(req.trigger_types)), ("project_id", distilled.told(req.project_id)), ("organization_id", distilled.told(req.organization_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => scaleway.api_match(f) }, { res, mode => distilled.json_body<ListWorkflowDefinitionsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail scaleway.api_error(found.id, failure)
@@ -261,6 +267,7 @@ pub fn list_workflow_runs(req: ListWorkflowRunsRequest) -> ListWorkflowRunsRespo
         distilled.set_fact(mut facts, "scaleway.region", .Str(v.to_str()))
     }
     let op = described(distilled.Operation { name: "Scaleway.ListWorkflowRuns", method: "DataOrchestratorV1alpha2/ListWorkflowRuns", system: "scaleway-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("region", distilled.told(req.r#region)), ("page", distilled.told(req.page)), ("page_size", distilled.told(req.page_size)), ("order_by", distilled.told(req.order_by)), ("workflow_definition_id", distilled.told(req.workflow_definition_id)), ("statuses", distilled.told(req.statuses)), ("created_after", distilled.told(req.created_after)), ("created_before", distilled.told(req.created_before)), ("trigger_types", distilled.told(req.trigger_types)), ("workflow_definition_name", distilled.told(req.workflow_definition_name)), ("project_id", distilled.told(req.project_id)), ("organization_id", distilled.told(req.organization_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => scaleway.api_match(f) }, { res, mode => distilled.json_body<ListWorkflowRunsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail scaleway.api_error(found.id, failure)
@@ -318,6 +325,7 @@ pub fn pause_workflow_run(req: PauseWorkflowRunRequest) -> WorkflowRun
         distilled.set_fact(mut facts, "scaleway.region", .Str(v.to_str()))
     }
     let op = described(distilled.Operation { name: "Scaleway.PauseWorkflowRun", method: "DataOrchestratorV1alpha2/PauseWorkflowRun", system: "scaleway-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("region", distilled.told(req.r#region)), ("workflow_run_id", distilled.to_value(req.workflow_run_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => scaleway.api_match(f) }, { res, mode => distilled.json_body<WorkflowRun>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail scaleway.api_error(found.id, failure)
@@ -341,6 +349,7 @@ pub fn resume_workflow_run(req: ResumeWorkflowRunRequest) -> WorkflowRun
         distilled.set_fact(mut facts, "scaleway.region", .Str(v.to_str()))
     }
     let op = described(distilled.Operation { name: "Scaleway.ResumeWorkflowRun", method: "DataOrchestratorV1alpha2/ResumeWorkflowRun", system: "scaleway-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("region", distilled.told(req.r#region)), ("workflow_run_id", distilled.to_value(req.workflow_run_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => scaleway.api_match(f) }, { res, mode => distilled.json_body<WorkflowRun>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail scaleway.api_error(found.id, failure)
@@ -371,6 +380,7 @@ pub fn start_workflow_definition(req: StartWorkflowDefinitionRequest) -> Workflo
         distilled.set_fact(mut facts, "scaleway.region", .Str(v.to_str()))
     }
     let op = described(distilled.Operation { name: "Scaleway.StartWorkflowDefinition", method: "DataOrchestratorV1alpha2/StartWorkflowDefinition", system: "scaleway-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("region", distilled.told(req.r#region)), ("workflow_definition_id", distilled.to_value(req.workflow_definition_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => scaleway.api_match(f) }, { res, mode => distilled.json_body<WorkflowRun>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail scaleway.api_error(found.id, failure)
@@ -394,6 +404,7 @@ pub fn terminate_workflow_run(req: TerminateWorkflowRunRequest) -> WorkflowRun
         distilled.set_fact(mut facts, "scaleway.region", .Str(v.to_str()))
     }
     let op = described(distilled.Operation { name: "Scaleway.TerminateWorkflowRun", method: "DataOrchestratorV1alpha2/TerminateWorkflowRun", system: "scaleway-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("region", distilled.told(req.r#region)), ("workflow_run_id", distilled.to_value(req.workflow_run_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => scaleway.api_match(f) }, { res, mode => distilled.json_body<WorkflowRun>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail scaleway.api_error(found.id, failure)
@@ -426,6 +437,7 @@ pub fn update_workflow_definition(req: UpdateWorkflowDefinitionRequest) -> Workf
         distilled.set_fact(mut facts, "scaleway.region", .Str(v.to_str()))
     }
     let op = described(distilled.Operation { name: "Scaleway.UpdateWorkflowDefinition", method: "DataOrchestratorV1alpha2/UpdateWorkflowDefinition", system: "scaleway-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("region", distilled.told(req.r#region)), ("workflow_definition_id", distilled.to_value(req.workflow_definition_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => scaleway.api_match(f) }, { res, mode => distilled.json_body<WorkflowDefinition>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail scaleway.api_error(found.id, failure)
@@ -456,6 +468,7 @@ pub fn update_workflow_version(req: UpdateWorkflowVersionRequest) -> WorkflowVer
         distilled.set_fact(mut facts, "scaleway.region", .Str(v.to_str()))
     }
     let op = described(distilled.Operation { name: "Scaleway.UpdateWorkflowVersion", method: "DataOrchestratorV1alpha2/UpdateWorkflowVersion", system: "scaleway-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("region", distilled.told(req.r#region)), ("workflow_version_id", distilled.to_value(req.workflow_version_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => scaleway.api_match(f) }, { res, mode => distilled.json_body<WorkflowVersion>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail scaleway.api_error(found.id, failure)

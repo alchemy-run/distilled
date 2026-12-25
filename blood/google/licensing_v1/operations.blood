@@ -32,6 +32,7 @@ pub fn delete_license_assignments(req: DeleteLicenseAssignmentsRequest) -> ()
     }
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Licensing.DeleteLicenseAssignments", method: "licensing/DeleteLicenseAssignments", system: "gcp-api", attributes: [("gcp.client.service", .Str("licensing")), ("url.template", .Str("apps/licensing/v1/product/{productId}/sku/{skuId}/user/{userId}")), ("gcp.product_id", .Str(req.product_id.clone())), ("gcp.sku_id", .Str(req.sku_id.clone())), ("gcp.user_id", .Str(req.user_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("productId", distilled.to_value(req.product_id)), ("skuId", distilled.to_value(req.sku_id)), ("userId", distilled.to_value(req.user_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_license_assignments_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -68,6 +69,7 @@ pub fn get_license_assignments(req: GetLicenseAssignmentsRequest) -> LicenseAssi
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Licensing.GetLicenseAssignments", method: "licensing/GetLicenseAssignments", system: "gcp-api", attributes: [("gcp.client.service", .Str("licensing")), ("url.template", .Str("apps/licensing/v1/product/{productId}/sku/{skuId}/user/{userId}")), ("gcp.product_id", .Str(req.product_id.clone())), ("gcp.sku_id", .Str(req.sku_id.clone())), ("gcp.user_id", .Str(req.user_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("productId", distilled.to_value(req.product_id)), ("skuId", distilled.to_value(req.sku_id)), ("userId", distilled.to_value(req.user_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_license_assignments_match(f) }, { res, mode => distilled.json_body<LicenseAssignment>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -109,6 +111,7 @@ pub fn insert_license_assignments(req: InsertLicenseAssignmentsRequest) -> Licen
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Licensing.InsertLicenseAssignments", method: "licensing/InsertLicenseAssignments", system: "gcp-api", attributes: [("gcp.client.service", .Str("licensing")), ("url.template", .Str("apps/licensing/v1/product/{productId}/sku/{skuId}/user")), ("gcp.sku_id", .Str(req.sku_id.clone())), ("gcp.product_id", .Str(req.product_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("skuId", distilled.to_value(req.sku_id)), ("productId", distilled.to_value(req.product_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => insert_license_assignments_match(f) }, { res, mode => distilled.json_body<LicenseAssignment>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -151,6 +154,7 @@ pub fn list_for_product_and_sku_license_assignments(req: ListForProductAndSkuLic
     distilled.push_query(mut target, "customerId", req.customer_id)
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Licensing.ListForProductAndSkuLicenseAssignments", method: "licensing/ListForProductAndSkuLicenseAssignments", system: "gcp-api", attributes: [("gcp.client.service", .Str("licensing")), ("url.template", .Str("apps/licensing/v1/product/{productId}/sku/{skuId}/users")), ("gcp.product_id", .Str(req.product_id.clone())), ("gcp.sku_id", .Str(req.sku_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("maxResults", distilled.told(req.max_results)), ("productId", distilled.to_value(req.product_id)), ("pageToken", distilled.told(req.page_token)), ("skuId", distilled.to_value(req.sku_id)), ("customerId", distilled.to_value(req.customer_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_for_product_and_sku_license_assignments_match(f) }, { res, mode => distilled.json_body<LicenseAssignmentList>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -223,6 +227,7 @@ pub fn list_for_product_license_assignments(req: ListForProductLicenseAssignment
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Licensing.ListForProductLicenseAssignments", method: "licensing/ListForProductLicenseAssignments", system: "gcp-api", attributes: [("gcp.client.service", .Str("licensing")), ("url.template", .Str("apps/licensing/v1/product/{productId}/users")), ("gcp.product_id", .Str(req.product_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("customerId", distilled.to_value(req.customer_id)), ("maxResults", distilled.told(req.max_results)), ("pageToken", distilled.told(req.page_token)), ("productId", distilled.to_value(req.product_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_for_product_license_assignments_match(f) }, { res, mode => distilled.json_body<LicenseAssignmentList>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -305,6 +310,7 @@ pub fn patch_license_assignments(req: PatchLicenseAssignmentsRequest) -> License
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Licensing.PatchLicenseAssignments", method: "licensing/PatchLicenseAssignments", system: "gcp-api", attributes: [("gcp.client.service", .Str("licensing")), ("url.template", .Str("apps/licensing/v1/product/{productId}/sku/{currentSkuId}/user/{userId}")), ("gcp.product_id", .Str(req.product_id.clone())), ("gcp.user_id", .Str(req.user_id.clone())), ("gcp.current_sku_id", .Str(req.current_sku_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("productId", distilled.to_value(req.product_id)), ("userId", distilled.to_value(req.user_id)), ("currentSkuId", distilled.to_value(req.current_sku_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => patch_license_assignments_match(f) }, { res, mode => distilled.json_body<LicenseAssignment>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -354,6 +360,7 @@ pub fn update_license_assignments(req: UpdateLicenseAssignmentsRequest) -> Licen
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Licensing.UpdateLicenseAssignments", method: "licensing/UpdateLicenseAssignments", system: "gcp-api", attributes: [("gcp.client.service", .Str("licensing")), ("url.template", .Str("apps/licensing/v1/product/{productId}/sku/{currentSkuId}/user/{userId}")), ("gcp.product_id", .Str(req.product_id.clone())), ("gcp.user_id", .Str(req.user_id.clone())), ("gcp.current_sku_id", .Str(req.current_sku_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("productId", distilled.to_value(req.product_id)), ("userId", distilled.to_value(req.user_id)), ("currentSkuId", distilled.to_value(req.current_sku_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_license_assignments_match(f) }, { res, mode => distilled.json_body<LicenseAssignment>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

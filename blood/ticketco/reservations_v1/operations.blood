@@ -33,6 +33,7 @@ pub fn book_reservation(req: BookReservationRequest) -> Booking
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Ticketco.BookReservation", method: "ReservationsV1/BookReservation", system: "ticketco-api", attributes: [("url.template", .Str("/reservations/v1/{account_uuid}/{reservation_uuid}/book")), ("ticketco.account_uuid", .Str(req.account_uuid.clone())), ("ticketco.reservation_uuid", .Str(req.reservation_uuid.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_uuid", distilled.to_value(req.account_uuid)), ("reservation_uuid", distilled.to_value(req.reservation_uuid))], [], [], []) }
     match move distilled.execute(op, to, call, { f => book_reservation_match(f) }, { res, mode => distilled.json_body<Booking>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -65,6 +66,7 @@ pub fn create_reservation(req: CreateReservationRequest) -> Reservation
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Ticketco.CreateReservation", method: "ReservationsV1/CreateReservation", system: "ticketco-api", attributes: [("url.template", .Str("/reservations/v1/{account_id}")), ("ticketco.account_id", .Str(req.account_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_reservation_match(f) }, { res, mode => distilled.json_body<Reservation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -96,6 +98,7 @@ pub fn create_reservation_async(req: CreateReservationAsyncRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Ticketco.CreateReservationAsync", method: "ReservationsV1/CreateReservationAsync", system: "ticketco-api", attributes: [("url.template", .Str("/reservations/v1/{account_id}/async")), ("ticketco.account_id", .Str(req.account_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_reservation_async_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -128,6 +131,7 @@ pub fn create_smart_reservation(req: CreateSmartReservationRequest) -> Reservati
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Ticketco.CreateSmartReservation", method: "ReservationsV1/CreateSmartReservation", system: "ticketco-api", attributes: [("url.template", .Str("/reservations/v1/{account_id}/{inventory_id}")), ("ticketco.account_id", .Str(req.account_id.clone())), ("ticketco.inventory_id", .Str(req.inventory_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("inventory_id", distilled.to_value(req.inventory_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_smart_reservation_match(f) }, { res, mode => distilled.json_body<Reservation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -154,6 +158,7 @@ pub fn delete_reservation(req: DeleteReservationRequest) -> ()
     distilled.push_label(mut target, "reservation_uuid", req.reservation_uuid)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Ticketco.DeleteReservation", method: "ReservationsV1/DeleteReservation", system: "ticketco-api", attributes: [("url.template", .Str("/reservations/v1/{account_id}/{reservation_uuid}")), ("ticketco.account_id", .Str(req.account_id.clone())), ("ticketco.reservation_uuid", .Str(req.reservation_uuid.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("reservation_uuid", distilled.to_value(req.reservation_uuid))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_reservation_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -180,6 +185,7 @@ pub fn get_reservation(req: GetReservationRequest) -> Reservation
     distilled.push_label(mut target, "reservation_uuid", req.reservation_uuid)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Ticketco.GetReservation", method: "ReservationsV1/GetReservation", system: "ticketco-api", attributes: [("url.template", .Str("/reservations/v1/{account_id}/{reservation_uuid}")), ("ticketco.account_id", .Str(req.account_id.clone())), ("ticketco.reservation_uuid", .Str(req.reservation_uuid.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("reservation_uuid", distilled.to_value(req.reservation_uuid))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_reservation_match(f) }, { res, mode => distilled.json_body<Reservation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -215,6 +221,7 @@ pub fn list_reservations(req: ListReservationsRequest) -> AdminSalesReservation
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Ticketco.ListReservations", method: "ReservationsV1/ListReservations", system: "ticketco-api", attributes: [("url.template", .Str("/reservations/v1/{account_id}")), ("ticketco.account_id", .Str(req.account_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("filter[user_id]", distilled.told(req.filter_user_id_)), ("filter[event_id]", distilled.told(req.filter_event_id_)), ("page", distilled.told(req.page)), ("per_page", distilled.told(req.per_page))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_reservations_match(f) }, { res, mode => distilled.json_body<AdminSalesReservation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -246,6 +253,7 @@ pub fn remove_reservations(req: RemoveReservationsRequest) -> RemoveReservations
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Ticketco.RemoveReservations", method: "ReservationsV1/RemoveReservations", system: "ticketco-api", attributes: [("url.template", .Str("/reservations/v1/{account_id}/remove")), ("ticketco.account_id", .Str(req.account_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => remove_reservations_match(f) }, { res, mode => distilled.json_body<RemoveReservationsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -288,6 +296,7 @@ pub fn set_reservation_amounts(req: SetReservationAmountsRequest) -> Reservation
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Ticketco.SetReservationAmounts", method: "ReservationsV1/SetReservationAmounts", system: "ticketco-api", attributes: [("url.template", .Str("/reservations/v1/{account_id}/{reservation_id}/amounts")), ("ticketco.account_id", .Str(req.account_id.clone())), ("ticketco.reservation_id", .Str(req.reservation_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("reservation_id", distilled.to_value(req.reservation_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => set_reservation_amounts_match(f) }, { res, mode => distilled.json_body<Reservation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -322,6 +331,7 @@ pub fn set_reservation_expiration(req: SetReservationExpirationRequest) -> Reser
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Ticketco.SetReservationExpiration", method: "ReservationsV1/SetReservationExpiration", system: "ticketco-api", attributes: [("url.template", .Str("/reservations/v1/{account_id}/{reservation_id}/expiration")), ("ticketco.account_id", .Str(req.account_id.clone())), ("ticketco.reservation_id", .Str(req.reservation_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("reservation_id", distilled.to_value(req.reservation_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => set_reservation_expiration_match(f) }, { res, mode => distilled.json_body<Reservation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -360,6 +370,7 @@ pub fn set_reservation_personalisation(req: SetReservationPersonalisationRequest
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Ticketco.SetReservationPersonalisation", method: "ReservationsV1/SetReservationPersonalisation", system: "ticketco-api", attributes: [("url.template", .Str("/reservations/v1/{account_id}/{reservation_id}/personalisation")), ("ticketco.account_id", .Str(req.account_id.clone())), ("ticketco.reservation_id", .Str(req.reservation_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("reservation_id", distilled.to_value(req.reservation_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => set_reservation_personalisation_match(f) }, { res, mode => distilled.json_body<Reservation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -395,6 +406,7 @@ pub fn update_reservation(req: UpdateReservationRequest) -> Reservation
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Ticketco.UpdateReservation", method: "ReservationsV1/UpdateReservation", system: "ticketco-api", attributes: [("url.template", .Str("/reservations/v1/{account_id}/{reservation_uuid}")), ("ticketco.account_id", .Str(req.account_id.clone())), ("ticketco.reservation_uuid", .Str(req.reservation_uuid.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("reservation_uuid", distilled.to_value(req.reservation_uuid))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_reservation_match(f) }, { res, mode => distilled.json_body<Reservation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

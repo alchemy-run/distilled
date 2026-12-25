@@ -39,6 +39,7 @@ pub fn create_deployment(req: CreateDeploymentInput) -> CreateDeploymentOutput
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "LaunchWizard.CreateDeployment", method: "LaunchWizard/CreateDeployment", system: "aws-api", attributes: [("url.template", .Str("/createDeployment"))] })
+    if distilled.Telemetry.verbose() { op.tell([], ["specifications"], [], []) }
     match move distilled.execute(op, to, call, { f => create_deployment_match(f) }, { res, mode => distilled.json_body<CreateDeploymentOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -76,6 +77,7 @@ pub fn delete_deployment(req: DeleteDeploymentInput) -> DeleteDeploymentOutput
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "LaunchWizard.DeleteDeployment", method: "LaunchWizard/DeleteDeployment", system: "aws-api", attributes: [("url.template", .Str("/deleteDeployment"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_deployment_match(f) }, { res, mode => distilled.json_body<DeleteDeploymentOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -113,6 +115,7 @@ pub fn get_deployment(req: GetDeploymentInput) -> GetDeploymentOutput
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "LaunchWizard.GetDeployment", method: "LaunchWizard/GetDeployment", system: "aws-api", attributes: [("url.template", .Str("/getDeployment"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], ["specifications"], []) }
     match move distilled.execute(op, to, call, { f => get_deployment_match(f) }, { res, mode => distilled.json_body<GetDeploymentOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -149,6 +152,7 @@ pub fn get_deployment_pattern_version(req: GetDeploymentPatternVersionInput) -> 
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "LaunchWizard.GetDeploymentPatternVersion", method: "LaunchWizard/GetDeploymentPatternVersion", system: "aws-api", attributes: [("url.template", .Str("/getDeploymentPatternVersion"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_deployment_pattern_version_match(f) }, { res, mode => distilled.json_body<GetDeploymentPatternVersionOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -184,6 +188,7 @@ pub fn get_workload(req: GetWorkloadInput) -> GetWorkloadOutput
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "LaunchWizard.GetWorkload", method: "LaunchWizard/GetWorkload", system: "aws-api", attributes: [("url.template", .Str("/getWorkload"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_workload_match(f) }, { res, mode => distilled.json_body<GetWorkloadOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -226,6 +231,7 @@ pub fn get_workload_deployment_pattern(req: GetWorkloadDeploymentPatternInput) -
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "LaunchWizard.GetWorkloadDeploymentPattern", method: "LaunchWizard/GetWorkloadDeploymentPattern", system: "aws-api", attributes: [("url.template", .Str("/getWorkloadDeploymentPattern"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_workload_deployment_pattern_match(f) }, { res, mode => distilled.json_body<GetWorkloadDeploymentPatternOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -264,6 +270,7 @@ pub fn list_deployment_events(req: ListDeploymentEventsInput) -> ListDeploymentE
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "LaunchWizard.ListDeploymentEvents", method: "LaunchWizard/ListDeploymentEvents", system: "aws-api", attributes: [("url.template", .Str("/listDeploymentEvents"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_deployment_events_match(f) }, { res, mode => distilled.json_body<ListDeploymentEventsOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -338,6 +345,7 @@ pub fn list_deployment_pattern_versions(req: ListDeploymentPatternVersionsInput)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "LaunchWizard.ListDeploymentPatternVersions", method: "LaunchWizard/ListDeploymentPatternVersions", system: "aws-api", attributes: [("url.template", .Str("/listDeploymentPatternVersions"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_deployment_pattern_versions_match(f) }, { res, mode => distilled.json_body<ListDeploymentPatternVersionsOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -408,6 +416,7 @@ pub fn list_deployments(req: ListDeploymentsInput) -> ListDeploymentsOutput
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "LaunchWizard.ListDeployments", method: "LaunchWizard/ListDeployments", system: "aws-api", attributes: [("url.template", .Str("/listDeployments"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_deployments_match(f) }, { res, mode => distilled.json_body<ListDeploymentsOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -472,6 +481,7 @@ pub fn list_tags_for_resource(req: ListTagsForResourceInput) -> ListTagsForResou
     distilled.push_label(mut target, "resourceArn", req.resource_arn)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "LaunchWizard.ListTagsForResource", method: "LaunchWizard/ListTagsForResource", system: "aws-api", attributes: [("url.template", .Str("/tags/{resourceArn}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("resourceArn", distilled.to_value(req.resource_arn))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_tags_for_resource_match(f) }, { res, mode => distilled.json_body<ListTagsForResourceOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -512,6 +522,7 @@ pub fn list_workload_deployment_patterns(req: ListWorkloadDeploymentPatternsInpu
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "LaunchWizard.ListWorkloadDeploymentPatterns", method: "LaunchWizard/ListWorkloadDeploymentPatterns", system: "aws-api", attributes: [("url.template", .Str("/listWorkloadDeploymentPatterns"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_workload_deployment_patterns_match(f) }, { res, mode => distilled.json_body<ListWorkloadDeploymentPatternsOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -583,6 +594,7 @@ pub fn list_workloads(req: ListWorkloadsInput) -> ListWorkloadsOutput
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "LaunchWizard.ListWorkloads", method: "LaunchWizard/ListWorkloads", system: "aws-api", attributes: [("url.template", .Str("/listWorkloads"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_workloads_match(f) }, { res, mode => distilled.json_body<ListWorkloadsOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -653,6 +665,7 @@ pub fn tag_resource(req: TagResourceInput) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "LaunchWizard.TagResource", method: "LaunchWizard/TagResource", system: "aws-api", attributes: [("url.template", .Str("/tags/{resourceArn}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("resourceArn", distilled.to_value(req.resource_arn))], [], [], []) }
     match move distilled.execute(op, to, call, { f => tag_resource_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -685,6 +698,7 @@ pub fn untag_resource(req: UntagResourceInput) -> ()
     for item in req.tag_keys { distilled.push_query(mut target, "tagKeys", item) }
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "LaunchWizard.UntagResource", method: "LaunchWizard/UntagResource", system: "aws-api", attributes: [("url.template", .Str("/tags/{resourceArn}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("resourceArn", distilled.to_value(req.resource_arn)), ("tagKeys", distilled.to_value(req.tag_keys))], [], [], []) }
     match move distilled.execute(op, to, call, { f => untag_resource_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -726,6 +740,7 @@ pub fn update_deployment(req: UpdateDeploymentInput) -> UpdateDeploymentOutput
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "LaunchWizard.UpdateDeployment", method: "LaunchWizard/UpdateDeployment", system: "aws-api", attributes: [("url.template", .Str("/updateDeployment"))] })
+    if distilled.Telemetry.verbose() { op.tell([], ["specifications"], [], []) }
     match move distilled.execute(op, to, call, { f => update_deployment_match(f) }, { res, mode => distilled.json_body<UpdateDeploymentOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

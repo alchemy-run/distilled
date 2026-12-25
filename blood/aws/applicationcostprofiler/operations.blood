@@ -31,6 +31,7 @@ pub fn delete_report_definition(req: DeleteReportDefinitionRequest) -> DeleteRep
     distilled.push_label(mut target, "reportId", req.report_id)?
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "ApplicationCostProfiler.DeleteReportDefinition", method: "ApplicationCostProfiler/DeleteReportDefinition", system: "aws-api", attributes: [("url.template", .Str("/reportDefinition/{reportId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("reportId", distilled.to_value(req.report_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_report_definition_match(f) }, { res, mode => distilled.json_body<DeleteReportDefinitionResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -65,6 +66,7 @@ pub fn get_report_definition(req: GetReportDefinitionRequest) -> GetReportDefini
     distilled.push_label(mut target, "reportId", req.report_id)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "ApplicationCostProfiler.GetReportDefinition", method: "ApplicationCostProfiler/GetReportDefinition", system: "aws-api", attributes: [("url.template", .Str("/reportDefinition/{reportId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("reportId", distilled.to_value(req.report_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_report_definition_match(f) }, { res, mode => distilled.json_body<GetReportDefinitionResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -107,6 +109,7 @@ pub fn import_application_usage(req: ImportApplicationUsageRequest) -> ImportApp
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ApplicationCostProfiler.ImportApplicationUsage", method: "ApplicationCostProfiler/ImportApplicationUsage", system: "aws-api", attributes: [("url.template", .Str("/importApplicationUsage"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => import_application_usage_match(f) }, { res, mode => distilled.json_body<ImportApplicationUsageResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -147,6 +150,7 @@ pub fn list_report_definitions(req: ListReportDefinitionsRequest) -> ListReportD
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "ApplicationCostProfiler.ListReportDefinitions", method: "ApplicationCostProfiler/ListReportDefinitions", system: "aws-api", attributes: [("url.template", .Str("/reportDefinition"))] })
+    if distilled.Telemetry.verbose() { op.tell([("nextToken", distilled.told(req.next_token)), ("maxResults", distilled.told(req.max_results))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_report_definitions_match(f) }, { res, mode => distilled.json_body<ListReportDefinitionsResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -226,6 +230,7 @@ pub fn put_report_definition(req: PutReportDefinitionRequest) -> PutReportDefini
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ApplicationCostProfiler.PutReportDefinition", method: "ApplicationCostProfiler/PutReportDefinition", system: "aws-api", attributes: [("url.template", .Str("/reportDefinition"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => put_report_definition_match(f) }, { res, mode => distilled.json_body<PutReportDefinitionResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -270,6 +275,7 @@ pub fn update_report_definition(req: UpdateReportDefinitionRequest) -> UpdateRep
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ApplicationCostProfiler.UpdateReportDefinition", method: "ApplicationCostProfiler/UpdateReportDefinition", system: "aws-api", attributes: [("url.template", .Str("/reportDefinition/{reportId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("reportId", distilled.to_value(req.report_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_report_definition_match(f) }, { res, mode => distilled.json_body<UpdateReportDefinitionResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

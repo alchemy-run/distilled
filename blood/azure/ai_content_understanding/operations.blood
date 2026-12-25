@@ -44,6 +44,7 @@ pub fn content_analyzers_analyze(req: ContentAnalyzersAnalyzeRequest) -> Content
     }
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "AiContentUnderstanding.ContentAnalyzersAnalyze", method: "AiContentUnderstanding/ContentAnalyzersAnalyze", system: "azure-api", attributes: [("url.template", .Str("/analyzers/{analyzerId}:analyze")), ("azure.analyzer_id", .Str(req.analyzer_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("analyzerId", distilled.to_value(req.analyzer_id)), ("stringEncoding", distilled.told(req.string_encoding)), ("processingLocation", distilled.told(req.processing_location)), ("x-ms-client-request-id", distilled.told(req.x_ms_client_request_id))], [], [], [("Operation-Location", "operation-location")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => content_analyzers_analyze_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -86,6 +87,7 @@ pub fn content_analyzers_analyze_binary(req: ContentAnalyzersAnalyzeBinaryReques
     }
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "AiContentUnderstanding.ContentAnalyzersAnalyzeBinary", method: "AiContentUnderstanding/ContentAnalyzersAnalyzeBinary", system: "azure-api", attributes: [("url.template", .Str("/analyzers/{analyzerId}:analyzeBinary")), ("azure.analyzer_id", .Str(req.analyzer_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("analyzerId", distilled.to_value(req.analyzer_id)), ("stringEncoding", distilled.told(req.string_encoding)), ("processingLocation", distilled.told(req.processing_location)), ("range", distilled.told(req.range)), ("x-ms-client-request-id", distilled.told(req.x_ms_client_request_id))], [], [], [("Operation-Location", "operation-location")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => content_analyzers_analyze_binary_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -133,6 +135,7 @@ pub fn content_analyzers_create_or_replace(req: ContentAnalyzersCreateOrReplaceR
     }
     let call = distilled.Call { method: http.Method.Put, target, headers, body: content }
     let op = described(distilled.Operation { name: "AiContentUnderstanding.ContentAnalyzersCreateOrReplace", method: "AiContentUnderstanding/ContentAnalyzersCreateOrReplace", system: "azure-api", attributes: [("url.template", .Str("/analyzers/{analyzerId}")), ("azure.analyzer_id", .Str(req.analyzer_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("analyzerId", distilled.to_value(req.analyzer_id)), ("allowReplace", distilled.told(req.allow_replace)), ("x-ms-client-request-id", distilled.told(req.x_ms_client_request_id))], [], [], [("Operation-Location", "operation-location")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => content_analyzers_create_or_replace_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -164,6 +167,7 @@ pub fn content_analyzers_grant_copy_authorization(req: ContentAnalyzersGrantCopy
     }
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "AiContentUnderstanding.ContentAnalyzersGrantCopyAuthorization", method: "AiContentUnderstanding/ContentAnalyzersGrantCopyAuthorization", system: "azure-api", attributes: [("url.template", .Str("/analyzers/{analyzerId}:grantCopyAuthorization")), ("azure.analyzer_id", .Str(req.analyzer_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("analyzerId", distilled.to_value(req.analyzer_id)), ("x-ms-client-request-id", distilled.told(req.x_ms_client_request_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<CopyAuthorization>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -206,6 +210,7 @@ pub fn copy_content_analyzer(req: CopyContentAnalyzerRequest) -> CopyContentAnal
     }
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "AiContentUnderstanding.CopyContentAnalyzer", method: "AiContentUnderstanding/CopyContentAnalyzer", system: "azure-api", attributes: [("url.template", .Str("/analyzers/{analyzerId}:copy")), ("azure.analyzer_id", .Str(req.analyzer_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("analyzerId", distilled.to_value(req.analyzer_id)), ("allowReplace", distilled.told(req.allow_replace)), ("x-ms-client-request-id", distilled.told(req.x_ms_client_request_id))], [], [], [("Operation-Location", "operation-location")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => copy_content_analyzer_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -229,6 +234,7 @@ pub fn delete_content_analyzer(req: DeleteContentAnalyzerRequest) -> ()
     }
     let call = distilled.Call { method: http.Method.Delete, target, headers }
     let op = described(distilled.Operation { name: "AiContentUnderstanding.DeleteContentAnalyzer", method: "AiContentUnderstanding/DeleteContentAnalyzer", system: "azure-api", attributes: [("url.template", .Str("/analyzers/{analyzerId}")), ("azure.analyzer_id", .Str(req.analyzer_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("analyzerId", distilled.to_value(req.analyzer_id)), ("x-ms-client-request-id", distilled.told(req.x_ms_client_request_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -248,6 +254,7 @@ pub fn delete_content_analyzer_result(req: DeleteContentAnalyzerResultRequest) -
     distilled.push_query(mut target, "api-version", "2025-11-01")
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "AiContentUnderstanding.DeleteContentAnalyzerResult", method: "AiContentUnderstanding/DeleteContentAnalyzerResult", system: "azure-api", attributes: [("url.template", .Str("/analyzerResults/{operationId}")), ("azure.operation_id", .Str(req.operation_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("operationId", distilled.to_value(req.operation_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -271,6 +278,7 @@ pub fn get_content_analyzer(req: GetContentAnalyzerRequest) -> ContentAnalyzer
     }
     let call = distilled.Call { method: http.Method.Get, target, headers }
     let op = described(distilled.Operation { name: "AiContentUnderstanding.GetContentAnalyzer", method: "AiContentUnderstanding/GetContentAnalyzer", system: "azure-api", attributes: [("url.template", .Str("/analyzers/{analyzerId}")), ("azure.analyzer_id", .Str(req.analyzer_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("analyzerId", distilled.to_value(req.analyzer_id)), ("x-ms-client-request-id", distilled.told(req.x_ms_client_request_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<ContentAnalyzer>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -289,6 +297,7 @@ pub fn get_content_analyzer_defaults(req: GetContentAnalyzerDefaultsRequest) -> 
     distilled.push_query(mut target, "api-version", "2025-11-01")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "AiContentUnderstanding.GetContentAnalyzerDefaults", method: "AiContentUnderstanding/GetContentAnalyzerDefaults", system: "azure-api", attributes: [("url.template", .Str("/defaults"))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<ContentUnderstandingDefaults>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -310,6 +319,7 @@ pub fn get_content_analyzer_operation_status(req: GetContentAnalyzerOperationSta
     distilled.push_query(mut target, "api-version", "2025-11-01")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "AiContentUnderstanding.GetContentAnalyzerOperationStatus", method: "AiContentUnderstanding/GetContentAnalyzerOperationStatus", system: "azure-api", attributes: [("url.template", .Str("/analyzers/{analyzerId}/operations/{operationId}")), ("azure.analyzer_id", .Str(req.analyzer_id.clone())), ("azure.operation_id", .Str(req.operation_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("analyzerId", distilled.to_value(req.analyzer_id)), ("operationId", distilled.to_value(req.operation_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<ContentAnalyzerOperationStatus>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -329,6 +339,7 @@ pub fn get_content_analyzer_result(req: GetContentAnalyzerResultRequest) -> Cont
     distilled.push_query(mut target, "api-version", "2025-11-01")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "AiContentUnderstanding.GetContentAnalyzerResult", method: "AiContentUnderstanding/GetContentAnalyzerResult", system: "azure-api", attributes: [("url.template", .Str("/analyzerResults/{operationId}")), ("azure.operation_id", .Str(req.operation_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("operationId", distilled.to_value(req.operation_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<ContentAnalyzerAnalyzeOperationStatus>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -350,6 +361,7 @@ pub fn get_content_analyzer_result_file(req: GetContentAnalyzerResultFileRequest
     distilled.push_query(mut target, "api-version", "2025-11-01")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "AiContentUnderstanding.GetContentAnalyzerResultFile", method: "AiContentUnderstanding/GetContentAnalyzerResultFile", system: "azure-api", attributes: [("url.template", .Str("/analyzerResults/{operationId}/files/{path+}")), ("azure.operation_id", .Str(req.operation_id.clone())), ("azure.path", .Str(req.path.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("operationId", distilled.to_value(req.operation_id)), ("path", distilled.to_value(req.path))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -373,6 +385,7 @@ pub fn list_content_analyzers(req: ListContentAnalyzersRequest) -> PagedContentA
     let call = distilled.Call { method: http.Method.Get, target, headers }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2025-11-01")? }
     let op = described(distilled.Operation { name: "AiContentUnderstanding.ListContentAnalyzers", method: "AiContentUnderstanding/ListContentAnalyzers", system: "azure-api", attributes: [("url.template", .Str("/analyzers"))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("x-ms-client-request-id", distilled.told(req.x_ms_client_request_id)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<PagedContentAnalyzer>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -437,6 +450,7 @@ pub fn update_content_analyzer(req: UpdateContentAnalyzerRequest) -> ContentAnal
     }
     let call = distilled.Call { method: http.Method.Patch, target, headers, body: content }
     let op = described(distilled.Operation { name: "AiContentUnderstanding.UpdateContentAnalyzer", method: "AiContentUnderstanding/UpdateContentAnalyzer", system: "azure-api", attributes: [("url.template", .Str("/analyzers/{analyzerId}")), ("azure.analyzer_id", .Str(req.analyzer_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("analyzerId", distilled.to_value(req.analyzer_id)), ("x-ms-client-request-id", distilled.told(req.x_ms_client_request_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<ContentAnalyzer>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -461,6 +475,7 @@ pub fn update_content_analyzer_defaults(req: UpdateContentAnalyzerDefaultsReques
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "AiContentUnderstanding.UpdateContentAnalyzerDefaults", method: "AiContentUnderstanding/UpdateContentAnalyzerDefaults", system: "azure-api", attributes: [("url.template", .Str("/defaults"))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<ContentUnderstandingDefaults>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)

@@ -27,6 +27,7 @@ pub fn get_route_route_operations_result(req: GetRouteRouteOperationsResultReque
     }
     let call = distilled.Call { method: http.Method.Get, target, headers }
     let op = described(distilled.Operation { name: "MapsRoute.GetRouteRouteOperationsResult", method: "MapsRoute/GetRouteRouteOperationsResult", system: "azure-api", attributes: [("url.template", .Str("/route/operations/{id}/result")), ("azure.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.told(req.endpoint)), ("id", distilled.to_value(req.id)), ("x-ms-client-id", distilled.told(req.x_ms_client_id)), ("Accept-Language", distilled.told(req.accept_language))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<RouteMatrixAsyncResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -49,6 +50,7 @@ pub fn get_route_route_operations_status(req: GetRouteRouteOperationsStatusReque
     }
     let call = distilled.Call { method: http.Method.Get, target, headers }
     let op = described(distilled.Operation { name: "MapsRoute.GetRouteRouteOperationsStatus", method: "MapsRoute/GetRouteRouteOperationsStatus", system: "azure-api", attributes: [("url.template", .Str("/route/operations/{id}")), ("azure.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.told(req.endpoint)), ("id", distilled.to_value(req.id)), ("x-ms-client-id", distilled.told(req.x_ms_client_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<RouteOperation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -109,6 +111,7 @@ pub fn post_route_route_directions(req: PostRouteRouteDirectionsRequest) -> Post
     }
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "MapsRoute.PostRouteRouteDirections", method: "MapsRoute/PostRouteRouteDirections", system: "azure-api", attributes: [("url.template", .Str("/route/directions"))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.told(req.endpoint)), ("x-ms-client-id", distilled.told(req.x_ms_client_id)), ("Accept-Language", distilled.told(req.accept_language))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<PostRouteRouteDirectionsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -176,6 +179,7 @@ pub fn post_route_route_directions_batch(req: PostRouteRouteDirectionsBatchReque
     }
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "MapsRoute.PostRouteRouteDirectionsBatch", method: "MapsRoute/PostRouteRouteDirectionsBatch", system: "azure-api", attributes: [("url.template", .Str("/route/directions:batch"))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.told(req.endpoint)), ("x-ms-client-id", distilled.told(req.x_ms_client_id)), ("Accept-Language", distilled.told(req.accept_language))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<DirectionsBatchResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -245,6 +249,7 @@ pub fn post_route_route_matrix(req: PostRouteRouteMatrixRequest) -> RouteMatrixR
     }
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "MapsRoute.PostRouteRouteMatrix", method: "MapsRoute/PostRouteRouteMatrix", system: "azure-api", attributes: [("url.template", .Str("/route/matrix"))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.told(req.endpoint)), ("x-ms-client-id", distilled.told(req.x_ms_client_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<RouteMatrixResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -329,6 +334,7 @@ pub fn post_route_route_matrix_async(req: PostRouteRouteMatrixAsyncRequest) -> P
     }
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "MapsRoute.PostRouteRouteMatrixAsync", method: "MapsRoute/PostRouteRouteMatrixAsync", system: "azure-api", attributes: [("url.template", .Str("/route/matrix:async"))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.told(req.endpoint)), ("x-ms-client-id", distilled.told(req.x_ms_client_id))], [], [], [("Operation-Location", "operation-location")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => post_route_route_matrix_async_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -364,6 +370,7 @@ pub fn post_route_route_range(req: PostRouteRouteRangeRequest) -> RouteRangeResp
     }
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "MapsRoute.PostRouteRouteRange", method: "MapsRoute/PostRouteRouteRange", system: "azure-api", attributes: [("url.template", .Str("/route/range"))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.told(req.endpoint)), ("x-ms-client-id", distilled.told(req.x_ms_client_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<RouteRangeResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -419,6 +426,7 @@ pub fn post_route_route_range_batch(req: PostRouteRouteRangeBatchRequest) -> Rou
     }
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "MapsRoute.PostRouteRouteRangeBatch", method: "MapsRoute/PostRouteRouteRangeBatch", system: "azure-api", attributes: [("url.template", .Str("/route/range:batch"))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.told(req.endpoint)), ("x-ms-client-id", distilled.told(req.x_ms_client_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<RouteRangeBatchResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -462,6 +470,7 @@ pub fn post_route_snap_to_roads(req: PostRouteSnapToRoadsRequest) -> SnapToRoads
     }
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "MapsRoute.PostRouteSnapToRoads", method: "MapsRoute/PostRouteSnapToRoads", system: "azure-api", attributes: [("url.template", .Str("/route/snapToRoads"))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.told(req.endpoint)), ("x-ms-client-id", distilled.told(req.x_ms_client_id)), ("Accept-Language", distilled.told(req.accept_language))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<SnapToRoadsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -519,6 +528,7 @@ pub fn post_route_snap_to_roads_batch(req: PostRouteSnapToRoadsBatchRequest) -> 
     }
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "MapsRoute.PostRouteSnapToRoadsBatch", method: "MapsRoute/PostRouteSnapToRoadsBatch", system: "azure-api", attributes: [("url.template", .Str("/route/snapToRoads:batch"))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.told(req.endpoint)), ("x-ms-client-id", distilled.told(req.x_ms_client_id)), ("Accept-Language", distilled.told(req.accept_language))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<SnapToRoadsBatchResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)

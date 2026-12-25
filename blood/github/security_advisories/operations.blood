@@ -29,6 +29,7 @@ pub fn create_fork(req: CreateForkRequest) -> ()
     target.push("/forks")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "GitHub.CreateFork", method: "SecurityAdvisories/CreateFork", system: "github-api", attributes: [("url.template", .Str("/repos/{owner}/{repo}/security-advisories/{ghsa_id}/forks")), ("github.owner", .Str(req.owner.clone())), ("github.repo", .Str(req.repo.clone())), ("github.ghsa_id", .Str(req.ghsa_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("owner", distilled.to_value(req.owner)), ("repo", distilled.to_value(req.repo)), ("ghsa_id", distilled.to_value(req.ghsa_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => github.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail github.api_error(found.id, failure)
@@ -62,6 +63,7 @@ pub fn create_private_vulnerability_report(req: CreatePrivateVulnerabilityReport
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "GitHub.CreatePrivateVulnerabilityReport", method: "SecurityAdvisories/CreatePrivateVulnerabilityReport", system: "github-api", attributes: [("url.template", .Str("/repos/{owner}/{repo}/security-advisories/reports")), ("github.owner", .Str(req.owner.clone())), ("github.repo", .Str(req.repo.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("owner", distilled.to_value(req.owner)), ("repo", distilled.to_value(req.repo))], [], [], []) }
     match move distilled.execute(op, to, call, { f => github.api_match(f) }, { res, mode => distilled.json_body<RepositoryAdvisory>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail github.api_error(found.id, failure)
@@ -97,6 +99,7 @@ pub fn create_repository_advisory(req: CreateRepositoryAdvisoryRequest) -> Repos
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "GitHub.CreateRepositoryAdvisory", method: "SecurityAdvisories/CreateRepositoryAdvisory", system: "github-api", attributes: [("url.template", .Str("/repos/{owner}/{repo}/security-advisories")), ("github.owner", .Str(req.owner.clone())), ("github.repo", .Str(req.repo.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("owner", distilled.to_value(req.owner)), ("repo", distilled.to_value(req.repo))], [], [], []) }
     match move distilled.execute(op, to, call, { f => github.api_match(f) }, { res, mode => distilled.json_body<RepositoryAdvisory>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail github.api_error(found.id, failure)
@@ -125,6 +128,7 @@ pub fn create_repository_advisory_comment(req: CreateRepositoryAdvisoryCommentRe
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "GitHub.CreateRepositoryAdvisoryComment", method: "SecurityAdvisories/CreateRepositoryAdvisoryComment", system: "github-api", attributes: [("url.template", .Str("/repos/{owner}/{repo}/security-advisories/{ghsa_id}/comments")), ("github.owner", .Str(req.owner.clone())), ("github.repo", .Str(req.repo.clone())), ("github.ghsa_id", .Str(req.ghsa_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("owner", distilled.to_value(req.owner)), ("repo", distilled.to_value(req.repo)), ("ghsa_id", distilled.to_value(req.ghsa_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => github.api_match(f) }, { res, mode => distilled.json_body<RepositoryAdvisoryComment>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail github.api_error(found.id, failure)
@@ -154,6 +158,7 @@ pub fn create_repository_advisory_cve_request(req: CreateRepositoryAdvisoryCveRe
     target.push("/cve")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "GitHub.CreateRepositoryAdvisoryCveRequest", method: "SecurityAdvisories/CreateRepositoryAdvisoryCveRequest", system: "github-api", attributes: [("url.template", .Str("/repos/{owner}/{repo}/security-advisories/{ghsa_id}/cve")), ("github.owner", .Str(req.owner.clone())), ("github.repo", .Str(req.repo.clone())), ("github.ghsa_id", .Str(req.ghsa_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("owner", distilled.to_value(req.owner)), ("repo", distilled.to_value(req.repo)), ("ghsa_id", distilled.to_value(req.ghsa_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => github.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail github.api_error(found.id, failure)
@@ -170,6 +175,7 @@ pub fn get_global_advisory(req: GetGlobalAdvisoryRequest) -> GlobalAdvisory
     distilled.push_label(mut target, "ghsa_id", req.ghsa_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "GitHub.GetGlobalAdvisory", method: "SecurityAdvisories/GetGlobalAdvisory", system: "github-api", attributes: [("url.template", .Str("/advisories/{ghsa_id}")), ("github.ghsa_id", .Str(req.ghsa_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("ghsa_id", distilled.to_value(req.ghsa_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => github.api_match(f) }, { res, mode => distilled.json_body<GlobalAdvisory>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail github.api_error(found.id, failure)
@@ -196,6 +202,7 @@ pub fn get_repository_advisory(req: GetRepositoryAdvisoryRequest) -> RepositoryA
     distilled.push_label(mut target, "ghsa_id", req.ghsa_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "GitHub.GetRepositoryAdvisory", method: "SecurityAdvisories/GetRepositoryAdvisory", system: "github-api", attributes: [("url.template", .Str("/repos/{owner}/{repo}/security-advisories/{ghsa_id}")), ("github.owner", .Str(req.owner.clone())), ("github.repo", .Str(req.repo.clone())), ("github.ghsa_id", .Str(req.ghsa_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("owner", distilled.to_value(req.owner)), ("repo", distilled.to_value(req.repo)), ("ghsa_id", distilled.to_value(req.ghsa_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => github.api_match(f) }, { res, mode => distilled.json_body<RepositoryAdvisory>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail github.api_error(found.id, failure)
@@ -226,6 +233,7 @@ pub fn get_repository_advisory_comment(req: GetRepositoryAdvisoryCommentRequest)
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/repos/{owner}/{repo}/security-advisories/{ghsa_id}/comments/{comment_id}")), ("github.owner", .Str(req.owner.clone())), ("github.repo", .Str(req.repo.clone())), ("github.ghsa_id", .Str(req.ghsa_id.clone()))]
     distilled.set_fact(mut facts, "github.comment_id", .Int(req.comment_id))
     let op = described(distilled.Operation { name: "GitHub.GetRepositoryAdvisoryComment", method: "SecurityAdvisories/GetRepositoryAdvisoryComment", system: "github-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("owner", distilled.to_value(req.owner)), ("repo", distilled.to_value(req.repo)), ("ghsa_id", distilled.to_value(req.ghsa_id)), ("comment_id", distilled.to_value(req.comment_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => github.api_match(f) }, { res, mode => distilled.json_body<RepositoryAdvisoryComment>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail github.api_error(found.id, failure)
@@ -300,6 +308,7 @@ pub fn list_global_advisories(req: ListGlobalAdvisoriesRequest) -> Vec<GlobalAdv
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "GitHub.ListGlobalAdvisories", method: "SecurityAdvisories/ListGlobalAdvisories", system: "github-api", attributes: [("url.template", .Str("/advisories"))] })
+    if distilled.Telemetry.verbose() { op.tell([("ghsa_id", distilled.told(req.ghsa_id)), ("type", distilled.told(req.r#type)), ("cve_id", distilled.told(req.cve_id)), ("ecosystem", distilled.told(req.ecosystem)), ("severity", distilled.told(req.severity)), ("cwes", distilled.told(req.cwes)), ("is_withdrawn", distilled.told(req.is_withdrawn)), ("affects", distilled.told(req.affects)), ("published", distilled.told(req.published)), ("updated", distilled.told(req.updated)), ("modified", distilled.told(req.modified)), ("epss_percentage", distilled.told(req.epss_percentage)), ("epss_percentile", distilled.told(req.epss_percentile)), ("before", distilled.told(req.before)), ("after", distilled.told(req.after)), ("direction", distilled.told(req.direction)), ("per_page", distilled.told(req.per_page)), ("sort", distilled.told(req.sort))], [], [], []) }
     match move distilled.execute(op, to, call, { f => github.api_match(f) }, { res, mode => distilled.json_body<Vec<GlobalAdvisory>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail github.api_error(found.id, failure)
@@ -337,6 +346,7 @@ pub fn list_org_repository_advisories(req: ListOrgRepositoryAdvisoriesRequest) -
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "GitHub.ListOrgRepositoryAdvisories", method: "SecurityAdvisories/ListOrgRepositoryAdvisories", system: "github-api", attributes: [("url.template", .Str("/orgs/{org}/security-advisories")), ("github.org", .Str(req.org.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("org", distilled.to_value(req.org)), ("direction", distilled.told(req.direction)), ("sort", distilled.told(req.sort)), ("before", distilled.told(req.before)), ("after", distilled.told(req.after)), ("per_page", distilled.told(req.per_page)), ("state", distilled.told(req.state))], [], [], []) }
     match move distilled.execute(op, to, call, { f => github.api_match(f) }, { res, mode => distilled.json_body<Vec<RepositoryAdvisory>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail github.api_error(found.id, failure)
@@ -378,6 +388,7 @@ pub fn list_repository_advisories(req: ListRepositoryAdvisoriesRequest) -> Vec<R
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "GitHub.ListRepositoryAdvisories", method: "SecurityAdvisories/ListRepositoryAdvisories", system: "github-api", attributes: [("url.template", .Str("/repos/{owner}/{repo}/security-advisories")), ("github.owner", .Str(req.owner.clone())), ("github.repo", .Str(req.repo.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("owner", distilled.to_value(req.owner)), ("repo", distilled.to_value(req.repo)), ("direction", distilled.told(req.direction)), ("sort", distilled.told(req.sort)), ("before", distilled.told(req.before)), ("after", distilled.told(req.after)), ("per_page", distilled.told(req.per_page)), ("state", distilled.told(req.state))], [], [], []) }
     match move distilled.execute(op, to, call, { f => github.api_match(f) }, { res, mode => distilled.json_body<Vec<RepositoryAdvisory>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail github.api_error(found.id, failure)
@@ -411,6 +422,7 @@ priv fn list_repository_advisory_comments_linked(req: ListRepositoryAdvisoryComm
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "GitHub.ListRepositoryAdvisoryComments", method: "SecurityAdvisories/ListRepositoryAdvisoryComments", system: "github-api", attributes: [("url.template", .Str("/repos/{owner}/{repo}/security-advisories/{ghsa_id}/comments")), ("github.owner", .Str(req.owner.clone())), ("github.repo", .Str(req.repo.clone())), ("github.ghsa_id", .Str(req.ghsa_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("owner", distilled.to_value(req.owner)), ("repo", distilled.to_value(req.repo)), ("ghsa_id", distilled.to_value(req.ghsa_id)), ("since", distilled.told(req.since)), ("per_page", distilled.told(req.per_page)), ("page", distilled.told(req.page))], [], [], []) }
     match move distilled.execute(op, to, call, { f => github.api_match(f) }, { res, mode => list_repository_advisory_comments_link(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail github.api_error(found.id, failure)
@@ -503,6 +515,7 @@ pub fn update_repository_advisory(req: UpdateRepositoryAdvisoryRequest) -> Repos
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "GitHub.UpdateRepositoryAdvisory", method: "SecurityAdvisories/UpdateRepositoryAdvisory", system: "github-api", attributes: [("url.template", .Str("/repos/{owner}/{repo}/security-advisories/{ghsa_id}")), ("github.owner", .Str(req.owner.clone())), ("github.repo", .Str(req.repo.clone())), ("github.ghsa_id", .Str(req.ghsa_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("owner", distilled.to_value(req.owner)), ("repo", distilled.to_value(req.repo)), ("ghsa_id", distilled.to_value(req.ghsa_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => github.api_match(f) }, { res, mode => distilled.json_body<RepositoryAdvisory>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail github.api_error(found.id, failure)
@@ -536,6 +549,7 @@ pub fn update_repository_advisory_comment(req: UpdateRepositoryAdvisoryCommentRe
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/repos/{owner}/{repo}/security-advisories/{ghsa_id}/comments/{comment_id}")), ("github.owner", .Str(req.owner.clone())), ("github.repo", .Str(req.repo.clone())), ("github.ghsa_id", .Str(req.ghsa_id.clone()))]
     distilled.set_fact(mut facts, "github.comment_id", .Int(req.comment_id))
     let op = described(distilled.Operation { name: "GitHub.UpdateRepositoryAdvisoryComment", method: "SecurityAdvisories/UpdateRepositoryAdvisoryComment", system: "github-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("owner", distilled.to_value(req.owner)), ("repo", distilled.to_value(req.repo)), ("ghsa_id", distilled.to_value(req.ghsa_id)), ("comment_id", distilled.to_value(req.comment_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => github.api_match(f) }, { res, mode => distilled.json_body<RepositoryAdvisoryComment>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail github.api_error(found.id, failure)

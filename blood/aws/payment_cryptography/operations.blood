@@ -56,6 +56,7 @@ pub fn add_key_replication_regions(req: AddKeyReplicationRegionsInput) -> AddKey
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "PaymentCryptography.AddKeyReplicationRegions", method: "PaymentCryptography/AddKeyReplicationRegions", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => add_key_replication_regions_match(f) }, { res, mode => distilled.json_body<AddKeyReplicationRegionsOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -111,6 +112,7 @@ pub fn associate_mpa_team(req: AssociateMpaTeamInput) -> AssociateMpaTeamOutput
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "PaymentCryptography.AssociateMpaTeam", method: "PaymentCryptography/AssociateMpaTeam", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], ["RequesterComment"], [], []) }
     match move distilled.execute(op, to, call, { f => associate_mpa_team_match(f) }, { res, mode => distilled.json_body<AssociateMpaTeamOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -182,6 +184,7 @@ pub fn create_alias(req: CreateAliasInput) -> CreateAliasOutput
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "PaymentCryptography.CreateAlias", method: "PaymentCryptography/CreateAlias", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_alias_match(f) }, { res, mode => distilled.json_body<CreateAliasOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -276,6 +279,7 @@ pub fn create_key(req: CreateKeyInput) -> CreateKeyOutput
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "PaymentCryptography.CreateKey", method: "PaymentCryptography/CreateKey", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_key_match(f) }, { res, mode => distilled.json_body<CreateKeyOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -338,6 +342,7 @@ pub fn delete_alias(req: DeleteAliasInput) -> ()
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "PaymentCryptography.DeleteAlias", method: "PaymentCryptography/DeleteAlias", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_alias_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -404,6 +409,7 @@ pub fn delete_key(req: DeleteKeyInput) -> DeleteKeyOutput
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "PaymentCryptography.DeleteKey", method: "PaymentCryptography/DeleteKey", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_key_match(f) }, { res, mode => distilled.json_body<DeleteKeyOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -453,6 +459,7 @@ pub fn delete_resource_policy(req: DeleteResourcePolicyInput) -> ()
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "PaymentCryptography.DeleteResourcePolicy", method: "PaymentCryptography/DeleteResourcePolicy", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_resource_policy_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -510,6 +517,7 @@ pub fn disable_default_key_replication_regions(req: DisableDefaultKeyReplication
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "PaymentCryptography.DisableDefaultKeyReplicationRegions", method: "PaymentCryptography/DisableDefaultKeyReplicationRegions", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => disable_default_key_replication_regions_match(f) }, { res, mode => distilled.json_body<DisableDefaultKeyReplicationRegionsOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -561,6 +569,7 @@ pub fn disassociate_mpa_team(req: DisassociateMpaTeamInput) -> DisassociateMpaTe
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "PaymentCryptography.DisassociateMpaTeam", method: "PaymentCryptography/DisassociateMpaTeam", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], ["RequesterComment"], [], []) }
     match move distilled.execute(op, to, call, { f => disassociate_mpa_team_match(f) }, { res, mode => distilled.json_body<DisassociateMpaTeamOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -619,6 +628,7 @@ pub fn enable_default_key_replication_regions(req: EnableDefaultKeyReplicationRe
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "PaymentCryptography.EnableDefaultKeyReplicationRegions", method: "PaymentCryptography/EnableDefaultKeyReplicationRegions", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => enable_default_key_replication_regions_match(f) }, { res, mode => distilled.json_body<EnableDefaultKeyReplicationRegionsOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -792,6 +802,7 @@ pub fn export_key(req: ExportKeyInput) -> ExportKeyOutput
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "PaymentCryptography.ExportKey", method: "PaymentCryptography/ExportKey", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], ["OptionalBlocks"], ["KeyMaterial"], []) }
     match move distilled.execute(op, to, call, { f => export_key_match(f) }, { res, mode => distilled.json_body<ExportKeyOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -844,6 +855,7 @@ pub fn get_alias(req: GetAliasInput) -> GetAliasOutput
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "PaymentCryptography.GetAlias", method: "PaymentCryptography/GetAlias", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_alias_match(f) }, { res, mode => distilled.json_body<GetAliasOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -887,6 +899,7 @@ pub fn get_certificate_signing_request(req: GetCertificateSigningRequestInput) -
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "PaymentCryptography.GetCertificateSigningRequest", method: "PaymentCryptography/GetCertificateSigningRequest", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], ["CertificateSigningRequest"], []) }
     match move distilled.execute(op, to, call, { f => get_certificate_signing_request_match(f) }, { res, mode => distilled.json_body<GetCertificateSigningRequestOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -934,6 +947,7 @@ pub fn get_default_key_replication_regions(req: GetDefaultKeyReplicationRegionsI
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "PaymentCryptography.GetDefaultKeyReplicationRegions", method: "PaymentCryptography/GetDefaultKeyReplicationRegions", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_default_key_replication_regions_match(f) }, { res, mode => distilled.json_body<GetDefaultKeyReplicationRegionsOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -988,6 +1002,7 @@ pub fn get_key(req: GetKeyInput) -> GetKeyOutput
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "PaymentCryptography.GetKey", method: "PaymentCryptography/GetKey", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_key_match(f) }, { res, mode => distilled.json_body<GetKeyOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1037,6 +1052,7 @@ pub fn get_mpa_team_association(req: GetMpaTeamAssociationInput) -> GetMpaTeamAs
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "PaymentCryptography.GetMpaTeamAssociation", method: "PaymentCryptography/GetMpaTeamAssociation", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_mpa_team_association_match(f) }, { res, mode => distilled.json_body<GetMpaTeamAssociationOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1097,6 +1113,7 @@ pub fn get_parameters_for_export(req: GetParametersForExportInput) -> GetParamet
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "PaymentCryptography.GetParametersForExport", method: "PaymentCryptography/GetParametersForExport", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_parameters_for_export_match(f) }, { res, mode => distilled.json_body<GetParametersForExportOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1157,6 +1174,7 @@ pub fn get_parameters_for_import(req: GetParametersForImportInput) -> GetParamet
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "PaymentCryptography.GetParametersForImport", method: "PaymentCryptography/GetParametersForImport", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_parameters_for_import_match(f) }, { res, mode => distilled.json_body<GetParametersForImportOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1209,6 +1227,7 @@ pub fn get_public_key_certificate(req: GetPublicKeyCertificateInput) -> GetPubli
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "PaymentCryptography.GetPublicKeyCertificate", method: "PaymentCryptography/GetPublicKeyCertificate", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_public_key_certificate_match(f) }, { res, mode => distilled.json_body<GetPublicKeyCertificateOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1256,6 +1275,7 @@ pub fn get_resource_policy(req: GetResourcePolicyInput) -> GetResourcePolicyOutp
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "PaymentCryptography.GetResourcePolicy", method: "PaymentCryptography/GetResourcePolicy", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_resource_policy_match(f) }, { res, mode => distilled.json_body<GetResourcePolicyOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1436,6 +1456,7 @@ pub fn import_key(req: ImportKeyInput) -> ImportKeyOutput
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "PaymentCryptography.ImportKey", method: "PaymentCryptography/ImportKey", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], ["RequesterComment", "WrappedKeyBlock", "WrappedKeyCryptogram"], [], []) }
     match move distilled.execute(op, to, call, { f => import_key_match(f) }, { res, mode => distilled.json_body<ImportKeyOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1499,6 +1520,7 @@ pub fn list_aliases(req: ListAliasesInput) -> ListAliasesOutput
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "PaymentCryptography.ListAliases", method: "PaymentCryptography/ListAliases", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_aliases_match(f) }, { res, mode => distilled.json_body<ListAliasesOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1589,6 +1611,7 @@ pub fn list_keys(req: ListKeysInput) -> ListKeysOutput
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "PaymentCryptography.ListKeys", method: "PaymentCryptography/ListKeys", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_keys_match(f) }, { res, mode => distilled.json_body<ListKeysOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1678,6 +1701,7 @@ pub fn list_tags_for_resource(req: ListTagsForResourceInput) -> ListTagsForResou
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "PaymentCryptography.ListTagsForResource", method: "PaymentCryptography/ListTagsForResource", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_tags_for_resource_match(f) }, { res, mode => distilled.json_body<ListTagsForResourceOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1767,6 +1791,7 @@ pub fn put_resource_policy(req: PutResourcePolicyInput) -> PutResourcePolicyOutp
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "PaymentCryptography.PutResourcePolicy", method: "PaymentCryptography/PutResourcePolicy", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => put_resource_policy_match(f) }, { res, mode => distilled.json_body<PutResourcePolicyOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1829,6 +1854,7 @@ pub fn remove_key_replication_regions(req: RemoveKeyReplicationRegionsInput) -> 
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "PaymentCryptography.RemoveKeyReplicationRegions", method: "PaymentCryptography/RemoveKeyReplicationRegions", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => remove_key_replication_regions_match(f) }, { res, mode => distilled.json_body<RemoveKeyReplicationRegionsOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1888,6 +1914,7 @@ pub fn restore_key(req: RestoreKeyInput) -> RestoreKeyOutput
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "PaymentCryptography.RestoreKey", method: "PaymentCryptography/RestoreKey", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => restore_key_match(f) }, { res, mode => distilled.json_body<RestoreKeyOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1940,6 +1967,7 @@ pub fn start_key_usage(req: StartKeyUsageInput) -> StartKeyUsageOutput
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "PaymentCryptography.StartKeyUsage", method: "PaymentCryptography/StartKeyUsage", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => start_key_usage_match(f) }, { res, mode => distilled.json_body<StartKeyUsageOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1997,6 +2025,7 @@ pub fn stop_key_usage(req: StopKeyUsageInput) -> StopKeyUsageOutput
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "PaymentCryptography.StopKeyUsage", method: "PaymentCryptography/StopKeyUsage", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => stop_key_usage_match(f) }, { res, mode => distilled.json_body<StopKeyUsageOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2057,6 +2086,7 @@ pub fn tag_resource(req: TagResourceInput) -> ()
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "PaymentCryptography.TagResource", method: "PaymentCryptography/TagResource", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => tag_resource_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2111,6 +2141,7 @@ pub fn untag_resource(req: UntagResourceInput) -> ()
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "PaymentCryptography.UntagResource", method: "PaymentCryptography/UntagResource", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => untag_resource_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2168,6 +2199,7 @@ pub fn update_alias(req: UpdateAliasInput) -> UpdateAliasOutput
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "PaymentCryptography.UpdateAlias", method: "PaymentCryptography/UpdateAlias", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_alias_match(f) }, { res, mode => distilled.json_body<UpdateAliasOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

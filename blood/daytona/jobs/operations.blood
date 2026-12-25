@@ -16,6 +16,7 @@ pub fn get_job(req: GetJobRequest) -> Job
     distilled.push_label(mut target, "jobId", req.job_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Daytona.GetJob", method: "Jobs/GetJob", system: "daytona-api", attributes: [("url.template", .Str("/jobs/{jobId}")), ("daytona.job_id", .Str(req.job_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("jobId", distilled.to_value(req.job_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => daytona.api_match(f) }, { res, mode => distilled.json_body<Job>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail daytona.api_error(found.id, failure)
@@ -33,6 +34,7 @@ pub fn get_job_registry_mtls_credentials(req: GetJobRegistryMtlsCredentialsReque
     distilled.push_label(mut target, "registryId", req.registry_id)?
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Daytona.GetJobRegistryMtlsCredentials", method: "Jobs/GetJobRegistryMtlsCredentials", system: "daytona-api", attributes: [("url.template", .Str("/jobs/{jobId}/registry-mtls/{registryId}")), ("daytona.job_id", .Str(req.job_id.clone())), ("daytona.registry_id", .Str(req.registry_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("jobId", distilled.to_value(req.job_id)), ("registryId", distilled.to_value(req.registry_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => daytona.api_match(f) }, { res, mode => distilled.json_body<RegistryMtlsCredentialsDto>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail daytona.api_error(found.id, failure)
@@ -60,6 +62,7 @@ pub fn list_jobs(req: ListJobsRequest) -> PaginatedJobs
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Daytona.ListJobs", method: "Jobs/ListJobs", system: "daytona-api", attributes: [("url.template", .Str("/jobs"))] })
+    if distilled.Telemetry.verbose() { op.tell([("page", distilled.told(req.page)), ("limit", distilled.told(req.limit)), ("status", distilled.told(req.status)), ("offset", distilled.told(req.offset))], [], [], []) }
     match move distilled.execute(op, to, call, { f => daytona.api_match(f) }, { res, mode => distilled.json_body<PaginatedJobs>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail daytona.api_error(found.id, failure)
@@ -81,6 +84,7 @@ pub fn poll_jobs(req: PollJobsRequest) -> PollJobsResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Daytona.PollJobs", method: "Jobs/PollJobs", system: "daytona-api", attributes: [("url.template", .Str("/jobs/poll"))] })
+    if distilled.Telemetry.verbose() { op.tell([("timeout", distilled.told(req.timeout)), ("limit", distilled.told(req.limit))], [], [], []) }
     match move distilled.execute(op, to, call, { f => daytona.api_match(f) }, { res, mode => distilled.json_body<PollJobsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail daytona.api_error(found.id, failure)
@@ -105,6 +109,7 @@ pub fn update_job_status(req: UpdateJobStatusRequest) -> Job
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Daytona.UpdateJobStatus", method: "Jobs/UpdateJobStatus", system: "daytona-api", attributes: [("url.template", .Str("/jobs/{jobId}/status")), ("daytona.job_id", .Str(req.job_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("jobId", distilled.to_value(req.job_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => daytona.api_match(f) }, { res, mode => distilled.json_body<Job>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail daytona.api_error(found.id, failure)

@@ -24,6 +24,7 @@ pub fn activate_schedule_v1(req: ActivateScheduleV1Request) -> ScheduleObject
     target.push("/activate")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "TriggerDev.ActivateScheduleV1", method: "TriggerDev/ActivateScheduleV1", system: "trigger-dev-api", attributes: [("url.template", .Str("/api/v1/schedules/{schedule_id}/activate")), ("trigger_dev.schedule_id", .Str(req.schedule_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("schedule_id", distilled.to_value(req.schedule_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => activate_schedule_v1_match(f) }, { res, mode => distilled.json_body<ScheduleObject>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -64,6 +65,7 @@ pub fn add_dashboard_widget_v1(req: AddDashboardWidgetV1Request) -> AddDashboard
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "TriggerDev.AddDashboardWidgetV1", method: "TriggerDev/AddDashboardWidgetV1", system: "trigger-dev-api", attributes: [("url.template", .Str("/api/v1/query/dashboards/{dashboardId}/widgets")), ("trigger_dev.dashboard_id", .Str(req.dashboard_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("dashboardId", distilled.to_value(req.dashboard_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => add_dashboard_widget_v1_match(f) }, { res, mode => distilled.json_body<AddDashboardWidgetV1Response>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -99,6 +101,7 @@ pub fn add_run_tags_v1(req: AddRunTagsV1Request) -> AddRunTagsV1Response
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "TriggerDev.AddRunTagsV1", method: "TriggerDev/AddRunTagsV1", system: "trigger-dev-api", attributes: [("url.template", .Str("/api/v1/runs/{runId}/tags")), ("trigger_dev.run_id", .Str(req.run_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("runId", distilled.to_value(req.run_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => add_run_tags_v1_match(f) }, { res, mode => distilled.json_body<AddRunTagsV1Response>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -126,6 +129,7 @@ pub fn bulk_abort_action_v1(req: BulkAbortActionV1Request) -> AbortBulkActionRes
     target.push("/abort")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "TriggerDev.BulkAbortActionV1", method: "TriggerDev/BulkAbortActionV1", system: "trigger-dev-api", attributes: [("url.template", .Str("/api/v1/bulk-actions/{bulkActionId}/abort")), ("trigger_dev.bulk_action_id", .Str(req.bulk_action_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("bulkActionId", distilled.to_value(req.bulk_action_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => bulk_abort_action_v1_match(f) }, { res, mode => distilled.json_body<AbortBulkActionResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -153,6 +157,7 @@ pub fn cancel_run_v1(req: CancelRunV1Request) -> CancelRunV1Response
     target.push("/cancel")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "TriggerDev.CancelRunV1", method: "TriggerDev/CancelRunV1", system: "trigger-dev-api", attributes: [("url.template", .Str("/api/v2/runs/{runId}/cancel")), ("trigger_dev.run_id", .Str(req.run_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("runId", distilled.to_value(req.run_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cancel_run_v1_match(f) }, { res, mode => distilled.json_body<CancelRunV1Response>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -181,6 +186,7 @@ pub fn cancel_webhook_waiter_v1(req: CancelWebhookWaiterV1Request) -> CancelWebh
     target.push("/cancel")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "TriggerDev.CancelWebhookWaiterV1", method: "TriggerDev/CancelWebhookWaiterV1", system: "trigger-dev-api", attributes: [("url.template", .Str("/api/v1/webhooks/waiters/{waiterId}/cancel")), ("trigger_dev.waiter_id", .Str(req.waiter_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("waiterId", distilled.to_value(req.waiter_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cancel_webhook_waiter_v1_match(f) }, { res, mode => distilled.json_body<CancelWebhookWaiterResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -211,6 +217,7 @@ pub fn clear_skew_protection_threshold_v1(req: ClearSkewProtectionThresholdV1Req
     }
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "TriggerDev.ClearSkewProtectionThresholdV1", method: "TriggerDev/ClearSkewProtectionThresholdV1", system: "trigger-dev-api", attributes: [("url.template", .Str("/api/v1/deployments/skew-protection-threshold"))] })
+    if distilled.Telemetry.verbose() { op.tell([("task", distilled.told(req.task))], [], [], []) }
     match move distilled.execute(op, to, call, { f => clear_skew_protection_threshold_v1_match(f) }, { res, mode => distilled.json_body<SkewProtectionThresholdState>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -245,6 +252,7 @@ pub fn close_session_v1(req: CloseSessionV1Request) -> SessionObject
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "TriggerDev.CloseSessionV1", method: "TriggerDev/CloseSessionV1", system: "trigger-dev-api", attributes: [("url.template", .Str("/api/v1/sessions/{session}/close")), ("trigger_dev.session", .Str(req.session.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("session", distilled.to_value(req.session))], [], [], []) }
     match move distilled.execute(op, to, call, { f => close_session_v1_match(f) }, { res, mode => distilled.json_body<SessionObject>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -275,6 +283,7 @@ pub fn complete_waitpoint_token_callback_v1(req: CompleteWaitpointTokenCallbackV
     distilled.push_label(mut target, "callbackHash", req.callback_hash)?
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "TriggerDev.CompleteWaitpointTokenCallbackV1", method: "TriggerDev/CompleteWaitpointTokenCallbackV1", system: "trigger-dev-api", attributes: [("url.template", .Str("/api/v1/waitpoints/tokens/{waitpointId}/callback/{callbackHash}")), ("trigger_dev.waitpoint_id", .Str(req.waitpoint_id.clone())), ("trigger_dev.callback_hash", .Str(req.callback_hash.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("waitpointId", distilled.to_value(req.waitpoint_id)), ("callbackHash", distilled.to_value(req.callback_hash))], [], [], []) }
     match move distilled.execute(op, to, call, { f => complete_waitpoint_token_callback_v1_match(f) }, { res, mode => distilled.json_body<CompleteWaitpointTokenResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -309,6 +318,7 @@ pub fn complete_waitpoint_token_v1(req: CompleteWaitpointTokenV1Request) -> Comp
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "TriggerDev.CompleteWaitpointTokenV1", method: "TriggerDev/CompleteWaitpointTokenV1", system: "trigger-dev-api", attributes: [("url.template", .Str("/api/v1/waitpoints/tokens/{waitpointId}/complete")), ("trigger_dev.waitpoint_id", .Str(req.waitpoint_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("waitpointId", distilled.to_value(req.waitpoint_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => complete_waitpoint_token_v1_match(f) }, { res, mode => distilled.json_body<CompleteWaitpointTokenResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -336,6 +346,7 @@ pub fn create_bulk_action_v1(req: CreateBulkActionV1Request) -> ()
     let content = if data.len() == 0 { http.ClientBody.Json { data: "{}" } } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "TriggerDev.CreateBulkActionV1", method: "TriggerDev/CreateBulkActionV1", system: "trigger-dev-api", attributes: [("url.template", .Str("/api/v1/bulk-actions"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_bulk_action_v1_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -370,6 +381,7 @@ pub fn create_dashboard_v1(req: CreateDashboardV1Request) -> DashboardObject
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "TriggerDev.CreateDashboardV1", method: "TriggerDev/CreateDashboardV1", system: "trigger-dev-api", attributes: [("url.template", .Str("/api/v1/query/dashboards"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_dashboard_v1_match(f) }, { res, mode => distilled.json_body<DashboardObject>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -410,6 +422,7 @@ pub fn create_project_envvar_v1(req: CreateProjectEnvvarV1Request) -> SucceedRes
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/api/v1/projects/{projectRef}/envvars/{env}")), ("trigger_dev.project_ref", .Str(req.project_ref.clone()))]
     distilled.set_fact(mut facts, "trigger_dev.env", .Str(req.env.to_str()))
     let op = described(distilled.Operation { name: "TriggerDev.CreateProjectEnvvarV1", method: "TriggerDev/CreateProjectEnvvarV1", system: "trigger-dev-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("projectRef", distilled.to_value(req.project_ref)), ("env", distilled.to_value(req.env))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_project_envvar_v1_match(f) }, { res, mode => distilled.json_body<SucceedResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -446,6 +459,7 @@ pub fn create_schedule_v1(req: CreateScheduleV1Request) -> ScheduleObject
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "TriggerDev.CreateScheduleV1", method: "TriggerDev/CreateScheduleV1", system: "trigger-dev-api", attributes: [("url.template", .Str("/api/v1/schedules"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_schedule_v1_match(f) }, { res, mode => distilled.json_body<ScheduleObject>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -488,6 +502,7 @@ pub fn create_session_v1(req: CreateSessionV1Request) -> CreateSessionV1Response
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "TriggerDev.CreateSessionV1", method: "TriggerDev/CreateSessionV1", system: "trigger-dev-api", attributes: [("url.template", .Str("/api/v1/sessions"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_session_v1_match(f) }, { res, mode => distilled.json_body<CreateSessionV1Response>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -523,6 +538,7 @@ pub fn create_waitpoint_token_v1(req: CreateWaitpointTokenV1Request) -> CreateWa
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "TriggerDev.CreateWaitpointTokenV1", method: "TriggerDev/CreateWaitpointTokenV1", system: "trigger-dev-api", attributes: [("url.template", .Str("/api/v1/waitpoints/tokens"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_waitpoint_token_v1_match(f) }, { res, mode => distilled.json_body<CreateWaitpointTokenResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -562,6 +578,7 @@ pub fn create_webhook_waiter_v1(req: CreateWebhookWaiterV1Request) -> CreateWebh
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "TriggerDev.CreateWebhookWaiterV1", method: "TriggerDev/CreateWebhookWaiterV1", system: "trigger-dev-api", attributes: [("url.template", .Str("/api/v1/webhooks/endpoints/{endpointId}/waiters")), ("trigger_dev.endpoint_id", .Str(req.endpoint_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpointId", distilled.to_value(req.endpoint_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_webhook_waiter_v1_match(f) }, { res, mode => distilled.json_body<CreateWebhookWaiterResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -589,6 +606,7 @@ pub fn deactivate_schedule_v1(req: DeactivateScheduleV1Request) -> ScheduleObjec
     target.push("/deactivate")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "TriggerDev.DeactivateScheduleV1", method: "TriggerDev/DeactivateScheduleV1", system: "trigger-dev-api", attributes: [("url.template", .Str("/api/v1/schedules/{schedule_id}/deactivate")), ("trigger_dev.schedule_id", .Str(req.schedule_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("schedule_id", distilled.to_value(req.schedule_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => deactivate_schedule_v1_match(f) }, { res, mode => distilled.json_body<ScheduleObject>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -612,6 +630,7 @@ pub fn delete_dashboard_v1(req: DeleteDashboardV1Request) -> DeleteDashboardV1Re
     distilled.push_label(mut target, "dashboardId", req.dashboard_id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "TriggerDev.DeleteDashboardV1", method: "TriggerDev/DeleteDashboardV1", system: "trigger-dev-api", attributes: [("url.template", .Str("/api/v1/query/dashboards/{dashboardId}")), ("trigger_dev.dashboard_id", .Str(req.dashboard_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("dashboardId", distilled.to_value(req.dashboard_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_dashboard_v1_match(f) }, { res, mode => distilled.json_body<DeleteDashboardV1Response>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -641,6 +660,7 @@ pub fn delete_dashboard_widget_v1(req: DeleteDashboardWidgetV1Request) -> Dashbo
     }
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "TriggerDev.DeleteDashboardWidgetV1", method: "TriggerDev/DeleteDashboardWidgetV1", system: "trigger-dev-api", attributes: [("url.template", .Str("/api/v1/query/dashboards/{dashboardId}/widgets/{widgetId}")), ("trigger_dev.dashboard_id", .Str(req.dashboard_id.clone())), ("trigger_dev.widget_id", .Str(req.widget_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("dashboardId", distilled.to_value(req.dashboard_id)), ("widgetId", distilled.to_value(req.widget_id)), ("revision", distilled.told(req.revision))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_dashboard_widget_v1_match(f) }, { res, mode => distilled.json_body<DashboardObject>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -674,6 +694,7 @@ pub fn delete_project_envvar_v1(req: DeleteProjectEnvvarV1Request) -> SucceedRes
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/api/v1/projects/{projectRef}/envvars/{env}/{name}")), ("trigger_dev.project_ref", .Str(req.project_ref.clone())), ("trigger_dev.name", .Str(req.name.clone()))]
     distilled.set_fact(mut facts, "trigger_dev.env", .Str(req.env.to_str()))
     let op = described(distilled.Operation { name: "TriggerDev.DeleteProjectEnvvarV1", method: "TriggerDev/DeleteProjectEnvvarV1", system: "trigger-dev-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("projectRef", distilled.to_value(req.project_ref)), ("env", distilled.to_value(req.env)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_project_envvar_v1_match(f) }, { res, mode => distilled.json_body<SucceedResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -700,6 +721,7 @@ pub fn delete_schedule_v1(req: DeleteScheduleV1Request) -> ()
     distilled.push_label(mut target, "schedule_id", req.schedule_id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "TriggerDev.DeleteScheduleV1", method: "TriggerDev/DeleteScheduleV1", system: "trigger-dev-api", attributes: [("url.template", .Str("/api/v1/schedules/{schedule_id}")), ("trigger_dev.schedule_id", .Str(req.schedule_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("schedule_id", distilled.to_value(req.schedule_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_schedule_v1_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -726,6 +748,7 @@ pub fn disable_webhook_endpoint_v1(req: DisableWebhookEndpointV1Request) -> Disa
     target.push("/disable")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "TriggerDev.DisableWebhookEndpointV1", method: "TriggerDev/DisableWebhookEndpointV1", system: "trigger-dev-api", attributes: [("url.template", .Str("/api/v1/webhooks/endpoints/{endpointId}/disable")), ("trigger_dev.endpoint_id", .Str(req.endpoint_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpointId", distilled.to_value(req.endpoint_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => disable_webhook_endpoint_v1_match(f) }, { res, mode => distilled.json_body<DisableWebhookEndpointV1Response>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -751,6 +774,7 @@ pub fn enable_webhook_endpoint_v1(req: EnableWebhookEndpointV1Request) -> Enable
     target.push("/enable")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "TriggerDev.EnableWebhookEndpointV1", method: "TriggerDev/EnableWebhookEndpointV1", system: "trigger-dev-api", attributes: [("url.template", .Str("/api/v1/webhooks/endpoints/{endpointId}/enable")), ("trigger_dev.endpoint_id", .Str(req.endpoint_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpointId", distilled.to_value(req.endpoint_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => enable_webhook_endpoint_v1_match(f) }, { res, mode => distilled.json_body<EnableWebhookEndpointV1Response>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -786,6 +810,7 @@ pub fn execute_query_v1(req: ExecuteQueryV1Request) -> ExecuteQueryResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "TriggerDev.ExecuteQueryV1", method: "TriggerDev/ExecuteQueryV1", system: "trigger-dev-api", attributes: [("url.template", .Str("/api/v1/query"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => execute_query_v1_match(f) }, { res, mode => distilled.json_body<ExecuteQueryResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -812,6 +837,7 @@ pub fn get_batch_results_v1(req: GetBatchResultsV1Request) -> GetBatchResultsV1R
     target.push("/results")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "TriggerDev.GetBatchResultsV1", method: "TriggerDev/GetBatchResultsV1", system: "trigger-dev-api", attributes: [("url.template", .Str("/api/v1/batches/{batchId}/results")), ("trigger_dev.batch_id", .Str(req.batch_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("batchId", distilled.to_value(req.batch_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_batch_results_v1_match(f) }, { res, mode => distilled.json_body<GetBatchResultsV1Response>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -836,6 +862,7 @@ pub fn get_batch_v1(req: GetBatchV1Request) -> GetBatchV1Response
     distilled.push_label(mut target, "batchId", req.batch_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "TriggerDev.GetBatchV1", method: "TriggerDev/GetBatchV1", system: "trigger-dev-api", attributes: [("url.template", .Str("/api/v1/batches/{batchId}")), ("trigger_dev.batch_id", .Str(req.batch_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("batchId", distilled.to_value(req.batch_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_batch_v1_match(f) }, { res, mode => distilled.json_body<GetBatchV1Response>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -859,6 +886,7 @@ pub fn get_bulk_action_v1(req: GetBulkActionV1Request) -> BulkActionObject
     distilled.push_label(mut target, "bulkActionId", req.bulk_action_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "TriggerDev.GetBulkActionV1", method: "TriggerDev/GetBulkActionV1", system: "trigger-dev-api", attributes: [("url.template", .Str("/api/v1/bulk-actions/{bulkActionId}")), ("trigger_dev.bulk_action_id", .Str(req.bulk_action_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("bulkActionId", distilled.to_value(req.bulk_action_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_bulk_action_v1_match(f) }, { res, mode => distilled.json_body<BulkActionObject>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -888,6 +916,7 @@ pub fn get_concurrency_limit_v1(req: GetConcurrencyLimitV1Request) -> GetConcurr
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "TriggerDev.GetConcurrencyLimitV1", method: "TriggerDev/GetConcurrencyLimitV1", system: "trigger-dev-api", attributes: [("url.template", .Str("/api/v1/concurrency-limits/{name}")), ("trigger_dev.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("name", distilled.to_value(req.name)), ("concurrencyKey", distilled.told(req.concurrency_key))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_concurrency_limit_v1_match(f) }, { res, mode => distilled.json_body<GetConcurrencyLimitV1ResponseBody>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -912,6 +941,7 @@ pub fn get_dashboard_v1(req: GetDashboardV1Request) -> DashboardObject
     distilled.push_label(mut target, "dashboardId", req.dashboard_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "TriggerDev.GetDashboardV1", method: "TriggerDev/GetDashboardV1", system: "trigger-dev-api", attributes: [("url.template", .Str("/api/v1/query/dashboards/{dashboardId}")), ("trigger_dev.dashboard_id", .Str(req.dashboard_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("dashboardId", distilled.to_value(req.dashboard_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_dashboard_v1_match(f) }, { res, mode => distilled.json_body<DashboardObject>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -935,6 +965,7 @@ pub fn get_deployment_v1(req: GetDeploymentV1Request) -> GetDeploymentV1Response
     distilled.push_label(mut target, "deploymentId", req.deployment_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "TriggerDev.GetDeploymentV1", method: "TriggerDev/GetDeploymentV1", system: "trigger-dev-api", attributes: [("url.template", .Str("/api/v1/deployments/{deploymentId}")), ("trigger_dev.deployment_id", .Str(req.deployment_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("deploymentId", distilled.to_value(req.deployment_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_deployment_v1_match(f) }, { res, mode => distilled.json_body<GetDeploymentV1Response>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -959,6 +990,7 @@ pub fn get_error_v1(req: GetErrorV1Request) -> ErrorObject
     distilled.push_label(mut target, "errorId", req.error_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "TriggerDev.GetErrorV1", method: "TriggerDev/GetErrorV1", system: "trigger-dev-api", attributes: [("url.template", .Str("/api/v1/errors/{errorId}")), ("trigger_dev.error_id", .Str(req.error_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("errorId", distilled.to_value(req.error_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_error_v1_match(f) }, { res, mode => distilled.json_body<ErrorObject>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -982,6 +1014,7 @@ pub fn get_latest_deployment_v1(req: GetLatestDeploymentV1Request) -> GetLatestD
     let target: str = "/api/v1/deployments/latest"
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "TriggerDev.GetLatestDeploymentV1", method: "TriggerDev/GetLatestDeploymentV1", system: "trigger-dev-api", attributes: [("url.template", .Str("/api/v1/deployments/latest"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_latest_deployment_v1_match(f) }, { res, mode => distilled.json_body<GetLatestDeploymentV1Response>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1013,6 +1046,7 @@ pub fn get_project_envvar_v1(req: GetProjectEnvvarV1Request) -> EnvVarValue
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/api/v1/projects/{projectRef}/envvars/{env}/{name}")), ("trigger_dev.project_ref", .Str(req.project_ref.clone())), ("trigger_dev.name", .Str(req.name.clone()))]
     distilled.set_fact(mut facts, "trigger_dev.env", .Str(req.env.to_str()))
     let op = described(distilled.Operation { name: "TriggerDev.GetProjectEnvvarV1", method: "TriggerDev/GetProjectEnvvarV1", system: "trigger-dev-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("projectRef", distilled.to_value(req.project_ref)), ("env", distilled.to_value(req.env)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_project_envvar_v1_match(f) }, { res, mode => distilled.json_body<EnvVarValue>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1032,6 +1066,7 @@ pub fn get_query_schema_v1(req: GetQuerySchemaV1Request) -> GetQuerySchemaV1Resp
     let target: str = "/api/v1/query/schema"
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "TriggerDev.GetQuerySchemaV1", method: "TriggerDev/GetQuerySchemaV1", system: "trigger-dev-api", attributes: [("url.template", .Str("/api/v1/query/schema"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => trigger_dev.api_match(f) }, { res, mode => distilled.json_body<GetQuerySchemaV1Response>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail trigger_dev.api_error(found.id, failure)
@@ -1055,6 +1090,7 @@ pub fn get_queue_v1(req: GetQueueV1Request) -> QueueObject
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "TriggerDev.GetQueueV1", method: "TriggerDev/GetQueueV1", system: "trigger-dev-api", attributes: [("url.template", .Str("/api/v1/queues/{queueParam}")), ("trigger_dev.queue_param", .Str(req.queue_param.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("queueParam", distilled.to_value(req.queue_param)), ("type", distilled.told(req.r#type))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_queue_v1_match(f) }, { res, mode => distilled.json_body<QueueObject>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1080,6 +1116,7 @@ pub fn get_run_events_v1(req: GetRunEventsV1Request) -> GetRunEventsV1Response
     target.push("/events")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "TriggerDev.GetRunEventsV1", method: "TriggerDev/GetRunEventsV1", system: "trigger-dev-api", attributes: [("url.template", .Str("/api/v1/runs/{runId}/events")), ("trigger_dev.run_id", .Str(req.run_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("runId", distilled.to_value(req.run_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_run_events_v1_match(f) }, { res, mode => distilled.json_body<GetRunEventsV1Response>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1105,6 +1142,7 @@ pub fn get_run_result_v1(req: GetRunResultV1Request) -> GetRunResultV1Response
     target.push("/result")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "TriggerDev.GetRunResultV1", method: "TriggerDev/GetRunResultV1", system: "trigger-dev-api", attributes: [("url.template", .Str("/api/v1/runs/{runId}/result")), ("trigger_dev.run_id", .Str(req.run_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("runId", distilled.to_value(req.run_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_run_result_v1_match(f) }, { res, mode => distilled.json_body<GetRunResultV1Response>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1140,6 +1178,7 @@ pub fn get_run_trace_v1(req: GetRunTraceV1Request) -> GetRunTraceV1ResponseBody
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "TriggerDev.GetRunTraceV1", method: "TriggerDev/GetRunTraceV1", system: "trigger-dev-api", attributes: [("url.template", .Str("/api/v1/runs/{runId}/trace")), ("trigger_dev.run_id", .Str(req.run_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("runId", distilled.to_value(req.run_id)), ("page[size]", distilled.told(req.page_size_)), ("page[after]", distilled.told(req.page_after_))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_run_trace_v1_match(f) }, { res, mode => distilled.json_body<GetRunTraceV1ResponseBody>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1167,6 +1206,7 @@ pub fn get_run_v1(req: GetRunV1Request) -> GetRunV1Response
     distilled.push_label(mut target, "runId", req.run_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "TriggerDev.GetRunV1", method: "TriggerDev/GetRunV1", system: "trigger-dev-api", attributes: [("url.template", .Str("/api/v3/runs/{runId}")), ("trigger_dev.run_id", .Str(req.run_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("runId", distilled.to_value(req.run_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_run_v1_match(f) }, { res, mode => distilled.json_body<GetRunV1Response>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1191,6 +1231,7 @@ pub fn get_schedule_v1(req: GetScheduleV1Request) -> ScheduleObject
     distilled.push_label(mut target, "schedule_id", req.schedule_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "TriggerDev.GetScheduleV1", method: "TriggerDev/GetScheduleV1", system: "trigger-dev-api", attributes: [("url.template", .Str("/api/v1/schedules/{schedule_id}")), ("trigger_dev.schedule_id", .Str(req.schedule_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("schedule_id", distilled.to_value(req.schedule_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_schedule_v1_match(f) }, { res, mode => distilled.json_body<ScheduleObject>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1216,6 +1257,7 @@ pub fn get_session_v1(req: GetSessionV1Request) -> SessionObject
     distilled.push_label(mut target, "session", req.session)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "TriggerDev.GetSessionV1", method: "TriggerDev/GetSessionV1", system: "trigger-dev-api", attributes: [("url.template", .Str("/api/v1/sessions/{session}")), ("trigger_dev.session", .Str(req.session.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("session", distilled.to_value(req.session))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_session_v1_match(f) }, { res, mode => distilled.json_body<SessionObject>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1239,6 +1281,7 @@ pub fn get_skew_protection_threshold_v1(req: GetSkewProtectionThresholdV1Request
     let target: str = "/api/v1/deployments/skew-protection-threshold"
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "TriggerDev.GetSkewProtectionThresholdV1", method: "TriggerDev/GetSkewProtectionThresholdV1", system: "trigger-dev-api", attributes: [("url.template", .Str("/api/v1/deployments/skew-protection-threshold"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_skew_protection_threshold_v1_match(f) }, { res, mode => distilled.json_body<SkewProtectionThresholdState>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1259,6 +1302,7 @@ pub fn get_timezones_v1(req: GetTimezonesV1Request) -> GetTimezonesResult
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "TriggerDev.GetTimezonesV1", method: "TriggerDev/GetTimezonesV1", system: "trigger-dev-api", attributes: [("url.template", .Str("/api/v1/timezones"))] })
+    if distilled.Telemetry.verbose() { op.tell([("excludeUtc", distilled.told(req.exclude_utc))], [], [], []) }
     match move distilled.execute(op, to, call, { f => trigger_dev.api_match(f) }, { res, mode => distilled.json_body<GetTimezonesResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail trigger_dev.api_error(found.id, failure)
@@ -1280,6 +1324,7 @@ pub fn get_waitpoint_token_v1(req: GetWaitpointTokenV1Request) -> WaitpointToken
     distilled.push_label(mut target, "waitpointId", req.waitpoint_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "TriggerDev.GetWaitpointTokenV1", method: "TriggerDev/GetWaitpointTokenV1", system: "trigger-dev-api", attributes: [("url.template", .Str("/api/v1/waitpoints/tokens/{waitpointId}")), ("trigger_dev.waitpoint_id", .Str(req.waitpoint_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("waitpointId", distilled.to_value(req.waitpoint_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_waitpoint_token_v1_match(f) }, { res, mode => distilled.json_body<WaitpointTokenObject>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1306,6 +1351,7 @@ pub fn get_webhook_delivery_v1(req: GetWebhookDeliveryV1Request) -> GetWebhookDe
     distilled.push_label(mut target, "deliveryId", req.delivery_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "TriggerDev.GetWebhookDeliveryV1", method: "TriggerDev/GetWebhookDeliveryV1", system: "trigger-dev-api", attributes: [("url.template", .Str("/api/v1/webhooks/deliveries/{deliveryId}")), ("trigger_dev.delivery_id", .Str(req.delivery_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("deliveryId", distilled.to_value(req.delivery_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_webhook_delivery_v1_match(f) }, { res, mode => distilled.json_body<GetWebhookDeliveryV1Response>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1331,6 +1377,7 @@ pub fn get_webhook_endpoint_v1(req: GetWebhookEndpointV1Request) -> GetWebhookEn
     distilled.push_label(mut target, "endpointId", req.endpoint_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "TriggerDev.GetWebhookEndpointV1", method: "TriggerDev/GetWebhookEndpointV1", system: "trigger-dev-api", attributes: [("url.template", .Str("/api/v1/webhooks/endpoints/{endpointId}")), ("trigger_dev.endpoint_id", .Str(req.endpoint_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpointId", distilled.to_value(req.endpoint_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_webhook_endpoint_v1_match(f) }, { res, mode => distilled.json_body<GetWebhookEndpointV1Response>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1366,6 +1413,7 @@ pub fn ignore_error_v1(req: IgnoreErrorV1Request) -> ErrorObject
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "TriggerDev.IgnoreErrorV1", method: "TriggerDev/IgnoreErrorV1", system: "trigger-dev-api", attributes: [("url.template", .Str("/api/v1/errors/{errorId}/ignore")), ("trigger_dev.error_id", .Str(req.error_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("errorId", distilled.to_value(req.error_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ignore_error_v1_match(f) }, { res, mode => distilled.json_body<ErrorObject>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1392,6 +1440,7 @@ pub fn list_bulk_actions_v1(req: ListBulkActionsV1Request) -> ListBulkActionsRes
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "TriggerDev.ListBulkActionsV1", method: "TriggerDev/ListBulkActionsV1", system: "trigger-dev-api", attributes: [("url.template", .Str("/api/v1/bulk-actions"))] })
+    if distilled.Telemetry.verbose() { op.tell([("page", distilled.told(req.page))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_bulk_actions_v1_match(f) }, { res, mode => distilled.json_body<ListBulkActionsResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1418,6 +1467,7 @@ pub fn list_concurrency_limits_v1(req: ListConcurrencyLimitsV1Request) -> ListCo
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "TriggerDev.ListConcurrencyLimitsV1", method: "TriggerDev/ListConcurrencyLimitsV1", system: "trigger-dev-api", attributes: [("url.template", .Str("/api/v1/concurrency-limits"))] })
+    if distilled.Telemetry.verbose() { op.tell([("page", distilled.told(req.page)), ("perPage", distilled.told(req.per_page))], [], [], []) }
     match move distilled.execute(op, to, call, { f => trigger_dev.api_match(f) }, { res, mode => distilled.json_body<ListConcurrencyLimitsV1Response>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail trigger_dev.api_error(found.id, failure)
@@ -1434,6 +1484,7 @@ pub fn list_dashboards_v1(req: ListDashboardsV1Request) -> ListDashboardsV1Respo
     let target: str = "/api/v1/query/dashboards"
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "TriggerDev.ListDashboardsV1", method: "TriggerDev/ListDashboardsV1", system: "trigger-dev-api", attributes: [("url.template", .Str("/api/v1/query/dashboards"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => trigger_dev.api_match(f) }, { res, mode => distilled.json_body<ListDashboardsV1Response>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail trigger_dev.api_error(found.id, failure)
@@ -1467,6 +1518,7 @@ pub fn list_deployments_v1(req: ListDeploymentsV1Request) -> ListDeploymentsV1Re
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "TriggerDev.ListDeploymentsV1", method: "TriggerDev/ListDeploymentsV1", system: "trigger-dev-api", attributes: [("url.template", .Str("/api/v1/deployments"))] })
+    if distilled.Telemetry.verbose() { op.tell([("page[after]", distilled.told(req.page_after_)), ("page[size]", distilled.told(req.page_size_)), ("status", distilled.told(req.status)), ("period", distilled.told(req.period)), ("from", distilled.told(req.r#from)), ("to", distilled.told(req.to))], [], [], []) }
     match move distilled.execute(op, to, call, { f => trigger_dev.api_match(f) }, { res, mode => distilled.json_body<ListDeploymentsV1Response>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail trigger_dev.api_error(found.id, failure)
@@ -1494,6 +1546,7 @@ pub fn list_errors_v1(req: ListErrorsV1Request) -> ListErrorsResult
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "TriggerDev.ListErrorsV1", method: "TriggerDev/ListErrorsV1", system: "trigger-dev-api", attributes: [("url.template", .Str("/api/v1/errors"))] })
+    if distilled.Telemetry.verbose() { op.tell([("page", distilled.told(req.page)), ("filter", distilled.told(req.filter))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_errors_v1_match(f) }, { res, mode => distilled.json_body<ListErrorsResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1523,6 +1576,7 @@ pub fn list_project_envvars_v1(req: ListProjectEnvvarsV1Request) -> Vec<EnvVar>
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/api/v1/projects/{projectRef}/envvars/{env}")), ("trigger_dev.project_ref", .Str(req.project_ref.clone()))]
     distilled.set_fact(mut facts, "trigger_dev.env", .Str(req.env.to_str()))
     let op = described(distilled.Operation { name: "TriggerDev.ListProjectEnvvarsV1", method: "TriggerDev/ListProjectEnvvarsV1", system: "trigger-dev-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("projectRef", distilled.to_value(req.project_ref)), ("env", distilled.to_value(req.env))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_project_envvars_v1_match(f) }, { res, mode => distilled.json_body<Vec<EnvVar>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1555,6 +1609,7 @@ pub fn list_project_runs_v1(req: ListProjectRunsV1Request) -> ListRunsResult
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "TriggerDev.ListProjectRunsV1", method: "TriggerDev/ListProjectRunsV1", system: "trigger-dev-api", attributes: [("url.template", .Str("/api/v1/projects/{projectRef}/runs")), ("trigger_dev.project_ref", .Str(req.project_ref.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("projectRef", distilled.to_value(req.project_ref)), ("page", distilled.told(req.page)), ("filter", distilled.told(req.filter))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_project_runs_v1_match(f) }, { res, mode => distilled.json_body<ListRunsResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1578,6 +1633,7 @@ pub fn list_queues_v1(req: ListQueuesV1Request) -> ListQueuesResult
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "TriggerDev.ListQueuesV1", method: "TriggerDev/ListQueuesV1", system: "trigger-dev-api", attributes: [("url.template", .Str("/api/v1/queues"))] })
+    if distilled.Telemetry.verbose() { op.tell([("page", distilled.told(req.page)), ("perPage", distilled.told(req.per_page))], [], [], []) }
     match move distilled.execute(op, to, call, { f => trigger_dev.api_match(f) }, { res, mode => distilled.json_body<ListQueuesResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail trigger_dev.api_error(found.id, failure)
@@ -1607,6 +1663,7 @@ pub fn list_runs_v1(req: ListRunsV1Request) -> ListRunsResult
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "TriggerDev.ListRunsV1", method: "TriggerDev/ListRunsV1", system: "trigger-dev-api", attributes: [("url.template", .Str("/api/v1/runs"))] })
+    if distilled.Telemetry.verbose() { op.tell([("page", distilled.told(req.page)), ("filter", distilled.told(req.filter))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_runs_v1_match(f) }, { res, mode => distilled.json_body<ListRunsResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1630,6 +1687,7 @@ pub fn list_schedules_v1(req: ListSchedulesV1Request) -> ListSchedulesResult
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "TriggerDev.ListSchedulesV1", method: "TriggerDev/ListSchedulesV1", system: "trigger-dev-api", attributes: [("url.template", .Str("/api/v1/schedules"))] })
+    if distilled.Telemetry.verbose() { op.tell([("page", distilled.told(req.page)), ("perPage", distilled.told(req.per_page))], [], [], []) }
     match move distilled.execute(op, to, call, { f => trigger_dev.api_match(f) }, { res, mode => distilled.json_body<ListSchedulesResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail trigger_dev.api_error(found.id, failure)
@@ -1658,6 +1716,7 @@ pub fn list_sessions_v1(req: ListSessionsV1Request) -> ListSessionsResult
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "TriggerDev.ListSessionsV1", method: "TriggerDev/ListSessionsV1", system: "trigger-dev-api", attributes: [("url.template", .Str("/api/v1/sessions"))] })
+    if distilled.Telemetry.verbose() { op.tell([("page", distilled.told(req.page)), ("filter", distilled.told(req.filter))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_sessions_v1_match(f) }, { res, mode => distilled.json_body<ListSessionsResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1709,6 +1768,7 @@ pub fn list_waitpoint_tokens_v1(req: ListWaitpointTokensV1Request) -> ListWaitpo
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "TriggerDev.ListWaitpointTokensV1", method: "TriggerDev/ListWaitpointTokensV1", system: "trigger-dev-api", attributes: [("url.template", .Str("/api/v1/waitpoints/tokens"))] })
+    if distilled.Telemetry.verbose() { op.tell([("page[size]", distilled.told(req.page_size_)), ("page[after]", distilled.told(req.page_after_)), ("page[before]", distilled.told(req.page_before_)), ("filter[status]", distilled.told(req.filter_status_)), ("filter[idempotencyKey]", distilled.told(req.filter_idempotency_key_)), ("filter[tags]", distilled.told(req.filter_tags_)), ("filter[createdAt][period]", distilled.told(req.filter_created_at_period_)), ("filter[createdAt][from]", distilled.told(req.filter_created_at_from_)), ("filter[createdAt][to]", distilled.told(req.filter_created_at_to_))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_waitpoint_tokens_v1_match(f) }, { res, mode => distilled.json_body<ListWaitpointTokensResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1757,6 +1817,7 @@ pub fn list_webhook_deliveries_v1(req: ListWebhookDeliveriesV1Request) -> ListWe
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "TriggerDev.ListWebhookDeliveriesV1", method: "TriggerDev/ListWebhookDeliveriesV1", system: "trigger-dev-api", attributes: [("url.template", .Str("/api/v1/webhooks/deliveries"))] })
+    if distilled.Telemetry.verbose() { op.tell([("page[size]", distilled.told(req.page_size_)), ("page[after]", distilled.told(req.page_after_)), ("page[before]", distilled.told(req.page_before_)), ("filter[endpoint]", distilled.told(req.filter_endpoint_)), ("filter[status]", distilled.told(req.filter_status_)), ("filter[period]", distilled.told(req.filter_period_)), ("filter[from]", distilled.told(req.filter_from_)), ("filter[to]", distilled.told(req.filter_to_))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_webhook_deliveries_v1_match(f) }, { res, mode => distilled.json_body<ListWebhookDeliveriesResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1779,6 +1840,7 @@ pub fn list_webhook_endpoints_v1(req: ListWebhookEndpointsV1Request) -> ListWebh
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "TriggerDev.ListWebhookEndpointsV1", method: "TriggerDev/ListWebhookEndpointsV1", system: "trigger-dev-api", attributes: [("url.template", .Str("/api/v1/webhooks/endpoints"))] })
+    if distilled.Telemetry.verbose() { op.tell([("filter[webhook]", distilled.told(req.filter_webhook_))], [], [], []) }
     match move distilled.execute(op, to, call, { f => trigger_dev.api_match(f) }, { res, mode => distilled.json_body<ListWebhookEndpointsResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail trigger_dev.api_error(found.id, failure)
@@ -1808,6 +1870,7 @@ pub fn override_concurrency_limit_v1(req: OverrideConcurrencyLimitV1Request) -> 
     let content = if data.len() == 0 { http.ClientBody.Json { data: "{}" } } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "TriggerDev.OverrideConcurrencyLimitV1", method: "TriggerDev/OverrideConcurrencyLimitV1", system: "trigger-dev-api", attributes: [("url.template", .Str("/api/v1/concurrency-limits/{name}/override")), ("trigger_dev.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => override_concurrency_limit_v1_match(f) }, { res, mode => distilled.json_body<OverrideConcurrencyLimitV1ResponseBody>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1843,6 +1906,7 @@ pub fn override_queue_concurrency_v1(req: OverrideQueueConcurrencyV1Request) -> 
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "TriggerDev.OverrideQueueConcurrencyV1", method: "TriggerDev/OverrideQueueConcurrencyV1", system: "trigger-dev-api", attributes: [("url.template", .Str("/api/v1/queues/{queueParam}/concurrency/override")), ("trigger_dev.queue_param", .Str(req.queue_param.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("queueParam", distilled.to_value(req.queue_param))], [], [], []) }
     match move distilled.execute(op, to, call, { f => override_queue_concurrency_v1_match(f) }, { res, mode => distilled.json_body<QueueObject>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1878,6 +1942,7 @@ pub fn pause_concurrency_limit_v1(req: PauseConcurrencyLimitV1Request) -> Concur
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "TriggerDev.PauseConcurrencyLimitV1", method: "TriggerDev/PauseConcurrencyLimitV1", system: "trigger-dev-api", attributes: [("url.template", .Str("/api/v1/concurrency-limits/{name}/pause")), ("trigger_dev.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => pause_concurrency_limit_v1_match(f) }, { res, mode => distilled.json_body<ConcurrencyLimitObject>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1913,6 +1978,7 @@ pub fn pause_queue_v1(req: PauseQueueV1Request) -> QueueObject
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "TriggerDev.PauseQueueV1", method: "TriggerDev/PauseQueueV1", system: "trigger-dev-api", attributes: [("url.template", .Str("/api/v1/queues/{queueParam}/pause")), ("trigger_dev.queue_param", .Str(req.queue_param.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("queueParam", distilled.to_value(req.queue_param))], [], [], []) }
     match move distilled.execute(op, to, call, { f => pause_queue_v1_match(f) }, { res, mode => distilled.json_body<QueueObject>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1940,6 +2006,7 @@ pub fn promote_deployment_v1(req: PromoteDeploymentV1Request) -> PromoteDeployme
     target.push("/promote")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "TriggerDev.PromoteDeploymentV1", method: "TriggerDev/PromoteDeploymentV1", system: "trigger-dev-api", attributes: [("url.template", .Str("/api/v1/deployments/{version}/promote")), ("trigger_dev.version", .Str(req.version.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("version", distilled.to_value(req.version))], [], [], []) }
     match move distilled.execute(op, to, call, { f => promote_deployment_v1_match(f) }, { res, mode => distilled.json_body<PromoteDeploymentV1Response>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1978,6 +2045,7 @@ pub fn replace_dashboard_v1(req: ReplaceDashboardV1Request) -> DashboardObject
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "TriggerDev.ReplaceDashboardV1", method: "TriggerDev/ReplaceDashboardV1", system: "trigger-dev-api", attributes: [("url.template", .Str("/api/v1/query/dashboards/{dashboardId}")), ("trigger_dev.dashboard_id", .Str(req.dashboard_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("dashboardId", distilled.to_value(req.dashboard_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => replace_dashboard_v1_match(f) }, { res, mode => distilled.json_body<DashboardObject>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2013,6 +2081,7 @@ pub fn replay_webhook_delivery_v1(req: ReplayWebhookDeliveryV1Request) -> Replay
     }
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "TriggerDev.ReplayWebhookDeliveryV1", method: "TriggerDev/ReplayWebhookDeliveryV1", system: "trigger-dev-api", attributes: [("url.template", .Str("/api/v1/webhooks/deliveries/{deliveryId}/replay")), ("trigger_dev.delivery_id", .Str(req.delivery_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("deliveryId", distilled.to_value(req.delivery_id)), ("targetId", distilled.told(req.target_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => replay_webhook_delivery_v1_match(f) }, { res, mode => distilled.json_body<ReplayWebhookDeliveryResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2048,6 +2117,7 @@ pub fn reset_concurrency_limit_v1(req: ResetConcurrencyLimitV1Request) -> ResetC
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "TriggerDev.ResetConcurrencyLimitV1", method: "TriggerDev/ResetConcurrencyLimitV1", system: "trigger-dev-api", attributes: [("url.template", .Str("/api/v1/concurrency-limits/{name}/reset")), ("trigger_dev.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => reset_concurrency_limit_v1_match(f) }, { res, mode => distilled.json_body<ResetConcurrencyLimitV1ResponseBody>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2082,6 +2152,7 @@ pub fn reset_queue_concurrency_v1(req: ResetQueueConcurrencyV1Request) -> QueueO
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "TriggerDev.ResetQueueConcurrencyV1", method: "TriggerDev/ResetQueueConcurrencyV1", system: "trigger-dev-api", attributes: [("url.template", .Str("/api/v1/queues/{queueParam}/concurrency/reset")), ("trigger_dev.queue_param", .Str(req.queue_param.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("queueParam", distilled.to_value(req.queue_param))], [], [], []) }
     match move distilled.execute(op, to, call, { f => reset_queue_concurrency_v1_match(f) }, { res, mode => distilled.json_body<QueueObject>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2114,6 +2185,7 @@ pub fn resolve_error_v1(req: ResolveErrorV1Request) -> ErrorObject
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "TriggerDev.ResolveErrorV1", method: "TriggerDev/ResolveErrorV1", system: "trigger-dev-api", attributes: [("url.template", .Str("/api/v1/errors/{errorId}/resolve")), ("trigger_dev.error_id", .Str(req.error_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("errorId", distilled.to_value(req.error_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => resolve_error_v1_match(f) }, { res, mode => distilled.json_body<ErrorObject>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2150,6 +2222,7 @@ pub fn rotate_webhook_endpoint_secret_v1(req: RotateWebhookEndpointSecretV1Reque
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "TriggerDev.RotateWebhookEndpointSecretV1", method: "TriggerDev/RotateWebhookEndpointSecretV1", system: "trigger-dev-api", attributes: [("url.template", .Str("/api/v1/webhooks/endpoints/{endpointId}/rotate-secret")), ("trigger_dev.endpoint_id", .Str(req.endpoint_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpointId", distilled.to_value(req.endpoint_id))], [], ["secret"], []) }
     match move distilled.execute(op, to, call, { f => rotate_webhook_endpoint_secret_v1_match(f) }, { res, mode => distilled.json_body<RotateWebhookEndpointSecretResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2200,6 +2273,7 @@ pub fn run_replay_v1(req: RunReplayV1Request) -> RunReplayV1Response
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "TriggerDev.RunReplayV1", method: "TriggerDev/RunReplayV1", system: "trigger-dev-api", attributes: [("url.template", .Str("/api/v1/runs/{runId}/replay")), ("trigger_dev.run_id", .Str(req.run_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("runId", distilled.to_value(req.run_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => run_replay_v1_match(f) }, { res, mode => distilled.json_body<RunReplayV1Response>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2234,6 +2308,7 @@ pub fn run_reschedule_v1(req: RunRescheduleV1Request) -> RunRescheduleV1Response
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "TriggerDev.RunRescheduleV1", method: "TriggerDev/RunRescheduleV1", system: "trigger-dev-api", attributes: [("url.template", .Str("/api/v1/runs/{runId}/reschedule")), ("trigger_dev.run_id", .Str(req.run_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("runId", distilled.to_value(req.run_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => run_reschedule_v1_match(f) }, { res, mode => distilled.json_body<RunRescheduleV1Response>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2272,6 +2347,7 @@ pub fn set_skew_protection_threshold_v1(req: SetSkewProtectionThresholdV1Request
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "TriggerDev.SetSkewProtectionThresholdV1", method: "TriggerDev/SetSkewProtectionThresholdV1", system: "trigger-dev-api", attributes: [("url.template", .Str("/api/v1/deployments/skew-protection-threshold"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => set_skew_protection_threshold_v1_match(f) }, { res, mode => distilled.json_body<SkewProtectionThresholdState>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2310,6 +2386,7 @@ pub fn set_webhook_endpoint_secret_v1(req: SetWebhookEndpointSecretV1Request) ->
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "TriggerDev.SetWebhookEndpointSecretV1", method: "TriggerDev/SetWebhookEndpointSecretV1", system: "trigger-dev-api", attributes: [("url.template", .Str("/api/v1/webhooks/endpoints/{endpointId}/secret")), ("trigger_dev.endpoint_id", .Str(req.endpoint_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpointId", distilled.to_value(req.endpoint_id))], ["secret"], [], []) }
     match move distilled.execute(op, to, call, { f => set_webhook_endpoint_secret_v1_match(f) }, { res, mode => distilled.json_body<SetWebhookEndpointSecretResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2344,6 +2421,7 @@ pub fn trigger_batch_task_by_id_v1(req: TriggerBatchTaskByIdV1Request) -> BatchT
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "TriggerDev.TriggerBatchTaskByIdV1", method: "TriggerDev/TriggerBatchTaskByIdV1", system: "trigger-dev-api", attributes: [("url.template", .Str("/api/v1/tasks/{taskIdentifier}/batch")), ("trigger_dev.task_identifier", .Str(req.task_identifier.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("taskIdentifier", distilled.to_value(req.task_identifier))], [], [], []) }
     match move distilled.execute(op, to, call, { f => trigger_batch_task_by_id_v1_match(f) }, { res, mode => distilled.json_body<BatchTriggerTaskResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2375,6 +2453,7 @@ pub fn trigger_batch_task_v1(req: TriggerBatchTaskV1Request) -> BatchTriggerTask
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "TriggerDev.TriggerBatchTaskV1", method: "TriggerDev/TriggerBatchTaskV1", system: "trigger-dev-api", attributes: [("url.template", .Str("/api/v1/tasks/batch"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => trigger_batch_task_v1_match(f) }, { res, mode => distilled.json_body<BatchTriggerTaskResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2409,6 +2488,7 @@ pub fn trigger_task_v1(req: TriggerTaskV1Request) -> TriggerTaskResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "TriggerDev.TriggerTaskV1", method: "TriggerDev/TriggerTaskV1", system: "trigger-dev-api", attributes: [("url.template", .Str("/api/v1/tasks/{taskIdentifier}/trigger")), ("trigger_dev.task_identifier", .Str(req.task_identifier.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("taskIdentifier", distilled.to_value(req.task_identifier))], [], [], []) }
     match move distilled.execute(op, to, call, { f => trigger_task_v1_match(f) }, { res, mode => distilled.json_body<TriggerTaskResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2434,6 +2514,7 @@ pub fn unresolve_error_v1(req: UnresolveErrorV1Request) -> ErrorObject
     target.push("/unresolve")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "TriggerDev.UnresolveErrorV1", method: "TriggerDev/UnresolveErrorV1", system: "trigger-dev-api", attributes: [("url.template", .Str("/api/v1/errors/{errorId}/unresolve")), ("trigger_dev.error_id", .Str(req.error_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("errorId", distilled.to_value(req.error_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => unresolve_error_v1_match(f) }, { res, mode => distilled.json_body<ErrorObject>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2466,6 +2547,7 @@ pub fn update_dashboard_v1(req: UpdateDashboardV1Request) -> DashboardObject
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "TriggerDev.UpdateDashboardV1", method: "TriggerDev/UpdateDashboardV1", system: "trigger-dev-api", attributes: [("url.template", .Str("/api/v1/query/dashboards/{dashboardId}")), ("trigger_dev.dashboard_id", .Str(req.dashboard_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("dashboardId", distilled.to_value(req.dashboard_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_dashboard_v1_match(f) }, { res, mode => distilled.json_body<DashboardObject>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2505,6 +2587,7 @@ pub fn update_dashboard_widget_v1(req: UpdateDashboardWidgetV1Request) -> Dashbo
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "TriggerDev.UpdateDashboardWidgetV1", method: "TriggerDev/UpdateDashboardWidgetV1", system: "trigger-dev-api", attributes: [("url.template", .Str("/api/v1/query/dashboards/{dashboardId}/widgets/{widgetId}")), ("trigger_dev.dashboard_id", .Str(req.dashboard_id.clone())), ("trigger_dev.widget_id", .Str(req.widget_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("dashboardId", distilled.to_value(req.dashboard_id)), ("widgetId", distilled.to_value(req.widget_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_dashboard_widget_v1_match(f) }, { res, mode => distilled.json_body<DashboardObject>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2547,6 +2630,7 @@ pub fn update_project_envvar_v1(req: UpdateProjectEnvvarV1Request) -> SucceedRes
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/api/v1/projects/{projectRef}/envvars/{env}/{name}")), ("trigger_dev.project_ref", .Str(req.project_ref.clone())), ("trigger_dev.name", .Str(req.name.clone()))]
     distilled.set_fact(mut facts, "trigger_dev.env", .Str(req.env.to_str()))
     let op = described(distilled.Operation { name: "TriggerDev.UpdateProjectEnvvarV1", method: "TriggerDev/UpdateProjectEnvvarV1", system: "trigger-dev-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("projectRef", distilled.to_value(req.project_ref)), ("env", distilled.to_value(req.env)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_project_envvar_v1_match(f) }, { res, mode => distilled.json_body<SucceedResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2581,6 +2665,7 @@ pub fn update_run_metadata_v1(req: UpdateRunMetadataV1Request) -> UpdateRunMetad
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "TriggerDev.UpdateRunMetadataV1", method: "TriggerDev/UpdateRunMetadataV1", system: "trigger-dev-api", attributes: [("url.template", .Str("/api/v1/runs/{runId}/metadata")), ("trigger_dev.run_id", .Str(req.run_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("runId", distilled.to_value(req.run_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_run_metadata_v1_match(f) }, { res, mode => distilled.json_body<UpdateRunMetadataV1Response>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2617,6 +2702,7 @@ pub fn update_schedule_v1(req: UpdateScheduleV1Request) -> ScheduleObject
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "TriggerDev.UpdateScheduleV1", method: "TriggerDev/UpdateScheduleV1", system: "trigger-dev-api", attributes: [("url.template", .Str("/api/v1/schedules/{schedule_id}")), ("trigger_dev.schedule_id", .Str(req.schedule_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("schedule_id", distilled.to_value(req.schedule_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_schedule_v1_match(f) }, { res, mode => distilled.json_body<ScheduleObject>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2655,6 +2741,7 @@ pub fn update_session_v1(req: UpdateSessionV1Request) -> SessionObject
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "TriggerDev.UpdateSessionV1", method: "TriggerDev/UpdateSessionV1", system: "trigger-dev-api", attributes: [("url.template", .Str("/api/v1/sessions/{session}")), ("trigger_dev.session", .Str(req.session.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("session", distilled.to_value(req.session))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_session_v1_match(f) }, { res, mode => distilled.json_body<SessionObject>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2696,6 +2783,7 @@ pub fn upload_project_envvars_v1(req: UploadProjectEnvvarsV1Request) -> SucceedR
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/api/v1/projects/{projectRef}/envvars/{env}/import")), ("trigger_dev.project_ref", .Str(req.project_ref.clone()))]
     distilled.set_fact(mut facts, "trigger_dev.env", .Str(req.env.to_str()))
     let op = described(distilled.Operation { name: "TriggerDev.UploadProjectEnvvarsV1", method: "TriggerDev/UploadProjectEnvvarsV1", system: "trigger-dev-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("projectRef", distilled.to_value(req.project_ref)), ("env", distilled.to_value(req.env))], [], [], []) }
     match move distilled.execute(op, to, call, { f => upload_project_envvars_v1_match(f) }, { res, mode => distilled.json_body<SucceedResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

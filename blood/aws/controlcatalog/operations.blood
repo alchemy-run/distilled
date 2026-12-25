@@ -44,6 +44,7 @@ pub fn get_control(req: GetControlRequest) -> GetControlResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ControlCatalog.GetControl", method: "ControlCatalog/GetControl", system: "aws-api", attributes: [("url.template", .Str("/get-control"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_control_match(f) }, { res, mode => distilled.json_body<GetControlResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -92,6 +93,7 @@ pub fn list_common_controls(req: ListCommonControlsRequest) -> ListCommonControl
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ControlCatalog.ListCommonControls", method: "ControlCatalog/ListCommonControls", system: "aws-api", attributes: [("url.template", .Str("/common-controls"))] })
+    if distilled.Telemetry.verbose() { op.tell([("maxResults", distilled.told(req.max_results)), ("nextToken", distilled.told(req.next_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_common_controls_match(f) }, { res, mode => distilled.json_body<ListCommonControlsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -173,6 +175,7 @@ pub fn list_control_mappings(req: ListControlMappingsRequest) -> ListControlMapp
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ControlCatalog.ListControlMappings", method: "ControlCatalog/ListControlMappings", system: "aws-api", attributes: [("url.template", .Str("/list-control-mappings"))] })
+    if distilled.Telemetry.verbose() { op.tell([("nextToken", distilled.told(req.next_token)), ("maxResults", distilled.told(req.max_results))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_control_mappings_match(f) }, { res, mode => distilled.json_body<ListControlMappingsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -255,6 +258,7 @@ pub fn list_controls(req: ListControlsRequest) -> ListControlsResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ControlCatalog.ListControls", method: "ControlCatalog/ListControls", system: "aws-api", attributes: [("url.template", .Str("/list-controls"))] })
+    if distilled.Telemetry.verbose() { op.tell([("nextToken", distilled.told(req.next_token)), ("maxResults", distilled.told(req.max_results))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_controls_match(f) }, { res, mode => distilled.json_body<ListControlsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -328,6 +332,7 @@ pub fn list_domains(req: ListDomainsRequest) -> ListDomainsResponse
     }
     let call = distilled.Call { method: http.Method.Post, target, accept: "" }
     let op = described(distilled.Operation { name: "ControlCatalog.ListDomains", method: "ControlCatalog/ListDomains", system: "aws-api", attributes: [("url.template", .Str("/domains"))] })
+    if distilled.Telemetry.verbose() { op.tell([("maxResults", distilled.told(req.max_results)), ("nextToken", distilled.told(req.next_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_domains_match(f) }, { res, mode => distilled.json_body<ListDomainsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -409,6 +414,7 @@ pub fn list_objectives(req: ListObjectivesRequest) -> ListObjectivesResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ControlCatalog.ListObjectives", method: "ControlCatalog/ListObjectives", system: "aws-api", attributes: [("url.template", .Str("/objectives"))] })
+    if distilled.Telemetry.verbose() { op.tell([("maxResults", distilled.told(req.max_results)), ("nextToken", distilled.told(req.next_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_objectives_match(f) }, { res, mode => distilled.json_body<ListObjectivesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

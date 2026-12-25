@@ -42,6 +42,7 @@ pub fn configure_logs(req: ConfigureLogsRequest) -> ConfigureLogsResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "MediaPackage.ConfigureLogs", method: "MediaPackage/ConfigureLogs", system: "aws-api", attributes: [("url.template", .Str("/channels/{Id}/configure_logs"))] })
+    if distilled.Telemetry.verbose() { op.tell([("Id", distilled.to_value(req.id))], [], ["password", "username"], []) }
     match move distilled.execute(op, to, call, { f => configure_logs_match(f) }, { res, mode => distilled.json_body<ConfigureLogsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -89,6 +90,7 @@ pub fn create_channel(req: CreateChannelRequest) -> CreateChannelResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "MediaPackage.CreateChannel", method: "MediaPackage/CreateChannel", system: "aws-api", attributes: [("url.template", .Str("/channels"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], ["password", "username"], []) }
     match move distilled.execute(op, to, call, { f => create_channel_match(f) }, { res, mode => distilled.json_body<CreateChannelResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -138,6 +140,7 @@ pub fn create_harvest_job(req: CreateHarvestJobRequest) -> CreateHarvestJobRespo
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "MediaPackage.CreateHarvestJob", method: "MediaPackage/CreateHarvestJob", system: "aws-api", attributes: [("url.template", .Str("/harvest_jobs"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_harvest_job_match(f) }, { res, mode => distilled.json_body<CreateHarvestJobResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -196,6 +199,7 @@ pub fn create_origin_endpoint(req: CreateOriginEndpointRequest) -> CreateOriginE
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "MediaPackage.CreateOriginEndpoint", method: "MediaPackage/CreateOriginEndpoint", system: "aws-api", attributes: [("url.template", .Str("/origin_endpoints"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_origin_endpoint_match(f) }, { res, mode => distilled.json_body<CreateOriginEndpointResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -236,6 +240,7 @@ pub fn delete_channel(req: DeleteChannelRequest) -> ()
     distilled.push_label(mut target, "Id", req.id)?
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "MediaPackage.DeleteChannel", method: "MediaPackage/DeleteChannel", system: "aws-api", attributes: [("url.template", .Str("/channels/{Id}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("Id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_channel_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -276,6 +281,7 @@ pub fn delete_origin_endpoint(req: DeleteOriginEndpointRequest) -> ()
     distilled.push_label(mut target, "Id", req.id)?
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "MediaPackage.DeleteOriginEndpoint", method: "MediaPackage/DeleteOriginEndpoint", system: "aws-api", attributes: [("url.template", .Str("/origin_endpoints/{Id}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("Id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_origin_endpoint_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -316,6 +322,7 @@ pub fn describe_channel(req: DescribeChannelRequest) -> DescribeChannelResponse
     distilled.push_label(mut target, "Id", req.id)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "MediaPackage.DescribeChannel", method: "MediaPackage/DescribeChannel", system: "aws-api", attributes: [("url.template", .Str("/channels/{Id}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("Id", distilled.to_value(req.id))], [], ["password", "username"], []) }
     match move distilled.execute(op, to, call, { f => describe_channel_match(f) }, { res, mode => distilled.json_body<DescribeChannelResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -356,6 +363,7 @@ pub fn describe_harvest_job(req: DescribeHarvestJobRequest) -> DescribeHarvestJo
     distilled.push_label(mut target, "Id", req.id)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "MediaPackage.DescribeHarvestJob", method: "MediaPackage/DescribeHarvestJob", system: "aws-api", attributes: [("url.template", .Str("/harvest_jobs/{Id}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("Id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_harvest_job_match(f) }, { res, mode => distilled.json_body<DescribeHarvestJobResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -396,6 +404,7 @@ pub fn describe_origin_endpoint(req: DescribeOriginEndpointRequest) -> DescribeO
     distilled.push_label(mut target, "Id", req.id)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "MediaPackage.DescribeOriginEndpoint", method: "MediaPackage/DescribeOriginEndpoint", system: "aws-api", attributes: [("url.template", .Str("/origin_endpoints/{Id}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("Id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_origin_endpoint_match(f) }, { res, mode => distilled.json_body<DescribeOriginEndpointResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -441,6 +450,7 @@ pub fn list_channels(req: ListChannelsRequest) -> ListChannelsResponse
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "MediaPackage.ListChannels", method: "MediaPackage/ListChannels", system: "aws-api", attributes: [("url.template", .Str("/channels"))] })
+    if distilled.Telemetry.verbose() { op.tell([("maxResults", distilled.told(req.max_results)), ("nextToken", distilled.told(req.next_token))], [], ["password", "username"], []) }
     match move distilled.execute(op, to, call, { f => list_channels_match(f) }, { res, mode => distilled.json_body<ListChannelsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -526,6 +536,7 @@ pub fn list_harvest_jobs(req: ListHarvestJobsRequest) -> ListHarvestJobsResponse
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "MediaPackage.ListHarvestJobs", method: "MediaPackage/ListHarvestJobs", system: "aws-api", attributes: [("url.template", .Str("/harvest_jobs"))] })
+    if distilled.Telemetry.verbose() { op.tell([("includeChannelId", distilled.told(req.include_channel_id)), ("includeStatus", distilled.told(req.include_status)), ("maxResults", distilled.told(req.max_results)), ("nextToken", distilled.told(req.next_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_harvest_jobs_match(f) }, { res, mode => distilled.json_body<ListHarvestJobsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -608,6 +619,7 @@ pub fn list_origin_endpoints(req: ListOriginEndpointsRequest) -> ListOriginEndpo
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "MediaPackage.ListOriginEndpoints", method: "MediaPackage/ListOriginEndpoints", system: "aws-api", attributes: [("url.template", .Str("/origin_endpoints"))] })
+    if distilled.Telemetry.verbose() { op.tell([("channelId", distilled.told(req.channel_id)), ("maxResults", distilled.told(req.max_results)), ("nextToken", distilled.told(req.next_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_origin_endpoints_match(f) }, { res, mode => distilled.json_body<ListOriginEndpointsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -664,6 +676,7 @@ pub fn list_tags_for_resource(req: ListTagsForResourceRequest) -> ListTagsForRes
     distilled.push_label(mut target, "ResourceArn", req.resource_arn)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "MediaPackage.ListTagsForResource", method: "MediaPackage/ListTagsForResource", system: "aws-api", attributes: [("url.template", .Str("/tags/{ResourceArn}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("ResourceArn", distilled.to_value(req.resource_arn))], [], [], []) }
     match move distilled.execute(op, to, call, { f => aws.api_match(f) }, { res, mode => distilled.json_body<ListTagsForResourceResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail aws.api_error(found.id, failure)
@@ -698,6 +711,7 @@ pub fn rotate_channel_credentials(req: RotateChannelCredentialsRequest) -> Rotat
     target.push("/credentials")
     let call = distilled.Call { method: http.Method.Put, target, accept: "" }
     let op = described(distilled.Operation { name: "MediaPackage.RotateChannelCredentials", method: "MediaPackage/RotateChannelCredentials", system: "aws-api", attributes: [("url.template", .Str("/channels/{Id}/credentials"))] })
+    if distilled.Telemetry.verbose() { op.tell([("Id", distilled.to_value(req.id))], [], ["password", "username"], []) }
     match move distilled.execute(op, to, call, { f => rotate_channel_credentials_match(f) }, { res, mode => distilled.json_body<RotateChannelCredentialsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -741,6 +755,7 @@ pub fn rotate_ingest_endpoint_credentials(req: RotateIngestEndpointCredentialsRe
     target.push("/credentials")
     let call = distilled.Call { method: http.Method.Put, target, accept: "" }
     let op = described(distilled.Operation { name: "MediaPackage.RotateIngestEndpointCredentials", method: "MediaPackage/RotateIngestEndpointCredentials", system: "aws-api", attributes: [("url.template", .Str("/channels/{Id}/ingest_endpoints/{IngestEndpointId}/credentials"))] })
+    if distilled.Telemetry.verbose() { op.tell([("Id", distilled.to_value(req.id)), ("IngestEndpointId", distilled.to_value(req.ingest_endpoint_id))], [], ["password", "username"], []) }
     match move distilled.execute(op, to, call, { f => rotate_ingest_endpoint_credentials_match(f) }, { res, mode => distilled.json_body<RotateIngestEndpointCredentialsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -769,6 +784,7 @@ pub fn tag_resource(req: TagResourceRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "MediaPackage.TagResource", method: "MediaPackage/TagResource", system: "aws-api", attributes: [("url.template", .Str("/tags/{ResourceArn}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("ResourceArn", distilled.to_value(req.resource_arn))], [], [], []) }
     match move distilled.execute(op, to, call, { f => aws.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail aws.api_error(found.id, failure)
@@ -784,6 +800,7 @@ pub fn untag_resource(req: UntagResourceRequest) -> ()
     for item in req.tag_keys { distilled.push_query(mut target, "tagKeys", item) }
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "MediaPackage.UntagResource", method: "MediaPackage/UntagResource", system: "aws-api", attributes: [("url.template", .Str("/tags/{ResourceArn}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("ResourceArn", distilled.to_value(req.resource_arn)), ("tagKeys", distilled.to_value(req.tag_keys))], [], [], []) }
     match move distilled.execute(op, to, call, { f => aws.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail aws.api_error(found.id, failure)
@@ -822,6 +839,7 @@ pub fn update_channel(req: UpdateChannelRequest) -> UpdateChannelResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "MediaPackage.UpdateChannel", method: "MediaPackage/UpdateChannel", system: "aws-api", attributes: [("url.template", .Str("/channels/{Id}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("Id", distilled.to_value(req.id))], [], ["password", "username"], []) }
     match move distilled.execute(op, to, call, { f => update_channel_match(f) }, { res, mode => distilled.json_body<UpdateChannelResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -878,6 +896,7 @@ pub fn update_origin_endpoint(req: UpdateOriginEndpointRequest) -> UpdateOriginE
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "MediaPackage.UpdateOriginEndpoint", method: "MediaPackage/UpdateOriginEndpoint", system: "aws-api", attributes: [("url.template", .Str("/origin_endpoints/{Id}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("Id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_origin_endpoint_match(f) }, { res, mode => distilled.json_body<UpdateOriginEndpointResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

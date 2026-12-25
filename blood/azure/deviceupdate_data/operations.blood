@@ -23,6 +23,7 @@ pub fn delete_device_management_deployment(req: DeleteDeviceManagementDeployment
     distilled.push_query(mut target, "api-version", "2026-06-01")
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "DeviceupdateData.DeleteDeviceManagementDeployment", method: "DeviceupdateData/DeleteDeviceManagementDeployment", system: "azure-api", attributes: [("url.template", .Str("/deviceUpdate/{instanceId+}/management/groups/{groupId}/deployments/{deploymentId}")), ("azure.instance_id", .Str(req.instance_id.clone())), ("azure.group_id", .Str(req.group_id.clone())), ("azure.deployment_id", .Str(req.deployment_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("instanceId", distilled.to_value(req.instance_id)), ("groupId", distilled.to_value(req.group_id)), ("deploymentId", distilled.to_value(req.deployment_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -47,6 +48,7 @@ pub fn delete_device_management_deployment_for_device_class_subgroup(req: Delete
     distilled.push_query(mut target, "api-version", "2026-06-01")
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "DeviceupdateData.DeleteDeviceManagementDeploymentForDeviceClassSubgroup", method: "DeviceupdateData/DeleteDeviceManagementDeploymentForDeviceClassSubgroup", system: "azure-api", attributes: [("url.template", .Str("/deviceUpdate/{instanceId+}/management/groups/{groupId}/deviceClassSubgroups/{deviceClassId}/deployments/{deploymentId}")), ("azure.instance_id", .Str(req.instance_id.clone())), ("azure.group_id", .Str(req.group_id.clone())), ("azure.device_class_id", .Str(req.device_class_id.clone())), ("azure.deployment_id", .Str(req.deployment_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("instanceId", distilled.to_value(req.instance_id)), ("groupId", distilled.to_value(req.group_id)), ("deviceClassId", distilled.to_value(req.device_class_id)), ("deploymentId", distilled.to_value(req.deployment_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -72,6 +74,7 @@ pub fn delete_device_management_device_class(req: DeleteDeviceManagementDeviceCl
     distilled.push_query(mut target, "api-version", "2026-06-01")
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "DeviceupdateData.DeleteDeviceManagementDeviceClass", method: "DeviceupdateData/DeleteDeviceManagementDeviceClass", system: "azure-api", attributes: [("url.template", .Str("/deviceUpdate/{instanceId+}/management/deviceClasses/{deviceClassId}")), ("azure.instance_id", .Str(req.instance_id.clone())), ("azure.device_class_id", .Str(req.device_class_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("instanceId", distilled.to_value(req.instance_id)), ("deviceClassId", distilled.to_value(req.device_class_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -99,6 +102,7 @@ pub fn delete_device_management_device_class_subgroup(req: DeleteDeviceManagemen
     distilled.push_query(mut target, "api-version", "2026-06-01")
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "DeviceupdateData.DeleteDeviceManagementDeviceClassSubgroup", method: "DeviceupdateData/DeleteDeviceManagementDeviceClassSubgroup", system: "azure-api", attributes: [("url.template", .Str("/deviceUpdate/{instanceId+}/management/groups/{groupId}/deviceClassSubgroups/{deviceClassId}")), ("azure.instance_id", .Str(req.instance_id.clone())), ("azure.group_id", .Str(req.group_id.clone())), ("azure.device_class_id", .Str(req.device_class_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("instanceId", distilled.to_value(req.instance_id)), ("groupId", distilled.to_value(req.group_id)), ("deviceClassId", distilled.to_value(req.device_class_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -124,6 +128,7 @@ pub fn delete_device_management_group(req: DeleteDeviceManagementGroupRequest) -
     distilled.push_query(mut target, "api-version", "2026-06-01")
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "DeviceupdateData.DeleteDeviceManagementGroup", method: "DeviceupdateData/DeleteDeviceManagementGroup", system: "azure-api", attributes: [("url.template", .Str("/deviceUpdate/{instanceId+}/management/groups/{groupId}")), ("azure.instance_id", .Str(req.instance_id.clone())), ("azure.group_id", .Str(req.group_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("instanceId", distilled.to_value(req.instance_id)), ("groupId", distilled.to_value(req.group_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -159,6 +164,7 @@ pub fn device_management_create_or_update_deployment(req: DeviceManagementCreate
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "DeviceupdateData.DeviceManagementCreateOrUpdateDeployment", method: "DeviceupdateData/DeviceManagementCreateOrUpdateDeployment", system: "azure-api", attributes: [("url.template", .Str("/deviceUpdate/{instanceId+}/management/groups/{groupId}/deployments/{deploymentId}")), ("azure.instance_id", .Str(req.instance_id.clone())), ("azure.group_id", .Str(req.group_id.clone())), ("azure.deployment_id", .Str(req.deployment_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("instanceId", distilled.to_value(req.instance_id)), ("groupId", distilled.to_value(req.group_id)), ("deploymentId", distilled.to_value(req.deployment_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<Deployment>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -184,6 +190,7 @@ pub fn device_management_get_device_class_subgroup_update_compliance(req: Device
     distilled.push_query(mut target, "api-version", "2026-06-01")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "DeviceupdateData.DeviceManagementGetDeviceClassSubgroupUpdateCompliance", method: "DeviceupdateData/DeviceManagementGetDeviceClassSubgroupUpdateCompliance", system: "azure-api", attributes: [("url.template", .Str("/deviceUpdate/{instanceId+}/management/groups/{groupId}/deviceClassSubgroups/{deviceClassId}/updateCompliance")), ("azure.instance_id", .Str(req.instance_id.clone())), ("azure.group_id", .Str(req.group_id.clone())), ("azure.device_class_id", .Str(req.device_class_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("instanceId", distilled.to_value(req.instance_id)), ("groupId", distilled.to_value(req.group_id)), ("deviceClassId", distilled.to_value(req.device_class_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<UpdateCompliance>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -204,6 +211,7 @@ pub fn device_management_get_update_compliance(req: DeviceManagementGetUpdateCom
     distilled.push_query(mut target, "api-version", "2026-06-01")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "DeviceupdateData.DeviceManagementGetUpdateCompliance", method: "DeviceupdateData/DeviceManagementGetUpdateCompliance", system: "azure-api", attributes: [("url.template", .Str("/deviceUpdate/{instanceId+}/management/updateCompliance")), ("azure.instance_id", .Str(req.instance_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("instanceId", distilled.to_value(req.instance_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<UpdateCompliance>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -226,6 +234,7 @@ pub fn device_management_get_update_compliance_for_group(req: DeviceManagementGe
     distilled.push_query(mut target, "api-version", "2026-06-01")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "DeviceupdateData.DeviceManagementGetUpdateComplianceForGroup", method: "DeviceupdateData/DeviceManagementGetUpdateComplianceForGroup", system: "azure-api", attributes: [("url.template", .Str("/deviceUpdate/{instanceId+}/management/groups/{groupId}/updateCompliance")), ("azure.instance_id", .Str(req.instance_id.clone())), ("azure.group_id", .Str(req.group_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("instanceId", distilled.to_value(req.instance_id)), ("groupId", distilled.to_value(req.group_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<UpdateCompliance>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -257,6 +266,7 @@ pub fn device_update_delete_update(req: DeviceUpdateDeleteUpdateRequest) -> Devi
     distilled.push_query(mut target, "api-version", "2026-06-01")
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "DeviceupdateData.DeviceUpdateDeleteUpdate", method: "DeviceupdateData/DeviceUpdateDeleteUpdate", system: "azure-api", attributes: [("url.template", .Str("/deviceUpdate/{instanceId+}/updates/providers/{provider}/names/{name}/versions/{version}")), ("azure.instance_id", .Str(req.instance_id.clone())), ("azure.provider", .Str(req.provider.clone())), ("azure.name", .Str(req.name.clone())), ("azure.version", .Str(req.version.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("instanceId", distilled.to_value(req.instance_id)), ("provider", distilled.to_value(req.provider)), ("name", distilled.to_value(req.name)), ("version", distilled.to_value(req.version))], [], [], [("Operation-Location", "operation-location")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => device_update_delete_update_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -285,6 +295,7 @@ pub fn device_update_get_update(req: DeviceUpdateGetUpdateRequest) -> Update
     }
     let call = distilled.Call { method: http.Method.Get, target, headers }
     let op = described(distilled.Operation { name: "DeviceupdateData.DeviceUpdateGetUpdate", method: "DeviceupdateData/DeviceUpdateGetUpdate", system: "azure-api", attributes: [("url.template", .Str("/deviceUpdate/{instanceId+}/updates/providers/{provider}/names/{name}/versions/{version}")), ("azure.instance_id", .Str(req.instance_id.clone())), ("azure.provider", .Str(req.provider.clone())), ("azure.name", .Str(req.name.clone())), ("azure.version", .Str(req.version.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("instanceId", distilled.to_value(req.instance_id)), ("provider", distilled.to_value(req.provider)), ("name", distilled.to_value(req.name)), ("version", distilled.to_value(req.version)), ("If-None-Match", distilled.told(req.if_none_match))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<Update>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -315,6 +326,7 @@ pub fn device_update_import_update(req: DeviceUpdateImportUpdateRequest) -> Devi
     let content = if data.len() == 0 { http.ClientBody.Json { data: "{}" } } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "DeviceupdateData.DeviceUpdateImportUpdate", method: "DeviceupdateData/DeviceUpdateImportUpdate", system: "azure-api", attributes: [("url.template", .Str("/deviceUpdate/{instanceId+}/updates:import")), ("azure.instance_id", .Str(req.instance_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("instanceId", distilled.to_value(req.instance_id))], [], [], [("Operation-Location", "operation-location")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => device_update_import_update_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -339,6 +351,7 @@ pub fn get_device_management_best_updates_for_device_class_subgroup(req: GetDevi
     distilled.push_query(mut target, "api-version", "2026-06-01")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "DeviceupdateData.GetDeviceManagementBestUpdatesForDeviceClassSubgroup", method: "DeviceupdateData/GetDeviceManagementBestUpdatesForDeviceClassSubgroup", system: "azure-api", attributes: [("url.template", .Str("/deviceUpdate/{instanceId+}/management/groups/{groupId}/deviceClassSubgroups/{deviceClassId}/bestUpdates")), ("azure.instance_id", .Str(req.instance_id.clone())), ("azure.group_id", .Str(req.group_id.clone())), ("azure.device_class_id", .Str(req.device_class_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("instanceId", distilled.to_value(req.instance_id)), ("groupId", distilled.to_value(req.group_id)), ("deviceClassId", distilled.to_value(req.device_class_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<DeviceClassSubgroupUpdatableDevices>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -361,6 +374,7 @@ pub fn get_device_management_deployment(req: GetDeviceManagementDeploymentReques
     distilled.push_query(mut target, "api-version", "2026-06-01")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "DeviceupdateData.GetDeviceManagementDeployment", method: "DeviceupdateData/GetDeviceManagementDeployment", system: "azure-api", attributes: [("url.template", .Str("/deviceUpdate/{instanceId+}/management/groups/{groupId}/deployments/{deploymentId}")), ("azure.instance_id", .Str(req.instance_id.clone())), ("azure.group_id", .Str(req.group_id.clone())), ("azure.deployment_id", .Str(req.deployment_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("instanceId", distilled.to_value(req.instance_id)), ("groupId", distilled.to_value(req.group_id)), ("deploymentId", distilled.to_value(req.deployment_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<Deployment>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -385,6 +399,7 @@ pub fn get_device_management_deployment_for_device_class_subgroup(req: GetDevice
     distilled.push_query(mut target, "api-version", "2026-06-01")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "DeviceupdateData.GetDeviceManagementDeploymentForDeviceClassSubgroup", method: "DeviceupdateData/GetDeviceManagementDeploymentForDeviceClassSubgroup", system: "azure-api", attributes: [("url.template", .Str("/deviceUpdate/{instanceId+}/management/groups/{groupId}/deviceClassSubgroups/{deviceClassId}/deployments/{deploymentId}")), ("azure.instance_id", .Str(req.instance_id.clone())), ("azure.group_id", .Str(req.group_id.clone())), ("azure.device_class_id", .Str(req.device_class_id.clone())), ("azure.deployment_id", .Str(req.deployment_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("instanceId", distilled.to_value(req.instance_id)), ("groupId", distilled.to_value(req.group_id)), ("deviceClassId", distilled.to_value(req.device_class_id)), ("deploymentId", distilled.to_value(req.deployment_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<Deployment>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -409,6 +424,7 @@ pub fn get_device_management_deployment_status(req: GetDeviceManagementDeploymen
     distilled.push_query(mut target, "api-version", "2026-06-01")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "DeviceupdateData.GetDeviceManagementDeploymentStatus", method: "DeviceupdateData/GetDeviceManagementDeploymentStatus", system: "azure-api", attributes: [("url.template", .Str("/deviceUpdate/{instanceId+}/management/groups/{groupId}/deployments/{deploymentId}/status")), ("azure.instance_id", .Str(req.instance_id.clone())), ("azure.group_id", .Str(req.group_id.clone())), ("azure.deployment_id", .Str(req.deployment_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("instanceId", distilled.to_value(req.instance_id)), ("groupId", distilled.to_value(req.group_id)), ("deploymentId", distilled.to_value(req.deployment_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<DeploymentStatus>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -430,6 +446,7 @@ pub fn get_device_management_device(req: GetDeviceManagementDeviceRequest) -> De
     distilled.push_query(mut target, "api-version", "2026-06-01")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "DeviceupdateData.GetDeviceManagementDevice", method: "DeviceupdateData/GetDeviceManagementDevice", system: "azure-api", attributes: [("url.template", .Str("/deviceUpdate/{instanceId+}/management/devices/{deviceId}")), ("azure.instance_id", .Str(req.instance_id.clone())), ("azure.device_id", .Str(req.device_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("instanceId", distilled.to_value(req.instance_id)), ("deviceId", distilled.to_value(req.device_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<Device>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -450,6 +467,7 @@ pub fn get_device_management_device_class(req: GetDeviceManagementDeviceClassReq
     distilled.push_query(mut target, "api-version", "2026-06-01")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "DeviceupdateData.GetDeviceManagementDeviceClass", method: "DeviceupdateData/GetDeviceManagementDeviceClass", system: "azure-api", attributes: [("url.template", .Str("/deviceUpdate/{instanceId+}/management/deviceClasses/{deviceClassId}")), ("azure.instance_id", .Str(req.instance_id.clone())), ("azure.device_class_id", .Str(req.device_class_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("instanceId", distilled.to_value(req.instance_id)), ("deviceClassId", distilled.to_value(req.device_class_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<DeviceClass>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -474,6 +492,7 @@ pub fn get_device_management_device_class_subgroup(req: GetDeviceManagementDevic
     distilled.push_query(mut target, "api-version", "2026-06-01")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "DeviceupdateData.GetDeviceManagementDeviceClassSubgroup", method: "DeviceupdateData/GetDeviceManagementDeviceClassSubgroup", system: "azure-api", attributes: [("url.template", .Str("/deviceUpdate/{instanceId+}/management/groups/{groupId}/deviceClassSubgroups/{deviceClassId}")), ("azure.instance_id", .Str(req.instance_id.clone())), ("azure.group_id", .Str(req.group_id.clone())), ("azure.device_class_id", .Str(req.device_class_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("instanceId", distilled.to_value(req.instance_id)), ("groupId", distilled.to_value(req.group_id)), ("deviceClassId", distilled.to_value(req.device_class_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<DeviceClassSubgroup>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -500,6 +519,7 @@ pub fn get_device_management_device_class_subgroup_deployment_status(req: GetDev
     distilled.push_query(mut target, "api-version", "2026-06-01")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "DeviceupdateData.GetDeviceManagementDeviceClassSubgroupDeploymentStatus", method: "DeviceupdateData/GetDeviceManagementDeviceClassSubgroupDeploymentStatus", system: "azure-api", attributes: [("url.template", .Str("/deviceUpdate/{instanceId+}/management/groups/{groupId}/deviceClassSubgroups/{deviceClassId}/deployments/{deploymentId}/status")), ("azure.instance_id", .Str(req.instance_id.clone())), ("azure.group_id", .Str(req.group_id.clone())), ("azure.device_class_id", .Str(req.device_class_id.clone())), ("azure.deployment_id", .Str(req.deployment_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("instanceId", distilled.to_value(req.instance_id)), ("groupId", distilled.to_value(req.group_id)), ("deviceClassId", distilled.to_value(req.device_class_id)), ("deploymentId", distilled.to_value(req.deployment_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<DeviceClassSubgroupDeploymentStatus>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -523,6 +543,7 @@ pub fn get_device_management_device_module(req: GetDeviceManagementDeviceModuleR
     distilled.push_query(mut target, "api-version", "2026-06-01")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "DeviceupdateData.GetDeviceManagementDeviceModule", method: "DeviceupdateData/GetDeviceManagementDeviceModule", system: "azure-api", attributes: [("url.template", .Str("/deviceUpdate/{instanceId+}/management/devices/{deviceId}/modules/{moduleId}")), ("azure.instance_id", .Str(req.instance_id.clone())), ("azure.device_id", .Str(req.device_id.clone())), ("azure.module_id", .Str(req.module_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("instanceId", distilled.to_value(req.instance_id)), ("deviceId", distilled.to_value(req.device_id)), ("moduleId", distilled.to_value(req.module_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<Device>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -543,6 +564,7 @@ pub fn get_device_management_group(req: GetDeviceManagementGroupRequest) -> Grou
     distilled.push_query(mut target, "api-version", "2026-06-01")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "DeviceupdateData.GetDeviceManagementGroup", method: "DeviceupdateData/GetDeviceManagementGroup", system: "azure-api", attributes: [("url.template", .Str("/deviceUpdate/{instanceId+}/management/groups/{groupId}")), ("azure.instance_id", .Str(req.instance_id.clone())), ("azure.group_id", .Str(req.group_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("instanceId", distilled.to_value(req.instance_id)), ("groupId", distilled.to_value(req.group_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<Group>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -563,6 +585,7 @@ pub fn get_device_management_log_collection(req: GetDeviceManagementLogCollectio
     distilled.push_query(mut target, "api-version", "2026-06-01")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "DeviceupdateData.GetDeviceManagementLogCollection", method: "DeviceupdateData/GetDeviceManagementLogCollection", system: "azure-api", attributes: [("url.template", .Str("/deviceUpdate/{instanceId+}/management/deviceDiagnostics/logCollections/{operationId}")), ("azure.instance_id", .Str(req.instance_id.clone())), ("azure.operation_id", .Str(req.operation_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("instanceId", distilled.to_value(req.instance_id)), ("operationId", distilled.to_value(req.operation_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<LogCollection>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -584,6 +607,7 @@ pub fn get_device_management_log_collection_detailed_status(req: GetDeviceManage
     distilled.push_query(mut target, "api-version", "2026-06-01")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "DeviceupdateData.GetDeviceManagementLogCollectionDetailedStatus", method: "DeviceupdateData/GetDeviceManagementLogCollectionDetailedStatus", system: "azure-api", attributes: [("url.template", .Str("/deviceUpdate/{instanceId+}/management/deviceDiagnostics/logCollections/{operationId}/detailedStatus")), ("azure.instance_id", .Str(req.instance_id.clone())), ("azure.operation_id", .Str(req.operation_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("instanceId", distilled.to_value(req.instance_id)), ("operationId", distilled.to_value(req.operation_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<LogCollectionOperationDetailedStatus>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -615,6 +639,7 @@ pub fn get_device_management_operation_status(req: GetDeviceManagementOperationS
     }
     let call = distilled.Call { method: http.Method.Get, target, headers }
     let op = described(distilled.Operation { name: "DeviceupdateData.GetDeviceManagementOperationStatus", method: "DeviceupdateData/GetDeviceManagementOperationStatus", system: "azure-api", attributes: [("url.template", .Str("/deviceUpdate/{instanceId+}/management/operations/{operationId}")), ("azure.instance_id", .Str(req.instance_id.clone())), ("azure.operation_id", .Str(req.operation_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("instanceId", distilled.to_value(req.instance_id)), ("operationId", distilled.to_value(req.operation_id)), ("If-None-Match", distilled.told(req.if_none_match))], [], [], [("Retry-After", "retry-after")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => get_device_management_operation_status_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -645,6 +670,7 @@ pub fn get_device_update_file(req: GetDeviceUpdateFileRequest) -> GetDeviceUpdat
     }
     let call = distilled.Call { method: http.Method.Get, target, headers }
     let op = described(distilled.Operation { name: "DeviceupdateData.GetDeviceUpdateFile", method: "DeviceupdateData/GetDeviceUpdateFile", system: "azure-api", attributes: [("url.template", .Str("/deviceUpdate/{instanceId+}/updates/providers/{provider}/names/{name}/versions/{version}/files/{fileId}")), ("azure.instance_id", .Str(req.instance_id.clone())), ("azure.provider", .Str(req.provider.clone())), ("azure.name", .Str(req.name.clone())), ("azure.version", .Str(req.version.clone())), ("azure.file_id", .Str(req.file_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("instanceId", distilled.to_value(req.instance_id)), ("provider", distilled.to_value(req.provider)), ("name", distilled.to_value(req.name)), ("version", distilled.to_value(req.version)), ("fileId", distilled.to_value(req.file_id)), ("If-None-Match", distilled.told(req.if_none_match))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<GetDeviceUpdateFileResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -676,6 +702,7 @@ pub fn get_device_update_operation_status(req: GetDeviceUpdateOperationStatusReq
     }
     let call = distilled.Call { method: http.Method.Get, target, headers }
     let op = described(distilled.Operation { name: "DeviceupdateData.GetDeviceUpdateOperationStatus", method: "DeviceupdateData/GetDeviceUpdateOperationStatus", system: "azure-api", attributes: [("url.template", .Str("/deviceUpdate/{instanceId+}/updates/operations/{operationId}")), ("azure.instance_id", .Str(req.instance_id.clone())), ("azure.operation_id", .Str(req.operation_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("instanceId", distilled.to_value(req.instance_id)), ("operationId", distilled.to_value(req.operation_id)), ("If-None-Match", distilled.told(req.if_none_match))], [], [], [("Retry-After", "retry-after")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => get_device_update_operation_status_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -705,6 +732,7 @@ pub fn import_device_management_devices(req: ImportDeviceManagementDevicesReques
     let content = if data.len() == 0 { http.ClientBody.Json { data: "{}" } } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "DeviceupdateData.ImportDeviceManagementDevices", method: "DeviceupdateData/ImportDeviceManagementDevices", system: "azure-api", attributes: [("url.template", .Str("/deviceUpdate/{instanceId+}/management/devices:import")), ("azure.instance_id", .Str(req.instance_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("instanceId", distilled.to_value(req.instance_id))], [], [], [("Operation-Location", "operation-location")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => import_device_management_devices_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -728,6 +756,7 @@ pub fn list_device_management_best_updates_for_group(req: ListDeviceManagementBe
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2026-06-01")? }
     let op = described(distilled.Operation { name: "DeviceupdateData.ListDeviceManagementBestUpdatesForGroup", method: "DeviceupdateData/ListDeviceManagementBestUpdatesForGroup", system: "azure-api", attributes: [("url.template", .Str("/deviceUpdate/{instanceId+}/management/groups/{groupId}/bestUpdates")), ("azure.instance_id", .Str(req.instance_id.clone())), ("azure.group_id", .Str(req.group_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("instanceId", distilled.to_value(req.instance_id)), ("groupId", distilled.to_value(req.group_id)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<DeviceClassSubgroupUpdatableDevicesList>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -789,6 +818,7 @@ pub fn list_device_management_deployments_for_device_class_subgroup(req: ListDev
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2026-06-01")? }
     let op = described(distilled.Operation { name: "DeviceupdateData.ListDeviceManagementDeploymentsForDeviceClassSubgroup", method: "DeviceupdateData/ListDeviceManagementDeploymentsForDeviceClassSubgroup", system: "azure-api", attributes: [("url.template", .Str("/deviceUpdate/{instanceId+}/management/groups/{groupId}/deviceClassSubgroups/{deviceClassId}/deployments")), ("azure.instance_id", .Str(req.instance_id.clone())), ("azure.group_id", .Str(req.group_id.clone())), ("azure.device_class_id", .Str(req.device_class_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("instanceId", distilled.to_value(req.instance_id)), ("groupId", distilled.to_value(req.group_id)), ("deviceClassId", distilled.to_value(req.device_class_id)), ("orderby", distilled.told(req.orderby)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<DeploymentsList>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -848,6 +878,7 @@ pub fn list_device_management_deployments_for_group(req: ListDeviceManagementDep
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2026-06-01")? }
     let op = described(distilled.Operation { name: "DeviceupdateData.ListDeviceManagementDeploymentsForGroup", method: "DeviceupdateData/ListDeviceManagementDeploymentsForGroup", system: "azure-api", attributes: [("url.template", .Str("/deviceUpdate/{instanceId+}/management/groups/{groupId}/deployments")), ("azure.instance_id", .Str(req.instance_id.clone())), ("azure.group_id", .Str(req.group_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("instanceId", distilled.to_value(req.instance_id)), ("groupId", distilled.to_value(req.group_id)), ("orderby", distilled.told(req.orderby)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<DeploymentsList>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -907,6 +938,7 @@ pub fn list_device_management_device_classes(req: ListDeviceManagementDeviceClas
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2026-06-01")? }
     let op = described(distilled.Operation { name: "DeviceupdateData.ListDeviceManagementDeviceClasses", method: "DeviceupdateData/ListDeviceManagementDeviceClasses", system: "azure-api", attributes: [("url.template", .Str("/deviceUpdate/{instanceId+}/management/deviceClasses")), ("azure.instance_id", .Str(req.instance_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("instanceId", distilled.to_value(req.instance_id)), ("filter", distilled.told(req.filter)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<DeviceClassesList>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -968,6 +1000,7 @@ pub fn list_device_management_device_class_subgroups_for_group(req: ListDeviceMa
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2026-06-01")? }
     let op = described(distilled.Operation { name: "DeviceupdateData.ListDeviceManagementDeviceClassSubgroupsForGroup", method: "DeviceupdateData/ListDeviceManagementDeviceClassSubgroupsForGroup", system: "azure-api", attributes: [("url.template", .Str("/deviceUpdate/{instanceId+}/management/groups/{groupId}/deviceClassSubgroups")), ("azure.instance_id", .Str(req.instance_id.clone())), ("azure.group_id", .Str(req.group_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("instanceId", distilled.to_value(req.instance_id)), ("groupId", distilled.to_value(req.group_id)), ("filter", distilled.told(req.filter)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<DeviceClassSubgroupsList>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1025,6 +1058,7 @@ pub fn list_device_management_devices(req: ListDeviceManagementDevicesRequest) -
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2026-06-01")? }
     let op = described(distilled.Operation { name: "DeviceupdateData.ListDeviceManagementDevices", method: "DeviceupdateData/ListDeviceManagementDevices", system: "azure-api", attributes: [("url.template", .Str("/deviceUpdate/{instanceId+}/management/devices")), ("azure.instance_id", .Str(req.instance_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("instanceId", distilled.to_value(req.instance_id)), ("filter", distilled.told(req.filter)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<DevicesList>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1089,6 +1123,7 @@ pub fn list_device_management_device_states_for_device_class_subgroup_deployment
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2026-06-01")? }
     let op = described(distilled.Operation { name: "DeviceupdateData.ListDeviceManagementDeviceStatesForDeviceClassSubgroupDeployment", method: "DeviceupdateData/ListDeviceManagementDeviceStatesForDeviceClassSubgroupDeployment", system: "azure-api", attributes: [("url.template", .Str("/deviceUpdate/{instanceId+}/management/groups/{groupId}/deviceClassSubgroups/{deviceClassId}/deployments/{deploymentId}/devicestates")), ("azure.instance_id", .Str(req.instance_id.clone())), ("azure.group_id", .Str(req.group_id.clone())), ("azure.device_class_id", .Str(req.device_class_id.clone())), ("azure.deployment_id", .Str(req.deployment_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("instanceId", distilled.to_value(req.instance_id)), ("groupId", distilled.to_value(req.group_id)), ("deviceClassId", distilled.to_value(req.device_class_id)), ("deploymentId", distilled.to_value(req.deployment_id)), ("filter", distilled.told(req.filter)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<DeploymentDeviceStatesList>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1146,6 +1181,7 @@ pub fn list_device_management_groups(req: ListDeviceManagementGroupsRequest) -> 
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2026-06-01")? }
     let op = described(distilled.Operation { name: "DeviceupdateData.ListDeviceManagementGroups", method: "DeviceupdateData/ListDeviceManagementGroups", system: "azure-api", attributes: [("url.template", .Str("/deviceUpdate/{instanceId+}/management/groups")), ("azure.instance_id", .Str(req.instance_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("instanceId", distilled.to_value(req.instance_id)), ("orderby", distilled.told(req.orderby)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<GroupsList>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1201,6 +1237,7 @@ pub fn list_device_management_health_of_devices(req: ListDeviceManagementHealthO
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2026-06-01")? }
     let op = described(distilled.Operation { name: "DeviceupdateData.ListDeviceManagementHealthOfDevices", method: "DeviceupdateData/ListDeviceManagementHealthOfDevices", system: "azure-api", attributes: [("url.template", .Str("/deviceUpdate/{instanceId+}/management/deviceDiagnostics/deviceHealth")), ("azure.instance_id", .Str(req.instance_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("instanceId", distilled.to_value(req.instance_id)), ("filter", distilled.to_value(req.filter)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<DeviceHealthList>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1257,6 +1294,7 @@ pub fn list_device_management_installable_updates_for_device_class(req: ListDevi
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2026-06-01")? }
     let op = described(distilled.Operation { name: "DeviceupdateData.ListDeviceManagementInstallableUpdatesForDeviceClass", method: "DeviceupdateData/ListDeviceManagementInstallableUpdatesForDeviceClass", system: "azure-api", attributes: [("url.template", .Str("/deviceUpdate/{instanceId+}/management/deviceClasses/{deviceClassId}/installableUpdates")), ("azure.instance_id", .Str(req.instance_id.clone())), ("azure.device_class_id", .Str(req.device_class_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("instanceId", distilled.to_value(req.instance_id)), ("deviceClassId", distilled.to_value(req.device_class_id)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<UpdateInfoList>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1311,6 +1349,7 @@ pub fn list_device_management_log_collections(req: ListDeviceManagementLogCollec
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2026-06-01")? }
     let op = described(distilled.Operation { name: "DeviceupdateData.ListDeviceManagementLogCollections", method: "DeviceupdateData/ListDeviceManagementLogCollections", system: "azure-api", attributes: [("url.template", .Str("/deviceUpdate/{instanceId+}/management/deviceDiagnostics/logCollections")), ("azure.instance_id", .Str(req.instance_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("instanceId", distilled.to_value(req.instance_id)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<LogCollectionList>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1372,6 +1411,7 @@ pub fn list_device_management_operation_statuses(req: ListDeviceManagementOperat
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2026-06-01")? }
     let op = described(distilled.Operation { name: "DeviceupdateData.ListDeviceManagementOperationStatuses", method: "DeviceupdateData/ListDeviceManagementOperationStatuses", system: "azure-api", attributes: [("url.template", .Str("/deviceUpdate/{instanceId+}/management/operations")), ("azure.instance_id", .Str(req.instance_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("instanceId", distilled.to_value(req.instance_id)), ("filter", distilled.told(req.filter)), ("top", distilled.told(req.top)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<DeviceOperationsList>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1432,6 +1472,7 @@ pub fn list_device_update_files(req: ListDeviceUpdateFilesRequest) -> StringsLis
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2026-06-01")? }
     let op = described(distilled.Operation { name: "DeviceupdateData.ListDeviceUpdateFiles", method: "DeviceupdateData/ListDeviceUpdateFiles", system: "azure-api", attributes: [("url.template", .Str("/deviceUpdate/{instanceId+}/updates/providers/{provider}/names/{name}/versions/{version}/files")), ("azure.instance_id", .Str(req.instance_id.clone())), ("azure.provider", .Str(req.provider.clone())), ("azure.name", .Str(req.name.clone())), ("azure.version", .Str(req.version.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("instanceId", distilled.to_value(req.instance_id)), ("provider", distilled.to_value(req.provider)), ("name", distilled.to_value(req.name)), ("version", distilled.to_value(req.version)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<StringsList>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1488,6 +1529,7 @@ pub fn list_device_update_names(req: ListDeviceUpdateNamesRequest) -> StringsLis
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2026-06-01")? }
     let op = described(distilled.Operation { name: "DeviceupdateData.ListDeviceUpdateNames", method: "DeviceupdateData/ListDeviceUpdateNames", system: "azure-api", attributes: [("url.template", .Str("/deviceUpdate/{instanceId+}/updates/providers/{provider}/names")), ("azure.instance_id", .Str(req.instance_id.clone())), ("azure.provider", .Str(req.provider.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("instanceId", distilled.to_value(req.instance_id)), ("provider", distilled.to_value(req.provider)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<StringsList>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1549,6 +1591,7 @@ pub fn list_device_update_operation_statuses(req: ListDeviceUpdateOperationStatu
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2026-06-01")? }
     let op = described(distilled.Operation { name: "DeviceupdateData.ListDeviceUpdateOperationStatuses", method: "DeviceupdateData/ListDeviceUpdateOperationStatuses", system: "azure-api", attributes: [("url.template", .Str("/deviceUpdate/{instanceId+}/updates/operations")), ("azure.instance_id", .Str(req.instance_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("instanceId", distilled.to_value(req.instance_id)), ("filter", distilled.told(req.filter)), ("top", distilled.told(req.top)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<UpdateOperationsList>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1603,6 +1646,7 @@ pub fn list_device_update_providers(req: ListDeviceUpdateProvidersRequest) -> St
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2026-06-01")? }
     let op = described(distilled.Operation { name: "DeviceupdateData.ListDeviceUpdateProviders", method: "DeviceupdateData/ListDeviceUpdateProviders", system: "azure-api", attributes: [("url.template", .Str("/deviceUpdate/{instanceId+}/updates/providers")), ("azure.instance_id", .Str(req.instance_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("instanceId", distilled.to_value(req.instance_id)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<StringsList>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1663,6 +1707,7 @@ pub fn list_device_update_updates(req: ListDeviceUpdateUpdatesRequest) -> Update
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2026-06-01")? }
     let op = described(distilled.Operation { name: "DeviceupdateData.ListDeviceUpdateUpdates", method: "DeviceupdateData/ListDeviceUpdateUpdates", system: "azure-api", attributes: [("url.template", .Str("/deviceUpdate/{instanceId+}/updates")), ("azure.instance_id", .Str(req.instance_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("instanceId", distilled.to_value(req.instance_id)), ("search", distilled.told(req.search)), ("filter", distilled.told(req.filter)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<UpdateList>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1724,6 +1769,7 @@ pub fn list_device_update_versions(req: ListDeviceUpdateVersionsRequest) -> Stri
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2026-06-01")? }
     let op = described(distilled.Operation { name: "DeviceupdateData.ListDeviceUpdateVersions", method: "DeviceupdateData/ListDeviceUpdateVersions", system: "azure-api", attributes: [("url.template", .Str("/deviceUpdate/{instanceId+}/updates/providers/{provider}/names/{name}/versions")), ("azure.instance_id", .Str(req.instance_id.clone())), ("azure.provider", .Str(req.provider.clone())), ("azure.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("instanceId", distilled.to_value(req.instance_id)), ("provider", distilled.to_value(req.provider)), ("name", distilled.to_value(req.name)), ("filter", distilled.told(req.filter)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<StringsList>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1784,6 +1830,7 @@ pub fn retry_device_management_deployment(req: RetryDeviceManagementDeploymentRe
     let content = http.ClientBody.Json { data: "{}" }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "DeviceupdateData.RetryDeviceManagementDeployment", method: "DeviceupdateData/RetryDeviceManagementDeployment", system: "azure-api", attributes: [("url.template", .Str("/deviceUpdate/{instanceId+}/management/groups/{groupId}/deviceClassSubgroups/{deviceClassId}/deployments/{deploymentId}:retry")), ("azure.instance_id", .Str(req.instance_id.clone())), ("azure.group_id", .Str(req.group_id.clone())), ("azure.device_class_id", .Str(req.device_class_id.clone())), ("azure.deployment_id", .Str(req.deployment_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("instanceId", distilled.to_value(req.instance_id)), ("groupId", distilled.to_value(req.group_id)), ("deviceClassId", distilled.to_value(req.device_class_id)), ("deploymentId", distilled.to_value(req.deployment_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<Deployment>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1811,6 +1858,7 @@ pub fn start_device_management_log_collection(req: StartDeviceManagementLogColle
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "DeviceupdateData.StartDeviceManagementLogCollection", method: "DeviceupdateData/StartDeviceManagementLogCollection", system: "azure-api", attributes: [("url.template", .Str("/deviceUpdate/{instanceId+}/management/deviceDiagnostics/logCollections/{operationId}")), ("azure.instance_id", .Str(req.instance_id.clone())), ("azure.operation_id", .Str(req.operation_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("instanceId", distilled.to_value(req.instance_id)), ("operationId", distilled.to_value(req.operation_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<LogCollection>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1837,6 +1885,7 @@ pub fn stop_device_management_deployment(req: StopDeviceManagementDeploymentRequ
     let content = http.ClientBody.Json { data: "{}" }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "DeviceupdateData.StopDeviceManagementDeployment", method: "DeviceupdateData/StopDeviceManagementDeployment", system: "azure-api", attributes: [("url.template", .Str("/deviceUpdate/{instanceId+}/management/groups/{groupId}/deviceClassSubgroups/{deviceClassId}/deployments/{deploymentId}:cancel")), ("azure.instance_id", .Str(req.instance_id.clone())), ("azure.group_id", .Str(req.group_id.clone())), ("azure.device_class_id", .Str(req.device_class_id.clone())), ("azure.deployment_id", .Str(req.deployment_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("instanceId", distilled.to_value(req.instance_id)), ("groupId", distilled.to_value(req.group_id)), ("deviceClassId", distilled.to_value(req.device_class_id)), ("deploymentId", distilled.to_value(req.deployment_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<Deployment>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1863,6 +1912,7 @@ pub fn update_device_management_device_class(req: UpdateDeviceManagementDeviceCl
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "DeviceupdateData.UpdateDeviceManagementDeviceClass", method: "DeviceupdateData/UpdateDeviceManagementDeviceClass", system: "azure-api", attributes: [("url.template", .Str("/deviceUpdate/{instanceId+}/management/deviceClasses/{deviceClassId}")), ("azure.instance_id", .Str(req.instance_id.clone())), ("azure.device_class_id", .Str(req.device_class_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("instanceId", distilled.to_value(req.instance_id)), ("deviceClassId", distilled.to_value(req.device_class_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<DeviceClass>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)

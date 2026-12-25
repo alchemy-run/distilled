@@ -28,6 +28,7 @@ pub fn create_azure_devop(req: CreateAzureDevopRequest) -> std.json.Value
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Dokploy.CreateAzureDevop", method: "AzureDevops/CreateAzureDevop", system: "dokploy-api", attributes: [("url.template", .Str("/azureDevops.create"))] })
+    if distilled.Telemetry.verbose() { op.tell([], ["personalAccessToken"], [], []) }
     match move distilled.execute(op, to, call, { f => create_azure_devop_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -53,6 +54,7 @@ pub fn get_azure_devop(req: GetAzureDevopRequest) -> std.json.Value
     distilled.push_query(mut target, "azureDevopsId", req.azure_devops_id)
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Dokploy.GetAzureDevop", method: "AzureDevops/GetAzureDevop", system: "dokploy-api", attributes: [("url.template", .Str("/azureDevops.one"))] })
+    if distilled.Telemetry.verbose() { op.tell([("azureDevopsId", distilled.to_value(req.azure_devops_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_azure_devop_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -83,6 +85,7 @@ pub fn get_azure_devop_branches(req: GetAzureDevopBranchesRequest) -> std.json.V
     distilled.push_query(mut target, "repository", req.repository)
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Dokploy.GetAzureDevopBranches", method: "AzureDevops/GetAzureDevopBranches", system: "dokploy-api", attributes: [("url.template", .Str("/azureDevops.getBranches"))] })
+    if distilled.Telemetry.verbose() { op.tell([("azureDevopsId", distilled.told(req.azure_devops_id)), ("project", distilled.to_value(req.project)), ("repository", distilled.to_value(req.repository))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_azure_devop_branches_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -109,6 +112,7 @@ pub fn get_azure_devop_repositories(req: GetAzureDevopRepositoriesRequest) -> st
     distilled.push_query(mut target, "azureDevopsId", req.azure_devops_id)
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Dokploy.GetAzureDevopRepositories", method: "AzureDevops/GetAzureDevopRepositories", system: "dokploy-api", attributes: [("url.template", .Str("/azureDevops.getRepositories"))] })
+    if distilled.Telemetry.verbose() { op.tell([("azureDevopsId", distilled.to_value(req.azure_devops_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_azure_devop_repositories_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -134,6 +138,7 @@ pub fn get_azure_devops_providers(req: GetAzureDevopsProvidersRequest) -> std.js
     let target: str = "/azureDevops.azureDevopsProviders"
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Dokploy.GetAzureDevopsProviders", method: "AzureDevops/GetAzureDevopsProviders", system: "dokploy-api", attributes: [("url.template", .Str("/azureDevops.azureDevopsProviders"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_azure_devops_providers_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -166,6 +171,7 @@ pub fn test_azure_devop_connection(req: TestAzureDevopConnectionRequest) -> std.
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Dokploy.TestAzureDevopConnection", method: "AzureDevops/TestAzureDevopConnection", system: "dokploy-api", attributes: [("url.template", .Str("/azureDevops.testConnection"))] })
+    if distilled.Telemetry.verbose() { op.tell([], ["personalAccessToken"], [], []) }
     match move distilled.execute(op, to, call, { f => test_azure_devop_connection_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -198,6 +204,7 @@ pub fn update_azure_devop(req: UpdateAzureDevopRequest) -> std.json.Value
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Dokploy.UpdateAzureDevop", method: "AzureDevops/UpdateAzureDevop", system: "dokploy-api", attributes: [("url.template", .Str("/azureDevops.update"))] })
+    if distilled.Telemetry.verbose() { op.tell([], ["personalAccessToken"], [], []) }
     match move distilled.execute(op, to, call, { f => update_azure_devop_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

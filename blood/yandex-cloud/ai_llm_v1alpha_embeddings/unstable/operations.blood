@@ -23,6 +23,7 @@ pub fn embedding_embeddings(req: EmbeddingEmbeddingsRequest) -> EmbeddingEmbeddi
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "YandexCloud.EmbeddingEmbeddings", method: "EmbeddingsService/EmbeddingEmbeddings", system: "yandex-cloud-api", attributes: [("url.template", .Str("/llm/v1alpha/embedding"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<EmbeddingEmbeddingsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)

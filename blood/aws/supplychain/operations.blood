@@ -49,6 +49,7 @@ pub fn create_bill_of_materials_import_job(req: CreateBillOfMaterialsImportJobRe
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "SupplyChain.CreateBillOfMaterialsImportJob", method: "SupplyChain/CreateBillOfMaterialsImportJob", system: "aws-api", attributes: [("url.template", .Str("/api/configuration/instances/{instanceId}/bill-of-materials-import-jobs"))] })
+    if distilled.Telemetry.verbose() { op.tell([("instanceId", distilled.to_value(req.instance_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_bill_of_materials_import_job_match(f) }, { res, mode => distilled.json_body<CreateBillOfMaterialsImportJobResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -106,6 +107,7 @@ pub fn create_data_integration_flow(req: CreateDataIntegrationFlowRequest) -> Cr
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "SupplyChain.CreateDataIntegrationFlow", method: "SupplyChain/CreateDataIntegrationFlow", system: "aws-api", attributes: [("url.template", .Str("/api/data-integration/instance/{instanceId}/data-integration-flows/{name}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("instanceId", distilled.to_value(req.instance_id)), ("name", distilled.to_value(req.name))], ["query"], [], []) }
     match move distilled.execute(op, to, call, { f => create_data_integration_flow_match(f) }, { res, mode => distilled.json_body<CreateDataIntegrationFlowResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -164,6 +166,7 @@ pub fn create_data_lake_dataset(req: CreateDataLakeDatasetRequest) -> CreateData
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "SupplyChain.CreateDataLakeDataset", method: "SupplyChain/CreateDataLakeDataset", system: "aws-api", attributes: [("url.template", .Str("/api/datalake/instance/{instanceId}/namespaces/{namespace}/datasets/{name}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("instanceId", distilled.to_value(req.instance_id)), ("namespace", distilled.to_value(req.r#namespace)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_data_lake_dataset_match(f) }, { res, mode => distilled.json_body<CreateDataLakeDatasetResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -217,6 +220,7 @@ pub fn create_data_lake_namespace(req: CreateDataLakeNamespaceRequest) -> Create
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "SupplyChain.CreateDataLakeNamespace", method: "SupplyChain/CreateDataLakeNamespace", system: "aws-api", attributes: [("url.template", .Str("/api/datalake/instance/{instanceId}/namespaces/{name}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("instanceId", distilled.to_value(req.instance_id)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_data_lake_namespace_match(f) }, { res, mode => distilled.json_body<CreateDataLakeNamespaceResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -278,6 +282,7 @@ pub fn create_instance(req: CreateInstanceRequest) -> CreateInstanceResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "SupplyChain.CreateInstance", method: "SupplyChain/CreateInstance", system: "aws-api", attributes: [("url.template", .Str("/api/instance"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_instance_match(f) }, { res, mode => distilled.json_body<CreateInstanceResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -324,6 +329,7 @@ pub fn delete_data_integration_flow(req: DeleteDataIntegrationFlowRequest) -> De
     distilled.push_label(mut target, "name", req.name)?
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "SupplyChain.DeleteDataIntegrationFlow", method: "SupplyChain/DeleteDataIntegrationFlow", system: "aws-api", attributes: [("url.template", .Str("/api/data-integration/instance/{instanceId}/data-integration-flows/{name}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("instanceId", distilled.to_value(req.instance_id)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_data_integration_flow_match(f) }, { res, mode => distilled.json_body<DeleteDataIntegrationFlowResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -373,6 +379,7 @@ pub fn delete_data_lake_dataset(req: DeleteDataLakeDatasetRequest) -> DeleteData
     distilled.push_label(mut target, "name", req.name)?
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "SupplyChain.DeleteDataLakeDataset", method: "SupplyChain/DeleteDataLakeDataset", system: "aws-api", attributes: [("url.template", .Str("/api/datalake/instance/{instanceId}/namespaces/{namespace}/datasets/{name}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("instanceId", distilled.to_value(req.instance_id)), ("namespace", distilled.to_value(req.r#namespace)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_data_lake_dataset_match(f) }, { res, mode => distilled.json_body<DeleteDataLakeDatasetResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -420,6 +427,7 @@ pub fn delete_data_lake_namespace(req: DeleteDataLakeNamespaceRequest) -> Delete
     distilled.push_label(mut target, "name", req.name)?
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "SupplyChain.DeleteDataLakeNamespace", method: "SupplyChain/DeleteDataLakeNamespace", system: "aws-api", attributes: [("url.template", .Str("/api/datalake/instance/{instanceId}/namespaces/{name}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("instanceId", distilled.to_value(req.instance_id)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_data_lake_namespace_match(f) }, { res, mode => distilled.json_body<DeleteDataLakeNamespaceResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -468,6 +476,7 @@ pub fn delete_instance(req: DeleteInstanceRequest) -> DeleteInstanceResponse
     distilled.push_label(mut target, "instanceId", req.instance_id)?
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "SupplyChain.DeleteInstance", method: "SupplyChain/DeleteInstance", system: "aws-api", attributes: [("url.template", .Str("/api/instance/{instanceId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("instanceId", distilled.to_value(req.instance_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_instance_match(f) }, { res, mode => distilled.json_body<DeleteInstanceResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -513,6 +522,7 @@ pub fn get_bill_of_materials_import_job(req: GetBillOfMaterialsImportJobRequest)
     distilled.push_label(mut target, "jobId", req.job_id)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "SupplyChain.GetBillOfMaterialsImportJob", method: "SupplyChain/GetBillOfMaterialsImportJob", system: "aws-api", attributes: [("url.template", .Str("/api/configuration/instances/{instanceId}/bill-of-materials-import-jobs/{jobId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("instanceId", distilled.to_value(req.instance_id)), ("jobId", distilled.to_value(req.job_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_bill_of_materials_import_job_match(f) }, { res, mode => distilled.json_body<GetBillOfMaterialsImportJobResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -560,6 +570,7 @@ pub fn get_data_integration_event(req: GetDataIntegrationEventRequest) -> GetDat
     distilled.push_label(mut target, "eventId", req.event_id)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "SupplyChain.GetDataIntegrationEvent", method: "SupplyChain/GetDataIntegrationEvent", system: "aws-api", attributes: [("url.template", .Str("/api-data/data-integration/instance/{instanceId}/data-integration-events/{eventId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("instanceId", distilled.to_value(req.instance_id)), ("eventId", distilled.to_value(req.event_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_data_integration_event_match(f) }, { res, mode => distilled.json_body<GetDataIntegrationEventResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -606,6 +617,7 @@ pub fn get_data_integration_flow(req: GetDataIntegrationFlowRequest) -> GetDataI
     distilled.push_label(mut target, "name", req.name)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "SupplyChain.GetDataIntegrationFlow", method: "SupplyChain/GetDataIntegrationFlow", system: "aws-api", attributes: [("url.template", .Str("/api/data-integration/instance/{instanceId}/data-integration-flows/{name}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("instanceId", distilled.to_value(req.instance_id)), ("name", distilled.to_value(req.name))], [], ["query"], []) }
     match move distilled.execute(op, to, call, { f => get_data_integration_flow_match(f) }, { res, mode => distilled.json_body<GetDataIntegrationFlowResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -653,6 +665,7 @@ pub fn get_data_integration_flow_execution(req: GetDataIntegrationFlowExecutionR
     distilled.push_label(mut target, "executionId", req.execution_id)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "SupplyChain.GetDataIntegrationFlowExecution", method: "SupplyChain/GetDataIntegrationFlowExecution", system: "aws-api", attributes: [("url.template", .Str("/api-data/data-integration/instance/{instanceId}/data-integration-flows/{flowName}/executions/{executionId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("instanceId", distilled.to_value(req.instance_id)), ("flowName", distilled.to_value(req.flow_name)), ("executionId", distilled.to_value(req.execution_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_data_integration_flow_execution_match(f) }, { res, mode => distilled.json_body<GetDataIntegrationFlowExecutionResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -702,6 +715,7 @@ pub fn get_data_lake_dataset(req: GetDataLakeDatasetRequest) -> GetDataLakeDatas
     distilled.push_label(mut target, "name", req.name)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "SupplyChain.GetDataLakeDataset", method: "SupplyChain/GetDataLakeDataset", system: "aws-api", attributes: [("url.template", .Str("/api/datalake/instance/{instanceId}/namespaces/{namespace}/datasets/{name}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("instanceId", distilled.to_value(req.instance_id)), ("namespace", distilled.to_value(req.r#namespace)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_data_lake_dataset_match(f) }, { res, mode => distilled.json_body<GetDataLakeDatasetResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -749,6 +763,7 @@ pub fn get_data_lake_namespace(req: GetDataLakeNamespaceRequest) -> GetDataLakeN
     distilled.push_label(mut target, "name", req.name)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "SupplyChain.GetDataLakeNamespace", method: "SupplyChain/GetDataLakeNamespace", system: "aws-api", attributes: [("url.template", .Str("/api/datalake/instance/{instanceId}/namespaces/{name}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("instanceId", distilled.to_value(req.instance_id)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_data_lake_namespace_match(f) }, { res, mode => distilled.json_body<GetDataLakeNamespaceResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -793,6 +808,7 @@ pub fn get_instance(req: GetInstanceRequest) -> GetInstanceResponse
     distilled.push_label(mut target, "instanceId", req.instance_id)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "SupplyChain.GetInstance", method: "SupplyChain/GetInstance", system: "aws-api", attributes: [("url.template", .Str("/api/instance/{instanceId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("instanceId", distilled.to_value(req.instance_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_instance_match(f) }, { res, mode => distilled.json_body<GetInstanceResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -847,6 +863,7 @@ pub fn list_data_integration_events(req: ListDataIntegrationEventsRequest) -> Li
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "SupplyChain.ListDataIntegrationEvents", method: "SupplyChain/ListDataIntegrationEvents", system: "aws-api", attributes: [("url.template", .Str("/api-data/data-integration/instance/{instanceId}/data-integration-events"))] })
+    if distilled.Telemetry.verbose() { op.tell([("instanceId", distilled.to_value(req.instance_id)), ("eventType", distilled.told(req.event_type)), ("nextToken", distilled.told(req.next_token)), ("maxResults", distilled.told(req.max_results))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_data_integration_events_match(f) }, { res, mode => distilled.json_body<ListDataIntegrationEventsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -933,6 +950,7 @@ pub fn list_data_integration_flow_executions(req: ListDataIntegrationFlowExecuti
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "SupplyChain.ListDataIntegrationFlowExecutions", method: "SupplyChain/ListDataIntegrationFlowExecutions", system: "aws-api", attributes: [("url.template", .Str("/api-data/data-integration/instance/{instanceId}/data-integration-flows/{flowName}/executions"))] })
+    if distilled.Telemetry.verbose() { op.tell([("instanceId", distilled.to_value(req.instance_id)), ("flowName", distilled.to_value(req.flow_name)), ("nextToken", distilled.told(req.next_token)), ("maxResults", distilled.told(req.max_results))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_data_integration_flow_executions_match(f) }, { res, mode => distilled.json_body<ListDataIntegrationFlowExecutionsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1018,6 +1036,7 @@ pub fn list_data_integration_flows(req: ListDataIntegrationFlowsRequest) -> List
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "SupplyChain.ListDataIntegrationFlows", method: "SupplyChain/ListDataIntegrationFlows", system: "aws-api", attributes: [("url.template", .Str("/api/data-integration/instance/{instanceId}/data-integration-flows"))] })
+    if distilled.Telemetry.verbose() { op.tell([("instanceId", distilled.to_value(req.instance_id)), ("nextToken", distilled.told(req.next_token)), ("maxResults", distilled.told(req.max_results))], [], ["query"], []) }
     match move distilled.execute(op, to, call, { f => list_data_integration_flows_match(f) }, { res, mode => distilled.json_body<ListDataIntegrationFlowsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1106,6 +1125,7 @@ pub fn list_data_lake_datasets(req: ListDataLakeDatasetsRequest) -> ListDataLake
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "SupplyChain.ListDataLakeDatasets", method: "SupplyChain/ListDataLakeDatasets", system: "aws-api", attributes: [("url.template", .Str("/api/datalake/instance/{instanceId}/namespaces/{namespace}/datasets"))] })
+    if distilled.Telemetry.verbose() { op.tell([("instanceId", distilled.to_value(req.instance_id)), ("namespace", distilled.to_value(req.r#namespace)), ("nextToken", distilled.told(req.next_token)), ("maxResults", distilled.told(req.max_results))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_data_lake_datasets_match(f) }, { res, mode => distilled.json_body<ListDataLakeDatasetsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1193,6 +1213,7 @@ pub fn list_data_lake_namespaces(req: ListDataLakeNamespacesRequest) -> ListData
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "SupplyChain.ListDataLakeNamespaces", method: "SupplyChain/ListDataLakeNamespaces", system: "aws-api", attributes: [("url.template", .Str("/api/datalake/instance/{instanceId}/namespaces"))] })
+    if distilled.Telemetry.verbose() { op.tell([("instanceId", distilled.to_value(req.instance_id)), ("nextToken", distilled.told(req.next_token)), ("maxResults", distilled.told(req.max_results))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_data_lake_namespaces_match(f) }, { res, mode => distilled.json_body<ListDataLakeNamespacesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1283,6 +1304,7 @@ pub fn list_instances(req: ListInstancesRequest) -> ListInstancesResponse
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "SupplyChain.ListInstances", method: "SupplyChain/ListInstances", system: "aws-api", attributes: [("url.template", .Str("/api/instance"))] })
+    if distilled.Telemetry.verbose() { op.tell([("nextToken", distilled.told(req.next_token)), ("maxResults", distilled.told(req.max_results)), ("instanceNameFilter", distilled.told(req.instance_name_filter)), ("instanceStateFilter", distilled.told(req.instance_state_filter))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_instances_match(f) }, { res, mode => distilled.json_body<ListInstancesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1362,6 +1384,7 @@ pub fn list_tags_for_resource(req: ListTagsForResourceRequest) -> ListTagsForRes
     distilled.push_label(mut target, "resourceArn", req.resource_arn)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "SupplyChain.ListTagsForResource", method: "SupplyChain/ListTagsForResource", system: "aws-api", attributes: [("url.template", .Str("/api/tags/{resourceArn}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("resourceArn", distilled.to_value(req.resource_arn))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_tags_for_resource_match(f) }, { res, mode => distilled.json_body<ListTagsForResourceResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1420,6 +1443,7 @@ pub fn send_data_integration_event(req: SendDataIntegrationEventRequest) -> Send
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "SupplyChain.SendDataIntegrationEvent", method: "SupplyChain/SendDataIntegrationEvent", system: "aws-api", attributes: [("url.template", .Str("/api-data/data-integration/instance/{instanceId}/data-integration-events"))] })
+    if distilled.Telemetry.verbose() { op.tell([("instanceId", distilled.to_value(req.instance_id))], ["data"], [], []) }
     match move distilled.execute(op, to, call, { f => send_data_integration_event_match(f) }, { res, mode => distilled.json_body<SendDataIntegrationEventResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1473,6 +1497,7 @@ pub fn tag_resource(req: TagResourceRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "SupplyChain.TagResource", method: "SupplyChain/TagResource", system: "aws-api", attributes: [("url.template", .Str("/api/tags/{resourceArn}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("resourceArn", distilled.to_value(req.resource_arn))], [], [], []) }
     match move distilled.execute(op, to, call, { f => tag_resource_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1520,6 +1545,7 @@ pub fn untag_resource(req: UntagResourceRequest) -> ()
     for item in req.tag_keys { distilled.push_query(mut target, "tagKeys", item) }
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "SupplyChain.UntagResource", method: "SupplyChain/UntagResource", system: "aws-api", attributes: [("url.template", .Str("/api/tags/{resourceArn}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("resourceArn", distilled.to_value(req.resource_arn)), ("tagKeys", distilled.to_value(req.tag_keys))], [], [], []) }
     match move distilled.execute(op, to, call, { f => untag_resource_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1576,6 +1602,7 @@ pub fn update_data_integration_flow(req: UpdateDataIntegrationFlowRequest) -> Up
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "SupplyChain.UpdateDataIntegrationFlow", method: "SupplyChain/UpdateDataIntegrationFlow", system: "aws-api", attributes: [("url.template", .Str("/api/data-integration/instance/{instanceId}/data-integration-flows/{name}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("instanceId", distilled.to_value(req.instance_id)), ("name", distilled.to_value(req.name))], ["query"], ["query"], []) }
     match move distilled.execute(op, to, call, { f => update_data_integration_flow_match(f) }, { res, mode => distilled.json_body<UpdateDataIntegrationFlowResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1631,6 +1658,7 @@ pub fn update_data_lake_dataset(req: UpdateDataLakeDatasetRequest) -> UpdateData
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "SupplyChain.UpdateDataLakeDataset", method: "SupplyChain/UpdateDataLakeDataset", system: "aws-api", attributes: [("url.template", .Str("/api/datalake/instance/{instanceId}/namespaces/{namespace}/datasets/{name}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("instanceId", distilled.to_value(req.instance_id)), ("namespace", distilled.to_value(req.r#namespace)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_data_lake_dataset_match(f) }, { res, mode => distilled.json_body<UpdateDataLakeDatasetResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1684,6 +1712,7 @@ pub fn update_data_lake_namespace(req: UpdateDataLakeNamespaceRequest) -> Update
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "SupplyChain.UpdateDataLakeNamespace", method: "SupplyChain/UpdateDataLakeNamespace", system: "aws-api", attributes: [("url.template", .Str("/api/datalake/instance/{instanceId}/namespaces/{name}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("instanceId", distilled.to_value(req.instance_id)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_data_lake_namespace_match(f) }, { res, mode => distilled.json_body<UpdateDataLakeNamespaceResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1736,6 +1765,7 @@ pub fn update_instance(req: UpdateInstanceRequest) -> UpdateInstanceResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "SupplyChain.UpdateInstance", method: "SupplyChain/UpdateInstance", system: "aws-api", attributes: [("url.template", .Str("/api/instance/{instanceId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("instanceId", distilled.to_value(req.instance_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_instance_match(f) }, { res, mode => distilled.json_body<UpdateInstanceResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

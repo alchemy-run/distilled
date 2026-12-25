@@ -34,6 +34,7 @@ pub fn activate_projects_job_triggers(req: ActivateProjectsJobTriggersRequest) -
     let content = if data.len() == 0 { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Dlp.ActivateProjectsJobTriggers", method: "dlp/ActivateProjectsJobTriggers", system: "gcp-api", attributes: [("gcp.client.service", .Str("dlp")), ("url.template", .Str("v2/{+name}:activate")), ("gcp.name", .Str(req.name.clone()))], retry: distilled.RetryOverride { max_attempts: .Some(1) } })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => activate_projects_job_triggers_match(f) }, { res, mode => distilled.json_body<GooglePrivacyDlpV2DlpJob>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -73,6 +74,7 @@ pub fn activate_projects_locations_job_triggers(req: ActivateProjectsLocationsJo
     let content = if data.len() == 0 { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Dlp.ActivateProjectsLocationsJobTriggers", method: "dlp/ActivateProjectsLocationsJobTriggers", system: "gcp-api", attributes: [("gcp.client.service", .Str("dlp")), ("url.template", .Str("v2/{+name}:activate")), ("gcp.name", .Str(req.name.clone()))], retry: distilled.RetryOverride { max_attempts: .Some(1) } })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => activate_projects_locations_job_triggers_match(f) }, { res, mode => distilled.json_body<GooglePrivacyDlpV2DlpJob>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -115,6 +117,7 @@ pub fn cancel_projects_dlp_jobs(req: CancelProjectsDlpJobsRequest) -> ()
     let content = if data.len() == 0 { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Dlp.CancelProjectsDlpJobs", method: "dlp/CancelProjectsDlpJobs", system: "gcp-api", attributes: [("gcp.client.service", .Str("dlp")), ("url.template", .Str("v2/{+name}:cancel")), ("gcp.name", .Str(req.name.clone()))], retry: distilled.RetryOverride { max_attempts: .Some(1) } })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cancel_projects_dlp_jobs_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -157,6 +160,7 @@ pub fn cancel_projects_locations_dlp_jobs(req: CancelProjectsLocationsDlpJobsReq
     let content = if data.len() == 0 { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Dlp.CancelProjectsLocationsDlpJobs", method: "dlp/CancelProjectsLocationsDlpJobs", system: "gcp-api", attributes: [("gcp.client.service", .Str("dlp")), ("url.template", .Str("v2/{+name}:cancel")), ("gcp.name", .Str(req.name.clone()))], retry: distilled.RetryOverride { max_attempts: .Some(1) } })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cancel_projects_locations_dlp_jobs_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -201,6 +205,7 @@ pub fn create_organizations_deidentify_templates(req: CreateOrganizationsDeident
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Dlp.CreateOrganizationsDeidentifyTemplates", method: "dlp/CreateOrganizationsDeidentifyTemplates", system: "gcp-api", attributes: [("gcp.client.service", .Str("dlp")), ("url.template", .Str("v2/{+parent}/deidentifyTemplates")), ("gcp.parent", .Str(req.parent.clone()))], retry: distilled.RetryOverride { max_attempts: .Some(1) } })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("parent", distilled.to_value(req.parent))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_organizations_deidentify_templates_match(f) }, { res, mode => distilled.json_body<GooglePrivacyDlpV2DeidentifyTemplate>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -244,6 +249,7 @@ pub fn create_organizations_inspect_templates(req: CreateOrganizationsInspectTem
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Dlp.CreateOrganizationsInspectTemplates", method: "dlp/CreateOrganizationsInspectTemplates", system: "gcp-api", attributes: [("gcp.client.service", .Str("dlp")), ("url.template", .Str("v2/{+parent}/inspectTemplates")), ("gcp.parent", .Str(req.parent.clone()))], retry: distilled.RetryOverride { max_attempts: .Some(1) } })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("parent", distilled.to_value(req.parent))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_organizations_inspect_templates_match(f) }, { res, mode => distilled.json_body<GooglePrivacyDlpV2InspectTemplate>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -283,6 +289,7 @@ pub fn create_organizations_locations_connections(req: CreateOrganizationsLocati
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Dlp.CreateOrganizationsLocationsConnections", method: "dlp/CreateOrganizationsLocationsConnections", system: "gcp-api", attributes: [("gcp.client.service", .Str("dlp")), ("url.template", .Str("v2/{+parent}/connections")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("parent", distilled.to_value(req.parent))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_organizations_locations_connections_match(f) }, { res, mode => distilled.json_body<GooglePrivacyDlpV2Connection>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -327,6 +334,7 @@ pub fn create_organizations_locations_deidentify_templates(req: CreateOrganizati
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Dlp.CreateOrganizationsLocationsDeidentifyTemplates", method: "dlp/CreateOrganizationsLocationsDeidentifyTemplates", system: "gcp-api", attributes: [("gcp.client.service", .Str("dlp")), ("url.template", .Str("v2/{+parent}/deidentifyTemplates")), ("gcp.parent", .Str(req.parent.clone()))], retry: distilled.RetryOverride { max_attempts: .Some(1) } })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("parent", distilled.to_value(req.parent))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_organizations_locations_deidentify_templates_match(f) }, { res, mode => distilled.json_body<GooglePrivacyDlpV2DeidentifyTemplate>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -367,6 +375,7 @@ pub fn create_organizations_locations_discovery_configs(req: CreateOrganizations
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Dlp.CreateOrganizationsLocationsDiscoveryConfigs", method: "dlp/CreateOrganizationsLocationsDiscoveryConfigs", system: "gcp-api", attributes: [("gcp.client.service", .Str("dlp")), ("url.template", .Str("v2/{+parent}/discoveryConfigs")), ("gcp.parent", .Str(req.parent.clone()))], retry: distilled.RetryOverride { max_attempts: .Some(1) } })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("parent", distilled.to_value(req.parent))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_organizations_locations_discovery_configs_match(f) }, { res, mode => distilled.json_body<GooglePrivacyDlpV2DiscoveryConfig>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -410,6 +419,7 @@ pub fn create_organizations_locations_inspect_templates(req: CreateOrganizations
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Dlp.CreateOrganizationsLocationsInspectTemplates", method: "dlp/CreateOrganizationsLocationsInspectTemplates", system: "gcp-api", attributes: [("gcp.client.service", .Str("dlp")), ("url.template", .Str("v2/{+parent}/inspectTemplates")), ("gcp.parent", .Str(req.parent.clone()))], retry: distilled.RetryOverride { max_attempts: .Some(1) } })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("parent", distilled.to_value(req.parent))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_organizations_locations_inspect_templates_match(f) }, { res, mode => distilled.json_body<GooglePrivacyDlpV2InspectTemplate>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -454,6 +464,7 @@ pub fn create_organizations_locations_job_triggers(req: CreateOrganizationsLocat
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Dlp.CreateOrganizationsLocationsJobTriggers", method: "dlp/CreateOrganizationsLocationsJobTriggers", system: "gcp-api", attributes: [("gcp.client.service", .Str("dlp")), ("url.template", .Str("v2/{+parent}/jobTriggers")), ("gcp.parent", .Str(req.parent.clone()))], retry: distilled.RetryOverride { max_attempts: .Some(1) } })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("parent", distilled.to_value(req.parent))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_organizations_locations_job_triggers_match(f) }, { res, mode => distilled.json_body<GooglePrivacyDlpV2JobTrigger>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -497,6 +508,7 @@ pub fn create_organizations_locations_stored_info_types(req: CreateOrganizations
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Dlp.CreateOrganizationsLocationsStoredInfoTypes", method: "dlp/CreateOrganizationsLocationsStoredInfoTypes", system: "gcp-api", attributes: [("gcp.client.service", .Str("dlp")), ("url.template", .Str("v2/{+parent}/storedInfoTypes")), ("gcp.parent", .Str(req.parent.clone()))], retry: distilled.RetryOverride { max_attempts: .Some(1) } })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("parent", distilled.to_value(req.parent))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_organizations_locations_stored_info_types_match(f) }, { res, mode => distilled.json_body<GooglePrivacyDlpV2StoredInfoType>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -540,6 +552,7 @@ pub fn create_organizations_stored_info_types(req: CreateOrganizationsStoredInfo
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Dlp.CreateOrganizationsStoredInfoTypes", method: "dlp/CreateOrganizationsStoredInfoTypes", system: "gcp-api", attributes: [("gcp.client.service", .Str("dlp")), ("url.template", .Str("v2/{+parent}/storedInfoTypes")), ("gcp.parent", .Str(req.parent.clone()))], retry: distilled.RetryOverride { max_attempts: .Some(1) } })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("parent", distilled.to_value(req.parent))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_organizations_stored_info_types_match(f) }, { res, mode => distilled.json_body<GooglePrivacyDlpV2StoredInfoType>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -584,6 +597,7 @@ pub fn create_projects_deidentify_templates(req: CreateProjectsDeidentifyTemplat
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Dlp.CreateProjectsDeidentifyTemplates", method: "dlp/CreateProjectsDeidentifyTemplates", system: "gcp-api", attributes: [("gcp.client.service", .Str("dlp")), ("url.template", .Str("v2/{+parent}/deidentifyTemplates")), ("gcp.parent", .Str(req.parent.clone()))], retry: distilled.RetryOverride { max_attempts: .Some(1) } })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("parent", distilled.to_value(req.parent))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_projects_deidentify_templates_match(f) }, { res, mode => distilled.json_body<GooglePrivacyDlpV2DeidentifyTemplate>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -631,6 +645,7 @@ pub fn create_projects_dlp_jobs(req: CreateProjectsDlpJobsRequest) -> GooglePriv
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Dlp.CreateProjectsDlpJobs", method: "dlp/CreateProjectsDlpJobs", system: "gcp-api", attributes: [("gcp.client.service", .Str("dlp")), ("url.template", .Str("v2/{+parent}/dlpJobs")), ("gcp.parent", .Str(req.parent.clone()))], retry: distilled.RetryOverride { max_attempts: .Some(1) } })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("parent", distilled.to_value(req.parent))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_projects_dlp_jobs_match(f) }, { res, mode => distilled.json_body<GooglePrivacyDlpV2DlpJob>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -674,6 +689,7 @@ pub fn create_projects_inspect_templates(req: CreateProjectsInspectTemplatesRequ
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Dlp.CreateProjectsInspectTemplates", method: "dlp/CreateProjectsInspectTemplates", system: "gcp-api", attributes: [("gcp.client.service", .Str("dlp")), ("url.template", .Str("v2/{+parent}/inspectTemplates")), ("gcp.parent", .Str(req.parent.clone()))], retry: distilled.RetryOverride { max_attempts: .Some(1) } })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("parent", distilled.to_value(req.parent))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_projects_inspect_templates_match(f) }, { res, mode => distilled.json_body<GooglePrivacyDlpV2InspectTemplate>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -718,6 +734,7 @@ pub fn create_projects_job_triggers(req: CreateProjectsJobTriggersRequest) -> Go
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Dlp.CreateProjectsJobTriggers", method: "dlp/CreateProjectsJobTriggers", system: "gcp-api", attributes: [("gcp.client.service", .Str("dlp")), ("url.template", .Str("v2/{+parent}/jobTriggers")), ("gcp.parent", .Str(req.parent.clone()))], retry: distilled.RetryOverride { max_attempts: .Some(1) } })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("parent", distilled.to_value(req.parent))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_projects_job_triggers_match(f) }, { res, mode => distilled.json_body<GooglePrivacyDlpV2JobTrigger>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -757,6 +774,7 @@ pub fn create_projects_locations_connections(req: CreateProjectsLocationsConnect
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Dlp.CreateProjectsLocationsConnections", method: "dlp/CreateProjectsLocationsConnections", system: "gcp-api", attributes: [("gcp.client.service", .Str("dlp")), ("url.template", .Str("v2/{+parent}/connections")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("parent", distilled.to_value(req.parent))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_projects_locations_connections_match(f) }, { res, mode => distilled.json_body<GooglePrivacyDlpV2Connection>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -797,6 +815,7 @@ pub fn create_projects_locations_content_policies(req: CreateProjectsLocationsCo
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Dlp.CreateProjectsLocationsContentPolicies", method: "dlp/CreateProjectsLocationsContentPolicies", system: "gcp-api", attributes: [("gcp.client.service", .Str("dlp")), ("url.template", .Str("v2/{+parent}/contentPolicies")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("parent", distilled.to_value(req.parent))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_projects_locations_content_policies_match(f) }, { res, mode => distilled.json_body<GooglePrivacyDlpV2ContentPolicy>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -841,6 +860,7 @@ pub fn create_projects_locations_deidentify_templates(req: CreateProjectsLocatio
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Dlp.CreateProjectsLocationsDeidentifyTemplates", method: "dlp/CreateProjectsLocationsDeidentifyTemplates", system: "gcp-api", attributes: [("gcp.client.service", .Str("dlp")), ("url.template", .Str("v2/{+parent}/deidentifyTemplates")), ("gcp.parent", .Str(req.parent.clone()))], retry: distilled.RetryOverride { max_attempts: .Some(1) } })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("parent", distilled.to_value(req.parent))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_projects_locations_deidentify_templates_match(f) }, { res, mode => distilled.json_body<GooglePrivacyDlpV2DeidentifyTemplate>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -881,6 +901,7 @@ pub fn create_projects_locations_discovery_configs(req: CreateProjectsLocationsD
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Dlp.CreateProjectsLocationsDiscoveryConfigs", method: "dlp/CreateProjectsLocationsDiscoveryConfigs", system: "gcp-api", attributes: [("gcp.client.service", .Str("dlp")), ("url.template", .Str("v2/{+parent}/discoveryConfigs")), ("gcp.parent", .Str(req.parent.clone()))], retry: distilled.RetryOverride { max_attempts: .Some(1) } })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("parent", distilled.to_value(req.parent))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_projects_locations_discovery_configs_match(f) }, { res, mode => distilled.json_body<GooglePrivacyDlpV2DiscoveryConfig>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -928,6 +949,7 @@ pub fn create_projects_locations_dlp_jobs(req: CreateProjectsLocationsDlpJobsReq
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Dlp.CreateProjectsLocationsDlpJobs", method: "dlp/CreateProjectsLocationsDlpJobs", system: "gcp-api", attributes: [("gcp.client.service", .Str("dlp")), ("url.template", .Str("v2/{+parent}/dlpJobs")), ("gcp.parent", .Str(req.parent.clone()))], retry: distilled.RetryOverride { max_attempts: .Some(1) } })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("parent", distilled.to_value(req.parent))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_projects_locations_dlp_jobs_match(f) }, { res, mode => distilled.json_body<GooglePrivacyDlpV2DlpJob>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -971,6 +993,7 @@ pub fn create_projects_locations_inspect_templates(req: CreateProjectsLocationsI
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Dlp.CreateProjectsLocationsInspectTemplates", method: "dlp/CreateProjectsLocationsInspectTemplates", system: "gcp-api", attributes: [("gcp.client.service", .Str("dlp")), ("url.template", .Str("v2/{+parent}/inspectTemplates")), ("gcp.parent", .Str(req.parent.clone()))], retry: distilled.RetryOverride { max_attempts: .Some(1) } })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("parent", distilled.to_value(req.parent))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_projects_locations_inspect_templates_match(f) }, { res, mode => distilled.json_body<GooglePrivacyDlpV2InspectTemplate>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1015,6 +1038,7 @@ pub fn create_projects_locations_job_triggers(req: CreateProjectsLocationsJobTri
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Dlp.CreateProjectsLocationsJobTriggers", method: "dlp/CreateProjectsLocationsJobTriggers", system: "gcp-api", attributes: [("gcp.client.service", .Str("dlp")), ("url.template", .Str("v2/{+parent}/jobTriggers")), ("gcp.parent", .Str(req.parent.clone()))], retry: distilled.RetryOverride { max_attempts: .Some(1) } })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("parent", distilled.to_value(req.parent))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_projects_locations_job_triggers_match(f) }, { res, mode => distilled.json_body<GooglePrivacyDlpV2JobTrigger>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1058,6 +1082,7 @@ pub fn create_projects_locations_stored_info_types(req: CreateProjectsLocationsS
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Dlp.CreateProjectsLocationsStoredInfoTypes", method: "dlp/CreateProjectsLocationsStoredInfoTypes", system: "gcp-api", attributes: [("gcp.client.service", .Str("dlp")), ("url.template", .Str("v2/{+parent}/storedInfoTypes")), ("gcp.parent", .Str(req.parent.clone()))], retry: distilled.RetryOverride { max_attempts: .Some(1) } })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("parent", distilled.to_value(req.parent))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_projects_locations_stored_info_types_match(f) }, { res, mode => distilled.json_body<GooglePrivacyDlpV2StoredInfoType>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1101,6 +1126,7 @@ pub fn create_projects_stored_info_types(req: CreateProjectsStoredInfoTypesReque
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Dlp.CreateProjectsStoredInfoTypes", method: "dlp/CreateProjectsStoredInfoTypes", system: "gcp-api", attributes: [("gcp.client.service", .Str("dlp")), ("url.template", .Str("v2/{+parent}/storedInfoTypes")), ("gcp.parent", .Str(req.parent.clone()))], retry: distilled.RetryOverride { max_attempts: .Some(1) } })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("parent", distilled.to_value(req.parent))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_projects_stored_info_types_match(f) }, { res, mode => distilled.json_body<GooglePrivacyDlpV2StoredInfoType>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1150,6 +1176,7 @@ pub fn deidentify_projects_content(req: DeidentifyProjectsContentRequest) -> Goo
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Dlp.DeidentifyProjectsContent", method: "dlp/DeidentifyProjectsContent", system: "gcp-api", attributes: [("gcp.client.service", .Str("dlp")), ("url.template", .Str("v2/{+parent}/content:deidentify")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("parent", distilled.to_value(req.parent))], [], [], []) }
     match move distilled.execute(op, to, call, { f => deidentify_projects_content_match(f) }, { res, mode => distilled.json_body<GooglePrivacyDlpV2DeidentifyContentResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1199,6 +1226,7 @@ pub fn deidentify_projects_locations_content(req: DeidentifyProjectsLocationsCon
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Dlp.DeidentifyProjectsLocationsContent", method: "dlp/DeidentifyProjectsLocationsContent", system: "gcp-api", attributes: [("gcp.client.service", .Str("dlp")), ("url.template", .Str("v2/{+parent}/content:deidentify")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("parent", distilled.to_value(req.parent))], [], [], []) }
     match move distilled.execute(op, to, call, { f => deidentify_projects_locations_content_match(f) }, { res, mode => distilled.json_body<GooglePrivacyDlpV2DeidentifyContentResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1233,6 +1261,7 @@ pub fn delete_organizations_deidentify_templates(req: DeleteOrganizationsDeident
     }
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Dlp.DeleteOrganizationsDeidentifyTemplates", method: "dlp/DeleteOrganizationsDeidentifyTemplates", system: "gcp-api", attributes: [("gcp.client.service", .Str("dlp")), ("url.template", .Str("v2/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_organizations_deidentify_templates_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1266,6 +1295,7 @@ pub fn delete_organizations_inspect_templates(req: DeleteOrganizationsInspectTem
     }
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Dlp.DeleteOrganizationsInspectTemplates", method: "dlp/DeleteOrganizationsInspectTemplates", system: "gcp-api", attributes: [("gcp.client.service", .Str("dlp")), ("url.template", .Str("v2/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_organizations_inspect_templates_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1298,6 +1328,7 @@ pub fn delete_organizations_locations_connections(req: DeleteOrganizationsLocati
     }
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Dlp.DeleteOrganizationsLocationsConnections", method: "dlp/DeleteOrganizationsLocationsConnections", system: "gcp-api", attributes: [("gcp.client.service", .Str("dlp")), ("url.template", .Str("v2/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_organizations_locations_connections_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1332,6 +1363,7 @@ pub fn delete_organizations_locations_deidentify_templates(req: DeleteOrganizati
     }
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Dlp.DeleteOrganizationsLocationsDeidentifyTemplates", method: "dlp/DeleteOrganizationsLocationsDeidentifyTemplates", system: "gcp-api", attributes: [("gcp.client.service", .Str("dlp")), ("url.template", .Str("v2/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_organizations_locations_deidentify_templates_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1364,6 +1396,7 @@ pub fn delete_organizations_locations_discovery_configs(req: DeleteOrganizations
     }
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Dlp.DeleteOrganizationsLocationsDiscoveryConfigs", method: "dlp/DeleteOrganizationsLocationsDiscoveryConfigs", system: "gcp-api", attributes: [("gcp.client.service", .Str("dlp")), ("url.template", .Str("v2/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_organizations_locations_discovery_configs_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1397,6 +1430,7 @@ pub fn delete_organizations_locations_file_store_data_profiles(req: DeleteOrgani
     }
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Dlp.DeleteOrganizationsLocationsFileStoreDataProfiles", method: "dlp/DeleteOrganizationsLocationsFileStoreDataProfiles", system: "gcp-api", attributes: [("gcp.client.service", .Str("dlp")), ("url.template", .Str("v2/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_organizations_locations_file_store_data_profiles_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1430,6 +1464,7 @@ pub fn delete_organizations_locations_inspect_templates(req: DeleteOrganizations
     }
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Dlp.DeleteOrganizationsLocationsInspectTemplates", method: "dlp/DeleteOrganizationsLocationsInspectTemplates", system: "gcp-api", attributes: [("gcp.client.service", .Str("dlp")), ("url.template", .Str("v2/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_organizations_locations_inspect_templates_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1464,6 +1499,7 @@ pub fn delete_organizations_locations_job_triggers(req: DeleteOrganizationsLocat
     }
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Dlp.DeleteOrganizationsLocationsJobTriggers", method: "dlp/DeleteOrganizationsLocationsJobTriggers", system: "gcp-api", attributes: [("gcp.client.service", .Str("dlp")), ("url.template", .Str("v2/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_organizations_locations_job_triggers_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1498,6 +1534,7 @@ pub fn delete_organizations_locations_stored_info_types(req: DeleteOrganizations
     }
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Dlp.DeleteOrganizationsLocationsStoredInfoTypes", method: "dlp/DeleteOrganizationsLocationsStoredInfoTypes", system: "gcp-api", attributes: [("gcp.client.service", .Str("dlp")), ("url.template", .Str("v2/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_organizations_locations_stored_info_types_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1531,6 +1568,7 @@ pub fn delete_organizations_locations_table_data_profiles(req: DeleteOrganizatio
     }
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Dlp.DeleteOrganizationsLocationsTableDataProfiles", method: "dlp/DeleteOrganizationsLocationsTableDataProfiles", system: "gcp-api", attributes: [("gcp.client.service", .Str("dlp")), ("url.template", .Str("v2/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_organizations_locations_table_data_profiles_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1565,6 +1603,7 @@ pub fn delete_organizations_stored_info_types(req: DeleteOrganizationsStoredInfo
     }
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Dlp.DeleteOrganizationsStoredInfoTypes", method: "dlp/DeleteOrganizationsStoredInfoTypes", system: "gcp-api", attributes: [("gcp.client.service", .Str("dlp")), ("url.template", .Str("v2/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_organizations_stored_info_types_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1599,6 +1638,7 @@ pub fn delete_projects_deidentify_templates(req: DeleteProjectsDeidentifyTemplat
     }
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Dlp.DeleteProjectsDeidentifyTemplates", method: "dlp/DeleteProjectsDeidentifyTemplates", system: "gcp-api", attributes: [("gcp.client.service", .Str("dlp")), ("url.template", .Str("v2/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_projects_deidentify_templates_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1635,6 +1675,7 @@ pub fn delete_projects_dlp_jobs(req: DeleteProjectsDlpJobsRequest) -> ()
     }
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Dlp.DeleteProjectsDlpJobs", method: "dlp/DeleteProjectsDlpJobs", system: "gcp-api", attributes: [("gcp.client.service", .Str("dlp")), ("url.template", .Str("v2/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_projects_dlp_jobs_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1668,6 +1709,7 @@ pub fn delete_projects_inspect_templates(req: DeleteProjectsInspectTemplatesRequ
     }
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Dlp.DeleteProjectsInspectTemplates", method: "dlp/DeleteProjectsInspectTemplates", system: "gcp-api", attributes: [("gcp.client.service", .Str("dlp")), ("url.template", .Str("v2/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_projects_inspect_templates_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1702,6 +1744,7 @@ pub fn delete_projects_job_triggers(req: DeleteProjectsJobTriggersRequest) -> ()
     }
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Dlp.DeleteProjectsJobTriggers", method: "dlp/DeleteProjectsJobTriggers", system: "gcp-api", attributes: [("gcp.client.service", .Str("dlp")), ("url.template", .Str("v2/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_projects_job_triggers_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1734,6 +1777,7 @@ pub fn delete_projects_locations_connections(req: DeleteProjectsLocationsConnect
     }
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Dlp.DeleteProjectsLocationsConnections", method: "dlp/DeleteProjectsLocationsConnections", system: "gcp-api", attributes: [("gcp.client.service", .Str("dlp")), ("url.template", .Str("v2/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_projects_locations_connections_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1766,6 +1810,7 @@ pub fn delete_projects_locations_content_policies(req: DeleteProjectsLocationsCo
     }
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Dlp.DeleteProjectsLocationsContentPolicies", method: "dlp/DeleteProjectsLocationsContentPolicies", system: "gcp-api", attributes: [("gcp.client.service", .Str("dlp")), ("url.template", .Str("v2/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_projects_locations_content_policies_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1800,6 +1845,7 @@ pub fn delete_projects_locations_deidentify_templates(req: DeleteProjectsLocatio
     }
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Dlp.DeleteProjectsLocationsDeidentifyTemplates", method: "dlp/DeleteProjectsLocationsDeidentifyTemplates", system: "gcp-api", attributes: [("gcp.client.service", .Str("dlp")), ("url.template", .Str("v2/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_projects_locations_deidentify_templates_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1832,6 +1878,7 @@ pub fn delete_projects_locations_discovery_configs(req: DeleteProjectsLocationsD
     }
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Dlp.DeleteProjectsLocationsDiscoveryConfigs", method: "dlp/DeleteProjectsLocationsDiscoveryConfigs", system: "gcp-api", attributes: [("gcp.client.service", .Str("dlp")), ("url.template", .Str("v2/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_projects_locations_discovery_configs_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1868,6 +1915,7 @@ pub fn delete_projects_locations_dlp_jobs(req: DeleteProjectsLocationsDlpJobsReq
     }
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Dlp.DeleteProjectsLocationsDlpJobs", method: "dlp/DeleteProjectsLocationsDlpJobs", system: "gcp-api", attributes: [("gcp.client.service", .Str("dlp")), ("url.template", .Str("v2/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_projects_locations_dlp_jobs_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1901,6 +1949,7 @@ pub fn delete_projects_locations_file_store_data_profiles(req: DeleteProjectsLoc
     }
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Dlp.DeleteProjectsLocationsFileStoreDataProfiles", method: "dlp/DeleteProjectsLocationsFileStoreDataProfiles", system: "gcp-api", attributes: [("gcp.client.service", .Str("dlp")), ("url.template", .Str("v2/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_projects_locations_file_store_data_profiles_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1934,6 +1983,7 @@ pub fn delete_projects_locations_inspect_templates(req: DeleteProjectsLocationsI
     }
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Dlp.DeleteProjectsLocationsInspectTemplates", method: "dlp/DeleteProjectsLocationsInspectTemplates", system: "gcp-api", attributes: [("gcp.client.service", .Str("dlp")), ("url.template", .Str("v2/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_projects_locations_inspect_templates_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1968,6 +2018,7 @@ pub fn delete_projects_locations_job_triggers(req: DeleteProjectsLocationsJobTri
     }
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Dlp.DeleteProjectsLocationsJobTriggers", method: "dlp/DeleteProjectsLocationsJobTriggers", system: "gcp-api", attributes: [("gcp.client.service", .Str("dlp")), ("url.template", .Str("v2/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_projects_locations_job_triggers_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2002,6 +2053,7 @@ pub fn delete_projects_locations_stored_info_types(req: DeleteProjectsLocationsS
     }
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Dlp.DeleteProjectsLocationsStoredInfoTypes", method: "dlp/DeleteProjectsLocationsStoredInfoTypes", system: "gcp-api", attributes: [("gcp.client.service", .Str("dlp")), ("url.template", .Str("v2/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_projects_locations_stored_info_types_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2035,6 +2087,7 @@ pub fn delete_projects_locations_table_data_profiles(req: DeleteProjectsLocation
     }
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Dlp.DeleteProjectsLocationsTableDataProfiles", method: "dlp/DeleteProjectsLocationsTableDataProfiles", system: "gcp-api", attributes: [("gcp.client.service", .Str("dlp")), ("url.template", .Str("v2/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_projects_locations_table_data_profiles_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2069,6 +2122,7 @@ pub fn delete_projects_stored_info_types(req: DeleteProjectsStoredInfoTypesReque
     }
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Dlp.DeleteProjectsStoredInfoTypes", method: "dlp/DeleteProjectsStoredInfoTypes", system: "gcp-api", attributes: [("gcp.client.service", .Str("dlp")), ("url.template", .Str("v2/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_projects_stored_info_types_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2108,6 +2162,7 @@ pub fn finish_projects_locations_dlp_jobs(req: FinishProjectsLocationsDlpJobsReq
     let content = if data.len() == 0 { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Dlp.FinishProjectsLocationsDlpJobs", method: "dlp/FinishProjectsLocationsDlpJobs", system: "gcp-api", attributes: [("gcp.client.service", .Str("dlp")), ("url.template", .Str("v2/{+name}:finish")), ("gcp.name", .Str(req.name.clone()))], retry: distilled.RetryOverride { max_attempts: .Some(1) } })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => finish_projects_locations_dlp_jobs_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2140,6 +2195,7 @@ pub fn get_organizations_deidentify_templates(req: GetOrganizationsDeidentifyTem
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Dlp.GetOrganizationsDeidentifyTemplates", method: "dlp/GetOrganizationsDeidentifyTemplates", system: "gcp-api", attributes: [("gcp.client.service", .Str("dlp")), ("url.template", .Str("v2/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_organizations_deidentify_templates_match(f) }, { res, mode => distilled.json_body<GooglePrivacyDlpV2DeidentifyTemplate>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2169,6 +2225,7 @@ pub fn get_organizations_inspect_templates(req: GetOrganizationsInspectTemplates
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Dlp.GetOrganizationsInspectTemplates", method: "dlp/GetOrganizationsInspectTemplates", system: "gcp-api", attributes: [("gcp.client.service", .Str("dlp")), ("url.template", .Str("v2/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_organizations_inspect_templates_match(f) }, { res, mode => distilled.json_body<GooglePrivacyDlpV2InspectTemplate>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2197,6 +2254,7 @@ pub fn get_organizations_locations_column_data_profiles(req: GetOrganizationsLoc
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Dlp.GetOrganizationsLocationsColumnDataProfiles", method: "dlp/GetOrganizationsLocationsColumnDataProfiles", system: "gcp-api", attributes: [("gcp.client.service", .Str("dlp")), ("url.template", .Str("v2/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_organizations_locations_column_data_profiles_match(f) }, { res, mode => distilled.json_body<GooglePrivacyDlpV2ColumnDataProfile>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2225,6 +2283,7 @@ pub fn get_organizations_locations_connections(req: GetOrganizationsLocationsCon
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Dlp.GetOrganizationsLocationsConnections", method: "dlp/GetOrganizationsLocationsConnections", system: "gcp-api", attributes: [("gcp.client.service", .Str("dlp")), ("url.template", .Str("v2/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_organizations_locations_connections_match(f) }, { res, mode => distilled.json_body<GooglePrivacyDlpV2Connection>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2255,6 +2314,7 @@ pub fn get_organizations_locations_deidentify_templates(req: GetOrganizationsLoc
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Dlp.GetOrganizationsLocationsDeidentifyTemplates", method: "dlp/GetOrganizationsLocationsDeidentifyTemplates", system: "gcp-api", attributes: [("gcp.client.service", .Str("dlp")), ("url.template", .Str("v2/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_organizations_locations_deidentify_templates_match(f) }, { res, mode => distilled.json_body<GooglePrivacyDlpV2DeidentifyTemplate>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2283,6 +2343,7 @@ pub fn get_organizations_locations_discovery_configs(req: GetOrganizationsLocati
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Dlp.GetOrganizationsLocationsDiscoveryConfigs", method: "dlp/GetOrganizationsLocationsDiscoveryConfigs", system: "gcp-api", attributes: [("gcp.client.service", .Str("dlp")), ("url.template", .Str("v2/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_organizations_locations_discovery_configs_match(f) }, { res, mode => distilled.json_body<GooglePrivacyDlpV2DiscoveryConfig>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2311,6 +2372,7 @@ pub fn get_organizations_locations_file_store_data_profiles(req: GetOrganization
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Dlp.GetOrganizationsLocationsFileStoreDataProfiles", method: "dlp/GetOrganizationsLocationsFileStoreDataProfiles", system: "gcp-api", attributes: [("gcp.client.service", .Str("dlp")), ("url.template", .Str("v2/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_organizations_locations_file_store_data_profiles_match(f) }, { res, mode => distilled.json_body<GooglePrivacyDlpV2FileStoreDataProfile>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2340,6 +2402,7 @@ pub fn get_organizations_locations_inspect_templates(req: GetOrganizationsLocati
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Dlp.GetOrganizationsLocationsInspectTemplates", method: "dlp/GetOrganizationsLocationsInspectTemplates", system: "gcp-api", attributes: [("gcp.client.service", .Str("dlp")), ("url.template", .Str("v2/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_organizations_locations_inspect_templates_match(f) }, { res, mode => distilled.json_body<GooglePrivacyDlpV2InspectTemplate>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2370,6 +2433,7 @@ pub fn get_organizations_locations_job_triggers(req: GetOrganizationsLocationsJo
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Dlp.GetOrganizationsLocationsJobTriggers", method: "dlp/GetOrganizationsLocationsJobTriggers", system: "gcp-api", attributes: [("gcp.client.service", .Str("dlp")), ("url.template", .Str("v2/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_organizations_locations_job_triggers_match(f) }, { res, mode => distilled.json_body<GooglePrivacyDlpV2JobTrigger>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2398,6 +2462,7 @@ pub fn get_organizations_locations_project_data_profiles(req: GetOrganizationsLo
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Dlp.GetOrganizationsLocationsProjectDataProfiles", method: "dlp/GetOrganizationsLocationsProjectDataProfiles", system: "gcp-api", attributes: [("gcp.client.service", .Str("dlp")), ("url.template", .Str("v2/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_organizations_locations_project_data_profiles_match(f) }, { res, mode => distilled.json_body<GooglePrivacyDlpV2ProjectDataProfile>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2428,6 +2493,7 @@ pub fn get_organizations_locations_stored_info_types(req: GetOrganizationsLocati
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Dlp.GetOrganizationsLocationsStoredInfoTypes", method: "dlp/GetOrganizationsLocationsStoredInfoTypes", system: "gcp-api", attributes: [("gcp.client.service", .Str("dlp")), ("url.template", .Str("v2/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_organizations_locations_stored_info_types_match(f) }, { res, mode => distilled.json_body<GooglePrivacyDlpV2StoredInfoType>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2456,6 +2522,7 @@ pub fn get_organizations_locations_table_data_profiles(req: GetOrganizationsLoca
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Dlp.GetOrganizationsLocationsTableDataProfiles", method: "dlp/GetOrganizationsLocationsTableDataProfiles", system: "gcp-api", attributes: [("gcp.client.service", .Str("dlp")), ("url.template", .Str("v2/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_organizations_locations_table_data_profiles_match(f) }, { res, mode => distilled.json_body<GooglePrivacyDlpV2TableDataProfile>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2486,6 +2553,7 @@ pub fn get_organizations_stored_info_types(req: GetOrganizationsStoredInfoTypesR
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Dlp.GetOrganizationsStoredInfoTypes", method: "dlp/GetOrganizationsStoredInfoTypes", system: "gcp-api", attributes: [("gcp.client.service", .Str("dlp")), ("url.template", .Str("v2/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_organizations_stored_info_types_match(f) }, { res, mode => distilled.json_body<GooglePrivacyDlpV2StoredInfoType>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2516,6 +2584,7 @@ pub fn get_projects_deidentify_templates(req: GetProjectsDeidentifyTemplatesRequ
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Dlp.GetProjectsDeidentifyTemplates", method: "dlp/GetProjectsDeidentifyTemplates", system: "gcp-api", attributes: [("gcp.client.service", .Str("dlp")), ("url.template", .Str("v2/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_projects_deidentify_templates_match(f) }, { res, mode => distilled.json_body<GooglePrivacyDlpV2DeidentifyTemplate>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2547,6 +2616,7 @@ pub fn get_projects_dlp_jobs(req: GetProjectsDlpJobsRequest) -> GooglePrivacyDlp
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Dlp.GetProjectsDlpJobs", method: "dlp/GetProjectsDlpJobs", system: "gcp-api", attributes: [("gcp.client.service", .Str("dlp")), ("url.template", .Str("v2/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_projects_dlp_jobs_match(f) }, { res, mode => distilled.json_body<GooglePrivacyDlpV2DlpJob>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2576,6 +2646,7 @@ pub fn get_projects_inspect_templates(req: GetProjectsInspectTemplatesRequest) -
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Dlp.GetProjectsInspectTemplates", method: "dlp/GetProjectsInspectTemplates", system: "gcp-api", attributes: [("gcp.client.service", .Str("dlp")), ("url.template", .Str("v2/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_projects_inspect_templates_match(f) }, { res, mode => distilled.json_body<GooglePrivacyDlpV2InspectTemplate>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2606,6 +2677,7 @@ pub fn get_projects_job_triggers(req: GetProjectsJobTriggersRequest) -> GooglePr
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Dlp.GetProjectsJobTriggers", method: "dlp/GetProjectsJobTriggers", system: "gcp-api", attributes: [("gcp.client.service", .Str("dlp")), ("url.template", .Str("v2/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_projects_job_triggers_match(f) }, { res, mode => distilled.json_body<GooglePrivacyDlpV2JobTrigger>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2634,6 +2706,7 @@ pub fn get_projects_locations_column_data_profiles(req: GetProjectsLocationsColu
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Dlp.GetProjectsLocationsColumnDataProfiles", method: "dlp/GetProjectsLocationsColumnDataProfiles", system: "gcp-api", attributes: [("gcp.client.service", .Str("dlp")), ("url.template", .Str("v2/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_projects_locations_column_data_profiles_match(f) }, { res, mode => distilled.json_body<GooglePrivacyDlpV2ColumnDataProfile>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2662,6 +2735,7 @@ pub fn get_projects_locations_connections(req: GetProjectsLocationsConnectionsRe
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Dlp.GetProjectsLocationsConnections", method: "dlp/GetProjectsLocationsConnections", system: "gcp-api", attributes: [("gcp.client.service", .Str("dlp")), ("url.template", .Str("v2/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_projects_locations_connections_match(f) }, { res, mode => distilled.json_body<GooglePrivacyDlpV2Connection>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2690,6 +2764,7 @@ pub fn get_projects_locations_content_policies(req: GetProjectsLocationsContentP
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Dlp.GetProjectsLocationsContentPolicies", method: "dlp/GetProjectsLocationsContentPolicies", system: "gcp-api", attributes: [("gcp.client.service", .Str("dlp")), ("url.template", .Str("v2/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_projects_locations_content_policies_match(f) }, { res, mode => distilled.json_body<GooglePrivacyDlpV2ContentPolicy>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2720,6 +2795,7 @@ pub fn get_projects_locations_deidentify_templates(req: GetProjectsLocationsDeid
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Dlp.GetProjectsLocationsDeidentifyTemplates", method: "dlp/GetProjectsLocationsDeidentifyTemplates", system: "gcp-api", attributes: [("gcp.client.service", .Str("dlp")), ("url.template", .Str("v2/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_projects_locations_deidentify_templates_match(f) }, { res, mode => distilled.json_body<GooglePrivacyDlpV2DeidentifyTemplate>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2748,6 +2824,7 @@ pub fn get_projects_locations_discovery_configs(req: GetProjectsLocationsDiscove
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Dlp.GetProjectsLocationsDiscoveryConfigs", method: "dlp/GetProjectsLocationsDiscoveryConfigs", system: "gcp-api", attributes: [("gcp.client.service", .Str("dlp")), ("url.template", .Str("v2/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_projects_locations_discovery_configs_match(f) }, { res, mode => distilled.json_body<GooglePrivacyDlpV2DiscoveryConfig>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2779,6 +2856,7 @@ pub fn get_projects_locations_dlp_jobs(req: GetProjectsLocationsDlpJobsRequest) 
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Dlp.GetProjectsLocationsDlpJobs", method: "dlp/GetProjectsLocationsDlpJobs", system: "gcp-api", attributes: [("gcp.client.service", .Str("dlp")), ("url.template", .Str("v2/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_projects_locations_dlp_jobs_match(f) }, { res, mode => distilled.json_body<GooglePrivacyDlpV2DlpJob>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2807,6 +2885,7 @@ pub fn get_projects_locations_file_store_data_profiles(req: GetProjectsLocations
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Dlp.GetProjectsLocationsFileStoreDataProfiles", method: "dlp/GetProjectsLocationsFileStoreDataProfiles", system: "gcp-api", attributes: [("gcp.client.service", .Str("dlp")), ("url.template", .Str("v2/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_projects_locations_file_store_data_profiles_match(f) }, { res, mode => distilled.json_body<GooglePrivacyDlpV2FileStoreDataProfile>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2836,6 +2915,7 @@ pub fn get_projects_locations_inspect_templates(req: GetProjectsLocationsInspect
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Dlp.GetProjectsLocationsInspectTemplates", method: "dlp/GetProjectsLocationsInspectTemplates", system: "gcp-api", attributes: [("gcp.client.service", .Str("dlp")), ("url.template", .Str("v2/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_projects_locations_inspect_templates_match(f) }, { res, mode => distilled.json_body<GooglePrivacyDlpV2InspectTemplate>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2866,6 +2946,7 @@ pub fn get_projects_locations_job_triggers(req: GetProjectsLocationsJobTriggersR
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Dlp.GetProjectsLocationsJobTriggers", method: "dlp/GetProjectsLocationsJobTriggers", system: "gcp-api", attributes: [("gcp.client.service", .Str("dlp")), ("url.template", .Str("v2/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_projects_locations_job_triggers_match(f) }, { res, mode => distilled.json_body<GooglePrivacyDlpV2JobTrigger>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2894,6 +2975,7 @@ pub fn get_projects_locations_project_data_profiles(req: GetProjectsLocationsPro
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Dlp.GetProjectsLocationsProjectDataProfiles", method: "dlp/GetProjectsLocationsProjectDataProfiles", system: "gcp-api", attributes: [("gcp.client.service", .Str("dlp")), ("url.template", .Str("v2/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_projects_locations_project_data_profiles_match(f) }, { res, mode => distilled.json_body<GooglePrivacyDlpV2ProjectDataProfile>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2924,6 +3006,7 @@ pub fn get_projects_locations_stored_info_types(req: GetProjectsLocationsStoredI
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Dlp.GetProjectsLocationsStoredInfoTypes", method: "dlp/GetProjectsLocationsStoredInfoTypes", system: "gcp-api", attributes: [("gcp.client.service", .Str("dlp")), ("url.template", .Str("v2/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_projects_locations_stored_info_types_match(f) }, { res, mode => distilled.json_body<GooglePrivacyDlpV2StoredInfoType>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2952,6 +3035,7 @@ pub fn get_projects_locations_table_data_profiles(req: GetProjectsLocationsTable
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Dlp.GetProjectsLocationsTableDataProfiles", method: "dlp/GetProjectsLocationsTableDataProfiles", system: "gcp-api", attributes: [("gcp.client.service", .Str("dlp")), ("url.template", .Str("v2/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_projects_locations_table_data_profiles_match(f) }, { res, mode => distilled.json_body<GooglePrivacyDlpV2TableDataProfile>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2982,6 +3066,7 @@ pub fn get_projects_stored_info_types(req: GetProjectsStoredInfoTypesRequest) ->
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Dlp.GetProjectsStoredInfoTypes", method: "dlp/GetProjectsStoredInfoTypes", system: "gcp-api", attributes: [("gcp.client.service", .Str("dlp")), ("url.template", .Str("v2/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_projects_stored_info_types_match(f) }, { res, mode => distilled.json_body<GooglePrivacyDlpV2StoredInfoType>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3020,6 +3105,7 @@ pub fn hybrid_inspect_projects_locations_dlp_jobs(req: HybridInspectProjectsLoca
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Dlp.HybridInspectProjectsLocationsDlpJobs", method: "dlp/HybridInspectProjectsLocationsDlpJobs", system: "gcp-api", attributes: [("gcp.client.service", .Str("dlp")), ("url.template", .Str("v2/{+name}:hybridInspect")), ("gcp.name", .Str(req.name.clone()))], retry: distilled.RetryOverride { max_attempts: .Some(1) } })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => hybrid_inspect_projects_locations_dlp_jobs_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3060,6 +3146,7 @@ pub fn hybrid_inspect_projects_locations_job_triggers(req: HybridInspectProjects
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Dlp.HybridInspectProjectsLocationsJobTriggers", method: "dlp/HybridInspectProjectsLocationsJobTriggers", system: "gcp-api", attributes: [("gcp.client.service", .Str("dlp")), ("url.template", .Str("v2/{+name}:hybridInspect")), ("gcp.name", .Str(req.name.clone()))], retry: distilled.RetryOverride { max_attempts: .Some(1) } })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => hybrid_inspect_projects_locations_job_triggers_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3107,6 +3194,7 @@ pub fn inspect_projects_content(req: InspectProjectsContentRequest) -> GooglePri
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Dlp.InspectProjectsContent", method: "dlp/InspectProjectsContent", system: "gcp-api", attributes: [("gcp.client.service", .Str("dlp")), ("url.template", .Str("v2/{+parent}/content:inspect")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("parent", distilled.to_value(req.parent))], [], [], []) }
     match move distilled.execute(op, to, call, { f => inspect_projects_content_match(f) }, { res, mode => distilled.json_body<GooglePrivacyDlpV2InspectContentResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3154,6 +3242,7 @@ pub fn inspect_projects_locations_content(req: InspectProjectsLocationsContentRe
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Dlp.InspectProjectsLocationsContent", method: "dlp/InspectProjectsLocationsContent", system: "gcp-api", attributes: [("gcp.client.service", .Str("dlp")), ("url.template", .Str("v2/{+parent}/content:inspect")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("parent", distilled.to_value(req.parent))], [], [], []) }
     match move distilled.execute(op, to, call, { f => inspect_projects_locations_content_match(f) }, { res, mode => distilled.json_body<GooglePrivacyDlpV2InspectContentResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3196,6 +3285,7 @@ pub fn list_info_types(req: ListInfoTypesRequest) -> GooglePrivacyDlpV2ListInfoT
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Dlp.ListInfoTypes", method: "dlp/ListInfoTypes", system: "gcp-api", attributes: [("gcp.client.service", .Str("dlp")), ("url.template", .Str("v2/infoTypes"))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("locationId", distilled.told(req.location_id)), ("filter", distilled.told(req.filter)), ("languageCode", distilled.told(req.language_code)), ("parent", distilled.told(req.parent))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_info_types_match(f) }, { res, mode => distilled.json_body<GooglePrivacyDlpV2ListInfoTypesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3235,6 +3325,7 @@ pub fn list_locations_info_types(req: ListLocationsInfoTypesRequest) -> GooglePr
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Dlp.ListLocationsInfoTypes", method: "dlp/ListLocationsInfoTypes", system: "gcp-api", attributes: [("gcp.client.service", .Str("dlp")), ("url.template", .Str("v2/{+parent}/infoTypes")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("locationId", distilled.told(req.location_id)), ("filter", distilled.told(req.filter)), ("languageCode", distilled.told(req.language_code)), ("parent", distilled.to_value(req.parent))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_locations_info_types_match(f) }, { res, mode => distilled.json_body<GooglePrivacyDlpV2ListInfoTypesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3278,6 +3369,7 @@ pub fn list_organizations_deidentify_templates(req: ListOrganizationsDeidentifyT
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Dlp.ListOrganizationsDeidentifyTemplates", method: "dlp/ListOrganizationsDeidentifyTemplates", system: "gcp-api", attributes: [("gcp.client.service", .Str("dlp")), ("url.template", .Str("v2/{+parent}/deidentifyTemplates")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("pageToken", distilled.told(req.page_token)), ("pageSize", distilled.told(req.page_size)), ("parent", distilled.to_value(req.parent)), ("locationId", distilled.told(req.location_id)), ("orderBy", distilled.told(req.order_by))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_organizations_deidentify_templates_match(f) }, { res, mode => distilled.json_body<GooglePrivacyDlpV2ListDeidentifyTemplatesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3336,6 +3428,7 @@ pub fn list_organizations_inspect_templates(req: ListOrganizationsInspectTemplat
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Dlp.ListOrganizationsInspectTemplates", method: "dlp/ListOrganizationsInspectTemplates", system: "gcp-api", attributes: [("gcp.client.service", .Str("dlp")), ("url.template", .Str("v2/{+parent}/inspectTemplates")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("pageToken", distilled.told(req.page_token)), ("pageSize", distilled.told(req.page_size)), ("locationId", distilled.told(req.location_id)), ("parent", distilled.to_value(req.parent)), ("orderBy", distilled.told(req.order_by))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_organizations_inspect_templates_match(f) }, { res, mode => distilled.json_body<GooglePrivacyDlpV2ListInspectTemplatesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3393,6 +3486,7 @@ pub fn list_organizations_locations_column_data_profiles(req: ListOrganizationsL
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Dlp.ListOrganizationsLocationsColumnDataProfiles", method: "dlp/ListOrganizationsLocationsColumnDataProfiles", system: "gcp-api", attributes: [("gcp.client.service", .Str("dlp")), ("url.template", .Str("v2/{+parent}/columnDataProfiles")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("pageToken", distilled.told(req.page_token)), ("orderBy", distilled.told(req.order_by)), ("pageSize", distilled.told(req.page_size)), ("parent", distilled.to_value(req.parent)), ("filter", distilled.told(req.filter))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_organizations_locations_column_data_profiles_match(f) }, { res, mode => distilled.json_body<GooglePrivacyDlpV2ListColumnDataProfilesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3448,6 +3542,7 @@ pub fn list_organizations_locations_connections(req: ListOrganizationsLocationsC
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Dlp.ListOrganizationsLocationsConnections", method: "dlp/ListOrganizationsLocationsConnections", system: "gcp-api", attributes: [("gcp.client.service", .Str("dlp")), ("url.template", .Str("v2/{+parent}/connections")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("parent", distilled.to_value(req.parent)), ("pageSize", distilled.told(req.page_size)), ("filter", distilled.told(req.filter)), ("pageToken", distilled.told(req.page_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_organizations_locations_connections_match(f) }, { res, mode => distilled.json_body<GooglePrivacyDlpV2ListConnectionsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3507,6 +3602,7 @@ pub fn list_organizations_locations_deidentify_templates(req: ListOrganizationsL
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Dlp.ListOrganizationsLocationsDeidentifyTemplates", method: "dlp/ListOrganizationsLocationsDeidentifyTemplates", system: "gcp-api", attributes: [("gcp.client.service", .Str("dlp")), ("url.template", .Str("v2/{+parent}/deidentifyTemplates")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("parent", distilled.to_value(req.parent)), ("pageToken", distilled.told(req.page_token)), ("orderBy", distilled.told(req.order_by)), ("locationId", distilled.told(req.location_id)), ("pageSize", distilled.told(req.page_size))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_organizations_locations_deidentify_templates_match(f) }, { res, mode => distilled.json_body<GooglePrivacyDlpV2ListDeidentifyTemplatesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3561,6 +3657,7 @@ pub fn list_organizations_locations_discovery_configs(req: ListOrganizationsLoca
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Dlp.ListOrganizationsLocationsDiscoveryConfigs", method: "dlp/ListOrganizationsLocationsDiscoveryConfigs", system: "gcp-api", attributes: [("gcp.client.service", .Str("dlp")), ("url.template", .Str("v2/{+parent}/discoveryConfigs")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("orderBy", distilled.told(req.order_by)), ("pageSize", distilled.told(req.page_size)), ("pageToken", distilled.told(req.page_token)), ("parent", distilled.to_value(req.parent))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_organizations_locations_discovery_configs_match(f) }, { res, mode => distilled.json_body<GooglePrivacyDlpV2ListDiscoveryConfigsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3627,6 +3724,7 @@ pub fn list_organizations_locations_dlp_jobs(req: ListOrganizationsLocationsDlpJ
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Dlp.ListOrganizationsLocationsDlpJobs", method: "dlp/ListOrganizationsLocationsDlpJobs", system: "gcp-api", attributes: [("gcp.client.service", .Str("dlp")), ("url.template", .Str("v2/{+parent}/dlpJobs")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("type", distilled.told(req.r#type)), ("pageSize", distilled.told(req.page_size)), ("filter", distilled.told(req.filter)), ("parent", distilled.to_value(req.parent)), ("orderBy", distilled.told(req.order_by)), ("locationId", distilled.told(req.location_id)), ("pageToken", distilled.told(req.page_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_organizations_locations_dlp_jobs_match(f) }, { res, mode => distilled.json_body<GooglePrivacyDlpV2ListDlpJobsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3684,6 +3782,7 @@ pub fn list_organizations_locations_file_store_data_profiles(req: ListOrganizati
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Dlp.ListOrganizationsLocationsFileStoreDataProfiles", method: "dlp/ListOrganizationsLocationsFileStoreDataProfiles", system: "gcp-api", attributes: [("gcp.client.service", .Str("dlp")), ("url.template", .Str("v2/{+parent}/fileStoreDataProfiles")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("pageSize", distilled.told(req.page_size)), ("orderBy", distilled.told(req.order_by)), ("filter", distilled.told(req.filter)), ("pageToken", distilled.told(req.page_token)), ("parent", distilled.to_value(req.parent))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_organizations_locations_file_store_data_profiles_match(f) }, { res, mode => distilled.json_body<GooglePrivacyDlpV2ListFileStoreDataProfilesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3739,6 +3838,7 @@ pub fn list_organizations_locations_info_types(req: ListOrganizationsLocationsIn
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Dlp.ListOrganizationsLocationsInfoTypes", method: "dlp/ListOrganizationsLocationsInfoTypes", system: "gcp-api", attributes: [("gcp.client.service", .Str("dlp")), ("url.template", .Str("v2/{+parent}/infoTypes")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("parent", distilled.to_value(req.parent)), ("languageCode", distilled.told(req.language_code)), ("locationId", distilled.told(req.location_id)), ("filter", distilled.told(req.filter))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_organizations_locations_info_types_match(f) }, { res, mode => distilled.json_body<GooglePrivacyDlpV2ListInfoTypesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3781,6 +3881,7 @@ pub fn list_organizations_locations_inspect_templates(req: ListOrganizationsLoca
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Dlp.ListOrganizationsLocationsInspectTemplates", method: "dlp/ListOrganizationsLocationsInspectTemplates", system: "gcp-api", attributes: [("gcp.client.service", .Str("dlp")), ("url.template", .Str("v2/{+parent}/inspectTemplates")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("parent", distilled.to_value(req.parent)), ("pageSize", distilled.told(req.page_size)), ("pageToken", distilled.told(req.page_token)), ("orderBy", distilled.told(req.order_by)), ("locationId", distilled.told(req.location_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_organizations_locations_inspect_templates_match(f) }, { res, mode => distilled.json_body<GooglePrivacyDlpV2ListInspectTemplatesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3846,6 +3947,7 @@ pub fn list_organizations_locations_job_triggers(req: ListOrganizationsLocations
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Dlp.ListOrganizationsLocationsJobTriggers", method: "dlp/ListOrganizationsLocationsJobTriggers", system: "gcp-api", attributes: [("gcp.client.service", .Str("dlp")), ("url.template", .Str("v2/{+parent}/jobTriggers")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("pageToken", distilled.told(req.page_token)), ("locationId", distilled.told(req.location_id)), ("orderBy", distilled.told(req.order_by)), ("parent", distilled.to_value(req.parent)), ("type", distilled.told(req.r#type)), ("filter", distilled.told(req.filter)), ("pageSize", distilled.told(req.page_size))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_organizations_locations_job_triggers_match(f) }, { res, mode => distilled.json_body<GooglePrivacyDlpV2ListJobTriggersResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3903,6 +4005,7 @@ pub fn list_organizations_locations_project_data_profiles(req: ListOrganizations
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Dlp.ListOrganizationsLocationsProjectDataProfiles", method: "dlp/ListOrganizationsLocationsProjectDataProfiles", system: "gcp-api", attributes: [("gcp.client.service", .Str("dlp")), ("url.template", .Str("v2/{+parent}/projectDataProfiles")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("orderBy", distilled.told(req.order_by)), ("pageToken", distilled.told(req.page_token)), ("pageSize", distilled.told(req.page_size)), ("parent", distilled.to_value(req.parent)), ("filter", distilled.told(req.filter))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_organizations_locations_project_data_profiles_match(f) }, { res, mode => distilled.json_body<GooglePrivacyDlpV2ListProjectDataProfilesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3962,6 +4065,7 @@ pub fn list_organizations_locations_stored_info_types(req: ListOrganizationsLoca
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Dlp.ListOrganizationsLocationsStoredInfoTypes", method: "dlp/ListOrganizationsLocationsStoredInfoTypes", system: "gcp-api", attributes: [("gcp.client.service", .Str("dlp")), ("url.template", .Str("v2/{+parent}/storedInfoTypes")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("pageToken", distilled.told(req.page_token)), ("orderBy", distilled.told(req.order_by)), ("locationId", distilled.told(req.location_id)), ("parent", distilled.to_value(req.parent)), ("pageSize", distilled.told(req.page_size))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_organizations_locations_stored_info_types_match(f) }, { res, mode => distilled.json_body<GooglePrivacyDlpV2ListStoredInfoTypesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4019,6 +4123,7 @@ pub fn list_organizations_locations_table_data_profiles(req: ListOrganizationsLo
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Dlp.ListOrganizationsLocationsTableDataProfiles", method: "dlp/ListOrganizationsLocationsTableDataProfiles", system: "gcp-api", attributes: [("gcp.client.service", .Str("dlp")), ("url.template", .Str("v2/{+parent}/tableDataProfiles")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("pageSize", distilled.told(req.page_size)), ("orderBy", distilled.told(req.order_by)), ("pageToken", distilled.told(req.page_token)), ("parent", distilled.to_value(req.parent)), ("filter", distilled.told(req.filter))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_organizations_locations_table_data_profiles_match(f) }, { res, mode => distilled.json_body<GooglePrivacyDlpV2ListTableDataProfilesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4078,6 +4183,7 @@ pub fn list_organizations_stored_info_types(req: ListOrganizationsStoredInfoType
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Dlp.ListOrganizationsStoredInfoTypes", method: "dlp/ListOrganizationsStoredInfoTypes", system: "gcp-api", attributes: [("gcp.client.service", .Str("dlp")), ("url.template", .Str("v2/{+parent}/storedInfoTypes")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("locationId", distilled.told(req.location_id)), ("pageSize", distilled.told(req.page_size)), ("orderBy", distilled.told(req.order_by)), ("pageToken", distilled.told(req.page_token)), ("parent", distilled.to_value(req.parent))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_organizations_stored_info_types_match(f) }, { res, mode => distilled.json_body<GooglePrivacyDlpV2ListStoredInfoTypesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4137,6 +4243,7 @@ pub fn list_projects_deidentify_templates(req: ListProjectsDeidentifyTemplatesRe
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Dlp.ListProjectsDeidentifyTemplates", method: "dlp/ListProjectsDeidentifyTemplates", system: "gcp-api", attributes: [("gcp.client.service", .Str("dlp")), ("url.template", .Str("v2/{+parent}/deidentifyTemplates")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("pageSize", distilled.told(req.page_size)), ("locationId", distilled.told(req.location_id)), ("orderBy", distilled.told(req.order_by)), ("parent", distilled.to_value(req.parent)), ("pageToken", distilled.told(req.page_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_projects_deidentify_templates_match(f) }, { res, mode => distilled.json_body<GooglePrivacyDlpV2ListDeidentifyTemplatesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4203,6 +4310,7 @@ pub fn list_projects_dlp_jobs(req: ListProjectsDlpJobsRequest) -> GooglePrivacyD
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Dlp.ListProjectsDlpJobs", method: "dlp/ListProjectsDlpJobs", system: "gcp-api", attributes: [("gcp.client.service", .Str("dlp")), ("url.template", .Str("v2/{+parent}/dlpJobs")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("locationId", distilled.told(req.location_id)), ("parent", distilled.to_value(req.parent)), ("filter", distilled.told(req.filter)), ("orderBy", distilled.told(req.order_by)), ("pageSize", distilled.told(req.page_size)), ("pageToken", distilled.told(req.page_token)), ("type", distilled.told(req.r#type))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_projects_dlp_jobs_match(f) }, { res, mode => distilled.json_body<GooglePrivacyDlpV2ListDlpJobsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4261,6 +4369,7 @@ pub fn list_projects_inspect_templates(req: ListProjectsInspectTemplatesRequest)
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Dlp.ListProjectsInspectTemplates", method: "dlp/ListProjectsInspectTemplates", system: "gcp-api", attributes: [("gcp.client.service", .Str("dlp")), ("url.template", .Str("v2/{+parent}/inspectTemplates")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("pageSize", distilled.told(req.page_size)), ("orderBy", distilled.told(req.order_by)), ("parent", distilled.to_value(req.parent)), ("pageToken", distilled.told(req.page_token)), ("locationId", distilled.told(req.location_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_projects_inspect_templates_match(f) }, { res, mode => distilled.json_body<GooglePrivacyDlpV2ListInspectTemplatesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4326,6 +4435,7 @@ pub fn list_projects_job_triggers(req: ListProjectsJobTriggersRequest) -> Google
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Dlp.ListProjectsJobTriggers", method: "dlp/ListProjectsJobTriggers", system: "gcp-api", attributes: [("gcp.client.service", .Str("dlp")), ("url.template", .Str("v2/{+parent}/jobTriggers")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("orderBy", distilled.told(req.order_by)), ("parent", distilled.to_value(req.parent)), ("pageToken", distilled.told(req.page_token)), ("filter", distilled.told(req.filter)), ("type", distilled.told(req.r#type)), ("pageSize", distilled.told(req.page_size)), ("locationId", distilled.told(req.location_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_projects_job_triggers_match(f) }, { res, mode => distilled.json_body<GooglePrivacyDlpV2ListJobTriggersResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4383,6 +4493,7 @@ pub fn list_projects_locations_column_data_profiles(req: ListProjectsLocationsCo
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Dlp.ListProjectsLocationsColumnDataProfiles", method: "dlp/ListProjectsLocationsColumnDataProfiles", system: "gcp-api", attributes: [("gcp.client.service", .Str("dlp")), ("url.template", .Str("v2/{+parent}/columnDataProfiles")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("pageToken", distilled.told(req.page_token)), ("parent", distilled.to_value(req.parent)), ("pageSize", distilled.told(req.page_size)), ("filter", distilled.told(req.filter)), ("orderBy", distilled.told(req.order_by))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_projects_locations_column_data_profiles_match(f) }, { res, mode => distilled.json_body<GooglePrivacyDlpV2ListColumnDataProfilesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4438,6 +4549,7 @@ pub fn list_projects_locations_connections(req: ListProjectsLocationsConnections
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Dlp.ListProjectsLocationsConnections", method: "dlp/ListProjectsLocationsConnections", system: "gcp-api", attributes: [("gcp.client.service", .Str("dlp")), ("url.template", .Str("v2/{+parent}/connections")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("parent", distilled.to_value(req.parent)), ("pageSize", distilled.told(req.page_size)), ("filter", distilled.told(req.filter)), ("pageToken", distilled.told(req.page_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_projects_locations_connections_match(f) }, { res, mode => distilled.json_body<GooglePrivacyDlpV2ListConnectionsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4489,6 +4601,7 @@ pub fn list_projects_locations_content_policies(req: ListProjectsLocationsConten
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Dlp.ListProjectsLocationsContentPolicies", method: "dlp/ListProjectsLocationsContentPolicies", system: "gcp-api", attributes: [("gcp.client.service", .Str("dlp")), ("url.template", .Str("v2/{+parent}/contentPolicies")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("pageSize", distilled.told(req.page_size)), ("parent", distilled.to_value(req.parent)), ("pageToken", distilled.told(req.page_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_projects_locations_content_policies_match(f) }, { res, mode => distilled.json_body<GooglePrivacyDlpV2ListContentPoliciesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4548,6 +4661,7 @@ pub fn list_projects_locations_deidentify_templates(req: ListProjectsLocationsDe
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Dlp.ListProjectsLocationsDeidentifyTemplates", method: "dlp/ListProjectsLocationsDeidentifyTemplates", system: "gcp-api", attributes: [("gcp.client.service", .Str("dlp")), ("url.template", .Str("v2/{+parent}/deidentifyTemplates")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("locationId", distilled.told(req.location_id)), ("pageSize", distilled.told(req.page_size)), ("pageToken", distilled.told(req.page_token)), ("orderBy", distilled.told(req.order_by)), ("parent", distilled.to_value(req.parent))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_projects_locations_deidentify_templates_match(f) }, { res, mode => distilled.json_body<GooglePrivacyDlpV2ListDeidentifyTemplatesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4602,6 +4716,7 @@ pub fn list_projects_locations_discovery_configs(req: ListProjectsLocationsDisco
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Dlp.ListProjectsLocationsDiscoveryConfigs", method: "dlp/ListProjectsLocationsDiscoveryConfigs", system: "gcp-api", attributes: [("gcp.client.service", .Str("dlp")), ("url.template", .Str("v2/{+parent}/discoveryConfigs")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("parent", distilled.to_value(req.parent)), ("pageSize", distilled.told(req.page_size)), ("orderBy", distilled.told(req.order_by)), ("pageToken", distilled.told(req.page_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_projects_locations_discovery_configs_match(f) }, { res, mode => distilled.json_body<GooglePrivacyDlpV2ListDiscoveryConfigsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4668,6 +4783,7 @@ pub fn list_projects_locations_dlp_jobs(req: ListProjectsLocationsDlpJobsRequest
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Dlp.ListProjectsLocationsDlpJobs", method: "dlp/ListProjectsLocationsDlpJobs", system: "gcp-api", attributes: [("gcp.client.service", .Str("dlp")), ("url.template", .Str("v2/{+parent}/dlpJobs")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("orderBy", distilled.told(req.order_by)), ("pageSize", distilled.told(req.page_size)), ("type", distilled.told(req.r#type)), ("parent", distilled.to_value(req.parent)), ("filter", distilled.told(req.filter)), ("locationId", distilled.told(req.location_id)), ("pageToken", distilled.told(req.page_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_projects_locations_dlp_jobs_match(f) }, { res, mode => distilled.json_body<GooglePrivacyDlpV2ListDlpJobsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4725,6 +4841,7 @@ pub fn list_projects_locations_file_store_data_profiles(req: ListProjectsLocatio
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Dlp.ListProjectsLocationsFileStoreDataProfiles", method: "dlp/ListProjectsLocationsFileStoreDataProfiles", system: "gcp-api", attributes: [("gcp.client.service", .Str("dlp")), ("url.template", .Str("v2/{+parent}/fileStoreDataProfiles")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("pageToken", distilled.told(req.page_token)), ("parent", distilled.to_value(req.parent)), ("orderBy", distilled.told(req.order_by)), ("pageSize", distilled.told(req.page_size)), ("filter", distilled.told(req.filter))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_projects_locations_file_store_data_profiles_match(f) }, { res, mode => distilled.json_body<GooglePrivacyDlpV2ListFileStoreDataProfilesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4780,6 +4897,7 @@ pub fn list_projects_locations_info_types(req: ListProjectsLocationsInfoTypesReq
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Dlp.ListProjectsLocationsInfoTypes", method: "dlp/ListProjectsLocationsInfoTypes", system: "gcp-api", attributes: [("gcp.client.service", .Str("dlp")), ("url.template", .Str("v2/{+parent}/infoTypes")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("filter", distilled.told(req.filter)), ("parent", distilled.to_value(req.parent)), ("locationId", distilled.told(req.location_id)), ("languageCode", distilled.told(req.language_code))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_projects_locations_info_types_match(f) }, { res, mode => distilled.json_body<GooglePrivacyDlpV2ListInfoTypesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4822,6 +4940,7 @@ pub fn list_projects_locations_inspect_templates(req: ListProjectsLocationsInspe
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Dlp.ListProjectsLocationsInspectTemplates", method: "dlp/ListProjectsLocationsInspectTemplates", system: "gcp-api", attributes: [("gcp.client.service", .Str("dlp")), ("url.template", .Str("v2/{+parent}/inspectTemplates")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("pageToken", distilled.told(req.page_token)), ("locationId", distilled.told(req.location_id)), ("orderBy", distilled.told(req.order_by)), ("pageSize", distilled.told(req.page_size)), ("parent", distilled.to_value(req.parent))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_projects_locations_inspect_templates_match(f) }, { res, mode => distilled.json_body<GooglePrivacyDlpV2ListInspectTemplatesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4887,6 +5006,7 @@ pub fn list_projects_locations_job_triggers(req: ListProjectsLocationsJobTrigger
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Dlp.ListProjectsLocationsJobTriggers", method: "dlp/ListProjectsLocationsJobTriggers", system: "gcp-api", attributes: [("gcp.client.service", .Str("dlp")), ("url.template", .Str("v2/{+parent}/jobTriggers")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("filter", distilled.told(req.filter)), ("parent", distilled.to_value(req.parent)), ("pageSize", distilled.told(req.page_size)), ("type", distilled.told(req.r#type)), ("pageToken", distilled.told(req.page_token)), ("orderBy", distilled.told(req.order_by)), ("locationId", distilled.told(req.location_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_projects_locations_job_triggers_match(f) }, { res, mode => distilled.json_body<GooglePrivacyDlpV2ListJobTriggersResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4944,6 +5064,7 @@ pub fn list_projects_locations_project_data_profiles(req: ListProjectsLocationsP
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Dlp.ListProjectsLocationsProjectDataProfiles", method: "dlp/ListProjectsLocationsProjectDataProfiles", system: "gcp-api", attributes: [("gcp.client.service", .Str("dlp")), ("url.template", .Str("v2/{+parent}/projectDataProfiles")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("filter", distilled.told(req.filter)), ("orderBy", distilled.told(req.order_by)), ("parent", distilled.to_value(req.parent)), ("pageToken", distilled.told(req.page_token)), ("pageSize", distilled.told(req.page_size))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_projects_locations_project_data_profiles_match(f) }, { res, mode => distilled.json_body<GooglePrivacyDlpV2ListProjectDataProfilesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -5003,6 +5124,7 @@ pub fn list_projects_locations_stored_info_types(req: ListProjectsLocationsStore
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Dlp.ListProjectsLocationsStoredInfoTypes", method: "dlp/ListProjectsLocationsStoredInfoTypes", system: "gcp-api", attributes: [("gcp.client.service", .Str("dlp")), ("url.template", .Str("v2/{+parent}/storedInfoTypes")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("pageToken", distilled.told(req.page_token)), ("parent", distilled.to_value(req.parent)), ("locationId", distilled.told(req.location_id)), ("orderBy", distilled.told(req.order_by)), ("pageSize", distilled.told(req.page_size))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_projects_locations_stored_info_types_match(f) }, { res, mode => distilled.json_body<GooglePrivacyDlpV2ListStoredInfoTypesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -5060,6 +5182,7 @@ pub fn list_projects_locations_table_data_profiles(req: ListProjectsLocationsTab
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Dlp.ListProjectsLocationsTableDataProfiles", method: "dlp/ListProjectsLocationsTableDataProfiles", system: "gcp-api", attributes: [("gcp.client.service", .Str("dlp")), ("url.template", .Str("v2/{+parent}/tableDataProfiles")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("pageSize", distilled.told(req.page_size)), ("orderBy", distilled.told(req.order_by)), ("parent", distilled.to_value(req.parent)), ("filter", distilled.told(req.filter)), ("pageToken", distilled.told(req.page_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_projects_locations_table_data_profiles_match(f) }, { res, mode => distilled.json_body<GooglePrivacyDlpV2ListTableDataProfilesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -5119,6 +5242,7 @@ pub fn list_projects_stored_info_types(req: ListProjectsStoredInfoTypesRequest) 
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Dlp.ListProjectsStoredInfoTypes", method: "dlp/ListProjectsStoredInfoTypes", system: "gcp-api", attributes: [("gcp.client.service", .Str("dlp")), ("url.template", .Str("v2/{+parent}/storedInfoTypes")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("parent", distilled.to_value(req.parent)), ("pageToken", distilled.told(req.page_token)), ("orderBy", distilled.told(req.order_by)), ("pageSize", distilled.told(req.page_size)), ("locationId", distilled.told(req.location_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_projects_stored_info_types_match(f) }, { res, mode => distilled.json_body<GooglePrivacyDlpV2ListStoredInfoTypesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -5174,6 +5298,7 @@ pub fn patch_organizations_deidentify_templates(req: PatchOrganizationsDeidentif
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Dlp.PatchOrganizationsDeidentifyTemplates", method: "dlp/PatchOrganizationsDeidentifyTemplates", system: "gcp-api", attributes: [("gcp.client.service", .Str("dlp")), ("url.template", .Str("v2/{+name}")), ("gcp.name", .Str(req.name.clone()))], retry: distilled.RetryOverride { max_attempts: .Some(1) } })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => patch_organizations_deidentify_templates_match(f) }, { res, mode => distilled.json_body<GooglePrivacyDlpV2DeidentifyTemplate>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -5214,6 +5339,7 @@ pub fn patch_organizations_inspect_templates(req: PatchOrganizationsInspectTempl
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Dlp.PatchOrganizationsInspectTemplates", method: "dlp/PatchOrganizationsInspectTemplates", system: "gcp-api", attributes: [("gcp.client.service", .Str("dlp")), ("url.template", .Str("v2/{+name}")), ("gcp.name", .Str(req.name.clone()))], retry: distilled.RetryOverride { max_attempts: .Some(1) } })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => patch_organizations_inspect_templates_match(f) }, { res, mode => distilled.json_body<GooglePrivacyDlpV2InspectTemplate>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -5253,6 +5379,7 @@ pub fn patch_organizations_locations_connections(req: PatchOrganizationsLocation
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Dlp.PatchOrganizationsLocationsConnections", method: "dlp/PatchOrganizationsLocationsConnections", system: "gcp-api", attributes: [("gcp.client.service", .Str("dlp")), ("url.template", .Str("v2/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => patch_organizations_locations_connections_match(f) }, { res, mode => distilled.json_body<GooglePrivacyDlpV2Connection>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -5294,6 +5421,7 @@ pub fn patch_organizations_locations_deidentify_templates(req: PatchOrganization
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Dlp.PatchOrganizationsLocationsDeidentifyTemplates", method: "dlp/PatchOrganizationsLocationsDeidentifyTemplates", system: "gcp-api", attributes: [("gcp.client.service", .Str("dlp")), ("url.template", .Str("v2/{+name}")), ("gcp.name", .Str(req.name.clone()))], retry: distilled.RetryOverride { max_attempts: .Some(1) } })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => patch_organizations_locations_deidentify_templates_match(f) }, { res, mode => distilled.json_body<GooglePrivacyDlpV2DeidentifyTemplate>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -5333,6 +5461,7 @@ pub fn patch_organizations_locations_discovery_configs(req: PatchOrganizationsLo
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Dlp.PatchOrganizationsLocationsDiscoveryConfigs", method: "dlp/PatchOrganizationsLocationsDiscoveryConfigs", system: "gcp-api", attributes: [("gcp.client.service", .Str("dlp")), ("url.template", .Str("v2/{+name}")), ("gcp.name", .Str(req.name.clone()))], retry: distilled.RetryOverride { max_attempts: .Some(1) } })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => patch_organizations_locations_discovery_configs_match(f) }, { res, mode => distilled.json_body<GooglePrivacyDlpV2DiscoveryConfig>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -5373,6 +5502,7 @@ pub fn patch_organizations_locations_inspect_templates(req: PatchOrganizationsLo
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Dlp.PatchOrganizationsLocationsInspectTemplates", method: "dlp/PatchOrganizationsLocationsInspectTemplates", system: "gcp-api", attributes: [("gcp.client.service", .Str("dlp")), ("url.template", .Str("v2/{+name}")), ("gcp.name", .Str(req.name.clone()))], retry: distilled.RetryOverride { max_attempts: .Some(1) } })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => patch_organizations_locations_inspect_templates_match(f) }, { res, mode => distilled.json_body<GooglePrivacyDlpV2InspectTemplate>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -5414,6 +5544,7 @@ pub fn patch_organizations_locations_job_triggers(req: PatchOrganizationsLocatio
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Dlp.PatchOrganizationsLocationsJobTriggers", method: "dlp/PatchOrganizationsLocationsJobTriggers", system: "gcp-api", attributes: [("gcp.client.service", .Str("dlp")), ("url.template", .Str("v2/{+name}")), ("gcp.name", .Str(req.name.clone()))], retry: distilled.RetryOverride { max_attempts: .Some(1) } })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => patch_organizations_locations_job_triggers_match(f) }, { res, mode => distilled.json_body<GooglePrivacyDlpV2JobTrigger>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -5456,6 +5587,7 @@ pub fn patch_organizations_locations_stored_info_types(req: PatchOrganizationsLo
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Dlp.PatchOrganizationsLocationsStoredInfoTypes", method: "dlp/PatchOrganizationsLocationsStoredInfoTypes", system: "gcp-api", attributes: [("gcp.client.service", .Str("dlp")), ("url.template", .Str("v2/{+name}")), ("gcp.name", .Str(req.name.clone()))], retry: distilled.RetryOverride { max_attempts: .Some(1) } })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => patch_organizations_locations_stored_info_types_match(f) }, { res, mode => distilled.json_body<GooglePrivacyDlpV2StoredInfoType>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -5498,6 +5630,7 @@ pub fn patch_organizations_stored_info_types(req: PatchOrganizationsStoredInfoTy
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Dlp.PatchOrganizationsStoredInfoTypes", method: "dlp/PatchOrganizationsStoredInfoTypes", system: "gcp-api", attributes: [("gcp.client.service", .Str("dlp")), ("url.template", .Str("v2/{+name}")), ("gcp.name", .Str(req.name.clone()))], retry: distilled.RetryOverride { max_attempts: .Some(1) } })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => patch_organizations_stored_info_types_match(f) }, { res, mode => distilled.json_body<GooglePrivacyDlpV2StoredInfoType>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -5539,6 +5672,7 @@ pub fn patch_projects_deidentify_templates(req: PatchProjectsDeidentifyTemplates
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Dlp.PatchProjectsDeidentifyTemplates", method: "dlp/PatchProjectsDeidentifyTemplates", system: "gcp-api", attributes: [("gcp.client.service", .Str("dlp")), ("url.template", .Str("v2/{+name}")), ("gcp.name", .Str(req.name.clone()))], retry: distilled.RetryOverride { max_attempts: .Some(1) } })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => patch_projects_deidentify_templates_match(f) }, { res, mode => distilled.json_body<GooglePrivacyDlpV2DeidentifyTemplate>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -5579,6 +5713,7 @@ pub fn patch_projects_inspect_templates(req: PatchProjectsInspectTemplatesReques
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Dlp.PatchProjectsInspectTemplates", method: "dlp/PatchProjectsInspectTemplates", system: "gcp-api", attributes: [("gcp.client.service", .Str("dlp")), ("url.template", .Str("v2/{+name}")), ("gcp.name", .Str(req.name.clone()))], retry: distilled.RetryOverride { max_attempts: .Some(1) } })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => patch_projects_inspect_templates_match(f) }, { res, mode => distilled.json_body<GooglePrivacyDlpV2InspectTemplate>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -5620,6 +5755,7 @@ pub fn patch_projects_job_triggers(req: PatchProjectsJobTriggersRequest) -> Goog
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Dlp.PatchProjectsJobTriggers", method: "dlp/PatchProjectsJobTriggers", system: "gcp-api", attributes: [("gcp.client.service", .Str("dlp")), ("url.template", .Str("v2/{+name}")), ("gcp.name", .Str(req.name.clone()))], retry: distilled.RetryOverride { max_attempts: .Some(1) } })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => patch_projects_job_triggers_match(f) }, { res, mode => distilled.json_body<GooglePrivacyDlpV2JobTrigger>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -5659,6 +5795,7 @@ pub fn patch_projects_locations_connections(req: PatchProjectsLocationsConnectio
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Dlp.PatchProjectsLocationsConnections", method: "dlp/PatchProjectsLocationsConnections", system: "gcp-api", attributes: [("gcp.client.service", .Str("dlp")), ("url.template", .Str("v2/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => patch_projects_locations_connections_match(f) }, { res, mode => distilled.json_body<GooglePrivacyDlpV2Connection>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -5698,6 +5835,7 @@ pub fn patch_projects_locations_content_policies(req: PatchProjectsLocationsCont
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Dlp.PatchProjectsLocationsContentPolicies", method: "dlp/PatchProjectsLocationsContentPolicies", system: "gcp-api", attributes: [("gcp.client.service", .Str("dlp")), ("url.template", .Str("v2/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => patch_projects_locations_content_policies_match(f) }, { res, mode => distilled.json_body<GooglePrivacyDlpV2ContentPolicy>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -5739,6 +5877,7 @@ pub fn patch_projects_locations_deidentify_templates(req: PatchProjectsLocations
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Dlp.PatchProjectsLocationsDeidentifyTemplates", method: "dlp/PatchProjectsLocationsDeidentifyTemplates", system: "gcp-api", attributes: [("gcp.client.service", .Str("dlp")), ("url.template", .Str("v2/{+name}")), ("gcp.name", .Str(req.name.clone()))], retry: distilled.RetryOverride { max_attempts: .Some(1) } })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => patch_projects_locations_deidentify_templates_match(f) }, { res, mode => distilled.json_body<GooglePrivacyDlpV2DeidentifyTemplate>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -5778,6 +5917,7 @@ pub fn patch_projects_locations_discovery_configs(req: PatchProjectsLocationsDis
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Dlp.PatchProjectsLocationsDiscoveryConfigs", method: "dlp/PatchProjectsLocationsDiscoveryConfigs", system: "gcp-api", attributes: [("gcp.client.service", .Str("dlp")), ("url.template", .Str("v2/{+name}")), ("gcp.name", .Str(req.name.clone()))], retry: distilled.RetryOverride { max_attempts: .Some(1) } })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => patch_projects_locations_discovery_configs_match(f) }, { res, mode => distilled.json_body<GooglePrivacyDlpV2DiscoveryConfig>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -5818,6 +5958,7 @@ pub fn patch_projects_locations_inspect_templates(req: PatchProjectsLocationsIns
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Dlp.PatchProjectsLocationsInspectTemplates", method: "dlp/PatchProjectsLocationsInspectTemplates", system: "gcp-api", attributes: [("gcp.client.service", .Str("dlp")), ("url.template", .Str("v2/{+name}")), ("gcp.name", .Str(req.name.clone()))], retry: distilled.RetryOverride { max_attempts: .Some(1) } })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => patch_projects_locations_inspect_templates_match(f) }, { res, mode => distilled.json_body<GooglePrivacyDlpV2InspectTemplate>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -5859,6 +6000,7 @@ pub fn patch_projects_locations_job_triggers(req: PatchProjectsLocationsJobTrigg
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Dlp.PatchProjectsLocationsJobTriggers", method: "dlp/PatchProjectsLocationsJobTriggers", system: "gcp-api", attributes: [("gcp.client.service", .Str("dlp")), ("url.template", .Str("v2/{+name}")), ("gcp.name", .Str(req.name.clone()))], retry: distilled.RetryOverride { max_attempts: .Some(1) } })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => patch_projects_locations_job_triggers_match(f) }, { res, mode => distilled.json_body<GooglePrivacyDlpV2JobTrigger>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -5901,6 +6043,7 @@ pub fn patch_projects_locations_stored_info_types(req: PatchProjectsLocationsSto
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Dlp.PatchProjectsLocationsStoredInfoTypes", method: "dlp/PatchProjectsLocationsStoredInfoTypes", system: "gcp-api", attributes: [("gcp.client.service", .Str("dlp")), ("url.template", .Str("v2/{+name}")), ("gcp.name", .Str(req.name.clone()))], retry: distilled.RetryOverride { max_attempts: .Some(1) } })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => patch_projects_locations_stored_info_types_match(f) }, { res, mode => distilled.json_body<GooglePrivacyDlpV2StoredInfoType>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -5943,6 +6086,7 @@ pub fn patch_projects_stored_info_types(req: PatchProjectsStoredInfoTypesRequest
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Dlp.PatchProjectsStoredInfoTypes", method: "dlp/PatchProjectsStoredInfoTypes", system: "gcp-api", attributes: [("gcp.client.service", .Str("dlp")), ("url.template", .Str("v2/{+name}")), ("gcp.name", .Str(req.name.clone()))], retry: distilled.RetryOverride { max_attempts: .Some(1) } })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => patch_projects_stored_info_types_match(f) }, { res, mode => distilled.json_body<GooglePrivacyDlpV2StoredInfoType>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -5994,6 +6138,7 @@ pub fn redact_projects_image(req: RedactProjectsImageRequest) -> GooglePrivacyDl
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Dlp.RedactProjectsImage", method: "dlp/RedactProjectsImage", system: "gcp-api", attributes: [("gcp.client.service", .Str("dlp")), ("url.template", .Str("v2/{+parent}/image:redact")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("parent", distilled.to_value(req.parent))], [], [], []) }
     match move distilled.execute(op, to, call, { f => redact_projects_image_match(f) }, { res, mode => distilled.json_body<GooglePrivacyDlpV2RedactImageResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -6045,6 +6190,7 @@ pub fn redact_projects_locations_image(req: RedactProjectsLocationsImageRequest)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Dlp.RedactProjectsLocationsImage", method: "dlp/RedactProjectsLocationsImage", system: "gcp-api", attributes: [("gcp.client.service", .Str("dlp")), ("url.template", .Str("v2/{+parent}/image:redact")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("parent", distilled.to_value(req.parent))], [], [], []) }
     match move distilled.execute(op, to, call, { f => redact_projects_locations_image_match(f) }, { res, mode => distilled.json_body<GooglePrivacyDlpV2RedactImageResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -6091,6 +6237,7 @@ pub fn reidentify_projects_content(req: ReidentifyProjectsContentRequest) -> Goo
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Dlp.ReidentifyProjectsContent", method: "dlp/ReidentifyProjectsContent", system: "gcp-api", attributes: [("gcp.client.service", .Str("dlp")), ("url.template", .Str("v2/{+parent}/content:reidentify")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("parent", distilled.to_value(req.parent))], [], [], []) }
     match move distilled.execute(op, to, call, { f => reidentify_projects_content_match(f) }, { res, mode => distilled.json_body<GooglePrivacyDlpV2ReidentifyContentResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -6137,6 +6284,7 @@ pub fn reidentify_projects_locations_content(req: ReidentifyProjectsLocationsCon
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Dlp.ReidentifyProjectsLocationsContent", method: "dlp/ReidentifyProjectsLocationsContent", system: "gcp-api", attributes: [("gcp.client.service", .Str("dlp")), ("url.template", .Str("v2/{+parent}/content:reidentify")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("parent", distilled.to_value(req.parent))], [], [], []) }
     match move distilled.execute(op, to, call, { f => reidentify_projects_locations_content_match(f) }, { res, mode => distilled.json_body<GooglePrivacyDlpV2ReidentifyContentResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -6177,6 +6325,7 @@ pub fn search_organizations_locations_connections(req: SearchOrganizationsLocati
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Dlp.SearchOrganizationsLocationsConnections", method: "dlp/SearchOrganizationsLocationsConnections", system: "gcp-api", attributes: [("gcp.client.service", .Str("dlp")), ("url.template", .Str("v2/{+parent}/connections:search")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("pageToken", distilled.told(req.page_token)), ("filter", distilled.told(req.filter)), ("pageSize", distilled.told(req.page_size)), ("parent", distilled.to_value(req.parent))], [], [], []) }
     match move distilled.execute(op, to, call, { f => search_organizations_locations_connections_match(f) }, { res, mode => distilled.json_body<GooglePrivacyDlpV2SearchConnectionsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -6231,6 +6380,7 @@ pub fn search_projects_locations_connections(req: SearchProjectsLocationsConnect
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Dlp.SearchProjectsLocationsConnections", method: "dlp/SearchProjectsLocationsConnections", system: "gcp-api", attributes: [("gcp.client.service", .Str("dlp")), ("url.template", .Str("v2/{+parent}/connections:search")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("pageSize", distilled.told(req.page_size)), ("filter", distilled.told(req.filter)), ("parent", distilled.to_value(req.parent)), ("pageToken", distilled.told(req.page_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => search_projects_locations_connections_match(f) }, { res, mode => distilled.json_body<GooglePrivacyDlpV2SearchConnectionsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

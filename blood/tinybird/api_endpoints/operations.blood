@@ -21,6 +21,7 @@ pub fn create_pipe_node_endpoint(req: CreatePipeNodeEndpointRequest) -> Map<str,
     target.push("/endpoint")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Tinybird.CreatePipeNodeEndpoint", method: "ApiEndpoints/CreatePipeNodeEndpoint", system: "tinybird-api", attributes: [("url.template", .Str("/v0/pipes/{pipe}/nodes/{node}/endpoint")), ("tinybird.pipe", .Str(req.pipe.clone())), ("tinybird.node", .Str(req.node.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("pipe", distilled.to_value(req.pipe)), ("node", distilled.to_value(req.node))], [], [], []) }
     match move distilled.execute(op, to, call, { f => tinybird.api_match(f) }, { res, mode => distilled.json_body<Map<str, std.json.Value>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail tinybird.api_error(found.id, failure)
@@ -40,6 +41,7 @@ pub fn delete_pipe_node_endpoint(req: DeletePipeNodeEndpointRequest) -> Map<str,
     target.push("/endpoint")
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Tinybird.DeletePipeNodeEndpoint", method: "ApiEndpoints/DeletePipeNodeEndpoint", system: "tinybird-api", attributes: [("url.template", .Str("/v0/pipes/{pipe}/nodes/{node}/endpoint")), ("tinybird.pipe", .Str(req.pipe.clone())), ("tinybird.node", .Str(req.node.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("pipe", distilled.to_value(req.pipe)), ("node", distilled.to_value(req.node))], [], [], []) }
     match move distilled.execute(op, to, call, { f => tinybird.api_match(f) }, { res, mode => distilled.json_body<Map<str, std.json.Value>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail tinybird.api_error(found.id, failure)

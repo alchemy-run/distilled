@@ -36,6 +36,7 @@ pub fn acknowledge_user_data_collection_properties(req: AcknowledgeUserDataColle
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Analyticsadmin.AcknowledgeUserDataCollectionProperties", method: "analyticsadmin/AcknowledgeUserDataCollectionProperties", system: "gcp-api", attributes: [("gcp.client.service", .Str("analyticsadmin")), ("url.template", .Str("v1alpha/{+property}:acknowledgeUserDataCollection")), ("gcp.property", .Str(req.property.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("property", distilled.to_value(req.property))], [], [], []) }
     match move distilled.execute(op, to, call, { f => acknowledge_user_data_collection_properties_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -75,6 +76,7 @@ pub fn approve_properties_display_video360_advertiser_link_proposals(req: Approv
     let content = if data.len() == 0 { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Analyticsadmin.ApprovePropertiesDisplayVideo360AdvertiserLinkProposals", method: "analyticsadmin/ApprovePropertiesDisplayVideo360AdvertiserLinkProposals", system: "gcp-api", attributes: [("gcp.client.service", .Str("analyticsadmin")), ("url.template", .Str("v1alpha/{+name}:approve")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => approve_properties_display_video360_advertiser_link_proposals_match(f) }, { res, mode => distilled.json_body<GoogleAnalyticsAdminV1alphaApproveDisplayVideo360AdvertiserLinkProposalResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -113,6 +115,7 @@ pub fn archive_properties_audiences(req: ArchivePropertiesAudiencesRequest) -> (
     let content = if data.len() == 0 { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Analyticsadmin.ArchivePropertiesAudiences", method: "analyticsadmin/ArchivePropertiesAudiences", system: "gcp-api", attributes: [("gcp.client.service", .Str("analyticsadmin")), ("url.template", .Str("v1alpha/{+name}:archive")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => archive_properties_audiences_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -151,6 +154,7 @@ pub fn archive_properties_custom_dimensions(req: ArchivePropertiesCustomDimensio
     let content = if data.len() == 0 { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Analyticsadmin.ArchivePropertiesCustomDimensions", method: "analyticsadmin/ArchivePropertiesCustomDimensions", system: "gcp-api", attributes: [("gcp.client.service", .Str("analyticsadmin")), ("url.template", .Str("v1alpha/{+name}:archive")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => archive_properties_custom_dimensions_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -189,6 +193,7 @@ pub fn archive_properties_custom_metrics(req: ArchivePropertiesCustomMetricsRequ
     let content = if data.len() == 0 { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Analyticsadmin.ArchivePropertiesCustomMetrics", method: "analyticsadmin/ArchivePropertiesCustomMetrics", system: "gcp-api", attributes: [("gcp.client.service", .Str("analyticsadmin")), ("url.template", .Str("v1alpha/{+name}:archive")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => archive_properties_custom_metrics_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -230,6 +235,7 @@ pub fn batch_create_accounts_access_bindings(req: BatchCreateAccountsAccessBindi
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Analyticsadmin.BatchCreateAccountsAccessBindings", method: "analyticsadmin/BatchCreateAccountsAccessBindings", system: "gcp-api", attributes: [("gcp.client.service", .Str("analyticsadmin")), ("url.template", .Str("v1alpha/{+parent}/accessBindings:batchCreate")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("parent", distilled.to_value(req.parent))], [], [], []) }
     match move distilled.execute(op, to, call, { f => batch_create_accounts_access_bindings_match(f) }, { res, mode => distilled.json_body<GoogleAnalyticsAdminV1alphaBatchCreateAccessBindingsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -271,6 +277,7 @@ pub fn batch_create_properties_access_bindings(req: BatchCreatePropertiesAccessB
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Analyticsadmin.BatchCreatePropertiesAccessBindings", method: "analyticsadmin/BatchCreatePropertiesAccessBindings", system: "gcp-api", attributes: [("gcp.client.service", .Str("analyticsadmin")), ("url.template", .Str("v1alpha/{+parent}/accessBindings:batchCreate")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("parent", distilled.to_value(req.parent))], [], [], []) }
     match move distilled.execute(op, to, call, { f => batch_create_properties_access_bindings_match(f) }, { res, mode => distilled.json_body<GoogleAnalyticsAdminV1alphaBatchCreateAccessBindingsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -310,6 +317,7 @@ pub fn batch_delete_accounts_access_bindings(req: BatchDeleteAccountsAccessBindi
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Analyticsadmin.BatchDeleteAccountsAccessBindings", method: "analyticsadmin/BatchDeleteAccountsAccessBindings", system: "gcp-api", attributes: [("gcp.client.service", .Str("analyticsadmin")), ("url.template", .Str("v1alpha/{+parent}/accessBindings:batchDelete")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("parent", distilled.to_value(req.parent))], [], [], []) }
     match move distilled.execute(op, to, call, { f => batch_delete_accounts_access_bindings_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -349,6 +357,7 @@ pub fn batch_delete_properties_access_bindings(req: BatchDeletePropertiesAccessB
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Analyticsadmin.BatchDeletePropertiesAccessBindings", method: "analyticsadmin/BatchDeletePropertiesAccessBindings", system: "gcp-api", attributes: [("gcp.client.service", .Str("analyticsadmin")), ("url.template", .Str("v1alpha/{+parent}/accessBindings:batchDelete")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("parent", distilled.to_value(req.parent))], [], [], []) }
     match move distilled.execute(op, to, call, { f => batch_delete_properties_access_bindings_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -383,6 +392,7 @@ pub fn batch_get_accounts_access_bindings(req: BatchGetAccountsAccessBindingsReq
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Analyticsadmin.BatchGetAccountsAccessBindings", method: "analyticsadmin/BatchGetAccountsAccessBindings", system: "gcp-api", attributes: [("gcp.client.service", .Str("analyticsadmin")), ("url.template", .Str("v1alpha/{+parent}/accessBindings:batchGet")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("names", distilled.told(req.names)), ("parent", distilled.to_value(req.parent))], [], [], []) }
     match move distilled.execute(op, to, call, { f => batch_get_accounts_access_bindings_match(f) }, { res, mode => distilled.json_body<GoogleAnalyticsAdminV1alphaBatchGetAccessBindingsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -415,6 +425,7 @@ pub fn batch_get_properties_access_bindings(req: BatchGetPropertiesAccessBinding
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Analyticsadmin.BatchGetPropertiesAccessBindings", method: "analyticsadmin/BatchGetPropertiesAccessBindings", system: "gcp-api", attributes: [("gcp.client.service", .Str("analyticsadmin")), ("url.template", .Str("v1alpha/{+parent}/accessBindings:batchGet")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("names", distilled.told(req.names)), ("parent", distilled.to_value(req.parent))], [], [], []) }
     match move distilled.execute(op, to, call, { f => batch_get_properties_access_bindings_match(f) }, { res, mode => distilled.json_body<GoogleAnalyticsAdminV1alphaBatchGetAccessBindingsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -452,6 +463,7 @@ pub fn batch_update_accounts_access_bindings(req: BatchUpdateAccountsAccessBindi
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Analyticsadmin.BatchUpdateAccountsAccessBindings", method: "analyticsadmin/BatchUpdateAccountsAccessBindings", system: "gcp-api", attributes: [("gcp.client.service", .Str("analyticsadmin")), ("url.template", .Str("v1alpha/{+parent}/accessBindings:batchUpdate")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("parent", distilled.to_value(req.parent))], [], [], []) }
     match move distilled.execute(op, to, call, { f => batch_update_accounts_access_bindings_match(f) }, { res, mode => distilled.json_body<GoogleAnalyticsAdminV1alphaBatchUpdateAccessBindingsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -491,6 +503,7 @@ pub fn batch_update_properties_access_bindings(req: BatchUpdatePropertiesAccessB
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Analyticsadmin.BatchUpdatePropertiesAccessBindings", method: "analyticsadmin/BatchUpdatePropertiesAccessBindings", system: "gcp-api", attributes: [("gcp.client.service", .Str("analyticsadmin")), ("url.template", .Str("v1alpha/{+parent}/accessBindings:batchUpdate")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("parent", distilled.to_value(req.parent))], [], [], []) }
     match move distilled.execute(op, to, call, { f => batch_update_properties_access_bindings_match(f) }, { res, mode => distilled.json_body<GoogleAnalyticsAdminV1alphaBatchUpdateAccessBindingsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -531,6 +544,7 @@ pub fn cancel_properties_display_video360_advertiser_link_proposals(req: CancelP
     let content = if data.len() == 0 { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Analyticsadmin.CancelPropertiesDisplayVideo360AdvertiserLinkProposals", method: "analyticsadmin/CancelPropertiesDisplayVideo360AdvertiserLinkProposals", system: "gcp-api", attributes: [("gcp.client.service", .Str("analyticsadmin")), ("url.template", .Str("v1alpha/{+name}:cancel")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cancel_properties_display_video360_advertiser_link_proposals_match(f) }, { res, mode => distilled.json_body<GoogleAnalyticsAdminV1alphaDisplayVideo360AdvertiserLinkProposal>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -572,6 +586,7 @@ pub fn create_accounts_access_bindings(req: CreateAccountsAccessBindingsRequest)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Analyticsadmin.CreateAccountsAccessBindings", method: "analyticsadmin/CreateAccountsAccessBindings", system: "gcp-api", attributes: [("gcp.client.service", .Str("analyticsadmin")), ("url.template", .Str("v1alpha/{+parent}/accessBindings")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("parent", distilled.to_value(req.parent))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_accounts_access_bindings_match(f) }, { res, mode => distilled.json_body<GoogleAnalyticsAdminV1alphaAccessBinding>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -621,6 +636,7 @@ pub fn create_properties(req: CreatePropertiesRequest) -> GoogleAnalyticsAdminV1
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Analyticsadmin.CreateProperties", method: "analyticsadmin/CreateProperties", system: "gcp-api", attributes: [("gcp.client.service", .Str("analyticsadmin")), ("url.template", .Str("v1alpha/properties"))], retry: distilled.RetryOverride { max_attempts: .Some(1) } })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_properties_match(f) }, { res, mode => distilled.json_body<GoogleAnalyticsAdminV1alphaProperty>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -662,6 +678,7 @@ pub fn create_properties_access_bindings(req: CreatePropertiesAccessBindingsRequ
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Analyticsadmin.CreatePropertiesAccessBindings", method: "analyticsadmin/CreatePropertiesAccessBindings", system: "gcp-api", attributes: [("gcp.client.service", .Str("analyticsadmin")), ("url.template", .Str("v1alpha/{+parent}/accessBindings")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("parent", distilled.to_value(req.parent))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_properties_access_bindings_match(f) }, { res, mode => distilled.json_body<GoogleAnalyticsAdminV1alphaAccessBinding>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -702,6 +719,7 @@ pub fn create_properties_ad_sense_links(req: CreatePropertiesAdSenseLinksRequest
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Analyticsadmin.CreatePropertiesAdSenseLinks", method: "analyticsadmin/CreatePropertiesAdSenseLinks", system: "gcp-api", attributes: [("gcp.client.service", .Str("analyticsadmin")), ("url.template", .Str("v1alpha/{+parent}/adSenseLinks")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("parent", distilled.to_value(req.parent))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_properties_ad_sense_links_match(f) }, { res, mode => distilled.json_body<GoogleAnalyticsAdminV1alphaAdSenseLink>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -749,6 +767,7 @@ pub fn create_properties_audiences(req: CreatePropertiesAudiencesRequest) -> Goo
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Analyticsadmin.CreatePropertiesAudiences", method: "analyticsadmin/CreatePropertiesAudiences", system: "gcp-api", attributes: [("gcp.client.service", .Str("analyticsadmin")), ("url.template", .Str("v1alpha/{+parent}/audiences")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("parent", distilled.to_value(req.parent))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_properties_audiences_match(f) }, { res, mode => distilled.json_body<GoogleAnalyticsAdminV1alphaAudience>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -797,6 +816,7 @@ pub fn create_properties_big_query_links(req: CreatePropertiesBigQueryLinksReque
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Analyticsadmin.CreatePropertiesBigQueryLinks", method: "analyticsadmin/CreatePropertiesBigQueryLinks", system: "gcp-api", attributes: [("gcp.client.service", .Str("analyticsadmin")), ("url.template", .Str("v1alpha/{+parent}/bigQueryLinks")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("parent", distilled.to_value(req.parent))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_properties_big_query_links_match(f) }, { res, mode => distilled.json_body<GoogleAnalyticsAdminV1alphaBigQueryLink>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -845,6 +865,7 @@ pub fn create_properties_calculated_metrics(req: CreatePropertiesCalculatedMetri
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Analyticsadmin.CreatePropertiesCalculatedMetrics", method: "analyticsadmin/CreatePropertiesCalculatedMetrics", system: "gcp-api", attributes: [("gcp.client.service", .Str("analyticsadmin")), ("url.template", .Str("v1alpha/{+parent}/calculatedMetrics")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("calculatedMetricId", distilled.told(req.calculated_metric_id)), ("parent", distilled.to_value(req.parent))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_properties_calculated_metrics_match(f) }, { res, mode => distilled.json_body<GoogleAnalyticsAdminV1alphaCalculatedMetric>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -889,6 +910,7 @@ pub fn create_properties_channel_groups(req: CreatePropertiesChannelGroupsReques
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Analyticsadmin.CreatePropertiesChannelGroups", method: "analyticsadmin/CreatePropertiesChannelGroups", system: "gcp-api", attributes: [("gcp.client.service", .Str("analyticsadmin")), ("url.template", .Str("v1alpha/{+parent}/channelGroups")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("parent", distilled.to_value(req.parent))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_properties_channel_groups_match(f) }, { res, mode => distilled.json_body<GoogleAnalyticsAdminV1alphaChannelGroup>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -935,6 +957,7 @@ pub fn create_properties_conversion_events(req: CreatePropertiesConversionEvents
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Analyticsadmin.CreatePropertiesConversionEvents", method: "analyticsadmin/CreatePropertiesConversionEvents", system: "gcp-api", attributes: [("gcp.client.service", .Str("analyticsadmin")), ("url.template", .Str("v1alpha/{+parent}/conversionEvents")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("parent", distilled.to_value(req.parent))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_properties_conversion_events_match(f) }, { res, mode => distilled.json_body<GoogleAnalyticsAdminV1alphaConversionEvent>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -981,6 +1004,7 @@ pub fn create_properties_custom_dimensions(req: CreatePropertiesCustomDimensions
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Analyticsadmin.CreatePropertiesCustomDimensions", method: "analyticsadmin/CreatePropertiesCustomDimensions", system: "gcp-api", attributes: [("gcp.client.service", .Str("analyticsadmin")), ("url.template", .Str("v1alpha/{+parent}/customDimensions")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("parent", distilled.to_value(req.parent))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_properties_custom_dimensions_match(f) }, { res, mode => distilled.json_body<GoogleAnalyticsAdminV1alphaCustomDimension>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1026,6 +1050,7 @@ pub fn create_properties_custom_metrics(req: CreatePropertiesCustomMetricsReques
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Analyticsadmin.CreatePropertiesCustomMetrics", method: "analyticsadmin/CreatePropertiesCustomMetrics", system: "gcp-api", attributes: [("gcp.client.service", .Str("analyticsadmin")), ("url.template", .Str("v1alpha/{+parent}/customMetrics")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("parent", distilled.to_value(req.parent))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_properties_custom_metrics_match(f) }, { res, mode => distilled.json_body<GoogleAnalyticsAdminV1alphaCustomMetric>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1072,6 +1097,7 @@ pub fn create_properties_data_streams(req: CreatePropertiesDataStreamsRequest) -
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Analyticsadmin.CreatePropertiesDataStreams", method: "analyticsadmin/CreatePropertiesDataStreams", system: "gcp-api", attributes: [("gcp.client.service", .Str("analyticsadmin")), ("url.template", .Str("v1alpha/{+parent}/dataStreams")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("parent", distilled.to_value(req.parent))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_properties_data_streams_match(f) }, { res, mode => distilled.json_body<GoogleAnalyticsAdminV1alphaDataStream>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1115,6 +1141,7 @@ pub fn create_properties_data_streams_event_create_rules(req: CreatePropertiesDa
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Analyticsadmin.CreatePropertiesDataStreamsEventCreateRules", method: "analyticsadmin/CreatePropertiesDataStreamsEventCreateRules", system: "gcp-api", attributes: [("gcp.client.service", .Str("analyticsadmin")), ("url.template", .Str("v1alpha/{+parent}/eventCreateRules")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("parent", distilled.to_value(req.parent))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_properties_data_streams_event_create_rules_match(f) }, { res, mode => distilled.json_body<GoogleAnalyticsAdminV1alphaEventCreateRule>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1158,6 +1185,7 @@ pub fn create_properties_data_streams_event_edit_rules(req: CreatePropertiesData
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Analyticsadmin.CreatePropertiesDataStreamsEventEditRules", method: "analyticsadmin/CreatePropertiesDataStreamsEventEditRules", system: "gcp-api", attributes: [("gcp.client.service", .Str("analyticsadmin")), ("url.template", .Str("v1alpha/{+parent}/eventEditRules")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("parent", distilled.to_value(req.parent))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_properties_data_streams_event_edit_rules_match(f) }, { res, mode => distilled.json_body<GoogleAnalyticsAdminV1alphaEventEditRule>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1199,6 +1227,7 @@ pub fn create_properties_data_streams_measurement_protocol_secrets(req: CreatePr
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Analyticsadmin.CreatePropertiesDataStreamsMeasurementProtocolSecrets", method: "analyticsadmin/CreatePropertiesDataStreamsMeasurementProtocolSecrets", system: "gcp-api", attributes: [("gcp.client.service", .Str("analyticsadmin")), ("url.template", .Str("v1alpha/{+parent}/measurementProtocolSecrets")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("parent", distilled.to_value(req.parent))], ["secretValue"], ["secretValue"], []) }
     match move distilled.execute(op, to, call, { f => create_properties_data_streams_measurement_protocol_secrets_match(f) }, { res, mode => distilled.json_body<GoogleAnalyticsAdminV1alphaMeasurementProtocolSecret>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1242,6 +1271,7 @@ pub fn create_properties_data_streams_sk_ad_network_conversion_value_schema(req:
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Analyticsadmin.CreatePropertiesDataStreamsSKAdNetworkConversionValueSchema", method: "analyticsadmin/CreatePropertiesDataStreamsSKAdNetworkConversionValueSchema", system: "gcp-api", attributes: [("gcp.client.service", .Str("analyticsadmin")), ("url.template", .Str("v1alpha/{+parent}/sKAdNetworkConversionValueSchema")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("parent", distilled.to_value(req.parent))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_properties_data_streams_sk_ad_network_conversion_value_schema_match(f) }, { res, mode => distilled.json_body<GoogleAnalyticsAdminV1alphaSKAdNetworkConversionValueSchema>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1288,6 +1318,7 @@ pub fn create_properties_display_video360_advertiser_link_proposals(req: CreateP
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Analyticsadmin.CreatePropertiesDisplayVideo360AdvertiserLinkProposals", method: "analyticsadmin/CreatePropertiesDisplayVideo360AdvertiserLinkProposals", system: "gcp-api", attributes: [("gcp.client.service", .Str("analyticsadmin")), ("url.template", .Str("v1alpha/{+parent}/displayVideo360AdvertiserLinkProposals")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("parent", distilled.to_value(req.parent))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_properties_display_video360_advertiser_link_proposals_match(f) }, { res, mode => distilled.json_body<GoogleAnalyticsAdminV1alphaDisplayVideo360AdvertiserLinkProposal>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1335,6 +1366,7 @@ pub fn create_properties_display_video360_advertiser_links(req: CreateProperties
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Analyticsadmin.CreatePropertiesDisplayVideo360AdvertiserLinks", method: "analyticsadmin/CreatePropertiesDisplayVideo360AdvertiserLinks", system: "gcp-api", attributes: [("gcp.client.service", .Str("analyticsadmin")), ("url.template", .Str("v1alpha/{+parent}/displayVideo360AdvertiserLinks")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("parent", distilled.to_value(req.parent))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_properties_display_video360_advertiser_links_match(f) }, { res, mode => distilled.json_body<GoogleAnalyticsAdminV1alphaDisplayVideo360AdvertiserLink>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1380,6 +1412,7 @@ pub fn create_properties_expanded_data_sets(req: CreatePropertiesExpandedDataSet
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Analyticsadmin.CreatePropertiesExpandedDataSets", method: "analyticsadmin/CreatePropertiesExpandedDataSets", system: "gcp-api", attributes: [("gcp.client.service", .Str("analyticsadmin")), ("url.template", .Str("v1alpha/{+parent}/expandedDataSets")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("parent", distilled.to_value(req.parent))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_properties_expanded_data_sets_match(f) }, { res, mode => distilled.json_body<GoogleAnalyticsAdminV1alphaExpandedDataSet>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1421,6 +1454,7 @@ pub fn create_properties_firebase_links(req: CreatePropertiesFirebaseLinksReques
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Analyticsadmin.CreatePropertiesFirebaseLinks", method: "analyticsadmin/CreatePropertiesFirebaseLinks", system: "gcp-api", attributes: [("gcp.client.service", .Str("analyticsadmin")), ("url.template", .Str("v1alpha/{+parent}/firebaseLinks")), ("gcp.parent", .Str(req.parent.clone()))], retry: distilled.RetryOverride { max_attempts: .Some(1) } })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("parent", distilled.to_value(req.parent))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_properties_firebase_links_match(f) }, { res, mode => distilled.json_body<GoogleAnalyticsAdminV1alphaFirebaseLink>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1466,6 +1500,7 @@ pub fn create_properties_google_ads_links(req: CreatePropertiesGoogleAdsLinksReq
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Analyticsadmin.CreatePropertiesGoogleAdsLinks", method: "analyticsadmin/CreatePropertiesGoogleAdsLinks", system: "gcp-api", attributes: [("gcp.client.service", .Str("analyticsadmin")), ("url.template", .Str("v1alpha/{+parent}/googleAdsLinks")), ("gcp.parent", .Str(req.parent.clone()))], retry: distilled.RetryOverride { max_attempts: .Some(1) } })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("parent", distilled.to_value(req.parent))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_properties_google_ads_links_match(f) }, { res, mode => distilled.json_body<GoogleAnalyticsAdminV1alphaGoogleAdsLink>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1511,6 +1546,7 @@ pub fn create_properties_key_events(req: CreatePropertiesKeyEventsRequest) -> Go
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Analyticsadmin.CreatePropertiesKeyEvents", method: "analyticsadmin/CreatePropertiesKeyEvents", system: "gcp-api", attributes: [("gcp.client.service", .Str("analyticsadmin")), ("url.template", .Str("v1alpha/{+parent}/keyEvents")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("parent", distilled.to_value(req.parent))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_properties_key_events_match(f) }, { res, mode => distilled.json_body<GoogleAnalyticsAdminV1alphaKeyEvent>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1556,6 +1592,7 @@ pub fn create_properties_reporting_data_annotations(req: CreatePropertiesReporti
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Analyticsadmin.CreatePropertiesReportingDataAnnotations", method: "analyticsadmin/CreatePropertiesReportingDataAnnotations", system: "gcp-api", attributes: [("gcp.client.service", .Str("analyticsadmin")), ("url.template", .Str("v1alpha/{+parent}/reportingDataAnnotations")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("parent", distilled.to_value(req.parent))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_properties_reporting_data_annotations_match(f) }, { res, mode => distilled.json_body<GoogleAnalyticsAdminV1alphaReportingDataAnnotation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1597,6 +1634,7 @@ pub fn create_properties_rollup_property_source_links(req: CreatePropertiesRollu
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Analyticsadmin.CreatePropertiesRollupPropertySourceLinks", method: "analyticsadmin/CreatePropertiesRollupPropertySourceLinks", system: "gcp-api", attributes: [("gcp.client.service", .Str("analyticsadmin")), ("url.template", .Str("v1alpha/{+parent}/rollupPropertySourceLinks")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("parent", distilled.to_value(req.parent))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_properties_rollup_property_source_links_match(f) }, { res, mode => distilled.json_body<GoogleAnalyticsAdminV1alphaRollupPropertySourceLink>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1642,6 +1680,7 @@ pub fn create_properties_search_ads360_links(req: CreatePropertiesSearchAds360Li
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Analyticsadmin.CreatePropertiesSearchAds360Links", method: "analyticsadmin/CreatePropertiesSearchAds360Links", system: "gcp-api", attributes: [("gcp.client.service", .Str("analyticsadmin")), ("url.template", .Str("v1alpha/{+parent}/searchAds360Links")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("parent", distilled.to_value(req.parent))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_properties_search_ads360_links_match(f) }, { res, mode => distilled.json_body<GoogleAnalyticsAdminV1alphaSearchAds360Link>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1683,6 +1722,7 @@ pub fn create_properties_subproperty_event_filters(req: CreatePropertiesSubprope
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Analyticsadmin.CreatePropertiesSubpropertyEventFilters", method: "analyticsadmin/CreatePropertiesSubpropertyEventFilters", system: "gcp-api", attributes: [("gcp.client.service", .Str("analyticsadmin")), ("url.template", .Str("v1alpha/{+parent}/subpropertyEventFilters")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("parent", distilled.to_value(req.parent))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_properties_subproperty_event_filters_match(f) }, { res, mode => distilled.json_body<GoogleAnalyticsAdminV1alphaSubpropertyEventFilter>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1721,6 +1761,7 @@ pub fn create_rollup_property_properties(req: CreateRollupPropertyPropertiesRequ
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Analyticsadmin.CreateRollupPropertyProperties", method: "analyticsadmin/CreateRollupPropertyProperties", system: "gcp-api", attributes: [("gcp.client.service", .Str("analyticsadmin")), ("url.template", .Str("v1alpha/properties:createRollupProperty"))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_rollup_property_properties_match(f) }, { res, mode => distilled.json_body<GoogleAnalyticsAdminV1alphaCreateRollupPropertyResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1757,6 +1798,7 @@ pub fn delete_accounts(req: DeleteAccountsRequest) -> ()
     }
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Analyticsadmin.DeleteAccounts", method: "analyticsadmin/DeleteAccounts", system: "gcp-api", attributes: [("gcp.client.service", .Str("analyticsadmin")), ("url.template", .Str("v1alpha/{+name}")), ("gcp.name", .Str(req.name.clone()))], retry: distilled.RetryOverride { max_attempts: .Some(1) } })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_accounts_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1789,6 +1831,7 @@ pub fn delete_accounts_access_bindings(req: DeleteAccountsAccessBindingsRequest)
     }
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Analyticsadmin.DeleteAccountsAccessBindings", method: "analyticsadmin/DeleteAccountsAccessBindings", system: "gcp-api", attributes: [("gcp.client.service", .Str("analyticsadmin")), ("url.template", .Str("v1alpha/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_accounts_access_bindings_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1825,6 +1868,7 @@ pub fn delete_properties(req: DeletePropertiesRequest) -> GoogleAnalyticsAdminV1
     }
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Analyticsadmin.DeleteProperties", method: "analyticsadmin/DeleteProperties", system: "gcp-api", attributes: [("gcp.client.service", .Str("analyticsadmin")), ("url.template", .Str("v1alpha/{+name}")), ("gcp.name", .Str(req.name.clone()))], retry: distilled.RetryOverride { max_attempts: .Some(1) } })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_properties_match(f) }, { res, mode => distilled.json_body<GoogleAnalyticsAdminV1alphaProperty>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1857,6 +1901,7 @@ pub fn delete_properties_access_bindings(req: DeletePropertiesAccessBindingsRequ
     }
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Analyticsadmin.DeletePropertiesAccessBindings", method: "analyticsadmin/DeletePropertiesAccessBindings", system: "gcp-api", attributes: [("gcp.client.service", .Str("analyticsadmin")), ("url.template", .Str("v1alpha/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_properties_access_bindings_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1889,6 +1934,7 @@ pub fn delete_properties_ad_sense_links(req: DeletePropertiesAdSenseLinksRequest
     }
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Analyticsadmin.DeletePropertiesAdSenseLinks", method: "analyticsadmin/DeletePropertiesAdSenseLinks", system: "gcp-api", attributes: [("gcp.client.service", .Str("analyticsadmin")), ("url.template", .Str("v1alpha/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_properties_ad_sense_links_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1921,6 +1967,7 @@ pub fn delete_properties_big_query_links(req: DeletePropertiesBigQueryLinksReque
     }
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Analyticsadmin.DeletePropertiesBigQueryLinks", method: "analyticsadmin/DeletePropertiesBigQueryLinks", system: "gcp-api", attributes: [("gcp.client.service", .Str("analyticsadmin")), ("url.template", .Str("v1alpha/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_properties_big_query_links_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1953,6 +2000,7 @@ pub fn delete_properties_calculated_metrics(req: DeletePropertiesCalculatedMetri
     }
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Analyticsadmin.DeletePropertiesCalculatedMetrics", method: "analyticsadmin/DeletePropertiesCalculatedMetrics", system: "gcp-api", attributes: [("gcp.client.service", .Str("analyticsadmin")), ("url.template", .Str("v1alpha/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_properties_calculated_metrics_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1985,6 +2033,7 @@ pub fn delete_properties_channel_groups(req: DeletePropertiesChannelGroupsReques
     }
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Analyticsadmin.DeletePropertiesChannelGroups", method: "analyticsadmin/DeletePropertiesChannelGroups", system: "gcp-api", attributes: [("gcp.client.service", .Str("analyticsadmin")), ("url.template", .Str("v1alpha/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_properties_channel_groups_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2017,6 +2066,7 @@ pub fn delete_properties_conversion_events(req: DeletePropertiesConversionEvents
     }
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Analyticsadmin.DeletePropertiesConversionEvents", method: "analyticsadmin/DeletePropertiesConversionEvents", system: "gcp-api", attributes: [("gcp.client.service", .Str("analyticsadmin")), ("url.template", .Str("v1alpha/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_properties_conversion_events_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2049,6 +2099,7 @@ pub fn delete_properties_data_streams(req: DeletePropertiesDataStreamsRequest) -
     }
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Analyticsadmin.DeletePropertiesDataStreams", method: "analyticsadmin/DeletePropertiesDataStreams", system: "gcp-api", attributes: [("gcp.client.service", .Str("analyticsadmin")), ("url.template", .Str("v1alpha/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_properties_data_streams_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2081,6 +2132,7 @@ pub fn delete_properties_data_streams_event_create_rules(req: DeletePropertiesDa
     }
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Analyticsadmin.DeletePropertiesDataStreamsEventCreateRules", method: "analyticsadmin/DeletePropertiesDataStreamsEventCreateRules", system: "gcp-api", attributes: [("gcp.client.service", .Str("analyticsadmin")), ("url.template", .Str("v1alpha/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_properties_data_streams_event_create_rules_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2113,6 +2165,7 @@ pub fn delete_properties_data_streams_event_edit_rules(req: DeletePropertiesData
     }
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Analyticsadmin.DeletePropertiesDataStreamsEventEditRules", method: "analyticsadmin/DeletePropertiesDataStreamsEventEditRules", system: "gcp-api", attributes: [("gcp.client.service", .Str("analyticsadmin")), ("url.template", .Str("v1alpha/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_properties_data_streams_event_edit_rules_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2145,6 +2198,7 @@ pub fn delete_properties_data_streams_measurement_protocol_secrets(req: DeletePr
     }
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Analyticsadmin.DeletePropertiesDataStreamsMeasurementProtocolSecrets", method: "analyticsadmin/DeletePropertiesDataStreamsMeasurementProtocolSecrets", system: "gcp-api", attributes: [("gcp.client.service", .Str("analyticsadmin")), ("url.template", .Str("v1alpha/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_properties_data_streams_measurement_protocol_secrets_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2177,6 +2231,7 @@ pub fn delete_properties_data_streams_sk_ad_network_conversion_value_schema(req:
     }
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Analyticsadmin.DeletePropertiesDataStreamsSKAdNetworkConversionValueSchema", method: "analyticsadmin/DeletePropertiesDataStreamsSKAdNetworkConversionValueSchema", system: "gcp-api", attributes: [("gcp.client.service", .Str("analyticsadmin")), ("url.template", .Str("v1alpha/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_properties_data_streams_sk_ad_network_conversion_value_schema_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2210,6 +2265,7 @@ pub fn delete_properties_display_video360_advertiser_link_proposals(req: DeleteP
     }
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Analyticsadmin.DeletePropertiesDisplayVideo360AdvertiserLinkProposals", method: "analyticsadmin/DeletePropertiesDisplayVideo360AdvertiserLinkProposals", system: "gcp-api", attributes: [("gcp.client.service", .Str("analyticsadmin")), ("url.template", .Str("v1alpha/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_properties_display_video360_advertiser_link_proposals_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2242,6 +2298,7 @@ pub fn delete_properties_display_video360_advertiser_links(req: DeleteProperties
     }
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Analyticsadmin.DeletePropertiesDisplayVideo360AdvertiserLinks", method: "analyticsadmin/DeletePropertiesDisplayVideo360AdvertiserLinks", system: "gcp-api", attributes: [("gcp.client.service", .Str("analyticsadmin")), ("url.template", .Str("v1alpha/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_properties_display_video360_advertiser_links_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2274,6 +2331,7 @@ pub fn delete_properties_expanded_data_sets(req: DeletePropertiesExpandedDataSet
     }
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Analyticsadmin.DeletePropertiesExpandedDataSets", method: "analyticsadmin/DeletePropertiesExpandedDataSets", system: "gcp-api", attributes: [("gcp.client.service", .Str("analyticsadmin")), ("url.template", .Str("v1alpha/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_properties_expanded_data_sets_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2306,6 +2364,7 @@ pub fn delete_properties_firebase_links(req: DeletePropertiesFirebaseLinksReques
     }
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Analyticsadmin.DeletePropertiesFirebaseLinks", method: "analyticsadmin/DeletePropertiesFirebaseLinks", system: "gcp-api", attributes: [("gcp.client.service", .Str("analyticsadmin")), ("url.template", .Str("v1alpha/{+name}")), ("gcp.name", .Str(req.name.clone()))], retry: distilled.RetryOverride { max_attempts: .Some(1) } })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_properties_firebase_links_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2338,6 +2397,7 @@ pub fn delete_properties_google_ads_links(req: DeletePropertiesGoogleAdsLinksReq
     }
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Analyticsadmin.DeletePropertiesGoogleAdsLinks", method: "analyticsadmin/DeletePropertiesGoogleAdsLinks", system: "gcp-api", attributes: [("gcp.client.service", .Str("analyticsadmin")), ("url.template", .Str("v1alpha/{+name}")), ("gcp.name", .Str(req.name.clone()))], retry: distilled.RetryOverride { max_attempts: .Some(1) } })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_properties_google_ads_links_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2370,6 +2430,7 @@ pub fn delete_properties_key_events(req: DeletePropertiesKeyEventsRequest) -> ()
     }
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Analyticsadmin.DeletePropertiesKeyEvents", method: "analyticsadmin/DeletePropertiesKeyEvents", system: "gcp-api", attributes: [("gcp.client.service", .Str("analyticsadmin")), ("url.template", .Str("v1alpha/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_properties_key_events_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2402,6 +2463,7 @@ pub fn delete_properties_reporting_data_annotations(req: DeletePropertiesReporti
     }
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Analyticsadmin.DeletePropertiesReportingDataAnnotations", method: "analyticsadmin/DeletePropertiesReportingDataAnnotations", system: "gcp-api", attributes: [("gcp.client.service", .Str("analyticsadmin")), ("url.template", .Str("v1alpha/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_properties_reporting_data_annotations_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2435,6 +2497,7 @@ pub fn delete_properties_rollup_property_source_links(req: DeletePropertiesRollu
     }
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Analyticsadmin.DeletePropertiesRollupPropertySourceLinks", method: "analyticsadmin/DeletePropertiesRollupPropertySourceLinks", system: "gcp-api", attributes: [("gcp.client.service", .Str("analyticsadmin")), ("url.template", .Str("v1alpha/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_properties_rollup_property_source_links_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2467,6 +2530,7 @@ pub fn delete_properties_search_ads360_links(req: DeletePropertiesSearchAds360Li
     }
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Analyticsadmin.DeletePropertiesSearchAds360Links", method: "analyticsadmin/DeletePropertiesSearchAds360Links", system: "gcp-api", attributes: [("gcp.client.service", .Str("analyticsadmin")), ("url.template", .Str("v1alpha/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_properties_search_ads360_links_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2499,6 +2563,7 @@ pub fn delete_properties_subproperty_event_filters(req: DeletePropertiesSubprope
     }
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Analyticsadmin.DeletePropertiesSubpropertyEventFilters", method: "analyticsadmin/DeletePropertiesSubpropertyEventFilters", system: "gcp-api", attributes: [("gcp.client.service", .Str("analyticsadmin")), ("url.template", .Str("v1alpha/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_properties_subproperty_event_filters_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2529,6 +2594,7 @@ pub fn get_accounts(req: GetAccountsRequest) -> GoogleAnalyticsAdminV1alphaAccou
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Analyticsadmin.GetAccounts", method: "analyticsadmin/GetAccounts", system: "gcp-api", attributes: [("gcp.client.service", .Str("analyticsadmin")), ("url.template", .Str("v1alpha/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_accounts_match(f) }, { res, mode => distilled.json_body<GoogleAnalyticsAdminV1alphaAccount>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2557,6 +2623,7 @@ pub fn get_accounts_access_bindings(req: GetAccountsAccessBindingsRequest) -> Go
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Analyticsadmin.GetAccountsAccessBindings", method: "analyticsadmin/GetAccountsAccessBindings", system: "gcp-api", attributes: [("gcp.client.service", .Str("analyticsadmin")), ("url.template", .Str("v1alpha/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_accounts_access_bindings_match(f) }, { res, mode => distilled.json_body<GoogleAnalyticsAdminV1alphaAccessBinding>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2585,6 +2652,7 @@ pub fn get_attribution_settings_properties(req: GetAttributionSettingsProperties
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Analyticsadmin.GetAttributionSettingsProperties", method: "analyticsadmin/GetAttributionSettingsProperties", system: "gcp-api", attributes: [("gcp.client.service", .Str("analyticsadmin")), ("url.template", .Str("v1alpha/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_attribution_settings_properties_match(f) }, { res, mode => distilled.json_body<GoogleAnalyticsAdminV1alphaAttributionSettings>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2613,6 +2681,7 @@ pub fn get_data_redaction_settings_properties_data_streams(req: GetDataRedaction
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Analyticsadmin.GetDataRedactionSettingsPropertiesDataStreams", method: "analyticsadmin/GetDataRedactionSettingsPropertiesDataStreams", system: "gcp-api", attributes: [("gcp.client.service", .Str("analyticsadmin")), ("url.template", .Str("v1alpha/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_data_redaction_settings_properties_data_streams_match(f) }, { res, mode => distilled.json_body<GoogleAnalyticsAdminV1alphaDataRedactionSettings>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2641,6 +2710,7 @@ pub fn get_data_retention_settings_properties(req: GetDataRetentionSettingsPrope
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Analyticsadmin.GetDataRetentionSettingsProperties", method: "analyticsadmin/GetDataRetentionSettingsProperties", system: "gcp-api", attributes: [("gcp.client.service", .Str("analyticsadmin")), ("url.template", .Str("v1alpha/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_data_retention_settings_properties_match(f) }, { res, mode => distilled.json_body<GoogleAnalyticsAdminV1alphaDataRetentionSettings>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2669,6 +2739,7 @@ pub fn get_data_sharing_settings_accounts(req: GetDataSharingSettingsAccountsReq
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Analyticsadmin.GetDataSharingSettingsAccounts", method: "analyticsadmin/GetDataSharingSettingsAccounts", system: "gcp-api", attributes: [("gcp.client.service", .Str("analyticsadmin")), ("url.template", .Str("v1alpha/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_data_sharing_settings_accounts_match(f) }, { res, mode => distilled.json_body<GoogleAnalyticsAdminV1alphaDataSharingSettings>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2698,6 +2769,7 @@ pub fn get_enhanced_measurement_settings_properties_data_streams(req: GetEnhance
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Analyticsadmin.GetEnhancedMeasurementSettingsPropertiesDataStreams", method: "analyticsadmin/GetEnhancedMeasurementSettingsPropertiesDataStreams", system: "gcp-api", attributes: [("gcp.client.service", .Str("analyticsadmin")), ("url.template", .Str("v1alpha/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_enhanced_measurement_settings_properties_data_streams_match(f) }, { res, mode => distilled.json_body<GoogleAnalyticsAdminV1alphaEnhancedMeasurementSettings>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2726,6 +2798,7 @@ pub fn get_global_site_tag_properties_data_streams(req: GetGlobalSiteTagProperti
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Analyticsadmin.GetGlobalSiteTagPropertiesDataStreams", method: "analyticsadmin/GetGlobalSiteTagPropertiesDataStreams", system: "gcp-api", attributes: [("gcp.client.service", .Str("analyticsadmin")), ("url.template", .Str("v1alpha/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_global_site_tag_properties_data_streams_match(f) }, { res, mode => distilled.json_body<GoogleAnalyticsAdminV1alphaGlobalSiteTag>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2754,6 +2827,7 @@ pub fn get_google_signals_settings_properties(req: GetGoogleSignalsSettingsPrope
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Analyticsadmin.GetGoogleSignalsSettingsProperties", method: "analyticsadmin/GetGoogleSignalsSettingsProperties", system: "gcp-api", attributes: [("gcp.client.service", .Str("analyticsadmin")), ("url.template", .Str("v1alpha/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_google_signals_settings_properties_match(f) }, { res, mode => distilled.json_body<GoogleAnalyticsAdminV1alphaGoogleSignalsSettings>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2782,6 +2856,7 @@ pub fn get_properties(req: GetPropertiesRequest) -> GoogleAnalyticsAdminV1alphaP
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Analyticsadmin.GetProperties", method: "analyticsadmin/GetProperties", system: "gcp-api", attributes: [("gcp.client.service", .Str("analyticsadmin")), ("url.template", .Str("v1alpha/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_properties_match(f) }, { res, mode => distilled.json_body<GoogleAnalyticsAdminV1alphaProperty>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2810,6 +2885,7 @@ pub fn get_properties_access_bindings(req: GetPropertiesAccessBindingsRequest) -
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Analyticsadmin.GetPropertiesAccessBindings", method: "analyticsadmin/GetPropertiesAccessBindings", system: "gcp-api", attributes: [("gcp.client.service", .Str("analyticsadmin")), ("url.template", .Str("v1alpha/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_properties_access_bindings_match(f) }, { res, mode => distilled.json_body<GoogleAnalyticsAdminV1alphaAccessBinding>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2838,6 +2914,7 @@ pub fn get_properties_ad_sense_links(req: GetPropertiesAdSenseLinksRequest) -> G
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Analyticsadmin.GetPropertiesAdSenseLinks", method: "analyticsadmin/GetPropertiesAdSenseLinks", system: "gcp-api", attributes: [("gcp.client.service", .Str("analyticsadmin")), ("url.template", .Str("v1alpha/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_properties_ad_sense_links_match(f) }, { res, mode => distilled.json_body<GoogleAnalyticsAdminV1alphaAdSenseLink>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2867,6 +2944,7 @@ pub fn get_properties_audiences(req: GetPropertiesAudiencesRequest) -> GoogleAna
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Analyticsadmin.GetPropertiesAudiences", method: "analyticsadmin/GetPropertiesAudiences", system: "gcp-api", attributes: [("gcp.client.service", .Str("analyticsadmin")), ("url.template", .Str("v1alpha/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_properties_audiences_match(f) }, { res, mode => distilled.json_body<GoogleAnalyticsAdminV1alphaAudience>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2895,6 +2973,7 @@ pub fn get_properties_big_query_links(req: GetPropertiesBigQueryLinksRequest) ->
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Analyticsadmin.GetPropertiesBigQueryLinks", method: "analyticsadmin/GetPropertiesBigQueryLinks", system: "gcp-api", attributes: [("gcp.client.service", .Str("analyticsadmin")), ("url.template", .Str("v1alpha/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_properties_big_query_links_match(f) }, { res, mode => distilled.json_body<GoogleAnalyticsAdminV1alphaBigQueryLink>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2923,6 +3002,7 @@ pub fn get_properties_calculated_metrics(req: GetPropertiesCalculatedMetricsRequ
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Analyticsadmin.GetPropertiesCalculatedMetrics", method: "analyticsadmin/GetPropertiesCalculatedMetrics", system: "gcp-api", attributes: [("gcp.client.service", .Str("analyticsadmin")), ("url.template", .Str("v1alpha/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_properties_calculated_metrics_match(f) }, { res, mode => distilled.json_body<GoogleAnalyticsAdminV1alphaCalculatedMetric>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2951,6 +3031,7 @@ pub fn get_properties_channel_groups(req: GetPropertiesChannelGroupsRequest) -> 
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Analyticsadmin.GetPropertiesChannelGroups", method: "analyticsadmin/GetPropertiesChannelGroups", system: "gcp-api", attributes: [("gcp.client.service", .Str("analyticsadmin")), ("url.template", .Str("v1alpha/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_properties_channel_groups_match(f) }, { res, mode => distilled.json_body<GoogleAnalyticsAdminV1alphaChannelGroup>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2979,6 +3060,7 @@ pub fn get_properties_conversion_events(req: GetPropertiesConversionEventsReques
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Analyticsadmin.GetPropertiesConversionEvents", method: "analyticsadmin/GetPropertiesConversionEvents", system: "gcp-api", attributes: [("gcp.client.service", .Str("analyticsadmin")), ("url.template", .Str("v1alpha/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_properties_conversion_events_match(f) }, { res, mode => distilled.json_body<GoogleAnalyticsAdminV1alphaConversionEvent>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3007,6 +3089,7 @@ pub fn get_properties_custom_dimensions(req: GetPropertiesCustomDimensionsReques
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Analyticsadmin.GetPropertiesCustomDimensions", method: "analyticsadmin/GetPropertiesCustomDimensions", system: "gcp-api", attributes: [("gcp.client.service", .Str("analyticsadmin")), ("url.template", .Str("v1alpha/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_properties_custom_dimensions_match(f) }, { res, mode => distilled.json_body<GoogleAnalyticsAdminV1alphaCustomDimension>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3035,6 +3118,7 @@ pub fn get_properties_custom_metrics(req: GetPropertiesCustomMetricsRequest) -> 
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Analyticsadmin.GetPropertiesCustomMetrics", method: "analyticsadmin/GetPropertiesCustomMetrics", system: "gcp-api", attributes: [("gcp.client.service", .Str("analyticsadmin")), ("url.template", .Str("v1alpha/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_properties_custom_metrics_match(f) }, { res, mode => distilled.json_body<GoogleAnalyticsAdminV1alphaCustomMetric>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3063,6 +3147,7 @@ pub fn get_properties_data_streams(req: GetPropertiesDataStreamsRequest) -> Goog
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Analyticsadmin.GetPropertiesDataStreams", method: "analyticsadmin/GetPropertiesDataStreams", system: "gcp-api", attributes: [("gcp.client.service", .Str("analyticsadmin")), ("url.template", .Str("v1alpha/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_properties_data_streams_match(f) }, { res, mode => distilled.json_body<GoogleAnalyticsAdminV1alphaDataStream>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3091,6 +3176,7 @@ pub fn get_properties_data_streams_event_create_rules(req: GetPropertiesDataStre
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Analyticsadmin.GetPropertiesDataStreamsEventCreateRules", method: "analyticsadmin/GetPropertiesDataStreamsEventCreateRules", system: "gcp-api", attributes: [("gcp.client.service", .Str("analyticsadmin")), ("url.template", .Str("v1alpha/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_properties_data_streams_event_create_rules_match(f) }, { res, mode => distilled.json_body<GoogleAnalyticsAdminV1alphaEventCreateRule>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3119,6 +3205,7 @@ pub fn get_properties_data_streams_event_edit_rules(req: GetPropertiesDataStream
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Analyticsadmin.GetPropertiesDataStreamsEventEditRules", method: "analyticsadmin/GetPropertiesDataStreamsEventEditRules", system: "gcp-api", attributes: [("gcp.client.service", .Str("analyticsadmin")), ("url.template", .Str("v1alpha/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_properties_data_streams_event_edit_rules_match(f) }, { res, mode => distilled.json_body<GoogleAnalyticsAdminV1alphaEventEditRule>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3147,6 +3234,7 @@ pub fn get_properties_data_streams_measurement_protocol_secrets(req: GetProperti
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Analyticsadmin.GetPropertiesDataStreamsMeasurementProtocolSecrets", method: "analyticsadmin/GetPropertiesDataStreamsMeasurementProtocolSecrets", system: "gcp-api", attributes: [("gcp.client.service", .Str("analyticsadmin")), ("url.template", .Str("v1alpha/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], ["secretValue"], []) }
     match move distilled.execute(op, to, call, { f => get_properties_data_streams_measurement_protocol_secrets_match(f) }, { res, mode => distilled.json_body<GoogleAnalyticsAdminV1alphaMeasurementProtocolSecret>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3175,6 +3263,7 @@ pub fn get_properties_data_streams_sk_ad_network_conversion_value_schema(req: Ge
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Analyticsadmin.GetPropertiesDataStreamsSKAdNetworkConversionValueSchema", method: "analyticsadmin/GetPropertiesDataStreamsSKAdNetworkConversionValueSchema", system: "gcp-api", attributes: [("gcp.client.service", .Str("analyticsadmin")), ("url.template", .Str("v1alpha/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_properties_data_streams_sk_ad_network_conversion_value_schema_match(f) }, { res, mode => distilled.json_body<GoogleAnalyticsAdminV1alphaSKAdNetworkConversionValueSchema>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3203,6 +3292,7 @@ pub fn get_properties_display_video360_advertiser_link_proposals(req: GetPropert
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Analyticsadmin.GetPropertiesDisplayVideo360AdvertiserLinkProposals", method: "analyticsadmin/GetPropertiesDisplayVideo360AdvertiserLinkProposals", system: "gcp-api", attributes: [("gcp.client.service", .Str("analyticsadmin")), ("url.template", .Str("v1alpha/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_properties_display_video360_advertiser_link_proposals_match(f) }, { res, mode => distilled.json_body<GoogleAnalyticsAdminV1alphaDisplayVideo360AdvertiserLinkProposal>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3231,6 +3321,7 @@ pub fn get_properties_display_video360_advertiser_links(req: GetPropertiesDispla
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Analyticsadmin.GetPropertiesDisplayVideo360AdvertiserLinks", method: "analyticsadmin/GetPropertiesDisplayVideo360AdvertiserLinks", system: "gcp-api", attributes: [("gcp.client.service", .Str("analyticsadmin")), ("url.template", .Str("v1alpha/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_properties_display_video360_advertiser_links_match(f) }, { res, mode => distilled.json_body<GoogleAnalyticsAdminV1alphaDisplayVideo360AdvertiserLink>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3259,6 +3350,7 @@ pub fn get_properties_expanded_data_sets(req: GetPropertiesExpandedDataSetsReque
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Analyticsadmin.GetPropertiesExpandedDataSets", method: "analyticsadmin/GetPropertiesExpandedDataSets", system: "gcp-api", attributes: [("gcp.client.service", .Str("analyticsadmin")), ("url.template", .Str("v1alpha/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_properties_expanded_data_sets_match(f) }, { res, mode => distilled.json_body<GoogleAnalyticsAdminV1alphaExpandedDataSet>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3287,6 +3379,7 @@ pub fn get_properties_key_events(req: GetPropertiesKeyEventsRequest) -> GoogleAn
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Analyticsadmin.GetPropertiesKeyEvents", method: "analyticsadmin/GetPropertiesKeyEvents", system: "gcp-api", attributes: [("gcp.client.service", .Str("analyticsadmin")), ("url.template", .Str("v1alpha/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_properties_key_events_match(f) }, { res, mode => distilled.json_body<GoogleAnalyticsAdminV1alphaKeyEvent>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3315,6 +3408,7 @@ pub fn get_properties_reporting_data_annotations(req: GetPropertiesReportingData
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Analyticsadmin.GetPropertiesReportingDataAnnotations", method: "analyticsadmin/GetPropertiesReportingDataAnnotations", system: "gcp-api", attributes: [("gcp.client.service", .Str("analyticsadmin")), ("url.template", .Str("v1alpha/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_properties_reporting_data_annotations_match(f) }, { res, mode => distilled.json_body<GoogleAnalyticsAdminV1alphaReportingDataAnnotation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3344,6 +3438,7 @@ pub fn get_properties_rollup_property_source_links(req: GetPropertiesRollupPrope
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Analyticsadmin.GetPropertiesRollupPropertySourceLinks", method: "analyticsadmin/GetPropertiesRollupPropertySourceLinks", system: "gcp-api", attributes: [("gcp.client.service", .Str("analyticsadmin")), ("url.template", .Str("v1alpha/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_properties_rollup_property_source_links_match(f) }, { res, mode => distilled.json_body<GoogleAnalyticsAdminV1alphaRollupPropertySourceLink>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3372,6 +3467,7 @@ pub fn get_properties_search_ads360_links(req: GetPropertiesSearchAds360LinksReq
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Analyticsadmin.GetPropertiesSearchAds360Links", method: "analyticsadmin/GetPropertiesSearchAds360Links", system: "gcp-api", attributes: [("gcp.client.service", .Str("analyticsadmin")), ("url.template", .Str("v1alpha/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_properties_search_ads360_links_match(f) }, { res, mode => distilled.json_body<GoogleAnalyticsAdminV1alphaSearchAds360Link>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3400,6 +3496,7 @@ pub fn get_properties_subproperty_event_filters(req: GetPropertiesSubpropertyEve
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Analyticsadmin.GetPropertiesSubpropertyEventFilters", method: "analyticsadmin/GetPropertiesSubpropertyEventFilters", system: "gcp-api", attributes: [("gcp.client.service", .Str("analyticsadmin")), ("url.template", .Str("v1alpha/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_properties_subproperty_event_filters_match(f) }, { res, mode => distilled.json_body<GoogleAnalyticsAdminV1alphaSubpropertyEventFilter>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3428,6 +3525,7 @@ pub fn get_properties_subproperty_sync_configs(req: GetPropertiesSubpropertySync
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Analyticsadmin.GetPropertiesSubpropertySyncConfigs", method: "analyticsadmin/GetPropertiesSubpropertySyncConfigs", system: "gcp-api", attributes: [("gcp.client.service", .Str("analyticsadmin")), ("url.template", .Str("v1alpha/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_properties_subproperty_sync_configs_match(f) }, { res, mode => distilled.json_body<GoogleAnalyticsAdminV1alphaSubpropertySyncConfig>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3456,6 +3554,7 @@ pub fn get_reporting_identity_settings_properties(req: GetReportingIdentitySetti
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Analyticsadmin.GetReportingIdentitySettingsProperties", method: "analyticsadmin/GetReportingIdentitySettingsProperties", system: "gcp-api", attributes: [("gcp.client.service", .Str("analyticsadmin")), ("url.template", .Str("v1alpha/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_reporting_identity_settings_properties_match(f) }, { res, mode => distilled.json_body<GoogleAnalyticsAdminV1alphaReportingIdentitySettings>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3484,6 +3583,7 @@ pub fn get_user_provided_data_settings_properties(req: GetUserProvidedDataSettin
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Analyticsadmin.GetUserProvidedDataSettingsProperties", method: "analyticsadmin/GetUserProvidedDataSettingsProperties", system: "gcp-api", attributes: [("gcp.client.service", .Str("analyticsadmin")), ("url.template", .Str("v1alpha/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_user_provided_data_settings_properties_match(f) }, { res, mode => distilled.json_body<GoogleAnalyticsAdminV1alphaUserProvidedDataSettings>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3523,6 +3623,7 @@ pub fn list_accounts(req: ListAccountsRequest) -> GoogleAnalyticsAdminV1alphaLis
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Analyticsadmin.ListAccounts", method: "analyticsadmin/ListAccounts", system: "gcp-api", attributes: [("gcp.client.service", .Str("analyticsadmin")), ("url.template", .Str("v1alpha/accounts"))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("pageSize", distilled.told(req.page_size)), ("showDeleted", distilled.told(req.show_deleted)), ("pageToken", distilled.told(req.page_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_accounts_match(f) }, { res, mode => distilled.json_body<GoogleAnalyticsAdminV1alphaListAccountsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3574,6 +3675,7 @@ pub fn list_accounts_access_bindings(req: ListAccountsAccessBindingsRequest) -> 
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Analyticsadmin.ListAccountsAccessBindings", method: "analyticsadmin/ListAccountsAccessBindings", system: "gcp-api", attributes: [("gcp.client.service", .Str("analyticsadmin")), ("url.template", .Str("v1alpha/{+parent}/accessBindings")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("parent", distilled.to_value(req.parent)), ("pageToken", distilled.told(req.page_token)), ("pageSize", distilled.told(req.page_size))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_accounts_access_bindings_match(f) }, { res, mode => distilled.json_body<GoogleAnalyticsAdminV1alphaListAccessBindingsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3623,6 +3725,7 @@ pub fn list_account_summaries(req: ListAccountSummariesRequest) -> GoogleAnalyti
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Analyticsadmin.ListAccountSummaries", method: "analyticsadmin/ListAccountSummaries", system: "gcp-api", attributes: [("gcp.client.service", .Str("analyticsadmin")), ("url.template", .Str("v1alpha/accountSummaries"))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("pageSize", distilled.told(req.page_size)), ("pageToken", distilled.told(req.page_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_account_summaries_match(f) }, { res, mode => distilled.json_body<GoogleAnalyticsAdminV1alphaListAccountSummariesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3680,6 +3783,7 @@ pub fn list_properties(req: ListPropertiesRequest) -> GoogleAnalyticsAdminV1alph
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Analyticsadmin.ListProperties", method: "analyticsadmin/ListProperties", system: "gcp-api", attributes: [("gcp.client.service", .Str("analyticsadmin")), ("url.template", .Str("v1alpha/properties"))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("pageToken", distilled.told(req.page_token)), ("pageSize", distilled.told(req.page_size)), ("showDeleted", distilled.told(req.show_deleted)), ("filter", distilled.told(req.filter))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_properties_match(f) }, { res, mode => distilled.json_body<GoogleAnalyticsAdminV1alphaListPropertiesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3731,6 +3835,7 @@ pub fn list_properties_access_bindings(req: ListPropertiesAccessBindingsRequest)
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Analyticsadmin.ListPropertiesAccessBindings", method: "analyticsadmin/ListPropertiesAccessBindings", system: "gcp-api", attributes: [("gcp.client.service", .Str("analyticsadmin")), ("url.template", .Str("v1alpha/{+parent}/accessBindings")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("parent", distilled.to_value(req.parent)), ("pageToken", distilled.told(req.page_token)), ("pageSize", distilled.told(req.page_size))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_properties_access_bindings_match(f) }, { res, mode => distilled.json_body<GoogleAnalyticsAdminV1alphaListAccessBindingsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3782,6 +3887,7 @@ pub fn list_properties_ad_sense_links(req: ListPropertiesAdSenseLinksRequest) ->
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Analyticsadmin.ListPropertiesAdSenseLinks", method: "analyticsadmin/ListPropertiesAdSenseLinks", system: "gcp-api", attributes: [("gcp.client.service", .Str("analyticsadmin")), ("url.template", .Str("v1alpha/{+parent}/adSenseLinks")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("pageSize", distilled.told(req.page_size)), ("pageToken", distilled.told(req.page_token)), ("parent", distilled.to_value(req.parent))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_properties_ad_sense_links_match(f) }, { res, mode => distilled.json_body<GoogleAnalyticsAdminV1alphaListAdSenseLinksResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3834,6 +3940,7 @@ pub fn list_properties_audiences(req: ListPropertiesAudiencesRequest) -> GoogleA
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Analyticsadmin.ListPropertiesAudiences", method: "analyticsadmin/ListPropertiesAudiences", system: "gcp-api", attributes: [("gcp.client.service", .Str("analyticsadmin")), ("url.template", .Str("v1alpha/{+parent}/audiences")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("pageToken", distilled.told(req.page_token)), ("pageSize", distilled.told(req.page_size)), ("parent", distilled.to_value(req.parent))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_properties_audiences_match(f) }, { res, mode => distilled.json_body<GoogleAnalyticsAdminV1alphaListAudiencesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3885,6 +3992,7 @@ pub fn list_properties_big_query_links(req: ListPropertiesBigQueryLinksRequest) 
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Analyticsadmin.ListPropertiesBigQueryLinks", method: "analyticsadmin/ListPropertiesBigQueryLinks", system: "gcp-api", attributes: [("gcp.client.service", .Str("analyticsadmin")), ("url.template", .Str("v1alpha/{+parent}/bigQueryLinks")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("parent", distilled.to_value(req.parent)), ("pageSize", distilled.told(req.page_size)), ("pageToken", distilled.told(req.page_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_properties_big_query_links_match(f) }, { res, mode => distilled.json_body<GoogleAnalyticsAdminV1alphaListBigQueryLinksResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3936,6 +4044,7 @@ pub fn list_properties_calculated_metrics(req: ListPropertiesCalculatedMetricsRe
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Analyticsadmin.ListPropertiesCalculatedMetrics", method: "analyticsadmin/ListPropertiesCalculatedMetrics", system: "gcp-api", attributes: [("gcp.client.service", .Str("analyticsadmin")), ("url.template", .Str("v1alpha/{+parent}/calculatedMetrics")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("pageToken", distilled.told(req.page_token)), ("parent", distilled.to_value(req.parent)), ("pageSize", distilled.told(req.page_size))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_properties_calculated_metrics_match(f) }, { res, mode => distilled.json_body<GoogleAnalyticsAdminV1alphaListCalculatedMetricsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3987,6 +4096,7 @@ pub fn list_properties_channel_groups(req: ListPropertiesChannelGroupsRequest) -
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Analyticsadmin.ListPropertiesChannelGroups", method: "analyticsadmin/ListPropertiesChannelGroups", system: "gcp-api", attributes: [("gcp.client.service", .Str("analyticsadmin")), ("url.template", .Str("v1alpha/{+parent}/channelGroups")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("parent", distilled.to_value(req.parent)), ("pageSize", distilled.told(req.page_size)), ("pageToken", distilled.told(req.page_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_properties_channel_groups_match(f) }, { res, mode => distilled.json_body<GoogleAnalyticsAdminV1alphaListChannelGroupsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4039,6 +4149,7 @@ pub fn list_properties_conversion_events(req: ListPropertiesConversionEventsRequ
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Analyticsadmin.ListPropertiesConversionEvents", method: "analyticsadmin/ListPropertiesConversionEvents", system: "gcp-api", attributes: [("gcp.client.service", .Str("analyticsadmin")), ("url.template", .Str("v1alpha/{+parent}/conversionEvents")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("parent", distilled.to_value(req.parent)), ("pageSize", distilled.told(req.page_size)), ("pageToken", distilled.told(req.page_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_properties_conversion_events_match(f) }, { res, mode => distilled.json_body<GoogleAnalyticsAdminV1alphaListConversionEventsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4090,6 +4201,7 @@ pub fn list_properties_custom_dimensions(req: ListPropertiesCustomDimensionsRequ
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Analyticsadmin.ListPropertiesCustomDimensions", method: "analyticsadmin/ListPropertiesCustomDimensions", system: "gcp-api", attributes: [("gcp.client.service", .Str("analyticsadmin")), ("url.template", .Str("v1alpha/{+parent}/customDimensions")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("parent", distilled.to_value(req.parent)), ("pageToken", distilled.told(req.page_token)), ("pageSize", distilled.told(req.page_size))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_properties_custom_dimensions_match(f) }, { res, mode => distilled.json_body<GoogleAnalyticsAdminV1alphaListCustomDimensionsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4141,6 +4253,7 @@ pub fn list_properties_custom_metrics(req: ListPropertiesCustomMetricsRequest) -
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Analyticsadmin.ListPropertiesCustomMetrics", method: "analyticsadmin/ListPropertiesCustomMetrics", system: "gcp-api", attributes: [("gcp.client.service", .Str("analyticsadmin")), ("url.template", .Str("v1alpha/{+parent}/customMetrics")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("parent", distilled.to_value(req.parent)), ("pageSize", distilled.told(req.page_size)), ("pageToken", distilled.told(req.page_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_properties_custom_metrics_match(f) }, { res, mode => distilled.json_body<GoogleAnalyticsAdminV1alphaListCustomMetricsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4192,6 +4305,7 @@ pub fn list_properties_data_streams(req: ListPropertiesDataStreamsRequest) -> Go
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Analyticsadmin.ListPropertiesDataStreams", method: "analyticsadmin/ListPropertiesDataStreams", system: "gcp-api", attributes: [("gcp.client.service", .Str("analyticsadmin")), ("url.template", .Str("v1alpha/{+parent}/dataStreams")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("pageToken", distilled.told(req.page_token)), ("parent", distilled.to_value(req.parent)), ("pageSize", distilled.told(req.page_size))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_properties_data_streams_match(f) }, { res, mode => distilled.json_body<GoogleAnalyticsAdminV1alphaListDataStreamsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4243,6 +4357,7 @@ pub fn list_properties_data_streams_event_create_rules(req: ListPropertiesDataSt
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Analyticsadmin.ListPropertiesDataStreamsEventCreateRules", method: "analyticsadmin/ListPropertiesDataStreamsEventCreateRules", system: "gcp-api", attributes: [("gcp.client.service", .Str("analyticsadmin")), ("url.template", .Str("v1alpha/{+parent}/eventCreateRules")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("parent", distilled.to_value(req.parent)), ("pageSize", distilled.told(req.page_size)), ("pageToken", distilled.told(req.page_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_properties_data_streams_event_create_rules_match(f) }, { res, mode => distilled.json_body<GoogleAnalyticsAdminV1alphaListEventCreateRulesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4294,6 +4409,7 @@ pub fn list_properties_data_streams_event_edit_rules(req: ListPropertiesDataStre
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Analyticsadmin.ListPropertiesDataStreamsEventEditRules", method: "analyticsadmin/ListPropertiesDataStreamsEventEditRules", system: "gcp-api", attributes: [("gcp.client.service", .Str("analyticsadmin")), ("url.template", .Str("v1alpha/{+parent}/eventEditRules")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("pageSize", distilled.told(req.page_size)), ("parent", distilled.to_value(req.parent)), ("pageToken", distilled.told(req.page_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_properties_data_streams_event_edit_rules_match(f) }, { res, mode => distilled.json_body<GoogleAnalyticsAdminV1alphaListEventEditRulesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4345,6 +4461,7 @@ pub fn list_properties_data_streams_measurement_protocol_secrets(req: ListProper
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Analyticsadmin.ListPropertiesDataStreamsMeasurementProtocolSecrets", method: "analyticsadmin/ListPropertiesDataStreamsMeasurementProtocolSecrets", system: "gcp-api", attributes: [("gcp.client.service", .Str("analyticsadmin")), ("url.template", .Str("v1alpha/{+parent}/measurementProtocolSecrets")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("parent", distilled.to_value(req.parent)), ("pageToken", distilled.told(req.page_token)), ("pageSize", distilled.told(req.page_size))], [], ["secretValue"], []) }
     match move distilled.execute(op, to, call, { f => list_properties_data_streams_measurement_protocol_secrets_match(f) }, { res, mode => distilled.json_body<GoogleAnalyticsAdminV1alphaListMeasurementProtocolSecretsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4397,6 +4514,7 @@ pub fn list_properties_data_streams_sk_ad_network_conversion_value_schema(req: L
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Analyticsadmin.ListPropertiesDataStreamsSKAdNetworkConversionValueSchema", method: "analyticsadmin/ListPropertiesDataStreamsSKAdNetworkConversionValueSchema", system: "gcp-api", attributes: [("gcp.client.service", .Str("analyticsadmin")), ("url.template", .Str("v1alpha/{+parent}/sKAdNetworkConversionValueSchema")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("pageSize", distilled.told(req.page_size)), ("pageToken", distilled.told(req.page_token)), ("parent", distilled.to_value(req.parent))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_properties_data_streams_sk_ad_network_conversion_value_schema_match(f) }, { res, mode => distilled.json_body<GoogleAnalyticsAdminV1alphaListSKAdNetworkConversionValueSchemasResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4448,6 +4566,7 @@ pub fn list_properties_display_video360_advertiser_link_proposals(req: ListPrope
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Analyticsadmin.ListPropertiesDisplayVideo360AdvertiserLinkProposals", method: "analyticsadmin/ListPropertiesDisplayVideo360AdvertiserLinkProposals", system: "gcp-api", attributes: [("gcp.client.service", .Str("analyticsadmin")), ("url.template", .Str("v1alpha/{+parent}/displayVideo360AdvertiserLinkProposals")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("parent", distilled.to_value(req.parent)), ("pageSize", distilled.told(req.page_size)), ("pageToken", distilled.told(req.page_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_properties_display_video360_advertiser_link_proposals_match(f) }, { res, mode => distilled.json_body<GoogleAnalyticsAdminV1alphaListDisplayVideo360AdvertiserLinkProposalsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4499,6 +4618,7 @@ pub fn list_properties_display_video360_advertiser_links(req: ListPropertiesDisp
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Analyticsadmin.ListPropertiesDisplayVideo360AdvertiserLinks", method: "analyticsadmin/ListPropertiesDisplayVideo360AdvertiserLinks", system: "gcp-api", attributes: [("gcp.client.service", .Str("analyticsadmin")), ("url.template", .Str("v1alpha/{+parent}/displayVideo360AdvertiserLinks")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("pageSize", distilled.told(req.page_size)), ("pageToken", distilled.told(req.page_token)), ("parent", distilled.to_value(req.parent))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_properties_display_video360_advertiser_links_match(f) }, { res, mode => distilled.json_body<GoogleAnalyticsAdminV1alphaListDisplayVideo360AdvertiserLinksResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4550,6 +4670,7 @@ pub fn list_properties_expanded_data_sets(req: ListPropertiesExpandedDataSetsReq
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Analyticsadmin.ListPropertiesExpandedDataSets", method: "analyticsadmin/ListPropertiesExpandedDataSets", system: "gcp-api", attributes: [("gcp.client.service", .Str("analyticsadmin")), ("url.template", .Str("v1alpha/{+parent}/expandedDataSets")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("pageSize", distilled.told(req.page_size)), ("pageToken", distilled.told(req.page_token)), ("parent", distilled.to_value(req.parent))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_properties_expanded_data_sets_match(f) }, { res, mode => distilled.json_body<GoogleAnalyticsAdminV1alphaListExpandedDataSetsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4601,6 +4722,7 @@ pub fn list_properties_firebase_links(req: ListPropertiesFirebaseLinksRequest) -
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Analyticsadmin.ListPropertiesFirebaseLinks", method: "analyticsadmin/ListPropertiesFirebaseLinks", system: "gcp-api", attributes: [("gcp.client.service", .Str("analyticsadmin")), ("url.template", .Str("v1alpha/{+parent}/firebaseLinks")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("parent", distilled.to_value(req.parent)), ("pageToken", distilled.told(req.page_token)), ("pageSize", distilled.told(req.page_size))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_properties_firebase_links_match(f) }, { res, mode => distilled.json_body<GoogleAnalyticsAdminV1alphaListFirebaseLinksResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4652,6 +4774,7 @@ pub fn list_properties_google_ads_links(req: ListPropertiesGoogleAdsLinksRequest
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Analyticsadmin.ListPropertiesGoogleAdsLinks", method: "analyticsadmin/ListPropertiesGoogleAdsLinks", system: "gcp-api", attributes: [("gcp.client.service", .Str("analyticsadmin")), ("url.template", .Str("v1alpha/{+parent}/googleAdsLinks")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("pageSize", distilled.told(req.page_size)), ("parent", distilled.to_value(req.parent)), ("pageToken", distilled.told(req.page_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_properties_google_ads_links_match(f) }, { res, mode => distilled.json_body<GoogleAnalyticsAdminV1alphaListGoogleAdsLinksResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4704,6 +4827,7 @@ pub fn list_properties_key_events(req: ListPropertiesKeyEventsRequest) -> Google
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Analyticsadmin.ListPropertiesKeyEvents", method: "analyticsadmin/ListPropertiesKeyEvents", system: "gcp-api", attributes: [("gcp.client.service", .Str("analyticsadmin")), ("url.template", .Str("v1alpha/{+parent}/keyEvents")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("pageSize", distilled.told(req.page_size)), ("parent", distilled.to_value(req.parent)), ("pageToken", distilled.told(req.page_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_properties_key_events_match(f) }, { res, mode => distilled.json_body<GoogleAnalyticsAdminV1alphaListKeyEventsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4758,6 +4882,7 @@ pub fn list_properties_reporting_data_annotations(req: ListPropertiesReportingDa
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Analyticsadmin.ListPropertiesReportingDataAnnotations", method: "analyticsadmin/ListPropertiesReportingDataAnnotations", system: "gcp-api", attributes: [("gcp.client.service", .Str("analyticsadmin")), ("url.template", .Str("v1alpha/{+parent}/reportingDataAnnotations")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("filter", distilled.told(req.filter)), ("parent", distilled.to_value(req.parent)), ("pageToken", distilled.told(req.page_token)), ("pageSize", distilled.told(req.page_size))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_properties_reporting_data_annotations_match(f) }, { res, mode => distilled.json_body<GoogleAnalyticsAdminV1alphaListReportingDataAnnotationsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4810,6 +4935,7 @@ pub fn list_properties_rollup_property_source_links(req: ListPropertiesRollupPro
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Analyticsadmin.ListPropertiesRollupPropertySourceLinks", method: "analyticsadmin/ListPropertiesRollupPropertySourceLinks", system: "gcp-api", attributes: [("gcp.client.service", .Str("analyticsadmin")), ("url.template", .Str("v1alpha/{+parent}/rollupPropertySourceLinks")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("pageSize", distilled.told(req.page_size)), ("parent", distilled.to_value(req.parent)), ("pageToken", distilled.told(req.page_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_properties_rollup_property_source_links_match(f) }, { res, mode => distilled.json_body<GoogleAnalyticsAdminV1alphaListRollupPropertySourceLinksResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4861,6 +4987,7 @@ pub fn list_properties_search_ads360_links(req: ListPropertiesSearchAds360LinksR
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Analyticsadmin.ListPropertiesSearchAds360Links", method: "analyticsadmin/ListPropertiesSearchAds360Links", system: "gcp-api", attributes: [("gcp.client.service", .Str("analyticsadmin")), ("url.template", .Str("v1alpha/{+parent}/searchAds360Links")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("parent", distilled.to_value(req.parent)), ("pageToken", distilled.told(req.page_token)), ("pageSize", distilled.told(req.page_size))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_properties_search_ads360_links_match(f) }, { res, mode => distilled.json_body<GoogleAnalyticsAdminV1alphaListSearchAds360LinksResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4912,6 +5039,7 @@ pub fn list_properties_subproperty_event_filters(req: ListPropertiesSubpropertyE
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Analyticsadmin.ListPropertiesSubpropertyEventFilters", method: "analyticsadmin/ListPropertiesSubpropertyEventFilters", system: "gcp-api", attributes: [("gcp.client.service", .Str("analyticsadmin")), ("url.template", .Str("v1alpha/{+parent}/subpropertyEventFilters")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("parent", distilled.to_value(req.parent)), ("pageSize", distilled.told(req.page_size)), ("pageToken", distilled.told(req.page_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_properties_subproperty_event_filters_match(f) }, { res, mode => distilled.json_body<GoogleAnalyticsAdminV1alphaListSubpropertyEventFiltersResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4963,6 +5091,7 @@ pub fn list_properties_subproperty_sync_configs(req: ListPropertiesSubpropertySy
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Analyticsadmin.ListPropertiesSubpropertySyncConfigs", method: "analyticsadmin/ListPropertiesSubpropertySyncConfigs", system: "gcp-api", attributes: [("gcp.client.service", .Str("analyticsadmin")), ("url.template", .Str("v1alpha/{+parent}/subpropertySyncConfigs")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("pageToken", distilled.told(req.page_token)), ("parent", distilled.to_value(req.parent)), ("pageSize", distilled.told(req.page_size))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_properties_subproperty_sync_configs_match(f) }, { res, mode => distilled.json_body<GoogleAnalyticsAdminV1alphaListSubpropertySyncConfigsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -5023,6 +5152,7 @@ pub fn patch_accounts(req: PatchAccountsRequest) -> GoogleAnalyticsAdminV1alphaA
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Analyticsadmin.PatchAccounts", method: "analyticsadmin/PatchAccounts", system: "gcp-api", attributes: [("gcp.client.service", .Str("analyticsadmin")), ("url.template", .Str("v1alpha/{+name}")), ("gcp.name", .Str(req.name.clone()))], retry: distilled.RetryOverride { max_attempts: .Some(1) } })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name)), ("updateMask", distilled.told(req.update_mask))], [], [], []) }
     match move distilled.execute(op, to, call, { f => patch_accounts_match(f) }, { res, mode => distilled.json_body<GoogleAnalyticsAdminV1alphaAccount>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -5062,6 +5192,7 @@ pub fn patch_accounts_access_bindings(req: PatchAccountsAccessBindingsRequest) -
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Analyticsadmin.PatchAccountsAccessBindings", method: "analyticsadmin/PatchAccountsAccessBindings", system: "gcp-api", attributes: [("gcp.client.service", .Str("analyticsadmin")), ("url.template", .Str("v1alpha/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => patch_accounts_access_bindings_match(f) }, { res, mode => distilled.json_body<GoogleAnalyticsAdminV1alphaAccessBinding>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -5114,6 +5245,7 @@ pub fn patch_properties(req: PatchPropertiesRequest) -> GoogleAnalyticsAdminV1al
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Analyticsadmin.PatchProperties", method: "analyticsadmin/PatchProperties", system: "gcp-api", attributes: [("gcp.client.service", .Str("analyticsadmin")), ("url.template", .Str("v1alpha/{+name}")), ("gcp.name", .Str(req.name.clone()))], retry: distilled.RetryOverride { max_attempts: .Some(1) } })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name)), ("updateMask", distilled.told(req.update_mask))], [], [], []) }
     match move distilled.execute(op, to, call, { f => patch_properties_match(f) }, { res, mode => distilled.json_body<GoogleAnalyticsAdminV1alphaProperty>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -5153,6 +5285,7 @@ pub fn patch_properties_access_bindings(req: PatchPropertiesAccessBindingsReques
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Analyticsadmin.PatchPropertiesAccessBindings", method: "analyticsadmin/PatchPropertiesAccessBindings", system: "gcp-api", attributes: [("gcp.client.service", .Str("analyticsadmin")), ("url.template", .Str("v1alpha/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => patch_properties_access_bindings_match(f) }, { res, mode => distilled.json_body<GoogleAnalyticsAdminV1alphaAccessBinding>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -5201,6 +5334,7 @@ pub fn patch_properties_audiences(req: PatchPropertiesAudiencesRequest) -> Googl
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Analyticsadmin.PatchPropertiesAudiences", method: "analyticsadmin/PatchPropertiesAudiences", system: "gcp-api", attributes: [("gcp.client.service", .Str("analyticsadmin")), ("url.template", .Str("v1alpha/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name)), ("updateMask", distilled.told(req.update_mask))], [], [], []) }
     match move distilled.execute(op, to, call, { f => patch_properties_audiences_match(f) }, { res, mode => distilled.json_body<GoogleAnalyticsAdminV1alphaAudience>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -5250,6 +5384,7 @@ pub fn patch_properties_big_query_links(req: PatchPropertiesBigQueryLinksRequest
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Analyticsadmin.PatchPropertiesBigQueryLinks", method: "analyticsadmin/PatchPropertiesBigQueryLinks", system: "gcp-api", attributes: [("gcp.client.service", .Str("analyticsadmin")), ("url.template", .Str("v1alpha/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name)), ("updateMask", distilled.told(req.update_mask))], [], [], []) }
     match move distilled.execute(op, to, call, { f => patch_properties_big_query_links_match(f) }, { res, mode => distilled.json_body<GoogleAnalyticsAdminV1alphaBigQueryLink>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -5297,6 +5432,7 @@ pub fn patch_properties_calculated_metrics(req: PatchPropertiesCalculatedMetrics
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Analyticsadmin.PatchPropertiesCalculatedMetrics", method: "analyticsadmin/PatchPropertiesCalculatedMetrics", system: "gcp-api", attributes: [("gcp.client.service", .Str("analyticsadmin")), ("url.template", .Str("v1alpha/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("updateMask", distilled.told(req.update_mask)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => patch_properties_calculated_metrics_match(f) }, { res, mode => distilled.json_body<GoogleAnalyticsAdminV1alphaCalculatedMetric>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -5342,6 +5478,7 @@ pub fn patch_properties_channel_groups(req: PatchPropertiesChannelGroupsRequest)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Analyticsadmin.PatchPropertiesChannelGroups", method: "analyticsadmin/PatchPropertiesChannelGroups", system: "gcp-api", attributes: [("gcp.client.service", .Str("analyticsadmin")), ("url.template", .Str("v1alpha/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name)), ("updateMask", distilled.told(req.update_mask))], [], [], []) }
     match move distilled.execute(op, to, call, { f => patch_properties_channel_groups_match(f) }, { res, mode => distilled.json_body<GoogleAnalyticsAdminV1alphaChannelGroup>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -5389,6 +5526,7 @@ pub fn patch_properties_conversion_events(req: PatchPropertiesConversionEventsRe
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Analyticsadmin.PatchPropertiesConversionEvents", method: "analyticsadmin/PatchPropertiesConversionEvents", system: "gcp-api", attributes: [("gcp.client.service", .Str("analyticsadmin")), ("url.template", .Str("v1alpha/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name)), ("updateMask", distilled.told(req.update_mask))], [], [], []) }
     match move distilled.execute(op, to, call, { f => patch_properties_conversion_events_match(f) }, { res, mode => distilled.json_body<GoogleAnalyticsAdminV1alphaConversionEvent>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -5434,6 +5572,7 @@ pub fn patch_properties_custom_dimensions(req: PatchPropertiesCustomDimensionsRe
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Analyticsadmin.PatchPropertiesCustomDimensions", method: "analyticsadmin/PatchPropertiesCustomDimensions", system: "gcp-api", attributes: [("gcp.client.service", .Str("analyticsadmin")), ("url.template", .Str("v1alpha/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name)), ("updateMask", distilled.told(req.update_mask))], [], [], []) }
     match move distilled.execute(op, to, call, { f => patch_properties_custom_dimensions_match(f) }, { res, mode => distilled.json_body<GoogleAnalyticsAdminV1alphaCustomDimension>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -5480,6 +5619,7 @@ pub fn patch_properties_custom_metrics(req: PatchPropertiesCustomMetricsRequest)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Analyticsadmin.PatchPropertiesCustomMetrics", method: "analyticsadmin/PatchPropertiesCustomMetrics", system: "gcp-api", attributes: [("gcp.client.service", .Str("analyticsadmin")), ("url.template", .Str("v1alpha/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name)), ("updateMask", distilled.told(req.update_mask))], [], [], []) }
     match move distilled.execute(op, to, call, { f => patch_properties_custom_metrics_match(f) }, { res, mode => distilled.json_body<GoogleAnalyticsAdminV1alphaCustomMetric>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -5527,6 +5667,7 @@ pub fn patch_properties_data_streams(req: PatchPropertiesDataStreamsRequest) -> 
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Analyticsadmin.PatchPropertiesDataStreams", method: "analyticsadmin/PatchPropertiesDataStreams", system: "gcp-api", attributes: [("gcp.client.service", .Str("analyticsadmin")), ("url.template", .Str("v1alpha/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name)), ("updateMask", distilled.told(req.update_mask))], [], [], []) }
     match move distilled.execute(op, to, call, { f => patch_properties_data_streams_match(f) }, { res, mode => distilled.json_body<GoogleAnalyticsAdminV1alphaDataStream>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -5571,6 +5712,7 @@ pub fn patch_properties_data_streams_event_create_rules(req: PatchPropertiesData
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Analyticsadmin.PatchPropertiesDataStreamsEventCreateRules", method: "analyticsadmin/PatchPropertiesDataStreamsEventCreateRules", system: "gcp-api", attributes: [("gcp.client.service", .Str("analyticsadmin")), ("url.template", .Str("v1alpha/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("updateMask", distilled.told(req.update_mask)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => patch_properties_data_streams_event_create_rules_match(f) }, { res, mode => distilled.json_body<GoogleAnalyticsAdminV1alphaEventCreateRule>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -5615,6 +5757,7 @@ pub fn patch_properties_data_streams_event_edit_rules(req: PatchPropertiesDataSt
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Analyticsadmin.PatchPropertiesDataStreamsEventEditRules", method: "analyticsadmin/PatchPropertiesDataStreamsEventEditRules", system: "gcp-api", attributes: [("gcp.client.service", .Str("analyticsadmin")), ("url.template", .Str("v1alpha/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("updateMask", distilled.told(req.update_mask)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => patch_properties_data_streams_event_edit_rules_match(f) }, { res, mode => distilled.json_body<GoogleAnalyticsAdminV1alphaEventEditRule>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -5657,6 +5800,7 @@ pub fn patch_properties_data_streams_measurement_protocol_secrets(req: PatchProp
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Analyticsadmin.PatchPropertiesDataStreamsMeasurementProtocolSecrets", method: "analyticsadmin/PatchPropertiesDataStreamsMeasurementProtocolSecrets", system: "gcp-api", attributes: [("gcp.client.service", .Str("analyticsadmin")), ("url.template", .Str("v1alpha/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name)), ("updateMask", distilled.told(req.update_mask))], ["secretValue"], ["secretValue"], []) }
     match move distilled.execute(op, to, call, { f => patch_properties_data_streams_measurement_protocol_secrets_match(f) }, { res, mode => distilled.json_body<GoogleAnalyticsAdminV1alphaMeasurementProtocolSecret>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -5701,6 +5845,7 @@ pub fn patch_properties_data_streams_sk_ad_network_conversion_value_schema(req: 
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Analyticsadmin.PatchPropertiesDataStreamsSKAdNetworkConversionValueSchema", method: "analyticsadmin/PatchPropertiesDataStreamsSKAdNetworkConversionValueSchema", system: "gcp-api", attributes: [("gcp.client.service", .Str("analyticsadmin")), ("url.template", .Str("v1alpha/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("updateMask", distilled.told(req.update_mask)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => patch_properties_data_streams_sk_ad_network_conversion_value_schema_match(f) }, { res, mode => distilled.json_body<GoogleAnalyticsAdminV1alphaSKAdNetworkConversionValueSchema>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -5746,6 +5891,7 @@ pub fn patch_properties_display_video360_advertiser_links(req: PatchPropertiesDi
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Analyticsadmin.PatchPropertiesDisplayVideo360AdvertiserLinks", method: "analyticsadmin/PatchPropertiesDisplayVideo360AdvertiserLinks", system: "gcp-api", attributes: [("gcp.client.service", .Str("analyticsadmin")), ("url.template", .Str("v1alpha/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("updateMask", distilled.told(req.update_mask)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => patch_properties_display_video360_advertiser_links_match(f) }, { res, mode => distilled.json_body<GoogleAnalyticsAdminV1alphaDisplayVideo360AdvertiserLink>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -5792,6 +5938,7 @@ pub fn patch_properties_expanded_data_sets(req: PatchPropertiesExpandedDataSetsR
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Analyticsadmin.PatchPropertiesExpandedDataSets", method: "analyticsadmin/PatchPropertiesExpandedDataSets", system: "gcp-api", attributes: [("gcp.client.service", .Str("analyticsadmin")), ("url.template", .Str("v1alpha/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("updateMask", distilled.told(req.update_mask)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => patch_properties_expanded_data_sets_match(f) }, { res, mode => distilled.json_body<GoogleAnalyticsAdminV1alphaExpandedDataSet>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -5838,6 +5985,7 @@ pub fn patch_properties_google_ads_links(req: PatchPropertiesGoogleAdsLinksReque
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Analyticsadmin.PatchPropertiesGoogleAdsLinks", method: "analyticsadmin/PatchPropertiesGoogleAdsLinks", system: "gcp-api", attributes: [("gcp.client.service", .Str("analyticsadmin")), ("url.template", .Str("v1alpha/{+name}")), ("gcp.name", .Str(req.name.clone()))], retry: distilled.RetryOverride { max_attempts: .Some(1) } })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("updateMask", distilled.told(req.update_mask)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => patch_properties_google_ads_links_match(f) }, { res, mode => distilled.json_body<GoogleAnalyticsAdminV1alphaGoogleAdsLink>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -5884,6 +6032,7 @@ pub fn patch_properties_key_events(req: PatchPropertiesKeyEventsRequest) -> Goog
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Analyticsadmin.PatchPropertiesKeyEvents", method: "analyticsadmin/PatchPropertiesKeyEvents", system: "gcp-api", attributes: [("gcp.client.service", .Str("analyticsadmin")), ("url.template", .Str("v1alpha/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("updateMask", distilled.told(req.update_mask)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => patch_properties_key_events_match(f) }, { res, mode => distilled.json_body<GoogleAnalyticsAdminV1alphaKeyEvent>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -5930,6 +6079,7 @@ pub fn patch_properties_reporting_data_annotations(req: PatchPropertiesReporting
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Analyticsadmin.PatchPropertiesReportingDataAnnotations", method: "analyticsadmin/PatchPropertiesReportingDataAnnotations", system: "gcp-api", attributes: [("gcp.client.service", .Str("analyticsadmin")), ("url.template", .Str("v1alpha/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("updateMask", distilled.told(req.update_mask)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => patch_properties_reporting_data_annotations_match(f) }, { res, mode => distilled.json_body<GoogleAnalyticsAdminV1alphaReportingDataAnnotation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -5976,6 +6126,7 @@ pub fn patch_properties_search_ads360_links(req: PatchPropertiesSearchAds360Link
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Analyticsadmin.PatchPropertiesSearchAds360Links", method: "analyticsadmin/PatchPropertiesSearchAds360Links", system: "gcp-api", attributes: [("gcp.client.service", .Str("analyticsadmin")), ("url.template", .Str("v1alpha/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("updateMask", distilled.told(req.update_mask)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => patch_properties_search_ads360_links_match(f) }, { res, mode => distilled.json_body<GoogleAnalyticsAdminV1alphaSearchAds360Link>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -6018,6 +6169,7 @@ pub fn patch_properties_subproperty_event_filters(req: PatchPropertiesSubpropert
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Analyticsadmin.PatchPropertiesSubpropertyEventFilters", method: "analyticsadmin/PatchPropertiesSubpropertyEventFilters", system: "gcp-api", attributes: [("gcp.client.service", .Str("analyticsadmin")), ("url.template", .Str("v1alpha/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name)), ("updateMask", distilled.told(req.update_mask))], [], [], []) }
     match move distilled.execute(op, to, call, { f => patch_properties_subproperty_event_filters_match(f) }, { res, mode => distilled.json_body<GoogleAnalyticsAdminV1alphaSubpropertyEventFilter>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -6060,6 +6212,7 @@ pub fn patch_properties_subproperty_sync_configs(req: PatchPropertiesSubproperty
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Analyticsadmin.PatchPropertiesSubpropertySyncConfigs", method: "analyticsadmin/PatchPropertiesSubpropertySyncConfigs", system: "gcp-api", attributes: [("gcp.client.service", .Str("analyticsadmin")), ("url.template", .Str("v1alpha/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("updateMask", distilled.told(req.update_mask)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => patch_properties_subproperty_sync_configs_match(f) }, { res, mode => distilled.json_body<GoogleAnalyticsAdminV1alphaSubpropertySyncConfig>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -6098,6 +6251,7 @@ pub fn provision_account_ticket_accounts(req: ProvisionAccountTicketAccountsRequ
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Analyticsadmin.ProvisionAccountTicketAccounts", method: "analyticsadmin/ProvisionAccountTicketAccounts", system: "gcp-api", attributes: [("gcp.client.service", .Str("analyticsadmin")), ("url.template", .Str("v1alpha/accounts:provisionAccountTicket"))], retry: distilled.RetryOverride { max_attempts: .Some(1) } })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields))], [], [], []) }
     match move distilled.execute(op, to, call, { f => provision_account_ticket_accounts_match(f) }, { res, mode => distilled.json_body<GoogleAnalyticsAdminV1alphaProvisionAccountTicketResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -6137,6 +6291,7 @@ pub fn provision_subproperty_properties(req: ProvisionSubpropertyPropertiesReque
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Analyticsadmin.ProvisionSubpropertyProperties", method: "analyticsadmin/ProvisionSubpropertyProperties", system: "gcp-api", attributes: [("gcp.client.service", .Str("analyticsadmin")), ("url.template", .Str("v1alpha/properties:provisionSubproperty"))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields))], [], [], []) }
     match move distilled.execute(op, to, call, { f => provision_subproperty_properties_match(f) }, { res, mode => distilled.json_body<GoogleAnalyticsAdminV1alphaProvisionSubpropertyResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -6176,6 +6331,7 @@ pub fn reorder_properties_data_streams_event_edit_rules(req: ReorderPropertiesDa
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Analyticsadmin.ReorderPropertiesDataStreamsEventEditRules", method: "analyticsadmin/ReorderPropertiesDataStreamsEventEditRules", system: "gcp-api", attributes: [("gcp.client.service", .Str("analyticsadmin")), ("url.template", .Str("v1alpha/{+parent}/eventEditRules:reorder")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("parent", distilled.to_value(req.parent))], [], [], []) }
     match move distilled.execute(op, to, call, { f => reorder_properties_data_streams_event_edit_rules_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -6238,6 +6394,7 @@ pub fn run_access_report_accounts(req: RunAccessReportAccountsRequest) -> Google
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Analyticsadmin.RunAccessReportAccounts", method: "analyticsadmin/RunAccessReportAccounts", system: "gcp-api", attributes: [("gcp.client.service", .Str("analyticsadmin")), ("url.template", .Str("v1alpha/{+entity}:runAccessReport")), ("gcp.entity", .Str(req.entity.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("entity", distilled.to_value(req.entity))], [], [], []) }
     match move distilled.execute(op, to, call, { f => run_access_report_accounts_match(f) }, { res, mode => distilled.json_body<GoogleAnalyticsAdminV1alphaRunAccessReportResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -6300,6 +6457,7 @@ pub fn run_access_report_properties(req: RunAccessReportPropertiesRequest) -> Go
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Analyticsadmin.RunAccessReportProperties", method: "analyticsadmin/RunAccessReportProperties", system: "gcp-api", attributes: [("gcp.client.service", .Str("analyticsadmin")), ("url.template", .Str("v1alpha/{+entity}:runAccessReport")), ("gcp.entity", .Str(req.entity.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("entity", distilled.to_value(req.entity))], [], [], []) }
     match move distilled.execute(op, to, call, { f => run_access_report_properties_match(f) }, { res, mode => distilled.json_body<GoogleAnalyticsAdminV1alphaRunAccessReportResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -6347,6 +6505,7 @@ pub fn search_change_history_events_accounts(req: SearchChangeHistoryEventsAccou
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Analyticsadmin.SearchChangeHistoryEventsAccounts", method: "analyticsadmin/SearchChangeHistoryEventsAccounts", system: "gcp-api", attributes: [("gcp.client.service", .Str("analyticsadmin")), ("url.template", .Str("v1alpha/{+account}:searchChangeHistoryEvents")), ("gcp.account", .Str(req.account.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("account", distilled.to_value(req.account))], [], ["secretValue"], []) }
     match move distilled.execute(op, to, call, { f => search_change_history_events_accounts_match(f) }, { res, mode => distilled.json_body<GoogleAnalyticsAdminV1alphaSearchChangeHistoryEventsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -6389,6 +6548,7 @@ pub fn submit_user_deletion_properties(req: SubmitUserDeletionPropertiesRequest)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Analyticsadmin.SubmitUserDeletionProperties", method: "analyticsadmin/SubmitUserDeletionProperties", system: "gcp-api", attributes: [("gcp.client.service", .Str("analyticsadmin")), ("url.template", .Str("v1alpha/{+name}:submitUserDeletion")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => submit_user_deletion_properties_match(f) }, { res, mode => distilled.json_body<GoogleAnalyticsAdminV1alphaSubmitUserDeletionResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -6433,6 +6593,7 @@ pub fn update_attribution_settings_properties(req: UpdateAttributionSettingsProp
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Analyticsadmin.UpdateAttributionSettingsProperties", method: "analyticsadmin/UpdateAttributionSettingsProperties", system: "gcp-api", attributes: [("gcp.client.service", .Str("analyticsadmin")), ("url.template", .Str("v1alpha/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("updateMask", distilled.told(req.update_mask)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_attribution_settings_properties_match(f) }, { res, mode => distilled.json_body<GoogleAnalyticsAdminV1alphaAttributionSettings>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -6476,6 +6637,7 @@ pub fn update_data_redaction_settings_properties_data_streams(req: UpdateDataRed
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Analyticsadmin.UpdateDataRedactionSettingsPropertiesDataStreams", method: "analyticsadmin/UpdateDataRedactionSettingsPropertiesDataStreams", system: "gcp-api", attributes: [("gcp.client.service", .Str("analyticsadmin")), ("url.template", .Str("v1alpha/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("updateMask", distilled.told(req.update_mask)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_data_redaction_settings_properties_data_streams_match(f) }, { res, mode => distilled.json_body<GoogleAnalyticsAdminV1alphaDataRedactionSettings>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -6519,6 +6681,7 @@ pub fn update_data_retention_settings_properties(req: UpdateDataRetentionSetting
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Analyticsadmin.UpdateDataRetentionSettingsProperties", method: "analyticsadmin/UpdateDataRetentionSettingsProperties", system: "gcp-api", attributes: [("gcp.client.service", .Str("analyticsadmin")), ("url.template", .Str("v1alpha/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("updateMask", distilled.told(req.update_mask)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_data_retention_settings_properties_match(f) }, { res, mode => distilled.json_body<GoogleAnalyticsAdminV1alphaDataRetentionSettings>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -6570,6 +6733,7 @@ pub fn update_enhanced_measurement_settings_properties_data_streams(req: UpdateE
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Analyticsadmin.UpdateEnhancedMeasurementSettingsPropertiesDataStreams", method: "analyticsadmin/UpdateEnhancedMeasurementSettingsPropertiesDataStreams", system: "gcp-api", attributes: [("gcp.client.service", .Str("analyticsadmin")), ("url.template", .Str("v1alpha/{+name}")), ("gcp.name", .Str(req.name.clone()))], retry: distilled.RetryOverride { max_attempts: .Some(1) } })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name)), ("updateMask", distilled.told(req.update_mask))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_enhanced_measurement_settings_properties_data_streams_match(f) }, { res, mode => distilled.json_body<GoogleAnalyticsAdminV1alphaEnhancedMeasurementSettings>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -6612,6 +6776,7 @@ pub fn update_google_signals_settings_properties(req: UpdateGoogleSignalsSetting
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Analyticsadmin.UpdateGoogleSignalsSettingsProperties", method: "analyticsadmin/UpdateGoogleSignalsSettingsProperties", system: "gcp-api", attributes: [("gcp.client.service", .Str("analyticsadmin")), ("url.template", .Str("v1alpha/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name)), ("updateMask", distilled.told(req.update_mask))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_google_signals_settings_properties_match(f) }, { res, mode => distilled.json_body<GoogleAnalyticsAdminV1alphaGoogleSignalsSettings>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -6653,6 +6818,7 @@ pub fn update_reporting_identity_settings_properties(req: UpdateReportingIdentit
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Analyticsadmin.UpdateReportingIdentitySettingsProperties", method: "analyticsadmin/UpdateReportingIdentitySettingsProperties", system: "gcp-api", attributes: [("gcp.client.service", .Str("analyticsadmin")), ("url.template", .Str("v1alpha/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("updateMask", distilled.told(req.update_mask)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_reporting_identity_settings_properties_match(f) }, { res, mode => distilled.json_body<GoogleAnalyticsAdminV1alphaReportingIdentitySettings>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

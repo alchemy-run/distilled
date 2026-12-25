@@ -34,6 +34,7 @@ pub fn create_bitbucket(req: CreateBitbucketRequest) -> std.json.Value
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Dokploy.CreateBitbucket", method: "Bitbucket/CreateBitbucket", system: "dokploy-api", attributes: [("url.template", .Str("/bitbucket.create"))] })
+    if distilled.Telemetry.verbose() { op.tell([], ["apiToken", "appPassword"], [], []) }
     match move distilled.execute(op, to, call, { f => create_bitbucket_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -59,6 +60,7 @@ pub fn get_bitbucket(req: GetBitbucketRequest) -> std.json.Value
     distilled.push_query(mut target, "bitbucketId", req.bitbucket_id)
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Dokploy.GetBitbucket", method: "Bitbucket/GetBitbucket", system: "dokploy-api", attributes: [("url.template", .Str("/bitbucket.one"))] })
+    if distilled.Telemetry.verbose() { op.tell([("bitbucketId", distilled.to_value(req.bitbucket_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_bitbucket_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -89,6 +91,7 @@ pub fn get_bitbucket_branches(req: GetBitbucketBranchesRequest) -> std.json.Valu
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Dokploy.GetBitbucketBranches", method: "Bitbucket/GetBitbucketBranches", system: "dokploy-api", attributes: [("url.template", .Str("/bitbucket.getBitbucketBranches"))] })
+    if distilled.Telemetry.verbose() { op.tell([("owner", distilled.to_value(req.owner)), ("repo", distilled.to_value(req.repo)), ("bitbucketId", distilled.told(req.bitbucket_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_bitbucket_branches_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -114,6 +117,7 @@ pub fn get_bitbucket_providers(req: GetBitbucketProvidersRequest) -> std.json.Va
     let target: str = "/bitbucket.bitbucketProviders"
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Dokploy.GetBitbucketProviders", method: "Bitbucket/GetBitbucketProviders", system: "dokploy-api", attributes: [("url.template", .Str("/bitbucket.bitbucketProviders"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_bitbucket_providers_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -140,6 +144,7 @@ pub fn get_bitbucket_repositories(req: GetBitbucketRepositoriesRequest) -> std.j
     distilled.push_query(mut target, "bitbucketId", req.bitbucket_id)
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Dokploy.GetBitbucketRepositories", method: "Bitbucket/GetBitbucketRepositories", system: "dokploy-api", attributes: [("url.template", .Str("/bitbucket.getBitbucketRepositories"))] })
+    if distilled.Telemetry.verbose() { op.tell([("bitbucketId", distilled.to_value(req.bitbucket_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_bitbucket_repositories_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -175,6 +180,7 @@ pub fn test_bitbucket_connection(req: TestBitbucketConnectionRequest) -> std.jso
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Dokploy.TestBitbucketConnection", method: "Bitbucket/TestBitbucketConnection", system: "dokploy-api", attributes: [("url.template", .Str("/bitbucket.testConnection"))] })
+    if distilled.Telemetry.verbose() { op.tell([], ["apiToken", "appPassword"], [], []) }
     match move distilled.execute(op, to, call, { f => test_bitbucket_connection_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -212,6 +218,7 @@ pub fn update_bitbucket(req: UpdateBitbucketRequest) -> std.json.Value
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Dokploy.UpdateBitbucket", method: "Bitbucket/UpdateBitbucket", system: "dokploy-api", attributes: [("url.template", .Str("/bitbucket.update"))] })
+    if distilled.Telemetry.verbose() { op.tell([], ["apiToken", "appPassword"], [], []) }
     match move distilled.execute(op, to, call, { f => update_bitbucket_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

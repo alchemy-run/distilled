@@ -26,6 +26,7 @@ pub fn create_experiment_assignment(req: CreateExperimentAssignmentRequest) -> A
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Gitlab.CreateExperimentAssignment", method: "GitLabExperiments/CreateExperimentAssignment", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/experiments/{experiment_name}/assignments")), ("gitlab.experiment_name", .Str(req.experiment_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("experiment_name", distilled.to_value(req.experiment_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => distilled.json_body<APIEntitiesExperimentsAssignment>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -47,6 +48,7 @@ pub fn delete_experiment_assignments(req: DeleteExperimentAssignmentsRequest) ->
     }
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Gitlab.DeleteExperimentAssignments", method: "GitLabExperiments/DeleteExperimentAssignments", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/experiments/{experiment_name}/assignments")), ("gitlab.experiment_name", .Str(req.experiment_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("experiment_name", distilled.to_value(req.experiment_name)), ("context", distilled.told(req.context))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -67,6 +69,7 @@ pub fn delete_experiment_cache(req: DeleteExperimentCacheRequest) -> ()
     target.push("/cache")
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Gitlab.DeleteExperimentCache", method: "GitLabExperiments/DeleteExperimentCache", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/experiments/{name}/cache")), ("gitlab.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -90,6 +93,7 @@ pub fn get_experiment_assignments(req: GetExperimentAssignmentsRequest) -> APIEn
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Gitlab.GetExperimentAssignments", method: "GitLabExperiments/GetExperimentAssignments", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/experiments/{experiment_name}/assignments")), ("gitlab.experiment_name", .Str(req.experiment_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("experiment_name", distilled.to_value(req.experiment_name)), ("context", distilled.told(req.context))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => distilled.json_body<APIEntitiesExperimentsAssignment>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -110,6 +114,7 @@ pub fn get_experiments(req: GetExperimentsRequest) -> Vec<APIEntitiesExperiment>
     let target: str = "/api/v4/experiments"
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Gitlab.GetExperiments", method: "GitLabExperiments/GetExperiments", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/experiments"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => distilled.json_body<Vec<APIEntitiesExperiment>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)

@@ -38,6 +38,7 @@ pub fn create_signaling_channel(req: CreateSignalingChannelInput) -> CreateSigna
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "KinesisVideo.CreateSignalingChannel", method: "KinesisVideo/CreateSignalingChannel", system: "aws-api", attributes: [("url.template", .Str("/createSignalingChannel"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_signaling_channel_match(f) }, { res, mode => distilled.json_body<CreateSignalingChannelOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -89,6 +90,7 @@ pub fn create_stream(req: CreateStreamInput) -> CreateStreamOutput
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "KinesisVideo.CreateStream", method: "KinesisVideo/CreateStream", system: "aws-api", attributes: [("url.template", .Str("/createStream"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_stream_match(f) }, { res, mode => distilled.json_body<CreateStreamOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -136,6 +138,7 @@ pub fn delete_edge_configuration(req: DeleteEdgeConfigurationInput) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "KinesisVideo.DeleteEdgeConfiguration", method: "KinesisVideo/DeleteEdgeConfiguration", system: "aws-api", attributes: [("url.template", .Str("/deleteEdgeConfiguration"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_edge_configuration_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -179,6 +182,7 @@ pub fn delete_signaling_channel(req: DeleteSignalingChannelInput) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "KinesisVideo.DeleteSignalingChannel", method: "KinesisVideo/DeleteSignalingChannel", system: "aws-api", attributes: [("url.template", .Str("/deleteSignalingChannel"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_signaling_channel_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -227,6 +231,7 @@ pub fn delete_stream(req: DeleteStreamInput) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "KinesisVideo.DeleteStream", method: "KinesisVideo/DeleteStream", system: "aws-api", attributes: [("url.template", .Str("/deleteStream"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_stream_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -271,6 +276,7 @@ pub fn describe_edge_configuration(req: DescribeEdgeConfigurationInput) -> Descr
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "KinesisVideo.DescribeEdgeConfiguration", method: "KinesisVideo/DescribeEdgeConfiguration", system: "aws-api", attributes: [("url.template", .Str("/describeEdgeConfiguration"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], ["MediaUriSecretArn"], []) }
     match move distilled.execute(op, to, call, { f => describe_edge_configuration_match(f) }, { res, mode => distilled.json_body<DescribeEdgeConfigurationOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -310,6 +316,7 @@ pub fn describe_image_generation_configuration(req: DescribeImageGenerationConfi
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "KinesisVideo.DescribeImageGenerationConfiguration", method: "KinesisVideo/DescribeImageGenerationConfiguration", system: "aws-api", attributes: [("url.template", .Str("/describeImageGenerationConfiguration"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_image_generation_configuration_match(f) }, { res, mode => distilled.json_body<DescribeImageGenerationConfigurationOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -351,6 +358,7 @@ pub fn describe_mapped_resource_configuration(req: DescribeMappedResourceConfigu
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "KinesisVideo.DescribeMappedResourceConfiguration", method: "KinesisVideo/DescribeMappedResourceConfiguration", system: "aws-api", attributes: [("url.template", .Str("/describeMappedResourceConfiguration"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_mapped_resource_configuration_match(f) }, { res, mode => distilled.json_body<DescribeMappedResourceConfigurationOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -424,6 +432,7 @@ pub fn describe_media_storage_configuration(req: DescribeMediaStorageConfigurati
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "KinesisVideo.DescribeMediaStorageConfiguration", method: "KinesisVideo/DescribeMediaStorageConfiguration", system: "aws-api", attributes: [("url.template", .Str("/describeMediaStorageConfiguration"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_media_storage_configuration_match(f) }, { res, mode => distilled.json_body<DescribeMediaStorageConfigurationOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -462,6 +471,7 @@ pub fn describe_notification_configuration(req: DescribeNotificationConfiguratio
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "KinesisVideo.DescribeNotificationConfiguration", method: "KinesisVideo/DescribeNotificationConfiguration", system: "aws-api", attributes: [("url.template", .Str("/describeNotificationConfiguration"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_notification_configuration_match(f) }, { res, mode => distilled.json_body<DescribeNotificationConfigurationOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -501,6 +511,7 @@ pub fn describe_signaling_channel(req: DescribeSignalingChannelInput) -> Describ
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "KinesisVideo.DescribeSignalingChannel", method: "KinesisVideo/DescribeSignalingChannel", system: "aws-api", attributes: [("url.template", .Str("/describeSignalingChannel"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_signaling_channel_match(f) }, { res, mode => distilled.json_body<DescribeSignalingChannelOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -540,6 +551,7 @@ pub fn describe_stream(req: DescribeStreamInput) -> DescribeStreamOutput
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "KinesisVideo.DescribeStream", method: "KinesisVideo/DescribeStream", system: "aws-api", attributes: [("url.template", .Str("/describeStream"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_stream_match(f) }, { res, mode => distilled.json_body<DescribeStreamOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -581,6 +593,7 @@ pub fn describe_stream_storage_configuration(req: DescribeStreamStorageConfigura
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "KinesisVideo.DescribeStreamStorageConfiguration", method: "KinesisVideo/DescribeStreamStorageConfiguration", system: "aws-api", attributes: [("url.template", .Str("/describeStreamStorageConfiguration"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_stream_storage_configuration_match(f) }, { res, mode => distilled.json_body<DescribeStreamStorageConfigurationOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -625,6 +638,7 @@ pub fn get_data_endpoint(req: GetDataEndpointInput) -> GetDataEndpointOutput
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "KinesisVideo.GetDataEndpoint", method: "KinesisVideo/GetDataEndpoint", system: "aws-api", attributes: [("url.template", .Str("/getDataEndpoint"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_data_endpoint_match(f) }, { res, mode => distilled.json_body<GetDataEndpointOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -675,6 +689,7 @@ pub fn get_signaling_channel_endpoint(req: GetSignalingChannelEndpointInput) -> 
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "KinesisVideo.GetSignalingChannelEndpoint", method: "KinesisVideo/GetSignalingChannelEndpoint", system: "aws-api", attributes: [("url.template", .Str("/getSignalingChannelEndpoint"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_signaling_channel_endpoint_match(f) }, { res, mode => distilled.json_body<GetSignalingChannelEndpointOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -714,6 +729,7 @@ pub fn list_edge_agent_configurations(req: ListEdgeAgentConfigurationsInput) -> 
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "KinesisVideo.ListEdgeAgentConfigurations", method: "KinesisVideo/ListEdgeAgentConfigurations", system: "aws-api", attributes: [("url.template", .Str("/listEdgeAgentConfigurations"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], ["MediaUriSecretArn"], []) }
     match move distilled.execute(op, to, call, { f => list_edge_agent_configurations_match(f) }, { res, mode => distilled.json_body<ListEdgeAgentConfigurationsOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -786,6 +802,7 @@ pub fn list_signaling_channels(req: ListSignalingChannelsInput) -> ListSignaling
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "KinesisVideo.ListSignalingChannels", method: "KinesisVideo/ListSignalingChannels", system: "aws-api", attributes: [("url.template", .Str("/listSignalingChannels"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_signaling_channels_match(f) }, { res, mode => distilled.json_body<ListSignalingChannelsOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -855,6 +872,7 @@ pub fn list_streams(req: ListStreamsInput) -> ListStreamsOutput
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "KinesisVideo.ListStreams", method: "KinesisVideo/ListStreams", system: "aws-api", attributes: [("url.template", .Str("/listStreams"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_streams_match(f) }, { res, mode => distilled.json_body<ListStreamsOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -925,6 +943,7 @@ pub fn list_tags_for_resource(req: ListTagsForResourceInput) -> ListTagsForResou
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "KinesisVideo.ListTagsForResource", method: "KinesisVideo/ListTagsForResource", system: "aws-api", attributes: [("url.template", .Str("/ListTagsForResource"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_tags_for_resource_match(f) }, { res, mode => distilled.json_body<ListTagsForResourceOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -966,6 +985,7 @@ pub fn list_tags_for_stream(req: ListTagsForStreamInput) -> ListTagsForStreamOut
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "KinesisVideo.ListTagsForStream", method: "KinesisVideo/ListTagsForStream", system: "aws-api", attributes: [("url.template", .Str("/listTagsForStream"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_tags_for_stream_match(f) }, { res, mode => distilled.json_body<ListTagsForStreamOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1021,6 +1041,7 @@ pub fn start_edge_configuration_update(req: StartEdgeConfigurationUpdateInput) -
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "KinesisVideo.StartEdgeConfigurationUpdate", method: "KinesisVideo/StartEdgeConfigurationUpdate", system: "aws-api", attributes: [("url.template", .Str("/startEdgeConfigurationUpdate"))] })
+    if distilled.Telemetry.verbose() { op.tell([], ["MediaUriSecretArn"], ["MediaUriSecretArn"], []) }
     match move distilled.execute(op, to, call, { f => start_edge_configuration_update_match(f) }, { res, mode => distilled.json_body<StartEdgeConfigurationUpdateOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1069,6 +1090,7 @@ pub fn tag_resource(req: TagResourceInput) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "KinesisVideo.TagResource", method: "KinesisVideo/TagResource", system: "aws-api", attributes: [("url.template", .Str("/TagResource"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => tag_resource_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1122,6 +1144,7 @@ pub fn tag_stream(req: TagStreamInput) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "KinesisVideo.TagStream", method: "KinesisVideo/TagStream", system: "aws-api", attributes: [("url.template", .Str("/tagStream"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => tag_stream_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1165,6 +1188,7 @@ pub fn untag_resource(req: UntagResourceInput) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "KinesisVideo.UntagResource", method: "KinesisVideo/UntagResource", system: "aws-api", attributes: [("url.template", .Str("/UntagResource"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => untag_resource_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1209,6 +1233,7 @@ pub fn untag_stream(req: UntagStreamInput) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "KinesisVideo.UntagStream", method: "KinesisVideo/UntagStream", system: "aws-api", attributes: [("url.template", .Str("/untagStream"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => untag_stream_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1266,6 +1291,7 @@ pub fn update_data_retention(req: UpdateDataRetentionInput) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "KinesisVideo.UpdateDataRetention", method: "KinesisVideo/UpdateDataRetention", system: "aws-api", attributes: [("url.template", .Str("/updateDataRetention"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_data_retention_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1310,6 +1336,7 @@ pub fn update_image_generation_configuration(req: UpdateImageGenerationConfigura
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "KinesisVideo.UpdateImageGenerationConfiguration", method: "KinesisVideo/UpdateImageGenerationConfiguration", system: "aws-api", attributes: [("url.template", .Str("/updateImageGenerationConfiguration"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_image_generation_configuration_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1360,6 +1387,7 @@ pub fn update_media_storage_configuration(req: UpdateMediaStorageConfigurationIn
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "KinesisVideo.UpdateMediaStorageConfiguration", method: "KinesisVideo/UpdateMediaStorageConfiguration", system: "aws-api", attributes: [("url.template", .Str("/updateMediaStorageConfiguration"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_media_storage_configuration_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1403,6 +1431,7 @@ pub fn update_notification_configuration(req: UpdateNotificationConfigurationInp
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "KinesisVideo.UpdateNotificationConfiguration", method: "KinesisVideo/UpdateNotificationConfiguration", system: "aws-api", attributes: [("url.template", .Str("/updateNotificationConfiguration"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_notification_configuration_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1451,6 +1480,7 @@ pub fn update_signaling_channel(req: UpdateSignalingChannelInput) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "KinesisVideo.UpdateSignalingChannel", method: "KinesisVideo/UpdateSignalingChannel", system: "aws-api", attributes: [("url.template", .Str("/updateSignalingChannel"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_signaling_channel_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1504,6 +1534,7 @@ pub fn update_stream(req: UpdateStreamInput) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "KinesisVideo.UpdateStream", method: "KinesisVideo/UpdateStream", system: "aws-api", attributes: [("url.template", .Str("/updateStream"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_stream_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1553,6 +1584,7 @@ pub fn update_stream_storage_configuration(req: UpdateStreamStorageConfiguration
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "KinesisVideo.UpdateStreamStorageConfiguration", method: "KinesisVideo/UpdateStreamStorageConfiguration", system: "aws-api", attributes: [("url.template", .Str("/updateStreamStorageConfiguration"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_stream_storage_configuration_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

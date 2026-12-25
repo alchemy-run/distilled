@@ -24,6 +24,7 @@ pub fn bulk_create_queries(req: BulkCreateQueriesRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Cloudflare.BulkCreateQueries", method: "BrandProtection/BulkCreateQueries", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/brand-protection/queries/bulk")), ("cloudflare.account_id", .Str(req.account_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -51,6 +52,7 @@ pub fn bulk_dismiss_matches(req: BulkDismissMatchesRequest) -> Option<BulkDismis
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Cloudflare.BulkDismissMatches", method: "BrandProtection/BulkDismissMatches", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/cloudforce-one/v2/brand-protection/domain/matches/bulk-dismiss")), ("cloudflare.account_id", .Str(req.account_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<Option<BulkDismissMatchesResult>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -68,6 +70,7 @@ pub fn clear_alerts(req: ClearAlertsRequest) -> ()
     target.push("/brand-protection/alerts/clear")
     let call = distilled.Call { method: http.Method.Patch, target }
     let op = described(distilled.Operation { name: "Cloudflare.ClearAlerts", method: "BrandProtection/ClearAlerts", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/brand-protection/alerts/clear")), ("cloudflare.account_id", .Str(req.account_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -84,6 +87,7 @@ pub fn create_brand(req: CreateBrandRequest) -> ()
     target.push("/brand-protection/brands")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Cloudflare.CreateBrand", method: "BrandProtection/CreateBrand", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/brand-protection/brands")), ("cloudflare.account_id", .Str(req.account_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -101,6 +105,7 @@ pub fn create_brand_pattern(req: CreateBrandPatternRequest) -> ()
     target.push("/brand-protection/brands/patterns")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Cloudflare.CreateBrandPattern", method: "BrandProtection/CreateBrandPattern", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/brand-protection/brands/patterns")), ("cloudflare.account_id", .Str(req.account_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -133,6 +138,7 @@ pub fn create_logo(req: CreateLogoRequest) -> CreateLogoResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Cloudflare.CreateLogo", method: "BrandProtection/CreateLogo", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/brand-protection/logos")), ("cloudflare.account_id", .Str(req.account_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("tag", distilled.told(req.tag)), ("match_type", distilled.told(req.match_type)), ("threshold", distilled.told(req.threshold))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<CreateLogoResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -162,6 +168,7 @@ pub fn create_logo_query(req: CreateLogoQueryRequest) -> CreateLogoQueryResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Cloudflare.CreateLogoQuery", method: "BrandProtection/CreateLogoQuery", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/cloudforce-one/v2/brand-protection/logo/queries")), ("cloudflare.account_id", .Str(req.account_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<CreateLogoQueryResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -198,6 +205,7 @@ pub fn create_query(req: CreateQueryRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Cloudflare.CreateQuery", method: "BrandProtection/CreateQuery", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/brand-protection/queries")), ("cloudflare.account_id", .Str(req.account_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("id", distilled.told(req.id)), ("tag", distilled.told(req.tag)), ("scan", distilled.told(req.scan))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -214,6 +222,7 @@ pub fn create_scan_logo(req: CreateScanLogoRequest) -> ()
     target.push("/brand-protection/scan-logo")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Cloudflare.CreateScanLogo", method: "BrandProtection/CreateScanLogo", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/brand-protection/scan-logo")), ("cloudflare.account_id", .Str(req.account_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -230,6 +239,7 @@ pub fn create_scan_page(req: CreateScanPageRequest) -> ()
     target.push("/brand-protection/scan-page")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Cloudflare.CreateScanPage", method: "BrandProtection/CreateScanPage", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/brand-protection/scan-page")), ("cloudflare.account_id", .Str(req.account_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -246,6 +256,7 @@ pub fn create_search(req: CreateSearchRequest) -> ()
     target.push("/brand-protection/search")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Cloudflare.CreateSearch", method: "BrandProtection/CreateSearch", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/brand-protection/search")), ("cloudflare.account_id", .Str(req.account_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -262,6 +273,7 @@ pub fn create_submit(req: CreateSubmitRequest) -> CreateSubmitResponse
     target.push("/brand-protection/submit")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Cloudflare.CreateSubmit", method: "BrandProtection/CreateSubmit", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/brand-protection/submit")), ("cloudflare.account_id", .Str(req.account_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<CreateSubmitResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -285,6 +297,7 @@ pub fn create_trial(req: CreateTrialRequest) -> CreateTrialResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Cloudflare.CreateTrial", method: "BrandProtection/CreateTrial", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/cloudforce-one/v2/brand-protection/domain/trial")), ("cloudflare.account_id", .Str(req.account_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<CreateTrialResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -302,6 +315,7 @@ pub fn delete_brand_patterns(req: DeleteBrandPatternsRequest) -> ()
     target.push("/brand-protection/brands/patterns")
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Cloudflare.DeleteBrandPatterns", method: "BrandProtection/DeleteBrandPatterns", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/brand-protection/brands/patterns")), ("cloudflare.account_id", .Str(req.account_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -318,6 +332,7 @@ pub fn delete_brands(req: DeleteBrandsRequest) -> ()
     target.push("/brand-protection/brands")
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Cloudflare.DeleteBrands", method: "BrandProtection/DeleteBrands", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/brand-protection/brands")), ("cloudflare.account_id", .Str(req.account_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -336,6 +351,7 @@ pub fn delete_logo(req: DeleteLogoRequest) -> ()
     distilled.push_label(mut target, "logo_id", req.logo_id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Cloudflare.DeleteLogo", method: "BrandProtection/DeleteLogo", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/brand-protection/logos/{logo_id}")), ("cloudflare.account_id", .Str(req.account_id.clone())), ("cloudflare.logo_id", .Str(req.logo_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("logo_id", distilled.to_value(req.logo_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -354,6 +370,7 @@ pub fn delete_logo_query(req: DeleteLogoQueryRequest) -> DeleteLogoQueryResponse
     distilled.push_label(mut target, "query_id", req.query_id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Cloudflare.DeleteLogoQuery", method: "BrandProtection/DeleteLogoQuery", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/cloudforce-one/v2/brand-protection/logo/queries/{query_id}")), ("cloudflare.account_id", .Str(req.account_id.clone())), ("cloudflare.query_id", .Str(req.query_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("query_id", distilled.to_value(req.query_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<DeleteLogoQueryResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -380,6 +397,7 @@ pub fn delete_query(req: DeleteQueryRequest) -> ()
     }
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Cloudflare.DeleteQuery", method: "BrandProtection/DeleteQuery", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/brand-protection/queries")), ("cloudflare.account_id", .Str(req.account_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("id", distilled.told(req.id)), ("tag", distilled.told(req.tag)), ("scan", distilled.told(req.scan))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -404,6 +422,7 @@ pub fn dismiss_query_match(req: DismissQueryMatchRequest) -> ()
     distilled.set_fact(mut facts, "cloudflare.query_id", .Int(req.query_id))
     distilled.set_fact(mut facts, "cloudflare.domain_id", .Int(req.domain_id))
     let op = described(distilled.Operation { name: "Cloudflare.DismissQueryMatch", method: "BrandProtection/DismissQueryMatch", system: "cloudflare-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("query_id", distilled.to_value(req.query_id)), ("domain_id", distilled.to_value(req.domain_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -430,6 +449,7 @@ pub fn dismiss_query_match_v2(req: DismissQueryMatchV2Request) -> DismissQueryMa
     distilled.set_fact(mut facts, "cloudflare.query_id", .Int(req.query_id))
     distilled.set_fact(mut facts, "cloudflare.domain_id", .Int(req.domain_id))
     let op = described(distilled.Operation { name: "Cloudflare.DismissQueryMatchV2", method: "BrandProtection/DismissQueryMatchV2", system: "cloudflare-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("query_id", distilled.to_value(req.query_id)), ("domain_id", distilled.to_value(req.domain_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<DismissQueryMatchV2Response>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -455,6 +475,7 @@ pub fn download_logo_matches(req: DownloadLogoMatchesRequest) -> ListLogoMatches
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudflare.DownloadLogoMatches", method: "BrandProtection/DownloadLogoMatches", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/brand-protection/logo-matches/download")), ("cloudflare.account_id", .Str(req.account_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("logo_id", distilled.told(req.logo_id)), ("offset", distilled.told(req.offset)), ("limit", distilled.told(req.limit))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<ListLogoMatchesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -486,6 +507,7 @@ pub fn download_matches(req: DownloadMatchesRequest) -> ListMatchesResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudflare.DownloadMatches", method: "BrandProtection/DownloadMatches", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/brand-protection/matches/download")), ("cloudflare.account_id", .Str(req.account_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("id", distilled.told(req.id)), ("offset", distilled.told(req.offset)), ("limit", distilled.told(req.limit)), ("include_domain_id", distilled.told(req.include_domain_id)), ("include_dismissed", distilled.told(req.include_dismissed))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<ListMatchesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -503,6 +525,7 @@ pub fn edit_alerts(req: EditAlertsRequest) -> ()
     target.push("/brand-protection/alerts")
     let call = distilled.Call { method: http.Method.Patch, target }
     let op = described(distilled.Operation { name: "Cloudflare.EditAlerts", method: "BrandProtection/EditAlerts", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/brand-protection/alerts")), ("cloudflare.account_id", .Str(req.account_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -520,6 +543,7 @@ pub fn edit_clear(req: EditClearRequest) -> ()
     target.push("/brand-protection/clear")
     let call = distilled.Call { method: http.Method.Patch, target }
     let op = described(distilled.Operation { name: "Cloudflare.EditClear", method: "BrandProtection/EditClear", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/brand-protection/clear")), ("cloudflare.account_id", .Str(req.account_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -547,6 +571,7 @@ pub fn edit_query(req: EditQueryRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Cloudflare.EditQuery", method: "BrandProtection/EditQuery", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/brand-protection/queries")), ("cloudflare.account_id", .Str(req.account_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -564,6 +589,7 @@ pub fn edit_refute(req: EditRefuteRequest) -> ()
     target.push("/brand-protection/refute")
     let call = distilled.Call { method: http.Method.Patch, target }
     let op = described(distilled.Operation { name: "Cloudflare.EditRefute", method: "BrandProtection/EditRefute", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/brand-protection/refute")), ("cloudflare.account_id", .Str(req.account_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -581,6 +607,7 @@ pub fn edit_verify(req: EditVerifyRequest) -> ()
     target.push("/brand-protection/verify")
     let call = distilled.Call { method: http.Method.Patch, target }
     let op = described(distilled.Operation { name: "Cloudflare.EditVerify", method: "BrandProtection/EditVerify", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/brand-protection/verify")), ("cloudflare.account_id", .Str(req.account_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -597,6 +624,7 @@ pub fn get_alert(req: GetAlertRequest) -> ()
     target.push("/brand-protection/alerts")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudflare.GetAlert", method: "BrandProtection/GetAlert", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/brand-protection/alerts")), ("cloudflare.account_id", .Str(req.account_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -614,6 +642,7 @@ pub fn get_brand_protection_url_info(req: GetBrandProtectionUrlInfoRequest) -> O
     target.push("/cloudforce-one/v2/brand-protection/total-queries")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudflare.GetBrandProtectionUrlInfo", method: "BrandProtection/GetBrandProtectionUrlInfo", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/cloudforce-one/v2/brand-protection/total-queries")), ("cloudflare.account_id", .Str(req.account_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<Option<Vec<GetBrandProtectionUrlInfoResponseResultItem>>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -630,6 +659,7 @@ pub fn get_domain_info(req: GetDomainInfoRequest) -> ()
     target.push("/brand-protection/domain-info")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudflare.GetDomainInfo", method: "BrandProtection/GetDomainInfo", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/brand-protection/domain-info")), ("cloudflare.account_id", .Str(req.account_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -647,6 +677,7 @@ pub fn get_logo(req: GetLogoRequest) -> ()
     distilled.push_label(mut target, "logo_id", req.logo_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudflare.GetLogo", method: "BrandProtection/GetLogo", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/brand-protection/logos/{logo_id}")), ("cloudflare.account_id", .Str(req.account_id.clone())), ("cloudflare.logo_id", .Str(req.logo_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("logo_id", distilled.to_value(req.logo_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -663,6 +694,7 @@ pub fn get_recent_submission(req: GetRecentSubmissionRequest) -> ()
     target.push("/brand-protection/recent-submissions")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudflare.GetRecentSubmission", method: "BrandProtection/GetRecentSubmission", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/brand-protection/recent-submissions")), ("cloudflare.account_id", .Str(req.account_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -679,6 +711,7 @@ pub fn get_submission_info(req: GetSubmissionInfoRequest) -> ()
     target.push("/brand-protection/submission-info")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudflare.GetSubmissionInfo", method: "BrandProtection/GetSubmissionInfo", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/brand-protection/submission-info")), ("cloudflare.account_id", .Str(req.account_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -695,6 +728,7 @@ pub fn get_total_query(req: GetTotalQueryRequest) -> ()
     target.push("/brand-protection/total-queries")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudflare.GetTotalQuery", method: "BrandProtection/GetTotalQuery", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/brand-protection/total-queries")), ("cloudflare.account_id", .Str(req.account_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -711,6 +745,7 @@ pub fn get_tracked_domain(req: GetTrackedDomainRequest) -> ()
     target.push("/brand-protection/tracked-domains")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudflare.GetTrackedDomain", method: "BrandProtection/GetTrackedDomain", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/brand-protection/tracked-domains")), ("cloudflare.account_id", .Str(req.account_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -738,6 +773,7 @@ pub fn get_url(req: GetUrlRequest) -> Option<Vec<GetUrlResponseResultItem>>
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudflare.GetUrl", method: "BrandProtection/GetUrl", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/cloudforce-one/v2/brand-protection/url/info")), ("cloudflare.account_id", .Str(req.account_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("url", distilled.told(req.url)), ("url_id", distilled.told(req.url_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<Option<Vec<GetUrlResponseResultItem>>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -754,6 +790,7 @@ pub fn get_url_info(req: GetUrlInfoRequest) -> Option<Vec<Map<str, std.json.Valu
     target.push("/brand-protection/url-info")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudflare.GetUrlInfo", method: "BrandProtection/GetUrlInfo", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/brand-protection/url-info")), ("cloudflare.account_id", .Str(req.account_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<Option<Vec<Map<str, std.json.Value>>>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -770,6 +807,7 @@ pub fn list_brand_patterns(req: ListBrandPatternsRequest) -> ()
     target.push("/brand-protection/brands/patterns")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudflare.ListBrandPatterns", method: "BrandProtection/ListBrandPatterns", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/brand-protection/brands/patterns")), ("cloudflare.account_id", .Str(req.account_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -786,6 +824,7 @@ pub fn list_brands(req: ListBrandsRequest) -> ()
     target.push("/brand-protection/brands")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudflare.ListBrands", method: "BrandProtection/ListBrands", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/brand-protection/brands")), ("cloudflare.account_id", .Str(req.account_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -831,6 +870,7 @@ pub fn list_domain_matches(req: ListDomainMatchesRequest) -> ListDomainMatchesRe
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudflare.ListDomainMatches", method: "BrandProtection/ListDomainMatches", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/cloudforce-one/v2/brand-protection/domain/matches")), ("cloudflare.account_id", .Str(req.account_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("offset", distilled.told(req.offset)), ("limit", distilled.told(req.limit)), ("query_id", distilled.to_value(req.query_id)), ("include_domain_id", distilled.told(req.include_domain_id)), ("include_dismissed", distilled.told(req.include_dismissed)), ("domain_search", distilled.told(req.domain_search)), ("quality", distilled.told(req.quality)), ("orderBy", distilled.told(req.order_by)), ("order", distilled.told(req.order))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<ListDomainMatchesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -858,6 +898,7 @@ pub fn list_domain_queries(req: ListDomainQueriesRequest) -> Option<ListDomainQu
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudflare.ListDomainQueries", method: "BrandProtection/ListDomainQueries", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/cloudforce-one/v2/brand-protection/domain/queries")), ("cloudflare.account_id", .Str(req.account_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("id", distilled.told(req.id)), ("page", distilled.told(req.page)), ("per_page", distilled.told(req.per_page))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<Option<ListDomainQueriesResponseResult>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -883,6 +924,7 @@ pub fn list_logo_matches(req: ListLogoMatchesRequest) -> ListLogoMatchesResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudflare.ListLogoMatches", method: "BrandProtection/ListLogoMatches", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/brand-protection/logo-matches")), ("cloudflare.account_id", .Str(req.account_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("logo_id", distilled.told(req.logo_id)), ("offset", distilled.told(req.offset)), ("limit", distilled.told(req.limit))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<ListLogoMatchesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -916,6 +958,7 @@ pub fn list_logo_matches_v2(req: ListLogoMatchesV2Request) -> ListLogoMatchesV2R
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudflare.ListLogoMatchesV2", method: "BrandProtection/ListLogoMatchesV2", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/cloudforce-one/v2/brand-protection/logo/matches")), ("cloudflare.account_id", .Str(req.account_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("offset", distilled.told(req.offset)), ("limit", distilled.told(req.limit)), ("query_id", distilled.to_value(req.query_id)), ("download", distilled.told(req.download)), ("orderBy", distilled.told(req.order_by)), ("order", distilled.told(req.order))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<ListLogoMatchesV2Response>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -939,6 +982,7 @@ pub fn list_logo_queries(req: ListLogoQueriesRequest) -> Option<Vec<ListLogoQuer
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudflare.ListLogoQueries", method: "BrandProtection/ListLogoQueries", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/cloudforce-one/v2/brand-protection/logo/queries")), ("cloudflare.account_id", .Str(req.account_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("id", distilled.told(req.id)), ("download", distilled.told(req.download))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<Option<Vec<ListLogoQueriesResponseResultItem>>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -955,6 +999,7 @@ pub fn list_logos(req: ListLogosRequest) -> ()
     target.push("/brand-protection/logos")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudflare.ListLogos", method: "BrandProtection/ListLogos", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/brand-protection/logos")), ("cloudflare.account_id", .Str(req.account_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -986,6 +1031,7 @@ pub fn list_matches(req: ListMatchesRequest) -> ListMatchesResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudflare.ListMatches", method: "BrandProtection/ListMatches", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/brand-protection/matches")), ("cloudflare.account_id", .Str(req.account_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("id", distilled.told(req.id)), ("offset", distilled.told(req.offset)), ("limit", distilled.told(req.limit)), ("include_domain_id", distilled.told(req.include_domain_id)), ("include_dismissed", distilled.told(req.include_dismissed))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<ListMatchesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -1002,6 +1048,7 @@ pub fn list_queries(req: ListQueriesRequest) -> ()
     target.push("/brand-protection/queries")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudflare.ListQueries", method: "BrandProtection/ListQueries", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/brand-protection/queries")), ("cloudflare.account_id", .Str(req.account_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -1019,6 +1066,7 @@ pub fn refute_alerts(req: RefuteAlertsRequest) -> ()
     target.push("/brand-protection/alerts/refute")
     let call = distilled.Call { method: http.Method.Patch, target }
     let op = described(distilled.Operation { name: "Cloudflare.RefuteAlerts", method: "BrandProtection/RefuteAlerts", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/brand-protection/alerts/refute")), ("cloudflare.account_id", .Str(req.account_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -1050,6 +1098,7 @@ pub fn submit_brand_protection(req: SubmitBrandProtectionRequest) -> SubmitBrand
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Cloudflare.SubmitBrandProtection", method: "BrandProtection/SubmitBrandProtection", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/cloudforce-one/v2/brand-protection/logo/search")), ("cloudflare.account_id", .Str(req.account_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("showHistoric", distilled.told(req.show_historic)), ("download", distilled.told(req.download))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<SubmitBrandProtectionResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -1069,6 +1118,7 @@ pub fn submit_url(req: SubmitUrlRequest) -> Option<Vec<SubmitUrlResponseResultIt
     distilled.push_query(mut target, "url", req.url)
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Cloudflare.SubmitUrl", method: "BrandProtection/SubmitUrl", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/cloudforce-one/v2/brand-protection/url/submit")), ("cloudflare.account_id", .Str(req.account_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("url", distilled.to_value(req.url))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<Option<Vec<SubmitUrlResponseResultItem>>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -1093,6 +1143,7 @@ pub fn undismiss_query_match(req: UndismissQueryMatchRequest) -> ()
     distilled.set_fact(mut facts, "cloudflare.query_id", .Int(req.query_id))
     distilled.set_fact(mut facts, "cloudflare.domain_id", .Int(req.domain_id))
     let op = described(distilled.Operation { name: "Cloudflare.UndismissQueryMatch", method: "BrandProtection/UndismissQueryMatch", system: "cloudflare-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("query_id", distilled.to_value(req.query_id)), ("domain_id", distilled.to_value(req.domain_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -1119,6 +1170,7 @@ pub fn undismiss_query_match_v2(req: UndismissQueryMatchV2Request) -> UndismissQ
     distilled.set_fact(mut facts, "cloudflare.query_id", .Int(req.query_id))
     distilled.set_fact(mut facts, "cloudflare.domain_id", .Int(req.domain_id))
     let op = described(distilled.Operation { name: "Cloudflare.UndismissQueryMatchV2", method: "BrandProtection/UndismissQueryMatchV2", system: "cloudflare-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("query_id", distilled.to_value(req.query_id)), ("domain_id", distilled.to_value(req.domain_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<UndismissQueryMatchV2Response>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -1136,6 +1188,7 @@ pub fn verify_alerts(req: VerifyAlertsRequest) -> ()
     target.push("/brand-protection/alerts/verify")
     let call = distilled.Call { method: http.Method.Patch, target }
     let op = described(distilled.Operation { name: "Cloudflare.VerifyAlerts", method: "BrandProtection/VerifyAlerts", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/brand-protection/alerts/verify")), ("cloudflare.account_id", .Str(req.account_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)

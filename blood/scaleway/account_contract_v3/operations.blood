@@ -23,6 +23,7 @@ pub fn check_contract_signature(req: CheckContractSignatureRequest) -> CheckCont
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Scaleway.CheckContractSignature", method: "AccountContractV3/CheckContractSignature", system: "scaleway-api", attributes: [("url.template", .Str("/account/v3/contract-signatures/check"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => scaleway.api_match(f) }, { res, mode => distilled.json_body<CheckContractSignatureResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail scaleway.api_error(found.id, failure)
@@ -46,6 +47,7 @@ pub fn create_contract_signature(req: CreateContractSignatureRequest) -> Contrac
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Scaleway.CreateContractSignature", method: "AccountContractV3/CreateContractSignature", system: "scaleway-api", attributes: [("url.template", .Str("/account/v3/contract-signatures"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => scaleway.api_match(f) }, { res, mode => distilled.json_body<ContractSignature>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail scaleway.api_error(found.id, failure)
@@ -65,6 +67,7 @@ pub fn download_contract_signature(req: DownloadContractSignatureRequest) -> Sca
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Scaleway.DownloadContractSignature", method: "AccountContractV3/DownloadContractSignature", system: "scaleway-api", attributes: [("url.template", .Str("/account/v3/contract-signatures/{contract_signature_id}/download")), ("scaleway.contract_signature_id", .Str(req.contract_signature_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("contract_signature_id", distilled.to_value(req.contract_signature_id)), ("locale", distilled.told(req.locale))], [], [], []) }
     match move distilled.execute(op, to, call, { f => scaleway.api_match(f) }, { res, mode => distilled.json_body<ScalewayStdFile>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail scaleway.api_error(found.id, failure)
@@ -87,6 +90,7 @@ pub fn download_contract_signature_raw(req: DownloadContractSignatureRawRequest,
     distilled.push_query(mut target, "dl", "1")
     let call = distilled.Call { method: http.Method.Get, target, accept: "*/*" }
     let op = described(distilled.Operation { name: "Scaleway.DownloadContractSignatureRaw", method: "AccountContractV3/DownloadContractSignatureRaw", system: "scaleway-api", attributes: [("url.template", .Str("/account/v3/contract-signatures/{contract_signature_id}/download")), ("scaleway.contract_signature_id", .Str(req.contract_signature_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("contract_signature_id", distilled.to_value(req.contract_signature_id)), ("locale", distilled.told(req.locale))], [], [], [("Content-Type", "content-type")]) }
     match move distilled.download(op, to, call, { f => scaleway.api_match(f) }, { chunk => f(chunk)? })? {
         .Done(headers) => headers
         .Failed { failure, found } => fail scaleway.api_error(found.id, failure)
@@ -111,6 +115,7 @@ pub fn list_contract_signatures(req: ListContractSignaturesRequest) -> ListContr
     distilled.push_query(mut target, "organization_id", req.organization_id)
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Scaleway.ListContractSignatures", method: "AccountContractV3/ListContractSignatures", system: "scaleway-api", attributes: [("url.template", .Str("/account/v3/contract-signatures"))] })
+    if distilled.Telemetry.verbose() { op.tell([("page", distilled.told(req.page)), ("page_size", distilled.told(req.page_size)), ("order_by", distilled.told(req.order_by)), ("organization_id", distilled.to_value(req.organization_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => scaleway.api_match(f) }, { res, mode => distilled.json_body<ListContractSignaturesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail scaleway.api_error(found.id, failure)
@@ -161,6 +166,7 @@ pub fn validate_contract_signature(req: ValidateContractSignatureRequest) -> Con
     target.push("/validate")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Scaleway.ValidateContractSignature", method: "AccountContractV3/ValidateContractSignature", system: "scaleway-api", attributes: [("url.template", .Str("/account/v3/contract-signatures/{contract_signature_id}/validate")), ("scaleway.contract_signature_id", .Str(req.contract_signature_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("contract_signature_id", distilled.to_value(req.contract_signature_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => scaleway.api_match(f) }, { res, mode => distilled.json_body<ContractSignature>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail scaleway.api_error(found.id, failure)

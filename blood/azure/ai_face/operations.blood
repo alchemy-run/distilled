@@ -53,6 +53,7 @@ pub fn add_person_group_operation_large_person_group_person_face(req: AddPersonG
     let content = if data.len() == 0 { http.ClientBody.Json { data: "{}" } } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "AiFace.AddPersonGroupOperationLargePersonGroupPersonFace", method: "AiFace/AddPersonGroupOperationLargePersonGroupPersonFace", system: "azure-api", attributes: [("url.template", .Str("/largepersongroups/{largePersonGroupId}/persons/{personId}/persistedfaces")), ("azure.large_person_group_id", .Str(req.large_person_group_id.clone())), ("azure.person_id", .Str(req.person_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("largePersonGroupId", distilled.to_value(req.large_person_group_id)), ("personId", distilled.to_value(req.person_id)), ("targetFace", distilled.told(req.target_face)), ("detectionModel", distilled.told(req.detection_model)), ("userData", distilled.told(req.user_data))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<AddFaceResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -108,6 +109,7 @@ pub fn add_person_group_operation_large_person_group_person_face_from_url(req: A
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "AiFace.AddPersonGroupOperationLargePersonGroupPersonFaceFromUrl", method: "AiFace/AddPersonGroupOperationLargePersonGroupPersonFaceFromUrl", system: "azure-api", attributes: [("url.template", .Str("/largepersongroups/{largePersonGroupId}/persons/{personId}/persistedfaces")), ("azure.large_person_group_id", .Str(req.large_person_group_id.clone())), ("azure.person_id", .Str(req.person_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("largePersonGroupId", distilled.to_value(req.large_person_group_id)), ("personId", distilled.to_value(req.person_id)), ("targetFace", distilled.told(req.target_face)), ("detectionModel", distilled.told(req.detection_model)), ("userData", distilled.told(req.user_data))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<AddFaceResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -160,6 +162,7 @@ pub fn add_person_group_operation_person_group_person_face(req: AddPersonGroupOp
     let content = if data.len() == 0 { http.ClientBody.Json { data: "{}" } } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "AiFace.AddPersonGroupOperationPersonGroupPersonFace", method: "AiFace/AddPersonGroupOperationPersonGroupPersonFace", system: "azure-api", attributes: [("url.template", .Str("/persongroups/{personGroupId}/persons/{personId}/persistedfaces")), ("azure.person_group_id", .Str(req.person_group_id.clone())), ("azure.person_id", .Str(req.person_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("personGroupId", distilled.to_value(req.person_group_id)), ("personId", distilled.to_value(req.person_id)), ("targetFace", distilled.told(req.target_face)), ("detectionModel", distilled.told(req.detection_model)), ("userData", distilled.told(req.user_data))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<AddFaceResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -215,6 +218,7 @@ pub fn add_person_group_operation_person_group_person_face_from_url(req: AddPers
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "AiFace.AddPersonGroupOperationPersonGroupPersonFaceFromUrl", method: "AiFace/AddPersonGroupOperationPersonGroupPersonFaceFromUrl", system: "azure-api", attributes: [("url.template", .Str("/persongroups/{personGroupId}/persons/{personId}/persistedfaces")), ("azure.person_group_id", .Str(req.person_group_id.clone())), ("azure.person_id", .Str(req.person_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("personGroupId", distilled.to_value(req.person_group_id)), ("personId", distilled.to_value(req.person_id)), ("targetFace", distilled.told(req.target_face)), ("detectionModel", distilled.told(req.detection_model)), ("userData", distilled.told(req.user_data))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<AddFaceResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -250,6 +254,7 @@ pub fn create_liveness_session_operation_liveness_session(req: CreateLivenessSes
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "AiFace.CreateLivenessSessionOperationLivenessSession", method: "AiFace/CreateLivenessSessionOperationLivenessSession", system: "azure-api", attributes: [("url.template", .Str("/detectLiveness-sessions"))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint))], [], ["authToken"], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<LivenessSession>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -289,6 +294,7 @@ pub fn create_person_group_operation_large_person_group(req: CreatePersonGroupOp
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "AiFace.CreatePersonGroupOperationLargePersonGroup", method: "AiFace/CreatePersonGroupOperationLargePersonGroup", system: "azure-api", attributes: [("url.template", .Str("/largepersongroups/{largePersonGroupId}")), ("azure.large_person_group_id", .Str(req.large_person_group_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("largePersonGroupId", distilled.to_value(req.large_person_group_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -319,6 +325,7 @@ pub fn create_person_group_operation_large_person_group_person(req: CreatePerson
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "AiFace.CreatePersonGroupOperationLargePersonGroupPerson", method: "AiFace/CreatePersonGroupOperationLargePersonGroupPerson", system: "azure-api", attributes: [("url.template", .Str("/largepersongroups/{largePersonGroupId}/persons")), ("azure.large_person_group_id", .Str(req.large_person_group_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("largePersonGroupId", distilled.to_value(req.large_person_group_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<CreatePersonResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -359,6 +366,7 @@ pub fn create_person_group_operation_person_group(req: CreatePersonGroupOperatio
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "AiFace.CreatePersonGroupOperationPersonGroup", method: "AiFace/CreatePersonGroupOperationPersonGroup", system: "azure-api", attributes: [("url.template", .Str("/persongroups/{personGroupId}")), ("azure.person_group_id", .Str(req.person_group_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("personGroupId", distilled.to_value(req.person_group_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -388,6 +396,7 @@ pub fn create_person_group_operation_person_group_person(req: CreatePersonGroupO
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "AiFace.CreatePersonGroupOperationPersonGroupPerson", method: "AiFace/CreatePersonGroupOperationPersonGroupPerson", system: "azure-api", attributes: [("url.template", .Str("/persongroups/{personGroupId}/persons")), ("azure.person_group_id", .Str(req.person_group_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("personGroupId", distilled.to_value(req.person_group_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<CreatePersonResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -410,6 +419,7 @@ pub fn delete_liveness_session_operation_liveness_session(req: DeleteLivenessSes
     distilled.push_label(mut target, "sessionId", req.session_id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "AiFace.DeleteLivenessSessionOperationLivenessSession", method: "AiFace/DeleteLivenessSessionOperationLivenessSession", system: "azure-api", attributes: [("url.template", .Str("/detectLiveness-sessions/{sessionId}")), ("azure.session_id", .Str(req.session_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("sessionId", distilled.to_value(req.session_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -429,6 +439,7 @@ pub fn delete_person_group_operation_large_person_group(req: DeletePersonGroupOp
     distilled.push_label(mut target, "largePersonGroupId", req.large_person_group_id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "AiFace.DeletePersonGroupOperationLargePersonGroup", method: "AiFace/DeletePersonGroupOperationLargePersonGroup", system: "azure-api", attributes: [("url.template", .Str("/largepersongroups/{largePersonGroupId}")), ("azure.large_person_group_id", .Str(req.large_person_group_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("largePersonGroupId", distilled.to_value(req.large_person_group_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -450,6 +461,7 @@ pub fn delete_person_group_operation_large_person_group_person(req: DeletePerson
     distilled.push_label(mut target, "personId", req.person_id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "AiFace.DeletePersonGroupOperationLargePersonGroupPerson", method: "AiFace/DeletePersonGroupOperationLargePersonGroupPerson", system: "azure-api", attributes: [("url.template", .Str("/largepersongroups/{largePersonGroupId}/persons/{personId}")), ("azure.large_person_group_id", .Str(req.large_person_group_id.clone())), ("azure.person_id", .Str(req.person_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("largePersonGroupId", distilled.to_value(req.large_person_group_id)), ("personId", distilled.to_value(req.person_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -474,6 +486,7 @@ pub fn delete_person_group_operation_large_person_group_person_face(req: DeleteP
     distilled.push_label(mut target, "persistedFaceId", req.persisted_face_id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "AiFace.DeletePersonGroupOperationLargePersonGroupPersonFace", method: "AiFace/DeletePersonGroupOperationLargePersonGroupPersonFace", system: "azure-api", attributes: [("url.template", .Str("/largepersongroups/{largePersonGroupId}/persons/{personId}/persistedfaces/{persistedFaceId}")), ("azure.large_person_group_id", .Str(req.large_person_group_id.clone())), ("azure.person_id", .Str(req.person_id.clone())), ("azure.persisted_face_id", .Str(req.persisted_face_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("largePersonGroupId", distilled.to_value(req.large_person_group_id)), ("personId", distilled.to_value(req.person_id)), ("persistedFaceId", distilled.to_value(req.persisted_face_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -493,6 +506,7 @@ pub fn delete_person_group_operation_person_group(req: DeletePersonGroupOperatio
     distilled.push_label(mut target, "personGroupId", req.person_group_id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "AiFace.DeletePersonGroupOperationPersonGroup", method: "AiFace/DeletePersonGroupOperationPersonGroup", system: "azure-api", attributes: [("url.template", .Str("/persongroups/{personGroupId}")), ("azure.person_group_id", .Str(req.person_group_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("personGroupId", distilled.to_value(req.person_group_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -514,6 +528,7 @@ pub fn delete_person_group_operation_person_group_person(req: DeletePersonGroupO
     distilled.push_label(mut target, "personId", req.person_id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "AiFace.DeletePersonGroupOperationPersonGroupPerson", method: "AiFace/DeletePersonGroupOperationPersonGroupPerson", system: "azure-api", attributes: [("url.template", .Str("/persongroups/{personGroupId}/persons/{personId}")), ("azure.person_group_id", .Str(req.person_group_id.clone())), ("azure.person_id", .Str(req.person_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("personGroupId", distilled.to_value(req.person_group_id)), ("personId", distilled.to_value(req.person_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -538,6 +553,7 @@ pub fn delete_person_group_operation_person_group_person_face(req: DeletePersonG
     distilled.push_label(mut target, "persistedFaceId", req.persisted_face_id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "AiFace.DeletePersonGroupOperationPersonGroupPersonFace", method: "AiFace/DeletePersonGroupOperationPersonGroupPersonFace", system: "azure-api", attributes: [("url.template", .Str("/persongroups/{personGroupId}/persons/{personId}/persistedfaces/{persistedFaceId}")), ("azure.person_group_id", .Str(req.person_group_id.clone())), ("azure.person_id", .Str(req.person_id.clone())), ("azure.persisted_face_id", .Str(req.persisted_face_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("personGroupId", distilled.to_value(req.person_group_id)), ("personId", distilled.to_value(req.person_id)), ("persistedFaceId", distilled.to_value(req.persisted_face_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -613,6 +629,7 @@ pub fn face_detection_operations_detect(req: FaceDetectionOperationsDetectReques
     let content = if data.len() == 0 { http.ClientBody.Json { data: "{}" } } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "AiFace.FaceDetectionOperationsDetect", method: "AiFace/FaceDetectionOperationsDetect", system: "azure-api", attributes: [("url.template", .Str("/detect"))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("detectionModel", distilled.told(req.detection_model)), ("recognitionModel", distilled.told(req.recognition_model)), ("returnFaceId", distilled.told(req.return_face_id)), ("returnFaceAttributes", distilled.told(req.return_face_attributes)), ("returnFaceLandmarks", distilled.told(req.return_face_landmarks)), ("returnRecognitionModel", distilled.told(req.return_recognition_model)), ("faceIdTimeToLive", distilled.told(req.face_id_time_to_live))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<Vec<FaceDetectionResult>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -691,6 +708,7 @@ pub fn face_detection_operations_detect_from_session_image_id(req: FaceDetection
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "AiFace.FaceDetectionOperationsDetectFromSessionImageId", method: "AiFace/FaceDetectionOperationsDetectFromSessionImageId", system: "azure-api", attributes: [("url.template", .Str("/detect"))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("detectionModel", distilled.told(req.detection_model)), ("recognitionModel", distilled.told(req.recognition_model)), ("returnFaceId", distilled.told(req.return_face_id)), ("returnFaceAttributes", distilled.told(req.return_face_attributes)), ("returnFaceLandmarks", distilled.told(req.return_face_landmarks)), ("returnRecognitionModel", distilled.told(req.return_recognition_model)), ("faceIdTimeToLive", distilled.told(req.face_id_time_to_live))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<Vec<FaceDetectionResult>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -769,6 +787,7 @@ pub fn face_detection_operations_detect_from_url(req: FaceDetectionOperationsDet
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "AiFace.FaceDetectionOperationsDetectFromUrl", method: "AiFace/FaceDetectionOperationsDetectFromUrl", system: "azure-api", attributes: [("url.template", .Str("/detect"))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("detectionModel", distilled.told(req.detection_model)), ("recognitionModel", distilled.told(req.recognition_model)), ("returnFaceId", distilled.told(req.return_face_id)), ("returnFaceAttributes", distilled.told(req.return_face_attributes)), ("returnFaceLandmarks", distilled.told(req.return_face_landmarks)), ("returnRecognitionModel", distilled.told(req.return_recognition_model)), ("faceIdTimeToLive", distilled.told(req.face_id_time_to_live))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<Vec<FaceDetectionResult>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -818,6 +837,7 @@ pub fn face_list_operations_add_face_list_face(req: FaceListOperationsAddFaceLis
     let content = if data.len() == 0 { http.ClientBody.Json { data: "{}" } } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "AiFace.FaceListOperationsAddFaceListFace", method: "AiFace/FaceListOperationsAddFaceListFace", system: "azure-api", attributes: [("url.template", .Str("/facelists/{faceListId}/persistedfaces")), ("azure.face_list_id", .Str(req.face_list_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("faceListId", distilled.to_value(req.face_list_id)), ("targetFace", distilled.told(req.target_face)), ("detectionModel", distilled.told(req.detection_model)), ("userData", distilled.told(req.user_data))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<AddFaceResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -870,6 +890,7 @@ pub fn face_list_operations_add_face_list_face_from_url(req: FaceListOperationsA
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "AiFace.FaceListOperationsAddFaceListFaceFromUrl", method: "AiFace/FaceListOperationsAddFaceListFaceFromUrl", system: "azure-api", attributes: [("url.template", .Str("/facelists/{faceListId}/persistedfaces")), ("azure.face_list_id", .Str(req.face_list_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("faceListId", distilled.to_value(req.face_list_id)), ("targetFace", distilled.told(req.target_face)), ("detectionModel", distilled.told(req.detection_model)), ("userData", distilled.told(req.user_data))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<AddFaceResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -921,6 +942,7 @@ pub fn face_list_operations_add_large_face_list_face(req: FaceListOperationsAddL
     let content = if data.len() == 0 { http.ClientBody.Json { data: "{}" } } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "AiFace.FaceListOperationsAddLargeFaceListFace", method: "AiFace/FaceListOperationsAddLargeFaceListFace", system: "azure-api", attributes: [("url.template", .Str("/largefacelists/{largeFaceListId}/persistedfaces")), ("azure.large_face_list_id", .Str(req.large_face_list_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("largeFaceListId", distilled.to_value(req.large_face_list_id)), ("targetFace", distilled.told(req.target_face)), ("detectionModel", distilled.told(req.detection_model)), ("userData", distilled.told(req.user_data))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<AddFaceResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -975,6 +997,7 @@ pub fn face_list_operations_add_large_face_list_face_from_url(req: FaceListOpera
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "AiFace.FaceListOperationsAddLargeFaceListFaceFromUrl", method: "AiFace/FaceListOperationsAddLargeFaceListFaceFromUrl", system: "azure-api", attributes: [("url.template", .Str("/largefacelists/{largeFaceListId}/persistedfaces")), ("azure.large_face_list_id", .Str(req.large_face_list_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("largeFaceListId", distilled.to_value(req.large_face_list_id)), ("targetFace", distilled.told(req.target_face)), ("detectionModel", distilled.told(req.detection_model)), ("userData", distilled.told(req.user_data))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<AddFaceResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1009,6 +1032,7 @@ pub fn face_list_operations_create_face_list(req: FaceListOperationsCreateFaceLi
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "AiFace.FaceListOperationsCreateFaceList", method: "AiFace/FaceListOperationsCreateFaceList", system: "azure-api", attributes: [("url.template", .Str("/facelists/{faceListId}")), ("azure.face_list_id", .Str(req.face_list_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("faceListId", distilled.to_value(req.face_list_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1044,6 +1068,7 @@ pub fn face_list_operations_create_large_face_list(req: FaceListOperationsCreate
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "AiFace.FaceListOperationsCreateLargeFaceList", method: "AiFace/FaceListOperationsCreateLargeFaceList", system: "azure-api", attributes: [("url.template", .Str("/largefacelists/{largeFaceListId}")), ("azure.large_face_list_id", .Str(req.large_face_list_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("largeFaceListId", distilled.to_value(req.large_face_list_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1062,6 +1087,7 @@ pub fn face_list_operations_delete_face_list(req: FaceListOperationsDeleteFaceLi
     distilled.push_label(mut target, "faceListId", req.face_list_id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "AiFace.FaceListOperationsDeleteFaceList", method: "AiFace/FaceListOperationsDeleteFaceList", system: "azure-api", attributes: [("url.template", .Str("/facelists/{faceListId}")), ("azure.face_list_id", .Str(req.face_list_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("faceListId", distilled.to_value(req.face_list_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1084,6 +1110,7 @@ pub fn face_list_operations_delete_face_list_face(req: FaceListOperationsDeleteF
     distilled.push_label(mut target, "persistedFaceId", req.persisted_face_id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "AiFace.FaceListOperationsDeleteFaceListFace", method: "AiFace/FaceListOperationsDeleteFaceListFace", system: "azure-api", attributes: [("url.template", .Str("/facelists/{faceListId}/persistedfaces/{persistedFaceId}")), ("azure.face_list_id", .Str(req.face_list_id.clone())), ("azure.persisted_face_id", .Str(req.persisted_face_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("faceListId", distilled.to_value(req.face_list_id)), ("persistedFaceId", distilled.to_value(req.persisted_face_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1104,6 +1131,7 @@ pub fn face_list_operations_delete_large_face_list(req: FaceListOperationsDelete
     distilled.push_label(mut target, "largeFaceListId", req.large_face_list_id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "AiFace.FaceListOperationsDeleteLargeFaceList", method: "AiFace/FaceListOperationsDeleteLargeFaceList", system: "azure-api", attributes: [("url.template", .Str("/largefacelists/{largeFaceListId}")), ("azure.large_face_list_id", .Str(req.large_face_list_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("largeFaceListId", distilled.to_value(req.large_face_list_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1124,6 +1152,7 @@ pub fn face_list_operations_delete_large_face_list_face(req: FaceListOperationsD
     distilled.push_label(mut target, "persistedFaceId", req.persisted_face_id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "AiFace.FaceListOperationsDeleteLargeFaceListFace", method: "AiFace/FaceListOperationsDeleteLargeFaceListFace", system: "azure-api", attributes: [("url.template", .Str("/largefacelists/{largeFaceListId}/persistedfaces/{persistedFaceId}")), ("azure.large_face_list_id", .Str(req.large_face_list_id.clone())), ("azure.persisted_face_id", .Str(req.persisted_face_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("largeFaceListId", distilled.to_value(req.large_face_list_id)), ("persistedFaceId", distilled.to_value(req.persisted_face_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1145,6 +1174,7 @@ pub fn face_list_operations_get_face_list(req: FaceListOperationsGetFaceListRequ
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "AiFace.FaceListOperationsGetFaceList", method: "AiFace/FaceListOperationsGetFaceList", system: "azure-api", attributes: [("url.template", .Str("/facelists/{faceListId}")), ("azure.face_list_id", .Str(req.face_list_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("faceListId", distilled.to_value(req.face_list_id)), ("returnRecognitionModel", distilled.told(req.return_recognition_model))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<FaceList>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1166,6 +1196,7 @@ pub fn face_list_operations_get_large_face_list(req: FaceListOperationsGetLargeF
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "AiFace.FaceListOperationsGetLargeFaceList", method: "AiFace/FaceListOperationsGetLargeFaceList", system: "azure-api", attributes: [("url.template", .Str("/largefacelists/{largeFaceListId}")), ("azure.large_face_list_id", .Str(req.large_face_list_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("largeFaceListId", distilled.to_value(req.large_face_list_id)), ("returnRecognitionModel", distilled.told(req.return_recognition_model))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<LargeFaceList>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1186,6 +1217,7 @@ pub fn face_list_operations_get_large_face_list_face(req: FaceListOperationsGetL
     distilled.push_label(mut target, "persistedFaceId", req.persisted_face_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "AiFace.FaceListOperationsGetLargeFaceListFace", method: "AiFace/FaceListOperationsGetLargeFaceListFace", system: "azure-api", attributes: [("url.template", .Str("/largefacelists/{largeFaceListId}/persistedfaces/{persistedFaceId}")), ("azure.large_face_list_id", .Str(req.large_face_list_id.clone())), ("azure.persisted_face_id", .Str(req.persisted_face_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("largeFaceListId", distilled.to_value(req.large_face_list_id)), ("persistedFaceId", distilled.to_value(req.persisted_face_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<LargeFaceListFace>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1221,6 +1253,7 @@ pub fn face_list_operations_get_large_face_list_faces(req: FaceListOperationsGet
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "AiFace.FaceListOperationsGetLargeFaceListFaces", method: "AiFace/FaceListOperationsGetLargeFaceListFaces", system: "azure-api", attributes: [("url.template", .Str("/largefacelists/{largeFaceListId}/persistedfaces")), ("azure.large_face_list_id", .Str(req.large_face_list_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("largeFaceListId", distilled.to_value(req.large_face_list_id)), ("start", distilled.told(req.start)), ("top", distilled.told(req.top))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<Vec<LargeFaceListFace>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1243,6 +1276,7 @@ pub fn face_list_operations_get_large_face_list_training_status(req: FaceListOpe
     target.push("/training")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "AiFace.FaceListOperationsGetLargeFaceListTrainingStatus", method: "AiFace/FaceListOperationsGetLargeFaceListTrainingStatus", system: "azure-api", attributes: [("url.template", .Str("/largefacelists/{largeFaceListId}/training")), ("azure.large_face_list_id", .Str(req.large_face_list_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("largeFaceListId", distilled.to_value(req.large_face_list_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<TrainingResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1273,6 +1307,7 @@ pub fn face_list_operations_train_large_face_list(req: FaceListOperationsTrainLa
     let content = http.ClientBody.Json { data: "{}" }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "AiFace.FaceListOperationsTrainLargeFaceList", method: "AiFace/FaceListOperationsTrainLargeFaceList", system: "azure-api", attributes: [("url.template", .Str("/largefacelists/{largeFaceListId}/train")), ("azure.large_face_list_id", .Str(req.large_face_list_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("largeFaceListId", distilled.to_value(req.large_face_list_id))], [], [], [("operation-Location", "operation-location")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => face_list_operations_train_large_face_list_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1298,6 +1333,7 @@ pub fn face_list_operations_update_face_list(req: FaceListOperationsUpdateFaceLi
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "AiFace.FaceListOperationsUpdateFaceList", method: "AiFace/FaceListOperationsUpdateFaceList", system: "azure-api", attributes: [("url.template", .Str("/facelists/{faceListId}")), ("azure.face_list_id", .Str(req.face_list_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("faceListId", distilled.to_value(req.face_list_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1323,6 +1359,7 @@ pub fn face_list_operations_update_large_face_list(req: FaceListOperationsUpdate
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "AiFace.FaceListOperationsUpdateLargeFaceList", method: "AiFace/FaceListOperationsUpdateLargeFaceList", system: "azure-api", attributes: [("url.template", .Str("/largefacelists/{largeFaceListId}")), ("azure.large_face_list_id", .Str(req.large_face_list_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("largeFaceListId", distilled.to_value(req.large_face_list_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1349,6 +1386,7 @@ pub fn face_list_operations_update_large_face_list_face(req: FaceListOperationsU
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "AiFace.FaceListOperationsUpdateLargeFaceListFace", method: "AiFace/FaceListOperationsUpdateLargeFaceListFace", system: "azure-api", attributes: [("url.template", .Str("/largefacelists/{largeFaceListId}/persistedfaces/{persistedFaceId}")), ("azure.large_face_list_id", .Str(req.large_face_list_id.clone())), ("azure.persisted_face_id", .Str(req.persisted_face_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("largeFaceListId", distilled.to_value(req.large_face_list_id)), ("persistedFaceId", distilled.to_value(req.persisted_face_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1384,6 +1422,7 @@ pub fn face_recognition_operations_find_similar(req: FaceRecognitionOperationsFi
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "AiFace.FaceRecognitionOperationsFindSimilar", method: "AiFace/FaceRecognitionOperationsFindSimilar", system: "azure-api", attributes: [("url.template", .Str("/findsimilars"))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<Vec<FindSimilarResult>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1415,6 +1454,7 @@ pub fn face_recognition_operations_group(req: FaceRecognitionOperationsGroupRequ
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "AiFace.FaceRecognitionOperationsGroup", method: "AiFace/FaceRecognitionOperationsGroup", system: "azure-api", attributes: [("url.template", .Str("/group"))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<GroupingResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1452,6 +1492,7 @@ pub fn face_recognition_operations_identify_from_dynamic_person_group(req: FaceR
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "AiFace.FaceRecognitionOperationsIdentifyFromDynamicPersonGroup", method: "AiFace/FaceRecognitionOperationsIdentifyFromDynamicPersonGroup", system: "azure-api", attributes: [("url.template", .Str("/identify"))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<Vec<IdentificationResult>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1492,6 +1533,7 @@ pub fn face_recognition_operations_identify_from_large_person_group(req: FaceRec
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "AiFace.FaceRecognitionOperationsIdentifyFromLargePersonGroup", method: "AiFace/FaceRecognitionOperationsIdentifyFromLargePersonGroup", system: "azure-api", attributes: [("url.template", .Str("/identify"))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<Vec<IdentificationResult>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1530,6 +1572,7 @@ pub fn face_recognition_operations_identify_from_person_directory(req: FaceRecog
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "AiFace.FaceRecognitionOperationsIdentifyFromPersonDirectory", method: "AiFace/FaceRecognitionOperationsIdentifyFromPersonDirectory", system: "azure-api", attributes: [("url.template", .Str("/identify"))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<Vec<IdentificationResult>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1569,6 +1612,7 @@ pub fn face_recognition_operations_identify_from_person_group(req: FaceRecogniti
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "AiFace.FaceRecognitionOperationsIdentifyFromPersonGroup", method: "AiFace/FaceRecognitionOperationsIdentifyFromPersonGroup", system: "azure-api", attributes: [("url.template", .Str("/identify"))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<Vec<IdentificationResult>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1590,6 +1634,7 @@ pub fn get_face_list_operation_face_lists(req: GetFaceListOperationFaceListsRequ
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "AiFace.GetFaceListOperationFaceLists", method: "AiFace/GetFaceListOperationFaceLists", system: "azure-api", attributes: [("url.template", .Str("/facelists"))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("returnRecognitionModel", distilled.told(req.return_recognition_model))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<Vec<FaceListItem>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1626,6 +1671,7 @@ pub fn get_face_list_operation_large_face_lists(req: GetFaceListOperationLargeFa
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "AiFace.GetFaceListOperationLargeFaceLists", method: "AiFace/GetFaceListOperationLargeFaceLists", system: "azure-api", attributes: [("url.template", .Str("/largefacelists"))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("start", distilled.told(req.start)), ("top", distilled.told(req.top)), ("returnRecognitionModel", distilled.told(req.return_recognition_model))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<Vec<LargeFaceList>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1644,6 +1690,7 @@ pub fn get_liveness_session_operation_liveness_session_result(req: GetLivenessSe
     distilled.push_label(mut target, "sessionId", req.session_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "AiFace.GetLivenessSessionOperationLivenessSessionResult", method: "AiFace/GetLivenessSessionOperationLivenessSessionResult", system: "azure-api", attributes: [("url.template", .Str("/detectLiveness-sessions/{sessionId}")), ("azure.session_id", .Str(req.session_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("sessionId", distilled.to_value(req.session_id))], [], ["authToken"], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<LivenessSession>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1662,6 +1709,7 @@ pub fn get_liveness_session_operation_session_image(req: GetLivenessSessionOpera
     distilled.push_label(mut target, "sessionImageId", req.session_image_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "AiFace.GetLivenessSessionOperationSessionImage", method: "AiFace/GetLivenessSessionOperationSessionImage", system: "azure-api", attributes: [("url.template", .Str("/sessionImages/{sessionImageId}")), ("azure.session_image_id", .Str(req.session_image_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("sessionImageId", distilled.to_value(req.session_image_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1685,6 +1733,7 @@ pub fn get_person_group_operation_large_person_group(req: GetPersonGroupOperatio
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "AiFace.GetPersonGroupOperationLargePersonGroup", method: "AiFace/GetPersonGroupOperationLargePersonGroup", system: "azure-api", attributes: [("url.template", .Str("/largepersongroups/{largePersonGroupId}")), ("azure.large_person_group_id", .Str(req.large_person_group_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("largePersonGroupId", distilled.to_value(req.large_person_group_id)), ("returnRecognitionModel", distilled.told(req.return_recognition_model))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<LargePersonGroup>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1706,6 +1755,7 @@ pub fn get_person_group_operation_large_person_group_person(req: GetPersonGroupO
     distilled.push_label(mut target, "personId", req.person_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "AiFace.GetPersonGroupOperationLargePersonGroupPerson", method: "AiFace/GetPersonGroupOperationLargePersonGroupPerson", system: "azure-api", attributes: [("url.template", .Str("/largepersongroups/{largePersonGroupId}/persons/{personId}")), ("azure.large_person_group_id", .Str(req.large_person_group_id.clone())), ("azure.person_id", .Str(req.person_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("largePersonGroupId", distilled.to_value(req.large_person_group_id)), ("personId", distilled.to_value(req.person_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<LargePersonGroupPerson>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1729,6 +1779,7 @@ pub fn get_person_group_operation_large_person_group_person_face(req: GetPersonG
     distilled.push_label(mut target, "persistedFaceId", req.persisted_face_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "AiFace.GetPersonGroupOperationLargePersonGroupPersonFace", method: "AiFace/GetPersonGroupOperationLargePersonGroupPersonFace", system: "azure-api", attributes: [("url.template", .Str("/largepersongroups/{largePersonGroupId}/persons/{personId}/persistedfaces/{persistedFaceId}")), ("azure.large_person_group_id", .Str(req.large_person_group_id.clone())), ("azure.person_id", .Str(req.person_id.clone())), ("azure.persisted_face_id", .Str(req.persisted_face_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("largePersonGroupId", distilled.to_value(req.large_person_group_id)), ("personId", distilled.to_value(req.person_id)), ("persistedFaceId", distilled.to_value(req.persisted_face_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<LargePersonGroupPersonFace>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1765,6 +1816,7 @@ pub fn get_person_group_operation_large_person_group_persons(req: GetPersonGroup
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "AiFace.GetPersonGroupOperationLargePersonGroupPersons", method: "AiFace/GetPersonGroupOperationLargePersonGroupPersons", system: "azure-api", attributes: [("url.template", .Str("/largepersongroups/{largePersonGroupId}/persons")), ("azure.large_person_group_id", .Str(req.large_person_group_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("largePersonGroupId", distilled.to_value(req.large_person_group_id)), ("start", distilled.told(req.start)), ("top", distilled.told(req.top))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<Vec<LargePersonGroupPerson>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1801,6 +1853,7 @@ pub fn get_person_group_operation_large_person_groups(req: GetPersonGroupOperati
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "AiFace.GetPersonGroupOperationLargePersonGroups", method: "AiFace/GetPersonGroupOperationLargePersonGroups", system: "azure-api", attributes: [("url.template", .Str("/largepersongroups"))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("start", distilled.told(req.start)), ("top", distilled.told(req.top)), ("returnRecognitionModel", distilled.told(req.return_recognition_model))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<Vec<LargePersonGroup>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1823,6 +1876,7 @@ pub fn get_person_group_operation_large_person_group_training_status(req: GetPer
     target.push("/training")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "AiFace.GetPersonGroupOperationLargePersonGroupTrainingStatus", method: "AiFace/GetPersonGroupOperationLargePersonGroupTrainingStatus", system: "azure-api", attributes: [("url.template", .Str("/largepersongroups/{largePersonGroupId}/training")), ("azure.large_person_group_id", .Str(req.large_person_group_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("largePersonGroupId", distilled.to_value(req.large_person_group_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<TrainingResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1845,6 +1899,7 @@ pub fn get_person_group_operation_person_group(req: GetPersonGroupOperationPerso
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "AiFace.GetPersonGroupOperationPersonGroup", method: "AiFace/GetPersonGroupOperationPersonGroup", system: "azure-api", attributes: [("url.template", .Str("/persongroups/{personGroupId}")), ("azure.person_group_id", .Str(req.person_group_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("personGroupId", distilled.to_value(req.person_group_id)), ("returnRecognitionModel", distilled.told(req.return_recognition_model))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<PersonGroup>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1866,6 +1921,7 @@ pub fn get_person_group_operation_person_group_person(req: GetPersonGroupOperati
     distilled.push_label(mut target, "personId", req.person_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "AiFace.GetPersonGroupOperationPersonGroupPerson", method: "AiFace/GetPersonGroupOperationPersonGroupPerson", system: "azure-api", attributes: [("url.template", .Str("/persongroups/{personGroupId}/persons/{personId}")), ("azure.person_group_id", .Str(req.person_group_id.clone())), ("azure.person_id", .Str(req.person_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("personGroupId", distilled.to_value(req.person_group_id)), ("personId", distilled.to_value(req.person_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<PersonGroupPerson>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1889,6 +1945,7 @@ pub fn get_person_group_operation_person_group_person_face(req: GetPersonGroupOp
     distilled.push_label(mut target, "persistedFaceId", req.persisted_face_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "AiFace.GetPersonGroupOperationPersonGroupPersonFace", method: "AiFace/GetPersonGroupOperationPersonGroupPersonFace", system: "azure-api", attributes: [("url.template", .Str("/persongroups/{personGroupId}/persons/{personId}/persistedfaces/{persistedFaceId}")), ("azure.person_group_id", .Str(req.person_group_id.clone())), ("azure.person_id", .Str(req.person_id.clone())), ("azure.persisted_face_id", .Str(req.persisted_face_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("personGroupId", distilled.to_value(req.person_group_id)), ("personId", distilled.to_value(req.person_id)), ("persistedFaceId", distilled.to_value(req.persisted_face_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<PersonGroupPersonFace>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1924,6 +1981,7 @@ pub fn get_person_group_operation_person_group_persons(req: GetPersonGroupOperat
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "AiFace.GetPersonGroupOperationPersonGroupPersons", method: "AiFace/GetPersonGroupOperationPersonGroupPersons", system: "azure-api", attributes: [("url.template", .Str("/persongroups/{personGroupId}/persons")), ("azure.person_group_id", .Str(req.person_group_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("personGroupId", distilled.to_value(req.person_group_id)), ("start", distilled.told(req.start)), ("top", distilled.told(req.top))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<Vec<PersonGroupPerson>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1959,6 +2017,7 @@ pub fn get_person_group_operation_person_groups(req: GetPersonGroupOperationPers
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "AiFace.GetPersonGroupOperationPersonGroups", method: "AiFace/GetPersonGroupOperationPersonGroups", system: "azure-api", attributes: [("url.template", .Str("/persongroups"))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("start", distilled.told(req.start)), ("top", distilled.told(req.top)), ("returnRecognitionModel", distilled.told(req.return_recognition_model))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<Vec<PersonGroup>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1979,6 +2038,7 @@ pub fn get_person_group_operation_person_group_training_status(req: GetPersonGro
     target.push("/training")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "AiFace.GetPersonGroupOperationPersonGroupTrainingStatus", method: "AiFace/GetPersonGroupOperationPersonGroupTrainingStatus", system: "azure-api", attributes: [("url.template", .Str("/persongroups/{personGroupId}/training")), ("azure.person_group_id", .Str(req.person_group_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("personGroupId", distilled.to_value(req.person_group_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<TrainingResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -2014,6 +2074,7 @@ pub fn list_face_recognition_operations_find_similar_from_face(req: ListFaceReco
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "AiFace.ListFaceRecognitionOperationsFindSimilarFromFace", method: "AiFace/ListFaceRecognitionOperationsFindSimilarFromFace", system: "azure-api", attributes: [("url.template", .Str("/findsimilars"))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<Vec<FindSimilarResult>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -2049,6 +2110,7 @@ pub fn list_face_recognition_operations_find_similar_from_large_face(req: ListFa
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "AiFace.ListFaceRecognitionOperationsFindSimilarFromLargeFace", method: "AiFace/ListFaceRecognitionOperationsFindSimilarFromLargeFace", system: "azure-api", attributes: [("url.template", .Str("/findsimilars"))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<Vec<FindSimilarResult>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -2075,6 +2137,7 @@ pub fn liveness_session_operations_create_liveness_with_verify_session(req: Live
     let content = http.ClientBody.Json { data: "{}" }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "AiFace.LivenessSessionOperationsCreateLivenessWithVerifySession", method: "AiFace/LivenessSessionOperationsCreateLivenessWithVerifySession", system: "azure-api", attributes: [("url.template", .Str("/detectLivenessWithVerify-sessions"))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint))], [], ["authToken"], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<LivenessWithVerifySession>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -2097,6 +2160,7 @@ pub fn liveness_session_operations_delete_liveness_with_verify_session(req: Live
     distilled.push_label(mut target, "sessionId", req.session_id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "AiFace.LivenessSessionOperationsDeleteLivenessWithVerifySession", method: "AiFace/LivenessSessionOperationsDeleteLivenessWithVerifySession", system: "azure-api", attributes: [("url.template", .Str("/detectLivenessWithVerify-sessions/{sessionId}")), ("azure.session_id", .Str(req.session_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("sessionId", distilled.to_value(req.session_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -2115,6 +2179,7 @@ pub fn liveness_session_operations_get_liveness_with_verify_session_result(req: 
     distilled.push_label(mut target, "sessionId", req.session_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "AiFace.LivenessSessionOperationsGetLivenessWithVerifySessionResult", method: "AiFace/LivenessSessionOperationsGetLivenessWithVerifySessionResult", system: "azure-api", attributes: [("url.template", .Str("/detectLivenessWithVerify-sessions/{sessionId}")), ("azure.session_id", .Str(req.session_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("sessionId", distilled.to_value(req.session_id))], [], ["authToken"], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<LivenessWithVerifySession>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -2145,6 +2210,7 @@ pub fn person_group_operations_train_large_person_group(req: PersonGroupOperatio
     let content = http.ClientBody.Json { data: "{}" }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "AiFace.PersonGroupOperationsTrainLargePersonGroup", method: "AiFace/PersonGroupOperationsTrainLargePersonGroup", system: "azure-api", attributes: [("url.template", .Str("/largepersongroups/{largePersonGroupId}/train")), ("azure.large_person_group_id", .Str(req.large_person_group_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("largePersonGroupId", distilled.to_value(req.large_person_group_id))], [], [], [("operation-Location", "operation-location")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => person_group_operations_train_large_person_group_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -2175,6 +2241,7 @@ pub fn person_group_operations_train_person_group(req: PersonGroupOperationsTrai
     let content = http.ClientBody.Json { data: "{}" }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "AiFace.PersonGroupOperationsTrainPersonGroup", method: "AiFace/PersonGroupOperationsTrainPersonGroup", system: "azure-api", attributes: [("url.template", .Str("/persongroups/{personGroupId}/train")), ("azure.person_group_id", .Str(req.person_group_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("personGroupId", distilled.to_value(req.person_group_id))], [], [], [("operation-Location", "operation-location")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => person_group_operations_train_person_group_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -2201,6 +2268,7 @@ pub fn update_person_group_operation_large_person_group(req: UpdatePersonGroupOp
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "AiFace.UpdatePersonGroupOperationLargePersonGroup", method: "AiFace/UpdatePersonGroupOperationLargePersonGroup", system: "azure-api", attributes: [("url.template", .Str("/largepersongroups/{largePersonGroupId}")), ("azure.large_person_group_id", .Str(req.large_person_group_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("largePersonGroupId", distilled.to_value(req.large_person_group_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -2228,6 +2296,7 @@ pub fn update_person_group_operation_large_person_group_person(req: UpdatePerson
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "AiFace.UpdatePersonGroupOperationLargePersonGroupPerson", method: "AiFace/UpdatePersonGroupOperationLargePersonGroupPerson", system: "azure-api", attributes: [("url.template", .Str("/largepersongroups/{largePersonGroupId}/persons/{personId}")), ("azure.large_person_group_id", .Str(req.large_person_group_id.clone())), ("azure.person_id", .Str(req.person_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("largePersonGroupId", distilled.to_value(req.large_person_group_id)), ("personId", distilled.to_value(req.person_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -2256,6 +2325,7 @@ pub fn update_person_group_operation_large_person_group_person_face(req: UpdateP
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "AiFace.UpdatePersonGroupOperationLargePersonGroupPersonFace", method: "AiFace/UpdatePersonGroupOperationLargePersonGroupPersonFace", system: "azure-api", attributes: [("url.template", .Str("/largepersongroups/{largePersonGroupId}/persons/{personId}/persistedfaces/{persistedFaceId}")), ("azure.large_person_group_id", .Str(req.large_person_group_id.clone())), ("azure.person_id", .Str(req.person_id.clone())), ("azure.persisted_face_id", .Str(req.persisted_face_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("largePersonGroupId", distilled.to_value(req.large_person_group_id)), ("personId", distilled.to_value(req.person_id)), ("persistedFaceId", distilled.to_value(req.persisted_face_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -2282,6 +2352,7 @@ pub fn update_person_group_operation_person_group(req: UpdatePersonGroupOperatio
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "AiFace.UpdatePersonGroupOperationPersonGroup", method: "AiFace/UpdatePersonGroupOperationPersonGroup", system: "azure-api", attributes: [("url.template", .Str("/persongroups/{personGroupId}")), ("azure.person_group_id", .Str(req.person_group_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("personGroupId", distilled.to_value(req.person_group_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -2309,6 +2380,7 @@ pub fn update_person_group_operation_person_group_person(req: UpdatePersonGroupO
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "AiFace.UpdatePersonGroupOperationPersonGroupPerson", method: "AiFace/UpdatePersonGroupOperationPersonGroupPerson", system: "azure-api", attributes: [("url.template", .Str("/persongroups/{personGroupId}/persons/{personId}")), ("azure.person_group_id", .Str(req.person_group_id.clone())), ("azure.person_id", .Str(req.person_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("personGroupId", distilled.to_value(req.person_group_id)), ("personId", distilled.to_value(req.person_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -2337,6 +2409,7 @@ pub fn update_person_group_operation_person_group_person_face(req: UpdatePersonG
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "AiFace.UpdatePersonGroupOperationPersonGroupPersonFace", method: "AiFace/UpdatePersonGroupOperationPersonGroupPersonFace", system: "azure-api", attributes: [("url.template", .Str("/persongroups/{personGroupId}/persons/{personId}/persistedfaces/{persistedFaceId}")), ("azure.person_group_id", .Str(req.person_group_id.clone())), ("azure.person_id", .Str(req.person_id.clone())), ("azure.persisted_face_id", .Str(req.persisted_face_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("personGroupId", distilled.to_value(req.person_group_id)), ("personId", distilled.to_value(req.person_id)), ("persistedFaceId", distilled.to_value(req.persisted_face_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -2365,6 +2438,7 @@ pub fn verify_face_recognition_operation_face_to_face(req: VerifyFaceRecognition
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "AiFace.VerifyFaceRecognitionOperationFaceToFace", method: "AiFace/VerifyFaceRecognitionOperationFaceToFace", system: "azure-api", attributes: [("url.template", .Str("/verify"))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<VerificationResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -2395,6 +2469,7 @@ pub fn verify_face_recognition_operation_from_large_person_group(req: VerifyFace
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "AiFace.VerifyFaceRecognitionOperationFromLargePersonGroup", method: "AiFace/VerifyFaceRecognitionOperationFromLargePersonGroup", system: "azure-api", attributes: [("url.template", .Str("/verify"))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<VerificationResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -2424,6 +2499,7 @@ pub fn verify_face_recognition_operation_from_person_directory(req: VerifyFaceRe
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "AiFace.VerifyFaceRecognitionOperationFromPersonDirectory", method: "AiFace/VerifyFaceRecognitionOperationFromPersonDirectory", system: "azure-api", attributes: [("url.template", .Str("/verify"))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<VerificationResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -2454,6 +2530,7 @@ pub fn verify_face_recognition_operation_from_person_group(req: VerifyFaceRecogn
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "AiFace.VerifyFaceRecognitionOperationFromPersonGroup", method: "AiFace/VerifyFaceRecognitionOperationFromPersonGroup", system: "azure-api", attributes: [("url.template", .Str("/verify"))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<VerificationResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)

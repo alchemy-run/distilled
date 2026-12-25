@@ -19,6 +19,7 @@ pub fn get_search_history(req: GetSearchHistoryRequest) -> SearchHistory
     target.push("/history")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Ticketco.GetSearchHistory", method: "SearchV1/GetSearchHistory", system: "ticketco-api", attributes: [("url.template", .Str("/jsonapi/search/v1/{account_uuid}/{user_uuid}/history")), ("ticketco.account_uuid", .Str(req.account_uuid.clone())), ("ticketco.user_uuid", .Str(req.user_uuid.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_uuid", distilled.to_value(req.account_uuid)), ("user_uuid", distilled.to_value(req.user_uuid))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ticketco.api_match(f) }, { res, mode => distilled.json_body<SearchHistory>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ticketco.api_error(found.id, failure)
@@ -45,6 +46,7 @@ pub fn search_tickets(req: SearchTicketsRequest) -> SearchResult
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Ticketco.SearchTickets", method: "SearchV1/SearchTickets", system: "ticketco-api", attributes: [("url.template", .Str("/jsonapi/search/v1/{account_uuid}/{user_uuid}")), ("ticketco.account_uuid", .Str(req.account_uuid.clone())), ("ticketco.user_uuid", .Str(req.user_uuid.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_uuid", distilled.to_value(req.account_uuid)), ("user_uuid", distilled.to_value(req.user_uuid)), ("q", distilled.told(req.q)), ("page", distilled.told(req.page)), ("per_page", distilled.told(req.per_page))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ticketco.api_match(f) }, { res, mode => distilled.json_body<SearchResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ticketco.api_error(found.id, failure)

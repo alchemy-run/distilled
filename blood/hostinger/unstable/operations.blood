@@ -30,6 +30,7 @@ pub fn activate_managed_app_firewall_on_virtual_machine_v1(req: ActivateManagedA
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/api/managed-apps/v1/virtual-machines/{virtualMachineId}/firewalls/{firewallId}/enable")), ("hostinger.virtual_machine_id", .Str(req.virtual_machine_id.clone()))]
     distilled.set_fact(mut facts, "hostinger.firewall_id", .Int(req.firewall_id))
     let op = described(distilled.Operation { name: "Hostinger.ActivateManagedAppFirewallOnVirtualMachineV1", method: "Hostinger/ActivateManagedAppFirewallOnVirtualMachineV1", system: "hostinger-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("virtualMachineId", distilled.to_value(req.virtual_machine_id)), ("firewallId", distilled.to_value(req.firewall_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => activate_managed_app_firewall_on_virtual_machine_v1_match(f) }, { res, mode => distilled.json_body<ManagedAppsV1ActionActionResource>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -70,6 +71,7 @@ pub fn add_managed_app_firewall_rule_v1(req: AddManagedAppFirewallRuleV1Request)
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/api/managed-apps/v1/virtual-machines/{virtualMachineId}/firewalls/{firewallId}/rules")), ("hostinger.virtual_machine_id", .Str(req.virtual_machine_id.clone()))]
     distilled.set_fact(mut facts, "hostinger.firewall_id", .Int(req.firewall_id))
     let op = described(distilled.Operation { name: "Hostinger.AddManagedAppFirewallRuleV1", method: "Hostinger/AddManagedAppFirewallRuleV1", system: "hostinger-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("virtualMachineId", distilled.to_value(req.virtual_machine_id)), ("firewallId", distilled.to_value(req.firewall_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => add_managed_app_firewall_rule_v1_match(f) }, { res, mode => distilled.json_body<ManagedAppsV1FirewallFirewallResource>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -106,6 +108,7 @@ pub fn add_managed_app_ssh_keys_to_virtual_machine_v1(req: AddManagedAppSSHKeysT
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Hostinger.AddManagedAppSSHKeysToVirtualMachineV1", method: "Hostinger/AddManagedAppSSHKeysToVirtualMachineV1", system: "hostinger-api", attributes: [("url.template", .Str("/api/managed-apps/v1/virtual-machines/{virtualMachineId}/ssh-keys")), ("hostinger.virtual_machine_id", .Str(req.virtual_machine_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("virtualMachineId", distilled.to_value(req.virtual_machine_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => add_managed_app_ssh_keys_to_virtual_machine_v1_match(f) }, { res, mode => distilled.json_body<Vec<ManagedAppsV1SshKeySshKeyResource>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -139,6 +142,7 @@ pub fn create_managed_app_firewall_v1(req: CreateManagedAppFirewallV1Request) ->
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Hostinger.CreateManagedAppFirewallV1", method: "Hostinger/CreateManagedAppFirewallV1", system: "hostinger-api", attributes: [("url.template", .Str("/api/managed-apps/v1/virtual-machines/{virtualMachineId}/firewalls")), ("hostinger.virtual_machine_id", .Str(req.virtual_machine_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("virtualMachineId", distilled.to_value(req.virtual_machine_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_managed_app_firewall_v1_match(f) }, { res, mode => distilled.json_body<ManagedAppsV1FirewallFirewallResource>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -182,6 +186,7 @@ pub fn create_vps_new_project_v1(req: CreateVPSNewProjectV1Request) -> VPSV1Acti
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/api/vps/v1/virtual-machines/{virtualMachineId}/docker"))]
     distilled.set_fact(mut facts, "hostinger.virtual_machine_id", .Int(req.virtual_machine_id))
     let op = described(distilled.Operation { name: "Hostinger.CreateVPSNewProjectV1", method: "Hostinger/CreateVPSNewProjectV1", system: "hostinger-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("virtualMachineId", distilled.to_value(req.virtual_machine_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_vps_new_project_v1_match(f) }, { res, mode => distilled.json_body<VPSV1ActionActionResource>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -213,6 +218,7 @@ pub fn deactivate_managed_app_firewall_on_virtual_machine_v1(req: DeactivateMana
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/api/managed-apps/v1/virtual-machines/{virtualMachineId}/firewalls/{firewallId}/disable")), ("hostinger.virtual_machine_id", .Str(req.virtual_machine_id.clone()))]
     distilled.set_fact(mut facts, "hostinger.firewall_id", .Int(req.firewall_id))
     let op = described(distilled.Operation { name: "Hostinger.DeactivateManagedAppFirewallOnVirtualMachineV1", method: "Hostinger/DeactivateManagedAppFirewallOnVirtualMachineV1", system: "hostinger-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("virtualMachineId", distilled.to_value(req.virtual_machine_id)), ("firewallId", distilled.to_value(req.firewall_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => deactivate_managed_app_firewall_on_virtual_machine_v1_match(f) }, { res, mode => distilled.json_body<ManagedAppsV1ActionActionResource>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -241,6 +247,7 @@ pub fn delete_managed_app_application_v1(req: DeleteManagedAppApplicationV1Reque
     distilled.push_label(mut target, "projectName", req.project_name)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Hostinger.DeleteManagedAppApplicationV1", method: "Hostinger/DeleteManagedAppApplicationV1", system: "hostinger-api", attributes: [("url.template", .Str("/api/managed-apps/v1/virtual-machines/{virtualMachineId}/applications/{projectName}")), ("hostinger.virtual_machine_id", .Str(req.virtual_machine_id.clone())), ("hostinger.project_name", .Str(req.project_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("virtualMachineId", distilled.to_value(req.virtual_machine_id)), ("projectName", distilled.to_value(req.project_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_managed_app_application_v1_match(f) }, { res, mode => distilled.json_body<ManagedAppsV1ActionActionResource>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -267,6 +274,7 @@ pub fn delete_managed_app_virtual_machine_snapshot_v1(req: DeleteManagedAppVirtu
     target.push("/snapshot")
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Hostinger.DeleteManagedAppVirtualMachineSnapshotV1", method: "Hostinger/DeleteManagedAppVirtualMachineSnapshotV1", system: "hostinger-api", attributes: [("url.template", .Str("/api/managed-apps/v1/virtual-machines/{virtualMachineId}/snapshot")), ("hostinger.virtual_machine_id", .Str(req.virtual_machine_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("virtualMachineId", distilled.to_value(req.virtual_machine_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_managed_app_virtual_machine_snapshot_v1_match(f) }, { res, mode => distilled.json_body<ManagedAppsV1ActionActionResource>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -298,6 +306,7 @@ pub fn delete_vps_project_v1(req: DeleteVPSProjectV1Request) -> VPSV1ActionActio
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/api/vps/v1/virtual-machines/{virtualMachineId}/docker/{projectName}/down")), ("hostinger.project_name", .Str(req.project_name.clone()))]
     distilled.set_fact(mut facts, "hostinger.virtual_machine_id", .Int(req.virtual_machine_id))
     let op = described(distilled.Operation { name: "Hostinger.DeleteVPSProjectV1", method: "Hostinger/DeleteVPSProjectV1", system: "hostinger-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("virtualMachineId", distilled.to_value(req.virtual_machine_id)), ("projectName", distilled.to_value(req.project_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_vps_project_v1_match(f) }, { res, mode => distilled.json_body<VPSV1ActionActionResource>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -340,6 +349,7 @@ pub fn deploy_managed_app_application_v1(req: DeployManagedAppApplicationV1Reque
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/api/managed-apps/v1/virtual-machines/{virtualMachineId}/catalog/{catalogApplicationId}/deploy")), ("hostinger.virtual_machine_id", .Str(req.virtual_machine_id.clone()))]
     distilled.set_fact(mut facts, "hostinger.catalog_application_id", .Int(req.catalog_application_id))
     let op = described(distilled.Operation { name: "Hostinger.DeployManagedAppApplicationV1", method: "Hostinger/DeployManagedAppApplicationV1", system: "hostinger-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("virtualMachineId", distilled.to_value(req.virtual_machine_id)), ("catalogApplicationId", distilled.to_value(req.catalog_application_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => deploy_managed_app_application_v1_match(f) }, { res, mode => distilled.json_body<ManagedAppsV1ActionActionResource>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -383,6 +393,7 @@ pub fn edit_managed_app_firewall_rule_v1(req: EditManagedAppFirewallRuleV1Reques
     distilled.set_fact(mut facts, "hostinger.firewall_id", .Int(req.firewall_id))
     distilled.set_fact(mut facts, "hostinger.rule_id", .Int(req.rule_id))
     let op = described(distilled.Operation { name: "Hostinger.EditManagedAppFirewallRuleV1", method: "Hostinger/EditManagedAppFirewallRuleV1", system: "hostinger-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("virtualMachineId", distilled.to_value(req.virtual_machine_id)), ("firewallId", distilled.to_value(req.firewall_id)), ("ruleId", distilled.to_value(req.rule_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => edit_managed_app_firewall_rule_v1_match(f) }, { res, mode => distilled.json_body<ManagedAppsV1FirewallFirewallResource>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -412,6 +423,7 @@ pub fn get_managed_app_action_v1(req: GetManagedAppActionV1Request) -> ManagedAp
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/api/managed-apps/v1/virtual-machines/{virtualMachineId}/actions/{actionId}")), ("hostinger.virtual_machine_id", .Str(req.virtual_machine_id.clone()))]
     distilled.set_fact(mut facts, "hostinger.action_id", .Int(req.action_id))
     let op = described(distilled.Operation { name: "Hostinger.GetManagedAppActionV1", method: "Hostinger/GetManagedAppActionV1", system: "hostinger-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("virtualMachineId", distilled.to_value(req.virtual_machine_id)), ("actionId", distilled.to_value(req.action_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_managed_app_action_v1_match(f) }, { res, mode => distilled.json_body<ManagedAppsV1ActionActionResource>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -441,6 +453,7 @@ pub fn get_managed_app_application_containers_v1(req: GetManagedAppApplicationCo
     target.push("/containers")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Hostinger.GetManagedAppApplicationContainersV1", method: "Hostinger/GetManagedAppApplicationContainersV1", system: "hostinger-api", attributes: [("url.template", .Str("/api/managed-apps/v1/virtual-machines/{virtualMachineId}/applications/{projectName}/containers")), ("hostinger.virtual_machine_id", .Str(req.virtual_machine_id.clone())), ("hostinger.project_name", .Str(req.project_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("virtualMachineId", distilled.to_value(req.virtual_machine_id)), ("projectName", distilled.to_value(req.project_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_managed_app_application_containers_v1_match(f) }, { res, mode => distilled.json_body<Vec<ManagedAppsV1ApplicationContainerResource>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -471,6 +484,7 @@ pub fn get_managed_app_application_logs_v1(req: GetManagedAppApplicationLogsV1Re
     target.push("/logs")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Hostinger.GetManagedAppApplicationLogsV1", method: "Hostinger/GetManagedAppApplicationLogsV1", system: "hostinger-api", attributes: [("url.template", .Str("/api/managed-apps/v1/virtual-machines/{virtualMachineId}/applications/{projectName}/logs")), ("hostinger.virtual_machine_id", .Str(req.virtual_machine_id.clone())), ("hostinger.project_name", .Str(req.project_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("virtualMachineId", distilled.to_value(req.virtual_machine_id)), ("projectName", distilled.to_value(req.project_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_managed_app_application_logs_v1_match(f) }, { res, mode => distilled.json_body<Vec<ManagedAppsV1ApplicationLogResource>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -500,6 +514,7 @@ pub fn get_managed_app_application_settings_v1(req: GetManagedAppApplicationSett
     distilled.push_label(mut target, "projectName", req.project_name)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Hostinger.GetManagedAppApplicationSettingsV1", method: "Hostinger/GetManagedAppApplicationSettingsV1", system: "hostinger-api", attributes: [("url.template", .Str("/api/managed-apps/v1/virtual-machines/{virtualMachineId}/applications/{projectName}")), ("hostinger.virtual_machine_id", .Str(req.virtual_machine_id.clone())), ("hostinger.project_name", .Str(req.project_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("virtualMachineId", distilled.to_value(req.virtual_machine_id)), ("projectName", distilled.to_value(req.project_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_managed_app_application_settings_v1_match(f) }, { res, mode => distilled.json_body<ManagedAppsV1ApplicationApplicationSettingsResource>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -529,6 +544,7 @@ pub fn get_managed_app_catalog_app_v1(req: GetManagedAppCatalogAppV1Request) -> 
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/api/managed-apps/v1/virtual-machines/{virtualMachineId}/catalog/{catalogApplicationId}")), ("hostinger.virtual_machine_id", .Str(req.virtual_machine_id.clone()))]
     distilled.set_fact(mut facts, "hostinger.catalog_application_id", .Int(req.catalog_application_id))
     let op = described(distilled.Operation { name: "Hostinger.GetManagedAppCatalogAppV1", method: "Hostinger/GetManagedAppCatalogAppV1", system: "hostinger-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("virtualMachineId", distilled.to_value(req.virtual_machine_id)), ("catalogApplicationId", distilled.to_value(req.catalog_application_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_managed_app_catalog_app_v1_match(f) }, { res, mode => distilled.json_body<ManagedAppsV1CatalogCatalogApplicationDetailsResource>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -557,6 +573,7 @@ pub fn get_managed_app_virtual_machine_metrics_v1(req: GetManagedAppVirtualMachi
     distilled.push_query(mut target, "period", req.period.to_str())
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Hostinger.GetManagedAppVirtualMachineMetricsV1", method: "Hostinger/GetManagedAppVirtualMachineMetricsV1", system: "hostinger-api", attributes: [("url.template", .Str("/api/managed-apps/v1/virtual-machines/{virtualMachineId}/metrics")), ("hostinger.virtual_machine_id", .Str(req.virtual_machine_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("virtualMachineId", distilled.to_value(req.virtual_machine_id)), ("period", distilled.to_value(req.period))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_managed_app_virtual_machine_metrics_v1_match(f) }, { res, mode => distilled.json_body<ManagedAppsV1MetricsMetricsResource>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -584,6 +601,7 @@ pub fn get_managed_app_virtual_machine_snapshot_v1(req: GetManagedAppVirtualMach
     target.push("/snapshot")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Hostinger.GetManagedAppVirtualMachineSnapshotV1", method: "Hostinger/GetManagedAppVirtualMachineSnapshotV1", system: "hostinger-api", attributes: [("url.template", .Str("/api/managed-apps/v1/virtual-machines/{virtualMachineId}/snapshot")), ("hostinger.virtual_machine_id", .Str(req.virtual_machine_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("virtualMachineId", distilled.to_value(req.virtual_machine_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_managed_app_virtual_machine_snapshot_v1_match(f) }, { res, mode => distilled.json_body<ManagedAppsV1SnapshotSnapshotResource>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -608,6 +626,7 @@ pub fn get_managed_app_virtual_machine_v1(req: GetManagedAppVirtualMachineV1Requ
     distilled.push_label(mut target, "virtualMachineId", req.virtual_machine_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Hostinger.GetManagedAppVirtualMachineV1", method: "Hostinger/GetManagedAppVirtualMachineV1", system: "hostinger-api", attributes: [("url.template", .Str("/api/managed-apps/v1/virtual-machines/{virtualMachineId}")), ("hostinger.virtual_machine_id", .Str(req.virtual_machine_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("virtualMachineId", distilled.to_value(req.virtual_machine_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_managed_app_virtual_machine_v1_match(f) }, { res, mode => distilled.json_body<ManagedAppsV1VirtualMachineVirtualMachineResource>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -639,6 +658,7 @@ pub fn get_vps_project_containers_v1(req: GetVPSProjectContainersV1Request) -> V
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/api/vps/v1/virtual-machines/{virtualMachineId}/docker/{projectName}/containers")), ("hostinger.project_name", .Str(req.project_name.clone()))]
     distilled.set_fact(mut facts, "hostinger.virtual_machine_id", .Int(req.virtual_machine_id))
     let op = described(distilled.Operation { name: "Hostinger.GetVPSProjectContainersV1", method: "Hostinger/GetVPSProjectContainersV1", system: "hostinger-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("virtualMachineId", distilled.to_value(req.virtual_machine_id)), ("projectName", distilled.to_value(req.project_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_vps_project_containers_v1_match(f) }, { res, mode => distilled.json_body<Vec<VPSV1DockerManagerContainerResource>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -669,6 +689,7 @@ pub fn get_vps_project_contents_v1(req: GetVPSProjectContentsV1Request) -> VPSV1
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/api/vps/v1/virtual-machines/{virtualMachineId}/docker/{projectName}")), ("hostinger.project_name", .Str(req.project_name.clone()))]
     distilled.set_fact(mut facts, "hostinger.virtual_machine_id", .Int(req.virtual_machine_id))
     let op = described(distilled.Operation { name: "Hostinger.GetVPSProjectContentsV1", method: "Hostinger/GetVPSProjectContentsV1", system: "hostinger-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("virtualMachineId", distilled.to_value(req.virtual_machine_id)), ("projectName", distilled.to_value(req.project_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_vps_project_contents_v1_match(f) }, { res, mode => distilled.json_body<VPSV1DockerManagerContentResource>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -701,6 +722,7 @@ pub fn get_vps_project_logs_v1(req: GetVPSProjectLogsV1Request) -> Vec<VPSV1Dock
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/api/vps/v1/virtual-machines/{virtualMachineId}/docker/{projectName}/logs")), ("hostinger.project_name", .Str(req.project_name.clone()))]
     distilled.set_fact(mut facts, "hostinger.virtual_machine_id", .Int(req.virtual_machine_id))
     let op = described(distilled.Operation { name: "Hostinger.GetVPSProjectLogsV1", method: "Hostinger/GetVPSProjectLogsV1", system: "hostinger-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("virtualMachineId", distilled.to_value(req.virtual_machine_id)), ("projectName", distilled.to_value(req.project_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_vps_project_logs_v1_match(f) }, { res, mode => distilled.json_body<Vec<VPSV1DockerManagerLogsResource>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -730,6 +752,7 @@ pub fn list_managed_app_actions_v1(req: ListManagedAppActionsV1Request) -> ListM
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Hostinger.ListManagedAppActionsV1", method: "Hostinger/ListManagedAppActionsV1", system: "hostinger-api", attributes: [("url.template", .Str("/api/managed-apps/v1/virtual-machines/{virtualMachineId}/actions")), ("hostinger.virtual_machine_id", .Str(req.virtual_machine_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("virtualMachineId", distilled.to_value(req.virtual_machine_id)), ("page", distilled.told(req.page))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_managed_app_actions_v1_match(f) }, { res, mode => distilled.json_body<ListManagedAppActionsV1Response>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -756,6 +779,7 @@ pub fn list_managed_app_applications_v1(req: ListManagedAppApplicationsV1Request
     target.push("/applications")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Hostinger.ListManagedAppApplicationsV1", method: "Hostinger/ListManagedAppApplicationsV1", system: "hostinger-api", attributes: [("url.template", .Str("/api/managed-apps/v1/virtual-machines/{virtualMachineId}/applications")), ("hostinger.virtual_machine_id", .Str(req.virtual_machine_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("virtualMachineId", distilled.to_value(req.virtual_machine_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_managed_app_applications_v1_match(f) }, { res, mode => distilled.json_body<Vec<ManagedAppsV1ApplicationApplicationResource>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -782,6 +806,7 @@ pub fn list_managed_app_catalog_apps_v1(req: ListManagedAppCatalogAppsV1Request)
     target.push("/catalog")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Hostinger.ListManagedAppCatalogAppsV1", method: "Hostinger/ListManagedAppCatalogAppsV1", system: "hostinger-api", attributes: [("url.template", .Str("/api/managed-apps/v1/virtual-machines/{virtualMachineId}/catalog")), ("hostinger.virtual_machine_id", .Str(req.virtual_machine_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("virtualMachineId", distilled.to_value(req.virtual_machine_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_managed_app_catalog_apps_v1_match(f) }, { res, mode => distilled.json_body<Vec<ManagedAppsV1CatalogCatalogApplicationResource>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -801,6 +826,7 @@ pub fn list_managed_app_data_centers_v1(req: ListManagedAppDataCentersV1Request)
     let target: str = "/api/managed-apps/v1/data-centers"
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Hostinger.ListManagedAppDataCentersV1", method: "Hostinger/ListManagedAppDataCentersV1", system: "hostinger-api", attributes: [("url.template", .Str("/api/managed-apps/v1/data-centers"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => hostinger.api_match(f) }, { res, mode => distilled.json_body<Vec<ManagedAppsV1DataCenterDataCenterResource>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail hostinger.api_error(found.id, failure)
@@ -824,6 +850,7 @@ pub fn list_managed_app_firewalls_v1(req: ListManagedAppFirewallsV1Request) -> V
     target.push("/firewalls")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Hostinger.ListManagedAppFirewallsV1", method: "Hostinger/ListManagedAppFirewallsV1", system: "hostinger-api", attributes: [("url.template", .Str("/api/managed-apps/v1/virtual-machines/{virtualMachineId}/firewalls")), ("hostinger.virtual_machine_id", .Str(req.virtual_machine_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("virtualMachineId", distilled.to_value(req.virtual_machine_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_managed_app_firewalls_v1_match(f) }, { res, mode => distilled.json_body<Vec<ManagedAppsV1FirewallFirewallResource>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -850,6 +877,7 @@ pub fn list_managed_app_ssh_keys_on_virtual_machine_v1(req: ListManagedAppSSHKey
     target.push("/ssh-keys")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Hostinger.ListManagedAppSSHKeysOnVirtualMachineV1", method: "Hostinger/ListManagedAppSSHKeysOnVirtualMachineV1", system: "hostinger-api", attributes: [("url.template", .Str("/api/managed-apps/v1/virtual-machines/{virtualMachineId}/ssh-keys")), ("hostinger.virtual_machine_id", .Str(req.virtual_machine_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("virtualMachineId", distilled.to_value(req.virtual_machine_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_managed_app_ssh_keys_on_virtual_machine_v1_match(f) }, { res, mode => distilled.json_body<Vec<ManagedAppsV1SshKeySshKeyResource>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -880,6 +908,7 @@ pub fn list_managed_app_virtual_machine_backups_v1(req: ListManagedAppVirtualMac
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Hostinger.ListManagedAppVirtualMachineBackupsV1", method: "Hostinger/ListManagedAppVirtualMachineBackupsV1", system: "hostinger-api", attributes: [("url.template", .Str("/api/managed-apps/v1/virtual-machines/{virtualMachineId}/backups")), ("hostinger.virtual_machine_id", .Str(req.virtual_machine_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("virtualMachineId", distilled.to_value(req.virtual_machine_id)), ("type", distilled.told(req.r#type))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_managed_app_virtual_machine_backups_v1_match(f) }, { res, mode => distilled.json_body<Vec<ManagedAppsV1BackupBackupResource>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -901,6 +930,7 @@ pub fn list_managed_app_virtual_machines_v1(req: ListManagedAppVirtualMachinesV1
     let target: str = "/api/managed-apps/v1/virtual-machines"
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Hostinger.ListManagedAppVirtualMachinesV1", method: "Hostinger/ListManagedAppVirtualMachinesV1", system: "hostinger-api", attributes: [("url.template", .Str("/api/managed-apps/v1/virtual-machines"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => hostinger.api_match(f) }, { res, mode => distilled.json_body<Vec<ManagedAppsV1VirtualMachineVirtualMachineResource>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail hostinger.api_error(found.id, failure)
@@ -923,6 +953,7 @@ pub fn managed_apps_power_on_virtual_machine_v1(req: ManagedAppsPowerOnVirtualMa
     target.push("/start")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Hostinger.ManagedAppsPowerOnVirtualMachineV1", method: "Hostinger/ManagedAppsPowerOnVirtualMachineV1", system: "hostinger-api", attributes: [("url.template", .Str("/api/managed-apps/v1/virtual-machines/{virtualMachineId}/start")), ("hostinger.virtual_machine_id", .Str(req.virtual_machine_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("virtualMachineId", distilled.to_value(req.virtual_machine_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => managed_apps_power_on_virtual_machine_v1_match(f) }, { res, mode => distilled.json_body<ManagedAppsV1ActionActionResource>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -962,6 +993,7 @@ pub fn managed_apps_save_application_settings_v1(req: ManagedAppsSaveApplication
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Hostinger.ManagedAppsSaveApplicationSettingsV1", method: "Hostinger/ManagedAppsSaveApplicationSettingsV1", system: "hostinger-api", attributes: [("url.template", .Str("/api/managed-apps/v1/virtual-machines/{virtualMachineId}/applications/{projectName}/deploy")), ("hostinger.virtual_machine_id", .Str(req.virtual_machine_id.clone())), ("hostinger.project_name", .Str(req.project_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("virtualMachineId", distilled.to_value(req.virtual_machine_id)), ("projectName", distilled.to_value(req.project_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => managed_apps_save_application_settings_v1_match(f) }, { res, mode => distilled.json_body<ManagedAppsV1ActionActionResource>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1003,6 +1035,7 @@ pub fn managed_apps_setup_virtual_machine_v1(req: ManagedAppsSetupVirtualMachine
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Hostinger.ManagedAppsSetupVirtualMachineV1", method: "Hostinger/ManagedAppsSetupVirtualMachineV1", system: "hostinger-api", attributes: [("url.template", .Str("/api/managed-apps/v1/virtual-machines/{virtualMachineId}/setup")), ("hostinger.virtual_machine_id", .Str(req.virtual_machine_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("virtualMachineId", distilled.to_value(req.virtual_machine_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => managed_apps_setup_virtual_machine_v1_match(f) }, { res, mode => distilled.json_body<ManagedAppsV1ActionActionResource>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1031,6 +1064,7 @@ pub fn managed_apps_take_virtual_machine_snapshot_v1(req: ManagedAppsTakeVirtual
     target.push("/snapshot")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Hostinger.ManagedAppsTakeVirtualMachineSnapshotV1", method: "Hostinger/ManagedAppsTakeVirtualMachineSnapshotV1", system: "hostinger-api", attributes: [("url.template", .Str("/api/managed-apps/v1/virtual-machines/{virtualMachineId}/snapshot")), ("hostinger.virtual_machine_id", .Str(req.virtual_machine_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("virtualMachineId", distilled.to_value(req.virtual_machine_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => managed_apps_take_virtual_machine_snapshot_v1_match(f) }, { res, mode => distilled.json_body<ManagedAppsV1ActionActionResource>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1074,6 +1108,7 @@ pub fn recreate_managed_app_virtual_machine_in_another_data_center_v1(req: Recre
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Hostinger.RecreateManagedAppVirtualMachineInAnotherDataCenterV1", method: "Hostinger/RecreateManagedAppVirtualMachineInAnotherDataCenterV1", system: "hostinger-api", attributes: [("url.template", .Str("/api/managed-apps/v1/virtual-machines/{virtualMachineId}/move")), ("hostinger.virtual_machine_id", .Str(req.virtual_machine_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("virtualMachineId", distilled.to_value(req.virtual_machine_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => recreate_managed_app_virtual_machine_in_another_data_center_v1_match(f) }, { res, mode => distilled.json_body<ManagedAppsV1ActionActionResource>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1112,6 +1147,7 @@ pub fn recreate_managed_app_virtual_machine_with_application_v1(req: RecreateMan
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Hostinger.RecreateManagedAppVirtualMachineWithApplicationV1", method: "Hostinger/RecreateManagedAppVirtualMachineWithApplicationV1", system: "hostinger-api", attributes: [("url.template", .Str("/api/managed-apps/v1/virtual-machines/{virtualMachineId}/recreate")), ("hostinger.virtual_machine_id", .Str(req.virtual_machine_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("virtualMachineId", distilled.to_value(req.virtual_machine_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => recreate_managed_app_virtual_machine_with_application_v1_match(f) }, { res, mode => distilled.json_body<ManagedAppsV1ActionActionResource>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1145,6 +1181,7 @@ pub fn remove_managed_app_firewall_rule_v1(req: RemoveManagedAppFirewallRuleV1Re
     distilled.set_fact(mut facts, "hostinger.firewall_id", .Int(req.firewall_id))
     distilled.set_fact(mut facts, "hostinger.rule_id", .Int(req.rule_id))
     let op = described(distilled.Operation { name: "Hostinger.RemoveManagedAppFirewallRuleV1", method: "Hostinger/RemoveManagedAppFirewallRuleV1", system: "hostinger-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("virtualMachineId", distilled.to_value(req.virtual_machine_id)), ("firewallId", distilled.to_value(req.firewall_id)), ("ruleId", distilled.to_value(req.rule_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => remove_managed_app_firewall_rule_v1_match(f) }, { res, mode => distilled.json_body<ManagedAppsV1FirewallFirewallResource>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1176,6 +1213,7 @@ pub fn remove_managed_app_firewall_v1(req: RemoveManagedAppFirewallV1Request) ->
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/api/managed-apps/v1/virtual-machines/{virtualMachineId}/firewalls/{firewallId}")), ("hostinger.virtual_machine_id", .Str(req.virtual_machine_id.clone()))]
     distilled.set_fact(mut facts, "hostinger.firewall_id", .Int(req.firewall_id))
     let op = described(distilled.Operation { name: "Hostinger.RemoveManagedAppFirewallV1", method: "Hostinger/RemoveManagedAppFirewallV1", system: "hostinger-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("virtualMachineId", distilled.to_value(req.virtual_machine_id)), ("firewallId", distilled.to_value(req.firewall_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => remove_managed_app_firewall_v1_match(f) }, { res, mode => distilled.json_body<ManagedAppsV1ActionActionResource>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1210,6 +1248,7 @@ pub fn remove_managed_app_ssh_keys_from_virtual_machine_v1(req: RemoveManagedApp
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Delete, target, body: content }
     let op = described(distilled.Operation { name: "Hostinger.RemoveManagedAppSSHKeysFromVirtualMachineV1", method: "Hostinger/RemoveManagedAppSSHKeysFromVirtualMachineV1", system: "hostinger-api", attributes: [("url.template", .Str("/api/managed-apps/v1/virtual-machines/{virtualMachineId}/ssh-keys")), ("hostinger.virtual_machine_id", .Str(req.virtual_machine_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("virtualMachineId", distilled.to_value(req.virtual_machine_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => remove_managed_app_ssh_keys_from_virtual_machine_v1_match(f) }, { res, mode => distilled.json_body<Vec<ManagedAppsV1SshKeySshKeyResource>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1245,6 +1284,7 @@ pub fn rename_managed_app_firewall_v1(req: RenameManagedAppFirewallV1Request) ->
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/api/managed-apps/v1/virtual-machines/{virtualMachineId}/firewalls/{firewallId}")), ("hostinger.virtual_machine_id", .Str(req.virtual_machine_id.clone()))]
     distilled.set_fact(mut facts, "hostinger.firewall_id", .Int(req.firewall_id))
     let op = described(distilled.Operation { name: "Hostinger.RenameManagedAppFirewallV1", method: "Hostinger/RenameManagedAppFirewallV1", system: "hostinger-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("virtualMachineId", distilled.to_value(req.virtual_machine_id)), ("firewallId", distilled.to_value(req.firewall_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => rename_managed_app_firewall_v1_match(f) }, { res, mode => distilled.json_body<ManagedAppsV1FirewallFirewallResource>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1276,6 +1316,7 @@ pub fn restart_managed_app_application_v1(req: RestartManagedAppApplicationV1Req
     target.push("/restart")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Hostinger.RestartManagedAppApplicationV1", method: "Hostinger/RestartManagedAppApplicationV1", system: "hostinger-api", attributes: [("url.template", .Str("/api/managed-apps/v1/virtual-machines/{virtualMachineId}/applications/{projectName}/restart")), ("hostinger.virtual_machine_id", .Str(req.virtual_machine_id.clone())), ("hostinger.project_name", .Str(req.project_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("virtualMachineId", distilled.to_value(req.virtual_machine_id)), ("projectName", distilled.to_value(req.project_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => restart_managed_app_application_v1_match(f) }, { res, mode => distilled.json_body<ManagedAppsV1ActionActionResource>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1303,6 +1344,7 @@ pub fn restart_managed_app_virtual_machine_without_shutdown_v1(req: RestartManag
     target.push("/restart")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Hostinger.RestartManagedAppVirtualMachineWithoutShutdownV1", method: "Hostinger/RestartManagedAppVirtualMachineWithoutShutdownV1", system: "hostinger-api", attributes: [("url.template", .Str("/api/managed-apps/v1/virtual-machines/{virtualMachineId}/restart")), ("hostinger.virtual_machine_id", .Str(req.virtual_machine_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("virtualMachineId", distilled.to_value(req.virtual_machine_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => restart_managed_app_virtual_machine_without_shutdown_v1_match(f) }, { res, mode => distilled.json_body<ManagedAppsV1ActionActionResource>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1334,6 +1376,7 @@ pub fn restart_vps_project_v1(req: RestartVPSProjectV1Request) -> VPSV1ActionAct
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/api/vps/v1/virtual-machines/{virtualMachineId}/docker/{projectName}/restart")), ("hostinger.project_name", .Str(req.project_name.clone()))]
     distilled.set_fact(mut facts, "hostinger.virtual_machine_id", .Int(req.virtual_machine_id))
     let op = described(distilled.Operation { name: "Hostinger.RestartVPSProjectV1", method: "Hostinger/RestartVPSProjectV1", system: "hostinger-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("virtualMachineId", distilled.to_value(req.virtual_machine_id)), ("projectName", distilled.to_value(req.project_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => restart_vps_project_v1_match(f) }, { res, mode => distilled.json_body<VPSV1ActionActionResource>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1368,6 +1411,7 @@ pub fn restore_managed_app_virtual_machine_backup_v1(req: RestoreManagedAppVirtu
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/api/managed-apps/v1/virtual-machines/{virtualMachineId}/backups/{backupId}/restore")), ("hostinger.virtual_machine_id", .Str(req.virtual_machine_id.clone()))]
     distilled.set_fact(mut facts, "hostinger.backup_id", .Int(req.backup_id))
     let op = described(distilled.Operation { name: "Hostinger.RestoreManagedAppVirtualMachineBackupV1", method: "Hostinger/RestoreManagedAppVirtualMachineBackupV1", system: "hostinger-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("virtualMachineId", distilled.to_value(req.virtual_machine_id)), ("backupId", distilled.to_value(req.backup_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => restore_managed_app_virtual_machine_backup_v1_match(f) }, { res, mode => distilled.json_body<ManagedAppsV1ActionActionResource>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1395,6 +1439,7 @@ pub fn restore_managed_app_virtual_machine_snapshot_v1(req: RestoreManagedAppVir
     target.push("/snapshot/restore")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Hostinger.RestoreManagedAppVirtualMachineSnapshotV1", method: "Hostinger/RestoreManagedAppVirtualMachineSnapshotV1", system: "hostinger-api", attributes: [("url.template", .Str("/api/managed-apps/v1/virtual-machines/{virtualMachineId}/snapshot/restore")), ("hostinger.virtual_machine_id", .Str(req.virtual_machine_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("virtualMachineId", distilled.to_value(req.virtual_machine_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => restore_managed_app_virtual_machine_snapshot_v1_match(f) }, { res, mode => distilled.json_body<ManagedAppsV1ActionActionResource>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1440,6 +1485,7 @@ pub fn run_managed_app_application_action_v1(req: RunManagedAppApplicationAction
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Hostinger.RunManagedAppApplicationActionV1", method: "Hostinger/RunManagedAppApplicationActionV1", system: "hostinger-api", attributes: [("url.template", .Str("/api/managed-apps/v1/virtual-machines/{virtualMachineId}/applications/{projectName}/actions/{applicationAction}")), ("hostinger.virtual_machine_id", .Str(req.virtual_machine_id.clone())), ("hostinger.project_name", .Str(req.project_name.clone())), ("hostinger.application_action", .Str(req.application_action.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("virtualMachineId", distilled.to_value(req.virtual_machine_id)), ("projectName", distilled.to_value(req.project_name)), ("applicationAction", distilled.to_value(req.application_action))], [], [], []) }
     match move distilled.execute(op, to, call, { f => run_managed_app_application_action_v1_match(f) }, { res, mode => distilled.json_body<Map<str, std.json.Value>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1475,6 +1521,7 @@ pub fn set_managed_app_virtual_machine_root_password_v1(req: SetManagedAppVirtua
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Hostinger.SetManagedAppVirtualMachineRootPasswordV1", method: "Hostinger/SetManagedAppVirtualMachineRootPasswordV1", system: "hostinger-api", attributes: [("url.template", .Str("/api/managed-apps/v1/virtual-machines/{virtualMachineId}/root-password")), ("hostinger.virtual_machine_id", .Str(req.virtual_machine_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("virtualMachineId", distilled.to_value(req.virtual_machine_id))], ["password"], [], []) }
     match move distilled.execute(op, to, call, { f => set_managed_app_virtual_machine_root_password_v1_match(f) }, { res, mode => distilled.json_body<ManagedAppsV1ActionActionResource>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1504,6 +1551,7 @@ pub fn start_managed_app_application_v1(req: StartManagedAppApplicationV1Request
     target.push("/start")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Hostinger.StartManagedAppApplicationV1", method: "Hostinger/StartManagedAppApplicationV1", system: "hostinger-api", attributes: [("url.template", .Str("/api/managed-apps/v1/virtual-machines/{virtualMachineId}/applications/{projectName}/start")), ("hostinger.virtual_machine_id", .Str(req.virtual_machine_id.clone())), ("hostinger.project_name", .Str(req.project_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("virtualMachineId", distilled.to_value(req.virtual_machine_id)), ("projectName", distilled.to_value(req.project_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => start_managed_app_application_v1_match(f) }, { res, mode => distilled.json_body<ManagedAppsV1ActionActionResource>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1535,6 +1583,7 @@ pub fn start_vps_project_v1(req: StartVPSProjectV1Request) -> VPSV1ActionActionR
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/api/vps/v1/virtual-machines/{virtualMachineId}/docker/{projectName}/start")), ("hostinger.project_name", .Str(req.project_name.clone()))]
     distilled.set_fact(mut facts, "hostinger.virtual_machine_id", .Int(req.virtual_machine_id))
     let op = described(distilled.Operation { name: "Hostinger.StartVPSProjectV1", method: "Hostinger/StartVPSProjectV1", system: "hostinger-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("virtualMachineId", distilled.to_value(req.virtual_machine_id)), ("projectName", distilled.to_value(req.project_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => start_vps_project_v1_match(f) }, { res, mode => distilled.json_body<VPSV1ActionActionResource>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1564,6 +1613,7 @@ pub fn stop_managed_app_application_v1(req: StopManagedAppApplicationV1Request) 
     target.push("/stop")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Hostinger.StopManagedAppApplicationV1", method: "Hostinger/StopManagedAppApplicationV1", system: "hostinger-api", attributes: [("url.template", .Str("/api/managed-apps/v1/virtual-machines/{virtualMachineId}/applications/{projectName}/stop")), ("hostinger.virtual_machine_id", .Str(req.virtual_machine_id.clone())), ("hostinger.project_name", .Str(req.project_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("virtualMachineId", distilled.to_value(req.virtual_machine_id)), ("projectName", distilled.to_value(req.project_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => stop_managed_app_application_v1_match(f) }, { res, mode => distilled.json_body<ManagedAppsV1ActionActionResource>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1595,6 +1645,7 @@ pub fn stop_vps_project_v1(req: StopVPSProjectV1Request) -> VPSV1ActionActionRes
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/api/vps/v1/virtual-machines/{virtualMachineId}/docker/{projectName}/stop")), ("hostinger.project_name", .Str(req.project_name.clone()))]
     distilled.set_fact(mut facts, "hostinger.virtual_machine_id", .Int(req.virtual_machine_id))
     let op = described(distilled.Operation { name: "Hostinger.StopVPSProjectV1", method: "Hostinger/StopVPSProjectV1", system: "hostinger-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("virtualMachineId", distilled.to_value(req.virtual_machine_id)), ("projectName", distilled.to_value(req.project_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => stop_vps_project_v1_match(f) }, { res, mode => distilled.json_body<VPSV1ActionActionResource>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1621,6 +1672,7 @@ pub fn sync_managed_app_firewalls_v1(req: SyncManagedAppFirewallsV1Request) -> M
     target.push("/firewalls/sync")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Hostinger.SyncManagedAppFirewallsV1", method: "Hostinger/SyncManagedAppFirewallsV1", system: "hostinger-api", attributes: [("url.template", .Str("/api/managed-apps/v1/virtual-machines/{virtualMachineId}/firewalls/sync")), ("hostinger.virtual_machine_id", .Str(req.virtual_machine_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("virtualMachineId", distilled.to_value(req.virtual_machine_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => sync_managed_app_firewalls_v1_match(f) }, { res, mode => distilled.json_body<ManagedAppsV1ActionActionResource>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1649,6 +1701,7 @@ pub fn update_managed_app_application_v1(req: UpdateManagedAppApplicationV1Reque
     target.push("/update")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Hostinger.UpdateManagedAppApplicationV1", method: "Hostinger/UpdateManagedAppApplicationV1", system: "hostinger-api", attributes: [("url.template", .Str("/api/managed-apps/v1/virtual-machines/{virtualMachineId}/applications/{projectName}/update")), ("hostinger.virtual_machine_id", .Str(req.virtual_machine_id.clone())), ("hostinger.project_name", .Str(req.project_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("virtualMachineId", distilled.to_value(req.virtual_machine_id)), ("projectName", distilled.to_value(req.project_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_managed_app_application_v1_match(f) }, { res, mode => distilled.json_body<ManagedAppsV1ActionActionResource>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1680,6 +1733,7 @@ pub fn update_vps_project_v1(req: UpdateVPSProjectV1Request) -> VPSV1ActionActio
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/api/vps/v1/virtual-machines/{virtualMachineId}/docker/{projectName}/update")), ("hostinger.project_name", .Str(req.project_name.clone()))]
     distilled.set_fact(mut facts, "hostinger.virtual_machine_id", .Int(req.virtual_machine_id))
     let op = described(distilled.Operation { name: "Hostinger.UpdateVPSProjectV1", method: "Hostinger/UpdateVPSProjectV1", system: "hostinger-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("virtualMachineId", distilled.to_value(req.virtual_machine_id)), ("projectName", distilled.to_value(req.project_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_vps_project_v1_match(f) }, { res, mode => distilled.json_body<VPSV1ActionActionResource>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1711,6 +1765,7 @@ pub fn vps_get_project_list_v1(req: VPSGetProjectListV1Request) -> Vec<VPSV1Dock
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/api/vps/v1/virtual-machines/{virtualMachineId}/docker"))]
     distilled.set_fact(mut facts, "hostinger.virtual_machine_id", .Int(req.virtual_machine_id))
     let op = described(distilled.Operation { name: "Hostinger.VPSGetProjectListV1", method: "Hostinger/VPSGetProjectListV1", system: "hostinger-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("virtualMachineId", distilled.to_value(req.virtual_machine_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => vps_get_project_list_v1_match(f) }, { res, mode => distilled.json_body<Vec<VPSV1DockerManagerProjectResource>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

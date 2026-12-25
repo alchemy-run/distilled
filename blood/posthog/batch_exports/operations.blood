@@ -41,6 +41,7 @@ pub fn batch_exports_backfills_cancel_create(req: BatchExportsBackfillsCancelCre
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "PostHog.BatchExportsBackfillsCancelCreate", method: "BatchExports/BatchExportsBackfillsCancelCreate", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/batch_exports/{batch_export_id}/backfills/{id}/cancel/")), ("posthog.project_id", .Str(req.project_id.clone())), ("posthog.batch_export_id", .Str(req.batch_export_id.clone())), ("posthog.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("batch_export_id", distilled.to_value(req.batch_export_id)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => batch_exports_backfills_cancel_create_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -69,6 +70,7 @@ pub fn batch_exports_destroy(req: BatchExportsDestroyRequest) -> ()
     target.push("/")
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "PostHog.BatchExportsDestroy", method: "BatchExports/BatchExportsDestroy", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/batch_exports/{id}/")), ("posthog.project_id", .Str(req.project_id.clone())), ("posthog.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => batch_exports_destroy_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -117,6 +119,7 @@ pub fn batch_exports_runs_cancel_create(req: BatchExportsRunsCancelCreateRequest
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "PostHog.BatchExportsRunsCancelCreate", method: "BatchExports/BatchExportsRunsCancelCreate", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/batch_exports/{batch_export_id}/runs/{id}/cancel/")), ("posthog.project_id", .Str(req.project_id.clone())), ("posthog.batch_export_id", .Str(req.batch_export_id.clone())), ("posthog.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("batch_export_id", distilled.to_value(req.batch_export_id)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => batch_exports_runs_cancel_create_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -167,6 +170,7 @@ pub fn batch_exports_runs_retry_create(req: BatchExportsRunsRetryCreateRequest) 
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "PostHog.BatchExportsRunsRetryCreate", method: "BatchExports/BatchExportsRunsRetryCreate", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/batch_exports/{batch_export_id}/runs/{id}/retry/")), ("posthog.project_id", .Str(req.project_id.clone())), ("posthog.batch_export_id", .Str(req.batch_export_id.clone())), ("posthog.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("batch_export_id", distilled.to_value(req.batch_export_id)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => batch_exports_runs_retry_create_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -203,6 +207,7 @@ pub fn batch_exports_unpause_create(req: BatchExportsUnpauseCreateRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "PostHog.BatchExportsUnpauseCreate", method: "BatchExports/BatchExportsUnpauseCreate", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/batch_exports/{id}/unpause/")), ("posthog.project_id", .Str(req.project_id.clone())), ("posthog.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => batch_exports_unpause_create_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -249,6 +254,7 @@ pub fn create_batch_export(req: CreateBatchExportRequest) -> BatchExportOutput
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "PostHog.CreateBatchExport", method: "BatchExports/CreateBatchExport", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/batch_exports/")), ("posthog.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_batch_export_match(f) }, { res, mode => distilled.json_body<BatchExportOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -292,6 +298,7 @@ pub fn create_batch_exports_backfill(req: CreateBatchExportsBackfillRequest) -> 
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "PostHog.CreateBatchExportsBackfill", method: "BatchExports/CreateBatchExportsBackfill", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/batch_exports/{batch_export_id}/backfills/")), ("posthog.project_id", .Str(req.project_id.clone())), ("posthog.batch_export_id", .Str(req.batch_export_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("batch_export_id", distilled.to_value(req.batch_export_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_batch_exports_backfill_match(f) }, { res, mode => distilled.json_body<BatchExportBackfill>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -322,6 +329,7 @@ pub fn create_batch_exports_pause(req: CreateBatchExportsPauseRequest) -> ()
     target.push("/pause/")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "PostHog.CreateBatchExportsPause", method: "BatchExports/CreateBatchExportsPause", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/batch_exports/{id}/pause/")), ("posthog.project_id", .Str(req.project_id.clone())), ("posthog.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_batch_exports_pause_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -373,6 +381,7 @@ pub fn create_batch_exports_run_test_step(req: CreateBatchExportsRunTestStepRequ
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "PostHog.CreateBatchExportsRunTestStep", method: "BatchExports/CreateBatchExportsRunTestStep", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/batch_exports/{id}/run_test_step/")), ("posthog.project_id", .Str(req.project_id.clone())), ("posthog.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_batch_exports_run_test_step_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -422,6 +431,7 @@ pub fn create_batch_exports_run_test_step_new(req: CreateBatchExportsRunTestStep
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "PostHog.CreateBatchExportsRunTestStepNew", method: "BatchExports/CreateBatchExportsRunTestStepNew", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/batch_exports/run_test_step_new/")), ("posthog.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_batch_exports_run_test_step_new_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -445,6 +455,7 @@ pub fn file_download_batch_exports_cancel_create(req: FileDownloadBatchExportsCa
     target.push("/cancel/")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "PostHog.FileDownloadBatchExportsCancelCreate", method: "BatchExports/FileDownloadBatchExportsCancelCreate", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/file_download_batch_exports/{id}/cancel/")), ("posthog.project_id", .Str(req.project_id.clone())), ("posthog.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -477,6 +488,7 @@ pub fn file_download_batch_exports_count_rows_create(req: FileDownloadBatchExpor
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "PostHog.FileDownloadBatchExportsCountRowsCreate", method: "BatchExports/FileDownloadBatchExportsCountRowsCreate", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/file_download_batch_exports/count_rows/")), ("posthog.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => file_download_batch_exports_count_rows_create_match(f) }, { res, mode => distilled.json_body<FileDownloadCountRowsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -502,6 +514,7 @@ pub fn file_download_batch_exports_create(req: FileDownloadBatchExportsCreateReq
     let content = if data.len() == 0 { http.ClientBody.Json { data: "{}" } } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "PostHog.FileDownloadBatchExportsCreate", method: "BatchExports/FileDownloadBatchExportsCreate", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/file_download_batch_exports/")), ("posthog.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -524,6 +537,7 @@ pub fn file_download_batch_exports_download_retrieve(req: FileDownloadBatchExpor
     target.push("/download/")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "PostHog.FileDownloadBatchExportsDownloadRetrieve", method: "BatchExports/FileDownloadBatchExportsDownloadRetrieve", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/file_download_batch_exports/{id}/download/")), ("posthog.project_id", .Str(req.project_id.clone())), ("posthog.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -545,6 +559,7 @@ pub fn file_download_batch_exports_list(req: FileDownloadBatchExportsListRequest
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "PostHog.FileDownloadBatchExportsList", method: "BatchExports/FileDownloadBatchExportsList", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/file_download_batch_exports/")), ("posthog.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("limit", distilled.told(req.limit)), ("offset", distilled.told(req.offset))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { res, mode => distilled.json_body<PaginatedListOutputList>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -583,6 +598,7 @@ pub fn file_download_batch_exports_logs_retrieve(req: FileDownloadBatchExportsLo
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "PostHog.FileDownloadBatchExportsLogsRetrieve", method: "BatchExports/FileDownloadBatchExportsLogsRetrieve", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/file_download_batch_exports/{id}/logs/")), ("posthog.project_id", .Str(req.project_id.clone())), ("posthog.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("id", distilled.to_value(req.id)), ("after", distilled.told(req.after)), ("before", distilled.told(req.before)), ("instance_id", distilled.told(req.instance_id)), ("level", distilled.told(req.level)), ("limit", distilled.told(req.limit)), ("offset", distilled.told(req.offset)), ("search", distilled.told(req.search))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -603,6 +619,7 @@ pub fn file_download_batch_exports_retrieve(req: FileDownloadBatchExportsRetriev
     target.push("/")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "PostHog.FileDownloadBatchExportsRetrieve", method: "BatchExports/FileDownloadBatchExportsRetrieve", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/file_download_batch_exports/{id}/")), ("posthog.project_id", .Str(req.project_id.clone())), ("posthog.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { res, mode => distilled.json_body<RetrieveFileDownloadResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -626,6 +643,7 @@ pub fn get_batch_export(req: GetBatchExportRequest) -> BatchExportOutput
     target.push("/")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "PostHog.GetBatchExport", method: "BatchExports/GetBatchExport", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/batch_exports/{id}/")), ("posthog.project_id", .Str(req.project_id.clone())), ("posthog.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_batch_export_match(f) }, { res, mode => distilled.json_body<BatchExportOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -657,6 +675,7 @@ pub fn get_batch_exports_backfill(req: GetBatchExportsBackfillRequest) -> BatchE
     target.push("/")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "PostHog.GetBatchExportsBackfill", method: "BatchExports/GetBatchExportsBackfill", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/batch_exports/{batch_export_id}/backfills/{id}/")), ("posthog.project_id", .Str(req.project_id.clone())), ("posthog.batch_export_id", .Str(req.batch_export_id.clone())), ("posthog.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("batch_export_id", distilled.to_value(req.batch_export_id)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_batch_exports_backfill_match(f) }, { res, mode => distilled.json_body<BatchExportBackfill>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -706,6 +725,7 @@ pub fn get_batch_exports_log(req: GetBatchExportsLogRequest) -> ()
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "PostHog.GetBatchExportsLog", method: "BatchExports/GetBatchExportsLog", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/batch_exports/{id}/logs/")), ("posthog.project_id", .Str(req.project_id.clone())), ("posthog.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("id", distilled.to_value(req.id)), ("after", distilled.told(req.after)), ("before", distilled.told(req.before)), ("instance_id", distilled.told(req.instance_id)), ("level", distilled.told(req.level)), ("limit", distilled.told(req.limit)), ("offset", distilled.told(req.offset)), ("search", distilled.told(req.search))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_batch_exports_log_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -736,6 +756,7 @@ pub fn get_batch_exports_run(req: GetBatchExportsRunRequest) -> BatchExportRun
     target.push("/")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "PostHog.GetBatchExportsRun", method: "BatchExports/GetBatchExportsRun", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/batch_exports/{batch_export_id}/runs/{id}/")), ("posthog.project_id", .Str(req.project_id.clone())), ("posthog.batch_export_id", .Str(req.batch_export_id.clone())), ("posthog.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("batch_export_id", distilled.to_value(req.batch_export_id)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_batch_exports_run_match(f) }, { res, mode => distilled.json_body<BatchExportRun>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -787,6 +808,7 @@ pub fn get_batch_exports_runs_log(req: GetBatchExportsRunsLogRequest) -> ()
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "PostHog.GetBatchExportsRunsLog", method: "BatchExports/GetBatchExportsRunsLog", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/batch_exports/{batch_export_id}/runs/{id}/logs/")), ("posthog.project_id", .Str(req.project_id.clone())), ("posthog.batch_export_id", .Str(req.batch_export_id.clone())), ("posthog.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("batch_export_id", distilled.to_value(req.batch_export_id)), ("id", distilled.to_value(req.id)), ("after", distilled.told(req.after)), ("before", distilled.told(req.before)), ("instance_id", distilled.told(req.instance_id)), ("level", distilled.told(req.level)), ("limit", distilled.told(req.limit)), ("offset", distilled.told(req.offset)), ("search", distilled.told(req.search))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_batch_exports_runs_log_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -813,6 +835,7 @@ pub fn get_batch_exports_test(req: GetBatchExportsTestRequest) -> ()
     target.push("/batch_exports/test/")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "PostHog.GetBatchExportsTest", method: "BatchExports/GetBatchExportsTest", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/batch_exports/test/")), ("posthog.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_batch_exports_test_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -845,6 +868,7 @@ pub fn list_batch_exports(req: ListBatchExportsRequest) -> PaginatedBatchExportL
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "PostHog.ListBatchExports", method: "BatchExports/ListBatchExports", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/batch_exports/")), ("posthog.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("limit", distilled.told(req.limit)), ("offset", distilled.told(req.offset))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_batch_exports_match(f) }, { res, mode => distilled.json_body<PaginatedBatchExportListOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -882,6 +906,7 @@ pub fn list_batch_exports_backfills(req: ListBatchExportsBackfillsRequest) -> Pa
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "PostHog.ListBatchExportsBackfills", method: "BatchExports/ListBatchExportsBackfills", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/batch_exports/{batch_export_id}/backfills/")), ("posthog.project_id", .Str(req.project_id.clone())), ("posthog.batch_export_id", .Str(req.batch_export_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("batch_export_id", distilled.to_value(req.batch_export_id)), ("cursor", distilled.told(req.cursor)), ("ordering", distilled.told(req.ordering))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_batch_exports_backfills_match(f) }, { res, mode => distilled.json_body<PaginatedBatchExportBackfillList>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -932,6 +957,7 @@ pub fn list_batch_exports_runs(req: ListBatchExportsRunsRequest) -> PaginatedBat
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "PostHog.ListBatchExportsRuns", method: "BatchExports/ListBatchExportsRuns", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/batch_exports/{batch_export_id}/runs/")), ("posthog.project_id", .Str(req.project_id.clone())), ("posthog.batch_export_id", .Str(req.batch_export_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("batch_export_id", distilled.to_value(req.batch_export_id)), ("after", distilled.told(req.after)), ("before", distilled.told(req.before)), ("cursor", distilled.told(req.cursor)), ("end", distilled.told(req.end)), ("ordering", distilled.told(req.ordering)), ("start", distilled.told(req.start)), ("status", distilled.told(req.status))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_batch_exports_runs_match(f) }, { res, mode => distilled.json_body<PaginatedBatchExportRunList>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -980,6 +1006,7 @@ pub fn update_batch_export(req: UpdateBatchExportRequest) -> BatchExportOutput
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "PostHog.UpdateBatchExport", method: "BatchExports/UpdateBatchExport", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/batch_exports/{id}/")), ("posthog.project_id", .Str(req.project_id.clone())), ("posthog.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_batch_export_match(f) }, { res, mode => distilled.json_body<BatchExportOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1028,6 +1055,7 @@ pub fn update_batch_exports_partial(req: UpdateBatchExportsPartialRequest) -> Ba
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "PostHog.UpdateBatchExportsPartial", method: "BatchExports/UpdateBatchExportsPartial", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/batch_exports/{id}/")), ("posthog.project_id", .Str(req.project_id.clone())), ("posthog.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_batch_exports_partial_match(f) }, { res, mode => distilled.json_body<BatchExportOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

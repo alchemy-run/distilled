@@ -24,6 +24,7 @@ pub fn create_error_tracking_assignment_rule(req: CreateErrorTrackingAssignmentR
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "PostHog.CreateErrorTrackingAssignmentRule", method: "ErrorTracking/CreateErrorTrackingAssignmentRule", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/error_tracking/assignment_rules/")), ("posthog.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { res, mode => distilled.json_body<ErrorTrackingAssignmentRule>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -45,6 +46,7 @@ pub fn create_error_tracking_bypass_rule(req: CreateErrorTrackingBypassRuleReque
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "PostHog.CreateErrorTrackingBypassRule", method: "ErrorTracking/CreateErrorTrackingBypassRule", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/error_tracking/bypass_rules/")), ("posthog.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { res, mode => distilled.json_body<ErrorTrackingBypassRule>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -68,6 +70,7 @@ pub fn create_error_tracking_external_reference(req: CreateErrorTrackingExternal
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "PostHog.CreateErrorTrackingExternalReference", method: "ErrorTracking/CreateErrorTrackingExternalReference", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/error_tracking/external_references/")), ("posthog.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { res, mode => distilled.json_body<ErrorTrackingExternalReferenceResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -92,6 +95,7 @@ pub fn create_error_tracking_external_references_link_issue(req: CreateErrorTrac
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "PostHog.CreateErrorTrackingExternalReferencesLinkIssue", method: "ErrorTracking/CreateErrorTrackingExternalReferencesLinkIssue", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/error_tracking/external_references/link_issue/")), ("posthog.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { res, mode => distilled.json_body<ErrorTrackingExternalReferenceResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -115,6 +119,7 @@ pub fn create_error_tracking_grouping_rule(req: CreateErrorTrackingGroupingRuleR
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "PostHog.CreateErrorTrackingGroupingRule", method: "ErrorTracking/CreateErrorTrackingGroupingRule", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/error_tracking/grouping_rules/")), ("posthog.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { res, mode => distilled.json_body<ErrorTrackingGroupingRule>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -138,6 +143,7 @@ pub fn create_error_tracking_issues_merge(req: CreateErrorTrackingIssuesMergeReq
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "PostHog.CreateErrorTrackingIssuesMerge", method: "ErrorTracking/CreateErrorTrackingIssuesMerge", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/error_tracking/issues/{id}/merge/")), ("posthog.project_id", .Str(req.project_id.clone())), ("posthog.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { res, mode => distilled.json_body<ErrorTrackingIssueMergeResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -161,6 +167,7 @@ pub fn create_error_tracking_issues_split(req: CreateErrorTrackingIssuesSplitReq
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "PostHog.CreateErrorTrackingIssuesSplit", method: "ErrorTracking/CreateErrorTrackingIssuesSplit", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/error_tracking/issues/{id}/split/")), ("posthog.project_id", .Str(req.project_id.clone())), ("posthog.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { res, mode => distilled.json_body<ErrorTrackingIssueSplitResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -187,6 +194,7 @@ pub fn create_error_tracking_issues_summarize(req: CreateErrorTrackingIssuesSumm
     target.push("/summarize/")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "PostHog.CreateErrorTrackingIssuesSummarize", method: "ErrorTracking/CreateErrorTrackingIssuesSummarize", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/error_tracking/issues/{id}/summarize/")), ("posthog.project_id", .Str(req.project_id.clone())), ("posthog.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_error_tracking_issues_summarize_match(f) }, { res, mode => distilled.json_body<ErrorTrackingIssueSummaryResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -226,6 +234,7 @@ pub fn create_error_tracking_query_issue(req: CreateErrorTrackingQueryIssueReque
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "PostHog.CreateErrorTrackingQueryIssue", method: "ErrorTracking/CreateErrorTrackingQueryIssue", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/error_tracking/query/issue/")), ("posthog.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_error_tracking_query_issue_match(f) }, { res, mode => distilled.json_body<ErrorTrackingIssueDetail>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -266,6 +275,7 @@ pub fn create_error_tracking_query_issue_event(req: CreateErrorTrackingQueryIssu
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "PostHog.CreateErrorTrackingQueryIssueEvent", method: "ErrorTracking/CreateErrorTrackingQueryIssueEvent", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/error_tracking/query/issue_events/")), ("posthog.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_error_tracking_query_issue_event_match(f) }, { res, mode => distilled.json_body<ErrorTrackingIssueEventsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -286,6 +296,7 @@ pub fn create_error_tracking_recommendations_dismiss(req: CreateErrorTrackingRec
     target.push("/dismiss/")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "PostHog.CreateErrorTrackingRecommendationsDismiss", method: "ErrorTracking/CreateErrorTrackingRecommendationsDismiss", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/error_tracking/recommendations/{id}/dismiss/")), ("posthog.project_id", .Str(req.project_id.clone())), ("posthog.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { res, mode => distilled.json_body<ErrorTrackingRecommendation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -317,6 +328,7 @@ pub fn create_error_tracking_release(req: CreateErrorTrackingReleaseRequest) -> 
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "PostHog.CreateErrorTrackingRelease", method: "ErrorTracking/CreateErrorTrackingRelease", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/error_tracking/releases/")), ("posthog.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_error_tracking_release_match(f) }, { res, mode => distilled.json_body<ErrorTrackingRelease>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -348,6 +360,7 @@ pub fn create_error_tracking_sentry_migration_preview(req: CreateErrorTrackingSe
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "PostHog.CreateErrorTrackingSentryMigrationPreview", method: "ErrorTracking/CreateErrorTrackingSentryMigrationPreview", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/error_tracking/sentry_migration/preview/")), ("posthog.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id))], ["auth_token"], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { res, mode => distilled.json_body<SentryMigrationPreviewResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -371,6 +384,7 @@ pub fn create_error_tracking_sentry_migration_project(req: CreateErrorTrackingSe
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "PostHog.CreateErrorTrackingSentryMigrationProject", method: "ErrorTracking/CreateErrorTrackingSentryMigrationProject", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/error_tracking/sentry_migration/projects/")), ("posthog.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id))], ["auth_token"], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { res, mode => distilled.json_body<SentryProjectListResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -394,6 +408,7 @@ pub fn create_error_tracking_severity_rule(req: CreateErrorTrackingSeverityRuleR
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "PostHog.CreateErrorTrackingSeverityRule", method: "ErrorTracking/CreateErrorTrackingSeverityRule", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/error_tracking/severity_rules/")), ("posthog.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { res, mode => distilled.json_body<ErrorTrackingSeverityRule>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -416,6 +431,7 @@ pub fn create_error_tracking_suppression_rule(req: CreateErrorTrackingSuppressio
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "PostHog.CreateErrorTrackingSuppressionRule", method: "ErrorTracking/CreateErrorTrackingSuppressionRule", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/error_tracking/suppression_rules/")), ("posthog.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { res, mode => distilled.json_body<ErrorTrackingSuppressionRule>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -443,6 +459,7 @@ pub fn create_error_tracking_tag_rule(req: CreateErrorTrackingTagRuleRequest) ->
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "PostHog.CreateErrorTrackingTagRule", method: "ErrorTracking/CreateErrorTrackingTagRule", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/error_tracking/tag_rules/")), ("posthog.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { res, mode => distilled.json_body<ErrorTrackingIssueTagRule>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -460,6 +477,7 @@ pub fn error_tracking_assignment_rules_destroy(req: ErrorTrackingAssignmentRules
     target.push("/")
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "PostHog.ErrorTrackingAssignmentRulesDestroy", method: "ErrorTracking/ErrorTrackingAssignmentRulesDestroy", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/error_tracking/assignment_rules/{id}/")), ("posthog.project_id", .Str(req.project_id.clone())), ("posthog.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -477,6 +495,7 @@ pub fn error_tracking_bypass_rules_destroy(req: ErrorTrackingBypassRulesDestroyR
     target.push("/")
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "PostHog.ErrorTrackingBypassRulesDestroy", method: "ErrorTracking/ErrorTrackingBypassRulesDestroy", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/error_tracking/bypass_rules/{id}/")), ("posthog.project_id", .Str(req.project_id.clone())), ("posthog.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -495,6 +514,7 @@ pub fn error_tracking_external_references_destroy(req: ErrorTrackingExternalRefe
     target.push("/")
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "PostHog.ErrorTrackingExternalReferencesDestroy", method: "ErrorTracking/ErrorTrackingExternalReferencesDestroy", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/error_tracking/external_references/{id}/")), ("posthog.project_id", .Str(req.project_id.clone())), ("posthog.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -518,6 +538,7 @@ pub fn error_tracking_external_references_search_issues_retrieve(req: ErrorTrack
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "PostHog.ErrorTrackingExternalReferencesSearchIssuesRetrieve", method: "ErrorTracking/ErrorTrackingExternalReferencesSearchIssuesRetrieve", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/error_tracking/external_references/search_issues/")), ("posthog.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("integration_id", distilled.to_value(req.integration_id)), ("repository", distilled.told(req.repository)), ("search", distilled.told(req.search))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { res, mode => distilled.json_body<ErrorTrackingExternalIssueSearchResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -536,6 +557,7 @@ pub fn error_tracking_fingerprints_destroy(req: ErrorTrackingFingerprintsDestroy
     target.push("/")
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "PostHog.ErrorTrackingFingerprintsDestroy", method: "ErrorTracking/ErrorTrackingFingerprintsDestroy", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/error_tracking/fingerprints/{id}/")), ("posthog.project_id", .Str(req.project_id.clone())), ("posthog.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -553,6 +575,7 @@ pub fn error_tracking_grouping_rules_destroy(req: ErrorTrackingGroupingRulesDest
     target.push("/")
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "PostHog.ErrorTrackingGroupingRulesDestroy", method: "ErrorTracking/ErrorTrackingGroupingRulesDestroy", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/error_tracking/grouping_rules/{id}/")), ("posthog.project_id", .Str(req.project_id.clone())), ("posthog.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -576,6 +599,7 @@ pub fn error_tracking_issues_assign_partial_update(req: ErrorTrackingIssuesAssig
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "PostHog.ErrorTrackingIssuesAssignPartialUpdate", method: "ErrorTracking/ErrorTrackingIssuesAssignPartialUpdate", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/error_tracking/issues/{id}/assign/")), ("posthog.project_id", .Str(req.project_id.clone())), ("posthog.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { res, mode => distilled.json_body<ErrorTrackingIssueAssignResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -601,6 +625,7 @@ pub fn error_tracking_issues_bulk_create(req: ErrorTrackingIssuesBulkCreateReque
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "PostHog.ErrorTrackingIssuesBulkCreate", method: "ErrorTracking/ErrorTrackingIssuesBulkCreate", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/error_tracking/issues/bulk/")), ("posthog.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { res, mode => distilled.json_body<ErrorTrackingIssueSuccessResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -619,6 +644,7 @@ pub fn error_tracking_issues_destroy(req: ErrorTrackingIssuesDestroyRequest) -> 
     target.push("/")
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "PostHog.ErrorTrackingIssuesDestroy", method: "ErrorTracking/ErrorTrackingIssuesDestroy", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/error_tracking/issues/{id}/")), ("posthog.project_id", .Str(req.project_id.clone())), ("posthog.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -660,6 +686,7 @@ pub fn error_tracking_query_issues_list_create(req: ErrorTrackingQueryIssuesList
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "PostHog.ErrorTrackingQueryIssuesListCreate", method: "ErrorTracking/ErrorTrackingQueryIssuesListCreate", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/error_tracking/query/issues/")), ("posthog.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { res, mode => distilled.json_body<ErrorTrackingIssuesListResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -680,6 +707,7 @@ pub fn error_tracking_recommendations_refresh_create(req: ErrorTrackingRecommend
     }
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "PostHog.ErrorTrackingRecommendationsRefreshCreate", method: "ErrorTracking/ErrorTrackingRecommendationsRefreshCreate", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/error_tracking/recommendations/{id}/refresh/")), ("posthog.project_id", .Str(req.project_id.clone())), ("posthog.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("id", distilled.to_value(req.id)), ("force", distilled.told(req.force))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { res, mode => distilled.json_body<ErrorTrackingRecommendation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -697,6 +725,7 @@ pub fn error_tracking_recommendations_restore_create(req: ErrorTrackingRecommend
     target.push("/restore/")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "PostHog.ErrorTrackingRecommendationsRestoreCreate", method: "ErrorTracking/ErrorTrackingRecommendationsRestoreCreate", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/error_tracking/recommendations/{id}/restore/")), ("posthog.project_id", .Str(req.project_id.clone())), ("posthog.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { res, mode => distilled.json_body<ErrorTrackingRecommendation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -720,6 +749,7 @@ pub fn error_tracking_releases_destroy(req: ErrorTrackingReleasesDestroyRequest)
     target.push("/")
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "PostHog.ErrorTrackingReleasesDestroy", method: "ErrorTracking/ErrorTrackingReleasesDestroy", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/error_tracking/releases/{id}/")), ("posthog.project_id", .Str(req.project_id.clone())), ("posthog.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => error_tracking_releases_destroy_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -750,6 +780,7 @@ pub fn error_tracking_scout_templates_enable_create(req: ErrorTrackingScoutTempl
     target.push("/enable/")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "PostHog.ErrorTrackingScoutTemplatesEnableCreate", method: "ErrorTracking/ErrorTrackingScoutTemplatesEnableCreate", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/error_tracking/scout_templates/{skill_name}/enable/")), ("posthog.project_id", .Str(req.project_id.clone())), ("posthog.skill_name", .Str(req.skill_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("skill_name", distilled.to_value(req.skill_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => error_tracking_scout_templates_enable_create_match(f) }, { res, mode => distilled.json_body<ErrorTrackingScoutTemplate>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -781,6 +812,7 @@ pub fn error_tracking_sentry_migration_apply_create(req: ErrorTrackingSentryMigr
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "PostHog.ErrorTrackingSentryMigrationApplyCreate", method: "ErrorTracking/ErrorTrackingSentryMigrationApplyCreate", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/error_tracking/sentry_migration/apply/")), ("posthog.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id))], ["auth_token"], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { res, mode => distilled.json_body<SentryMigrationApplyResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -796,6 +828,7 @@ pub fn error_tracking_settings_retrieve_settings_retrieve(req: ErrorTrackingSett
     target.push("/error_tracking/settings/retrieve_settings/")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "PostHog.ErrorTrackingSettingsRetrieveSettingsRetrieve", method: "ErrorTracking/ErrorTrackingSettingsRetrieveSettingsRetrieve", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/error_tracking/settings/retrieve_settings/")), ("posthog.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { res, mode => distilled.json_body<ErrorTrackingSettings>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -824,6 +857,7 @@ pub fn error_tracking_settings_update_settings_partial_update(req: ErrorTracking
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "PostHog.ErrorTrackingSettingsUpdateSettingsPartialUpdate", method: "ErrorTracking/ErrorTrackingSettingsUpdateSettingsPartialUpdate", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/error_tracking/settings/update_settings/")), ("posthog.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { res, mode => distilled.json_body<ErrorTrackingSettings>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -841,6 +875,7 @@ pub fn error_tracking_severity_rules_destroy(req: ErrorTrackingSeverityRulesDest
     target.push("/")
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "PostHog.ErrorTrackingSeverityRulesDestroy", method: "ErrorTracking/ErrorTrackingSeverityRulesDestroy", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/error_tracking/severity_rules/{id}/")), ("posthog.project_id", .Str(req.project_id.clone())), ("posthog.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -864,6 +899,7 @@ pub fn error_tracking_spike_detection_config_update_config_partial_update(req: E
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "PostHog.ErrorTrackingSpikeDetectionConfigUpdateConfigPartialUpdate", method: "ErrorTracking/ErrorTrackingSpikeDetectionConfigUpdateConfigPartialUpdate", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/error_tracking/spike_detection_config/update_config/")), ("posthog.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { res, mode => distilled.json_body<ErrorTrackingSpikeDetectionConfig>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -886,6 +922,7 @@ pub fn error_tracking_stack_frames_batch_get_create(req: ErrorTrackingStackFrame
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "PostHog.ErrorTrackingStackFramesBatchGetCreate", method: "ErrorTracking/ErrorTrackingStackFramesBatchGetCreate", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/error_tracking/stack_frames/batch_get/")), ("posthog.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { res, mode => distilled.json_body<ErrorTrackingStackFrameBatchGetResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -904,6 +941,7 @@ pub fn error_tracking_stack_frames_destroy(req: ErrorTrackingStackFramesDestroyR
     target.push("/")
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "PostHog.ErrorTrackingStackFramesDestroy", method: "ErrorTracking/ErrorTrackingStackFramesDestroy", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/error_tracking/stack_frames/{id}/")), ("posthog.project_id", .Str(req.project_id.clone())), ("posthog.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -921,6 +959,7 @@ pub fn error_tracking_suppression_rules_destroy(req: ErrorTrackingSuppressionRul
     target.push("/")
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "PostHog.ErrorTrackingSuppressionRulesDestroy", method: "ErrorTracking/ErrorTrackingSuppressionRulesDestroy", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/error_tracking/suppression_rules/{id}/")), ("posthog.project_id", .Str(req.project_id.clone())), ("posthog.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -946,6 +985,7 @@ pub fn error_tracking_symbol_sets_bulk_check_upload_create(req: ErrorTrackingSym
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "PostHog.ErrorTrackingSymbolSetsBulkCheckUploadCreate", method: "ErrorTracking/ErrorTrackingSymbolSetsBulkCheckUploadCreate", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/error_tracking/symbol_sets/bulk_check_upload/")), ("posthog.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { res, mode => distilled.json_body<ErrorTrackingSymbolSetBulkCheckUploadResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -974,6 +1014,7 @@ pub fn error_tracking_symbol_sets_bulk_delete_create(req: ErrorTrackingSymbolSet
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "PostHog.ErrorTrackingSymbolSetsBulkDeleteCreate", method: "ErrorTracking/ErrorTrackingSymbolSetsBulkDeleteCreate", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/error_tracking/symbol_sets/bulk_delete/")), ("posthog.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => error_tracking_symbol_sets_bulk_delete_create_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1009,6 +1050,7 @@ pub fn error_tracking_symbol_sets_bulk_finish_upload_create(req: ErrorTrackingSy
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "PostHog.ErrorTrackingSymbolSetsBulkFinishUploadCreate", method: "ErrorTracking/ErrorTrackingSymbolSetsBulkFinishUploadCreate", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/error_tracking/symbol_sets/bulk_finish_upload/")), ("posthog.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => error_tracking_symbol_sets_bulk_finish_upload_create_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1048,6 +1090,7 @@ pub fn error_tracking_symbol_sets_bulk_start_upload_create(req: ErrorTrackingSym
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "PostHog.ErrorTrackingSymbolSetsBulkStartUploadCreate", method: "ErrorTracking/ErrorTrackingSymbolSetsBulkStartUploadCreate", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/error_tracking/symbol_sets/bulk_start_upload/")), ("posthog.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => error_tracking_symbol_sets_bulk_start_upload_create_match(f) }, { res, mode => distilled.json_body<ErrorTrackingSymbolSetBulkStartUploadResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1076,6 +1119,7 @@ pub fn error_tracking_symbol_sets_destroy(req: ErrorTrackingSymbolSetsDestroyReq
     target.push("/")
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "PostHog.ErrorTrackingSymbolSetsDestroy", method: "ErrorTracking/ErrorTrackingSymbolSetsDestroy", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/error_tracking/symbol_sets/{id}/")), ("posthog.project_id", .Str(req.project_id.clone())), ("posthog.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => error_tracking_symbol_sets_destroy_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1104,6 +1148,7 @@ pub fn error_tracking_symbol_sets_download_retrieve(req: ErrorTrackingSymbolSets
     target.push("/download/")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "PostHog.ErrorTrackingSymbolSetsDownloadRetrieve", method: "ErrorTracking/ErrorTrackingSymbolSetsDownloadRetrieve", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/error_tracking/symbol_sets/{id}/download/")), ("posthog.project_id", .Str(req.project_id.clone())), ("posthog.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => error_tracking_symbol_sets_download_retrieve_match(f) }, { res, mode => distilled.json_body<SymbolSetDownloadResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1138,6 +1183,7 @@ pub fn error_tracking_symbol_sets_finish_upload_update(req: ErrorTrackingSymbolS
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "PostHog.ErrorTrackingSymbolSetsFinishUploadUpdate", method: "ErrorTracking/ErrorTrackingSymbolSetsFinishUploadUpdate", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/error_tracking/symbol_sets/{id}/finish_upload/")), ("posthog.project_id", .Str(req.project_id.clone())), ("posthog.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => error_tracking_symbol_sets_finish_upload_update_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1160,6 +1206,7 @@ pub fn error_tracking_tag_rules_destroy(req: ErrorTrackingTagRulesDestroyRequest
     target.push("/")
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "PostHog.ErrorTrackingTagRulesDestroy", method: "ErrorTracking/ErrorTrackingTagRulesDestroy", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/error_tracking/tag_rules/{id}/")), ("posthog.project_id", .Str(req.project_id.clone())), ("posthog.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -1177,6 +1224,7 @@ pub fn get_error_tracking_assignment_rule(req: GetErrorTrackingAssignmentRuleReq
     target.push("/")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "PostHog.GetErrorTrackingAssignmentRule", method: "ErrorTracking/GetErrorTrackingAssignmentRule", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/error_tracking/assignment_rules/{id}/")), ("posthog.project_id", .Str(req.project_id.clone())), ("posthog.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { res, mode => distilled.json_body<ErrorTrackingAssignmentRule>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -1194,6 +1242,7 @@ pub fn get_error_tracking_bypass_rule(req: GetErrorTrackingBypassRuleRequest) ->
     target.push("/")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "PostHog.GetErrorTrackingBypassRule", method: "ErrorTracking/GetErrorTrackingBypassRule", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/error_tracking/bypass_rules/{id}/")), ("posthog.project_id", .Str(req.project_id.clone())), ("posthog.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { res, mode => distilled.json_body<ErrorTrackingBypassRule>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -1211,6 +1260,7 @@ pub fn get_error_tracking_external_reference(req: GetErrorTrackingExternalRefere
     target.push("/")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "PostHog.GetErrorTrackingExternalReference", method: "ErrorTracking/GetErrorTrackingExternalReference", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/error_tracking/external_references/{id}/")), ("posthog.project_id", .Str(req.project_id.clone())), ("posthog.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { res, mode => distilled.json_body<ErrorTrackingExternalReferenceResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -1228,6 +1278,7 @@ pub fn get_error_tracking_fingerprint(req: GetErrorTrackingFingerprintRequest) -
     target.push("/")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "PostHog.GetErrorTrackingFingerprint", method: "ErrorTracking/GetErrorTrackingFingerprint", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/error_tracking/fingerprints/{id}/")), ("posthog.project_id", .Str(req.project_id.clone())), ("posthog.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { res, mode => distilled.json_body<ErrorTrackingFingerprint>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -1244,6 +1295,7 @@ pub fn get_error_tracking_fingerprints_resolve(req: GetErrorTrackingFingerprints
     distilled.push_query(mut target, "fingerprint", req.fingerprint)
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "PostHog.GetErrorTrackingFingerprintsResolve", method: "ErrorTracking/GetErrorTrackingFingerprintsResolve", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/error_tracking/fingerprints/resolve/")), ("posthog.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("fingerprint", distilled.to_value(req.fingerprint))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { res, mode => distilled.json_body<ErrorTrackingFingerprint>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -1263,6 +1315,7 @@ pub fn get_error_tracking_git_provider_file_links_resolve_github(req: GetErrorTr
     distilled.push_query(mut target, "repository", req.repository)
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "PostHog.GetErrorTrackingGitProviderFileLinksResolveGithub", method: "ErrorTracking/GetErrorTrackingGitProviderFileLinksResolveGithub", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/error_tracking/git-provider-file-links/resolve_github/")), ("posthog.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("code_sample", distilled.to_value(req.code_sample)), ("file_name", distilled.to_value(req.file_name)), ("owner", distilled.to_value(req.owner)), ("repository", distilled.to_value(req.repository))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { res, mode => distilled.json_body<GitProviderFileLinkResolveResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -1282,6 +1335,7 @@ pub fn get_error_tracking_git_provider_file_links_resolve_gitlab(req: GetErrorTr
     distilled.push_query(mut target, "repository", req.repository)
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "PostHog.GetErrorTrackingGitProviderFileLinksResolveGitlab", method: "ErrorTracking/GetErrorTrackingGitProviderFileLinksResolveGitlab", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/error_tracking/git-provider-file-links/resolve_gitlab/")), ("posthog.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("code_sample", distilled.to_value(req.code_sample)), ("file_name", distilled.to_value(req.file_name)), ("owner", distilled.to_value(req.owner)), ("repository", distilled.to_value(req.repository))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { res, mode => distilled.json_body<GitProviderFileLinkResolveResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -1299,6 +1353,7 @@ pub fn get_error_tracking_grouping_rule(req: GetErrorTrackingGroupingRuleRequest
     target.push("/")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "PostHog.GetErrorTrackingGroupingRule", method: "ErrorTracking/GetErrorTrackingGroupingRule", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/error_tracking/grouping_rules/{id}/")), ("posthog.project_id", .Str(req.project_id.clone())), ("posthog.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { res, mode => distilled.json_body<ErrorTrackingGroupingRule>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -1319,6 +1374,7 @@ pub fn get_error_tracking_issue(req: GetErrorTrackingIssueRequest) -> ErrorTrack
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "PostHog.GetErrorTrackingIssue", method: "ErrorTracking/GetErrorTrackingIssue", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/error_tracking/issues/{id}/")), ("posthog.project_id", .Str(req.project_id.clone())), ("posthog.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("id", distilled.to_value(req.id)), ("fingerprint", distilled.told(req.fingerprint))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { res, mode => distilled.json_body<ErrorTrackingIssueRead>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -1336,6 +1392,7 @@ pub fn get_error_tracking_issues_activity(req: GetErrorTrackingIssuesActivityReq
     target.push("/activity/")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "PostHog.GetErrorTrackingIssuesActivity", method: "ErrorTracking/GetErrorTrackingIssuesActivity", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/error_tracking/issues/{id}/activity/")), ("posthog.project_id", .Str(req.project_id.clone())), ("posthog.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -1351,6 +1408,7 @@ pub fn get_error_tracking_issues_all_activity(req: GetErrorTrackingIssuesAllActi
     target.push("/error_tracking/issues/activity/")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "PostHog.GetErrorTrackingIssuesAllActivity", method: "ErrorTracking/GetErrorTrackingIssuesAllActivity", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/error_tracking/issues/activity/")), ("posthog.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -1366,6 +1424,7 @@ pub fn get_error_tracking_issues_exist(req: GetErrorTrackingIssuesExistRequest) 
     target.push("/error_tracking/issues/exists/")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "PostHog.GetErrorTrackingIssuesExist", method: "ErrorTracking/GetErrorTrackingIssuesExist", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/error_tracking/issues/exists/")), ("posthog.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { res, mode => distilled.json_body<ErrorTrackingIssueExistsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -1383,6 +1442,7 @@ pub fn get_error_tracking_issues_summary(req: GetErrorTrackingIssuesSummaryReque
     target.push("/summary/")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "PostHog.GetErrorTrackingIssuesSummary", method: "ErrorTracking/GetErrorTrackingIssuesSummary", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/error_tracking/issues/{id}/summary/")), ("posthog.project_id", .Str(req.project_id.clone())), ("posthog.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { res, mode => distilled.json_body<ErrorTrackingIssueSummaryResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -1398,6 +1458,7 @@ pub fn get_error_tracking_issues_tag_definition(req: GetErrorTrackingIssuesTagDe
     target.push("/error_tracking/issues/tag_definitions/")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "PostHog.GetErrorTrackingIssuesTagDefinition", method: "ErrorTracking/GetErrorTrackingIssuesTagDefinition", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/error_tracking/issues/tag_definitions/")), ("posthog.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { res, mode => distilled.json_body<ErrorTrackingIssueTagDefinitionsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -1417,6 +1478,7 @@ pub fn get_error_tracking_issues_value(req: GetErrorTrackingIssuesValueRequest) 
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "PostHog.GetErrorTrackingIssuesValue", method: "ErrorTracking/GetErrorTrackingIssuesValue", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/error_tracking/issues/values/")), ("posthog.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("key", distilled.to_value(req.key)), ("value", distilled.told(req.value))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { res, mode => distilled.json_body<ErrorTrackingIssueValuesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -1436,6 +1498,7 @@ pub fn get_error_tracking_recommendations_source_maps_example(req: GetErrorTrack
     distilled.push_query(mut target, "platform", req.platform.to_str())
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "PostHog.GetErrorTrackingRecommendationsSourceMapsExample", method: "ErrorTracking/GetErrorTrackingRecommendationsSourceMapsExample", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/error_tracking/recommendations/source_maps_examples/")), ("posthog.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("platform", distilled.to_value(req.platform))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { res, mode => distilled.json_body<MissingSymbolsExamples>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -1459,6 +1522,7 @@ pub fn get_error_tracking_release(req: GetErrorTrackingReleaseRequest) -> ErrorT
     target.push("/")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "PostHog.GetErrorTrackingRelease", method: "ErrorTracking/GetErrorTrackingRelease", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/error_tracking/releases/{id}/")), ("posthog.project_id", .Str(req.project_id.clone())), ("posthog.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_error_tracking_release_match(f) }, { res, mode => distilled.json_body<ErrorTrackingRelease>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1486,6 +1550,7 @@ pub fn get_error_tracking_releases_hash(req: GetErrorTrackingReleasesHashRequest
     target.push("/")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "PostHog.GetErrorTrackingReleasesHash", method: "ErrorTracking/GetErrorTrackingReleasesHash", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/error_tracking/releases/hash/{hash_id}/")), ("posthog.project_id", .Str(req.project_id.clone())), ("posthog.hash_id", .Str(req.hash_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("hash_id", distilled.to_value(req.hash_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_error_tracking_releases_hash_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1507,6 +1572,7 @@ pub fn get_error_tracking_severity_rule(req: GetErrorTrackingSeverityRuleRequest
     target.push("/")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "PostHog.GetErrorTrackingSeverityRule", method: "ErrorTracking/GetErrorTrackingSeverityRule", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/error_tracking/severity_rules/{id}/")), ("posthog.project_id", .Str(req.project_id.clone())), ("posthog.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { res, mode => distilled.json_body<ErrorTrackingSeverityRule>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -1524,6 +1590,7 @@ pub fn get_error_tracking_stack_frame(req: GetErrorTrackingStackFrameRequest) ->
     target.push("/")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "PostHog.GetErrorTrackingStackFrame", method: "ErrorTracking/GetErrorTrackingStackFrame", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/error_tracking/stack_frames/{id}/")), ("posthog.project_id", .Str(req.project_id.clone())), ("posthog.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { res, mode => distilled.json_body<ErrorTrackingStackFrame>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -1541,6 +1608,7 @@ pub fn get_error_tracking_suppression_rule(req: GetErrorTrackingSuppressionRuleR
     target.push("/")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "PostHog.GetErrorTrackingSuppressionRule", method: "ErrorTracking/GetErrorTrackingSuppressionRule", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/error_tracking/suppression_rules/{id}/")), ("posthog.project_id", .Str(req.project_id.clone())), ("posthog.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { res, mode => distilled.json_body<ErrorTrackingSuppressionRule>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -1564,6 +1632,7 @@ pub fn get_error_tracking_symbol_set(req: GetErrorTrackingSymbolSetRequest) -> E
     target.push("/")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "PostHog.GetErrorTrackingSymbolSet", method: "ErrorTracking/GetErrorTrackingSymbolSet", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/error_tracking/symbol_sets/{id}/")), ("posthog.project_id", .Str(req.project_id.clone())), ("posthog.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_error_tracking_symbol_set_match(f) }, { res, mode => distilled.json_body<ErrorTrackingSymbolSet>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1585,6 +1654,7 @@ pub fn get_error_tracking_tag_rule(req: GetErrorTrackingTagRuleRequest) -> Error
     target.push("/")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "PostHog.GetErrorTrackingTagRule", method: "ErrorTracking/GetErrorTrackingTagRule", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/error_tracking/tag_rules/{id}/")), ("posthog.project_id", .Str(req.project_id.clone())), ("posthog.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { res, mode => distilled.json_body<ErrorTrackingIssueTagRule>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -1606,6 +1676,7 @@ pub fn list_error_tracking_assignment_rules(req: ListErrorTrackingAssignmentRule
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "PostHog.ListErrorTrackingAssignmentRules", method: "ErrorTracking/ListErrorTrackingAssignmentRules", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/error_tracking/assignment_rules/")), ("posthog.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("limit", distilled.told(req.limit)), ("offset", distilled.told(req.offset))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { res, mode => distilled.json_body<PaginatedErrorTrackingAssignmentRuleList>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -1621,6 +1692,7 @@ pub fn list_error_tracking_built_in_filters(req: ListErrorTrackingBuiltInFilters
     target.push("/error_tracking/built_in_filters/")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "PostHog.ListErrorTrackingBuiltInFilters", method: "ErrorTracking/ListErrorTrackingBuiltInFilters", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/error_tracking/built_in_filters/")), ("posthog.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { res, mode => distilled.json_body<Vec<ErrorTrackingBuiltInFilter>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -1642,6 +1714,7 @@ pub fn list_error_tracking_bypass_rules(req: ListErrorTrackingBypassRulesRequest
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "PostHog.ListErrorTrackingBypassRules", method: "ErrorTracking/ListErrorTrackingBypassRules", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/error_tracking/bypass_rules/")), ("posthog.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("limit", distilled.told(req.limit)), ("offset", distilled.told(req.offset))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { res, mode => distilled.json_body<PaginatedErrorTrackingBypassRuleList>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -1663,6 +1736,7 @@ pub fn list_error_tracking_external_references(req: ListErrorTrackingExternalRef
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "PostHog.ListErrorTrackingExternalReferences", method: "ErrorTracking/ListErrorTrackingExternalReferences", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/error_tracking/external_references/")), ("posthog.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("limit", distilled.told(req.limit)), ("offset", distilled.told(req.offset))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { res, mode => distilled.json_body<PaginatedErrorTrackingExternalReferenceResultList>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -1687,6 +1761,7 @@ pub fn list_error_tracking_fingerprints(req: ListErrorTrackingFingerprintsReques
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "PostHog.ListErrorTrackingFingerprints", method: "ErrorTracking/ListErrorTrackingFingerprints", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/error_tracking/fingerprints/")), ("posthog.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("issue_id", distilled.told(req.issue_id)), ("limit", distilled.told(req.limit)), ("offset", distilled.told(req.offset))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { res, mode => distilled.json_body<PaginatedErrorTrackingFingerprintList>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -1702,6 +1777,7 @@ pub fn list_error_tracking_grouping_rules(req: ListErrorTrackingGroupingRulesReq
     target.push("/error_tracking/grouping_rules/")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "PostHog.ListErrorTrackingGroupingRules", method: "ErrorTracking/ListErrorTrackingGroupingRules", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/error_tracking/grouping_rules/")), ("posthog.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { res, mode => distilled.json_body<ErrorTrackingGroupingRuleListResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -1723,6 +1799,7 @@ pub fn list_error_tracking_issues(req: ListErrorTrackingIssuesRequest) -> Pagina
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "PostHog.ListErrorTrackingIssues", method: "ErrorTracking/ListErrorTrackingIssues", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/error_tracking/issues/")), ("posthog.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("limit", distilled.told(req.limit)), ("offset", distilled.told(req.offset))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { res, mode => distilled.json_body<PaginatedErrorTrackingIssueReadList>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -1747,6 +1824,7 @@ pub fn list_error_tracking_recommendations(req: ListErrorTrackingRecommendations
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "PostHog.ListErrorTrackingRecommendations", method: "ErrorTracking/ListErrorTrackingRecommendations", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/error_tracking/recommendations/")), ("posthog.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("limit", distilled.told(req.limit)), ("offset", distilled.told(req.offset)), ("poll", distilled.told(req.poll))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { res, mode => distilled.json_body<PaginatedErrorTrackingRecommendationList>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -1781,6 +1859,7 @@ pub fn list_error_tracking_releases(req: ListErrorTrackingReleasesRequest) -> Pa
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "PostHog.ListErrorTrackingReleases", method: "ErrorTracking/ListErrorTrackingReleases", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/error_tracking/releases/")), ("posthog.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("limit", distilled.told(req.limit)), ("offset", distilled.told(req.offset)), ("project", distilled.told(req.project)), ("version", distilled.told(req.version))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_error_tracking_releases_match(f) }, { res, mode => distilled.json_body<PaginatedErrorTrackingReleaseList>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1803,6 +1882,7 @@ pub fn list_error_tracking_scout_templates(req: ListErrorTrackingScoutTemplatesR
     target.push("/error_tracking/scout_templates/")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "PostHog.ListErrorTrackingScoutTemplates", method: "ErrorTracking/ListErrorTrackingScoutTemplates", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/error_tracking/scout_templates/")), ("posthog.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { res, mode => distilled.json_body<Vec<ErrorTrackingScoutTemplate>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -1818,6 +1898,7 @@ pub fn list_error_tracking_severity_rules(req: ListErrorTrackingSeverityRulesReq
     target.push("/error_tracking/severity_rules/")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "PostHog.ListErrorTrackingSeverityRules", method: "ErrorTracking/ListErrorTrackingSeverityRules", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/error_tracking/severity_rules/")), ("posthog.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { res, mode => distilled.json_body<ErrorTrackingSeverityRuleListResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -1833,6 +1914,7 @@ pub fn list_error_tracking_spike_detection_config(req: ListErrorTrackingSpikeDet
     target.push("/error_tracking/spike_detection_config/")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "PostHog.ListErrorTrackingSpikeDetectionConfig", method: "ErrorTracking/ListErrorTrackingSpikeDetectionConfig", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/error_tracking/spike_detection_config/")), ("posthog.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { res, mode => distilled.json_body<ErrorTrackingSpikeDetectionConfig>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -1866,6 +1948,7 @@ pub fn list_error_tracking_spike_events(req: ListErrorTrackingSpikeEventsRequest
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "PostHog.ListErrorTrackingSpikeEvents", method: "ErrorTracking/ListErrorTrackingSpikeEvents", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/error_tracking/spike_events/")), ("posthog.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("date_from", distilled.told(req.date_from)), ("date_to", distilled.told(req.date_to)), ("issue_ids", distilled.told(req.issue_ids)), ("limit", distilled.told(req.limit)), ("offset", distilled.told(req.offset)), ("order_by", distilled.told(req.order_by))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { res, mode => distilled.json_body<PaginatedErrorTrackingSpikeEventList>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -1887,6 +1970,7 @@ pub fn list_error_tracking_stack_frames(req: ListErrorTrackingStackFramesRequest
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "PostHog.ListErrorTrackingStackFrames", method: "ErrorTracking/ListErrorTrackingStackFrames", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/error_tracking/stack_frames/")), ("posthog.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("limit", distilled.told(req.limit)), ("offset", distilled.told(req.offset))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { res, mode => distilled.json_body<PaginatedErrorTrackingStackFrameList>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -1908,6 +1992,7 @@ pub fn list_error_tracking_suppression_rules(req: ListErrorTrackingSuppressionRu
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "PostHog.ListErrorTrackingSuppressionRules", method: "ErrorTracking/ListErrorTrackingSuppressionRules", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/error_tracking/suppression_rules/")), ("posthog.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("limit", distilled.told(req.limit)), ("offset", distilled.told(req.offset))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { res, mode => distilled.json_body<PaginatedErrorTrackingSuppressionRuleList>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -1948,6 +2033,7 @@ pub fn list_error_tracking_symbol_sets(req: ListErrorTrackingSymbolSetsRequest) 
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "PostHog.ListErrorTrackingSymbolSets", method: "ErrorTracking/ListErrorTrackingSymbolSets", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/error_tracking/symbol_sets/")), ("posthog.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("limit", distilled.told(req.limit)), ("offset", distilled.told(req.offset)), ("order_by", distilled.told(req.order_by)), ("ref", distilled.told(req.ref)), ("search", distilled.told(req.search)), ("status", distilled.told(req.status))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_error_tracking_symbol_sets_match(f) }, { res, mode => distilled.json_body<PaginatedErrorTrackingSymbolSetList>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1968,6 +2054,7 @@ pub fn list_error_tracking_tag_rules(req: ListErrorTrackingTagRulesRequest) -> E
     target.push("/error_tracking/tag_rules/")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "PostHog.ListErrorTrackingTagRules", method: "ErrorTracking/ListErrorTrackingTagRules", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/error_tracking/tag_rules/")), ("posthog.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { res, mode => distilled.json_body<ErrorTrackingIssueTagRuleListResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -1992,6 +2079,7 @@ pub fn update_error_tracking_assignment_rule(req: UpdateErrorTrackingAssignmentR
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "PostHog.UpdateErrorTrackingAssignmentRule", method: "ErrorTracking/UpdateErrorTrackingAssignmentRule", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/error_tracking/assignment_rules/{id}/")), ("posthog.project_id", .Str(req.project_id.clone())), ("posthog.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -2016,6 +2104,7 @@ pub fn update_error_tracking_assignment_rules_partial(req: UpdateErrorTrackingAs
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "PostHog.UpdateErrorTrackingAssignmentRulesPartial", method: "ErrorTracking/UpdateErrorTrackingAssignmentRulesPartial", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/error_tracking/assignment_rules/{id}/")), ("posthog.project_id", .Str(req.project_id.clone())), ("posthog.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -2037,6 +2126,7 @@ pub fn update_error_tracking_assignment_rules_reorder_partial(req: UpdateErrorTr
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "PostHog.UpdateErrorTrackingAssignmentRulesReorderPartial", method: "ErrorTracking/UpdateErrorTrackingAssignmentRulesReorderPartial", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/error_tracking/assignment_rules/reorder/")), ("posthog.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -2060,6 +2150,7 @@ pub fn update_error_tracking_built_in_filters_partial(req: UpdateErrorTrackingBu
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "PostHog.UpdateErrorTrackingBuiltInFiltersPartial", method: "ErrorTracking/UpdateErrorTrackingBuiltInFiltersPartial", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/error_tracking/built_in_filters/{key}/")), ("posthog.project_id", .Str(req.project_id.clone())), ("posthog.key", .Str(req.key.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("key", distilled.to_value(req.key))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { res, mode => distilled.json_body<ErrorTrackingBuiltInFilter>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -2083,6 +2174,7 @@ pub fn update_error_tracking_bypass_rule(req: UpdateErrorTrackingBypassRuleReque
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "PostHog.UpdateErrorTrackingBypassRule", method: "ErrorTracking/UpdateErrorTrackingBypassRule", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/error_tracking/bypass_rules/{id}/")), ("posthog.project_id", .Str(req.project_id.clone())), ("posthog.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -2106,6 +2198,7 @@ pub fn update_error_tracking_bypass_rules_partial(req: UpdateErrorTrackingBypass
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "PostHog.UpdateErrorTrackingBypassRulesPartial", method: "ErrorTracking/UpdateErrorTrackingBypassRulesPartial", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/error_tracking/bypass_rules/{id}/")), ("posthog.project_id", .Str(req.project_id.clone())), ("posthog.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -2127,6 +2220,7 @@ pub fn update_error_tracking_bypass_rules_reorder_partial(req: UpdateErrorTracki
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "PostHog.UpdateErrorTrackingBypassRulesReorderPartial", method: "ErrorTracking/UpdateErrorTrackingBypassRulesReorderPartial", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/error_tracking/bypass_rules/reorder/")), ("posthog.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -2150,6 +2244,7 @@ pub fn update_error_tracking_grouping_rule(req: UpdateErrorTrackingGroupingRuleR
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "PostHog.UpdateErrorTrackingGroupingRule", method: "ErrorTracking/UpdateErrorTrackingGroupingRule", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/error_tracking/grouping_rules/{id}/")), ("posthog.project_id", .Str(req.project_id.clone())), ("posthog.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -2173,6 +2268,7 @@ pub fn update_error_tracking_grouping_rules_partial(req: UpdateErrorTrackingGrou
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "PostHog.UpdateErrorTrackingGroupingRulesPartial", method: "ErrorTracking/UpdateErrorTrackingGroupingRulesPartial", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/error_tracking/grouping_rules/{id}/")), ("posthog.project_id", .Str(req.project_id.clone())), ("posthog.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -2194,6 +2290,7 @@ pub fn update_error_tracking_grouping_rules_reorder_partial(req: UpdateErrorTrac
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "PostHog.UpdateErrorTrackingGroupingRulesReorderPartial", method: "ErrorTracking/UpdateErrorTrackingGroupingRulesReorderPartial", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/error_tracking/grouping_rules/reorder/")), ("posthog.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -2221,6 +2318,7 @@ pub fn update_error_tracking_issue(req: UpdateErrorTrackingIssueRequest) -> Erro
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "PostHog.UpdateErrorTrackingIssue", method: "ErrorTracking/UpdateErrorTrackingIssue", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/error_tracking/issues/{id}/")), ("posthog.project_id", .Str(req.project_id.clone())), ("posthog.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { res, mode => distilled.json_body<ErrorTrackingIssueRead>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -2244,6 +2342,7 @@ pub fn update_error_tracking_issues_cohort(req: UpdateErrorTrackingIssuesCohortR
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "PostHog.UpdateErrorTrackingIssuesCohort", method: "ErrorTracking/UpdateErrorTrackingIssuesCohort", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/error_tracking/issues/{id}/cohort/")), ("posthog.project_id", .Str(req.project_id.clone())), ("posthog.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { res, mode => distilled.json_body<ErrorTrackingIssueSuccessResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -2271,6 +2370,7 @@ pub fn update_error_tracking_issues_partial(req: UpdateErrorTrackingIssuesPartia
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "PostHog.UpdateErrorTrackingIssuesPartial", method: "ErrorTracking/UpdateErrorTrackingIssuesPartial", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/error_tracking/issues/{id}/")), ("posthog.project_id", .Str(req.project_id.clone())), ("posthog.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { res, mode => distilled.json_body<ErrorTrackingIssueRead>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -2295,6 +2395,7 @@ pub fn update_error_tracking_issues_tag_partial(req: UpdateErrorTrackingIssuesTa
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "PostHog.UpdateErrorTrackingIssuesTagPartial", method: "ErrorTracking/UpdateErrorTrackingIssuesTagPartial", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/error_tracking/issues/{id}/tag/")), ("posthog.project_id", .Str(req.project_id.clone())), ("posthog.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { res, mode => distilled.json_body<ErrorTrackingIssueTagCorrection>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -2328,6 +2429,7 @@ pub fn update_error_tracking_release(req: UpdateErrorTrackingReleaseRequest) -> 
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "PostHog.UpdateErrorTrackingRelease", method: "ErrorTracking/UpdateErrorTrackingRelease", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/error_tracking/releases/{id}/")), ("posthog.project_id", .Str(req.project_id.clone())), ("posthog.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_error_tracking_release_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2366,6 +2468,7 @@ pub fn update_error_tracking_releases_partial(req: UpdateErrorTrackingReleasesPa
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "PostHog.UpdateErrorTrackingReleasesPartial", method: "ErrorTracking/UpdateErrorTrackingReleasesPartial", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/error_tracking/releases/{id}/")), ("posthog.project_id", .Str(req.project_id.clone())), ("posthog.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_error_tracking_releases_partial_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2395,6 +2498,7 @@ pub fn update_error_tracking_severity_rule(req: UpdateErrorTrackingSeverityRuleR
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "PostHog.UpdateErrorTrackingSeverityRule", method: "ErrorTracking/UpdateErrorTrackingSeverityRule", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/error_tracking/severity_rules/{id}/")), ("posthog.project_id", .Str(req.project_id.clone())), ("posthog.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -2419,6 +2523,7 @@ pub fn update_error_tracking_severity_rules_partial(req: UpdateErrorTrackingSeve
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "PostHog.UpdateErrorTrackingSeverityRulesPartial", method: "ErrorTracking/UpdateErrorTrackingSeverityRulesPartial", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/error_tracking/severity_rules/{id}/")), ("posthog.project_id", .Str(req.project_id.clone())), ("posthog.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -2440,6 +2545,7 @@ pub fn update_error_tracking_severity_rules_reorder_partial(req: UpdateErrorTrac
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "PostHog.UpdateErrorTrackingSeverityRulesReorderPartial", method: "ErrorTracking/UpdateErrorTrackingSeverityRulesReorderPartial", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/error_tracking/severity_rules/reorder/")), ("posthog.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -2464,6 +2570,7 @@ pub fn update_error_tracking_suppression_rule(req: UpdateErrorTrackingSuppressio
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "PostHog.UpdateErrorTrackingSuppressionRule", method: "ErrorTracking/UpdateErrorTrackingSuppressionRule", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/error_tracking/suppression_rules/{id}/")), ("posthog.project_id", .Str(req.project_id.clone())), ("posthog.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -2488,6 +2595,7 @@ pub fn update_error_tracking_suppression_rules_partial(req: UpdateErrorTrackingS
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "PostHog.UpdateErrorTrackingSuppressionRulesPartial", method: "ErrorTracking/UpdateErrorTrackingSuppressionRulesPartial", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/error_tracking/suppression_rules/{id}/")), ("posthog.project_id", .Str(req.project_id.clone())), ("posthog.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -2509,6 +2617,7 @@ pub fn update_error_tracking_suppression_rules_reorder_partial(req: UpdateErrorT
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "PostHog.UpdateErrorTrackingSuppressionRulesReorderPartial", method: "ErrorTracking/UpdateErrorTrackingSuppressionRulesReorderPartial", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/error_tracking/suppression_rules/reorder/")), ("posthog.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -2536,6 +2645,7 @@ pub fn update_error_tracking_tag_rule(req: UpdateErrorTrackingTagRuleRequest) ->
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "PostHog.UpdateErrorTrackingTagRule", method: "ErrorTracking/UpdateErrorTrackingTagRule", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/error_tracking/tag_rules/{id}/")), ("posthog.project_id", .Str(req.project_id.clone())), ("posthog.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -2563,6 +2673,7 @@ pub fn update_error_tracking_tag_rules_partial(req: UpdateErrorTrackingTagRulesP
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "PostHog.UpdateErrorTrackingTagRulesPartial", method: "ErrorTracking/UpdateErrorTrackingTagRulesPartial", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/error_tracking/tag_rules/{id}/")), ("posthog.project_id", .Str(req.project_id.clone())), ("posthog.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -2584,6 +2695,7 @@ pub fn update_error_tracking_tag_rules_reorder_partial(req: UpdateErrorTrackingT
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "PostHog.UpdateErrorTrackingTagRulesReorderPartial", method: "ErrorTracking/UpdateErrorTrackingTagRulesReorderPartial", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/error_tracking/tag_rules/reorder/")), ("posthog.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)

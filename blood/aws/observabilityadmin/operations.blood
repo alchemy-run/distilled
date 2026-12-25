@@ -41,6 +41,7 @@ pub fn create_centralization_rule_for_organization(req: CreateCentralizationRule
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ObservabilityAdmin.CreateCentralizationRuleForOrganization", method: "ObservabilityAdmin/CreateCentralizationRuleForOrganization", system: "aws-api", attributes: [("url.template", .Str("/CreateCentralizationRuleForOrganization"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_centralization_rule_for_organization_match(f) }, { res, mode => distilled.json_body<CreateCentralizationRuleForOrganizationOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -90,6 +91,7 @@ pub fn create_connector(req: CreateConnectorInput) -> CreateConnectorOutput
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ObservabilityAdmin.CreateConnector", method: "ObservabilityAdmin/CreateConnector", system: "aws-api", attributes: [("url.template", .Str("/CreateConnector"))] })
+    if distilled.Telemetry.verbose() { op.tell([], ["ClientToken"], [], []) }
     match move distilled.execute(op, to, call, { f => create_connector_match(f) }, { res, mode => distilled.json_body<CreateConnectorOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -136,6 +138,7 @@ pub fn create_dataset_integration(req: CreateDatasetIntegrationInput) -> CreateD
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ObservabilityAdmin.CreateDatasetIntegration", method: "ObservabilityAdmin/CreateDatasetIntegration", system: "aws-api", attributes: [("url.template", .Str("/CreateDatasetIntegration"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_dataset_integration_match(f) }, { res, mode => distilled.json_body<CreateDatasetIntegrationOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -182,6 +185,7 @@ pub fn create_s3_table_integration(req: CreateS3TableIntegrationInput) -> Create
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ObservabilityAdmin.CreateS3TableIntegration", method: "ObservabilityAdmin/CreateS3TableIntegration", system: "aws-api", attributes: [("url.template", .Str("/CreateS3TableIntegration"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_s3_table_integration_match(f) }, { res, mode => distilled.json_body<CreateS3TableIntegrationOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -229,6 +233,7 @@ pub fn create_telemetry_pipeline(req: CreateTelemetryPipelineInput) -> CreateTel
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ObservabilityAdmin.CreateTelemetryPipeline", method: "ObservabilityAdmin/CreateTelemetryPipeline", system: "aws-api", attributes: [("url.template", .Str("/CreateTelemetryPipeline"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_telemetry_pipeline_match(f) }, { res, mode => distilled.json_body<CreateTelemetryPipelineOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -277,6 +282,7 @@ pub fn create_telemetry_rule(req: CreateTelemetryRuleInput) -> CreateTelemetryRu
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ObservabilityAdmin.CreateTelemetryRule", method: "ObservabilityAdmin/CreateTelemetryRule", system: "aws-api", attributes: [("url.template", .Str("/CreateTelemetryRule"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_telemetry_rule_match(f) }, { res, mode => distilled.json_body<CreateTelemetryRuleOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -324,6 +330,7 @@ pub fn create_telemetry_rule_for_organization(req: CreateTelemetryRuleForOrganiz
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ObservabilityAdmin.CreateTelemetryRuleForOrganization", method: "ObservabilityAdmin/CreateTelemetryRuleForOrganization", system: "aws-api", attributes: [("url.template", .Str("/CreateTelemetryRuleForOrganization"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_telemetry_rule_for_organization_match(f) }, { res, mode => distilled.json_body<CreateTelemetryRuleForOrganizationOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -366,6 +373,7 @@ pub fn delete_centralization_rule_for_organization(req: DeleteCentralizationRule
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ObservabilityAdmin.DeleteCentralizationRuleForOrganization", method: "ObservabilityAdmin/DeleteCentralizationRuleForOrganization", system: "aws-api", attributes: [("url.template", .Str("/DeleteCentralizationRuleForOrganization"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_centralization_rule_for_organization_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -407,6 +415,7 @@ pub fn delete_connector(req: DeleteConnectorInput) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ObservabilityAdmin.DeleteConnector", method: "ObservabilityAdmin/DeleteConnector", system: "aws-api", attributes: [("url.template", .Str("/DeleteConnector"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_connector_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -449,6 +458,7 @@ pub fn delete_dataset_integration(req: DeleteDatasetIntegrationInput) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ObservabilityAdmin.DeleteDatasetIntegration", method: "ObservabilityAdmin/DeleteDatasetIntegration", system: "aws-api", attributes: [("url.template", .Str("/DeleteDatasetIntegration"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_dataset_integration_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -491,6 +501,7 @@ pub fn delete_s3_table_integration(req: DeleteS3TableIntegrationInput) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ObservabilityAdmin.DeleteS3TableIntegration", method: "ObservabilityAdmin/DeleteS3TableIntegration", system: "aws-api", attributes: [("url.template", .Str("/DeleteS3TableIntegration"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_s3_table_integration_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -535,6 +546,7 @@ pub fn delete_telemetry_pipeline(req: DeleteTelemetryPipelineInput) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ObservabilityAdmin.DeleteTelemetryPipeline", method: "ObservabilityAdmin/DeleteTelemetryPipeline", system: "aws-api", attributes: [("url.template", .Str("/DeleteTelemetryPipeline"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_telemetry_pipeline_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -577,6 +589,7 @@ pub fn delete_telemetry_rule(req: DeleteTelemetryRuleInput) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ObservabilityAdmin.DeleteTelemetryRule", method: "ObservabilityAdmin/DeleteTelemetryRule", system: "aws-api", attributes: [("url.template", .Str("/DeleteTelemetryRule"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_telemetry_rule_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -618,6 +631,7 @@ pub fn delete_telemetry_rule_for_organization(req: DeleteTelemetryRuleForOrganiz
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ObservabilityAdmin.DeleteTelemetryRuleForOrganization", method: "ObservabilityAdmin/DeleteTelemetryRuleForOrganization", system: "aws-api", attributes: [("url.template", .Str("/DeleteTelemetryRuleForOrganization"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_telemetry_rule_for_organization_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -659,6 +673,7 @@ pub fn get_centralization_rule_for_organization(req: GetCentralizationRuleForOrg
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ObservabilityAdmin.GetCentralizationRuleForOrganization", method: "ObservabilityAdmin/GetCentralizationRuleForOrganization", system: "aws-api", attributes: [("url.template", .Str("/GetCentralizationRuleForOrganization"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_centralization_rule_for_organization_match(f) }, { res, mode => distilled.json_body<GetCentralizationRuleForOrganizationOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -699,6 +714,7 @@ pub fn get_connector(req: GetConnectorInput) -> GetConnectorOutput
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ObservabilityAdmin.GetConnector", method: "ObservabilityAdmin/GetConnector", system: "aws-api", attributes: [("url.template", .Str("/GetConnector"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_connector_match(f) }, { res, mode => distilled.json_body<GetConnectorOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -740,6 +756,7 @@ pub fn get_connector_telemetry_manifest(req: GetConnectorTelemetryManifestInput)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ObservabilityAdmin.GetConnectorTelemetryManifest", method: "ObservabilityAdmin/GetConnectorTelemetryManifest", system: "aws-api", attributes: [("url.template", .Str("/GetConnectorTelemetryManifest"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_connector_telemetry_manifest_match(f) }, { res, mode => distilled.json_body<GetConnectorTelemetryManifestOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -783,6 +800,7 @@ pub fn get_connector_telemetry_setup(req: GetConnectorTelemetrySetupInput) -> Ge
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ObservabilityAdmin.GetConnectorTelemetrySetup", method: "ObservabilityAdmin/GetConnectorTelemetrySetup", system: "aws-api", attributes: [("url.template", .Str("/GetConnectorTelemetrySetup"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_connector_telemetry_setup_match(f) }, { res, mode => distilled.json_body<GetConnectorTelemetrySetupOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -823,6 +841,7 @@ pub fn get_dataset_integration(req: GetDatasetIntegrationInput) -> GetDatasetInt
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ObservabilityAdmin.GetDatasetIntegration", method: "ObservabilityAdmin/GetDatasetIntegration", system: "aws-api", attributes: [("url.template", .Str("/GetDatasetIntegration"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_dataset_integration_match(f) }, { res, mode => distilled.json_body<GetDatasetIntegrationOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -864,6 +883,7 @@ pub fn get_s3_table_integration(req: GetS3TableIntegrationInput) -> GetS3TableIn
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ObservabilityAdmin.GetS3TableIntegration", method: "ObservabilityAdmin/GetS3TableIntegration", system: "aws-api", attributes: [("url.template", .Str("/GetS3TableIntegration"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_s3_table_integration_match(f) }, { res, mode => distilled.json_body<GetS3TableIntegrationOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -899,6 +919,7 @@ pub fn get_telemetry_enrichment_status(req: GetTelemetryEnrichmentStatusRequest)
     let target: str = "/GetTelemetryEnrichmentStatus"
     let call = distilled.Call { method: http.Method.Post, target, accept: "" }
     let op = described(distilled.Operation { name: "ObservabilityAdmin.GetTelemetryEnrichmentStatus", method: "ObservabilityAdmin/GetTelemetryEnrichmentStatus", system: "aws-api", attributes: [("url.template", .Str("/GetTelemetryEnrichmentStatus"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_telemetry_enrichment_status_match(f) }, { res, mode => distilled.json_body<GetTelemetryEnrichmentStatusOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -931,6 +952,7 @@ pub fn get_telemetry_evaluation_status(req: GetTelemetryEvaluationStatusRequest)
     let target: str = "/GetTelemetryEvaluationStatus"
     let call = distilled.Call { method: http.Method.Post, target, accept: "" }
     let op = described(distilled.Operation { name: "ObservabilityAdmin.GetTelemetryEvaluationStatus", method: "ObservabilityAdmin/GetTelemetryEvaluationStatus", system: "aws-api", attributes: [("url.template", .Str("/GetTelemetryEvaluationStatus"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_telemetry_evaluation_status_match(f) }, { res, mode => distilled.json_body<GetTelemetryEvaluationStatusOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -963,6 +985,7 @@ pub fn get_telemetry_evaluation_status_for_organization(req: GetTelemetryEvaluat
     let target: str = "/GetTelemetryEvaluationStatusForOrganization"
     let call = distilled.Call { method: http.Method.Post, target, accept: "" }
     let op = described(distilled.Operation { name: "ObservabilityAdmin.GetTelemetryEvaluationStatusForOrganization", method: "ObservabilityAdmin/GetTelemetryEvaluationStatusForOrganization", system: "aws-api", attributes: [("url.template", .Str("/GetTelemetryEvaluationStatusForOrganization"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_telemetry_evaluation_status_for_organization_match(f) }, { res, mode => distilled.json_body<GetTelemetryEvaluationStatusForOrganizationOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1003,6 +1026,7 @@ pub fn get_telemetry_pipeline(req: GetTelemetryPipelineInput) -> GetTelemetryPip
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ObservabilityAdmin.GetTelemetryPipeline", method: "ObservabilityAdmin/GetTelemetryPipeline", system: "aws-api", attributes: [("url.template", .Str("/GetTelemetryPipeline"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_telemetry_pipeline_match(f) }, { res, mode => distilled.json_body<GetTelemetryPipelineOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1043,6 +1067,7 @@ pub fn get_telemetry_rule(req: GetTelemetryRuleInput) -> GetTelemetryRuleOutput
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ObservabilityAdmin.GetTelemetryRule", method: "ObservabilityAdmin/GetTelemetryRule", system: "aws-api", attributes: [("url.template", .Str("/GetTelemetryRule"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_telemetry_rule_match(f) }, { res, mode => distilled.json_body<GetTelemetryRuleOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1084,6 +1109,7 @@ pub fn get_telemetry_rule_for_organization(req: GetTelemetryRuleForOrganizationI
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ObservabilityAdmin.GetTelemetryRuleForOrganization", method: "ObservabilityAdmin/GetTelemetryRuleForOrganization", system: "aws-api", attributes: [("url.template", .Str("/GetTelemetryRuleForOrganization"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_telemetry_rule_for_organization_match(f) }, { res, mode => distilled.json_body<GetTelemetryRuleForOrganizationOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1125,6 +1151,7 @@ pub fn get_third_party_telemetry_enrichment(req: GetThirdPartyTelemetryEnrichmen
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ObservabilityAdmin.GetThirdPartyTelemetryEnrichment", method: "ObservabilityAdmin/GetThirdPartyTelemetryEnrichment", system: "aws-api", attributes: [("url.template", .Str("/GetThirdPartyTelemetryEnrichment"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_third_party_telemetry_enrichment_match(f) }, { res, mode => distilled.json_body<GetThirdPartyTelemetryEnrichmentOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1167,6 +1194,7 @@ pub fn list_centralization_rules_for_organization(req: ListCentralizationRulesFo
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ObservabilityAdmin.ListCentralizationRulesForOrganization", method: "ObservabilityAdmin/ListCentralizationRulesForOrganization", system: "aws-api", attributes: [("url.template", .Str("/ListCentralizationRulesForOrganization"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_centralization_rules_for_organization_match(f) }, { res, mode => distilled.json_body<ListCentralizationRulesForOrganizationOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1241,6 +1269,7 @@ pub fn list_connectors(req: ListConnectorsInput) -> ListConnectorsOutput
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ObservabilityAdmin.ListConnectors", method: "ObservabilityAdmin/ListConnectors", system: "aws-api", attributes: [("url.template", .Str("/ListConnectors"))] })
+    if distilled.Telemetry.verbose() { op.tell([], ["NextToken"], ["NextToken"], []) }
     match move distilled.execute(op, to, call, { f => list_connectors_match(f) }, { res, mode => distilled.json_body<ListConnectorsOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1313,6 +1342,7 @@ pub fn list_dataset_integrations(req: ListDatasetIntegrationsInput) -> ListDatas
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ObservabilityAdmin.ListDatasetIntegrations", method: "ObservabilityAdmin/ListDatasetIntegrations", system: "aws-api", attributes: [("url.template", .Str("/ListDatasetIntegrations"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_dataset_integrations_match(f) }, { res, mode => distilled.json_body<ListDatasetIntegrationsOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1393,6 +1423,7 @@ pub fn list_resources_by_connector(req: ListResourcesByConnectorInput) -> ListRe
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ObservabilityAdmin.ListResourcesByConnector", method: "ObservabilityAdmin/ListResourcesByConnector", system: "aws-api", attributes: [("url.template", .Str("/ListResourcesByConnector"))] })
+    if distilled.Telemetry.verbose() { op.tell([], ["NextToken"], ["NextToken"], []) }
     match move distilled.execute(op, to, call, { f => list_resources_by_connector_match(f) }, { res, mode => distilled.json_body<ListResourcesByConnectorOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1439,6 +1470,7 @@ pub fn list_resource_telemetry(req: ListResourceTelemetryInput) -> ListResourceT
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ObservabilityAdmin.ListResourceTelemetry", method: "ObservabilityAdmin/ListResourceTelemetry", system: "aws-api", attributes: [("url.template", .Str("/ListResourceTelemetry"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_resource_telemetry_match(f) }, { res, mode => distilled.json_body<ListResourceTelemetryOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1517,6 +1549,7 @@ pub fn list_resource_telemetry_for_organization(req: ListResourceTelemetryForOrg
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ObservabilityAdmin.ListResourceTelemetryForOrganization", method: "ObservabilityAdmin/ListResourceTelemetryForOrganization", system: "aws-api", attributes: [("url.template", .Str("/ListResourceTelemetryForOrganization"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_resource_telemetry_for_organization_match(f) }, { res, mode => distilled.json_body<ListResourceTelemetryForOrganizationOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1590,6 +1623,7 @@ pub fn list_s3_table_integrations(req: ListS3TableIntegrationsInput) -> ListS3Ta
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ObservabilityAdmin.ListS3TableIntegrations", method: "ObservabilityAdmin/ListS3TableIntegrations", system: "aws-api", attributes: [("url.template", .Str("/ListS3TableIntegrations"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_s3_table_integrations_match(f) }, { res, mode => distilled.json_body<ListS3TableIntegrationsOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1664,6 +1698,7 @@ pub fn list_tags_for_resource(req: ListTagsForResourceInput) -> ListTagsForResou
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ObservabilityAdmin.ListTagsForResource", method: "ObservabilityAdmin/ListTagsForResource", system: "aws-api", attributes: [("url.template", .Str("/ListTagsForResource"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_tags_for_resource_match(f) }, { res, mode => distilled.json_body<ListTagsForResourceOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1705,6 +1740,7 @@ pub fn list_telemetry_pipelines(req: ListTelemetryPipelinesInput) -> ListTelemet
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ObservabilityAdmin.ListTelemetryPipelines", method: "ObservabilityAdmin/ListTelemetryPipelines", system: "aws-api", attributes: [("url.template", .Str("/ListTelemetryPipelines"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_telemetry_pipelines_match(f) }, { res, mode => distilled.json_body<ListTelemetryPipelinesOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1779,6 +1815,7 @@ pub fn list_telemetry_rules(req: ListTelemetryRulesInput) -> ListTelemetryRulesO
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ObservabilityAdmin.ListTelemetryRules", method: "ObservabilityAdmin/ListTelemetryRules", system: "aws-api", attributes: [("url.template", .Str("/ListTelemetryRules"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_telemetry_rules_match(f) }, { res, mode => distilled.json_body<ListTelemetryRulesOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1855,6 +1892,7 @@ pub fn list_telemetry_rules_for_organization(req: ListTelemetryRulesForOrganizat
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ObservabilityAdmin.ListTelemetryRulesForOrganization", method: "ObservabilityAdmin/ListTelemetryRulesForOrganization", system: "aws-api", attributes: [("url.template", .Str("/ListTelemetryRulesForOrganization"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_telemetry_rules_for_organization_match(f) }, { res, mode => distilled.json_body<ListTelemetryRulesForOrganizationOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1931,6 +1969,7 @@ pub fn list_third_party_telemetry_enrichments(req: ListThirdPartyTelemetryEnrich
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ObservabilityAdmin.ListThirdPartyTelemetryEnrichments", method: "ObservabilityAdmin/ListThirdPartyTelemetryEnrichments", system: "aws-api", attributes: [("url.template", .Str("/ListThirdPartyTelemetryEnrichments"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_third_party_telemetry_enrichments_match(f) }, { res, mode => distilled.json_body<ListThirdPartyTelemetryEnrichmentsOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2012,6 +2051,7 @@ pub fn put_connector_telemetry_manifest(req: PutConnectorTelemetryManifestInput)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ObservabilityAdmin.PutConnectorTelemetryManifest", method: "ObservabilityAdmin/PutConnectorTelemetryManifest", system: "aws-api", attributes: [("url.template", .Str("/PutConnectorTelemetryManifest"))] })
+    if distilled.Telemetry.verbose() { op.tell([], ["ClientToken"], [], []) }
     match move distilled.execute(op, to, call, { f => put_connector_telemetry_manifest_match(f) }, { res, mode => distilled.json_body<PutConnectorTelemetryManifestOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2049,6 +2089,7 @@ pub fn start_telemetry_enrichment(req: StartTelemetryEnrichmentRequest) -> Start
     let target: str = "/StartTelemetryEnrichment"
     let call = distilled.Call { method: http.Method.Post, target, accept: "" }
     let op = described(distilled.Operation { name: "ObservabilityAdmin.StartTelemetryEnrichment", method: "ObservabilityAdmin/StartTelemetryEnrichment", system: "aws-api", attributes: [("url.template", .Str("/StartTelemetryEnrichment"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => start_telemetry_enrichment_match(f) }, { res, mode => distilled.json_body<StartTelemetryEnrichmentOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2088,6 +2129,7 @@ pub fn start_telemetry_evaluation(req: StartTelemetryEvaluationInput) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ObservabilityAdmin.StartTelemetryEvaluation", method: "ObservabilityAdmin/StartTelemetryEvaluation", system: "aws-api", attributes: [("url.template", .Str("/StartTelemetryEvaluation"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => start_telemetry_evaluation_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2127,6 +2169,7 @@ pub fn start_telemetry_evaluation_for_organization(req: StartTelemetryEvaluation
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ObservabilityAdmin.StartTelemetryEvaluationForOrganization", method: "ObservabilityAdmin/StartTelemetryEvaluationForOrganization", system: "aws-api", attributes: [("url.template", .Str("/StartTelemetryEvaluationForOrganization"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => start_telemetry_evaluation_for_organization_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2171,6 +2214,7 @@ pub fn start_telemetry_pipeline_refresh(req: StartTelemetryPipelineRefreshInput)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ObservabilityAdmin.StartTelemetryPipelineRefresh", method: "ObservabilityAdmin/StartTelemetryPipelineRefresh", system: "aws-api", attributes: [("url.template", .Str("/StartTelemetryPipelineRefresh"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => start_telemetry_pipeline_refresh_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2223,6 +2267,7 @@ pub fn start_third_party_telemetry_enrichment(req: StartThirdPartyTelemetryEnric
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ObservabilityAdmin.StartThirdPartyTelemetryEnrichment", method: "ObservabilityAdmin/StartThirdPartyTelemetryEnrichment", system: "aws-api", attributes: [("url.template", .Str("/StartThirdPartyTelemetryEnrichment"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => start_third_party_telemetry_enrichment_match(f) }, { res, mode => distilled.json_body<StartThirdPartyTelemetryEnrichmentOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2259,6 +2304,7 @@ pub fn stop_telemetry_enrichment(req: StopTelemetryEnrichmentRequest) -> StopTel
     let target: str = "/StopTelemetryEnrichment"
     let call = distilled.Call { method: http.Method.Post, target, accept: "" }
     let op = described(distilled.Operation { name: "ObservabilityAdmin.StopTelemetryEnrichment", method: "ObservabilityAdmin/StopTelemetryEnrichment", system: "aws-api", attributes: [("url.template", .Str("/StopTelemetryEnrichment"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => stop_telemetry_enrichment_match(f) }, { res, mode => distilled.json_body<StopTelemetryEnrichmentOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2291,6 +2337,7 @@ pub fn stop_telemetry_evaluation(req: StopTelemetryEvaluationRequest) -> ()
     let target: str = "/StopTelemetryEvaluation"
     let call = distilled.Call { method: http.Method.Post, target, accept: "" }
     let op = described(distilled.Operation { name: "ObservabilityAdmin.StopTelemetryEvaluation", method: "ObservabilityAdmin/StopTelemetryEvaluation", system: "aws-api", attributes: [("url.template", .Str("/StopTelemetryEvaluation"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => stop_telemetry_evaluation_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2323,6 +2370,7 @@ pub fn stop_telemetry_evaluation_for_organization(req: StopTelemetryEvaluationFo
     let target: str = "/StopTelemetryEvaluationForOrganization"
     let call = distilled.Call { method: http.Method.Post, target, accept: "" }
     let op = described(distilled.Operation { name: "ObservabilityAdmin.StopTelemetryEvaluationForOrganization", method: "ObservabilityAdmin/StopTelemetryEvaluationForOrganization", system: "aws-api", attributes: [("url.template", .Str("/StopTelemetryEvaluationForOrganization"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => stop_telemetry_evaluation_for_organization_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2366,6 +2414,7 @@ pub fn stop_third_party_telemetry_enrichment(req: StopThirdPartyTelemetryEnrichm
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ObservabilityAdmin.StopThirdPartyTelemetryEnrichment", method: "ObservabilityAdmin/StopThirdPartyTelemetryEnrichment", system: "aws-api", attributes: [("url.template", .Str("/StopThirdPartyTelemetryEnrichment"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => stop_third_party_telemetry_enrichment_match(f) }, { res, mode => distilled.json_body<StopThirdPartyTelemetryEnrichmentOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2411,6 +2460,7 @@ pub fn tag_resource(req: TagResourceInput) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ObservabilityAdmin.TagResource", method: "ObservabilityAdmin/TagResource", system: "aws-api", attributes: [("url.template", .Str("/TagResource"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => tag_resource_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2453,6 +2503,7 @@ pub fn test_telemetry_pipeline(req: TestTelemetryPipelineInput) -> TestTelemetry
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ObservabilityAdmin.TestTelemetryPipeline", method: "ObservabilityAdmin/TestTelemetryPipeline", system: "aws-api", attributes: [("url.template", .Str("/TestTelemetryPipeline"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => test_telemetry_pipeline_match(f) }, { res, mode => distilled.json_body<TestTelemetryPipelineOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2494,6 +2545,7 @@ pub fn untag_resource(req: UntagResourceInput) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ObservabilityAdmin.UntagResource", method: "ObservabilityAdmin/UntagResource", system: "aws-api", attributes: [("url.template", .Str("/UntagResource"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => untag_resource_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2539,6 +2591,7 @@ pub fn update_centralization_rule_for_organization(req: UpdateCentralizationRule
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ObservabilityAdmin.UpdateCentralizationRuleForOrganization", method: "ObservabilityAdmin/UpdateCentralizationRuleForOrganization", system: "aws-api", attributes: [("url.template", .Str("/UpdateCentralizationRuleForOrganization"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_centralization_rule_for_organization_match(f) }, { res, mode => distilled.json_body<UpdateCentralizationRuleForOrganizationOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2582,6 +2635,7 @@ pub fn update_dataset_integration(req: UpdateDatasetIntegrationInput) -> UpdateD
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ObservabilityAdmin.UpdateDatasetIntegration", method: "ObservabilityAdmin/UpdateDatasetIntegration", system: "aws-api", attributes: [("url.template", .Str("/UpdateDatasetIntegration"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_dataset_integration_match(f) }, { res, mode => distilled.json_body<UpdateDatasetIntegrationOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2654,6 +2708,7 @@ pub fn update_telemetry_pipeline(req: UpdateTelemetryPipelineInput) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ObservabilityAdmin.UpdateTelemetryPipeline", method: "ObservabilityAdmin/UpdateTelemetryPipeline", system: "aws-api", attributes: [("url.template", .Str("/UpdateTelemetryPipeline"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_telemetry_pipeline_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2701,6 +2756,7 @@ pub fn update_telemetry_rule(req: UpdateTelemetryRuleInput) -> UpdateTelemetryRu
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ObservabilityAdmin.UpdateTelemetryRule", method: "ObservabilityAdmin/UpdateTelemetryRule", system: "aws-api", attributes: [("url.template", .Str("/UpdateTelemetryRule"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_telemetry_rule_match(f) }, { res, mode => distilled.json_body<UpdateTelemetryRuleOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2748,6 +2804,7 @@ pub fn update_telemetry_rule_for_organization(req: UpdateTelemetryRuleForOrganiz
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ObservabilityAdmin.UpdateTelemetryRuleForOrganization", method: "ObservabilityAdmin/UpdateTelemetryRuleForOrganization", system: "aws-api", attributes: [("url.template", .Str("/UpdateTelemetryRuleForOrganization"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_telemetry_rule_for_organization_match(f) }, { res, mode => distilled.json_body<UpdateTelemetryRuleForOrganizationOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2788,6 +2845,7 @@ pub fn validate_telemetry_pipeline_configuration(req: ValidateTelemetryPipelineC
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ObservabilityAdmin.ValidateTelemetryPipelineConfiguration", method: "ObservabilityAdmin/ValidateTelemetryPipelineConfiguration", system: "aws-api", attributes: [("url.template", .Str("/ValidateTelemetryPipelineConfiguration"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => validate_telemetry_pipeline_configuration_match(f) }, { res, mode => distilled.json_body<ValidateTelemetryPipelineConfigurationOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

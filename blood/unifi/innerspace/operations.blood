@@ -20,6 +20,7 @@ pub fn get_asset(req: GetAssetRequest, f: ([u8]) -> () fails E) -> http.ClientHe
     distilled.push_label(mut target, "filename", req.filename)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "*/*" }
     let op = described(distilled.Operation { name: "Unifi.GetAsset", method: "UniFiInnerSpace/GetAsset", system: "unifi-api", attributes: [("url.template", .Str("/v1/assets/{planId}/{filename}")), ("unifi.plan_id", .Str(req.plan_id.clone())), ("unifi.filename", .Str(req.filename.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("planId", distilled.to_value(req.plan_id)), ("filename", distilled.to_value(req.filename))], [], [], [("Content-Type", "content-type")]) }
     match move distilled.download(op, to, call, { f => unifi.api_match(f) }, { chunk => f(chunk)? })? {
         .Done(headers) => headers
         .Failed { failure, found } => fail unifi.api_error(found.id, failure)
@@ -39,6 +40,7 @@ pub fn get_project(req: GetProjectRequest) -> GetProjectResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Unifi.GetProject", method: "UniFiInnerSpace/GetProject", system: "unifi-api", attributes: [("url.template", .Str("/v1/project"))] })
+    if distilled.Telemetry.verbose() { op.tell([("mode", distilled.told(req.mode))], [], [], []) }
     match move distilled.execute(op, to, call, { f => unifi.api_match(f) }, { res, mode => distilled.json_body<GetProjectResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail unifi.api_error(found.id, failure)
@@ -57,6 +59,7 @@ pub fn list_access_points(req: ListAccessPointsRequest) -> ListAccessPointsRespo
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Unifi.ListAccessPoints", method: "UniFiInnerSpace/ListAccessPoints", system: "unifi-api", attributes: [("url.template", .Str("/v1/access_points"))] })
+    if distilled.Telemetry.verbose() { op.tell([("siteId", distilled.told(req.site_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => unifi.api_match(f) }, { res, mode => distilled.json_body<ListAccessPointsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail unifi.api_error(found.id, failure)
@@ -75,6 +78,7 @@ pub fn list_floor_plans(req: ListFloorPlansRequest) -> ListFloorPlansResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Unifi.ListFloorPlans", method: "UniFiInnerSpace/ListFloorPlans", system: "unifi-api", attributes: [("url.template", .Str("/v1/floor_plans"))] })
+    if distilled.Telemetry.verbose() { op.tell([("siteId", distilled.told(req.site_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => unifi.api_match(f) }, { res, mode => distilled.json_body<ListFloorPlansResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail unifi.api_error(found.id, failure)
@@ -93,6 +97,7 @@ pub fn list_inventory(req: ListInventoryRequest) -> ListInventoryResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Unifi.ListInventory", method: "UniFiInnerSpace/ListInventory", system: "unifi-api", attributes: [("url.template", .Str("/v1/inventory"))] })
+    if distilled.Telemetry.verbose() { op.tell([("siteId", distilled.told(req.site_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => unifi.api_match(f) }, { res, mode => distilled.json_body<ListInventoryResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail unifi.api_error(found.id, failure)
@@ -111,6 +116,7 @@ pub fn list_switches(req: ListSwitchesRequest) -> ListSwitchesResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Unifi.ListSwitches", method: "UniFiInnerSpace/ListSwitches", system: "unifi-api", attributes: [("url.template", .Str("/v1/switches"))] })
+    if distilled.Telemetry.verbose() { op.tell([("siteId", distilled.told(req.site_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => unifi.api_match(f) }, { res, mode => distilled.json_body<ListSwitchesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail unifi.api_error(found.id, failure)

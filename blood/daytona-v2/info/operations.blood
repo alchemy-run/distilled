@@ -16,6 +16,7 @@ pub fn get_info(req: GetInfoRequest) -> InfoResponse
     let target: str = "/info"
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "DaytonaV2.GetInfo", method: "Info/GetInfo", system: "daytona-v2-api", attributes: [("url.template", .Str("/info"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => daytona_v2.api_match(f) }, { res, mode => distilled.json_body<InfoResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail daytona_v2.api_error(found.id, failure)
@@ -30,6 +31,7 @@ pub fn get_version(req: GetVersionRequest) -> VersionResponse
     let target: str = "/version"
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "DaytonaV2.GetVersion", method: "Info/GetVersion", system: "daytona-v2-api", attributes: [("url.template", .Str("/version"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => daytona_v2.api_match(f) }, { res, mode => distilled.json_body<VersionResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail daytona_v2.api_error(found.id, failure)

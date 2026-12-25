@@ -57,6 +57,7 @@ pub fn create_byte_match_set(req: CreateByteMatchSetRequest) -> CreateByteMatchS
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "WAF.CreateByteMatchSet", method: "WAF/CreateByteMatchSet", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_byte_match_set_match(f) }, { res, mode => distilled.json_body<CreateByteMatchSetResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -118,6 +119,7 @@ pub fn create_geo_match_set(req: CreateGeoMatchSetRequest) -> CreateGeoMatchSetR
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "WAF.CreateGeoMatchSet", method: "WAF/CreateGeoMatchSet", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_geo_match_set_match(f) }, { res, mode => distilled.json_body<CreateGeoMatchSetResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -179,6 +181,7 @@ pub fn create_ip_set(req: CreateIPSetRequest) -> CreateIPSetResponse
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "WAF.CreateIPSet", method: "WAF/CreateIPSet", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_ip_set_match(f) }, { res, mode => distilled.json_body<CreateIPSetResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -272,6 +275,7 @@ pub fn create_rate_based_rule(req: CreateRateBasedRuleRequest) -> CreateRateBase
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "WAF.CreateRateBasedRule", method: "WAF/CreateRateBasedRule", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_rate_based_rule_match(f) }, { res, mode => distilled.json_body<CreateRateBasedRuleResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -337,6 +341,7 @@ pub fn create_regex_match_set(req: CreateRegexMatchSetRequest) -> CreateRegexMat
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "WAF.CreateRegexMatchSet", method: "WAF/CreateRegexMatchSet", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_regex_match_set_match(f) }, { res, mode => distilled.json_body<CreateRegexMatchSetResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -393,6 +398,7 @@ pub fn create_regex_pattern_set(req: CreateRegexPatternSetRequest) -> CreateRege
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "WAF.CreateRegexPatternSet", method: "WAF/CreateRegexPatternSet", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_regex_pattern_set_match(f) }, { res, mode => distilled.json_body<CreateRegexPatternSetResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -465,6 +471,7 @@ pub fn create_rule(req: CreateRuleRequest) -> CreateRuleResponse
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "WAF.CreateRule", method: "WAF/CreateRule", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_rule_match(f) }, { res, mode => distilled.json_body<CreateRuleResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -525,6 +532,7 @@ pub fn create_rule_group(req: CreateRuleGroupRequest) -> CreateRuleGroupResponse
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "WAF.CreateRuleGroup", method: "WAF/CreateRuleGroup", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_rule_group_match(f) }, { res, mode => distilled.json_body<CreateRuleGroupResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -590,6 +598,7 @@ pub fn create_size_constraint_set(req: CreateSizeConstraintSetRequest) -> Create
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "WAF.CreateSizeConstraintSet", method: "WAF/CreateSizeConstraintSet", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_size_constraint_set_match(f) }, { res, mode => distilled.json_body<CreateSizeConstraintSetResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -650,6 +659,7 @@ pub fn create_sql_injection_match_set(req: CreateSqlInjectionMatchSetRequest) ->
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "WAF.CreateSqlInjectionMatchSet", method: "WAF/CreateSqlInjectionMatchSet", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_sql_injection_match_set_match(f) }, { res, mode => distilled.json_body<CreateSqlInjectionMatchSetResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -725,6 +735,7 @@ pub fn create_web_acl(req: CreateWebACLRequest) -> CreateWebACLResponse
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "WAF.CreateWebACL", method: "WAF/CreateWebACL", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_web_acl_match(f) }, { res, mode => distilled.json_body<CreateWebACLResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -779,6 +790,7 @@ pub fn create_web_acl_migration_stack(req: CreateWebACLMigrationStackRequest) ->
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "WAF.CreateWebACLMigrationStack", method: "WAF/CreateWebACLMigrationStack", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_web_acl_migration_stack_match(f) }, { res, mode => distilled.json_body<CreateWebACLMigrationStackResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -838,6 +850,7 @@ pub fn create_xss_match_set(req: CreateXssMatchSetRequest) -> CreateXssMatchSetR
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "WAF.CreateXssMatchSet", method: "WAF/CreateXssMatchSet", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_xss_match_set_match(f) }, { res, mode => distilled.json_body<CreateXssMatchSetResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -894,6 +907,7 @@ pub fn delete_byte_match_set(req: DeleteByteMatchSetRequest) -> DeleteByteMatchS
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "WAF.DeleteByteMatchSet", method: "WAF/DeleteByteMatchSet", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_byte_match_set_match(f) }, { res, mode => distilled.json_body<DeleteByteMatchSetResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -950,6 +964,7 @@ pub fn delete_geo_match_set(req: DeleteGeoMatchSetRequest) -> DeleteGeoMatchSetR
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "WAF.DeleteGeoMatchSet", method: "WAF/DeleteGeoMatchSet", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_geo_match_set_match(f) }, { res, mode => distilled.json_body<DeleteGeoMatchSetResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1006,6 +1021,7 @@ pub fn delete_ip_set(req: DeleteIPSetRequest) -> DeleteIPSetResponse
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "WAF.DeleteIPSet", method: "WAF/DeleteIPSet", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_ip_set_match(f) }, { res, mode => distilled.json_body<DeleteIPSetResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1051,6 +1067,7 @@ pub fn delete_logging_configuration(req: DeleteLoggingConfigurationRequest) -> (
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "WAF.DeleteLoggingConfiguration", method: "WAF/DeleteLoggingConfiguration", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_logging_configuration_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1093,6 +1110,7 @@ pub fn delete_permission_policy(req: DeletePermissionPolicyRequest) -> ()
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "WAF.DeletePermissionPolicy", method: "WAF/DeletePermissionPolicy", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_permission_policy_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1148,6 +1166,7 @@ pub fn delete_rate_based_rule(req: DeleteRateBasedRuleRequest) -> DeleteRateBase
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "WAF.DeleteRateBasedRule", method: "WAF/DeleteRateBasedRule", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_rate_based_rule_match(f) }, { res, mode => distilled.json_body<DeleteRateBasedRuleResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1206,6 +1225,7 @@ pub fn delete_regex_match_set(req: DeleteRegexMatchSetRequest) -> DeleteRegexMat
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "WAF.DeleteRegexMatchSet", method: "WAF/DeleteRegexMatchSet", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_regex_match_set_match(f) }, { res, mode => distilled.json_body<DeleteRegexMatchSetResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1256,6 +1276,7 @@ pub fn delete_regex_pattern_set(req: DeleteRegexPatternSetRequest) -> DeleteRege
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "WAF.DeleteRegexPatternSet", method: "WAF/DeleteRegexPatternSet", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_regex_pattern_set_match(f) }, { res, mode => distilled.json_body<DeleteRegexPatternSetResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1314,6 +1335,7 @@ pub fn delete_rule(req: DeleteRuleRequest) -> DeleteRuleResponse
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "WAF.DeleteRule", method: "WAF/DeleteRule", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_rule_match(f) }, { res, mode => distilled.json_body<DeleteRuleResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1374,6 +1396,7 @@ pub fn delete_rule_group(req: DeleteRuleGroupRequest) -> DeleteRuleGroupResponse
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "WAF.DeleteRuleGroup", method: "WAF/DeleteRuleGroup", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_rule_group_match(f) }, { res, mode => distilled.json_body<DeleteRuleGroupResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1433,6 +1456,7 @@ pub fn delete_size_constraint_set(req: DeleteSizeConstraintSetRequest) -> Delete
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "WAF.DeleteSizeConstraintSet", method: "WAF/DeleteSizeConstraintSet", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_size_constraint_set_match(f) }, { res, mode => distilled.json_body<DeleteSizeConstraintSetResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1490,6 +1514,7 @@ pub fn delete_sql_injection_match_set(req: DeleteSqlInjectionMatchSetRequest) ->
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "WAF.DeleteSqlInjectionMatchSet", method: "WAF/DeleteSqlInjectionMatchSet", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_sql_injection_match_set_match(f) }, { res, mode => distilled.json_body<DeleteSqlInjectionMatchSetResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1546,6 +1571,7 @@ pub fn delete_web_acl(req: DeleteWebACLRequest) -> DeleteWebACLResponse
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "WAF.DeleteWebACL", method: "WAF/DeleteWebACL", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_web_acl_match(f) }, { res, mode => distilled.json_body<DeleteWebACLResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1604,6 +1630,7 @@ pub fn delete_xss_match_set(req: DeleteXssMatchSetRequest) -> DeleteXssMatchSetR
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "WAF.DeleteXssMatchSet", method: "WAF/DeleteXssMatchSet", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_xss_match_set_match(f) }, { res, mode => distilled.json_body<DeleteXssMatchSetResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1649,6 +1676,7 @@ pub fn get_byte_match_set(req: GetByteMatchSetRequest) -> GetByteMatchSetRespons
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "WAF.GetByteMatchSet", method: "WAF/GetByteMatchSet", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_byte_match_set_match(f) }, { res, mode => distilled.json_body<GetByteMatchSetResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1693,6 +1721,7 @@ pub fn get_change_token(req: GetChangeTokenRequest) -> GetChangeTokenResponse
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "WAF.GetChangeToken", method: "WAF/GetChangeToken", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_change_token_match(f) }, { res, mode => distilled.json_body<GetChangeTokenResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1737,6 +1766,7 @@ pub fn get_change_token_status(req: GetChangeTokenStatusRequest) -> GetChangeTok
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "WAF.GetChangeTokenStatus", method: "WAF/GetChangeTokenStatus", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_change_token_status_match(f) }, { res, mode => distilled.json_body<GetChangeTokenStatusResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1778,6 +1808,7 @@ pub fn get_geo_match_set(req: GetGeoMatchSetRequest) -> GetGeoMatchSetResponse
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "WAF.GetGeoMatchSet", method: "WAF/GetGeoMatchSet", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_geo_match_set_match(f) }, { res, mode => distilled.json_body<GetGeoMatchSetResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1820,6 +1851,7 @@ pub fn get_ip_set(req: GetIPSetRequest) -> GetIPSetResponse
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "WAF.GetIPSet", method: "WAF/GetIPSet", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_ip_set_match(f) }, { res, mode => distilled.json_body<GetIPSetResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1861,6 +1893,7 @@ pub fn get_logging_configuration(req: GetLoggingConfigurationRequest) -> GetLogg
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "WAF.GetLoggingConfiguration", method: "WAF/GetLoggingConfiguration", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_logging_configuration_match(f) }, { res, mode => distilled.json_body<GetLoggingConfigurationResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1900,6 +1933,7 @@ pub fn get_permission_policy(req: GetPermissionPolicyRequest) -> GetPermissionPo
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "WAF.GetPermissionPolicy", method: "WAF/GetPermissionPolicy", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_permission_policy_match(f) }, { res, mode => distilled.json_body<GetPermissionPolicyResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1941,6 +1975,7 @@ pub fn get_rate_based_rule(req: GetRateBasedRuleRequest) -> GetRateBasedRuleResp
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "WAF.GetRateBasedRule", method: "WAF/GetRateBasedRule", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_rate_based_rule_match(f) }, { res, mode => distilled.json_body<GetRateBasedRuleResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1987,6 +2022,7 @@ pub fn get_rate_based_rule_managed_keys(req: GetRateBasedRuleManagedKeysRequest)
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "WAF.GetRateBasedRuleManagedKeys", method: "WAF/GetRateBasedRuleManagedKeys", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_rate_based_rule_managed_keys_match(f) }, { res, mode => distilled.json_body<GetRateBasedRuleManagedKeysResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2030,6 +2066,7 @@ pub fn get_regex_match_set(req: GetRegexMatchSetRequest) -> GetRegexMatchSetResp
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "WAF.GetRegexMatchSet", method: "WAF/GetRegexMatchSet", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_regex_match_set_match(f) }, { res, mode => distilled.json_body<GetRegexMatchSetResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2072,6 +2109,7 @@ pub fn get_regex_pattern_set(req: GetRegexPatternSetRequest) -> GetRegexPatternS
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "WAF.GetRegexPatternSet", method: "WAF/GetRegexPatternSet", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_regex_pattern_set_match(f) }, { res, mode => distilled.json_body<GetRegexPatternSetResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2114,6 +2152,7 @@ pub fn get_rule(req: GetRuleRequest) -> GetRuleResponse
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "WAF.GetRule", method: "WAF/GetRule", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_rule_match(f) }, { res, mode => distilled.json_body<GetRuleResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2156,6 +2195,7 @@ pub fn get_rule_group(req: GetRuleGroupRequest) -> GetRuleGroupResponse
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "WAF.GetRuleGroup", method: "WAF/GetRuleGroup", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_rule_group_match(f) }, { res, mode => distilled.json_body<GetRuleGroupResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2206,6 +2246,7 @@ pub fn get_sampled_requests(req: GetSampledRequestsRequest) -> GetSampledRequest
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "WAF.GetSampledRequests", method: "WAF/GetSampledRequests", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_sampled_requests_match(f) }, { res, mode => distilled.json_body<GetSampledRequestsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2247,6 +2288,7 @@ pub fn get_size_constraint_set(req: GetSizeConstraintSetRequest) -> GetSizeConst
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "WAF.GetSizeConstraintSet", method: "WAF/GetSizeConstraintSet", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_size_constraint_set_match(f) }, { res, mode => distilled.json_body<GetSizeConstraintSetResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2289,6 +2331,7 @@ pub fn get_sql_injection_match_set(req: GetSqlInjectionMatchSetRequest) -> GetSq
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "WAF.GetSqlInjectionMatchSet", method: "WAF/GetSqlInjectionMatchSet", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_sql_injection_match_set_match(f) }, { res, mode => distilled.json_body<GetSqlInjectionMatchSetResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2331,6 +2374,7 @@ pub fn get_web_acl(req: GetWebACLRequest) -> GetWebACLResponse
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "WAF.GetWebACL", method: "WAF/GetWebACL", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_web_acl_match(f) }, { res, mode => distilled.json_body<GetWebACLResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2373,6 +2417,7 @@ pub fn get_xss_match_set(req: GetXssMatchSetRequest) -> GetXssMatchSetResponse
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "WAF.GetXssMatchSet", method: "WAF/GetXssMatchSet", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_xss_match_set_match(f) }, { res, mode => distilled.json_body<GetXssMatchSetResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2416,6 +2461,7 @@ pub fn list_activated_rules_in_rule_group(req: ListActivatedRulesInRuleGroupRequ
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "WAF.ListActivatedRulesInRuleGroup", method: "WAF/ListActivatedRulesInRuleGroup", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_activated_rules_in_rule_group_match(f) }, { res, mode => distilled.json_body<ListActivatedRulesInRuleGroupResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2457,6 +2503,7 @@ pub fn list_byte_match_sets(req: ListByteMatchSetsRequest) -> ListByteMatchSetsR
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "WAF.ListByteMatchSets", method: "WAF/ListByteMatchSets", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_byte_match_sets_match(f) }, { res, mode => distilled.json_body<ListByteMatchSetsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2498,6 +2545,7 @@ pub fn list_geo_match_sets(req: ListGeoMatchSetsRequest) -> ListGeoMatchSetsResp
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "WAF.ListGeoMatchSets", method: "WAF/ListGeoMatchSets", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_geo_match_sets_match(f) }, { res, mode => distilled.json_body<ListGeoMatchSetsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2538,6 +2586,7 @@ pub fn list_ip_sets(req: ListIPSetsRequest) -> ListIPSetsResponse
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "WAF.ListIPSets", method: "WAF/ListIPSets", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_ip_sets_match(f) }, { res, mode => distilled.json_body<ListIPSetsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2579,6 +2628,7 @@ pub fn list_logging_configurations(req: ListLoggingConfigurationsRequest) -> Lis
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "WAF.ListLoggingConfigurations", method: "WAF/ListLoggingConfigurations", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_logging_configurations_match(f) }, { res, mode => distilled.json_body<ListLoggingConfigurationsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2620,6 +2670,7 @@ pub fn list_rate_based_rules(req: ListRateBasedRulesRequest) -> ListRateBasedRul
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "WAF.ListRateBasedRules", method: "WAF/ListRateBasedRules", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_rate_based_rules_match(f) }, { res, mode => distilled.json_body<ListRateBasedRulesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2660,6 +2711,7 @@ pub fn list_regex_match_sets(req: ListRegexMatchSetsRequest) -> ListRegexMatchSe
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "WAF.ListRegexMatchSets", method: "WAF/ListRegexMatchSets", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_regex_match_sets_match(f) }, { res, mode => distilled.json_body<ListRegexMatchSetsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2700,6 +2752,7 @@ pub fn list_regex_pattern_sets(req: ListRegexPatternSetsRequest) -> ListRegexPat
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "WAF.ListRegexPatternSets", method: "WAF/ListRegexPatternSets", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_regex_pattern_sets_match(f) }, { res, mode => distilled.json_body<ListRegexPatternSetsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2739,6 +2792,7 @@ pub fn list_rule_groups(req: ListRuleGroupsRequest) -> ListRuleGroupsResponse
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "WAF.ListRuleGroups", method: "WAF/ListRuleGroups", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_rule_groups_match(f) }, { res, mode => distilled.json_body<ListRuleGroupsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2778,6 +2832,7 @@ pub fn list_rules(req: ListRulesRequest) -> ListRulesResponse
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "WAF.ListRules", method: "WAF/ListRules", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_rules_match(f) }, { res, mode => distilled.json_body<ListRulesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2818,6 +2873,7 @@ pub fn list_size_constraint_sets(req: ListSizeConstraintSetsRequest) -> ListSize
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "WAF.ListSizeConstraintSets", method: "WAF/ListSizeConstraintSets", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_size_constraint_sets_match(f) }, { res, mode => distilled.json_body<ListSizeConstraintSetsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2858,6 +2914,7 @@ pub fn list_sql_injection_match_sets(req: ListSqlInjectionMatchSetsRequest) -> L
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "WAF.ListSqlInjectionMatchSets", method: "WAF/ListSqlInjectionMatchSets", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_sql_injection_match_sets_match(f) }, { res, mode => distilled.json_body<ListSqlInjectionMatchSetsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2899,6 +2956,7 @@ pub fn list_subscribed_rule_groups(req: ListSubscribedRuleGroupsRequest) -> List
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "WAF.ListSubscribedRuleGroups", method: "WAF/ListSubscribedRuleGroups", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_subscribed_rule_groups_match(f) }, { res, mode => distilled.json_body<ListSubscribedRuleGroupsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2950,6 +3008,7 @@ pub fn list_tags_for_resource(req: ListTagsForResourceRequest) -> ListTagsForRes
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "WAF.ListTagsForResource", method: "WAF/ListTagsForResource", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_tags_for_resource_match(f) }, { res, mode => distilled.json_body<ListTagsForResourceResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2995,6 +3054,7 @@ pub fn list_web_ac_ls(req: ListWebACLsRequest) -> ListWebACLsResponse
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "WAF.ListWebACLs", method: "WAF/ListWebACLs", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_web_ac_ls_match(f) }, { res, mode => distilled.json_body<ListWebACLsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3035,6 +3095,7 @@ pub fn list_xss_match_sets(req: ListXssMatchSetsRequest) -> ListXssMatchSetsResp
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "WAF.ListXssMatchSets", method: "WAF/ListXssMatchSets", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_xss_match_sets_match(f) }, { res, mode => distilled.json_body<ListXssMatchSetsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3088,6 +3149,7 @@ pub fn put_logging_configuration(req: PutLoggingConfigurationRequest) -> PutLogg
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "WAF.PutLoggingConfiguration", method: "WAF/PutLoggingConfiguration", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => put_logging_configuration_match(f) }, { res, mode => distilled.json_body<PutLoggingConfigurationResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3147,6 +3209,7 @@ pub fn put_permission_policy(req: PutPermissionPolicyRequest) -> ()
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "WAF.PutPermissionPolicy", method: "WAF/PutPermissionPolicy", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => put_permission_policy_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3200,6 +3263,7 @@ pub fn tag_resource(req: TagResourceRequest) -> ()
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "WAF.TagResource", method: "WAF/TagResource", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => tag_resource_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3249,6 +3313,7 @@ pub fn untag_resource(req: UntagResourceRequest) -> ()
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "WAF.UntagResource", method: "WAF/UntagResource", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => untag_resource_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3323,6 +3388,7 @@ pub fn update_byte_match_set(req: UpdateByteMatchSetRequest) -> UpdateByteMatchS
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "WAF.UpdateByteMatchSet", method: "WAF/UpdateByteMatchSet", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_byte_match_set_match(f) }, { res, mode => distilled.json_body<UpdateByteMatchSetResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3394,6 +3460,7 @@ pub fn update_geo_match_set(req: UpdateGeoMatchSetRequest) -> UpdateGeoMatchSetR
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "WAF.UpdateGeoMatchSet", method: "WAF/UpdateGeoMatchSet", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_geo_match_set_match(f) }, { res, mode => distilled.json_body<UpdateGeoMatchSetResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3478,6 +3545,7 @@ pub fn update_ip_set(req: UpdateIPSetRequest) -> UpdateIPSetResponse
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "WAF.UpdateIPSet", method: "WAF/UpdateIPSet", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_ip_set_match(f) }, { res, mode => distilled.json_body<UpdateIPSetResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3557,6 +3625,7 @@ pub fn update_rate_based_rule(req: UpdateRateBasedRuleRequest) -> UpdateRateBase
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "WAF.UpdateRateBasedRule", method: "WAF/UpdateRateBasedRule", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_rate_based_rule_match(f) }, { res, mode => distilled.json_body<UpdateRateBasedRuleResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3633,6 +3702,7 @@ pub fn update_regex_match_set(req: UpdateRegexMatchSetRequest) -> UpdateRegexMat
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "WAF.UpdateRegexMatchSet", method: "WAF/UpdateRegexMatchSet", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_regex_match_set_match(f) }, { res, mode => distilled.json_body<UpdateRegexMatchSetResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3701,6 +3771,7 @@ pub fn update_regex_pattern_set(req: UpdateRegexPatternSetRequest) -> UpdateRege
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "WAF.UpdateRegexPatternSet", method: "WAF/UpdateRegexPatternSet", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_regex_pattern_set_match(f) }, { res, mode => distilled.json_body<UpdateRegexPatternSetResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3777,6 +3848,7 @@ pub fn update_rule(req: UpdateRuleRequest) -> UpdateRuleResponse
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "WAF.UpdateRule", method: "WAF/UpdateRule", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_rule_match(f) }, { res, mode => distilled.json_body<UpdateRuleResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3843,6 +3915,7 @@ pub fn update_rule_group(req: UpdateRuleGroupRequest) -> UpdateRuleGroupResponse
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "WAF.UpdateRuleGroup", method: "WAF/UpdateRuleGroup", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_rule_group_match(f) }, { res, mode => distilled.json_body<UpdateRuleGroupResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3921,6 +3994,7 @@ pub fn update_size_constraint_set(req: UpdateSizeConstraintSetRequest) -> Update
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "WAF.UpdateSizeConstraintSet", method: "WAF/UpdateSizeConstraintSet", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_size_constraint_set_match(f) }, { res, mode => distilled.json_body<UpdateSizeConstraintSetResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3996,6 +4070,7 @@ pub fn update_sql_injection_match_set(req: UpdateSqlInjectionMatchSetRequest) ->
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "WAF.UpdateSqlInjectionMatchSet", method: "WAF/UpdateSqlInjectionMatchSet", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_sql_injection_match_set_match(f) }, { res, mode => distilled.json_body<UpdateSqlInjectionMatchSetResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4091,6 +4166,7 @@ pub fn update_web_acl(req: UpdateWebACLRequest) -> UpdateWebACLResponse
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "WAF.UpdateWebACL", method: "WAF/UpdateWebACL", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_web_acl_match(f) }, { res, mode => distilled.json_body<UpdateWebACLResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4167,6 +4243,7 @@ pub fn update_xss_match_set(req: UpdateXssMatchSetRequest) -> UpdateXssMatchSetR
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "WAF.UpdateXssMatchSet", method: "WAF/UpdateXssMatchSet", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_xss_match_set_match(f) }, { res, mode => distilled.json_body<UpdateXssMatchSetResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

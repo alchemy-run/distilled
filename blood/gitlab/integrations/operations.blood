@@ -29,6 +29,7 @@ pub fn create_integrations_slack_event(req: CreateIntegrationsSlackEventRequest)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Gitlab.CreateIntegrationsSlackEvent", method: "GitLabIntegrations/CreateIntegrationsSlackEvent", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/integrations/slack/events"))] })
+    if distilled.Telemetry.verbose() { op.tell([], ["token"], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -43,6 +44,7 @@ pub fn create_integrations_slack_interaction(req: CreateIntegrationsSlackInterac
     let target: str = "/api/v4/integrations/slack/interactions"
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Gitlab.CreateIntegrationsSlackInteraction", method: "GitLabIntegrations/CreateIntegrationsSlackInteraction", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/integrations/slack/interactions"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -57,6 +59,7 @@ pub fn create_integrations_slack_option(req: CreateIntegrationsSlackOptionReques
     let target: str = "/api/v4/integrations/slack/options"
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Gitlab.CreateIntegrationsSlackOption", method: "GitLabIntegrations/CreateIntegrationsSlackOption", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/integrations/slack/options"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -80,6 +83,7 @@ pub fn create_project_integrations_mattermost_slash_commands_trigger(req: Create
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Gitlab.CreateProjectIntegrationsMattermostSlashCommandsTrigger", method: "GitLabIntegrations/CreateProjectIntegrationsMattermostSlashCommandsTrigger", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/projects/{id}/integrations/mattermost_slash_commands/trigger")), ("gitlab.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], ["token"], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -103,6 +107,7 @@ pub fn create_project_services_mattermost_slash_commands_trigger(req: CreateProj
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Gitlab.CreateProjectServicesMattermostSlashCommandsTrigger", method: "GitLabIntegrations/CreateProjectServicesMattermostSlashCommandsTrigger", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/projects/{id}/services/mattermost_slash_commands/trigger")), ("gitlab.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], ["token"], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -123,6 +128,7 @@ pub fn create_slack_trigger(req: CreateSlackTriggerRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Gitlab.CreateSlackTrigger", method: "GitLabIntegrations/CreateSlackTrigger", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/slack/trigger"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -142,6 +148,7 @@ pub fn delete_group_integration(req: DeleteGroupIntegrationRequest) -> ()
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/api/v4/groups/{id}/integrations/{slug}")), ("gitlab.id", .Str(req.id.clone()))]
     distilled.set_fact(mut facts, "gitlab.slug", .Str(req.slug.to_str()))
     let op = described(distilled.Operation { name: "Gitlab.DeleteGroupIntegration", method: "GitLabIntegrations/DeleteGroupIntegration", system: "gitlab-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("slug", distilled.to_value(req.slug))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -161,6 +168,7 @@ pub fn delete_project_integration(req: DeleteProjectIntegrationRequest) -> ()
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/api/v4/projects/{id}/integrations/{slug}")), ("gitlab.id", .Str(req.id.clone()))]
     distilled.set_fact(mut facts, "gitlab.slug", .Str(req.slug.to_str()))
     let op = described(distilled.Operation { name: "Gitlab.DeleteProjectIntegration", method: "GitLabIntegrations/DeleteProjectIntegration", system: "gitlab-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("slug", distilled.to_value(req.slug))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -180,6 +188,7 @@ pub fn delete_project_service(req: DeleteProjectServiceRequest) -> ()
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/api/v4/projects/{id}/services/{slug}")), ("gitlab.id", .Str(req.id.clone()))]
     distilled.set_fact(mut facts, "gitlab.slug", .Str(req.slug.to_str()))
     let op = described(distilled.Operation { name: "Gitlab.DeleteProjectService", method: "GitLabIntegrations/DeleteProjectService", system: "gitlab-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("slug", distilled.to_value(req.slug))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -199,6 +208,7 @@ pub fn get_group_integration(req: GetGroupIntegrationRequest) -> APIEntitiesInte
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/api/v4/groups/{id}/integrations/{slug}")), ("gitlab.id", .Str(req.id.clone()))]
     distilled.set_fact(mut facts, "gitlab.slug", .Str(req.slug.to_str()))
     let op = described(distilled.Operation { name: "Gitlab.GetGroupIntegration", method: "GitLabIntegrations/GetGroupIntegration", system: "gitlab-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("slug", distilled.to_value(req.slug))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => distilled.json_body<APIEntitiesIntegration>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -215,6 +225,7 @@ pub fn get_group_integrations(req: GetGroupIntegrationsRequest) -> Vec<APIEntiti
     target.push("/integrations")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Gitlab.GetGroupIntegrations", method: "GitLabIntegrations/GetGroupIntegrations", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/groups/{id}/integrations")), ("gitlab.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => distilled.json_body<Vec<APIEntitiesIntegrationBasic>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -234,6 +245,7 @@ pub fn get_project_integration(req: GetProjectIntegrationRequest) -> APIEntities
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/api/v4/projects/{id}/integrations/{slug}")), ("gitlab.id", .Str(req.id.clone()))]
     distilled.set_fact(mut facts, "gitlab.slug", .Str(req.slug.to_str()))
     let op = described(distilled.Operation { name: "Gitlab.GetProjectIntegration", method: "GitLabIntegrations/GetProjectIntegration", system: "gitlab-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("slug", distilled.to_value(req.slug))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => distilled.json_body<APIEntitiesIntegration>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -250,6 +262,7 @@ pub fn get_project_integrations(req: GetProjectIntegrationsRequest) -> Vec<APIEn
     target.push("/integrations")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Gitlab.GetProjectIntegrations", method: "GitLabIntegrations/GetProjectIntegrations", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/projects/{id}/integrations")), ("gitlab.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => distilled.json_body<Vec<APIEntitiesIntegrationBasic>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -269,6 +282,7 @@ pub fn get_project_service(req: GetProjectServiceRequest) -> APIEntitiesIntegrat
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/api/v4/projects/{id}/services/{slug}")), ("gitlab.id", .Str(req.id.clone()))]
     distilled.set_fact(mut facts, "gitlab.slug", .Str(req.slug.to_str()))
     let op = described(distilled.Operation { name: "Gitlab.GetProjectService", method: "GitLabIntegrations/GetProjectService", system: "gitlab-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("slug", distilled.to_value(req.slug))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => distilled.json_body<APIEntitiesIntegration>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -285,6 +299,7 @@ pub fn get_project_services(req: GetProjectServicesRequest) -> Vec<APIEntitiesIn
     target.push("/services")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Gitlab.GetProjectServices", method: "GitLabIntegrations/GetProjectServices", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/projects/{id}/services")), ("gitlab.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => distilled.json_body<Vec<APIEntitiesIntegrationBasic>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -313,6 +328,7 @@ pub fn put_group_integrations_apple_app_store(req: PutGroupIntegrationsAppleAppS
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Gitlab.PutGroupIntegrationsAppleAppStore", method: "GitLabIntegrations/PutGroupIntegrationsAppleAppStore", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/groups/{id}/integrations/apple-app-store")), ("gitlab.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], ["app_store_private_key"], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => distilled.json_body<APIEntitiesIntegration>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -338,6 +354,7 @@ pub fn put_group_integrations_asana(req: PutGroupIntegrationsAsanaRequest) -> AP
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Gitlab.PutGroupIntegrationsAsana", method: "GitLabIntegrations/PutGroupIntegrationsAsana", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/groups/{id}/integrations/asana")), ("gitlab.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], ["api_key"], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => distilled.json_body<APIEntitiesIntegration>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -363,6 +380,7 @@ pub fn put_group_integrations_assembla(req: PutGroupIntegrationsAssemblaRequest)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Gitlab.PutGroupIntegrationsAssembla", method: "GitLabIntegrations/PutGroupIntegrationsAssembla", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/groups/{id}/integrations/assembla")), ("gitlab.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], ["token"], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => distilled.json_body<APIEntitiesIntegration>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -391,6 +409,7 @@ pub fn put_group_integrations_bamboo(req: PutGroupIntegrationsBambooRequest) -> 
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Gitlab.PutGroupIntegrationsBamboo", method: "GitLabIntegrations/PutGroupIntegrationsBamboo", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/groups/{id}/integrations/bamboo")), ("gitlab.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], ["password"], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => distilled.json_body<APIEntitiesIntegration>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -417,6 +436,7 @@ pub fn put_group_integrations_bugzilla(req: PutGroupIntegrationsBugzillaRequest)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Gitlab.PutGroupIntegrationsBugzilla", method: "GitLabIntegrations/PutGroupIntegrationsBugzilla", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/groups/{id}/integrations/bugzilla")), ("gitlab.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => distilled.json_body<APIEntitiesIntegration>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -445,6 +465,7 @@ pub fn put_group_integrations_buildkite(req: PutGroupIntegrationsBuildkiteReques
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Gitlab.PutGroupIntegrationsBuildkite", method: "GitLabIntegrations/PutGroupIntegrationsBuildkite", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/groups/{id}/integrations/buildkite")), ("gitlab.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], ["token"], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => distilled.json_body<APIEntitiesIntegration>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -471,6 +492,7 @@ pub fn put_group_integrations_campfire(req: PutGroupIntegrationsCampfireRequest)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Gitlab.PutGroupIntegrationsCampfire", method: "GitLabIntegrations/PutGroupIntegrationsCampfire", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/groups/{id}/integrations/campfire")), ("gitlab.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], ["token"], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => distilled.json_body<APIEntitiesIntegration>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -496,6 +518,7 @@ pub fn put_group_integrations_clickup(req: PutGroupIntegrationsClickupRequest) -
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Gitlab.PutGroupIntegrationsClickup", method: "GitLabIntegrations/PutGroupIntegrationsClickup", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/groups/{id}/integrations/clickup")), ("gitlab.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => distilled.json_body<APIEntitiesIntegration>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -519,6 +542,7 @@ pub fn put_group_integrations_confluence(req: PutGroupIntegrationsConfluenceRequ
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Gitlab.PutGroupIntegrationsConfluence", method: "GitLabIntegrations/PutGroupIntegrationsConfluence", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/groups/{id}/integrations/confluence")), ("gitlab.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => distilled.json_body<APIEntitiesIntegration>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -546,6 +570,7 @@ pub fn put_group_integrations_custom_issue_tracker(req: PutGroupIntegrationsCust
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Gitlab.PutGroupIntegrationsCustomIssueTracker", method: "GitLabIntegrations/PutGroupIntegrationsCustomIssueTracker", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/groups/{id}/integrations/custom-issue-tracker")), ("gitlab.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => distilled.json_body<APIEntitiesIntegration>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -585,6 +610,7 @@ pub fn put_group_integrations_datadog(req: PutGroupIntegrationsDatadogRequest) -
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Gitlab.PutGroupIntegrationsDatadog", method: "GitLabIntegrations/PutGroupIntegrationsDatadog", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/groups/{id}/integrations/datadog")), ("gitlab.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], ["api_key"], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => distilled.json_body<APIEntitiesIntegration>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -611,6 +637,7 @@ pub fn put_group_integrations_diffblue_cover(req: PutGroupIntegrationsDiffblueCo
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Gitlab.PutGroupIntegrationsDiffblueCover", method: "GitLabIntegrations/PutGroupIntegrationsDiffblueCover", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/groups/{id}/integrations/diffblue-cover")), ("gitlab.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], ["diffblue_access_token_secret", "diffblue_license_key"], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => distilled.json_body<APIEntitiesIntegration>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -663,6 +690,7 @@ pub fn put_group_integrations_discord(req: PutGroupIntegrationsDiscordRequest) -
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Gitlab.PutGroupIntegrationsDiscord", method: "GitLabIntegrations/PutGroupIntegrationsDiscord", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/groups/{id}/integrations/discord")), ("gitlab.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => distilled.json_body<APIEntitiesIntegration>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -691,6 +719,7 @@ pub fn put_group_integrations_drone_ci(req: PutGroupIntegrationsDroneCiRequest) 
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Gitlab.PutGroupIntegrationsDroneCi", method: "GitLabIntegrations/PutGroupIntegrationsDroneCi", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/groups/{id}/integrations/drone-ci")), ("gitlab.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], ["token"], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => distilled.json_body<APIEntitiesIntegration>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -720,6 +749,7 @@ pub fn put_group_integrations_emails_on_push(req: PutGroupIntegrationsEmailsOnPu
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Gitlab.PutGroupIntegrationsEmailsOnPush", method: "GitLabIntegrations/PutGroupIntegrationsEmailsOnPush", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/groups/{id}/integrations/emails-on-push")), ("gitlab.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => distilled.json_body<APIEntitiesIntegration>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -746,6 +776,7 @@ pub fn put_group_integrations_ewm(req: PutGroupIntegrationsEwmRequest) -> APIEnt
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Gitlab.PutGroupIntegrationsEwm", method: "GitLabIntegrations/PutGroupIntegrationsEwm", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/groups/{id}/integrations/ewm")), ("gitlab.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => distilled.json_body<APIEntitiesIntegration>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -769,6 +800,7 @@ pub fn put_group_integrations_external_wiki(req: PutGroupIntegrationsExternalWik
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Gitlab.PutGroupIntegrationsExternalWiki", method: "GitLabIntegrations/PutGroupIntegrationsExternalWiki", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/groups/{id}/integrations/external-wiki")), ("gitlab.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => distilled.json_body<APIEntitiesIntegration>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -793,6 +825,7 @@ pub fn put_group_integrations_git_guardian(req: PutGroupIntegrationsGitGuardianR
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Gitlab.PutGroupIntegrationsGitGuardian", method: "GitLabIntegrations/PutGroupIntegrationsGitGuardian", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/groups/{id}/integrations/git-guardian")), ("gitlab.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], ["token"], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => distilled.json_body<APIEntitiesIntegration>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -819,6 +852,7 @@ pub fn put_group_integrations_github(req: PutGroupIntegrationsGithubRequest) -> 
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Gitlab.PutGroupIntegrationsGithub", method: "GitLabIntegrations/PutGroupIntegrationsGithub", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/groups/{id}/integrations/github")), ("gitlab.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], ["token"], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => distilled.json_body<APIEntitiesIntegration>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -877,6 +911,7 @@ pub fn put_group_integrations_gitlab_slack_application(req: PutGroupIntegrations
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Gitlab.PutGroupIntegrationsGitlabSlackApplication", method: "GitLabIntegrations/PutGroupIntegrationsGitlabSlackApplication", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/groups/{id}/integrations/gitlab-slack-application")), ("gitlab.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => distilled.json_body<APIEntitiesIntegration>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -903,6 +938,7 @@ pub fn put_group_integrations_google_cloud_platform_artifact_registry(req: PutGr
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Gitlab.PutGroupIntegrationsGoogleCloudPlatformArtifactRegistry", method: "GitLabIntegrations/PutGroupIntegrationsGoogleCloudPlatformArtifactRegistry", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/groups/{id}/integrations/google-cloud-platform-artifact-registry")), ("gitlab.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => distilled.json_body<APIEntitiesIntegration>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -930,6 +966,7 @@ pub fn put_group_integrations_google_cloud_platform_workload_identity_federation
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Gitlab.PutGroupIntegrationsGoogleCloudPlatformWorkloadIdentityFederation", method: "GitLabIntegrations/PutGroupIntegrationsGoogleCloudPlatformWorkloadIdentityFederation", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/groups/{id}/integrations/google-cloud-platform-workload-identity-federation")), ("gitlab.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => distilled.json_body<APIEntitiesIntegration>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -956,6 +993,7 @@ pub fn put_group_integrations_google_play(req: PutGroupIntegrationsGooglePlayReq
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Gitlab.PutGroupIntegrationsGooglePlay", method: "GitLabIntegrations/PutGroupIntegrationsGooglePlay", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/groups/{id}/integrations/google-play")), ("gitlab.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], ["service_account_key"], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => distilled.json_body<APIEntitiesIntegration>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -994,6 +1032,7 @@ pub fn put_group_integrations_hangouts_chat(req: PutGroupIntegrationsHangoutsCha
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Gitlab.PutGroupIntegrationsHangoutsChat", method: "GitLabIntegrations/PutGroupIntegrationsHangoutsChat", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/groups/{id}/integrations/hangouts-chat")), ("gitlab.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => distilled.json_body<APIEntitiesIntegration>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -1020,6 +1059,7 @@ pub fn put_group_integrations_harbor(req: PutGroupIntegrationsHarborRequest) -> 
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Gitlab.PutGroupIntegrationsHarbor", method: "GitLabIntegrations/PutGroupIntegrationsHarbor", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/groups/{id}/integrations/harbor")), ("gitlab.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], ["password"], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => distilled.json_body<APIEntitiesIntegration>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -1048,6 +1088,7 @@ pub fn put_group_integrations_irker(req: PutGroupIntegrationsIrkerRequest) -> AP
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Gitlab.PutGroupIntegrationsIrker", method: "GitLabIntegrations/PutGroupIntegrationsIrker", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/groups/{id}/integrations/irker")), ("gitlab.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => distilled.json_body<APIEntitiesIntegration>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -1078,6 +1119,7 @@ pub fn put_group_integrations_jenkins(req: PutGroupIntegrationsJenkinsRequest) -
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Gitlab.PutGroupIntegrationsJenkins", method: "GitLabIntegrations/PutGroupIntegrationsJenkins", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/groups/{id}/integrations/jenkins")), ("gitlab.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], ["password"], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => distilled.json_body<APIEntitiesIntegration>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -1122,6 +1164,7 @@ pub fn put_group_integrations_jira(req: PutGroupIntegrationsJiraRequest) -> APIE
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Gitlab.PutGroupIntegrationsJira", method: "GitLabIntegrations/PutGroupIntegrationsJira", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/groups/{id}/integrations/jira")), ("gitlab.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], ["password"], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => distilled.json_body<APIEntitiesIntegration>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -1148,6 +1191,7 @@ pub fn put_group_integrations_jira_cloud_app(req: PutGroupIntegrationsJiraCloudA
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Gitlab.PutGroupIntegrationsJiraCloudApp", method: "GitLabIntegrations/PutGroupIntegrationsJiraCloudApp", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/groups/{id}/integrations/jira-cloud-app")), ("gitlab.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => distilled.json_body<APIEntitiesIntegration>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -1172,6 +1216,7 @@ pub fn put_group_integrations_linear(req: PutGroupIntegrationsLinearRequest) -> 
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Gitlab.PutGroupIntegrationsLinear", method: "GitLabIntegrations/PutGroupIntegrationsLinear", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/groups/{id}/integrations/linear")), ("gitlab.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => distilled.json_body<APIEntitiesIntegration>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -1214,6 +1259,7 @@ pub fn put_group_integrations_matrix(req: PutGroupIntegrationsMatrixRequest) -> 
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Gitlab.PutGroupIntegrationsMatrix", method: "GitLabIntegrations/PutGroupIntegrationsMatrix", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/groups/{id}/integrations/matrix")), ("gitlab.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], ["token"], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => distilled.json_body<APIEntitiesIntegration>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -1272,6 +1318,7 @@ pub fn put_group_integrations_mattermost(req: PutGroupIntegrationsMattermostRequ
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Gitlab.PutGroupIntegrationsMattermost", method: "GitLabIntegrations/PutGroupIntegrationsMattermost", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/groups/{id}/integrations/mattermost")), ("gitlab.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => distilled.json_body<APIEntitiesIntegration>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -1296,6 +1343,7 @@ pub fn put_group_integrations_mattermost_slash_commands(req: PutGroupIntegration
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Gitlab.PutGroupIntegrationsMattermostSlashCommands", method: "GitLabIntegrations/PutGroupIntegrationsMattermostSlashCommands", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/groups/{id}/integrations/mattermost-slash-commands")), ("gitlab.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], ["token"], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => distilled.json_body<APIEntitiesIntegration>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -1335,6 +1383,7 @@ pub fn put_group_integrations_microsoft_teams(req: PutGroupIntegrationsMicrosoft
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Gitlab.PutGroupIntegrationsMicrosoftTeams", method: "GitLabIntegrations/PutGroupIntegrationsMicrosoftTeams", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/groups/{id}/integrations/microsoft-teams")), ("gitlab.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => distilled.json_body<APIEntitiesIntegration>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -1360,6 +1409,7 @@ pub fn put_group_integrations_mock_ci(req: PutGroupIntegrationsMockCiRequest) ->
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Gitlab.PutGroupIntegrationsMockCi", method: "GitLabIntegrations/PutGroupIntegrationsMockCi", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/groups/{id}/integrations/mock-ci")), ("gitlab.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => distilled.json_body<APIEntitiesIntegration>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -1383,6 +1433,7 @@ pub fn put_group_integrations_mock_monitoring(req: PutGroupIntegrationsMockMonit
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Gitlab.PutGroupIntegrationsMockMonitoring", method: "GitLabIntegrations/PutGroupIntegrationsMockMonitoring", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/groups/{id}/integrations/mock-monitoring")), ("gitlab.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => distilled.json_body<APIEntitiesIntegration>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -1411,6 +1462,7 @@ pub fn put_group_integrations_packagist(req: PutGroupIntegrationsPackagistReques
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Gitlab.PutGroupIntegrationsPackagist", method: "GitLabIntegrations/PutGroupIntegrationsPackagist", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/groups/{id}/integrations/packagist")), ("gitlab.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], ["token"], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => distilled.json_body<APIEntitiesIntegration>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -1436,6 +1488,7 @@ pub fn put_group_integrations_phorge(req: PutGroupIntegrationsPhorgeRequest) -> 
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Gitlab.PutGroupIntegrationsPhorge", method: "GitLabIntegrations/PutGroupIntegrationsPhorge", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/groups/{id}/integrations/phorge")), ("gitlab.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => distilled.json_body<APIEntitiesIntegration>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -1466,6 +1519,7 @@ pub fn put_group_integrations_pipelines_email(req: PutGroupIntegrationsPipelines
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Gitlab.PutGroupIntegrationsPipelinesEmail", method: "GitLabIntegrations/PutGroupIntegrationsPipelinesEmail", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/groups/{id}/integrations/pipelines-email")), ("gitlab.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => distilled.json_body<APIEntitiesIntegration>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -1492,6 +1546,7 @@ pub fn put_group_integrations_pivotaltracker(req: PutGroupIntegrationsPivotaltra
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Gitlab.PutGroupIntegrationsPivotaltracker", method: "GitLabIntegrations/PutGroupIntegrationsPivotaltracker", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/groups/{id}/integrations/pivotaltracker")), ("gitlab.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], ["token"], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => distilled.json_body<APIEntitiesIntegration>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -1530,6 +1585,7 @@ pub fn put_group_integrations_pumble(req: PutGroupIntegrationsPumbleRequest) -> 
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Gitlab.PutGroupIntegrationsPumble", method: "GitLabIntegrations/PutGroupIntegrationsPumble", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/groups/{id}/integrations/pumble")), ("gitlab.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => distilled.json_body<APIEntitiesIntegration>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -1558,6 +1614,7 @@ pub fn put_group_integrations_pushover(req: PutGroupIntegrationsPushoverRequest)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Gitlab.PutGroupIntegrationsPushover", method: "GitLabIntegrations/PutGroupIntegrationsPushover", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/groups/{id}/integrations/pushover")), ("gitlab.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], ["api_key"], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => distilled.json_body<APIEntitiesIntegration>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -1584,6 +1641,7 @@ pub fn put_group_integrations_redmine(req: PutGroupIntegrationsRedmineRequest) -
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Gitlab.PutGroupIntegrationsRedmine", method: "GitLabIntegrations/PutGroupIntegrationsRedmine", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/groups/{id}/integrations/redmine")), ("gitlab.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => distilled.json_body<APIEntitiesIntegration>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -1643,6 +1701,7 @@ pub fn put_group_integrations_slack(req: PutGroupIntegrationsSlackRequest) -> AP
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Gitlab.PutGroupIntegrationsSlack", method: "GitLabIntegrations/PutGroupIntegrationsSlack", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/groups/{id}/integrations/slack")), ("gitlab.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => distilled.json_body<APIEntitiesIntegration>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -1669,6 +1728,7 @@ pub fn put_group_integrations_squash_tm(req: PutGroupIntegrationsSquashTmRequest
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Gitlab.PutGroupIntegrationsSquashTm", method: "GitLabIntegrations/PutGroupIntegrationsSquashTm", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/groups/{id}/integrations/squash-tm")), ("gitlab.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], ["token"], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => distilled.json_body<APIEntitiesIntegration>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -1698,6 +1758,7 @@ pub fn put_group_integrations_teamcity(req: PutGroupIntegrationsTeamcityRequest)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Gitlab.PutGroupIntegrationsTeamcity", method: "GitLabIntegrations/PutGroupIntegrationsTeamcity", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/groups/{id}/integrations/teamcity")), ("gitlab.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], ["password"], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => distilled.json_body<APIEntitiesIntegration>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -1742,6 +1803,7 @@ pub fn put_group_integrations_telegram(req: PutGroupIntegrationsTelegramRequest)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Gitlab.PutGroupIntegrationsTelegram", method: "GitLabIntegrations/PutGroupIntegrationsTelegram", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/groups/{id}/integrations/telegram")), ("gitlab.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], ["token"], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => distilled.json_body<APIEntitiesIntegration>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -1780,6 +1842,7 @@ pub fn put_group_integrations_unify_circuit(req: PutGroupIntegrationsUnifyCircui
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Gitlab.PutGroupIntegrationsUnifyCircuit", method: "GitLabIntegrations/PutGroupIntegrationsUnifyCircuit", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/groups/{id}/integrations/unify-circuit")), ("gitlab.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => distilled.json_body<APIEntitiesIntegration>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -1818,6 +1881,7 @@ pub fn put_group_integrations_webex_teams(req: PutGroupIntegrationsWebexTeamsReq
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Gitlab.PutGroupIntegrationsWebexTeams", method: "GitLabIntegrations/PutGroupIntegrationsWebexTeams", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/groups/{id}/integrations/webex-teams")), ("gitlab.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => distilled.json_body<APIEntitiesIntegration>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -1846,6 +1910,7 @@ pub fn put_group_integrations_workday(req: PutGroupIntegrationsWorkdayRequest) -
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Gitlab.PutGroupIntegrationsWorkday", method: "GitLabIntegrations/PutGroupIntegrationsWorkday", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/groups/{id}/integrations/workday")), ("gitlab.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], ["client_secret", "refresh_token"], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => distilled.json_body<APIEntitiesIntegration>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -1871,6 +1936,7 @@ pub fn put_group_integrations_youtrack(req: PutGroupIntegrationsYoutrackRequest)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Gitlab.PutGroupIntegrationsYoutrack", method: "GitLabIntegrations/PutGroupIntegrationsYoutrack", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/groups/{id}/integrations/youtrack")), ("gitlab.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => distilled.json_body<APIEntitiesIntegration>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -1897,6 +1963,7 @@ pub fn put_group_integrations_zentao(req: PutGroupIntegrationsZentaoRequest) -> 
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Gitlab.PutGroupIntegrationsZentao", method: "GitLabIntegrations/PutGroupIntegrationsZentao", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/groups/{id}/integrations/zentao")), ("gitlab.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], ["api_token"], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => distilled.json_body<APIEntitiesIntegration>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -1925,6 +1992,7 @@ pub fn put_project_integrations_apple_app_store(req: PutProjectIntegrationsApple
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Gitlab.PutProjectIntegrationsAppleAppStore", method: "GitLabIntegrations/PutProjectIntegrationsAppleAppStore", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/projects/{id}/integrations/apple-app-store")), ("gitlab.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], ["app_store_private_key"], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => distilled.json_body<APIEntitiesIntegration>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -1950,6 +2018,7 @@ pub fn put_project_integrations_asana(req: PutProjectIntegrationsAsanaRequest) -
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Gitlab.PutProjectIntegrationsAsana", method: "GitLabIntegrations/PutProjectIntegrationsAsana", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/projects/{id}/integrations/asana")), ("gitlab.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], ["api_key"], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => distilled.json_body<APIEntitiesIntegration>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -1975,6 +2044,7 @@ pub fn put_project_integrations_assembla(req: PutProjectIntegrationsAssemblaRequ
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Gitlab.PutProjectIntegrationsAssembla", method: "GitLabIntegrations/PutProjectIntegrationsAssembla", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/projects/{id}/integrations/assembla")), ("gitlab.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], ["token"], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => distilled.json_body<APIEntitiesIntegration>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -2003,6 +2073,7 @@ pub fn put_project_integrations_bamboo(req: PutProjectIntegrationsBambooRequest)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Gitlab.PutProjectIntegrationsBamboo", method: "GitLabIntegrations/PutProjectIntegrationsBamboo", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/projects/{id}/integrations/bamboo")), ("gitlab.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], ["password"], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => distilled.json_body<APIEntitiesIntegration>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -2029,6 +2100,7 @@ pub fn put_project_integrations_bugzilla(req: PutProjectIntegrationsBugzillaRequ
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Gitlab.PutProjectIntegrationsBugzilla", method: "GitLabIntegrations/PutProjectIntegrationsBugzilla", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/projects/{id}/integrations/bugzilla")), ("gitlab.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => distilled.json_body<APIEntitiesIntegration>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -2057,6 +2129,7 @@ pub fn put_project_integrations_buildkite(req: PutProjectIntegrationsBuildkiteRe
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Gitlab.PutProjectIntegrationsBuildkite", method: "GitLabIntegrations/PutProjectIntegrationsBuildkite", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/projects/{id}/integrations/buildkite")), ("gitlab.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], ["token"], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => distilled.json_body<APIEntitiesIntegration>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -2083,6 +2156,7 @@ pub fn put_project_integrations_campfire(req: PutProjectIntegrationsCampfireRequ
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Gitlab.PutProjectIntegrationsCampfire", method: "GitLabIntegrations/PutProjectIntegrationsCampfire", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/projects/{id}/integrations/campfire")), ("gitlab.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], ["token"], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => distilled.json_body<APIEntitiesIntegration>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -2108,6 +2182,7 @@ pub fn put_project_integrations_clickup(req: PutProjectIntegrationsClickupReques
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Gitlab.PutProjectIntegrationsClickup", method: "GitLabIntegrations/PutProjectIntegrationsClickup", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/projects/{id}/integrations/clickup")), ("gitlab.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => distilled.json_body<APIEntitiesIntegration>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -2131,6 +2206,7 @@ pub fn put_project_integrations_confluence(req: PutProjectIntegrationsConfluence
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Gitlab.PutProjectIntegrationsConfluence", method: "GitLabIntegrations/PutProjectIntegrationsConfluence", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/projects/{id}/integrations/confluence")), ("gitlab.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => distilled.json_body<APIEntitiesIntegration>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -2158,6 +2234,7 @@ pub fn put_project_integrations_custom_issue_tracker(req: PutProjectIntegrations
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Gitlab.PutProjectIntegrationsCustomIssueTracker", method: "GitLabIntegrations/PutProjectIntegrationsCustomIssueTracker", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/projects/{id}/integrations/custom-issue-tracker")), ("gitlab.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => distilled.json_body<APIEntitiesIntegration>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -2197,6 +2274,7 @@ pub fn put_project_integrations_datadog(req: PutProjectIntegrationsDatadogReques
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Gitlab.PutProjectIntegrationsDatadog", method: "GitLabIntegrations/PutProjectIntegrationsDatadog", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/projects/{id}/integrations/datadog")), ("gitlab.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], ["api_key"], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => distilled.json_body<APIEntitiesIntegration>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -2223,6 +2301,7 @@ pub fn put_project_integrations_diffblue_cover(req: PutProjectIntegrationsDiffbl
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Gitlab.PutProjectIntegrationsDiffblueCover", method: "GitLabIntegrations/PutProjectIntegrationsDiffblueCover", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/projects/{id}/integrations/diffblue-cover")), ("gitlab.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], ["diffblue_access_token_secret", "diffblue_license_key"], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => distilled.json_body<APIEntitiesIntegration>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -2275,6 +2354,7 @@ pub fn put_project_integrations_discord(req: PutProjectIntegrationsDiscordReques
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Gitlab.PutProjectIntegrationsDiscord", method: "GitLabIntegrations/PutProjectIntegrationsDiscord", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/projects/{id}/integrations/discord")), ("gitlab.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => distilled.json_body<APIEntitiesIntegration>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -2303,6 +2383,7 @@ pub fn put_project_integrations_drone_ci(req: PutProjectIntegrationsDroneCiReque
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Gitlab.PutProjectIntegrationsDroneCi", method: "GitLabIntegrations/PutProjectIntegrationsDroneCi", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/projects/{id}/integrations/drone-ci")), ("gitlab.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], ["token"], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => distilled.json_body<APIEntitiesIntegration>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -2332,6 +2413,7 @@ pub fn put_project_integrations_emails_on_push(req: PutProjectIntegrationsEmails
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Gitlab.PutProjectIntegrationsEmailsOnPush", method: "GitLabIntegrations/PutProjectIntegrationsEmailsOnPush", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/projects/{id}/integrations/emails-on-push")), ("gitlab.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => distilled.json_body<APIEntitiesIntegration>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -2358,6 +2440,7 @@ pub fn put_project_integrations_ewm(req: PutProjectIntegrationsEwmRequest) -> AP
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Gitlab.PutProjectIntegrationsEwm", method: "GitLabIntegrations/PutProjectIntegrationsEwm", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/projects/{id}/integrations/ewm")), ("gitlab.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => distilled.json_body<APIEntitiesIntegration>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -2381,6 +2464,7 @@ pub fn put_project_integrations_external_wiki(req: PutProjectIntegrationsExterna
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Gitlab.PutProjectIntegrationsExternalWiki", method: "GitLabIntegrations/PutProjectIntegrationsExternalWiki", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/projects/{id}/integrations/external-wiki")), ("gitlab.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => distilled.json_body<APIEntitiesIntegration>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -2405,6 +2489,7 @@ pub fn put_project_integrations_git_guardian(req: PutProjectIntegrationsGitGuard
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Gitlab.PutProjectIntegrationsGitGuardian", method: "GitLabIntegrations/PutProjectIntegrationsGitGuardian", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/projects/{id}/integrations/git-guardian")), ("gitlab.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], ["token"], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => distilled.json_body<APIEntitiesIntegration>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -2431,6 +2516,7 @@ pub fn put_project_integrations_github(req: PutProjectIntegrationsGithubRequest)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Gitlab.PutProjectIntegrationsGithub", method: "GitLabIntegrations/PutProjectIntegrationsGithub", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/projects/{id}/integrations/github")), ("gitlab.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], ["token"], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => distilled.json_body<APIEntitiesIntegration>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -2489,6 +2575,7 @@ pub fn put_project_integrations_gitlab_slack_application(req: PutProjectIntegrat
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Gitlab.PutProjectIntegrationsGitlabSlackApplication", method: "GitLabIntegrations/PutProjectIntegrationsGitlabSlackApplication", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/projects/{id}/integrations/gitlab-slack-application")), ("gitlab.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => distilled.json_body<APIEntitiesIntegration>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -2515,6 +2602,7 @@ pub fn put_project_integrations_google_cloud_platform_artifact_registry(req: Put
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Gitlab.PutProjectIntegrationsGoogleCloudPlatformArtifactRegistry", method: "GitLabIntegrations/PutProjectIntegrationsGoogleCloudPlatformArtifactRegistry", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/projects/{id}/integrations/google-cloud-platform-artifact-registry")), ("gitlab.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => distilled.json_body<APIEntitiesIntegration>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -2542,6 +2630,7 @@ pub fn put_project_integrations_google_cloud_platform_workload_identity_federati
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Gitlab.PutProjectIntegrationsGoogleCloudPlatformWorkloadIdentityFederation", method: "GitLabIntegrations/PutProjectIntegrationsGoogleCloudPlatformWorkloadIdentityFederation", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/projects/{id}/integrations/google-cloud-platform-workload-identity-federation")), ("gitlab.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => distilled.json_body<APIEntitiesIntegration>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -2568,6 +2657,7 @@ pub fn put_project_integrations_google_play(req: PutProjectIntegrationsGooglePla
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Gitlab.PutProjectIntegrationsGooglePlay", method: "GitLabIntegrations/PutProjectIntegrationsGooglePlay", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/projects/{id}/integrations/google-play")), ("gitlab.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], ["service_account_key"], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => distilled.json_body<APIEntitiesIntegration>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -2606,6 +2696,7 @@ pub fn put_project_integrations_hangouts_chat(req: PutProjectIntegrationsHangout
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Gitlab.PutProjectIntegrationsHangoutsChat", method: "GitLabIntegrations/PutProjectIntegrationsHangoutsChat", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/projects/{id}/integrations/hangouts-chat")), ("gitlab.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => distilled.json_body<APIEntitiesIntegration>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -2632,6 +2723,7 @@ pub fn put_project_integrations_harbor(req: PutProjectIntegrationsHarborRequest)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Gitlab.PutProjectIntegrationsHarbor", method: "GitLabIntegrations/PutProjectIntegrationsHarbor", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/projects/{id}/integrations/harbor")), ("gitlab.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], ["password"], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => distilled.json_body<APIEntitiesIntegration>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -2660,6 +2752,7 @@ pub fn put_project_integrations_irker(req: PutProjectIntegrationsIrkerRequest) -
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Gitlab.PutProjectIntegrationsIrker", method: "GitLabIntegrations/PutProjectIntegrationsIrker", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/projects/{id}/integrations/irker")), ("gitlab.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => distilled.json_body<APIEntitiesIntegration>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -2690,6 +2783,7 @@ pub fn put_project_integrations_jenkins(req: PutProjectIntegrationsJenkinsReques
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Gitlab.PutProjectIntegrationsJenkins", method: "GitLabIntegrations/PutProjectIntegrationsJenkins", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/projects/{id}/integrations/jenkins")), ("gitlab.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], ["password"], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => distilled.json_body<APIEntitiesIntegration>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -2734,6 +2828,7 @@ pub fn put_project_integrations_jira(req: PutProjectIntegrationsJiraRequest) -> 
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Gitlab.PutProjectIntegrationsJira", method: "GitLabIntegrations/PutProjectIntegrationsJira", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/projects/{id}/integrations/jira")), ("gitlab.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], ["password"], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => distilled.json_body<APIEntitiesIntegration>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -2760,6 +2855,7 @@ pub fn put_project_integrations_jira_cloud_app(req: PutProjectIntegrationsJiraCl
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Gitlab.PutProjectIntegrationsJiraCloudApp", method: "GitLabIntegrations/PutProjectIntegrationsJiraCloudApp", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/projects/{id}/integrations/jira-cloud-app")), ("gitlab.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => distilled.json_body<APIEntitiesIntegration>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -2784,6 +2880,7 @@ pub fn put_project_integrations_linear(req: PutProjectIntegrationsLinearRequest)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Gitlab.PutProjectIntegrationsLinear", method: "GitLabIntegrations/PutProjectIntegrationsLinear", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/projects/{id}/integrations/linear")), ("gitlab.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => distilled.json_body<APIEntitiesIntegration>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -2826,6 +2923,7 @@ pub fn put_project_integrations_matrix(req: PutProjectIntegrationsMatrixRequest)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Gitlab.PutProjectIntegrationsMatrix", method: "GitLabIntegrations/PutProjectIntegrationsMatrix", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/projects/{id}/integrations/matrix")), ("gitlab.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], ["token"], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => distilled.json_body<APIEntitiesIntegration>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -2884,6 +2982,7 @@ pub fn put_project_integrations_mattermost(req: PutProjectIntegrationsMattermost
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Gitlab.PutProjectIntegrationsMattermost", method: "GitLabIntegrations/PutProjectIntegrationsMattermost", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/projects/{id}/integrations/mattermost")), ("gitlab.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => distilled.json_body<APIEntitiesIntegration>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -2908,6 +3007,7 @@ pub fn put_project_integrations_mattermost_slash_commands(req: PutProjectIntegra
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Gitlab.PutProjectIntegrationsMattermostSlashCommands", method: "GitLabIntegrations/PutProjectIntegrationsMattermostSlashCommands", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/projects/{id}/integrations/mattermost-slash-commands")), ("gitlab.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], ["token"], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => distilled.json_body<APIEntitiesIntegration>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -2947,6 +3047,7 @@ pub fn put_project_integrations_microsoft_teams(req: PutProjectIntegrationsMicro
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Gitlab.PutProjectIntegrationsMicrosoftTeams", method: "GitLabIntegrations/PutProjectIntegrationsMicrosoftTeams", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/projects/{id}/integrations/microsoft-teams")), ("gitlab.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => distilled.json_body<APIEntitiesIntegration>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -2972,6 +3073,7 @@ pub fn put_project_integrations_mock_ci(req: PutProjectIntegrationsMockCiRequest
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Gitlab.PutProjectIntegrationsMockCi", method: "GitLabIntegrations/PutProjectIntegrationsMockCi", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/projects/{id}/integrations/mock-ci")), ("gitlab.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => distilled.json_body<APIEntitiesIntegration>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -2995,6 +3097,7 @@ pub fn put_project_integrations_mock_monitoring(req: PutProjectIntegrationsMockM
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Gitlab.PutProjectIntegrationsMockMonitoring", method: "GitLabIntegrations/PutProjectIntegrationsMockMonitoring", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/projects/{id}/integrations/mock-monitoring")), ("gitlab.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => distilled.json_body<APIEntitiesIntegration>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -3023,6 +3126,7 @@ pub fn put_project_integrations_packagist(req: PutProjectIntegrationsPackagistRe
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Gitlab.PutProjectIntegrationsPackagist", method: "GitLabIntegrations/PutProjectIntegrationsPackagist", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/projects/{id}/integrations/packagist")), ("gitlab.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], ["token"], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => distilled.json_body<APIEntitiesIntegration>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -3048,6 +3152,7 @@ pub fn put_project_integrations_phorge(req: PutProjectIntegrationsPhorgeRequest)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Gitlab.PutProjectIntegrationsPhorge", method: "GitLabIntegrations/PutProjectIntegrationsPhorge", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/projects/{id}/integrations/phorge")), ("gitlab.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => distilled.json_body<APIEntitiesIntegration>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -3078,6 +3183,7 @@ pub fn put_project_integrations_pipelines_email(req: PutProjectIntegrationsPipel
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Gitlab.PutProjectIntegrationsPipelinesEmail", method: "GitLabIntegrations/PutProjectIntegrationsPipelinesEmail", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/projects/{id}/integrations/pipelines-email")), ("gitlab.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => distilled.json_body<APIEntitiesIntegration>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -3104,6 +3210,7 @@ pub fn put_project_integrations_pivotaltracker(req: PutProjectIntegrationsPivota
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Gitlab.PutProjectIntegrationsPivotaltracker", method: "GitLabIntegrations/PutProjectIntegrationsPivotaltracker", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/projects/{id}/integrations/pivotaltracker")), ("gitlab.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], ["token"], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => distilled.json_body<APIEntitiesIntegration>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -3142,6 +3249,7 @@ pub fn put_project_integrations_pumble(req: PutProjectIntegrationsPumbleRequest)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Gitlab.PutProjectIntegrationsPumble", method: "GitLabIntegrations/PutProjectIntegrationsPumble", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/projects/{id}/integrations/pumble")), ("gitlab.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => distilled.json_body<APIEntitiesIntegration>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -3170,6 +3278,7 @@ pub fn put_project_integrations_pushover(req: PutProjectIntegrationsPushoverRequ
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Gitlab.PutProjectIntegrationsPushover", method: "GitLabIntegrations/PutProjectIntegrationsPushover", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/projects/{id}/integrations/pushover")), ("gitlab.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], ["api_key"], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => distilled.json_body<APIEntitiesIntegration>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -3196,6 +3305,7 @@ pub fn put_project_integrations_redmine(req: PutProjectIntegrationsRedmineReques
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Gitlab.PutProjectIntegrationsRedmine", method: "GitLabIntegrations/PutProjectIntegrationsRedmine", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/projects/{id}/integrations/redmine")), ("gitlab.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => distilled.json_body<APIEntitiesIntegration>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -3255,6 +3365,7 @@ pub fn put_project_integrations_slack(req: PutProjectIntegrationsSlackRequest) -
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Gitlab.PutProjectIntegrationsSlack", method: "GitLabIntegrations/PutProjectIntegrationsSlack", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/projects/{id}/integrations/slack")), ("gitlab.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => distilled.json_body<APIEntitiesIntegration>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -3281,6 +3392,7 @@ pub fn put_project_integrations_squash_tm(req: PutProjectIntegrationsSquashTmReq
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Gitlab.PutProjectIntegrationsSquashTm", method: "GitLabIntegrations/PutProjectIntegrationsSquashTm", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/projects/{id}/integrations/squash-tm")), ("gitlab.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], ["token"], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => distilled.json_body<APIEntitiesIntegration>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -3310,6 +3422,7 @@ pub fn put_project_integrations_teamcity(req: PutProjectIntegrationsTeamcityRequ
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Gitlab.PutProjectIntegrationsTeamcity", method: "GitLabIntegrations/PutProjectIntegrationsTeamcity", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/projects/{id}/integrations/teamcity")), ("gitlab.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], ["password"], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => distilled.json_body<APIEntitiesIntegration>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -3354,6 +3467,7 @@ pub fn put_project_integrations_telegram(req: PutProjectIntegrationsTelegramRequ
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Gitlab.PutProjectIntegrationsTelegram", method: "GitLabIntegrations/PutProjectIntegrationsTelegram", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/projects/{id}/integrations/telegram")), ("gitlab.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], ["token"], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => distilled.json_body<APIEntitiesIntegration>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -3392,6 +3506,7 @@ pub fn put_project_integrations_unify_circuit(req: PutProjectIntegrationsUnifyCi
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Gitlab.PutProjectIntegrationsUnifyCircuit", method: "GitLabIntegrations/PutProjectIntegrationsUnifyCircuit", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/projects/{id}/integrations/unify-circuit")), ("gitlab.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => distilled.json_body<APIEntitiesIntegration>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -3430,6 +3545,7 @@ pub fn put_project_integrations_webex_teams(req: PutProjectIntegrationsWebexTeam
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Gitlab.PutProjectIntegrationsWebexTeams", method: "GitLabIntegrations/PutProjectIntegrationsWebexTeams", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/projects/{id}/integrations/webex-teams")), ("gitlab.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => distilled.json_body<APIEntitiesIntegration>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -3458,6 +3574,7 @@ pub fn put_project_integrations_workday(req: PutProjectIntegrationsWorkdayReques
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Gitlab.PutProjectIntegrationsWorkday", method: "GitLabIntegrations/PutProjectIntegrationsWorkday", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/projects/{id}/integrations/workday")), ("gitlab.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], ["client_secret", "refresh_token"], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => distilled.json_body<APIEntitiesIntegration>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -3483,6 +3600,7 @@ pub fn put_project_integrations_youtrack(req: PutProjectIntegrationsYoutrackRequ
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Gitlab.PutProjectIntegrationsYoutrack", method: "GitLabIntegrations/PutProjectIntegrationsYoutrack", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/projects/{id}/integrations/youtrack")), ("gitlab.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => distilled.json_body<APIEntitiesIntegration>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -3509,6 +3627,7 @@ pub fn put_project_integrations_zentao(req: PutProjectIntegrationsZentaoRequest)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Gitlab.PutProjectIntegrationsZentao", method: "GitLabIntegrations/PutProjectIntegrationsZentao", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/projects/{id}/integrations/zentao")), ("gitlab.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], ["api_token"], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => distilled.json_body<APIEntitiesIntegration>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -3537,6 +3656,7 @@ pub fn put_project_services_apple_app_store(req: PutProjectServicesAppleAppStore
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Gitlab.PutProjectServicesAppleAppStore", method: "GitLabIntegrations/PutProjectServicesAppleAppStore", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/projects/{id}/services/apple-app-store")), ("gitlab.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], ["app_store_private_key"], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => distilled.json_body<APIEntitiesIntegration>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -3562,6 +3682,7 @@ pub fn put_project_services_asana(req: PutProjectServicesAsanaRequest) -> APIEnt
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Gitlab.PutProjectServicesAsana", method: "GitLabIntegrations/PutProjectServicesAsana", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/projects/{id}/services/asana")), ("gitlab.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], ["api_key"], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => distilled.json_body<APIEntitiesIntegration>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -3587,6 +3708,7 @@ pub fn put_project_services_assembla(req: PutProjectServicesAssemblaRequest) -> 
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Gitlab.PutProjectServicesAssembla", method: "GitLabIntegrations/PutProjectServicesAssembla", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/projects/{id}/services/assembla")), ("gitlab.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], ["token"], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => distilled.json_body<APIEntitiesIntegration>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -3615,6 +3737,7 @@ pub fn put_project_services_bamboo(req: PutProjectServicesBambooRequest) -> APIE
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Gitlab.PutProjectServicesBamboo", method: "GitLabIntegrations/PutProjectServicesBamboo", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/projects/{id}/services/bamboo")), ("gitlab.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], ["password"], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => distilled.json_body<APIEntitiesIntegration>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -3641,6 +3764,7 @@ pub fn put_project_services_bugzilla(req: PutProjectServicesBugzillaRequest) -> 
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Gitlab.PutProjectServicesBugzilla", method: "GitLabIntegrations/PutProjectServicesBugzilla", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/projects/{id}/services/bugzilla")), ("gitlab.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => distilled.json_body<APIEntitiesIntegration>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -3669,6 +3793,7 @@ pub fn put_project_services_buildkite(req: PutProjectServicesBuildkiteRequest) -
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Gitlab.PutProjectServicesBuildkite", method: "GitLabIntegrations/PutProjectServicesBuildkite", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/projects/{id}/services/buildkite")), ("gitlab.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], ["token"], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => distilled.json_body<APIEntitiesIntegration>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -3695,6 +3820,7 @@ pub fn put_project_services_campfire(req: PutProjectServicesCampfireRequest) -> 
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Gitlab.PutProjectServicesCampfire", method: "GitLabIntegrations/PutProjectServicesCampfire", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/projects/{id}/services/campfire")), ("gitlab.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], ["token"], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => distilled.json_body<APIEntitiesIntegration>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -3720,6 +3846,7 @@ pub fn put_project_services_clickup(req: PutProjectServicesClickupRequest) -> AP
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Gitlab.PutProjectServicesClickup", method: "GitLabIntegrations/PutProjectServicesClickup", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/projects/{id}/services/clickup")), ("gitlab.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => distilled.json_body<APIEntitiesIntegration>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -3743,6 +3870,7 @@ pub fn put_project_services_confluence(req: PutProjectServicesConfluenceRequest)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Gitlab.PutProjectServicesConfluence", method: "GitLabIntegrations/PutProjectServicesConfluence", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/projects/{id}/services/confluence")), ("gitlab.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => distilled.json_body<APIEntitiesIntegration>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -3770,6 +3898,7 @@ pub fn put_project_services_custom_issue_tracker(req: PutProjectServicesCustomIs
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Gitlab.PutProjectServicesCustomIssueTracker", method: "GitLabIntegrations/PutProjectServicesCustomIssueTracker", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/projects/{id}/services/custom-issue-tracker")), ("gitlab.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => distilled.json_body<APIEntitiesIntegration>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -3809,6 +3938,7 @@ pub fn put_project_services_datadog(req: PutProjectServicesDatadogRequest) -> AP
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Gitlab.PutProjectServicesDatadog", method: "GitLabIntegrations/PutProjectServicesDatadog", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/projects/{id}/services/datadog")), ("gitlab.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], ["api_key"], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => distilled.json_body<APIEntitiesIntegration>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -3835,6 +3965,7 @@ pub fn put_project_services_diffblue_cover(req: PutProjectServicesDiffblueCoverR
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Gitlab.PutProjectServicesDiffblueCover", method: "GitLabIntegrations/PutProjectServicesDiffblueCover", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/projects/{id}/services/diffblue-cover")), ("gitlab.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], ["diffblue_access_token_secret", "diffblue_license_key"], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => distilled.json_body<APIEntitiesIntegration>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -3887,6 +4018,7 @@ pub fn put_project_services_discord(req: PutProjectServicesDiscordRequest) -> AP
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Gitlab.PutProjectServicesDiscord", method: "GitLabIntegrations/PutProjectServicesDiscord", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/projects/{id}/services/discord")), ("gitlab.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => distilled.json_body<APIEntitiesIntegration>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -3915,6 +4047,7 @@ pub fn put_project_services_drone_ci(req: PutProjectServicesDroneCiRequest) -> A
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Gitlab.PutProjectServicesDroneCi", method: "GitLabIntegrations/PutProjectServicesDroneCi", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/projects/{id}/services/drone-ci")), ("gitlab.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], ["token"], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => distilled.json_body<APIEntitiesIntegration>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -3944,6 +4077,7 @@ pub fn put_project_services_emails_on_push(req: PutProjectServicesEmailsOnPushRe
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Gitlab.PutProjectServicesEmailsOnPush", method: "GitLabIntegrations/PutProjectServicesEmailsOnPush", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/projects/{id}/services/emails-on-push")), ("gitlab.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => distilled.json_body<APIEntitiesIntegration>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -3970,6 +4104,7 @@ pub fn put_project_services_ewm(req: PutProjectServicesEwmRequest) -> APIEntitie
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Gitlab.PutProjectServicesEwm", method: "GitLabIntegrations/PutProjectServicesEwm", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/projects/{id}/services/ewm")), ("gitlab.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => distilled.json_body<APIEntitiesIntegration>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -3993,6 +4128,7 @@ pub fn put_project_services_external_wiki(req: PutProjectServicesExternalWikiReq
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Gitlab.PutProjectServicesExternalWiki", method: "GitLabIntegrations/PutProjectServicesExternalWiki", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/projects/{id}/services/external-wiki")), ("gitlab.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => distilled.json_body<APIEntitiesIntegration>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -4017,6 +4153,7 @@ pub fn put_project_services_git_guardian(req: PutProjectServicesGitGuardianReque
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Gitlab.PutProjectServicesGitGuardian", method: "GitLabIntegrations/PutProjectServicesGitGuardian", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/projects/{id}/services/git-guardian")), ("gitlab.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], ["token"], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => distilled.json_body<APIEntitiesIntegration>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -4043,6 +4180,7 @@ pub fn put_project_services_github(req: PutProjectServicesGithubRequest) -> APIE
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Gitlab.PutProjectServicesGithub", method: "GitLabIntegrations/PutProjectServicesGithub", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/projects/{id}/services/github")), ("gitlab.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], ["token"], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => distilled.json_body<APIEntitiesIntegration>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -4101,6 +4239,7 @@ pub fn put_project_services_gitlab_slack_application(req: PutProjectServicesGitl
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Gitlab.PutProjectServicesGitlabSlackApplication", method: "GitLabIntegrations/PutProjectServicesGitlabSlackApplication", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/projects/{id}/services/gitlab-slack-application")), ("gitlab.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => distilled.json_body<APIEntitiesIntegration>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -4127,6 +4266,7 @@ pub fn put_project_services_google_cloud_platform_artifact_registry(req: PutProj
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Gitlab.PutProjectServicesGoogleCloudPlatformArtifactRegistry", method: "GitLabIntegrations/PutProjectServicesGoogleCloudPlatformArtifactRegistry", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/projects/{id}/services/google-cloud-platform-artifact-registry")), ("gitlab.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => distilled.json_body<APIEntitiesIntegration>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -4154,6 +4294,7 @@ pub fn put_project_services_google_cloud_platform_workload_identity_federation(r
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Gitlab.PutProjectServicesGoogleCloudPlatformWorkloadIdentityFederation", method: "GitLabIntegrations/PutProjectServicesGoogleCloudPlatformWorkloadIdentityFederation", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/projects/{id}/services/google-cloud-platform-workload-identity-federation")), ("gitlab.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => distilled.json_body<APIEntitiesIntegration>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -4180,6 +4321,7 @@ pub fn put_project_services_google_play(req: PutProjectServicesGooglePlayRequest
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Gitlab.PutProjectServicesGooglePlay", method: "GitLabIntegrations/PutProjectServicesGooglePlay", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/projects/{id}/services/google-play")), ("gitlab.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], ["service_account_key"], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => distilled.json_body<APIEntitiesIntegration>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -4218,6 +4360,7 @@ pub fn put_project_services_hangouts_chat(req: PutProjectServicesHangoutsChatReq
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Gitlab.PutProjectServicesHangoutsChat", method: "GitLabIntegrations/PutProjectServicesHangoutsChat", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/projects/{id}/services/hangouts-chat")), ("gitlab.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => distilled.json_body<APIEntitiesIntegration>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -4244,6 +4387,7 @@ pub fn put_project_services_harbor(req: PutProjectServicesHarborRequest) -> APIE
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Gitlab.PutProjectServicesHarbor", method: "GitLabIntegrations/PutProjectServicesHarbor", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/projects/{id}/services/harbor")), ("gitlab.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], ["password"], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => distilled.json_body<APIEntitiesIntegration>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -4272,6 +4416,7 @@ pub fn put_project_services_irker(req: PutProjectServicesIrkerRequest) -> APIEnt
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Gitlab.PutProjectServicesIrker", method: "GitLabIntegrations/PutProjectServicesIrker", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/projects/{id}/services/irker")), ("gitlab.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => distilled.json_body<APIEntitiesIntegration>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -4302,6 +4447,7 @@ pub fn put_project_services_jenkins(req: PutProjectServicesJenkinsRequest) -> AP
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Gitlab.PutProjectServicesJenkins", method: "GitLabIntegrations/PutProjectServicesJenkins", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/projects/{id}/services/jenkins")), ("gitlab.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], ["password"], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => distilled.json_body<APIEntitiesIntegration>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -4346,6 +4492,7 @@ pub fn put_project_services_jira(req: PutProjectServicesJiraRequest) -> APIEntit
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Gitlab.PutProjectServicesJira", method: "GitLabIntegrations/PutProjectServicesJira", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/projects/{id}/services/jira")), ("gitlab.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], ["password"], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => distilled.json_body<APIEntitiesIntegration>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -4372,6 +4519,7 @@ pub fn put_project_services_jira_cloud_app(req: PutProjectServicesJiraCloudAppRe
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Gitlab.PutProjectServicesJiraCloudApp", method: "GitLabIntegrations/PutProjectServicesJiraCloudApp", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/projects/{id}/services/jira-cloud-app")), ("gitlab.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => distilled.json_body<APIEntitiesIntegration>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -4396,6 +4544,7 @@ pub fn put_project_services_linear(req: PutProjectServicesLinearRequest) -> APIE
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Gitlab.PutProjectServicesLinear", method: "GitLabIntegrations/PutProjectServicesLinear", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/projects/{id}/services/linear")), ("gitlab.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => distilled.json_body<APIEntitiesIntegration>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -4438,6 +4587,7 @@ pub fn put_project_services_matrix(req: PutProjectServicesMatrixRequest) -> APIE
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Gitlab.PutProjectServicesMatrix", method: "GitLabIntegrations/PutProjectServicesMatrix", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/projects/{id}/services/matrix")), ("gitlab.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], ["token"], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => distilled.json_body<APIEntitiesIntegration>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -4496,6 +4646,7 @@ pub fn put_project_services_mattermost(req: PutProjectServicesMattermostRequest)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Gitlab.PutProjectServicesMattermost", method: "GitLabIntegrations/PutProjectServicesMattermost", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/projects/{id}/services/mattermost")), ("gitlab.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => distilled.json_body<APIEntitiesIntegration>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -4520,6 +4671,7 @@ pub fn put_project_services_mattermost_slash_commands(req: PutProjectServicesMat
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Gitlab.PutProjectServicesMattermostSlashCommands", method: "GitLabIntegrations/PutProjectServicesMattermostSlashCommands", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/projects/{id}/services/mattermost-slash-commands")), ("gitlab.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], ["token"], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => distilled.json_body<APIEntitiesIntegration>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -4559,6 +4711,7 @@ pub fn put_project_services_microsoft_teams(req: PutProjectServicesMicrosoftTeam
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Gitlab.PutProjectServicesMicrosoftTeams", method: "GitLabIntegrations/PutProjectServicesMicrosoftTeams", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/projects/{id}/services/microsoft-teams")), ("gitlab.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => distilled.json_body<APIEntitiesIntegration>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -4584,6 +4737,7 @@ pub fn put_project_services_mock_ci(req: PutProjectServicesMockCiRequest) -> API
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Gitlab.PutProjectServicesMockCi", method: "GitLabIntegrations/PutProjectServicesMockCi", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/projects/{id}/services/mock-ci")), ("gitlab.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => distilled.json_body<APIEntitiesIntegration>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -4607,6 +4761,7 @@ pub fn put_project_services_mock_monitoring(req: PutProjectServicesMockMonitorin
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Gitlab.PutProjectServicesMockMonitoring", method: "GitLabIntegrations/PutProjectServicesMockMonitoring", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/projects/{id}/services/mock-monitoring")), ("gitlab.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => distilled.json_body<APIEntitiesIntegration>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -4635,6 +4790,7 @@ pub fn put_project_services_packagist(req: PutProjectServicesPackagistRequest) -
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Gitlab.PutProjectServicesPackagist", method: "GitLabIntegrations/PutProjectServicesPackagist", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/projects/{id}/services/packagist")), ("gitlab.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], ["token"], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => distilled.json_body<APIEntitiesIntegration>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -4660,6 +4816,7 @@ pub fn put_project_services_phorge(req: PutProjectServicesPhorgeRequest) -> APIE
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Gitlab.PutProjectServicesPhorge", method: "GitLabIntegrations/PutProjectServicesPhorge", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/projects/{id}/services/phorge")), ("gitlab.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => distilled.json_body<APIEntitiesIntegration>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -4690,6 +4847,7 @@ pub fn put_project_services_pipelines_email(req: PutProjectServicesPipelinesEmai
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Gitlab.PutProjectServicesPipelinesEmail", method: "GitLabIntegrations/PutProjectServicesPipelinesEmail", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/projects/{id}/services/pipelines-email")), ("gitlab.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => distilled.json_body<APIEntitiesIntegration>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -4716,6 +4874,7 @@ pub fn put_project_services_pivotaltracker(req: PutProjectServicesPivotaltracker
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Gitlab.PutProjectServicesPivotaltracker", method: "GitLabIntegrations/PutProjectServicesPivotaltracker", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/projects/{id}/services/pivotaltracker")), ("gitlab.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], ["token"], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => distilled.json_body<APIEntitiesIntegration>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -4754,6 +4913,7 @@ pub fn put_project_services_pumble(req: PutProjectServicesPumbleRequest) -> APIE
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Gitlab.PutProjectServicesPumble", method: "GitLabIntegrations/PutProjectServicesPumble", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/projects/{id}/services/pumble")), ("gitlab.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => distilled.json_body<APIEntitiesIntegration>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -4782,6 +4942,7 @@ pub fn put_project_services_pushover(req: PutProjectServicesPushoverRequest) -> 
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Gitlab.PutProjectServicesPushover", method: "GitLabIntegrations/PutProjectServicesPushover", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/projects/{id}/services/pushover")), ("gitlab.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], ["api_key"], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => distilled.json_body<APIEntitiesIntegration>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -4808,6 +4969,7 @@ pub fn put_project_services_redmine(req: PutProjectServicesRedmineRequest) -> AP
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Gitlab.PutProjectServicesRedmine", method: "GitLabIntegrations/PutProjectServicesRedmine", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/projects/{id}/services/redmine")), ("gitlab.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => distilled.json_body<APIEntitiesIntegration>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -4867,6 +5029,7 @@ pub fn put_project_services_slack(req: PutProjectServicesSlackRequest) -> APIEnt
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Gitlab.PutProjectServicesSlack", method: "GitLabIntegrations/PutProjectServicesSlack", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/projects/{id}/services/slack")), ("gitlab.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => distilled.json_body<APIEntitiesIntegration>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -4893,6 +5056,7 @@ pub fn put_project_services_squash_tm(req: PutProjectServicesSquashTmRequest) ->
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Gitlab.PutProjectServicesSquashTm", method: "GitLabIntegrations/PutProjectServicesSquashTm", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/projects/{id}/services/squash-tm")), ("gitlab.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], ["token"], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => distilled.json_body<APIEntitiesIntegration>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -4922,6 +5086,7 @@ pub fn put_project_services_teamcity(req: PutProjectServicesTeamcityRequest) -> 
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Gitlab.PutProjectServicesTeamcity", method: "GitLabIntegrations/PutProjectServicesTeamcity", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/projects/{id}/services/teamcity")), ("gitlab.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], ["password"], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => distilled.json_body<APIEntitiesIntegration>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -4966,6 +5131,7 @@ pub fn put_project_services_telegram(req: PutProjectServicesTelegramRequest) -> 
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Gitlab.PutProjectServicesTelegram", method: "GitLabIntegrations/PutProjectServicesTelegram", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/projects/{id}/services/telegram")), ("gitlab.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], ["token"], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => distilled.json_body<APIEntitiesIntegration>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -5004,6 +5170,7 @@ pub fn put_project_services_unify_circuit(req: PutProjectServicesUnifyCircuitReq
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Gitlab.PutProjectServicesUnifyCircuit", method: "GitLabIntegrations/PutProjectServicesUnifyCircuit", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/projects/{id}/services/unify-circuit")), ("gitlab.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => distilled.json_body<APIEntitiesIntegration>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -5042,6 +5209,7 @@ pub fn put_project_services_webex_teams(req: PutProjectServicesWebexTeamsRequest
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Gitlab.PutProjectServicesWebexTeams", method: "GitLabIntegrations/PutProjectServicesWebexTeams", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/projects/{id}/services/webex-teams")), ("gitlab.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => distilled.json_body<APIEntitiesIntegration>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -5070,6 +5238,7 @@ pub fn put_project_services_workday(req: PutProjectServicesWorkdayRequest) -> AP
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Gitlab.PutProjectServicesWorkday", method: "GitLabIntegrations/PutProjectServicesWorkday", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/projects/{id}/services/workday")), ("gitlab.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], ["client_secret", "refresh_token"], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => distilled.json_body<APIEntitiesIntegration>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -5095,6 +5264,7 @@ pub fn put_project_services_youtrack(req: PutProjectServicesYoutrackRequest) -> 
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Gitlab.PutProjectServicesYoutrack", method: "GitLabIntegrations/PutProjectServicesYoutrack", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/projects/{id}/services/youtrack")), ("gitlab.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => distilled.json_body<APIEntitiesIntegration>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -5121,6 +5291,7 @@ pub fn put_project_services_zentao(req: PutProjectServicesZentaoRequest) -> APIE
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Gitlab.PutProjectServicesZentao", method: "GitLabIntegrations/PutProjectServicesZentao", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/projects/{id}/services/zentao")), ("gitlab.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], ["api_token"], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => distilled.json_body<APIEntitiesIntegration>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)

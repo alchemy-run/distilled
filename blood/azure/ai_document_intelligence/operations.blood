@@ -39,6 +39,7 @@ pub fn copy_document_classifier_classifier_to(req: CopyDocumentClassifierClassif
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "AiDocumentIntelligence.CopyDocumentClassifierClassifierTo", method: "AiDocumentIntelligence/CopyDocumentClassifierClassifierTo", system: "azure-api", attributes: [("url.template", .Str("/documentClassifiers/{classifierId}:copyTo")), ("azure.classifier_id", .Str(req.classifier_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("classifierId", distilled.to_value(req.classifier_id))], ["accessToken"], [], [("Operation-Location", "operation-location"), ("Retry-After", "retry-after")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => copy_document_classifier_classifier_to_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -77,6 +78,7 @@ pub fn copy_document_model_model_to(req: CopyDocumentModelModelToRequest) -> Cop
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "AiDocumentIntelligence.CopyDocumentModelModelTo", method: "AiDocumentIntelligence/CopyDocumentModelModelTo", system: "azure-api", attributes: [("url.template", .Str("/documentModels/{modelId}:copyTo")), ("azure.model_id", .Str(req.model_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("modelId", distilled.to_value(req.model_id))], ["accessToken"], [], [("Operation-Location", "operation-location"), ("Retry-After", "retry-after")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => copy_document_model_model_to_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -100,6 +102,7 @@ pub fn delete_document_classifier_classifier(req: DeleteDocumentClassifierClassi
     }
     let call = distilled.Call { method: http.Method.Delete, target, headers }
     let op = described(distilled.Operation { name: "AiDocumentIntelligence.DeleteDocumentClassifierClassifier", method: "AiDocumentIntelligence/DeleteDocumentClassifierClassifier", system: "azure-api", attributes: [("url.template", .Str("/documentClassifiers/{classifierId}")), ("azure.classifier_id", .Str(req.classifier_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("classifierId", distilled.to_value(req.classifier_id)), ("x-ms-client-request-id", distilled.told(req.x_ms_client_request_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -121,6 +124,7 @@ pub fn delete_document_model_analyze_batch_result(req: DeleteDocumentModelAnalyz
     distilled.push_query(mut target, "api-version", "2024-11-30")
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "AiDocumentIntelligence.DeleteDocumentModelAnalyzeBatchResult", method: "AiDocumentIntelligence/DeleteDocumentModelAnalyzeBatchResult", system: "azure-api", attributes: [("url.template", .Str("/documentModels/{modelId}/analyzeBatchResults/{resultId}")), ("azure.model_id", .Str(req.model_id.clone())), ("azure.result_id", .Str(req.result_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("modelId", distilled.to_value(req.model_id)), ("resultId", distilled.to_value(req.result_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -142,6 +146,7 @@ pub fn delete_document_model_analyze_result(req: DeleteDocumentModelAnalyzeResul
     distilled.push_query(mut target, "api-version", "2024-11-30")
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "AiDocumentIntelligence.DeleteDocumentModelAnalyzeResult", method: "AiDocumentIntelligence/DeleteDocumentModelAnalyzeResult", system: "azure-api", attributes: [("url.template", .Str("/documentModels/{modelId}/analyzeResults/{resultId}")), ("azure.model_id", .Str(req.model_id.clone())), ("azure.result_id", .Str(req.result_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("modelId", distilled.to_value(req.model_id)), ("resultId", distilled.to_value(req.result_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -165,6 +170,7 @@ pub fn delete_document_model_model(req: DeleteDocumentModelModelRequest) -> ()
     }
     let call = distilled.Call { method: http.Method.Delete, target, headers }
     let op = described(distilled.Operation { name: "AiDocumentIntelligence.DeleteDocumentModelModel", method: "AiDocumentIntelligence/DeleteDocumentModelModel", system: "azure-api", attributes: [("url.template", .Str("/documentModels/{modelId}")), ("azure.model_id", .Str(req.model_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("modelId", distilled.to_value(req.model_id)), ("x-ms-client-request-id", distilled.told(req.x_ms_client_request_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -192,6 +198,7 @@ pub fn document_classifiers_authorize_classifier_copy(req: DocumentClassifiersAu
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "AiDocumentIntelligence.DocumentClassifiersAuthorizeClassifierCopy", method: "AiDocumentIntelligence/DocumentClassifiersAuthorizeClassifierCopy", system: "azure-api", attributes: [("url.template", .Str("/documentClassifiers:authorizeCopy"))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint))], [], ["accessToken"], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<ClassifierCopyAuthorization>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -227,6 +234,7 @@ pub fn document_classifiers_build_classifier(req: DocumentClassifiersBuildClassi
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "AiDocumentIntelligence.DocumentClassifiersBuildClassifier", method: "AiDocumentIntelligence/DocumentClassifiersBuildClassifier", system: "azure-api", attributes: [("url.template", .Str("/documentClassifiers:build"))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint))], [], [], [("Operation-Location", "operation-location"), ("Retry-After", "retry-after")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => document_classifiers_build_classifier_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -270,6 +278,7 @@ pub fn document_classifiers_classify_document(req: DocumentClassifiersClassifyDo
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "AiDocumentIntelligence.DocumentClassifiersClassifyDocument", method: "AiDocumentIntelligence/DocumentClassifiersClassifyDocument", system: "azure-api", attributes: [("url.template", .Str("/documentClassifiers/{classifierId}:analyze")), ("azure.classifier_id", .Str(req.classifier_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("classifierId", distilled.to_value(req.classifier_id)), ("stringIndexType", distilled.told(req.string_index_type)), ("split", distilled.told(req.split)), ("pages", distilled.told(req.pages))], [], [], [("Operation-Location", "operation-location"), ("Retry-After", "retry-after")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => document_classifiers_classify_document_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -309,6 +318,7 @@ pub fn document_classifiers_classify_document_from_stream(req: DocumentClassifie
     let content = if data.len() == 0 { http.ClientBody.Json { data: "{}" } } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "AiDocumentIntelligence.DocumentClassifiersClassifyDocumentFromStream", method: "AiDocumentIntelligence/DocumentClassifiersClassifyDocumentFromStream", system: "azure-api", attributes: [("url.template", .Str("/documentClassifiers/{classifierId}:analyze")), ("azure.classifier_id", .Str(req.classifier_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("classifierId", distilled.to_value(req.classifier_id)), ("stringIndexType", distilled.told(req.string_index_type)), ("split", distilled.told(req.split)), ("pages", distilled.told(req.pages))], [], [], [("Operation-Location", "operation-location"), ("Retry-After", "retry-after")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => document_classifiers_classify_document_from_stream_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -373,6 +383,7 @@ pub fn document_models_analyze_batch_documents(req: DocumentModelsAnalyzeBatchDo
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "AiDocumentIntelligence.DocumentModelsAnalyzeBatchDocuments", method: "AiDocumentIntelligence/DocumentModelsAnalyzeBatchDocuments", system: "azure-api", attributes: [("url.template", .Str("/documentModels/{modelId}:analyzeBatch")), ("azure.model_id", .Str(req.model_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("modelId", distilled.to_value(req.model_id)), ("pages", distilled.told(req.pages)), ("locale", distilled.told(req.locale)), ("stringIndexType", distilled.told(req.string_index_type)), ("features", distilled.told(req.features)), ("queryFields", distilled.told(req.query_fields)), ("outputContentFormat", distilled.told(req.output_content_format)), ("output", distilled.told(req.output))], [], [], [("Operation-Location", "operation-location"), ("Retry-After", "retry-after")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => document_models_analyze_batch_documents_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -434,6 +445,7 @@ pub fn document_models_analyze_document(req: DocumentModelsAnalyzeDocumentReques
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "AiDocumentIntelligence.DocumentModelsAnalyzeDocument", method: "AiDocumentIntelligence/DocumentModelsAnalyzeDocument", system: "azure-api", attributes: [("url.template", .Str("/documentModels/{modelId}:analyze")), ("azure.model_id", .Str(req.model_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("modelId", distilled.to_value(req.model_id)), ("pages", distilled.told(req.pages)), ("locale", distilled.told(req.locale)), ("stringIndexType", distilled.told(req.string_index_type)), ("features", distilled.told(req.features)), ("queryFields", distilled.told(req.query_fields)), ("outputContentFormat", distilled.told(req.output_content_format)), ("output", distilled.told(req.output))], [], [], [("Operation-Location", "operation-location"), ("Retry-After", "retry-after")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => document_models_analyze_document_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -491,6 +503,7 @@ pub fn document_models_analyze_document_from_stream(req: DocumentModelsAnalyzeDo
     let content = if data.len() == 0 { http.ClientBody.Json { data: "{}" } } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "AiDocumentIntelligence.DocumentModelsAnalyzeDocumentFromStream", method: "AiDocumentIntelligence/DocumentModelsAnalyzeDocumentFromStream", system: "azure-api", attributes: [("url.template", .Str("/documentModels/{modelId}:analyze")), ("azure.model_id", .Str(req.model_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("modelId", distilled.to_value(req.model_id)), ("pages", distilled.told(req.pages)), ("locale", distilled.told(req.locale)), ("stringIndexType", distilled.told(req.string_index_type)), ("features", distilled.told(req.features)), ("queryFields", distilled.told(req.query_fields)), ("outputContentFormat", distilled.told(req.output_content_format)), ("output", distilled.told(req.output))], [], [], [("Operation-Location", "operation-location"), ("Retry-After", "retry-after")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => document_models_analyze_document_from_stream_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -518,6 +531,7 @@ pub fn document_models_authorize_model_copy(req: DocumentModelsAuthorizeModelCop
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "AiDocumentIntelligence.DocumentModelsAuthorizeModelCopy", method: "AiDocumentIntelligence/DocumentModelsAuthorizeModelCopy", system: "azure-api", attributes: [("url.template", .Str("/documentModels:authorizeCopy"))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint))], [], ["accessToken"], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<ModelCopyAuthorization>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -556,6 +570,7 @@ pub fn document_models_build_model(req: DocumentModelsBuildModelRequest) -> Docu
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "AiDocumentIntelligence.DocumentModelsBuildModel", method: "AiDocumentIntelligence/DocumentModelsBuildModel", system: "azure-api", attributes: [("url.template", .Str("/documentModels:build"))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint))], [], [], [("Operation-Location", "operation-location"), ("Retry-After", "retry-after")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => document_models_build_model_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -592,6 +607,7 @@ pub fn document_models_compose_model(req: DocumentModelsComposeModelRequest) -> 
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "AiDocumentIntelligence.DocumentModelsComposeModel", method: "AiDocumentIntelligence/DocumentModelsComposeModel", system: "azure-api", attributes: [("url.template", .Str("/documentModels:compose"))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint))], [], [], [("Operation-Location", "operation-location"), ("Retry-After", "retry-after")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => document_models_compose_model_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -615,6 +631,7 @@ pub fn get_document_classifier_classifier(req: GetDocumentClassifierClassifierRe
     }
     let call = distilled.Call { method: http.Method.Get, target, headers }
     let op = described(distilled.Operation { name: "AiDocumentIntelligence.GetDocumentClassifierClassifier", method: "AiDocumentIntelligence/GetDocumentClassifierClassifier", system: "azure-api", attributes: [("url.template", .Str("/documentClassifiers/{classifierId}")), ("azure.classifier_id", .Str(req.classifier_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("classifierId", distilled.to_value(req.classifier_id)), ("x-ms-client-request-id", distilled.told(req.x_ms_client_request_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<DocumentClassifierDetails>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -636,6 +653,7 @@ pub fn get_document_classifier_classify_result(req: GetDocumentClassifierClassif
     distilled.push_query(mut target, "api-version", "2024-11-30")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "AiDocumentIntelligence.GetDocumentClassifierClassifyResult", method: "AiDocumentIntelligence/GetDocumentClassifierClassifyResult", system: "azure-api", attributes: [("url.template", .Str("/documentClassifiers/{classifierId}/analyzeResults/{resultId}")), ("azure.classifier_id", .Str(req.classifier_id.clone())), ("azure.result_id", .Str(req.result_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("classifierId", distilled.to_value(req.classifier_id)), ("resultId", distilled.to_value(req.result_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<AnalyzeOperation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -657,6 +675,7 @@ pub fn get_document_model_analyze_batch_result(req: GetDocumentModelAnalyzeBatch
     distilled.push_query(mut target, "api-version", "2024-11-30")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "AiDocumentIntelligence.GetDocumentModelAnalyzeBatchResult", method: "AiDocumentIntelligence/GetDocumentModelAnalyzeBatchResult", system: "azure-api", attributes: [("url.template", .Str("/documentModels/{modelId}/analyzeBatchResults/{resultId}")), ("azure.model_id", .Str(req.model_id.clone())), ("azure.result_id", .Str(req.result_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("modelId", distilled.to_value(req.model_id)), ("resultId", distilled.to_value(req.result_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<AnalyzeBatchOperation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -678,6 +697,7 @@ pub fn get_document_model_analyze_result(req: GetDocumentModelAnalyzeResultReque
     distilled.push_query(mut target, "api-version", "2024-11-30")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "AiDocumentIntelligence.GetDocumentModelAnalyzeResult", method: "AiDocumentIntelligence/GetDocumentModelAnalyzeResult", system: "azure-api", attributes: [("url.template", .Str("/documentModels/{modelId}/analyzeResults/{resultId}")), ("azure.model_id", .Str(req.model_id.clone())), ("azure.result_id", .Str(req.result_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("modelId", distilled.to_value(req.model_id)), ("resultId", distilled.to_value(req.result_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<AnalyzeOperation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -701,6 +721,7 @@ pub fn get_document_model_analyze_result_figure(req: GetDocumentModelAnalyzeResu
     distilled.push_query(mut target, "api-version", "2024-11-30")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "AiDocumentIntelligence.GetDocumentModelAnalyzeResultFigure", method: "AiDocumentIntelligence/GetDocumentModelAnalyzeResultFigure", system: "azure-api", attributes: [("url.template", .Str("/documentModels/{modelId}/analyzeResults/{resultId}/figures/{figureId}")), ("azure.model_id", .Str(req.model_id.clone())), ("azure.result_id", .Str(req.result_id.clone())), ("azure.figure_id", .Str(req.figure_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("modelId", distilled.to_value(req.model_id)), ("resultId", distilled.to_value(req.result_id)), ("figureId", distilled.to_value(req.figure_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -723,6 +744,7 @@ pub fn get_document_model_analyze_result_pdf(req: GetDocumentModelAnalyzeResultP
     distilled.push_query(mut target, "api-version", "2024-11-30")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "AiDocumentIntelligence.GetDocumentModelAnalyzeResultPdf", method: "AiDocumentIntelligence/GetDocumentModelAnalyzeResultPdf", system: "azure-api", attributes: [("url.template", .Str("/documentModels/{modelId}/analyzeResults/{resultId}/pdf")), ("azure.model_id", .Str(req.model_id.clone())), ("azure.result_id", .Str(req.result_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("modelId", distilled.to_value(req.model_id)), ("resultId", distilled.to_value(req.result_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -746,6 +768,7 @@ pub fn get_document_model_model(req: GetDocumentModelModelRequest) -> DocumentMo
     }
     let call = distilled.Call { method: http.Method.Get, target, headers }
     let op = described(distilled.Operation { name: "AiDocumentIntelligence.GetDocumentModelModel", method: "AiDocumentIntelligence/GetDocumentModelModel", system: "azure-api", attributes: [("url.template", .Str("/documentModels/{modelId}")), ("azure.model_id", .Str(req.model_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("modelId", distilled.to_value(req.model_id)), ("x-ms-client-request-id", distilled.told(req.x_ms_client_request_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<DocumentModelDetails>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -769,6 +792,7 @@ pub fn get_miscellaneous_operation_document_classifier_build_operation(req: GetM
     }
     let call = distilled.Call { method: http.Method.Get, target, headers }
     let op = described(distilled.Operation { name: "AiDocumentIntelligence.GetMiscellaneousOperationDocumentClassifierBuildOperation", method: "AiDocumentIntelligence/GetMiscellaneousOperationDocumentClassifierBuildOperation", system: "azure-api", attributes: [("url.template", .Str("/operations/{operationId}")), ("azure.operation_id", .Str(req.operation_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("operationId", distilled.to_value(req.operation_id)), ("x-ms-client-request-id", distilled.told(req.x_ms_client_request_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<GetMiscellaneousOperationDocumentClassifierBuildOperationResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -792,6 +816,7 @@ pub fn get_miscellaneous_operation_document_model_build_operation(req: GetMiscel
     }
     let call = distilled.Call { method: http.Method.Get, target, headers }
     let op = described(distilled.Operation { name: "AiDocumentIntelligence.GetMiscellaneousOperationDocumentModelBuildOperation", method: "AiDocumentIntelligence/GetMiscellaneousOperationDocumentModelBuildOperation", system: "azure-api", attributes: [("url.template", .Str("/operations/{operationId}")), ("azure.operation_id", .Str(req.operation_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("operationId", distilled.to_value(req.operation_id)), ("x-ms-client-request-id", distilled.told(req.x_ms_client_request_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<GetMiscellaneousOperationDocumentModelBuildOperationResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -815,6 +840,7 @@ pub fn get_miscellaneous_operation_document_model_compose_operation(req: GetMisc
     }
     let call = distilled.Call { method: http.Method.Get, target, headers }
     let op = described(distilled.Operation { name: "AiDocumentIntelligence.GetMiscellaneousOperationDocumentModelComposeOperation", method: "AiDocumentIntelligence/GetMiscellaneousOperationDocumentModelComposeOperation", system: "azure-api", attributes: [("url.template", .Str("/operations/{operationId}")), ("azure.operation_id", .Str(req.operation_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("operationId", distilled.to_value(req.operation_id)), ("x-ms-client-request-id", distilled.told(req.x_ms_client_request_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<GetMiscellaneousOperationDocumentModelComposeOperationResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -838,6 +864,7 @@ pub fn get_miscellaneous_operation_operation(req: GetMiscellaneousOperationOpera
     }
     let call = distilled.Call { method: http.Method.Get, target, headers }
     let op = described(distilled.Operation { name: "AiDocumentIntelligence.GetMiscellaneousOperationOperation", method: "AiDocumentIntelligence/GetMiscellaneousOperationOperation", system: "azure-api", attributes: [("url.template", .Str("/operations/{operationId}")), ("azure.operation_id", .Str(req.operation_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("operationId", distilled.to_value(req.operation_id)), ("x-ms-client-request-id", distilled.told(req.x_ms_client_request_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<DocumentIntelligenceOperationDetails>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -856,6 +883,7 @@ pub fn get_miscellaneous_operation_resource_details(req: GetMiscellaneousOperati
     distilled.push_query(mut target, "api-version", "2024-11-30")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "AiDocumentIntelligence.GetMiscellaneousOperationResourceDetails", method: "AiDocumentIntelligence/GetMiscellaneousOperationResourceDetails", system: "azure-api", attributes: [("url.template", .Str("/info"))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<DocumentIntelligenceResourceDetails>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -879,6 +907,7 @@ pub fn list_document_classifier_classifiers(req: ListDocumentClassifierClassifie
     let call = distilled.Call { method: http.Method.Get, target, headers }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2024-11-30")? }
     let op = described(distilled.Operation { name: "AiDocumentIntelligence.ListDocumentClassifierClassifiers", method: "AiDocumentIntelligence/ListDocumentClassifierClassifiers", system: "azure-api", attributes: [("url.template", .Str("/documentClassifiers"))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("x-ms-client-request-id", distilled.told(req.x_ms_client_request_id)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<PagedDocumentClassifierDetails>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -934,6 +963,7 @@ pub fn list_document_model_analyze_batch_results(req: ListDocumentModelAnalyzeBa
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2024-11-30")? }
     let op = described(distilled.Operation { name: "AiDocumentIntelligence.ListDocumentModelAnalyzeBatchResults", method: "AiDocumentIntelligence/ListDocumentModelAnalyzeBatchResults", system: "azure-api", attributes: [("url.template", .Str("/documentModels/{modelId}/analyzeBatchResults")), ("azure.model_id", .Str(req.model_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("modelId", distilled.to_value(req.model_id)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<PagedAnalyzeBatchOperation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -991,6 +1021,7 @@ pub fn list_document_model_models(req: ListDocumentModelModelsRequest) -> PagedD
     let call = distilled.Call { method: http.Method.Get, target, headers }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2024-11-30")? }
     let op = described(distilled.Operation { name: "AiDocumentIntelligence.ListDocumentModelModels", method: "AiDocumentIntelligence/ListDocumentModelModels", system: "azure-api", attributes: [("url.template", .Str("/documentModels"))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("x-ms-client-request-id", distilled.told(req.x_ms_client_request_id)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<PagedDocumentModelDetails>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1048,6 +1079,7 @@ pub fn list_miscellaneous_operation_operations(req: ListMiscellaneousOperationOp
     let call = distilled.Call { method: http.Method.Get, target, headers }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2024-11-30")? }
     let op = described(distilled.Operation { name: "AiDocumentIntelligence.ListMiscellaneousOperationOperations", method: "AiDocumentIntelligence/ListMiscellaneousOperationOperations", system: "azure-api", attributes: [("url.template", .Str("/operations"))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("x-ms-client-request-id", distilled.told(req.x_ms_client_request_id)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<PagedDocumentIntelligenceOperationDetails>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1105,6 +1137,7 @@ pub fn miscellaneous_operations_get_document_classifier_copy_to_operation(req: M
     }
     let call = distilled.Call { method: http.Method.Get, target, headers }
     let op = described(distilled.Operation { name: "AiDocumentIntelligence.MiscellaneousOperationsGetDocumentClassifierCopyToOperation", method: "AiDocumentIntelligence/MiscellaneousOperationsGetDocumentClassifierCopyToOperation", system: "azure-api", attributes: [("url.template", .Str("/operations/{operationId}")), ("azure.operation_id", .Str(req.operation_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("operationId", distilled.to_value(req.operation_id)), ("x-ms-client-request-id", distilled.told(req.x_ms_client_request_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<MiscellaneousOperationsGetDocumentClassifierCopyToOperationResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1128,6 +1161,7 @@ pub fn miscellaneous_operations_get_document_model_copy_to_operation(req: Miscel
     }
     let call = distilled.Call { method: http.Method.Get, target, headers }
     let op = described(distilled.Operation { name: "AiDocumentIntelligence.MiscellaneousOperationsGetDocumentModelCopyToOperation", method: "AiDocumentIntelligence/MiscellaneousOperationsGetDocumentModelCopyToOperation", system: "azure-api", attributes: [("url.template", .Str("/operations/{operationId}")), ("azure.operation_id", .Str(req.operation_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("operationId", distilled.to_value(req.operation_id)), ("x-ms-client-request-id", distilled.told(req.x_ms_client_request_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<MiscellaneousOperationsGetDocumentModelCopyToOperationResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)

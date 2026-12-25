@@ -43,6 +43,7 @@ pub fn create_apiextensions_v1_custom_resource_definition(req: CreateApiextensio
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Kubernetes.CreateApiextensionsV1CustomResourceDefinition", method: "Apiextensions/CreateApiextensionsV1CustomResourceDefinition", system: "kubernetes-api", attributes: [("url.template", .Str("/apis/apiextensions.k8s.io/v1/customresourcedefinitions"))] })
+    if distilled.Telemetry.verbose() { op.tell([("pretty", distilled.told(req.pretty)), ("dryRun", distilled.told(req.dry_run)), ("fieldManager", distilled.told(req.field_manager)), ("fieldValidation", distilled.told(req.field_validation))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_apiextensions_v1_custom_resource_definition_match(f) }, { res, mode => distilled.json_body<IoK8sApiextensionsApiserverPkgApisApiextensionsV1CustomResourceDefinition>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -114,6 +115,7 @@ pub fn delete_apiextensions_v1_collection_custom_resource_definition(req: Delete
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Delete, target, body: content }
     let op = described(distilled.Operation { name: "Kubernetes.DeleteApiextensionsV1CollectionCustomResourceDefinition", method: "Apiextensions/DeleteApiextensionsV1CollectionCustomResourceDefinition", system: "kubernetes-api", attributes: [("url.template", .Str("/apis/apiextensions.k8s.io/v1/customresourcedefinitions"))] })
+    if distilled.Telemetry.verbose() { op.tell([("pretty", distilled.told(req.pretty)), ("continue", distilled.told(req.r#continue)), ("dryRun", distilled.told(req.dry_run)), ("fieldSelector", distilled.told(req.field_selector)), ("gracePeriodSeconds", distilled.told(req.grace_period_seconds)), ("ignoreStoreReadErrorWithClusterBreakingPotential", distilled.told(req.ignore_store_read_error_with_cluster_breaking_potential)), ("labelSelector", distilled.told(req.label_selector)), ("limit", distilled.told(req.limit)), ("orphanDependents", distilled.told(req.orphan_dependents)), ("propagationPolicy", distilled.told(req.propagation_policy)), ("resourceVersion", distilled.told(req.resource_version)), ("resourceVersionMatch", distilled.told(req.resource_version_match)), ("sendInitialEvents", distilled.told(req.send_initial_events)), ("shardSelector", distilled.told(req.shard_selector)), ("timeoutSeconds", distilled.told(req.timeout_seconds))], [], [], []) }
     match move distilled.execute(op, to, call, { f => kubernetes.api_match(f) }, { res, mode => distilled.json_body<IoK8sApimachineryPkgApisMetaV1Status>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail kubernetes.api_error(found.id, failure)
@@ -161,6 +163,7 @@ pub fn delete_apiextensions_v1_custom_resource_definition(req: DeleteApiextensio
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Delete, target, body: content }
     let op = described(distilled.Operation { name: "Kubernetes.DeleteApiextensionsV1CustomResourceDefinition", method: "Apiextensions/DeleteApiextensionsV1CustomResourceDefinition", system: "kubernetes-api", attributes: [("url.template", .Str("/apis/apiextensions.k8s.io/v1/customresourcedefinitions/{name}")), ("kubernetes.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("name", distilled.to_value(req.name)), ("pretty", distilled.told(req.pretty)), ("dryRun", distilled.told(req.dry_run)), ("gracePeriodSeconds", distilled.told(req.grace_period_seconds)), ("ignoreStoreReadErrorWithClusterBreakingPotential", distilled.told(req.ignore_store_read_error_with_cluster_breaking_potential)), ("orphanDependents", distilled.told(req.orphan_dependents)), ("propagationPolicy", distilled.told(req.propagation_policy))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_apiextensions_v1_custom_resource_definition_match(f) }, { res, mode => distilled.json_body<IoK8sApimachineryPkgApisMetaV1Status>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -179,6 +182,7 @@ pub fn get_apiextensions_api_group(req: GetApiextensionsAPIGroupRequest) -> IoK8
     let target: str = "/apis/apiextensions.k8s.io/"
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Kubernetes.GetApiextensionsAPIGroup", method: "Apiextensions/GetApiextensionsAPIGroup", system: "kubernetes-api", attributes: [("url.template", .Str("/apis/apiextensions.k8s.io/"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => kubernetes.api_match(f) }, { res, mode => distilled.json_body<IoK8sApimachineryPkgApisMetaV1APIGroup>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail kubernetes.api_error(found.id, failure)
@@ -193,6 +197,7 @@ pub fn get_apiextensions_v1_api_resources(req: GetApiextensionsV1APIResourcesReq
     let target: str = "/apis/apiextensions.k8s.io/v1/"
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Kubernetes.GetApiextensionsV1APIResources", method: "Apiextensions/GetApiextensionsV1APIResources", system: "kubernetes-api", attributes: [("url.template", .Str("/apis/apiextensions.k8s.io/v1/"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => kubernetes.api_match(f) }, { res, mode => distilled.json_body<IoK8sApimachineryPkgApisMetaV1APIResourceList>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail kubernetes.api_error(found.id, failure)
@@ -243,6 +248,7 @@ pub fn list_apiextensions_v1_custom_resource_definition(req: ListApiextensionsV1
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Kubernetes.ListApiextensionsV1CustomResourceDefinition", method: "Apiextensions/ListApiextensionsV1CustomResourceDefinition", system: "kubernetes-api", attributes: [("url.template", .Str("/apis/apiextensions.k8s.io/v1/customresourcedefinitions"))] })
+    if distilled.Telemetry.verbose() { op.tell([("pretty", distilled.told(req.pretty)), ("allowWatchBookmarks", distilled.told(req.allow_watch_bookmarks)), ("continue", distilled.told(req.r#continue)), ("fieldSelector", distilled.told(req.field_selector)), ("labelSelector", distilled.told(req.label_selector)), ("limit", distilled.told(req.limit)), ("resourceVersion", distilled.told(req.resource_version)), ("resourceVersionMatch", distilled.told(req.resource_version_match)), ("sendInitialEvents", distilled.told(req.send_initial_events)), ("shardSelector", distilled.told(req.shard_selector)), ("timeoutSeconds", distilled.told(req.timeout_seconds)), ("watch", distilled.told(req.watch))], [], [], []) }
     match move distilled.execute(op, to, call, { f => kubernetes.api_match(f) }, { res, mode => distilled.json_body<IoK8sApiextensionsApiserverPkgApisApiextensionsV1CustomResourceDefinitionList>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail kubernetes.api_error(found.id, failure)
@@ -295,6 +301,7 @@ pub fn patch_apiextensions_v1_custom_resource_definition(req: PatchApiextensions
     headers.push(("Content-Type", req.content_type.to_str()))
     let call = distilled.Call { method: http.Method.Patch, target, headers, body: content }
     let op = described(distilled.Operation { name: "Kubernetes.PatchApiextensionsV1CustomResourceDefinition", method: "Apiextensions/PatchApiextensionsV1CustomResourceDefinition", system: "kubernetes-api", attributes: [("url.template", .Str("/apis/apiextensions.k8s.io/v1/customresourcedefinitions/{name}")), ("kubernetes.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("name", distilled.to_value(req.name)), ("pretty", distilled.told(req.pretty)), ("dryRun", distilled.told(req.dry_run)), ("fieldManager", distilled.told(req.field_manager)), ("fieldValidation", distilled.told(req.field_validation)), ("force", distilled.told(req.force)), ("Content-Type", distilled.to_value(req.content_type))], [], [], []) }
     match move distilled.execute(op, to, call, { f => patch_apiextensions_v1_custom_resource_definition_match(f) }, { res, mode => distilled.json_body<IoK8sApiextensionsApiserverPkgApisApiextensionsV1CustomResourceDefinition>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -353,6 +360,7 @@ pub fn patch_apiextensions_v1_custom_resource_definition_status(req: PatchApiext
     headers.push(("Content-Type", req.content_type.to_str()))
     let call = distilled.Call { method: http.Method.Patch, target, headers, body: content }
     let op = described(distilled.Operation { name: "Kubernetes.PatchApiextensionsV1CustomResourceDefinitionStatus", method: "Apiextensions/PatchApiextensionsV1CustomResourceDefinitionStatus", system: "kubernetes-api", attributes: [("url.template", .Str("/apis/apiextensions.k8s.io/v1/customresourcedefinitions/{name}/status")), ("kubernetes.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("name", distilled.to_value(req.name)), ("pretty", distilled.told(req.pretty)), ("dryRun", distilled.told(req.dry_run)), ("fieldManager", distilled.told(req.field_manager)), ("fieldValidation", distilled.told(req.field_validation)), ("force", distilled.told(req.force)), ("Content-Type", distilled.to_value(req.content_type))], [], [], []) }
     match move distilled.execute(op, to, call, { f => patch_apiextensions_v1_custom_resource_definition_status_match(f) }, { res, mode => distilled.json_body<IoK8sApiextensionsApiserverPkgApisApiextensionsV1CustomResourceDefinition>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -381,6 +389,7 @@ pub fn read_apiextensions_v1_custom_resource_definition(req: ReadApiextensionsV1
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Kubernetes.ReadApiextensionsV1CustomResourceDefinition", method: "Apiextensions/ReadApiextensionsV1CustomResourceDefinition", system: "kubernetes-api", attributes: [("url.template", .Str("/apis/apiextensions.k8s.io/v1/customresourcedefinitions/{name}")), ("kubernetes.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("name", distilled.to_value(req.name)), ("pretty", distilled.told(req.pretty))], [], [], []) }
     match move distilled.execute(op, to, call, { f => read_apiextensions_v1_custom_resource_definition_match(f) }, { res, mode => distilled.json_body<IoK8sApiextensionsApiserverPkgApisApiextensionsV1CustomResourceDefinition>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -408,6 +417,7 @@ pub fn read_apiextensions_v1_custom_resource_definition_status(req: ReadApiexten
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Kubernetes.ReadApiextensionsV1CustomResourceDefinitionStatus", method: "Apiextensions/ReadApiextensionsV1CustomResourceDefinitionStatus", system: "kubernetes-api", attributes: [("url.template", .Str("/apis/apiextensions.k8s.io/v1/customresourcedefinitions/{name}/status")), ("kubernetes.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("name", distilled.to_value(req.name)), ("pretty", distilled.told(req.pretty))], [], [], []) }
     match move distilled.execute(op, to, call, { f => read_apiextensions_v1_custom_resource_definition_status_match(f) }, { res, mode => distilled.json_body<IoK8sApiextensionsApiserverPkgApisApiextensionsV1CustomResourceDefinition>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -455,6 +465,7 @@ pub fn replace_apiextensions_v1_custom_resource_definition(req: ReplaceApiextens
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Kubernetes.ReplaceApiextensionsV1CustomResourceDefinition", method: "Apiextensions/ReplaceApiextensionsV1CustomResourceDefinition", system: "kubernetes-api", attributes: [("url.template", .Str("/apis/apiextensions.k8s.io/v1/customresourcedefinitions/{name}")), ("kubernetes.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("name", distilled.to_value(req.name)), ("pretty", distilled.told(req.pretty)), ("dryRun", distilled.told(req.dry_run)), ("fieldManager", distilled.told(req.field_manager)), ("fieldValidation", distilled.told(req.field_validation))], [], [], []) }
     match move distilled.execute(op, to, call, { f => replace_apiextensions_v1_custom_resource_definition_match(f) }, { res, mode => distilled.json_body<IoK8sApiextensionsApiserverPkgApisApiextensionsV1CustomResourceDefinition>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -505,6 +516,7 @@ pub fn replace_apiextensions_v1_custom_resource_definition_status(req: ReplaceAp
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Kubernetes.ReplaceApiextensionsV1CustomResourceDefinitionStatus", method: "Apiextensions/ReplaceApiextensionsV1CustomResourceDefinitionStatus", system: "kubernetes-api", attributes: [("url.template", .Str("/apis/apiextensions.k8s.io/v1/customresourcedefinitions/{name}/status")), ("kubernetes.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("name", distilled.to_value(req.name)), ("pretty", distilled.told(req.pretty)), ("dryRun", distilled.told(req.dry_run)), ("fieldManager", distilled.told(req.field_manager)), ("fieldValidation", distilled.told(req.field_validation))], [], [], []) }
     match move distilled.execute(op, to, call, { f => replace_apiextensions_v1_custom_resource_definition_status_match(f) }, { res, mode => distilled.json_body<IoK8sApiextensionsApiserverPkgApisApiextensionsV1CustomResourceDefinition>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -563,6 +575,7 @@ pub fn watch_apiextensions_v1_custom_resource_definition(req: WatchApiextensions
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Kubernetes.WatchApiextensionsV1CustomResourceDefinition", method: "Apiextensions/WatchApiextensionsV1CustomResourceDefinition", system: "kubernetes-api", attributes: [("url.template", .Str("/apis/apiextensions.k8s.io/v1/watch/customresourcedefinitions/{name}")), ("kubernetes.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("name", distilled.to_value(req.name)), ("allowWatchBookmarks", distilled.told(req.allow_watch_bookmarks)), ("continue", distilled.told(req.r#continue)), ("fieldSelector", distilled.told(req.field_selector)), ("labelSelector", distilled.told(req.label_selector)), ("limit", distilled.told(req.limit)), ("pretty", distilled.told(req.pretty)), ("resourceVersion", distilled.told(req.resource_version)), ("resourceVersionMatch", distilled.told(req.resource_version_match)), ("sendInitialEvents", distilled.told(req.send_initial_events)), ("shardSelector", distilled.told(req.shard_selector)), ("timeoutSeconds", distilled.told(req.timeout_seconds)), ("watch", distilled.told(req.watch))], [], [], []) }
     match move distilled.execute(op, to, call, { f => kubernetes.api_match(f) }, { res, mode => distilled.json_body<IoK8sApimachineryPkgApisMetaV1WatchEvent>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail kubernetes.api_error(found.id, failure)
@@ -614,6 +627,7 @@ pub fn watch_apiextensions_v1_custom_resource_definition_list(req: WatchApiexten
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Kubernetes.WatchApiextensionsV1CustomResourceDefinitionList", method: "Apiextensions/WatchApiextensionsV1CustomResourceDefinitionList", system: "kubernetes-api", attributes: [("url.template", .Str("/apis/apiextensions.k8s.io/v1/watch/customresourcedefinitions"))] })
+    if distilled.Telemetry.verbose() { op.tell([("allowWatchBookmarks", distilled.told(req.allow_watch_bookmarks)), ("continue", distilled.told(req.r#continue)), ("fieldSelector", distilled.told(req.field_selector)), ("labelSelector", distilled.told(req.label_selector)), ("limit", distilled.told(req.limit)), ("pretty", distilled.told(req.pretty)), ("resourceVersion", distilled.told(req.resource_version)), ("resourceVersionMatch", distilled.told(req.resource_version_match)), ("sendInitialEvents", distilled.told(req.send_initial_events)), ("shardSelector", distilled.told(req.shard_selector)), ("timeoutSeconds", distilled.told(req.timeout_seconds)), ("watch", distilled.told(req.watch))], [], [], []) }
     match move distilled.execute(op, to, call, { f => kubernetes.api_match(f) }, { res, mode => distilled.json_body<IoK8sApimachineryPkgApisMetaV1WatchEvent>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail kubernetes.api_error(found.id, failure)

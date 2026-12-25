@@ -37,6 +37,7 @@ pub fn create_view(req: CreateViewRequest) -> View
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Braintrust.CreateView", method: "Views/CreateView", system: "braintrust-api", attributes: [("url.template", .Str("/v1/view"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_view_match(f) }, { res, mode => distilled.json_body<View>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -70,6 +71,7 @@ pub fn delete_view(req: DeleteViewRequest) -> View
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Delete, target, body: content }
     let op = described(distilled.Operation { name: "Braintrust.DeleteView", method: "Views/DeleteView", system: "braintrust-api", attributes: [("url.template", .Str("/v1/view/{view_id}")), ("braintrust.view_id", .Str(req.view_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("view_id", distilled.to_value(req.view_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_view_match(f) }, { res, mode => distilled.json_body<View>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -116,6 +118,7 @@ pub fn get_view(req: GetViewRequest) -> GetViewResponse
     distilled.push_query(mut target, "object_id", req.object_id)
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Braintrust.GetView", method: "Views/GetView", system: "braintrust-api", attributes: [("url.template", .Str("/v1/view"))] })
+    if distilled.Telemetry.verbose() { op.tell([("limit", distilled.told(req.limit)), ("starting_after", distilled.told(req.starting_after)), ("ending_before", distilled.told(req.ending_before)), ("ids", distilled.told(req.ids)), ("view_name", distilled.told(req.view_name)), ("view_type", distilled.told(req.view_type)), ("object_type", distilled.to_value(req.object_type)), ("object_id", distilled.to_value(req.object_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_view_match(f) }, { res, mode => distilled.json_body<GetViewResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -178,6 +181,7 @@ pub fn get_view_by_view_id(req: GetViewByViewIdRequest) -> View
     distilled.push_query(mut target, "object_id", req.object_id)
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Braintrust.GetViewByViewId", method: "Views/GetViewByViewId", system: "braintrust-api", attributes: [("url.template", .Str("/v1/view/{view_id}")), ("braintrust.view_id", .Str(req.view_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("view_id", distilled.to_value(req.view_id)), ("object_type", distilled.to_value(req.object_type)), ("object_id", distilled.to_value(req.object_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_view_by_view_id_match(f) }, { res, mode => distilled.json_body<View>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -218,6 +222,7 @@ pub fn put_view(req: PutViewRequest) -> View
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Braintrust.PutView", method: "Views/PutView", system: "braintrust-api", attributes: [("url.template", .Str("/v1/view"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => put_view_match(f) }, { res, mode => distilled.json_body<View>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -260,6 +265,7 @@ pub fn update_view(req: UpdateViewRequest) -> View
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Braintrust.UpdateView", method: "Views/UpdateView", system: "braintrust-api", attributes: [("url.template", .Str("/v1/view/{view_id}")), ("braintrust.view_id", .Str(req.view_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("view_id", distilled.to_value(req.view_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_view_match(f) }, { res, mode => distilled.json_body<View>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

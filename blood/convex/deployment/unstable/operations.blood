@@ -25,6 +25,7 @@ pub fn get_current_usage(req: GetCurrentUsageRequest) -> GetCurrentUsageResponse
     let target: str = "/get_current_usage"
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Convex.GetCurrentUsage", method: "ConvexDeployment/GetCurrentUsage", system: "convex-api", attributes: [("url.template", .Str("/get_current_usage"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_current_usage_match(f) }, { res, mode => distilled.json_body<GetCurrentUsageResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

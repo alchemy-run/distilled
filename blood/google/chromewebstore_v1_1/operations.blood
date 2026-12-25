@@ -28,6 +28,7 @@ pub fn get_items(req: GetItemsRequest) -> Item
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Chromewebstore.GetItems", method: "chromewebstore/GetItems", system: "gcp-api", attributes: [("gcp.client.service", .Str("chromewebstore")), ("url.template", .Str("chromewebstore/v1.1/items/{itemId}")), ("gcp.item_id", .Str(req.item_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("projection", distilled.told(req.projection)), ("itemId", distilled.to_value(req.item_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_items_match(f) }, { res, mode => distilled.json_body<Item>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -64,6 +65,7 @@ pub fn insert_items(req: InsertItemsRequest) -> Item
         call = distilled.media_call(mut to, call, media_target, distilled.Media { root: "https://chromewebstore.googleapis.com/", resumable: false, data: v.clone(), content_type: req.media_content_type.clone() })?
     }
     let op = described(distilled.Operation { name: "Chromewebstore.InsertItems", method: "chromewebstore/InsertItems", system: "gcp-api", attributes: [("gcp.client.service", .Str("chromewebstore")), ("url.template", .Str("chromewebstore/v1.1/items"))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("publisherEmail", distilled.told(req.publisher_email))], [], [], []) }
     match move distilled.execute(op, to, call, { f => insert_items_match(f) }, { res, mode => distilled.json_body<Item>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -112,6 +114,7 @@ pub fn publish_items(req: PublishItemsRequest) -> Item2
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Chromewebstore.PublishItems", method: "chromewebstore/PublishItems", system: "gcp-api", attributes: [("gcp.client.service", .Str("chromewebstore")), ("url.template", .Str("chromewebstore/v1.1/items/{itemId}/publish")), ("gcp.item_id", .Str(req.item_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("deployPercentage", distilled.told(req.deploy_percentage)), ("publishTarget", distilled.told(req.publish_target)), ("itemId", distilled.to_value(req.item_id)), ("reviewExemption", distilled.told(req.review_exemption))], [], [], []) }
     match move distilled.execute(op, to, call, { f => publish_items_match(f) }, { res, mode => distilled.json_body<Item2>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -160,6 +163,7 @@ pub fn update_items(req: UpdateItemsRequest) -> Item
         call = distilled.media_call(mut to, call, media_target, distilled.Media { root: "https://chromewebstore.googleapis.com/", resumable: false, data: v.clone(), content_type: req.media_content_type.clone() })?
     }
     let op = described(distilled.Operation { name: "Chromewebstore.UpdateItems", method: "chromewebstore/UpdateItems", system: "gcp-api", attributes: [("gcp.client.service", .Str("chromewebstore")), ("url.template", .Str("chromewebstore/v1.1/items/{itemId}")), ("gcp.item_id", .Str(req.item_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("itemId", distilled.to_value(req.item_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_items_match(f) }, { res, mode => distilled.json_body<Item>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

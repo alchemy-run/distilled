@@ -56,6 +56,7 @@ pub fn activate_certificate_authority(req: ActivateCertificateAuthorityRequest) 
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "EKS.ActivateCertificateAuthority", method: "EKS/ActivateCertificateAuthority", system: "aws-api", attributes: [("url.template", .Str("/clusters/{clusterName}/certificate-authorities/{certificateAuthorityId}/activate"))] })
+    if distilled.Telemetry.verbose() { op.tell([("clusterName", distilled.to_value(req.cluster_name)), ("certificateAuthorityId", distilled.to_value(req.certificate_authority_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => activate_certificate_authority_match(f) }, { res, mode => distilled.json_body<ActivateCertificateAuthorityResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -102,6 +103,7 @@ pub fn associate_access_policy(req: AssociateAccessPolicyRequest) -> AssociateAc
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "EKS.AssociateAccessPolicy", method: "EKS/AssociateAccessPolicy", system: "aws-api", attributes: [("url.template", .Str("/clusters/{clusterName}/access-entries/{principalArn}/access-policies"))] })
+    if distilled.Telemetry.verbose() { op.tell([("clusterName", distilled.to_value(req.cluster_name)), ("principalArn", distilled.to_value(req.principal_arn))], [], [], []) }
     match move distilled.execute(op, to, call, { f => associate_access_policy_match(f) }, { res, mode => distilled.json_body<AssociateAccessPolicyResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -151,6 +153,7 @@ pub fn associate_encryption_config(req: AssociateEncryptionConfigRequest) -> Ass
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "EKS.AssociateEncryptionConfig", method: "EKS/AssociateEncryptionConfig", system: "aws-api", attributes: [("url.template", .Str("/clusters/{clusterName}/encryption-config/associate"))] })
+    if distilled.Telemetry.verbose() { op.tell([("clusterName", distilled.to_value(req.cluster_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => associate_encryption_config_match(f) }, { res, mode => distilled.json_body<AssociateEncryptionConfigResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -208,6 +211,7 @@ pub fn associate_identity_provider_config(req: AssociateIdentityProviderConfigRe
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "EKS.AssociateIdentityProviderConfig", method: "EKS/AssociateIdentityProviderConfig", system: "aws-api", attributes: [("url.template", .Str("/clusters/{clusterName}/identity-provider-configs/associate"))] })
+    if distilled.Telemetry.verbose() { op.tell([("clusterName", distilled.to_value(req.cluster_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => associate_identity_provider_config_match(f) }, { res, mode => distilled.json_body<AssociateIdentityProviderConfigResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -264,6 +268,7 @@ pub fn cancel_update(req: CancelUpdateRequest) -> CancelUpdateResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "EKS.CancelUpdate", method: "EKS/CancelUpdate", system: "aws-api", attributes: [("url.template", .Str("/clusters/{name}/updates/{updateId}/cancel-update"))] })
+    if distilled.Telemetry.verbose() { op.tell([("name", distilled.to_value(req.name)), ("updateId", distilled.to_value(req.update_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cancel_update_match(f) }, { res, mode => distilled.json_body<CancelUpdateResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -327,6 +332,7 @@ pub fn create_access_entry(req: CreateAccessEntryRequest) -> CreateAccessEntryRe
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "EKS.CreateAccessEntry", method: "EKS/CreateAccessEntry", system: "aws-api", attributes: [("url.template", .Str("/clusters/{clusterName}/access-entries"))] })
+    if distilled.Telemetry.verbose() { op.tell([("clusterName", distilled.to_value(req.cluster_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_access_entry_match(f) }, { res, mode => distilled.json_body<CreateAccessEntryResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -384,6 +390,7 @@ pub fn create_addon(req: CreateAddonRequest) -> CreateAddonResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "EKS.CreateAddon", method: "EKS/CreateAddon", system: "aws-api", attributes: [("url.template", .Str("/clusters/{clusterName}/addons"))] })
+    if distilled.Telemetry.verbose() { op.tell([("clusterName", distilled.to_value(req.cluster_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_addon_match(f) }, { res, mode => distilled.json_body<CreateAddonResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -446,6 +453,7 @@ pub fn create_capability(req: CreateCapabilityRequest) -> CreateCapabilityRespon
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "EKS.CreateCapability", method: "EKS/CreateCapability", system: "aws-api", attributes: [("url.template", .Str("/clusters/{clusterName}/capabilities"))] })
+    if distilled.Telemetry.verbose() { op.tell([("clusterName", distilled.to_value(req.cluster_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_capability_match(f) }, { res, mode => distilled.json_body<CreateCapabilityResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -514,6 +522,7 @@ pub fn create_certificate_authority(req: CreateCertificateAuthorityRequest) -> C
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "EKS.CreateCertificateAuthority", method: "EKS/CreateCertificateAuthority", system: "aws-api", attributes: [("url.template", .Str("/clusters/{clusterName}/certificate-authorities"))] })
+    if distilled.Telemetry.verbose() { op.tell([("clusterName", distilled.to_value(req.cluster_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_certificate_authority_match(f) }, { res, mode => distilled.json_body<CreateCertificateAuthorityResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -611,6 +620,7 @@ pub fn create_cluster(req: CreateClusterRequest) -> CreateClusterResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "EKS.CreateCluster", method: "EKS/CreateCluster", system: "aws-api", attributes: [("url.template", .Str("/clusters"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_cluster_match(f) }, { res, mode => distilled.json_body<CreateClusterResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -662,6 +672,7 @@ pub fn create_eks_anywhere_subscription(req: CreateEksAnywhereSubscriptionReques
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "EKS.CreateEksAnywhereSubscription", method: "EKS/CreateEksAnywhereSubscription", system: "aws-api", attributes: [("url.template", .Str("/eks-anywhere-subscriptions"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_eks_anywhere_subscription_match(f) }, { res, mode => distilled.json_body<CreateEksAnywhereSubscriptionResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -733,6 +744,7 @@ pub fn create_fargate_profile(req: CreateFargateProfileRequest) -> CreateFargate
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "EKS.CreateFargateProfile", method: "EKS/CreateFargateProfile", system: "aws-api", attributes: [("url.template", .Str("/clusters/{clusterName}/fargate-profiles"))] })
+    if distilled.Telemetry.verbose() { op.tell([("clusterName", distilled.to_value(req.cluster_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_fargate_profile_match(f) }, { res, mode => distilled.json_body<CreateFargateProfileResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -813,6 +825,7 @@ pub fn create_nodegroup(req: CreateNodegroupRequest) -> CreateNodegroupResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "EKS.CreateNodegroup", method: "EKS/CreateNodegroup", system: "aws-api", attributes: [("url.template", .Str("/clusters/{clusterName}/node-groups"))] })
+    if distilled.Telemetry.verbose() { op.tell([("clusterName", distilled.to_value(req.cluster_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_nodegroup_match(f) }, { res, mode => distilled.json_body<CreateNodegroupResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -888,6 +901,7 @@ pub fn create_pod_identity_association(req: CreatePodIdentityAssociationRequest)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "EKS.CreatePodIdentityAssociation", method: "EKS/CreatePodIdentityAssociation", system: "aws-api", attributes: [("url.template", .Str("/clusters/{clusterName}/pod-identity-associations"))] })
+    if distilled.Telemetry.verbose() { op.tell([("clusterName", distilled.to_value(req.cluster_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_pod_identity_association_match(f) }, { res, mode => distilled.json_body<CreatePodIdentityAssociationResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -926,6 +940,7 @@ pub fn delete_access_entry(req: DeleteAccessEntryRequest) -> ()
     distilled.push_label(mut target, "principalArn", req.principal_arn)?
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "EKS.DeleteAccessEntry", method: "EKS/DeleteAccessEntry", system: "aws-api", attributes: [("url.template", .Str("/clusters/{clusterName}/access-entries/{principalArn}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("clusterName", distilled.to_value(req.cluster_name)), ("principalArn", distilled.to_value(req.principal_arn))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_access_entry_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -964,6 +979,7 @@ pub fn delete_addon(req: DeleteAddonRequest) -> DeleteAddonResponse
     }
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "EKS.DeleteAddon", method: "EKS/DeleteAddon", system: "aws-api", attributes: [("url.template", .Str("/clusters/{clusterName}/addons/{addonName}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("clusterName", distilled.to_value(req.cluster_name)), ("addonName", distilled.to_value(req.addon_name)), ("preserve", distilled.told(req.preserve))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_addon_match(f) }, { res, mode => distilled.json_body<DeleteAddonResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1009,6 +1025,7 @@ pub fn delete_capability(req: DeleteCapabilityRequest) -> DeleteCapabilityRespon
     distilled.push_label(mut target, "capabilityName", req.capability_name)?
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "EKS.DeleteCapability", method: "EKS/DeleteCapability", system: "aws-api", attributes: [("url.template", .Str("/clusters/{clusterName}/capabilities/{capabilityName}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("clusterName", distilled.to_value(req.cluster_name)), ("capabilityName", distilled.to_value(req.capability_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_capability_match(f) }, { res, mode => distilled.json_body<DeleteCapabilityResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1060,6 +1077,7 @@ pub fn delete_certificate_authority(req: DeleteCertificateAuthorityRequest) -> D
     }
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "EKS.DeleteCertificateAuthority", method: "EKS/DeleteCertificateAuthority", system: "aws-api", attributes: [("url.template", .Str("/clusters/{clusterName}/certificate-authorities/{certificateAuthorityId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("clusterName", distilled.to_value(req.cluster_name)), ("certificateAuthorityId", distilled.to_value(req.certificate_authority_id)), ("clientRequestToken", distilled.told(req.client_request_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_certificate_authority_match(f) }, { res, mode => distilled.json_body<DeleteCertificateAuthorityResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1105,6 +1123,7 @@ pub fn delete_cluster(req: DeleteClusterRequest) -> DeleteClusterResponse
     distilled.push_label(mut target, "name", req.name)?
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "EKS.DeleteCluster", method: "EKS/DeleteCluster", system: "aws-api", attributes: [("url.template", .Str("/clusters/{name}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_cluster_match(f) }, { res, mode => distilled.json_body<DeleteClusterResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1142,6 +1161,7 @@ pub fn delete_eks_anywhere_subscription(req: DeleteEksAnywhereSubscriptionReques
     distilled.push_label(mut target, "id", req.id)?
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "EKS.DeleteEksAnywhereSubscription", method: "EKS/DeleteEksAnywhereSubscription", system: "aws-api", attributes: [("url.template", .Str("/eks-anywhere-subscriptions/{id}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_eks_anywhere_subscription_match(f) }, { res, mode => distilled.json_body<DeleteEksAnywhereSubscriptionResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1184,6 +1204,7 @@ pub fn delete_fargate_profile(req: DeleteFargateProfileRequest) -> DeleteFargate
     distilled.push_label(mut target, "fargateProfileName", req.fargate_profile_name)?
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "EKS.DeleteFargateProfile", method: "EKS/DeleteFargateProfile", system: "aws-api", attributes: [("url.template", .Str("/clusters/{clusterName}/fargate-profiles/{fargateProfileName}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("clusterName", distilled.to_value(req.cluster_name)), ("fargateProfileName", distilled.to_value(req.fargate_profile_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_fargate_profile_match(f) }, { res, mode => distilled.json_body<DeleteFargateProfileResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1223,6 +1244,7 @@ pub fn delete_nodegroup(req: DeleteNodegroupRequest) -> DeleteNodegroupResponse
     distilled.push_label(mut target, "nodegroupName", req.nodegroup_name)?
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "EKS.DeleteNodegroup", method: "EKS/DeleteNodegroup", system: "aws-api", attributes: [("url.template", .Str("/clusters/{clusterName}/node-groups/{nodegroupName}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("clusterName", distilled.to_value(req.cluster_name)), ("nodegroupName", distilled.to_value(req.nodegroup_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_nodegroup_match(f) }, { res, mode => distilled.json_body<DeleteNodegroupResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1262,6 +1284,7 @@ pub fn delete_pod_identity_association(req: DeletePodIdentityAssociationRequest)
     distilled.push_label(mut target, "associationId", req.association_id)?
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "EKS.DeletePodIdentityAssociation", method: "EKS/DeletePodIdentityAssociation", system: "aws-api", attributes: [("url.template", .Str("/clusters/{clusterName}/pod-identity-associations/{associationId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("clusterName", distilled.to_value(req.cluster_name)), ("associationId", distilled.to_value(req.association_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_pod_identity_association_match(f) }, { res, mode => distilled.json_body<DeletePodIdentityAssociationResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1303,6 +1326,7 @@ pub fn deregister_cluster(req: DeregisterClusterRequest) -> DeregisterClusterRes
     distilled.push_label(mut target, "name", req.name)?
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "EKS.DeregisterCluster", method: "EKS/DeregisterCluster", system: "aws-api", attributes: [("url.template", .Str("/cluster-registrations/{name}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => deregister_cluster_match(f) }, { res, mode => distilled.json_body<DeregisterClusterResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1339,6 +1363,7 @@ pub fn describe_access_entry(req: DescribeAccessEntryRequest) -> DescribeAccessE
     distilled.push_label(mut target, "principalArn", req.principal_arn)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "EKS.DescribeAccessEntry", method: "EKS/DescribeAccessEntry", system: "aws-api", attributes: [("url.template", .Str("/clusters/{clusterName}/access-entries/{principalArn}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("clusterName", distilled.to_value(req.cluster_name)), ("principalArn", distilled.to_value(req.principal_arn))], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_access_entry_match(f) }, { res, mode => distilled.json_body<DescribeAccessEntryResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1373,6 +1398,7 @@ pub fn describe_addon(req: DescribeAddonRequest) -> DescribeAddonResponse
     distilled.push_label(mut target, "addonName", req.addon_name)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "EKS.DescribeAddon", method: "EKS/DescribeAddon", system: "aws-api", attributes: [("url.template", .Str("/clusters/{clusterName}/addons/{addonName}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("clusterName", distilled.to_value(req.cluster_name)), ("addonName", distilled.to_value(req.addon_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_addon_match(f) }, { res, mode => distilled.json_body<DescribeAddonResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1407,6 +1433,7 @@ pub fn describe_addon_configuration(req: DescribeAddonConfigurationRequest) -> D
     distilled.push_query(mut target, "addonVersion", req.addon_version)
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "EKS.DescribeAddonConfiguration", method: "EKS/DescribeAddonConfiguration", system: "aws-api", attributes: [("url.template", .Str("/addons/configuration-schemas"))] })
+    if distilled.Telemetry.verbose() { op.tell([("addonName", distilled.to_value(req.addon_name)), ("addonVersion", distilled.to_value(req.addon_version))], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_addon_configuration_match(f) }, { res, mode => distilled.json_body<DescribeAddonConfigurationResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1460,6 +1487,7 @@ pub fn describe_addon_versions(req: DescribeAddonVersionsRequest) -> DescribeAdd
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "EKS.DescribeAddonVersions", method: "EKS/DescribeAddonVersions", system: "aws-api", attributes: [("url.template", .Str("/addons/supported-versions"))] })
+    if distilled.Telemetry.verbose() { op.tell([("kubernetesVersion", distilled.told(req.kubernetes_version)), ("maxResults", distilled.told(req.max_results)), ("nextToken", distilled.told(req.next_token)), ("addonName", distilled.told(req.addon_name)), ("types", distilled.told(req.types)), ("publishers", distilled.told(req.publishers)), ("owners", distilled.told(req.owners))], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_addon_versions_match(f) }, { res, mode => distilled.json_body<DescribeAddonVersionsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1531,6 +1559,7 @@ pub fn describe_capability(req: DescribeCapabilityRequest) -> DescribeCapability
     distilled.push_label(mut target, "capabilityName", req.capability_name)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "EKS.DescribeCapability", method: "EKS/DescribeCapability", system: "aws-api", attributes: [("url.template", .Str("/clusters/{clusterName}/capabilities/{capabilityName}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("clusterName", distilled.to_value(req.cluster_name)), ("capabilityName", distilled.to_value(req.capability_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_capability_match(f) }, { res, mode => distilled.json_body<DescribeCapabilityResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1567,6 +1596,7 @@ pub fn describe_certificate_authority(req: DescribeCertificateAuthorityRequest) 
     distilled.push_label(mut target, "certificateAuthorityId", req.certificate_authority_id)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "EKS.DescribeCertificateAuthority", method: "EKS/DescribeCertificateAuthority", system: "aws-api", attributes: [("url.template", .Str("/clusters/{clusterName}/certificate-authorities/{certificateAuthorityId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("clusterName", distilled.to_value(req.cluster_name)), ("certificateAuthorityId", distilled.to_value(req.certificate_authority_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_certificate_authority_match(f) }, { res, mode => distilled.json_body<DescribeCertificateAuthorityResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1606,6 +1636,7 @@ pub fn describe_cluster(req: DescribeClusterRequest) -> DescribeClusterResponse
     distilled.push_label(mut target, "name", req.name)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "EKS.DescribeCluster", method: "EKS/DescribeCluster", system: "aws-api", attributes: [("url.template", .Str("/clusters/{name}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_cluster_match(f) }, { res, mode => distilled.json_body<DescribeClusterResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1659,6 +1690,7 @@ pub fn describe_cluster_versions(req: DescribeClusterVersionsRequest) -> Describ
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "EKS.DescribeClusterVersions", method: "EKS/DescribeClusterVersions", system: "aws-api", attributes: [("url.template", .Str("/cluster-versions"))] })
+    if distilled.Telemetry.verbose() { op.tell([("clusterType", distilled.told(req.cluster_type)), ("maxResults", distilled.told(req.max_results)), ("nextToken", distilled.told(req.next_token)), ("defaultOnly", distilled.told(req.default_only)), ("includeAll", distilled.told(req.include_all)), ("clusterVersions", distilled.told(req.cluster_versions)), ("status", distilled.told(req.status)), ("versionStatus", distilled.told(req.version_status))], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_cluster_versions_match(f) }, { res, mode => distilled.json_body<DescribeClusterVersionsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1726,6 +1758,7 @@ pub fn describe_eks_anywhere_subscription(req: DescribeEksAnywhereSubscriptionRe
     distilled.push_label(mut target, "id", req.id)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "EKS.DescribeEksAnywhereSubscription", method: "EKS/DescribeEksAnywhereSubscription", system: "aws-api", attributes: [("url.template", .Str("/eks-anywhere-subscriptions/{id}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_eks_anywhere_subscription_match(f) }, { res, mode => distilled.json_body<DescribeEksAnywhereSubscriptionResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1760,6 +1793,7 @@ pub fn describe_fargate_profile(req: DescribeFargateProfileRequest) -> DescribeF
     distilled.push_label(mut target, "fargateProfileName", req.fargate_profile_name)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "EKS.DescribeFargateProfile", method: "EKS/DescribeFargateProfile", system: "aws-api", attributes: [("url.template", .Str("/clusters/{clusterName}/fargate-profiles/{fargateProfileName}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("clusterName", distilled.to_value(req.cluster_name)), ("fargateProfileName", distilled.to_value(req.fargate_profile_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_fargate_profile_match(f) }, { res, mode => distilled.json_body<DescribeFargateProfileResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1801,6 +1835,7 @@ pub fn describe_identity_provider_config(req: DescribeIdentityProviderConfigRequ
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "EKS.DescribeIdentityProviderConfig", method: "EKS/DescribeIdentityProviderConfig", system: "aws-api", attributes: [("url.template", .Str("/clusters/{clusterName}/identity-provider-configs/describe"))] })
+    if distilled.Telemetry.verbose() { op.tell([("clusterName", distilled.to_value(req.cluster_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_identity_provider_config_match(f) }, { res, mode => distilled.json_body<DescribeIdentityProviderConfigResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1836,6 +1871,7 @@ pub fn describe_insight(req: DescribeInsightRequest) -> DescribeInsightResponse
     distilled.push_label(mut target, "id", req.id)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "EKS.DescribeInsight", method: "EKS/DescribeInsight", system: "aws-api", attributes: [("url.template", .Str("/clusters/{clusterName}/insights/{id}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("clusterName", distilled.to_value(req.cluster_name)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_insight_match(f) }, { res, mode => distilled.json_body<DescribeInsightResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1869,6 +1905,7 @@ pub fn describe_insights_refresh(req: DescribeInsightsRefreshRequest) -> Describ
     target.push("/insights-refresh")
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "EKS.DescribeInsightsRefresh", method: "EKS/DescribeInsightsRefresh", system: "aws-api", attributes: [("url.template", .Str("/clusters/{clusterName}/insights-refresh"))] })
+    if distilled.Telemetry.verbose() { op.tell([("clusterName", distilled.to_value(req.cluster_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_insights_refresh_match(f) }, { res, mode => distilled.json_body<DescribeInsightsRefreshResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1905,6 +1942,7 @@ pub fn describe_nodegroup(req: DescribeNodegroupRequest) -> DescribeNodegroupRes
     distilled.push_label(mut target, "nodegroupName", req.nodegroup_name)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "EKS.DescribeNodegroup", method: "EKS/DescribeNodegroup", system: "aws-api", attributes: [("url.template", .Str("/clusters/{clusterName}/node-groups/{nodegroupName}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("clusterName", distilled.to_value(req.cluster_name)), ("nodegroupName", distilled.to_value(req.nodegroup_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_nodegroup_match(f) }, { res, mode => distilled.json_body<DescribeNodegroupResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1944,6 +1982,7 @@ pub fn describe_pod_identity_association(req: DescribePodIdentityAssociationRequ
     distilled.push_label(mut target, "associationId", req.association_id)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "EKS.DescribePodIdentityAssociation", method: "EKS/DescribePodIdentityAssociation", system: "aws-api", attributes: [("url.template", .Str("/clusters/{clusterName}/pod-identity-associations/{associationId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("clusterName", distilled.to_value(req.cluster_name)), ("associationId", distilled.to_value(req.association_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_pod_identity_association_match(f) }, { res, mode => distilled.json_body<DescribePodIdentityAssociationResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1989,6 +2028,7 @@ pub fn describe_update(req: DescribeUpdateRequest) -> DescribeUpdateResponse
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "EKS.DescribeUpdate", method: "EKS/DescribeUpdate", system: "aws-api", attributes: [("url.template", .Str("/clusters/{name}/updates/{updateId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("name", distilled.to_value(req.name)), ("updateId", distilled.to_value(req.update_id)), ("nodegroupName", distilled.told(req.nodegroup_name)), ("addonName", distilled.told(req.addon_name)), ("capabilityName", distilled.told(req.capability_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_update_match(f) }, { res, mode => distilled.json_body<DescribeUpdateResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2025,6 +2065,7 @@ pub fn disassociate_access_policy(req: DisassociateAccessPolicyRequest) -> ()
     distilled.push_label(mut target, "policyArn", req.policy_arn)?
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "EKS.DisassociateAccessPolicy", method: "EKS/DisassociateAccessPolicy", system: "aws-api", attributes: [("url.template", .Str("/clusters/{clusterName}/access-entries/{principalArn}/access-policies/{policyArn}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("clusterName", distilled.to_value(req.cluster_name)), ("principalArn", distilled.to_value(req.principal_arn)), ("policyArn", distilled.to_value(req.policy_arn))], [], [], []) }
     match move distilled.execute(op, to, call, { f => disassociate_access_policy_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2072,6 +2113,7 @@ pub fn disassociate_identity_provider_config(req: DisassociateIdentityProviderCo
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "EKS.DisassociateIdentityProviderConfig", method: "EKS/DisassociateIdentityProviderConfig", system: "aws-api", attributes: [("url.template", .Str("/clusters/{clusterName}/identity-provider-configs/disassociate"))] })
+    if distilled.Telemetry.verbose() { op.tell([("clusterName", distilled.to_value(req.cluster_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => disassociate_identity_provider_config_match(f) }, { res, mode => distilled.json_body<DisassociateIdentityProviderConfigResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2117,6 +2159,7 @@ pub fn list_access_entries(req: ListAccessEntriesRequest) -> ListAccessEntriesRe
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "EKS.ListAccessEntries", method: "EKS/ListAccessEntries", system: "aws-api", attributes: [("url.template", .Str("/clusters/{clusterName}/access-entries"))] })
+    if distilled.Telemetry.verbose() { op.tell([("clusterName", distilled.to_value(req.cluster_name)), ("associatedPolicyArn", distilled.told(req.associated_policy_arn)), ("maxResults", distilled.told(req.max_results)), ("nextToken", distilled.told(req.next_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_access_entries_match(f) }, { res, mode => distilled.json_body<ListAccessEntriesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2184,6 +2227,7 @@ pub fn list_access_policies(req: ListAccessPoliciesRequest) -> ListAccessPolicie
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "EKS.ListAccessPolicies", method: "EKS/ListAccessPolicies", system: "aws-api", attributes: [("url.template", .Str("/access-policies"))] })
+    if distilled.Telemetry.verbose() { op.tell([("maxResults", distilled.told(req.max_results)), ("nextToken", distilled.told(req.next_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_access_policies_match(f) }, { res, mode => distilled.json_body<ListAccessPoliciesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2255,6 +2299,7 @@ pub fn list_addons(req: ListAddonsRequest) -> ListAddonsResponse
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "EKS.ListAddons", method: "EKS/ListAddons", system: "aws-api", attributes: [("url.template", .Str("/clusters/{clusterName}/addons"))] })
+    if distilled.Telemetry.verbose() { op.tell([("clusterName", distilled.to_value(req.cluster_name)), ("maxResults", distilled.told(req.max_results)), ("nextToken", distilled.told(req.next_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_addons_match(f) }, { res, mode => distilled.json_body<ListAddonsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2331,6 +2376,7 @@ pub fn list_associated_access_policies(req: ListAssociatedAccessPoliciesRequest)
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "EKS.ListAssociatedAccessPolicies", method: "EKS/ListAssociatedAccessPolicies", system: "aws-api", attributes: [("url.template", .Str("/clusters/{clusterName}/access-entries/{principalArn}/access-policies"))] })
+    if distilled.Telemetry.verbose() { op.tell([("clusterName", distilled.to_value(req.cluster_name)), ("principalArn", distilled.to_value(req.principal_arn)), ("maxResults", distilled.told(req.max_results)), ("nextToken", distilled.told(req.next_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_associated_access_policies_match(f) }, { res, mode => distilled.json_body<ListAssociatedAccessPoliciesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2402,6 +2448,7 @@ pub fn list_capabilities(req: ListCapabilitiesRequest) -> ListCapabilitiesRespon
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "EKS.ListCapabilities", method: "EKS/ListCapabilities", system: "aws-api", attributes: [("url.template", .Str("/clusters/{clusterName}/capabilities"))] })
+    if distilled.Telemetry.verbose() { op.tell([("clusterName", distilled.to_value(req.cluster_name)), ("nextToken", distilled.told(req.next_token)), ("maxResults", distilled.told(req.max_results))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_capabilities_match(f) }, { res, mode => distilled.json_body<ListCapabilitiesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2477,6 +2524,7 @@ pub fn list_certificate_authorities(req: ListCertificateAuthoritiesRequest) -> L
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "EKS.ListCertificateAuthorities", method: "EKS/ListCertificateAuthorities", system: "aws-api", attributes: [("url.template", .Str("/clusters/{clusterName}/certificate-authorities"))] })
+    if distilled.Telemetry.verbose() { op.tell([("clusterName", distilled.to_value(req.cluster_name)), ("maxResults", distilled.told(req.max_results)), ("nextToken", distilled.told(req.next_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_certificate_authorities_match(f) }, { res, mode => distilled.json_body<ListCertificateAuthoritiesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2552,6 +2600,7 @@ pub fn list_clusters(req: ListClustersRequest) -> ListClustersResponse
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "EKS.ListClusters", method: "EKS/ListClusters", system: "aws-api", attributes: [("url.template", .Str("/clusters"))] })
+    if distilled.Telemetry.verbose() { op.tell([("maxResults", distilled.told(req.max_results)), ("nextToken", distilled.told(req.next_token)), ("include", distilled.told(req.include))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_clusters_match(f) }, { res, mode => distilled.json_body<ListClustersResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2626,6 +2675,7 @@ pub fn list_eks_anywhere_subscriptions(req: ListEksAnywhereSubscriptionsRequest)
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "EKS.ListEksAnywhereSubscriptions", method: "EKS/ListEksAnywhereSubscriptions", system: "aws-api", attributes: [("url.template", .Str("/eks-anywhere-subscriptions"))] })
+    if distilled.Telemetry.verbose() { op.tell([("maxResults", distilled.told(req.max_results)), ("nextToken", distilled.told(req.next_token)), ("includeStatus", distilled.told(req.include_status))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_eks_anywhere_subscriptions_match(f) }, { res, mode => distilled.json_body<ListEksAnywhereSubscriptionsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2700,6 +2750,7 @@ pub fn list_fargate_profiles(req: ListFargateProfilesRequest) -> ListFargateProf
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "EKS.ListFargateProfiles", method: "EKS/ListFargateProfiles", system: "aws-api", attributes: [("url.template", .Str("/clusters/{clusterName}/fargate-profiles"))] })
+    if distilled.Telemetry.verbose() { op.tell([("clusterName", distilled.to_value(req.cluster_name)), ("maxResults", distilled.told(req.max_results)), ("nextToken", distilled.told(req.next_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_fargate_profiles_match(f) }, { res, mode => distilled.json_body<ListFargateProfilesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2775,6 +2826,7 @@ pub fn list_identity_provider_configs(req: ListIdentityProviderConfigsRequest) -
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "EKS.ListIdentityProviderConfigs", method: "EKS/ListIdentityProviderConfigs", system: "aws-api", attributes: [("url.template", .Str("/clusters/{clusterName}/identity-provider-configs"))] })
+    if distilled.Telemetry.verbose() { op.tell([("clusterName", distilled.to_value(req.cluster_name)), ("maxResults", distilled.told(req.max_results)), ("nextToken", distilled.told(req.next_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_identity_provider_configs_match(f) }, { res, mode => distilled.json_body<ListIdentityProviderConfigsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2861,6 +2913,7 @@ pub fn list_insights(req: ListInsightsRequest) -> ListInsightsResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "EKS.ListInsights", method: "EKS/ListInsights", system: "aws-api", attributes: [("url.template", .Str("/clusters/{clusterName}/insights"))] })
+    if distilled.Telemetry.verbose() { op.tell([("clusterName", distilled.to_value(req.cluster_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_insights_match(f) }, { res, mode => distilled.json_body<ListInsightsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2938,6 +2991,7 @@ pub fn list_nodegroups(req: ListNodegroupsRequest) -> ListNodegroupsResponse
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "EKS.ListNodegroups", method: "EKS/ListNodegroups", system: "aws-api", attributes: [("url.template", .Str("/clusters/{clusterName}/node-groups"))] })
+    if distilled.Telemetry.verbose() { op.tell([("clusterName", distilled.to_value(req.cluster_name)), ("maxResults", distilled.told(req.max_results)), ("nextToken", distilled.told(req.next_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_nodegroups_match(f) }, { res, mode => distilled.json_body<ListNodegroupsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3019,6 +3073,7 @@ pub fn list_pod_identity_associations(req: ListPodIdentityAssociationsRequest) -
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "EKS.ListPodIdentityAssociations", method: "EKS/ListPodIdentityAssociations", system: "aws-api", attributes: [("url.template", .Str("/clusters/{clusterName}/pod-identity-associations"))] })
+    if distilled.Telemetry.verbose() { op.tell([("clusterName", distilled.to_value(req.cluster_name)), ("namespace", distilled.told(req.r#namespace)), ("serviceAccount", distilled.told(req.service_account)), ("maxResults", distilled.told(req.max_results)), ("nextToken", distilled.told(req.next_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_pod_identity_associations_match(f) }, { res, mode => distilled.json_body<ListPodIdentityAssociationsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3083,6 +3138,7 @@ pub fn list_tags_for_resource(req: ListTagsForResourceRequest) -> ListTagsForRes
     distilled.push_label(mut target, "resourceArn", req.resource_arn)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "EKS.ListTagsForResource", method: "EKS/ListTagsForResource", system: "aws-api", attributes: [("url.template", .Str("/tags/{resourceArn}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("resourceArn", distilled.to_value(req.resource_arn))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_tags_for_resource_match(f) }, { res, mode => distilled.json_body<ListTagsForResourceResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3130,6 +3186,7 @@ pub fn list_updates(req: ListUpdatesRequest) -> ListUpdatesResponse
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "EKS.ListUpdates", method: "EKS/ListUpdates", system: "aws-api", attributes: [("url.template", .Str("/clusters/{name}/updates"))] })
+    if distilled.Telemetry.verbose() { op.tell([("name", distilled.to_value(req.name)), ("nodegroupName", distilled.told(req.nodegroup_name)), ("addonName", distilled.told(req.addon_name)), ("capabilityName", distilled.told(req.capability_name)), ("nextToken", distilled.told(req.next_token)), ("maxResults", distilled.told(req.max_results))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_updates_match(f) }, { res, mode => distilled.json_body<ListUpdatesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3223,6 +3280,7 @@ pub fn register_cluster(req: RegisterClusterRequest) -> RegisterClusterResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "EKS.RegisterCluster", method: "EKS/RegisterCluster", system: "aws-api", attributes: [("url.template", .Str("/cluster-registrations"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => register_cluster_match(f) }, { res, mode => distilled.json_body<RegisterClusterResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3261,6 +3319,7 @@ pub fn start_insights_refresh(req: StartInsightsRefreshRequest) -> StartInsights
     target.push("/insights-refresh")
     let call = distilled.Call { method: http.Method.Post, target, accept: "" }
     let op = described(distilled.Operation { name: "EKS.StartInsightsRefresh", method: "EKS/StartInsightsRefresh", system: "aws-api", attributes: [("url.template", .Str("/clusters/{clusterName}/insights-refresh"))] })
+    if distilled.Telemetry.verbose() { op.tell([("clusterName", distilled.to_value(req.cluster_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => start_insights_refresh_match(f) }, { res, mode => distilled.json_body<StartInsightsRefreshResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3303,6 +3362,7 @@ pub fn tag_resource(req: TagResourceRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "EKS.TagResource", method: "EKS/TagResource", system: "aws-api", attributes: [("url.template", .Str("/tags/{resourceArn}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("resourceArn", distilled.to_value(req.resource_arn))], [], [], []) }
     match move distilled.execute(op, to, call, { f => tag_resource_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3332,6 +3392,7 @@ pub fn untag_resource(req: UntagResourceRequest) -> ()
     for item in req.tag_keys { distilled.push_query(mut target, "tagKeys", item) }
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "EKS.UntagResource", method: "EKS/UntagResource", system: "aws-api", attributes: [("url.template", .Str("/tags/{resourceArn}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("resourceArn", distilled.to_value(req.resource_arn)), ("tagKeys", distilled.to_value(req.tag_keys))], [], [], []) }
     match move distilled.execute(op, to, call, { f => untag_resource_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3373,6 +3434,7 @@ pub fn update_access_entry(req: UpdateAccessEntryRequest) -> UpdateAccessEntryRe
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "EKS.UpdateAccessEntry", method: "EKS/UpdateAccessEntry", system: "aws-api", attributes: [("url.template", .Str("/clusters/{clusterName}/access-entries/{principalArn}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("clusterName", distilled.to_value(req.cluster_name)), ("principalArn", distilled.to_value(req.principal_arn))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_access_entry_match(f) }, { res, mode => distilled.json_body<UpdateAccessEntryResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3423,6 +3485,7 @@ pub fn update_addon(req: UpdateAddonRequest) -> UpdateAddonResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "EKS.UpdateAddon", method: "EKS/UpdateAddon", system: "aws-api", attributes: [("url.template", .Str("/clusters/{clusterName}/addons/{addonName}/update"))] })
+    if distilled.Telemetry.verbose() { op.tell([("clusterName", distilled.to_value(req.cluster_name)), ("addonName", distilled.to_value(req.addon_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_addon_match(f) }, { res, mode => distilled.json_body<UpdateAddonResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3477,6 +3540,7 @@ pub fn update_capability(req: UpdateCapabilityRequest) -> UpdateCapabilityRespon
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "EKS.UpdateCapability", method: "EKS/UpdateCapability", system: "aws-api", attributes: [("url.template", .Str("/clusters/{clusterName}/capabilities/{capabilityName}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("clusterName", distilled.to_value(req.cluster_name)), ("capabilityName", distilled.to_value(req.capability_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_capability_match(f) }, { res, mode => distilled.json_body<UpdateCapabilityResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3568,6 +3632,7 @@ pub fn update_cluster_config(req: UpdateClusterConfigRequest) -> UpdateClusterCo
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "EKS.UpdateClusterConfig", method: "EKS/UpdateClusterConfig", system: "aws-api", attributes: [("url.template", .Str("/clusters/{name}/update-config"))] })
+    if distilled.Telemetry.verbose() { op.tell([("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_cluster_config_match(f) }, { res, mode => distilled.json_body<UpdateClusterConfigResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3630,6 +3695,7 @@ pub fn update_cluster_version(req: UpdateClusterVersionRequest) -> UpdateCluster
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "EKS.UpdateClusterVersion", method: "EKS/UpdateClusterVersion", system: "aws-api", attributes: [("url.template", .Str("/clusters/{name}/updates"))] })
+    if distilled.Telemetry.verbose() { op.tell([("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_cluster_version_match(f) }, { res, mode => distilled.json_body<UpdateClusterVersionResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3676,6 +3742,7 @@ pub fn update_eks_anywhere_subscription(req: UpdateEksAnywhereSubscriptionReques
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "EKS.UpdateEksAnywhereSubscription", method: "EKS/UpdateEksAnywhereSubscription", system: "aws-api", attributes: [("url.template", .Str("/eks-anywhere-subscriptions/{id}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_eks_anywhere_subscription_match(f) }, { res, mode => distilled.json_body<UpdateEksAnywhereSubscriptionResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3733,6 +3800,7 @@ pub fn update_nodegroup_config(req: UpdateNodegroupConfigRequest) -> UpdateNodeg
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "EKS.UpdateNodegroupConfig", method: "EKS/UpdateNodegroupConfig", system: "aws-api", attributes: [("url.template", .Str("/clusters/{clusterName}/node-groups/{nodegroupName}/update-config"))] })
+    if distilled.Telemetry.verbose() { op.tell([("clusterName", distilled.to_value(req.cluster_name)), ("nodegroupName", distilled.to_value(req.nodegroup_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_nodegroup_config_match(f) }, { res, mode => distilled.json_body<UpdateNodegroupConfigResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3805,6 +3873,7 @@ pub fn update_nodegroup_version(req: UpdateNodegroupVersionRequest) -> UpdateNod
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "EKS.UpdateNodegroupVersion", method: "EKS/UpdateNodegroupVersion", system: "aws-api", attributes: [("url.template", .Str("/clusters/{clusterName}/node-groups/{nodegroupName}/update-version"))] })
+    if distilled.Telemetry.verbose() { op.tell([("clusterName", distilled.to_value(req.cluster_name)), ("nodegroupName", distilled.to_value(req.nodegroup_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_nodegroup_version_match(f) }, { res, mode => distilled.json_body<UpdateNodegroupVersionResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3868,6 +3937,7 @@ pub fn update_pod_identity_association(req: UpdatePodIdentityAssociationRequest)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "EKS.UpdatePodIdentityAssociation", method: "EKS/UpdatePodIdentityAssociation", system: "aws-api", attributes: [("url.template", .Str("/clusters/{clusterName}/pod-identity-associations/{associationId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("clusterName", distilled.to_value(req.cluster_name)), ("associationId", distilled.to_value(req.association_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_pod_identity_association_match(f) }, { res, mode => distilled.json_body<UpdatePodIdentityAssociationResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

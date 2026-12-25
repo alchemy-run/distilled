@@ -24,6 +24,7 @@ pub fn delete_device_registration_state(req: DeleteDeviceRegistrationStateReques
     }
     let call = distilled.Call { method: http.Method.Delete, target, headers }
     let op = described(distilled.Operation { name: "DeviceprovisioningData.DeleteDeviceRegistrationState", method: "DeviceprovisioningData/DeleteDeviceRegistrationState", system: "azure-api", attributes: [("url.template", .Str("/registrations/{id}")), ("azure.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("dpsName", distilled.to_value(req.dps_name)), ("id", distilled.to_value(req.id)), ("If-Match", distilled.told(req.if_match))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -47,6 +48,7 @@ pub fn delete_enrollment_group(req: DeleteEnrollmentGroupRequest) -> ()
     }
     let call = distilled.Call { method: http.Method.Delete, target, headers }
     let op = described(distilled.Operation { name: "DeviceprovisioningData.DeleteEnrollmentGroup", method: "DeviceprovisioningData/DeleteEnrollmentGroup", system: "azure-api", attributes: [("url.template", .Str("/enrollmentGroups/{id}")), ("azure.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("dpsName", distilled.to_value(req.dps_name)), ("id", distilled.to_value(req.id)), ("If-Match", distilled.told(req.if_match))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -70,6 +72,7 @@ pub fn delete_individual_enrollment(req: DeleteIndividualEnrollmentRequest) -> (
     }
     let call = distilled.Call { method: http.Method.Delete, target, headers }
     let op = described(distilled.Operation { name: "DeviceprovisioningData.DeleteIndividualEnrollment", method: "DeviceprovisioningData/DeleteIndividualEnrollment", system: "azure-api", attributes: [("url.template", .Str("/enrollments/{id}")), ("azure.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("dpsName", distilled.to_value(req.dps_name)), ("id", distilled.to_value(req.id)), ("If-Match", distilled.told(req.if_match))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -99,6 +102,7 @@ pub fn device_registration_state_query(req: DeviceRegistrationStateQueryRequest)
     }
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "DeviceprovisioningData.DeviceRegistrationStateQuery", method: "DeviceprovisioningData/DeviceRegistrationStateQuery", system: "azure-api", attributes: [("url.template", .Str("/registrations/{id}/query")), ("azure.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("dpsName", distilled.to_value(req.dps_name)), ("id", distilled.to_value(req.id)), ("x-ms-max-item-count", distilled.told(req.x_ms_max_item_count)), ("x-ms-continuation", distilled.told(req.x_ms_continuation))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<Vec<DeviceRegistrationState>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -141,6 +145,7 @@ pub fn enrollment_group_create_or_update(req: EnrollmentGroupCreateOrUpdateReque
     }
     let call = distilled.Call { method: http.Method.Put, target, headers, body: content }
     let op = described(distilled.Operation { name: "DeviceprovisioningData.EnrollmentGroupCreateOrUpdate", method: "DeviceprovisioningData/EnrollmentGroupCreateOrUpdate", system: "azure-api", attributes: [("url.template", .Str("/enrollmentGroups/{id}")), ("azure.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("dpsName", distilled.to_value(req.dps_name)), ("id", distilled.to_value(req.id)), ("If-Match", distilled.told(req.if_match))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<EnrollmentGroup>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -172,6 +177,7 @@ pub fn enrollment_group_query(req: EnrollmentGroupQueryRequest) -> Vec<Enrollmen
     }
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "DeviceprovisioningData.EnrollmentGroupQuery", method: "DeviceprovisioningData/EnrollmentGroupQuery", system: "azure-api", attributes: [("url.template", .Str("/enrollmentGroups/query"))] })
+    if distilled.Telemetry.verbose() { op.tell([("dpsName", distilled.to_value(req.dps_name)), ("x-ms-max-item-count", distilled.told(req.x_ms_max_item_count)), ("x-ms-continuation", distilled.told(req.x_ms_continuation))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<Vec<EnrollmentGroup>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -198,6 +204,7 @@ pub fn enrollment_group_run_bulk_operation(req: EnrollmentGroupRunBulkOperationR
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "DeviceprovisioningData.EnrollmentGroupRunBulkOperation", method: "DeviceprovisioningData/EnrollmentGroupRunBulkOperation", system: "azure-api", attributes: [("url.template", .Str("/enrollmentGroups"))] })
+    if distilled.Telemetry.verbose() { op.tell([("dpsName", distilled.to_value(req.dps_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<BulkEnrollmentGroupOperationResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -217,6 +224,7 @@ pub fn get_device_registration_state(req: GetDeviceRegistrationStateRequest) -> 
     distilled.push_query(mut target, "api-version", "2021-10-01")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "DeviceprovisioningData.GetDeviceRegistrationState", method: "DeviceprovisioningData/GetDeviceRegistrationState", system: "azure-api", attributes: [("url.template", .Str("/registrations/{id}")), ("azure.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("dpsName", distilled.to_value(req.dps_name)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<DeviceRegistrationState>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -236,6 +244,7 @@ pub fn get_enrollment_group(req: GetEnrollmentGroupRequest) -> EnrollmentGroup
     distilled.push_query(mut target, "api-version", "2021-10-01")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "DeviceprovisioningData.GetEnrollmentGroup", method: "DeviceprovisioningData/GetEnrollmentGroup", system: "azure-api", attributes: [("url.template", .Str("/enrollmentGroups/{id}")), ("azure.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("dpsName", distilled.to_value(req.dps_name)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<EnrollmentGroup>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -258,6 +267,7 @@ pub fn get_enrollment_group_attestation_mechanism(req: GetEnrollmentGroupAttesta
     let content = http.ClientBody.Json { data: "{}" }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "DeviceprovisioningData.GetEnrollmentGroupAttestationMechanism", method: "DeviceprovisioningData/GetEnrollmentGroupAttestationMechanism", system: "azure-api", attributes: [("url.template", .Str("/enrollmentGroups/{id}/attestationmechanism")), ("azure.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("dpsName", distilled.to_value(req.dps_name)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<AttestationMechanism>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -277,6 +287,7 @@ pub fn get_individual_enrollment(req: GetIndividualEnrollmentRequest) -> Individ
     distilled.push_query(mut target, "api-version", "2021-10-01")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "DeviceprovisioningData.GetIndividualEnrollment", method: "DeviceprovisioningData/GetIndividualEnrollment", system: "azure-api", attributes: [("url.template", .Str("/enrollments/{id}")), ("azure.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("dpsName", distilled.to_value(req.dps_name)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<IndividualEnrollment>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -299,6 +310,7 @@ pub fn get_individual_enrollment_attestation_mechanism(req: GetIndividualEnrollm
     let content = http.ClientBody.Json { data: "{}" }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "DeviceprovisioningData.GetIndividualEnrollmentAttestationMechanism", method: "DeviceprovisioningData/GetIndividualEnrollmentAttestationMechanism", system: "azure-api", attributes: [("url.template", .Str("/enrollments/{id}/attestationmechanism")), ("azure.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("dpsName", distilled.to_value(req.dps_name)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<AttestationMechanism>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -343,6 +355,7 @@ pub fn individual_enrollment_create_or_update(req: IndividualEnrollmentCreateOrU
     }
     let call = distilled.Call { method: http.Method.Put, target, headers, body: content }
     let op = described(distilled.Operation { name: "DeviceprovisioningData.IndividualEnrollmentCreateOrUpdate", method: "DeviceprovisioningData/IndividualEnrollmentCreateOrUpdate", system: "azure-api", attributes: [("url.template", .Str("/enrollments/{id}")), ("azure.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("dpsName", distilled.to_value(req.dps_name)), ("id", distilled.to_value(req.id)), ("If-Match", distilled.told(req.if_match))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<IndividualEnrollment>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -374,6 +387,7 @@ pub fn individual_enrollment_query(req: IndividualEnrollmentQueryRequest) -> Vec
     }
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "DeviceprovisioningData.IndividualEnrollmentQuery", method: "DeviceprovisioningData/IndividualEnrollmentQuery", system: "azure-api", attributes: [("url.template", .Str("/enrollments/query"))] })
+    if distilled.Telemetry.verbose() { op.tell([("dpsName", distilled.to_value(req.dps_name)), ("x-ms-max-item-count", distilled.told(req.x_ms_max_item_count)), ("x-ms-continuation", distilled.told(req.x_ms_continuation))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<Vec<IndividualEnrollment>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -400,6 +414,7 @@ pub fn individual_enrollment_run_bulk_operation(req: IndividualEnrollmentRunBulk
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "DeviceprovisioningData.IndividualEnrollmentRunBulkOperation", method: "DeviceprovisioningData/IndividualEnrollmentRunBulkOperation", system: "azure-api", attributes: [("url.template", .Str("/enrollments"))] })
+    if distilled.Telemetry.verbose() { op.tell([("dpsName", distilled.to_value(req.dps_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<BulkEnrollmentOperationResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -427,6 +442,7 @@ pub fn lookup_runtime_registration_device_registration_status(req: LookupRuntime
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "DeviceprovisioningData.LookupRuntimeRegistrationDeviceRegistrationStatus", method: "DeviceprovisioningData/LookupRuntimeRegistrationDeviceRegistrationStatus", system: "azure-api", attributes: [("url.template", .Str("/{idScope}/registrations/{registrationId}")), ("azure.id_scope", .Str(req.id_scope.clone())), ("azure.registration_id", .Str(req.registration_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("idScope", distilled.to_value(req.id_scope)), ("registrationId", distilled.to_value(req.registration_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<DeviceRegistrationResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -456,6 +472,7 @@ pub fn lookup_runtime_registration_operation_status(req: LookupRuntimeRegistrati
     distilled.push_query(mut target, "api-version", "2026-11-01")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "DeviceprovisioningData.LookupRuntimeRegistrationOperationStatus", method: "DeviceprovisioningData/LookupRuntimeRegistrationOperationStatus", system: "azure-api", attributes: [("url.template", .Str("/{idScope}/registrations/{registrationId}/operations/{operationId}")), ("azure.id_scope", .Str(req.id_scope.clone())), ("azure.registration_id", .Str(req.registration_id.clone())), ("azure.operation_id", .Str(req.operation_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("idScope", distilled.to_value(req.id_scope)), ("registrationId", distilled.to_value(req.registration_id)), ("operationId", distilled.to_value(req.operation_id))], [], [], [("Location", "location"), ("retry-after", "retry-after")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => lookup_runtime_registration_operation_status_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -493,6 +510,7 @@ pub fn runtime_registration_register_device_and_issue_certificate(req: RuntimeRe
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "DeviceprovisioningData.RuntimeRegistrationRegisterDeviceAndIssueCertificate", method: "DeviceprovisioningData/RuntimeRegistrationRegisterDeviceAndIssueCertificate", system: "azure-api", attributes: [("url.template", .Str("/{idScope}/registrations/{registrationId}/register")), ("azure.id_scope", .Str(req.id_scope.clone())), ("azure.registration_id", .Str(req.registration_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("idScope", distilled.to_value(req.id_scope)), ("registrationId", distilled.to_value(req.registration_id))], [], [], [("Location", "location"), ("retry-after", "retry-after")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => runtime_registration_register_device_and_issue_certificate_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)

@@ -40,6 +40,7 @@ pub fn acknowledge_work(req: AcknowledgeWorkRequest) -> BetaSelfHostedWork
     }
     let call = distilled.Call { method: http.Method.Post, target, headers }
     let op = described(distilled.Operation { name: "Anthropic.AcknowledgeWork", method: "BetaEnvironments/AcknowledgeWork", system: "anthropic-api", attributes: [("url.template", .Str("/v1/environments/{environment_id}/work/{work_id}/ack")), ("anthropic.environment_id", .Str(req.environment_id.clone())), ("anthropic.work_id", .Str(req.work_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("environment_id", distilled.to_value(req.environment_id)), ("work_id", distilled.to_value(req.work_id)), ("anthropic-beta", distilled.told(req.anthropic_beta)), ("anthropic-version", distilled.told(req.anthropic_version)), ("authorization", distilled.told_secret(req.authorization is .Some(_)))], ["authorization"], ["secret"], []) }
     match move distilled.execute(op, to, call, { f => acknowledge_work_match(f) }, { res, mode => distilled.json_body<BetaSelfHostedWork>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -72,6 +73,7 @@ pub fn archive_environment(req: ArchiveEnvironmentRequest) -> BetaEnvironment
     }
     let call = distilled.Call { method: http.Method.Post, target, headers }
     let op = described(distilled.Operation { name: "Anthropic.ArchiveEnvironment", method: "BetaEnvironments/ArchiveEnvironment", system: "anthropic-api", attributes: [("url.template", .Str("/v1/environments/{environment_id}/archive")), ("anthropic.environment_id", .Str(req.environment_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("environment_id", distilled.to_value(req.environment_id)), ("anthropic-beta", distilled.told(req.anthropic_beta)), ("anthropic-version", distilled.told(req.anthropic_version)), ("anthropic-workspace-id", distilled.told(req.anthropic_workspace_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => anthropic.api_match(f) }, { res, mode => distilled.json_body<BetaEnvironment>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail anthropic.api_error(found.id, failure)
@@ -108,6 +110,7 @@ pub fn create_environment(req: CreateEnvironmentRequest) -> BetaEnvironment
     }
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "Anthropic.CreateEnvironment", method: "BetaEnvironments/CreateEnvironment", system: "anthropic-api", attributes: [("url.template", .Str("/v1/environments"))] })
+    if distilled.Telemetry.verbose() { op.tell([("anthropic-beta", distilled.told(req.anthropic_beta)), ("anthropic-version", distilled.told(req.anthropic_version)), ("anthropic-workspace-id", distilled.told(req.anthropic_workspace_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => anthropic.api_match(f) }, { res, mode => distilled.json_body<BetaEnvironment>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail anthropic.api_error(found.id, failure)
@@ -143,6 +146,7 @@ pub fn delete_environment(req: DeleteEnvironmentRequest) -> BetaEnvironmentDelet
     }
     let call = distilled.Call { method: http.Method.Delete, target, headers }
     let op = described(distilled.Operation { name: "Anthropic.DeleteEnvironment", method: "BetaEnvironments/DeleteEnvironment", system: "anthropic-api", attributes: [("url.template", .Str("/v1/environments/{environment_id}")), ("anthropic.environment_id", .Str(req.environment_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("environment_id", distilled.to_value(req.environment_id)), ("anthropic-beta", distilled.told(req.anthropic_beta)), ("anthropic-version", distilled.told(req.anthropic_version)), ("anthropic-workspace-id", distilled.told(req.anthropic_workspace_id)), ("force", distilled.told(req.force))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_environment_match(f) }, { res, mode => distilled.json_body<BetaEnvironmentDeleteResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -173,6 +177,7 @@ pub fn get_environment(req: GetEnvironmentRequest) -> BetaEnvironment
     }
     let call = distilled.Call { method: http.Method.Get, target, headers }
     let op = described(distilled.Operation { name: "Anthropic.GetEnvironment", method: "BetaEnvironments/GetEnvironment", system: "anthropic-api", attributes: [("url.template", .Str("/v1/environments/{environment_id}")), ("anthropic.environment_id", .Str(req.environment_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("environment_id", distilled.to_value(req.environment_id)), ("anthropic-beta", distilled.told(req.anthropic_beta)), ("anthropic-version", distilled.told(req.anthropic_version)), ("anthropic-workspace-id", distilled.told(req.anthropic_workspace_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => anthropic.api_match(f) }, { res, mode => distilled.json_body<BetaEnvironment>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail anthropic.api_error(found.id, failure)
@@ -204,6 +209,7 @@ pub fn get_environment_stats(req: GetEnvironmentStatsRequest) -> BetaSelfHostedW
     }
     let call = distilled.Call { method: http.Method.Get, target, headers }
     let op = described(distilled.Operation { name: "Anthropic.GetEnvironmentStats", method: "BetaEnvironments/GetEnvironmentStats", system: "anthropic-api", attributes: [("url.template", .Str("/v1/environments/{environment_id}/work/stats")), ("anthropic.environment_id", .Str(req.environment_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("environment_id", distilled.to_value(req.environment_id)), ("anthropic-beta", distilled.told(req.anthropic_beta)), ("anthropic-version", distilled.told(req.anthropic_version)), ("authorization", distilled.told_secret(req.authorization is .Some(_))), ("anthropic-workspace-id", distilled.told(req.anthropic_workspace_id))], ["authorization"], [], []) }
     match move distilled.execute(op, to, call, { f => anthropic.api_match(f) }, { res, mode => distilled.json_body<BetaSelfHostedWorkQueueStats>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail anthropic.api_error(found.id, failure)
@@ -238,6 +244,7 @@ pub fn get_work(req: GetWorkRequest) -> BetaSelfHostedWork
     }
     let call = distilled.Call { method: http.Method.Get, target, headers }
     let op = described(distilled.Operation { name: "Anthropic.GetWork", method: "BetaEnvironments/GetWork", system: "anthropic-api", attributes: [("url.template", .Str("/v1/environments/{environment_id}/work/{work_id}")), ("anthropic.environment_id", .Str(req.environment_id.clone())), ("anthropic.work_id", .Str(req.work_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("environment_id", distilled.to_value(req.environment_id)), ("work_id", distilled.to_value(req.work_id)), ("anthropic-beta", distilled.told(req.anthropic_beta)), ("anthropic-version", distilled.told(req.anthropic_version)), ("anthropic-workspace-id", distilled.told(req.anthropic_workspace_id))], [], ["secret"], []) }
     match move distilled.execute(op, to, call, { f => anthropic.api_match(f) }, { res, mode => distilled.json_body<BetaSelfHostedWork>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail anthropic.api_error(found.id, failure)
@@ -273,6 +280,7 @@ pub fn list_environments(req: ListEnvironmentsRequest) -> BetaEnvironmentListRes
     }
     let call = distilled.Call { method: http.Method.Get, target, headers }
     let op = described(distilled.Operation { name: "Anthropic.ListEnvironments", method: "BetaEnvironments/ListEnvironments", system: "anthropic-api", attributes: [("url.template", .Str("/v1/environments"))] })
+    if distilled.Telemetry.verbose() { op.tell([("limit", distilled.told(req.limit)), ("page", distilled.told(req.page)), ("include_archived", distilled.told(req.include_archived)), ("anthropic-beta", distilled.told(req.anthropic_beta)), ("anthropic-version", distilled.told(req.anthropic_version)), ("anthropic-workspace-id", distilled.told(req.anthropic_workspace_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => anthropic.api_match(f) }, { res, mode => distilled.json_body<BetaEnvironmentListResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail anthropic.api_error(found.id, failure)
@@ -351,6 +359,7 @@ pub fn list_work(req: ListWorkRequest) -> BetaSelfHostedWorkListResponse
     }
     let call = distilled.Call { method: http.Method.Get, target, headers }
     let op = described(distilled.Operation { name: "Anthropic.ListWork", method: "BetaEnvironments/ListWork", system: "anthropic-api", attributes: [("url.template", .Str("/v1/environments/{environment_id}/work")), ("anthropic.environment_id", .Str(req.environment_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("environment_id", distilled.to_value(req.environment_id)), ("limit", distilled.told(req.limit)), ("page", distilled.told(req.page)), ("anthropic-beta", distilled.told(req.anthropic_beta)), ("anthropic-version", distilled.told(req.anthropic_version)), ("authorization", distilled.told_secret(req.authorization is .Some(_)))], ["authorization"], ["secret"], []) }
     match move distilled.execute(op, to, call, { f => list_work_match(f) }, { res, mode => distilled.json_body<BetaSelfHostedWorkListResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -433,6 +442,7 @@ pub fn poll_work(req: PollWorkRequest) -> Option<BetaSelfHostedWork>
     }
     let call = distilled.Call { method: http.Method.Get, target, headers }
     let op = described(distilled.Operation { name: "Anthropic.PollWork", method: "BetaEnvironments/PollWork", system: "anthropic-api", attributes: [("url.template", .Str("/v1/environments/{environment_id}/work/poll")), ("anthropic.environment_id", .Str(req.environment_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("environment_id", distilled.to_value(req.environment_id)), ("block_ms", distilled.told(req.block_ms)), ("reclaim_older_than_ms", distilled.told(req.reclaim_older_than_ms)), ("anthropic-beta", distilled.told(req.anthropic_beta)), ("anthropic-version", distilled.told(req.anthropic_version)), ("Anthropic-Worker-ID", distilled.told(req.anthropic_worker_id)), ("authorization", distilled.told_secret(req.authorization is .Some(_)))], ["authorization"], ["secret"], []) }
     match move distilled.execute(op, to, call, { f => poll_work_match(f) }, { res, mode => distilled.json_body<Option<BetaSelfHostedWork>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -480,6 +490,7 @@ pub fn record_heartbeat(req: RecordHeartbeatRequest) -> BetaSelfHostedWorkHeartb
     }
     let call = distilled.Call { method: http.Method.Post, target, headers }
     let op = described(distilled.Operation { name: "Anthropic.RecordHeartbeat", method: "BetaEnvironments/RecordHeartbeat", system: "anthropic-api", attributes: [("url.template", .Str("/v1/environments/{environment_id}/work/{work_id}/heartbeat")), ("anthropic.environment_id", .Str(req.environment_id.clone())), ("anthropic.work_id", .Str(req.work_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("environment_id", distilled.to_value(req.environment_id)), ("work_id", distilled.to_value(req.work_id)), ("desired_ttl_seconds", distilled.told(req.desired_ttl_seconds)), ("expected_last_heartbeat", distilled.told(req.expected_last_heartbeat)), ("anthropic-beta", distilled.told(req.anthropic_beta)), ("anthropic-version", distilled.told(req.anthropic_version)), ("authorization", distilled.told_secret(req.authorization is .Some(_)))], ["authorization"], [], []) }
     match move distilled.execute(op, to, call, { f => record_heartbeat_match(f) }, { res, mode => distilled.json_body<BetaSelfHostedWorkHeartbeatResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -522,6 +533,7 @@ pub fn stop_work(req: StopWorkRequest) -> BetaSelfHostedWork
     }
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "Anthropic.StopWork", method: "BetaEnvironments/StopWork", system: "anthropic-api", attributes: [("url.template", .Str("/v1/environments/{environment_id}/work/{work_id}/stop")), ("anthropic.environment_id", .Str(req.environment_id.clone())), ("anthropic.work_id", .Str(req.work_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("environment_id", distilled.to_value(req.environment_id)), ("work_id", distilled.to_value(req.work_id)), ("anthropic-beta", distilled.told(req.anthropic_beta)), ("anthropic-version", distilled.told(req.anthropic_version)), ("authorization", distilled.told_secret(req.authorization is .Some(_))), ("anthropic-workspace-id", distilled.told(req.anthropic_workspace_id))], ["authorization"], ["secret"], []) }
     match move distilled.execute(op, to, call, { f => anthropic.api_match(f) }, { res, mode => distilled.json_body<BetaSelfHostedWork>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail anthropic.api_error(found.id, failure)
@@ -559,6 +571,7 @@ pub fn update_environment(req: UpdateEnvironmentRequest) -> BetaEnvironment
     }
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "Anthropic.UpdateEnvironment", method: "BetaEnvironments/UpdateEnvironment", system: "anthropic-api", attributes: [("url.template", .Str("/v1/environments/{environment_id}")), ("anthropic.environment_id", .Str(req.environment_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("environment_id", distilled.to_value(req.environment_id)), ("anthropic-beta", distilled.told(req.anthropic_beta)), ("anthropic-version", distilled.told(req.anthropic_version)), ("anthropic-workspace-id", distilled.told(req.anthropic_workspace_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => anthropic.api_match(f) }, { res, mode => distilled.json_body<BetaEnvironment>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail anthropic.api_error(found.id, failure)
@@ -599,6 +612,7 @@ pub fn update_work(req: UpdateWorkRequest) -> BetaSelfHostedWork
     }
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "Anthropic.UpdateWork", method: "BetaEnvironments/UpdateWork", system: "anthropic-api", attributes: [("url.template", .Str("/v1/environments/{environment_id}/work/{work_id}")), ("anthropic.environment_id", .Str(req.environment_id.clone())), ("anthropic.work_id", .Str(req.work_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("environment_id", distilled.to_value(req.environment_id)), ("work_id", distilled.to_value(req.work_id)), ("anthropic-beta", distilled.told(req.anthropic_beta)), ("anthropic-version", distilled.told(req.anthropic_version)), ("anthropic-workspace-id", distilled.told(req.anthropic_workspace_id))], [], ["secret"], []) }
     match move distilled.execute(op, to, call, { f => anthropic.api_match(f) }, { res, mode => distilled.json_body<BetaSelfHostedWork>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail anthropic.api_error(found.id, failure)

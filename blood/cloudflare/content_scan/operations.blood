@@ -30,6 +30,7 @@ pub fn create_expression(req: CreateExpressionRequest) -> Option<Vec<CustomScan>
     let content = if data.len() == 0 { http.ClientBody.Json { data: "{}" } } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Cloudflare.CreateExpression", method: "ContentScan/CreateExpression", system: "cloudflare-api", attributes: [("url.template", .Str("/zones/{zone_id}/content-upload-scan/payloads")), ("cloudflare.zone_id", .Str(req.zone_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("zone_id", distilled.to_value(req.zone_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_expression_match(f) }, { res, mode => distilled.json_body<Option<Vec<CustomScan>>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -60,6 +61,7 @@ pub fn delete_expression(req: DeleteExpressionRequest) -> Option<Vec<CustomScan>
     distilled.push_label(mut target, "expression_id", req.expression_id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Cloudflare.DeleteExpression", method: "ContentScan/DeleteExpression", system: "cloudflare-api", attributes: [("url.template", .Str("/zones/{zone_id}/content-upload-scan/payloads/{expression_id}")), ("cloudflare.zone_id", .Str(req.zone_id.clone())), ("cloudflare.expression_id", .Str(req.expression_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("zone_id", distilled.to_value(req.zone_id)), ("expression_id", distilled.to_value(req.expression_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_expression_match(f) }, { res, mode => distilled.json_body<Option<Vec<CustomScan>>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -82,6 +84,7 @@ pub fn disable_content_scan(req: DisableContentScanRequest) -> Option<std.json.V
     target.push("/content-upload-scan/disable")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Cloudflare.DisableContentScan", method: "ContentScan/DisableContentScan", system: "cloudflare-api", attributes: [("url.template", .Str("/zones/{zone_id}/content-upload-scan/disable")), ("cloudflare.zone_id", .Str(req.zone_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("zone_id", distilled.to_value(req.zone_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<Option<std.json.Value>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -101,6 +104,7 @@ pub fn enable_content_scan(req: EnableContentScanRequest) -> Option<std.json.Val
     target.push("/content-upload-scan/enable")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Cloudflare.EnableContentScan", method: "ContentScan/EnableContentScan", system: "cloudflare-api", attributes: [("url.template", .Str("/zones/{zone_id}/content-upload-scan/enable")), ("cloudflare.zone_id", .Str(req.zone_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("zone_id", distilled.to_value(req.zone_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<Option<std.json.Value>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -123,6 +127,7 @@ pub fn get_content_scan(req: GetContentScanRequest) -> GetContentScanResponse
     target.push("/content-upload-scan/settings")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudflare.GetContentScan", method: "ContentScan/GetContentScan", system: "cloudflare-api", attributes: [("url.template", .Str("/zones/{zone_id}/content-upload-scan/settings")), ("cloudflare.zone_id", .Str(req.zone_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("zone_id", distilled.to_value(req.zone_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_content_scan_match(f) }, { res, mode => distilled.json_body<GetContentScanResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -151,6 +156,7 @@ pub fn list_expressions(req: ListExpressionsRequest) -> Option<Vec<CustomScan>>
     target.push("/content-upload-scan/payloads")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudflare.ListExpressions", method: "ContentScan/ListExpressions", system: "cloudflare-api", attributes: [("url.template", .Str("/zones/{zone_id}/content-upload-scan/payloads")), ("cloudflare.zone_id", .Str(req.zone_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("zone_id", distilled.to_value(req.zone_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_expressions_match(f) }, { res, mode => distilled.json_body<Option<Vec<CustomScan>>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -185,6 +191,7 @@ pub fn update_content_scan(req: UpdateContentScanRequest) -> UpdateContentScanRe
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Cloudflare.UpdateContentScan", method: "ContentScan/UpdateContentScan", system: "cloudflare-api", attributes: [("url.template", .Str("/zones/{zone_id}/content-upload-scan/settings")), ("cloudflare.zone_id", .Str(req.zone_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("zone_id", distilled.to_value(req.zone_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_content_scan_match(f) }, { res, mode => distilled.json_body<UpdateContentScanResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -213,6 +220,7 @@ pub fn update_expression(req: UpdateExpressionRequest) -> Option<Vec<CustomScan>
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Cloudflare.UpdateExpression", method: "ContentScan/UpdateExpression", system: "cloudflare-api", attributes: [("url.template", .Str("/zones/{zone_id}/content-upload-scan/payloads/{expression_id}")), ("cloudflare.zone_id", .Str(req.zone_id.clone())), ("cloudflare.expression_id", .Str(req.expression_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("zone_id", distilled.to_value(req.zone_id)), ("expression_id", distilled.to_value(req.expression_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<Option<Vec<CustomScan>>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)

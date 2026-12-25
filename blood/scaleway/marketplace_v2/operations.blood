@@ -17,6 +17,7 @@ pub fn get_category(req: GetCategoryRequest) -> Category
     distilled.push_label(mut target, "category_id", req.category_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Scaleway.GetCategory", method: "MarketplaceV2/GetCategory", system: "scaleway-api", attributes: [("url.template", .Str("/marketplace/v2/categories/{category_id}")), ("scaleway.category_id", .Str(req.category_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("category_id", distilled.to_value(req.category_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => scaleway.api_match(f) }, { res, mode => distilled.json_body<Category>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail scaleway.api_error(found.id, failure)
@@ -33,6 +34,7 @@ pub fn get_image(req: GetImageRequest) -> Image
     distilled.push_label(mut target, "image_id", req.image_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Scaleway.GetImage", method: "MarketplaceV2/GetImage", system: "scaleway-api", attributes: [("url.template", .Str("/marketplace/v2/images/{image_id}")), ("scaleway.image_id", .Str(req.image_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("image_id", distilled.to_value(req.image_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => scaleway.api_match(f) }, { res, mode => distilled.json_body<Image>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail scaleway.api_error(found.id, failure)
@@ -50,6 +52,7 @@ pub fn get_local_image(req: GetLocalImageRequest) -> LocalImage
     distilled.push_label(mut target, "local_image_id", req.local_image_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Scaleway.GetLocalImage", method: "MarketplaceV2/GetLocalImage", system: "scaleway-api", attributes: [("url.template", .Str("/marketplace/v2/local-images/{local_image_id}")), ("scaleway.local_image_id", .Str(req.local_image_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("local_image_id", distilled.to_value(req.local_image_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => scaleway.api_match(f) }, { res, mode => distilled.json_body<LocalImage>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail scaleway.api_error(found.id, failure)
@@ -66,6 +69,7 @@ pub fn get_version(req: GetVersionRequest) -> Version
     distilled.push_label(mut target, "version_id", req.version_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Scaleway.GetVersion", method: "MarketplaceV2/GetVersion", system: "scaleway-api", attributes: [("url.template", .Str("/marketplace/v2/versions/{version_id}")), ("scaleway.version_id", .Str(req.version_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("version_id", distilled.to_value(req.version_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => scaleway.api_match(f) }, { res, mode => distilled.json_body<Version>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail scaleway.api_error(found.id, failure)
@@ -87,6 +91,7 @@ pub fn list_categories(req: ListCategoriesRequest) -> ListCategoriesResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Scaleway.ListCategories", method: "MarketplaceV2/ListCategories", system: "scaleway-api", attributes: [("url.template", .Str("/marketplace/v2/categories"))] })
+    if distilled.Telemetry.verbose() { op.tell([("page_size", distilled.told(req.page_size)), ("page", distilled.told(req.page))], [], [], []) }
     match move distilled.execute(op, to, call, { f => scaleway.api_match(f) }, { res, mode => distilled.json_body<ListCategoriesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail scaleway.api_error(found.id, failure)
@@ -152,6 +157,7 @@ pub fn list_images(req: ListImagesRequest) -> ListImagesResponse
     distilled.push_query(mut target, "include_eol", "${req.include_eol}")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Scaleway.ListImages", method: "MarketplaceV2/ListImages", system: "scaleway-api", attributes: [("url.template", .Str("/marketplace/v2/images"))] })
+    if distilled.Telemetry.verbose() { op.tell([("page_size", distilled.told(req.page_size)), ("page", distilled.told(req.page)), ("order_by", distilled.told(req.order_by)), ("arch", distilled.told(req.arch)), ("category", distilled.told(req.category)), ("include_eol", distilled.to_value(req.include_eol))], [], [], []) }
     match move distilled.execute(op, to, call, { f => scaleway.api_match(f) }, { res, mode => distilled.json_body<ListImagesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail scaleway.api_error(found.id, failure)
@@ -227,6 +233,7 @@ pub fn list_local_images(req: ListLocalImagesRequest) -> ListLocalImagesResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Scaleway.ListLocalImages", method: "MarketplaceV2/ListLocalImages", system: "scaleway-api", attributes: [("url.template", .Str("/marketplace/v2/local-images"))] })
+    if distilled.Telemetry.verbose() { op.tell([("page_size", distilled.told(req.page_size)), ("page", distilled.told(req.page)), ("order_by", distilled.told(req.order_by)), ("zone", distilled.to_value(req.zone)), ("arch", distilled.told(req.arch)), ("type", distilled.told(req.r#type)), ("image_id", distilled.told(req.image_id)), ("version_id", distilled.told(req.version_id)), ("image_label", distilled.told(req.image_label))], [], [], []) }
     match move distilled.execute(op, to, call, { f => scaleway.api_match(f) }, { res, mode => distilled.json_body<ListLocalImagesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail scaleway.api_error(found.id, failure)
@@ -286,6 +293,7 @@ pub fn list_versions(req: ListVersionsRequest) -> ListVersionsResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Scaleway.ListVersions", method: "MarketplaceV2/ListVersions", system: "scaleway-api", attributes: [("url.template", .Str("/marketplace/v2/versions"))] })
+    if distilled.Telemetry.verbose() { op.tell([("image_id", distilled.to_value(req.image_id)), ("page_size", distilled.told(req.page_size)), ("page", distilled.told(req.page)), ("order_by", distilled.told(req.order_by))], [], [], []) }
     match move distilled.execute(op, to, call, { f => scaleway.api_match(f) }, { res, mode => distilled.json_body<ListVersionsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail scaleway.api_error(found.id, failure)

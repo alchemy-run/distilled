@@ -18,6 +18,7 @@ pub fn get_capabilities(req: GetCapabilitiesRequest) -> GetCapabilitiesResponse
     }
     let call = distilled.Call { method: http.Method.Get, target, headers }
     let op = described(distilled.Operation { name: "Bluesky.GetCapabilities", method: "OzoneServer/GetCapabilities", system: "bluesky-api", attributes: [("url.template", .Str("/xrpc/tools.ozone.server.getCapabilities"))] })
+    if distilled.Telemetry.verbose() { op.tell([("atproto-proxy", distilled.told(req.atproto_proxy))], [], [], []) }
     match move distilled.execute(op, to, call, { f => bluesky.api_match(f) }, { res, mode => distilled.json_body<GetCapabilitiesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail bluesky.api_error(found.id, failure)
@@ -36,6 +37,7 @@ pub fn get_config(req: GetConfigRequest) -> GetConfigResponse
     }
     let call = distilled.Call { method: http.Method.Get, target, headers }
     let op = described(distilled.Operation { name: "Bluesky.GetConfig", method: "OzoneServer/GetConfig", system: "bluesky-api", attributes: [("url.template", .Str("/xrpc/tools.ozone.server.getConfig"))] })
+    if distilled.Telemetry.verbose() { op.tell([("atproto-proxy", distilled.told(req.atproto_proxy))], [], [], []) }
     match move distilled.execute(op, to, call, { f => bluesky.api_match(f) }, { res, mode => distilled.json_body<GetConfigResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail bluesky.api_error(found.id, failure)

@@ -39,6 +39,7 @@ pub fn clone_instance(req: CloneInstanceRequest) -> CloneInstanceResponse
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/v3/projects/{projectId}/regions/{region}/instances/{instanceId}/clone")), ("stackit.project_id", .Str(req.project_id.clone())), ("stackit.instance_id", .Str(req.instance_id.clone()))]
     distilled.set_fact(mut facts, "stackit.region", .Str(req.r#region.to_str()))
     let op = described(distilled.Operation { name: "STACKIT.CloneInstance", method: "PostgresFlex/CloneInstance", system: "stackit-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("projectId", distilled.to_value(req.project_id)), ("region", distilled.to_value(req.r#region)), ("instanceId", distilled.to_value(req.instance_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => clone_instance_match(f) }, { res, mode => distilled.json_body<CloneInstanceResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -85,6 +86,7 @@ pub fn create_database(req: CreateDatabaseRequest) -> CreateDatabaseResponse
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/v3/projects/{projectId}/regions/{region}/instances/{instanceId}/databases")), ("stackit.project_id", .Str(req.project_id.clone())), ("stackit.instance_id", .Str(req.instance_id.clone()))]
     distilled.set_fact(mut facts, "stackit.region", .Str(req.r#region.to_str()))
     let op = described(distilled.Operation { name: "STACKIT.CreateDatabase", method: "PostgresFlex/CreateDatabase", system: "stackit-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("projectId", distilled.to_value(req.project_id)), ("region", distilled.to_value(req.r#region)), ("instanceId", distilled.to_value(req.instance_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_database_match(f) }, { res, mode => distilled.json_body<CreateDatabaseResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -134,6 +136,7 @@ pub fn create_instance(req: CreateInstanceRequest) -> CreateInstanceResponse
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/v3/projects/{projectId}/regions/{region}/instances")), ("stackit.project_id", .Str(req.project_id.clone()))]
     distilled.set_fact(mut facts, "stackit.region", .Str(req.r#region.to_str()))
     let op = described(distilled.Operation { name: "STACKIT.CreateInstance", method: "PostgresFlex/CreateInstance", system: "stackit-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("projectId", distilled.to_value(req.project_id)), ("region", distilled.to_value(req.r#region))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_instance_match(f) }, { res, mode => distilled.json_body<CreateInstanceResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -178,6 +181,7 @@ pub fn create_user(req: CreateUserRequest) -> CreateUserResponse
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/v3/projects/{projectId}/regions/{region}/instances/{instanceId}/users")), ("stackit.project_id", .Str(req.project_id.clone())), ("stackit.instance_id", .Str(req.instance_id.clone()))]
     distilled.set_fact(mut facts, "stackit.region", .Str(req.r#region.to_str()))
     let op = described(distilled.Operation { name: "STACKIT.CreateUser", method: "PostgresFlex/CreateUser", system: "stackit-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("projectId", distilled.to_value(req.project_id)), ("region", distilled.to_value(req.r#region)), ("instanceId", distilled.to_value(req.instance_id))], [], ["password"], []) }
     match move distilled.execute(op, to, call, { f => create_user_match(f) }, { res, mode => distilled.json_body<CreateUserResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -217,6 +221,7 @@ pub fn delete_database(req: DeleteDatabaseRequest) -> ()
     distilled.set_fact(mut facts, "stackit.region", .Str(req.r#region.to_str()))
     distilled.set_fact(mut facts, "stackit.database_id", .Int(req.database_id))
     let op = described(distilled.Operation { name: "STACKIT.DeleteDatabase", method: "PostgresFlex/DeleteDatabase", system: "stackit-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("projectId", distilled.to_value(req.project_id)), ("region", distilled.to_value(req.r#region)), ("instanceId", distilled.to_value(req.instance_id)), ("databaseId", distilled.to_value(req.database_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_database_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -251,6 +256,7 @@ pub fn delete_instance(req: DeleteInstanceRequest) -> ()
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/v3/projects/{projectId}/regions/{region}/instances/{instanceId}")), ("stackit.project_id", .Str(req.project_id.clone())), ("stackit.instance_id", .Str(req.instance_id.clone()))]
     distilled.set_fact(mut facts, "stackit.region", .Str(req.r#region.to_str()))
     let op = described(distilled.Operation { name: "STACKIT.DeleteInstance", method: "PostgresFlex/DeleteInstance", system: "stackit-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("projectId", distilled.to_value(req.project_id)), ("region", distilled.to_value(req.r#region)), ("instanceId", distilled.to_value(req.instance_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_instance_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -288,6 +294,7 @@ pub fn delete_user(req: DeleteUserRequest) -> ()
     distilled.set_fact(mut facts, "stackit.region", .Str(req.r#region.to_str()))
     distilled.set_fact(mut facts, "stackit.user_id", .Int(req.user_id))
     let op = described(distilled.Operation { name: "STACKIT.DeleteUser", method: "PostgresFlex/DeleteUser", system: "stackit-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("projectId", distilled.to_value(req.project_id)), ("region", distilled.to_value(req.r#region)), ("instanceId", distilled.to_value(req.instance_id)), ("userId", distilled.to_value(req.user_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_user_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -325,6 +332,7 @@ pub fn get_backup(req: GetBackupRequest) -> BackupData
     distilled.set_fact(mut facts, "stackit.region", .Str(req.r#region.to_str()))
     distilled.set_fact(mut facts, "stackit.backup_id", .Int(req.backup_id))
     let op = described(distilled.Operation { name: "STACKIT.GetBackup", method: "PostgresFlex/GetBackup", system: "stackit-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("projectId", distilled.to_value(req.project_id)), ("region", distilled.to_value(req.r#region)), ("instanceId", distilled.to_value(req.instance_id)), ("backupId", distilled.to_value(req.backup_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_backup_match(f) }, { res, mode => distilled.json_body<BackupData>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -361,6 +369,7 @@ pub fn get_database(req: GetDatabaseRequest) -> GetDatabaseResponse
     distilled.set_fact(mut facts, "stackit.region", .Str(req.r#region.to_str()))
     distilled.set_fact(mut facts, "stackit.database_id", .Int(req.database_id))
     let op = described(distilled.Operation { name: "STACKIT.GetDatabase", method: "PostgresFlex/GetDatabase", system: "stackit-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("projectId", distilled.to_value(req.project_id)), ("region", distilled.to_value(req.r#region)), ("instanceId", distilled.to_value(req.instance_id)), ("databaseId", distilled.to_value(req.database_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_database_match(f) }, { res, mode => distilled.json_body<GetDatabaseResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -394,6 +403,7 @@ pub fn get_instance(req: GetInstanceRequest) -> GetInstanceResponse
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/v3/projects/{projectId}/regions/{region}/instances/{instanceId}")), ("stackit.project_id", .Str(req.project_id.clone())), ("stackit.instance_id", .Str(req.instance_id.clone()))]
     distilled.set_fact(mut facts, "stackit.region", .Str(req.r#region.to_str()))
     let op = described(distilled.Operation { name: "STACKIT.GetInstance", method: "PostgresFlex/GetInstance", system: "stackit-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("projectId", distilled.to_value(req.project_id)), ("region", distilled.to_value(req.r#region)), ("instanceId", distilled.to_value(req.instance_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_instance_match(f) }, { res, mode => distilled.json_body<GetInstanceResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -430,6 +440,7 @@ pub fn get_user(req: GetUserRequest) -> GetUserResponse
     distilled.set_fact(mut facts, "stackit.region", .Str(req.r#region.to_str()))
     distilled.set_fact(mut facts, "stackit.user_id", .Int(req.user_id))
     let op = described(distilled.Operation { name: "STACKIT.GetUser", method: "PostgresFlex/GetUser", system: "stackit-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("projectId", distilled.to_value(req.project_id)), ("region", distilled.to_value(req.r#region)), ("instanceId", distilled.to_value(req.instance_id)), ("userId", distilled.to_value(req.user_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_user_match(f) }, { res, mode => distilled.json_body<GetUserResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -473,6 +484,7 @@ pub fn list_backups(req: ListBackupsRequest) -> ListBackupsResponse
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/v3/projects/{projectId}/regions/{region}/instances/{instanceId}/backups")), ("stackit.project_id", .Str(req.project_id.clone())), ("stackit.instance_id", .Str(req.instance_id.clone()))]
     distilled.set_fact(mut facts, "stackit.region", .Str(req.r#region.to_str()))
     let op = described(distilled.Operation { name: "STACKIT.ListBackups", method: "PostgresFlex/ListBackups", system: "stackit-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("projectId", distilled.to_value(req.project_id)), ("region", distilled.to_value(req.r#region)), ("instanceId", distilled.to_value(req.instance_id)), ("page", distilled.told(req.page)), ("size", distilled.told(req.size)), ("sort", distilled.told(req.sort))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_backups_match(f) }, { res, mode => distilled.json_body<ListBackupsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -507,6 +519,7 @@ pub fn list_collations(req: ListCollationsRequest) -> ListCollationsResponse
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/v3/projects/{projectId}/regions/{region}/instances/{instanceId}/collations")), ("stackit.project_id", .Str(req.project_id.clone())), ("stackit.instance_id", .Str(req.instance_id.clone()))]
     distilled.set_fact(mut facts, "stackit.region", .Str(req.r#region.to_str()))
     let op = described(distilled.Operation { name: "STACKIT.ListCollations", method: "PostgresFlex/ListCollations", system: "stackit-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("projectId", distilled.to_value(req.project_id)), ("region", distilled.to_value(req.r#region)), ("instanceId", distilled.to_value(req.instance_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_collations_match(f) }, { res, mode => distilled.json_body<ListCollationsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -550,6 +563,7 @@ pub fn list_databases(req: ListDatabasesRequest) -> ListDatabasesResponse
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/v3/projects/{projectId}/regions/{region}/instances/{instanceId}/databases")), ("stackit.project_id", .Str(req.project_id.clone())), ("stackit.instance_id", .Str(req.instance_id.clone()))]
     distilled.set_fact(mut facts, "stackit.region", .Str(req.r#region.to_str()))
     let op = described(distilled.Operation { name: "STACKIT.ListDatabases", method: "PostgresFlex/ListDatabases", system: "stackit-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("projectId", distilled.to_value(req.project_id)), ("region", distilled.to_value(req.r#region)), ("instanceId", distilled.to_value(req.instance_id)), ("page", distilled.told(req.page)), ("size", distilled.told(req.size)), ("sort", distilled.told(req.sort))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_databases_match(f) }, { res, mode => distilled.json_body<ListDatabasesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -591,6 +605,7 @@ pub fn list_flavors2(req: ListFlavorsRequest) -> ListFlavorsResponse
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/v3/projects/{projectId}/regions/{region}/flavors")), ("stackit.project_id", .Str(req.project_id.clone()))]
     distilled.set_fact(mut facts, "stackit.region", .Str(req.r#region.to_str()))
     let op = described(distilled.Operation { name: "STACKIT.ListFlavors2", method: "PostgresFlex/ListFlavors2", system: "stackit-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("projectId", distilled.to_value(req.project_id)), ("region", distilled.to_value(req.r#region)), ("page", distilled.told(req.page)), ("size", distilled.told(req.size)), ("sort", distilled.told(req.sort))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_flavors2_match(f) }, { res, mode => distilled.json_body<ListFlavorsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -632,6 +647,7 @@ pub fn list_instances(req: ListInstancesRequest) -> ListInstancesResponse
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/v3/projects/{projectId}/regions/{region}/instances")), ("stackit.project_id", .Str(req.project_id.clone()))]
     distilled.set_fact(mut facts, "stackit.region", .Str(req.r#region.to_str()))
     let op = described(distilled.Operation { name: "STACKIT.ListInstances", method: "PostgresFlex/ListInstances", system: "stackit-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("projectId", distilled.to_value(req.project_id)), ("region", distilled.to_value(req.r#region)), ("page", distilled.told(req.page)), ("size", distilled.told(req.size)), ("sort", distilled.told(req.sort))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_instances_match(f) }, { res, mode => distilled.json_body<ListInstancesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -666,6 +682,7 @@ pub fn list_roles(req: ListRolesRequest) -> ListRolesResponse
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/v3/projects/{projectId}/regions/{region}/instances/{instanceId}/roles")), ("stackit.project_id", .Str(req.project_id.clone())), ("stackit.instance_id", .Str(req.instance_id.clone()))]
     distilled.set_fact(mut facts, "stackit.region", .Str(req.r#region.to_str()))
     let op = described(distilled.Operation { name: "STACKIT.ListRoles", method: "PostgresFlex/ListRoles", system: "stackit-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("projectId", distilled.to_value(req.project_id)), ("region", distilled.to_value(req.r#region)), ("instanceId", distilled.to_value(req.instance_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_roles_match(f) }, { res, mode => distilled.json_body<ListRolesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -709,6 +726,7 @@ pub fn list_users(req: ListUsersRequest) -> ListUsersResponse
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/v3/projects/{projectId}/regions/{region}/instances/{instanceId}/users")), ("stackit.project_id", .Str(req.project_id.clone())), ("stackit.instance_id", .Str(req.instance_id.clone()))]
     distilled.set_fact(mut facts, "stackit.region", .Str(req.r#region.to_str()))
     let op = described(distilled.Operation { name: "STACKIT.ListUsers", method: "PostgresFlex/ListUsers", system: "stackit-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("projectId", distilled.to_value(req.project_id)), ("region", distilled.to_value(req.r#region)), ("instanceId", distilled.to_value(req.instance_id)), ("page", distilled.told(req.page)), ("size", distilled.told(req.size)), ("sort", distilled.told(req.sort))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_users_match(f) }, { res, mode => distilled.json_body<ListUsersResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -741,6 +759,7 @@ pub fn list_versions(req: ListVersionsRequest) -> ListVersionsResponse
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/v3/projects/{projectId}/regions/{region}/versions")), ("stackit.project_id", .Str(req.project_id.clone()))]
     distilled.set_fact(mut facts, "stackit.region", .Str(req.r#region.to_str()))
     let op = described(distilled.Operation { name: "STACKIT.ListVersions", method: "PostgresFlex/ListVersions", system: "stackit-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("projectId", distilled.to_value(req.project_id)), ("region", distilled.to_value(req.r#region))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_versions_match(f) }, { res, mode => distilled.json_body<ListVersionsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -785,6 +804,7 @@ pub fn partial_update_database(req: PartialUpdateDatabaseRequest) -> ()
     distilled.set_fact(mut facts, "stackit.region", .Str(req.r#region.to_str()))
     distilled.set_fact(mut facts, "stackit.database_id", .Int(req.database_id))
     let op = described(distilled.Operation { name: "STACKIT.PartialUpdateDatabase", method: "PostgresFlex/PartialUpdateDatabase", system: "stackit-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("projectId", distilled.to_value(req.project_id)), ("region", distilled.to_value(req.r#region)), ("instanceId", distilled.to_value(req.instance_id)), ("databaseId", distilled.to_value(req.database_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => partial_update_database_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -834,6 +854,7 @@ pub fn partial_update_instance(req: PartialUpdateInstanceRequest) -> ()
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/v3/projects/{projectId}/regions/{region}/instances/{instanceId}")), ("stackit.project_id", .Str(req.project_id.clone())), ("stackit.instance_id", .Str(req.instance_id.clone()))]
     distilled.set_fact(mut facts, "stackit.region", .Str(req.r#region.to_str()))
     let op = described(distilled.Operation { name: "STACKIT.PartialUpdateInstance", method: "PostgresFlex/PartialUpdateInstance", system: "stackit-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("projectId", distilled.to_value(req.project_id)), ("region", distilled.to_value(req.r#region)), ("instanceId", distilled.to_value(req.instance_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => partial_update_instance_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -879,6 +900,7 @@ pub fn partial_update_user(req: PartialUpdateUserRequest) -> ()
     distilled.set_fact(mut facts, "stackit.region", .Str(req.r#region.to_str()))
     distilled.set_fact(mut facts, "stackit.user_id", .Int(req.user_id))
     let op = described(distilled.Operation { name: "STACKIT.PartialUpdateUser", method: "PostgresFlex/PartialUpdateUser", system: "stackit-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("projectId", distilled.to_value(req.project_id)), ("region", distilled.to_value(req.r#region)), ("instanceId", distilled.to_value(req.instance_id)), ("userId", distilled.to_value(req.user_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => partial_update_user_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -918,6 +940,7 @@ pub fn reset_user_password(req: ResetUserPasswordRequest) -> ResetUserPasswordRe
     distilled.set_fact(mut facts, "stackit.region", .Str(req.r#region.to_str()))
     distilled.set_fact(mut facts, "stackit.user_id", .Int(req.user_id))
     let op = described(distilled.Operation { name: "STACKIT.ResetUserPassword", method: "PostgresFlex/ResetUserPassword", system: "stackit-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("projectId", distilled.to_value(req.project_id)), ("region", distilled.to_value(req.r#region)), ("instanceId", distilled.to_value(req.instance_id)), ("userId", distilled.to_value(req.user_id))], [], ["password"], []) }
     match move distilled.execute(op, to, call, { f => reset_user_password_match(f) }, { res, mode => distilled.json_body<ResetUserPasswordResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -963,6 +986,7 @@ pub fn update_database(req: UpdateDatabaseRequest) -> ()
     distilled.set_fact(mut facts, "stackit.region", .Str(req.r#region.to_str()))
     distilled.set_fact(mut facts, "stackit.database_id", .Int(req.database_id))
     let op = described(distilled.Operation { name: "STACKIT.UpdateDatabase", method: "PostgresFlex/UpdateDatabase", system: "stackit-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("projectId", distilled.to_value(req.project_id)), ("region", distilled.to_value(req.r#region)), ("instanceId", distilled.to_value(req.instance_id)), ("databaseId", distilled.to_value(req.database_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_database_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1011,6 +1035,7 @@ pub fn update_instance(req: UpdateInstanceRequest) -> ()
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/v3/projects/{projectId}/regions/{region}/instances/{instanceId}")), ("stackit.project_id", .Str(req.project_id.clone())), ("stackit.instance_id", .Str(req.instance_id.clone()))]
     distilled.set_fact(mut facts, "stackit.region", .Str(req.r#region.to_str()))
     let op = described(distilled.Operation { name: "STACKIT.UpdateInstance", method: "PostgresFlex/UpdateInstance", system: "stackit-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("projectId", distilled.to_value(req.project_id)), ("region", distilled.to_value(req.r#region)), ("instanceId", distilled.to_value(req.instance_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_instance_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1053,6 +1078,7 @@ pub fn update_instance_protection(req: UpdateInstanceProtectionRequest) -> Updat
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/v3/projects/{projectId}/regions/{region}/instances/{instanceId}/protections")), ("stackit.project_id", .Str(req.project_id.clone())), ("stackit.instance_id", .Str(req.instance_id.clone()))]
     distilled.set_fact(mut facts, "stackit.region", .Str(req.r#region.to_str()))
     let op = described(distilled.Operation { name: "STACKIT.UpdateInstanceProtection", method: "PostgresFlex/UpdateInstanceProtection", system: "stackit-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("projectId", distilled.to_value(req.project_id)), ("region", distilled.to_value(req.r#region)), ("instanceId", distilled.to_value(req.instance_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_instance_protection_match(f) }, { res, mode => distilled.json_body<UpdateInstanceProtectionResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1098,6 +1124,7 @@ pub fn update_user(req: UpdateUserRequest) -> ()
     distilled.set_fact(mut facts, "stackit.region", .Str(req.r#region.to_str()))
     distilled.set_fact(mut facts, "stackit.user_id", .Int(req.user_id))
     let op = described(distilled.Operation { name: "STACKIT.UpdateUser", method: "PostgresFlex/UpdateUser", system: "stackit-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("projectId", distilled.to_value(req.project_id)), ("region", distilled.to_value(req.r#region)), ("instanceId", distilled.to_value(req.instance_id)), ("userId", distilled.to_value(req.user_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_user_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

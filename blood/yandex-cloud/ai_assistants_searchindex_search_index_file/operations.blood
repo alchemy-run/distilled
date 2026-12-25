@@ -23,6 +23,7 @@ pub fn create_batch(req: CreateBatchRequest) -> CreateBatchResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "YandexCloud.CreateBatch", method: "SearchIndexFileService/CreateBatch", system: "yandex-cloud-api", attributes: [("url.template", .Str("/assistants/v1/searchIndexFile:batchCreate"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<CreateBatchResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)
@@ -40,6 +41,7 @@ pub fn get_search_index_file(req: GetSearchIndexFileRequest) -> GetSearchIndexFi
     distilled.push_label(mut target, "fileId", req.file_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "YandexCloud.GetSearchIndexFile", method: "SearchIndexFileService/GetSearchIndexFile", system: "yandex-cloud-api", attributes: [("url.template", .Str("/assistants/v1/searchIndexFile/{searchIndexId}/{fileId}")), ("yandex_cloud.file_id", .Str(req.file_id.clone())), ("yandex_cloud.search_index_id", .Str(req.search_index_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fileId", distilled.to_value(req.file_id)), ("searchIndexId", distilled.to_value(req.search_index_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<GetSearchIndexFileResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)
@@ -61,6 +63,7 @@ pub fn list_search_index_files(req: ListSearchIndexFilesRequest) -> ListSearchIn
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "YandexCloud.ListSearchIndexFiles", method: "SearchIndexFileService/ListSearchIndexFiles", system: "yandex-cloud-api", attributes: [("url.template", .Str("/assistants/v1/searchIndexFile/{searchIndexId}")), ("yandex_cloud.search_index_id", .Str(req.search_index_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("searchIndexId", distilled.to_value(req.search_index_id)), ("pageSize", distilled.told(req.page_size)), ("pageToken", distilled.told(req.page_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<ListSearchIndexFilesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)

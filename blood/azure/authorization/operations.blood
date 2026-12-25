@@ -25,6 +25,7 @@ pub fn create_role_assignment(req: CreateRoleAssignmentRequest) -> CreateRoleAss
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Authorization.CreateRoleAssignment", method: "Authorization/CreateRoleAssignment", system: "azure-api", attributes: [("url.template", .Str("/{scope}/providers/Microsoft.Authorization/roleAssignments/{roleAssignmentName}")), ("azure.resource_provider.namespace", .Str("Microsoft.Authorization")), ("azure.scope", .Str(req.r#scope.clone())), ("azure.role_assignment_name", .Str(req.role_assignment_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("scope", distilled.to_value(req.r#scope)), ("roleAssignmentName", distilled.to_value(req.role_assignment_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<CreateRoleAssignmentResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -47,6 +48,7 @@ pub fn create_role_assignment_by_id(req: CreateRoleAssignmentByIdRequest) -> Cre
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Authorization.CreateRoleAssignmentById", method: "Authorization/CreateRoleAssignmentById", system: "azure-api", attributes: [("url.template", .Str("/{roleAssignmentId}")), ("azure.role_assignment_id", .Str(req.role_assignment_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("roleAssignmentId", distilled.to_value(req.role_assignment_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<CreateRoleAssignmentByIdResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -68,6 +70,7 @@ pub fn delete_role_assignment(req: DeleteRoleAssignmentRequest) -> DeleteRoleAss
     distilled.push_query(mut target, "api-version", "2022-04-01")
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Authorization.DeleteRoleAssignment", method: "Authorization/DeleteRoleAssignment", system: "azure-api", attributes: [("url.template", .Str("/{scope}/providers/Microsoft.Authorization/roleAssignments/{roleAssignmentName}")), ("azure.resource_provider.namespace", .Str("Microsoft.Authorization")), ("azure.scope", .Str(req.r#scope.clone())), ("azure.role_assignment_name", .Str(req.role_assignment_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("scope", distilled.to_value(req.r#scope)), ("roleAssignmentName", distilled.to_value(req.role_assignment_name)), ("tenantId", distilled.told(req.tenant_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<DeleteRoleAssignmentResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -87,6 +90,7 @@ pub fn delete_role_assignment_by_id(req: DeleteRoleAssignmentByIdRequest) -> Del
     distilled.push_query(mut target, "api-version", "2022-04-01")
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Authorization.DeleteRoleAssignmentById", method: "Authorization/DeleteRoleAssignmentById", system: "azure-api", attributes: [("url.template", .Str("/{roleAssignmentId}")), ("azure.role_assignment_id", .Str(req.role_assignment_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("roleAssignmentId", distilled.to_value(req.role_assignment_id)), ("tenantId", distilled.told(req.tenant_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<DeleteRoleAssignmentByIdResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -105,6 +109,7 @@ pub fn delete_role_definition(req: DeleteRoleDefinitionRequest) -> RoleDefinitio
     distilled.push_query(mut target, "api-version", "2022-04-01")
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Authorization.DeleteRoleDefinition", method: "Authorization/DeleteRoleDefinition", system: "azure-api", attributes: [("url.template", .Str("/{scope}/providers/Microsoft.Authorization/roleDefinitions/{roleDefinitionId}")), ("azure.resource_provider.namespace", .Str("Microsoft.Authorization")), ("azure.scope", .Str(req.r#scope.clone())), ("azure.role_definition_id", .Str(req.role_definition_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("scope", distilled.to_value(req.r#scope)), ("roleDefinitionId", distilled.to_value(req.role_definition_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<RoleDefinition>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -123,6 +128,7 @@ pub fn get_deny_assignment(req: GetDenyAssignmentRequest) -> DenyAssignment
     distilled.push_query(mut target, "api-version", "2022-04-01")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Authorization.GetDenyAssignment", method: "Authorization/GetDenyAssignment", system: "azure-api", attributes: [("url.template", .Str("/{scope}/providers/Microsoft.Authorization/denyAssignments/{denyAssignmentId}")), ("azure.resource_provider.namespace", .Str("Microsoft.Authorization")), ("azure.scope", .Str(req.r#scope.clone())), ("azure.deny_assignment_id", .Str(req.deny_assignment_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("scope", distilled.to_value(req.r#scope)), ("denyAssignmentId", distilled.to_value(req.deny_assignment_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<DenyAssignment>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -139,6 +145,7 @@ pub fn get_deny_assignment_by_id(req: GetDenyAssignmentByIdRequest) -> DenyAssig
     distilled.push_query(mut target, "api-version", "2022-04-01")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Authorization.GetDenyAssignmentById", method: "Authorization/GetDenyAssignmentById", system: "azure-api", attributes: [("url.template", .Str("/{denyAssignmentId}")), ("azure.deny_assignment_id", .Str(req.deny_assignment_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("denyAssignmentId", distilled.to_value(req.deny_assignment_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<DenyAssignment>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -158,6 +165,7 @@ pub fn get_provider_operations_metadata(req: GetProviderOperationsMetadataReques
     distilled.push_query(mut target, "api-version", "2022-04-01")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Authorization.GetProviderOperationsMetadata", method: "Authorization/GetProviderOperationsMetadata", system: "azure-api", attributes: [("url.template", .Str("/providers/Microsoft.Authorization/providerOperations/{resourceProviderNamespace}")), ("azure.resource_provider.namespace", .Str("Microsoft.Authorization")), ("azure.resource_provider_namespace", .Str(req.resource_provider_namespace.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("resourceProviderNamespace", distilled.to_value(req.resource_provider_namespace)), ("$$expand", distilled.told(req.expand))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<GetProviderOperationsMetadataResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -179,6 +187,7 @@ pub fn get_role_assignment(req: GetRoleAssignmentRequest) -> GetRoleAssignmentRe
     distilled.push_query(mut target, "api-version", "2022-04-01")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Authorization.GetRoleAssignment", method: "Authorization/GetRoleAssignment", system: "azure-api", attributes: [("url.template", .Str("/{scope}/providers/Microsoft.Authorization/roleAssignments/{roleAssignmentName}")), ("azure.resource_provider.namespace", .Str("Microsoft.Authorization")), ("azure.scope", .Str(req.r#scope.clone())), ("azure.role_assignment_name", .Str(req.role_assignment_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("scope", distilled.to_value(req.r#scope)), ("roleAssignmentName", distilled.to_value(req.role_assignment_name)), ("tenantId", distilled.told(req.tenant_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<GetRoleAssignmentResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -198,6 +207,7 @@ pub fn get_role_assignment_by_id(req: GetRoleAssignmentByIdRequest) -> GetRoleAs
     distilled.push_query(mut target, "api-version", "2022-04-01")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Authorization.GetRoleAssignmentById", method: "Authorization/GetRoleAssignmentById", system: "azure-api", attributes: [("url.template", .Str("/{roleAssignmentId}")), ("azure.role_assignment_id", .Str(req.role_assignment_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("roleAssignmentId", distilled.to_value(req.role_assignment_id)), ("tenantId", distilled.told(req.tenant_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<GetRoleAssignmentByIdResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -216,6 +226,7 @@ pub fn get_role_definition(req: GetRoleDefinitionRequest) -> RoleDefinition
     distilled.push_query(mut target, "api-version", "2022-04-01")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Authorization.GetRoleDefinition", method: "Authorization/GetRoleDefinition", system: "azure-api", attributes: [("url.template", .Str("/{scope}/providers/Microsoft.Authorization/roleDefinitions/{roleDefinitionId}")), ("azure.resource_provider.namespace", .Str("Microsoft.Authorization")), ("azure.scope", .Str(req.r#scope.clone())), ("azure.role_definition_id", .Str(req.role_definition_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("scope", distilled.to_value(req.r#scope)), ("roleDefinitionId", distilled.to_value(req.role_definition_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<RoleDefinition>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -253,6 +264,7 @@ pub fn list_deny_assignment_for_resource(req: ListDenyAssignmentForResourceReque
         distilled.set_fact(mut facts, "azure.parent_resource_path", .Str(v.clone()))
     }
     let op = described(distilled.Operation { name: "Authorization.ListDenyAssignmentForResource", method: "Authorization/ListDenyAssignmentForResource", system: "azure-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("resourceProviderNamespace", distilled.to_value(req.resource_provider_namespace)), ("parentResourcePath", distilled.told(req.parent_resource_path)), ("resourceType", distilled.to_value(req.resource_type)), ("resourceName", distilled.to_value(req.resource_name)), ("$$filter", distilled.told(req.filter)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<DenyAssignmentListResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -310,6 +322,7 @@ pub fn list_deny_assignment_for_resource_group(req: ListDenyAssignmentForResourc
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2022-04-01")? }
     let op = described(distilled.Operation { name: "Authorization.ListDenyAssignmentForResourceGroup", method: "Authorization/ListDenyAssignmentForResourceGroup", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Authorization/denyAssignments")), ("azure.resource_provider.namespace", .Str("Microsoft.Authorization")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("$$filter", distilled.told(req.filter)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<DenyAssignmentListResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -365,6 +378,7 @@ pub fn list_deny_assignment_for_scope(req: ListDenyAssignmentForScopeRequest) ->
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2022-04-01")? }
     let op = described(distilled.Operation { name: "Authorization.ListDenyAssignmentForScope", method: "Authorization/ListDenyAssignmentForScope", system: "azure-api", attributes: [("url.template", .Str("/{scope}/providers/Microsoft.Authorization/denyAssignments")), ("azure.resource_provider.namespace", .Str("Microsoft.Authorization")), ("azure.scope", .Str(req.r#scope.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("scope", distilled.to_value(req.r#scope)), ("$$filter", distilled.told(req.filter)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<DenyAssignmentListResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -420,6 +434,7 @@ pub fn list_deny_assignments(req: ListDenyAssignmentsRequest) -> DenyAssignmentL
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2022-04-01")? }
     let op = described(distilled.Operation { name: "Authorization.ListDenyAssignments", method: "Authorization/ListDenyAssignments", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/providers/Microsoft.Authorization/denyAssignments")), ("azure.resource_provider.namespace", .Str("Microsoft.Authorization")), ("azure.subscription_id", .Str(req.subscription_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("$$filter", distilled.told(req.filter)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<DenyAssignmentListResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -488,6 +503,7 @@ pub fn list_permissions_for_resource(req: ListPermissionsForResourceRequest) -> 
         distilled.set_fact(mut facts, "azure.parent_resource_path", .Str(v.clone()))
     }
     let op = described(distilled.Operation { name: "Authorization.ListPermissionsForResource", method: "Authorization/ListPermissionsForResource", system: "azure-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("resourceProviderNamespace", distilled.to_value(req.resource_provider_namespace)), ("parentResourcePath", distilled.told(req.parent_resource_path)), ("resourceType", distilled.to_value(req.resource_type)), ("resourceName", distilled.to_value(req.resource_name)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<PermissionGetResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -542,6 +558,7 @@ pub fn list_permissions_for_resource_group(req: ListPermissionsForResourceGroupR
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2022-04-01")? }
     let op = described(distilled.Operation { name: "Authorization.ListPermissionsForResourceGroup", method: "Authorization/ListPermissionsForResourceGroup", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourcegroups/{resourceGroupName}/providers/Microsoft.Authorization/permissions")), ("azure.resource_provider.namespace", .Str("Microsoft.Authorization")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<PermissionGetResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -595,6 +612,7 @@ pub fn list_provider_operations_metadata(req: ListProviderOperationsMetadataRequ
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2022-04-01")? }
     let op = described(distilled.Operation { name: "Authorization.ListProviderOperationsMetadata", method: "Authorization/ListProviderOperationsMetadata", system: "azure-api", attributes: [("url.template", .Str("/providers/Microsoft.Authorization/providerOperations")), ("azure.resource_provider.namespace", .Str("Microsoft.Authorization"))] })
+    if distilled.Telemetry.verbose() { op.tell([("$$expand", distilled.told(req.expand)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<ProviderOperationsMetadataListResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -661,6 +679,7 @@ pub fn list_role_assignment_for_resource(req: ListRoleAssignmentForResourceReque
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2022-04-01")? }
     let op = described(distilled.Operation { name: "Authorization.ListRoleAssignmentForResource", method: "Authorization/ListRoleAssignmentForResource", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}/providers/Microsoft.Authorization/roleAssignments")), ("azure.resource_provider.namespace", .Str("Microsoft.Authorization")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.resource_provider_namespace", .Str(req.resource_provider_namespace.clone())), ("azure.resource_type", .Str(req.resource_type.clone())), ("azure.resource_name", .Str(req.resource_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("resourceProviderNamespace", distilled.to_value(req.resource_provider_namespace)), ("resourceType", distilled.to_value(req.resource_type)), ("resourceName", distilled.to_value(req.resource_name)), ("$$filter", distilled.told(req.filter)), ("tenantId", distilled.told(req.tenant_id)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<RoleAssignmentListResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -721,6 +740,7 @@ pub fn list_role_assignment_for_resource_group(req: ListRoleAssignmentForResourc
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2022-04-01")? }
     let op = described(distilled.Operation { name: "Authorization.ListRoleAssignmentForResourceGroup", method: "Authorization/ListRoleAssignmentForResourceGroup", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Authorization/roleAssignments")), ("azure.resource_provider.namespace", .Str("Microsoft.Authorization")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("$$filter", distilled.told(req.filter)), ("tenantId", distilled.told(req.tenant_id)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<RoleAssignmentListResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -782,6 +802,7 @@ pub fn list_role_assignment_for_scope(req: ListRoleAssignmentForScopeRequest) ->
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2022-04-01")? }
     let op = described(distilled.Operation { name: "Authorization.ListRoleAssignmentForScope", method: "Authorization/ListRoleAssignmentForScope", system: "azure-api", attributes: [("url.template", .Str("/{scope}/providers/Microsoft.Authorization/roleAssignments")), ("azure.resource_provider.namespace", .Str("Microsoft.Authorization")), ("azure.scope", .Str(req.r#scope.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("scope", distilled.to_value(req.r#scope)), ("$$filter", distilled.told(req.filter)), ("tenantId", distilled.told(req.tenant_id)), ("$$skipToken", distilled.told(req.skip_token)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<RoleAssignmentListResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -840,6 +861,7 @@ pub fn list_role_assignment_for_subscription(req: ListRoleAssignmentForSubscript
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2022-04-01")? }
     let op = described(distilled.Operation { name: "Authorization.ListRoleAssignmentForSubscription", method: "Authorization/ListRoleAssignmentForSubscription", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/providers/Microsoft.Authorization/roleAssignments")), ("azure.resource_provider.namespace", .Str("Microsoft.Authorization")), ("azure.subscription_id", .Str(req.subscription_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("$$filter", distilled.told(req.filter)), ("tenantId", distilled.told(req.tenant_id)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<RoleAssignmentListResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -895,6 +917,7 @@ pub fn list_role_definitions(req: ListRoleDefinitionsRequest) -> RoleDefinitionL
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2022-04-01")? }
     let op = described(distilled.Operation { name: "Authorization.ListRoleDefinitions", method: "Authorization/ListRoleDefinitions", system: "azure-api", attributes: [("url.template", .Str("/{scope}/providers/Microsoft.Authorization/roleDefinitions")), ("azure.resource_provider.namespace", .Str("Microsoft.Authorization")), ("azure.scope", .Str(req.r#scope.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("scope", distilled.to_value(req.r#scope)), ("$$filter", distilled.told(req.filter)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<RoleDefinitionListResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -953,6 +976,7 @@ pub fn role_definitions_create_or_update(req: RoleDefinitionsCreateOrUpdateReque
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Authorization.RoleDefinitionsCreateOrUpdate", method: "Authorization/RoleDefinitionsCreateOrUpdate", system: "azure-api", attributes: [("url.template", .Str("/{scope}/providers/Microsoft.Authorization/roleDefinitions/{roleDefinitionId}")), ("azure.resource_provider.namespace", .Str("Microsoft.Authorization")), ("azure.scope", .Str(req.r#scope.clone())), ("azure.role_definition_id", .Str(req.role_definition_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("scope", distilled.to_value(req.r#scope)), ("roleDefinitionId", distilled.to_value(req.role_definition_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<RoleDefinition>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)

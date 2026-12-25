@@ -34,6 +34,7 @@ pub fn create_evaluation(req: CreateEvaluationRequest) -> Evaluation
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "PostHog.CreateEvaluation", method: "Evaluations/CreateEvaluation", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/evaluations/")), ("posthog.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { res, mode => distilled.json_body<Evaluation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -61,6 +62,7 @@ pub fn create_evaluations_backfill(req: CreateEvaluationsBackfillRequest) -> Eva
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "PostHog.CreateEvaluationsBackfill", method: "Evaluations/CreateEvaluationsBackfill", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/evaluations/{evaluation_id}/backfills/")), ("posthog.project_id", .Str(req.project_id.clone())), ("posthog.evaluation_id", .Str(req.evaluation_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("evaluation_id", distilled.to_value(req.evaluation_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { res, mode => distilled.json_body<EvaluationBackfill>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -88,6 +90,7 @@ pub fn create_evaluations_backfills_estimate(req: CreateEvaluationsBackfillsEsti
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "PostHog.CreateEvaluationsBackfillsEstimate", method: "Evaluations/CreateEvaluationsBackfillsEstimate", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/evaluations/{evaluation_id}/backfills/estimate/")), ("posthog.project_id", .Str(req.project_id.clone())), ("posthog.evaluation_id", .Str(req.evaluation_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("evaluation_id", distilled.to_value(req.evaluation_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { res, mode => distilled.json_body<EvaluationBackfillEstimate>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -113,6 +116,7 @@ pub fn create_evaluations_sample_traffic(req: CreateEvaluationsSampleTrafficRequ
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "PostHog.CreateEvaluationsSampleTraffic", method: "Evaluations/CreateEvaluationsSampleTraffic", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/evaluations/sample_traffic/")), ("posthog.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { res, mode => distilled.json_body<EvaluationSampleTrafficResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -143,6 +147,7 @@ pub fn create_evaluations_test_hog(req: CreateEvaluationsTestHogRequest) -> Test
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "PostHog.CreateEvaluationsTestHog", method: "Evaluations/CreateEvaluationsTestHog", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/evaluations/test_hog/")), ("posthog.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { res, mode => distilled.json_body<TestHogResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -173,6 +178,7 @@ pub fn create_evaluations_test_on_sample(req: CreateEvaluationsTestOnSampleReque
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "PostHog.CreateEvaluationsTestOnSample", method: "Evaluations/CreateEvaluationsTestOnSample", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/evaluations/test_on_sample/")), ("posthog.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { res, mode => distilled.json_body<TestHogResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -193,6 +199,7 @@ pub fn evaluations_backfills_cancel_create(req: EvaluationsBackfillsCancelCreate
     target.push("/cancel/")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "PostHog.EvaluationsBackfillsCancelCreate", method: "Evaluations/EvaluationsBackfillsCancelCreate", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/evaluations/{evaluation_id}/backfills/{id}/cancel/")), ("posthog.project_id", .Str(req.project_id.clone())), ("posthog.evaluation_id", .Str(req.evaluation_id.clone())), ("posthog.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("evaluation_id", distilled.to_value(req.evaluation_id)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { res, mode => distilled.json_body<EvaluationBackfill>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -211,6 +218,7 @@ pub fn evaluations_destroy(req: EvaluationsDestroyRequest) -> ()
     target.push("/")
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "PostHog.EvaluationsDestroy", method: "Evaluations/EvaluationsDestroy", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/evaluations/{id}/")), ("posthog.project_id", .Str(req.project_id.clone())), ("posthog.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -228,6 +236,7 @@ pub fn get_evaluation(req: GetEvaluationRequest) -> Evaluation
     target.push("/")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "PostHog.GetEvaluation", method: "Evaluations/GetEvaluation", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/evaluations/{id}/")), ("posthog.project_id", .Str(req.project_id.clone())), ("posthog.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { res, mode => distilled.json_body<Evaluation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -248,6 +257,7 @@ pub fn get_evaluations_backfill(req: GetEvaluationsBackfillRequest) -> Evaluatio
     target.push("/")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "PostHog.GetEvaluationsBackfill", method: "Evaluations/GetEvaluationsBackfill", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/evaluations/{evaluation_id}/backfills/{id}/")), ("posthog.project_id", .Str(req.project_id.clone())), ("posthog.evaluation_id", .Str(req.evaluation_id.clone())), ("posthog.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("evaluation_id", distilled.to_value(req.evaluation_id)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { res, mode => distilled.json_body<EvaluationBackfill>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -282,6 +292,7 @@ pub fn get_evaluations_cost(req: GetEvaluationsCostRequest) -> EvaluationCost
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "PostHog.GetEvaluationsCost", method: "Evaluations/GetEvaluationsCost", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/evaluations/{id}/cost/")), ("posthog.project_id", .Str(req.project_id.clone())), ("posthog.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("id", distilled.to_value(req.id)), ("date_from", distilled.told(req.date_from)), ("date_to", distilled.told(req.date_to)), ("refresh", distilled.told(req.refresh))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_evaluations_cost_match(f) }, { res, mode => distilled.json_body<EvaluationCost>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -321,6 +332,7 @@ pub fn get_evaluations_overview(req: GetEvaluationsOverviewRequest) -> Evaluatio
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "PostHog.GetEvaluationsOverview", method: "Evaluations/GetEvaluationsOverview", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/evaluations/overview/")), ("posthog.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("attention", distilled.told(req.attention)), ("date_from", distilled.told(req.date_from)), ("date_to", distilled.told(req.date_to)), ("evaluation_ids", distilled.told(req.evaluation_ids)), ("refresh", distilled.told(req.refresh))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_evaluations_overview_match(f) }, { res, mode => distilled.json_body<EvaluationsOverview>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -363,6 +375,7 @@ pub fn get_evaluations_run(req: GetEvaluationsRunRequest) -> EvaluationRuns
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "PostHog.GetEvaluationsRun", method: "Evaluations/GetEvaluationsRun", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/evaluations/{id}/runs/")), ("posthog.project_id", .Str(req.project_id.clone())), ("posthog.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("id", distilled.to_value(req.id)), ("date_from", distilled.told(req.date_from)), ("date_to", distilled.told(req.date_to)), ("limit", distilled.told(req.limit)), ("outcome", distilled.told(req.outcome)), ("refresh", distilled.told(req.refresh))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_evaluations_run_match(f) }, { res, mode => distilled.json_body<EvaluationRuns>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -398,6 +411,7 @@ pub fn get_evaluations_score_distribution(req: GetEvaluationsScoreDistributionRe
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "PostHog.GetEvaluationsScoreDistribution", method: "Evaluations/GetEvaluationsScoreDistribution", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/evaluations/{id}/score_distribution/")), ("posthog.project_id", .Str(req.project_id.clone())), ("posthog.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("id", distilled.to_value(req.id)), ("date_from", distilled.told(req.date_from)), ("date_to", distilled.told(req.date_to)), ("refresh", distilled.told(req.refresh))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_evaluations_score_distribution_match(f) }, { res, mode => distilled.json_body<ScoreHistogram>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -447,6 +461,7 @@ pub fn list_evaluations(req: ListEvaluationsRequest) -> PaginatedEvaluationList
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "PostHog.ListEvaluations", method: "Evaluations/ListEvaluations", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/evaluations/")), ("posthog.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("directory_id", distilled.told(req.directory_id)), ("directory_id__isnull", distilled.told(req.directory_id_isnull)), ("enabled", distilled.told(req.enabled)), ("evaluation_type", distilled.told(req.evaluation_type)), ("id__in", distilled.told(req.id_in)), ("limit", distilled.told(req.limit)), ("offset", distilled.told(req.offset)), ("order_by", distilled.told(req.order_by)), ("search", distilled.told(req.search))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { res, mode => distilled.json_body<PaginatedEvaluationList>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -471,6 +486,7 @@ pub fn list_evaluations_backfills(req: ListEvaluationsBackfillsRequest) -> Pagin
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "PostHog.ListEvaluationsBackfills", method: "Evaluations/ListEvaluationsBackfills", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/evaluations/{evaluation_id}/backfills/")), ("posthog.project_id", .Str(req.project_id.clone())), ("posthog.evaluation_id", .Str(req.evaluation_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("evaluation_id", distilled.to_value(req.evaluation_id)), ("limit", distilled.told(req.limit)), ("offset", distilled.told(req.offset))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { res, mode => distilled.json_body<PaginatedEvaluationBackfillList>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -506,6 +522,7 @@ pub fn update_evaluation(req: UpdateEvaluationRequest) -> Evaluation
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "PostHog.UpdateEvaluation", method: "Evaluations/UpdateEvaluation", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/evaluations/{id}/")), ("posthog.project_id", .Str(req.project_id.clone())), ("posthog.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { res, mode => distilled.json_body<Evaluation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -541,6 +558,7 @@ pub fn update_evaluations_partial(req: UpdateEvaluationsPartialRequest) -> Evalu
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "PostHog.UpdateEvaluationsPartial", method: "Evaluations/UpdateEvaluationsPartial", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/evaluations/{id}/")), ("posthog.project_id", .Str(req.project_id.clone())), ("posthog.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { res, mode => distilled.json_body<Evaluation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)

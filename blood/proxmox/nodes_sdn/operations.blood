@@ -17,6 +17,7 @@ pub fn get_nodes_by_node_sdn(req: GetNodesByNodeSdnRequest) -> Vec<Map<str, std.
     target.push("/sdn")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Proxmox.GetNodesByNodeSdn", method: "NodesSdn/GetNodesByNodeSdn", system: "proxmox-api", attributes: [("url.template", .Str("/nodes/{node}/sdn")), ("proxmox.node", .Str(req.node.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("node", distilled.to_value(req.node))], [], [], []) }
     match move distilled.execute(op, to, call, { f => proxmox.api_match(f) }, { res, mode => distilled.json_body<Vec<Map<str, std.json.Value>>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail proxmox.api_error(found.id, failure)
@@ -34,6 +35,7 @@ pub fn get_nodes_by_node_sdn_fabrics_by_fabric(req: GetNodesByNodeSdnFabricsByFa
     distilled.push_label(mut target, "fabric", req.fabric)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Proxmox.GetNodesByNodeSdnFabricsByFabric", method: "NodesSdn/GetNodesByNodeSdnFabricsByFabric", system: "proxmox-api", attributes: [("url.template", .Str("/nodes/{node}/sdn/fabrics/{fabric}")), ("proxmox.fabric", .Str(req.fabric.clone())), ("proxmox.node", .Str(req.node.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fabric", distilled.to_value(req.fabric)), ("node", distilled.to_value(req.node))], [], [], []) }
     match move distilled.execute(op, to, call, { f => proxmox.api_match(f) }, { res, mode => distilled.json_body<Vec<GetNodesByNodeSdnFabricsByFabricResultItem>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail proxmox.api_error(found.id, failure)
@@ -52,6 +54,7 @@ pub fn get_nodes_by_node_sdn_fabrics_by_fabric_interfaces(req: GetNodesByNodeSdn
     target.push("/interfaces")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Proxmox.GetNodesByNodeSdnFabricsByFabricInterfaces", method: "NodesSdn/GetNodesByNodeSdnFabricsByFabricInterfaces", system: "proxmox-api", attributes: [("url.template", .Str("/nodes/{node}/sdn/fabrics/{fabric}/interfaces")), ("proxmox.fabric", .Str(req.fabric.clone())), ("proxmox.node", .Str(req.node.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fabric", distilled.to_value(req.fabric)), ("node", distilled.to_value(req.node))], [], [], []) }
     match move distilled.execute(op, to, call, { f => proxmox.api_match(f) }, { res, mode => distilled.json_body<Vec<GetNodesByNodeSdnFabricsByFabricInterfacesResultItem>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail proxmox.api_error(found.id, failure)
@@ -70,6 +73,7 @@ pub fn get_nodes_by_node_sdn_fabrics_by_fabric_neighbors(req: GetNodesByNodeSdnF
     target.push("/neighbors")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Proxmox.GetNodesByNodeSdnFabricsByFabricNeighbors", method: "NodesSdn/GetNodesByNodeSdnFabricsByFabricNeighbors", system: "proxmox-api", attributes: [("url.template", .Str("/nodes/{node}/sdn/fabrics/{fabric}/neighbors")), ("proxmox.fabric", .Str(req.fabric.clone())), ("proxmox.node", .Str(req.node.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fabric", distilled.to_value(req.fabric)), ("node", distilled.to_value(req.node))], [], [], []) }
     match move distilled.execute(op, to, call, { f => proxmox.api_match(f) }, { res, mode => distilled.json_body<Vec<GetNodesByNodeSdnFabricsByFabricNeighborsResultItem>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail proxmox.api_error(found.id, failure)
@@ -88,6 +92,7 @@ pub fn get_nodes_by_node_sdn_fabrics_by_fabric_routes(req: GetNodesByNodeSdnFabr
     target.push("/routes")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Proxmox.GetNodesByNodeSdnFabricsByFabricRoutes", method: "NodesSdn/GetNodesByNodeSdnFabricsByFabricRoutes", system: "proxmox-api", attributes: [("url.template", .Str("/nodes/{node}/sdn/fabrics/{fabric}/routes")), ("proxmox.fabric", .Str(req.fabric.clone())), ("proxmox.node", .Str(req.node.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fabric", distilled.to_value(req.fabric)), ("node", distilled.to_value(req.node))], [], [], []) }
     match move distilled.execute(op, to, call, { f => proxmox.api_match(f) }, { res, mode => distilled.json_body<Vec<GetNodesByNodeSdnFabricsByFabricRoutesResultItem>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail proxmox.api_error(found.id, failure)
@@ -105,6 +110,7 @@ pub fn get_nodes_by_node_sdn_vnets_by_vnet(req: GetNodesByNodeSdnVnetsByVnetRequ
     distilled.push_label(mut target, "vnet", req.vnet)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Proxmox.GetNodesByNodeSdnVnetsByVnet", method: "NodesSdn/GetNodesByNodeSdnVnetsByVnet", system: "proxmox-api", attributes: [("url.template", .Str("/nodes/{node}/sdn/vnets/{vnet}")), ("proxmox.node", .Str(req.node.clone())), ("proxmox.vnet", .Str(req.vnet.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("node", distilled.to_value(req.node)), ("vnet", distilled.to_value(req.vnet))], [], [], []) }
     match move distilled.execute(op, to, call, { f => proxmox.api_match(f) }, { res, mode => distilled.json_body<Vec<GetNodesByNodeSdnVnetsByVnetResultItem>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail proxmox.api_error(found.id, failure)
@@ -123,6 +129,7 @@ pub fn get_nodes_by_node_sdn_vnets_by_vnet_mac_vrf(req: GetNodesByNodeSdnVnetsBy
     target.push("/mac-vrf")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Proxmox.GetNodesByNodeSdnVnetsByVnetMacVrf", method: "NodesSdn/GetNodesByNodeSdnVnetsByVnetMacVrf", system: "proxmox-api", attributes: [("url.template", .Str("/nodes/{node}/sdn/vnets/{vnet}/mac-vrf")), ("proxmox.node", .Str(req.node.clone())), ("proxmox.vnet", .Str(req.vnet.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("node", distilled.to_value(req.node)), ("vnet", distilled.to_value(req.vnet))], [], [], []) }
     match move distilled.execute(op, to, call, { f => proxmox.api_match(f) }, { res, mode => distilled.json_body<Vec<GetNodesByNodeSdnVnetsByVnetMacVrfResultItem>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail proxmox.api_error(found.id, failure)
@@ -139,6 +146,7 @@ pub fn get_nodes_by_node_sdn_zones(req: GetNodesByNodeSdnZonesRequest) -> Vec<Ge
     target.push("/sdn/zones")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Proxmox.GetNodesByNodeSdnZones", method: "NodesSdn/GetNodesByNodeSdnZones", system: "proxmox-api", attributes: [("url.template", .Str("/nodes/{node}/sdn/zones")), ("proxmox.node", .Str(req.node.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("node", distilled.to_value(req.node))], [], [], []) }
     match move distilled.execute(op, to, call, { f => proxmox.api_match(f) }, { res, mode => distilled.json_body<Vec<GetNodesByNodeSdnZonesResultItem>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail proxmox.api_error(found.id, failure)
@@ -156,6 +164,7 @@ pub fn get_nodes_by_node_sdn_zones_by_zone(req: GetNodesByNodeSdnZonesByZoneRequ
     distilled.push_label(mut target, "zone", req.zone)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Proxmox.GetNodesByNodeSdnZonesByZone", method: "NodesSdn/GetNodesByNodeSdnZonesByZone", system: "proxmox-api", attributes: [("url.template", .Str("/nodes/{node}/sdn/zones/{zone}")), ("proxmox.node", .Str(req.node.clone())), ("proxmox.zone", .Str(req.zone.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("node", distilled.to_value(req.node)), ("zone", distilled.to_value(req.zone))], [], [], []) }
     match move distilled.execute(op, to, call, { f => proxmox.api_match(f) }, { res, mode => distilled.json_body<Vec<GetNodesByNodeSdnZonesByZoneResultItem>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail proxmox.api_error(found.id, failure)
@@ -174,6 +183,7 @@ pub fn get_nodes_by_node_sdn_zones_by_zone_bridges(req: GetNodesByNodeSdnZonesBy
     target.push("/bridges")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Proxmox.GetNodesByNodeSdnZonesByZoneBridges", method: "NodesSdn/GetNodesByNodeSdnZonesByZoneBridges", system: "proxmox-api", attributes: [("url.template", .Str("/nodes/{node}/sdn/zones/{zone}/bridges")), ("proxmox.node", .Str(req.node.clone())), ("proxmox.zone", .Str(req.zone.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("node", distilled.to_value(req.node)), ("zone", distilled.to_value(req.zone))], [], [], []) }
     match move distilled.execute(op, to, call, { f => proxmox.api_match(f) }, { res, mode => distilled.json_body<Vec<GetNodesByNodeSdnZonesByZoneBridgesResultItem>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail proxmox.api_error(found.id, failure)
@@ -192,6 +202,7 @@ pub fn get_nodes_by_node_sdn_zones_by_zone_content(req: GetNodesByNodeSdnZonesBy
     target.push("/content")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Proxmox.GetNodesByNodeSdnZonesByZoneContent", method: "NodesSdn/GetNodesByNodeSdnZonesByZoneContent", system: "proxmox-api", attributes: [("url.template", .Str("/nodes/{node}/sdn/zones/{zone}/content")), ("proxmox.node", .Str(req.node.clone())), ("proxmox.zone", .Str(req.zone.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("node", distilled.to_value(req.node)), ("zone", distilled.to_value(req.zone))], [], [], []) }
     match move distilled.execute(op, to, call, { f => proxmox.api_match(f) }, { res, mode => distilled.json_body<Vec<GetNodesByNodeSdnZonesByZoneContentResultItem>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail proxmox.api_error(found.id, failure)
@@ -210,6 +221,7 @@ pub fn get_nodes_by_node_sdn_zones_by_zone_ip_vrf(req: GetNodesByNodeSdnZonesByZ
     target.push("/ip-vrf")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Proxmox.GetNodesByNodeSdnZonesByZoneIpVrf", method: "NodesSdn/GetNodesByNodeSdnZonesByZoneIpVrf", system: "proxmox-api", attributes: [("url.template", .Str("/nodes/{node}/sdn/zones/{zone}/ip-vrf")), ("proxmox.node", .Str(req.node.clone())), ("proxmox.zone", .Str(req.zone.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("node", distilled.to_value(req.node)), ("zone", distilled.to_value(req.zone))], [], [], []) }
     match move distilled.execute(op, to, call, { f => proxmox.api_match(f) }, { res, mode => distilled.json_body<Vec<GetNodesByNodeSdnZonesByZoneIpVrfResultItem>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail proxmox.api_error(found.id, failure)

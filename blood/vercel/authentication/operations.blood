@@ -33,6 +33,7 @@ pub fn create_api_keys(req: CreateApiKeysRequest) -> CreateApiKeysResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Vercel.CreateApiKeys", method: "Authentication/CreateApiKeys", system: "vercel-api", attributes: [("url.template", .Str("/v1/api-keys"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], ["apiKeyString"], []) }
     match move distilled.execute(op, to, call, { f => create_api_keys_match(f) }, { res, mode => distilled.json_body<CreateApiKeysResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -76,6 +77,7 @@ pub fn create_auth_token(req: CreateAuthTokenRequest) -> CreateAuthTokenResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Vercel.CreateAuthToken", method: "Authentication/CreateAuthToken", system: "vercel-api", attributes: [("url.template", .Str("/v3/user/tokens"))] })
+    if distilled.Telemetry.verbose() { op.tell([("teamId", distilled.told(req.team_id)), ("slug", distilled.told(req.slug))], [], ["bearerToken"], []) }
     match move distilled.execute(op, to, call, { f => create_auth_token_match(f) }, { res, mode => distilled.json_body<CreateAuthTokenResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -110,6 +112,7 @@ pub fn delete_auth_token(req: DeleteAuthTokenRequest) -> DeleteAuthTokenResponse
     }
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Vercel.DeleteAuthToken", method: "Authentication/DeleteAuthToken", system: "vercel-api", attributes: [("url.template", .Str("/v3/user/tokens/{tokenId}")), ("vercel.token_id", .Str(req.token_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("tokenId", distilled.to_value(req.token_id)), ("reason", distilled.told(req.reason)), ("logoutSource", distilled.told(req.logout_source))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_auth_token_match(f) }, { res, mode => distilled.json_body<DeleteAuthTokenResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -146,6 +149,7 @@ pub fn exchange_sso_token(req: ExchangeSsoTokenRequest) -> ExchangeSsoTokenRespo
     let content = if data.len() == 0 { http.ClientBody.Json { data: "{}" } } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Vercel.ExchangeSsoToken", method: "Authentication/ExchangeSsoToken", system: "vercel-api", attributes: [("url.template", .Str("/v1/integrations/sso/token"))] })
+    if distilled.Telemetry.verbose() { op.tell([], ["client_secret", "refresh_token"], ["access_token", "id_token", "refresh_token"], []) }
     match move distilled.execute(op, to, call, { f => exchange_sso_token_match(f) }, { res, mode => distilled.json_body<ExchangeSsoTokenResponseBody>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -173,6 +177,7 @@ pub fn get_auth_token(req: GetAuthTokenRequest) -> GetAuthTokenResponse
     distilled.push_label(mut target, "tokenId", req.token_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Vercel.GetAuthToken", method: "Authentication/GetAuthToken", system: "vercel-api", attributes: [("url.template", .Str("/v5/user/tokens/{tokenId}")), ("vercel.token_id", .Str(req.token_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("tokenId", distilled.to_value(req.token_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_auth_token_match(f) }, { res, mode => distilled.json_body<GetAuthTokenResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -204,6 +209,7 @@ pub fn list_auth_tokens(req: ListAuthTokensRequest) -> ListAuthTokensResponseBod
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Vercel.ListAuthTokens", method: "Authentication/ListAuthTokens", system: "vercel-api", attributes: [("url.template", .Str("/v6/user/tokens"))] })
+    if distilled.Telemetry.verbose() { op.tell([("kind", distilled.told(req.kind)), ("status", distilled.told(req.status))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_auth_tokens_match(f) }, { res, mode => distilled.json_body<ListAuthTokensResponseBody>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

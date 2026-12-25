@@ -17,6 +17,7 @@ pub fn get_partner(req: GetPartnerRequest) -> GetPartnerResponse
     distilled.push_label(mut target, "partnerId", req.partner_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "YandexCloud.GetPartner", method: "PartnerService/GetPartner", system: "yandex-cloud-api", attributes: [("url.template", .Str("/cic/v1/partners/{partnerId}")), ("yandex_cloud.partner_id", .Str(req.partner_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("partnerId", distilled.to_value(req.partner_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<GetPartnerResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)
@@ -40,6 +41,7 @@ pub fn list_partners(req: ListPartnersRequest) -> ListPartnersResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "YandexCloud.ListPartners", method: "PartnerService/ListPartners", system: "yandex-cloud-api", attributes: [("url.template", .Str("/cic/v1/partners"))] })
+    if distilled.Telemetry.verbose() { op.tell([("pageSize", distilled.told(req.page_size)), ("pageToken", distilled.told(req.page_token)), ("filter", distilled.told(req.filter))], [], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<ListPartnersResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)

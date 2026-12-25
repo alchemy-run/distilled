@@ -27,6 +27,7 @@ pub fn add(req: AddRequest) -> AddResponse
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "")? }
     let op = described(distilled.Operation { name: "MicrosoftGraph.Add", method: "Teamwork/Add", system: "microsoft-graph-api", attributes: [("url.template", .Str("/teamwork/deletedTeams/{deletedTeamId}/channels/{channelId}/members/add")), ("microsoft_graph.deleted_team_id", .Str(req.deleted_team_id.clone())), ("microsoft_graph.channel_id", .Str(req.channel_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("deletedTeamId", distilled.to_value(req.deleted_team_id)), ("channelId", distilled.to_value(req.channel_id)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { res, mode => distilled.json_body<AddResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -87,6 +88,7 @@ pub fn add_all_member(req: AddAllMemberRequest) -> AddAllMemberResponse
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "")? }
     let op = described(distilled.Operation { name: "MicrosoftGraph.AddAllMember", method: "Teamwork/AddAllMember", system: "microsoft-graph-api", attributes: [("url.template", .Str("/teamwork/deletedTeams/{deletedTeamId}/channels/{channelId}/allMembers/add")), ("microsoft_graph.deleted_team_id", .Str(req.deleted_team_id.clone())), ("microsoft_graph.channel_id", .Str(req.channel_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("deletedTeamId", distilled.to_value(req.deleted_team_id)), ("channelId", distilled.to_value(req.channel_id)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { res, mode => distilled.json_body<AddAllMemberResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -153,6 +155,7 @@ pub fn archive(req: ArchiveRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "MicrosoftGraph.Archive", method: "Teamwork/Archive", system: "microsoft-graph-api", attributes: [("url.template", .Str("/teamwork/deletedTeams/{deletedTeamId}/channels/{channelId}/archive")), ("microsoft_graph.deleted_team_id", .Str(req.deleted_team_id.clone())), ("microsoft_graph.channel_id", .Str(req.channel_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("deletedTeamId", distilled.to_value(req.deleted_team_id)), ("channelId", distilled.to_value(req.channel_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -181,6 +184,7 @@ pub fn chat_message_unset_reaction(req: ChatMessageUnsetReactionRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "MicrosoftGraph.ChatMessageUnsetReaction", method: "Teamwork/ChatMessageUnsetReaction", system: "microsoft-graph-api", attributes: [("url.template", .Str("/teamwork/deletedTeams/{deletedTeamId}/channels/{channelId}/messages/{chatMessageId}/replies/{chatMessageId1}/unsetReaction")), ("microsoft_graph.deleted_team_id", .Str(req.deleted_team_id.clone())), ("microsoft_graph.channel_id", .Str(req.channel_id.clone())), ("microsoft_graph.chat_message_id", .Str(req.chat_message_id.clone())), ("microsoft_graph.chat_message_id1", .Str(req.chat_message_id1.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("deletedTeamId", distilled.to_value(req.deleted_team_id)), ("channelId", distilled.to_value(req.channel_id)), ("chatMessageId", distilled.to_value(req.chat_message_id)), ("chatMessageId1", distilled.to_value(req.chat_message_id1))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -206,6 +210,7 @@ pub fn complete_migration(req: CompleteMigrationRequest) -> ()
     target.push("/completeMigration")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "MicrosoftGraph.CompleteMigration", method: "Teamwork/CompleteMigration", system: "microsoft-graph-api", attributes: [("url.template", .Str("/teamwork/deletedTeams/{deletedTeamId}/channels/{channelId}/completeMigration")), ("microsoft_graph.deleted_team_id", .Str(req.deleted_team_id.clone())), ("microsoft_graph.channel_id", .Str(req.channel_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("deletedTeamId", distilled.to_value(req.deleted_team_id)), ("channelId", distilled.to_value(req.channel_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -234,6 +239,7 @@ pub fn create_all_members(req: CreateAllMembersRequest) -> CreateAllMembersRespo
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "MicrosoftGraph.CreateAllMembers", method: "Teamwork/CreateAllMembers", system: "microsoft-graph-api", attributes: [("url.template", .Str("/teamwork/deletedTeams/{deletedTeamId}/channels/{channelId}/allMembers")), ("microsoft_graph.deleted_team_id", .Str(req.deleted_team_id.clone())), ("microsoft_graph.channel_id", .Str(req.channel_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("deletedTeamId", distilled.to_value(req.deleted_team_id)), ("channelId", distilled.to_value(req.channel_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { res, mode => distilled.json_body<CreateAllMembersResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -270,6 +276,7 @@ pub fn create_channels(req: CreateChannelsRequest) -> CreateChannelsResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "MicrosoftGraph.CreateChannels", method: "Teamwork/CreateChannels", system: "microsoft-graph-api", attributes: [("url.template", .Str("/teamwork/deletedTeams/{deletedTeamId}/channels")), ("microsoft_graph.deleted_team_id", .Str(req.deleted_team_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("deletedTeamId", distilled.to_value(req.deleted_team_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { res, mode => distilled.json_body<CreateChannelsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -291,6 +298,7 @@ pub fn create_deleted_chats(req: CreateDeletedChatsRequest) -> CreateDeletedChat
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "MicrosoftGraph.CreateDeletedChats", method: "Teamwork/CreateDeletedChats", system: "microsoft-graph-api", attributes: [("url.template", .Str("/teamwork/deletedChats"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { res, mode => distilled.json_body<CreateDeletedChatsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -312,6 +320,7 @@ pub fn create_deleted_teams(req: CreateDeletedTeamsRequest) -> CreateDeletedTeam
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "MicrosoftGraph.CreateDeletedTeams", method: "Teamwork/CreateDeletedTeams", system: "microsoft-graph-api", attributes: [("url.template", .Str("/teamwork/deletedTeams"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { res, mode => distilled.json_body<CreateDeletedTeamsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -341,6 +350,7 @@ pub fn create_hosted_contents(req: CreateHostedContentsRequest) -> CreateHostedC
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "MicrosoftGraph.CreateHostedContents", method: "Teamwork/CreateHostedContents", system: "microsoft-graph-api", attributes: [("url.template", .Str("/teamwork/deletedTeams/{deletedTeamId}/channels/{channelId}/messages/{chatMessageId}/hostedContents")), ("microsoft_graph.deleted_team_id", .Str(req.deleted_team_id.clone())), ("microsoft_graph.channel_id", .Str(req.channel_id.clone())), ("microsoft_graph.chat_message_id", .Str(req.chat_message_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("deletedTeamId", distilled.to_value(req.deleted_team_id)), ("channelId", distilled.to_value(req.channel_id)), ("chatMessageId", distilled.to_value(req.chat_message_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { res, mode => distilled.json_body<CreateHostedContentsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -369,6 +379,7 @@ pub fn create_members(req: CreateMembersRequest) -> CreateMembersResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "MicrosoftGraph.CreateMembers", method: "Teamwork/CreateMembers", system: "microsoft-graph-api", attributes: [("url.template", .Str("/teamwork/deletedTeams/{deletedTeamId}/channels/{channelId}/members")), ("microsoft_graph.deleted_team_id", .Str(req.deleted_team_id.clone())), ("microsoft_graph.channel_id", .Str(req.channel_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("deletedTeamId", distilled.to_value(req.deleted_team_id)), ("channelId", distilled.to_value(req.channel_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { res, mode => distilled.json_body<CreateMembersResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -416,6 +427,7 @@ pub fn create_messages(req: CreateMessagesRequest) -> CreateMessagesResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "MicrosoftGraph.CreateMessages", method: "Teamwork/CreateMessages", system: "microsoft-graph-api", attributes: [("url.template", .Str("/teamwork/deletedTeams/{deletedTeamId}/channels/{channelId}/messages")), ("microsoft_graph.deleted_team_id", .Str(req.deleted_team_id.clone())), ("microsoft_graph.channel_id", .Str(req.channel_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("deletedTeamId", distilled.to_value(req.deleted_team_id)), ("channelId", distilled.to_value(req.channel_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { res, mode => distilled.json_body<CreateMessagesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -465,6 +477,7 @@ pub fn create_replies(req: CreateRepliesRequest) -> CreateRepliesResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "MicrosoftGraph.CreateReplies", method: "Teamwork/CreateReplies", system: "microsoft-graph-api", attributes: [("url.template", .Str("/teamwork/deletedTeams/{deletedTeamId}/channels/{channelId}/messages/{chatMessageId}/replies")), ("microsoft_graph.deleted_team_id", .Str(req.deleted_team_id.clone())), ("microsoft_graph.channel_id", .Str(req.channel_id.clone())), ("microsoft_graph.chat_message_id", .Str(req.chat_message_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("deletedTeamId", distilled.to_value(req.deleted_team_id)), ("channelId", distilled.to_value(req.channel_id)), ("chatMessageId", distilled.to_value(req.chat_message_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { res, mode => distilled.json_body<CreateRepliesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -496,6 +509,7 @@ pub fn create_replies_hosted_contents(req: CreateRepliesHostedContentsRequest) -
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "MicrosoftGraph.CreateRepliesHostedContents", method: "Teamwork/CreateRepliesHostedContents", system: "microsoft-graph-api", attributes: [("url.template", .Str("/teamwork/deletedTeams/{deletedTeamId}/channels/{channelId}/messages/{chatMessageId}/replies/{chatMessageId1}/hostedContents")), ("microsoft_graph.deleted_team_id", .Str(req.deleted_team_id.clone())), ("microsoft_graph.channel_id", .Str(req.channel_id.clone())), ("microsoft_graph.chat_message_id", .Str(req.chat_message_id.clone())), ("microsoft_graph.chat_message_id1", .Str(req.chat_message_id1.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("deletedTeamId", distilled.to_value(req.deleted_team_id)), ("channelId", distilled.to_value(req.channel_id)), ("chatMessageId", distilled.to_value(req.chat_message_id)), ("chatMessageId1", distilled.to_value(req.chat_message_id1))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { res, mode => distilled.json_body<CreateRepliesHostedContentsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -524,6 +538,7 @@ pub fn create_shared_with_teams(req: CreateSharedWithTeamsRequest) -> CreateShar
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "MicrosoftGraph.CreateSharedWithTeams", method: "Teamwork/CreateSharedWithTeams", system: "microsoft-graph-api", attributes: [("url.template", .Str("/teamwork/deletedTeams/{deletedTeamId}/channels/{channelId}/sharedWithTeams")), ("microsoft_graph.deleted_team_id", .Str(req.deleted_team_id.clone())), ("microsoft_graph.channel_id", .Str(req.channel_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("deletedTeamId", distilled.to_value(req.deleted_team_id)), ("channelId", distilled.to_value(req.channel_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { res, mode => distilled.json_body<CreateSharedWithTeamsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -552,6 +567,7 @@ pub fn create_tabs(req: CreateTabsRequest) -> CreateTabsResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "MicrosoftGraph.CreateTabs", method: "Teamwork/CreateTabs", system: "microsoft-graph-api", attributes: [("url.template", .Str("/teamwork/deletedTeams/{deletedTeamId}/channels/{channelId}/tabs")), ("microsoft_graph.deleted_team_id", .Str(req.deleted_team_id.clone())), ("microsoft_graph.channel_id", .Str(req.channel_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("deletedTeamId", distilled.to_value(req.deleted_team_id)), ("channelId", distilled.to_value(req.channel_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { res, mode => distilled.json_body<CreateTabsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -581,6 +597,7 @@ pub fn create_workforce_integrations(req: CreateWorkforceIntegrationsRequest) ->
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "MicrosoftGraph.CreateWorkforceIntegrations", method: "Teamwork/CreateWorkforceIntegrations", system: "microsoft-graph-api", attributes: [("url.template", .Str("/teamwork/workforceIntegrations"))] })
+    if distilled.Telemetry.verbose() { op.tell([], ["secret"], ["secret"], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { res, mode => distilled.json_body<CreateWorkforceIntegrationsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -604,6 +621,7 @@ pub fn delete_all_members(req: DeleteAllMembersRequest) -> ()
     }
     let call = distilled.Call { method: http.Method.Delete, target, headers }
     let op = described(distilled.Operation { name: "MicrosoftGraph.DeleteAllMembers", method: "Teamwork/DeleteAllMembers", system: "microsoft-graph-api", attributes: [("url.template", .Str("/teamwork/deletedTeams/{deletedTeamId}/channels/{channelId}/allMembers/{conversationMemberId}")), ("microsoft_graph.deleted_team_id", .Str(req.deleted_team_id.clone())), ("microsoft_graph.channel_id", .Str(req.channel_id.clone())), ("microsoft_graph.conversation_member_id", .Str(req.conversation_member_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("deletedTeamId", distilled.to_value(req.deleted_team_id)), ("channelId", distilled.to_value(req.channel_id)), ("conversationMemberId", distilled.to_value(req.conversation_member_id)), ("If-Match", distilled.told(req.if_match))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -625,6 +643,7 @@ pub fn delete_channels(req: DeleteChannelsRequest) -> ()
     }
     let call = distilled.Call { method: http.Method.Delete, target, headers }
     let op = described(distilled.Operation { name: "MicrosoftGraph.DeleteChannels", method: "Teamwork/DeleteChannels", system: "microsoft-graph-api", attributes: [("url.template", .Str("/teamwork/deletedTeams/{deletedTeamId}/channels/{channelId}")), ("microsoft_graph.deleted_team_id", .Str(req.deleted_team_id.clone())), ("microsoft_graph.channel_id", .Str(req.channel_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("deletedTeamId", distilled.to_value(req.deleted_team_id)), ("channelId", distilled.to_value(req.channel_id)), ("If-Match", distilled.told(req.if_match))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -648,6 +667,7 @@ pub fn delete_chat_message_soft(req: DeleteChatMessageSoftRequest) -> ()
     target.push("/softDelete")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "MicrosoftGraph.DeleteChatMessageSoft", method: "Teamwork/DeleteChatMessageSoft", system: "microsoft-graph-api", attributes: [("url.template", .Str("/teamwork/deletedTeams/{deletedTeamId}/channels/{channelId}/messages/{chatMessageId}/replies/{chatMessageId1}/softDelete")), ("microsoft_graph.deleted_team_id", .Str(req.deleted_team_id.clone())), ("microsoft_graph.channel_id", .Str(req.channel_id.clone())), ("microsoft_graph.chat_message_id", .Str(req.chat_message_id.clone())), ("microsoft_graph.chat_message_id1", .Str(req.chat_message_id1.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("deletedTeamId", distilled.to_value(req.deleted_team_id)), ("channelId", distilled.to_value(req.channel_id)), ("chatMessageId", distilled.to_value(req.chat_message_id)), ("chatMessageId1", distilled.to_value(req.chat_message_id1))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -671,6 +691,7 @@ pub fn delete_chat_message_undo_soft(req: DeleteChatMessageUndoSoftRequest) -> (
     target.push("/undoSoftDelete")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "MicrosoftGraph.DeleteChatMessageUndoSoft", method: "Teamwork/DeleteChatMessageUndoSoft", system: "microsoft-graph-api", attributes: [("url.template", .Str("/teamwork/deletedTeams/{deletedTeamId}/channels/{channelId}/messages/{chatMessageId}/replies/{chatMessageId1}/undoSoftDelete")), ("microsoft_graph.deleted_team_id", .Str(req.deleted_team_id.clone())), ("microsoft_graph.channel_id", .Str(req.channel_id.clone())), ("microsoft_graph.chat_message_id", .Str(req.chat_message_id.clone())), ("microsoft_graph.chat_message_id1", .Str(req.chat_message_id1.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("deletedTeamId", distilled.to_value(req.deleted_team_id)), ("channelId", distilled.to_value(req.channel_id)), ("chatMessageId", distilled.to_value(req.chat_message_id)), ("chatMessageId1", distilled.to_value(req.chat_message_id1))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -690,6 +711,7 @@ pub fn delete_deleted_chats(req: DeleteDeletedChatsRequest) -> ()
     }
     let call = distilled.Call { method: http.Method.Delete, target, headers }
     let op = described(distilled.Operation { name: "MicrosoftGraph.DeleteDeletedChats", method: "Teamwork/DeleteDeletedChats", system: "microsoft-graph-api", attributes: [("url.template", .Str("/teamwork/deletedChats/{deletedChatId}")), ("microsoft_graph.deleted_chat_id", .Str(req.deleted_chat_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("deletedChatId", distilled.to_value(req.deleted_chat_id)), ("If-Match", distilled.told(req.if_match))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -709,6 +731,7 @@ pub fn delete_deleted_teams(req: DeleteDeletedTeamsRequest) -> ()
     }
     let call = distilled.Call { method: http.Method.Delete, target, headers }
     let op = described(distilled.Operation { name: "MicrosoftGraph.DeleteDeletedTeams", method: "Teamwork/DeleteDeletedTeams", system: "microsoft-graph-api", attributes: [("url.template", .Str("/teamwork/deletedTeams/{deletedTeamId}")), ("microsoft_graph.deleted_team_id", .Str(req.deleted_team_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("deletedTeamId", distilled.to_value(req.deleted_team_id)), ("If-Match", distilled.told(req.if_match))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -732,6 +755,7 @@ pub fn delete_files_folder_content(req: DeleteFilesFolderContentRequest) -> ()
     }
     let call = distilled.Call { method: http.Method.Delete, target, headers }
     let op = described(distilled.Operation { name: "MicrosoftGraph.DeleteFilesFolderContent", method: "Teamwork/DeleteFilesFolderContent", system: "microsoft-graph-api", attributes: [("url.template", .Str("/teamwork/deletedTeams/{deletedTeamId}/channels/{channelId}/filesFolder/content")), ("microsoft_graph.deleted_team_id", .Str(req.deleted_team_id.clone())), ("microsoft_graph.channel_id", .Str(req.channel_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("deletedTeamId", distilled.to_value(req.deleted_team_id)), ("channelId", distilled.to_value(req.channel_id)), ("If-Match", distilled.told(req.if_match))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -757,6 +781,7 @@ pub fn delete_hosted_contents(req: DeleteHostedContentsRequest) -> ()
     }
     let call = distilled.Call { method: http.Method.Delete, target, headers }
     let op = described(distilled.Operation { name: "MicrosoftGraph.DeleteHostedContents", method: "Teamwork/DeleteHostedContents", system: "microsoft-graph-api", attributes: [("url.template", .Str("/teamwork/deletedTeams/{deletedTeamId}/channels/{channelId}/messages/{chatMessageId}/hostedContents/{chatMessageHostedContentId}")), ("microsoft_graph.deleted_team_id", .Str(req.deleted_team_id.clone())), ("microsoft_graph.channel_id", .Str(req.channel_id.clone())), ("microsoft_graph.chat_message_id", .Str(req.chat_message_id.clone())), ("microsoft_graph.chat_message_hosted_content_id", .Str(req.chat_message_hosted_content_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("deletedTeamId", distilled.to_value(req.deleted_team_id)), ("channelId", distilled.to_value(req.channel_id)), ("chatMessageId", distilled.to_value(req.chat_message_id)), ("chatMessageHostedContentId", distilled.to_value(req.chat_message_hosted_content_id)), ("If-Match", distilled.told(req.if_match))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -784,6 +809,7 @@ pub fn delete_hosted_contents_content(req: DeleteHostedContentsContentRequest) -
     }
     let call = distilled.Call { method: http.Method.Delete, target, headers }
     let op = described(distilled.Operation { name: "MicrosoftGraph.DeleteHostedContentsContent", method: "Teamwork/DeleteHostedContentsContent", system: "microsoft-graph-api", attributes: [("url.template", .Str("/teamwork/deletedTeams/{deletedTeamId}/channels/{channelId}/messages/{chatMessageId}/hostedContents/{chatMessageHostedContentId}/$$value")), ("microsoft_graph.deleted_team_id", .Str(req.deleted_team_id.clone())), ("microsoft_graph.channel_id", .Str(req.channel_id.clone())), ("microsoft_graph.chat_message_id", .Str(req.chat_message_id.clone())), ("microsoft_graph.chat_message_hosted_content_id", .Str(req.chat_message_hosted_content_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("deletedTeamId", distilled.to_value(req.deleted_team_id)), ("channelId", distilled.to_value(req.channel_id)), ("chatMessageId", distilled.to_value(req.chat_message_id)), ("chatMessageHostedContentId", distilled.to_value(req.chat_message_hosted_content_id)), ("If-Match", distilled.told(req.if_match))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -807,6 +833,7 @@ pub fn delete_members(req: DeleteMembersRequest) -> ()
     }
     let call = distilled.Call { method: http.Method.Delete, target, headers }
     let op = described(distilled.Operation { name: "MicrosoftGraph.DeleteMembers", method: "Teamwork/DeleteMembers", system: "microsoft-graph-api", attributes: [("url.template", .Str("/teamwork/deletedTeams/{deletedTeamId}/channels/{channelId}/members/{conversationMemberId}")), ("microsoft_graph.deleted_team_id", .Str(req.deleted_team_id.clone())), ("microsoft_graph.channel_id", .Str(req.channel_id.clone())), ("microsoft_graph.conversation_member_id", .Str(req.conversation_member_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("deletedTeamId", distilled.to_value(req.deleted_team_id)), ("channelId", distilled.to_value(req.channel_id)), ("conversationMemberId", distilled.to_value(req.conversation_member_id)), ("If-Match", distilled.told(req.if_match))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -830,6 +857,7 @@ pub fn delete_messages(req: DeleteMessagesRequest) -> ()
     }
     let call = distilled.Call { method: http.Method.Delete, target, headers }
     let op = described(distilled.Operation { name: "MicrosoftGraph.DeleteMessages", method: "Teamwork/DeleteMessages", system: "microsoft-graph-api", attributes: [("url.template", .Str("/teamwork/deletedTeams/{deletedTeamId}/channels/{channelId}/messages/{chatMessageId}")), ("microsoft_graph.deleted_team_id", .Str(req.deleted_team_id.clone())), ("microsoft_graph.channel_id", .Str(req.channel_id.clone())), ("microsoft_graph.chat_message_id", .Str(req.chat_message_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("deletedTeamId", distilled.to_value(req.deleted_team_id)), ("channelId", distilled.to_value(req.channel_id)), ("chatMessageId", distilled.to_value(req.chat_message_id)), ("If-Match", distilled.told(req.if_match))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -855,6 +883,7 @@ pub fn delete_replies(req: DeleteRepliesRequest) -> ()
     }
     let call = distilled.Call { method: http.Method.Delete, target, headers }
     let op = described(distilled.Operation { name: "MicrosoftGraph.DeleteReplies", method: "Teamwork/DeleteReplies", system: "microsoft-graph-api", attributes: [("url.template", .Str("/teamwork/deletedTeams/{deletedTeamId}/channels/{channelId}/messages/{chatMessageId}/replies/{chatMessageId1}")), ("microsoft_graph.deleted_team_id", .Str(req.deleted_team_id.clone())), ("microsoft_graph.channel_id", .Str(req.channel_id.clone())), ("microsoft_graph.chat_message_id", .Str(req.chat_message_id.clone())), ("microsoft_graph.chat_message_id1", .Str(req.chat_message_id1.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("deletedTeamId", distilled.to_value(req.deleted_team_id)), ("channelId", distilled.to_value(req.channel_id)), ("chatMessageId", distilled.to_value(req.chat_message_id)), ("chatMessageId1", distilled.to_value(req.chat_message_id1)), ("If-Match", distilled.told(req.if_match))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -882,6 +911,7 @@ pub fn delete_replies_hosted_contents(req: DeleteRepliesHostedContentsRequest) -
     }
     let call = distilled.Call { method: http.Method.Delete, target, headers }
     let op = described(distilled.Operation { name: "MicrosoftGraph.DeleteRepliesHostedContents", method: "Teamwork/DeleteRepliesHostedContents", system: "microsoft-graph-api", attributes: [("url.template", .Str("/teamwork/deletedTeams/{deletedTeamId}/channels/{channelId}/messages/{chatMessageId}/replies/{chatMessageId1}/hostedContents/{chatMessageHostedContentId}")), ("microsoft_graph.deleted_team_id", .Str(req.deleted_team_id.clone())), ("microsoft_graph.channel_id", .Str(req.channel_id.clone())), ("microsoft_graph.chat_message_id", .Str(req.chat_message_id.clone())), ("microsoft_graph.chat_message_id1", .Str(req.chat_message_id1.clone())), ("microsoft_graph.chat_message_hosted_content_id", .Str(req.chat_message_hosted_content_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("deletedTeamId", distilled.to_value(req.deleted_team_id)), ("channelId", distilled.to_value(req.channel_id)), ("chatMessageId", distilled.to_value(req.chat_message_id)), ("chatMessageId1", distilled.to_value(req.chat_message_id1)), ("chatMessageHostedContentId", distilled.to_value(req.chat_message_hosted_content_id)), ("If-Match", distilled.told(req.if_match))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -911,6 +941,7 @@ pub fn delete_replies_hosted_contents_content(req: DeleteRepliesHostedContentsCo
     }
     let call = distilled.Call { method: http.Method.Delete, target, headers }
     let op = described(distilled.Operation { name: "MicrosoftGraph.DeleteRepliesHostedContentsContent", method: "Teamwork/DeleteRepliesHostedContentsContent", system: "microsoft-graph-api", attributes: [("url.template", .Str("/teamwork/deletedTeams/{deletedTeamId}/channels/{channelId}/messages/{chatMessageId}/replies/{chatMessageId1}/hostedContents/{chatMessageHostedContentId}/$$value")), ("microsoft_graph.deleted_team_id", .Str(req.deleted_team_id.clone())), ("microsoft_graph.channel_id", .Str(req.channel_id.clone())), ("microsoft_graph.chat_message_id", .Str(req.chat_message_id.clone())), ("microsoft_graph.chat_message_id1", .Str(req.chat_message_id1.clone())), ("microsoft_graph.chat_message_hosted_content_id", .Str(req.chat_message_hosted_content_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("deletedTeamId", distilled.to_value(req.deleted_team_id)), ("channelId", distilled.to_value(req.channel_id)), ("chatMessageId", distilled.to_value(req.chat_message_id)), ("chatMessageId1", distilled.to_value(req.chat_message_id1)), ("chatMessageHostedContentId", distilled.to_value(req.chat_message_hosted_content_id)), ("If-Match", distilled.told(req.if_match))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -934,6 +965,7 @@ pub fn delete_shared_with_teams(req: DeleteSharedWithTeamsRequest) -> ()
     }
     let call = distilled.Call { method: http.Method.Delete, target, headers }
     let op = described(distilled.Operation { name: "MicrosoftGraph.DeleteSharedWithTeams", method: "Teamwork/DeleteSharedWithTeams", system: "microsoft-graph-api", attributes: [("url.template", .Str("/teamwork/deletedTeams/{deletedTeamId}/channels/{channelId}/sharedWithTeams/{sharedWithChannelTeamInfoId}")), ("microsoft_graph.deleted_team_id", .Str(req.deleted_team_id.clone())), ("microsoft_graph.channel_id", .Str(req.channel_id.clone())), ("microsoft_graph.shared_with_channel_team_info_id", .Str(req.shared_with_channel_team_info_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("deletedTeamId", distilled.to_value(req.deleted_team_id)), ("channelId", distilled.to_value(req.channel_id)), ("sharedWithChannelTeamInfoId", distilled.to_value(req.shared_with_channel_team_info_id)), ("If-Match", distilled.told(req.if_match))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -955,6 +987,7 @@ pub fn delete_soft(req: DeleteSoftRequest) -> ()
     target.push("/softDelete")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "MicrosoftGraph.DeleteSoft", method: "Teamwork/DeleteSoft", system: "microsoft-graph-api", attributes: [("url.template", .Str("/teamwork/deletedTeams/{deletedTeamId}/channels/{channelId}/messages/{chatMessageId}/softDelete")), ("microsoft_graph.deleted_team_id", .Str(req.deleted_team_id.clone())), ("microsoft_graph.channel_id", .Str(req.channel_id.clone())), ("microsoft_graph.chat_message_id", .Str(req.chat_message_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("deletedTeamId", distilled.to_value(req.deleted_team_id)), ("channelId", distilled.to_value(req.channel_id)), ("chatMessageId", distilled.to_value(req.chat_message_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -978,6 +1011,7 @@ pub fn delete_tabs(req: DeleteTabsRequest) -> ()
     }
     let call = distilled.Call { method: http.Method.Delete, target, headers }
     let op = described(distilled.Operation { name: "MicrosoftGraph.DeleteTabs", method: "Teamwork/DeleteTabs", system: "microsoft-graph-api", attributes: [("url.template", .Str("/teamwork/deletedTeams/{deletedTeamId}/channels/{channelId}/tabs/{teamsTabId}")), ("microsoft_graph.deleted_team_id", .Str(req.deleted_team_id.clone())), ("microsoft_graph.channel_id", .Str(req.channel_id.clone())), ("microsoft_graph.teams_tab_id", .Str(req.teams_tab_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("deletedTeamId", distilled.to_value(req.deleted_team_id)), ("channelId", distilled.to_value(req.channel_id)), ("teamsTabId", distilled.to_value(req.teams_tab_id)), ("If-Match", distilled.told(req.if_match))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -996,6 +1030,7 @@ pub fn delete_teams_app_settings(req: DeleteTeamsAppSettingsRequest) -> ()
     }
     let call = distilled.Call { method: http.Method.Delete, target, headers }
     let op = described(distilled.Operation { name: "MicrosoftGraph.DeleteTeamsAppSettings", method: "Teamwork/DeleteTeamsAppSettings", system: "microsoft-graph-api", attributes: [("url.template", .Str("/teamwork/teamsAppSettings"))] })
+    if distilled.Telemetry.verbose() { op.tell([("If-Match", distilled.told(req.if_match))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -1012,6 +1047,7 @@ pub fn delete_undo(req: DeleteUndoRequest) -> ()
     target.push("/undoDelete")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "MicrosoftGraph.DeleteUndo", method: "Teamwork/DeleteUndo", system: "microsoft-graph-api", attributes: [("url.template", .Str("/teamwork/deletedChats/{deletedChatId}/undoDelete")), ("microsoft_graph.deleted_chat_id", .Str(req.deleted_chat_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("deletedChatId", distilled.to_value(req.deleted_chat_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -1033,6 +1069,7 @@ pub fn delete_undo_soft(req: DeleteUndoSoftRequest) -> ()
     target.push("/undoSoftDelete")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "MicrosoftGraph.DeleteUndoSoft", method: "Teamwork/DeleteUndoSoft", system: "microsoft-graph-api", attributes: [("url.template", .Str("/teamwork/deletedTeams/{deletedTeamId}/channels/{channelId}/messages/{chatMessageId}/undoSoftDelete")), ("microsoft_graph.deleted_team_id", .Str(req.deleted_team_id.clone())), ("microsoft_graph.channel_id", .Str(req.channel_id.clone())), ("microsoft_graph.chat_message_id", .Str(req.chat_message_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("deletedTeamId", distilled.to_value(req.deleted_team_id)), ("channelId", distilled.to_value(req.channel_id)), ("chatMessageId", distilled.to_value(req.chat_message_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -1052,6 +1089,7 @@ pub fn delete_workforce_integrations(req: DeleteWorkforceIntegrationsRequest) ->
     }
     let call = distilled.Call { method: http.Method.Delete, target, headers }
     let op = described(distilled.Operation { name: "MicrosoftGraph.DeleteWorkforceIntegrations", method: "Teamwork/DeleteWorkforceIntegrations", system: "microsoft-graph-api", attributes: [("url.template", .Str("/teamwork/workforceIntegrations/{workforceIntegrationId}")), ("microsoft_graph.workforce_integration_id", .Str(req.workforce_integration_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("workforceIntegrationId", distilled.to_value(req.workforce_integration_id)), ("If-Match", distilled.told(req.if_match))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -1110,6 +1148,7 @@ pub fn delta(req: DeltaRequest) -> DeltaResponse
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "")? }
     let op = described(distilled.Operation { name: "MicrosoftGraph.Delta", method: "Teamwork/Delta", system: "microsoft-graph-api", attributes: [("url.template", .Str("/teamwork/deletedTeams/{deletedTeamId}/channels/{channelId}/messages/delta()")), ("microsoft_graph.deleted_team_id", .Str(req.deleted_team_id.clone())), ("microsoft_graph.channel_id", .Str(req.channel_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("deletedTeamId", distilled.to_value(req.deleted_team_id)), ("channelId", distilled.to_value(req.channel_id)), ("$$top", distilled.told(req.top)), ("$$skip", distilled.told(req.skip)), ("$$search", distilled.told(req.search)), ("$$filter", distilled.told(req.filter)), ("$$count", distilled.told(req.count)), ("$$select", distilled.told(req.select)), ("$$orderby", distilled.told(req.orderby)), ("$$expand", distilled.told(req.expand)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { res, mode => distilled.json_body<DeltaResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -1171,6 +1210,7 @@ pub fn does_user_have_access(req: DoesUserHaveAccessRequest) -> DoesUserHaveAcce
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "MicrosoftGraph.DoesUserHaveAccess", method: "Teamwork/DoesUserHaveAccess", system: "microsoft-graph-api", attributes: [("url.template", .Str("/teamwork/deletedTeams/{deletedTeamId}/channels/{channelId}/doesUserHaveAccess(userId='@userId',tenantId='@tenantId',userPrincipalName='@userPrincipalName')")), ("microsoft_graph.deleted_team_id", .Str(req.deleted_team_id.clone())), ("microsoft_graph.channel_id", .Str(req.channel_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("deletedTeamId", distilled.to_value(req.deleted_team_id)), ("channelId", distilled.to_value(req.channel_id)), ("userId", distilled.told(req.user_id)), ("tenantId", distilled.told(req.tenant_id)), ("userPrincipalName", distilled.told(req.user_principal_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { res, mode => distilled.json_body<DoesUserHaveAccessResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -1201,6 +1241,7 @@ pub fn get_all_members(req: GetAllMembersRequest) -> GetAllMembersResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "MicrosoftGraph.GetAllMembers", method: "Teamwork/GetAllMembers", system: "microsoft-graph-api", attributes: [("url.template", .Str("/teamwork/deletedTeams/{deletedTeamId}/channels/{channelId}/allMembers/{conversationMemberId}")), ("microsoft_graph.deleted_team_id", .Str(req.deleted_team_id.clone())), ("microsoft_graph.channel_id", .Str(req.channel_id.clone())), ("microsoft_graph.conversation_member_id", .Str(req.conversation_member_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("deletedTeamId", distilled.to_value(req.deleted_team_id)), ("channelId", distilled.to_value(req.channel_id)), ("conversationMemberId", distilled.to_value(req.conversation_member_id)), ("$$select", distilled.told(req.select)), ("$$expand", distilled.told(req.expand))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { res, mode => distilled.json_body<GetAllMembersResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -1225,6 +1266,7 @@ pub fn get_all_members_count(req: GetAllMembersCountRequest) -> ()
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "MicrosoftGraph.GetAllMembersCount", method: "Teamwork/GetAllMembersCount", system: "microsoft-graph-api", attributes: [("url.template", .Str("/teamwork/deletedTeams/{deletedTeamId}/channels/{channelId}/allMembers/$$count")), ("microsoft_graph.deleted_team_id", .Str(req.deleted_team_id.clone())), ("microsoft_graph.channel_id", .Str(req.channel_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("deletedTeamId", distilled.to_value(req.deleted_team_id)), ("channelId", distilled.to_value(req.channel_id)), ("$$search", distilled.told(req.search)), ("$$filter", distilled.told(req.filter))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -1273,6 +1315,7 @@ pub fn get_all_messages(req: GetAllMessagesRequest) -> GetAllMessagesResponse
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "")? }
     let op = described(distilled.Operation { name: "MicrosoftGraph.GetAllMessages", method: "Teamwork/GetAllMessages", system: "microsoft-graph-api", attributes: [("url.template", .Str("/teamwork/deletedTeams/getAllMessages()"))] })
+    if distilled.Telemetry.verbose() { op.tell([("model", distilled.told(req.model)), ("$$top", distilled.told(req.top)), ("$$skip", distilled.told(req.skip)), ("$$search", distilled.told(req.search)), ("$$filter", distilled.told(req.filter)), ("$$count", distilled.told(req.count)), ("$$select", distilled.told(req.select)), ("$$orderby", distilled.told(req.orderby)), ("$$expand", distilled.told(req.expand)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { res, mode => distilled.json_body<GetAllMessagesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -1339,6 +1382,7 @@ pub fn get_allowed_members(req: GetAllowedMembersRequest) -> GetAllowedMembersRe
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "MicrosoftGraph.GetAllowedMembers", method: "Teamwork/GetAllowedMembers", system: "microsoft-graph-api", attributes: [("url.template", .Str("/teamwork/deletedTeams/{deletedTeamId}/channels/{channelId}/sharedWithTeams/{sharedWithChannelTeamInfoId}/allowedMembers/{conversationMemberId}")), ("microsoft_graph.deleted_team_id", .Str(req.deleted_team_id.clone())), ("microsoft_graph.channel_id", .Str(req.channel_id.clone())), ("microsoft_graph.shared_with_channel_team_info_id", .Str(req.shared_with_channel_team_info_id.clone())), ("microsoft_graph.conversation_member_id", .Str(req.conversation_member_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("deletedTeamId", distilled.to_value(req.deleted_team_id)), ("channelId", distilled.to_value(req.channel_id)), ("sharedWithChannelTeamInfoId", distilled.to_value(req.shared_with_channel_team_info_id)), ("conversationMemberId", distilled.to_value(req.conversation_member_id)), ("$$select", distilled.told(req.select)), ("$$expand", distilled.told(req.expand))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { res, mode => distilled.json_body<GetAllowedMembersResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -1365,6 +1409,7 @@ pub fn get_allowed_members_count(req: GetAllowedMembersCountRequest) -> ()
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "MicrosoftGraph.GetAllowedMembersCount", method: "Teamwork/GetAllowedMembersCount", system: "microsoft-graph-api", attributes: [("url.template", .Str("/teamwork/deletedTeams/{deletedTeamId}/channels/{channelId}/sharedWithTeams/{sharedWithChannelTeamInfoId}/allowedMembers/$$count")), ("microsoft_graph.deleted_team_id", .Str(req.deleted_team_id.clone())), ("microsoft_graph.channel_id", .Str(req.channel_id.clone())), ("microsoft_graph.shared_with_channel_team_info_id", .Str(req.shared_with_channel_team_info_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("deletedTeamId", distilled.to_value(req.deleted_team_id)), ("channelId", distilled.to_value(req.channel_id)), ("sharedWithChannelTeamInfoId", distilled.to_value(req.shared_with_channel_team_info_id)), ("$$search", distilled.told(req.search)), ("$$filter", distilled.told(req.filter))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -1414,6 +1459,7 @@ pub fn get_all_retained_messages(req: GetAllRetainedMessagesRequest) -> GetAllRe
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "")? }
     let op = described(distilled.Operation { name: "MicrosoftGraph.GetAllRetainedMessages", method: "Teamwork/GetAllRetainedMessages", system: "microsoft-graph-api", attributes: [("url.template", .Str("/teamwork/deletedTeams/{deletedTeamId}/channels/getAllRetainedMessages()")), ("microsoft_graph.deleted_team_id", .Str(req.deleted_team_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("deletedTeamId", distilled.to_value(req.deleted_team_id)), ("$$top", distilled.told(req.top)), ("$$skip", distilled.told(req.skip)), ("$$search", distilled.told(req.search)), ("$$filter", distilled.told(req.filter)), ("$$count", distilled.told(req.count)), ("$$select", distilled.told(req.select)), ("$$orderby", distilled.told(req.orderby)), ("$$expand", distilled.told(req.expand)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { res, mode => distilled.json_body<GetAllRetainedMessagesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -1476,6 +1522,7 @@ pub fn get_channels(req: GetChannelsRequest) -> GetChannelsResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "MicrosoftGraph.GetChannels", method: "Teamwork/GetChannels", system: "microsoft-graph-api", attributes: [("url.template", .Str("/teamwork/deletedTeams/{deletedTeamId}/channels/{channelId}")), ("microsoft_graph.deleted_team_id", .Str(req.deleted_team_id.clone())), ("microsoft_graph.channel_id", .Str(req.channel_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("deletedTeamId", distilled.to_value(req.deleted_team_id)), ("channelId", distilled.to_value(req.channel_id)), ("$$select", distilled.told(req.select)), ("$$expand", distilled.told(req.expand))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { res, mode => distilled.json_body<GetChannelsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -1528,6 +1575,7 @@ pub fn get_channels_all_messages(req: GetChannelsAllMessagesRequest) -> GetChann
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "")? }
     let op = described(distilled.Operation { name: "MicrosoftGraph.GetChannelsAllMessages", method: "Teamwork/GetChannelsAllMessages", system: "microsoft-graph-api", attributes: [("url.template", .Str("/teamwork/deletedTeams/{deletedTeamId}/channels/getAllMessages()")), ("microsoft_graph.deleted_team_id", .Str(req.deleted_team_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("deletedTeamId", distilled.to_value(req.deleted_team_id)), ("model", distilled.told(req.model)), ("$$top", distilled.told(req.top)), ("$$skip", distilled.told(req.skip)), ("$$search", distilled.told(req.search)), ("$$filter", distilled.told(req.filter)), ("$$count", distilled.told(req.count)), ("$$select", distilled.told(req.select)), ("$$orderby", distilled.told(req.orderby)), ("$$expand", distilled.told(req.expand)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { res, mode => distilled.json_body<GetChannelsAllMessagesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -1584,6 +1632,7 @@ pub fn get_channels_count(req: GetChannelsCountRequest) -> ()
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "MicrosoftGraph.GetChannelsCount", method: "Teamwork/GetChannelsCount", system: "microsoft-graph-api", attributes: [("url.template", .Str("/teamwork/deletedTeams/{deletedTeamId}/channels/$$count")), ("microsoft_graph.deleted_team_id", .Str(req.deleted_team_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("deletedTeamId", distilled.to_value(req.deleted_team_id)), ("$$search", distilled.told(req.search)), ("$$filter", distilled.told(req.filter))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -1609,6 +1658,7 @@ pub fn get_deleted_chats(req: GetDeletedChatsRequest) -> GetDeletedChatsResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "MicrosoftGraph.GetDeletedChats", method: "Teamwork/GetDeletedChats", system: "microsoft-graph-api", attributes: [("url.template", .Str("/teamwork/deletedChats/{deletedChatId}")), ("microsoft_graph.deleted_chat_id", .Str(req.deleted_chat_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("deletedChatId", distilled.to_value(req.deleted_chat_id)), ("$$select", distilled.told(req.select)), ("$$expand", distilled.told(req.expand))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { res, mode => distilled.json_body<GetDeletedChatsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -1629,6 +1679,7 @@ pub fn get_deleted_chats_count(req: GetDeletedChatsCountRequest) -> ()
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "MicrosoftGraph.GetDeletedChatsCount", method: "Teamwork/GetDeletedChatsCount", system: "microsoft-graph-api", attributes: [("url.template", .Str("/teamwork/deletedChats/$$count"))] })
+    if distilled.Telemetry.verbose() { op.tell([("$$search", distilled.told(req.search)), ("$$filter", distilled.told(req.filter))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -1654,6 +1705,7 @@ pub fn get_deleted_teams(req: GetDeletedTeamsRequest) -> GetDeletedTeamsResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "MicrosoftGraph.GetDeletedTeams", method: "Teamwork/GetDeletedTeams", system: "microsoft-graph-api", attributes: [("url.template", .Str("/teamwork/deletedTeams/{deletedTeamId}")), ("microsoft_graph.deleted_team_id", .Str(req.deleted_team_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("deletedTeamId", distilled.to_value(req.deleted_team_id)), ("$$select", distilled.told(req.select)), ("$$expand", distilled.told(req.expand))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { res, mode => distilled.json_body<GetDeletedTeamsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -1674,6 +1726,7 @@ pub fn get_deleted_teams_count(req: GetDeletedTeamsCountRequest) -> ()
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "MicrosoftGraph.GetDeletedTeamsCount", method: "Teamwork/GetDeletedTeamsCount", system: "microsoft-graph-api", attributes: [("url.template", .Str("/teamwork/deletedTeams/$$count"))] })
+    if distilled.Telemetry.verbose() { op.tell([("$$search", distilled.told(req.search)), ("$$filter", distilled.told(req.filter))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -1703,6 +1756,7 @@ pub fn get_enabled_apps(req: GetEnabledAppsRequest) -> GetEnabledAppsResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "MicrosoftGraph.GetEnabledApps", method: "Teamwork/GetEnabledApps", system: "microsoft-graph-api", attributes: [("url.template", .Str("/teamwork/deletedTeams/{deletedTeamId}/channels/{channelId}/enabledApps/{teamsAppId}")), ("microsoft_graph.deleted_team_id", .Str(req.deleted_team_id.clone())), ("microsoft_graph.channel_id", .Str(req.channel_id.clone())), ("microsoft_graph.teams_app_id", .Str(req.teams_app_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("deletedTeamId", distilled.to_value(req.deleted_team_id)), ("channelId", distilled.to_value(req.channel_id)), ("teamsAppId", distilled.to_value(req.teams_app_id)), ("$$select", distilled.told(req.select)), ("$$expand", distilled.told(req.expand))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { res, mode => distilled.json_body<GetEnabledAppsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -1727,6 +1781,7 @@ pub fn get_enabled_apps_count(req: GetEnabledAppsCountRequest) -> ()
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "MicrosoftGraph.GetEnabledAppsCount", method: "Teamwork/GetEnabledAppsCount", system: "microsoft-graph-api", attributes: [("url.template", .Str("/teamwork/deletedTeams/{deletedTeamId}/channels/{channelId}/enabledApps/$$count")), ("microsoft_graph.deleted_team_id", .Str(req.deleted_team_id.clone())), ("microsoft_graph.channel_id", .Str(req.channel_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("deletedTeamId", distilled.to_value(req.deleted_team_id)), ("channelId", distilled.to_value(req.channel_id)), ("$$search", distilled.told(req.search)), ("$$filter", distilled.told(req.filter))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -1755,6 +1810,7 @@ pub fn get_files_folder(req: GetFilesFolderRequest) -> GetFilesFolderResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "MicrosoftGraph.GetFilesFolder", method: "Teamwork/GetFilesFolder", system: "microsoft-graph-api", attributes: [("url.template", .Str("/teamwork/deletedTeams/{deletedTeamId}/channels/{channelId}/filesFolder")), ("microsoft_graph.deleted_team_id", .Str(req.deleted_team_id.clone())), ("microsoft_graph.channel_id", .Str(req.channel_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("deletedTeamId", distilled.to_value(req.deleted_team_id)), ("channelId", distilled.to_value(req.channel_id)), ("$$select", distilled.told(req.select)), ("$$expand", distilled.told(req.expand))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { res, mode => distilled.json_body<GetFilesFolderResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -1777,6 +1833,7 @@ pub fn get_files_folder_content(req: GetFilesFolderContentRequest) -> ()
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "MicrosoftGraph.GetFilesFolderContent", method: "Teamwork/GetFilesFolderContent", system: "microsoft-graph-api", attributes: [("url.template", .Str("/teamwork/deletedTeams/{deletedTeamId}/channels/{channelId}/filesFolder/content")), ("microsoft_graph.deleted_team_id", .Str(req.deleted_team_id.clone())), ("microsoft_graph.channel_id", .Str(req.channel_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("deletedTeamId", distilled.to_value(req.deleted_team_id)), ("channelId", distilled.to_value(req.channel_id)), ("$$format", distilled.told(req.format))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -1809,6 +1866,7 @@ pub fn get_hosted_contents(req: GetHostedContentsRequest) -> GetHostedContentsRe
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "MicrosoftGraph.GetHostedContents", method: "Teamwork/GetHostedContents", system: "microsoft-graph-api", attributes: [("url.template", .Str("/teamwork/deletedTeams/{deletedTeamId}/channels/{channelId}/messages/{chatMessageId}/hostedContents/{chatMessageHostedContentId}")), ("microsoft_graph.deleted_team_id", .Str(req.deleted_team_id.clone())), ("microsoft_graph.channel_id", .Str(req.channel_id.clone())), ("microsoft_graph.chat_message_id", .Str(req.chat_message_id.clone())), ("microsoft_graph.chat_message_hosted_content_id", .Str(req.chat_message_hosted_content_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("deletedTeamId", distilled.to_value(req.deleted_team_id)), ("channelId", distilled.to_value(req.channel_id)), ("chatMessageId", distilled.to_value(req.chat_message_id)), ("chatMessageHostedContentId", distilled.to_value(req.chat_message_hosted_content_id)), ("$$select", distilled.told(req.select)), ("$$expand", distilled.told(req.expand))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { res, mode => distilled.json_body<GetHostedContentsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -1832,6 +1890,7 @@ pub fn get_hosted_contents_content(req: GetHostedContentsContentRequest) -> ()
     target.push("/$$value")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "MicrosoftGraph.GetHostedContentsContent", method: "Teamwork/GetHostedContentsContent", system: "microsoft-graph-api", attributes: [("url.template", .Str("/teamwork/deletedTeams/{deletedTeamId}/channels/{channelId}/messages/{chatMessageId}/hostedContents/{chatMessageHostedContentId}/$$value")), ("microsoft_graph.deleted_team_id", .Str(req.deleted_team_id.clone())), ("microsoft_graph.channel_id", .Str(req.channel_id.clone())), ("microsoft_graph.chat_message_id", .Str(req.chat_message_id.clone())), ("microsoft_graph.chat_message_hosted_content_id", .Str(req.chat_message_hosted_content_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("deletedTeamId", distilled.to_value(req.deleted_team_id)), ("channelId", distilled.to_value(req.channel_id)), ("chatMessageId", distilled.to_value(req.chat_message_id)), ("chatMessageHostedContentId", distilled.to_value(req.chat_message_hosted_content_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -1858,6 +1917,7 @@ pub fn get_hosted_contents_count(req: GetHostedContentsCountRequest) -> ()
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "MicrosoftGraph.GetHostedContentsCount", method: "Teamwork/GetHostedContentsCount", system: "microsoft-graph-api", attributes: [("url.template", .Str("/teamwork/deletedTeams/{deletedTeamId}/channels/{channelId}/messages/{chatMessageId}/hostedContents/$$count")), ("microsoft_graph.deleted_team_id", .Str(req.deleted_team_id.clone())), ("microsoft_graph.channel_id", .Str(req.channel_id.clone())), ("microsoft_graph.chat_message_id", .Str(req.chat_message_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("deletedTeamId", distilled.to_value(req.deleted_team_id)), ("channelId", distilled.to_value(req.channel_id)), ("chatMessageId", distilled.to_value(req.chat_message_id)), ("$$search", distilled.told(req.search)), ("$$filter", distilled.told(req.filter))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -1887,6 +1947,7 @@ pub fn get_members(req: GetMembersRequest) -> GetMembersResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "MicrosoftGraph.GetMembers", method: "Teamwork/GetMembers", system: "microsoft-graph-api", attributes: [("url.template", .Str("/teamwork/deletedTeams/{deletedTeamId}/channels/{channelId}/members/{conversationMemberId}")), ("microsoft_graph.deleted_team_id", .Str(req.deleted_team_id.clone())), ("microsoft_graph.channel_id", .Str(req.channel_id.clone())), ("microsoft_graph.conversation_member_id", .Str(req.conversation_member_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("deletedTeamId", distilled.to_value(req.deleted_team_id)), ("channelId", distilled.to_value(req.channel_id)), ("conversationMemberId", distilled.to_value(req.conversation_member_id)), ("$$select", distilled.told(req.select)), ("$$expand", distilled.told(req.expand))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { res, mode => distilled.json_body<GetMembersResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -1911,6 +1972,7 @@ pub fn get_members_count(req: GetMembersCountRequest) -> ()
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "MicrosoftGraph.GetMembersCount", method: "Teamwork/GetMembersCount", system: "microsoft-graph-api", attributes: [("url.template", .Str("/teamwork/deletedTeams/{deletedTeamId}/channels/{channelId}/members/$$count")), ("microsoft_graph.deleted_team_id", .Str(req.deleted_team_id.clone())), ("microsoft_graph.channel_id", .Str(req.channel_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("deletedTeamId", distilled.to_value(req.deleted_team_id)), ("channelId", distilled.to_value(req.channel_id)), ("$$search", distilled.told(req.search)), ("$$filter", distilled.told(req.filter))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -1941,6 +2003,7 @@ pub fn get_messages(req: GetMessagesRequest) -> GetMessagesResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "MicrosoftGraph.GetMessages", method: "Teamwork/GetMessages", system: "microsoft-graph-api", attributes: [("url.template", .Str("/teamwork/deletedTeams/{deletedTeamId}/channels/{channelId}/messages/{chatMessageId}")), ("microsoft_graph.deleted_team_id", .Str(req.deleted_team_id.clone())), ("microsoft_graph.channel_id", .Str(req.channel_id.clone())), ("microsoft_graph.chat_message_id", .Str(req.chat_message_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("deletedTeamId", distilled.to_value(req.deleted_team_id)), ("channelId", distilled.to_value(req.channel_id)), ("chatMessageId", distilled.to_value(req.chat_message_id)), ("$$select", distilled.told(req.select)), ("$$expand", distilled.told(req.expand))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { res, mode => distilled.json_body<GetMessagesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -1965,6 +2028,7 @@ pub fn get_messages_count(req: GetMessagesCountRequest) -> ()
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "MicrosoftGraph.GetMessagesCount", method: "Teamwork/GetMessagesCount", system: "microsoft-graph-api", attributes: [("url.template", .Str("/teamwork/deletedTeams/{deletedTeamId}/channels/{channelId}/messages/$$count")), ("microsoft_graph.deleted_team_id", .Str(req.deleted_team_id.clone())), ("microsoft_graph.channel_id", .Str(req.channel_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("deletedTeamId", distilled.to_value(req.deleted_team_id)), ("channelId", distilled.to_value(req.channel_id)), ("$$search", distilled.told(req.search)), ("$$filter", distilled.told(req.filter))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -1997,6 +2061,7 @@ pub fn get_replies(req: GetRepliesRequest) -> GetRepliesResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "MicrosoftGraph.GetReplies", method: "Teamwork/GetReplies", system: "microsoft-graph-api", attributes: [("url.template", .Str("/teamwork/deletedTeams/{deletedTeamId}/channels/{channelId}/messages/{chatMessageId}/replies/{chatMessageId1}")), ("microsoft_graph.deleted_team_id", .Str(req.deleted_team_id.clone())), ("microsoft_graph.channel_id", .Str(req.channel_id.clone())), ("microsoft_graph.chat_message_id", .Str(req.chat_message_id.clone())), ("microsoft_graph.chat_message_id1", .Str(req.chat_message_id1.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("deletedTeamId", distilled.to_value(req.deleted_team_id)), ("channelId", distilled.to_value(req.channel_id)), ("chatMessageId", distilled.to_value(req.chat_message_id)), ("chatMessageId1", distilled.to_value(req.chat_message_id1)), ("$$select", distilled.told(req.select)), ("$$expand", distilled.told(req.expand))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { res, mode => distilled.json_body<GetRepliesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -2023,6 +2088,7 @@ pub fn get_replies_count(req: GetRepliesCountRequest) -> ()
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "MicrosoftGraph.GetRepliesCount", method: "Teamwork/GetRepliesCount", system: "microsoft-graph-api", attributes: [("url.template", .Str("/teamwork/deletedTeams/{deletedTeamId}/channels/{channelId}/messages/{chatMessageId}/replies/$$count")), ("microsoft_graph.deleted_team_id", .Str(req.deleted_team_id.clone())), ("microsoft_graph.channel_id", .Str(req.channel_id.clone())), ("microsoft_graph.chat_message_id", .Str(req.chat_message_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("deletedTeamId", distilled.to_value(req.deleted_team_id)), ("channelId", distilled.to_value(req.channel_id)), ("chatMessageId", distilled.to_value(req.chat_message_id)), ("$$search", distilled.told(req.search)), ("$$filter", distilled.told(req.filter))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -2057,6 +2123,7 @@ pub fn get_replies_hosted_contents(req: GetRepliesHostedContentsRequest) -> GetR
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "MicrosoftGraph.GetRepliesHostedContents", method: "Teamwork/GetRepliesHostedContents", system: "microsoft-graph-api", attributes: [("url.template", .Str("/teamwork/deletedTeams/{deletedTeamId}/channels/{channelId}/messages/{chatMessageId}/replies/{chatMessageId1}/hostedContents/{chatMessageHostedContentId}")), ("microsoft_graph.deleted_team_id", .Str(req.deleted_team_id.clone())), ("microsoft_graph.channel_id", .Str(req.channel_id.clone())), ("microsoft_graph.chat_message_id", .Str(req.chat_message_id.clone())), ("microsoft_graph.chat_message_id1", .Str(req.chat_message_id1.clone())), ("microsoft_graph.chat_message_hosted_content_id", .Str(req.chat_message_hosted_content_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("deletedTeamId", distilled.to_value(req.deleted_team_id)), ("channelId", distilled.to_value(req.channel_id)), ("chatMessageId", distilled.to_value(req.chat_message_id)), ("chatMessageId1", distilled.to_value(req.chat_message_id1)), ("chatMessageHostedContentId", distilled.to_value(req.chat_message_hosted_content_id)), ("$$select", distilled.told(req.select)), ("$$expand", distilled.told(req.expand))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { res, mode => distilled.json_body<GetRepliesHostedContentsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -2082,6 +2149,7 @@ pub fn get_replies_hosted_contents_content(req: GetRepliesHostedContentsContentR
     target.push("/$$value")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "MicrosoftGraph.GetRepliesHostedContentsContent", method: "Teamwork/GetRepliesHostedContentsContent", system: "microsoft-graph-api", attributes: [("url.template", .Str("/teamwork/deletedTeams/{deletedTeamId}/channels/{channelId}/messages/{chatMessageId}/replies/{chatMessageId1}/hostedContents/{chatMessageHostedContentId}/$$value")), ("microsoft_graph.deleted_team_id", .Str(req.deleted_team_id.clone())), ("microsoft_graph.channel_id", .Str(req.channel_id.clone())), ("microsoft_graph.chat_message_id", .Str(req.chat_message_id.clone())), ("microsoft_graph.chat_message_id1", .Str(req.chat_message_id1.clone())), ("microsoft_graph.chat_message_hosted_content_id", .Str(req.chat_message_hosted_content_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("deletedTeamId", distilled.to_value(req.deleted_team_id)), ("channelId", distilled.to_value(req.channel_id)), ("chatMessageId", distilled.to_value(req.chat_message_id)), ("chatMessageId1", distilled.to_value(req.chat_message_id1)), ("chatMessageHostedContentId", distilled.to_value(req.chat_message_hosted_content_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -2110,6 +2178,7 @@ pub fn get_replies_hosted_contents_count(req: GetRepliesHostedContentsCountReque
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "MicrosoftGraph.GetRepliesHostedContentsCount", method: "Teamwork/GetRepliesHostedContentsCount", system: "microsoft-graph-api", attributes: [("url.template", .Str("/teamwork/deletedTeams/{deletedTeamId}/channels/{channelId}/messages/{chatMessageId}/replies/{chatMessageId1}/hostedContents/$$count")), ("microsoft_graph.deleted_team_id", .Str(req.deleted_team_id.clone())), ("microsoft_graph.channel_id", .Str(req.channel_id.clone())), ("microsoft_graph.chat_message_id", .Str(req.chat_message_id.clone())), ("microsoft_graph.chat_message_id1", .Str(req.chat_message_id1.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("deletedTeamId", distilled.to_value(req.deleted_team_id)), ("channelId", distilled.to_value(req.channel_id)), ("chatMessageId", distilled.to_value(req.chat_message_id)), ("chatMessageId1", distilled.to_value(req.chat_message_id1)), ("$$search", distilled.told(req.search)), ("$$filter", distilled.told(req.filter))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -2139,6 +2208,7 @@ pub fn get_shared_with_teams(req: GetSharedWithTeamsRequest) -> GetSharedWithTea
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "MicrosoftGraph.GetSharedWithTeams", method: "Teamwork/GetSharedWithTeams", system: "microsoft-graph-api", attributes: [("url.template", .Str("/teamwork/deletedTeams/{deletedTeamId}/channels/{channelId}/sharedWithTeams/{sharedWithChannelTeamInfoId}")), ("microsoft_graph.deleted_team_id", .Str(req.deleted_team_id.clone())), ("microsoft_graph.channel_id", .Str(req.channel_id.clone())), ("microsoft_graph.shared_with_channel_team_info_id", .Str(req.shared_with_channel_team_info_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("deletedTeamId", distilled.to_value(req.deleted_team_id)), ("channelId", distilled.to_value(req.channel_id)), ("sharedWithChannelTeamInfoId", distilled.to_value(req.shared_with_channel_team_info_id)), ("$$select", distilled.told(req.select)), ("$$expand", distilled.told(req.expand))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { res, mode => distilled.json_body<GetSharedWithTeamsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -2163,6 +2233,7 @@ pub fn get_shared_with_teams_count(req: GetSharedWithTeamsCountRequest) -> ()
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "MicrosoftGraph.GetSharedWithTeamsCount", method: "Teamwork/GetSharedWithTeamsCount", system: "microsoft-graph-api", attributes: [("url.template", .Str("/teamwork/deletedTeams/{deletedTeamId}/channels/{channelId}/sharedWithTeams/$$count")), ("microsoft_graph.deleted_team_id", .Str(req.deleted_team_id.clone())), ("microsoft_graph.channel_id", .Str(req.channel_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("deletedTeamId", distilled.to_value(req.deleted_team_id)), ("channelId", distilled.to_value(req.channel_id)), ("$$search", distilled.told(req.search)), ("$$filter", distilled.told(req.filter))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -2192,6 +2263,7 @@ pub fn get_tabs(req: GetTabsRequest) -> GetTabsResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "MicrosoftGraph.GetTabs", method: "Teamwork/GetTabs", system: "microsoft-graph-api", attributes: [("url.template", .Str("/teamwork/deletedTeams/{deletedTeamId}/channels/{channelId}/tabs/{teamsTabId}")), ("microsoft_graph.deleted_team_id", .Str(req.deleted_team_id.clone())), ("microsoft_graph.channel_id", .Str(req.channel_id.clone())), ("microsoft_graph.teams_tab_id", .Str(req.teams_tab_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("deletedTeamId", distilled.to_value(req.deleted_team_id)), ("channelId", distilled.to_value(req.channel_id)), ("teamsTabId", distilled.to_value(req.teams_tab_id)), ("$$select", distilled.told(req.select)), ("$$expand", distilled.told(req.expand))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { res, mode => distilled.json_body<GetTabsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -2216,6 +2288,7 @@ pub fn get_tabs_count(req: GetTabsCountRequest) -> ()
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "MicrosoftGraph.GetTabsCount", method: "Teamwork/GetTabsCount", system: "microsoft-graph-api", attributes: [("url.template", .Str("/teamwork/deletedTeams/{deletedTeamId}/channels/{channelId}/tabs/$$count")), ("microsoft_graph.deleted_team_id", .Str(req.deleted_team_id.clone())), ("microsoft_graph.channel_id", .Str(req.channel_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("deletedTeamId", distilled.to_value(req.deleted_team_id)), ("channelId", distilled.to_value(req.channel_id)), ("$$search", distilled.told(req.search)), ("$$filter", distilled.told(req.filter))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -2246,6 +2319,7 @@ pub fn get_team(req: GetTeamRequest) -> GetTeamResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "MicrosoftGraph.GetTeam", method: "Teamwork/GetTeam", system: "microsoft-graph-api", attributes: [("url.template", .Str("/teamwork/deletedTeams/{deletedTeamId}/channels/{channelId}/sharedWithTeams/{sharedWithChannelTeamInfoId}/team")), ("microsoft_graph.deleted_team_id", .Str(req.deleted_team_id.clone())), ("microsoft_graph.channel_id", .Str(req.channel_id.clone())), ("microsoft_graph.shared_with_channel_team_info_id", .Str(req.shared_with_channel_team_info_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("deletedTeamId", distilled.to_value(req.deleted_team_id)), ("channelId", distilled.to_value(req.channel_id)), ("sharedWithChannelTeamInfoId", distilled.to_value(req.shared_with_channel_team_info_id)), ("$$select", distilled.told(req.select)), ("$$expand", distilled.told(req.expand))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { res, mode => distilled.json_body<GetTeamResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -2277,6 +2351,7 @@ pub fn get_teams_app(req: GetTeamsAppRequest) -> GetTeamsAppResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "MicrosoftGraph.GetTeamsApp", method: "Teamwork/GetTeamsApp", system: "microsoft-graph-api", attributes: [("url.template", .Str("/teamwork/deletedTeams/{deletedTeamId}/channels/{channelId}/tabs/{teamsTabId}/teamsApp")), ("microsoft_graph.deleted_team_id", .Str(req.deleted_team_id.clone())), ("microsoft_graph.channel_id", .Str(req.channel_id.clone())), ("microsoft_graph.teams_tab_id", .Str(req.teams_tab_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("deletedTeamId", distilled.to_value(req.deleted_team_id)), ("channelId", distilled.to_value(req.channel_id)), ("teamsTabId", distilled.to_value(req.teams_tab_id)), ("$$select", distilled.told(req.select)), ("$$expand", distilled.told(req.expand))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { res, mode => distilled.json_body<GetTeamsAppResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -2301,6 +2376,7 @@ pub fn get_teams_app_settings(req: GetTeamsAppSettingsRequest) -> GetTeamsAppSet
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "MicrosoftGraph.GetTeamsAppSettings", method: "Teamwork/GetTeamsAppSettings", system: "microsoft-graph-api", attributes: [("url.template", .Str("/teamwork/teamsAppSettings"))] })
+    if distilled.Telemetry.verbose() { op.tell([("$$select", distilled.told(req.select)), ("$$expand", distilled.told(req.expand))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { res, mode => distilled.json_body<GetTeamsAppSettingsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -2326,6 +2402,7 @@ pub fn get_teamwork(req: GetTeamworkRequest) -> GetTeamworkResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "MicrosoftGraph.GetTeamwork", method: "Teamwork/GetTeamwork", system: "microsoft-graph-api", attributes: [("url.template", .Str("/teamwork"))] })
+    if distilled.Telemetry.verbose() { op.tell([("$$select", distilled.told(req.select)), ("$$expand", distilled.told(req.expand))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { res, mode => distilled.json_body<GetTeamworkResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -2352,6 +2429,7 @@ pub fn get_workforce_integrations(req: GetWorkforceIntegrationsRequest) -> GetWo
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "MicrosoftGraph.GetWorkforceIntegrations", method: "Teamwork/GetWorkforceIntegrations", system: "microsoft-graph-api", attributes: [("url.template", .Str("/teamwork/workforceIntegrations/{workforceIntegrationId}")), ("microsoft_graph.workforce_integration_id", .Str(req.workforce_integration_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("workforceIntegrationId", distilled.to_value(req.workforce_integration_id)), ("$$select", distilled.told(req.select)), ("$$expand", distilled.told(req.expand))], [], ["secret"], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { res, mode => distilled.json_body<GetWorkforceIntegrationsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -2372,6 +2450,7 @@ pub fn get_workforce_integrations_count(req: GetWorkforceIntegrationsCountReques
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "MicrosoftGraph.GetWorkforceIntegrationsCount", method: "Teamwork/GetWorkforceIntegrationsCount", system: "microsoft-graph-api", attributes: [("url.template", .Str("/teamwork/workforceIntegrations/$$count"))] })
+    if distilled.Telemetry.verbose() { op.tell([("$$search", distilled.told(req.search)), ("$$filter", distilled.told(req.filter))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -2422,6 +2501,7 @@ pub fn list_all_members(req: ListAllMembersRequest) -> ListAllMembersResponse
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "")? }
     let op = described(distilled.Operation { name: "MicrosoftGraph.ListAllMembers", method: "Teamwork/ListAllMembers", system: "microsoft-graph-api", attributes: [("url.template", .Str("/teamwork/deletedTeams/{deletedTeamId}/channels/{channelId}/allMembers")), ("microsoft_graph.deleted_team_id", .Str(req.deleted_team_id.clone())), ("microsoft_graph.channel_id", .Str(req.channel_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("deletedTeamId", distilled.to_value(req.deleted_team_id)), ("channelId", distilled.to_value(req.channel_id)), ("$$top", distilled.told(req.top)), ("$$skip", distilled.told(req.skip)), ("$$search", distilled.told(req.search)), ("$$filter", distilled.told(req.filter)), ("$$count", distilled.told(req.count)), ("$$orderby", distilled.told(req.orderby)), ("$$select", distilled.told(req.select)), ("$$expand", distilled.told(req.expand)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { res, mode => distilled.json_body<ListAllMembersResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -2508,6 +2588,7 @@ pub fn list_allowed_members(req: ListAllowedMembersRequest) -> ListAllowedMember
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "")? }
     let op = described(distilled.Operation { name: "MicrosoftGraph.ListAllowedMembers", method: "Teamwork/ListAllowedMembers", system: "microsoft-graph-api", attributes: [("url.template", .Str("/teamwork/deletedTeams/{deletedTeamId}/channels/{channelId}/sharedWithTeams/{sharedWithChannelTeamInfoId}/allowedMembers")), ("microsoft_graph.deleted_team_id", .Str(req.deleted_team_id.clone())), ("microsoft_graph.channel_id", .Str(req.channel_id.clone())), ("microsoft_graph.shared_with_channel_team_info_id", .Str(req.shared_with_channel_team_info_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("deletedTeamId", distilled.to_value(req.deleted_team_id)), ("channelId", distilled.to_value(req.channel_id)), ("sharedWithChannelTeamInfoId", distilled.to_value(req.shared_with_channel_team_info_id)), ("$$top", distilled.told(req.top)), ("$$skip", distilled.told(req.skip)), ("$$search", distilled.told(req.search)), ("$$filter", distilled.told(req.filter)), ("$$count", distilled.told(req.count)), ("$$orderby", distilled.told(req.orderby)), ("$$select", distilled.told(req.select)), ("$$expand", distilled.told(req.expand)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { res, mode => distilled.json_body<ListAllowedMembersResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -2590,6 +2671,7 @@ pub fn list_channels(req: ListChannelsRequest) -> ListChannelsResponse
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "")? }
     let op = described(distilled.Operation { name: "MicrosoftGraph.ListChannels", method: "Teamwork/ListChannels", system: "microsoft-graph-api", attributes: [("url.template", .Str("/teamwork/deletedTeams/{deletedTeamId}/channels")), ("microsoft_graph.deleted_team_id", .Str(req.deleted_team_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("deletedTeamId", distilled.to_value(req.deleted_team_id)), ("$$top", distilled.told(req.top)), ("$$skip", distilled.told(req.skip)), ("$$search", distilled.told(req.search)), ("$$filter", distilled.told(req.filter)), ("$$count", distilled.told(req.count)), ("$$orderby", distilled.told(req.orderby)), ("$$select", distilled.told(req.select)), ("$$expand", distilled.told(req.expand)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { res, mode => distilled.json_body<ListChannelsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -2669,6 +2751,7 @@ pub fn list_deleted_chats(req: ListDeletedChatsRequest) -> ListDeletedChatsRespo
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "")? }
     let op = described(distilled.Operation { name: "MicrosoftGraph.ListDeletedChats", method: "Teamwork/ListDeletedChats", system: "microsoft-graph-api", attributes: [("url.template", .Str("/teamwork/deletedChats"))] })
+    if distilled.Telemetry.verbose() { op.tell([("$$top", distilled.told(req.top)), ("$$skip", distilled.told(req.skip)), ("$$search", distilled.told(req.search)), ("$$filter", distilled.told(req.filter)), ("$$count", distilled.told(req.count)), ("$$orderby", distilled.told(req.orderby)), ("$$select", distilled.told(req.select)), ("$$expand", distilled.told(req.expand)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { res, mode => distilled.json_body<ListDeletedChatsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -2748,6 +2831,7 @@ pub fn list_deleted_teams(req: ListDeletedTeamsRequest) -> ListDeletedTeamsRespo
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "")? }
     let op = described(distilled.Operation { name: "MicrosoftGraph.ListDeletedTeams", method: "Teamwork/ListDeletedTeams", system: "microsoft-graph-api", attributes: [("url.template", .Str("/teamwork/deletedTeams"))] })
+    if distilled.Telemetry.verbose() { op.tell([("$$top", distilled.told(req.top)), ("$$skip", distilled.told(req.skip)), ("$$search", distilled.told(req.search)), ("$$filter", distilled.told(req.filter)), ("$$count", distilled.told(req.count)), ("$$orderby", distilled.told(req.orderby)), ("$$select", distilled.told(req.select)), ("$$expand", distilled.told(req.expand)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { res, mode => distilled.json_body<ListDeletedTeamsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -2831,6 +2915,7 @@ pub fn list_enabled_apps(req: ListEnabledAppsRequest) -> ListEnabledAppsResponse
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "")? }
     let op = described(distilled.Operation { name: "MicrosoftGraph.ListEnabledApps", method: "Teamwork/ListEnabledApps", system: "microsoft-graph-api", attributes: [("url.template", .Str("/teamwork/deletedTeams/{deletedTeamId}/channels/{channelId}/enabledApps")), ("microsoft_graph.deleted_team_id", .Str(req.deleted_team_id.clone())), ("microsoft_graph.channel_id", .Str(req.channel_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("deletedTeamId", distilled.to_value(req.deleted_team_id)), ("channelId", distilled.to_value(req.channel_id)), ("$$top", distilled.told(req.top)), ("$$skip", distilled.told(req.skip)), ("$$search", distilled.told(req.search)), ("$$filter", distilled.told(req.filter)), ("$$count", distilled.told(req.count)), ("$$orderby", distilled.told(req.orderby)), ("$$select", distilled.told(req.select)), ("$$expand", distilled.told(req.expand)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { res, mode => distilled.json_body<ListEnabledAppsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -2917,6 +3002,7 @@ pub fn list_hosted_contents(req: ListHostedContentsRequest) -> ListHostedContent
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "")? }
     let op = described(distilled.Operation { name: "MicrosoftGraph.ListHostedContents", method: "Teamwork/ListHostedContents", system: "microsoft-graph-api", attributes: [("url.template", .Str("/teamwork/deletedTeams/{deletedTeamId}/channels/{channelId}/messages/{chatMessageId}/hostedContents")), ("microsoft_graph.deleted_team_id", .Str(req.deleted_team_id.clone())), ("microsoft_graph.channel_id", .Str(req.channel_id.clone())), ("microsoft_graph.chat_message_id", .Str(req.chat_message_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("deletedTeamId", distilled.to_value(req.deleted_team_id)), ("channelId", distilled.to_value(req.channel_id)), ("chatMessageId", distilled.to_value(req.chat_message_id)), ("$$top", distilled.told(req.top)), ("$$skip", distilled.told(req.skip)), ("$$search", distilled.told(req.search)), ("$$filter", distilled.told(req.filter)), ("$$count", distilled.told(req.count)), ("$$orderby", distilled.told(req.orderby)), ("$$select", distilled.told(req.select)), ("$$expand", distilled.told(req.expand)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { res, mode => distilled.json_body<ListHostedContentsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -3000,6 +3086,7 @@ pub fn list_members(req: ListMembersRequest) -> ListMembersResponse
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "")? }
     let op = described(distilled.Operation { name: "MicrosoftGraph.ListMembers", method: "Teamwork/ListMembers", system: "microsoft-graph-api", attributes: [("url.template", .Str("/teamwork/deletedTeams/{deletedTeamId}/channels/{channelId}/members")), ("microsoft_graph.deleted_team_id", .Str(req.deleted_team_id.clone())), ("microsoft_graph.channel_id", .Str(req.channel_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("deletedTeamId", distilled.to_value(req.deleted_team_id)), ("channelId", distilled.to_value(req.channel_id)), ("$$top", distilled.told(req.top)), ("$$skip", distilled.told(req.skip)), ("$$search", distilled.told(req.search)), ("$$filter", distilled.told(req.filter)), ("$$count", distilled.told(req.count)), ("$$orderby", distilled.told(req.orderby)), ("$$select", distilled.told(req.select)), ("$$expand", distilled.told(req.expand)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { res, mode => distilled.json_body<ListMembersResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -3084,6 +3171,7 @@ pub fn list_messages(req: ListMessagesRequest) -> ListMessagesResponse
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "")? }
     let op = described(distilled.Operation { name: "MicrosoftGraph.ListMessages", method: "Teamwork/ListMessages", system: "microsoft-graph-api", attributes: [("url.template", .Str("/teamwork/deletedTeams/{deletedTeamId}/channels/{channelId}/messages")), ("microsoft_graph.deleted_team_id", .Str(req.deleted_team_id.clone())), ("microsoft_graph.channel_id", .Str(req.channel_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("deletedTeamId", distilled.to_value(req.deleted_team_id)), ("channelId", distilled.to_value(req.channel_id)), ("$$top", distilled.told(req.top)), ("$$skip", distilled.told(req.skip)), ("$$search", distilled.told(req.search)), ("$$filter", distilled.told(req.filter)), ("$$count", distilled.told(req.count)), ("$$orderby", distilled.told(req.orderby)), ("$$select", distilled.told(req.select)), ("$$expand", distilled.told(req.expand)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { res, mode => distilled.json_body<ListMessagesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -3170,6 +3258,7 @@ pub fn list_replies(req: ListRepliesRequest) -> ListRepliesResponse
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "")? }
     let op = described(distilled.Operation { name: "MicrosoftGraph.ListReplies", method: "Teamwork/ListReplies", system: "microsoft-graph-api", attributes: [("url.template", .Str("/teamwork/deletedTeams/{deletedTeamId}/channels/{channelId}/messages/{chatMessageId}/replies")), ("microsoft_graph.deleted_team_id", .Str(req.deleted_team_id.clone())), ("microsoft_graph.channel_id", .Str(req.channel_id.clone())), ("microsoft_graph.chat_message_id", .Str(req.chat_message_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("deletedTeamId", distilled.to_value(req.deleted_team_id)), ("channelId", distilled.to_value(req.channel_id)), ("chatMessageId", distilled.to_value(req.chat_message_id)), ("$$top", distilled.told(req.top)), ("$$skip", distilled.told(req.skip)), ("$$search", distilled.told(req.search)), ("$$filter", distilled.told(req.filter)), ("$$count", distilled.told(req.count)), ("$$orderby", distilled.told(req.orderby)), ("$$select", distilled.told(req.select)), ("$$expand", distilled.told(req.expand)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { res, mode => distilled.json_body<ListRepliesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -3258,6 +3347,7 @@ pub fn list_replies_hosted_contents(req: ListRepliesHostedContentsRequest) -> Li
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "")? }
     let op = described(distilled.Operation { name: "MicrosoftGraph.ListRepliesHostedContents", method: "Teamwork/ListRepliesHostedContents", system: "microsoft-graph-api", attributes: [("url.template", .Str("/teamwork/deletedTeams/{deletedTeamId}/channels/{channelId}/messages/{chatMessageId}/replies/{chatMessageId1}/hostedContents")), ("microsoft_graph.deleted_team_id", .Str(req.deleted_team_id.clone())), ("microsoft_graph.channel_id", .Str(req.channel_id.clone())), ("microsoft_graph.chat_message_id", .Str(req.chat_message_id.clone())), ("microsoft_graph.chat_message_id1", .Str(req.chat_message_id1.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("deletedTeamId", distilled.to_value(req.deleted_team_id)), ("channelId", distilled.to_value(req.channel_id)), ("chatMessageId", distilled.to_value(req.chat_message_id)), ("chatMessageId1", distilled.to_value(req.chat_message_id1)), ("$$top", distilled.told(req.top)), ("$$skip", distilled.told(req.skip)), ("$$search", distilled.told(req.search)), ("$$filter", distilled.told(req.filter)), ("$$count", distilled.told(req.count)), ("$$orderby", distilled.told(req.orderby)), ("$$select", distilled.told(req.select)), ("$$expand", distilled.told(req.expand)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { res, mode => distilled.json_body<ListRepliesHostedContentsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -3341,6 +3431,7 @@ pub fn list_shared_with_teams(req: ListSharedWithTeamsRequest) -> ListSharedWith
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "")? }
     let op = described(distilled.Operation { name: "MicrosoftGraph.ListSharedWithTeams", method: "Teamwork/ListSharedWithTeams", system: "microsoft-graph-api", attributes: [("url.template", .Str("/teamwork/deletedTeams/{deletedTeamId}/channels/{channelId}/sharedWithTeams")), ("microsoft_graph.deleted_team_id", .Str(req.deleted_team_id.clone())), ("microsoft_graph.channel_id", .Str(req.channel_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("deletedTeamId", distilled.to_value(req.deleted_team_id)), ("channelId", distilled.to_value(req.channel_id)), ("$$top", distilled.told(req.top)), ("$$skip", distilled.told(req.skip)), ("$$search", distilled.told(req.search)), ("$$filter", distilled.told(req.filter)), ("$$count", distilled.told(req.count)), ("$$orderby", distilled.told(req.orderby)), ("$$select", distilled.told(req.select)), ("$$expand", distilled.told(req.expand)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { res, mode => distilled.json_body<ListSharedWithTeamsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -3424,6 +3515,7 @@ pub fn list_tabs(req: ListTabsRequest) -> ListTabsResponse
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "")? }
     let op = described(distilled.Operation { name: "MicrosoftGraph.ListTabs", method: "Teamwork/ListTabs", system: "microsoft-graph-api", attributes: [("url.template", .Str("/teamwork/deletedTeams/{deletedTeamId}/channels/{channelId}/tabs")), ("microsoft_graph.deleted_team_id", .Str(req.deleted_team_id.clone())), ("microsoft_graph.channel_id", .Str(req.channel_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("deletedTeamId", distilled.to_value(req.deleted_team_id)), ("channelId", distilled.to_value(req.channel_id)), ("$$top", distilled.told(req.top)), ("$$skip", distilled.told(req.skip)), ("$$search", distilled.told(req.search)), ("$$filter", distilled.told(req.filter)), ("$$count", distilled.told(req.count)), ("$$orderby", distilled.told(req.orderby)), ("$$select", distilled.told(req.select)), ("$$expand", distilled.told(req.expand)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { res, mode => distilled.json_body<ListTabsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -3503,6 +3595,7 @@ pub fn list_workforce_integrations(req: ListWorkforceIntegrationsRequest) -> Lis
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "")? }
     let op = described(distilled.Operation { name: "MicrosoftGraph.ListWorkforceIntegrations", method: "Teamwork/ListWorkforceIntegrations", system: "microsoft-graph-api", attributes: [("url.template", .Str("/teamwork/workforceIntegrations"))] })
+    if distilled.Telemetry.verbose() { op.tell([("$$top", distilled.told(req.top)), ("$$skip", distilled.told(req.skip)), ("$$search", distilled.told(req.search)), ("$$filter", distilled.told(req.filter)), ("$$count", distilled.told(req.count)), ("$$orderby", distilled.told(req.orderby)), ("$$select", distilled.told(req.select)), ("$$expand", distilled.told(req.expand)), ("nextLink", distilled.told(req.next_link))], [], ["secret"], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { res, mode => distilled.json_body<ListWorkforceIntegrationsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -3559,6 +3652,7 @@ pub fn provision_email(req: ProvisionEmailRequest) -> Option<ProvisionChannelEma
     target.push("/provisionEmail")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "MicrosoftGraph.ProvisionEmail", method: "Teamwork/ProvisionEmail", system: "microsoft-graph-api", attributes: [("url.template", .Str("/teamwork/deletedTeams/{deletedTeamId}/channels/{channelId}/provisionEmail")), ("microsoft_graph.deleted_team_id", .Str(req.deleted_team_id.clone())), ("microsoft_graph.channel_id", .Str(req.channel_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("deletedTeamId", distilled.to_value(req.deleted_team_id)), ("channelId", distilled.to_value(req.channel_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { res, mode => distilled.json_body<Option<ProvisionChannelEmailResult>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -3585,6 +3679,7 @@ pub fn remove(req: RemoveRequest) -> RemoveResponse
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "")? }
     let op = described(distilled.Operation { name: "MicrosoftGraph.Remove", method: "Teamwork/Remove", system: "microsoft-graph-api", attributes: [("url.template", .Str("/teamwork/deletedTeams/{deletedTeamId}/channels/{channelId}/members/remove")), ("microsoft_graph.deleted_team_id", .Str(req.deleted_team_id.clone())), ("microsoft_graph.channel_id", .Str(req.channel_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("deletedTeamId", distilled.to_value(req.deleted_team_id)), ("channelId", distilled.to_value(req.channel_id)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { res, mode => distilled.json_body<RemoveResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -3645,6 +3740,7 @@ pub fn remove_all_member(req: RemoveAllMemberRequest) -> RemoveAllMemberResponse
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "")? }
     let op = described(distilled.Operation { name: "MicrosoftGraph.RemoveAllMember", method: "Teamwork/RemoveAllMember", system: "microsoft-graph-api", attributes: [("url.template", .Str("/teamwork/deletedTeams/{deletedTeamId}/channels/{channelId}/allMembers/remove")), ("microsoft_graph.deleted_team_id", .Str(req.deleted_team_id.clone())), ("microsoft_graph.channel_id", .Str(req.channel_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("deletedTeamId", distilled.to_value(req.deleted_team_id)), ("channelId", distilled.to_value(req.channel_id)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { res, mode => distilled.json_body<RemoveAllMemberResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -3699,6 +3795,7 @@ pub fn remove_email(req: RemoveEmailRequest) -> ()
     target.push("/removeEmail")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "MicrosoftGraph.RemoveEmail", method: "Teamwork/RemoveEmail", system: "microsoft-graph-api", attributes: [("url.template", .Str("/teamwork/deletedTeams/{deletedTeamId}/channels/{channelId}/removeEmail")), ("microsoft_graph.deleted_team_id", .Str(req.deleted_team_id.clone())), ("microsoft_graph.channel_id", .Str(req.channel_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("deletedTeamId", distilled.to_value(req.deleted_team_id)), ("channelId", distilled.to_value(req.channel_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -3759,6 +3856,7 @@ pub fn replies_delta(req: RepliesDeltaRequest) -> RepliesDeltaResponse
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "")? }
     let op = described(distilled.Operation { name: "MicrosoftGraph.RepliesDelta", method: "Teamwork/RepliesDelta", system: "microsoft-graph-api", attributes: [("url.template", .Str("/teamwork/deletedTeams/{deletedTeamId}/channels/{channelId}/messages/{chatMessageId}/replies/delta()")), ("microsoft_graph.deleted_team_id", .Str(req.deleted_team_id.clone())), ("microsoft_graph.channel_id", .Str(req.channel_id.clone())), ("microsoft_graph.chat_message_id", .Str(req.chat_message_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("deletedTeamId", distilled.to_value(req.deleted_team_id)), ("channelId", distilled.to_value(req.channel_id)), ("chatMessageId", distilled.to_value(req.chat_message_id)), ("$$top", distilled.told(req.top)), ("$$skip", distilled.told(req.skip)), ("$$search", distilled.told(req.search)), ("$$filter", distilled.told(req.filter)), ("$$count", distilled.told(req.count)), ("$$select", distilled.told(req.select)), ("$$orderby", distilled.told(req.orderby)), ("$$expand", distilled.told(req.expand)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { res, mode => distilled.json_body<RepliesDeltaResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -3821,6 +3919,7 @@ pub fn replies_reply_with_quote(req: RepliesReplyWithQuoteRequest) -> Option<Cha
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "MicrosoftGraph.RepliesReplyWithQuote", method: "Teamwork/RepliesReplyWithQuote", system: "microsoft-graph-api", attributes: [("url.template", .Str("/teamwork/deletedTeams/{deletedTeamId}/channels/{channelId}/messages/{chatMessageId}/replies/replyWithQuote")), ("microsoft_graph.deleted_team_id", .Str(req.deleted_team_id.clone())), ("microsoft_graph.channel_id", .Str(req.channel_id.clone())), ("microsoft_graph.chat_message_id", .Str(req.chat_message_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("deletedTeamId", distilled.to_value(req.deleted_team_id)), ("channelId", distilled.to_value(req.channel_id)), ("chatMessageId", distilled.to_value(req.chat_message_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { res, mode => distilled.json_body<Option<ChatMessage>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -3847,6 +3946,7 @@ pub fn reply_with_quote(req: ReplyWithQuoteRequest) -> Option<ChatMessage>
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "MicrosoftGraph.ReplyWithQuote", method: "Teamwork/ReplyWithQuote", system: "microsoft-graph-api", attributes: [("url.template", .Str("/teamwork/deletedTeams/{deletedTeamId}/channels/{channelId}/messages/replyWithQuote")), ("microsoft_graph.deleted_team_id", .Str(req.deleted_team_id.clone())), ("microsoft_graph.channel_id", .Str(req.channel_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("deletedTeamId", distilled.to_value(req.deleted_team_id)), ("channelId", distilled.to_value(req.channel_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { res, mode => distilled.json_body<Option<ChatMessage>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -3875,6 +3975,7 @@ pub fn send_activity_notification_to_recipients(req: SendActivityNotificationToR
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "MicrosoftGraph.SendActivityNotificationToRecipients", method: "Teamwork/SendActivityNotificationToRecipients", system: "microsoft-graph-api", attributes: [("url.template", .Str("/teamwork/sendActivityNotificationToRecipients"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -3903,6 +4004,7 @@ pub fn set_chat_message_reaction(req: SetChatMessageReactionRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "MicrosoftGraph.SetChatMessageReaction", method: "Teamwork/SetChatMessageReaction", system: "microsoft-graph-api", attributes: [("url.template", .Str("/teamwork/deletedTeams/{deletedTeamId}/channels/{channelId}/messages/{chatMessageId}/replies/{chatMessageId1}/setReaction")), ("microsoft_graph.deleted_team_id", .Str(req.deleted_team_id.clone())), ("microsoft_graph.channel_id", .Str(req.channel_id.clone())), ("microsoft_graph.chat_message_id", .Str(req.chat_message_id.clone())), ("microsoft_graph.chat_message_id1", .Str(req.chat_message_id1.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("deletedTeamId", distilled.to_value(req.deleted_team_id)), ("channelId", distilled.to_value(req.channel_id)), ("chatMessageId", distilled.to_value(req.chat_message_id)), ("chatMessageId1", distilled.to_value(req.chat_message_id1))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -3929,6 +4031,7 @@ pub fn set_reaction(req: SetReactionRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "MicrosoftGraph.SetReaction", method: "Teamwork/SetReaction", system: "microsoft-graph-api", attributes: [("url.template", .Str("/teamwork/deletedTeams/{deletedTeamId}/channels/{channelId}/messages/{chatMessageId}/setReaction")), ("microsoft_graph.deleted_team_id", .Str(req.deleted_team_id.clone())), ("microsoft_graph.channel_id", .Str(req.channel_id.clone())), ("microsoft_graph.chat_message_id", .Str(req.chat_message_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("deletedTeamId", distilled.to_value(req.deleted_team_id)), ("channelId", distilled.to_value(req.channel_id)), ("chatMessageId", distilled.to_value(req.chat_message_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -3959,6 +4062,7 @@ pub fn start_migration(req: StartMigrationRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "MicrosoftGraph.StartMigration", method: "Teamwork/StartMigration", system: "microsoft-graph-api", attributes: [("url.template", .Str("/teamwork/deletedTeams/{deletedTeamId}/channels/{channelId}/startMigration")), ("microsoft_graph.deleted_team_id", .Str(req.deleted_team_id.clone())), ("microsoft_graph.channel_id", .Str(req.channel_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("deletedTeamId", distilled.to_value(req.deleted_team_id)), ("channelId", distilled.to_value(req.channel_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -3980,6 +4084,7 @@ pub fn unarchive(req: UnarchiveRequest) -> ()
     target.push("/unarchive")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "MicrosoftGraph.Unarchive", method: "Teamwork/Unarchive", system: "microsoft-graph-api", attributes: [("url.template", .Str("/teamwork/deletedTeams/{deletedTeamId}/channels/{channelId}/unarchive")), ("microsoft_graph.deleted_team_id", .Str(req.deleted_team_id.clone())), ("microsoft_graph.channel_id", .Str(req.channel_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("deletedTeamId", distilled.to_value(req.deleted_team_id)), ("channelId", distilled.to_value(req.channel_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -4006,6 +4111,7 @@ pub fn unset_reaction(req: UnsetReactionRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "MicrosoftGraph.UnsetReaction", method: "Teamwork/UnsetReaction", system: "microsoft-graph-api", attributes: [("url.template", .Str("/teamwork/deletedTeams/{deletedTeamId}/channels/{channelId}/messages/{chatMessageId}/unsetReaction")), ("microsoft_graph.deleted_team_id", .Str(req.deleted_team_id.clone())), ("microsoft_graph.channel_id", .Str(req.channel_id.clone())), ("microsoft_graph.chat_message_id", .Str(req.chat_message_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("deletedTeamId", distilled.to_value(req.deleted_team_id)), ("channelId", distilled.to_value(req.channel_id)), ("chatMessageId", distilled.to_value(req.chat_message_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -4035,6 +4141,7 @@ pub fn update_all_members(req: UpdateAllMembersRequest) -> UpdateAllMembersRespo
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "MicrosoftGraph.UpdateAllMembers", method: "Teamwork/UpdateAllMembers", system: "microsoft-graph-api", attributes: [("url.template", .Str("/teamwork/deletedTeams/{deletedTeamId}/channels/{channelId}/allMembers/{conversationMemberId}")), ("microsoft_graph.deleted_team_id", .Str(req.deleted_team_id.clone())), ("microsoft_graph.channel_id", .Str(req.channel_id.clone())), ("microsoft_graph.conversation_member_id", .Str(req.conversation_member_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("deletedTeamId", distilled.to_value(req.deleted_team_id)), ("channelId", distilled.to_value(req.channel_id)), ("conversationMemberId", distilled.to_value(req.conversation_member_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { res, mode => distilled.json_body<UpdateAllMembersResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -4072,6 +4179,7 @@ pub fn update_channels(req: UpdateChannelsRequest) -> UpdateChannelsResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "MicrosoftGraph.UpdateChannels", method: "Teamwork/UpdateChannels", system: "microsoft-graph-api", attributes: [("url.template", .Str("/teamwork/deletedTeams/{deletedTeamId}/channels/{channelId}")), ("microsoft_graph.deleted_team_id", .Str(req.deleted_team_id.clone())), ("microsoft_graph.channel_id", .Str(req.channel_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("deletedTeamId", distilled.to_value(req.deleted_team_id)), ("channelId", distilled.to_value(req.channel_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { res, mode => distilled.json_body<UpdateChannelsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -4094,6 +4202,7 @@ pub fn update_deleted_chats(req: UpdateDeletedChatsRequest) -> UpdateDeletedChat
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "MicrosoftGraph.UpdateDeletedChats", method: "Teamwork/UpdateDeletedChats", system: "microsoft-graph-api", attributes: [("url.template", .Str("/teamwork/deletedChats/{deletedChatId}")), ("microsoft_graph.deleted_chat_id", .Str(req.deleted_chat_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("deletedChatId", distilled.to_value(req.deleted_chat_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { res, mode => distilled.json_body<UpdateDeletedChatsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -4116,6 +4225,7 @@ pub fn update_deleted_teams(req: UpdateDeletedTeamsRequest) -> UpdateDeletedTeam
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "MicrosoftGraph.UpdateDeletedTeams", method: "Teamwork/UpdateDeletedTeams", system: "microsoft-graph-api", attributes: [("url.template", .Str("/teamwork/deletedTeams/{deletedTeamId}")), ("microsoft_graph.deleted_team_id", .Str(req.deleted_team_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("deletedTeamId", distilled.to_value(req.deleted_team_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { res, mode => distilled.json_body<UpdateDeletedTeamsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -4135,6 +4245,7 @@ pub fn update_files_folder_content(req: UpdateFilesFolderContentRequest) -> Upda
     target.push("/filesFolder/content")
     let call = distilled.Call { method: http.Method.Put, target }
     let op = described(distilled.Operation { name: "MicrosoftGraph.UpdateFilesFolderContent", method: "Teamwork/UpdateFilesFolderContent", system: "microsoft-graph-api", attributes: [("url.template", .Str("/teamwork/deletedTeams/{deletedTeamId}/channels/{channelId}/filesFolder/content")), ("microsoft_graph.deleted_team_id", .Str(req.deleted_team_id.clone())), ("microsoft_graph.channel_id", .Str(req.channel_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("deletedTeamId", distilled.to_value(req.deleted_team_id)), ("channelId", distilled.to_value(req.channel_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { res, mode => distilled.json_body<UpdateFilesFolderContentResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -4165,6 +4276,7 @@ pub fn update_hosted_contents(req: UpdateHostedContentsRequest) -> UpdateHostedC
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "MicrosoftGraph.UpdateHostedContents", method: "Teamwork/UpdateHostedContents", system: "microsoft-graph-api", attributes: [("url.template", .Str("/teamwork/deletedTeams/{deletedTeamId}/channels/{channelId}/messages/{chatMessageId}/hostedContents/{chatMessageHostedContentId}")), ("microsoft_graph.deleted_team_id", .Str(req.deleted_team_id.clone())), ("microsoft_graph.channel_id", .Str(req.channel_id.clone())), ("microsoft_graph.chat_message_id", .Str(req.chat_message_id.clone())), ("microsoft_graph.chat_message_hosted_content_id", .Str(req.chat_message_hosted_content_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("deletedTeamId", distilled.to_value(req.deleted_team_id)), ("channelId", distilled.to_value(req.channel_id)), ("chatMessageId", distilled.to_value(req.chat_message_id)), ("chatMessageHostedContentId", distilled.to_value(req.chat_message_hosted_content_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { res, mode => distilled.json_body<UpdateHostedContentsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -4188,6 +4300,7 @@ pub fn update_hosted_contents_content(req: UpdateHostedContentsContentRequest) -
     target.push("/$$value")
     let call = distilled.Call { method: http.Method.Put, target }
     let op = described(distilled.Operation { name: "MicrosoftGraph.UpdateHostedContentsContent", method: "Teamwork/UpdateHostedContentsContent", system: "microsoft-graph-api", attributes: [("url.template", .Str("/teamwork/deletedTeams/{deletedTeamId}/channels/{channelId}/messages/{chatMessageId}/hostedContents/{chatMessageHostedContentId}/$$value")), ("microsoft_graph.deleted_team_id", .Str(req.deleted_team_id.clone())), ("microsoft_graph.channel_id", .Str(req.channel_id.clone())), ("microsoft_graph.chat_message_id", .Str(req.chat_message_id.clone())), ("microsoft_graph.chat_message_hosted_content_id", .Str(req.chat_message_hosted_content_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("deletedTeamId", distilled.to_value(req.deleted_team_id)), ("channelId", distilled.to_value(req.channel_id)), ("chatMessageId", distilled.to_value(req.chat_message_id)), ("chatMessageHostedContentId", distilled.to_value(req.chat_message_hosted_content_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -4217,6 +4330,7 @@ pub fn update_members(req: UpdateMembersRequest) -> UpdateMembersResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "MicrosoftGraph.UpdateMembers", method: "Teamwork/UpdateMembers", system: "microsoft-graph-api", attributes: [("url.template", .Str("/teamwork/deletedTeams/{deletedTeamId}/channels/{channelId}/members/{conversationMemberId}")), ("microsoft_graph.deleted_team_id", .Str(req.deleted_team_id.clone())), ("microsoft_graph.channel_id", .Str(req.channel_id.clone())), ("microsoft_graph.conversation_member_id", .Str(req.conversation_member_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("deletedTeamId", distilled.to_value(req.deleted_team_id)), ("channelId", distilled.to_value(req.channel_id)), ("conversationMemberId", distilled.to_value(req.conversation_member_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { res, mode => distilled.json_body<UpdateMembersResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -4265,6 +4379,7 @@ pub fn update_messages(req: UpdateMessagesRequest) -> UpdateMessagesResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "MicrosoftGraph.UpdateMessages", method: "Teamwork/UpdateMessages", system: "microsoft-graph-api", attributes: [("url.template", .Str("/teamwork/deletedTeams/{deletedTeamId}/channels/{channelId}/messages/{chatMessageId}")), ("microsoft_graph.deleted_team_id", .Str(req.deleted_team_id.clone())), ("microsoft_graph.channel_id", .Str(req.channel_id.clone())), ("microsoft_graph.chat_message_id", .Str(req.chat_message_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("deletedTeamId", distilled.to_value(req.deleted_team_id)), ("channelId", distilled.to_value(req.channel_id)), ("chatMessageId", distilled.to_value(req.chat_message_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { res, mode => distilled.json_body<UpdateMessagesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -4315,6 +4430,7 @@ pub fn update_replies(req: UpdateRepliesRequest) -> UpdateRepliesResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "MicrosoftGraph.UpdateReplies", method: "Teamwork/UpdateReplies", system: "microsoft-graph-api", attributes: [("url.template", .Str("/teamwork/deletedTeams/{deletedTeamId}/channels/{channelId}/messages/{chatMessageId}/replies/{chatMessageId1}")), ("microsoft_graph.deleted_team_id", .Str(req.deleted_team_id.clone())), ("microsoft_graph.channel_id", .Str(req.channel_id.clone())), ("microsoft_graph.chat_message_id", .Str(req.chat_message_id.clone())), ("microsoft_graph.chat_message_id1", .Str(req.chat_message_id1.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("deletedTeamId", distilled.to_value(req.deleted_team_id)), ("channelId", distilled.to_value(req.channel_id)), ("chatMessageId", distilled.to_value(req.chat_message_id)), ("chatMessageId1", distilled.to_value(req.chat_message_id1))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { res, mode => distilled.json_body<UpdateRepliesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -4347,6 +4463,7 @@ pub fn update_replies_hosted_contents(req: UpdateRepliesHostedContentsRequest) -
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "MicrosoftGraph.UpdateRepliesHostedContents", method: "Teamwork/UpdateRepliesHostedContents", system: "microsoft-graph-api", attributes: [("url.template", .Str("/teamwork/deletedTeams/{deletedTeamId}/channels/{channelId}/messages/{chatMessageId}/replies/{chatMessageId1}/hostedContents/{chatMessageHostedContentId}")), ("microsoft_graph.deleted_team_id", .Str(req.deleted_team_id.clone())), ("microsoft_graph.channel_id", .Str(req.channel_id.clone())), ("microsoft_graph.chat_message_id", .Str(req.chat_message_id.clone())), ("microsoft_graph.chat_message_id1", .Str(req.chat_message_id1.clone())), ("microsoft_graph.chat_message_hosted_content_id", .Str(req.chat_message_hosted_content_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("deletedTeamId", distilled.to_value(req.deleted_team_id)), ("channelId", distilled.to_value(req.channel_id)), ("chatMessageId", distilled.to_value(req.chat_message_id)), ("chatMessageId1", distilled.to_value(req.chat_message_id1)), ("chatMessageHostedContentId", distilled.to_value(req.chat_message_hosted_content_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { res, mode => distilled.json_body<UpdateRepliesHostedContentsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -4372,6 +4489,7 @@ pub fn update_replies_hosted_contents_content(req: UpdateRepliesHostedContentsCo
     target.push("/$$value")
     let call = distilled.Call { method: http.Method.Put, target }
     let op = described(distilled.Operation { name: "MicrosoftGraph.UpdateRepliesHostedContentsContent", method: "Teamwork/UpdateRepliesHostedContentsContent", system: "microsoft-graph-api", attributes: [("url.template", .Str("/teamwork/deletedTeams/{deletedTeamId}/channels/{channelId}/messages/{chatMessageId}/replies/{chatMessageId1}/hostedContents/{chatMessageHostedContentId}/$$value")), ("microsoft_graph.deleted_team_id", .Str(req.deleted_team_id.clone())), ("microsoft_graph.channel_id", .Str(req.channel_id.clone())), ("microsoft_graph.chat_message_id", .Str(req.chat_message_id.clone())), ("microsoft_graph.chat_message_id1", .Str(req.chat_message_id1.clone())), ("microsoft_graph.chat_message_hosted_content_id", .Str(req.chat_message_hosted_content_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("deletedTeamId", distilled.to_value(req.deleted_team_id)), ("channelId", distilled.to_value(req.channel_id)), ("chatMessageId", distilled.to_value(req.chat_message_id)), ("chatMessageId1", distilled.to_value(req.chat_message_id1)), ("chatMessageHostedContentId", distilled.to_value(req.chat_message_hosted_content_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -4401,6 +4519,7 @@ pub fn update_shared_with_teams(req: UpdateSharedWithTeamsRequest) -> UpdateShar
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "MicrosoftGraph.UpdateSharedWithTeams", method: "Teamwork/UpdateSharedWithTeams", system: "microsoft-graph-api", attributes: [("url.template", .Str("/teamwork/deletedTeams/{deletedTeamId}/channels/{channelId}/sharedWithTeams/{sharedWithChannelTeamInfoId}")), ("microsoft_graph.deleted_team_id", .Str(req.deleted_team_id.clone())), ("microsoft_graph.channel_id", .Str(req.channel_id.clone())), ("microsoft_graph.shared_with_channel_team_info_id", .Str(req.shared_with_channel_team_info_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("deletedTeamId", distilled.to_value(req.deleted_team_id)), ("channelId", distilled.to_value(req.channel_id)), ("sharedWithChannelTeamInfoId", distilled.to_value(req.shared_with_channel_team_info_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { res, mode => distilled.json_body<UpdateSharedWithTeamsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -4430,6 +4549,7 @@ pub fn update_tabs(req: UpdateTabsRequest) -> UpdateTabsResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "MicrosoftGraph.UpdateTabs", method: "Teamwork/UpdateTabs", system: "microsoft-graph-api", attributes: [("url.template", .Str("/teamwork/deletedTeams/{deletedTeamId}/channels/{channelId}/tabs/{teamsTabId}")), ("microsoft_graph.deleted_team_id", .Str(req.deleted_team_id.clone())), ("microsoft_graph.channel_id", .Str(req.channel_id.clone())), ("microsoft_graph.teams_tab_id", .Str(req.teams_tab_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("deletedTeamId", distilled.to_value(req.deleted_team_id)), ("channelId", distilled.to_value(req.channel_id)), ("teamsTabId", distilled.to_value(req.teams_tab_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { res, mode => distilled.json_body<UpdateTabsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -4454,6 +4574,7 @@ pub fn update_teams_app_settings(req: UpdateTeamsAppSettingsRequest) -> UpdateTe
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "MicrosoftGraph.UpdateTeamsAppSettings", method: "Teamwork/UpdateTeamsAppSettings", system: "microsoft-graph-api", attributes: [("url.template", .Str("/teamwork/teamsAppSettings"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { res, mode => distilled.json_body<UpdateTeamsAppSettingsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -4477,6 +4598,7 @@ pub fn update_teamwork(req: UpdateTeamworkRequest) -> UpdateTeamworkResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "MicrosoftGraph.UpdateTeamwork", method: "Teamwork/UpdateTeamwork", system: "microsoft-graph-api", attributes: [("url.template", .Str("/teamwork"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { res, mode => distilled.json_body<UpdateTeamworkResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -4507,6 +4629,7 @@ pub fn update_workforce_integrations(req: UpdateWorkforceIntegrationsRequest) ->
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "MicrosoftGraph.UpdateWorkforceIntegrations", method: "Teamwork/UpdateWorkforceIntegrations", system: "microsoft-graph-api", attributes: [("url.template", .Str("/teamwork/workforceIntegrations/{workforceIntegrationId}")), ("microsoft_graph.workforce_integration_id", .Str(req.workforce_integration_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("workforceIntegrationId", distilled.to_value(req.workforce_integration_id))], ["secret"], ["secret"], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { res, mode => distilled.json_body<UpdateWorkforceIntegrationsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)

@@ -37,6 +37,7 @@ pub fn cancel_trained_model(req: CancelTrainedModelRequest) -> ()
     }
     let call = distilled.Call { method: http.Method.Patch, target, accept: "" }
     let op = described(distilled.Operation { name: "CleanRoomsML.CancelTrainedModel", method: "CleanRoomsML/CancelTrainedModel", system: "aws-api", attributes: [("url.template", .Str("/memberships/{membershipIdentifier}/trained-models/{trainedModelArn}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("membershipIdentifier", distilled.to_value(req.membership_identifier)), ("trainedModelArn", distilled.to_value(req.trained_model_arn)), ("versionIdentifier", distilled.told(req.version_identifier))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cancel_trained_model_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -76,6 +77,7 @@ pub fn cancel_trained_model_inference_job(req: CancelTrainedModelInferenceJobReq
     distilled.push_label(mut target, "trainedModelInferenceJobArn", req.trained_model_inference_job_arn)?
     let call = distilled.Call { method: http.Method.Patch, target, accept: "" }
     let op = described(distilled.Operation { name: "CleanRoomsML.CancelTrainedModelInferenceJob", method: "CleanRoomsML/CancelTrainedModelInferenceJob", system: "aws-api", attributes: [("url.template", .Str("/memberships/{membershipIdentifier}/trained-model-inference-jobs/{trainedModelInferenceJobArn}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("membershipIdentifier", distilled.to_value(req.membership_identifier)), ("trainedModelInferenceJobArn", distilled.to_value(req.trained_model_inference_job_arn))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cancel_trained_model_inference_job_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -129,6 +131,7 @@ pub fn create_audience_model(req: CreateAudienceModelRequest) -> CreateAudienceM
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "CleanRoomsML.CreateAudienceModel", method: "CleanRoomsML/CreateAudienceModel", system: "aws-api", attributes: [("url.template", .Str("/audience-model"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_audience_model_match(f) }, { res, mode => distilled.json_body<CreateAudienceModelResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -182,6 +185,7 @@ pub fn create_configured_audience_model(req: CreateConfiguredAudienceModelReques
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "CleanRoomsML.CreateConfiguredAudienceModel", method: "CleanRoomsML/CreateConfiguredAudienceModel", system: "aws-api", attributes: [("url.template", .Str("/configured-audience-model"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_configured_audience_model_match(f) }, { res, mode => distilled.json_body<CreateConfiguredAudienceModelResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -231,6 +235,7 @@ pub fn create_configured_model_algorithm(req: CreateConfiguredModelAlgorithmRequ
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "CleanRoomsML.CreateConfiguredModelAlgorithm", method: "CleanRoomsML/CreateConfiguredModelAlgorithm", system: "aws-api", attributes: [("url.template", .Str("/configured-model-algorithms"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_configured_model_algorithm_match(f) }, { res, mode => distilled.json_body<CreateConfiguredModelAlgorithmResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -282,6 +287,7 @@ pub fn create_configured_model_algorithm_association(req: CreateConfiguredModelA
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "CleanRoomsML.CreateConfiguredModelAlgorithmAssociation", method: "CleanRoomsML/CreateConfiguredModelAlgorithmAssociation", system: "aws-api", attributes: [("url.template", .Str("/memberships/{membershipIdentifier}/configured-model-algorithm-associations"))] })
+    if distilled.Telemetry.verbose() { op.tell([("membershipIdentifier", distilled.to_value(req.membership_identifier))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_configured_model_algorithm_association_match(f) }, { res, mode => distilled.json_body<CreateConfiguredModelAlgorithmAssociationResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -337,6 +343,7 @@ pub fn create_ml_input_channel(req: CreateMLInputChannelRequest) -> CreateMLInpu
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "CleanRoomsML.CreateMLInputChannel", method: "CleanRoomsML/CreateMLInputChannel", system: "aws-api", attributes: [("url.template", .Str("/memberships/{membershipIdentifier}/ml-input-channels"))] })
+    if distilled.Telemetry.verbose() { op.tell([("membershipIdentifier", distilled.to_value(req.membership_identifier))], ["sqlParameters"], [], []) }
     match move distilled.execute(op, to, call, { f => create_ml_input_channel_match(f) }, { res, mode => distilled.json_body<CreateMLInputChannelResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -399,6 +406,7 @@ pub fn create_trained_model(req: CreateTrainedModelRequest) -> CreateTrainedMode
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "CleanRoomsML.CreateTrainedModel", method: "CleanRoomsML/CreateTrainedModel", system: "aws-api", attributes: [("url.template", .Str("/memberships/{membershipIdentifier}/trained-models"))] })
+    if distilled.Telemetry.verbose() { op.tell([("membershipIdentifier", distilled.to_value(req.membership_identifier))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_trained_model_match(f) }, { res, mode => distilled.json_body<CreateTrainedModelResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -447,6 +455,7 @@ pub fn create_training_dataset(req: CreateTrainingDatasetRequest) -> CreateTrain
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "CleanRoomsML.CreateTrainingDataset", method: "CleanRoomsML/CreateTrainingDataset", system: "aws-api", attributes: [("url.template", .Str("/training-dataset"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_training_dataset_match(f) }, { res, mode => distilled.json_body<CreateTrainingDatasetResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -484,6 +493,7 @@ pub fn delete_audience_generation_job(req: DeleteAudienceGenerationJobRequest) -
     distilled.push_label(mut target, "audienceGenerationJobArn", req.audience_generation_job_arn)?
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "CleanRoomsML.DeleteAudienceGenerationJob", method: "CleanRoomsML/DeleteAudienceGenerationJob", system: "aws-api", attributes: [("url.template", .Str("/audience-generation-job/{audienceGenerationJobArn}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("audienceGenerationJobArn", distilled.to_value(req.audience_generation_job_arn))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_audience_generation_job_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -522,6 +532,7 @@ pub fn delete_audience_model(req: DeleteAudienceModelRequest) -> ()
     distilled.push_label(mut target, "audienceModelArn", req.audience_model_arn)?
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "CleanRoomsML.DeleteAudienceModel", method: "CleanRoomsML/DeleteAudienceModel", system: "aws-api", attributes: [("url.template", .Str("/audience-model/{audienceModelArn}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("audienceModelArn", distilled.to_value(req.audience_model_arn))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_audience_model_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -562,6 +573,7 @@ pub fn delete_configured_audience_model(req: DeleteConfiguredAudienceModelReques
     distilled.push_label(mut target, "configuredAudienceModelArn", req.configured_audience_model_arn)?
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "CleanRoomsML.DeleteConfiguredAudienceModel", method: "CleanRoomsML/DeleteConfiguredAudienceModel", system: "aws-api", attributes: [("url.template", .Str("/configured-audience-model/{configuredAudienceModelArn}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("configuredAudienceModelArn", distilled.to_value(req.configured_audience_model_arn))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_configured_audience_model_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -598,6 +610,7 @@ pub fn delete_configured_audience_model_policy(req: DeleteConfiguredAudienceMode
     target.push("/policy")
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "CleanRoomsML.DeleteConfiguredAudienceModelPolicy", method: "CleanRoomsML/DeleteConfiguredAudienceModelPolicy", system: "aws-api", attributes: [("url.template", .Str("/configured-audience-model/{configuredAudienceModelArn}/policy"))] })
+    if distilled.Telemetry.verbose() { op.tell([("configuredAudienceModelArn", distilled.to_value(req.configured_audience_model_arn))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_configured_audience_model_policy_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -634,6 +647,7 @@ pub fn delete_configured_model_algorithm(req: DeleteConfiguredModelAlgorithmRequ
     distilled.push_label(mut target, "configuredModelAlgorithmArn", req.configured_model_algorithm_arn)?
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "CleanRoomsML.DeleteConfiguredModelAlgorithm", method: "CleanRoomsML/DeleteConfiguredModelAlgorithm", system: "aws-api", attributes: [("url.template", .Str("/configured-model-algorithms/{configuredModelAlgorithmArn}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("configuredModelAlgorithmArn", distilled.to_value(req.configured_model_algorithm_arn))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_configured_model_algorithm_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -673,6 +687,7 @@ pub fn delete_configured_model_algorithm_association(req: DeleteConfiguredModelA
     distilled.push_label(mut target, "configuredModelAlgorithmAssociationArn", req.configured_model_algorithm_association_arn)?
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "CleanRoomsML.DeleteConfiguredModelAlgorithmAssociation", method: "CleanRoomsML/DeleteConfiguredModelAlgorithmAssociation", system: "aws-api", attributes: [("url.template", .Str("/memberships/{membershipIdentifier}/configured-model-algorithm-associations/{configuredModelAlgorithmAssociationArn}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("configuredModelAlgorithmAssociationArn", distilled.to_value(req.configured_model_algorithm_association_arn)), ("membershipIdentifier", distilled.to_value(req.membership_identifier))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_configured_model_algorithm_association_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -709,6 +724,7 @@ pub fn delete_ml_configuration(req: DeleteMLConfigurationRequest) -> ()
     target.push("/ml-configurations")
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "CleanRoomsML.DeleteMLConfiguration", method: "CleanRoomsML/DeleteMLConfiguration", system: "aws-api", attributes: [("url.template", .Str("/memberships/{membershipIdentifier}/ml-configurations"))] })
+    if distilled.Telemetry.verbose() { op.tell([("membershipIdentifier", distilled.to_value(req.membership_identifier))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_ml_configuration_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -747,6 +763,7 @@ pub fn delete_ml_input_channel_data(req: DeleteMLInputChannelDataRequest) -> ()
     distilled.push_label(mut target, "mlInputChannelArn", req.ml_input_channel_arn)?
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "CleanRoomsML.DeleteMLInputChannelData", method: "CleanRoomsML/DeleteMLInputChannelData", system: "aws-api", attributes: [("url.template", .Str("/memberships/{membershipIdentifier}/ml-input-channels/{mlInputChannelArn}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("mlInputChannelArn", distilled.to_value(req.ml_input_channel_arn)), ("membershipIdentifier", distilled.to_value(req.membership_identifier))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_ml_input_channel_data_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -789,6 +806,7 @@ pub fn delete_trained_model_output(req: DeleteTrainedModelOutputRequest) -> ()
     }
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "CleanRoomsML.DeleteTrainedModelOutput", method: "CleanRoomsML/DeleteTrainedModelOutput", system: "aws-api", attributes: [("url.template", .Str("/memberships/{membershipIdentifier}/trained-models/{trainedModelArn}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("trainedModelArn", distilled.to_value(req.trained_model_arn)), ("membershipIdentifier", distilled.to_value(req.membership_identifier)), ("versionIdentifier", distilled.told(req.version_identifier))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_trained_model_output_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -829,6 +847,7 @@ pub fn delete_training_dataset(req: DeleteTrainingDatasetRequest) -> ()
     distilled.push_label(mut target, "trainingDatasetArn", req.training_dataset_arn)?
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "CleanRoomsML.DeleteTrainingDataset", method: "CleanRoomsML/DeleteTrainingDataset", system: "aws-api", attributes: [("url.template", .Str("/training-dataset/{trainingDatasetArn}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("trainingDatasetArn", distilled.to_value(req.training_dataset_arn))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_training_dataset_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -864,6 +883,7 @@ pub fn get_audience_generation_job(req: GetAudienceGenerationJobRequest) -> GetA
     distilled.push_label(mut target, "audienceGenerationJobArn", req.audience_generation_job_arn)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "CleanRoomsML.GetAudienceGenerationJob", method: "CleanRoomsML/GetAudienceGenerationJob", system: "aws-api", attributes: [("url.template", .Str("/audience-generation-job/{audienceGenerationJobArn}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("audienceGenerationJobArn", distilled.to_value(req.audience_generation_job_arn))], [], ["sqlParameters"], []) }
     match move distilled.execute(op, to, call, { f => get_audience_generation_job_match(f) }, { res, mode => distilled.json_body<GetAudienceGenerationJobResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -898,6 +918,7 @@ pub fn get_audience_model(req: GetAudienceModelRequest) -> GetAudienceModelRespo
     distilled.push_label(mut target, "audienceModelArn", req.audience_model_arn)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "CleanRoomsML.GetAudienceModel", method: "CleanRoomsML/GetAudienceModel", system: "aws-api", attributes: [("url.template", .Str("/audience-model/{audienceModelArn}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("audienceModelArn", distilled.to_value(req.audience_model_arn))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_audience_model_match(f) }, { res, mode => distilled.json_body<GetAudienceModelResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -934,6 +955,7 @@ pub fn get_collaboration_configured_model_algorithm_association(req: GetCollabor
     distilled.push_label(mut target, "configuredModelAlgorithmAssociationArn", req.configured_model_algorithm_association_arn)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "CleanRoomsML.GetCollaborationConfiguredModelAlgorithmAssociation", method: "CleanRoomsML/GetCollaborationConfiguredModelAlgorithmAssociation", system: "aws-api", attributes: [("url.template", .Str("/collaborations/{collaborationIdentifier}/configured-model-algorithm-associations/{configuredModelAlgorithmAssociationArn}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("configuredModelAlgorithmAssociationArn", distilled.to_value(req.configured_model_algorithm_association_arn)), ("collaborationIdentifier", distilled.to_value(req.collaboration_identifier))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_collaboration_configured_model_algorithm_association_match(f) }, { res, mode => distilled.json_body<GetCollaborationConfiguredModelAlgorithmAssociationResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -970,6 +992,7 @@ pub fn get_collaboration_ml_input_channel(req: GetCollaborationMLInputChannelReq
     distilled.push_label(mut target, "mlInputChannelArn", req.ml_input_channel_arn)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "CleanRoomsML.GetCollaborationMLInputChannel", method: "CleanRoomsML/GetCollaborationMLInputChannel", system: "aws-api", attributes: [("url.template", .Str("/collaborations/{collaborationIdentifier}/ml-input-channels/{mlInputChannelArn}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("mlInputChannelArn", distilled.to_value(req.ml_input_channel_arn)), ("collaborationIdentifier", distilled.to_value(req.collaboration_identifier))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_collaboration_ml_input_channel_match(f) }, { res, mode => distilled.json_body<GetCollaborationMLInputChannelResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1009,6 +1032,7 @@ pub fn get_collaboration_trained_model(req: GetCollaborationTrainedModelRequest)
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "CleanRoomsML.GetCollaborationTrainedModel", method: "CleanRoomsML/GetCollaborationTrainedModel", system: "aws-api", attributes: [("url.template", .Str("/collaborations/{collaborationIdentifier}/trained-models/{trainedModelArn}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("trainedModelArn", distilled.to_value(req.trained_model_arn)), ("collaborationIdentifier", distilled.to_value(req.collaboration_identifier)), ("versionIdentifier", distilled.told(req.version_identifier))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_collaboration_trained_model_match(f) }, { res, mode => distilled.json_body<GetCollaborationTrainedModelResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1043,6 +1067,7 @@ pub fn get_configured_audience_model(req: GetConfiguredAudienceModelRequest) -> 
     distilled.push_label(mut target, "configuredAudienceModelArn", req.configured_audience_model_arn)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "CleanRoomsML.GetConfiguredAudienceModel", method: "CleanRoomsML/GetConfiguredAudienceModel", system: "aws-api", attributes: [("url.template", .Str("/configured-audience-model/{configuredAudienceModelArn}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("configuredAudienceModelArn", distilled.to_value(req.configured_audience_model_arn))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_configured_audience_model_match(f) }, { res, mode => distilled.json_body<GetConfiguredAudienceModelResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1078,6 +1103,7 @@ pub fn get_configured_audience_model_policy(req: GetConfiguredAudienceModelPolic
     target.push("/policy")
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "CleanRoomsML.GetConfiguredAudienceModelPolicy", method: "CleanRoomsML/GetConfiguredAudienceModelPolicy", system: "aws-api", attributes: [("url.template", .Str("/configured-audience-model/{configuredAudienceModelArn}/policy"))] })
+    if distilled.Telemetry.verbose() { op.tell([("configuredAudienceModelArn", distilled.to_value(req.configured_audience_model_arn))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_configured_audience_model_policy_match(f) }, { res, mode => distilled.json_body<GetConfiguredAudienceModelPolicyResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1112,6 +1138,7 @@ pub fn get_configured_model_algorithm(req: GetConfiguredModelAlgorithmRequest) -
     distilled.push_label(mut target, "configuredModelAlgorithmArn", req.configured_model_algorithm_arn)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "CleanRoomsML.GetConfiguredModelAlgorithm", method: "CleanRoomsML/GetConfiguredModelAlgorithm", system: "aws-api", attributes: [("url.template", .Str("/configured-model-algorithms/{configuredModelAlgorithmArn}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("configuredModelAlgorithmArn", distilled.to_value(req.configured_model_algorithm_arn))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_configured_model_algorithm_match(f) }, { res, mode => distilled.json_body<GetConfiguredModelAlgorithmResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1148,6 +1175,7 @@ pub fn get_configured_model_algorithm_association(req: GetConfiguredModelAlgorit
     distilled.push_label(mut target, "configuredModelAlgorithmAssociationArn", req.configured_model_algorithm_association_arn)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "CleanRoomsML.GetConfiguredModelAlgorithmAssociation", method: "CleanRoomsML/GetConfiguredModelAlgorithmAssociation", system: "aws-api", attributes: [("url.template", .Str("/memberships/{membershipIdentifier}/configured-model-algorithm-associations/{configuredModelAlgorithmAssociationArn}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("configuredModelAlgorithmAssociationArn", distilled.to_value(req.configured_model_algorithm_association_arn)), ("membershipIdentifier", distilled.to_value(req.membership_identifier))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_configured_model_algorithm_association_match(f) }, { res, mode => distilled.json_body<GetConfiguredModelAlgorithmAssociationResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1183,6 +1211,7 @@ pub fn get_ml_configuration(req: GetMLConfigurationRequest) -> GetMLConfiguratio
     target.push("/ml-configurations")
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "CleanRoomsML.GetMLConfiguration", method: "CleanRoomsML/GetMLConfiguration", system: "aws-api", attributes: [("url.template", .Str("/memberships/{membershipIdentifier}/ml-configurations"))] })
+    if distilled.Telemetry.verbose() { op.tell([("membershipIdentifier", distilled.to_value(req.membership_identifier))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_ml_configuration_match(f) }, { res, mode => distilled.json_body<GetMLConfigurationResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1219,6 +1248,7 @@ pub fn get_ml_input_channel(req: GetMLInputChannelRequest) -> GetMLInputChannelR
     distilled.push_label(mut target, "mlInputChannelArn", req.ml_input_channel_arn)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "CleanRoomsML.GetMLInputChannel", method: "CleanRoomsML/GetMLInputChannel", system: "aws-api", attributes: [("url.template", .Str("/memberships/{membershipIdentifier}/ml-input-channels/{mlInputChannelArn}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("mlInputChannelArn", distilled.to_value(req.ml_input_channel_arn)), ("membershipIdentifier", distilled.to_value(req.membership_identifier))], [], ["sqlParameters"], []) }
     match move distilled.execute(op, to, call, { f => get_ml_input_channel_match(f) }, { res, mode => distilled.json_body<GetMLInputChannelResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1258,6 +1288,7 @@ pub fn get_trained_model(req: GetTrainedModelRequest) -> GetTrainedModelResponse
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "CleanRoomsML.GetTrainedModel", method: "CleanRoomsML/GetTrainedModel", system: "aws-api", attributes: [("url.template", .Str("/memberships/{membershipIdentifier}/trained-models/{trainedModelArn}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("trainedModelArn", distilled.to_value(req.trained_model_arn)), ("membershipIdentifier", distilled.to_value(req.membership_identifier)), ("versionIdentifier", distilled.told(req.version_identifier))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_trained_model_match(f) }, { res, mode => distilled.json_body<GetTrainedModelResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1294,6 +1325,7 @@ pub fn get_trained_model_inference_job(req: GetTrainedModelInferenceJobRequest) 
     distilled.push_label(mut target, "trainedModelInferenceJobArn", req.trained_model_inference_job_arn)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "CleanRoomsML.GetTrainedModelInferenceJob", method: "CleanRoomsML/GetTrainedModelInferenceJob", system: "aws-api", attributes: [("url.template", .Str("/memberships/{membershipIdentifier}/trained-model-inference-jobs/{trainedModelInferenceJobArn}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("membershipIdentifier", distilled.to_value(req.membership_identifier)), ("trainedModelInferenceJobArn", distilled.to_value(req.trained_model_inference_job_arn))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_trained_model_inference_job_match(f) }, { res, mode => distilled.json_body<GetTrainedModelInferenceJobResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1328,6 +1360,7 @@ pub fn get_training_dataset(req: GetTrainingDatasetRequest) -> GetTrainingDatase
     distilled.push_label(mut target, "trainingDatasetArn", req.training_dataset_arn)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "CleanRoomsML.GetTrainingDataset", method: "CleanRoomsML/GetTrainingDataset", system: "aws-api", attributes: [("url.template", .Str("/training-dataset/{trainingDatasetArn}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("trainingDatasetArn", distilled.to_value(req.training_dataset_arn))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_training_dataset_match(f) }, { res, mode => distilled.json_body<GetTrainingDatasetResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1368,6 +1401,7 @@ pub fn list_audience_export_jobs(req: ListAudienceExportJobsRequest) -> ListAudi
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "CleanRoomsML.ListAudienceExportJobs", method: "CleanRoomsML/ListAudienceExportJobs", system: "aws-api", attributes: [("url.template", .Str("/audience-export-job"))] })
+    if distilled.Telemetry.verbose() { op.tell([("nextToken", distilled.told(req.next_token)), ("maxResults", distilled.told(req.max_results)), ("audienceGenerationJobArn", distilled.told(req.audience_generation_job_arn))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_audience_export_jobs_match(f) }, { res, mode => distilled.json_body<ListAudienceExportJobsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1444,6 +1478,7 @@ pub fn list_audience_generation_jobs(req: ListAudienceGenerationJobsRequest) -> 
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "CleanRoomsML.ListAudienceGenerationJobs", method: "CleanRoomsML/ListAudienceGenerationJobs", system: "aws-api", attributes: [("url.template", .Str("/audience-generation-job"))] })
+    if distilled.Telemetry.verbose() { op.tell([("nextToken", distilled.told(req.next_token)), ("maxResults", distilled.told(req.max_results)), ("configuredAudienceModelArn", distilled.told(req.configured_audience_model_arn)), ("collaborationId", distilled.told(req.collaboration_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_audience_generation_jobs_match(f) }, { res, mode => distilled.json_body<ListAudienceGenerationJobsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1514,6 +1549,7 @@ pub fn list_audience_models(req: ListAudienceModelsRequest) -> ListAudienceModel
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "CleanRoomsML.ListAudienceModels", method: "CleanRoomsML/ListAudienceModels", system: "aws-api", attributes: [("url.template", .Str("/audience-model"))] })
+    if distilled.Telemetry.verbose() { op.tell([("nextToken", distilled.told(req.next_token)), ("maxResults", distilled.told(req.max_results))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_audience_models_match(f) }, { res, mode => distilled.json_body<ListAudienceModelsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1586,6 +1622,7 @@ pub fn list_collaboration_configured_model_algorithm_associations(req: ListColla
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "CleanRoomsML.ListCollaborationConfiguredModelAlgorithmAssociations", method: "CleanRoomsML/ListCollaborationConfiguredModelAlgorithmAssociations", system: "aws-api", attributes: [("url.template", .Str("/collaborations/{collaborationIdentifier}/configured-model-algorithm-associations"))] })
+    if distilled.Telemetry.verbose() { op.tell([("nextToken", distilled.told(req.next_token)), ("maxResults", distilled.told(req.max_results)), ("collaborationIdentifier", distilled.to_value(req.collaboration_identifier))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_collaboration_configured_model_algorithm_associations_match(f) }, { res, mode => distilled.json_body<ListCollaborationConfiguredModelAlgorithmAssociationsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1658,6 +1695,7 @@ pub fn list_collaboration_ml_input_channels(req: ListCollaborationMLInputChannel
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "CleanRoomsML.ListCollaborationMLInputChannels", method: "CleanRoomsML/ListCollaborationMLInputChannels", system: "aws-api", attributes: [("url.template", .Str("/collaborations/{collaborationIdentifier}/ml-input-channels"))] })
+    if distilled.Telemetry.verbose() { op.tell([("nextToken", distilled.told(req.next_token)), ("maxResults", distilled.told(req.max_results)), ("collaborationIdentifier", distilled.to_value(req.collaboration_identifier))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_collaboration_ml_input_channels_match(f) }, { res, mode => distilled.json_body<ListCollaborationMLInputChannelsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1735,6 +1773,7 @@ pub fn list_collaboration_trained_model_export_jobs(req: ListCollaborationTraine
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "CleanRoomsML.ListCollaborationTrainedModelExportJobs", method: "CleanRoomsML/ListCollaborationTrainedModelExportJobs", system: "aws-api", attributes: [("url.template", .Str("/collaborations/{collaborationIdentifier}/trained-models/{trainedModelArn}/export-jobs"))] })
+    if distilled.Telemetry.verbose() { op.tell([("nextToken", distilled.told(req.next_token)), ("maxResults", distilled.told(req.max_results)), ("collaborationIdentifier", distilled.to_value(req.collaboration_identifier)), ("trainedModelArn", distilled.to_value(req.trained_model_arn)), ("trainedModelVersionIdentifier", distilled.told(req.trained_model_version_identifier))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_collaboration_trained_model_export_jobs_match(f) }, { res, mode => distilled.json_body<ListCollaborationTrainedModelExportJobsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1813,6 +1852,7 @@ pub fn list_collaboration_trained_model_inference_jobs(req: ListCollaborationTra
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "CleanRoomsML.ListCollaborationTrainedModelInferenceJobs", method: "CleanRoomsML/ListCollaborationTrainedModelInferenceJobs", system: "aws-api", attributes: [("url.template", .Str("/collaborations/{collaborationIdentifier}/trained-model-inference-jobs"))] })
+    if distilled.Telemetry.verbose() { op.tell([("nextToken", distilled.told(req.next_token)), ("maxResults", distilled.told(req.max_results)), ("collaborationIdentifier", distilled.to_value(req.collaboration_identifier)), ("trainedModelArn", distilled.told(req.trained_model_arn)), ("trainedModelVersionIdentifier", distilled.told(req.trained_model_version_identifier))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_collaboration_trained_model_inference_jobs_match(f) }, { res, mode => distilled.json_body<ListCollaborationTrainedModelInferenceJobsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1885,6 +1925,7 @@ pub fn list_collaboration_trained_models(req: ListCollaborationTrainedModelsRequ
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "CleanRoomsML.ListCollaborationTrainedModels", method: "CleanRoomsML/ListCollaborationTrainedModels", system: "aws-api", attributes: [("url.template", .Str("/collaborations/{collaborationIdentifier}/trained-models"))] })
+    if distilled.Telemetry.verbose() { op.tell([("nextToken", distilled.told(req.next_token)), ("maxResults", distilled.told(req.max_results)), ("collaborationIdentifier", distilled.to_value(req.collaboration_identifier))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_collaboration_trained_models_match(f) }, { res, mode => distilled.json_body<ListCollaborationTrainedModelsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1955,6 +1996,7 @@ pub fn list_configured_audience_models(req: ListConfiguredAudienceModelsRequest)
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "CleanRoomsML.ListConfiguredAudienceModels", method: "CleanRoomsML/ListConfiguredAudienceModels", system: "aws-api", attributes: [("url.template", .Str("/configured-audience-model"))] })
+    if distilled.Telemetry.verbose() { op.tell([("nextToken", distilled.told(req.next_token)), ("maxResults", distilled.told(req.max_results))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_configured_audience_models_match(f) }, { res, mode => distilled.json_body<ListConfiguredAudienceModelsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2027,6 +2069,7 @@ pub fn list_configured_model_algorithm_associations(req: ListConfiguredModelAlgo
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "CleanRoomsML.ListConfiguredModelAlgorithmAssociations", method: "CleanRoomsML/ListConfiguredModelAlgorithmAssociations", system: "aws-api", attributes: [("url.template", .Str("/memberships/{membershipIdentifier}/configured-model-algorithm-associations"))] })
+    if distilled.Telemetry.verbose() { op.tell([("nextToken", distilled.told(req.next_token)), ("maxResults", distilled.told(req.max_results)), ("membershipIdentifier", distilled.to_value(req.membership_identifier))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_configured_model_algorithm_associations_match(f) }, { res, mode => distilled.json_body<ListConfiguredModelAlgorithmAssociationsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2097,6 +2140,7 @@ pub fn list_configured_model_algorithms(req: ListConfiguredModelAlgorithmsReques
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "CleanRoomsML.ListConfiguredModelAlgorithms", method: "CleanRoomsML/ListConfiguredModelAlgorithms", system: "aws-api", attributes: [("url.template", .Str("/configured-model-algorithms"))] })
+    if distilled.Telemetry.verbose() { op.tell([("nextToken", distilled.told(req.next_token)), ("maxResults", distilled.told(req.max_results))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_configured_model_algorithms_match(f) }, { res, mode => distilled.json_body<ListConfiguredModelAlgorithmsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2169,6 +2213,7 @@ pub fn list_ml_input_channels(req: ListMLInputChannelsRequest) -> ListMLInputCha
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "CleanRoomsML.ListMLInputChannels", method: "CleanRoomsML/ListMLInputChannels", system: "aws-api", attributes: [("url.template", .Str("/memberships/{membershipIdentifier}/ml-input-channels"))] })
+    if distilled.Telemetry.verbose() { op.tell([("nextToken", distilled.told(req.next_token)), ("maxResults", distilled.told(req.max_results)), ("membershipIdentifier", distilled.to_value(req.membership_identifier))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_ml_input_channels_match(f) }, { res, mode => distilled.json_body<ListMLInputChannelsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2234,6 +2279,7 @@ pub fn list_tags_for_resource(req: ListTagsForResourceRequest) -> ListTagsForRes
     distilled.push_label(mut target, "resourceArn", req.resource_arn)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "CleanRoomsML.ListTagsForResource", method: "CleanRoomsML/ListTagsForResource", system: "aws-api", attributes: [("url.template", .Str("/tags/{resourceArn}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("resourceArn", distilled.to_value(req.resource_arn))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_tags_for_resource_match(f) }, { res, mode => distilled.json_body<ListTagsForResourceResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2278,6 +2324,7 @@ pub fn list_trained_model_inference_jobs(req: ListTrainedModelInferenceJobsReque
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "CleanRoomsML.ListTrainedModelInferenceJobs", method: "CleanRoomsML/ListTrainedModelInferenceJobs", system: "aws-api", attributes: [("url.template", .Str("/memberships/{membershipIdentifier}/trained-model-inference-jobs"))] })
+    if distilled.Telemetry.verbose() { op.tell([("nextToken", distilled.told(req.next_token)), ("maxResults", distilled.told(req.max_results)), ("membershipIdentifier", distilled.to_value(req.membership_identifier)), ("trainedModelArn", distilled.told(req.trained_model_arn)), ("trainedModelVersionIdentifier", distilled.told(req.trained_model_version_identifier))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_trained_model_inference_jobs_match(f) }, { res, mode => distilled.json_body<ListTrainedModelInferenceJobsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2350,6 +2397,7 @@ pub fn list_trained_models(req: ListTrainedModelsRequest) -> ListTrainedModelsRe
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "CleanRoomsML.ListTrainedModels", method: "CleanRoomsML/ListTrainedModels", system: "aws-api", attributes: [("url.template", .Str("/memberships/{membershipIdentifier}/trained-models"))] })
+    if distilled.Telemetry.verbose() { op.tell([("nextToken", distilled.told(req.next_token)), ("maxResults", distilled.told(req.max_results)), ("membershipIdentifier", distilled.to_value(req.membership_identifier))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_trained_models_match(f) }, { res, mode => distilled.json_body<ListTrainedModelsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2432,6 +2480,7 @@ pub fn list_trained_model_versions(req: ListTrainedModelVersionsRequest) -> List
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "CleanRoomsML.ListTrainedModelVersions", method: "CleanRoomsML/ListTrainedModelVersions", system: "aws-api", attributes: [("url.template", .Str("/memberships/{membershipIdentifier}/trained-models/{trainedModelArn}/versions"))] })
+    if distilled.Telemetry.verbose() { op.tell([("nextToken", distilled.told(req.next_token)), ("maxResults", distilled.told(req.max_results)), ("membershipIdentifier", distilled.to_value(req.membership_identifier)), ("trainedModelArn", distilled.to_value(req.trained_model_arn)), ("status", distilled.told(req.status))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_trained_model_versions_match(f) }, { res, mode => distilled.json_body<ListTrainedModelVersionsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2503,6 +2552,7 @@ pub fn list_training_datasets(req: ListTrainingDatasetsRequest) -> ListTrainingD
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "CleanRoomsML.ListTrainingDatasets", method: "CleanRoomsML/ListTrainingDatasets", system: "aws-api", attributes: [("url.template", .Str("/training-dataset"))] })
+    if distilled.Telemetry.verbose() { op.tell([("nextToken", distilled.told(req.next_token)), ("maxResults", distilled.told(req.max_results))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_training_datasets_match(f) }, { res, mode => distilled.json_body<ListTrainingDatasetsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2579,6 +2629,7 @@ pub fn put_configured_audience_model_policy(req: PutConfiguredAudienceModelPolic
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "CleanRoomsML.PutConfiguredAudienceModelPolicy", method: "CleanRoomsML/PutConfiguredAudienceModelPolicy", system: "aws-api", attributes: [("url.template", .Str("/configured-audience-model/{configuredAudienceModelArn}/policy"))] })
+    if distilled.Telemetry.verbose() { op.tell([("configuredAudienceModelArn", distilled.to_value(req.configured_audience_model_arn))], [], [], []) }
     match move distilled.execute(op, to, call, { f => put_configured_audience_model_policy_match(f) }, { res, mode => distilled.json_body<PutConfiguredAudienceModelPolicyResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2618,6 +2669,7 @@ pub fn put_ml_configuration(req: PutMLConfigurationRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "CleanRoomsML.PutMLConfiguration", method: "CleanRoomsML/PutMLConfiguration", system: "aws-api", attributes: [("url.template", .Str("/memberships/{membershipIdentifier}/ml-configurations"))] })
+    if distilled.Telemetry.verbose() { op.tell([("membershipIdentifier", distilled.to_value(req.membership_identifier))], [], [], []) }
     match move distilled.execute(op, to, call, { f => put_ml_configuration_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2663,6 +2715,7 @@ pub fn start_audience_export_job(req: StartAudienceExportJobRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "CleanRoomsML.StartAudienceExportJob", method: "CleanRoomsML/StartAudienceExportJob", system: "aws-api", attributes: [("url.template", .Str("/audience-export-job"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => start_audience_export_job_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2714,6 +2767,7 @@ pub fn start_audience_generation_job(req: StartAudienceGenerationJobRequest) -> 
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "CleanRoomsML.StartAudienceGenerationJob", method: "CleanRoomsML/StartAudienceGenerationJob", system: "aws-api", attributes: [("url.template", .Str("/audience-generation-job"))] })
+    if distilled.Telemetry.verbose() { op.tell([], ["sqlParameters"], [], []) }
     match move distilled.execute(op, to, call, { f => start_audience_generation_job_match(f) }, { res, mode => distilled.json_body<StartAudienceGenerationJobResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2764,6 +2818,7 @@ pub fn start_trained_model_export_job(req: StartTrainedModelExportJobRequest) ->
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "CleanRoomsML.StartTrainedModelExportJob", method: "CleanRoomsML/StartTrainedModelExportJob", system: "aws-api", attributes: [("url.template", .Str("/memberships/{membershipIdentifier}/trained-models/{trainedModelArn}/export-jobs"))] })
+    if distilled.Telemetry.verbose() { op.tell([("trainedModelArn", distilled.to_value(req.trained_model_arn)), ("membershipIdentifier", distilled.to_value(req.membership_identifier))], [], [], []) }
     match move distilled.execute(op, to, call, { f => start_trained_model_export_job_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2822,6 +2877,7 @@ pub fn start_trained_model_inference_job(req: StartTrainedModelInferenceJobReque
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "CleanRoomsML.StartTrainedModelInferenceJob", method: "CleanRoomsML/StartTrainedModelInferenceJob", system: "aws-api", attributes: [("url.template", .Str("/memberships/{membershipIdentifier}/trained-model-inference-jobs"))] })
+    if distilled.Telemetry.verbose() { op.tell([("membershipIdentifier", distilled.to_value(req.membership_identifier))], [], [], []) }
     match move distilled.execute(op, to, call, { f => start_trained_model_inference_job_match(f) }, { res, mode => distilled.json_body<StartTrainedModelInferenceJobResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2862,6 +2918,7 @@ pub fn tag_resource(req: TagResourceRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "CleanRoomsML.TagResource", method: "CleanRoomsML/TagResource", system: "aws-api", attributes: [("url.template", .Str("/tags/{resourceArn}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("resourceArn", distilled.to_value(req.resource_arn))], [], [], []) }
     match move distilled.execute(op, to, call, { f => tag_resource_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2894,6 +2951,7 @@ pub fn untag_resource(req: UntagResourceRequest) -> ()
     for item in req.tag_keys { distilled.push_query(mut target, "tagKeys", item) }
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "CleanRoomsML.UntagResource", method: "CleanRoomsML/UntagResource", system: "aws-api", attributes: [("url.template", .Str("/tags/{resourceArn}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("resourceArn", distilled.to_value(req.resource_arn)), ("tagKeys", distilled.to_value(req.tag_keys))], [], [], []) }
     match move distilled.execute(op, to, call, { f => untag_resource_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2942,6 +3000,7 @@ pub fn update_configured_audience_model(req: UpdateConfiguredAudienceModelReques
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "CleanRoomsML.UpdateConfiguredAudienceModel", method: "CleanRoomsML/UpdateConfiguredAudienceModel", system: "aws-api", attributes: [("url.template", .Str("/configured-audience-model/{configuredAudienceModelArn}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("configuredAudienceModelArn", distilled.to_value(req.configured_audience_model_arn))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_configured_audience_model_match(f) }, { res, mode => distilled.json_body<UpdateConfiguredAudienceModelResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

@@ -35,6 +35,7 @@ pub fn batch_get_findings(req: BatchGetFindingsRequest) -> BatchGetFindingsRespo
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "CodeGuruSecurity.BatchGetFindings", method: "CodeGuruSecurity/BatchGetFindings", system: "aws-api", attributes: [("url.template", .Str("/batchGetFindings"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => batch_get_findings_match(f) }, { res, mode => distilled.json_body<BatchGetFindingsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -84,6 +85,7 @@ pub fn create_scan(req: CreateScanRequest) -> CreateScanResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "CodeGuruSecurity.CreateScan", method: "CodeGuruSecurity/CreateScan", system: "aws-api", attributes: [("url.template", .Str("/scans"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_scan_match(f) }, { res, mode => distilled.json_body<CreateScanResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -127,6 +129,7 @@ pub fn create_upload_url(req: CreateUploadUrlRequest) -> CreateUploadUrlResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "CodeGuruSecurity.CreateUploadUrl", method: "CodeGuruSecurity/CreateUploadUrl", system: "aws-api", attributes: [("url.template", .Str("/uploadUrl"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], ["requestHeaders", "s3Url"], []) }
     match move distilled.execute(op, to, call, { f => create_upload_url_match(f) }, { res, mode => distilled.json_body<CreateUploadUrlResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -160,6 +163,7 @@ pub fn get_account_configuration(req: GetAccountConfigurationRequest) -> GetAcco
     let target: str = "/accountConfiguration/get"
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "CodeGuruSecurity.GetAccountConfiguration", method: "CodeGuruSecurity/GetAccountConfiguration", system: "aws-api", attributes: [("url.template", .Str("/accountConfiguration/get"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_account_configuration_match(f) }, { res, mode => distilled.json_body<GetAccountConfigurationResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -207,6 +211,7 @@ pub fn get_findings(req: GetFindingsRequest) -> GetFindingsResponse
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "CodeGuruSecurity.GetFindings", method: "CodeGuruSecurity/GetFindings", system: "aws-api", attributes: [("url.template", .Str("/findings/{scanName}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("scanName", distilled.to_value(req.scan_name)), ("nextToken", distilled.told(req.next_token)), ("maxResults", distilled.told(req.max_results)), ("status", distilled.told(req.status))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_findings_match(f) }, { res, mode => distilled.json_body<GetFindingsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -279,6 +284,7 @@ pub fn get_metrics_summary(req: GetMetricsSummaryRequest) -> GetMetricsSummaryRe
     distilled.push_query(mut target, "date", req.date)
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "CodeGuruSecurity.GetMetricsSummary", method: "CodeGuruSecurity/GetMetricsSummary", system: "aws-api", attributes: [("url.template", .Str("/metrics/summary"))] })
+    if distilled.Telemetry.verbose() { op.tell([("date", distilled.to_value(req.date))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_metrics_summary_match(f) }, { res, mode => distilled.json_body<GetMetricsSummaryResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -318,6 +324,7 @@ pub fn get_scan(req: GetScanRequest) -> GetScanResponse
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "CodeGuruSecurity.GetScan", method: "CodeGuruSecurity/GetScan", system: "aws-api", attributes: [("url.template", .Str("/scans/{scanName}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("scanName", distilled.to_value(req.scan_name)), ("runId", distilled.told(req.run_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_scan_match(f) }, { res, mode => distilled.json_body<GetScanResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -360,6 +367,7 @@ pub fn list_findings_metrics(req: ListFindingsMetricsRequest) -> ListFindingsMet
     distilled.push_query(mut target, "endDate", req.end_date)
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "CodeGuruSecurity.ListFindingsMetrics", method: "CodeGuruSecurity/ListFindingsMetrics", system: "aws-api", attributes: [("url.template", .Str("/metrics/findings"))] })
+    if distilled.Telemetry.verbose() { op.tell([("nextToken", distilled.told(req.next_token)), ("maxResults", distilled.told(req.max_results)), ("startDate", distilled.to_value(req.start_date)), ("endDate", distilled.to_value(req.end_date))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_findings_metrics_match(f) }, { res, mode => distilled.json_body<ListFindingsMetricsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -433,6 +441,7 @@ pub fn list_scans(req: ListScansRequest) -> ListScansResponse
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "CodeGuruSecurity.ListScans", method: "CodeGuruSecurity/ListScans", system: "aws-api", attributes: [("url.template", .Str("/scans"))] })
+    if distilled.Telemetry.verbose() { op.tell([("nextToken", distilled.told(req.next_token)), ("maxResults", distilled.told(req.max_results))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_scans_match(f) }, { res, mode => distilled.json_body<ListScansResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -505,6 +514,7 @@ pub fn list_tags_for_resource(req: ListTagsForResourceRequest) -> ListTagsForRes
     distilled.push_label(mut target, "resourceArn", req.resource_arn)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "CodeGuruSecurity.ListTagsForResource", method: "CodeGuruSecurity/ListTagsForResource", system: "aws-api", attributes: [("url.template", .Str("/tags/{resourceArn}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("resourceArn", distilled.to_value(req.resource_arn))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_tags_for_resource_match(f) }, { res, mode => distilled.json_body<ListTagsForResourceResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -551,6 +561,7 @@ pub fn tag_resource(req: TagResourceRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "CodeGuruSecurity.TagResource", method: "CodeGuruSecurity/TagResource", system: "aws-api", attributes: [("url.template", .Str("/tags/{resourceArn}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("resourceArn", distilled.to_value(req.resource_arn))], [], [], []) }
     match move distilled.execute(op, to, call, { f => tag_resource_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -592,6 +603,7 @@ pub fn untag_resource(req: UntagResourceRequest) -> ()
     for item in req.tag_keys { distilled.push_query(mut target, "tagKeys", item) }
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "CodeGuruSecurity.UntagResource", method: "CodeGuruSecurity/UntagResource", system: "aws-api", attributes: [("url.template", .Str("/tags/{resourceArn}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("resourceArn", distilled.to_value(req.resource_arn)), ("tagKeys", distilled.to_value(req.tag_keys))], [], [], []) }
     match move distilled.execute(op, to, call, { f => untag_resource_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -635,6 +647,7 @@ pub fn update_account_configuration(req: UpdateAccountConfigurationRequest) -> U
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "CodeGuruSecurity.UpdateAccountConfiguration", method: "CodeGuruSecurity/UpdateAccountConfiguration", system: "aws-api", attributes: [("url.template", .Str("/updateAccountConfiguration"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_account_configuration_match(f) }, { res, mode => distilled.json_body<UpdateAccountConfigurationResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

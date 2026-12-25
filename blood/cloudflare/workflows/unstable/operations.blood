@@ -26,6 +26,7 @@ pub fn create_concurrency(req: CreateConcurrencyRequest) -> CreateConcurrencyRes
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Cloudflare.CreateConcurrency", method: "Workflows/CreateConcurrency", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/workflows/concurrency")), ("cloudflare.account_id", .Str(req.account_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<CreateConcurrencyResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -45,6 +46,7 @@ pub fn delete_concurrency(req: DeleteConcurrencyRequest) -> DeleteConcurrencyRes
     distilled.push_label(mut target, "key_id", req.key_id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Cloudflare.DeleteConcurrency", method: "Workflows/DeleteConcurrency", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/workflows/concurrency/{key_id}")), ("cloudflare.account_id", .Str(req.account_id.clone())), ("cloudflare.key_id", .Str(req.key_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("key_id", distilled.to_value(req.key_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<DeleteConcurrencyResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -69,6 +71,7 @@ pub fn edit_concurrency(req: EditConcurrencyRequest) -> EditConcurrencyResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Cloudflare.EditConcurrency", method: "Workflows/EditConcurrency", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/workflows/concurrency/{key_id}")), ("cloudflare.account_id", .Str(req.account_id.clone())), ("cloudflare.key_id", .Str(req.key_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("key_id", distilled.to_value(req.key_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<EditConcurrencyResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -87,6 +90,7 @@ pub fn get_concurrency(req: GetConcurrencyRequest) -> GetConcurrencyResponse
     distilled.push_label(mut target, "key_id", req.key_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudflare.GetConcurrency", method: "Workflows/GetConcurrency", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/workflows/concurrency/{key_id}")), ("cloudflare.account_id", .Str(req.account_id.clone())), ("cloudflare.key_id", .Str(req.key_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("key_id", distilled.to_value(req.key_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<GetConcurrencyResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -113,6 +117,7 @@ priv fn list_concurrency_linked(req: ListConcurrencyRequest) -> (Option<Vec<List
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudflare.ListConcurrency", method: "Workflows/ListConcurrency", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/workflows/concurrency")), ("cloudflare.account_id", .Str(req.account_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("per_page", distilled.told(req.per_page)), ("page", distilled.told(req.page))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => list_concurrency_link(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)

@@ -39,6 +39,7 @@ pub fn add_copilot_seats_for_teams(req: AddCopilotSeatsForTeamsRequest) -> AddCo
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "GitHub.AddCopilotSeatsForTeams", method: "Copilot/AddCopilotSeatsForTeams", system: "github-api", attributes: [("url.template", .Str("/orgs/{org}/copilot/billing/selected_teams")), ("github.org", .Str(req.org.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("org", distilled.to_value(req.org))], [], [], []) }
     match move distilled.execute(op, to, call, { f => github.api_match(f) }, { res, mode => distilled.json_body<AddCopilotSeatsForTeamsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail github.api_error(found.id, failure)
@@ -76,6 +77,7 @@ pub fn add_copilot_seats_for_users(req: AddCopilotSeatsForUsersRequest) -> AddCo
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "GitHub.AddCopilotSeatsForUsers", method: "Copilot/AddCopilotSeatsForUsers", system: "github-api", attributes: [("url.template", .Str("/orgs/{org}/copilot/billing/selected_users")), ("github.org", .Str(req.org.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("org", distilled.to_value(req.org))], [], [], []) }
     match move distilled.execute(op, to, call, { f => github.api_match(f) }, { res, mode => distilled.json_body<AddCopilotSeatsForUsersResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail github.api_error(found.id, failure)
@@ -105,6 +107,7 @@ pub fn add_organizations_to_enterprise_coding_agent_policy(req: AddOrganizations
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "GitHub.AddOrganizationsToEnterpriseCodingAgentPolicy", method: "Copilot/AddOrganizationsToEnterpriseCodingAgentPolicy", system: "github-api", attributes: [("url.template", .Str("/enterprises/{enterprise}/copilot/policies/coding_agent/organizations")), ("github.enterprise", .Str(req.enterprise.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("enterprise", distilled.to_value(req.enterprise))], [], [], []) }
     match move distilled.execute(op, to, call, { f => github.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail github.api_error(found.id, failure)
@@ -139,6 +142,7 @@ pub fn add_organizations_to_enterprise_copilot_in_the_cloud_policy(req: AddOrgan
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "GitHub.AddOrganizationsToEnterpriseCopilotInTheCloudPolicy", method: "Copilot/AddOrganizationsToEnterpriseCopilotInTheCloudPolicy", system: "github-api", attributes: [("url.template", .Str("/enterprises/{enterprise}/copilot/policies/copilot_in_the_cloud/organizations")), ("github.enterprise", .Str(req.enterprise.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("enterprise", distilled.to_value(req.enterprise))], [], [], []) }
     match move distilled.execute(op, to, call, { f => github.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail github.api_error(found.id, failure)
@@ -171,6 +175,7 @@ pub fn cancel_copilot_seat_assignment_for_teams(req: CancelCopilotSeatAssignment
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Delete, target, body: content }
     let op = described(distilled.Operation { name: "GitHub.CancelCopilotSeatAssignmentForTeams", method: "Copilot/CancelCopilotSeatAssignmentForTeams", system: "github-api", attributes: [("url.template", .Str("/orgs/{org}/copilot/billing/selected_teams")), ("github.org", .Str(req.org.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("org", distilled.to_value(req.org))], [], [], []) }
     match move distilled.execute(op, to, call, { f => github.api_match(f) }, { res, mode => distilled.json_body<CancelCopilotSeatAssignmentForTeamsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail github.api_error(found.id, failure)
@@ -203,6 +208,7 @@ pub fn cancel_copilot_seat_assignment_for_users(req: CancelCopilotSeatAssignment
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Delete, target, body: content }
     let op = described(distilled.Operation { name: "GitHub.CancelCopilotSeatAssignmentForUsers", method: "Copilot/CancelCopilotSeatAssignmentForUsers", system: "github-api", attributes: [("url.template", .Str("/orgs/{org}/copilot/billing/selected_users")), ("github.org", .Str(req.org.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("org", distilled.to_value(req.org))], [], [], []) }
     match move distilled.execute(op, to, call, { f => github.api_match(f) }, { res, mode => distilled.json_body<CancelCopilotSeatAssignmentForUsersResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail github.api_error(found.id, failure)
@@ -230,6 +236,7 @@ pub fn copilot_content_exclusion_for_organization(req: CopilotContentExclusionFo
     target.push("/copilot/content_exclusion")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "GitHub.CopilotContentExclusionForOrganization", method: "Copilot/CopilotContentExclusionForOrganization", system: "github-api", attributes: [("url.template", .Str("/orgs/{org}/copilot/content_exclusion")), ("github.org", .Str(req.org.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("org", distilled.to_value(req.org))], [], [], []) }
     match move distilled.execute(op, to, call, { f => github.api_match(f) }, { res, mode => distilled.json_body<Map<str, Vec<str>>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail github.api_error(found.id, failure)
@@ -259,6 +266,7 @@ pub fn copilot_enterprise_one_day_usage_metrics(req: CopilotEnterpriseOneDayUsag
     distilled.push_query(mut target, "day", req.day)
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "GitHub.CopilotEnterpriseOneDayUsageMetrics", method: "Copilot/CopilotEnterpriseOneDayUsageMetrics", system: "github-api", attributes: [("url.template", .Str("/enterprises/{enterprise}/copilot/metrics/reports/enterprise-1-day")), ("github.enterprise", .Str(req.enterprise.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("enterprise", distilled.to_value(req.enterprise)), ("day", distilled.to_value(req.day))], [], [], []) }
     match move distilled.execute(op, to, call, { f => github.api_match(f) }, { res, mode => distilled.json_body<CopilotUsageMetrics1DayReport>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail github.api_error(found.id, failure)
@@ -288,6 +296,7 @@ pub fn copilot_enterprise_repos_one_day_report(req: CopilotEnterpriseReposOneDay
     distilled.push_query(mut target, "day", req.day)
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "GitHub.CopilotEnterpriseReposOneDayReport", method: "Copilot/CopilotEnterpriseReposOneDayReport", system: "github-api", attributes: [("url.template", .Str("/enterprises/{enterprise}/copilot/metrics/reports/repos-1-day")), ("github.enterprise", .Str(req.enterprise.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("enterprise", distilled.to_value(req.enterprise)), ("day", distilled.to_value(req.day))], [], [], []) }
     match move distilled.execute(op, to, call, { f => github.api_match(f) }, { res, mode => distilled.json_body<CopilotUsageMetrics1DayReport>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail github.api_error(found.id, failure)
@@ -315,6 +324,7 @@ pub fn copilot_enterprise_usage_metrics(req: CopilotEnterpriseUsageMetricsReques
     target.push("/copilot/metrics/reports/enterprise-28-day/latest")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "GitHub.CopilotEnterpriseUsageMetrics", method: "Copilot/CopilotEnterpriseUsageMetrics", system: "github-api", attributes: [("url.template", .Str("/enterprises/{enterprise}/copilot/metrics/reports/enterprise-28-day/latest")), ("github.enterprise", .Str(req.enterprise.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("enterprise", distilled.to_value(req.enterprise))], [], [], []) }
     match move distilled.execute(op, to, call, { f => github.api_match(f) }, { res, mode => distilled.json_body<CopilotUsageMetrics28DayReport>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail github.api_error(found.id, failure)
@@ -343,6 +353,7 @@ pub fn copilot_enterprise_user_teams_one_day_report(req: CopilotEnterpriseUserTe
     distilled.push_query(mut target, "day", req.day)
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "GitHub.CopilotEnterpriseUserTeamsOneDayReport", method: "Copilot/CopilotEnterpriseUserTeamsOneDayReport", system: "github-api", attributes: [("url.template", .Str("/enterprises/{enterprise}/copilot/metrics/reports/user-teams-1-day")), ("github.enterprise", .Str(req.enterprise.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("enterprise", distilled.to_value(req.enterprise)), ("day", distilled.to_value(req.day))], [], [], []) }
     match move distilled.execute(op, to, call, { f => github.api_match(f) }, { res, mode => distilled.json_body<CopilotUsageMetrics1DayReport>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail github.api_error(found.id, failure)
@@ -372,6 +383,7 @@ pub fn copilot_organization_one_day_usage_metrics(req: CopilotOrganizationOneDay
     distilled.push_query(mut target, "day", req.day)
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "GitHub.CopilotOrganizationOneDayUsageMetrics", method: "Copilot/CopilotOrganizationOneDayUsageMetrics", system: "github-api", attributes: [("url.template", .Str("/orgs/{org}/copilot/metrics/reports/organization-1-day")), ("github.org", .Str(req.org.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("org", distilled.to_value(req.org)), ("day", distilled.to_value(req.day))], [], [], []) }
     match move distilled.execute(op, to, call, { f => github.api_match(f) }, { res, mode => distilled.json_body<CopilotUsageMetrics1DayReport>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail github.api_error(found.id, failure)
@@ -402,6 +414,7 @@ pub fn copilot_organization_repos_one_day_report(req: CopilotOrganizationReposOn
     distilled.push_query(mut target, "day", req.day)
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "GitHub.CopilotOrganizationReposOneDayReport", method: "Copilot/CopilotOrganizationReposOneDayReport", system: "github-api", attributes: [("url.template", .Str("/orgs/{org}/copilot/metrics/reports/repos-1-day")), ("github.org", .Str(req.org.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("org", distilled.to_value(req.org)), ("day", distilled.to_value(req.day))], [], [], []) }
     match move distilled.execute(op, to, call, { f => github.api_match(f) }, { res, mode => distilled.json_body<CopilotUsageMetrics1DayReport>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail github.api_error(found.id, failure)
@@ -430,6 +443,7 @@ pub fn copilot_organization_usage_metrics(req: CopilotOrganizationUsageMetricsRe
     target.push("/copilot/metrics/reports/organization-28-day/latest")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "GitHub.CopilotOrganizationUsageMetrics", method: "Copilot/CopilotOrganizationUsageMetrics", system: "github-api", attributes: [("url.template", .Str("/orgs/{org}/copilot/metrics/reports/organization-28-day/latest")), ("github.org", .Str(req.org.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("org", distilled.to_value(req.org))], [], [], []) }
     match move distilled.execute(op, to, call, { f => github.api_match(f) }, { res, mode => distilled.json_body<CopilotUsageMetrics28DayReport>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail github.api_error(found.id, failure)
@@ -461,6 +475,7 @@ pub fn copilot_organization_users_one_day_usage_metrics(req: CopilotOrganization
     distilled.push_query(mut target, "day", req.day)
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "GitHub.CopilotOrganizationUsersOneDayUsageMetrics", method: "Copilot/CopilotOrganizationUsersOneDayUsageMetrics", system: "github-api", attributes: [("url.template", .Str("/orgs/{org}/copilot/metrics/reports/users-1-day")), ("github.org", .Str(req.org.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("org", distilled.to_value(req.org)), ("day", distilled.to_value(req.day))], [], [], []) }
     match move distilled.execute(op, to, call, { f => github.api_match(f) }, { res, mode => distilled.json_body<CopilotUsageMetrics1DayReport>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail github.api_error(found.id, failure)
@@ -492,6 +507,7 @@ pub fn copilot_organization_users_usage_metrics(req: CopilotOrganizationUsersUsa
     target.push("/copilot/metrics/reports/users-28-day/latest")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "GitHub.CopilotOrganizationUsersUsageMetrics", method: "Copilot/CopilotOrganizationUsersUsageMetrics", system: "github-api", attributes: [("url.template", .Str("/orgs/{org}/copilot/metrics/reports/users-28-day/latest")), ("github.org", .Str(req.org.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("org", distilled.to_value(req.org))], [], [], []) }
     match move distilled.execute(op, to, call, { f => github.api_match(f) }, { res, mode => distilled.json_body<CopilotUsageMetrics28DayReport>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail github.api_error(found.id, failure)
@@ -521,6 +537,7 @@ pub fn copilot_organization_user_teams_one_day_report(req: CopilotOrganizationUs
     distilled.push_query(mut target, "day", req.day)
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "GitHub.CopilotOrganizationUserTeamsOneDayReport", method: "Copilot/CopilotOrganizationUserTeamsOneDayReport", system: "github-api", attributes: [("url.template", .Str("/orgs/{org}/copilot/metrics/reports/user-teams-1-day")), ("github.org", .Str(req.org.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("org", distilled.to_value(req.org)), ("day", distilled.to_value(req.day))], [], [], []) }
     match move distilled.execute(op, to, call, { f => github.api_match(f) }, { res, mode => distilled.json_body<CopilotUsageMetrics1DayReport>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail github.api_error(found.id, failure)
@@ -552,6 +569,7 @@ pub fn copilot_users_one_day_usage_metrics(req: CopilotUsersOneDayUsageMetricsRe
     distilled.push_query(mut target, "day", req.day)
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "GitHub.CopilotUsersOneDayUsageMetrics", method: "Copilot/CopilotUsersOneDayUsageMetrics", system: "github-api", attributes: [("url.template", .Str("/enterprises/{enterprise}/copilot/metrics/reports/users-1-day")), ("github.enterprise", .Str(req.enterprise.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("enterprise", distilled.to_value(req.enterprise)), ("day", distilled.to_value(req.day))], [], [], []) }
     match move distilled.execute(op, to, call, { f => github.api_match(f) }, { res, mode => distilled.json_body<CopilotUsageMetrics1DayReport>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail github.api_error(found.id, failure)
@@ -581,6 +599,7 @@ pub fn copilot_users_usage_metrics(req: CopilotUsersUsageMetricsRequest) -> Copi
     target.push("/copilot/metrics/reports/users-28-day/latest")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "GitHub.CopilotUsersUsageMetrics", method: "Copilot/CopilotUsersUsageMetrics", system: "github-api", attributes: [("url.template", .Str("/enterprises/{enterprise}/copilot/metrics/reports/users-28-day/latest")), ("github.enterprise", .Str(req.enterprise.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("enterprise", distilled.to_value(req.enterprise))], [], [], []) }
     match move distilled.execute(op, to, call, { f => github.api_match(f) }, { res, mode => distilled.json_body<CopilotUsageMetrics28DayReport>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail github.api_error(found.id, failure)
@@ -608,6 +627,7 @@ pub fn delete_copilot_team_customizations(req: DeleteCopilotTeamCustomizationsRe
     target.push("/copilot/customizations")
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "GitHub.DeleteCopilotTeamCustomizations", method: "Copilot/DeleteCopilotTeamCustomizations", system: "github-api", attributes: [("url.template", .Str("/orgs/{org}/teams/{team_slug}/copilot/customizations")), ("github.org", .Str(req.org.clone())), ("github.team_slug", .Str(req.team_slug.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("org", distilled.to_value(req.org)), ("team_slug", distilled.to_value(req.team_slug))], [], [], []) }
     match move distilled.execute(op, to, call, { f => github.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail github.api_error(found.id, failure)
@@ -631,6 +651,7 @@ pub fn disable_copilot_coding_agent_for_repository_in_organization(req: DisableC
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/orgs/{org}/copilot/coding-agent/permissions/repositories/{repository_id}")), ("github.org", .Str(req.org.clone()))]
     distilled.set_fact(mut facts, "github.repository_id", .Int(req.repository_id))
     let op = described(distilled.Operation { name: "GitHub.DisableCopilotCodingAgentForRepositoryInOrganization", method: "Copilot/DisableCopilotCodingAgentForRepositoryInOrganization", system: "github-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("org", distilled.to_value(req.org)), ("repository_id", distilled.to_value(req.repository_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => github.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail github.api_error(found.id, failure)
@@ -654,6 +675,7 @@ pub fn enable_copilot_coding_agent_for_repository_in_organization(req: EnableCop
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/orgs/{org}/copilot/coding-agent/permissions/repositories/{repository_id}")), ("github.org", .Str(req.org.clone()))]
     distilled.set_fact(mut facts, "github.repository_id", .Int(req.repository_id))
     let op = described(distilled.Operation { name: "GitHub.EnableCopilotCodingAgentForRepositoryInOrganization", method: "Copilot/EnableCopilotCodingAgentForRepositoryInOrganization", system: "github-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("org", distilled.to_value(req.org)), ("repository_id", distilled.to_value(req.repository_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => github.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail github.api_error(found.id, failure)
@@ -676,6 +698,7 @@ pub fn get_copilot_cloud_agent_configuration(req: GetCopilotCloudAgentConfigurat
     target.push("/copilot/cloud-agent/configuration")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "GitHub.GetCopilotCloudAgentConfiguration", method: "Copilot/GetCopilotCloudAgentConfiguration", system: "github-api", attributes: [("url.template", .Str("/repos/{owner}/{repo}/copilot/cloud-agent/configuration")), ("github.owner", .Str(req.owner.clone())), ("github.repo", .Str(req.repo.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("owner", distilled.to_value(req.owner)), ("repo", distilled.to_value(req.repo))], [], [], []) }
     match move distilled.execute(op, to, call, { f => github.api_match(f) }, { res, mode => distilled.json_body<GetCopilotCloudAgentConfigurationResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail github.api_error(found.id, failure)
@@ -699,6 +722,7 @@ pub fn get_copilot_coding_agent_permissions_organization(req: GetCopilotCodingAg
     target.push("/copilot/coding-agent/permissions")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "GitHub.GetCopilotCodingAgentPermissionsOrganization", method: "Copilot/GetCopilotCodingAgentPermissionsOrganization", system: "github-api", attributes: [("url.template", .Str("/orgs/{org}/copilot/coding-agent/permissions")), ("github.org", .Str(req.org.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("org", distilled.to_value(req.org))], [], [], []) }
     match move distilled.execute(op, to, call, { f => github.api_match(f) }, { res, mode => distilled.json_body<GetCopilotCodingAgentPermissionsOrganizationResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail github.api_error(found.id, failure)
@@ -723,6 +747,7 @@ pub fn get_copilot_organization_details(req: GetCopilotOrganizationDetailsReques
     target.push("/copilot/billing")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "GitHub.GetCopilotOrganizationDetails", method: "Copilot/GetCopilotOrganizationDetails", system: "github-api", attributes: [("url.template", .Str("/orgs/{org}/copilot/billing")), ("github.org", .Str(req.org.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("org", distilled.to_value(req.org))], [], [], []) }
     match move distilled.execute(op, to, call, { f => github.api_match(f) }, { res, mode => distilled.json_body<CopilotOrganizationDetails>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail github.api_error(found.id, failure)
@@ -750,6 +775,7 @@ pub fn get_copilot_seat_details_for_user(req: GetCopilotSeatDetailsForUserReques
     target.push("/copilot")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "GitHub.GetCopilotSeatDetailsForUser", method: "Copilot/GetCopilotSeatDetailsForUser", system: "github-api", attributes: [("url.template", .Str("/orgs/{org}/members/{username}/copilot")), ("github.org", .Str(req.org.clone())), ("github.username", .Str(req.username.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("org", distilled.to_value(req.org)), ("username", distilled.to_value(req.username))], [], [], []) }
     match move distilled.execute(op, to, call, { f => github.api_match(f) }, { res, mode => distilled.json_body<CopilotSeatDetails>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail github.api_error(found.id, failure)
@@ -777,6 +803,7 @@ pub fn get_copilot_team_customizations(req: GetCopilotTeamCustomizationsRequest)
     target.push("/copilot/customizations")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "GitHub.GetCopilotTeamCustomizations", method: "Copilot/GetCopilotTeamCustomizations", system: "github-api", attributes: [("url.template", .Str("/orgs/{org}/teams/{team_slug}/copilot/customizations")), ("github.org", .Str(req.org.clone())), ("github.team_slug", .Str(req.team_slug.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("org", distilled.to_value(req.org)), ("team_slug", distilled.to_value(req.team_slug))], [], [], []) }
     match move distilled.execute(op, to, call, { f => github.api_match(f) }, { res, mode => distilled.json_body<GetCopilotTeamCustomizationsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail github.api_error(found.id, failure)
@@ -798,6 +825,7 @@ pub fn get_enterprise_code_review_policy(req: GetEnterpriseCodeReviewPolicyReque
     target.push("/copilot/policies/code-review")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "GitHub.GetEnterpriseCodeReviewPolicy", method: "Copilot/GetEnterpriseCodeReviewPolicy", system: "github-api", attributes: [("url.template", .Str("/enterprises/{enterprise}/copilot/policies/code-review")), ("github.enterprise", .Str(req.enterprise.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("enterprise", distilled.to_value(req.enterprise))], [], [], []) }
     match move distilled.execute(op, to, call, { f => github.api_match(f) }, { res, mode => distilled.json_body<EnterpriseCopilotCodeReviewPolicy>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail github.api_error(found.id, failure)
@@ -820,6 +848,7 @@ pub fn get_organization_code_review_policy(req: GetOrganizationCodeReviewPolicyR
     target.push("/copilot/policies/code-review")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "GitHub.GetOrganizationCodeReviewPolicy", method: "Copilot/GetOrganizationCodeReviewPolicy", system: "github-api", attributes: [("url.template", .Str("/orgs/{org}/copilot/policies/code-review")), ("github.org", .Str(req.org.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("org", distilled.to_value(req.org))], [], [], []) }
     match move distilled.execute(op, to, call, { f => github.api_match(f) }, { res, mode => distilled.json_body<OrganizationCopilotCodeReviewPolicy>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail github.api_error(found.id, failure)
@@ -842,6 +871,7 @@ pub fn get_organization_code_review_runner(req: GetOrganizationCodeReviewRunnerR
     target.push("/copilot/code-review/runner")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "GitHub.GetOrganizationCodeReviewRunner", method: "Copilot/GetOrganizationCodeReviewRunner", system: "github-api", attributes: [("url.template", .Str("/orgs/{org}/copilot/code-review/runner")), ("github.org", .Str(req.org.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("org", distilled.to_value(req.org))], [], [], []) }
     match move distilled.execute(op, to, call, { f => github.api_match(f) }, { res, mode => distilled.json_body<OrganizationCopilotCodeReviewRunner>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail github.api_error(found.id, failure)
@@ -865,6 +895,7 @@ pub fn get_organization_code_review_settings(req: GetOrganizationCodeReviewSetti
     target.push("/copilot/code-review/settings")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "GitHub.GetOrganizationCodeReviewSettings", method: "Copilot/GetOrganizationCodeReviewSettings", system: "github-api", attributes: [("url.template", .Str("/orgs/{org}/copilot/code-review/settings")), ("github.org", .Str(req.org.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("org", distilled.to_value(req.org))], [], [], []) }
     match move distilled.execute(op, to, call, { f => github.api_match(f) }, { res, mode => distilled.json_body<OrganizationCopilotCodeReviewSettings>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail github.api_error(found.id, failure)
@@ -891,6 +922,7 @@ pub fn get_repository_code_review_settings(req: GetRepositoryCodeReviewSettingsR
     target.push("/copilot/code-review/settings")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "GitHub.GetRepositoryCodeReviewSettings", method: "Copilot/GetRepositoryCodeReviewSettings", system: "github-api", attributes: [("url.template", .Str("/repos/{owner}/{repo}/copilot/code-review/settings")), ("github.owner", .Str(req.owner.clone())), ("github.repo", .Str(req.repo.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("owner", distilled.to_value(req.owner)), ("repo", distilled.to_value(req.repo))], [], [], []) }
     match move distilled.execute(op, to, call, { f => github.api_match(f) }, { res, mode => distilled.json_body<RepositoryCopilotCodeReviewSettings>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail github.api_error(found.id, failure)
@@ -917,6 +949,7 @@ priv fn list_copilot_coding_agent_selected_repositories_for_organization_linked(
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "GitHub.ListCopilotCodingAgentSelectedRepositoriesForOrganization", method: "Copilot/ListCopilotCodingAgentSelectedRepositoriesForOrganization", system: "github-api", attributes: [("url.template", .Str("/orgs/{org}/copilot/coding-agent/permissions/repositories")), ("github.org", .Str(req.org.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("org", distilled.to_value(req.org)), ("per_page", distilled.told(req.per_page)), ("page", distilled.told(req.page))], [], ["temp_clone_token"], []) }
     match move distilled.execute(op, to, call, { f => github.api_match(f) }, { res, mode => list_copilot_coding_agent_selected_repositories_for_organization_link(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail github.api_error(found.id, failure)
@@ -991,6 +1024,7 @@ priv fn list_copilot_seats_linked(req: ListCopilotSeatsRequest) -> (ListCopilotS
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "GitHub.ListCopilotSeats", method: "Copilot/ListCopilotSeats", system: "github-api", attributes: [("url.template", .Str("/orgs/{org}/copilot/billing/seats")), ("github.org", .Str(req.org.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("org", distilled.to_value(req.org)), ("page", distilled.told(req.page)), ("per_page", distilled.told(req.per_page))], [], [], []) }
     match move distilled.execute(op, to, call, { f => github.api_match(f) }, { res, mode => list_copilot_seats_link(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail github.api_error(found.id, failure)
@@ -1070,6 +1104,7 @@ pub fn remove_organizations_from_enterprise_coding_agent_policy(req: RemoveOrgan
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Delete, target, body: content }
     let op = described(distilled.Operation { name: "GitHub.RemoveOrganizationsFromEnterpriseCodingAgentPolicy", method: "Copilot/RemoveOrganizationsFromEnterpriseCodingAgentPolicy", system: "github-api", attributes: [("url.template", .Str("/enterprises/{enterprise}/copilot/policies/coding_agent/organizations")), ("github.enterprise", .Str(req.enterprise.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("enterprise", distilled.to_value(req.enterprise))], [], [], []) }
     match move distilled.execute(op, to, call, { f => github.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail github.api_error(found.id, failure)
@@ -1104,6 +1139,7 @@ pub fn remove_organizations_from_enterprise_copilot_in_the_cloud_policy(req: Rem
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Delete, target, body: content }
     let op = described(distilled.Operation { name: "GitHub.RemoveOrganizationsFromEnterpriseCopilotInTheCloudPolicy", method: "Copilot/RemoveOrganizationsFromEnterpriseCopilotInTheCloudPolicy", system: "github-api", attributes: [("url.template", .Str("/enterprises/{enterprise}/copilot/policies/copilot_in_the_cloud/organizations")), ("github.enterprise", .Str(req.enterprise.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("enterprise", distilled.to_value(req.enterprise))], [], [], []) }
     match move distilled.execute(op, to, call, { f => github.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail github.api_error(found.id, failure)
@@ -1131,6 +1167,7 @@ pub fn set_copilot_coding_agent_permissions_organization(req: SetCopilotCodingAg
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "GitHub.SetCopilotCodingAgentPermissionsOrganization", method: "Copilot/SetCopilotCodingAgentPermissionsOrganization", system: "github-api", attributes: [("url.template", .Str("/orgs/{org}/copilot/coding-agent/permissions")), ("github.org", .Str(req.org.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("org", distilled.to_value(req.org))], [], [], []) }
     match move distilled.execute(op, to, call, { f => github.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail github.api_error(found.id, failure)
@@ -1157,6 +1194,7 @@ pub fn set_copilot_coding_agent_selected_repositories_for_organization(req: SetC
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "GitHub.SetCopilotCodingAgentSelectedRepositoriesForOrganization", method: "Copilot/SetCopilotCodingAgentSelectedRepositoriesForOrganization", system: "github-api", attributes: [("url.template", .Str("/orgs/{org}/copilot/coding-agent/permissions/repositories")), ("github.org", .Str(req.org.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("org", distilled.to_value(req.org))], [], [], []) }
     match move distilled.execute(op, to, call, { f => github.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail github.api_error(found.id, failure)
@@ -1186,6 +1224,7 @@ pub fn set_copilot_content_exclusion_for_organization(req: SetCopilotContentExcl
     let content = if data.len() == 0 { http.ClientBody.Json { data: "{}" } } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "GitHub.SetCopilotContentExclusionForOrganization", method: "Copilot/SetCopilotContentExclusionForOrganization", system: "github-api", attributes: [("url.template", .Str("/orgs/{org}/copilot/content_exclusion")), ("github.org", .Str(req.org.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("org", distilled.to_value(req.org))], [], [], []) }
     match move distilled.execute(op, to, call, { f => github.api_match(f) }, { res, mode => distilled.json_body<SetCopilotContentExclusionForOrganizationResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail github.api_error(found.id, failure)
@@ -1225,6 +1264,7 @@ pub fn set_copilot_team_customizations(req: SetCopilotTeamCustomizationsRequest)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "GitHub.SetCopilotTeamCustomizations", method: "Copilot/SetCopilotTeamCustomizations", system: "github-api", attributes: [("url.template", .Str("/orgs/{org}/teams/{team_slug}/copilot/customizations")), ("github.org", .Str(req.org.clone())), ("github.team_slug", .Str(req.team_slug.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("org", distilled.to_value(req.org)), ("team_slug", distilled.to_value(req.team_slug))], [], [], []) }
     match move distilled.execute(op, to, call, { f => github.api_match(f) }, { res, mode => distilled.json_body<SetCopilotTeamCustomizationsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail github.api_error(found.id, failure)
@@ -1254,6 +1294,7 @@ pub fn set_enterprise_code_review_policy(req: SetEnterpriseCodeReviewPolicyReque
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "GitHub.SetEnterpriseCodeReviewPolicy", method: "Copilot/SetEnterpriseCodeReviewPolicy", system: "github-api", attributes: [("url.template", .Str("/enterprises/{enterprise}/copilot/policies/code-review")), ("github.enterprise", .Str(req.enterprise.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("enterprise", distilled.to_value(req.enterprise))], [], [], []) }
     match move distilled.execute(op, to, call, { f => github.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail github.api_error(found.id, failure)
@@ -1281,6 +1322,7 @@ pub fn set_enterprise_coding_agent_policy(req: SetEnterpriseCodingAgentPolicyReq
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "GitHub.SetEnterpriseCodingAgentPolicy", method: "Copilot/SetEnterpriseCodingAgentPolicy", system: "github-api", attributes: [("url.template", .Str("/enterprises/{enterprise}/copilot/policies/coding_agent")), ("github.enterprise", .Str(req.enterprise.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("enterprise", distilled.to_value(req.enterprise))], [], [], []) }
     match move distilled.execute(op, to, call, { f => github.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail github.api_error(found.id, failure)
@@ -1307,6 +1349,7 @@ pub fn set_enterprise_copilot_in_the_cloud_policy(req: SetEnterpriseCopilotInThe
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "GitHub.SetEnterpriseCopilotInTheCloudPolicy", method: "Copilot/SetEnterpriseCopilotInTheCloudPolicy", system: "github-api", attributes: [("url.template", .Str("/enterprises/{enterprise}/copilot/policies/copilot_in_the_cloud")), ("github.enterprise", .Str(req.enterprise.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("enterprise", distilled.to_value(req.enterprise))], [], [], []) }
     match move distilled.execute(op, to, call, { f => github.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail github.api_error(found.id, failure)
@@ -1336,6 +1379,7 @@ pub fn set_organization_code_review_policy(req: SetOrganizationCodeReviewPolicyR
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "GitHub.SetOrganizationCodeReviewPolicy", method: "Copilot/SetOrganizationCodeReviewPolicy", system: "github-api", attributes: [("url.template", .Str("/orgs/{org}/copilot/policies/code-review")), ("github.org", .Str(req.org.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("org", distilled.to_value(req.org))], [], [], []) }
     match move distilled.execute(op, to, call, { f => github.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail github.api_error(found.id, failure)
@@ -1370,6 +1414,7 @@ pub fn set_organization_code_review_runner(req: SetOrganizationCodeReviewRunnerR
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "GitHub.SetOrganizationCodeReviewRunner", method: "Copilot/SetOrganizationCodeReviewRunner", system: "github-api", attributes: [("url.template", .Str("/orgs/{org}/copilot/code-review/runner")), ("github.org", .Str(req.org.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("org", distilled.to_value(req.org))], [], [], []) }
     match move distilled.execute(op, to, call, { f => github.api_match(f) }, { res, mode => distilled.json_body<OrganizationCopilotCodeReviewRunner>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail github.api_error(found.id, failure)
@@ -1400,6 +1445,7 @@ pub fn update_organization_code_review_settings(req: UpdateOrganizationCodeRevie
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "GitHub.UpdateOrganizationCodeReviewSettings", method: "Copilot/UpdateOrganizationCodeReviewSettings", system: "github-api", attributes: [("url.template", .Str("/orgs/{org}/copilot/code-review/settings")), ("github.org", .Str(req.org.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("org", distilled.to_value(req.org))], [], [], []) }
     match move distilled.execute(op, to, call, { f => github.api_match(f) }, { res, mode => distilled.json_body<OrganizationCopilotCodeReviewSettings>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail github.api_error(found.id, failure)
@@ -1437,6 +1483,7 @@ pub fn update_repository_code_review_settings(req: UpdateRepositoryCodeReviewSet
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "GitHub.UpdateRepositoryCodeReviewSettings", method: "Copilot/UpdateRepositoryCodeReviewSettings", system: "github-api", attributes: [("url.template", .Str("/repos/{owner}/{repo}/copilot/code-review/settings")), ("github.owner", .Str(req.owner.clone())), ("github.repo", .Str(req.repo.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("owner", distilled.to_value(req.owner)), ("repo", distilled.to_value(req.repo))], [], [], []) }
     match move distilled.execute(op, to, call, { f => github.api_match(f) }, { res, mode => distilled.json_body<RepositoryCopilotCodeReviewSettings>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail github.api_error(found.id, failure)

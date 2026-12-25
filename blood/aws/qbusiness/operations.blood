@@ -49,6 +49,7 @@ pub fn associate_permission(req: AssociatePermissionRequest) -> AssociatePermiss
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "QBusiness.AssociatePermission", method: "QBusiness/AssociatePermission", system: "aws-api", attributes: [("url.template", .Str("/applications/{applicationId}/policy"))] })
+    if distilled.Telemetry.verbose() { op.tell([("applicationId", distilled.to_value(req.application_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => associate_permission_match(f) }, { res, mode => distilled.json_body<AssociatePermissionResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -102,6 +103,7 @@ pub fn batch_delete_document(req: BatchDeleteDocumentRequest) -> BatchDeleteDocu
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "QBusiness.BatchDeleteDocument", method: "QBusiness/BatchDeleteDocument", system: "aws-api", attributes: [("url.template", .Str("/applications/{applicationId}/indices/{indexId}/documents/delete"))] })
+    if distilled.Telemetry.verbose() { op.tell([("applicationId", distilled.to_value(req.application_id)), ("indexId", distilled.to_value(req.index_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => batch_delete_document_match(f) }, { res, mode => distilled.json_body<BatchDeleteDocumentResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -160,6 +162,7 @@ pub fn batch_put_document(req: BatchPutDocumentRequest) -> BatchPutDocumentRespo
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "QBusiness.BatchPutDocument", method: "QBusiness/BatchPutDocument", system: "aws-api", attributes: [("url.template", .Str("/applications/{applicationId}/indices/{indexId}/documents"))] })
+    if distilled.Telemetry.verbose() { op.tell([("applicationId", distilled.to_value(req.application_id)), ("indexId", distilled.to_value(req.index_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => batch_put_document_match(f) }, { res, mode => distilled.json_body<BatchPutDocumentResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -203,6 +206,7 @@ pub fn cancel_subscription(req: CancelSubscriptionRequest) -> CancelSubscription
     distilled.push_label(mut target, "subscriptionId", req.subscription_id)?
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "QBusiness.CancelSubscription", method: "QBusiness/CancelSubscription", system: "aws-api", attributes: [("url.template", .Str("/applications/{applicationId}/subscriptions/{subscriptionId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("applicationId", distilled.to_value(req.application_id)), ("subscriptionId", distilled.to_value(req.subscription_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cancel_subscription_match(f) }, { res, mode => distilled.json_body<CancelSubscriptionResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -270,6 +274,7 @@ pub fn chat(req: ChatInput, f: (move ChatOutputStream) -> () fails E) -> http.Cl
     headers.push(("Content-Type", "application/vnd.amazon.eventstream"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "QBusiness.Chat", method: "QBusiness/Chat", system: "aws-api", attributes: [("url.template", .Str("/applications/{applicationId}/conversations"))] })
+    if distilled.Telemetry.verbose() { op.tell([("applicationId", distilled.to_value(req.application_id)), ("userId", distilled.told(req.user_id)), ("userGroups", distilled.told(req.user_groups)), ("conversationId", distilled.told(req.conversation_id)), ("parentMessageId", distilled.told(req.parent_message_id)), ("clientToken", distilled.told(req.client_token))], [], [], []) }
     match move distilled.stream<ChatOutputStream>(op, to, call, { f => chat_match(f) }, .EventStream(distilled.EventStreamOptions { payloads: [] }), { move item => f(move item)? })? {
         .Done(headers) => headers
         .Failed { failure, found } => match found.id {
@@ -338,6 +343,7 @@ pub fn chat_sync(req: ChatSyncInput) -> ChatSyncOutput
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "QBusiness.ChatSync", method: "QBusiness/ChatSync", system: "aws-api", attributes: [("url.template", .Str("/applications/{applicationId}/conversations"))] })
+    if distilled.Telemetry.verbose() { op.tell([("applicationId", distilled.to_value(req.application_id)), ("userId", distilled.told(req.user_id)), ("userGroups", distilled.told(req.user_groups))], [], [], []) }
     match move distilled.execute(op, to, call, { f => chat_sync_match(f) }, { res, mode => distilled.json_body<ChatSyncOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -390,6 +396,7 @@ pub fn check_document_access(req: CheckDocumentAccessRequest) -> CheckDocumentAc
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "QBusiness.CheckDocumentAccess", method: "QBusiness/CheckDocumentAccess", system: "aws-api", attributes: [("url.template", .Str("/applications/{applicationId}/index/{indexId}/users/{userId}/documents/{documentId}/check-document-access"))] })
+    if distilled.Telemetry.verbose() { op.tell([("applicationId", distilled.to_value(req.application_id)), ("indexId", distilled.to_value(req.index_id)), ("userId", distilled.to_value(req.user_id)), ("documentId", distilled.to_value(req.document_id)), ("dataSourceId", distilled.told(req.data_source_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => check_document_access_match(f) }, { res, mode => distilled.json_body<CheckDocumentAccessResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -439,6 +446,7 @@ pub fn create_anonymous_web_experience_url(req: CreateAnonymousWebExperienceUrlR
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "QBusiness.CreateAnonymousWebExperienceUrl", method: "QBusiness/CreateAnonymousWebExperienceUrl", system: "aws-api", attributes: [("url.template", .Str("/applications/{applicationId}/experiences/{webExperienceId}/anonymous-url"))] })
+    if distilled.Telemetry.verbose() { op.tell([("applicationId", distilled.to_value(req.application_id)), ("webExperienceId", distilled.to_value(req.web_experience_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_anonymous_web_experience_url_match(f) }, { res, mode => distilled.json_body<CreateAnonymousWebExperienceUrlResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -514,6 +522,7 @@ pub fn create_application(req: CreateApplicationRequest) -> CreateApplicationRes
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "QBusiness.CreateApplication", method: "QBusiness/CreateApplication", system: "aws-api", attributes: [("url.template", .Str("/applications"))] })
+    if distilled.Telemetry.verbose() { op.tell([], ["kmsKeyId"], [], []) }
     match move distilled.execute(op, to, call, { f => create_application_match(f) }, { res, mode => distilled.json_body<CreateApplicationResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -570,6 +579,7 @@ pub fn create_chat_response_configuration(req: CreateChatResponseConfigurationRe
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "QBusiness.CreateChatResponseConfiguration", method: "QBusiness/CreateChatResponseConfiguration", system: "aws-api", attributes: [("url.template", .Str("/applications/{applicationId}/chatresponseconfigurations"))] })
+    if distilled.Telemetry.verbose() { op.tell([("applicationId", distilled.to_value(req.application_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_chat_response_configuration_match(f) }, { res, mode => distilled.json_body<CreateChatResponseConfigurationResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -632,6 +642,7 @@ pub fn create_data_accessor(req: CreateDataAccessorRequest) -> CreateDataAccesso
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "QBusiness.CreateDataAccessor", method: "QBusiness/CreateDataAccessor", system: "aws-api", attributes: [("url.template", .Str("/applications/{applicationId}/dataaccessors"))] })
+    if distilled.Telemetry.verbose() { op.tell([("applicationId", distilled.to_value(req.application_id))], ["displayName"], [], []) }
     match move distilled.execute(op, to, call, { f => create_data_accessor_match(f) }, { res, mode => distilled.json_body<CreateDataAccessorResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -696,6 +707,7 @@ pub fn create_data_source(req: CreateDataSourceRequest) -> CreateDataSourceRespo
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "QBusiness.CreateDataSource", method: "QBusiness/CreateDataSource", system: "aws-api", attributes: [("url.template", .Str("/applications/{applicationId}/indices/{indexId}/datasources"))] })
+    if distilled.Telemetry.verbose() { op.tell([("applicationId", distilled.to_value(req.application_id)), ("indexId", distilled.to_value(req.index_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_data_source_match(f) }, { res, mode => distilled.json_body<CreateDataSourceResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -759,6 +771,7 @@ pub fn create_index(req: CreateIndexRequest) -> CreateIndexResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "QBusiness.CreateIndex", method: "QBusiness/CreateIndex", system: "aws-api", attributes: [("url.template", .Str("/applications/{applicationId}/indices"))] })
+    if distilled.Telemetry.verbose() { op.tell([("applicationId", distilled.to_value(req.application_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_index_match(f) }, { res, mode => distilled.json_body<CreateIndexResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -816,6 +829,7 @@ pub fn create_plugin(req: CreatePluginRequest) -> CreatePluginResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "QBusiness.CreatePlugin", method: "QBusiness/CreatePlugin", system: "aws-api", attributes: [("url.template", .Str("/applications/{applicationId}/plugins"))] })
+    if distilled.Telemetry.verbose() { op.tell([("applicationId", distilled.to_value(req.application_id))], ["payload"], [], []) }
     match move distilled.execute(op, to, call, { f => create_plugin_match(f) }, { res, mode => distilled.json_body<CreatePluginResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -872,6 +886,7 @@ pub fn create_retriever(req: CreateRetrieverRequest) -> CreateRetrieverResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "QBusiness.CreateRetriever", method: "QBusiness/CreateRetriever", system: "aws-api", attributes: [("url.template", .Str("/applications/{applicationId}/retrievers"))] })
+    if distilled.Telemetry.verbose() { op.tell([("applicationId", distilled.to_value(req.application_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_retriever_match(f) }, { res, mode => distilled.json_body<CreateRetrieverResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -930,6 +945,7 @@ pub fn create_subscription(req: CreateSubscriptionRequest) -> CreateSubscription
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "QBusiness.CreateSubscription", method: "QBusiness/CreateSubscription", system: "aws-api", attributes: [("url.template", .Str("/applications/{applicationId}/subscriptions"))] })
+    if distilled.Telemetry.verbose() { op.tell([("applicationId", distilled.to_value(req.application_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_subscription_match(f) }, { res, mode => distilled.json_body<CreateSubscriptionResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -983,6 +999,7 @@ pub fn create_user(req: CreateUserRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "QBusiness.CreateUser", method: "QBusiness/CreateUser", system: "aws-api", attributes: [("url.template", .Str("/applications/{applicationId}/users"))] })
+    if distilled.Telemetry.verbose() { op.tell([("applicationId", distilled.to_value(req.application_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_user_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1044,6 +1061,7 @@ pub fn create_web_experience(req: CreateWebExperienceRequest) -> CreateWebExperi
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "QBusiness.CreateWebExperience", method: "QBusiness/CreateWebExperience", system: "aws-api", attributes: [("url.template", .Str("/applications/{applicationId}/experiences"))] })
+    if distilled.Telemetry.verbose() { op.tell([("applicationId", distilled.to_value(req.application_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_web_experience_match(f) }, { res, mode => distilled.json_body<CreateWebExperienceResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1085,6 +1103,7 @@ pub fn delete_application(req: DeleteApplicationRequest) -> ()
     distilled.push_label(mut target, "applicationId", req.application_id)?
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "QBusiness.DeleteApplication", method: "QBusiness/DeleteApplication", system: "aws-api", attributes: [("url.template", .Str("/applications/{applicationId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("applicationId", distilled.to_value(req.application_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_application_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1130,6 +1149,7 @@ pub fn delete_attachment(req: DeleteAttachmentRequest) -> ()
     }
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "QBusiness.DeleteAttachment", method: "QBusiness/DeleteAttachment", system: "aws-api", attributes: [("url.template", .Str("/applications/{applicationId}/conversations/{conversationId}/attachments/{attachmentId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("applicationId", distilled.to_value(req.application_id)), ("conversationId", distilled.to_value(req.conversation_id)), ("attachmentId", distilled.to_value(req.attachment_id)), ("userId", distilled.told(req.user_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_attachment_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1169,6 +1189,7 @@ pub fn delete_chat_controls_configuration(req: DeleteChatControlsConfigurationRe
     target.push("/chatcontrols")
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "QBusiness.DeleteChatControlsConfiguration", method: "QBusiness/DeleteChatControlsConfiguration", system: "aws-api", attributes: [("url.template", .Str("/applications/{applicationId}/chatcontrols"))] })
+    if distilled.Telemetry.verbose() { op.tell([("applicationId", distilled.to_value(req.application_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_chat_controls_configuration_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1210,6 +1231,7 @@ pub fn delete_chat_response_configuration(req: DeleteChatResponseConfigurationRe
     distilled.push_label(mut target, "chatResponseConfigurationId", req.chat_response_configuration_id)?
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "QBusiness.DeleteChatResponseConfiguration", method: "QBusiness/DeleteChatResponseConfiguration", system: "aws-api", attributes: [("url.template", .Str("/applications/{applicationId}/chatresponseconfigurations/{chatResponseConfigurationId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("applicationId", distilled.to_value(req.application_id)), ("chatResponseConfigurationId", distilled.to_value(req.chat_response_configuration_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_chat_response_configuration_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1255,6 +1277,7 @@ pub fn delete_conversation(req: DeleteConversationRequest) -> ()
     }
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "QBusiness.DeleteConversation", method: "QBusiness/DeleteConversation", system: "aws-api", attributes: [("url.template", .Str("/applications/{applicationId}/conversations/{conversationId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("conversationId", distilled.to_value(req.conversation_id)), ("applicationId", distilled.to_value(req.application_id)), ("userId", distilled.told(req.user_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_conversation_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1300,6 +1323,7 @@ pub fn delete_data_accessor(req: DeleteDataAccessorRequest) -> ()
     distilled.push_label(mut target, "dataAccessorId", req.data_accessor_id)?
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "QBusiness.DeleteDataAccessor", method: "QBusiness/DeleteDataAccessor", system: "aws-api", attributes: [("url.template", .Str("/applications/{applicationId}/dataaccessors/{dataAccessorId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("applicationId", distilled.to_value(req.application_id)), ("dataAccessorId", distilled.to_value(req.data_accessor_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_data_accessor_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1346,6 +1370,7 @@ pub fn delete_data_source(req: DeleteDataSourceRequest) -> ()
     distilled.push_label(mut target, "dataSourceId", req.data_source_id)?
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "QBusiness.DeleteDataSource", method: "QBusiness/DeleteDataSource", system: "aws-api", attributes: [("url.template", .Str("/applications/{applicationId}/indices/{indexId}/datasources/{dataSourceId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("applicationId", distilled.to_value(req.application_id)), ("indexId", distilled.to_value(req.index_id)), ("dataSourceId", distilled.to_value(req.data_source_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_data_source_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1400,6 +1425,7 @@ pub fn delete_group(req: DeleteGroupRequest) -> ()
     }
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "QBusiness.DeleteGroup", method: "QBusiness/DeleteGroup", system: "aws-api", attributes: [("url.template", .Str("/applications/{applicationId}/indices/{indexId}/groups/{groupName}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("applicationId", distilled.to_value(req.application_id)), ("indexId", distilled.to_value(req.index_id)), ("groupName", distilled.to_value(req.group_name)), ("dataSourceId", distilled.told(req.data_source_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_group_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1442,6 +1468,7 @@ pub fn delete_index(req: DeleteIndexRequest) -> ()
     distilled.push_label(mut target, "indexId", req.index_id)?
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "QBusiness.DeleteIndex", method: "QBusiness/DeleteIndex", system: "aws-api", attributes: [("url.template", .Str("/applications/{applicationId}/indices/{indexId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("applicationId", distilled.to_value(req.application_id)), ("indexId", distilled.to_value(req.index_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_index_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1484,6 +1511,7 @@ pub fn delete_plugin(req: DeletePluginRequest) -> ()
     distilled.push_label(mut target, "pluginId", req.plugin_id)?
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "QBusiness.DeletePlugin", method: "QBusiness/DeletePlugin", system: "aws-api", attributes: [("url.template", .Str("/applications/{applicationId}/plugins/{pluginId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("applicationId", distilled.to_value(req.application_id)), ("pluginId", distilled.to_value(req.plugin_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_plugin_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1526,6 +1554,7 @@ pub fn delete_retriever(req: DeleteRetrieverRequest) -> ()
     distilled.push_label(mut target, "retrieverId", req.retriever_id)?
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "QBusiness.DeleteRetriever", method: "QBusiness/DeleteRetriever", system: "aws-api", attributes: [("url.template", .Str("/applications/{applicationId}/retrievers/{retrieverId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("applicationId", distilled.to_value(req.application_id)), ("retrieverId", distilled.to_value(req.retriever_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_retriever_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1568,6 +1597,7 @@ pub fn delete_user(req: DeleteUserRequest) -> ()
     distilled.push_label(mut target, "userId", req.user_id)?
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "QBusiness.DeleteUser", method: "QBusiness/DeleteUser", system: "aws-api", attributes: [("url.template", .Str("/applications/{applicationId}/users/{userId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("applicationId", distilled.to_value(req.application_id)), ("userId", distilled.to_value(req.user_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_user_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1610,6 +1640,7 @@ pub fn delete_web_experience(req: DeleteWebExperienceRequest) -> ()
     distilled.push_label(mut target, "webExperienceId", req.web_experience_id)?
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "QBusiness.DeleteWebExperience", method: "QBusiness/DeleteWebExperience", system: "aws-api", attributes: [("url.template", .Str("/applications/{applicationId}/experiences/{webExperienceId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("applicationId", distilled.to_value(req.application_id)), ("webExperienceId", distilled.to_value(req.web_experience_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_web_experience_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1654,6 +1685,7 @@ pub fn disassociate_permission(req: DisassociatePermissionRequest) -> ()
     distilled.push_label(mut target, "statementId", req.statement_id)?
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "QBusiness.DisassociatePermission", method: "QBusiness/DisassociatePermission", system: "aws-api", attributes: [("url.template", .Str("/applications/{applicationId}/policy/{statementId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("applicationId", distilled.to_value(req.application_id)), ("statementId", distilled.to_value(req.statement_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => disassociate_permission_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1692,6 +1724,7 @@ pub fn get_application(req: GetApplicationRequest) -> GetApplicationResponse
     distilled.push_label(mut target, "applicationId", req.application_id)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "QBusiness.GetApplication", method: "QBusiness/GetApplication", system: "aws-api", attributes: [("url.template", .Str("/applications/{applicationId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("applicationId", distilled.to_value(req.application_id))], [], ["kmsKeyId"], []) }
     match move distilled.execute(op, to, call, { f => get_application_match(f) }, { res, mode => distilled.json_body<GetApplicationResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1737,6 +1770,7 @@ pub fn get_chat_controls_configuration(req: GetChatControlsConfigurationRequest)
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "QBusiness.GetChatControlsConfiguration", method: "QBusiness/GetChatControlsConfiguration", system: "aws-api", attributes: [("url.template", .Str("/applications/{applicationId}/chatcontrols"))] })
+    if distilled.Telemetry.verbose() { op.tell([("applicationId", distilled.to_value(req.application_id)), ("maxResults", distilled.told(req.max_results)), ("nextToken", distilled.told(req.next_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_chat_controls_configuration_match(f) }, { res, mode => distilled.json_body<GetChatControlsConfigurationResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1812,6 +1846,7 @@ pub fn get_chat_response_configuration(req: GetChatResponseConfigurationRequest)
     distilled.push_label(mut target, "chatResponseConfigurationId", req.chat_response_configuration_id)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "QBusiness.GetChatResponseConfiguration", method: "QBusiness/GetChatResponseConfiguration", system: "aws-api", attributes: [("url.template", .Str("/applications/{applicationId}/chatresponseconfigurations/{chatResponseConfigurationId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("applicationId", distilled.to_value(req.application_id)), ("chatResponseConfigurationId", distilled.to_value(req.chat_response_configuration_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_chat_response_configuration_match(f) }, { res, mode => distilled.json_body<GetChatResponseConfigurationResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1855,6 +1890,7 @@ pub fn get_data_accessor(req: GetDataAccessorRequest) -> GetDataAccessorResponse
     distilled.push_label(mut target, "dataAccessorId", req.data_accessor_id)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "QBusiness.GetDataAccessor", method: "QBusiness/GetDataAccessor", system: "aws-api", attributes: [("url.template", .Str("/applications/{applicationId}/dataaccessors/{dataAccessorId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("applicationId", distilled.to_value(req.application_id)), ("dataAccessorId", distilled.to_value(req.data_accessor_id))], [], ["displayName"], []) }
     match move distilled.execute(op, to, call, { f => get_data_accessor_match(f) }, { res, mode => distilled.json_body<GetDataAccessorResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1896,6 +1932,7 @@ pub fn get_data_source(req: GetDataSourceRequest) -> GetDataSourceResponse
     distilled.push_label(mut target, "dataSourceId", req.data_source_id)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "QBusiness.GetDataSource", method: "QBusiness/GetDataSource", system: "aws-api", attributes: [("url.template", .Str("/applications/{applicationId}/indices/{indexId}/datasources/{dataSourceId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("applicationId", distilled.to_value(req.application_id)), ("indexId", distilled.to_value(req.index_id)), ("dataSourceId", distilled.to_value(req.data_source_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_data_source_match(f) }, { res, mode => distilled.json_body<GetDataSourceResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1947,6 +1984,7 @@ pub fn get_document_content(req: GetDocumentContentRequest) -> GetDocumentConten
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "QBusiness.GetDocumentContent", method: "QBusiness/GetDocumentContent", system: "aws-api", attributes: [("url.template", .Str("/applications/{applicationId}/index/{indexId}/documents/{documentId}/content"))] })
+    if distilled.Telemetry.verbose() { op.tell([("applicationId", distilled.to_value(req.application_id)), ("indexId", distilled.to_value(req.index_id)), ("dataSourceId", distilled.told(req.data_source_id)), ("documentId", distilled.to_value(req.document_id)), ("outputFormat", distilled.told(req.output_format))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_document_content_match(f) }, { res, mode => distilled.json_body<GetDocumentContentResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1993,6 +2031,7 @@ pub fn get_group(req: GetGroupRequest) -> GetGroupResponse
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "QBusiness.GetGroup", method: "QBusiness/GetGroup", system: "aws-api", attributes: [("url.template", .Str("/applications/{applicationId}/indices/{indexId}/groups/{groupName}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("applicationId", distilled.to_value(req.application_id)), ("indexId", distilled.to_value(req.index_id)), ("groupName", distilled.to_value(req.group_name)), ("dataSourceId", distilled.told(req.data_source_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_group_match(f) }, { res, mode => distilled.json_body<GetGroupResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2033,6 +2072,7 @@ pub fn get_index(req: GetIndexRequest) -> GetIndexResponse
     distilled.push_label(mut target, "indexId", req.index_id)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "QBusiness.GetIndex", method: "QBusiness/GetIndex", system: "aws-api", attributes: [("url.template", .Str("/applications/{applicationId}/indices/{indexId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("applicationId", distilled.to_value(req.application_id)), ("indexId", distilled.to_value(req.index_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_index_match(f) }, { res, mode => distilled.json_body<GetIndexResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2082,6 +2122,7 @@ pub fn get_media(req: GetMediaRequest) -> GetMediaResponse
     distilled.push_label(mut target, "mediaId", req.media_id)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "QBusiness.GetMedia", method: "QBusiness/GetMedia", system: "aws-api", attributes: [("url.template", .Str("/applications/{applicationId}/conversations/{conversationId}/messages/{messageId}/media/{mediaId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("applicationId", distilled.to_value(req.application_id)), ("conversationId", distilled.to_value(req.conversation_id)), ("messageId", distilled.to_value(req.message_id)), ("mediaId", distilled.to_value(req.media_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_media_match(f) }, { res, mode => distilled.json_body<GetMediaResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2123,6 +2164,7 @@ pub fn get_plugin(req: GetPluginRequest) -> GetPluginResponse
     distilled.push_label(mut target, "pluginId", req.plugin_id)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "QBusiness.GetPlugin", method: "QBusiness/GetPlugin", system: "aws-api", attributes: [("url.template", .Str("/applications/{applicationId}/plugins/{pluginId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("applicationId", distilled.to_value(req.application_id)), ("pluginId", distilled.to_value(req.plugin_id))], [], ["payload"], []) }
     match move distilled.execute(op, to, call, { f => get_plugin_match(f) }, { res, mode => distilled.json_body<GetPluginResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2163,6 +2205,7 @@ pub fn get_policy(req: GetPolicyRequest) -> GetPolicyResponse
     target.push("/policy")
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "QBusiness.GetPolicy", method: "QBusiness/GetPolicy", system: "aws-api", attributes: [("url.template", .Str("/applications/{applicationId}/policy"))] })
+    if distilled.Telemetry.verbose() { op.tell([("applicationId", distilled.to_value(req.application_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_policy_match(f) }, { res, mode => distilled.json_body<GetPolicyResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2202,6 +2245,7 @@ pub fn get_retriever(req: GetRetrieverRequest) -> GetRetrieverResponse
     distilled.push_label(mut target, "retrieverId", req.retriever_id)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "QBusiness.GetRetriever", method: "QBusiness/GetRetriever", system: "aws-api", attributes: [("url.template", .Str("/applications/{applicationId}/retrievers/{retrieverId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("applicationId", distilled.to_value(req.application_id)), ("retrieverId", distilled.to_value(req.retriever_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_retriever_match(f) }, { res, mode => distilled.json_body<GetRetrieverResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2244,6 +2288,7 @@ pub fn get_user(req: GetUserRequest) -> GetUserResponse
     distilled.push_label(mut target, "userId", req.user_id)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "QBusiness.GetUser", method: "QBusiness/GetUser", system: "aws-api", attributes: [("url.template", .Str("/applications/{applicationId}/users/{userId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("applicationId", distilled.to_value(req.application_id)), ("userId", distilled.to_value(req.user_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_user_match(f) }, { res, mode => distilled.json_body<GetUserResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2284,6 +2329,7 @@ pub fn get_web_experience(req: GetWebExperienceRequest) -> GetWebExperienceRespo
     distilled.push_label(mut target, "webExperienceId", req.web_experience_id)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "QBusiness.GetWebExperience", method: "QBusiness/GetWebExperience", system: "aws-api", attributes: [("url.template", .Str("/applications/{applicationId}/experiences/{webExperienceId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("applicationId", distilled.to_value(req.application_id)), ("webExperienceId", distilled.to_value(req.web_experience_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_web_experience_match(f) }, { res, mode => distilled.json_body<GetWebExperienceResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2328,6 +2374,7 @@ pub fn list_applications(req: ListApplicationsRequest) -> ListApplicationsRespon
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "QBusiness.ListApplications", method: "QBusiness/ListApplications", system: "aws-api", attributes: [("url.template", .Str("/applications"))] })
+    if distilled.Telemetry.verbose() { op.tell([("nextToken", distilled.told(req.next_token)), ("maxResults", distilled.told(req.max_results))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_applications_match(f) }, { res, mode => distilled.json_body<ListApplicationsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2412,6 +2459,7 @@ pub fn list_attachments(req: ListAttachmentsRequest) -> ListAttachmentsResponse
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "QBusiness.ListAttachments", method: "QBusiness/ListAttachments", system: "aws-api", attributes: [("url.template", .Str("/applications/{applicationId}/attachments"))] })
+    if distilled.Telemetry.verbose() { op.tell([("applicationId", distilled.to_value(req.application_id)), ("conversationId", distilled.told(req.conversation_id)), ("userId", distilled.told(req.user_id)), ("nextToken", distilled.told(req.next_token)), ("maxResults", distilled.told(req.max_results))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_attachments_match(f) }, { res, mode => distilled.json_body<ListAttachmentsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2493,6 +2541,7 @@ pub fn list_chat_response_configurations(req: ListChatResponseConfigurationsRequ
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "QBusiness.ListChatResponseConfigurations", method: "QBusiness/ListChatResponseConfigurations", system: "aws-api", attributes: [("url.template", .Str("/applications/{applicationId}/chatresponseconfigurations"))] })
+    if distilled.Telemetry.verbose() { op.tell([("applicationId", distilled.to_value(req.application_id)), ("maxResults", distilled.told(req.max_results)), ("nextToken", distilled.told(req.next_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_chat_response_configurations_match(f) }, { res, mode => distilled.json_body<ListChatResponseConfigurationsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2574,6 +2623,7 @@ pub fn list_conversations(req: ListConversationsRequest) -> ListConversationsRes
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "QBusiness.ListConversations", method: "QBusiness/ListConversations", system: "aws-api", attributes: [("url.template", .Str("/applications/{applicationId}/conversations"))] })
+    if distilled.Telemetry.verbose() { op.tell([("applicationId", distilled.to_value(req.application_id)), ("userId", distilled.told(req.user_id)), ("nextToken", distilled.told(req.next_token)), ("maxResults", distilled.told(req.max_results))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_conversations_match(f) }, { res, mode => distilled.json_body<ListConversationsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2655,6 +2705,7 @@ pub fn list_data_accessors(req: ListDataAccessorsRequest) -> ListDataAccessorsRe
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "QBusiness.ListDataAccessors", method: "QBusiness/ListDataAccessors", system: "aws-api", attributes: [("url.template", .Str("/applications/{applicationId}/dataaccessors"))] })
+    if distilled.Telemetry.verbose() { op.tell([("applicationId", distilled.to_value(req.application_id)), ("nextToken", distilled.told(req.next_token)), ("maxResults", distilled.told(req.max_results))], [], ["displayName"], []) }
     match move distilled.execute(op, to, call, { f => list_data_accessors_match(f) }, { res, mode => distilled.json_body<ListDataAccessorsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2735,6 +2786,7 @@ pub fn list_data_sources(req: ListDataSourcesRequest) -> ListDataSourcesResponse
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "QBusiness.ListDataSources", method: "QBusiness/ListDataSources", system: "aws-api", attributes: [("url.template", .Str("/applications/{applicationId}/indices/{indexId}/datasources"))] })
+    if distilled.Telemetry.verbose() { op.tell([("applicationId", distilled.to_value(req.application_id)), ("indexId", distilled.to_value(req.index_id)), ("nextToken", distilled.told(req.next_token)), ("maxResults", distilled.told(req.max_results))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_data_sources_match(f) }, { res, mode => distilled.json_body<ListDataSourcesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2828,6 +2880,7 @@ pub fn list_data_source_sync_jobs(req: ListDataSourceSyncJobsRequest) -> ListDat
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "QBusiness.ListDataSourceSyncJobs", method: "QBusiness/ListDataSourceSyncJobs", system: "aws-api", attributes: [("url.template", .Str("/applications/{applicationId}/indices/{indexId}/datasources/{dataSourceId}/syncjobs"))] })
+    if distilled.Telemetry.verbose() { op.tell([("dataSourceId", distilled.to_value(req.data_source_id)), ("applicationId", distilled.to_value(req.application_id)), ("indexId", distilled.to_value(req.index_id)), ("nextToken", distilled.told(req.next_token)), ("maxResults", distilled.told(req.max_results)), ("startTime", distilled.told(req.start_time)), ("endTime", distilled.told(req.end_time)), ("syncStatus", distilled.told(req.status_filter))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_data_source_sync_jobs_match(f) }, { res, mode => distilled.json_body<ListDataSourceSyncJobsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2912,6 +2965,7 @@ pub fn list_documents(req: ListDocumentsRequest) -> ListDocumentsResponse
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "QBusiness.ListDocuments", method: "QBusiness/ListDocuments", system: "aws-api", attributes: [("url.template", .Str("/applications/{applicationId}/index/{indexId}/documents"))] })
+    if distilled.Telemetry.verbose() { op.tell([("applicationId", distilled.to_value(req.application_id)), ("indexId", distilled.to_value(req.index_id)), ("dataSourceIds", distilled.told(req.data_source_ids)), ("nextToken", distilled.told(req.next_token)), ("maxResults", distilled.told(req.max_results))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_documents_match(f) }, { res, mode => distilled.json_body<ListDocumentsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2998,6 +3052,7 @@ pub fn list_groups(req: ListGroupsRequest) -> ListGroupsResponse
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "QBusiness.ListGroups", method: "QBusiness/ListGroups", system: "aws-api", attributes: [("url.template", .Str("/applications/{applicationId}/indices/{indexId}/groups"))] })
+    if distilled.Telemetry.verbose() { op.tell([("applicationId", distilled.to_value(req.application_id)), ("indexId", distilled.to_value(req.index_id)), ("updatedEarlierThan", distilled.to_value(req.updated_earlier_than)), ("dataSourceId", distilled.told(req.data_source_id)), ("nextToken", distilled.told(req.next_token)), ("maxResults", distilled.told(req.max_results))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_groups_match(f) }, { res, mode => distilled.json_body<ListGroupsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3077,6 +3132,7 @@ pub fn list_indices(req: ListIndicesRequest) -> ListIndicesResponse
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "QBusiness.ListIndices", method: "QBusiness/ListIndices", system: "aws-api", attributes: [("url.template", .Str("/applications/{applicationId}/indices"))] })
+    if distilled.Telemetry.verbose() { op.tell([("applicationId", distilled.to_value(req.application_id)), ("nextToken", distilled.told(req.next_token)), ("maxResults", distilled.told(req.max_results))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_indices_match(f) }, { res, mode => distilled.json_body<ListIndicesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3159,6 +3215,7 @@ pub fn list_messages(req: ListMessagesRequest) -> ListMessagesResponse
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "QBusiness.ListMessages", method: "QBusiness/ListMessages", system: "aws-api", attributes: [("url.template", .Str("/applications/{applicationId}/conversations/{conversationId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("conversationId", distilled.to_value(req.conversation_id)), ("applicationId", distilled.to_value(req.application_id)), ("userId", distilled.told(req.user_id)), ("nextToken", distilled.told(req.next_token)), ("maxResults", distilled.told(req.max_results))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_messages_match(f) }, { res, mode => distilled.json_body<ListMessagesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3241,6 +3298,7 @@ pub fn list_plugin_actions(req: ListPluginActionsRequest) -> ListPluginActionsRe
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "QBusiness.ListPluginActions", method: "QBusiness/ListPluginActions", system: "aws-api", attributes: [("url.template", .Str("/applications/{applicationId}/plugins/{pluginId}/actions"))] })
+    if distilled.Telemetry.verbose() { op.tell([("applicationId", distilled.to_value(req.application_id)), ("pluginId", distilled.to_value(req.plugin_id)), ("nextToken", distilled.told(req.next_token)), ("maxResults", distilled.told(req.max_results))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_plugin_actions_match(f) }, { res, mode => distilled.json_body<ListPluginActionsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3319,6 +3377,7 @@ pub fn list_plugins(req: ListPluginsRequest) -> ListPluginsResponse
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "QBusiness.ListPlugins", method: "QBusiness/ListPlugins", system: "aws-api", attributes: [("url.template", .Str("/applications/{applicationId}/plugins"))] })
+    if distilled.Telemetry.verbose() { op.tell([("applicationId", distilled.to_value(req.application_id)), ("nextToken", distilled.told(req.next_token)), ("maxResults", distilled.told(req.max_results))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_plugins_match(f) }, { res, mode => distilled.json_body<ListPluginsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3395,6 +3454,7 @@ pub fn list_plugin_type_actions(req: ListPluginTypeActionsRequest) -> ListPlugin
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "QBusiness.ListPluginTypeActions", method: "QBusiness/ListPluginTypeActions", system: "aws-api", attributes: [("url.template", .Str("/pluginTypes/{pluginType}/actions"))] })
+    if distilled.Telemetry.verbose() { op.tell([("pluginType", distilled.to_value(req.plugin_type)), ("nextToken", distilled.told(req.next_token)), ("maxResults", distilled.told(req.max_results))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_plugin_type_actions_match(f) }, { res, mode => distilled.json_body<ListPluginTypeActionsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3468,6 +3528,7 @@ pub fn list_plugin_type_metadata(req: ListPluginTypeMetadataRequest) -> ListPlug
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "QBusiness.ListPluginTypeMetadata", method: "QBusiness/ListPluginTypeMetadata", system: "aws-api", attributes: [("url.template", .Str("/pluginTypeMetadata"))] })
+    if distilled.Telemetry.verbose() { op.tell([("nextToken", distilled.told(req.next_token)), ("maxResults", distilled.told(req.max_results))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_plugin_type_metadata_match(f) }, { res, mode => distilled.json_body<ListPluginTypeMetadataResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3545,6 +3606,7 @@ pub fn list_retrievers(req: ListRetrieversRequest) -> ListRetrieversResponse
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "QBusiness.ListRetrievers", method: "QBusiness/ListRetrievers", system: "aws-api", attributes: [("url.template", .Str("/applications/{applicationId}/retrievers"))] })
+    if distilled.Telemetry.verbose() { op.tell([("applicationId", distilled.to_value(req.application_id)), ("nextToken", distilled.told(req.next_token)), ("maxResults", distilled.told(req.max_results))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_retrievers_match(f) }, { res, mode => distilled.json_body<ListRetrieversResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3625,6 +3687,7 @@ pub fn list_subscriptions(req: ListSubscriptionsRequest) -> ListSubscriptionsRes
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "QBusiness.ListSubscriptions", method: "QBusiness/ListSubscriptions", system: "aws-api", attributes: [("url.template", .Str("/applications/{applicationId}/subscriptions"))] })
+    if distilled.Telemetry.verbose() { op.tell([("applicationId", distilled.to_value(req.application_id)), ("nextToken", distilled.told(req.next_token)), ("maxResults", distilled.told(req.max_results))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_subscriptions_match(f) }, { res, mode => distilled.json_body<ListSubscriptionsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3698,6 +3761,7 @@ pub fn list_tags_for_resource(req: ListTagsForResourceRequest) -> ListTagsForRes
     distilled.push_label(mut target, "resourceARN", req.resource_arn)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "QBusiness.ListTagsForResource", method: "QBusiness/ListTagsForResource", system: "aws-api", attributes: [("url.template", .Str("/v1/tags/{resourceARN}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("resourceARN", distilled.to_value(req.resource_arn))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_tags_for_resource_match(f) }, { res, mode => distilled.json_body<ListTagsForResourceResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3742,6 +3806,7 @@ pub fn list_web_experiences(req: ListWebExperiencesRequest) -> ListWebExperience
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "QBusiness.ListWebExperiences", method: "QBusiness/ListWebExperiences", system: "aws-api", attributes: [("url.template", .Str("/applications/{applicationId}/experiences"))] })
+    if distilled.Telemetry.verbose() { op.tell([("applicationId", distilled.to_value(req.application_id)), ("nextToken", distilled.told(req.next_token)), ("maxResults", distilled.told(req.max_results))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_web_experiences_match(f) }, { res, mode => distilled.json_body<ListWebExperiencesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3829,6 +3894,7 @@ pub fn put_feedback(req: PutFeedbackRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "QBusiness.PutFeedback", method: "QBusiness/PutFeedback", system: "aws-api", attributes: [("url.template", .Str("/applications/{applicationId}/conversations/{conversationId}/messages/{messageId}/feedback"))] })
+    if distilled.Telemetry.verbose() { op.tell([("applicationId", distilled.to_value(req.application_id)), ("userId", distilled.told(req.user_id)), ("conversationId", distilled.to_value(req.conversation_id)), ("messageId", distilled.to_value(req.message_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => put_feedback_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3892,6 +3958,7 @@ pub fn put_group(req: PutGroupRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "QBusiness.PutGroup", method: "QBusiness/PutGroup", system: "aws-api", attributes: [("url.template", .Str("/applications/{applicationId}/indices/{indexId}/groups"))] })
+    if distilled.Telemetry.verbose() { op.tell([("applicationId", distilled.to_value(req.application_id)), ("indexId", distilled.to_value(req.index_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => put_group_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3947,6 +4014,7 @@ pub fn search_relevant_content(req: SearchRelevantContentRequest) -> SearchRelev
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "QBusiness.SearchRelevantContent", method: "QBusiness/SearchRelevantContent", system: "aws-api", attributes: [("url.template", .Str("/applications/{applicationId}/relevant-content"))] })
+    if distilled.Telemetry.verbose() { op.tell([("applicationId", distilled.to_value(req.application_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => search_relevant_content_match(f) }, { res, mode => distilled.json_body<SearchRelevantContentResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4029,6 +4097,7 @@ pub fn start_data_source_sync_job(req: StartDataSourceSyncJobRequest) -> StartDa
     target.push("/startsync")
     let call = distilled.Call { method: http.Method.Post, target, accept: "" }
     let op = described(distilled.Operation { name: "QBusiness.StartDataSourceSyncJob", method: "QBusiness/StartDataSourceSyncJob", system: "aws-api", attributes: [("url.template", .Str("/applications/{applicationId}/indices/{indexId}/datasources/{dataSourceId}/startsync"))] })
+    if distilled.Telemetry.verbose() { op.tell([("dataSourceId", distilled.to_value(req.data_source_id)), ("applicationId", distilled.to_value(req.application_id)), ("indexId", distilled.to_value(req.index_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => start_data_source_sync_job_match(f) }, { res, mode => distilled.json_body<StartDataSourceSyncJobResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4075,6 +4144,7 @@ pub fn stop_data_source_sync_job(req: StopDataSourceSyncJobRequest) -> ()
     target.push("/stopsync")
     let call = distilled.Call { method: http.Method.Post, target, accept: "" }
     let op = described(distilled.Operation { name: "QBusiness.StopDataSourceSyncJob", method: "QBusiness/StopDataSourceSyncJob", system: "aws-api", attributes: [("url.template", .Str("/applications/{applicationId}/indices/{indexId}/datasources/{dataSourceId}/stopsync"))] })
+    if distilled.Telemetry.verbose() { op.tell([("dataSourceId", distilled.to_value(req.data_source_id)), ("applicationId", distilled.to_value(req.application_id)), ("indexId", distilled.to_value(req.index_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => stop_data_source_sync_job_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4122,6 +4192,7 @@ pub fn tag_resource(req: TagResourceRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "QBusiness.TagResource", method: "QBusiness/TagResource", system: "aws-api", attributes: [("url.template", .Str("/v1/tags/{resourceARN}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("resourceARN", distilled.to_value(req.resource_arn))], [], [], []) }
     match move distilled.execute(op, to, call, { f => tag_resource_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4161,6 +4232,7 @@ pub fn untag_resource(req: UntagResourceRequest) -> ()
     for item in req.tag_keys { distilled.push_query(mut target, "tagKeys", item) }
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "QBusiness.UntagResource", method: "QBusiness/UntagResource", system: "aws-api", attributes: [("url.template", .Str("/v1/tags/{resourceARN}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("resourceARN", distilled.to_value(req.resource_arn)), ("tagKeys", distilled.to_value(req.tag_keys))], [], [], []) }
     match move distilled.execute(op, to, call, { f => untag_resource_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4221,6 +4293,7 @@ pub fn update_application(req: UpdateApplicationRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "QBusiness.UpdateApplication", method: "QBusiness/UpdateApplication", system: "aws-api", attributes: [("url.template", .Str("/applications/{applicationId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("applicationId", distilled.to_value(req.application_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_application_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4278,6 +4351,7 @@ pub fn update_chat_controls_configuration(req: UpdateChatControlsConfigurationRe
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "QBusiness.UpdateChatControlsConfiguration", method: "QBusiness/UpdateChatControlsConfiguration", system: "aws-api", attributes: [("url.template", .Str("/applications/{applicationId}/chatcontrols"))] })
+    if distilled.Telemetry.verbose() { op.tell([("applicationId", distilled.to_value(req.application_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_chat_controls_configuration_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4332,6 +4406,7 @@ pub fn update_chat_response_configuration(req: UpdateChatResponseConfigurationRe
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "QBusiness.UpdateChatResponseConfiguration", method: "QBusiness/UpdateChatResponseConfiguration", system: "aws-api", attributes: [("url.template", .Str("/applications/{applicationId}/chatresponseconfigurations/{chatResponseConfigurationId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("applicationId", distilled.to_value(req.application_id)), ("chatResponseConfigurationId", distilled.to_value(req.chat_response_configuration_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_chat_response_configuration_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4385,6 +4460,7 @@ pub fn update_data_accessor(req: UpdateDataAccessorRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "QBusiness.UpdateDataAccessor", method: "QBusiness/UpdateDataAccessor", system: "aws-api", attributes: [("url.template", .Str("/applications/{applicationId}/dataaccessors/{dataAccessorId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("applicationId", distilled.to_value(req.application_id)), ("dataAccessorId", distilled.to_value(req.data_accessor_id))], ["displayName"], [], []) }
     match move distilled.execute(op, to, call, { f => update_data_accessor_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4442,6 +4518,7 @@ pub fn update_data_source(req: UpdateDataSourceRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "QBusiness.UpdateDataSource", method: "QBusiness/UpdateDataSource", system: "aws-api", attributes: [("url.template", .Str("/applications/{applicationId}/indices/{indexId}/datasources/{dataSourceId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("applicationId", distilled.to_value(req.application_id)), ("indexId", distilled.to_value(req.index_id)), ("dataSourceId", distilled.to_value(req.data_source_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_data_source_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4495,6 +4572,7 @@ pub fn update_index(req: UpdateIndexRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "QBusiness.UpdateIndex", method: "QBusiness/UpdateIndex", system: "aws-api", attributes: [("url.template", .Str("/applications/{applicationId}/indices/{indexId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("applicationId", distilled.to_value(req.application_id)), ("indexId", distilled.to_value(req.index_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_index_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4550,6 +4628,7 @@ pub fn update_plugin(req: UpdatePluginRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "QBusiness.UpdatePlugin", method: "QBusiness/UpdatePlugin", system: "aws-api", attributes: [("url.template", .Str("/applications/{applicationId}/plugins/{pluginId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("applicationId", distilled.to_value(req.application_id)), ("pluginId", distilled.to_value(req.plugin_id))], ["payload"], [], []) }
     match move distilled.execute(op, to, call, { f => update_plugin_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4603,6 +4682,7 @@ pub fn update_retriever(req: UpdateRetrieverRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "QBusiness.UpdateRetriever", method: "QBusiness/UpdateRetriever", system: "aws-api", attributes: [("url.template", .Str("/applications/{applicationId}/retrievers/{retrieverId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("applicationId", distilled.to_value(req.application_id)), ("retrieverId", distilled.to_value(req.retriever_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_retriever_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4655,6 +4735,7 @@ pub fn update_subscription(req: UpdateSubscriptionRequest) -> UpdateSubscription
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "QBusiness.UpdateSubscription", method: "QBusiness/UpdateSubscription", system: "aws-api", attributes: [("url.template", .Str("/applications/{applicationId}/subscriptions/{subscriptionId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("applicationId", distilled.to_value(req.application_id)), ("subscriptionId", distilled.to_value(req.subscription_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_subscription_match(f) }, { res, mode => distilled.json_body<UpdateSubscriptionResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4706,6 +4787,7 @@ pub fn update_user(req: UpdateUserRequest) -> UpdateUserResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "QBusiness.UpdateUser", method: "QBusiness/UpdateUser", system: "aws-api", attributes: [("url.template", .Str("/applications/{applicationId}/users/{userId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("applicationId", distilled.to_value(req.application_id)), ("userId", distilled.to_value(req.user_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_user_match(f) }, { res, mode => distilled.json_body<UpdateUserResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4764,6 +4846,7 @@ pub fn update_web_experience(req: UpdateWebExperienceRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "QBusiness.UpdateWebExperience", method: "QBusiness/UpdateWebExperience", system: "aws-api", attributes: [("url.template", .Str("/applications/{applicationId}/experiences/{webExperienceId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("applicationId", distilled.to_value(req.application_id)), ("webExperienceId", distilled.to_value(req.web_experience_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_web_experience_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

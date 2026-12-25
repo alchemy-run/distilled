@@ -24,6 +24,7 @@ pub fn get_catalog_data_quality_summary(req: GetCatalogDataQualitySummaryRequest
     target.push("/dataQualitySummary")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "StarburstGalaxy.GetCatalogDataQualitySummary", method: "DataQualityMetricsService/GetCatalogDataQualitySummary", system: "starburst-galaxy-api", attributes: [("url.template", .Str("/public/api/v1/catalog/{catalogId}/dataQualitySummary")), ("starburst_galaxy.catalog_id", .Str(req.catalog_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("catalogId", distilled.to_value(req.catalog_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_catalog_data_quality_summary_match(f) }, { res, mode => distilled.json_body<DataQualityCatalogSummary>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -54,6 +55,7 @@ pub fn get_catalog_schema_data_quality_summary(req: GetCatalogSchemaDataQualityS
     target.push("/dataQualitySummary")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "StarburstGalaxy.GetCatalogSchemaDataQualitySummary", method: "DataQualityMetricsService/GetCatalogSchemaDataQualitySummary", system: "starburst-galaxy-api", attributes: [("url.template", .Str("/public/api/v1/catalog/{catalogId}/schema/{schemaId}/dataQualitySummary")), ("starburst_galaxy.catalog_id", .Str(req.catalog_id.clone())), ("starburst_galaxy.schema_id", .Str(req.schema_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("catalogId", distilled.to_value(req.catalog_id)), ("schemaId", distilled.to_value(req.schema_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_catalog_schema_data_quality_summary_match(f) }, { res, mode => distilled.json_body<DataQualitySchemaSummary>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -86,6 +88,7 @@ pub fn get_catalog_schema_table_data_quality_summary(req: GetCatalogSchemaTableD
     target.push("/dataQualitySummary")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "StarburstGalaxy.GetCatalogSchemaTableDataQualitySummary", method: "DataQualityMetricsService/GetCatalogSchemaTableDataQualitySummary", system: "starburst-galaxy-api", attributes: [("url.template", .Str("/public/api/v1/catalog/{catalogId}/schema/{schemaId}/table/{tableId}/dataQualitySummary")), ("starburst_galaxy.catalog_id", .Str(req.catalog_id.clone())), ("starburst_galaxy.schema_id", .Str(req.schema_id.clone())), ("starburst_galaxy.table_id", .Str(req.table_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("catalogId", distilled.to_value(req.catalog_id)), ("schemaId", distilled.to_value(req.schema_id)), ("tableId", distilled.to_value(req.table_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_catalog_schema_table_data_quality_summary_match(f) }, { res, mode => distilled.json_body<DataQualityTableSummary>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -112,6 +115,7 @@ pub fn get_data_quality_summary(req: GetDataQualitySummaryRequest) -> DataQualit
     let target: str = "/public/api/v1/dataQualitySummary"
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "StarburstGalaxy.GetDataQualitySummary", method: "DataQualityMetricsService/GetDataQualitySummary", system: "starburst-galaxy-api", attributes: [("url.template", .Str("/public/api/v1/dataQualitySummary"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_data_quality_summary_match(f) }, { res, mode => distilled.json_body<DataQualityAccountSummary>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

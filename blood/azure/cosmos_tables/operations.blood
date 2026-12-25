@@ -46,6 +46,7 @@ pub fn create_table(req: CreateTableRequest) -> TableResponse
     }
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "CosmosTables.CreateTable", method: "CosmosTables/CreateTable", system: "azure-api", attributes: [("url.template", .Str("/Tables"))] })
+    if distilled.Telemetry.verbose() { op.tell([("url", distilled.to_value(req.url)), ("$$format", distilled.told(req.format)), ("x-ms-client-request-id", distilled.told(req.x_ms_client_request_id)), ("Prefer", distilled.told(req.prefer))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_table_match(f) }, { res, mode => distilled.json_body<TableResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -85,6 +86,7 @@ pub fn delete_table(req: DeleteTableRequest) -> ()
     }
     let call = distilled.Call { method: http.Method.Delete, target, headers }
     let op = described(distilled.Operation { name: "CosmosTables.DeleteTable", method: "CosmosTables/DeleteTable", system: "azure-api", attributes: [("url.template", .Str("/Tables('{table}')")), ("azure.table", .Str(req.table.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("url", distilled.to_value(req.url)), ("table", distilled.to_value(req.table)), ("x-ms-client-request-id", distilled.told(req.x_ms_client_request_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_table_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -134,6 +136,7 @@ pub fn delete_table_entity(req: DeleteTableEntityRequest) -> ()
     headers.push(("If-Match", req.if_match.clone()))
     let call = distilled.Call { method: http.Method.Delete, target, headers }
     let op = described(distilled.Operation { name: "CosmosTables.DeleteTableEntity", method: "CosmosTables/DeleteTableEntity", system: "azure-api", attributes: [("url.template", .Str("/{table}(PartitionKey='{partitionKey}',RowKey='{rowKey}')")), ("azure.table", .Str(req.table.clone())), ("azure.partition_key", .Str(req.partition_key.clone())), ("azure.row_key", .Str(req.row_key.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("url", distilled.to_value(req.url)), ("table", distilled.to_value(req.table)), ("partitionKey", distilled.to_value(req.partition_key)), ("rowKey", distilled.to_value(req.row_key)), ("timeout", distilled.told(req.timeout)), ("x-ms-client-request-id", distilled.told(req.x_ms_client_request_id)), ("If-Match", distilled.to_value(req.if_match))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_table_entity_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -168,6 +171,7 @@ pub fn get_service_properties(req: GetServicePropertiesRequest) -> TableServiceP
     }
     let call = distilled.Call { method: http.Method.Get, target, headers }
     let op = described(distilled.Operation { name: "CosmosTables.GetServiceProperties", method: "CosmosTables/GetServiceProperties", system: "azure-api", attributes: [("url.template", .Str("/"))] })
+    if distilled.Telemetry.verbose() { op.tell([("url", distilled.to_value(req.url)), ("timeout", distilled.told(req.timeout)), ("x-ms-client-request-id", distilled.told(req.x_ms_client_request_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<TableServiceProperties>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -197,6 +201,7 @@ pub fn get_service_statistics(req: GetServiceStatisticsRequest) -> TableServiceS
     }
     let call = distilled.Call { method: http.Method.Get, target, headers }
     let op = described(distilled.Operation { name: "CosmosTables.GetServiceStatistics", method: "CosmosTables/GetServiceStatistics", system: "azure-api", attributes: [("url.template", .Str("/"))] })
+    if distilled.Telemetry.verbose() { op.tell([("url", distilled.to_value(req.url)), ("timeout", distilled.told(req.timeout)), ("x-ms-client-request-id", distilled.told(req.x_ms_client_request_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<TableServiceStats>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -226,6 +231,7 @@ pub fn get_table_access_policy(req: GetTableAccessPolicyRequest) -> SignedIdenti
     }
     let call = distilled.Call { method: http.Method.Get, target, headers }
     let op = described(distilled.Operation { name: "CosmosTables.GetTableAccessPolicy", method: "CosmosTables/GetTableAccessPolicy", system: "azure-api", attributes: [("url.template", .Str("/{table}")), ("azure.table", .Str(req.table.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("url", distilled.to_value(req.url)), ("table", distilled.to_value(req.table)), ("timeout", distilled.told(req.timeout)), ("x-ms-client-request-id", distilled.told(req.x_ms_client_request_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<SignedIdentifiers>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -275,6 +281,7 @@ pub fn insert_table_entity(req: InsertTableEntityRequest) -> Map<str, std.json.V
     }
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "CosmosTables.InsertTableEntity", method: "CosmosTables/InsertTableEntity", system: "azure-api", attributes: [("url.template", .Str("/{table}")), ("azure.table", .Str(req.table.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("url", distilled.to_value(req.url)), ("table", distilled.to_value(req.table)), ("timeout", distilled.told(req.timeout)), ("$$format", distilled.told(req.format)), ("x-ms-client-request-id", distilled.told(req.x_ms_client_request_id)), ("Prefer", distilled.told(req.prefer))], [], [], []) }
     match move distilled.execute(op, to, call, { f => insert_table_entity_match(f) }, { res, mode => distilled.json_body<Map<str, std.json.Value>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -339,6 +346,7 @@ pub fn merge_table_entity(req: MergeTableEntityRequest) -> MergeTableEntityRespo
     headers.push(("X-HTTP-Method", "MERGE"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "CosmosTables.MergeTableEntity", method: "CosmosTables/MergeTableEntity", system: "azure-api", attributes: [("url.template", .Str("/{table}(PartitionKey='{partitionKey}',RowKey='{rowKey}')")), ("azure.table", .Str(req.table.clone())), ("azure.partition_key", .Str(req.partition_key.clone())), ("azure.row_key", .Str(req.row_key.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("url", distilled.to_value(req.url)), ("table", distilled.to_value(req.table)), ("partitionKey", distilled.to_value(req.partition_key)), ("rowKey", distilled.to_value(req.row_key)), ("timeout", distilled.told(req.timeout)), ("x-ms-client-request-id", distilled.told(req.x_ms_client_request_id)), ("If-Match", distilled.told(req.if_match))], [], [], [("ETag", "etag")]) }
     match move distilled.execute(op, to, call, { f => merge_table_entity_match(f) }, { res, mode => merge_table_entity_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -382,6 +390,7 @@ pub fn set_service_properties(req: SetServicePropertiesRequest) -> ()
     }
     let call = distilled.Call { method: http.Method.Put, target, headers, body: content }
     let op = described(distilled.Operation { name: "CosmosTables.SetServiceProperties", method: "CosmosTables/SetServiceProperties", system: "azure-api", attributes: [("url.template", .Str("/"))] })
+    if distilled.Telemetry.verbose() { op.tell([("url", distilled.to_value(req.url)), ("timeout", distilled.told(req.timeout)), ("x-ms-client-request-id", distilled.told(req.x_ms_client_request_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -416,6 +425,7 @@ pub fn set_table_access_policy(req: SetTableAccessPolicyRequest) -> ()
     }
     let call = distilled.Call { method: http.Method.Put, target, headers, body: content }
     let op = described(distilled.Operation { name: "CosmosTables.SetTableAccessPolicy", method: "CosmosTables/SetTableAccessPolicy", system: "azure-api", attributes: [("url.template", .Str("/{table}")), ("azure.table", .Str(req.table.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("url", distilled.to_value(req.url)), ("table", distilled.to_value(req.table)), ("timeout", distilled.told(req.timeout)), ("x-ms-client-request-id", distilled.told(req.x_ms_client_request_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -469,6 +479,7 @@ pub fn table_query(req: TableQueryRequest) -> TableQueryResponse
     }
     let call = distilled.Call { method: http.Method.Get, target, headers }
     let op = described(distilled.Operation { name: "CosmosTables.TableQuery", method: "CosmosTables/TableQuery", system: "azure-api", attributes: [("url.template", .Str("/Tables"))] })
+    if distilled.Telemetry.verbose() { op.tell([("url", distilled.to_value(req.url)), ("$$format", distilled.told(req.format)), ("$$top", distilled.told(req.top)), ("$$select", distilled.told(req.select)), ("$$filter", distilled.told(req.filter)), ("NextTableName", distilled.told(req.next_table_name)), ("x-ms-client-request-id", distilled.told(req.x_ms_client_request_id))], [], [], [("x-ms-continuation-NextTableName", "x-ms-continuation-nexttablename")]) }
     match move distilled.execute(op, to, call, { f => table_query_match(f) }, { res, mode => table_query_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -536,6 +547,7 @@ pub fn table_query_entities(req: TableQueryEntitiesRequest) -> TableEntityQueryR
     }
     let call = distilled.Call { method: http.Method.Get, target, headers }
     let op = described(distilled.Operation { name: "CosmosTables.TableQueryEntities", method: "CosmosTables/TableQueryEntities", system: "azure-api", attributes: [("url.template", .Str("/{table}()")), ("azure.table", .Str(req.table.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("url", distilled.to_value(req.url)), ("table", distilled.to_value(req.table)), ("$$format", distilled.told(req.format)), ("$$top", distilled.told(req.top)), ("$$select", distilled.told(req.select)), ("$$filter", distilled.told(req.filter)), ("timeout", distilled.told(req.timeout)), ("NextPartitionKey", distilled.told(req.next_partition_key)), ("NextRowKey", distilled.told(req.next_row_key)), ("x-ms-client-request-id", distilled.told(req.x_ms_client_request_id))], [], [], [("x-ms-continuation-NextPartitionKey", "x-ms-continuation-nextpartitionkey"), ("x-ms-continuation-NextRowKey", "x-ms-continuation-nextrowkey")]) }
     match move distilled.execute(op, to, call, { f => table_query_entities_match(f) }, { res, mode => table_query_entities_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -592,6 +604,7 @@ pub fn table_query_entity_with_partition_and_row_key(req: TableQueryEntityWithPa
     }
     let call = distilled.Call { method: http.Method.Get, target, headers }
     let op = described(distilled.Operation { name: "CosmosTables.TableQueryEntityWithPartitionAndRowKey", method: "CosmosTables/TableQueryEntityWithPartitionAndRowKey", system: "azure-api", attributes: [("url.template", .Str("/{table}(PartitionKey='{partitionKey}',RowKey='{rowKey}')")), ("azure.table", .Str(req.table.clone())), ("azure.partition_key", .Str(req.partition_key.clone())), ("azure.row_key", .Str(req.row_key.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("url", distilled.to_value(req.url)), ("table", distilled.to_value(req.table)), ("partitionKey", distilled.to_value(req.partition_key)), ("rowKey", distilled.to_value(req.row_key)), ("timeout", distilled.told(req.timeout)), ("$$format", distilled.told(req.format)), ("$$select", distilled.told(req.select)), ("$$filter", distilled.told(req.filter)), ("x-ms-client-request-id", distilled.told(req.x_ms_client_request_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => table_query_entity_with_partition_and_row_key_match(f) }, { res, mode => distilled.json_body<Map<str, std.json.Value>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -655,6 +668,7 @@ pub fn update_table_entity(req: UpdateTableEntityRequest) -> UpdateTableEntityRe
     }
     let call = distilled.Call { method: http.Method.Put, target, headers, body: content }
     let op = described(distilled.Operation { name: "CosmosTables.UpdateTableEntity", method: "CosmosTables/UpdateTableEntity", system: "azure-api", attributes: [("url.template", .Str("/{table}(PartitionKey='{partitionKey}',RowKey='{rowKey}')")), ("azure.table", .Str(req.table.clone())), ("azure.partition_key", .Str(req.partition_key.clone())), ("azure.row_key", .Str(req.row_key.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("url", distilled.to_value(req.url)), ("table", distilled.to_value(req.table)), ("partitionKey", distilled.to_value(req.partition_key)), ("rowKey", distilled.to_value(req.row_key)), ("timeout", distilled.told(req.timeout)), ("x-ms-client-request-id", distilled.told(req.x_ms_client_request_id)), ("If-Match", distilled.told(req.if_match))], [], [], [("ETag", "etag")]) }
     match move distilled.execute(op, to, call, { f => update_table_entity_match(f) }, { res, mode => update_table_entity_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

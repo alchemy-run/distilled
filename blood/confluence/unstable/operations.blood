@@ -31,6 +31,7 @@ pub fn bulk_assign_space_permission_roles(req: BulkAssignSpacePermissionRolesReq
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Confluence.BulkAssignSpacePermissionRoles", method: "Confluence/BulkAssignSpacePermissionRoles", system: "confluence-api", attributes: [("url.template", .Str("/space-permissions/transition/role-assignments"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => bulk_assign_space_permission_roles_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -66,6 +67,7 @@ pub fn bulk_remove_space_permission_access(req: BulkRemoveSpacePermissionAccessR
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Confluence.BulkRemoveSpacePermissionAccess", method: "Confluence/BulkRemoveSpacePermissionAccess", system: "confluence-api", attributes: [("url.template", .Str("/space-permissions/transition/access-removals"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => bulk_remove_space_permission_access_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -98,6 +100,7 @@ pub fn check_access_by_email(req: CheckAccessByEmailRequest) -> CheckAccessByEma
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Confluence.CheckAccessByEmail", method: "Confluence/CheckAccessByEmail", system: "confluence-api", attributes: [("url.template", .Str("/user/access/check-access-by-email"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => check_access_by_email_match(f) }, { res, mode => distilled.json_body<CheckAccessByEmailResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -147,6 +150,7 @@ pub fn create_database_entries(req: CreateDatabaseEntriesRequest) -> DatabaseEnt
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Confluence.CreateDatabaseEntries", method: "Confluence/CreateDatabaseEntries", system: "confluence-api", attributes: [("url.template", .Str("/databases/{id}/entries")), ("confluence.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_database_entries_match(f) }, { res, mode => distilled.json_body<DatabaseEntryWriteResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -175,6 +179,7 @@ pub fn delete_forge_app_property(req: DeleteForgeAppPropertyRequest) -> ()
     distilled.push_label(mut target, "propertyKey", req.property_key)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Confluence.DeleteForgeAppProperty", method: "Confluence/DeleteForgeAppProperty", system: "confluence-api", attributes: [("url.template", .Str("/app/properties/{propertyKey}")), ("confluence.property_key", .Str(req.property_key.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("propertyKey", distilled.to_value(req.property_key))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_forge_app_property_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -202,6 +207,7 @@ pub fn generate_space_permission_combinations(req: GenerateSpacePermissionCombin
     let target: str = "/space-permissions/transition/combinations"
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Confluence.GenerateSpacePermissionCombinations", method: "Confluence/GenerateSpacePermissionCombinations", system: "confluence-api", attributes: [("url.template", .Str("/space-permissions/transition/combinations"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => generate_space_permission_combinations_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -255,6 +261,7 @@ pub fn get_database_entries(req: GetDatabaseEntriesRequest) -> DatabaseEntryList
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Confluence.GetDatabaseEntries", method: "Confluence/GetDatabaseEntries", system: "confluence-api", attributes: [("url.template", .Str("/databases/{id}/entries")), ("confluence.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("limit", distilled.told(req.limit)), ("cursor", distilled.told(req.cursor)), ("sort", distilled.told(req.sort)), ("filter", distilled.told(req.filter))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_database_entries_match(f) }, { res, mode => distilled.json_body<DatabaseEntryListResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -322,6 +329,7 @@ pub fn get_database_entry(req: GetDatabaseEntryRequest) -> DatabaseEntrySingleRe
     distilled.push_label(mut target, "entryId", req.entry_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Confluence.GetDatabaseEntry", method: "Confluence/GetDatabaseEntry", system: "confluence-api", attributes: [("url.template", .Str("/databases/{id}/entries/{entryId}")), ("confluence.id", .Str(req.id.clone())), ("confluence.entry_id", .Str(req.entry_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("entryId", distilled.to_value(req.entry_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_database_entry_match(f) }, { res, mode => distilled.json_body<DatabaseEntrySingleResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -361,6 +369,7 @@ pub fn get_database_fields(req: GetDatabaseFieldsRequest) -> DatabaseFieldListRe
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Confluence.GetDatabaseFields", method: "Confluence/GetDatabaseFields", system: "confluence-api", attributes: [("url.template", .Str("/databases/{id}/fields")), ("confluence.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("limit", distilled.told(req.limit)), ("cursor", distilled.told(req.cursor))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_database_fields_match(f) }, { res, mode => distilled.json_body<DatabaseFieldListResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -435,6 +444,7 @@ pub fn get_database_views(req: GetDatabaseViewsRequest) -> DatabaseViewListRespo
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Confluence.GetDatabaseViews", method: "Confluence/GetDatabaseViews", system: "confluence-api", attributes: [("url.template", .Str("/databases/{id}/views")), ("confluence.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("limit", distilled.told(req.limit)), ("cursor", distilled.told(req.cursor))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_database_views_match(f) }, { res, mode => distilled.json_body<DatabaseViewListResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -495,6 +505,7 @@ pub fn get_data_policy_metadata(req: GetDataPolicyMetadataRequest) -> DataPolicy
     let target: str = "/data-policies/metadata"
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Confluence.GetDataPolicyMetadata", method: "Confluence/GetDataPolicyMetadata", system: "confluence-api", attributes: [("url.template", .Str("/data-policies/metadata"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_data_policy_metadata_match(f) }, { res, mode => distilled.json_body<DataPolicyMetadata>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -537,6 +548,7 @@ pub fn get_data_policy_spaces(req: GetDataPolicySpacesRequest) -> GetDataPolicyS
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Confluence.GetDataPolicySpaces", method: "Confluence/GetDataPolicySpaces", system: "confluence-api", attributes: [("url.template", .Str("/data-policies/spaces"))] })
+    if distilled.Telemetry.verbose() { op.tell([("ids", distilled.told(req.ids)), ("keys", distilled.told(req.keys)), ("sort", distilled.told(req.sort)), ("cursor", distilled.told(req.cursor)), ("limit", distilled.told(req.limit))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_data_policy_spaces_match(f) }, { res, mode => distilled.json_body<GetDataPolicySpacesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -601,6 +613,7 @@ pub fn get_forge_app_properties(req: GetForgeAppPropertiesRequest) -> GetForgeAp
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Confluence.GetForgeAppProperties", method: "Confluence/GetForgeAppProperties", system: "confluence-api", attributes: [("url.template", .Str("/app/properties"))] })
+    if distilled.Telemetry.verbose() { op.tell([("cursor", distilled.told(req.cursor)), ("limit", distilled.told(req.limit))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_forge_app_properties_match(f) }, { res, mode => distilled.json_body<GetForgeAppPropertiesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -663,6 +676,7 @@ pub fn get_forge_app_property(req: GetForgeAppPropertyRequest) -> GetForgeAppPro
     distilled.push_label(mut target, "propertyKey", req.property_key)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Confluence.GetForgeAppProperty", method: "Confluence/GetForgeAppProperty", system: "confluence-api", attributes: [("url.template", .Str("/app/properties/{propertyKey}")), ("confluence.property_key", .Str(req.property_key.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("propertyKey", distilled.to_value(req.property_key))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_forge_app_property_match(f) }, { res, mode => distilled.json_body<GetForgeAppPropertyResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -692,6 +706,7 @@ pub fn get_space_permission_transition_task_status(req: GetSpacePermissionTransi
     distilled.push_label(mut target, "taskId", req.task_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Confluence.GetSpacePermissionTransitionTaskStatus", method: "Confluence/GetSpacePermissionTransitionTaskStatus", system: "confluence-api", attributes: [("url.template", .Str("/space-permissions/transition/tasks/{taskId}")), ("confluence.task_id", .Str(req.task_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("taskId", distilled.to_value(req.task_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_space_permission_transition_task_status_match(f) }, { res, mode => distilled.json_body<BulkTransitionTaskStatusResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -725,6 +740,7 @@ pub fn invite_by_email(req: InviteByEmailRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Confluence.InviteByEmail", method: "Confluence/InviteByEmail", system: "confluence-api", attributes: [("url.template", .Str("/user/access/invite-by-email"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => invite_by_email_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -765,6 +781,7 @@ pub fn list_space_permission_combinations(req: ListSpacePermissionCombinationsRe
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Confluence.ListSpacePermissionCombinations", method: "Confluence/ListSpacePermissionCombinations", system: "confluence-api", attributes: [("url.template", .Str("/space-permissions/transition/combinations"))] })
+    if distilled.Telemetry.verbose() { op.tell([("cursor", distilled.told(req.cursor)), ("limit", distilled.told(req.limit))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_space_permission_combinations_match(f) }, { res, mode => distilled.json_body<ListSpacePermissionCombinationsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -827,6 +844,7 @@ pub fn put_forge_app_property(req: PutForgeAppPropertyRequest) -> ()
     distilled.push_label(mut target, "propertyKey", req.property_key)?
     let call = distilled.Call { method: http.Method.Put, target }
     let op = described(distilled.Operation { name: "Confluence.PutForgeAppProperty", method: "Confluence/PutForgeAppProperty", system: "confluence-api", attributes: [("url.template", .Str("/app/properties/{propertyKey}")), ("confluence.property_key", .Str(req.property_key.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("propertyKey", distilled.to_value(req.property_key))], [], [], []) }
     match move distilled.execute(op, to, call, { f => put_forge_app_property_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -876,6 +894,7 @@ pub fn update_database_entries(req: UpdateDatabaseEntriesRequest) -> DatabaseEnt
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Confluence.UpdateDatabaseEntries", method: "Confluence/UpdateDatabaseEntries", system: "confluence-api", attributes: [("url.template", .Str("/databases/{id}/entries")), ("confluence.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_database_entries_match(f) }, { res, mode => distilled.json_body<DatabaseEntryWriteResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

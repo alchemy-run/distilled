@@ -26,6 +26,7 @@ pub fn create_calendar_sync_backfill(req: CreateCalendarSyncBackfillRequest) -> 
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "PostHog.CreateCalendarSyncBackfill", method: "CalendarSync/CreateCalendarSyncBackfill", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/calendar_sync/backfill/")), ("posthog.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { res, mode => distilled.json_body<CalendarSyncTriggerResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -51,6 +52,7 @@ pub fn create_calendar_sync_interval(req: CreateCalendarSyncIntervalRequest) -> 
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "PostHog.CreateCalendarSyncInterval", method: "CalendarSync/CreateCalendarSyncInterval", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/calendar_sync/interval/")), ("posthog.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { res, mode => distilled.json_body<CalendarSyncInterval>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -74,6 +76,7 @@ pub fn create_calendar_sync_sync_now(req: CreateCalendarSyncSyncNowRequest) -> C
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "PostHog.CreateCalendarSyncSyncNow", method: "CalendarSync/CreateCalendarSyncSyncNow", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/calendar_sync/sync_now/")), ("posthog.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { res, mode => distilled.json_body<CalendarSyncTriggerResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -91,6 +94,7 @@ pub fn list_calendar_sync(req: ListCalendarSyncRequest) -> Vec<CalendarSyncStatu
     target.push("/calendar_sync/")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "PostHog.ListCalendarSync", method: "CalendarSync/ListCalendarSync", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/calendar_sync/")), ("posthog.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { res, mode => distilled.json_body<Vec<CalendarSyncStatus>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)

@@ -31,6 +31,7 @@ pub fn create_o_auth2_permission_grant(req: CreateOAuth2PermissionGrantRequest) 
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "MicrosoftGraph.CreateOAuth2PermissionGrant", method: "Oauth2PermissionGrants/CreateOAuth2PermissionGrant", system: "microsoft-graph-api", attributes: [("url.template", .Str("/oauth2PermissionGrants"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { res, mode => distilled.json_body<CreateOAuth2PermissionGrantResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -54,6 +55,7 @@ pub fn delete_o_auth2_permission_grant(req: DeleteOAuth2PermissionGrantRequest) 
     }
     let call = distilled.Call { method: http.Method.Delete, target, headers }
     let op = described(distilled.Operation { name: "MicrosoftGraph.DeleteOAuth2PermissionGrant", method: "Oauth2PermissionGrants/DeleteOAuth2PermissionGrant", system: "microsoft-graph-api", attributes: [("url.template", .Str("/oauth2PermissionGrants/{oAuth2PermissionGrantId}")), ("microsoft_graph.o_auth2_permission_grant_id", .Str(req.o_auth2_permission_grant_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("oAuth2PermissionGrantId", distilled.to_value(req.o_auth2_permission_grant_id)), ("If-Match", distilled.told(req.if_match))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -101,6 +103,7 @@ pub fn delta(req: DeltaRequest) -> DeltaResponse
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "")? }
     let op = described(distilled.Operation { name: "MicrosoftGraph.Delta", method: "Oauth2PermissionGrants/Delta", system: "microsoft-graph-api", attributes: [("url.template", .Str("/oauth2PermissionGrants/delta()"))] })
+    if distilled.Telemetry.verbose() { op.tell([("$$top", distilled.told(req.top)), ("$$skip", distilled.told(req.skip)), ("$$search", distilled.told(req.search)), ("$$filter", distilled.told(req.filter)), ("$$count", distilled.told(req.count)), ("$$select", distilled.told(req.select)), ("$$orderby", distilled.told(req.orderby)), ("$$expand", distilled.told(req.expand)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { res, mode => distilled.json_body<DeltaResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -155,6 +158,7 @@ pub fn get_count(req: GetCountRequest) -> ()
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "MicrosoftGraph.GetCount", method: "Oauth2PermissionGrants/GetCount", system: "microsoft-graph-api", attributes: [("url.template", .Str("/oauth2PermissionGrants/$$count"))] })
+    if distilled.Telemetry.verbose() { op.tell([("$$search", distilled.told(req.search)), ("$$filter", distilled.told(req.filter))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -183,6 +187,7 @@ pub fn get_o_auth2_permission_grant(req: GetOAuth2PermissionGrantRequest) -> Get
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "MicrosoftGraph.GetOAuth2PermissionGrant", method: "Oauth2PermissionGrants/GetOAuth2PermissionGrant", system: "microsoft-graph-api", attributes: [("url.template", .Str("/oauth2PermissionGrants/{oAuth2PermissionGrantId}")), ("microsoft_graph.o_auth2_permission_grant_id", .Str(req.o_auth2_permission_grant_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("oAuth2PermissionGrantId", distilled.to_value(req.o_auth2_permission_grant_id)), ("$$select", distilled.told(req.select)), ("$$expand", distilled.told(req.expand))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { res, mode => distilled.json_body<GetOAuth2PermissionGrantResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -230,6 +235,7 @@ pub fn list_o_auth2_permission_grant(req: ListOAuth2PermissionGrantRequest) -> L
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "")? }
     let op = described(distilled.Operation { name: "MicrosoftGraph.ListOAuth2PermissionGrant", method: "Oauth2PermissionGrants/ListOAuth2PermissionGrant", system: "microsoft-graph-api", attributes: [("url.template", .Str("/oauth2PermissionGrants"))] })
+    if distilled.Telemetry.verbose() { op.tell([("$$top", distilled.told(req.top)), ("$$skip", distilled.told(req.skip)), ("$$search", distilled.told(req.search)), ("$$filter", distilled.told(req.filter)), ("$$count", distilled.told(req.count)), ("$$orderby", distilled.told(req.orderby)), ("$$select", distilled.told(req.select)), ("$$expand", distilled.told(req.expand)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { res, mode => distilled.json_body<ListOAuth2PermissionGrantResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -294,6 +300,7 @@ pub fn update_o_auth2_permission_grant(req: UpdateOAuth2PermissionGrantRequest) 
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "MicrosoftGraph.UpdateOAuth2PermissionGrant", method: "Oauth2PermissionGrants/UpdateOAuth2PermissionGrant", system: "microsoft-graph-api", attributes: [("url.template", .Str("/oauth2PermissionGrants/{oAuth2PermissionGrantId}")), ("microsoft_graph.o_auth2_permission_grant_id", .Str(req.o_auth2_permission_grant_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("oAuth2PermissionGrantId", distilled.to_value(req.o_auth2_permission_grant_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { res, mode => distilled.json_body<UpdateOAuth2PermissionGrantResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)

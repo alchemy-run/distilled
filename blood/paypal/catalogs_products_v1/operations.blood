@@ -41,6 +41,7 @@ pub fn create_product(req: CreateProductRequest) -> Product
     }
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "PayPal.CreateProduct", method: "CatalogsProductsV1/CreateProduct", system: "paypal-api", attributes: [("url.template", .Str("/v1/catalogs/products"))] })
+    if distilled.Telemetry.verbose() { op.tell([("Prefer", distilled.told(req.prefer)), ("PayPal-Request-Id", distilled.told(req.pay_pal_request_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_product_match(f) }, { res, mode => distilled.json_body<Product>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -67,6 +68,7 @@ pub fn get_product(req: GetProductRequest) -> Product
     distilled.push_label(mut target, "product_id", req.product_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "PayPal.GetProduct", method: "CatalogsProductsV1/GetProduct", system: "paypal-api", attributes: [("url.template", .Str("/v1/catalogs/products/{product_id}")), ("paypal.product_id", .Str(req.product_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("product_id", distilled.to_value(req.product_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_product_match(f) }, { res, mode => distilled.json_body<Product>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -100,6 +102,7 @@ pub fn list_products(req: ListProductsRequest) -> ProductCollection
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "PayPal.ListProducts", method: "CatalogsProductsV1/ListProducts", system: "paypal-api", attributes: [("url.template", .Str("/v1/catalogs/products"))] })
+    if distilled.Telemetry.verbose() { op.tell([("page_size", distilled.told(req.page_size)), ("page", distilled.told(req.page)), ("total_required", distilled.told(req.total_required))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_products_match(f) }, { res, mode => distilled.json_body<ProductCollection>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -138,6 +141,7 @@ pub fn patch_product(req: PatchProductRequest) -> ()
     let content = if data.len() == 0 { http.ClientBody.Json { data: "{}" } } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "PayPal.PatchProduct", method: "CatalogsProductsV1/PatchProduct", system: "paypal-api", attributes: [("url.template", .Str("/v1/catalogs/products/{product_id}")), ("paypal.product_id", .Str(req.product_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("product_id", distilled.to_value(req.product_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => patch_product_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

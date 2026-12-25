@@ -24,6 +24,7 @@ pub fn publish_device_data(req: PublishDeviceDataRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "YandexCloud.PublishDeviceData", method: "DeviceDataService/PublishDeviceData", system: "yandex-cloud-api", attributes: [("url.template", .Str("/iot-devices/v1/devices/{deviceId}/publish")), ("yandex_cloud.device_id", .Str(req.device_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("deviceId", distilled.to_value(req.device_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)

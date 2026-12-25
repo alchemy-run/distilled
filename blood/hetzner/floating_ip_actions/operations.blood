@@ -26,6 +26,7 @@ pub fn assign_floating_ip(req: AssignFloatingIpRequest) -> AssignFloatingIpRespo
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/floating_ips/{id}/actions/assign"))]
     distilled.set_fact(mut facts, "hetzner.id", .Int(req.id))
     let op = described(distilled.Operation { name: "Hetzner.AssignFloatingIp", method: "FloatingIpActions/AssignFloatingIp", system: "hetzner-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => hetzner.api_match(f) }, { res, mode => distilled.json_body<AssignFloatingIpResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail hetzner.api_error(found.id, failure)
@@ -52,6 +53,7 @@ pub fn change_floating_ip_dns_ptr(req: ChangeFloatingIpDnsPtrRequest) -> ChangeF
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/floating_ips/{id}/actions/change_dns_ptr"))]
     distilled.set_fact(mut facts, "hetzner.id", .Int(req.id))
     let op = described(distilled.Operation { name: "Hetzner.ChangeFloatingIpDnsPtr", method: "FloatingIpActions/ChangeFloatingIpDnsPtr", system: "hetzner-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => hetzner.api_match(f) }, { res, mode => distilled.json_body<ChangeFloatingIpDnsPtrResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail hetzner.api_error(found.id, failure)
@@ -77,6 +79,7 @@ pub fn change_floating_ip_protection(req: ChangeFloatingIpProtectionRequest) -> 
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/floating_ips/{id}/actions/change_protection"))]
     distilled.set_fact(mut facts, "hetzner.id", .Int(req.id))
     let op = described(distilled.Operation { name: "Hetzner.ChangeFloatingIpProtection", method: "FloatingIpActions/ChangeFloatingIpProtection", system: "hetzner-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => hetzner.api_match(f) }, { res, mode => distilled.json_body<ChangeFloatingIpProtectionResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail hetzner.api_error(found.id, failure)
@@ -94,6 +97,7 @@ pub fn get_floating_ips_action(req: GetFloatingIpsActionRequest) -> GetFloatingI
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/floating_ips/actions/{id}"))]
     distilled.set_fact(mut facts, "hetzner.id", .Int(req.id))
     let op = described(distilled.Operation { name: "Hetzner.GetFloatingIpsAction", method: "FloatingIpActions/GetFloatingIpsAction", system: "hetzner-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => hetzner.api_match(f) }, { res, mode => distilled.json_body<GetFloatingIpsActionResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail hetzner.api_error(found.id, failure)
@@ -125,6 +129,7 @@ pub fn list_floating_ip_actions(req: ListFloatingIpActionsRequest) -> ListFloati
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/floating_ips/{id}/actions"))]
     distilled.set_fact(mut facts, "hetzner.id", .Int(req.id))
     let op = described(distilled.Operation { name: "Hetzner.ListFloatingIpActions", method: "FloatingIpActions/ListFloatingIpActions", system: "hetzner-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("sort", distilled.told(req.sort)), ("status", distilled.told(req.status)), ("page", distilled.told(req.page)), ("per_page", distilled.told(req.per_page))], [], [], []) }
     match move distilled.execute(op, to, call, { f => hetzner.api_match(f) }, { res, mode => distilled.json_body<ListFloatingIpActionsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail hetzner.api_error(found.id, failure)
@@ -189,6 +194,7 @@ pub fn list_floating_ips_actions(req: ListFloatingIpsActionsRequest) -> ListFloa
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Hetzner.ListFloatingIpsActions", method: "FloatingIpActions/ListFloatingIpsActions", system: "hetzner-api", attributes: [("url.template", .Str("/floating_ips/actions"))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.told(req.id)), ("sort", distilled.told(req.sort)), ("status", distilled.told(req.status)), ("page", distilled.told(req.page)), ("per_page", distilled.told(req.per_page))], [], [], []) }
     match move distilled.execute(op, to, call, { f => hetzner.api_match(f) }, { res, mode => distilled.json_body<ListFloatingIpsActionsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail hetzner.api_error(found.id, failure)
@@ -242,6 +248,7 @@ pub fn unassign_floating_ip(req: UnassignFloatingIpRequest) -> UnassignFloatingI
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/floating_ips/{id}/actions/unassign"))]
     distilled.set_fact(mut facts, "hetzner.id", .Int(req.id))
     let op = described(distilled.Operation { name: "Hetzner.UnassignFloatingIp", method: "FloatingIpActions/UnassignFloatingIp", system: "hetzner-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => hetzner.api_match(f) }, { res, mode => distilled.json_body<UnassignFloatingIpResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail hetzner.api_error(found.id, failure)

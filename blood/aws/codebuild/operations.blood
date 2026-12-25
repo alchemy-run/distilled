@@ -30,6 +30,7 @@ pub fn batch_delete_builds(req: BatchDeleteBuildsInput) -> BatchDeleteBuildsOutp
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "CodeBuild.BatchDeleteBuilds", method: "CodeBuild/BatchDeleteBuilds", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => batch_delete_builds_match(f) }, { res, mode => distilled.json_body<BatchDeleteBuildsOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -61,6 +62,7 @@ pub fn batch_get_build_batches(req: BatchGetBuildBatchesInput) -> BatchGetBuildB
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "CodeBuild.BatchGetBuildBatches", method: "CodeBuild/BatchGetBuildBatches", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => batch_get_build_batches_match(f) }, { res, mode => distilled.json_body<BatchGetBuildBatchesOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -92,6 +94,7 @@ pub fn batch_get_builds(req: BatchGetBuildsInput) -> BatchGetBuildsOutput
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "CodeBuild.BatchGetBuilds", method: "CodeBuild/BatchGetBuilds", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => batch_get_builds_match(f) }, { res, mode => distilled.json_body<BatchGetBuildsOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -124,6 +127,7 @@ pub fn batch_get_command_executions(req: BatchGetCommandExecutionsInput) -> Batc
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "CodeBuild.BatchGetCommandExecutions", method: "CodeBuild/BatchGetCommandExecutions", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], ["command", "standardErrContent", "standardOutputContent"], []) }
     match move distilled.execute(op, to, call, { f => batch_get_command_executions_match(f) }, { res, mode => distilled.json_body<BatchGetCommandExecutionsOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -155,6 +159,7 @@ pub fn batch_get_fleets(req: BatchGetFleetsInput) -> BatchGetFleetsOutput
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "CodeBuild.BatchGetFleets", method: "CodeBuild/BatchGetFleets", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => batch_get_fleets_match(f) }, { res, mode => distilled.json_body<BatchGetFleetsOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -186,6 +191,7 @@ pub fn batch_get_projects(req: BatchGetProjectsInput) -> BatchGetProjectsOutput
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "CodeBuild.BatchGetProjects", method: "CodeBuild/BatchGetProjects", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => batch_get_projects_match(f) }, { res, mode => distilled.json_body<BatchGetProjectsOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -217,6 +223,7 @@ pub fn batch_get_report_groups(req: BatchGetReportGroupsInput) -> BatchGetReport
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "CodeBuild.BatchGetReportGroups", method: "CodeBuild/BatchGetReportGroups", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => batch_get_report_groups_match(f) }, { res, mode => distilled.json_body<BatchGetReportGroupsOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -248,6 +255,7 @@ pub fn batch_get_reports(req: BatchGetReportsInput) -> BatchGetReportsOutput
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "CodeBuild.BatchGetReports", method: "CodeBuild/BatchGetReports", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => batch_get_reports_match(f) }, { res, mode => distilled.json_body<BatchGetReportsOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -279,6 +287,7 @@ pub fn batch_get_sandboxes(req: BatchGetSandboxesInput) -> BatchGetSandboxesOutp
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "CodeBuild.BatchGetSandboxes", method: "CodeBuild/BatchGetSandboxes", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => batch_get_sandboxes_match(f) }, { res, mode => distilled.json_body<BatchGetSandboxesOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -323,6 +332,7 @@ pub fn create_fleet(req: CreateFleetInput) -> CreateFleetOutput
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "CodeBuild.CreateFleet", method: "CodeBuild/CreateFleet", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_fleet_match(f) }, { res, mode => distilled.json_body<CreateFleetOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -379,6 +389,7 @@ pub fn create_project(req: CreateProjectInput) -> CreateProjectOutput
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "CodeBuild.CreateProject", method: "CodeBuild/CreateProject", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_project_match(f) }, { res, mode => distilled.json_body<CreateProjectOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -417,6 +428,7 @@ pub fn create_report_group(req: CreateReportGroupInput) -> CreateReportGroupOutp
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "CodeBuild.CreateReportGroup", method: "CodeBuild/CreateReportGroup", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_report_group_match(f) }, { res, mode => distilled.json_body<CreateReportGroupOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -468,6 +480,7 @@ pub fn create_webhook(req: CreateWebhookInput) -> CreateWebhookOutput
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "CodeBuild.CreateWebhook", method: "CodeBuild/CreateWebhook", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_webhook_match(f) }, { res, mode => distilled.json_body<CreateWebhookOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -502,6 +515,7 @@ pub fn delete_build_batch(req: DeleteBuildBatchInput) -> DeleteBuildBatchOutput
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "CodeBuild.DeleteBuildBatch", method: "CodeBuild/DeleteBuildBatch", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_build_batch_match(f) }, { res, mode => distilled.json_body<DeleteBuildBatchOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -533,6 +547,7 @@ pub fn delete_fleet(req: DeleteFleetInput) -> ()
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "CodeBuild.DeleteFleet", method: "CodeBuild/DeleteFleet", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_fleet_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -564,6 +579,7 @@ pub fn delete_project(req: DeleteProjectInput) -> ()
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "CodeBuild.DeleteProject", method: "CodeBuild/DeleteProject", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_project_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -595,6 +611,7 @@ pub fn delete_report(req: DeleteReportInput) -> ()
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "CodeBuild.DeleteReport", method: "CodeBuild/DeleteReport", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_report_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -627,6 +644,7 @@ pub fn delete_report_group(req: DeleteReportGroupInput) -> ()
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "CodeBuild.DeleteReportGroup", method: "CodeBuild/DeleteReportGroup", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_report_group_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -658,6 +676,7 @@ pub fn delete_resource_policy(req: DeleteResourcePolicyInput) -> ()
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "CodeBuild.DeleteResourcePolicy", method: "CodeBuild/DeleteResourcePolicy", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_resource_policy_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -690,6 +709,7 @@ pub fn delete_source_credentials(req: DeleteSourceCredentialsInput) -> DeleteSou
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "CodeBuild.DeleteSourceCredentials", method: "CodeBuild/DeleteSourceCredentials", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_source_credentials_match(f) }, { res, mode => distilled.json_body<DeleteSourceCredentialsOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -726,6 +746,7 @@ pub fn delete_webhook(req: DeleteWebhookInput) -> ()
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "CodeBuild.DeleteWebhook", method: "CodeBuild/DeleteWebhook", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_webhook_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -765,6 +786,7 @@ pub fn describe_code_coverages(req: DescribeCodeCoveragesInput) -> DescribeCodeC
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "CodeBuild.DescribeCodeCoverages", method: "CodeBuild/DescribeCodeCoverages", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_code_coverages_match(f) }, { res, mode => distilled.json_body<DescribeCodeCoveragesOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -834,6 +856,7 @@ pub fn describe_test_cases(req: DescribeTestCasesInput) -> DescribeTestCasesOutp
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "CodeBuild.DescribeTestCases", method: "CodeBuild/DescribeTestCases", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_test_cases_match(f) }, { res, mode => distilled.json_body<DescribeTestCasesOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -903,6 +926,7 @@ pub fn get_report_group_trend(req: GetReportGroupTrendInput) -> GetReportGroupTr
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "CodeBuild.GetReportGroupTrend", method: "CodeBuild/GetReportGroupTrend", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_report_group_trend_match(f) }, { res, mode => distilled.json_body<GetReportGroupTrendOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -936,6 +960,7 @@ pub fn get_resource_policy(req: GetResourcePolicyInput) -> GetResourcePolicyOutp
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "CodeBuild.GetResourcePolicy", method: "CodeBuild/GetResourcePolicy", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_resource_policy_match(f) }, { res, mode => distilled.json_body<GetResourcePolicyOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -976,6 +1001,7 @@ pub fn import_source_credentials(req: ImportSourceCredentialsInput) -> ImportSou
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "CodeBuild.ImportSourceCredentials", method: "CodeBuild/ImportSourceCredentials", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], ["token"], [], []) }
     match move distilled.execute(op, to, call, { f => import_source_credentials_match(f) }, { res, mode => distilled.json_body<ImportSourceCredentialsOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1010,6 +1036,7 @@ pub fn invalidate_project_cache(req: InvalidateProjectCacheInput) -> ()
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "CodeBuild.InvalidateProjectCache", method: "CodeBuild/InvalidateProjectCache", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => invalidate_project_cache_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1045,6 +1072,7 @@ pub fn list_build_batches(req: ListBuildBatchesInput) -> ListBuildBatchesOutput
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "CodeBuild.ListBuildBatches", method: "CodeBuild/ListBuildBatches", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_build_batches_match(f) }, { res, mode => distilled.json_body<ListBuildBatchesOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1115,6 +1143,7 @@ pub fn list_build_batches_for_project(req: ListBuildBatchesForProjectInput) -> L
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "CodeBuild.ListBuildBatchesForProject", method: "CodeBuild/ListBuildBatchesForProject", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_build_batches_for_project_match(f) }, { res, mode => distilled.json_body<ListBuildBatchesForProjectOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1182,6 +1211,7 @@ pub fn list_builds(req: ListBuildsInput) -> ListBuildsOutput
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "CodeBuild.ListBuilds", method: "CodeBuild/ListBuilds", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_builds_match(f) }, { res, mode => distilled.json_body<ListBuildsOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1251,6 +1281,7 @@ pub fn list_builds_for_project(req: ListBuildsForProjectInput) -> ListBuildsForP
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "CodeBuild.ListBuildsForProject", method: "CodeBuild/ListBuildsForProject", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_builds_for_project_match(f) }, { res, mode => distilled.json_body<ListBuildsForProjectOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1321,6 +1352,7 @@ pub fn list_command_executions_for_sandbox(req: ListCommandExecutionsForSandboxI
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "CodeBuild.ListCommandExecutionsForSandbox", method: "CodeBuild/ListCommandExecutionsForSandbox", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], ["nextToken"], ["command", "standardErrContent", "standardOutputContent"], []) }
     match move distilled.execute(op, to, call, { f => list_command_executions_for_sandbox_match(f) }, { res, mode => distilled.json_body<ListCommandExecutionsForSandboxOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1377,6 +1409,7 @@ pub fn list_curated_environment_images(req: ListCuratedEnvironmentImagesInput) -
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "CodeBuild.ListCuratedEnvironmentImages", method: "CodeBuild/ListCuratedEnvironmentImages", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => aws.api_match(f) }, { res, mode => distilled.json_body<ListCuratedEnvironmentImagesOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail aws.api_error(found.id, failure)
@@ -1409,6 +1442,7 @@ pub fn list_fleets(req: ListFleetsInput) -> ListFleetsOutput
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "CodeBuild.ListFleets", method: "CodeBuild/ListFleets", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], ["nextToken"], [], []) }
     match move distilled.execute(op, to, call, { f => list_fleets_match(f) }, { res, mode => distilled.json_body<ListFleetsOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1459,6 +1493,7 @@ pub fn list_projects(req: ListProjectsInput) -> ListProjectsOutput
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "CodeBuild.ListProjects", method: "CodeBuild/ListProjects", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_projects_match(f) }, { res, mode => distilled.json_body<ListProjectsOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1527,6 +1562,7 @@ pub fn list_report_groups(req: ListReportGroupsInput) -> ListReportGroupsOutput
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "CodeBuild.ListReportGroups", method: "CodeBuild/ListReportGroups", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_report_groups_match(f) }, { res, mode => distilled.json_body<ListReportGroupsOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1595,6 +1631,7 @@ pub fn list_reports(req: ListReportsInput) -> ListReportsOutput
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "CodeBuild.ListReports", method: "CodeBuild/ListReports", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_reports_match(f) }, { res, mode => distilled.json_body<ListReportsOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1665,6 +1702,7 @@ pub fn list_reports_for_report_group(req: ListReportsForReportGroupInput) -> Lis
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "CodeBuild.ListReportsForReportGroup", method: "CodeBuild/ListReportsForReportGroup", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_reports_for_report_group_match(f) }, { res, mode => distilled.json_body<ListReportsForReportGroupOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1733,6 +1771,7 @@ pub fn list_sandboxes(req: ListSandboxesInput) -> ListSandboxesOutput
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "CodeBuild.ListSandboxes", method: "CodeBuild/ListSandboxes", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_sandboxes_match(f) }, { res, mode => distilled.json_body<ListSandboxesOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1802,6 +1841,7 @@ pub fn list_sandboxes_for_project(req: ListSandboxesForProjectInput) -> ListSand
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "CodeBuild.ListSandboxesForProject", method: "CodeBuild/ListSandboxesForProject", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], ["nextToken"], [], []) }
     match move distilled.execute(op, to, call, { f => list_sandboxes_for_project_match(f) }, { res, mode => distilled.json_body<ListSandboxesForProjectOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1872,6 +1912,7 @@ pub fn list_shared_projects(req: ListSharedProjectsInput) -> ListSharedProjectsO
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "CodeBuild.ListSharedProjects", method: "CodeBuild/ListSharedProjects", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_shared_projects_match(f) }, { res, mode => distilled.json_body<ListSharedProjectsOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1941,6 +1982,7 @@ pub fn list_shared_report_groups(req: ListSharedReportGroupsInput) -> ListShared
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "CodeBuild.ListSharedReportGroups", method: "CodeBuild/ListSharedReportGroups", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_shared_report_groups_match(f) }, { res, mode => distilled.json_body<ListSharedReportGroupsOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2001,6 +2043,7 @@ pub fn list_source_credentials(req: ListSourceCredentialsInput) -> ListSourceCre
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "CodeBuild.ListSourceCredentials", method: "CodeBuild/ListSourceCredentials", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_source_credentials_match(f) }, { res, mode => distilled.json_body<ListSourceCredentialsOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2035,6 +2078,7 @@ pub fn put_resource_policy(req: PutResourcePolicyInput) -> PutResourcePolicyOutp
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "CodeBuild.PutResourcePolicy", method: "CodeBuild/PutResourcePolicy", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => put_resource_policy_match(f) }, { res, mode => distilled.json_body<PutResourcePolicyOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2070,6 +2114,7 @@ pub fn retry_build(req: RetryBuildInput) -> RetryBuildOutput
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "CodeBuild.RetryBuild", method: "CodeBuild/RetryBuild", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => retry_build_match(f) }, { res, mode => distilled.json_body<RetryBuildOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2106,6 +2151,7 @@ pub fn retry_build_batch(req: RetryBuildBatchInput) -> RetryBuildBatchOutput
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "CodeBuild.RetryBuildBatch", method: "CodeBuild/RetryBuildBatch", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => retry_build_batch_match(f) }, { res, mode => distilled.json_body<RetryBuildBatchOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2177,6 +2223,7 @@ pub fn start_build(req: StartBuildInput) -> StartBuildOutput
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "CodeBuild.StartBuild", method: "CodeBuild/StartBuild", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => start_build_match(f) }, { res, mode => distilled.json_body<StartBuildOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2241,6 +2288,7 @@ pub fn start_build_batch(req: StartBuildBatchInput) -> StartBuildBatchOutput
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "CodeBuild.StartBuildBatch", method: "CodeBuild/StartBuildBatch", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => start_build_batch_match(f) }, { res, mode => distilled.json_body<StartBuildBatchOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2276,6 +2324,7 @@ pub fn start_command_execution(req: StartCommandExecutionInput) -> StartCommandE
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "CodeBuild.StartCommandExecution", method: "CodeBuild/StartCommandExecution", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], ["command"], ["command", "standardErrContent", "standardOutputContent"], []) }
     match move distilled.execute(op, to, call, { f => start_command_execution_match(f) }, { res, mode => distilled.json_body<StartCommandExecutionOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2311,6 +2360,7 @@ pub fn start_sandbox(req: StartSandboxInput) -> StartSandboxOutput
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "CodeBuild.StartSandbox", method: "CodeBuild/StartSandbox", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], ["idempotencyToken"], [], []) }
     match move distilled.execute(op, to, call, { f => start_sandbox_match(f) }, { res, mode => distilled.json_body<StartSandboxOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2345,6 +2395,7 @@ pub fn start_sandbox_connection(req: StartSandboxConnectionInput) -> StartSandbo
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "CodeBuild.StartSandboxConnection", method: "CodeBuild/StartSandboxConnection", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => start_sandbox_connection_match(f) }, { res, mode => distilled.json_body<StartSandboxConnectionOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2378,6 +2429,7 @@ pub fn stop_build(req: StopBuildInput) -> StopBuildOutput
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "CodeBuild.StopBuild", method: "CodeBuild/StopBuild", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => stop_build_match(f) }, { res, mode => distilled.json_body<StopBuildOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2411,6 +2463,7 @@ pub fn stop_build_batch(req: StopBuildBatchInput) -> StopBuildBatchOutput
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "CodeBuild.StopBuildBatch", method: "CodeBuild/StopBuildBatch", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => stop_build_batch_match(f) }, { res, mode => distilled.json_body<StopBuildBatchOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2444,6 +2497,7 @@ pub fn stop_sandbox(req: StopSandboxInput) -> StopSandboxOutput
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "CodeBuild.StopSandbox", method: "CodeBuild/StopSandbox", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => stop_sandbox_match(f) }, { res, mode => distilled.json_body<StopSandboxOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2489,6 +2543,7 @@ pub fn update_fleet(req: UpdateFleetInput) -> UpdateFleetOutput
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "CodeBuild.UpdateFleet", method: "CodeBuild/UpdateFleet", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_fleet_match(f) }, { res, mode => distilled.json_body<UpdateFleetOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2544,6 +2599,7 @@ pub fn update_project(req: UpdateProjectInput) -> UpdateProjectOutput
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "CodeBuild.UpdateProject", method: "CodeBuild/UpdateProject", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_project_match(f) }, { res, mode => distilled.json_body<UpdateProjectOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2598,6 +2654,7 @@ pub fn update_project_visibility(req: UpdateProjectVisibilityInput) -> UpdatePro
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "CodeBuild.UpdateProjectVisibility", method: "CodeBuild/UpdateProjectVisibility", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_project_visibility_match(f) }, { res, mode => distilled.json_body<UpdateProjectVisibilityOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2633,6 +2690,7 @@ pub fn update_report_group(req: UpdateReportGroupInput) -> UpdateReportGroupOutp
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "CodeBuild.UpdateReportGroup", method: "CodeBuild/UpdateReportGroup", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_report_group_match(f) }, { res, mode => distilled.json_body<UpdateReportGroupOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2673,6 +2731,7 @@ pub fn update_webhook(req: UpdateWebhookInput) -> UpdateWebhookOutput
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "CodeBuild.UpdateWebhook", method: "CodeBuild/UpdateWebhook", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_webhook_match(f) }, { res, mode => distilled.json_body<UpdateWebhookOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

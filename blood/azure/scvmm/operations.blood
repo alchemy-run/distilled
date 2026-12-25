@@ -39,6 +39,7 @@ pub fn availability_sets_create_or_update(req: AvailabilitySetsCreateOrUpdateReq
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Scvmm.AvailabilitySetsCreateOrUpdate", method: "Scvmm/AvailabilitySetsCreateOrUpdate", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.ScVmm/availabilitySets/{availabilitySetResourceName}")), ("azure.resource_provider.namespace", .Str("Microsoft.ScVmm")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.availability_set_resource_name", .Str(req.availability_set_resource_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("availabilitySetResourceName", distilled.to_value(req.availability_set_resource_name))], [], [], [("Azure-AsyncOperation", "azure-asyncoperation"), ("Retry-After", "retry-after")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => availability_sets_create_or_update_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -75,6 +76,7 @@ pub fn clouds_create_or_update(req: CloudsCreateOrUpdateRequest) -> CloudsCreate
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Scvmm.CloudsCreateOrUpdate", method: "Scvmm/CloudsCreateOrUpdate", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.ScVmm/clouds/{cloudResourceName}")), ("azure.resource_provider.namespace", .Str("Microsoft.ScVmm")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.cloud_resource_name", .Str(req.cloud_resource_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("cloudResourceName", distilled.to_value(req.cloud_resource_name))], [], [], [("Retry-After", "retry-after")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => clouds_create_or_update_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -105,6 +107,7 @@ pub fn create_guest_agent(req: CreateGuestAgentRequest) -> CreateGuestAgentRespo
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Scvmm.CreateGuestAgent", method: "Scvmm/CreateGuestAgent", system: "azure-api", attributes: [("url.template", .Str("/{resourceUri}/providers/Microsoft.ScVmm/virtualMachineInstances/default/guestAgents/default")), ("azure.resource_provider.namespace", .Str("Microsoft.ScVmm")), ("azure.resource_uri", .Str(req.resource_uri.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("resourceUri", distilled.to_value(req.resource_uri))], ["password"], ["password"], [("Retry-After", "retry-after")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => create_guest_agent_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -134,6 +137,7 @@ pub fn create_inventory_item(req: CreateInventoryItemRequest) -> CreateInventory
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Scvmm.CreateInventoryItem", method: "Scvmm/CreateInventoryItem", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.ScVmm/vmmServers/{vmmServerName}/inventoryItems/{inventoryItemResourceName}")), ("azure.resource_provider.namespace", .Str("Microsoft.ScVmm")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.vmm_server_name", .Str(req.vmm_server_name.clone())), ("azure.inventory_item_resource_name", .Str(req.inventory_item_resource_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("vmmServerName", distilled.to_value(req.vmm_server_name)), ("inventoryItemResourceName", distilled.to_value(req.inventory_item_resource_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<CreateInventoryItemResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -166,6 +170,7 @@ pub fn create_virtual_machine_instance_checkpoint(req: CreateVirtualMachineInsta
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Scvmm.CreateVirtualMachineInstanceCheckpoint", method: "Scvmm/CreateVirtualMachineInstanceCheckpoint", system: "azure-api", attributes: [("url.template", .Str("/{resourceUri}/providers/Microsoft.ScVmm/virtualMachineInstances/default/createCheckpoint")), ("azure.resource_provider.namespace", .Str("Microsoft.ScVmm")), ("azure.resource_uri", .Str(req.resource_uri.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("resourceUri", distilled.to_value(req.resource_uri))], [], [], [("Location", "location"), ("Retry-After", "retry-after")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => create_virtual_machine_instance_checkpoint_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -197,6 +202,7 @@ pub fn delete_availability_set(req: DeleteAvailabilitySetRequest) -> DeleteAvail
     distilled.push_query(mut target, "api-version", "2024-06-01")
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Scvmm.DeleteAvailabilitySet", method: "Scvmm/DeleteAvailabilitySet", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.ScVmm/availabilitySets/{availabilitySetResourceName}")), ("azure.resource_provider.namespace", .Str("Microsoft.ScVmm")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.availability_set_resource_name", .Str(req.availability_set_resource_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("availabilitySetResourceName", distilled.to_value(req.availability_set_resource_name)), ("force", distilled.told(req.force))], [], [], [("Azure-AsyncOperation", "azure-asyncoperation"), ("Location", "location"), ("Retry-After", "retry-after")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => delete_availability_set_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -228,6 +234,7 @@ pub fn delete_cloud(req: DeleteCloudRequest) -> DeleteCloudResponse
     distilled.push_query(mut target, "api-version", "2024-06-01")
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Scvmm.DeleteCloud", method: "Scvmm/DeleteCloud", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.ScVmm/clouds/{cloudResourceName}")), ("azure.resource_provider.namespace", .Str("Microsoft.ScVmm")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.cloud_resource_name", .Str(req.cloud_resource_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("cloudResourceName", distilled.to_value(req.cloud_resource_name)), ("force", distilled.told(req.force))], [], [], [("Azure-AsyncOperation", "azure-asyncoperation"), ("Location", "location"), ("Retry-After", "retry-after")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => delete_cloud_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -245,6 +252,7 @@ pub fn delete_guest_agent(req: DeleteGuestAgentRequest) -> ()
     distilled.push_query(mut target, "api-version", "2024-06-01")
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Scvmm.DeleteGuestAgent", method: "Scvmm/DeleteGuestAgent", system: "azure-api", attributes: [("url.template", .Str("/{resourceUri}/providers/Microsoft.ScVmm/virtualMachineInstances/default/guestAgents/default")), ("azure.resource_provider.namespace", .Str("Microsoft.ScVmm")), ("azure.resource_uri", .Str(req.resource_uri.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("resourceUri", distilled.to_value(req.resource_uri))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -267,6 +275,7 @@ pub fn delete_inventory_item(req: DeleteInventoryItemRequest) -> ()
     distilled.push_query(mut target, "api-version", "2024-06-01")
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Scvmm.DeleteInventoryItem", method: "Scvmm/DeleteInventoryItem", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.ScVmm/vmmServers/{vmmServerName}/inventoryItems/{inventoryItemResourceName}")), ("azure.resource_provider.namespace", .Str("Microsoft.ScVmm")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.vmm_server_name", .Str(req.vmm_server_name.clone())), ("azure.inventory_item_resource_name", .Str(req.inventory_item_resource_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("vmmServerName", distilled.to_value(req.vmm_server_name)), ("inventoryItemResourceName", distilled.to_value(req.inventory_item_resource_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -298,6 +307,7 @@ pub fn delete_virtual_machine_instance(req: DeleteVirtualMachineInstanceRequest)
     distilled.push_query(mut target, "api-version", "2024-06-01")
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Scvmm.DeleteVirtualMachineInstance", method: "Scvmm/DeleteVirtualMachineInstance", system: "azure-api", attributes: [("url.template", .Str("/{resourceUri}/providers/Microsoft.ScVmm/virtualMachineInstances/default")), ("azure.resource_provider.namespace", .Str("Microsoft.ScVmm")), ("azure.resource_uri", .Str(req.resource_uri.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("resourceUri", distilled.to_value(req.resource_uri)), ("force", distilled.told(req.force)), ("deleteFromHost", distilled.told(req.delete_from_host))], [], [], [("Azure-AsyncOperation", "azure-asyncoperation"), ("Location", "location"), ("Retry-After", "retry-after")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => delete_virtual_machine_instance_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -329,6 +339,7 @@ pub fn delete_virtual_machine_instance_checkpoint(req: DeleteVirtualMachineInsta
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Scvmm.DeleteVirtualMachineInstanceCheckpoint", method: "Scvmm/DeleteVirtualMachineInstanceCheckpoint", system: "azure-api", attributes: [("url.template", .Str("/{resourceUri}/providers/Microsoft.ScVmm/virtualMachineInstances/default/deleteCheckpoint")), ("azure.resource_provider.namespace", .Str("Microsoft.ScVmm")), ("azure.resource_uri", .Str(req.resource_uri.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("resourceUri", distilled.to_value(req.resource_uri))], [], [], [("Location", "location"), ("Retry-After", "retry-after")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => delete_virtual_machine_instance_checkpoint_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -360,6 +371,7 @@ pub fn delete_virtual_machine_template(req: DeleteVirtualMachineTemplateRequest)
     distilled.push_query(mut target, "api-version", "2024-06-01")
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Scvmm.DeleteVirtualMachineTemplate", method: "Scvmm/DeleteVirtualMachineTemplate", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.ScVmm/virtualMachineTemplates/{virtualMachineTemplateName}")), ("azure.resource_provider.namespace", .Str("Microsoft.ScVmm")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.virtual_machine_template_name", .Str(req.virtual_machine_template_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("virtualMachineTemplateName", distilled.to_value(req.virtual_machine_template_name)), ("force", distilled.told(req.force))], [], [], [("Azure-AsyncOperation", "azure-asyncoperation"), ("Location", "location"), ("Retry-After", "retry-after")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => delete_virtual_machine_template_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -391,6 +403,7 @@ pub fn delete_virtual_network(req: DeleteVirtualNetworkRequest) -> DeleteVirtual
     distilled.push_query(mut target, "api-version", "2024-06-01")
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Scvmm.DeleteVirtualNetwork", method: "Scvmm/DeleteVirtualNetwork", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.ScVmm/virtualNetworks/{virtualNetworkName}")), ("azure.resource_provider.namespace", .Str("Microsoft.ScVmm")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.virtual_network_name", .Str(req.virtual_network_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("virtualNetworkName", distilled.to_value(req.virtual_network_name)), ("force", distilled.told(req.force))], [], [], [("Azure-AsyncOperation", "azure-asyncoperation"), ("Location", "location"), ("Retry-After", "retry-after")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => delete_virtual_network_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -422,6 +435,7 @@ pub fn delete_vmm_server(req: DeleteVmmServerRequest) -> DeleteVmmServerResponse
     distilled.push_query(mut target, "api-version", "2024-06-01")
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Scvmm.DeleteVmmServer", method: "Scvmm/DeleteVmmServer", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.ScVmm/vmmServers/{vmmServerName}")), ("azure.resource_provider.namespace", .Str("Microsoft.ScVmm")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.vmm_server_name", .Str(req.vmm_server_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("vmmServerName", distilled.to_value(req.vmm_server_name)), ("force", distilled.told(req.force))], [], [], [("Azure-AsyncOperation", "azure-asyncoperation"), ("Location", "location"), ("Retry-After", "retry-after")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => delete_vmm_server_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -442,6 +456,7 @@ pub fn get_availability_set(req: GetAvailabilitySetRequest) -> GetAvailabilitySe
     distilled.push_query(mut target, "api-version", "2024-06-01")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Scvmm.GetAvailabilitySet", method: "Scvmm/GetAvailabilitySet", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.ScVmm/availabilitySets/{availabilitySetResourceName}")), ("azure.resource_provider.namespace", .Str("Microsoft.ScVmm")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.availability_set_resource_name", .Str(req.availability_set_resource_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("availabilitySetResourceName", distilled.to_value(req.availability_set_resource_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<GetAvailabilitySetResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -462,6 +477,7 @@ pub fn get_cloud(req: GetCloudRequest) -> GetCloudResponse
     distilled.push_query(mut target, "api-version", "2024-06-01")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Scvmm.GetCloud", method: "Scvmm/GetCloud", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.ScVmm/clouds/{cloudResourceName}")), ("azure.resource_provider.namespace", .Str("Microsoft.ScVmm")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.cloud_resource_name", .Str(req.cloud_resource_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("cloudResourceName", distilled.to_value(req.cloud_resource_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<GetCloudResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -479,6 +495,7 @@ pub fn get_guest_agent(req: GetGuestAgentRequest) -> GetGuestAgentResponse
     distilled.push_query(mut target, "api-version", "2024-06-01")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Scvmm.GetGuestAgent", method: "Scvmm/GetGuestAgent", system: "azure-api", attributes: [("url.template", .Str("/{resourceUri}/providers/Microsoft.ScVmm/virtualMachineInstances/default/guestAgents/default")), ("azure.resource_provider.namespace", .Str("Microsoft.ScVmm")), ("azure.resource_uri", .Str(req.resource_uri.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("resourceUri", distilled.to_value(req.resource_uri))], [], ["password"], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<GetGuestAgentResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -501,6 +518,7 @@ pub fn get_inventory_item(req: GetInventoryItemRequest) -> GetInventoryItemRespo
     distilled.push_query(mut target, "api-version", "2024-06-01")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Scvmm.GetInventoryItem", method: "Scvmm/GetInventoryItem", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.ScVmm/vmmServers/{vmmServerName}/inventoryItems/{inventoryItemResourceName}")), ("azure.resource_provider.namespace", .Str("Microsoft.ScVmm")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.vmm_server_name", .Str(req.vmm_server_name.clone())), ("azure.inventory_item_resource_name", .Str(req.inventory_item_resource_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("vmmServerName", distilled.to_value(req.vmm_server_name)), ("inventoryItemResourceName", distilled.to_value(req.inventory_item_resource_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<GetInventoryItemResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -518,6 +536,7 @@ pub fn get_virtual_machine_instance(req: GetVirtualMachineInstanceRequest) -> Ge
     distilled.push_query(mut target, "api-version", "2024-06-01")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Scvmm.GetVirtualMachineInstance", method: "Scvmm/GetVirtualMachineInstance", system: "azure-api", attributes: [("url.template", .Str("/{resourceUri}/providers/Microsoft.ScVmm/virtualMachineInstances/default")), ("azure.resource_provider.namespace", .Str("Microsoft.ScVmm")), ("azure.resource_uri", .Str(req.resource_uri.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("resourceUri", distilled.to_value(req.resource_uri))], [], ["adminPassword", "domainPassword", "productKey"], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<GetVirtualMachineInstanceResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -538,6 +557,7 @@ pub fn get_virtual_machine_template(req: GetVirtualMachineTemplateRequest) -> Ge
     distilled.push_query(mut target, "api-version", "2024-06-01")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Scvmm.GetVirtualMachineTemplate", method: "Scvmm/GetVirtualMachineTemplate", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.ScVmm/virtualMachineTemplates/{virtualMachineTemplateName}")), ("azure.resource_provider.namespace", .Str("Microsoft.ScVmm")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.virtual_machine_template_name", .Str(req.virtual_machine_template_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("virtualMachineTemplateName", distilled.to_value(req.virtual_machine_template_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<GetVirtualMachineTemplateResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -558,6 +578,7 @@ pub fn get_virtual_network(req: GetVirtualNetworkRequest) -> GetVirtualNetworkRe
     distilled.push_query(mut target, "api-version", "2024-06-01")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Scvmm.GetVirtualNetwork", method: "Scvmm/GetVirtualNetwork", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.ScVmm/virtualNetworks/{virtualNetworkName}")), ("azure.resource_provider.namespace", .Str("Microsoft.ScVmm")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.virtual_network_name", .Str(req.virtual_network_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("virtualNetworkName", distilled.to_value(req.virtual_network_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<GetVirtualNetworkResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -575,6 +596,7 @@ pub fn get_vm_instance_hybrid_identity_metadatas(req: GetVmInstanceHybridIdentit
     distilled.push_query(mut target, "api-version", "2024-06-01")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Scvmm.GetVmInstanceHybridIdentityMetadatas", method: "Scvmm/GetVmInstanceHybridIdentityMetadatas", system: "azure-api", attributes: [("url.template", .Str("/{resourceUri}/providers/Microsoft.ScVmm/virtualMachineInstances/default/hybridIdentityMetadata/default")), ("azure.resource_provider.namespace", .Str("Microsoft.ScVmm")), ("azure.resource_uri", .Str(req.resource_uri.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("resourceUri", distilled.to_value(req.resource_uri))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<GetVmInstanceHybridIdentityMetadatasResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -595,6 +617,7 @@ pub fn get_vmm_server(req: GetVmmServerRequest) -> GetVmmServerResponse
     distilled.push_query(mut target, "api-version", "2024-06-01")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Scvmm.GetVmmServer", method: "Scvmm/GetVmmServer", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.ScVmm/vmmServers/{vmmServerName}")), ("azure.resource_provider.namespace", .Str("Microsoft.ScVmm")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.vmm_server_name", .Str(req.vmm_server_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("vmmServerName", distilled.to_value(req.vmm_server_name))], [], ["password"], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<GetVmmServerResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -616,6 +639,7 @@ pub fn list_availability_set_by_resource_group(req: ListAvailabilitySetByResourc
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2024-06-01")? }
     let op = described(distilled.Operation { name: "Scvmm.ListAvailabilitySetByResourceGroup", method: "Scvmm/ListAvailabilitySetByResourceGroup", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.ScVmm/availabilitySets")), ("azure.resource_provider.namespace", .Str("Microsoft.ScVmm")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<AvailabilitySetListResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -668,6 +692,7 @@ pub fn list_availability_set_by_subscription(req: ListAvailabilitySetBySubscript
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2024-06-01")? }
     let op = described(distilled.Operation { name: "Scvmm.ListAvailabilitySetBySubscription", method: "Scvmm/ListAvailabilitySetBySubscription", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/providers/Microsoft.ScVmm/availabilitySets")), ("azure.resource_provider.namespace", .Str("Microsoft.ScVmm")), ("azure.subscription_id", .Str(req.subscription_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<AvailabilitySetListResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -722,6 +747,7 @@ pub fn list_cloud_by_resource_group(req: ListCloudByResourceGroupRequest) -> Clo
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2024-06-01")? }
     let op = described(distilled.Operation { name: "Scvmm.ListCloudByResourceGroup", method: "Scvmm/ListCloudByResourceGroup", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.ScVmm/clouds")), ("azure.resource_provider.namespace", .Str("Microsoft.ScVmm")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<CloudListResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -774,6 +800,7 @@ pub fn list_cloud_by_subscription(req: ListCloudBySubscriptionRequest) -> CloudL
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2024-06-01")? }
     let op = described(distilled.Operation { name: "Scvmm.ListCloudBySubscription", method: "Scvmm/ListCloudBySubscription", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/providers/Microsoft.ScVmm/clouds")), ("azure.resource_provider.namespace", .Str("Microsoft.ScVmm")), ("azure.subscription_id", .Str(req.subscription_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<CloudListResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -826,6 +853,7 @@ pub fn list_guest_agent_by_virtual_machine_instance(req: ListGuestAgentByVirtual
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2024-06-01")? }
     let op = described(distilled.Operation { name: "Scvmm.ListGuestAgentByVirtualMachineInstance", method: "Scvmm/ListGuestAgentByVirtualMachineInstance", system: "azure-api", attributes: [("url.template", .Str("/{resourceUri}/providers/Microsoft.ScVmm/virtualMachineInstances/default/guestAgents")), ("azure.resource_provider.namespace", .Str("Microsoft.ScVmm")), ("azure.resource_uri", .Str(req.resource_uri.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("resourceUri", distilled.to_value(req.resource_uri)), ("nextLink", distilled.told(req.next_link))], [], ["password"], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<GuestAgentListResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -883,6 +911,7 @@ pub fn list_inventory_item_by_vmm_server(req: ListInventoryItemByVmmServerReques
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2024-06-01")? }
     let op = described(distilled.Operation { name: "Scvmm.ListInventoryItemByVmmServer", method: "Scvmm/ListInventoryItemByVmmServer", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.ScVmm/vmmServers/{vmmServerName}/inventoryItems")), ("azure.resource_provider.namespace", .Str("Microsoft.ScVmm")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.vmm_server_name", .Str(req.vmm_server_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("vmmServerName", distilled.to_value(req.vmm_server_name)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<InventoryItemListResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -933,6 +962,7 @@ pub fn list_operations(req: ListOperationsRequest) -> ListOperationsResponse
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2024-06-01")? }
     let op = described(distilled.Operation { name: "Scvmm.ListOperations", method: "Scvmm/ListOperations", system: "azure-api", attributes: [("url.template", .Str("/providers/Microsoft.ScVmm/operations")), ("azure.resource_provider.namespace", .Str("Microsoft.ScVmm"))] })
+    if distilled.Telemetry.verbose() { op.tell([("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<ListOperationsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -986,6 +1016,7 @@ pub fn list_virtual_machine_instances(req: ListVirtualMachineInstancesRequest) -
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2024-06-01")? }
     let op = described(distilled.Operation { name: "Scvmm.ListVirtualMachineInstances", method: "Scvmm/ListVirtualMachineInstances", system: "azure-api", attributes: [("url.template", .Str("/{resourceUri}/providers/Microsoft.ScVmm/virtualMachineInstances")), ("azure.resource_provider.namespace", .Str("Microsoft.ScVmm")), ("azure.resource_uri", .Str(req.resource_uri.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("resourceUri", distilled.to_value(req.resource_uri)), ("nextLink", distilled.told(req.next_link))], [], ["adminPassword", "domainPassword", "productKey"], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<VirtualMachineInstanceListResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1041,6 +1072,7 @@ pub fn list_virtual_machine_template_by_resource_group(req: ListVirtualMachineTe
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2024-06-01")? }
     let op = described(distilled.Operation { name: "Scvmm.ListVirtualMachineTemplateByResourceGroup", method: "Scvmm/ListVirtualMachineTemplateByResourceGroup", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.ScVmm/virtualMachineTemplates")), ("azure.resource_provider.namespace", .Str("Microsoft.ScVmm")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<VirtualMachineTemplateListResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1094,6 +1126,7 @@ pub fn list_virtual_machine_template_by_subscription(req: ListVirtualMachineTemp
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2024-06-01")? }
     let op = described(distilled.Operation { name: "Scvmm.ListVirtualMachineTemplateBySubscription", method: "Scvmm/ListVirtualMachineTemplateBySubscription", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/providers/Microsoft.ScVmm/virtualMachineTemplates")), ("azure.resource_provider.namespace", .Str("Microsoft.ScVmm")), ("azure.subscription_id", .Str(req.subscription_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<VirtualMachineTemplateListResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1148,6 +1181,7 @@ pub fn list_virtual_network_by_resource_group(req: ListVirtualNetworkByResourceG
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2024-06-01")? }
     let op = described(distilled.Operation { name: "Scvmm.ListVirtualNetworkByResourceGroup", method: "Scvmm/ListVirtualNetworkByResourceGroup", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.ScVmm/virtualNetworks")), ("azure.resource_provider.namespace", .Str("Microsoft.ScVmm")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<VirtualNetworkListResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1200,6 +1234,7 @@ pub fn list_virtual_network_by_subscription(req: ListVirtualNetworkBySubscriptio
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2024-06-01")? }
     let op = described(distilled.Operation { name: "Scvmm.ListVirtualNetworkBySubscription", method: "Scvmm/ListVirtualNetworkBySubscription", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/providers/Microsoft.ScVmm/virtualNetworks")), ("azure.resource_provider.namespace", .Str("Microsoft.ScVmm")), ("azure.subscription_id", .Str(req.subscription_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<VirtualNetworkListResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1253,6 +1288,7 @@ pub fn list_vm_instance_hybrid_identity_metadatas_by_virtual_machine_instance(re
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2024-06-01")? }
     let op = described(distilled.Operation { name: "Scvmm.ListVmInstanceHybridIdentityMetadatasByVirtualMachineInstance", method: "Scvmm/ListVmInstanceHybridIdentityMetadatasByVirtualMachineInstance", system: "azure-api", attributes: [("url.template", .Str("/{resourceUri}/providers/Microsoft.ScVmm/virtualMachineInstances/default/hybridIdentityMetadata")), ("azure.resource_provider.namespace", .Str("Microsoft.ScVmm")), ("azure.resource_uri", .Str(req.resource_uri.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("resourceUri", distilled.to_value(req.resource_uri)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<VmInstanceHybridIdentityMetadataListResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1307,6 +1343,7 @@ pub fn list_vmm_server_by_resource_group(req: ListVmmServerByResourceGroupReques
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2024-06-01")? }
     let op = described(distilled.Operation { name: "Scvmm.ListVmmServerByResourceGroup", method: "Scvmm/ListVmmServerByResourceGroup", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.ScVmm/vmmServers")), ("azure.resource_provider.namespace", .Str("Microsoft.ScVmm")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("nextLink", distilled.told(req.next_link))], [], ["password"], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<VmmServerListResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1359,6 +1396,7 @@ pub fn list_vmm_server_by_subscription(req: ListVmmServerBySubscriptionRequest) 
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2024-06-01")? }
     let op = described(distilled.Operation { name: "Scvmm.ListVmmServerBySubscription", method: "Scvmm/ListVmmServerBySubscription", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/providers/Microsoft.ScVmm/vmmServers")), ("azure.resource_provider.namespace", .Str("Microsoft.ScVmm")), ("azure.subscription_id", .Str(req.subscription_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("nextLink", distilled.told(req.next_link))], [], ["password"], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<VmmServerListResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1418,6 +1456,7 @@ pub fn restart_virtual_machine_instance(req: RestartVirtualMachineInstanceReques
     distilled.push_query(mut target, "api-version", "2024-06-01")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Scvmm.RestartVirtualMachineInstance", method: "Scvmm/RestartVirtualMachineInstance", system: "azure-api", attributes: [("url.template", .Str("/{resourceUri}/providers/Microsoft.ScVmm/virtualMachineInstances/default/restart")), ("azure.resource_provider.namespace", .Str("Microsoft.ScVmm")), ("azure.resource_uri", .Str(req.resource_uri.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("resourceUri", distilled.to_value(req.resource_uri))], [], [], [("Location", "location"), ("Retry-After", "retry-after")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => restart_virtual_machine_instance_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1449,6 +1488,7 @@ pub fn restore_virtual_machine_instance_checkpoint(req: RestoreVirtualMachineIns
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Scvmm.RestoreVirtualMachineInstanceCheckpoint", method: "Scvmm/RestoreVirtualMachineInstanceCheckpoint", system: "azure-api", attributes: [("url.template", .Str("/{resourceUri}/providers/Microsoft.ScVmm/virtualMachineInstances/default/restoreCheckpoint")), ("azure.resource_provider.namespace", .Str("Microsoft.ScVmm")), ("azure.resource_uri", .Str(req.resource_uri.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("resourceUri", distilled.to_value(req.resource_uri))], [], [], [("Location", "location"), ("Retry-After", "retry-after")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => restore_virtual_machine_instance_checkpoint_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1474,6 +1514,7 @@ pub fn start_virtual_machine_instance(req: StartVirtualMachineInstanceRequest) -
     distilled.push_query(mut target, "api-version", "2024-06-01")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Scvmm.StartVirtualMachineInstance", method: "Scvmm/StartVirtualMachineInstance", system: "azure-api", attributes: [("url.template", .Str("/{resourceUri}/providers/Microsoft.ScVmm/virtualMachineInstances/default/start")), ("azure.resource_provider.namespace", .Str("Microsoft.ScVmm")), ("azure.resource_uri", .Str(req.resource_uri.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("resourceUri", distilled.to_value(req.resource_uri))], [], [], [("Location", "location"), ("Retry-After", "retry-after")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => start_virtual_machine_instance_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1505,6 +1546,7 @@ pub fn stop_virtual_machine_instance(req: StopVirtualMachineInstanceRequest) -> 
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Scvmm.StopVirtualMachineInstance", method: "Scvmm/StopVirtualMachineInstance", system: "azure-api", attributes: [("url.template", .Str("/{resourceUri}/providers/Microsoft.ScVmm/virtualMachineInstances/default/stop")), ("azure.resource_provider.namespace", .Str("Microsoft.ScVmm")), ("azure.resource_uri", .Str(req.resource_uri.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("resourceUri", distilled.to_value(req.resource_uri))], [], [], [("Location", "location"), ("Retry-After", "retry-after")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => stop_virtual_machine_instance_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1540,6 +1582,7 @@ pub fn update_availability_set(req: UpdateAvailabilitySetRequest) -> UpdateAvail
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Scvmm.UpdateAvailabilitySet", method: "Scvmm/UpdateAvailabilitySet", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.ScVmm/availabilitySets/{availabilitySetResourceName}")), ("azure.resource_provider.namespace", .Str("Microsoft.ScVmm")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.availability_set_resource_name", .Str(req.availability_set_resource_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("availabilitySetResourceName", distilled.to_value(req.availability_set_resource_name))], [], [], [("Azure-AsyncOperation", "azure-asyncoperation"), ("Location", "location"), ("Retry-After", "retry-after")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => update_availability_set_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1575,6 +1618,7 @@ pub fn update_cloud(req: UpdateCloudRequest) -> UpdateCloudResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Scvmm.UpdateCloud", method: "Scvmm/UpdateCloud", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.ScVmm/clouds/{cloudResourceName}")), ("azure.resource_provider.namespace", .Str("Microsoft.ScVmm")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.cloud_resource_name", .Str(req.cloud_resource_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("cloudResourceName", distilled.to_value(req.cloud_resource_name))], [], [], [("Azure-AsyncOperation", "azure-asyncoperation"), ("Location", "location"), ("Retry-After", "retry-after")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => update_cloud_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1607,6 +1651,7 @@ pub fn update_virtual_machine_instance(req: UpdateVirtualMachineInstanceRequest)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Scvmm.UpdateVirtualMachineInstance", method: "Scvmm/UpdateVirtualMachineInstance", system: "azure-api", attributes: [("url.template", .Str("/{resourceUri}/providers/Microsoft.ScVmm/virtualMachineInstances/default")), ("azure.resource_provider.namespace", .Str("Microsoft.ScVmm")), ("azure.resource_uri", .Str(req.resource_uri.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("resourceUri", distilled.to_value(req.resource_uri))], [], ["adminPassword", "domainPassword", "productKey"], [("Azure-AsyncOperation", "azure-asyncoperation"), ("Location", "location"), ("Retry-After", "retry-after")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => update_virtual_machine_instance_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1642,6 +1687,7 @@ pub fn update_virtual_machine_template(req: UpdateVirtualMachineTemplateRequest)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Scvmm.UpdateVirtualMachineTemplate", method: "Scvmm/UpdateVirtualMachineTemplate", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.ScVmm/virtualMachineTemplates/{virtualMachineTemplateName}")), ("azure.resource_provider.namespace", .Str("Microsoft.ScVmm")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.virtual_machine_template_name", .Str(req.virtual_machine_template_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("virtualMachineTemplateName", distilled.to_value(req.virtual_machine_template_name))], [], [], [("Azure-AsyncOperation", "azure-asyncoperation"), ("Location", "location"), ("Retry-After", "retry-after")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => update_virtual_machine_template_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1677,6 +1723,7 @@ pub fn update_virtual_network(req: UpdateVirtualNetworkRequest) -> UpdateVirtual
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Scvmm.UpdateVirtualNetwork", method: "Scvmm/UpdateVirtualNetwork", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.ScVmm/virtualNetworks/{virtualNetworkName}")), ("azure.resource_provider.namespace", .Str("Microsoft.ScVmm")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.virtual_network_name", .Str(req.virtual_network_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("virtualNetworkName", distilled.to_value(req.virtual_network_name))], [], [], [("Azure-AsyncOperation", "azure-asyncoperation"), ("Location", "location"), ("Retry-After", "retry-after")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => update_virtual_network_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1712,6 +1759,7 @@ pub fn update_vmm_server(req: UpdateVmmServerRequest) -> UpdateVmmServerResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Scvmm.UpdateVmmServer", method: "Scvmm/UpdateVmmServer", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.ScVmm/vmmServers/{vmmServerName}")), ("azure.resource_provider.namespace", .Str("Microsoft.ScVmm")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.vmm_server_name", .Str(req.vmm_server_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("vmmServerName", distilled.to_value(req.vmm_server_name))], [], ["password"], [("Azure-AsyncOperation", "azure-asyncoperation"), ("Location", "location"), ("Retry-After", "retry-after")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => update_vmm_server_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1744,6 +1792,7 @@ pub fn virtual_machine_instances_create_or_update(req: VirtualMachineInstancesCr
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Scvmm.VirtualMachineInstancesCreateOrUpdate", method: "Scvmm/VirtualMachineInstancesCreateOrUpdate", system: "azure-api", attributes: [("url.template", .Str("/{resourceUri}/providers/Microsoft.ScVmm/virtualMachineInstances/default")), ("azure.resource_provider.namespace", .Str("Microsoft.ScVmm")), ("azure.resource_uri", .Str(req.resource_uri.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("resourceUri", distilled.to_value(req.resource_uri))], ["adminPassword", "domainPassword", "productKey"], ["adminPassword", "domainPassword", "productKey"], [("Retry-After", "retry-after")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => virtual_machine_instances_create_or_update_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1781,6 +1830,7 @@ pub fn virtual_machine_templates_create_or_update(req: VirtualMachineTemplatesCr
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Scvmm.VirtualMachineTemplatesCreateOrUpdate", method: "Scvmm/VirtualMachineTemplatesCreateOrUpdate", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.ScVmm/virtualMachineTemplates/{virtualMachineTemplateName}")), ("azure.resource_provider.namespace", .Str("Microsoft.ScVmm")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.virtual_machine_template_name", .Str(req.virtual_machine_template_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("virtualMachineTemplateName", distilled.to_value(req.virtual_machine_template_name))], [], [], [("Retry-After", "retry-after")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => virtual_machine_templates_create_or_update_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1818,6 +1868,7 @@ pub fn virtual_networks_create_or_update(req: VirtualNetworksCreateOrUpdateReque
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Scvmm.VirtualNetworksCreateOrUpdate", method: "Scvmm/VirtualNetworksCreateOrUpdate", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.ScVmm/virtualNetworks/{virtualNetworkName}")), ("azure.resource_provider.namespace", .Str("Microsoft.ScVmm")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.virtual_network_name", .Str(req.virtual_network_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("virtualNetworkName", distilled.to_value(req.virtual_network_name))], [], [], [("Retry-After", "retry-after")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => virtual_networks_create_or_update_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1854,6 +1905,7 @@ pub fn vmm_servers_create_or_update(req: VmmServersCreateOrUpdateRequest) -> Vmm
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Scvmm.VmmServersCreateOrUpdate", method: "Scvmm/VmmServersCreateOrUpdate", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.ScVmm/vmmServers/{vmmServerName}")), ("azure.resource_provider.namespace", .Str("Microsoft.ScVmm")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.vmm_server_name", .Str(req.vmm_server_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("vmmServerName", distilled.to_value(req.vmm_server_name))], ["password"], ["password"], [("Retry-After", "retry-after")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => vmm_servers_create_or_update_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)

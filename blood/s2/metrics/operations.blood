@@ -28,6 +28,7 @@ pub fn account_metrics(req: AccountMetricsRequest) -> MetricSetResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "S2.AccountMetrics", method: "Metrics/AccountMetrics", system: "s2-api", attributes: [("url.template", .Str("/metrics"))] })
+    if distilled.Telemetry.verbose() { op.tell([("set", distilled.to_value(req.set)), ("start", distilled.told(req.start)), ("end", distilled.told(req.end)), ("interval", distilled.told(req.interval)), ("token_id", distilled.told(req.token_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => s2.api_match(f) }, { res, mode => distilled.json_body<MetricSetResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail s2.api_error(found.id, failure)
@@ -53,6 +54,7 @@ pub fn basin_metrics(req: BasinMetricsRequest) -> MetricSetResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "S2.BasinMetrics", method: "Metrics/BasinMetrics", system: "s2-api", attributes: [("url.template", .Str("/metrics/{basin}")), ("s2.basin", .Str(req.basin.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("basin", distilled.to_value(req.basin)), ("set", distilled.to_value(req.set)), ("start", distilled.told(req.start)), ("end", distilled.told(req.end)), ("interval", distilled.told(req.interval))], [], [], []) }
     match move distilled.execute(op, to, call, { f => s2.api_match(f) }, { res, mode => distilled.json_body<MetricSetResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail s2.api_error(found.id, failure)
@@ -80,6 +82,7 @@ pub fn stream_metrics(req: StreamMetricsRequest) -> MetricSetResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "S2.StreamMetrics", method: "Metrics/StreamMetrics", system: "s2-api", attributes: [("url.template", .Str("/metrics/{basin}/{stream}")), ("s2.basin", .Str(req.basin.clone())), ("s2.stream", .Str(req.stream.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("basin", distilled.to_value(req.basin)), ("stream", distilled.to_value(req.stream)), ("set", distilled.to_value(req.set)), ("start", distilled.told(req.start)), ("end", distilled.told(req.end)), ("interval", distilled.told(req.interval))], [], [], []) }
     match move distilled.execute(op, to, call, { f => s2.api_match(f) }, { res, mode => distilled.json_body<MetricSetResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail s2.api_error(found.id, failure)

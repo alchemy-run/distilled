@@ -15,6 +15,7 @@ pub fn get_topology(req: GetTopologyRequest) -> GetTopologyOutputBody
     let target: str = "/api/v1/topology"
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Entire.GetTopology", method: "Clusters/GetTopology", system: "entire-api", attributes: [("url.template", .Str("/api/v1/topology"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => entire.api_match(f) }, { res, mode => distilled.json_body<GetTopologyOutputBody>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail entire.api_error(found.id, failure)

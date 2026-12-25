@@ -35,6 +35,7 @@ pub fn check_upgrade_projects_locations_environments(req: CheckUpgradeProjectsLo
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Composer.CheckUpgradeProjectsLocationsEnvironments", method: "composer/CheckUpgradeProjectsLocationsEnvironments", system: "gcp-api", attributes: [("gcp.client.service", .Str("composer")), ("url.template", .Str("v1/{+environment}:checkUpgrade")), ("gcp.environment", .Str(req.environment.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("environment", distilled.to_value(req.environment))], [], [], []) }
     match move distilled.execute(op, to, call, { f => check_upgrade_projects_locations_environments_match(f) }, { res, mode => distilled.json_body<Operation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -84,6 +85,7 @@ pub fn create_projects_locations_environments(req: CreateProjectsLocationsEnviro
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Composer.CreateProjectsLocationsEnvironments", method: "composer/CreateProjectsLocationsEnvironments", system: "gcp-api", attributes: [("gcp.client.service", .Str("composer")), ("url.template", .Str("v1/{+parent}/environments")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("parent", distilled.to_value(req.parent))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_projects_locations_environments_match(f) }, { res, mode => distilled.json_body<Operation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -125,6 +127,7 @@ pub fn create_projects_locations_environments_user_workloads_config_maps(req: Cr
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Composer.CreateProjectsLocationsEnvironmentsUserWorkloadsConfigMaps", method: "composer/CreateProjectsLocationsEnvironmentsUserWorkloadsConfigMaps", system: "gcp-api", attributes: [("gcp.client.service", .Str("composer")), ("url.template", .Str("v1/{+parent}/userWorkloadsConfigMaps")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("parent", distilled.to_value(req.parent))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_projects_locations_environments_user_workloads_config_maps_match(f) }, { res, mode => distilled.json_body<UserWorkloadsConfigMap>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -166,6 +169,7 @@ pub fn create_projects_locations_environments_user_workloads_secrets(req: Create
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Composer.CreateProjectsLocationsEnvironmentsUserWorkloadsSecrets", method: "composer/CreateProjectsLocationsEnvironmentsUserWorkloadsSecrets", system: "gcp-api", attributes: [("gcp.client.service", .Str("composer")), ("url.template", .Str("v1/{+parent}/userWorkloadsSecrets")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("parent", distilled.to_value(req.parent))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_projects_locations_environments_user_workloads_secrets_match(f) }, { res, mode => distilled.json_body<UserWorkloadsSecret>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -204,6 +208,7 @@ pub fn database_failover_projects_locations_environments(req: DatabaseFailoverPr
     let content = if data.len() == 0 { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Composer.DatabaseFailoverProjectsLocationsEnvironments", method: "composer/DatabaseFailoverProjectsLocationsEnvironments", system: "gcp-api", attributes: [("gcp.client.service", .Str("composer")), ("url.template", .Str("v1/{+environment}:databaseFailover")), ("gcp.environment", .Str(req.environment.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("environment", distilled.to_value(req.environment))], [], [], []) }
     match move distilled.execute(op, to, call, { f => database_failover_projects_locations_environments_match(f) }, { res, mode => distilled.json_body<Operation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -237,6 +242,7 @@ pub fn delete_projects_locations_environments(req: DeleteProjectsLocationsEnviro
     }
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Composer.DeleteProjectsLocationsEnvironments", method: "composer/DeleteProjectsLocationsEnvironments", system: "gcp-api", attributes: [("gcp.client.service", .Str("composer")), ("url.template", .Str("v1/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_projects_locations_environments_match(f) }, { res, mode => distilled.json_body<Operation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -271,6 +277,7 @@ pub fn delete_projects_locations_environments_user_workloads_config_maps(req: De
     }
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Composer.DeleteProjectsLocationsEnvironmentsUserWorkloadsConfigMaps", method: "composer/DeleteProjectsLocationsEnvironmentsUserWorkloadsConfigMaps", system: "gcp-api", attributes: [("gcp.client.service", .Str("composer")), ("url.template", .Str("v1/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_projects_locations_environments_user_workloads_config_maps_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -304,6 +311,7 @@ pub fn delete_projects_locations_environments_user_workloads_secrets(req: Delete
     }
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Composer.DeleteProjectsLocationsEnvironmentsUserWorkloadsSecrets", method: "composer/DeleteProjectsLocationsEnvironmentsUserWorkloadsSecrets", system: "gcp-api", attributes: [("gcp.client.service", .Str("composer")), ("url.template", .Str("v1/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_projects_locations_environments_user_workloads_secrets_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -338,6 +346,7 @@ pub fn delete_projects_locations_operations(req: DeleteProjectsLocationsOperatio
     }
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Composer.DeleteProjectsLocationsOperations", method: "composer/DeleteProjectsLocationsOperations", system: "gcp-api", attributes: [("gcp.client.service", .Str("composer")), ("url.template", .Str("v1/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_projects_locations_operations_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -379,6 +388,7 @@ pub fn execute_airflow_command_projects_locations_environments(req: ExecuteAirfl
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Composer.ExecuteAirflowCommandProjectsLocationsEnvironments", method: "composer/ExecuteAirflowCommandProjectsLocationsEnvironments", system: "gcp-api", attributes: [("gcp.client.service", .Str("composer")), ("url.template", .Str("v1/{+environment}:executeAirflowCommand")), ("gcp.environment", .Str(req.environment.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("environment", distilled.to_value(req.environment))], [], [], []) }
     match move distilled.execute(op, to, call, { f => execute_airflow_command_projects_locations_environments_match(f) }, { res, mode => distilled.json_body<ExecuteAirflowCommandResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -410,6 +420,7 @@ pub fn fetch_database_properties_projects_locations_environments(req: FetchDatab
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Composer.FetchDatabasePropertiesProjectsLocationsEnvironments", method: "composer/FetchDatabasePropertiesProjectsLocationsEnvironments", system: "gcp-api", attributes: [("gcp.client.service", .Str("composer")), ("url.template", .Str("v1/{+environment}:fetchDatabaseProperties")), ("gcp.environment", .Str(req.environment.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("environment", distilled.to_value(req.environment))], [], [], []) }
     match move distilled.execute(op, to, call, { f => fetch_database_properties_projects_locations_environments_match(f) }, { res, mode => distilled.json_body<FetchDatabasePropertiesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -438,6 +449,7 @@ pub fn get_projects_locations_environments(req: GetProjectsLocationsEnvironments
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Composer.GetProjectsLocationsEnvironments", method: "composer/GetProjectsLocationsEnvironments", system: "gcp-api", attributes: [("gcp.client.service", .Str("composer")), ("url.template", .Str("v1/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_projects_locations_environments_match(f) }, { res, mode => distilled.json_body<Environment>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -467,6 +479,7 @@ pub fn get_projects_locations_environments_user_workloads_config_maps(req: GetPr
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Composer.GetProjectsLocationsEnvironmentsUserWorkloadsConfigMaps", method: "composer/GetProjectsLocationsEnvironmentsUserWorkloadsConfigMaps", system: "gcp-api", attributes: [("gcp.client.service", .Str("composer")), ("url.template", .Str("v1/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_projects_locations_environments_user_workloads_config_maps_match(f) }, { res, mode => distilled.json_body<UserWorkloadsConfigMap>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -497,6 +510,7 @@ pub fn get_projects_locations_environments_user_workloads_secrets(req: GetProjec
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Composer.GetProjectsLocationsEnvironmentsUserWorkloadsSecrets", method: "composer/GetProjectsLocationsEnvironmentsUserWorkloadsSecrets", system: "gcp-api", attributes: [("gcp.client.service", .Str("composer")), ("url.template", .Str("v1/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_projects_locations_environments_user_workloads_secrets_match(f) }, { res, mode => distilled.json_body<UserWorkloadsSecret>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -526,6 +540,7 @@ pub fn get_projects_locations_operations(req: GetProjectsLocationsOperationsRequ
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Composer.GetProjectsLocationsOperations", method: "composer/GetProjectsLocationsOperations", system: "gcp-api", attributes: [("gcp.client.service", .Str("composer")), ("url.template", .Str("v1/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_projects_locations_operations_match(f) }, { res, mode => distilled.json_body<Operation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -565,6 +580,7 @@ pub fn hibernate_projects_locations_environments(req: HibernateProjectsLocations
     let content = if data.len() == 0 { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Composer.HibernateProjectsLocationsEnvironments", method: "composer/HibernateProjectsLocationsEnvironments", system: "gcp-api", attributes: [("gcp.client.service", .Str("composer")), ("url.template", .Str("v1/{+name}:hibernate")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => hibernate_projects_locations_environments_match(f) }, { res, mode => distilled.json_body<Operation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -602,6 +618,7 @@ pub fn list_projects_locations_environments(req: ListProjectsLocationsEnvironmen
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Composer.ListProjectsLocationsEnvironments", method: "composer/ListProjectsLocationsEnvironments", system: "gcp-api", attributes: [("gcp.client.service", .Str("composer")), ("url.template", .Str("v1/{+parent}/environments")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("pageToken", distilled.told(req.page_token)), ("parent", distilled.to_value(req.parent)), ("pageSize", distilled.told(req.page_size))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_projects_locations_environments_match(f) }, { res, mode => distilled.json_body<ListEnvironmentsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -654,6 +671,7 @@ pub fn list_projects_locations_environments_user_workloads_config_maps(req: List
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Composer.ListProjectsLocationsEnvironmentsUserWorkloadsConfigMaps", method: "composer/ListProjectsLocationsEnvironmentsUserWorkloadsConfigMaps", system: "gcp-api", attributes: [("gcp.client.service", .Str("composer")), ("url.template", .Str("v1/{+parent}/userWorkloadsConfigMaps")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("pageSize", distilled.told(req.page_size)), ("parent", distilled.to_value(req.parent)), ("pageToken", distilled.told(req.page_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_projects_locations_environments_user_workloads_config_maps_match(f) }, { res, mode => distilled.json_body<ListUserWorkloadsConfigMapsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -706,6 +724,7 @@ pub fn list_projects_locations_environments_user_workloads_secrets(req: ListProj
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Composer.ListProjectsLocationsEnvironmentsUserWorkloadsSecrets", method: "composer/ListProjectsLocationsEnvironmentsUserWorkloadsSecrets", system: "gcp-api", attributes: [("gcp.client.service", .Str("composer")), ("url.template", .Str("v1/{+parent}/userWorkloadsSecrets")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("pageSize", distilled.told(req.page_size)), ("pageToken", distilled.told(req.page_token)), ("parent", distilled.to_value(req.parent))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_projects_locations_environments_user_workloads_secrets_match(f) }, { res, mode => distilled.json_body<ListUserWorkloadsSecretsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -762,6 +781,7 @@ pub fn list_projects_locations_environments_workloads(req: ListProjectsLocations
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Composer.ListProjectsLocationsEnvironmentsWorkloads", method: "composer/ListProjectsLocationsEnvironmentsWorkloads", system: "gcp-api", attributes: [("gcp.client.service", .Str("composer")), ("url.template", .Str("v1/{+parent}/workloads")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("pageSize", distilled.told(req.page_size)), ("pageToken", distilled.told(req.page_token)), ("parent", distilled.to_value(req.parent)), ("filter", distilled.told(req.filter))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_projects_locations_environments_workloads_match(f) }, { res, mode => distilled.json_body<ListWorkloadsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -816,6 +836,7 @@ pub fn list_projects_locations_image_versions(req: ListProjectsLocationsImageVer
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Composer.ListProjectsLocationsImageVersions", method: "composer/ListProjectsLocationsImageVersions", system: "gcp-api", attributes: [("gcp.client.service", .Str("composer")), ("url.template", .Str("v1/{+parent}/imageVersions")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("pageSize", distilled.told(req.page_size)), ("includePastReleases", distilled.told(req.include_past_releases)), ("pageToken", distilled.told(req.page_token)), ("parent", distilled.to_value(req.parent))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_projects_locations_image_versions_match(f) }, { res, mode => distilled.json_body<ListImageVersionsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -874,6 +895,7 @@ pub fn list_projects_locations_operations(req: ListProjectsLocationsOperationsRe
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Composer.ListProjectsLocationsOperations", method: "composer/ListProjectsLocationsOperations", system: "gcp-api", attributes: [("gcp.client.service", .Str("composer")), ("url.template", .Str("v1/{+name}/operations")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("returnPartialSuccess", distilled.told(req.return_partial_success)), ("filter", distilled.told(req.filter)), ("name", distilled.to_value(req.name)), ("pageToken", distilled.told(req.page_token)), ("pageSize", distilled.told(req.page_size))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_projects_locations_operations_match(f) }, { res, mode => distilled.json_body<ListOperationsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -933,6 +955,7 @@ pub fn load_snapshot_projects_locations_environments(req: LoadSnapshotProjectsLo
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Composer.LoadSnapshotProjectsLocationsEnvironments", method: "composer/LoadSnapshotProjectsLocationsEnvironments", system: "gcp-api", attributes: [("gcp.client.service", .Str("composer")), ("url.template", .Str("v1/{+environment}:loadSnapshot")), ("gcp.environment", .Str(req.environment.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("environment", distilled.to_value(req.environment))], [], [], []) }
     match move distilled.execute(op, to, call, { f => load_snapshot_projects_locations_environments_match(f) }, { res, mode => distilled.json_body<Operation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -983,6 +1006,7 @@ pub fn patch_projects_locations_environments(req: PatchProjectsLocationsEnvironm
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Composer.PatchProjectsLocationsEnvironments", method: "composer/PatchProjectsLocationsEnvironments", system: "gcp-api", attributes: [("gcp.client.service", .Str("composer")), ("url.template", .Str("v1/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("updateMask", distilled.told(req.update_mask)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => patch_projects_locations_environments_match(f) }, { res, mode => distilled.json_body<Operation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1025,6 +1049,7 @@ pub fn poll_airflow_command_projects_locations_environments(req: PollAirflowComm
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Composer.PollAirflowCommandProjectsLocationsEnvironments", method: "composer/PollAirflowCommandProjectsLocationsEnvironments", system: "gcp-api", attributes: [("gcp.client.service", .Str("composer")), ("url.template", .Str("v1/{+environment}:pollAirflowCommand")), ("gcp.environment", .Str(req.environment.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("environment", distilled.to_value(req.environment))], [], [], []) }
     match move distilled.execute(op, to, call, { f => poll_airflow_command_projects_locations_environments_match(f) }, { res, mode => distilled.json_body<PollAirflowCommandResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1063,6 +1088,7 @@ pub fn restart_web_server_projects_locations_environments(req: RestartWebServerP
     let content = if data.len() == 0 { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Composer.RestartWebServerProjectsLocationsEnvironments", method: "composer/RestartWebServerProjectsLocationsEnvironments", system: "gcp-api", attributes: [("gcp.client.service", .Str("composer")), ("url.template", .Str("v1/{+name}:restartWebServer")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => restart_web_server_projects_locations_environments_match(f) }, { res, mode => distilled.json_body<Operation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1104,6 +1130,7 @@ pub fn resume_projects_locations_environments(req: ResumeProjectsLocationsEnviro
     let content = if data.len() == 0 { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Composer.ResumeProjectsLocationsEnvironments", method: "composer/ResumeProjectsLocationsEnvironments", system: "gcp-api", attributes: [("gcp.client.service", .Str("composer")), ("url.template", .Str("v1/{+name}:resume")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => resume_projects_locations_environments_match(f) }, { res, mode => distilled.json_body<Operation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1144,6 +1171,7 @@ pub fn save_snapshot_projects_locations_environments(req: SaveSnapshotProjectsLo
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Composer.SaveSnapshotProjectsLocationsEnvironments", method: "composer/SaveSnapshotProjectsLocationsEnvironments", system: "gcp-api", attributes: [("gcp.client.service", .Str("composer")), ("url.template", .Str("v1/{+environment}:saveSnapshot")), ("gcp.environment", .Str(req.environment.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("environment", distilled.to_value(req.environment))], [], [], []) }
     match move distilled.execute(op, to, call, { f => save_snapshot_projects_locations_environments_match(f) }, { res, mode => distilled.json_body<Operation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1186,6 +1214,7 @@ pub fn stop_airflow_command_projects_locations_environments(req: StopAirflowComm
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Composer.StopAirflowCommandProjectsLocationsEnvironments", method: "composer/StopAirflowCommandProjectsLocationsEnvironments", system: "gcp-api", attributes: [("gcp.client.service", .Str("composer")), ("url.template", .Str("v1/{+environment}:stopAirflowCommand")), ("gcp.environment", .Str(req.environment.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("environment", distilled.to_value(req.environment))], [], [], []) }
     match move distilled.execute(op, to, call, { f => stop_airflow_command_projects_locations_environments_match(f) }, { res, mode => distilled.json_body<StopAirflowCommandResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1225,6 +1254,7 @@ pub fn update_projects_locations_environments_user_workloads_config_maps(req: Up
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Composer.UpdateProjectsLocationsEnvironmentsUserWorkloadsConfigMaps", method: "composer/UpdateProjectsLocationsEnvironmentsUserWorkloadsConfigMaps", system: "gcp-api", attributes: [("gcp.client.service", .Str("composer")), ("url.template", .Str("v1/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_projects_locations_environments_user_workloads_config_maps_match(f) }, { res, mode => distilled.json_body<UserWorkloadsConfigMap>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1264,6 +1294,7 @@ pub fn update_projects_locations_environments_user_workloads_secrets(req: Update
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Composer.UpdateProjectsLocationsEnvironmentsUserWorkloadsSecrets", method: "composer/UpdateProjectsLocationsEnvironmentsUserWorkloadsSecrets", system: "gcp-api", attributes: [("gcp.client.service", .Str("composer")), ("url.template", .Str("v1/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_projects_locations_environments_user_workloads_secrets_match(f) }, { res, mode => distilled.json_body<UserWorkloadsSecret>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

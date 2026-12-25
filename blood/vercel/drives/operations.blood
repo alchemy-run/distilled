@@ -49,6 +49,7 @@ pub fn batch_drive_fs(req: BatchDriveFsRequest) -> BatchDriveFsResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Vercel.BatchDriveFs", method: "Drives/BatchDriveFs", system: "vercel-api", attributes: [("url.template", .Str("/v1/drives/{name}/fs/batch")), ("vercel.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("name", distilled.to_value(req.name)), ("projectId", distilled.told(req.project_id)), ("teamId", distilled.told(req.team_id)), ("slug", distilled.told(req.slug))], [], [], []) }
     match move distilled.execute(op, to, call, { f => batch_drive_fs_match(f) }, { res, mode => distilled.json_body<BatchDriveFsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -96,6 +97,7 @@ pub fn create_drive_snapshot(req: CreateDriveSnapshotRequest) -> CreateDriveSnap
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Vercel.CreateDriveSnapshot", method: "Drives/CreateDriveSnapshot", system: "vercel-api", attributes: [("url.template", .Str("/v1/drives/{driveName}/snapshots")), ("vercel.drive_name", .Str(req.drive_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("driveName", distilled.to_value(req.drive_name)), ("projectId", distilled.told(req.project_id)), ("teamId", distilled.told(req.team_id)), ("slug", distilled.told(req.slug))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_drive_snapshot_match(f) }, { res, mode => distilled.json_body<CreateDriveSnapshotResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -137,6 +139,7 @@ pub fn delete_drive_snapshot(req: DeleteDriveSnapshotRequest) -> DeleteDriveSnap
     }
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Vercel.DeleteDriveSnapshot", method: "Drives/DeleteDriveSnapshot", system: "vercel-api", attributes: [("url.template", .Str("/v1/drives/{driveNameOrId}/snapshots/{snapshotNameOrId}")), ("vercel.drive_name_or_id", .Str(req.drive_name_or_id.clone())), ("vercel.snapshot_name_or_id", .Str(req.snapshot_name_or_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("driveNameOrId", distilled.to_value(req.drive_name_or_id)), ("snapshotNameOrId", distilled.to_value(req.snapshot_name_or_id)), ("projectId", distilled.told(req.project_id)), ("teamId", distilled.told(req.team_id)), ("slug", distilled.told(req.slug))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_drive_snapshot_match(f) }, { res, mode => distilled.json_body<DeleteDriveSnapshotResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -175,6 +178,7 @@ pub fn delete_drive_v1(req: DeleteDriveV1Request) -> DeleteDriveV1Response
     }
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Vercel.DeleteDriveV1", method: "Drives/DeleteDriveV1", system: "vercel-api", attributes: [("url.template", .Str("/v1/drives/{nameOrId}")), ("vercel.name_or_id", .Str(req.name_or_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("nameOrId", distilled.to_value(req.name_or_id)), ("projectId", distilled.told(req.project_id)), ("teamId", distilled.told(req.team_id)), ("slug", distilled.told(req.slug))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_drive_v1_match(f) }, { res, mode => distilled.json_body<DeleteDriveV1Response>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -230,6 +234,7 @@ pub fn export_drive_fs(req: ExportDriveFsRequest) -> ()
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Vercel.ExportDriveFs", method: "Drives/ExportDriveFs", system: "vercel-api", attributes: [("url.template", .Str("/v1/drives/{name}/fs/export")), ("vercel.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("name", distilled.to_value(req.name)), ("projectId", distilled.told(req.project_id)), ("path", distilled.told(req.path)), ("since", distilled.told(req.since)), ("expiration", distilled.told(req.expiration)), ("format", distilled.told(req.format)), ("teamId", distilled.told(req.team_id)), ("slug", distilled.told(req.slug))], [], [], []) }
     match move distilled.execute(op, to, call, { f => export_drive_fs_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -273,6 +278,7 @@ pub fn flush_drive_fs(req: FlushDriveFsRequest) -> FlushDriveFsResponse
     }
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Vercel.FlushDriveFs", method: "Drives/FlushDriveFs", system: "vercel-api", attributes: [("url.template", .Str("/v1/drives/{name}/fs/flush")), ("vercel.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("name", distilled.to_value(req.name)), ("projectId", distilled.told(req.project_id)), ("teamId", distilled.told(req.team_id)), ("slug", distilled.told(req.slug))], [], [], []) }
     match move distilled.execute(op, to, call, { f => flush_drive_fs_match(f) }, { res, mode => distilled.json_body<FlushDriveFsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -315,6 +321,7 @@ pub fn fork_drive_snapshot_v1(req: ForkDriveSnapshotV1Request) -> ForkDriveSnaps
     }
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Vercel.ForkDriveSnapshotV1", method: "Drives/ForkDriveSnapshotV1", system: "vercel-api", attributes: [("url.template", .Str("/v1/drives/{name}/snapshots/{snapshotName}/fork")), ("vercel.name", .Str(req.name.clone())), ("vercel.snapshot_name", .Str(req.snapshot_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("name", distilled.to_value(req.name)), ("snapshotName", distilled.to_value(req.snapshot_name)), ("projectId", distilled.told(req.project_id)), ("teamId", distilled.told(req.team_id)), ("slug", distilled.told(req.slug))], [], [], []) }
     match move distilled.execute(op, to, call, { f => fork_drive_snapshot_v1_match(f) }, { res, mode => distilled.json_body<ForkDriveSnapshotV1Response>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -357,6 +364,7 @@ pub fn fork_drive_v1(req: ForkDriveV1Request) -> ForkDriveV1Response
     }
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Vercel.ForkDriveV1", method: "Drives/ForkDriveV1", system: "vercel-api", attributes: [("url.template", .Str("/v1/drives/{name}/fork")), ("vercel.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("name", distilled.to_value(req.name)), ("projectId", distilled.told(req.project_id)), ("teamId", distilled.told(req.team_id)), ("slug", distilled.told(req.slug))], [], [], []) }
     match move distilled.execute(op, to, call, { f => fork_drive_v1_match(f) }, { res, mode => distilled.json_body<ForkDriveV1Response>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -399,6 +407,7 @@ pub fn get_drive_fs_capabilities(req: GetDriveFsCapabilitiesRequest) -> GetDrive
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Vercel.GetDriveFsCapabilities", method: "Drives/GetDriveFsCapabilities", system: "vercel-api", attributes: [("url.template", .Str("/v1/drives/{name}/fs/capabilities")), ("vercel.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("name", distilled.to_value(req.name)), ("projectId", distilled.told(req.project_id)), ("ref", distilled.told(req.ref)), ("teamId", distilled.told(req.team_id)), ("slug", distilled.told(req.slug))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_drive_fs_capabilities_match(f) }, { res, mode => distilled.json_body<GetDriveFsCapabilitiesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -443,6 +452,7 @@ pub fn get_drive_fs_stat(req: GetDriveFsStatRequest) -> GetDriveFsStatResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Vercel.GetDriveFsStat", method: "Drives/GetDriveFsStat", system: "vercel-api", attributes: [("url.template", .Str("/v1/drives/{name}/fs/stat")), ("vercel.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("name", distilled.to_value(req.name)), ("projectId", distilled.told(req.project_id)), ("ref", distilled.told(req.ref)), ("path", distilled.to_value(req.path)), ("teamId", distilled.told(req.team_id)), ("slug", distilled.told(req.slug))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_drive_fs_stat_match(f) }, { res, mode => distilled.json_body<GetDriveFsStatResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -481,6 +491,7 @@ pub fn get_drive_snapshot(req: GetDriveSnapshotRequest) -> GetDriveSnapshotRespo
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Vercel.GetDriveSnapshot", method: "Drives/GetDriveSnapshot", system: "vercel-api", attributes: [("url.template", .Str("/v1/drives/{driveName}/snapshots/{snapshotName}")), ("vercel.drive_name", .Str(req.drive_name.clone())), ("vercel.snapshot_name", .Str(req.snapshot_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("driveName", distilled.to_value(req.drive_name)), ("snapshotName", distilled.to_value(req.snapshot_name)), ("projectId", distilled.told(req.project_id)), ("teamId", distilled.told(req.team_id)), ("slug", distilled.told(req.slug))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_drive_snapshot_match(f) }, { res, mode => distilled.json_body<GetDriveSnapshotResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -518,6 +529,7 @@ pub fn get_drive_v1(req: GetDriveV1Request) -> GetDriveV1Response
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Vercel.GetDriveV1", method: "Drives/GetDriveV1", system: "vercel-api", attributes: [("url.template", .Str("/v1/drives/{nameOrId}")), ("vercel.name_or_id", .Str(req.name_or_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("nameOrId", distilled.to_value(req.name_or_id)), ("projectId", distilled.told(req.project_id)), ("teamId", distilled.told(req.team_id)), ("slug", distilled.told(req.slug))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_drive_v1_match(f) }, { res, mode => distilled.json_body<GetDriveV1Response>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -562,6 +574,7 @@ pub fn get_or_create_drive_v1(req: GetOrCreateDriveV1Request) -> GetOrCreateDriv
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Vercel.GetOrCreateDriveV1", method: "Drives/GetOrCreateDriveV1", system: "vercel-api", attributes: [("url.template", .Str("/v1/drives/{name}")), ("vercel.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("name", distilled.to_value(req.name)), ("teamId", distilled.told(req.team_id)), ("slug", distilled.told(req.slug))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_or_create_drive_v1_match(f) }, { res, mode => distilled.json_body<GetOrCreateDriveV1Response>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -621,6 +634,7 @@ pub fn import_drive_fs(req: ImportDriveFsRequest) -> ImportDriveFsResponse
     }
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Vercel.ImportDriveFs", method: "Drives/ImportDriveFs", system: "vercel-api", attributes: [("url.template", .Str("/v1/drives/{name}/fs/import")), ("vercel.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("name", distilled.to_value(req.name)), ("projectId", distilled.told(req.project_id)), ("path", distilled.told(req.path)), ("ifRevision", distilled.told(req.if_revision)), ("teamId", distilled.told(req.team_id)), ("slug", distilled.told(req.slug))], [], [], []) }
     match move distilled.execute(op, to, call, { f => import_drive_fs_match(f) }, { res, mode => distilled.json_body<ImportDriveFsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -678,6 +692,7 @@ pub fn list_drive_fs_files(req: ListDriveFsFilesRequest) -> ListDriveFsFilesResp
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Vercel.ListDriveFsFiles", method: "Drives/ListDriveFsFiles", system: "vercel-api", attributes: [("url.template", .Str("/v1/drives/{name}/fs/list")), ("vercel.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("name", distilled.to_value(req.name)), ("projectId", distilled.told(req.project_id)), ("ref", distilled.told(req.ref)), ("path", distilled.told(req.path)), ("recursive", distilled.told(req.recursive)), ("limit", distilled.told(req.limit)), ("cursor", distilled.told(req.cursor)), ("teamId", distilled.told(req.team_id)), ("slug", distilled.told(req.slug))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_drive_fs_files_match(f) }, { res, mode => distilled.json_body<ListDriveFsFilesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -761,6 +776,7 @@ pub fn list_drive_snapshots(req: ListDriveSnapshotsRequest) -> ListDriveSnapshot
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Vercel.ListDriveSnapshots", method: "Drives/ListDriveSnapshots", system: "vercel-api", attributes: [("url.template", .Str("/v1/drives/{driveName}/snapshots")), ("vercel.drive_name", .Str(req.drive_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("driveName", distilled.to_value(req.drive_name)), ("projectId", distilled.told(req.project_id)), ("limit", distilled.told(req.limit)), ("cursor", distilled.told(req.cursor)), ("sortBy", distilled.told(req.sort_by)), ("sortOrder", distilled.told(req.sort_order)), ("teamId", distilled.told(req.team_id)), ("slug", distilled.told(req.slug))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_drive_snapshots_match(f) }, { res, mode => distilled.json_body<ListDriveSnapshotsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -845,6 +861,7 @@ pub fn list_drives_v1(req: ListDrivesV1Request) -> ListDrivesV1Response
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Vercel.ListDrivesV1", method: "Drives/ListDrivesV1", system: "vercel-api", attributes: [("url.template", .Str("/v1/drives"))] })
+    if distilled.Telemetry.verbose() { op.tell([("projectId", distilled.told(req.project_id)), ("limit", distilled.told(req.limit)), ("cursor", distilled.told(req.cursor)), ("sortBy", distilled.told(req.sort_by)), ("namePrefix", distilled.told(req.name_prefix)), ("sortOrder", distilled.told(req.sort_order)), ("teamId", distilled.told(req.team_id)), ("slug", distilled.told(req.slug))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_drives_v1_match(f) }, { res, mode => distilled.json_body<ListDrivesV1Response>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -924,6 +941,7 @@ pub fn read_drive_fs_file(req: ReadDriveFsFileRequest) -> ()
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Vercel.ReadDriveFsFile", method: "Drives/ReadDriveFsFile", system: "vercel-api", attributes: [("url.template", .Str("/v1/drives/{name}/fs/read")), ("vercel.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("name", distilled.to_value(req.name)), ("projectId", distilled.told(req.project_id)), ("ref", distilled.told(req.ref)), ("path", distilled.to_value(req.path)), ("teamId", distilled.told(req.team_id)), ("slug", distilled.told(req.slug))], [], [], []) }
     match move distilled.execute(op, to, call, { f => read_drive_fs_file_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -972,6 +990,7 @@ pub fn remove_drive_fs_file(req: RemoveDriveFsFileRequest) -> std.json.Value
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Vercel.RemoveDriveFsFile", method: "Drives/RemoveDriveFsFile", system: "vercel-api", attributes: [("url.template", .Str("/v1/drives/{name}/fs/rm")), ("vercel.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("name", distilled.to_value(req.name)), ("projectId", distilled.told(req.project_id)), ("teamId", distilled.told(req.team_id)), ("slug", distilled.told(req.slug))], [], [], []) }
     match move distilled.execute(op, to, call, { f => remove_drive_fs_file_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1021,6 +1040,7 @@ pub fn rename_drive_fs_file(req: RenameDriveFsFileRequest) -> std.json.Value
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Vercel.RenameDriveFsFile", method: "Drives/RenameDriveFsFile", system: "vercel-api", attributes: [("url.template", .Str("/v1/drives/{name}/fs/rename")), ("vercel.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("name", distilled.to_value(req.name)), ("projectId", distilled.told(req.project_id)), ("teamId", distilled.told(req.team_id)), ("slug", distilled.told(req.slug))], [], [], []) }
     match move distilled.execute(op, to, call, { f => rename_drive_fs_file_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1070,6 +1090,7 @@ pub fn write_drive_fs_file(req: WriteDriveFsFileRequest) -> std.json.Value
     }
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Vercel.WriteDriveFsFile", method: "Drives/WriteDriveFsFile", system: "vercel-api", attributes: [("url.template", .Str("/v1/drives/{name}/fs/write")), ("vercel.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("name", distilled.to_value(req.name)), ("projectId", distilled.told(req.project_id)), ("path", distilled.to_value(req.path)), ("mode", distilled.told(req.mode)), ("ifRevision", distilled.told(req.if_revision)), ("teamId", distilled.told(req.team_id)), ("slug", distilled.told(req.slug))], [], [], []) }
     match move distilled.execute(op, to, call, { f => write_drive_fs_file_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

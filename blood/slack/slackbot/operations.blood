@@ -31,6 +31,7 @@ pub fn add_skill_sets_item(req: AddSkillSetsItemRequest) -> AddSkillSetsItemResp
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Slack.AddSkillSetsItem", method: "Slackbot/AddSkillSetsItem", system: "slack-api", attributes: [("url.template", .Str("/slackbot.skillSets.items.add"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => slack.api_match(f) }, { res, mode => distilled.json_body<AddSkillSetsItemResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail slack.api_error(found.id, failure)
@@ -56,6 +57,7 @@ pub fn add_skill_sets_library(req: AddSkillSetsLibraryRequest) -> AddSkillSetsLi
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Slack.AddSkillSetsLibrary", method: "Slackbot/AddSkillSetsLibrary", system: "slack-api", attributes: [("url.template", .Str("/slackbot.skillSets.library.add"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => slack.api_match(f) }, { res, mode => distilled.json_body<AddSkillSetsLibraryResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail slack.api_error(found.id, failure)
@@ -93,6 +95,7 @@ pub fn add_skills_library(req: AddSkillsLibraryRequest) -> AddSkillsLibraryRespo
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Slack.AddSkillsLibrary", method: "Slackbot/AddSkillsLibrary", system: "slack-api", attributes: [("url.template", .Str("/slackbot.skills.library.add"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => slack.api_match(f) }, { res, mode => distilled.json_body<AddSkillsLibraryResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail slack.api_error(found.id, failure)
@@ -145,6 +148,7 @@ pub fn create_skill(req: CreateSkillRequest) -> CreateSkillResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Slack.CreateSkill", method: "Slackbot/CreateSkill", system: "slack-api", attributes: [("url.template", .Str("/slackbot.skills.create"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => slack.api_match(f) }, { res, mode => distilled.json_body<CreateSkillResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail slack.api_error(found.id, failure)
@@ -175,6 +179,7 @@ pub fn create_skill_set(req: CreateSkillSetRequest) -> CreateSkillSetResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Slack.CreateSkillSet", method: "Slackbot/CreateSkillSet", system: "slack-api", attributes: [("url.template", .Str("/slackbot.skillSets.create"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => slack.api_match(f) }, { res, mode => distilled.json_body<CreateSkillSetResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail slack.api_error(found.id, failure)
@@ -202,6 +207,7 @@ pub fn delete_skill(req: DeleteSkillRequest) -> DeleteSkillResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Slack.DeleteSkill", method: "Slackbot/DeleteSkill", system: "slack-api", attributes: [("url.template", .Str("/slackbot.skills.delete"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => slack.api_match(f) }, { res, mode => distilled.json_body<DeleteSkillResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail slack.api_error(found.id, failure)
@@ -229,6 +235,7 @@ pub fn delete_skill_set(req: DeleteSkillSetRequest) -> DeleteSkillSetResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Slack.DeleteSkillSet", method: "Slackbot/DeleteSkillSet", system: "slack-api", attributes: [("url.template", .Str("/slackbot.skillSets.delete"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => slack.api_match(f) }, { res, mode => distilled.json_body<DeleteSkillSetResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail slack.api_error(found.id, failure)
@@ -262,6 +269,7 @@ pub fn list_feedback(req: ListFeedbackRequest) -> ListFeedbackResponse
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "Slack.ListFeedback", method: "Slackbot/ListFeedback", system: "slack-api", attributes: [("url.template", .Str("/slackbot.feedback.list"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => slack.api_match(f) }, { res, mode => distilled.json_body<ListFeedbackResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail slack.api_error(found.id, failure)
@@ -336,6 +344,7 @@ pub fn list_skills(req: ListSkillsRequest) -> ListSkillsResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Slack.ListSkills", method: "Slackbot/ListSkills", system: "slack-api", attributes: [("url.template", .Str("/slackbot.skills.list"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => slack.api_match(f) }, { res, mode => distilled.json_body<ListSkillsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail slack.api_error(found.id, failure)
@@ -398,6 +407,7 @@ pub fn list_skill_sets(req: ListSkillSetsRequest) -> ListSkillSetsResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Slack.ListSkillSets", method: "Slackbot/ListSkillSets", system: "slack-api", attributes: [("url.template", .Str("/slackbot.skillSets.list"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => slack.api_match(f) }, { res, mode => distilled.json_body<ListSkillSetsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail slack.api_error(found.id, failure)
@@ -467,6 +477,7 @@ pub fn list_traces(req: ListTracesRequest) -> ListTracesResponse
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "Slack.ListTraces", method: "Slackbot/ListTraces", system: "slack-api", attributes: [("url.template", .Str("/slackbot.traces.list"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => slack.api_match(f) }, { res, mode => distilled.json_body<ListTracesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail slack.api_error(found.id, failure)
@@ -496,6 +507,7 @@ pub fn remove_skill_sets_item(req: RemoveSkillSetsItemRequest) -> RemoveSkillSet
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Slack.RemoveSkillSetsItem", method: "Slackbot/RemoveSkillSetsItem", system: "slack-api", attributes: [("url.template", .Str("/slackbot.skillSets.items.remove"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => slack.api_match(f) }, { res, mode => distilled.json_body<RemoveSkillSetsItemResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail slack.api_error(found.id, failure)
@@ -522,6 +534,7 @@ pub fn remove_skill_sets_library(req: RemoveSkillSetsLibraryRequest) -> RemoveSk
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Slack.RemoveSkillSetsLibrary", method: "Slackbot/RemoveSkillSetsLibrary", system: "slack-api", attributes: [("url.template", .Str("/slackbot.skillSets.library.remove"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => slack.api_match(f) }, { res, mode => distilled.json_body<RemoveSkillSetsLibraryResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail slack.api_error(found.id, failure)
@@ -553,6 +566,7 @@ pub fn remove_skills_library(req: RemoveSkillsLibraryRequest) -> RemoveSkillsLib
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Slack.RemoveSkillsLibrary", method: "Slackbot/RemoveSkillsLibrary", system: "slack-api", attributes: [("url.template", .Str("/slackbot.skills.library.remove"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => slack.api_match(f) }, { res, mode => distilled.json_body<RemoveSkillsLibraryResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail slack.api_error(found.id, failure)
@@ -578,6 +592,7 @@ pub fn skill_sets_info(req: SkillSetsInfoRequest) -> SkillSetsInfoResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Slack.SkillSetsInfo", method: "Slackbot/SkillSetsInfo", system: "slack-api", attributes: [("url.template", .Str("/slackbot.skillSets.info"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => slack.api_match(f) }, { res, mode => distilled.json_body<SkillSetsInfoResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail slack.api_error(found.id, failure)
@@ -604,6 +619,7 @@ pub fn skills_info(req: SkillsInfoRequest) -> SkillsInfoResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Slack.SkillsInfo", method: "Slackbot/SkillsInfo", system: "slack-api", attributes: [("url.template", .Str("/slackbot.skills.info"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => slack.api_match(f) }, { res, mode => distilled.json_body<SkillsInfoResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail slack.api_error(found.id, failure)
@@ -652,6 +668,7 @@ pub fn update_skill(req: UpdateSkillRequest) -> UpdateSkillResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Slack.UpdateSkill", method: "Slackbot/UpdateSkill", system: "slack-api", attributes: [("url.template", .Str("/slackbot.skills.update"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => slack.api_match(f) }, { res, mode => distilled.json_body<UpdateSkillResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail slack.api_error(found.id, failure)
@@ -683,6 +700,7 @@ pub fn update_skill_set(req: UpdateSkillSetRequest) -> UpdateSkillSetResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Slack.UpdateSkillSet", method: "Slackbot/UpdateSkillSet", system: "slack-api", attributes: [("url.template", .Str("/slackbot.skillSets.update"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => slack.api_match(f) }, { res, mode => distilled.json_body<UpdateSkillSetResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail slack.api_error(found.id, failure)

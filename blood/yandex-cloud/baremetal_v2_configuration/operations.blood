@@ -24,6 +24,7 @@ pub fn list_configuration_rental_periods(req: ListConfigurationRentalPeriodsRequ
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "YandexCloud.ListConfigurationRentalPeriods", method: "ConfigurationService/ListConfigurationRentalPeriods", system: "yandex-cloud-api", attributes: [("url.template", .Str("/baremetal/v2/configurations/{configurationId}/rentalPeriods")), ("yandex_cloud.configuration_id", .Str(req.configuration_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("configurationId", distilled.to_value(req.configuration_id)), ("pageSize", distilled.told(req.page_size)), ("pageToken", distilled.told(req.page_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<ListConfigurationRentalPeriodsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)
@@ -76,6 +77,7 @@ pub fn resolve_configuration_default_storage(req: ResolveConfigurationDefaultSto
     target.push(":resolveDefaultStorage")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "YandexCloud.ResolveConfigurationDefaultStorage", method: "ConfigurationService/ResolveConfigurationDefaultStorage", system: "yandex-cloud-api", attributes: [("url.template", .Str("/baremetal/v2/configurations/{configurationId}:resolveDefaultStorage")), ("yandex_cloud.configuration_id", .Str(req.configuration_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("configurationId", distilled.to_value(req.configuration_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<ResolveConfigurationDefaultStorageResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)
@@ -95,6 +97,7 @@ pub fn resolve_configurations_default_storages(req: ResolveConfigurationsDefault
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "YandexCloud.ResolveConfigurationsDefaultStorages", method: "ConfigurationService/ResolveConfigurationsDefaultStorages", system: "yandex-cloud-api", attributes: [("url.template", .Str("/baremetal/v2/configurations:resolveDefaultStorages"))] })
+    if distilled.Telemetry.verbose() { op.tell([("configurationIds", distilled.told(req.configuration_ids))], [], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<ResolveConfigurationsDefaultStoragesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)

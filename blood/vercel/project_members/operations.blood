@@ -39,6 +39,7 @@ pub fn add_project_member(req: AddProjectMemberRequest) -> AddProjectMemberRespo
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Vercel.AddProjectMember", method: "ProjectMembers/AddProjectMember", system: "vercel-api", attributes: [("url.template", .Str("/v1/projects/{idOrName}/members")), ("vercel.id_or_name", .Str(req.id_or_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("idOrName", distilled.to_value(req.id_or_name)), ("teamId", distilled.told(req.team_id)), ("slug", distilled.told(req.slug))], [], [], []) }
     match move distilled.execute(op, to, call, { f => add_project_member_match(f) }, { res, mode => distilled.json_body<AddProjectMemberResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -85,6 +86,7 @@ pub fn get_project_members(req: GetProjectMembersRequest) -> GetProjectMembersRe
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Vercel.GetProjectMembers", method: "ProjectMembers/GetProjectMembers", system: "vercel-api", attributes: [("url.template", .Str("/v1/projects/{idOrName}/members")), ("vercel.id_or_name", .Str(req.id_or_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("idOrName", distilled.to_value(req.id_or_name)), ("limit", distilled.told(req.limit)), ("since", distilled.told(req.since)), ("until", distilled.told(req.until)), ("search", distilled.told(req.search)), ("teamId", distilled.told(req.team_id)), ("slug", distilled.told(req.slug))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_project_members_match(f) }, { res, mode => distilled.json_body<GetProjectMembersResponseBody>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -120,6 +122,7 @@ pub fn remove_project_member(req: RemoveProjectMemberRequest) -> RemoveProjectMe
     }
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Vercel.RemoveProjectMember", method: "ProjectMembers/RemoveProjectMember", system: "vercel-api", attributes: [("url.template", .Str("/v1/projects/{idOrName}/members/{uid}")), ("vercel.id_or_name", .Str(req.id_or_name.clone())), ("vercel.uid", .Str(req.uid.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("idOrName", distilled.to_value(req.id_or_name)), ("uid", distilled.to_value(req.uid)), ("teamId", distilled.told(req.team_id)), ("slug", distilled.told(req.slug))], [], [], []) }
     match move distilled.execute(op, to, call, { f => remove_project_member_match(f) }, { res, mode => distilled.json_body<RemoveProjectMemberResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

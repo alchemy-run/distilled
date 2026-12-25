@@ -43,6 +43,7 @@ pub fn activate_gateway(req: ActivateGatewayInput) -> ActivateGatewayOutput
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "StorageGateway.ActivateGateway", method: "StorageGateway/ActivateGateway", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => activate_gateway_match(f) }, { res, mode => distilled.json_body<ActivateGatewayOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -82,6 +83,7 @@ pub fn add_cache(req: AddCacheInput) -> AddCacheOutput
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "StorageGateway.AddCache", method: "StorageGateway/AddCache", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => add_cache_match(f) }, { res, mode => distilled.json_body<AddCacheOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -123,6 +125,7 @@ pub fn add_tags_to_resource(req: AddTagsToResourceInput) -> AddTagsToResourceOut
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "StorageGateway.AddTagsToResource", method: "StorageGateway/AddTagsToResource", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => add_tags_to_resource_match(f) }, { res, mode => distilled.json_body<AddTagsToResourceOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -160,6 +163,7 @@ pub fn add_upload_buffer(req: AddUploadBufferInput) -> AddUploadBufferOutput
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "StorageGateway.AddUploadBuffer", method: "StorageGateway/AddUploadBuffer", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => add_upload_buffer_match(f) }, { res, mode => distilled.json_body<AddUploadBufferOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -200,6 +204,7 @@ pub fn add_working_storage(req: AddWorkingStorageInput) -> AddWorkingStorageOutp
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "StorageGateway.AddWorkingStorage", method: "StorageGateway/AddWorkingStorage", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => add_working_storage_match(f) }, { res, mode => distilled.json_body<AddWorkingStorageOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -238,6 +243,7 @@ pub fn assign_tape_pool(req: AssignTapePoolInput) -> AssignTapePoolOutput
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "StorageGateway.AssignTapePool", method: "StorageGateway/AssignTapePool", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => assign_tape_pool_match(f) }, { res, mode => distilled.json_body<AssignTapePoolOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -281,6 +287,7 @@ pub fn associate_file_system(req: AssociateFileSystemInput) -> AssociateFileSyst
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "StorageGateway.AssociateFileSystem", method: "StorageGateway/AssociateFileSystem", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], ["Password"], [], []) }
     match move distilled.execute(op, to, call, { f => associate_file_system_match(f) }, { res, mode => distilled.json_body<AssociateFileSystemOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -321,6 +328,7 @@ pub fn attach_volume(req: AttachVolumeInput) -> AttachVolumeOutput
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "StorageGateway.AttachVolume", method: "StorageGateway/AttachVolume", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => attach_volume_match(f) }, { res, mode => distilled.json_body<AttachVolumeOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -356,6 +364,7 @@ pub fn cancel_archival(req: CancelArchivalInput) -> CancelArchivalOutput
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "StorageGateway.CancelArchival", method: "StorageGateway/CancelArchival", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => cancel_archival_match(f) }, { res, mode => distilled.json_body<CancelArchivalOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -392,6 +401,7 @@ pub fn cancel_cache_report(req: CancelCacheReportInput) -> CancelCacheReportOutp
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "StorageGateway.CancelCacheReport", method: "StorageGateway/CancelCacheReport", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => cancel_cache_report_match(f) }, { res, mode => distilled.json_body<CancelCacheReportOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -428,6 +438,7 @@ pub fn cancel_retrieval(req: CancelRetrievalInput) -> CancelRetrievalOutput
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "StorageGateway.CancelRetrieval", method: "StorageGateway/CancelRetrieval", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => cancel_retrieval_match(f) }, { res, mode => distilled.json_body<CancelRetrievalOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -481,6 +492,7 @@ pub fn create_cachedi_scsi_volume(req: CreateCachediSCSIVolumeInput) -> CreateCa
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "StorageGateway.CreateCachediSCSIVolume", method: "StorageGateway/CreateCachediSCSIVolume", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_cachedi_scsi_volume_match(f) }, { res, mode => distilled.json_body<CreateCachediSCSIVolumeOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -546,6 +558,7 @@ pub fn create_nfs_file_share(req: CreateNFSFileShareInput) -> CreateNFSFileShare
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "StorageGateway.CreateNFSFileShare", method: "StorageGateway/CreateNFSFileShare", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_nfs_file_share_match(f) }, { res, mode => distilled.json_body<CreateNFSFileShareOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -616,6 +629,7 @@ pub fn create_smb_file_share(req: CreateSMBFileShareInput) -> CreateSMBFileShare
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "StorageGateway.CreateSMBFileShare", method: "StorageGateway/CreateSMBFileShare", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_smb_file_share_match(f) }, { res, mode => distilled.json_body<CreateSMBFileShareOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -673,6 +687,7 @@ pub fn create_snapshot(req: CreateSnapshotInput) -> CreateSnapshotOutput
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "StorageGateway.CreateSnapshot", method: "StorageGateway/CreateSnapshot", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_snapshot_match(f) }, { res, mode => distilled.json_body<CreateSnapshotOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -725,6 +740,7 @@ pub fn create_snapshot_from_volume_recovery_point(req: CreateSnapshotFromVolumeR
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "StorageGateway.CreateSnapshotFromVolumeRecoveryPoint", method: "StorageGateway/CreateSnapshotFromVolumeRecoveryPoint", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_snapshot_from_volume_recovery_point_match(f) }, { res, mode => distilled.json_body<CreateSnapshotFromVolumeRecoveryPointOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -774,6 +790,7 @@ pub fn create_storedi_scsi_volume(req: CreateStorediSCSIVolumeInput) -> CreateSt
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "StorageGateway.CreateStorediSCSIVolume", method: "StorageGateway/CreateStorediSCSIVolume", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_storedi_scsi_volume_match(f) }, { res, mode => distilled.json_body<CreateStorediSCSIVolumeOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -812,6 +829,7 @@ pub fn create_tape_pool(req: CreateTapePoolInput) -> CreateTapePoolOutput
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "StorageGateway.CreateTapePool", method: "StorageGateway/CreateTapePool", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_tape_pool_match(f) }, { res, mode => distilled.json_body<CreateTapePoolOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -857,6 +875,7 @@ pub fn create_tapes(req: CreateTapesInput) -> CreateTapesOutput
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "StorageGateway.CreateTapes", method: "StorageGateway/CreateTapes", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_tapes_match(f) }, { res, mode => distilled.json_body<CreateTapesOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -902,6 +921,7 @@ pub fn create_tape_with_barcode(req: CreateTapeWithBarcodeInput) -> CreateTapeWi
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "StorageGateway.CreateTapeWithBarcode", method: "StorageGateway/CreateTapeWithBarcode", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_tape_with_barcode_match(f) }, { res, mode => distilled.json_body<CreateTapeWithBarcodeOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -937,6 +957,7 @@ pub fn delete_automatic_tape_creation_policy(req: DeleteAutomaticTapeCreationPol
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "StorageGateway.DeleteAutomaticTapeCreationPolicy", method: "StorageGateway/DeleteAutomaticTapeCreationPolicy", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_automatic_tape_creation_policy_match(f) }, { res, mode => distilled.json_body<DeleteAutomaticTapeCreationPolicyOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -975,6 +996,7 @@ pub fn delete_bandwidth_rate_limit(req: DeleteBandwidthRateLimitInput) -> Delete
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "StorageGateway.DeleteBandwidthRateLimit", method: "StorageGateway/DeleteBandwidthRateLimit", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_bandwidth_rate_limit_match(f) }, { res, mode => distilled.json_body<DeleteBandwidthRateLimitOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1012,6 +1034,7 @@ pub fn delete_cache_report(req: DeleteCacheReportInput) -> DeleteCacheReportOutp
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "StorageGateway.DeleteCacheReport", method: "StorageGateway/DeleteCacheReport", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_cache_report_match(f) }, { res, mode => distilled.json_body<DeleteCacheReportOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1047,6 +1070,7 @@ pub fn delete_chap_credentials(req: DeleteChapCredentialsInput) -> DeleteChapCre
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "StorageGateway.DeleteChapCredentials", method: "StorageGateway/DeleteChapCredentials", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_chap_credentials_match(f) }, { res, mode => distilled.json_body<DeleteChapCredentialsOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1082,6 +1106,7 @@ pub fn delete_file_share(req: DeleteFileShareInput) -> DeleteFileShareOutput
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "StorageGateway.DeleteFileShare", method: "StorageGateway/DeleteFileShare", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_file_share_match(f) }, { res, mode => distilled.json_body<DeleteFileShareOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1126,6 +1151,7 @@ pub fn delete_gateway(req: DeleteGatewayInput) -> DeleteGatewayOutput
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "StorageGateway.DeleteGateway", method: "StorageGateway/DeleteGateway", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_gateway_match(f) }, { res, mode => distilled.json_body<DeleteGatewayOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1168,6 +1194,7 @@ pub fn delete_snapshot_schedule(req: DeleteSnapshotScheduleInput) -> DeleteSnaps
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "StorageGateway.DeleteSnapshotSchedule", method: "StorageGateway/DeleteSnapshotSchedule", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_snapshot_schedule_match(f) }, { res, mode => distilled.json_body<DeleteSnapshotScheduleOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1204,6 +1231,7 @@ pub fn delete_tape(req: DeleteTapeInput) -> DeleteTapeOutput
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "StorageGateway.DeleteTape", method: "StorageGateway/DeleteTape", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_tape_match(f) }, { res, mode => distilled.json_body<DeleteTapeOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1239,6 +1267,7 @@ pub fn delete_tape_archive(req: DeleteTapeArchiveInput) -> DeleteTapeArchiveOutp
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "StorageGateway.DeleteTapeArchive", method: "StorageGateway/DeleteTapeArchive", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_tape_archive_match(f) }, { res, mode => distilled.json_body<DeleteTapeArchiveOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1274,6 +1303,7 @@ pub fn delete_tape_pool(req: DeleteTapePoolInput) -> DeleteTapePoolOutput
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "StorageGateway.DeleteTapePool", method: "StorageGateway/DeleteTapePool", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_tape_pool_match(f) }, { res, mode => distilled.json_body<DeleteTapePoolOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1317,6 +1347,7 @@ pub fn delete_volume(req: DeleteVolumeInput) -> DeleteVolumeOutput
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "StorageGateway.DeleteVolume", method: "StorageGateway/DeleteVolume", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_volume_match(f) }, { res, mode => distilled.json_body<DeleteVolumeOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1352,6 +1383,7 @@ pub fn describe_availability_monitor_test(req: DescribeAvailabilityMonitorTestIn
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "StorageGateway.DescribeAvailabilityMonitorTest", method: "StorageGateway/DescribeAvailabilityMonitorTest", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_availability_monitor_test_match(f) }, { res, mode => distilled.json_body<DescribeAvailabilityMonitorTestOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1391,6 +1423,7 @@ pub fn describe_bandwidth_rate_limit(req: DescribeBandwidthRateLimitInput) -> De
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "StorageGateway.DescribeBandwidthRateLimit", method: "StorageGateway/DescribeBandwidthRateLimit", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_bandwidth_rate_limit_match(f) }, { res, mode => distilled.json_body<DescribeBandwidthRateLimitOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1435,6 +1468,7 @@ pub fn describe_bandwidth_rate_limit_schedule(req: DescribeBandwidthRateLimitSch
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "StorageGateway.DescribeBandwidthRateLimitSchedule", method: "StorageGateway/DescribeBandwidthRateLimitSchedule", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_bandwidth_rate_limit_schedule_match(f) }, { res, mode => distilled.json_body<DescribeBandwidthRateLimitScheduleOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1470,6 +1504,7 @@ pub fn describe_cache(req: DescribeCacheInput) -> DescribeCacheOutput
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "StorageGateway.DescribeCache", method: "StorageGateway/DescribeCache", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_cache_match(f) }, { res, mode => distilled.json_body<DescribeCacheOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1506,6 +1541,7 @@ pub fn describe_cachedi_scsi_volumes(req: DescribeCachediSCSIVolumesInput) -> De
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "StorageGateway.DescribeCachediSCSIVolumes", method: "StorageGateway/DescribeCachediSCSIVolumes", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_cachedi_scsi_volumes_match(f) }, { res, mode => distilled.json_body<DescribeCachediSCSIVolumesOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1540,6 +1576,7 @@ pub fn describe_cache_report(req: DescribeCacheReportInput) -> DescribeCacheRepo
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "StorageGateway.DescribeCacheReport", method: "StorageGateway/DescribeCacheReport", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_cache_report_match(f) }, { res, mode => distilled.json_body<DescribeCacheReportOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1575,6 +1612,7 @@ pub fn describe_chap_credentials(req: DescribeChapCredentialsInput) -> DescribeC
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "StorageGateway.DescribeChapCredentials", method: "StorageGateway/DescribeChapCredentials", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], ["SecretToAuthenticateInitiator", "SecretToAuthenticateTarget"], []) }
     match move distilled.execute(op, to, call, { f => describe_chap_credentials_match(f) }, { res, mode => distilled.json_body<DescribeChapCredentialsOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1609,6 +1647,7 @@ pub fn describe_file_system_associations(req: DescribeFileSystemAssociationsInpu
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "StorageGateway.DescribeFileSystemAssociations", method: "StorageGateway/DescribeFileSystemAssociations", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_file_system_associations_match(f) }, { res, mode => distilled.json_body<DescribeFileSystemAssociationsOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1644,6 +1683,7 @@ pub fn describe_gateway_information(req: DescribeGatewayInformationInput) -> Des
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "StorageGateway.DescribeGatewayInformation", method: "StorageGateway/DescribeGatewayInformation", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], ["GatewayNetworkInterfaces"], []) }
     match move distilled.execute(op, to, call, { f => describe_gateway_information_match(f) }, { res, mode => distilled.json_body<DescribeGatewayInformationOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1679,6 +1719,7 @@ pub fn describe_maintenance_start_time(req: DescribeMaintenanceStartTimeInput) -
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "StorageGateway.DescribeMaintenanceStartTime", method: "StorageGateway/DescribeMaintenanceStartTime", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_maintenance_start_time_match(f) }, { res, mode => distilled.json_body<DescribeMaintenanceStartTimeOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1713,6 +1754,7 @@ pub fn describe_nfs_file_shares(req: DescribeNFSFileSharesInput) -> DescribeNFSF
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "StorageGateway.DescribeNFSFileShares", method: "StorageGateway/DescribeNFSFileShares", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_nfs_file_shares_match(f) }, { res, mode => distilled.json_body<DescribeNFSFileSharesOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1747,6 +1789,7 @@ pub fn describe_smb_file_shares(req: DescribeSMBFileSharesInput) -> DescribeSMBF
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "StorageGateway.DescribeSMBFileShares", method: "StorageGateway/DescribeSMBFileShares", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_smb_file_shares_match(f) }, { res, mode => distilled.json_body<DescribeSMBFileSharesOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1781,6 +1824,7 @@ pub fn describe_smb_settings(req: DescribeSMBSettingsInput) -> DescribeSMBSettin
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "StorageGateway.DescribeSMBSettings", method: "StorageGateway/DescribeSMBSettings", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_smb_settings_match(f) }, { res, mode => distilled.json_body<DescribeSMBSettingsOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1816,6 +1860,7 @@ pub fn describe_snapshot_schedule(req: DescribeSnapshotScheduleInput) -> Describ
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "StorageGateway.DescribeSnapshotSchedule", method: "StorageGateway/DescribeSnapshotSchedule", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_snapshot_schedule_match(f) }, { res, mode => distilled.json_body<DescribeSnapshotScheduleOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1852,6 +1897,7 @@ pub fn describe_storedi_scsi_volumes(req: DescribeStorediSCSIVolumesInput) -> De
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "StorageGateway.DescribeStorediSCSIVolumes", method: "StorageGateway/DescribeStorediSCSIVolumes", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_storedi_scsi_volumes_match(f) }, { res, mode => distilled.json_body<DescribeStorediSCSIVolumesOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1890,6 +1936,7 @@ pub fn describe_tape_archives(req: DescribeTapeArchivesInput) -> DescribeTapeArc
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "StorageGateway.DescribeTapeArchives", method: "StorageGateway/DescribeTapeArchives", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_tape_archives_match(f) }, { res, mode => distilled.json_body<DescribeTapeArchivesOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1963,6 +2010,7 @@ pub fn describe_tape_recovery_points(req: DescribeTapeRecoveryPointsInput) -> De
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "StorageGateway.DescribeTapeRecoveryPoints", method: "StorageGateway/DescribeTapeRecoveryPoints", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_tape_recovery_points_match(f) }, { res, mode => distilled.json_body<DescribeTapeRecoveryPointsOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2040,6 +2088,7 @@ pub fn describe_tapes(req: DescribeTapesInput) -> DescribeTapesOutput
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "StorageGateway.DescribeTapes", method: "StorageGateway/DescribeTapes", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_tapes_match(f) }, { res, mode => distilled.json_body<DescribeTapesOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2110,6 +2159,7 @@ pub fn describe_upload_buffer(req: DescribeUploadBufferInput) -> DescribeUploadB
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "StorageGateway.DescribeUploadBuffer", method: "StorageGateway/DescribeUploadBuffer", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_upload_buffer_match(f) }, { res, mode => distilled.json_body<DescribeUploadBufferOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2148,6 +2198,7 @@ pub fn describe_vtl_devices(req: DescribeVTLDevicesInput) -> DescribeVTLDevicesO
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "StorageGateway.DescribeVTLDevices", method: "StorageGateway/DescribeVTLDevices", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_vtl_devices_match(f) }, { res, mode => distilled.json_body<DescribeVTLDevicesOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2220,6 +2271,7 @@ pub fn describe_working_storage(req: DescribeWorkingStorageInput) -> DescribeWor
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "StorageGateway.DescribeWorkingStorage", method: "StorageGateway/DescribeWorkingStorage", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_working_storage_match(f) }, { res, mode => distilled.json_body<DescribeWorkingStorageOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2258,6 +2310,7 @@ pub fn detach_volume(req: DetachVolumeInput) -> DetachVolumeOutput
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "StorageGateway.DetachVolume", method: "StorageGateway/DetachVolume", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => detach_volume_match(f) }, { res, mode => distilled.json_body<DetachVolumeOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2295,6 +2348,7 @@ pub fn disable_gateway(req: DisableGatewayInput) -> DisableGatewayOutput
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "StorageGateway.DisableGateway", method: "StorageGateway/DisableGateway", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => disable_gateway_match(f) }, { res, mode => distilled.json_body<DisableGatewayOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2331,6 +2385,7 @@ pub fn disassociate_file_system(req: DisassociateFileSystemInput) -> Disassociat
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "StorageGateway.DisassociateFileSystem", method: "StorageGateway/DisassociateFileSystem", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => disassociate_file_system_match(f) }, { res, mode => distilled.json_body<DisassociateFileSystemOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2373,6 +2428,7 @@ pub fn evict_files_failing_upload(req: EvictFilesFailingUploadInput) -> EvictFil
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "StorageGateway.EvictFilesFailingUpload", method: "StorageGateway/EvictFilesFailingUpload", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => evict_files_failing_upload_match(f) }, { res, mode => distilled.json_body<EvictFilesFailingUploadOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2419,6 +2475,7 @@ pub fn join_domain(req: JoinDomainInput) -> JoinDomainOutput
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "StorageGateway.JoinDomain", method: "StorageGateway/JoinDomain", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], ["Password"], [], []) }
     match move distilled.execute(op, to, call, { f => join_domain_match(f) }, { res, mode => distilled.json_body<JoinDomainOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2454,6 +2511,7 @@ pub fn list_automatic_tape_creation_policies(req: ListAutomaticTapeCreationPolic
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "StorageGateway.ListAutomaticTapeCreationPolicies", method: "StorageGateway/ListAutomaticTapeCreationPolicies", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_automatic_tape_creation_policies_match(f) }, { res, mode => distilled.json_body<ListAutomaticTapeCreationPoliciesOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2490,6 +2548,7 @@ pub fn list_cache_reports(req: ListCacheReportsInput) -> ListCacheReportsOutput
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "StorageGateway.ListCacheReports", method: "StorageGateway/ListCacheReports", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_cache_reports_match(f) }, { res, mode => distilled.json_body<ListCacheReportsOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2561,6 +2620,7 @@ pub fn list_file_shares(req: ListFileSharesInput) -> ListFileSharesOutput
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "StorageGateway.ListFileShares", method: "StorageGateway/ListFileShares", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_file_shares_match(f) }, { res, mode => distilled.json_body<ListFileSharesOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2632,6 +2692,7 @@ pub fn list_file_system_associations(req: ListFileSystemAssociationsInput) -> Li
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "StorageGateway.ListFileSystemAssociations", method: "StorageGateway/ListFileSystemAssociations", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_file_system_associations_match(f) }, { res, mode => distilled.json_body<ListFileSystemAssociationsOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2706,6 +2767,7 @@ pub fn list_gateways(req: ListGatewaysInput) -> ListGatewaysOutput
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "StorageGateway.ListGateways", method: "StorageGateway/ListGateways", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_gateways_match(f) }, { res, mode => distilled.json_body<ListGatewaysOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2779,6 +2841,7 @@ pub fn list_local_disks(req: ListLocalDisksInput) -> ListLocalDisksOutput
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "StorageGateway.ListLocalDisks", method: "StorageGateway/ListLocalDisks", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_local_disks_match(f) }, { res, mode => distilled.json_body<ListLocalDisksOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2815,6 +2878,7 @@ pub fn list_tags_for_resource(req: ListTagsForResourceInput) -> ListTagsForResou
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "StorageGateway.ListTagsForResource", method: "StorageGateway/ListTagsForResource", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_tags_for_resource_match(f) }, { res, mode => distilled.json_body<ListTagsForResourceOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2890,6 +2954,7 @@ pub fn list_tape_pools(req: ListTapePoolsInput) -> ListTapePoolsOutput
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "StorageGateway.ListTapePools", method: "StorageGateway/ListTapePools", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_tape_pools_match(f) }, { res, mode => distilled.json_body<ListTapePoolsOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2967,6 +3032,7 @@ pub fn list_tapes(req: ListTapesInput) -> ListTapesOutput
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "StorageGateway.ListTapes", method: "StorageGateway/ListTapes", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_tapes_match(f) }, { res, mode => distilled.json_body<ListTapesOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3036,6 +3102,7 @@ pub fn list_volume_initiators(req: ListVolumeInitiatorsInput) -> ListVolumeIniti
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "StorageGateway.ListVolumeInitiators", method: "StorageGateway/ListVolumeInitiators", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_volume_initiators_match(f) }, { res, mode => distilled.json_body<ListVolumeInitiatorsOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3073,6 +3140,7 @@ pub fn list_volume_recovery_points(req: ListVolumeRecoveryPointsInput) -> ListVo
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "StorageGateway.ListVolumeRecoveryPoints", method: "StorageGateway/ListVolumeRecoveryPoints", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_volume_recovery_points_match(f) }, { res, mode => distilled.json_body<ListVolumeRecoveryPointsOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3116,6 +3184,7 @@ pub fn list_volumes(req: ListVolumesInput) -> ListVolumesOutput
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "StorageGateway.ListVolumes", method: "StorageGateway/ListVolumes", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_volumes_match(f) }, { res, mode => distilled.json_body<ListVolumesOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3192,6 +3261,7 @@ pub fn notify_when_uploaded(req: NotifyWhenUploadedInput) -> NotifyWhenUploadedO
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "StorageGateway.NotifyWhenUploaded", method: "StorageGateway/NotifyWhenUploaded", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => notify_when_uploaded_match(f) }, { res, mode => distilled.json_body<NotifyWhenUploadedOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3254,6 +3324,7 @@ pub fn refresh_cache(req: RefreshCacheInput) -> RefreshCacheOutput
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "StorageGateway.RefreshCache", method: "StorageGateway/RefreshCache", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => refresh_cache_match(f) }, { res, mode => distilled.json_body<RefreshCacheOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3289,6 +3360,7 @@ pub fn remove_tags_from_resource(req: RemoveTagsFromResourceInput) -> RemoveTags
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "StorageGateway.RemoveTagsFromResource", method: "StorageGateway/RemoveTagsFromResource", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => remove_tags_from_resource_match(f) }, { res, mode => distilled.json_body<RemoveTagsFromResourceOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3331,6 +3403,7 @@ pub fn reset_cache(req: ResetCacheInput) -> ResetCacheOutput
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "StorageGateway.ResetCache", method: "StorageGateway/ResetCache", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => reset_cache_match(f) }, { res, mode => distilled.json_body<ResetCacheOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3371,6 +3444,7 @@ pub fn retrieve_tape_archive(req: RetrieveTapeArchiveInput) -> RetrieveTapeArchi
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "StorageGateway.RetrieveTapeArchive", method: "StorageGateway/RetrieveTapeArchive", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => retrieve_tape_archive_match(f) }, { res, mode => distilled.json_body<RetrieveTapeArchiveOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3410,6 +3484,7 @@ pub fn retrieve_tape_recovery_point(req: RetrieveTapeRecoveryPointInput) -> Retr
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "StorageGateway.RetrieveTapeRecoveryPoint", method: "StorageGateway/RetrieveTapeRecoveryPoint", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => retrieve_tape_recovery_point_match(f) }, { res, mode => distilled.json_body<RetrieveTapeRecoveryPointOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3446,6 +3521,7 @@ pub fn set_local_console_password(req: SetLocalConsolePasswordInput) -> SetLocal
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "StorageGateway.SetLocalConsolePassword", method: "StorageGateway/SetLocalConsolePassword", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], ["LocalConsolePassword"], [], []) }
     match move distilled.execute(op, to, call, { f => set_local_console_password_match(f) }, { res, mode => distilled.json_body<SetLocalConsolePasswordOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3482,6 +3558,7 @@ pub fn set_smb_guest_password(req: SetSMBGuestPasswordInput) -> SetSMBGuestPassw
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "StorageGateway.SetSMBGuestPassword", method: "StorageGateway/SetSMBGuestPassword", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], ["Password"], [], []) }
     match move distilled.execute(op, to, call, { f => set_smb_guest_password_match(f) }, { res, mode => distilled.json_body<SetSMBGuestPasswordOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3529,6 +3606,7 @@ pub fn shutdown_gateway(req: ShutdownGatewayInput) -> ShutdownGatewayOutput
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "StorageGateway.ShutdownGateway", method: "StorageGateway/ShutdownGateway", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => shutdown_gateway_match(f) }, { res, mode => distilled.json_body<ShutdownGatewayOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3566,6 +3644,7 @@ pub fn start_availability_monitor_test(req: StartAvailabilityMonitorTestInput) -
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "StorageGateway.StartAvailabilityMonitorTest", method: "StorageGateway/StartAvailabilityMonitorTest", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => start_availability_monitor_test_match(f) }, { res, mode => distilled.json_body<StartAvailabilityMonitorTestOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3622,6 +3701,7 @@ pub fn start_cache_report(req: StartCacheReportInput) -> StartCacheReportOutput
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "StorageGateway.StartCacheReport", method: "StorageGateway/StartCacheReport", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => start_cache_report_match(f) }, { res, mode => distilled.json_body<StartCacheReportOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3662,6 +3742,7 @@ pub fn start_gateway(req: StartGatewayInput) -> StartGatewayOutput
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "StorageGateway.StartGateway", method: "StorageGateway/StartGateway", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => start_gateway_match(f) }, { res, mode => distilled.json_body<StartGatewayOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3699,6 +3780,7 @@ pub fn update_automatic_tape_creation_policy(req: UpdateAutomaticTapeCreationPol
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "StorageGateway.UpdateAutomaticTapeCreationPolicy", method: "StorageGateway/UpdateAutomaticTapeCreationPolicy", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_automatic_tape_creation_policy_match(f) }, { res, mode => distilled.json_body<UpdateAutomaticTapeCreationPolicyOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3741,6 +3823,7 @@ pub fn update_bandwidth_rate_limit(req: UpdateBandwidthRateLimitInput) -> Update
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "StorageGateway.UpdateBandwidthRateLimit", method: "StorageGateway/UpdateBandwidthRateLimit", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_bandwidth_rate_limit_match(f) }, { res, mode => distilled.json_body<UpdateBandwidthRateLimitOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3779,6 +3862,7 @@ pub fn update_bandwidth_rate_limit_schedule(req: UpdateBandwidthRateLimitSchedul
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "StorageGateway.UpdateBandwidthRateLimitSchedule", method: "StorageGateway/UpdateBandwidthRateLimitSchedule", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_bandwidth_rate_limit_schedule_match(f) }, { res, mode => distilled.json_body<UpdateBandwidthRateLimitScheduleOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3819,6 +3903,7 @@ pub fn update_chap_credentials(req: UpdateChapCredentialsInput) -> UpdateChapCre
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "StorageGateway.UpdateChapCredentials", method: "StorageGateway/UpdateChapCredentials", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], ["SecretToAuthenticateInitiator", "SecretToAuthenticateTarget"], [], []) }
     match move distilled.execute(op, to, call, { f => update_chap_credentials_match(f) }, { res, mode => distilled.json_body<UpdateChapCredentialsOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3857,6 +3942,7 @@ pub fn update_file_system_association(req: UpdateFileSystemAssociationInput) -> 
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "StorageGateway.UpdateFileSystemAssociation", method: "StorageGateway/UpdateFileSystemAssociation", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], ["Password"], [], []) }
     match move distilled.execute(op, to, call, { f => update_file_system_association_match(f) }, { res, mode => distilled.json_body<UpdateFileSystemAssociationOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3898,6 +3984,7 @@ pub fn update_gateway_information(req: UpdateGatewayInformationInput) -> UpdateG
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "StorageGateway.UpdateGatewayInformation", method: "StorageGateway/UpdateGatewayInformation", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_gateway_information_match(f) }, { res, mode => distilled.json_body<UpdateGatewayInformationOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3953,6 +4040,7 @@ pub fn update_gateway_software_now(req: UpdateGatewaySoftwareNowInput) -> Update
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "StorageGateway.UpdateGatewaySoftwareNow", method: "StorageGateway/UpdateGatewaySoftwareNow", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_gateway_software_now_match(f) }, { res, mode => distilled.json_body<UpdateGatewaySoftwareNowOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4001,6 +4089,7 @@ pub fn update_maintenance_start_time(req: UpdateMaintenanceStartTimeInput) -> Up
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "StorageGateway.UpdateMaintenanceStartTime", method: "StorageGateway/UpdateMaintenanceStartTime", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_maintenance_start_time_match(f) }, { res, mode => distilled.json_body<UpdateMaintenanceStartTimeOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4054,6 +4143,7 @@ pub fn update_nfs_file_share(req: UpdateNFSFileShareInput) -> UpdateNFSFileShare
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "StorageGateway.UpdateNFSFileShare", method: "StorageGateway/UpdateNFSFileShare", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_nfs_file_share_match(f) }, { res, mode => distilled.json_body<UpdateNFSFileShareOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4116,6 +4206,7 @@ pub fn update_smb_file_share(req: UpdateSMBFileShareInput) -> UpdateSMBFileShare
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "StorageGateway.UpdateSMBFileShare", method: "StorageGateway/UpdateSMBFileShare", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_smb_file_share_match(f) }, { res, mode => distilled.json_body<UpdateSMBFileShareOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4151,6 +4242,7 @@ pub fn update_smb_file_share_visibility(req: UpdateSMBFileShareVisibilityInput) 
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "StorageGateway.UpdateSMBFileShareVisibility", method: "StorageGateway/UpdateSMBFileShareVisibility", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_smb_file_share_visibility_match(f) }, { res, mode => distilled.json_body<UpdateSMBFileShareVisibilityOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4231,6 +4323,7 @@ pub fn update_smb_ldaps_settings(req: UpdateSMBLdapsSettingsInput) -> UpdateSMBL
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "StorageGateway.UpdateSMBLdapsSettings", method: "StorageGateway/UpdateSMBLdapsSettings", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], ["LdapsCaCertificateBundle"], [], []) }
     match move distilled.execute(op, to, call, { f => update_smb_ldaps_settings_match(f) }, { res, mode => distilled.json_body<UpdateSMBLdapsSettingsOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4266,6 +4359,7 @@ pub fn update_smb_local_groups(req: UpdateSMBLocalGroupsInput) -> UpdateSMBLocal
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "StorageGateway.UpdateSMBLocalGroups", method: "StorageGateway/UpdateSMBLocalGroups", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_smb_local_groups_match(f) }, { res, mode => distilled.json_body<UpdateSMBLocalGroupsOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4305,6 +4399,7 @@ pub fn update_smb_security_strategy(req: UpdateSMBSecurityStrategyInput) -> Upda
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "StorageGateway.UpdateSMBSecurityStrategy", method: "StorageGateway/UpdateSMBSecurityStrategy", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_smb_security_strategy_match(f) }, { res, mode => distilled.json_body<UpdateSMBSecurityStrategyOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4348,6 +4443,7 @@ pub fn update_snapshot_schedule(req: UpdateSnapshotScheduleInput) -> UpdateSnaps
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "StorageGateway.UpdateSnapshotSchedule", method: "StorageGateway/UpdateSnapshotSchedule", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_snapshot_schedule_match(f) }, { res, mode => distilled.json_body<UpdateSnapshotScheduleOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4385,6 +4481,7 @@ pub fn update_vtl_device_type(req: UpdateVTLDeviceTypeInput) -> UpdateVTLDeviceT
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "StorageGateway.UpdateVTLDeviceType", method: "StorageGateway/UpdateVTLDeviceType", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_vtl_device_type_match(f) }, { res, mode => distilled.json_body<UpdateVTLDeviceTypeOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

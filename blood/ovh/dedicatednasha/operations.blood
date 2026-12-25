@@ -26,6 +26,7 @@ pub fn confirm_dedicated_nasha_termination(req: ConfirmDedicatedNashaTermination
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "*/*" }
     let op = described(distilled.Operation { name: "OVH.ConfirmDedicatedNashaTermination", method: "Dedicatednasha/ConfirmDedicatedNashaTermination", system: "ovh-api", attributes: [("url.template", .Str("/dedicated/nasha/{serviceName}/confirmTermination")), ("ovh.service_name", .Str(req.service_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name))], ["token"], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.text_body(res) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -50,6 +51,7 @@ pub fn create_dedicated_nasha_change_contact(req: CreateDedicatedNashaChangeCont
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "OVH.CreateDedicatedNashaChangeContact", method: "Dedicatednasha/CreateDedicatedNashaChangeContact", system: "ovh-api", attributes: [("url.template", .Str("/dedicated/nasha/{serviceName}/changeContact")), ("ovh.service_name", .Str(req.service_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<Vec<i64>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -75,6 +77,7 @@ pub fn create_dedicated_nasha_partition(req: CreateDedicatedNashaPartitionReques
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "OVH.CreateDedicatedNashaPartition", method: "Dedicatednasha/CreateDedicatedNashaPartition", system: "ovh-api", attributes: [("url.template", .Str("/dedicated/nasha/{serviceName}/partition")), ("ovh.service_name", .Str(req.service_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<DedicatedNasTaskTask>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -101,6 +104,7 @@ pub fn create_dedicated_nasha_partition_access(req: CreateDedicatedNashaPartitio
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "OVH.CreateDedicatedNashaPartitionAccess", method: "Dedicatednasha/CreateDedicatedNashaPartitionAccess", system: "ovh-api", attributes: [("url.template", .Str("/dedicated/nasha/{serviceName}/partition/{partitionName}/access")), ("ovh.service_name", .Str(req.service_name.clone())), ("ovh.partition_name", .Str(req.partition_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name)), ("partitionName", distilled.to_value(req.partition_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<DedicatedNasTaskTask>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -126,6 +130,7 @@ pub fn create_dedicated_nasha_partition_custom_snapshot(req: CreateDedicatedNash
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "OVH.CreateDedicatedNashaPartitionCustomSnapshot", method: "Dedicatednasha/CreateDedicatedNashaPartitionCustomSnapshot", system: "ovh-api", attributes: [("url.template", .Str("/dedicated/nasha/{serviceName}/partition/{partitionName}/customSnapshot")), ("ovh.service_name", .Str(req.service_name.clone())), ("ovh.partition_name", .Str(req.partition_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name)), ("partitionName", distilled.to_value(req.partition_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<DedicatedNasTaskTask>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -153,6 +158,7 @@ pub fn create_dedicated_nasha_partition_option(req: CreateDedicatedNashaPartitio
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "OVH.CreateDedicatedNashaPartitionOption", method: "Dedicatednasha/CreateDedicatedNashaPartitionOption", system: "ovh-api", attributes: [("url.template", .Str("/dedicated/nasha/{serviceName}/partition/{partitionName}/options")), ("ovh.service_name", .Str(req.service_name.clone())), ("ovh.partition_name", .Str(req.partition_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name)), ("partitionName", distilled.to_value(req.partition_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<DedicatedNasTaskTask>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -178,6 +184,7 @@ pub fn create_dedicated_nasha_partition_quota(req: CreateDedicatedNashaPartition
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "OVH.CreateDedicatedNashaPartitionQuota", method: "Dedicatednasha/CreateDedicatedNashaPartitionQuota", system: "ovh-api", attributes: [("url.template", .Str("/dedicated/nasha/{serviceName}/partition/{partitionName}/quota")), ("ovh.service_name", .Str(req.service_name.clone())), ("ovh.partition_name", .Str(req.partition_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name)), ("partitionName", distilled.to_value(req.partition_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<DedicatedNasTaskTask>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -202,6 +209,7 @@ pub fn create_dedicated_nasha_partition_snapshot(req: CreateDedicatedNashaPartit
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "OVH.CreateDedicatedNashaPartitionSnapshot", method: "Dedicatednasha/CreateDedicatedNashaPartitionSnapshot", system: "ovh-api", attributes: [("url.template", .Str("/dedicated/nasha/{serviceName}/partition/{partitionName}/snapshot")), ("ovh.service_name", .Str(req.service_name.clone())), ("ovh.partition_name", .Str(req.partition_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name)), ("partitionName", distilled.to_value(req.partition_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<DedicatedNasTaskTask>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -219,6 +227,7 @@ pub fn delete_dedicated_nasha_partition(req: DeleteDedicatedNashaPartitionReques
     distilled.push_label(mut target, "partitionName", req.partition_name)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "OVH.DeleteDedicatedNashaPartition", method: "Dedicatednasha/DeleteDedicatedNashaPartition", system: "ovh-api", attributes: [("url.template", .Str("/dedicated/nasha/{serviceName}/partition/{partitionName}")), ("ovh.service_name", .Str(req.service_name.clone())), ("ovh.partition_name", .Str(req.partition_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name)), ("partitionName", distilled.to_value(req.partition_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<DedicatedNasTaskTask>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -238,6 +247,7 @@ pub fn delete_dedicated_nasha_partition_access(req: DeleteDedicatedNashaPartitio
     distilled.push_label(mut target, "ip", req.ip)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "OVH.DeleteDedicatedNashaPartitionAccess", method: "Dedicatednasha/DeleteDedicatedNashaPartitionAccess", system: "ovh-api", attributes: [("url.template", .Str("/dedicated/nasha/{serviceName}/partition/{partitionName}/access/{ip}")), ("ovh.service_name", .Str(req.service_name.clone())), ("ovh.partition_name", .Str(req.partition_name.clone())), ("ovh.ip", .Str(req.ip.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name)), ("partitionName", distilled.to_value(req.partition_name)), ("ip", distilled.to_value(req.ip))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<DedicatedNasTaskTask>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -257,6 +267,7 @@ pub fn delete_dedicated_nasha_partition_custom_snapshot(req: DeleteDedicatedNash
     distilled.push_label(mut target, "name", req.name)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "OVH.DeleteDedicatedNashaPartitionCustomSnapshot", method: "Dedicatednasha/DeleteDedicatedNashaPartitionCustomSnapshot", system: "ovh-api", attributes: [("url.template", .Str("/dedicated/nasha/{serviceName}/partition/{partitionName}/customSnapshot/{name}")), ("ovh.service_name", .Str(req.service_name.clone())), ("ovh.partition_name", .Str(req.partition_name.clone())), ("ovh.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name)), ("partitionName", distilled.to_value(req.partition_name)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<DedicatedNasTaskTask>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -278,6 +289,7 @@ pub fn delete_dedicated_nasha_partition_quota(req: DeleteDedicatedNashaPartition
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/dedicated/nasha/{serviceName}/partition/{partitionName}/quota/{uid}")), ("ovh.service_name", .Str(req.service_name.clone())), ("ovh.partition_name", .Str(req.partition_name.clone()))]
     distilled.set_fact(mut facts, "ovh.uid", .Int(req.uid))
     let op = described(distilled.Operation { name: "OVH.DeleteDedicatedNashaPartitionQuota", method: "Dedicatednasha/DeleteDedicatedNashaPartitionQuota", system: "ovh-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name)), ("partitionName", distilled.to_value(req.partition_name)), ("uid", distilled.to_value(req.uid))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<DedicatedNasTaskTask>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -299,6 +311,7 @@ pub fn delete_dedicated_nasha_partition_snapshot(req: DeleteDedicatedNashaPartit
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/dedicated/nasha/{serviceName}/partition/{partitionName}/snapshot/{snapshotType}")), ("ovh.service_name", .Str(req.service_name.clone())), ("ovh.partition_name", .Str(req.partition_name.clone()))]
     distilled.set_fact(mut facts, "ovh.snapshot_type", .Str(req.snapshot_type.to_str()))
     let op = described(distilled.Operation { name: "OVH.DeleteDedicatedNashaPartitionSnapshot", method: "Dedicatednasha/DeleteDedicatedNashaPartitionSnapshot", system: "ovh-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name)), ("partitionName", distilled.to_value(req.partition_name)), ("snapshotType", distilled.to_value(req.snapshot_type))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<DedicatedNasTaskTask>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -314,6 +327,7 @@ pub fn get_dedicated_nasha(req: GetDedicatedNashaRequest) -> DedicatedNashaStora
     distilled.push_label(mut target, "serviceName", req.service_name)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "OVH.GetDedicatedNasha", method: "Dedicatednasha/GetDedicatedNasha", system: "ovh-api", attributes: [("url.template", .Str("/dedicated/nasha/{serviceName}")), ("ovh.service_name", .Str(req.service_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<DedicatedNashaStorageWithIAM>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -330,6 +344,7 @@ pub fn get_dedicated_nasha_metrics_token(req: GetDedicatedNashaMetricsTokenReque
     target.push("/metricsToken")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "OVH.GetDedicatedNashaMetricsToken", method: "Dedicatednasha/GetDedicatedNashaMetricsToken", system: "ovh-api", attributes: [("url.template", .Str("/dedicated/nasha/{serviceName}/metricsToken")), ("ovh.service_name", .Str(req.service_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name))], [], ["token"], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<DedicatedStorageMetricsTokenResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -347,6 +362,7 @@ pub fn get_dedicated_nasha_partition(req: GetDedicatedNashaPartitionRequest) -> 
     distilled.push_label(mut target, "partitionName", req.partition_name)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "OVH.GetDedicatedNashaPartition", method: "Dedicatednasha/GetDedicatedNashaPartition", system: "ovh-api", attributes: [("url.template", .Str("/dedicated/nasha/{serviceName}/partition/{partitionName}")), ("ovh.service_name", .Str(req.service_name.clone())), ("ovh.partition_name", .Str(req.partition_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name)), ("partitionName", distilled.to_value(req.partition_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<DedicatedNashaPartition>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -366,6 +382,7 @@ pub fn get_dedicated_nasha_partition_access(req: GetDedicatedNashaPartitionAcces
     distilled.push_label(mut target, "ip", req.ip)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "OVH.GetDedicatedNashaPartitionAccess", method: "Dedicatednasha/GetDedicatedNashaPartitionAccess", system: "ovh-api", attributes: [("url.template", .Str("/dedicated/nasha/{serviceName}/partition/{partitionName}/access/{ip}")), ("ovh.service_name", .Str(req.service_name.clone())), ("ovh.partition_name", .Str(req.partition_name.clone())), ("ovh.ip", .Str(req.ip.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name)), ("partitionName", distilled.to_value(req.partition_name)), ("ip", distilled.to_value(req.ip))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<DedicatedNashaAccess>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -385,6 +402,7 @@ pub fn get_dedicated_nasha_partition_custom_snapshot(req: GetDedicatedNashaParti
     distilled.push_label(mut target, "name", req.name)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "OVH.GetDedicatedNashaPartitionCustomSnapshot", method: "Dedicatednasha/GetDedicatedNashaPartitionCustomSnapshot", system: "ovh-api", attributes: [("url.template", .Str("/dedicated/nasha/{serviceName}/partition/{partitionName}/customSnapshot/{name}")), ("ovh.service_name", .Str(req.service_name.clone())), ("ovh.partition_name", .Str(req.partition_name.clone())), ("ovh.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name)), ("partitionName", distilled.to_value(req.partition_name)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<DedicatedNashaCustomSnap>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -403,6 +421,7 @@ pub fn get_dedicated_nasha_partition_options(req: GetDedicatedNashaPartitionOpti
     target.push("/options")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "OVH.GetDedicatedNashaPartitionOptions", method: "Dedicatednasha/GetDedicatedNashaPartitionOptions", system: "ovh-api", attributes: [("url.template", .Str("/dedicated/nasha/{serviceName}/partition/{partitionName}/options")), ("ovh.service_name", .Str(req.service_name.clone())), ("ovh.partition_name", .Str(req.partition_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name)), ("partitionName", distilled.to_value(req.partition_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<DedicatedNashaOptions>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -424,6 +443,7 @@ pub fn get_dedicated_nasha_partition_quota(req: GetDedicatedNashaPartitionQuotaR
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/dedicated/nasha/{serviceName}/partition/{partitionName}/quota/{uid}")), ("ovh.service_name", .Str(req.service_name.clone())), ("ovh.partition_name", .Str(req.partition_name.clone()))]
     distilled.set_fact(mut facts, "ovh.uid", .Int(req.uid))
     let op = described(distilled.Operation { name: "OVH.GetDedicatedNashaPartitionQuota", method: "Dedicatednasha/GetDedicatedNashaPartitionQuota", system: "ovh-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name)), ("partitionName", distilled.to_value(req.partition_name)), ("uid", distilled.to_value(req.uid))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<DedicatedNashaQuota>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -445,6 +465,7 @@ pub fn get_dedicated_nasha_partition_snapshot(req: GetDedicatedNashaPartitionSna
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/dedicated/nasha/{serviceName}/partition/{partitionName}/snapshot/{snapshotType}")), ("ovh.service_name", .Str(req.service_name.clone())), ("ovh.partition_name", .Str(req.partition_name.clone()))]
     distilled.set_fact(mut facts, "ovh.snapshot_type", .Str(req.snapshot_type.to_str()))
     let op = described(distilled.Operation { name: "OVH.GetDedicatedNashaPartitionSnapshot", method: "Dedicatednasha/GetDedicatedNashaPartitionSnapshot", system: "ovh-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name)), ("partitionName", distilled.to_value(req.partition_name)), ("snapshotType", distilled.to_value(req.snapshot_type))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<DedicatedNashaSnapshot>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -464,6 +485,7 @@ pub fn get_dedicated_nasha_partition_use(req: GetDedicatedNashaPartitionUseReque
     distilled.push_query(mut target, "type", req.r#type.to_str())
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "OVH.GetDedicatedNashaPartitionUse", method: "Dedicatednasha/GetDedicatedNashaPartitionUse", system: "ovh-api", attributes: [("url.template", .Str("/dedicated/nasha/{serviceName}/partition/{partitionName}/use")), ("ovh.service_name", .Str(req.service_name.clone())), ("ovh.partition_name", .Str(req.partition_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name)), ("partitionName", distilled.to_value(req.partition_name)), ("type", distilled.to_value(req.r#type))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<ComplexTypeUnitAndValueDouble>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -480,6 +502,7 @@ pub fn get_dedicated_nasha_service_infos(req: GetDedicatedNashaServiceInfosReque
     target.push("/serviceInfos")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "OVH.GetDedicatedNashaServiceInfos", method: "Dedicatednasha/GetDedicatedNashaServiceInfos", system: "ovh-api", attributes: [("url.template", .Str("/dedicated/nasha/{serviceName}/serviceInfos")), ("ovh.service_name", .Str(req.service_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<ServicesService>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -499,6 +522,7 @@ pub fn get_dedicated_nasha_task(req: GetDedicatedNashaTaskRequest) -> DedicatedN
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/dedicated/nasha/{serviceName}/task/{taskId}")), ("ovh.service_name", .Str(req.service_name.clone()))]
     distilled.set_fact(mut facts, "ovh.task_id", .Int(req.task_id))
     let op = described(distilled.Operation { name: "OVH.GetDedicatedNashaTask", method: "Dedicatednasha/GetDedicatedNashaTask", system: "ovh-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name)), ("taskId", distilled.to_value(req.task_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<DedicatedNasTaskTask>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -516,6 +540,7 @@ pub fn get_dedicated_nasha_use(req: GetDedicatedNashaUseRequest) -> ComplexTypeU
     distilled.push_query(mut target, "type", req.r#type.to_str())
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "OVH.GetDedicatedNashaUse", method: "Dedicatednasha/GetDedicatedNashaUse", system: "ovh-api", attributes: [("url.template", .Str("/dedicated/nasha/{serviceName}/use")), ("ovh.service_name", .Str(req.service_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name)), ("type", distilled.to_value(req.r#type))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<ComplexTypeUnitAndValueDouble>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -533,6 +558,7 @@ pub fn list_dedicated_nasha(req: ListDedicatedNashaRequest) -> Vec<str>
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "OVH.ListDedicatedNasha", method: "Dedicatednasha/ListDedicatedNasha", system: "ovh-api", attributes: [("url.template", .Str("/dedicated/nasha"))] })
+    if distilled.Telemetry.verbose() { op.tell([("iamTags", distilled.told(req.iam_tags))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<Vec<str>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -549,6 +575,7 @@ pub fn list_dedicated_nasha_partition(req: ListDedicatedNashaPartitionRequest) -
     target.push("/partition")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "OVH.ListDedicatedNashaPartition", method: "Dedicatednasha/ListDedicatedNashaPartition", system: "ovh-api", attributes: [("url.template", .Str("/dedicated/nasha/{serviceName}/partition")), ("ovh.service_name", .Str(req.service_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<Vec<str>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -567,6 +594,7 @@ pub fn list_dedicated_nasha_partition_access(req: ListDedicatedNashaPartitionAcc
     target.push("/access")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "OVH.ListDedicatedNashaPartitionAccess", method: "Dedicatednasha/ListDedicatedNashaPartitionAccess", system: "ovh-api", attributes: [("url.template", .Str("/dedicated/nasha/{serviceName}/partition/{partitionName}/access")), ("ovh.service_name", .Str(req.service_name.clone())), ("ovh.partition_name", .Str(req.partition_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name)), ("partitionName", distilled.to_value(req.partition_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<Vec<str>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -585,6 +613,7 @@ pub fn list_dedicated_nasha_partition_authorizable_blocks(req: ListDedicatedNash
     target.push("/authorizableBlocks")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "OVH.ListDedicatedNashaPartitionAuthorizableBlocks", method: "Dedicatednasha/ListDedicatedNashaPartitionAuthorizableBlocks", system: "ovh-api", attributes: [("url.template", .Str("/dedicated/nasha/{serviceName}/partition/{partitionName}/authorizableBlocks")), ("ovh.service_name", .Str(req.service_name.clone())), ("ovh.partition_name", .Str(req.partition_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name)), ("partitionName", distilled.to_value(req.partition_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<Vec<str>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -603,6 +632,7 @@ pub fn list_dedicated_nasha_partition_authorizable_ips(req: ListDedicatedNashaPa
     target.push("/authorizableIps")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "OVH.ListDedicatedNashaPartitionAuthorizableIps", method: "Dedicatednasha/ListDedicatedNashaPartitionAuthorizableIps", system: "ovh-api", attributes: [("url.template", .Str("/dedicated/nasha/{serviceName}/partition/{partitionName}/authorizableIps")), ("ovh.service_name", .Str(req.service_name.clone())), ("ovh.partition_name", .Str(req.partition_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name)), ("partitionName", distilled.to_value(req.partition_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<Vec<str>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -621,6 +651,7 @@ pub fn list_dedicated_nasha_partition_custom_snapshot(req: ListDedicatedNashaPar
     target.push("/customSnapshot")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "OVH.ListDedicatedNashaPartitionCustomSnapshot", method: "Dedicatednasha/ListDedicatedNashaPartitionCustomSnapshot", system: "ovh-api", attributes: [("url.template", .Str("/dedicated/nasha/{serviceName}/partition/{partitionName}/customSnapshot")), ("ovh.service_name", .Str(req.service_name.clone())), ("ovh.partition_name", .Str(req.partition_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name)), ("partitionName", distilled.to_value(req.partition_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<Vec<str>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -639,6 +670,7 @@ pub fn list_dedicated_nasha_partition_quota(req: ListDedicatedNashaPartitionQuot
     target.push("/quota")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "OVH.ListDedicatedNashaPartitionQuota", method: "Dedicatednasha/ListDedicatedNashaPartitionQuota", system: "ovh-api", attributes: [("url.template", .Str("/dedicated/nasha/{serviceName}/partition/{partitionName}/quota")), ("ovh.service_name", .Str(req.service_name.clone())), ("ovh.partition_name", .Str(req.partition_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name)), ("partitionName", distilled.to_value(req.partition_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<Vec<i64>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -657,6 +689,7 @@ pub fn list_dedicated_nasha_partition_snapshot(req: ListDedicatedNashaPartitionS
     target.push("/snapshot")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "OVH.ListDedicatedNashaPartitionSnapshot", method: "Dedicatednasha/ListDedicatedNashaPartitionSnapshot", system: "ovh-api", attributes: [("url.template", .Str("/dedicated/nasha/{serviceName}/partition/{partitionName}/snapshot")), ("ovh.service_name", .Str(req.service_name.clone())), ("ovh.partition_name", .Str(req.partition_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name)), ("partitionName", distilled.to_value(req.partition_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<Vec<DedicatedStorageSnapshotEnum>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -675,6 +708,7 @@ pub fn list_dedicated_nasha_partition_template_usage(req: ListDedicatedNashaPart
     target.push("/templateUsage")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "OVH.ListDedicatedNashaPartitionTemplateUsage", method: "Dedicatednasha/ListDedicatedNashaPartitionTemplateUsage", system: "ovh-api", attributes: [("url.template", .Str("/dedicated/nasha/{serviceName}/partition/{partitionName}/templateUsage")), ("ovh.service_name", .Str(req.service_name.clone())), ("ovh.partition_name", .Str(req.partition_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name)), ("partitionName", distilled.to_value(req.partition_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<Vec<DedicatedStorageTemplateUsageOptionsDetails>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -697,6 +731,7 @@ pub fn list_dedicated_nasha_task(req: ListDedicatedNashaTaskRequest) -> Vec<i64>
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "OVH.ListDedicatedNashaTask", method: "Dedicatednasha/ListDedicatedNashaTask", system: "ovh-api", attributes: [("url.template", .Str("/dedicated/nasha/{serviceName}/task")), ("ovh.service_name", .Str(req.service_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name)), ("operation", distilled.told(req.operation)), ("status", distilled.told(req.status))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<Vec<i64>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -719,6 +754,7 @@ pub fn put_dedicated_nasha(req: PutDedicatedNashaRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "OVH.PutDedicatedNasha", method: "Dedicatednasha/PutDedicatedNasha", system: "ovh-api", attributes: [("url.template", .Str("/dedicated/nasha/{serviceName}")), ("ovh.service_name", .Str(req.service_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -743,6 +779,7 @@ pub fn put_dedicated_nasha_partition(req: PutDedicatedNashaPartitionRequest) -> 
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "OVH.PutDedicatedNashaPartition", method: "Dedicatednasha/PutDedicatedNashaPartition", system: "ovh-api", attributes: [("url.template", .Str("/dedicated/nasha/{serviceName}/partition/{partitionName}")), ("ovh.service_name", .Str(req.service_name.clone())), ("ovh.partition_name", .Str(req.partition_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name)), ("partitionName", distilled.to_value(req.partition_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -765,6 +802,7 @@ pub fn put_dedicated_nasha_service_infos(req: PutDedicatedNashaServiceInfosReque
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "OVH.PutDedicatedNashaServiceInfos", method: "Dedicatednasha/PutDedicatedNashaServiceInfos", system: "ovh-api", attributes: [("url.template", .Str("/dedicated/nasha/{serviceName}/serviceInfos")), ("ovh.service_name", .Str(req.service_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -783,6 +821,7 @@ pub fn terminate_dedicated_nasha(req: TerminateDedicatedNashaRequest) -> str
     target.push("/terminate")
     let call = distilled.Call { method: http.Method.Post, target, accept: "*/*" }
     let op = described(distilled.Operation { name: "OVH.TerminateDedicatedNasha", method: "Dedicatednasha/TerminateDedicatedNasha", system: "ovh-api", attributes: [("url.template", .Str("/dedicated/nasha/{serviceName}/terminate")), ("ovh.service_name", .Str(req.service_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.text_body(res) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)

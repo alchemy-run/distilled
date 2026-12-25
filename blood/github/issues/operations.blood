@@ -30,6 +30,7 @@ pub fn add_assignees(req: AddAssigneesRequest) -> Issue
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/repos/{owner}/{repo}/issues/{issue_number}/assignees")), ("github.owner", .Str(req.owner.clone())), ("github.repo", .Str(req.repo.clone()))]
     distilled.set_fact(mut facts, "github.issue_number", .Int(req.issue_number))
     let op = described(distilled.Operation { name: "GitHub.AddAssignees", method: "Issues/AddAssignees", system: "github-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("owner", distilled.to_value(req.owner)), ("repo", distilled.to_value(req.repo)), ("issue_number", distilled.to_value(req.issue_number))], [], ["temp_clone_token"], []) }
     match move distilled.execute(op, to, call, { f => github.api_match(f) }, { res, mode => distilled.json_body<Issue>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail github.api_error(found.id, failure)
@@ -72,6 +73,7 @@ pub fn add_blocked_by_dependency(req: AddBlockedByDependencyRequest) -> Issue
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/repos/{owner}/{repo}/issues/{issue_number}/dependencies/blocked_by")), ("github.owner", .Str(req.owner.clone())), ("github.repo", .Str(req.repo.clone()))]
     distilled.set_fact(mut facts, "github.issue_number", .Int(req.issue_number))
     let op = described(distilled.Operation { name: "GitHub.AddBlockedByDependency", method: "Issues/AddBlockedByDependency", system: "github-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("owner", distilled.to_value(req.owner)), ("repo", distilled.to_value(req.repo)), ("issue_number", distilled.to_value(req.issue_number))], [], ["temp_clone_token"], []) }
     match move distilled.execute(op, to, call, { f => github.api_match(f) }, { res, mode => distilled.json_body<Issue>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail github.api_error(found.id, failure)
@@ -113,6 +115,7 @@ pub fn add_issue_field_values(req: AddIssueFieldValuesRequest) -> Vec<IssueField
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/repos/{owner}/{repo}/issues/{issue_number}/issue-field-values")), ("github.owner", .Str(req.owner.clone())), ("github.repo", .Str(req.repo.clone()))]
     distilled.set_fact(mut facts, "github.issue_number", .Int(req.issue_number))
     let op = described(distilled.Operation { name: "GitHub.AddIssueFieldValues", method: "Issues/AddIssueFieldValues", system: "github-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("owner", distilled.to_value(req.owner)), ("repo", distilled.to_value(req.repo)), ("issue_number", distilled.to_value(req.issue_number))], [], [], []) }
     match move distilled.execute(op, to, call, { f => github.api_match(f) }, { res, mode => distilled.json_body<Vec<IssueFieldValue>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail github.api_error(found.id, failure)
@@ -140,6 +143,7 @@ pub fn add_labels(req: AddLabelsRequest) -> Vec<Label>
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/repos/{owner}/{repo}/issues/{issue_number}/labels")), ("github.owner", .Str(req.owner.clone())), ("github.repo", .Str(req.repo.clone()))]
     distilled.set_fact(mut facts, "github.issue_number", .Int(req.issue_number))
     let op = described(distilled.Operation { name: "GitHub.AddLabels", method: "Issues/AddLabels", system: "github-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("owner", distilled.to_value(req.owner)), ("repo", distilled.to_value(req.repo)), ("issue_number", distilled.to_value(req.issue_number))], [], [], []) }
     match move distilled.execute(op, to, call, { f => github.api_match(f) }, { res, mode => distilled.json_body<Vec<Label>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail github.api_error(found.id, failure)
@@ -182,6 +186,7 @@ pub fn add_relates_to(req: AddRelatesToRequest) -> Issue
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/repos/{owner}/{repo}/issues/{issue_number}/relates_to")), ("github.owner", .Str(req.owner.clone())), ("github.repo", .Str(req.repo.clone()))]
     distilled.set_fact(mut facts, "github.issue_number", .Int(req.issue_number))
     let op = described(distilled.Operation { name: "GitHub.AddRelatesTo", method: "Issues/AddRelatesTo", system: "github-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("owner", distilled.to_value(req.owner)), ("repo", distilled.to_value(req.repo)), ("issue_number", distilled.to_value(req.issue_number))], [], ["temp_clone_token"], []) }
     match move distilled.execute(op, to, call, { f => github.api_match(f) }, { res, mode => distilled.json_body<Issue>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail github.api_error(found.id, failure)
@@ -225,6 +230,7 @@ pub fn add_sub_issue(req: AddSubIssueRequest) -> Issue
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/repos/{owner}/{repo}/issues/{issue_number}/sub_issues")), ("github.owner", .Str(req.owner.clone())), ("github.repo", .Str(req.repo.clone()))]
     distilled.set_fact(mut facts, "github.issue_number", .Int(req.issue_number))
     let op = described(distilled.Operation { name: "GitHub.AddSubIssue", method: "Issues/AddSubIssue", system: "github-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("owner", distilled.to_value(req.owner)), ("repo", distilled.to_value(req.repo)), ("issue_number", distilled.to_value(req.issue_number))], [], ["temp_clone_token"], []) }
     match move distilled.execute(op, to, call, { f => github.api_match(f) }, { res, mode => distilled.json_body<Issue>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail github.api_error(found.id, failure)
@@ -256,6 +262,7 @@ pub fn approve_suggestion(req: ApproveSuggestionRequest) -> IssueSuggestion
     distilled.set_fact(mut facts, "github.issue_number", .Int(req.issue_number))
     distilled.set_fact(mut facts, "github.suggestion_id", .Int(req.suggestion_id))
     let op = described(distilled.Operation { name: "GitHub.ApproveSuggestion", method: "Issues/ApproveSuggestion", system: "github-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("owner", distilled.to_value(req.owner)), ("repo", distilled.to_value(req.repo)), ("issue_number", distilled.to_value(req.issue_number)), ("suggestion_id", distilled.to_value(req.suggestion_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => github.api_match(f) }, { res, mode => distilled.json_body<IssueSuggestion>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail github.api_error(found.id, failure)
@@ -277,6 +284,7 @@ pub fn check_user_can_be_assigned(req: CheckUserCanBeAssignedRequest) -> ()
     distilled.push_label(mut target, "assignee", req.assignee)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "GitHub.CheckUserCanBeAssigned", method: "Issues/CheckUserCanBeAssigned", system: "github-api", attributes: [("url.template", .Str("/repos/{owner}/{repo}/assignees/{assignee}")), ("github.owner", .Str(req.owner.clone())), ("github.repo", .Str(req.repo.clone())), ("github.assignee", .Str(req.assignee.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("owner", distilled.to_value(req.owner)), ("repo", distilled.to_value(req.repo)), ("assignee", distilled.to_value(req.assignee))], [], [], []) }
     match move distilled.execute(op, to, call, { f => github.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail github.api_error(found.id, failure)
@@ -302,6 +310,7 @@ pub fn check_user_can_be_assigned_to_issue(req: CheckUserCanBeAssignedToIssueReq
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/repos/{owner}/{repo}/issues/{issue_number}/assignees/{assignee}")), ("github.owner", .Str(req.owner.clone())), ("github.repo", .Str(req.repo.clone())), ("github.assignee", .Str(req.assignee.clone()))]
     distilled.set_fact(mut facts, "github.issue_number", .Int(req.issue_number))
     let op = described(distilled.Operation { name: "GitHub.CheckUserCanBeAssignedToIssue", method: "Issues/CheckUserCanBeAssignedToIssue", system: "github-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("owner", distilled.to_value(req.owner)), ("repo", distilled.to_value(req.repo)), ("issue_number", distilled.to_value(req.issue_number)), ("assignee", distilled.to_value(req.assignee))], [], [], []) }
     match move distilled.execute(op, to, call, { f => github.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail github.api_error(found.id, failure)
@@ -352,6 +361,7 @@ pub fn create(req: CreateRequest) -> Issue
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "GitHub.Create", method: "Issues/Create", system: "github-api", attributes: [("url.template", .Str("/repos/{owner}/{repo}/issues")), ("github.owner", .Str(req.owner.clone())), ("github.repo", .Str(req.repo.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("owner", distilled.to_value(req.owner)), ("repo", distilled.to_value(req.repo))], [], ["temp_clone_token"], []) }
     match move distilled.execute(op, to, call, { f => github.api_match(f) }, { res, mode => distilled.json_body<Issue>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail github.api_error(found.id, failure)
@@ -396,6 +406,7 @@ pub fn create_comment(req: CreateCommentRequest) -> IssueComment
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/repos/{owner}/{repo}/issues/{issue_number}/comments")), ("github.owner", .Str(req.owner.clone())), ("github.repo", .Str(req.repo.clone()))]
     distilled.set_fact(mut facts, "github.issue_number", .Int(req.issue_number))
     let op = described(distilled.Operation { name: "GitHub.CreateComment", method: "Issues/CreateComment", system: "github-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("owner", distilled.to_value(req.owner)), ("repo", distilled.to_value(req.repo)), ("issue_number", distilled.to_value(req.issue_number))], [], [], []) }
     match move distilled.execute(op, to, call, { f => github.api_match(f) }, { res, mode => distilled.json_body<IssueComment>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail github.api_error(found.id, failure)
@@ -432,6 +443,7 @@ pub fn create_issue_artifact(req: CreateIssueArtifactRequest) -> IssueArtifact
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/repos/{owner}/{repo}/issues/{issue_number}/artifacts")), ("github.owner", .Str(req.owner.clone())), ("github.repo", .Str(req.repo.clone()))]
     distilled.set_fact(mut facts, "github.issue_number", .Int(req.issue_number))
     let op = described(distilled.Operation { name: "GitHub.CreateIssueArtifact", method: "Issues/CreateIssueArtifact", system: "github-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("owner", distilled.to_value(req.owner)), ("repo", distilled.to_value(req.repo)), ("issue_number", distilled.to_value(req.issue_number))], [], [], []) }
     match move distilled.execute(op, to, call, { f => github.api_match(f) }, { res, mode => distilled.json_body<IssueArtifact>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail github.api_error(found.id, failure)
@@ -460,6 +472,7 @@ pub fn create_label(req: CreateLabelRequest) -> Label
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "GitHub.CreateLabel", method: "Issues/CreateLabel", system: "github-api", attributes: [("url.template", .Str("/repos/{owner}/{repo}/labels")), ("github.owner", .Str(req.owner.clone())), ("github.repo", .Str(req.repo.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("owner", distilled.to_value(req.owner)), ("repo", distilled.to_value(req.repo))], [], [], []) }
     match move distilled.execute(op, to, call, { f => github.api_match(f) }, { res, mode => distilled.json_body<Label>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail github.api_error(found.id, failure)
@@ -487,6 +500,7 @@ pub fn create_milestone(req: CreateMilestoneRequest) -> Milestone
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "GitHub.CreateMilestone", method: "Issues/CreateMilestone", system: "github-api", attributes: [("url.template", .Str("/repos/{owner}/{repo}/milestones")), ("github.owner", .Str(req.owner.clone())), ("github.repo", .Str(req.repo.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("owner", distilled.to_value(req.owner)), ("repo", distilled.to_value(req.repo))], [], [], []) }
     match move distilled.execute(op, to, call, { f => github.api_match(f) }, { res, mode => distilled.json_body<Milestone>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail github.api_error(found.id, failure)
@@ -509,6 +523,7 @@ pub fn delete_comment(req: DeleteCommentRequest) -> ()
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/repos/{owner}/{repo}/issues/comments/{comment_id}")), ("github.owner", .Str(req.owner.clone())), ("github.repo", .Str(req.repo.clone()))]
     distilled.set_fact(mut facts, "github.comment_id", .Int(req.comment_id))
     let op = described(distilled.Operation { name: "GitHub.DeleteComment", method: "Issues/DeleteComment", system: "github-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("owner", distilled.to_value(req.owner)), ("repo", distilled.to_value(req.repo)), ("comment_id", distilled.to_value(req.comment_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => github.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail github.api_error(found.id, failure)
@@ -535,6 +550,7 @@ pub fn delete_issue_artifact(req: DeleteIssueArtifactRequest) -> ()
     distilled.set_fact(mut facts, "github.issue_number", .Int(req.issue_number))
     distilled.set_fact(mut facts, "github.artifact_number", .Int(req.artifact_number))
     let op = described(distilled.Operation { name: "GitHub.DeleteIssueArtifact", method: "Issues/DeleteIssueArtifact", system: "github-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("owner", distilled.to_value(req.owner)), ("repo", distilled.to_value(req.repo)), ("issue_number", distilled.to_value(req.issue_number)), ("artifact_number", distilled.to_value(req.artifact_number))], [], [], []) }
     match move distilled.execute(op, to, call, { f => github.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail github.api_error(found.id, failure)
@@ -569,6 +585,7 @@ pub fn delete_issue_field_value(req: DeleteIssueFieldValueRequest) -> ()
     distilled.set_fact(mut facts, "github.issue_number", .Int(req.issue_number))
     distilled.set_fact(mut facts, "github.issue_field_id", .Int(req.issue_field_id))
     let op = described(distilled.Operation { name: "GitHub.DeleteIssueFieldValue", method: "Issues/DeleteIssueFieldValue", system: "github-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("owner", distilled.to_value(req.owner)), ("repo", distilled.to_value(req.repo)), ("issue_number", distilled.to_value(req.issue_number)), ("issue_field_id", distilled.to_value(req.issue_field_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => github.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail github.api_error(found.id, failure)
@@ -588,6 +605,7 @@ pub fn delete_label(req: DeleteLabelRequest) -> ()
     distilled.push_label(mut target, "name", req.name)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "GitHub.DeleteLabel", method: "Issues/DeleteLabel", system: "github-api", attributes: [("url.template", .Str("/repos/{owner}/{repo}/labels/{name}")), ("github.owner", .Str(req.owner.clone())), ("github.repo", .Str(req.repo.clone())), ("github.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("owner", distilled.to_value(req.owner)), ("repo", distilled.to_value(req.repo)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => github.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail github.api_error(found.id, failure)
@@ -609,6 +627,7 @@ pub fn delete_milestone(req: DeleteMilestoneRequest) -> ()
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/repos/{owner}/{repo}/milestones/{milestone_number}")), ("github.owner", .Str(req.owner.clone())), ("github.repo", .Str(req.repo.clone()))]
     distilled.set_fact(mut facts, "github.milestone_number", .Int(req.milestone_number))
     let op = described(distilled.Operation { name: "GitHub.DeleteMilestone", method: "Issues/DeleteMilestone", system: "github-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("owner", distilled.to_value(req.owner)), ("repo", distilled.to_value(req.repo)), ("milestone_number", distilled.to_value(req.milestone_number))], [], [], []) }
     match move distilled.execute(op, to, call, { f => github.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail github.api_error(found.id, failure)
@@ -636,6 +655,7 @@ pub fn dismiss_suggestion(req: DismissSuggestionRequest) -> IssueSuggestion
     distilled.set_fact(mut facts, "github.issue_number", .Int(req.issue_number))
     distilled.set_fact(mut facts, "github.suggestion_id", .Int(req.suggestion_id))
     let op = described(distilled.Operation { name: "GitHub.DismissSuggestion", method: "Issues/DismissSuggestion", system: "github-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("owner", distilled.to_value(req.owner)), ("repo", distilled.to_value(req.repo)), ("issue_number", distilled.to_value(req.issue_number)), ("suggestion_id", distilled.to_value(req.suggestion_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => github.api_match(f) }, { res, mode => distilled.json_body<IssueSuggestion>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail github.api_error(found.id, failure)
@@ -680,6 +700,7 @@ pub fn get(req: GetRequest) -> Issue
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/repos/{owner}/{repo}/issues/{issue_number}")), ("github.owner", .Str(req.owner.clone())), ("github.repo", .Str(req.repo.clone()))]
     distilled.set_fact(mut facts, "github.issue_number", .Int(req.issue_number))
     let op = described(distilled.Operation { name: "GitHub.Get", method: "Issues/Get", system: "github-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("owner", distilled.to_value(req.owner)), ("repo", distilled.to_value(req.repo)), ("issue_number", distilled.to_value(req.issue_number))], [], ["temp_clone_token"], []) }
     match move distilled.execute(op, to, call, { f => github.api_match(f) }, { res, mode => distilled.json_body<Issue>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail github.api_error(found.id, failure)
@@ -711,6 +732,7 @@ pub fn get_comment(req: GetCommentRequest) -> IssueComment
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/repos/{owner}/{repo}/issues/comments/{comment_id}")), ("github.owner", .Str(req.owner.clone())), ("github.repo", .Str(req.repo.clone()))]
     distilled.set_fact(mut facts, "github.comment_id", .Int(req.comment_id))
     let op = described(distilled.Operation { name: "GitHub.GetComment", method: "Issues/GetComment", system: "github-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("owner", distilled.to_value(req.owner)), ("repo", distilled.to_value(req.repo)), ("comment_id", distilled.to_value(req.comment_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => github.api_match(f) }, { res, mode => distilled.json_body<IssueComment>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail github.api_error(found.id, failure)
@@ -732,6 +754,7 @@ pub fn get_event(req: GetEventRequest) -> IssueEvent
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/repos/{owner}/{repo}/issues/events/{event_id}")), ("github.owner", .Str(req.owner.clone())), ("github.repo", .Str(req.repo.clone()))]
     distilled.set_fact(mut facts, "github.event_id", .Int(req.event_id))
     let op = described(distilled.Operation { name: "GitHub.GetEvent", method: "Issues/GetEvent", system: "github-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("owner", distilled.to_value(req.owner)), ("repo", distilled.to_value(req.repo)), ("event_id", distilled.to_value(req.event_id))], [], ["temp_clone_token"], []) }
     match move distilled.execute(op, to, call, { f => github.api_match(f) }, { res, mode => distilled.json_body<IssueEvent>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail github.api_error(found.id, failure)
@@ -765,6 +788,7 @@ pub fn get_issue_artifact(req: GetIssueArtifactRequest) -> GetIssueArtifactRespo
     distilled.set_fact(mut facts, "github.issue_number", .Int(req.issue_number))
     distilled.set_fact(mut facts, "github.artifact_number", .Int(req.artifact_number))
     let op = described(distilled.Operation { name: "GitHub.GetIssueArtifact", method: "Issues/GetIssueArtifact", system: "github-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("owner", distilled.to_value(req.owner)), ("repo", distilled.to_value(req.repo)), ("issue_number", distilled.to_value(req.issue_number)), ("artifact_number", distilled.to_value(req.artifact_number)), ("per_page", distilled.told(req.per_page)), ("page", distilled.told(req.page))], [], [], []) }
     match move distilled.execute(op, to, call, { f => github.api_match(f) }, { res, mode => distilled.json_body<GetIssueArtifactResponseBody>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail github.api_error(found.id, failure)
@@ -784,6 +808,7 @@ pub fn get_label(req: GetLabelRequest) -> Label
     distilled.push_label(mut target, "name", req.name)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "GitHub.GetLabel", method: "Issues/GetLabel", system: "github-api", attributes: [("url.template", .Str("/repos/{owner}/{repo}/labels/{name}")), ("github.owner", .Str(req.owner.clone())), ("github.repo", .Str(req.repo.clone())), ("github.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("owner", distilled.to_value(req.owner)), ("repo", distilled.to_value(req.repo)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => github.api_match(f) }, { res, mode => distilled.json_body<Label>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail github.api_error(found.id, failure)
@@ -805,6 +830,7 @@ pub fn get_milestone(req: GetMilestoneRequest) -> Milestone
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/repos/{owner}/{repo}/milestones/{milestone_number}")), ("github.owner", .Str(req.owner.clone())), ("github.repo", .Str(req.repo.clone()))]
     distilled.set_fact(mut facts, "github.milestone_number", .Int(req.milestone_number))
     let op = described(distilled.Operation { name: "GitHub.GetMilestone", method: "Issues/GetMilestone", system: "github-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("owner", distilled.to_value(req.owner)), ("repo", distilled.to_value(req.repo)), ("milestone_number", distilled.to_value(req.milestone_number))], [], [], []) }
     match move distilled.execute(op, to, call, { f => github.api_match(f) }, { res, mode => distilled.json_body<Milestone>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail github.api_error(found.id, failure)
@@ -836,6 +862,7 @@ pub fn get_parent(req: GetParentRequest) -> Issue
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/repos/{owner}/{repo}/issues/{issue_number}/parent")), ("github.owner", .Str(req.owner.clone())), ("github.repo", .Str(req.repo.clone()))]
     distilled.set_fact(mut facts, "github.issue_number", .Int(req.issue_number))
     let op = described(distilled.Operation { name: "GitHub.GetParent", method: "Issues/GetParent", system: "github-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("owner", distilled.to_value(req.owner)), ("repo", distilled.to_value(req.repo)), ("issue_number", distilled.to_value(req.issue_number))], [], ["temp_clone_token"], []) }
     match move distilled.execute(op, to, call, { f => github.api_match(f) }, { res, mode => distilled.json_body<Issue>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail github.api_error(found.id, failure)
@@ -890,6 +917,7 @@ priv fn list_linked(req: ListRequest) -> (Vec<Issue>, Option<str>)
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "GitHub.List", method: "Issues/List", system: "github-api", attributes: [("url.template", .Str("/issues"))] })
+    if distilled.Telemetry.verbose() { op.tell([("filter", distilled.told(req.filter)), ("state", distilled.told(req.state)), ("labels", distilled.told(req.labels)), ("sort", distilled.told(req.sort)), ("direction", distilled.told(req.direction)), ("since", distilled.told(req.since)), ("collab", distilled.told(req.collab)), ("orgs", distilled.told(req.orgs)), ("owned", distilled.told(req.owned)), ("pulls", distilled.told(req.pulls)), ("per_page", distilled.told(req.per_page)), ("page", distilled.told(req.page))], [], ["temp_clone_token"], []) }
     match move distilled.execute(op, to, call, { f => github.api_match(f) }, { res, mode => list_link(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail github.api_error(found.id, failure)
@@ -976,6 +1004,7 @@ priv fn list_assignees_linked(req: ListAssigneesRequest) -> (Vec<SimpleUser>, Op
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "GitHub.ListAssignees", method: "Issues/ListAssignees", system: "github-api", attributes: [("url.template", .Str("/repos/{owner}/{repo}/assignees")), ("github.owner", .Str(req.owner.clone())), ("github.repo", .Str(req.repo.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("owner", distilled.to_value(req.owner)), ("repo", distilled.to_value(req.repo)), ("per_page", distilled.told(req.per_page)), ("page", distilled.told(req.page))], [], [], []) }
     match move distilled.execute(op, to, call, { f => github.api_match(f) }, { res, mode => list_assignees_link(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail github.api_error(found.id, failure)
@@ -1054,6 +1083,7 @@ priv fn list_comments_linked(req: ListCommentsRequest) -> (Vec<IssueComment>, Op
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/repos/{owner}/{repo}/issues/{issue_number}/comments")), ("github.owner", .Str(req.owner.clone())), ("github.repo", .Str(req.repo.clone()))]
     distilled.set_fact(mut facts, "github.issue_number", .Int(req.issue_number))
     let op = described(distilled.Operation { name: "GitHub.ListComments", method: "Issues/ListComments", system: "github-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("owner", distilled.to_value(req.owner)), ("repo", distilled.to_value(req.repo)), ("issue_number", distilled.to_value(req.issue_number)), ("since", distilled.told(req.since)), ("per_page", distilled.told(req.per_page)), ("page", distilled.told(req.page))], [], [], []) }
     match move distilled.execute(op, to, call, { f => github.api_match(f) }, { res, mode => list_comments_link(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail github.api_error(found.id, failure)
@@ -1143,6 +1173,7 @@ priv fn list_comments_for_repo_linked(req: ListCommentsForRepoRequest) -> (Vec<I
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "GitHub.ListCommentsForRepo", method: "Issues/ListCommentsForRepo", system: "github-api", attributes: [("url.template", .Str("/repos/{owner}/{repo}/issues/comments")), ("github.owner", .Str(req.owner.clone())), ("github.repo", .Str(req.repo.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("owner", distilled.to_value(req.owner)), ("repo", distilled.to_value(req.repo)), ("sort", distilled.told(req.sort)), ("direction", distilled.told(req.direction)), ("since", distilled.told(req.since)), ("per_page", distilled.told(req.per_page)), ("page", distilled.told(req.page))], [], [], []) }
     match move distilled.execute(op, to, call, { f => github.api_match(f) }, { res, mode => list_comments_for_repo_link(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail github.api_error(found.id, failure)
@@ -1227,6 +1258,7 @@ priv fn list_dependencies_blocked_by_linked(req: ListDependenciesBlockedByReques
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/repos/{owner}/{repo}/issues/{issue_number}/dependencies/blocked_by")), ("github.owner", .Str(req.owner.clone())), ("github.repo", .Str(req.repo.clone()))]
     distilled.set_fact(mut facts, "github.issue_number", .Int(req.issue_number))
     let op = described(distilled.Operation { name: "GitHub.ListDependenciesBlockedBy", method: "Issues/ListDependenciesBlockedBy", system: "github-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("owner", distilled.to_value(req.owner)), ("repo", distilled.to_value(req.repo)), ("issue_number", distilled.to_value(req.issue_number)), ("per_page", distilled.told(req.per_page)), ("page", distilled.told(req.page))], [], ["temp_clone_token"], []) }
     match move distilled.execute(op, to, call, { f => github.api_match(f) }, { res, mode => list_dependencies_blocked_by_link(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail github.api_error(found.id, failure)
@@ -1310,6 +1342,7 @@ priv fn list_dependencies_blocking_linked(req: ListDependenciesBlockingRequest) 
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/repos/{owner}/{repo}/issues/{issue_number}/dependencies/blocking")), ("github.owner", .Str(req.owner.clone())), ("github.repo", .Str(req.repo.clone()))]
     distilled.set_fact(mut facts, "github.issue_number", .Int(req.issue_number))
     let op = described(distilled.Operation { name: "GitHub.ListDependenciesBlocking", method: "Issues/ListDependenciesBlocking", system: "github-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("owner", distilled.to_value(req.owner)), ("repo", distilled.to_value(req.repo)), ("issue_number", distilled.to_value(req.issue_number)), ("per_page", distilled.told(req.per_page)), ("page", distilled.told(req.page))], [], ["temp_clone_token"], []) }
     match move distilled.execute(op, to, call, { f => github.api_match(f) }, { res, mode => list_dependencies_blocking_link(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail github.api_error(found.id, failure)
@@ -1393,6 +1426,7 @@ priv fn list_events_linked(req: ListEventsRequest) -> (Vec<IssueEventForIssue>, 
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/repos/{owner}/{repo}/issues/{issue_number}/events")), ("github.owner", .Str(req.owner.clone())), ("github.repo", .Str(req.repo.clone()))]
     distilled.set_fact(mut facts, "github.issue_number", .Int(req.issue_number))
     let op = described(distilled.Operation { name: "GitHub.ListEvents", method: "Issues/ListEvents", system: "github-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("owner", distilled.to_value(req.owner)), ("repo", distilled.to_value(req.repo)), ("issue_number", distilled.to_value(req.issue_number)), ("per_page", distilled.told(req.per_page)), ("page", distilled.told(req.page))], [], [], []) }
     match move distilled.execute(op, to, call, { f => github.api_match(f) }, { res, mode => list_events_link(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail github.api_error(found.id, failure)
@@ -1462,6 +1496,7 @@ priv fn list_events_for_repo_linked(req: ListEventsForRepoRequest) -> (Vec<Issue
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "GitHub.ListEventsForRepo", method: "Issues/ListEventsForRepo", system: "github-api", attributes: [("url.template", .Str("/repos/{owner}/{repo}/issues/events")), ("github.owner", .Str(req.owner.clone())), ("github.repo", .Str(req.repo.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("owner", distilled.to_value(req.owner)), ("repo", distilled.to_value(req.repo)), ("per_page", distilled.told(req.per_page)), ("page", distilled.told(req.page))], [], ["temp_clone_token"], []) }
     match move distilled.execute(op, to, call, { f => github.api_match(f) }, { res, mode => list_events_for_repo_link(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail github.api_error(found.id, failure)
@@ -1538,6 +1573,7 @@ priv fn list_events_for_timeline_linked(req: ListEventsForTimelineRequest) -> (V
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/repos/{owner}/{repo}/issues/{issue_number}/timeline")), ("github.owner", .Str(req.owner.clone())), ("github.repo", .Str(req.repo.clone()))]
     distilled.set_fact(mut facts, "github.issue_number", .Int(req.issue_number))
     let op = described(distilled.Operation { name: "GitHub.ListEventsForTimeline", method: "Issues/ListEventsForTimeline", system: "github-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("owner", distilled.to_value(req.owner)), ("repo", distilled.to_value(req.repo)), ("issue_number", distilled.to_value(req.issue_number)), ("per_page", distilled.told(req.per_page)), ("page", distilled.told(req.page)), ("exclude", distilled.told(req.exclude))], [], ["temp_clone_token"], []) }
     match move distilled.execute(op, to, call, { f => github.api_match(f) }, { res, mode => list_events_for_timeline_link(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail github.api_error(found.id, failure)
@@ -1621,6 +1657,7 @@ priv fn list_for_authenticated_user_linked(req: ListForAuthenticatedUserRequest)
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "GitHub.ListForAuthenticatedUser", method: "Issues/ListForAuthenticatedUser", system: "github-api", attributes: [("url.template", .Str("/user/issues"))] })
+    if distilled.Telemetry.verbose() { op.tell([("filter", distilled.told(req.filter)), ("state", distilled.told(req.state)), ("labels", distilled.told(req.labels)), ("sort", distilled.told(req.sort)), ("direction", distilled.told(req.direction)), ("since", distilled.told(req.since)), ("per_page", distilled.told(req.per_page)), ("page", distilled.told(req.page))], [], ["temp_clone_token"], []) }
     match move distilled.execute(op, to, call, { f => github.api_match(f) }, { res, mode => list_for_authenticated_user_link(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail github.api_error(found.id, failure)
@@ -1724,6 +1761,7 @@ priv fn list_for_org_linked(req: ListForOrgRequest) -> (Vec<Issue>, Option<str>)
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "GitHub.ListForOrg", method: "Issues/ListForOrg", system: "github-api", attributes: [("url.template", .Str("/orgs/{org}/issues")), ("github.org", .Str(req.org.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("org", distilled.to_value(req.org)), ("filter", distilled.told(req.filter)), ("state", distilled.told(req.state)), ("labels", distilled.told(req.labels)), ("type", distilled.told(req.r#type)), ("sort", distilled.told(req.sort)), ("direction", distilled.told(req.direction)), ("since", distilled.told(req.since)), ("per_page", distilled.told(req.per_page)), ("page", distilled.told(req.page))], [], ["temp_clone_token"], []) }
     match move distilled.execute(op, to, call, { f => github.api_match(f) }, { res, mode => list_for_org_link(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail github.api_error(found.id, failure)
@@ -1841,6 +1879,7 @@ priv fn list_for_repo_linked(req: ListForRepoRequest) -> (Vec<Issue>, Option<str
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "GitHub.ListForRepo", method: "Issues/ListForRepo", system: "github-api", attributes: [("url.template", .Str("/repos/{owner}/{repo}/issues")), ("github.owner", .Str(req.owner.clone())), ("github.repo", .Str(req.repo.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("owner", distilled.to_value(req.owner)), ("repo", distilled.to_value(req.repo)), ("milestone", distilled.told(req.milestone)), ("state", distilled.told(req.state)), ("assignee", distilled.told(req.assignee)), ("type", distilled.told(req.r#type)), ("creator", distilled.told(req.creator)), ("mentioned", distilled.told(req.mentioned)), ("issue_field_values", distilled.told(req.issue_field_values)), ("labels", distilled.told(req.labels)), ("sort", distilled.told(req.sort)), ("direction", distilled.told(req.direction)), ("since", distilled.told(req.since)), ("per_page", distilled.told(req.per_page)), ("page", distilled.told(req.page))], [], ["temp_clone_token"], []) }
     match move distilled.execute(op, to, call, { f => github.api_match(f) }, { res, mode => list_for_repo_link(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail github.api_error(found.id, failure)
@@ -1932,6 +1971,7 @@ priv fn list_issue_artifacts_linked(req: ListIssueArtifactsRequest) -> (Vec<Issu
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/repos/{owner}/{repo}/issues/{issue_number}/artifacts")), ("github.owner", .Str(req.owner.clone())), ("github.repo", .Str(req.repo.clone()))]
     distilled.set_fact(mut facts, "github.issue_number", .Int(req.issue_number))
     let op = described(distilled.Operation { name: "GitHub.ListIssueArtifacts", method: "Issues/ListIssueArtifacts", system: "github-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("owner", distilled.to_value(req.owner)), ("repo", distilled.to_value(req.repo)), ("issue_number", distilled.to_value(req.issue_number)), ("type", distilled.told(req.r#type)), ("per_page", distilled.told(req.per_page)), ("page", distilled.told(req.page))], [], [], []) }
     match move distilled.execute(op, to, call, { f => github.api_match(f) }, { res, mode => list_issue_artifacts_link(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail github.api_error(found.id, failure)
@@ -2011,6 +2051,7 @@ priv fn list_issue_field_values_for_issue_linked(req: ListIssueFieldValuesForIss
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/repos/{owner}/{repo}/issues/{issue_number}/issue-field-values")), ("github.owner", .Str(req.owner.clone())), ("github.repo", .Str(req.repo.clone()))]
     distilled.set_fact(mut facts, "github.issue_number", .Int(req.issue_number))
     let op = described(distilled.Operation { name: "GitHub.ListIssueFieldValuesForIssue", method: "Issues/ListIssueFieldValuesForIssue", system: "github-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("owner", distilled.to_value(req.owner)), ("repo", distilled.to_value(req.repo)), ("issue_number", distilled.to_value(req.issue_number)), ("per_page", distilled.told(req.per_page)), ("page", distilled.told(req.page))], [], [], []) }
     match move distilled.execute(op, to, call, { f => github.api_match(f) }, { res, mode => list_issue_field_values_for_issue_link(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail github.api_error(found.id, failure)
@@ -2084,6 +2125,7 @@ priv fn list_labels_for_milestone_linked(req: ListLabelsForMilestoneRequest) -> 
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/repos/{owner}/{repo}/milestones/{milestone_number}/labels")), ("github.owner", .Str(req.owner.clone())), ("github.repo", .Str(req.repo.clone()))]
     distilled.set_fact(mut facts, "github.milestone_number", .Int(req.milestone_number))
     let op = described(distilled.Operation { name: "GitHub.ListLabelsForMilestone", method: "Issues/ListLabelsForMilestone", system: "github-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("owner", distilled.to_value(req.owner)), ("repo", distilled.to_value(req.repo)), ("milestone_number", distilled.to_value(req.milestone_number)), ("per_page", distilled.told(req.per_page)), ("page", distilled.told(req.page))], [], [], []) }
     match move distilled.execute(op, to, call, { f => github.api_match(f) }, { res, mode => list_labels_for_milestone_link(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail github.api_error(found.id, failure)
@@ -2153,6 +2195,7 @@ priv fn list_labels_for_repo_linked(req: ListLabelsForRepoRequest) -> (Vec<Label
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "GitHub.ListLabelsForRepo", method: "Issues/ListLabelsForRepo", system: "github-api", attributes: [("url.template", .Str("/repos/{owner}/{repo}/labels")), ("github.owner", .Str(req.owner.clone())), ("github.repo", .Str(req.repo.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("owner", distilled.to_value(req.owner)), ("repo", distilled.to_value(req.repo)), ("per_page", distilled.told(req.per_page)), ("page", distilled.told(req.page))], [], [], []) }
     match move distilled.execute(op, to, call, { f => github.api_match(f) }, { res, mode => list_labels_for_repo_link(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail github.api_error(found.id, failure)
@@ -2226,6 +2269,7 @@ priv fn list_labels_on_issue_linked(req: ListLabelsOnIssueRequest) -> (Vec<Label
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/repos/{owner}/{repo}/issues/{issue_number}/labels")), ("github.owner", .Str(req.owner.clone())), ("github.repo", .Str(req.repo.clone()))]
     distilled.set_fact(mut facts, "github.issue_number", .Int(req.issue_number))
     let op = described(distilled.Operation { name: "GitHub.ListLabelsOnIssue", method: "Issues/ListLabelsOnIssue", system: "github-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("owner", distilled.to_value(req.owner)), ("repo", distilled.to_value(req.repo)), ("issue_number", distilled.to_value(req.issue_number)), ("per_page", distilled.told(req.per_page)), ("page", distilled.told(req.page))], [], [], []) }
     match move distilled.execute(op, to, call, { f => github.api_match(f) }, { res, mode => list_labels_on_issue_link(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail github.api_error(found.id, failure)
@@ -2304,6 +2348,7 @@ priv fn list_milestones_linked(req: ListMilestonesRequest) -> (Vec<Milestone>, O
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "GitHub.ListMilestones", method: "Issues/ListMilestones", system: "github-api", attributes: [("url.template", .Str("/repos/{owner}/{repo}/milestones")), ("github.owner", .Str(req.owner.clone())), ("github.repo", .Str(req.repo.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("owner", distilled.to_value(req.owner)), ("repo", distilled.to_value(req.repo)), ("state", distilled.told(req.state)), ("sort", distilled.told(req.sort)), ("direction", distilled.told(req.direction)), ("per_page", distilled.told(req.per_page)), ("page", distilled.told(req.page))], [], [], []) }
     match move distilled.execute(op, to, call, { f => github.api_match(f) }, { res, mode => list_milestones_link(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail github.api_error(found.id, failure)
@@ -2377,6 +2422,7 @@ priv fn list_relates_to_linked(req: ListRelatesToRequest) -> (Vec<Issue>, Option
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/repos/{owner}/{repo}/issues/{issue_number}/relates_to")), ("github.owner", .Str(req.owner.clone())), ("github.repo", .Str(req.repo.clone()))]
     distilled.set_fact(mut facts, "github.issue_number", .Int(req.issue_number))
     let op = described(distilled.Operation { name: "GitHub.ListRelatesTo", method: "Issues/ListRelatesTo", system: "github-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("owner", distilled.to_value(req.owner)), ("repo", distilled.to_value(req.repo)), ("issue_number", distilled.to_value(req.issue_number)), ("per_page", distilled.told(req.per_page)), ("page", distilled.told(req.page))], [], ["temp_clone_token"], []) }
     match move distilled.execute(op, to, call, { f => github.api_match(f) }, { res, mode => list_relates_to_link(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail github.api_error(found.id, failure)
@@ -2460,6 +2506,7 @@ priv fn list_sub_issues_linked(req: ListSubIssuesRequest) -> (Vec<Issue>, Option
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/repos/{owner}/{repo}/issues/{issue_number}/sub_issues")), ("github.owner", .Str(req.owner.clone())), ("github.repo", .Str(req.repo.clone()))]
     distilled.set_fact(mut facts, "github.issue_number", .Int(req.issue_number))
     let op = described(distilled.Operation { name: "GitHub.ListSubIssues", method: "Issues/ListSubIssues", system: "github-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("owner", distilled.to_value(req.owner)), ("repo", distilled.to_value(req.repo)), ("issue_number", distilled.to_value(req.issue_number)), ("per_page", distilled.told(req.per_page)), ("page", distilled.told(req.page))], [], ["temp_clone_token"], []) }
     match move distilled.execute(op, to, call, { f => github.api_match(f) }, { res, mode => list_sub_issues_link(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail github.api_error(found.id, failure)
@@ -2548,6 +2595,7 @@ priv fn list_suggestions_linked(req: ListSuggestionsRequest) -> (Vec<IssueSugges
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/repos/{owner}/{repo}/issues/{issue_number}/suggestions")), ("github.owner", .Str(req.owner.clone())), ("github.repo", .Str(req.repo.clone()))]
     distilled.set_fact(mut facts, "github.issue_number", .Int(req.issue_number))
     let op = described(distilled.Operation { name: "GitHub.ListSuggestions", method: "Issues/ListSuggestions", system: "github-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("owner", distilled.to_value(req.owner)), ("repo", distilled.to_value(req.repo)), ("issue_number", distilled.to_value(req.issue_number)), ("state", distilled.told(req.state)), ("action", distilled.told(req.action)), ("per_page", distilled.told(req.per_page)), ("page", distilled.told(req.page))], [], [], []) }
     match move distilled.execute(op, to, call, { f => github.api_match(f) }, { res, mode => list_suggestions_link(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail github.api_error(found.id, failure)
@@ -2626,6 +2674,7 @@ pub fn lock(req: LockRequest) -> ()
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/repos/{owner}/{repo}/issues/{issue_number}/lock")), ("github.owner", .Str(req.owner.clone())), ("github.repo", .Str(req.repo.clone()))]
     distilled.set_fact(mut facts, "github.issue_number", .Int(req.issue_number))
     let op = described(distilled.Operation { name: "GitHub.Lock", method: "Issues/Lock", system: "github-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("owner", distilled.to_value(req.owner)), ("repo", distilled.to_value(req.repo)), ("issue_number", distilled.to_value(req.issue_number))], [], [], []) }
     match move distilled.execute(op, to, call, { f => github.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail github.api_error(found.id, failure)
@@ -2657,6 +2706,7 @@ pub fn pin_comment(req: PinCommentRequest) -> IssueComment
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/repos/{owner}/{repo}/issues/comments/{comment_id}/pin")), ("github.owner", .Str(req.owner.clone())), ("github.repo", .Str(req.repo.clone()))]
     distilled.set_fact(mut facts, "github.comment_id", .Int(req.comment_id))
     let op = described(distilled.Operation { name: "GitHub.PinComment", method: "Issues/PinComment", system: "github-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("owner", distilled.to_value(req.owner)), ("repo", distilled.to_value(req.repo)), ("comment_id", distilled.to_value(req.comment_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => github.api_match(f) }, { res, mode => distilled.json_body<IssueComment>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail github.api_error(found.id, failure)
@@ -2679,6 +2729,7 @@ pub fn remove_all_labels(req: RemoveAllLabelsRequest) -> ()
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/repos/{owner}/{repo}/issues/{issue_number}/labels")), ("github.owner", .Str(req.owner.clone())), ("github.repo", .Str(req.repo.clone()))]
     distilled.set_fact(mut facts, "github.issue_number", .Int(req.issue_number))
     let op = described(distilled.Operation { name: "GitHub.RemoveAllLabels", method: "Issues/RemoveAllLabels", system: "github-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("owner", distilled.to_value(req.owner)), ("repo", distilled.to_value(req.repo)), ("issue_number", distilled.to_value(req.issue_number))], [], [], []) }
     match move distilled.execute(op, to, call, { f => github.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail github.api_error(found.id, failure)
@@ -2707,6 +2758,7 @@ pub fn remove_assignees(req: RemoveAssigneesRequest) -> Issue
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/repos/{owner}/{repo}/issues/{issue_number}/assignees")), ("github.owner", .Str(req.owner.clone())), ("github.repo", .Str(req.repo.clone()))]
     distilled.set_fact(mut facts, "github.issue_number", .Int(req.issue_number))
     let op = described(distilled.Operation { name: "GitHub.RemoveAssignees", method: "Issues/RemoveAssignees", system: "github-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("owner", distilled.to_value(req.owner)), ("repo", distilled.to_value(req.repo)), ("issue_number", distilled.to_value(req.issue_number))], [], ["temp_clone_token"], []) }
     match move distilled.execute(op, to, call, { f => github.api_match(f) }, { res, mode => distilled.json_body<Issue>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail github.api_error(found.id, failure)
@@ -2745,6 +2797,7 @@ pub fn remove_dependency_blocked_by(req: RemoveDependencyBlockedByRequest) -> Is
     distilled.set_fact(mut facts, "github.issue_number", .Int(req.issue_number))
     distilled.set_fact(mut facts, "github.issue_id", .Int(req.issue_id))
     let op = described(distilled.Operation { name: "GitHub.RemoveDependencyBlockedBy", method: "Issues/RemoveDependencyBlockedBy", system: "github-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("owner", distilled.to_value(req.owner)), ("repo", distilled.to_value(req.repo)), ("issue_number", distilled.to_value(req.issue_number)), ("issue_id", distilled.to_value(req.issue_id))], [], ["temp_clone_token"], []) }
     match move distilled.execute(op, to, call, { f => github.api_match(f) }, { res, mode => distilled.json_body<Issue>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail github.api_error(found.id, failure)
@@ -2770,6 +2823,7 @@ pub fn remove_label(req: RemoveLabelRequest) -> Vec<Label>
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/repos/{owner}/{repo}/issues/{issue_number}/labels/{name}")), ("github.owner", .Str(req.owner.clone())), ("github.repo", .Str(req.repo.clone())), ("github.name", .Str(req.name.clone()))]
     distilled.set_fact(mut facts, "github.issue_number", .Int(req.issue_number))
     let op = described(distilled.Operation { name: "GitHub.RemoveLabel", method: "Issues/RemoveLabel", system: "github-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("owner", distilled.to_value(req.owner)), ("repo", distilled.to_value(req.repo)), ("issue_number", distilled.to_value(req.issue_number)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => github.api_match(f) }, { res, mode => distilled.json_body<Vec<Label>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail github.api_error(found.id, failure)
@@ -2808,6 +2862,7 @@ pub fn remove_relates_to(req: RemoveRelatesToRequest) -> Issue
     distilled.set_fact(mut facts, "github.issue_number", .Int(req.issue_number))
     distilled.set_fact(mut facts, "github.issue_id", .Int(req.issue_id))
     let op = described(distilled.Operation { name: "GitHub.RemoveRelatesTo", method: "Issues/RemoveRelatesTo", system: "github-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("owner", distilled.to_value(req.owner)), ("repo", distilled.to_value(req.repo)), ("issue_number", distilled.to_value(req.issue_number)), ("issue_id", distilled.to_value(req.issue_id))], [], ["temp_clone_token"], []) }
     match move distilled.execute(op, to, call, { f => github.api_match(f) }, { res, mode => distilled.json_body<Issue>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail github.api_error(found.id, failure)
@@ -2850,6 +2905,7 @@ pub fn remove_sub_issue(req: RemoveSubIssueRequest) -> Issue
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/repos/{owner}/{repo}/issues/{issue_number}/sub_issue")), ("github.owner", .Str(req.owner.clone())), ("github.repo", .Str(req.repo.clone()))]
     distilled.set_fact(mut facts, "github.issue_number", .Int(req.issue_number))
     let op = described(distilled.Operation { name: "GitHub.RemoveSubIssue", method: "Issues/RemoveSubIssue", system: "github-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("owner", distilled.to_value(req.owner)), ("repo", distilled.to_value(req.repo)), ("issue_number", distilled.to_value(req.issue_number))], [], ["temp_clone_token"], []) }
     match move distilled.execute(op, to, call, { f => github.api_match(f) }, { res, mode => distilled.json_body<Issue>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail github.api_error(found.id, failure)
@@ -2881,6 +2937,7 @@ pub fn reprioritize_sub_issue(req: ReprioritizeSubIssueRequest) -> Issue
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/repos/{owner}/{repo}/issues/{issue_number}/sub_issues/priority")), ("github.owner", .Str(req.owner.clone())), ("github.repo", .Str(req.repo.clone()))]
     distilled.set_fact(mut facts, "github.issue_number", .Int(req.issue_number))
     let op = described(distilled.Operation { name: "GitHub.ReprioritizeSubIssue", method: "Issues/ReprioritizeSubIssue", system: "github-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("owner", distilled.to_value(req.owner)), ("repo", distilled.to_value(req.repo)), ("issue_number", distilled.to_value(req.issue_number))], [], ["temp_clone_token"], []) }
     match move distilled.execute(op, to, call, { f => github.api_match(f) }, { res, mode => distilled.json_body<Issue>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail github.api_error(found.id, failure)
@@ -2923,6 +2980,7 @@ pub fn set_issue_field_values(req: SetIssueFieldValuesRequest) -> Vec<IssueField
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/repos/{owner}/{repo}/issues/{issue_number}/issue-field-values")), ("github.owner", .Str(req.owner.clone())), ("github.repo", .Str(req.repo.clone()))]
     distilled.set_fact(mut facts, "github.issue_number", .Int(req.issue_number))
     let op = described(distilled.Operation { name: "GitHub.SetIssueFieldValues", method: "Issues/SetIssueFieldValues", system: "github-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("owner", distilled.to_value(req.owner)), ("repo", distilled.to_value(req.repo)), ("issue_number", distilled.to_value(req.issue_number))], [], [], []) }
     match move distilled.execute(op, to, call, { f => github.api_match(f) }, { res, mode => distilled.json_body<Vec<IssueFieldValue>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail github.api_error(found.id, failure)
@@ -2950,6 +3008,7 @@ pub fn set_labels(req: SetLabelsRequest) -> Vec<Label>
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/repos/{owner}/{repo}/issues/{issue_number}/labels")), ("github.owner", .Str(req.owner.clone())), ("github.repo", .Str(req.repo.clone()))]
     distilled.set_fact(mut facts, "github.issue_number", .Int(req.issue_number))
     let op = described(distilled.Operation { name: "GitHub.SetLabels", method: "Issues/SetLabels", system: "github-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("owner", distilled.to_value(req.owner)), ("repo", distilled.to_value(req.repo)), ("issue_number", distilled.to_value(req.issue_number))], [], [], []) }
     match move distilled.execute(op, to, call, { f => github.api_match(f) }, { res, mode => distilled.json_body<Vec<Label>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail github.api_error(found.id, failure)
@@ -2972,6 +3031,7 @@ pub fn unlock(req: UnlockRequest) -> ()
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/repos/{owner}/{repo}/issues/{issue_number}/lock")), ("github.owner", .Str(req.owner.clone())), ("github.repo", .Str(req.repo.clone()))]
     distilled.set_fact(mut facts, "github.issue_number", .Int(req.issue_number))
     let op = described(distilled.Operation { name: "GitHub.Unlock", method: "Issues/Unlock", system: "github-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("owner", distilled.to_value(req.owner)), ("repo", distilled.to_value(req.repo)), ("issue_number", distilled.to_value(req.issue_number))], [], [], []) }
     match move distilled.execute(op, to, call, { f => github.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail github.api_error(found.id, failure)
@@ -2994,6 +3054,7 @@ pub fn unpin_comment(req: UnpinCommentRequest) -> ()
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/repos/{owner}/{repo}/issues/comments/{comment_id}/pin")), ("github.owner", .Str(req.owner.clone())), ("github.repo", .Str(req.repo.clone()))]
     distilled.set_fact(mut facts, "github.comment_id", .Int(req.comment_id))
     let op = described(distilled.Operation { name: "GitHub.UnpinComment", method: "Issues/UnpinComment", system: "github-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("owner", distilled.to_value(req.owner)), ("repo", distilled.to_value(req.repo)), ("comment_id", distilled.to_value(req.comment_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => github.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail github.api_error(found.id, failure)
@@ -3041,6 +3102,7 @@ pub fn update(req: UpdateRequest) -> UpdateResponse
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/repos/{owner}/{repo}/issues/{issue_number}")), ("github.owner", .Str(req.owner.clone())), ("github.repo", .Str(req.repo.clone()))]
     distilled.set_fact(mut facts, "github.issue_number", .Int(req.issue_number))
     let op = described(distilled.Operation { name: "GitHub.Update", method: "Issues/Update", system: "github-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("owner", distilled.to_value(req.owner)), ("repo", distilled.to_value(req.repo)), ("issue_number", distilled.to_value(req.issue_number))], [], ["temp_clone_token"], []) }
     match move distilled.execute(op, to, call, { f => github.api_match(f) }, { res, mode => distilled.json_body<UpdateResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail github.api_error(found.id, failure)
@@ -3078,6 +3140,7 @@ pub fn update_comment(req: UpdateCommentRequest) -> IssueComment
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/repos/{owner}/{repo}/issues/comments/{comment_id}")), ("github.owner", .Str(req.owner.clone())), ("github.repo", .Str(req.repo.clone()))]
     distilled.set_fact(mut facts, "github.comment_id", .Int(req.comment_id))
     let op = described(distilled.Operation { name: "GitHub.UpdateComment", method: "Issues/UpdateComment", system: "github-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("owner", distilled.to_value(req.owner)), ("repo", distilled.to_value(req.repo)), ("comment_id", distilled.to_value(req.comment_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => github.api_match(f) }, { res, mode => distilled.json_body<IssueComment>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail github.api_error(found.id, failure)
@@ -3112,6 +3175,7 @@ pub fn update_issue_artifact(req: UpdateIssueArtifactRequest) -> IssueArtifact
     distilled.set_fact(mut facts, "github.issue_number", .Int(req.issue_number))
     distilled.set_fact(mut facts, "github.artifact_number", .Int(req.artifact_number))
     let op = described(distilled.Operation { name: "GitHub.UpdateIssueArtifact", method: "Issues/UpdateIssueArtifact", system: "github-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("owner", distilled.to_value(req.owner)), ("repo", distilled.to_value(req.repo)), ("issue_number", distilled.to_value(req.issue_number)), ("artifact_number", distilled.to_value(req.artifact_number))], [], [], []) }
     match move distilled.execute(op, to, call, { f => github.api_match(f) }, { res, mode => distilled.json_body<IssueArtifact>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail github.api_error(found.id, failure)
@@ -3140,6 +3204,7 @@ pub fn update_label(req: UpdateLabelRequest) -> Label
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "GitHub.UpdateLabel", method: "Issues/UpdateLabel", system: "github-api", attributes: [("url.template", .Str("/repos/{owner}/{repo}/labels/{name}")), ("github.owner", .Str(req.owner.clone())), ("github.repo", .Str(req.repo.clone())), ("github.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("owner", distilled.to_value(req.owner)), ("repo", distilled.to_value(req.repo)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => github.api_match(f) }, { res, mode => distilled.json_body<Label>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail github.api_error(found.id, failure)
@@ -3170,6 +3235,7 @@ pub fn update_milestone(req: UpdateMilestoneRequest) -> Milestone
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/repos/{owner}/{repo}/milestones/{milestone_number}")), ("github.owner", .Str(req.owner.clone())), ("github.repo", .Str(req.repo.clone()))]
     distilled.set_fact(mut facts, "github.milestone_number", .Int(req.milestone_number))
     let op = described(distilled.Operation { name: "GitHub.UpdateMilestone", method: "Issues/UpdateMilestone", system: "github-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("owner", distilled.to_value(req.owner)), ("repo", distilled.to_value(req.repo)), ("milestone_number", distilled.to_value(req.milestone_number))], [], [], []) }
     match move distilled.execute(op, to, call, { f => github.api_match(f) }, { res, mode => distilled.json_body<Milestone>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail github.api_error(found.id, failure)

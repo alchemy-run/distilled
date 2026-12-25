@@ -41,6 +41,7 @@ pub fn cancel_planning(req: CancelPlanningRequest) -> ()
     headers.push(("Idempotency-Key", distilled.idempotency_key(req.idempotency_key)?))
     let call = distilled.Call { method: http.Method.Delete, target, headers }
     let op = described(distilled.Operation { name: "Iceberg.CancelPlanning", method: "Catalog/CancelPlanning", system: "iceberg-api", attributes: [("url.template", .Str("/namespaces/{namespace}/tables/{table}/plan/{plan_id}")), ("iceberg.namespace", .Str(req.r#namespace.clone())), ("iceberg.table", .Str(req.table.clone())), ("iceberg.plan_id", .Str(req.plan_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("namespace", distilled.to_value(req.r#namespace)), ("table", distilled.to_value(req.table)), ("plan_id", distilled.to_value(req.plan_id)), ("X-Iceberg-Access-Delegation", distilled.told(req.x_iceberg_access_delegation)), ("Idempotency-Key", distilled.told(req.idempotency_key))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cancel_planning_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -79,6 +80,7 @@ pub fn commit_transaction(req: CommitTransactionRequest) -> ()
     headers.push(("Idempotency-Key", distilled.idempotency_key(req.idempotency_key)?))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "Iceberg.CommitTransaction", method: "Catalog/CommitTransaction", system: "iceberg-api", attributes: [("url.template", .Str("/transactions/commit"))] })
+    if distilled.Telemetry.verbose() { op.tell([("Idempotency-Key", distilled.told(req.idempotency_key))], [], [], []) }
     match move distilled.execute(op, to, call, { f => commit_transaction_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -116,6 +118,7 @@ pub fn create_namespace(req: CreateNamespaceRequest) -> CreateNamespaceResponse
     headers.push(("Idempotency-Key", distilled.idempotency_key(req.idempotency_key)?))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "Iceberg.CreateNamespace", method: "Catalog/CreateNamespace", system: "iceberg-api", attributes: [("url.template", .Str("/namespaces"))] })
+    if distilled.Telemetry.verbose() { op.tell([("Idempotency-Key", distilled.told(req.idempotency_key))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_namespace_match(f) }, { res, mode => distilled.json_body<CreateNamespaceResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -171,6 +174,7 @@ pub fn create_table(req: CreateTableRequest) -> LoadTableResult
     headers.push(("Idempotency-Key", distilled.idempotency_key(req.idempotency_key)?))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "Iceberg.CreateTable", method: "Catalog/CreateTable", system: "iceberg-api", attributes: [("url.template", .Str("/namespaces/{namespace}/tables")), ("iceberg.namespace", .Str(req.r#namespace.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("namespace", distilled.to_value(req.r#namespace)), ("X-Iceberg-Access-Delegation", distilled.told(req.x_iceberg_access_delegation)), ("Idempotency-Key", distilled.told(req.idempotency_key))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_table_match(f) }, { res, mode => distilled.json_body<LoadTableResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -210,6 +214,7 @@ pub fn create_view(req: CreateViewRequest) -> LoadViewResult
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Iceberg.CreateView", method: "Catalog/CreateView", system: "iceberg-api", attributes: [("url.template", .Str("/namespaces/{namespace}/views")), ("iceberg.namespace", .Str(req.r#namespace.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("namespace", distilled.to_value(req.r#namespace))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_view_match(f) }, { res, mode => distilled.json_body<LoadViewResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -239,6 +244,7 @@ pub fn drop_namespace(req: DropNamespaceRequest) -> ()
     headers.push(("Idempotency-Key", distilled.idempotency_key(req.idempotency_key)?))
     let call = distilled.Call { method: http.Method.Delete, target, headers }
     let op = described(distilled.Operation { name: "Iceberg.DropNamespace", method: "Catalog/DropNamespace", system: "iceberg-api", attributes: [("url.template", .Str("/namespaces/{namespace}")), ("iceberg.namespace", .Str(req.r#namespace.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("namespace", distilled.to_value(req.r#namespace)), ("Idempotency-Key", distilled.told(req.idempotency_key))], [], [], []) }
     match move distilled.execute(op, to, call, { f => drop_namespace_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -271,6 +277,7 @@ pub fn drop_table(req: DropTableRequest) -> ()
     headers.push(("Idempotency-Key", distilled.idempotency_key(req.idempotency_key)?))
     let call = distilled.Call { method: http.Method.Delete, target, headers }
     let op = described(distilled.Operation { name: "Iceberg.DropTable", method: "Catalog/DropTable", system: "iceberg-api", attributes: [("url.template", .Str("/namespaces/{namespace}/tables/{table}")), ("iceberg.namespace", .Str(req.r#namespace.clone())), ("iceberg.table", .Str(req.table.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("namespace", distilled.to_value(req.r#namespace)), ("table", distilled.to_value(req.table)), ("purgeRequested", distilled.told(req.purge_requested)), ("Idempotency-Key", distilled.told(req.idempotency_key))], [], [], []) }
     match move distilled.execute(op, to, call, { f => drop_table_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -298,6 +305,7 @@ pub fn drop_view(req: DropViewRequest) -> ()
     headers.push(("Idempotency-Key", distilled.idempotency_key(req.idempotency_key)?))
     let call = distilled.Call { method: http.Method.Delete, target, headers }
     let op = described(distilled.Operation { name: "Iceberg.DropView", method: "Catalog/DropView", system: "iceberg-api", attributes: [("url.template", .Str("/namespaces/{namespace}/views/{view}")), ("iceberg.namespace", .Str(req.r#namespace.clone())), ("iceberg.view", .Str(req.r#view.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("namespace", distilled.to_value(req.r#namespace)), ("view", distilled.to_value(req.r#view)), ("Idempotency-Key", distilled.told(req.idempotency_key))], [], [], []) }
     match move distilled.execute(op, to, call, { f => drop_view_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -342,6 +350,7 @@ pub fn fetch_planning_result(req: FetchPlanningResultRequest) -> PlanningResult
     }
     let call = distilled.Call { method: http.Method.Get, target, headers }
     let op = described(distilled.Operation { name: "Iceberg.FetchPlanningResult", method: "Catalog/FetchPlanningResult", system: "iceberg-api", attributes: [("url.template", .Str("/namespaces/{namespace}/tables/{table}/plan/{plan_id}")), ("iceberg.namespace", .Str(req.r#namespace.clone())), ("iceberg.table", .Str(req.table.clone())), ("iceberg.plan_id", .Str(req.plan_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("namespace", distilled.to_value(req.r#namespace)), ("table", distilled.to_value(req.table)), ("plan_id", distilled.to_value(req.plan_id)), ("X-Iceberg-Access-Delegation", distilled.told(req.x_iceberg_access_delegation))], [], [], []) }
     match move distilled.execute(op, to, call, { f => fetch_planning_result_match(f) }, { res, mode => distilled.json_body<PlanningResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -382,6 +391,7 @@ pub fn fetch_scan_tasks(req: FetchScanTasksRequest) -> FetchScanTasksResponse
     headers.push(("Idempotency-Key", distilled.idempotency_key(req.idempotency_key)?))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "Iceberg.FetchScanTasks", method: "Catalog/FetchScanTasks", system: "iceberg-api", attributes: [("url.template", .Str("/namespaces/{namespace}/tables/{table}/tasks")), ("iceberg.namespace", .Str(req.r#namespace.clone())), ("iceberg.table", .Str(req.table.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("namespace", distilled.to_value(req.r#namespace)), ("table", distilled.to_value(req.table)), ("Idempotency-Key", distilled.told(req.idempotency_key))], [], [], []) }
     match move distilled.execute(op, to, call, { f => fetch_scan_tasks_match(f) }, { res, mode => distilled.json_body<FetchScanTasksResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -432,6 +442,7 @@ pub fn get_config(req: GetConfigRequest) -> CatalogConfig
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Iceberg.GetConfig", method: "Catalog/GetConfig", system: "iceberg-api", attributes: [("url.template", .Str("/config"))] })
+    if distilled.Telemetry.verbose() { op.tell([("warehouse", distilled.told(req.warehouse))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_config_match(f) }, { res, mode => distilled.json_body<CatalogConfig>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -464,6 +475,7 @@ pub fn list_functions(req: ListFunctionsRequest) -> ListFunctionsResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Iceberg.ListFunctions", method: "Catalog/ListFunctions", system: "iceberg-api", attributes: [("url.template", .Str("/namespaces/{namespace}/functions")), ("iceberg.namespace", .Str(req.r#namespace.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("namespace", distilled.to_value(req.r#namespace)), ("pageToken", distilled.told(req.page_token)), ("pageSize", distilled.told(req.page_size))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_functions_match(f) }, { res, mode => distilled.json_body<ListFunctionsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -536,6 +548,7 @@ pub fn list_namespaces(req: ListNamespacesRequest) -> ListNamespacesResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Iceberg.ListNamespaces", method: "Catalog/ListNamespaces", system: "iceberg-api", attributes: [("url.template", .Str("/namespaces"))] })
+    if distilled.Telemetry.verbose() { op.tell([("pageToken", distilled.told(req.page_token)), ("pageSize", distilled.told(req.page_size)), ("parent", distilled.told(req.parent))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_namespaces_match(f) }, { res, mode => distilled.json_body<ListNamespacesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -602,6 +615,7 @@ pub fn list_tables(req: ListTablesRequest) -> ListTablesResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Iceberg.ListTables", method: "Catalog/ListTables", system: "iceberg-api", attributes: [("url.template", .Str("/namespaces/{namespace}/tables")), ("iceberg.namespace", .Str(req.r#namespace.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("namespace", distilled.to_value(req.r#namespace)), ("pageToken", distilled.told(req.page_token)), ("pageSize", distilled.told(req.page_size))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_tables_match(f) }, { res, mode => distilled.json_body<ListTablesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -668,6 +682,7 @@ pub fn list_views(req: ListViewsRequest) -> ListTablesResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Iceberg.ListViews", method: "Catalog/ListViews", system: "iceberg-api", attributes: [("url.template", .Str("/namespaces/{namespace}/views")), ("iceberg.namespace", .Str(req.r#namespace.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("namespace", distilled.to_value(req.r#namespace)), ("pageToken", distilled.told(req.page_token)), ("pageSize", distilled.told(req.page_size))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_views_match(f) }, { res, mode => distilled.json_body<ListTablesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -736,6 +751,7 @@ pub fn load_credentials(req: LoadCredentialsRequest) -> LoadCredentialsResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Iceberg.LoadCredentials", method: "Catalog/LoadCredentials", system: "iceberg-api", attributes: [("url.template", .Str("/namespaces/{namespace}/tables/{table}/credentials")), ("iceberg.namespace", .Str(req.r#namespace.clone())), ("iceberg.table", .Str(req.table.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("namespace", distilled.to_value(req.r#namespace)), ("table", distilled.to_value(req.table)), ("planId", distilled.told(req.plan_id)), ("referenced-by", distilled.told(req.referenced_by))], [], [], []) }
     match move distilled.execute(op, to, call, { f => load_credentials_match(f) }, { res, mode => distilled.json_body<LoadCredentialsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -764,6 +780,7 @@ pub fn load_function(req: LoadFunctionRequest) -> LoadFunctionResult
     distilled.push_label(mut target, "function", req.function)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Iceberg.LoadFunction", method: "Catalog/LoadFunction", system: "iceberg-api", attributes: [("url.template", .Str("/namespaces/{namespace}/functions/{function}")), ("iceberg.namespace", .Str(req.r#namespace.clone())), ("iceberg.function", .Str(req.function.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("namespace", distilled.to_value(req.r#namespace)), ("function", distilled.to_value(req.function))], [], [], []) }
     match move distilled.execute(op, to, call, { f => load_function_match(f) }, { res, mode => distilled.json_body<LoadFunctionResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -790,6 +807,7 @@ pub fn load_namespace_metadata(req: LoadNamespaceMetadataRequest) -> GetNamespac
     distilled.push_label(mut target, "namespace", req.r#namespace)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Iceberg.LoadNamespaceMetadata", method: "Catalog/LoadNamespaceMetadata", system: "iceberg-api", attributes: [("url.template", .Str("/namespaces/{namespace}")), ("iceberg.namespace", .Str(req.r#namespace.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("namespace", distilled.to_value(req.r#namespace))], [], [], []) }
     match move distilled.execute(op, to, call, { f => load_namespace_metadata_match(f) }, { res, mode => distilled.json_body<GetNamespaceResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -846,6 +864,7 @@ pub fn load_table(req: LoadTableRequest) -> LoadTableResult
     }
     let call = distilled.Call { method: http.Method.Get, target, headers }
     let op = described(distilled.Operation { name: "Iceberg.LoadTable", method: "Catalog/LoadTable", system: "iceberg-api", attributes: [("url.template", .Str("/namespaces/{namespace}/tables/{table}")), ("iceberg.namespace", .Str(req.r#namespace.clone())), ("iceberg.table", .Str(req.table.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("namespace", distilled.to_value(req.r#namespace)), ("table", distilled.to_value(req.table)), ("snapshots", distilled.told(req.snapshots)), ("referenced-by", distilled.told(req.referenced_by)), ("X-Iceberg-Access-Delegation", distilled.told(req.x_iceberg_access_delegation)), ("If-None-Match", distilled.told(req.if_none_match))], [], [], []) }
     match move distilled.execute(op, to, call, { f => load_table_match(f) }, { res, mode => distilled.json_body<LoadTableResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -881,6 +900,7 @@ pub fn load_view(req: LoadViewRequest) -> LoadViewResult
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Iceberg.LoadView", method: "Catalog/LoadView", system: "iceberg-api", attributes: [("url.template", .Str("/namespaces/{namespace}/views/{view}")), ("iceberg.namespace", .Str(req.r#namespace.clone())), ("iceberg.view", .Str(req.r#view.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("namespace", distilled.to_value(req.r#namespace)), ("view", distilled.to_value(req.r#view)), ("referenced-by", distilled.told(req.referenced_by))], [], [], []) }
     match move distilled.execute(op, to, call, { f => load_view_match(f) }, { res, mode => distilled.json_body<LoadViewResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -899,6 +919,7 @@ pub fn namespace_exists(req: NamespaceExistsRequest) -> ()
     distilled.push_label(mut target, "namespace", req.r#namespace)?
     let call = distilled.Call { method: http.Method.Head, target }
     let op = described(distilled.Operation { name: "Iceberg.NamespaceExists", method: "Catalog/NamespaceExists", system: "iceberg-api", attributes: [("url.template", .Str("/namespaces/{namespace}")), ("iceberg.namespace", .Str(req.r#namespace.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("namespace", distilled.to_value(req.r#namespace))], [], [], []) }
     match move distilled.execute(op, to, call, { f => iceberg.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail iceberg.api_error(found.id, failure)
@@ -964,6 +985,7 @@ pub fn plan_table_scan(req: PlanTableScanRequest) -> PlanTableScanResult
     headers.push(("Idempotency-Key", distilled.idempotency_key(req.idempotency_key)?))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "Iceberg.PlanTableScan", method: "Catalog/PlanTableScan", system: "iceberg-api", attributes: [("url.template", .Str("/namespaces/{namespace}/tables/{table}/plan")), ("iceberg.namespace", .Str(req.r#namespace.clone())), ("iceberg.table", .Str(req.table.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("namespace", distilled.to_value(req.r#namespace)), ("table", distilled.to_value(req.table)), ("X-Iceberg-Access-Delegation", distilled.told(req.x_iceberg_access_delegation)), ("Idempotency-Key", distilled.told(req.idempotency_key))], [], [], []) }
     match move distilled.execute(op, to, call, { f => plan_table_scan_match(f) }, { res, mode => distilled.json_body<PlanTableScanResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1010,6 +1032,7 @@ pub fn register_table(req: RegisterTableRequest) -> LoadTableResult
     headers.push(("Idempotency-Key", distilled.idempotency_key(req.idempotency_key)?))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "Iceberg.RegisterTable", method: "Catalog/RegisterTable", system: "iceberg-api", attributes: [("url.template", .Str("/namespaces/{namespace}/register")), ("iceberg.namespace", .Str(req.r#namespace.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("namespace", distilled.to_value(req.r#namespace)), ("X-Iceberg-Access-Delegation", distilled.told(req.x_iceberg_access_delegation)), ("Idempotency-Key", distilled.told(req.idempotency_key))], [], [], []) }
     match move distilled.execute(op, to, call, { f => register_table_match(f) }, { res, mode => distilled.json_body<LoadTableResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1049,6 +1072,7 @@ pub fn register_view(req: RegisterViewRequest) -> LoadViewResult
     headers.push(("Idempotency-Key", distilled.idempotency_key(req.idempotency_key)?))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "Iceberg.RegisterView", method: "Catalog/RegisterView", system: "iceberg-api", attributes: [("url.template", .Str("/namespaces/{namespace}/register-view")), ("iceberg.namespace", .Str(req.r#namespace.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("namespace", distilled.to_value(req.r#namespace)), ("Idempotency-Key", distilled.told(req.idempotency_key))], [], [], []) }
     match move distilled.execute(op, to, call, { f => register_view_match(f) }, { res, mode => distilled.json_body<LoadViewResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1087,6 +1111,7 @@ pub fn rename_table(req: RenameTableRequest) -> ()
     headers.push(("Idempotency-Key", distilled.idempotency_key(req.idempotency_key)?))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "Iceberg.RenameTable", method: "Catalog/RenameTable", system: "iceberg-api", attributes: [("url.template", .Str("/tables/rename"))] })
+    if distilled.Telemetry.verbose() { op.tell([("Idempotency-Key", distilled.told(req.idempotency_key))], [], [], []) }
     match move distilled.execute(op, to, call, { f => rename_table_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1125,6 +1150,7 @@ pub fn rename_view(req: RenameViewRequest) -> ()
     headers.push(("Idempotency-Key", distilled.idempotency_key(req.idempotency_key)?))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "Iceberg.RenameView", method: "Catalog/RenameView", system: "iceberg-api", attributes: [("url.template", .Str("/views/rename"))] })
+    if distilled.Telemetry.verbose() { op.tell([("Idempotency-Key", distilled.told(req.idempotency_key))], [], [], []) }
     match move distilled.execute(op, to, call, { f => rename_view_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1167,6 +1193,7 @@ pub fn replace_view(req: ReplaceViewRequest) -> LoadViewResult
     headers.push(("Idempotency-Key", distilled.idempotency_key(req.idempotency_key)?))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "Iceberg.ReplaceView", method: "Catalog/ReplaceView", system: "iceberg-api", attributes: [("url.template", .Str("/namespaces/{namespace}/views/{view}")), ("iceberg.namespace", .Str(req.r#namespace.clone())), ("iceberg.view", .Str(req.r#view.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("namespace", distilled.to_value(req.r#namespace)), ("view", distilled.to_value(req.r#view)), ("Idempotency-Key", distilled.told(req.idempotency_key))], [], [], []) }
     match move distilled.execute(op, to, call, { f => replace_view_match(f) }, { res, mode => distilled.json_body<LoadViewResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1212,6 +1239,7 @@ pub fn report_metrics(req: ReportMetricsRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Iceberg.ReportMetrics", method: "Catalog/ReportMetrics", system: "iceberg-api", attributes: [("url.template", .Str("/namespaces/{namespace}/tables/{table}/metrics")), ("iceberg.namespace", .Str(req.r#namespace.clone())), ("iceberg.table", .Str(req.table.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("namespace", distilled.to_value(req.r#namespace)), ("table", distilled.to_value(req.table))], [], [], []) }
     match move distilled.execute(op, to, call, { f => report_metrics_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1245,6 +1273,7 @@ pub fn sign_request(req: SignRequestRequest) -> RemoteSignResult
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Iceberg.SignRequest", method: "Catalog/SignRequest", system: "iceberg-api", attributes: [("url.template", .Str("/namespaces/{namespace}/tables/{table}/sign")), ("iceberg.namespace", .Str(req.r#namespace.clone())), ("iceberg.table", .Str(req.table.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("namespace", distilled.to_value(req.r#namespace)), ("table", distilled.to_value(req.table))], [], [], []) }
     match move distilled.execute(op, to, call, { f => iceberg.api_match(f) }, { res, mode => distilled.json_body<RemoteSignResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail iceberg.api_error(found.id, failure)
@@ -1263,6 +1292,7 @@ pub fn table_exists(req: TableExistsRequest) -> ()
     distilled.push_label(mut target, "table", req.table)?
     let call = distilled.Call { method: http.Method.Head, target }
     let op = described(distilled.Operation { name: "Iceberg.TableExists", method: "Catalog/TableExists", system: "iceberg-api", attributes: [("url.template", .Str("/namespaces/{namespace}/tables/{table}")), ("iceberg.namespace", .Str(req.r#namespace.clone())), ("iceberg.table", .Str(req.table.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("namespace", distilled.to_value(req.r#namespace)), ("table", distilled.to_value(req.table))], [], [], []) }
     match move distilled.execute(op, to, call, { f => iceberg.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail iceberg.api_error(found.id, failure)
@@ -1295,6 +1325,7 @@ pub fn unregister_table(req: UnregisterTableRequest) -> UnregisterTableResult
     headers.push(("Idempotency-Key", distilled.idempotency_key(req.idempotency_key)?))
     let call = distilled.Call { method: http.Method.Post, target, headers }
     let op = described(distilled.Operation { name: "Iceberg.UnregisterTable", method: "Catalog/UnregisterTable", system: "iceberg-api", attributes: [("url.template", .Str("/namespaces/{namespace}/tables/{table}/unregister")), ("iceberg.namespace", .Str(req.r#namespace.clone())), ("iceberg.table", .Str(req.table.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("namespace", distilled.to_value(req.r#namespace)), ("table", distilled.to_value(req.table)), ("Idempotency-Key", distilled.told(req.idempotency_key))], [], [], []) }
     match move distilled.execute(op, to, call, { f => unregister_table_match(f) }, { res, mode => distilled.json_body<UnregisterTableResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1334,6 +1365,7 @@ pub fn update_properties(req: UpdatePropertiesRequest) -> UpdateNamespacePropert
     headers.push(("Idempotency-Key", distilled.idempotency_key(req.idempotency_key)?))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "Iceberg.UpdateProperties", method: "Catalog/UpdateProperties", system: "iceberg-api", attributes: [("url.template", .Str("/namespaces/{namespace}/properties")), ("iceberg.namespace", .Str(req.r#namespace.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("namespace", distilled.to_value(req.r#namespace)), ("Idempotency-Key", distilled.told(req.idempotency_key))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_properties_match(f) }, { res, mode => distilled.json_body<UpdateNamespacePropertiesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1387,6 +1419,7 @@ pub fn update_table(req: UpdateTableRequest) -> CommitTableResponse
     headers.push(("Idempotency-Key", distilled.idempotency_key(req.idempotency_key)?))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "Iceberg.UpdateTable", method: "Catalog/UpdateTable", system: "iceberg-api", attributes: [("url.template", .Str("/namespaces/{namespace}/tables/{table}")), ("iceberg.namespace", .Str(req.r#namespace.clone())), ("iceberg.table", .Str(req.table.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("namespace", distilled.to_value(req.r#namespace)), ("table", distilled.to_value(req.table)), ("Idempotency-Key", distilled.told(req.idempotency_key))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_table_match(f) }, { res, mode => distilled.json_body<CommitTableResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1410,6 +1443,7 @@ pub fn view_exists(req: ViewExistsRequest) -> ()
     distilled.push_label(mut target, "view", req.r#view)?
     let call = distilled.Call { method: http.Method.Head, target }
     let op = described(distilled.Operation { name: "Iceberg.ViewExists", method: "Catalog/ViewExists", system: "iceberg-api", attributes: [("url.template", .Str("/namespaces/{namespace}/views/{view}")), ("iceberg.namespace", .Str(req.r#namespace.clone())), ("iceberg.view", .Str(req.r#view.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("namespace", distilled.to_value(req.r#namespace)), ("view", distilled.to_value(req.r#view))], [], [], []) }
     match move distilled.execute(op, to, call, { f => iceberg.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail iceberg.api_error(found.id, failure)

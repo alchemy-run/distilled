@@ -25,6 +25,7 @@ pub fn create_property_definitions_usage_metrics(req: CreatePropertyDefinitionsU
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "PostHog.CreatePropertyDefinitionsUsageMetrics", method: "PropertyDefinitions/CreatePropertyDefinitionsUsageMetrics", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/property_definitions/usage_metrics/")), ("posthog.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { res, mode => distilled.json_body<PropertyUsageMetricsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -51,6 +52,7 @@ pub fn get_property_definition(req: GetPropertyDefinitionRequest) -> EnterpriseP
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "PostHog.GetPropertyDefinition", method: "PropertyDefinitions/GetPropertyDefinition", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/property_definitions/{id}/")), ("posthog.project_id", .Str(req.project_id.clone())), ("posthog.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("id", distilled.to_value(req.id)), ("include", distilled.told(req.include))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_property_definition_match(f) }, { res, mode => distilled.json_body<EnterprisePropertyDefinition>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -79,6 +81,7 @@ pub fn get_property_definitions_seen_together(req: GetPropertyDefinitionsSeenTog
     target.push("/property_definitions/seen_together/")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "PostHog.GetPropertyDefinitionsSeenTogether", method: "PropertyDefinitions/GetPropertyDefinitionsSeenTogether", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/property_definitions/seen_together/")), ("posthog.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_property_definitions_seen_together_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -159,6 +162,7 @@ pub fn list_property_definitions(req: ListPropertyDefinitionsRequest) -> Paginat
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "PostHog.ListPropertyDefinitions", method: "PropertyDefinitions/ListPropertyDefinitions", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/property_definitions/")), ("posthog.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("event_names", distilled.told(req.event_names)), ("exclude_core_properties", distilled.told(req.exclude_core_properties)), ("exclude_hidden", distilled.told(req.exclude_hidden)), ("exclude_restricted", distilled.told(req.exclude_restricted)), ("excluded_properties", distilled.told(req.excluded_properties)), ("filter_by_event_names", distilled.told(req.filter_by_event_names)), ("group_type_index", distilled.told(req.group_type_index)), ("include", distilled.told(req.include)), ("is_feature_flag", distilled.told(req.is_feature_flag)), ("is_numerical", distilled.told(req.is_numerical)), ("limit", distilled.told(req.limit)), ("offset", distilled.told(req.offset)), ("ordering", distilled.told(req.ordering)), ("properties", distilled.told(req.properties)), ("search", distilled.told(req.search)), ("tags", distilled.told(req.tags)), ("type", distilled.told(req.r#type)), ("verified", distilled.told(req.verified))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_property_definitions_match(f) }, { res, mode => distilled.json_body<PaginatedEnterprisePropertyDefinitionList>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -203,6 +207,7 @@ pub fn property_definitions_bulk_update_tags_create(req: PropertyDefinitionsBulk
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "PostHog.PropertyDefinitionsBulkUpdateTagsCreate", method: "PropertyDefinitions/PropertyDefinitionsBulkUpdateTagsCreate", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/property_definitions/bulk_update_tags/")), ("posthog.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => property_definitions_bulk_update_tags_create_match(f) }, { res, mode => distilled.json_body<BulkUpdateTagsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -231,6 +236,7 @@ pub fn property_definitions_destroy(req: PropertyDefinitionsDestroyRequest) -> (
     target.push("/")
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "PostHog.PropertyDefinitionsDestroy", method: "PropertyDefinitions/PropertyDefinitionsDestroy", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/property_definitions/{id}/")), ("posthog.project_id", .Str(req.project_id.clone())), ("posthog.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => property_definitions_destroy_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -269,6 +275,7 @@ pub fn update_property_definition(req: UpdatePropertyDefinitionRequest) -> Enter
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "PostHog.UpdatePropertyDefinition", method: "PropertyDefinitions/UpdatePropertyDefinition", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/property_definitions/{id}/")), ("posthog.project_id", .Str(req.project_id.clone())), ("posthog.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_property_definition_match(f) }, { res, mode => distilled.json_body<EnterprisePropertyDefinition>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -308,6 +315,7 @@ pub fn update_property_definitions_partial(req: UpdatePropertyDefinitionsPartial
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "PostHog.UpdatePropertyDefinitionsPartial", method: "PropertyDefinitions/UpdatePropertyDefinitionsPartial", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/property_definitions/{id}/")), ("posthog.project_id", .Str(req.project_id.clone())), ("posthog.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_property_definitions_partial_match(f) }, { res, mode => distilled.json_body<EnterprisePropertyDefinition>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

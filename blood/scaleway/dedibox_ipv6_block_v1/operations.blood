@@ -23,6 +23,7 @@ pub fn create_i_pv6_block(req: CreateIPv6BlockRequest) -> IPv6Block
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Scaleway.CreateIPv6Block", method: "DediboxIpv6BlockV1/CreateIPv6Block", system: "scaleway-api", attributes: [("url.template", .Str("/dedibox/v1/ipv6-block"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => scaleway.api_match(f) }, { res, mode => distilled.json_body<IPv6Block>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail scaleway.api_error(found.id, failure)
@@ -51,6 +52,7 @@ pub fn create_i_pv6_block_subnet(req: CreateIPv6BlockSubnetRequest) -> IPv6Block
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/dedibox/v1/ipv6-blocks/{block_id}/subnets"))]
     distilled.push_fact(mut facts, "scaleway.block_id", distilled.to_value(req.block_id), "", .Plain)
     let op = described(distilled.Operation { name: "Scaleway.CreateIPv6BlockSubnet", method: "DediboxIpv6BlockV1/CreateIPv6BlockSubnet", system: "scaleway-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("block_id", distilled.to_value(req.block_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => scaleway.api_match(f) }, { res, mode => distilled.json_body<IPv6Block>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail scaleway.api_error(found.id, failure)
@@ -69,6 +71,7 @@ pub fn delete_i_pv6_block(req: DeleteIPv6BlockRequest) -> ()
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/dedibox/v1/ipv6-blocks/{block_id}"))]
     distilled.push_fact(mut facts, "scaleway.block_id", distilled.to_value(req.block_id), "", .Plain)
     let op = described(distilled.Operation { name: "Scaleway.DeleteIPv6Block", method: "DediboxIpv6BlockV1/DeleteIPv6Block", system: "scaleway-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("block_id", distilled.to_value(req.block_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => scaleway.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail scaleway.api_error(found.id, failure)
@@ -88,6 +91,7 @@ pub fn get_i_pv6_block(req: GetIPv6BlockRequest) -> IPv6Block
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Scaleway.GetIPv6Block", method: "DediboxIpv6BlockV1/GetIPv6Block", system: "scaleway-api", attributes: [("url.template", .Str("/dedibox/v1/ipv6-block"))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.told(req.project_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => scaleway.api_match(f) }, { res, mode => distilled.json_body<IPv6Block>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail scaleway.api_error(found.id, failure)
@@ -108,6 +112,7 @@ pub fn get_i_pv6_block_quotas(req: GetIPv6BlockQuotasRequest) -> GetIPv6BlockQuo
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Scaleway.GetIPv6BlockQuotas", method: "DediboxIpv6BlockV1/GetIPv6BlockQuotas", system: "scaleway-api", attributes: [("url.template", .Str("/dedibox/v1/ipv6-block-quotas"))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.told(req.project_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => scaleway.api_match(f) }, { res, mode => distilled.json_body<GetIPv6BlockQuotasResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail scaleway.api_error(found.id, failure)
@@ -126,6 +131,7 @@ pub fn list_i_pv6_blocks(req: ListIPv6BlocksRequest) -> ListIPv6BlocksResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Scaleway.ListIPv6Blocks", method: "DediboxIpv6BlockV1/ListIPv6Blocks", system: "scaleway-api", attributes: [("url.template", .Str("/dedibox/v1/ipv6-blocks"))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.told(req.project_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => scaleway.api_match(f) }, { res, mode => distilled.json_body<ListIPv6BlocksResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail scaleway.api_error(found.id, failure)
@@ -146,6 +152,7 @@ pub fn list_i_pv6_block_subnets_available(req: ListIPv6BlockSubnetsAvailableRequ
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/dedibox/v1/ipv6-blocks/{block_id}/subnets"))]
     distilled.push_fact(mut facts, "scaleway.block_id", distilled.to_value(req.block_id), "", .Plain)
     let op = described(distilled.Operation { name: "Scaleway.ListIPv6BlockSubnetsAvailable", method: "DediboxIpv6BlockV1/ListIPv6BlockSubnetsAvailable", system: "scaleway-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("block_id", distilled.to_value(req.block_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => scaleway.api_match(f) }, { res, mode => distilled.json_body<ListIPv6BlockSubnetsAvailableResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail scaleway.api_error(found.id, failure)
@@ -171,6 +178,7 @@ pub fn update_i_pv6_block(req: UpdateIPv6BlockRequest) -> IPv6Block
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/dedibox/v1/ipv6-blocks/{block_id}"))]
     distilled.push_fact(mut facts, "scaleway.block_id", distilled.to_value(req.block_id), "", .Plain)
     let op = described(distilled.Operation { name: "Scaleway.UpdateIPv6Block", method: "DediboxIpv6BlockV1/UpdateIPv6Block", system: "scaleway-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("block_id", distilled.to_value(req.block_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => scaleway.api_match(f) }, { res, mode => distilled.json_body<IPv6Block>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail scaleway.api_error(found.id, failure)

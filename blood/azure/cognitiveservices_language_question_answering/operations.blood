@@ -36,6 +36,7 @@ pub fn get_question_answering_answers(req: GetQuestionAnsweringAnswersRequest) -
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "CognitiveservicesLanguageQuestionAnswering.GetQuestionAnsweringAnswers", method: "CognitiveservicesLanguageQuestionAnswering/GetQuestionAnsweringAnswers", system: "azure-api", attributes: [("url.template", .Str("/:query-knowledgebases"))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("projectName", distilled.to_value(req.project_name)), ("deploymentName", distilled.to_value(req.deployment_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<AnswersResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -63,6 +64,7 @@ pub fn get_question_answering_answers_from_text(req: GetQuestionAnsweringAnswers
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "CognitiveservicesLanguageQuestionAnswering.GetQuestionAnsweringAnswersFromText", method: "CognitiveservicesLanguageQuestionAnswering/GetQuestionAnsweringAnswersFromText", system: "azure-api", attributes: [("url.template", .Str("/:query-text"))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<AnswersFromTextResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)

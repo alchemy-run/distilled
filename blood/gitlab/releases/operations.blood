@@ -42,6 +42,7 @@ pub fn create_project_release(req: CreateProjectReleaseRequest) -> APIEntitiesRe
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Gitlab.CreateProjectRelease", method: "GitLabReleases/CreateProjectRelease", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/projects/{id}/releases")), ("gitlab.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => distilled.json_body<APIEntitiesRelease>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -70,6 +71,7 @@ pub fn create_project_release_assets_link(req: CreateProjectReleaseAssetsLinkReq
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Gitlab.CreateProjectReleaseAssetsLink", method: "GitLabReleases/CreateProjectReleaseAssetsLink", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/projects/{id}/releases/{tag_name}/assets/links")), ("gitlab.id", .Str(req.id.clone())), ("gitlab.tag_name", .Str(req.tag_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("tag_name", distilled.to_value(req.tag_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => distilled.json_body<APIEntitiesReleasesLink>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -93,6 +95,7 @@ pub fn create_project_release_evidence(req: CreateProjectReleaseEvidenceRequest)
     target.push("/evidence")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Gitlab.CreateProjectReleaseEvidence", method: "GitLabReleases/CreateProjectReleaseEvidence", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/projects/{id}/releases/{tag_name}/evidence")), ("gitlab.id", .Str(req.id.clone())), ("gitlab.tag_name", .Str(req.tag_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("tag_name", distilled.to_value(req.tag_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => distilled.json_body<APIEntitiesRelease>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -112,6 +115,7 @@ pub fn delete_project_release(req: DeleteProjectReleaseRequest) -> APIEntitiesRe
     distilled.push_label(mut target, "tag_name", req.tag_name)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Gitlab.DeleteProjectRelease", method: "GitLabReleases/DeleteProjectRelease", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/projects/{id}/releases/{tag_name}")), ("gitlab.id", .Str(req.id.clone())), ("gitlab.tag_name", .Str(req.tag_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("tag_name", distilled.to_value(req.tag_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => distilled.json_body<APIEntitiesRelease>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -133,6 +137,7 @@ pub fn delete_project_release_assets_link(req: DeleteProjectReleaseAssetsLinkReq
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/api/v4/projects/{id}/releases/{tag_name}/assets/links/{link_id}")), ("gitlab.id", .Str(req.id.clone())), ("gitlab.tag_name", .Str(req.tag_name.clone()))]
     distilled.set_fact(mut facts, "gitlab.link_id", .Int(req.link_id))
     let op = described(distilled.Operation { name: "Gitlab.DeleteProjectReleaseAssetsLink", method: "GitLabReleases/DeleteProjectReleaseAssetsLink", system: "gitlab-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("tag_name", distilled.to_value(req.tag_name)), ("link_id", distilled.to_value(req.link_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => distilled.json_body<APIEntitiesReleasesLink>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -165,6 +170,7 @@ priv fn get_group_releases_linked(req: GetGroupReleasesRequest) -> (Vec<APIEntit
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Gitlab.GetGroupReleases", method: "GitLabReleases/GetGroupReleases", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/groups/{id}/releases")), ("gitlab.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("sort", distilled.told(req.sort)), ("simple", distilled.told(req.simple)), ("page", distilled.told(req.page)), ("per_page", distilled.told(req.per_page))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => get_group_releases_link(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -226,6 +232,7 @@ pub fn get_project_release(req: GetProjectReleaseRequest) -> APIEntitiesRelease
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Gitlab.GetProjectRelease", method: "GitLabReleases/GetProjectRelease", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/projects/{id}/releases/{tag_name}")), ("gitlab.id", .Str(req.id.clone())), ("gitlab.tag_name", .Str(req.tag_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("tag_name", distilled.to_value(req.tag_name)), ("include_html_description", distilled.told(req.include_html_description))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => distilled.json_body<APIEntitiesRelease>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -247,6 +254,7 @@ pub fn get_project_release_assets_link(req: GetProjectReleaseAssetsLinkRequest) 
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/api/v4/projects/{id}/releases/{tag_name}/assets/links/{link_id}")), ("gitlab.id", .Str(req.id.clone())), ("gitlab.tag_name", .Str(req.tag_name.clone()))]
     distilled.set_fact(mut facts, "gitlab.link_id", .Int(req.link_id))
     let op = described(distilled.Operation { name: "Gitlab.GetProjectReleaseAssetsLink", method: "GitLabReleases/GetProjectReleaseAssetsLink", system: "gitlab-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("tag_name", distilled.to_value(req.tag_name)), ("link_id", distilled.to_value(req.link_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => distilled.json_body<APIEntitiesReleasesLink>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -275,6 +283,7 @@ priv fn get_project_release_assets_links_linked(req: GetProjectReleaseAssetsLink
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Gitlab.GetProjectReleaseAssetsLinks", method: "GitLabReleases/GetProjectReleaseAssetsLinks", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/projects/{id}/releases/{tag_name}/assets/links")), ("gitlab.id", .Str(req.id.clone())), ("gitlab.tag_name", .Str(req.tag_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("tag_name", distilled.to_value(req.tag_name)), ("page", distilled.told(req.page)), ("per_page", distilled.told(req.per_page))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => get_project_release_assets_links_link(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -337,6 +346,7 @@ pub fn get_project_release_download(req: GetProjectReleaseDownloadRequest) -> ()
     distilled.push_label(mut target, "direct_asset_path", req.direct_asset_path)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Gitlab.GetProjectReleaseDownload", method: "GitLabReleases/GetProjectReleaseDownload", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/projects/{id}/releases/{tag_name}/downloads/{direct_asset_path}")), ("gitlab.id", .Str(req.id.clone())), ("gitlab.tag_name", .Str(req.tag_name.clone())), ("gitlab.direct_asset_path", .Str(req.direct_asset_path.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("tag_name", distilled.to_value(req.tag_name)), ("direct_asset_path", distilled.to_value(req.direct_asset_path))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -378,6 +388,7 @@ priv fn get_project_releases_linked(req: GetProjectReleasesRequest) -> (Vec<APIE
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Gitlab.GetProjectReleases", method: "GitLabReleases/GetProjectReleases", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/projects/{id}/releases")), ("gitlab.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("page", distilled.told(req.page)), ("per_page", distilled.told(req.per_page)), ("order_by", distilled.told(req.order_by)), ("sort", distilled.told(req.sort)), ("include_html_description", distilled.told(req.include_html_description)), ("updated_before", distilled.told(req.updated_before)), ("updated_after", distilled.told(req.updated_after))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => get_project_releases_link(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -440,6 +451,7 @@ pub fn get_project_releases_permalink_latest(req: GetProjectReleasesPermalinkLat
     target.push("/releases/permalink/latest")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Gitlab.GetProjectReleasesPermalinkLatest", method: "GitLabReleases/GetProjectReleasesPermalinkLatest", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/projects/{id}/releases/permalink/latest")), ("gitlab.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -461,6 +473,7 @@ pub fn get_project_releases_permalink_latest_by_suffix_path(req: GetProjectRelea
     distilled.push_label(mut target, "suffix_path", req.suffix_path)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Gitlab.GetProjectReleasesPermalinkLatestBySuffixPath", method: "GitLabReleases/GetProjectReleasesPermalinkLatestBySuffixPath", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/projects/{id}/releases/permalink/latest/{suffix_path}")), ("gitlab.id", .Str(req.id.clone())), ("gitlab.suffix_path", .Str(req.suffix_path.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("suffix_path", distilled.to_value(req.suffix_path))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -493,6 +506,7 @@ pub fn put_project_release(req: PutProjectReleaseRequest) -> APIEntitiesRelease
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Gitlab.PutProjectRelease", method: "GitLabReleases/PutProjectRelease", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/projects/{id}/releases/{tag_name}")), ("gitlab.id", .Str(req.id.clone())), ("gitlab.tag_name", .Str(req.tag_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("tag_name", distilled.to_value(req.tag_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => distilled.json_body<APIEntitiesRelease>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -524,6 +538,7 @@ pub fn put_project_release_assets_link(req: PutProjectReleaseAssetsLinkRequest) 
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/api/v4/projects/{id}/releases/{tag_name}/assets/links/{link_id}")), ("gitlab.id", .Str(req.id.clone())), ("gitlab.tag_name", .Str(req.tag_name.clone()))]
     distilled.set_fact(mut facts, "gitlab.link_id", .Int(req.link_id))
     let op = described(distilled.Operation { name: "Gitlab.PutProjectReleaseAssetsLink", method: "GitLabReleases/PutProjectReleaseAssetsLink", system: "gitlab-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("tag_name", distilled.to_value(req.tag_name)), ("link_id", distilled.to_value(req.link_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => distilled.json_body<APIEntitiesReleasesLink>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)

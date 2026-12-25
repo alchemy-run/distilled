@@ -14,6 +14,7 @@ pub fn check_health_controller(req: CheckHealthControllerRequest) -> HealthContr
     let target: str = "/health/ready"
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Daytona.CheckHealthController", method: "Health/CheckHealthController", system: "daytona-api", attributes: [("url.template", .Str("/health/ready"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => daytona.api_match(f) }, { res, mode => distilled.json_body<HealthControllerCheck200Response>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail daytona.api_error(found.id, failure)
@@ -27,6 +28,7 @@ pub fn health_controller_live(req: HealthControllerLiveRequest) -> ()
     let target: str = "/health"
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Daytona.HealthControllerLive", method: "Health/HealthControllerLive", system: "daytona-api", attributes: [("url.template", .Str("/health"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => daytona.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail daytona.api_error(found.id, failure)

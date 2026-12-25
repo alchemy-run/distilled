@@ -24,6 +24,7 @@ pub fn create_authentication_method_configuration(req: CreateAuthenticationMetho
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "MicrosoftGraph.CreateAuthenticationMethodConfiguration", method: "AuthenticationMethodConfigurations/CreateAuthenticationMethodConfiguration", system: "microsoft-graph-api", attributes: [("url.template", .Str("/authenticationMethodConfigurations"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { res, mode => distilled.json_body<CreateAuthenticationMethodConfigurationResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -43,6 +44,7 @@ pub fn delete_authentication_method_configuration(req: DeleteAuthenticationMetho
     }
     let call = distilled.Call { method: http.Method.Delete, target, headers }
     let op = described(distilled.Operation { name: "MicrosoftGraph.DeleteAuthenticationMethodConfiguration", method: "AuthenticationMethodConfigurations/DeleteAuthenticationMethodConfiguration", system: "microsoft-graph-api", attributes: [("url.template", .Str("/authenticationMethodConfigurations/{authenticationMethodConfigurationId}")), ("microsoft_graph.authentication_method_configuration_id", .Str(req.authentication_method_configuration_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("authenticationMethodConfigurationId", distilled.to_value(req.authentication_method_configuration_id)), ("If-Match", distilled.told(req.if_match))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -68,6 +70,7 @@ pub fn get_authentication_method_configuration(req: GetAuthenticationMethodConfi
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "MicrosoftGraph.GetAuthenticationMethodConfiguration", method: "AuthenticationMethodConfigurations/GetAuthenticationMethodConfiguration", system: "microsoft-graph-api", attributes: [("url.template", .Str("/authenticationMethodConfigurations/{authenticationMethodConfigurationId}")), ("microsoft_graph.authentication_method_configuration_id", .Str(req.authentication_method_configuration_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("authenticationMethodConfigurationId", distilled.to_value(req.authentication_method_configuration_id)), ("$$select", distilled.told(req.select)), ("$$expand", distilled.told(req.expand))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { res, mode => distilled.json_body<GetAuthenticationMethodConfigurationResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -88,6 +91,7 @@ pub fn get_count(req: GetCountRequest) -> ()
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "MicrosoftGraph.GetCount", method: "AuthenticationMethodConfigurations/GetCount", system: "microsoft-graph-api", attributes: [("url.template", .Str("/authenticationMethodConfigurations/$$count"))] })
+    if distilled.Telemetry.verbose() { op.tell([("$$search", distilled.told(req.search)), ("$$filter", distilled.told(req.filter))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -133,6 +137,7 @@ pub fn list_authentication_method_configuration(req: ListAuthenticationMethodCon
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "")? }
     let op = described(distilled.Operation { name: "MicrosoftGraph.ListAuthenticationMethodConfiguration", method: "AuthenticationMethodConfigurations/ListAuthenticationMethodConfiguration", system: "microsoft-graph-api", attributes: [("url.template", .Str("/authenticationMethodConfigurations"))] })
+    if distilled.Telemetry.verbose() { op.tell([("$$top", distilled.told(req.top)), ("$$skip", distilled.told(req.skip)), ("$$search", distilled.told(req.search)), ("$$filter", distilled.told(req.filter)), ("$$count", distilled.told(req.count)), ("$$orderby", distilled.told(req.orderby)), ("$$select", distilled.told(req.select)), ("$$expand", distilled.told(req.expand)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { res, mode => distilled.json_body<ListAuthenticationMethodConfigurationResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -191,6 +196,7 @@ pub fn update_authentication_method_configuration(req: UpdateAuthenticationMetho
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "MicrosoftGraph.UpdateAuthenticationMethodConfiguration", method: "AuthenticationMethodConfigurations/UpdateAuthenticationMethodConfiguration", system: "microsoft-graph-api", attributes: [("url.template", .Str("/authenticationMethodConfigurations/{authenticationMethodConfigurationId}")), ("microsoft_graph.authentication_method_configuration_id", .Str(req.authentication_method_configuration_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("authenticationMethodConfigurationId", distilled.to_value(req.authentication_method_configuration_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { res, mode => distilled.json_body<UpdateAuthenticationMethodConfigurationResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)

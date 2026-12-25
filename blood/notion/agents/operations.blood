@@ -21,6 +21,7 @@ pub fn batch_agents(req: BatchAgentsRequest) -> BatchAgentsResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Notion.BatchAgents", method: "Agents/BatchAgents", system: "notion-api", attributes: [("url.template", .Str("/v1/agents/batch"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => notion.api_match(f) }, { res, mode => distilled.json_body<BatchAgentsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail notion.api_error(found.id, failure)
@@ -36,6 +37,7 @@ pub fn delete_agent(req: DeleteAgentRequest) -> DeleteAgentResponse
     distilled.push_label(mut target, "agent_id", req.agent_id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Notion.DeleteAgent", method: "Agents/DeleteAgent", system: "notion-api", attributes: [("url.template", .Str("/v1/agents/{agent_id}")), ("notion.agent_id", .Str(req.agent_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("agent_id", distilled.to_value(req.agent_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => notion.api_match(f) }, { res, mode => distilled.json_body<DeleteAgentResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail notion.api_error(found.id, failure)
@@ -54,6 +56,7 @@ pub fn get_agent(req: GetAgentRequest) -> AgentObjectResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Notion.GetAgent", method: "Agents/GetAgent", system: "notion-api", attributes: [("url.template", .Str("/v1/agents/{agent_id}")), ("notion.agent_id", .Str(req.agent_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("agent_id", distilled.to_value(req.agent_id)), ("verbose", distilled.told(req.verbose))], [], [], []) }
     match move distilled.execute(op, to, call, { f => notion.api_match(f) }, { res, mode => distilled.json_body<AgentObjectResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail notion.api_error(found.id, failure)
@@ -76,6 +79,7 @@ pub fn get_agent_insights(req: GetAgentInsightsRequest) -> GetAgentInsightsRespo
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Notion.GetAgentInsights", method: "Agents/GetAgentInsights", system: "notion-api", attributes: [("url.template", .Str("/v1/agents/{agent_id}/insights")), ("notion.agent_id", .Str(req.agent_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("agent_id", distilled.to_value(req.agent_id)), ("start_time", distilled.told(req.start_time)), ("end_time", distilled.told(req.end_time))], [], [], []) }
     match move distilled.execute(op, to, call, { f => notion.api_match(f) }, { res, mode => distilled.json_body<GetAgentInsightsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail notion.api_error(found.id, failure)
@@ -102,6 +106,7 @@ pub fn query_agents(req: QueryAgentsRequest) -> QueryAgentsResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Notion.QueryAgents", method: "Agents/QueryAgents", system: "notion-api", attributes: [("url.template", .Str("/v1/agents/query"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => notion.api_match(f) }, { res, mode => distilled.json_body<QueryAgentsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail notion.api_error(found.id, failure)
@@ -161,6 +166,7 @@ pub fn update_agent(req: UpdateAgentRequest) -> AgentObjectResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Notion.UpdateAgent", method: "Agents/UpdateAgent", system: "notion-api", attributes: [("url.template", .Str("/v1/agents/{agent_id}")), ("notion.agent_id", .Str(req.agent_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("agent_id", distilled.to_value(req.agent_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => notion.api_match(f) }, { res, mode => distilled.json_body<AgentObjectResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail notion.api_error(found.id, failure)
@@ -183,6 +189,7 @@ pub fn update_agent_credit_limit(req: UpdateAgentCreditLimitRequest) -> UpdateAg
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Notion.UpdateAgentCreditLimit", method: "Agents/UpdateAgentCreditLimit", system: "notion-api", attributes: [("url.template", .Str("/v1/agents/{agent_id}/credit_limit")), ("notion.agent_id", .Str(req.agent_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("agent_id", distilled.to_value(req.agent_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => notion.api_match(f) }, { res, mode => distilled.json_body<UpdateAgentCreditLimitResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail notion.api_error(found.id, failure)

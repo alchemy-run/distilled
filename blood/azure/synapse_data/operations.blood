@@ -29,6 +29,7 @@ pub fn create_role_assignment(req: CreateRoleAssignmentRequest) -> RoleAssignmen
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "SynapseData.CreateRoleAssignment", method: "SynapseData/CreateRoleAssignment", system: "azure-api", attributes: [("url.template", .Str("/roleAssignments/{roleAssignmentId}")), ("azure.role_assignment_id", .Str(req.role_assignment_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("roleAssignmentId", distilled.to_value(req.role_assignment_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<RoleAssignmentDetails>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -53,6 +54,7 @@ pub fn delete_artifact_for_db(req: DeleteArtifactForDBRequest) -> ()
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/databases/{databaseName}/{artifactType}s/{artifactName}")), ("azure.database_name", .Str(req.database_name.clone())), ("azure.artifact_name", .Str(req.artifact_name.clone()))]
     distilled.set_fact(mut facts, "azure.artifact_type", .Str(req.artifact_type.to_str()))
     let op = described(distilled.Operation { name: "SynapseData.DeleteArtifactForDB", method: "SynapseData/DeleteArtifactForDB", system: "azure-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("databaseName", distilled.to_value(req.database_name)), ("artifactType", distilled.to_value(req.artifact_type)), ("artifactName", distilled.to_value(req.artifact_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -79,6 +81,7 @@ pub fn delete_artifact_from_schema(req: DeleteArtifactFromSchemaRequest) -> ()
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/databases/{databaseName}/schemas/{schemaName}/{artifactType}s/{artifactName}")), ("azure.database_name", .Str(req.database_name.clone())), ("azure.schema_name", .Str(req.schema_name.clone())), ("azure.artifact_name", .Str(req.artifact_name.clone()))]
     distilled.set_fact(mut facts, "azure.artifact_type", .Str(req.artifact_type.to_str()))
     let op = described(distilled.Operation { name: "SynapseData.DeleteArtifactFromSchema", method: "SynapseData/DeleteArtifactFromSchema", system: "azure-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("databaseName", distilled.to_value(req.database_name)), ("schemaName", distilled.to_value(req.schema_name)), ("artifactType", distilled.to_value(req.artifact_type)), ("artifactName", distilled.to_value(req.artifact_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -97,6 +100,7 @@ pub fn delete_database(req: DeleteDatabaseRequest) -> ()
     distilled.push_query(mut target, "api-version", "2021-04-01")
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "SynapseData.DeleteDatabase", method: "SynapseData/DeleteDatabase", system: "azure-api", attributes: [("url.template", .Str("/databases/{databaseName}")), ("azure.database_name", .Str(req.database_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("databaseName", distilled.to_value(req.database_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -118,6 +122,7 @@ pub fn delete_role_assignment_by_id(req: DeleteRoleAssignmentByIdRequest) -> ()
     distilled.push_query(mut target, "api-version", "2020-12-01")
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "SynapseData.DeleteRoleAssignmentById", method: "SynapseData/DeleteRoleAssignmentById", system: "azure-api", attributes: [("url.template", .Str("/roleAssignments/{roleAssignmentId}")), ("azure.role_assignment_id", .Str(req.role_assignment_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("roleAssignmentId", distilled.to_value(req.role_assignment_id)), ("scope", distilled.told(req.r#scope))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -141,6 +146,7 @@ pub fn execute_change(req: ExecuteChangeRequest) -> SyMSAPIDDLResponses
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "SynapseData.ExecuteChange", method: "SynapseData/ExecuteChange", system: "azure-api", attributes: [("url.template", .Str("/databases/ExecuteChange"))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<SyMSAPIDDLResponses>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -165,6 +171,7 @@ pub fn execute_change_with_validation(req: ExecuteChangeWithValidationRequest) -
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "SynapseData.ExecuteChangeWithValidation", method: "SynapseData/ExecuteChangeWithValidation", system: "azure-api", attributes: [("url.template", .Str("/databases/ExecuteChangeWithValidation"))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("validationType", distilled.to_value(req.validation_type))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -189,6 +196,7 @@ pub fn get_artifact_from_db(req: GetArtifactFromDBRequest) -> MDEntity
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/databases/{databaseName}/{artifactType}s/{artifactName}")), ("azure.database_name", .Str(req.database_name.clone())), ("azure.artifact_name", .Str(req.artifact_name.clone()))]
     distilled.set_fact(mut facts, "azure.artifact_type", .Str(req.artifact_type.to_str()))
     let op = described(distilled.Operation { name: "SynapseData.GetArtifactFromDB", method: "SynapseData/GetArtifactFromDB", system: "azure-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("databaseName", distilled.to_value(req.database_name)), ("artifactType", distilled.to_value(req.artifact_type)), ("artifactName", distilled.to_value(req.artifact_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<MDEntity>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -215,6 +223,7 @@ pub fn get_artifact_from_schema(req: GetArtifactFromSchemaRequest) -> MDEntity
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/databases/{databaseName}/schemas/{schemaName}/{artifactType}s/{artifactName}")), ("azure.database_name", .Str(req.database_name.clone())), ("azure.schema_name", .Str(req.schema_name.clone())), ("azure.artifact_name", .Str(req.artifact_name.clone()))]
     distilled.set_fact(mut facts, "azure.artifact_type", .Str(req.artifact_type.to_str()))
     let op = described(distilled.Operation { name: "SynapseData.GetArtifactFromSchema", method: "SynapseData/GetArtifactFromSchema", system: "azure-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("databaseName", distilled.to_value(req.database_name)), ("schemaName", distilled.to_value(req.schema_name)), ("artifactType", distilled.to_value(req.artifact_type)), ("artifactName", distilled.to_value(req.artifact_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<MDEntity>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -233,6 +242,7 @@ pub fn get_database(req: GetDatabaseRequest) -> GetDatabaseResponse
     distilled.push_query(mut target, "api-version", "2021-04-01")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "SynapseData.GetDatabase", method: "SynapseData/GetDatabase", system: "azure-api", attributes: [("url.template", .Str("/databases/{databaseName}")), ("azure.database_name", .Str(req.database_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("databaseName", distilled.to_value(req.database_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<GetDatabaseResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -251,6 +261,7 @@ pub fn get_role_assignment_by_id(req: GetRoleAssignmentByIdRequest) -> RoleAssig
     distilled.push_query(mut target, "api-version", "2020-12-01")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "SynapseData.GetRoleAssignmentById", method: "SynapseData/GetRoleAssignmentById", system: "azure-api", attributes: [("url.template", .Str("/roleAssignments/{roleAssignmentId}")), ("azure.role_assignment_id", .Str(req.role_assignment_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("roleAssignmentId", distilled.to_value(req.role_assignment_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<RoleAssignmentDetails>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -269,6 +280,7 @@ pub fn get_sy_ms_operation_status(req: GetSyMSOperationStatusRequest) -> QueryAr
     distilled.push_query(mut target, "api-version", "2021-04-01")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "SynapseData.GetSyMSOperationStatus", method: "SynapseData/GetSyMSOperationStatus", system: "azure-api", attributes: [("url.template", .Str("/databases/operations/{operationId}")), ("azure.operation_id", .Str(req.operation_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("operationId", distilled.to_value(req.operation_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<QueryArtifactsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -298,6 +310,7 @@ pub fn list_artifacts(req: ListArtifactsRequest) -> QueryArtifactsResponse
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/databases/{databaseName}/{artifactType}s")), ("azure.database_name", .Str(req.database_name.clone()))]
     distilled.set_fact(mut facts, "azure.artifact_type", .Str(req.artifact_type.to_str()))
     let op = described(distilled.Operation { name: "SynapseData.ListArtifacts", method: "SynapseData/ListArtifacts", system: "azure-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("databaseName", distilled.to_value(req.database_name)), ("artifactType", distilled.to_value(req.artifact_type)), ("continuationToken", distilled.told(req.continuation_token)), ("maxPageSize", distilled.told(req.max_page_size))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<QueryArtifactsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -329,6 +342,7 @@ pub fn list_artifacts_in_schema_by_type(req: ListArtifactsInSchemaByTypeRequest)
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/databases/{databaseName}/schemas/{schemaName}/{artifactType}s")), ("azure.database_name", .Str(req.database_name.clone())), ("azure.schema_name", .Str(req.schema_name.clone()))]
     distilled.set_fact(mut facts, "azure.artifact_type", .Str(req.artifact_type.to_str()))
     let op = described(distilled.Operation { name: "SynapseData.ListArtifactsInSchemaByType", method: "SynapseData/ListArtifactsInSchemaByType", system: "azure-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("databaseName", distilled.to_value(req.database_name)), ("schemaName", distilled.to_value(req.schema_name)), ("artifactType", distilled.to_value(req.artifact_type)), ("continuationToken", distilled.told(req.continuation_token)), ("maxPageSize", distilled.told(req.max_page_size))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<QueryArtifactsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -352,6 +366,7 @@ pub fn list_databases(req: ListDatabasesRequest) -> QueryArtifactsResponse
     distilled.push_query(mut target, "api-version", "2021-04-01")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "SynapseData.ListDatabases", method: "SynapseData/ListDatabases", system: "azure-api", attributes: [("url.template", .Str("/databases"))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("continuationToken", distilled.told(req.continuation_token)), ("maxPageSize", distilled.told(req.max_page_size))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<QueryArtifactsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -382,6 +397,7 @@ pub fn list_partition_infos_for_schema_and_table(req: ListPartitionInfosForSchem
     distilled.push_query(mut target, "api-version", "2021-04-01")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "SynapseData.ListPartitionInfosForSchemaAndTable", method: "SynapseData/ListPartitionInfosForSchemaAndTable", system: "azure-api", attributes: [("url.template", .Str("/databases/{databaseName}/schemas/{schemaName}/tables/{tableName}/partitionInfos")), ("azure.database_name", .Str(req.database_name.clone())), ("azure.schema_name", .Str(req.schema_name.clone())), ("azure.table_name", .Str(req.table_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("databaseName", distilled.to_value(req.database_name)), ("schemaName", distilled.to_value(req.schema_name)), ("tableName", distilled.to_value(req.table_name)), ("continuationToken", distilled.told(req.continuation_token)), ("maxPageSize", distilled.told(req.max_page_size))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<QueryArtifactsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -412,6 +428,7 @@ pub fn list_partition_infos_for_schema_and_view(req: ListPartitionInfosForSchema
     distilled.push_query(mut target, "api-version", "2021-04-01")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "SynapseData.ListPartitionInfosForSchemaAndView", method: "SynapseData/ListPartitionInfosForSchemaAndView", system: "azure-api", attributes: [("url.template", .Str("/databases/{databaseName}/schemas/{schemaName}/views/{viewName}/partitionInfos")), ("azure.database_name", .Str(req.database_name.clone())), ("azure.schema_name", .Str(req.schema_name.clone())), ("azure.view_name", .Str(req.view_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("databaseName", distilled.to_value(req.database_name)), ("schemaName", distilled.to_value(req.schema_name)), ("viewName", distilled.to_value(req.view_name)), ("continuationToken", distilled.told(req.continuation_token)), ("maxPageSize", distilled.told(req.max_page_size))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<QueryArtifactsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -439,6 +456,7 @@ pub fn list_partition_infos_for_table(req: ListPartitionInfosForTableRequest) ->
     distilled.push_query(mut target, "api-version", "2021-04-01")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "SynapseData.ListPartitionInfosForTable", method: "SynapseData/ListPartitionInfosForTable", system: "azure-api", attributes: [("url.template", .Str("/databases/{databaseName}/tables/{tableName}/partitionInfos")), ("azure.database_name", .Str(req.database_name.clone())), ("azure.table_name", .Str(req.table_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("databaseName", distilled.to_value(req.database_name)), ("tableName", distilled.to_value(req.table_name)), ("continuationToken", distilled.told(req.continuation_token)), ("maxPageSize", distilled.told(req.max_page_size))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<QueryArtifactsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -466,6 +484,7 @@ pub fn list_partition_infos_for_view(req: ListPartitionInfosForViewRequest) -> Q
     distilled.push_query(mut target, "api-version", "2021-04-01")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "SynapseData.ListPartitionInfosForView", method: "SynapseData/ListPartitionInfosForView", system: "azure-api", attributes: [("url.template", .Str("/databases/{databaseName}/views/{viewName}/partitionInfos")), ("azure.database_name", .Str(req.database_name.clone())), ("azure.view_name", .Str(req.view_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("databaseName", distilled.to_value(req.database_name)), ("viewName", distilled.to_value(req.view_name)), ("continuationToken", distilled.told(req.continuation_token)), ("maxPageSize", distilled.told(req.max_page_size))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<QueryArtifactsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -493,6 +512,7 @@ pub fn list_role_assignments(req: ListRoleAssignmentsRequest) -> RoleAssignmentD
     distilled.push_query(mut target, "api-version", "2020-12-01")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "SynapseData.ListRoleAssignments", method: "SynapseData/ListRoleAssignments", system: "azure-api", attributes: [("url.template", .Str("/roleAssignments"))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("roleId", distilled.told(req.role_id)), ("principalId", distilled.told(req.principal_id)), ("scope", distilled.told(req.r#scope))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<RoleAssignmentDetailsListResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -531,6 +551,7 @@ pub fn put_artifact_in_db(req: PutArtifactInDBRequest) -> SyMSAPIDDLResponse
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/databases/{databaseName}/{artifactType}s/{artifactName}")), ("azure.database_name", .Str(req.database_name.clone())), ("azure.artifact_name", .Str(req.artifact_name.clone()))]
     distilled.set_fact(mut facts, "azure.artifact_type", .Str(req.artifact_type.to_str()))
     let op = described(distilled.Operation { name: "SynapseData.PutArtifactInDB", method: "SynapseData/PutArtifactInDB", system: "azure-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("databaseName", distilled.to_value(req.database_name)), ("artifactType", distilled.to_value(req.artifact_type)), ("artifactName", distilled.to_value(req.artifact_name)), ("continuationToken", distilled.told(req.continuation_token)), ("maxPageSize", distilled.told(req.max_page_size))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<SyMSAPIDDLResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -565,6 +586,7 @@ pub fn put_artifact_in_schema(req: PutArtifactInSchemaRequest) -> SyMSAPIDDLResp
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/databases/{databaseName}/schemas/{schemaName}/{artifactType}s/{artifactName}")), ("azure.database_name", .Str(req.database_name.clone())), ("azure.schema_name", .Str(req.schema_name.clone())), ("azure.artifact_name", .Str(req.artifact_name.clone()))]
     distilled.set_fact(mut facts, "azure.artifact_type", .Str(req.artifact_type.to_str()))
     let op = described(distilled.Operation { name: "SynapseData.PutArtifactInSchema", method: "SynapseData/PutArtifactInSchema", system: "azure-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("databaseName", distilled.to_value(req.database_name)), ("schemaName", distilled.to_value(req.schema_name)), ("artifactType", distilled.to_value(req.artifact_type)), ("artifactName", distilled.to_value(req.artifact_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<SyMSAPIDDLResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -591,6 +613,7 @@ pub fn put_database(req: PutDatabaseRequest) -> SyMSAPIDDLResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "SynapseData.PutDatabase", method: "SynapseData/PutDatabase", system: "azure-api", attributes: [("url.template", .Str("/databases/{databaseName}")), ("azure.database_name", .Str(req.database_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("databaseName", distilled.to_value(req.database_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<SyMSAPIDDLResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)

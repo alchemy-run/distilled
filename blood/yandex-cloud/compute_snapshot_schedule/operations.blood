@@ -29,6 +29,7 @@ pub fn create_snapshot_schedule(req: CreateSnapshotScheduleRequest) -> CreateSna
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "YandexCloud.CreateSnapshotSchedule", method: "SnapshotScheduleService/CreateSnapshotSchedule", system: "yandex-cloud-api", attributes: [("url.template", .Str("/compute/v1/snapshotSchedules"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<CreateSnapshotScheduleResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)
@@ -47,6 +48,7 @@ pub fn delete_snapshot_schedule(req: DeleteSnapshotScheduleRequest) -> DeleteSna
     distilled.push_label(mut target, "snapshotScheduleId", req.snapshot_schedule_id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "YandexCloud.DeleteSnapshotSchedule", method: "SnapshotScheduleService/DeleteSnapshotSchedule", system: "yandex-cloud-api", attributes: [("url.template", .Str("/compute/v1/snapshotSchedules/{snapshotScheduleId}")), ("yandex_cloud.snapshot_schedule_id", .Str(req.snapshot_schedule_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("snapshotScheduleId", distilled.to_value(req.snapshot_schedule_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<DeleteSnapshotScheduleResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)
@@ -66,6 +68,7 @@ pub fn disable_snapshot_schedule(req: DisableSnapshotScheduleRequest) -> Disable
     target.push(":disable")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "YandexCloud.DisableSnapshotSchedule", method: "SnapshotScheduleService/DisableSnapshotSchedule", system: "yandex-cloud-api", attributes: [("url.template", .Str("/compute/v1/snapshotSchedules/{snapshotScheduleId}:disable")), ("yandex_cloud.snapshot_schedule_id", .Str(req.snapshot_schedule_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("snapshotScheduleId", distilled.to_value(req.snapshot_schedule_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<DisableSnapshotScheduleResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)
@@ -84,6 +87,7 @@ pub fn enable_snapshot_schedule(req: EnableSnapshotScheduleRequest) -> EnableSna
     target.push(":enable")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "YandexCloud.EnableSnapshotSchedule", method: "SnapshotScheduleService/EnableSnapshotSchedule", system: "yandex-cloud-api", attributes: [("url.template", .Str("/compute/v1/snapshotSchedules/{snapshotScheduleId}:enable")), ("yandex_cloud.snapshot_schedule_id", .Str(req.snapshot_schedule_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("snapshotScheduleId", distilled.to_value(req.snapshot_schedule_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<EnableSnapshotScheduleResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)
@@ -100,6 +104,7 @@ pub fn get_snapshot_schedule(req: GetSnapshotScheduleRequest) -> GetSnapshotSche
     distilled.push_label(mut target, "snapshotScheduleId", req.snapshot_schedule_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "YandexCloud.GetSnapshotSchedule", method: "SnapshotScheduleService/GetSnapshotSchedule", system: "yandex-cloud-api", attributes: [("url.template", .Str("/compute/v1/snapshotSchedules/{snapshotScheduleId}")), ("yandex_cloud.snapshot_schedule_id", .Str(req.snapshot_schedule_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("snapshotScheduleId", distilled.to_value(req.snapshot_schedule_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<GetSnapshotScheduleResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)
@@ -122,6 +127,7 @@ pub fn list_access_bindings(req: ListAccessBindingsRequest) -> ListAccessBinding
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "YandexCloud.ListAccessBindings", method: "SnapshotScheduleService/ListAccessBindings", system: "yandex-cloud-api", attributes: [("url.template", .Str("/compute/v1/snapshotSchedules/{resourceId}:listAccessBindings")), ("yandex_cloud.resource_id", .Str(req.resource_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("resourceId", distilled.to_value(req.resource_id)), ("pageSize", distilled.told(req.page_size)), ("pageToken", distilled.told(req.page_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<ListAccessBindingsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)
@@ -178,6 +184,7 @@ pub fn list_disks(req: ListDisksRequest) -> ListDisksResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "YandexCloud.ListDisks", method: "SnapshotScheduleService/ListDisks", system: "yandex-cloud-api", attributes: [("url.template", .Str("/compute/v1/snapshotSchedules/{snapshotScheduleId}/disks")), ("yandex_cloud.snapshot_schedule_id", .Str(req.snapshot_schedule_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("snapshotScheduleId", distilled.to_value(req.snapshot_schedule_id)), ("pageSize", distilled.told(req.page_size)), ("pageToken", distilled.told(req.page_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<ListDisksResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)
@@ -234,6 +241,7 @@ pub fn list_operations(req: ListOperationsRequest) -> ListOperationsResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "YandexCloud.ListOperations", method: "SnapshotScheduleService/ListOperations", system: "yandex-cloud-api", attributes: [("url.template", .Str("/compute/v1/snapshotSchedules/{snapshotScheduleId}/operations")), ("yandex_cloud.snapshot_schedule_id", .Str(req.snapshot_schedule_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("snapshotScheduleId", distilled.to_value(req.snapshot_schedule_id)), ("pageSize", distilled.told(req.page_size)), ("pageToken", distilled.told(req.page_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<ListOperationsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)
@@ -290,6 +298,7 @@ pub fn list_snapshots(req: ListSnapshotsRequest) -> ListSnapshotsResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "YandexCloud.ListSnapshots", method: "SnapshotScheduleService/ListSnapshots", system: "yandex-cloud-api", attributes: [("url.template", .Str("/compute/v1/snapshotSchedules/{snapshotScheduleId}/snapshots")), ("yandex_cloud.snapshot_schedule_id", .Str(req.snapshot_schedule_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("snapshotScheduleId", distilled.to_value(req.snapshot_schedule_id)), ("pageSize", distilled.told(req.page_size)), ("pageToken", distilled.told(req.page_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<ListSnapshotsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)
@@ -353,6 +362,7 @@ pub fn list_snapshot_schedules(req: ListSnapshotSchedulesRequest) -> ListSnapsho
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "YandexCloud.ListSnapshotSchedules", method: "SnapshotScheduleService/ListSnapshotSchedules", system: "yandex-cloud-api", attributes: [("url.template", .Str("/compute/v1/snapshotSchedules"))] })
+    if distilled.Telemetry.verbose() { op.tell([("folderId", distilled.told(req.folder_id)), ("pageSize", distilled.told(req.page_size)), ("pageToken", distilled.told(req.page_token)), ("filter", distilled.told(req.filter)), ("orderBy", distilled.told(req.order_by))], [], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<ListSnapshotSchedulesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)
@@ -409,6 +419,7 @@ pub fn set_access_bindings(req: SetAccessBindingsRequest) -> SetAccessBindingsRe
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "YandexCloud.SetAccessBindings", method: "SnapshotScheduleService/SetAccessBindings", system: "yandex-cloud-api", attributes: [("url.template", .Str("/compute/v1/snapshotSchedules/{resourceId}:setAccessBindings")), ("yandex_cloud.resource_id", .Str(req.resource_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("resourceId", distilled.to_value(req.resource_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<SetAccessBindingsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)
@@ -431,6 +442,7 @@ pub fn update_access_bindings(req: UpdateAccessBindingsRequest) -> UpdateAccessB
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "YandexCloud.UpdateAccessBindings", method: "SnapshotScheduleService/UpdateAccessBindings", system: "yandex-cloud-api", attributes: [("url.template", .Str("/compute/v1/snapshotSchedules/{resourceId}:updateAccessBindings")), ("yandex_cloud.resource_id", .Str(req.resource_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("resourceId", distilled.to_value(req.resource_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<UpdateAccessBindingsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)
@@ -455,6 +467,7 @@ pub fn update_disks(req: UpdateDisksRequest) -> UpdateDisksResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "YandexCloud.UpdateDisks", method: "SnapshotScheduleService/UpdateDisks", system: "yandex-cloud-api", attributes: [("url.template", .Str("/compute/v1/snapshotSchedules/{snapshotScheduleId}:updateDisks")), ("yandex_cloud.snapshot_schedule_id", .Str(req.snapshot_schedule_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("snapshotScheduleId", distilled.to_value(req.snapshot_schedule_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<UpdateDisksResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)
@@ -484,6 +497,7 @@ pub fn update_snapshot_schedule(req: UpdateSnapshotScheduleRequest) -> UpdateSna
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "YandexCloud.UpdateSnapshotSchedule", method: "SnapshotScheduleService/UpdateSnapshotSchedule", system: "yandex-cloud-api", attributes: [("url.template", .Str("/compute/v1/snapshotSchedules/{snapshotScheduleId}")), ("yandex_cloud.snapshot_schedule_id", .Str(req.snapshot_schedule_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("snapshotScheduleId", distilled.to_value(req.snapshot_schedule_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<UpdateSnapshotScheduleResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)

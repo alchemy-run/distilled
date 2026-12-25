@@ -27,6 +27,7 @@ pub fn create_project_feature_flag(req: CreateProjectFeatureFlagRequest) -> APIE
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Gitlab.CreateProjectFeatureFlag", method: "GitLabFeatureFlags/CreateProjectFeatureFlag", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/projects/{id}/feature_flags")), ("gitlab.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => distilled.json_body<APIEntitiesFeatureFlag>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -54,6 +55,7 @@ pub fn create_project_feature_flags_user_list(req: CreateProjectFeatureFlagsUser
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Gitlab.CreateProjectFeatureFlagsUserList", method: "GitLabFeatureFlags/CreateProjectFeatureFlagsUserList", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/projects/{id}/feature_flags_user_lists")), ("gitlab.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => distilled.json_body<APIEntitiesFeatureFlagUserList>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -71,6 +73,7 @@ pub fn delete_project_feature_flag(req: DeleteProjectFeatureFlagRequest) -> APIE
     distilled.push_label(mut target, "feature_flag_name", req.feature_flag_name)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Gitlab.DeleteProjectFeatureFlag", method: "GitLabFeatureFlags/DeleteProjectFeatureFlag", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/projects/{id}/feature_flags/{feature_flag_name}")), ("gitlab.id", .Str(req.id.clone())), ("gitlab.feature_flag_name", .Str(req.feature_flag_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("feature_flag_name", distilled.to_value(req.feature_flag_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => distilled.json_body<APIEntitiesFeatureFlag>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -88,6 +91,7 @@ pub fn delete_project_feature_flags_user_list(req: DeleteProjectFeatureFlagsUser
     distilled.push_label(mut target, "iid", req.iid)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Gitlab.DeleteProjectFeatureFlagsUserList", method: "GitLabFeatureFlags/DeleteProjectFeatureFlagsUserList", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/projects/{id}/feature_flags_user_lists/{iid}")), ("gitlab.id", .Str(req.id.clone())), ("gitlab.iid", .Str(req.iid.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("iid", distilled.to_value(req.iid))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -105,6 +109,7 @@ pub fn get_project_feature_flag(req: GetProjectFeatureFlagRequest) -> APIEntitie
     distilled.push_label(mut target, "feature_flag_name", req.feature_flag_name)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Gitlab.GetProjectFeatureFlag", method: "GitLabFeatureFlags/GetProjectFeatureFlag", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/projects/{id}/feature_flags/{feature_flag_name}")), ("gitlab.id", .Str(req.id.clone())), ("gitlab.feature_flag_name", .Str(req.feature_flag_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("feature_flag_name", distilled.to_value(req.feature_flag_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => distilled.json_body<APIEntitiesFeatureFlag>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -134,6 +139,7 @@ priv fn get_project_feature_flags_linked(req: GetProjectFeatureFlagsRequest) -> 
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Gitlab.GetProjectFeatureFlags", method: "GitLabFeatureFlags/GetProjectFeatureFlags", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/projects/{id}/feature_flags")), ("gitlab.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("scope", distilled.told(req.r#scope)), ("page", distilled.told(req.page)), ("per_page", distilled.told(req.per_page))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => get_project_feature_flags_link(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -195,6 +201,7 @@ pub fn get_project_feature_flags_settings(req: GetProjectFeatureFlagsSettingsReq
     target.push("/feature_flags_settings")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Gitlab.GetProjectFeatureFlagsSettings", method: "GitLabFeatureFlags/GetProjectFeatureFlagsSettings", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/projects/{id}/feature_flags_settings")), ("gitlab.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => distilled.json_body<APIEntitiesFeatureFlagSettings>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -212,6 +219,7 @@ pub fn get_project_feature_flags_user_list(req: GetProjectFeatureFlagsUserListRe
     distilled.push_label(mut target, "iid", req.iid)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Gitlab.GetProjectFeatureFlagsUserList", method: "GitLabFeatureFlags/GetProjectFeatureFlagsUserList", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/projects/{id}/feature_flags_user_lists/{iid}")), ("gitlab.id", .Str(req.id.clone())), ("gitlab.iid", .Str(req.iid.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("iid", distilled.to_value(req.iid))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => distilled.json_body<APIEntitiesFeatureFlagUserList>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -241,6 +249,7 @@ priv fn get_project_feature_flags_user_lists_linked(req: GetProjectFeatureFlagsU
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Gitlab.GetProjectFeatureFlagsUserLists", method: "GitLabFeatureFlags/GetProjectFeatureFlagsUserLists", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/projects/{id}/feature_flags_user_lists")), ("gitlab.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("search", distilled.told(req.search)), ("page", distilled.told(req.page)), ("per_page", distilled.told(req.per_page))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => get_project_feature_flags_user_lists_link(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -309,6 +318,7 @@ pub fn put_project_feature_flag(req: PutProjectFeatureFlagRequest) -> APIEntitie
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Gitlab.PutProjectFeatureFlag", method: "GitLabFeatureFlags/PutProjectFeatureFlag", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/projects/{id}/feature_flags/{feature_flag_name}")), ("gitlab.id", .Str(req.id.clone())), ("gitlab.feature_flag_name", .Str(req.feature_flag_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("feature_flag_name", distilled.to_value(req.feature_flag_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => distilled.json_body<APIEntitiesFeatureFlag>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -335,6 +345,7 @@ pub fn put_project_feature_flags_settings(req: PutProjectFeatureFlagsSettingsReq
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Gitlab.PutProjectFeatureFlagsSettings", method: "GitLabFeatureFlags/PutProjectFeatureFlagsSettings", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/projects/{id}/feature_flags_settings")), ("gitlab.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => distilled.json_body<APIEntitiesFeatureFlagSettings>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -363,6 +374,7 @@ pub fn put_project_feature_flags_user_list(req: PutProjectFeatureFlagsUserListRe
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Gitlab.PutProjectFeatureFlagsUserList", method: "GitLabFeatureFlags/PutProjectFeatureFlagsUserList", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/projects/{id}/feature_flags_user_lists/{iid}")), ("gitlab.id", .Str(req.id.clone())), ("gitlab.iid", .Str(req.iid.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("iid", distilled.to_value(req.iid))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => distilled.json_body<APIEntitiesFeatureFlagUserList>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)

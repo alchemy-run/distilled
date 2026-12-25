@@ -33,6 +33,7 @@ pub fn create_dataset_snapshot(req: CreateDatasetSnapshotRequest) -> DatasetSnap
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Braintrust.CreateDatasetSnapshot", method: "DatasetSnapshots/CreateDatasetSnapshot", system: "braintrust-api", attributes: [("url.template", .Str("/v1/dataset_snapshot"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_dataset_snapshot_match(f) }, { res, mode => distilled.json_body<DatasetSnapshot>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -59,6 +60,7 @@ pub fn delete_dataset_snapshot(req: DeleteDatasetSnapshotRequest) -> DatasetSnap
     distilled.push_label(mut target, "dataset_snapshot_id", req.dataset_snapshot_id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Braintrust.DeleteDatasetSnapshot", method: "DatasetSnapshots/DeleteDatasetSnapshot", system: "braintrust-api", attributes: [("url.template", .Str("/v1/dataset_snapshot/{dataset_snapshot_id}")), ("braintrust.dataset_snapshot_id", .Str(req.dataset_snapshot_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("dataset_snapshot_id", distilled.to_value(req.dataset_snapshot_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_dataset_snapshot_match(f) }, { res, mode => distilled.json_body<DatasetSnapshot>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -103,6 +105,7 @@ pub fn get_dataset_snapshot(req: GetDatasetSnapshotRequest) -> GetDatasetSnapsho
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Braintrust.GetDatasetSnapshot", method: "DatasetSnapshots/GetDatasetSnapshot", system: "braintrust-api", attributes: [("url.template", .Str("/v1/dataset_snapshot"))] })
+    if distilled.Telemetry.verbose() { op.tell([("limit", distilled.told(req.limit)), ("starting_after", distilled.told(req.starting_after)), ("ending_before", distilled.told(req.ending_before)), ("ids", distilled.told(req.ids)), ("dataset_snapshot_name", distilled.told(req.dataset_snapshot_name)), ("org_name", distilled.told(req.org_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_dataset_snapshot_match(f) }, { res, mode => distilled.json_body<GetDatasetSnapshotResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -163,6 +166,7 @@ pub fn get_dataset_snapshot_by_dataset_snapshot_id(req: GetDatasetSnapshotByData
     distilled.push_label(mut target, "dataset_snapshot_id", req.dataset_snapshot_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Braintrust.GetDatasetSnapshotByDatasetSnapshotId", method: "DatasetSnapshots/GetDatasetSnapshotByDatasetSnapshotId", system: "braintrust-api", attributes: [("url.template", .Str("/v1/dataset_snapshot/{dataset_snapshot_id}")), ("braintrust.dataset_snapshot_id", .Str(req.dataset_snapshot_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("dataset_snapshot_id", distilled.to_value(req.dataset_snapshot_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_dataset_snapshot_by_dataset_snapshot_id_match(f) }, { res, mode => distilled.json_body<DatasetSnapshot>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -199,6 +203,7 @@ pub fn put_dataset_snapshot(req: PutDatasetSnapshotRequest) -> DatasetSnapshot
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Braintrust.PutDatasetSnapshot", method: "DatasetSnapshots/PutDatasetSnapshot", system: "braintrust-api", attributes: [("url.template", .Str("/v1/dataset_snapshot"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => put_dataset_snapshot_match(f) }, { res, mode => distilled.json_body<DatasetSnapshot>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -234,6 +239,7 @@ pub fn update_dataset_snapshot(req: UpdateDatasetSnapshotRequest) -> DatasetSnap
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Braintrust.UpdateDatasetSnapshot", method: "DatasetSnapshots/UpdateDatasetSnapshot", system: "braintrust-api", attributes: [("url.template", .Str("/v1/dataset_snapshot/{dataset_snapshot_id}")), ("braintrust.dataset_snapshot_id", .Str(req.dataset_snapshot_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("dataset_snapshot_id", distilled.to_value(req.dataset_snapshot_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_dataset_snapshot_match(f) }, { res, mode => distilled.json_body<DatasetSnapshot>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

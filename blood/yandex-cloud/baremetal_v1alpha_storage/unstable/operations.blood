@@ -21,6 +21,7 @@ pub fn batch_get_default(req: BatchGetDefaultRequest) -> BatchGetDefaultResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "YandexCloud.BatchGetDefault", method: "StorageService/BatchGetDefault", system: "yandex-cloud-api", attributes: [("url.template", .Str("/baremetal/v1alpha/storages/default:batchGet"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<BatchGetDefaultResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)
@@ -36,6 +37,7 @@ pub fn get_default(req: GetDefaultRequest) -> GetDefaultResponse
     distilled.push_label(mut target, "configurationId", req.configuration_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "YandexCloud.GetDefault", method: "StorageService/GetDefault", system: "yandex-cloud-api", attributes: [("url.template", .Str("/baremetal/v1alpha/storages/default/{configurationId}")), ("yandex_cloud.configuration_id", .Str(req.configuration_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("configurationId", distilled.to_value(req.configuration_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<GetDefaultResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)

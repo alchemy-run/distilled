@@ -18,6 +18,7 @@ pub fn get_web_analytics_content_autopilot_proposal(req: GetWebAnalyticsContentA
     target.push("/")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "PostHog.GetWebAnalyticsContentAutopilotProposal", method: "WebAnalyticsContentAutopilotProposals/GetWebAnalyticsContentAutopilotProposal", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/web_analytics_content_autopilot_proposals/{id}/")), ("posthog.project_id", .Str(req.project_id.clone())), ("posthog.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { res, mode => distilled.json_body<ContentAutopilotProposal>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -45,6 +46,7 @@ pub fn list_web_analytics_content_autopilot_proposals(req: ListWebAnalyticsConte
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "PostHog.ListWebAnalyticsContentAutopilotProposals", method: "WebAnalyticsContentAutopilotProposals/ListWebAnalyticsContentAutopilotProposals", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/web_analytics_content_autopilot_proposals/")), ("posthog.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("limit", distilled.told(req.limit)), ("offset", distilled.told(req.offset)), ("profile_id", distilled.told(req.profile_id)), ("run_id", distilled.told(req.run_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { res, mode => distilled.json_body<PaginatedContentAutopilotProposalListList>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)

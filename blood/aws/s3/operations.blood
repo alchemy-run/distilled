@@ -112,6 +112,7 @@ pub fn abort_multipart_upload(req: AbortMultipartUploadRequest) -> AbortMultipar
     }
     let call = distilled.Call { method: http.Method.Delete, target, headers, accept: "" }
     let op = described(distilled.Operation { name: "S3.AbortMultipartUpload", method: "S3/AbortMultipartUpload", system: "aws-api", attributes: [("url.template", .Str("/{Bucket}/{Key+}")), ("aws.s3.bucket", .Str(req.bucket.clone())), ("aws.s3.key", .Str(req.key.clone())), ("aws.s3.upload_id", .Str(req.upload_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("Bucket", distilled.to_value(req.bucket)), ("Key", distilled.to_value(req.key)), ("uploadId", distilled.to_value(req.upload_id)), ("x-amz-request-payer", distilled.told(req.request_payer)), ("x-amz-expected-bucket-owner", distilled.told(req.expected_bucket_owner)), ("x-amz-if-match-initiated-time", distilled.told(req.if_match_initiated_time))], [], [], [("x-amz-request-charged", "x-amz-request-charged"), ("x-amz-version-id", "x-amz-version-id")]) }
     match move distilled.execute(op, to, call, { f => abort_multipart_upload_match(f) }, { res, mode => abort_multipart_upload_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -325,6 +326,7 @@ pub fn complete_multipart_upload(req: CompleteMultipartUploadRequest) -> Complet
     headers.push(("Content-Type", "application/xml"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "S3.CompleteMultipartUpload", method: "S3/CompleteMultipartUpload", system: "aws-api", attributes: [("url.template", .Str("/{Bucket}/{Key+}")), ("aws.s3.bucket", .Str(req.bucket.clone())), ("aws.s3.key", .Str(req.key.clone())), ("aws.s3.upload_id", .Str(req.upload_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("Bucket", distilled.to_value(req.bucket)), ("Key", distilled.to_value(req.key)), ("uploadId", distilled.to_value(req.upload_id)), ("x-amz-checksum-crc32", distilled.told(req.checksum_crc32)), ("x-amz-checksum-crc32c", distilled.told(req.checksum_crc32_c)), ("x-amz-checksum-crc64nvme", distilled.told(req.checksum_crc64_nvme)), ("x-amz-checksum-sha1", distilled.told(req.checksum_sha1)), ("x-amz-checksum-sha256", distilled.told(req.checksum_sha256)), ("x-amz-checksum-sha512", distilled.told(req.checksum_sha512)), ("x-amz-checksum-md5", distilled.told(req.checksum_md5)), ("x-amz-checksum-xxhash64", distilled.told(req.checksum_xxhash64)), ("x-amz-checksum-xxhash3", distilled.told(req.checksum_xxhash3)), ("x-amz-checksum-xxhash128", distilled.told(req.checksum_xxhash128)), ("x-amz-checksum-type", distilled.told(req.checksum_type)), ("x-amz-mp-object-size", distilled.told(req.mpu_object_size)), ("x-amz-request-payer", distilled.told(req.request_payer)), ("x-amz-expected-bucket-owner", distilled.told(req.expected_bucket_owner)), ("If-Match", distilled.told(req.if_match)), ("If-None-Match", distilled.told(req.if_none_match)), ("x-amz-server-side-encryption-customer-algorithm", distilled.told(req.sse_customer_algorithm)), ("x-amz-server-side-encryption-customer-key", distilled.told_secret(req.sse_customer_key is .Some(_))), ("x-amz-server-side-encryption-customer-key-MD5", distilled.told(req.sse_customer_key_md5))], ["x-amz-server-side-encryption-customer-key"], ["x-amz-server-side-encryption-aws-kms-key-id"], [("x-amz-expiration", "x-amz-expiration"), ("x-amz-server-side-encryption", "x-amz-server-side-encryption"), ("x-amz-version-id", "x-amz-version-id"), ("x-amz-server-side-encryption-aws-kms-key-id", "x-amz-server-side-encryption-aws-kms-key-id"), ("x-amz-server-side-encryption-bucket-key-enabled", "x-amz-server-side-encryption-bucket-key-enabled"), ("x-amz-request-charged", "x-amz-request-charged")]) }
     match move distilled.execute(op, to, call, { f => complete_multipart_upload_match(f) }, { res, mode => complete_multipart_upload_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -640,6 +642,7 @@ pub fn copy_object(req: CopyObjectRequest) -> CopyObjectOutput
     }
     let call = distilled.Call { method: http.Method.Put, target, headers, accept: "" }
     let op = described(distilled.Operation { name: "S3.CopyObject", method: "S3/CopyObject", system: "aws-api", attributes: [("url.template", .Str("/{Bucket}/{Key+}")), ("aws.s3.bucket", .Str(req.bucket.clone())), ("aws.s3.copy_source", .Str(req.copy_source.clone())), ("aws.s3.key", .Str(req.key.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("x-amz-acl", distilled.told(req.acl)), ("Bucket", distilled.to_value(req.bucket)), ("Cache-Control", distilled.told(req.cache_control)), ("x-amz-checksum-algorithm", distilled.told(req.checksum_algorithm)), ("Content-Disposition", distilled.told(req.content_disposition)), ("Content-Encoding", distilled.told(req.content_encoding)), ("Content-Language", distilled.told(req.content_language)), ("Content-Type", distilled.told(req.content_type)), ("x-amz-copy-source", distilled.to_value(req.copy_source)), ("x-amz-copy-source-if-match", distilled.told(req.copy_source_if_match)), ("x-amz-copy-source-if-modified-since", distilled.told(req.copy_source_if_modified_since)), ("x-amz-copy-source-if-none-match", distilled.told(req.copy_source_if_none_match)), ("x-amz-copy-source-if-unmodified-since", distilled.told(req.copy_source_if_unmodified_since)), ("Expires", distilled.told(req.expires)), ("x-amz-grant-full-control", distilled.told(req.grant_full_control)), ("x-amz-grant-read", distilled.told(req.grant_read)), ("x-amz-grant-read-acp", distilled.told(req.grant_read_acp)), ("x-amz-grant-write-acp", distilled.told(req.grant_write_acp)), ("If-Match", distilled.told(req.if_match)), ("If-None-Match", distilled.told(req.if_none_match)), ("Key", distilled.to_value(req.key)), ("Metadata", distilled.told(req.metadata)), ("x-amz-metadata-directive", distilled.told(req.metadata_directive)), ("x-amz-tagging-directive", distilled.told(req.tagging_directive)), ("x-amz-object-annotation-directive", distilled.told(req.annotation_directive)), ("x-amz-server-side-encryption", distilled.told(req.server_side_encryption)), ("x-amz-storage-class", distilled.told(req.storage_class)), ("x-amz-website-redirect-location", distilled.told(req.website_redirect_location)), ("x-amz-server-side-encryption-customer-algorithm", distilled.told(req.sse_customer_algorithm)), ("x-amz-server-side-encryption-customer-key", distilled.told_secret(req.sse_customer_key is .Some(_))), ("x-amz-server-side-encryption-customer-key-MD5", distilled.told(req.sse_customer_key_md5)), ("x-amz-server-side-encryption-aws-kms-key-id", distilled.told_secret(req.ssekms_key_id is .Some(_))), ("x-amz-server-side-encryption-context", distilled.told_secret(req.ssekms_encryption_context is .Some(_))), ("x-amz-server-side-encryption-bucket-key-enabled", distilled.told(req.bucket_key_enabled)), ("x-amz-copy-source-server-side-encryption-customer-algorithm", distilled.told(req.copy_source_sse_customer_algorithm)), ("x-amz-copy-source-server-side-encryption-customer-key", distilled.told_secret(req.copy_source_sse_customer_key is .Some(_))), ("x-amz-copy-source-server-side-encryption-customer-key-MD5", distilled.told(req.copy_source_sse_customer_key_md5)), ("x-amz-request-payer", distilled.told(req.request_payer)), ("x-amz-tagging", distilled.told(req.tagging)), ("x-amz-object-lock-mode", distilled.told(req.object_lock_mode)), ("x-amz-object-lock-retain-until-date", distilled.told(req.object_lock_retain_until_date)), ("x-amz-object-lock-legal-hold", distilled.told(req.object_lock_legal_hold_status)), ("x-amz-object-lock-event-hold", distilled.told(req.object_lock_event_hold)), ("x-amz-object-lock-event-hold-duration-days", distilled.told(req.object_lock_event_hold_duration_days)), ("x-amz-object-lock-event-hold-duration-years", distilled.told(req.object_lock_event_hold_duration_years)), ("x-amz-expected-bucket-owner", distilled.told(req.expected_bucket_owner)), ("x-amz-source-expected-bucket-owner", distilled.told(req.expected_source_bucket_owner))], ["x-amz-copy-source-server-side-encryption-customer-key", "x-amz-server-side-encryption-aws-kms-key-id", "x-amz-server-side-encryption-context", "x-amz-server-side-encryption-customer-key"], ["x-amz-server-side-encryption-aws-kms-key-id", "x-amz-server-side-encryption-context"], [("x-amz-expiration", "x-amz-expiration"), ("x-amz-copy-source-version-id", "x-amz-copy-source-version-id"), ("x-amz-version-id", "x-amz-version-id"), ("x-amz-server-side-encryption", "x-amz-server-side-encryption"), ("x-amz-server-side-encryption-customer-algorithm", "x-amz-server-side-encryption-customer-algorithm"), ("x-amz-server-side-encryption-customer-key-MD5", "x-amz-server-side-encryption-customer-key-md5"), ("x-amz-server-side-encryption-aws-kms-key-id", "x-amz-server-side-encryption-aws-kms-key-id"), ("x-amz-server-side-encryption-context", "x-amz-server-side-encryption-context"), ("x-amz-server-side-encryption-bucket-key-enabled", "x-amz-server-side-encryption-bucket-key-enabled"), ("x-amz-request-charged", "x-amz-request-charged")]) }
     match move distilled.execute(op, to, call, { f => copy_object_match(f) }, { res, mode => copy_object_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -832,6 +835,7 @@ pub fn create_bucket(req: CreateBucketRequest) -> CreateBucketOutput
     headers.push(("Content-Type", "application/xml"))
     let call = distilled.Call { method: http.Method.Put, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "S3.CreateBucket", method: "S3/CreateBucket", system: "aws-api", attributes: [("url.template", .Str("/{Bucket}")), ("aws.s3.bucket", .Str(req.bucket.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("x-amz-acl", distilled.told(req.acl)), ("Bucket", distilled.to_value(req.bucket)), ("x-amz-grant-full-control", distilled.told(req.grant_full_control)), ("x-amz-grant-read", distilled.told(req.grant_read)), ("x-amz-grant-read-acp", distilled.told(req.grant_read_acp)), ("x-amz-grant-write", distilled.told(req.grant_write)), ("x-amz-grant-write-acp", distilled.told(req.grant_write_acp)), ("x-amz-bucket-object-lock-enabled", distilled.told(req.object_lock_enabled_for_bucket)), ("x-amz-object-ownership", distilled.told(req.object_ownership)), ("x-amz-bucket-namespace", distilled.told(req.bucket_namespace))], [], [], [("Location", "location"), ("x-amz-bucket-arn", "x-amz-bucket-arn")]) }
     match move distilled.execute(op, to, call, { f => create_bucket_match(f) }, { res, mode => create_bucket_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -937,6 +941,7 @@ pub fn create_bucket_metadata_configuration(req: CreateBucketMetadataConfigurati
     distilled.push_checksum(mut headers, content, true)
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "S3.CreateBucketMetadataConfiguration", method: "S3/CreateBucketMetadataConfiguration", system: "aws-api", attributes: [("url.template", .Str("/{Bucket}")), ("aws.s3.bucket", .Str(req.bucket.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("Bucket", distilled.to_value(req.bucket)), ("Content-MD5", distilled.told(req.content_md5)), ("x-amz-sdk-checksum-algorithm", distilled.told(req.checksum_algorithm)), ("x-amz-expected-bucket-owner", distilled.told(req.expected_bucket_owner))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_bucket_metadata_configuration_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1021,6 +1026,7 @@ pub fn create_bucket_metadata_table_configuration(req: CreateBucketMetadataTable
     distilled.push_checksum(mut headers, content, true)
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "S3.CreateBucketMetadataTableConfiguration", method: "S3/CreateBucketMetadataTableConfiguration", system: "aws-api", attributes: [("url.template", .Str("/{Bucket}")), ("aws.s3.bucket", .Str(req.bucket.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("Bucket", distilled.to_value(req.bucket)), ("Content-MD5", distilled.told(req.content_md5)), ("x-amz-sdk-checksum-algorithm", distilled.told(req.checksum_algorithm)), ("x-amz-expected-bucket-owner", distilled.told(req.expected_bucket_owner))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_bucket_metadata_table_configuration_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1365,6 +1371,7 @@ pub fn create_multipart_upload(req: CreateMultipartUploadRequest) -> CreateMulti
     }
     let call = distilled.Call { method: http.Method.Post, target, headers, accept: "" }
     let op = described(distilled.Operation { name: "S3.CreateMultipartUpload", method: "S3/CreateMultipartUpload", system: "aws-api", attributes: [("url.template", .Str("/{Bucket}/{Key+}")), ("aws.s3.bucket", .Str(req.bucket.clone())), ("aws.s3.key", .Str(req.key.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("x-amz-acl", distilled.told(req.acl)), ("Bucket", distilled.to_value(req.bucket)), ("Cache-Control", distilled.told(req.cache_control)), ("Content-Disposition", distilled.told(req.content_disposition)), ("Content-Encoding", distilled.told(req.content_encoding)), ("Content-Language", distilled.told(req.content_language)), ("Content-Type", distilled.told(req.content_type)), ("Expires", distilled.told(req.expires)), ("x-amz-grant-full-control", distilled.told(req.grant_full_control)), ("x-amz-grant-read", distilled.told(req.grant_read)), ("x-amz-grant-read-acp", distilled.told(req.grant_read_acp)), ("x-amz-grant-write-acp", distilled.told(req.grant_write_acp)), ("Key", distilled.to_value(req.key)), ("Metadata", distilled.told(req.metadata)), ("x-amz-server-side-encryption", distilled.told(req.server_side_encryption)), ("x-amz-storage-class", distilled.told(req.storage_class)), ("x-amz-website-redirect-location", distilled.told(req.website_redirect_location)), ("x-amz-server-side-encryption-customer-algorithm", distilled.told(req.sse_customer_algorithm)), ("x-amz-server-side-encryption-customer-key", distilled.told_secret(req.sse_customer_key is .Some(_))), ("x-amz-server-side-encryption-customer-key-MD5", distilled.told(req.sse_customer_key_md5)), ("x-amz-server-side-encryption-aws-kms-key-id", distilled.told_secret(req.ssekms_key_id is .Some(_))), ("x-amz-server-side-encryption-context", distilled.told_secret(req.ssekms_encryption_context is .Some(_))), ("x-amz-server-side-encryption-bucket-key-enabled", distilled.told(req.bucket_key_enabled)), ("x-amz-request-payer", distilled.told(req.request_payer)), ("x-amz-tagging", distilled.told(req.tagging)), ("x-amz-object-lock-mode", distilled.told(req.object_lock_mode)), ("x-amz-object-lock-retain-until-date", distilled.told(req.object_lock_retain_until_date)), ("x-amz-object-lock-legal-hold", distilled.told(req.object_lock_legal_hold_status)), ("x-amz-object-lock-event-hold", distilled.told(req.object_lock_event_hold)), ("x-amz-object-lock-event-hold-duration-days", distilled.told(req.object_lock_event_hold_duration_days)), ("x-amz-object-lock-event-hold-duration-years", distilled.told(req.object_lock_event_hold_duration_years)), ("x-amz-expected-bucket-owner", distilled.told(req.expected_bucket_owner)), ("x-amz-checksum-algorithm", distilled.told(req.checksum_algorithm)), ("x-amz-checksum-type", distilled.told(req.checksum_type))], ["x-amz-server-side-encryption-aws-kms-key-id", "x-amz-server-side-encryption-context", "x-amz-server-side-encryption-customer-key"], ["x-amz-server-side-encryption-aws-kms-key-id", "x-amz-server-side-encryption-context"], [("x-amz-abort-date", "x-amz-abort-date"), ("x-amz-abort-rule-id", "x-amz-abort-rule-id"), ("x-amz-server-side-encryption", "x-amz-server-side-encryption"), ("x-amz-server-side-encryption-customer-algorithm", "x-amz-server-side-encryption-customer-algorithm"), ("x-amz-server-side-encryption-customer-key-MD5", "x-amz-server-side-encryption-customer-key-md5"), ("x-amz-server-side-encryption-aws-kms-key-id", "x-amz-server-side-encryption-aws-kms-key-id"), ("x-amz-server-side-encryption-context", "x-amz-server-side-encryption-context"), ("x-amz-server-side-encryption-bucket-key-enabled", "x-amz-server-side-encryption-bucket-key-enabled"), ("x-amz-request-charged", "x-amz-request-charged"), ("x-amz-checksum-algorithm", "x-amz-checksum-algorithm"), ("x-amz-checksum-type", "x-amz-checksum-type"), ("x-amz-version-id", "x-amz-version-id")]) }
     match move distilled.execute(op, to, call, { f => create_multipart_upload_match(f) }, { res, mode => create_multipart_upload_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1548,6 +1555,7 @@ pub fn create_session(req: CreateSessionRequest) -> CreateSessionOutput
     }
     let call = distilled.Call { method: http.Method.Get, target, headers, accept: "" }
     let op = described(distilled.Operation { name: "S3.CreateSession", method: "S3/CreateSession", system: "aws-api", attributes: [("url.template", .Str("/{Bucket}")), ("aws.s3.bucket", .Str(req.bucket.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("x-amz-create-session-mode", distilled.told(req.session_mode)), ("Bucket", distilled.to_value(req.bucket)), ("x-amz-server-side-encryption", distilled.told(req.server_side_encryption)), ("x-amz-server-side-encryption-aws-kms-key-id", distilled.told_secret(req.ssekms_key_id is .Some(_))), ("x-amz-server-side-encryption-context", distilled.told_secret(req.ssekms_encryption_context is .Some(_))), ("x-amz-server-side-encryption-bucket-key-enabled", distilled.told(req.bucket_key_enabled))], ["x-amz-server-side-encryption-aws-kms-key-id", "x-amz-server-side-encryption-context"], ["SecretAccessKey", "SessionToken", "x-amz-server-side-encryption-aws-kms-key-id", "x-amz-server-side-encryption-context"], [("x-amz-server-side-encryption", "x-amz-server-side-encryption"), ("x-amz-server-side-encryption-aws-kms-key-id", "x-amz-server-side-encryption-aws-kms-key-id"), ("x-amz-server-side-encryption-context", "x-amz-server-side-encryption-context"), ("x-amz-server-side-encryption-bucket-key-enabled", "x-amz-server-side-encryption-bucket-key-enabled")]) }
     match move distilled.execute(op, to, call, { f => create_session_match(f) }, { res, mode => create_session_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1621,6 +1629,7 @@ pub fn delete_bucket(req: DeleteBucketRequest) -> ()
     }
     let call = distilled.Call { method: http.Method.Delete, target, headers, accept: "" }
     let op = described(distilled.Operation { name: "S3.DeleteBucket", method: "S3/DeleteBucket", system: "aws-api", attributes: [("url.template", .Str("/{Bucket}")), ("aws.s3.bucket", .Str(req.bucket.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("Bucket", distilled.to_value(req.bucket)), ("x-amz-expected-bucket-owner", distilled.told(req.expected_bucket_owner))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_bucket_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1687,6 +1696,7 @@ pub fn delete_bucket_analytics_configuration(req: DeleteBucketAnalyticsConfigura
     }
     let call = distilled.Call { method: http.Method.Delete, target, headers, accept: "" }
     let op = described(distilled.Operation { name: "S3.DeleteBucketAnalyticsConfiguration", method: "S3/DeleteBucketAnalyticsConfiguration", system: "aws-api", attributes: [("url.template", .Str("/{Bucket}")), ("aws.s3.bucket", .Str(req.bucket.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("Bucket", distilled.to_value(req.bucket)), ("id", distilled.to_value(req.id)), ("x-amz-expected-bucket-owner", distilled.told(req.expected_bucket_owner))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_bucket_analytics_configuration_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1741,6 +1751,7 @@ pub fn delete_bucket_cors(req: DeleteBucketCorsRequest) -> ()
     }
     let call = distilled.Call { method: http.Method.Delete, target, headers, accept: "" }
     let op = described(distilled.Operation { name: "S3.DeleteBucketCors", method: "S3/DeleteBucketCors", system: "aws-api", attributes: [("url.template", .Str("/{Bucket}")), ("aws.s3.bucket", .Str(req.bucket.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("Bucket", distilled.to_value(req.bucket)), ("x-amz-expected-bucket-owner", distilled.told(req.expected_bucket_owner))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_bucket_cors_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1816,6 +1827,7 @@ pub fn delete_bucket_encryption(req: DeleteBucketEncryptionRequest) -> ()
     }
     let call = distilled.Call { method: http.Method.Delete, target, headers, accept: "" }
     let op = described(distilled.Operation { name: "S3.DeleteBucketEncryption", method: "S3/DeleteBucketEncryption", system: "aws-api", attributes: [("url.template", .Str("/{Bucket}")), ("aws.s3.bucket", .Str(req.bucket.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("Bucket", distilled.to_value(req.bucket)), ("x-amz-expected-bucket-owner", distilled.told(req.expected_bucket_owner))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_bucket_encryption_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1881,6 +1893,7 @@ pub fn delete_bucket_intelligent_tiering_configuration(req: DeleteBucketIntellig
     }
     let call = distilled.Call { method: http.Method.Delete, target, headers, accept: "" }
     let op = described(distilled.Operation { name: "S3.DeleteBucketIntelligentTieringConfiguration", method: "S3/DeleteBucketIntelligentTieringConfiguration", system: "aws-api", attributes: [("url.template", .Str("/{Bucket}")), ("aws.s3.bucket", .Str(req.bucket.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("Bucket", distilled.to_value(req.bucket)), ("id", distilled.to_value(req.id)), ("x-amz-expected-bucket-owner", distilled.told(req.expected_bucket_owner))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_bucket_intelligent_tiering_configuration_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1968,6 +1981,7 @@ pub fn delete_bucket_inventory_configuration(req: DeleteBucketInventoryConfigura
     }
     let call = distilled.Call { method: http.Method.Delete, target, headers, accept: "" }
     let op = described(distilled.Operation { name: "S3.DeleteBucketInventoryConfiguration", method: "S3/DeleteBucketInventoryConfiguration", system: "aws-api", attributes: [("url.template", .Str("/{Bucket}")), ("aws.s3.bucket", .Str(req.bucket.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("Bucket", distilled.to_value(req.bucket)), ("id", distilled.to_value(req.id)), ("x-amz-expected-bucket-owner", distilled.told(req.expected_bucket_owner))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_bucket_inventory_configuration_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2050,6 +2064,7 @@ pub fn delete_bucket_lifecycle(req: DeleteBucketLifecycleRequest) -> ()
     }
     let call = distilled.Call { method: http.Method.Delete, target, headers, accept: "" }
     let op = described(distilled.Operation { name: "S3.DeleteBucketLifecycle", method: "S3/DeleteBucketLifecycle", system: "aws-api", attributes: [("url.template", .Str("/{Bucket}")), ("aws.s3.bucket", .Str(req.bucket.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("Bucket", distilled.to_value(req.bucket)), ("x-amz-expected-bucket-owner", distilled.told(req.expected_bucket_owner))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_bucket_lifecycle_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2115,6 +2130,7 @@ pub fn delete_bucket_metadata_configuration(req: DeleteBucketMetadataConfigurati
     }
     let call = distilled.Call { method: http.Method.Delete, target, headers, accept: "" }
     let op = described(distilled.Operation { name: "S3.DeleteBucketMetadataConfiguration", method: "S3/DeleteBucketMetadataConfiguration", system: "aws-api", attributes: [("url.template", .Str("/{Bucket}")), ("aws.s3.bucket", .Str(req.bucket.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("Bucket", distilled.to_value(req.bucket)), ("x-amz-expected-bucket-owner", distilled.told(req.expected_bucket_owner))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_bucket_metadata_configuration_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2186,6 +2202,7 @@ pub fn delete_bucket_metadata_table_configuration(req: DeleteBucketMetadataTable
     }
     let call = distilled.Call { method: http.Method.Delete, target, headers, accept: "" }
     let op = described(distilled.Operation { name: "S3.DeleteBucketMetadataTableConfiguration", method: "S3/DeleteBucketMetadataTableConfiguration", system: "aws-api", attributes: [("url.template", .Str("/{Bucket}")), ("aws.s3.bucket", .Str(req.bucket.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("Bucket", distilled.to_value(req.bucket)), ("x-amz-expected-bucket-owner", distilled.told(req.expected_bucket_owner))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_bucket_metadata_table_configuration_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2276,6 +2293,7 @@ pub fn delete_bucket_metrics_configuration(req: DeleteBucketMetricsConfiguration
     }
     let call = distilled.Call { method: http.Method.Delete, target, headers, accept: "" }
     let op = described(distilled.Operation { name: "S3.DeleteBucketMetricsConfiguration", method: "S3/DeleteBucketMetricsConfiguration", system: "aws-api", attributes: [("url.template", .Str("/{Bucket}")), ("aws.s3.bucket", .Str(req.bucket.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("Bucket", distilled.to_value(req.bucket)), ("id", distilled.to_value(req.id)), ("x-amz-expected-bucket-owner", distilled.told(req.expected_bucket_owner))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_bucket_metrics_configuration_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2328,6 +2346,7 @@ pub fn delete_bucket_ownership_controls(req: DeleteBucketOwnershipControlsReques
     }
     let call = distilled.Call { method: http.Method.Delete, target, headers, accept: "" }
     let op = described(distilled.Operation { name: "S3.DeleteBucketOwnershipControls", method: "S3/DeleteBucketOwnershipControls", system: "aws-api", attributes: [("url.template", .Str("/{Bucket}")), ("aws.s3.bucket", .Str(req.bucket.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("Bucket", distilled.to_value(req.bucket)), ("x-amz-expected-bucket-owner", distilled.told(req.expected_bucket_owner))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_bucket_ownership_controls_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2415,6 +2434,7 @@ pub fn delete_bucket_policy(req: DeleteBucketPolicyRequest) -> ()
     }
     let call = distilled.Call { method: http.Method.Delete, target, headers, accept: "" }
     let op = described(distilled.Operation { name: "S3.DeleteBucketPolicy", method: "S3/DeleteBucketPolicy", system: "aws-api", attributes: [("url.template", .Str("/{Bucket}")), ("aws.s3.bucket", .Str(req.bucket.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("Bucket", distilled.to_value(req.bucket)), ("x-amz-expected-bucket-owner", distilled.told(req.expected_bucket_owner))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_bucket_policy_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2477,6 +2497,7 @@ pub fn delete_bucket_replication(req: DeleteBucketReplicationRequest) -> ()
     }
     let call = distilled.Call { method: http.Method.Delete, target, headers, accept: "" }
     let op = described(distilled.Operation { name: "S3.DeleteBucketReplication", method: "S3/DeleteBucketReplication", system: "aws-api", attributes: [("url.template", .Str("/{Bucket}")), ("aws.s3.bucket", .Str(req.bucket.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("Bucket", distilled.to_value(req.bucket)), ("x-amz-expected-bucket-owner", distilled.told(req.expected_bucket_owner))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_bucket_replication_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2534,6 +2555,7 @@ pub fn delete_bucket_tagging(req: DeleteBucketTaggingRequest) -> ()
     }
     let call = distilled.Call { method: http.Method.Delete, target, headers, accept: "" }
     let op = described(distilled.Operation { name: "S3.DeleteBucketTagging", method: "S3/DeleteBucketTagging", system: "aws-api", attributes: [("url.template", .Str("/{Bucket}")), ("aws.s3.bucket", .Str(req.bucket.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("Bucket", distilled.to_value(req.bucket)), ("x-amz-expected-bucket-owner", distilled.told(req.expected_bucket_owner))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_bucket_tagging_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2594,6 +2616,7 @@ pub fn delete_bucket_website(req: DeleteBucketWebsiteRequest) -> ()
     }
     let call = distilled.Call { method: http.Method.Delete, target, headers, accept: "" }
     let op = described(distilled.Operation { name: "S3.DeleteBucketWebsite", method: "S3/DeleteBucketWebsite", system: "aws-api", attributes: [("url.template", .Str("/{Bucket}")), ("aws.s3.bucket", .Str(req.bucket.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("Bucket", distilled.to_value(req.bucket)), ("x-amz-expected-bucket-owner", distilled.told(req.expected_bucket_owner))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_bucket_website_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2748,6 +2771,7 @@ pub fn delete_object(req: DeleteObjectRequest) -> DeleteObjectOutput
     }
     let call = distilled.Call { method: http.Method.Delete, target, headers, accept: "" }
     let op = described(distilled.Operation { name: "S3.DeleteObject", method: "S3/DeleteObject", system: "aws-api", attributes: [("url.template", .Str("/{Bucket}/{Key+}")), ("aws.s3.bucket", .Str(req.bucket.clone())), ("aws.s3.key", .Str(req.key.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("Bucket", distilled.to_value(req.bucket)), ("Key", distilled.to_value(req.key)), ("x-amz-mfa", distilled.told(req.mfa)), ("versionId", distilled.told(req.version_id)), ("x-amz-request-payer", distilled.told(req.request_payer)), ("x-amz-bypass-governance-retention", distilled.told(req.bypass_governance_retention)), ("x-amz-expected-bucket-owner", distilled.told(req.expected_bucket_owner)), ("If-Match", distilled.told(req.if_match)), ("x-amz-if-match-last-modified-time", distilled.told(req.if_match_last_modified_time)), ("x-amz-if-match-size", distilled.told(req.if_match_size))], [], [], [("x-amz-delete-marker", "x-amz-delete-marker"), ("x-amz-version-id", "x-amz-version-id"), ("x-amz-request-charged", "x-amz-request-charged")]) }
     match move distilled.execute(op, to, call, { f => delete_object_match(f) }, { res, mode => delete_object_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2824,6 +2848,7 @@ pub fn delete_object_annotation(req: DeleteObjectAnnotationRequest) -> DeleteObj
     }
     let call = distilled.Call { method: http.Method.Delete, target, headers, accept: "" }
     let op = described(distilled.Operation { name: "S3.DeleteObjectAnnotation", method: "S3/DeleteObjectAnnotation", system: "aws-api", attributes: [("url.template", .Str("/{Bucket}/{Key+}")), ("aws.s3.bucket", .Str(req.bucket.clone())), ("aws.s3.key", .Str(req.key.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("Bucket", distilled.to_value(req.bucket)), ("Key", distilled.to_value(req.key)), ("annotationName", distilled.to_value(req.annotation_name)), ("versionId", distilled.told(req.version_id)), ("x-amz-request-payer", distilled.told(req.request_payer)), ("x-amz-expected-bucket-owner", distilled.told(req.expected_bucket_owner)), ("x-amz-object-if-match", distilled.told(req.object_if_match))], [], [], [("x-amz-object-version-id", "x-amz-object-version-id"), ("x-amz-request-charged", "x-amz-request-charged")]) }
     match move distilled.execute(op, to, call, { f => delete_object_annotation_match(f) }, { res, mode => delete_object_annotation_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2967,6 +2992,7 @@ pub fn delete_objects(req: DeleteObjectsRequest) -> DeleteObjectsOutput
     distilled.push_checksum(mut headers, content, true)
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "S3.DeleteObjects", method: "S3/DeleteObjects", system: "aws-api", attributes: [("url.template", .Str("/{Bucket}")), ("aws.s3.bucket", .Str(req.bucket.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("Bucket", distilled.to_value(req.bucket)), ("x-amz-mfa", distilled.told(req.mfa)), ("x-amz-request-payer", distilled.told(req.request_payer)), ("x-amz-bypass-governance-retention", distilled.told(req.bypass_governance_retention)), ("x-amz-expected-bucket-owner", distilled.told(req.expected_bucket_owner)), ("x-amz-sdk-checksum-algorithm", distilled.told(req.checksum_algorithm))], [], [], [("x-amz-request-charged", "x-amz-request-charged")]) }
     match move distilled.execute(op, to, call, { f => delete_objects_match(f) }, { res, mode => delete_objects_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3035,6 +3061,7 @@ pub fn delete_object_tagging(req: DeleteObjectTaggingRequest) -> DeleteObjectTag
     }
     let call = distilled.Call { method: http.Method.Delete, target, headers, accept: "" }
     let op = described(distilled.Operation { name: "S3.DeleteObjectTagging", method: "S3/DeleteObjectTagging", system: "aws-api", attributes: [("url.template", .Str("/{Bucket}/{Key+}")), ("aws.s3.bucket", .Str(req.bucket.clone())), ("aws.s3.key", .Str(req.key.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("Bucket", distilled.to_value(req.bucket)), ("Key", distilled.to_value(req.key)), ("versionId", distilled.told(req.version_id)), ("x-amz-expected-bucket-owner", distilled.told(req.expected_bucket_owner))], [], [], [("x-amz-version-id", "x-amz-version-id")]) }
     match move distilled.execute(op, to, call, { f => delete_object_tagging_match(f) }, { res, mode => delete_object_tagging_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3099,6 +3126,7 @@ pub fn delete_public_access_block(req: DeletePublicAccessBlockRequest) -> ()
     }
     let call = distilled.Call { method: http.Method.Delete, target, headers, accept: "" }
     let op = described(distilled.Operation { name: "S3.DeletePublicAccessBlock", method: "S3/DeletePublicAccessBlock", system: "aws-api", attributes: [("url.template", .Str("/{Bucket}")), ("aws.s3.bucket", .Str(req.bucket.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("Bucket", distilled.to_value(req.bucket)), ("x-amz-expected-bucket-owner", distilled.told(req.expected_bucket_owner))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_public_access_block_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3142,6 +3170,7 @@ pub fn get_bucket_abac(req: GetBucketAbacRequest) -> Option<AbacStatus>
     }
     let call = distilled.Call { method: http.Method.Get, target, headers, accept: "" }
     let op = described(distilled.Operation { name: "S3.GetBucketAbac", method: "S3/GetBucketAbac", system: "aws-api", attributes: [("url.template", .Str("/{Bucket}")), ("aws.s3.bucket", .Str(req.bucket.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("Bucket", distilled.to_value(req.bucket)), ("x-amz-expected-bucket-owner", distilled.told(req.expected_bucket_owner))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_bucket_abac_match(f) }, { res, mode => aws.xml_body<Option<AbacStatus>>(res, []) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3219,6 +3248,7 @@ pub fn get_bucket_accelerate_configuration(req: GetBucketAccelerateConfiguration
     }
     let call = distilled.Call { method: http.Method.Get, target, headers, accept: "" }
     let op = described(distilled.Operation { name: "S3.GetBucketAccelerateConfiguration", method: "S3/GetBucketAccelerateConfiguration", system: "aws-api", attributes: [("url.template", .Str("/{Bucket}")), ("aws.s3.bucket", .Str(req.bucket.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("Bucket", distilled.to_value(req.bucket)), ("x-amz-expected-bucket-owner", distilled.told(req.expected_bucket_owner)), ("x-amz-request-payer", distilled.told(req.request_payer))], [], [], [("x-amz-request-charged", "x-amz-request-charged")]) }
     match move distilled.execute(op, to, call, { f => get_bucket_accelerate_configuration_match(f) }, { res, mode => get_bucket_accelerate_configuration_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3285,6 +3315,7 @@ pub fn get_bucket_acl(req: GetBucketAclRequest) -> GetBucketAclOutput
     }
     let call = distilled.Call { method: http.Method.Get, target, headers, accept: "" }
     let op = described(distilled.Operation { name: "S3.GetBucketAcl", method: "S3/GetBucketAcl", system: "aws-api", attributes: [("url.template", .Str("/{Bucket}")), ("aws.s3.bucket", .Str(req.bucket.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("Bucket", distilled.to_value(req.bucket)), ("x-amz-expected-bucket-owner", distilled.told(req.expected_bucket_owner))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_bucket_acl_match(f) }, { res, mode => aws.xml_body<GetBucketAclOutput>(res, []) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3350,6 +3381,7 @@ pub fn get_bucket_analytics_configuration(req: GetBucketAnalyticsConfigurationRe
     }
     let call = distilled.Call { method: http.Method.Get, target, headers, accept: "" }
     let op = described(distilled.Operation { name: "S3.GetBucketAnalyticsConfiguration", method: "S3/GetBucketAnalyticsConfiguration", system: "aws-api", attributes: [("url.template", .Str("/{Bucket}")), ("aws.s3.bucket", .Str(req.bucket.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("Bucket", distilled.to_value(req.bucket)), ("id", distilled.to_value(req.id)), ("x-amz-expected-bucket-owner", distilled.told(req.expected_bucket_owner))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_bucket_analytics_configuration_match(f) }, { res, mode => aws.xml_body<Option<AnalyticsConfiguration>>(res, []) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3414,6 +3446,7 @@ pub fn get_bucket_cors(req: GetBucketCorsRequest) -> GetBucketCorsOutput
     }
     let call = distilled.Call { method: http.Method.Get, target, headers, accept: "" }
     let op = described(distilled.Operation { name: "S3.GetBucketCors", method: "S3/GetBucketCors", system: "aws-api", attributes: [("url.template", .Str("/{Bucket}")), ("aws.s3.bucket", .Str(req.bucket.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("Bucket", distilled.to_value(req.bucket)), ("x-amz-expected-bucket-owner", distilled.told(req.expected_bucket_owner))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_bucket_cors_match(f) }, { res, mode => aws.xml_body<GetBucketCorsOutput>(res, []) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3470,6 +3503,7 @@ pub fn get_bucket_default_storage_class(req: GetBucketDefaultStorageClassRequest
     }
     let call = distilled.Call { method: http.Method.Get, target, headers, accept: "" }
     let op = described(distilled.Operation { name: "S3.GetBucketDefaultStorageClass", method: "S3/GetBucketDefaultStorageClass", system: "aws-api", attributes: [("url.template", .Str("/{Bucket}")), ("aws.s3.bucket", .Str(req.bucket.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("Bucket", distilled.to_value(req.bucket)), ("x-amz-expected-bucket-owner", distilled.told(req.expected_bucket_owner))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_bucket_default_storage_class_match(f) }, { res, mode => aws.xml_body<Option<DefaultStorageClassConfiguration>>(res, []) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3549,6 +3583,7 @@ pub fn get_bucket_encryption(req: GetBucketEncryptionRequest) -> Option<ServerSi
     }
     let call = distilled.Call { method: http.Method.Get, target, headers, accept: "" }
     let op = described(distilled.Operation { name: "S3.GetBucketEncryption", method: "S3/GetBucketEncryption", system: "aws-api", attributes: [("url.template", .Str("/{Bucket}")), ("aws.s3.bucket", .Str(req.bucket.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("Bucket", distilled.to_value(req.bucket)), ("x-amz-expected-bucket-owner", distilled.told(req.expected_bucket_owner))], [], ["KMSMasterKeyID"], []) }
     match move distilled.execute(op, to, call, { f => get_bucket_encryption_match(f) }, { res, mode => aws.xml_body<Option<ServerSideEncryptionConfiguration>>(res, []) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3617,6 +3652,7 @@ pub fn get_bucket_intelligent_tiering_configuration(req: GetBucketIntelligentTie
     }
     let call = distilled.Call { method: http.Method.Get, target, headers, accept: "" }
     let op = described(distilled.Operation { name: "S3.GetBucketIntelligentTieringConfiguration", method: "S3/GetBucketIntelligentTieringConfiguration", system: "aws-api", attributes: [("url.template", .Str("/{Bucket}")), ("aws.s3.bucket", .Str(req.bucket.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("Bucket", distilled.to_value(req.bucket)), ("id", distilled.to_value(req.id)), ("x-amz-expected-bucket-owner", distilled.told(req.expected_bucket_owner))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_bucket_intelligent_tiering_configuration_match(f) }, { res, mode => aws.xml_body<Option<IntelligentTieringConfiguration>>(res, []) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3704,6 +3740,7 @@ pub fn get_bucket_inventory_configuration(req: GetBucketInventoryConfigurationRe
     }
     let call = distilled.Call { method: http.Method.Get, target, headers, accept: "" }
     let op = described(distilled.Operation { name: "S3.GetBucketInventoryConfiguration", method: "S3/GetBucketInventoryConfiguration", system: "aws-api", attributes: [("url.template", .Str("/{Bucket}")), ("aws.s3.bucket", .Str(req.bucket.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("Bucket", distilled.to_value(req.bucket)), ("id", distilled.to_value(req.id)), ("x-amz-expected-bucket-owner", distilled.told(req.expected_bucket_owner))], [], ["KeyId"], []) }
     match move distilled.execute(op, to, call, { f => get_bucket_inventory_configuration_match(f) }, { res, mode => aws.xml_body<Option<InventoryConfiguration>>(res, []) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3809,6 +3846,7 @@ pub fn get_bucket_lifecycle_configuration(req: GetBucketLifecycleConfigurationRe
     }
     let call = distilled.Call { method: http.Method.Get, target, headers, accept: "" }
     let op = described(distilled.Operation { name: "S3.GetBucketLifecycleConfiguration", method: "S3/GetBucketLifecycleConfiguration", system: "aws-api", attributes: [("url.template", .Str("/{Bucket}")), ("aws.s3.bucket", .Str(req.bucket.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("Bucket", distilled.to_value(req.bucket)), ("x-amz-expected-bucket-owner", distilled.told(req.expected_bucket_owner))], [], [], [("x-amz-transition-default-minimum-object-size", "x-amz-transition-default-minimum-object-size")]) }
     match move distilled.execute(op, to, call, { f => get_bucket_lifecycle_configuration_match(f) }, { res, mode => get_bucket_lifecycle_configuration_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3880,6 +3918,7 @@ pub fn get_bucket_location(req: GetBucketLocationRequest) -> GetBucketLocationOu
     }
     let call = distilled.Call { method: http.Method.Get, target, headers, accept: "" }
     let op = described(distilled.Operation { name: "S3.GetBucketLocation", method: "S3/GetBucketLocation", system: "aws-api", attributes: [("url.template", .Str("/{Bucket}")), ("aws.s3.bucket", .Str(req.bucket.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("Bucket", distilled.to_value(req.bucket)), ("x-amz-expected-bucket-owner", distilled.told(req.expected_bucket_owner))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_bucket_location_match(f) }, { res, mode => aws.xml_unwrapped<GetBucketLocationOutput>(res, "LocationConstraint") })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3930,6 +3969,7 @@ pub fn get_bucket_logging(req: GetBucketLoggingRequest) -> GetBucketLoggingOutpu
     }
     let call = distilled.Call { method: http.Method.Get, target, headers, accept: "" }
     let op = described(distilled.Operation { name: "S3.GetBucketLogging", method: "S3/GetBucketLogging", system: "aws-api", attributes: [("url.template", .Str("/{Bucket}")), ("aws.s3.bucket", .Str(req.bucket.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("Bucket", distilled.to_value(req.bucket)), ("x-amz-expected-bucket-owner", distilled.told(req.expected_bucket_owner))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_bucket_logging_match(f) }, { res, mode => aws.xml_body<GetBucketLoggingOutput>(res, []) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3996,6 +4036,7 @@ pub fn get_bucket_metadata_configuration(req: GetBucketMetadataConfigurationRequ
     }
     let call = distilled.Call { method: http.Method.Get, target, headers, accept: "" }
     let op = described(distilled.Operation { name: "S3.GetBucketMetadataConfiguration", method: "S3/GetBucketMetadataConfiguration", system: "aws-api", attributes: [("url.template", .Str("/{Bucket}")), ("aws.s3.bucket", .Str(req.bucket.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("Bucket", distilled.to_value(req.bucket)), ("x-amz-expected-bucket-owner", distilled.told(req.expected_bucket_owner))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_bucket_metadata_configuration_match(f) }, { res, mode => aws.xml_body<Option<GetBucketMetadataConfigurationResult>>(res, []) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4068,6 +4109,7 @@ pub fn get_bucket_metadata_table_configuration(req: GetBucketMetadataTableConfig
     }
     let call = distilled.Call { method: http.Method.Get, target, headers, accept: "" }
     let op = described(distilled.Operation { name: "S3.GetBucketMetadataTableConfiguration", method: "S3/GetBucketMetadataTableConfiguration", system: "aws-api", attributes: [("url.template", .Str("/{Bucket}")), ("aws.s3.bucket", .Str(req.bucket.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("Bucket", distilled.to_value(req.bucket)), ("x-amz-expected-bucket-owner", distilled.told(req.expected_bucket_owner))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_bucket_metadata_table_configuration_match(f) }, { res, mode => aws.xml_body<Option<GetBucketMetadataTableConfigurationResult>>(res, []) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4158,6 +4200,7 @@ pub fn get_bucket_metrics_configuration(req: GetBucketMetricsConfigurationReques
     }
     let call = distilled.Call { method: http.Method.Get, target, headers, accept: "" }
     let op = described(distilled.Operation { name: "S3.GetBucketMetricsConfiguration", method: "S3/GetBucketMetricsConfiguration", system: "aws-api", attributes: [("url.template", .Str("/{Bucket}")), ("aws.s3.bucket", .Str(req.bucket.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("Bucket", distilled.to_value(req.bucket)), ("id", distilled.to_value(req.id)), ("x-amz-expected-bucket-owner", distilled.told(req.expected_bucket_owner))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_bucket_metrics_configuration_match(f) }, { res, mode => aws.xml_body<Option<MetricsConfiguration>>(res, []) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4223,6 +4266,7 @@ pub fn get_bucket_notification_configuration(req: GetBucketNotificationConfigura
     }
     let call = distilled.Call { method: http.Method.Get, target, headers, accept: "" }
     let op = described(distilled.Operation { name: "S3.GetBucketNotificationConfiguration", method: "S3/GetBucketNotificationConfiguration", system: "aws-api", attributes: [("url.template", .Str("/{Bucket}")), ("aws.s3.bucket", .Str(req.bucket.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("Bucket", distilled.to_value(req.bucket)), ("x-amz-expected-bucket-owner", distilled.told(req.expected_bucket_owner))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_bucket_notification_configuration_match(f) }, { res, mode => aws.xml_body<NotificationConfiguration>(res, []) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4282,6 +4326,7 @@ pub fn get_bucket_ownership_controls(req: GetBucketOwnershipControlsRequest) -> 
     }
     let call = distilled.Call { method: http.Method.Get, target, headers, accept: "" }
     let op = described(distilled.Operation { name: "S3.GetBucketOwnershipControls", method: "S3/GetBucketOwnershipControls", system: "aws-api", attributes: [("url.template", .Str("/{Bucket}")), ("aws.s3.bucket", .Str(req.bucket.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("Bucket", distilled.to_value(req.bucket)), ("x-amz-expected-bucket-owner", distilled.told(req.expected_bucket_owner))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_bucket_ownership_controls_match(f) }, { res, mode => aws.xml_body<Option<OwnershipControls>>(res, []) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4375,6 +4420,7 @@ pub fn get_bucket_policy(req: GetBucketPolicyRequest) -> Option<str>
     }
     let call = distilled.Call { method: http.Method.Get, target, headers, accept: "" }
     let op = described(distilled.Operation { name: "S3.GetBucketPolicy", method: "S3/GetBucketPolicy", system: "aws-api", attributes: [("url.template", .Str("/{Bucket}")), ("aws.s3.bucket", .Str(req.bucket.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("Bucket", distilled.to_value(req.bucket)), ("x-amz-expected-bucket-owner", distilled.told(req.expected_bucket_owner))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_bucket_policy_match(f) }, { res, mode => aws.xml_body<Option<str>>(res, []) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4439,6 +4485,7 @@ pub fn get_bucket_policy_status(req: GetBucketPolicyStatusRequest) -> Option<Pol
     }
     let call = distilled.Call { method: http.Method.Get, target, headers, accept: "" }
     let op = described(distilled.Operation { name: "S3.GetBucketPolicyStatus", method: "S3/GetBucketPolicyStatus", system: "aws-api", attributes: [("url.template", .Str("/{Bucket}")), ("aws.s3.bucket", .Str(req.bucket.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("Bucket", distilled.to_value(req.bucket)), ("x-amz-expected-bucket-owner", distilled.told(req.expected_bucket_owner))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_bucket_policy_status_match(f) }, { res, mode => aws.xml_body<Option<PolicyStatus>>(res, []) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4503,6 +4550,7 @@ pub fn get_bucket_replication(req: GetBucketReplicationRequest) -> Option<Replic
     }
     let call = distilled.Call { method: http.Method.Get, target, headers, accept: "" }
     let op = described(distilled.Operation { name: "S3.GetBucketReplication", method: "S3/GetBucketReplication", system: "aws-api", attributes: [("url.template", .Str("/{Bucket}")), ("aws.s3.bucket", .Str(req.bucket.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("Bucket", distilled.to_value(req.bucket)), ("x-amz-expected-bucket-owner", distilled.told(req.expected_bucket_owner))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_bucket_replication_match(f) }, { res, mode => aws.xml_body<Option<ReplicationConfiguration>>(res, []) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4555,6 +4603,7 @@ pub fn get_bucket_request_payment(req: GetBucketRequestPaymentRequest) -> GetBuc
     }
     let call = distilled.Call { method: http.Method.Get, target, headers, accept: "" }
     let op = described(distilled.Operation { name: "S3.GetBucketRequestPayment", method: "S3/GetBucketRequestPayment", system: "aws-api", attributes: [("url.template", .Str("/{Bucket}")), ("aws.s3.bucket", .Str(req.bucket.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("Bucket", distilled.to_value(req.bucket)), ("x-amz-expected-bucket-owner", distilled.told(req.expected_bucket_owner))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_bucket_request_payment_match(f) }, { res, mode => aws.xml_body<GetBucketRequestPaymentOutput>(res, []) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4612,6 +4661,7 @@ pub fn get_bucket_tagging(req: GetBucketTaggingRequest) -> GetBucketTaggingOutpu
     }
     let call = distilled.Call { method: http.Method.Get, target, headers, accept: "" }
     let op = described(distilled.Operation { name: "S3.GetBucketTagging", method: "S3/GetBucketTagging", system: "aws-api", attributes: [("url.template", .Str("/{Bucket}")), ("aws.s3.bucket", .Str(req.bucket.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("Bucket", distilled.to_value(req.bucket)), ("x-amz-expected-bucket-owner", distilled.told(req.expected_bucket_owner))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_bucket_tagging_match(f) }, { res, mode => aws.xml_body<GetBucketTaggingOutput>(res, []) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4669,6 +4719,7 @@ pub fn get_bucket_versioning(req: GetBucketVersioningRequest) -> GetBucketVersio
     }
     let call = distilled.Call { method: http.Method.Get, target, headers, accept: "" }
     let op = described(distilled.Operation { name: "S3.GetBucketVersioning", method: "S3/GetBucketVersioning", system: "aws-api", attributes: [("url.template", .Str("/{Bucket}")), ("aws.s3.bucket", .Str(req.bucket.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("Bucket", distilled.to_value(req.bucket)), ("x-amz-expected-bucket-owner", distilled.told(req.expected_bucket_owner))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_bucket_versioning_match(f) }, { res, mode => aws.xml_body<GetBucketVersioningOutput>(res, []) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4727,6 +4778,7 @@ pub fn get_bucket_website(req: GetBucketWebsiteRequest) -> GetBucketWebsiteOutpu
     }
     let call = distilled.Call { method: http.Method.Get, target, headers, accept: "" }
     let op = described(distilled.Operation { name: "S3.GetBucketWebsite", method: "S3/GetBucketWebsite", system: "aws-api", attributes: [("url.template", .Str("/{Bucket}")), ("aws.s3.bucket", .Str(req.bucket.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("Bucket", distilled.to_value(req.bucket)), ("x-amz-expected-bucket-owner", distilled.told(req.expected_bucket_owner))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_bucket_website_match(f) }, { res, mode => aws.xml_body<GetBucketWebsiteOutput>(res, []) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4948,6 +5000,7 @@ pub fn get_object(req: GetObjectRequest, f: ([u8]) -> () fails E) -> http.Client
         distilled.set_fact(mut facts, "aws.s3.part_number", .Int(v))
     }
     let op = described(distilled.Operation { name: "S3.GetObject", method: "S3/GetObject", system: "aws-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("Bucket", distilled.to_value(req.bucket)), ("If-Match", distilled.told(req.if_match)), ("If-Modified-Since", distilled.told(req.if_modified_since)), ("If-None-Match", distilled.told(req.if_none_match)), ("If-Unmodified-Since", distilled.told(req.if_unmodified_since)), ("Key", distilled.to_value(req.key)), ("Range", distilled.told(req.range)), ("response-cache-control", distilled.told(req.response_cache_control)), ("response-content-disposition", distilled.told(req.response_content_disposition)), ("response-content-encoding", distilled.told(req.response_content_encoding)), ("response-content-language", distilled.told(req.response_content_language)), ("response-content-type", distilled.told(req.response_content_type)), ("response-expires", distilled.told(req.response_expires)), ("versionId", distilled.told(req.version_id)), ("x-amz-server-side-encryption-customer-algorithm", distilled.told(req.sse_customer_algorithm)), ("x-amz-server-side-encryption-customer-key", distilled.told_secret(req.sse_customer_key is .Some(_))), ("x-amz-server-side-encryption-customer-key-MD5", distilled.told(req.sse_customer_key_md5)), ("x-amz-request-payer", distilled.told(req.request_payer)), ("partNumber", distilled.told(req.part_number)), ("x-amz-expected-bucket-owner", distilled.told(req.expected_bucket_owner)), ("x-amz-checksum-mode", distilled.told(req.checksum_mode))], ["x-amz-server-side-encryption-customer-key"], ["x-amz-server-side-encryption-aws-kms-key-id"], [("x-amz-delete-marker", "x-amz-delete-marker"), ("accept-ranges", "accept-ranges"), ("x-amz-expiration", "x-amz-expiration"), ("x-amz-restore", "x-amz-restore"), ("Last-Modified", "last-modified"), ("Content-Length", "content-length"), ("ETag", "etag"), ("x-amz-checksum-crc32", "x-amz-checksum-crc32"), ("x-amz-checksum-crc32c", "x-amz-checksum-crc32c"), ("x-amz-checksum-crc64nvme", "x-amz-checksum-crc64nvme"), ("x-amz-checksum-sha1", "x-amz-checksum-sha1"), ("x-amz-checksum-sha256", "x-amz-checksum-sha256"), ("x-amz-checksum-sha512", "x-amz-checksum-sha512"), ("x-amz-checksum-md5", "x-amz-checksum-md5"), ("x-amz-checksum-xxhash64", "x-amz-checksum-xxhash64"), ("x-amz-checksum-xxhash3", "x-amz-checksum-xxhash3"), ("x-amz-checksum-xxhash128", "x-amz-checksum-xxhash128"), ("x-amz-checksum-type", "x-amz-checksum-type"), ("x-amz-missing-meta", "x-amz-missing-meta"), ("x-amz-version-id", "x-amz-version-id"), ("Cache-Control", "cache-control"), ("Content-Disposition", "content-disposition"), ("Content-Encoding", "content-encoding"), ("Content-Language", "content-language"), ("Content-Range", "content-range"), ("Content-Type", "content-type"), ("Expires", "expires"), ("x-amz-website-redirect-location", "x-amz-website-redirect-location"), ("x-amz-server-side-encryption", "x-amz-server-side-encryption"), ("x-amz-server-side-encryption-customer-algorithm", "x-amz-server-side-encryption-customer-algorithm"), ("x-amz-server-side-encryption-customer-key-MD5", "x-amz-server-side-encryption-customer-key-md5"), ("x-amz-server-side-encryption-aws-kms-key-id", "x-amz-server-side-encryption-aws-kms-key-id"), ("x-amz-server-side-encryption-bucket-key-enabled", "x-amz-server-side-encryption-bucket-key-enabled"), ("x-amz-storage-class", "x-amz-storage-class"), ("x-amz-request-charged", "x-amz-request-charged"), ("x-amz-replication-status", "x-amz-replication-status"), ("x-amz-mp-parts-count", "x-amz-mp-parts-count"), ("x-amz-tagging-count", "x-amz-tagging-count"), ("x-amz-object-lock-mode", "x-amz-object-lock-mode"), ("x-amz-object-lock-retain-until-date", "x-amz-object-lock-retain-until-date"), ("x-amz-object-lock-legal-hold", "x-amz-object-lock-legal-hold"), ("x-amz-object-lock-event-hold", "x-amz-object-lock-event-hold"), ("x-amz-object-lock-event-hold-duration-days", "x-amz-object-lock-event-hold-duration-days"), ("x-amz-object-lock-event-hold-duration-years", "x-amz-object-lock-event-hold-duration-years")]) }
     match move distilled.download(op, to, call, { f => get_object_match(f) }, { chunk => f(chunk)? })? {
         .Done(headers) => headers
         .Failed { failure, found } => match found.id {
@@ -5036,6 +5089,7 @@ pub fn get_object_acl(req: GetObjectAclRequest) -> GetObjectAclOutput
     }
     let call = distilled.Call { method: http.Method.Get, target, headers, accept: "" }
     let op = described(distilled.Operation { name: "S3.GetObjectAcl", method: "S3/GetObjectAcl", system: "aws-api", attributes: [("url.template", .Str("/{Bucket}/{Key+}")), ("aws.s3.bucket", .Str(req.bucket.clone())), ("aws.s3.key", .Str(req.key.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("Bucket", distilled.to_value(req.bucket)), ("Key", distilled.to_value(req.key)), ("versionId", distilled.told(req.version_id)), ("x-amz-request-payer", distilled.told(req.request_payer)), ("x-amz-expected-bucket-owner", distilled.told(req.expected_bucket_owner))], [], [], [("x-amz-request-charged", "x-amz-request-charged")]) }
     match move distilled.execute(op, to, call, { f => get_object_acl_match(f) }, { res, mode => get_object_acl_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -5104,6 +5158,7 @@ pub fn get_object_annotation(req: GetObjectAnnotationRequest, f: ([u8]) -> () fa
     }
     let call = distilled.Call { method: http.Method.Get, target, headers, accept: "" }
     let op = described(distilled.Operation { name: "S3.GetObjectAnnotation", method: "S3/GetObjectAnnotation", system: "aws-api", attributes: [("url.template", .Str("/{Bucket}/{Key+}")), ("aws.s3.bucket", .Str(req.bucket.clone())), ("aws.s3.key", .Str(req.key.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("Bucket", distilled.to_value(req.bucket)), ("Key", distilled.to_value(req.key)), ("annotationName", distilled.to_value(req.annotation_name)), ("versionId", distilled.told(req.version_id)), ("x-amz-request-payer", distilled.told(req.request_payer)), ("x-amz-expected-bucket-owner", distilled.told(req.expected_bucket_owner)), ("x-amz-checksum-mode", distilled.told(req.checksum_mode))], [], [], [("x-amz-object-version-id", "x-amz-object-version-id"), ("Last-Modified", "last-modified"), ("Content-Length", "content-length"), ("ETag", "etag"), ("x-amz-checksum-crc32", "x-amz-checksum-crc32"), ("x-amz-checksum-crc32c", "x-amz-checksum-crc32c"), ("x-amz-checksum-crc64nvme", "x-amz-checksum-crc64nvme"), ("x-amz-checksum-sha1", "x-amz-checksum-sha1"), ("x-amz-checksum-sha256", "x-amz-checksum-sha256"), ("x-amz-checksum-sha512", "x-amz-checksum-sha512"), ("x-amz-checksum-md5", "x-amz-checksum-md5"), ("x-amz-checksum-xxhash64", "x-amz-checksum-xxhash64"), ("x-amz-checksum-xxhash3", "x-amz-checksum-xxhash3"), ("x-amz-checksum-xxhash128", "x-amz-checksum-xxhash128"), ("x-amz-checksum-type", "x-amz-checksum-type"), ("x-amz-server-side-encryption", "x-amz-server-side-encryption"), ("x-amz-request-charged", "x-amz-request-charged"), ("x-amz-replication-status", "x-amz-replication-status")]) }
     match move distilled.download(op, to, call, { f => get_object_annotation_match(f) }, { chunk => f(chunk)? })? {
         .Done(headers) => headers
         .Failed { failure, found } => match found.id {
@@ -5293,6 +5348,7 @@ pub fn get_object_attributes(req: GetObjectAttributesRequest) -> GetObjectAttrib
     headers.push(("x-amz-object-attributes", std.text.join(parts, ", ")))
     let call = distilled.Call { method: http.Method.Get, target, headers, accept: "" }
     let op = described(distilled.Operation { name: "S3.GetObjectAttributes", method: "S3/GetObjectAttributes", system: "aws-api", attributes: [("url.template", .Str("/{Bucket}/{Key+}")), ("aws.s3.bucket", .Str(req.bucket.clone())), ("aws.s3.key", .Str(req.key.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("Bucket", distilled.to_value(req.bucket)), ("Key", distilled.to_value(req.key)), ("versionId", distilled.told(req.version_id)), ("x-amz-max-parts", distilled.told(req.max_parts)), ("x-amz-part-number-marker", distilled.told(req.part_number_marker)), ("x-amz-server-side-encryption-customer-algorithm", distilled.told(req.sse_customer_algorithm)), ("x-amz-server-side-encryption-customer-key", distilled.told_secret(req.sse_customer_key is .Some(_))), ("x-amz-server-side-encryption-customer-key-MD5", distilled.told(req.sse_customer_key_md5)), ("x-amz-request-payer", distilled.told(req.request_payer)), ("x-amz-expected-bucket-owner", distilled.told(req.expected_bucket_owner)), ("x-amz-object-attributes", distilled.to_value(req.object_attributes))], ["x-amz-server-side-encryption-customer-key"], [], [("x-amz-delete-marker", "x-amz-delete-marker"), ("Last-Modified", "last-modified"), ("x-amz-version-id", "x-amz-version-id"), ("x-amz-request-charged", "x-amz-request-charged")]) }
     match move distilled.execute(op, to, call, { f => get_object_attributes_match(f) }, { res, mode => get_object_attributes_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -5352,6 +5408,7 @@ pub fn get_object_legal_hold(req: GetObjectLegalHoldRequest) -> Option<ObjectLoc
     }
     let call = distilled.Call { method: http.Method.Get, target, headers, accept: "" }
     let op = described(distilled.Operation { name: "S3.GetObjectLegalHold", method: "S3/GetObjectLegalHold", system: "aws-api", attributes: [("url.template", .Str("/{Bucket}/{Key+}")), ("aws.s3.bucket", .Str(req.bucket.clone())), ("aws.s3.key", .Str(req.key.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("Bucket", distilled.to_value(req.bucket)), ("Key", distilled.to_value(req.key)), ("versionId", distilled.told(req.version_id)), ("x-amz-request-payer", distilled.told(req.request_payer)), ("x-amz-expected-bucket-owner", distilled.told(req.expected_bucket_owner))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_object_legal_hold_match(f) }, { res, mode => aws.xml_body<Option<ObjectLockLegalHold>>(res, []) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -5406,6 +5463,7 @@ pub fn get_object_lock_configuration(req: GetObjectLockConfigurationRequest) -> 
     }
     let call = distilled.Call { method: http.Method.Get, target, headers, accept: "" }
     let op = described(distilled.Operation { name: "S3.GetObjectLockConfiguration", method: "S3/GetObjectLockConfiguration", system: "aws-api", attributes: [("url.template", .Str("/{Bucket}")), ("aws.s3.bucket", .Str(req.bucket.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("Bucket", distilled.to_value(req.bucket)), ("x-amz-expected-bucket-owner", distilled.told(req.expected_bucket_owner))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_object_lock_configuration_match(f) }, { res, mode => aws.xml_body<Option<ObjectLockConfiguration>>(res, []) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -5467,6 +5525,7 @@ pub fn get_object_retention(req: GetObjectRetentionRequest) -> Option<ObjectLock
     }
     let call = distilled.Call { method: http.Method.Get, target, headers, accept: "" }
     let op = described(distilled.Operation { name: "S3.GetObjectRetention", method: "S3/GetObjectRetention", system: "aws-api", attributes: [("url.template", .Str("/{Bucket}/{Key+}")), ("aws.s3.bucket", .Str(req.bucket.clone())), ("aws.s3.key", .Str(req.key.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("Bucket", distilled.to_value(req.bucket)), ("Key", distilled.to_value(req.key)), ("versionId", distilled.told(req.version_id)), ("x-amz-request-payer", distilled.told(req.request_payer)), ("x-amz-expected-bucket-owner", distilled.told(req.expected_bucket_owner))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_object_retention_match(f) }, { res, mode => aws.xml_body<Option<ObjectLockRetention>>(res, []) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -5548,6 +5607,7 @@ pub fn get_object_tagging(req: GetObjectTaggingRequest) -> GetObjectTaggingOutpu
     }
     let call = distilled.Call { method: http.Method.Get, target, headers, accept: "" }
     let op = described(distilled.Operation { name: "S3.GetObjectTagging", method: "S3/GetObjectTagging", system: "aws-api", attributes: [("url.template", .Str("/{Bucket}/{Key+}")), ("aws.s3.bucket", .Str(req.bucket.clone())), ("aws.s3.key", .Str(req.key.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("Bucket", distilled.to_value(req.bucket)), ("Key", distilled.to_value(req.key)), ("versionId", distilled.told(req.version_id)), ("x-amz-expected-bucket-owner", distilled.told(req.expected_bucket_owner)), ("x-amz-request-payer", distilled.told(req.request_payer))], [], [], [("x-amz-version-id", "x-amz-version-id")]) }
     match move distilled.execute(op, to, call, { f => get_object_tagging_match(f) }, { res, mode => get_object_tagging_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -5605,6 +5665,7 @@ pub fn get_object_torrent(req: GetObjectTorrentRequest, f: ([u8]) -> () fails E)
     }
     let call = distilled.Call { method: http.Method.Get, target, headers, accept: "" }
     let op = described(distilled.Operation { name: "S3.GetObjectTorrent", method: "S3/GetObjectTorrent", system: "aws-api", attributes: [("url.template", .Str("/{Bucket}/{Key+}")), ("aws.s3.bucket", .Str(req.bucket.clone())), ("aws.s3.key", .Str(req.key.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("Bucket", distilled.to_value(req.bucket)), ("Key", distilled.to_value(req.key)), ("x-amz-request-payer", distilled.told(req.request_payer)), ("x-amz-expected-bucket-owner", distilled.told(req.expected_bucket_owner))], [], [], [("x-amz-request-charged", "x-amz-request-charged")]) }
     match move distilled.download(op, to, call, { f => get_object_torrent_match(f) }, { chunk => f(chunk)? })? {
         .Done(headers) => headers
         .Failed { failure, found } => match found.id {
@@ -5727,6 +5788,7 @@ pub fn get_part(req: GetPartRequest, f: ([u8]) -> () fails E) -> http.ClientHead
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/{Bucket}/{Key+}")), ("aws.s3.bucket", .Str(req.bucket.clone())), ("aws.s3.key", .Str(req.key.clone())), ("aws.s3.upload_id", .Str(req.upload_id.clone()))]
     distilled.set_fact(mut facts, "aws.s3.part_number", .Int(req.part_number))
     let op = described(distilled.Operation { name: "S3.GetPart", method: "S3/GetPart", system: "aws-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("Bucket", distilled.to_value(req.bucket)), ("Key", distilled.to_value(req.key)), ("Range", distilled.told(req.range)), ("x-amz-request-payer", distilled.told(req.request_payer)), ("uploadId", distilled.to_value(req.upload_id)), ("partNumber", distilled.to_value(req.part_number)), ("x-amz-expected-bucket-owner", distilled.told(req.expected_bucket_owner)), ("x-amz-checksum-mode", distilled.told(req.checksum_mode))], [], ["x-amz-server-side-encryption-aws-kms-key-id"], [("accept-ranges", "accept-ranges"), ("Content-Length", "content-length"), ("ETag", "etag"), ("x-amz-multipart-upload-status", "x-amz-multipart-upload-status"), ("x-amz-checksum-crc32", "x-amz-checksum-crc32"), ("x-amz-checksum-crc32c", "x-amz-checksum-crc32c"), ("x-amz-checksum-crc64nvme", "x-amz-checksum-crc64nvme"), ("x-amz-checksum-sha1", "x-amz-checksum-sha1"), ("x-amz-checksum-sha256", "x-amz-checksum-sha256"), ("x-amz-checksum-sha512", "x-amz-checksum-sha512"), ("x-amz-checksum-md5", "x-amz-checksum-md5"), ("x-amz-checksum-xxhash64", "x-amz-checksum-xxhash64"), ("x-amz-checksum-xxhash3", "x-amz-checksum-xxhash3"), ("x-amz-checksum-xxhash128", "x-amz-checksum-xxhash128"), ("x-amz-version-id", "x-amz-version-id"), ("Content-Range", "content-range"), ("x-amz-server-side-encryption", "x-amz-server-side-encryption"), ("x-amz-server-side-encryption-aws-kms-key-id", "x-amz-server-side-encryption-aws-kms-key-id"), ("x-amz-server-side-encryption-bucket-key-enabled", "x-amz-server-side-encryption-bucket-key-enabled"), ("x-amz-storage-class", "x-amz-storage-class"), ("x-amz-request-charged", "x-amz-request-charged")]) }
     match move distilled.download(op, to, call, { f => get_part_match(f) }, { chunk => f(chunk)? })? {
         .Done(headers) => headers
         .Failed { failure, found } => match found.id {
@@ -5798,6 +5860,7 @@ pub fn get_public_access_block(req: GetPublicAccessBlockRequest) -> Option<Publi
     }
     let call = distilled.Call { method: http.Method.Get, target, headers, accept: "" }
     let op = described(distilled.Operation { name: "S3.GetPublicAccessBlock", method: "S3/GetPublicAccessBlock", system: "aws-api", attributes: [("url.template", .Str("/{Bucket}")), ("aws.s3.bucket", .Str(req.bucket.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("Bucket", distilled.to_value(req.bucket)), ("x-amz-expected-bucket-owner", distilled.told(req.expected_bucket_owner))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_public_access_block_match(f) }, { res, mode => aws.xml_body<Option<PublicAccessBlockConfiguration>>(res, []) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -5904,6 +5967,7 @@ pub fn head_bucket(req: HeadBucketRequest) -> HeadBucketOutput
     }
     let call = distilled.Call { method: http.Method.Head, target, headers, accept: "" }
     let op = described(distilled.Operation { name: "S3.HeadBucket", method: "S3/HeadBucket", system: "aws-api", attributes: [("url.template", .Str("/{Bucket}")), ("aws.s3.bucket", .Str(req.bucket.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("Bucket", distilled.to_value(req.bucket)), ("x-amz-expected-bucket-owner", distilled.told(req.expected_bucket_owner))], [], [], [("x-amz-bucket-arn", "x-amz-bucket-arn"), ("x-amz-bucket-location-type", "x-amz-bucket-location-type"), ("x-amz-bucket-location-name", "x-amz-bucket-location-name"), ("x-amz-bucket-region", "x-amz-bucket-region"), ("x-amz-access-point-alias", "x-amz-access-point-alias")]) }
     match move distilled.execute(op, to, call, { f => head_bucket_match(f) }, { res, mode => head_bucket_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -6153,6 +6217,7 @@ pub fn head_object(req: HeadObjectRequest) -> HeadObjectOutput
         distilled.set_fact(mut facts, "aws.s3.part_number", .Int(v))
     }
     let op = described(distilled.Operation { name: "S3.HeadObject", method: "S3/HeadObject", system: "aws-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("Bucket", distilled.to_value(req.bucket)), ("If-Match", distilled.told(req.if_match)), ("If-Modified-Since", distilled.told(req.if_modified_since)), ("If-None-Match", distilled.told(req.if_none_match)), ("If-Unmodified-Since", distilled.told(req.if_unmodified_since)), ("Key", distilled.to_value(req.key)), ("Range", distilled.told(req.range)), ("response-cache-control", distilled.told(req.response_cache_control)), ("response-content-disposition", distilled.told(req.response_content_disposition)), ("response-content-encoding", distilled.told(req.response_content_encoding)), ("response-content-language", distilled.told(req.response_content_language)), ("response-content-type", distilled.told(req.response_content_type)), ("response-expires", distilled.told(req.response_expires)), ("versionId", distilled.told(req.version_id)), ("x-amz-server-side-encryption-customer-algorithm", distilled.told(req.sse_customer_algorithm)), ("x-amz-server-side-encryption-customer-key", distilled.told_secret(req.sse_customer_key is .Some(_))), ("x-amz-server-side-encryption-customer-key-MD5", distilled.told(req.sse_customer_key_md5)), ("x-amz-request-payer", distilled.told(req.request_payer)), ("partNumber", distilled.told(req.part_number)), ("x-amz-expected-bucket-owner", distilled.told(req.expected_bucket_owner)), ("x-amz-checksum-mode", distilled.told(req.checksum_mode))], ["x-amz-server-side-encryption-customer-key"], ["x-amz-server-side-encryption-aws-kms-key-id"], [("x-amz-delete-marker", "x-amz-delete-marker"), ("accept-ranges", "accept-ranges"), ("x-amz-expiration", "x-amz-expiration"), ("x-amz-restore", "x-amz-restore"), ("x-amz-archive-status", "x-amz-archive-status"), ("Last-Modified", "last-modified"), ("Content-Length", "content-length"), ("x-amz-checksum-crc32", "x-amz-checksum-crc32"), ("x-amz-checksum-crc32c", "x-amz-checksum-crc32c"), ("x-amz-checksum-crc64nvme", "x-amz-checksum-crc64nvme"), ("x-amz-checksum-sha1", "x-amz-checksum-sha1"), ("x-amz-checksum-sha256", "x-amz-checksum-sha256"), ("x-amz-checksum-sha512", "x-amz-checksum-sha512"), ("x-amz-checksum-md5", "x-amz-checksum-md5"), ("x-amz-checksum-xxhash64", "x-amz-checksum-xxhash64"), ("x-amz-checksum-xxhash3", "x-amz-checksum-xxhash3"), ("x-amz-checksum-xxhash128", "x-amz-checksum-xxhash128"), ("x-amz-checksum-type", "x-amz-checksum-type"), ("ETag", "etag"), ("x-amz-missing-meta", "x-amz-missing-meta"), ("x-amz-version-id", "x-amz-version-id"), ("Cache-Control", "cache-control"), ("Content-Disposition", "content-disposition"), ("Content-Encoding", "content-encoding"), ("Content-Language", "content-language"), ("Content-Type", "content-type"), ("Content-Range", "content-range"), ("Expires", "expires"), ("x-amz-website-redirect-location", "x-amz-website-redirect-location"), ("x-amz-server-side-encryption", "x-amz-server-side-encryption"), ("x-amz-server-side-encryption-customer-algorithm", "x-amz-server-side-encryption-customer-algorithm"), ("x-amz-server-side-encryption-customer-key-MD5", "x-amz-server-side-encryption-customer-key-md5"), ("x-amz-server-side-encryption-aws-kms-key-id", "x-amz-server-side-encryption-aws-kms-key-id"), ("x-amz-server-side-encryption-bucket-key-enabled", "x-amz-server-side-encryption-bucket-key-enabled"), ("x-amz-storage-class", "x-amz-storage-class"), ("x-amz-request-charged", "x-amz-request-charged"), ("x-amz-replication-status", "x-amz-replication-status"), ("x-amz-mp-parts-count", "x-amz-mp-parts-count"), ("x-amz-tagging-count", "x-amz-tagging-count"), ("x-amz-object-lock-mode", "x-amz-object-lock-mode"), ("x-amz-object-lock-retain-until-date", "x-amz-object-lock-retain-until-date"), ("x-amz-object-lock-legal-hold", "x-amz-object-lock-legal-hold"), ("x-amz-object-lock-event-hold", "x-amz-object-lock-event-hold"), ("x-amz-object-lock-event-hold-duration-days", "x-amz-object-lock-event-hold-duration-days"), ("x-amz-object-lock-event-hold-duration-years", "x-amz-object-lock-event-hold-duration-years")]) }
     match move distilled.execute(op, to, call, { f => head_object_match(f) }, { res, mode => head_object_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -6227,6 +6292,7 @@ pub fn list_bucket_analytics_configurations(req: ListBucketAnalyticsConfiguratio
     }
     let call = distilled.Call { method: http.Method.Get, target, headers, accept: "" }
     let op = described(distilled.Operation { name: "S3.ListBucketAnalyticsConfigurations", method: "S3/ListBucketAnalyticsConfigurations", system: "aws-api", attributes: [("url.template", .Str("/{Bucket}")), ("aws.s3.bucket", .Str(req.bucket.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("Bucket", distilled.to_value(req.bucket)), ("continuation-token", distilled.told(req.continuation_token)), ("x-amz-expected-bucket-owner", distilled.told(req.expected_bucket_owner))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_bucket_analytics_configurations_match(f) }, { res, mode => aws.xml_body<ListBucketAnalyticsConfigurationsOutput>(res, []) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -6294,6 +6360,7 @@ pub fn list_bucket_intelligent_tiering_configurations(req: ListBucketIntelligent
     }
     let call = distilled.Call { method: http.Method.Get, target, headers, accept: "" }
     let op = described(distilled.Operation { name: "S3.ListBucketIntelligentTieringConfigurations", method: "S3/ListBucketIntelligentTieringConfigurations", system: "aws-api", attributes: [("url.template", .Str("/{Bucket}")), ("aws.s3.bucket", .Str(req.bucket.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("Bucket", distilled.to_value(req.bucket)), ("continuation-token", distilled.told(req.continuation_token)), ("x-amz-expected-bucket-owner", distilled.told(req.expected_bucket_owner))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_bucket_intelligent_tiering_configurations_match(f) }, { res, mode => aws.xml_body<ListBucketIntelligentTieringConfigurationsOutput>(res, []) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -6388,6 +6455,7 @@ pub fn list_bucket_inventory_configurations(req: ListBucketInventoryConfiguratio
     }
     let call = distilled.Call { method: http.Method.Get, target, headers, accept: "" }
     let op = described(distilled.Operation { name: "S3.ListBucketInventoryConfigurations", method: "S3/ListBucketInventoryConfigurations", system: "aws-api", attributes: [("url.template", .Str("/{Bucket}")), ("aws.s3.bucket", .Str(req.bucket.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("Bucket", distilled.to_value(req.bucket)), ("continuation-token", distilled.told(req.continuation_token)), ("x-amz-expected-bucket-owner", distilled.told(req.expected_bucket_owner))], [], ["KeyId"], []) }
     match move distilled.execute(op, to, call, { f => list_bucket_inventory_configurations_match(f) }, { res, mode => aws.xml_body<ListBucketInventoryConfigurationsOutput>(res, []) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -6484,6 +6552,7 @@ pub fn list_bucket_metrics_configurations(req: ListBucketMetricsConfigurationsRe
     }
     let call = distilled.Call { method: http.Method.Get, target, headers, accept: "" }
     let op = described(distilled.Operation { name: "S3.ListBucketMetricsConfigurations", method: "S3/ListBucketMetricsConfigurations", system: "aws-api", attributes: [("url.template", .Str("/{Bucket}")), ("aws.s3.bucket", .Str(req.bucket.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("Bucket", distilled.to_value(req.bucket)), ("continuation-token", distilled.told(req.continuation_token)), ("x-amz-expected-bucket-owner", distilled.told(req.expected_bucket_owner))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_bucket_metrics_configurations_match(f) }, { res, mode => aws.xml_body<ListBucketMetricsConfigurationsOutput>(res, []) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -6539,6 +6608,7 @@ pub fn list_buckets(req: ListBucketsRequest) -> ListBucketsOutput
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "S3.ListBuckets", method: "S3/ListBuckets", system: "aws-api", attributes: [("url.template", .Str("/"))] })
+    if distilled.Telemetry.verbose() { op.tell([("max-buckets", distilled.told(req.max_buckets)), ("continuation-token", distilled.told(req.continuation_token)), ("prefix", distilled.told(req.prefix)), ("bucket-region", distilled.told(req.bucket_region))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_buckets_match(f) }, { res, mode => aws.xml_body<ListBucketsOutput>(res, []) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -6638,6 +6708,7 @@ pub fn list_directory_buckets(req: ListDirectoryBucketsRequest) -> ListDirectory
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "S3.ListDirectoryBuckets", method: "S3/ListDirectoryBuckets", system: "aws-api", attributes: [("url.template", .Str("/"))] })
+    if distilled.Telemetry.verbose() { op.tell([("continuation-token", distilled.told(req.continuation_token)), ("max-directory-buckets", distilled.told(req.max_directory_buckets))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_directory_buckets_match(f) }, { res, mode => aws.xml_body<ListDirectoryBucketsOutput>(res, []) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -6821,6 +6892,7 @@ pub fn list_multipart_uploads(req: ListMultipartUploadsRequest) -> ListMultipart
     }
     let call = distilled.Call { method: http.Method.Get, target, headers, accept: "" }
     let op = described(distilled.Operation { name: "S3.ListMultipartUploads", method: "S3/ListMultipartUploads", system: "aws-api", attributes: [("url.template", .Str("/{Bucket}")), ("aws.s3.bucket", .Str(req.bucket.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("Bucket", distilled.to_value(req.bucket)), ("delimiter", distilled.told(req.delimiter)), ("encoding-type", distilled.told(req.encoding_type)), ("key-marker", distilled.told(req.key_marker)), ("max-uploads", distilled.told(req.max_uploads)), ("prefix", distilled.told(req.prefix)), ("upload-id-marker", distilled.told(req.upload_id_marker)), ("x-amz-expected-bucket-owner", distilled.told(req.expected_bucket_owner)), ("x-amz-request-payer", distilled.told(req.request_payer))], [], [], [("x-amz-request-charged", "x-amz-request-charged")]) }
     match move distilled.execute(op, to, call, { f => list_multipart_uploads_match(f) }, { res, mode => list_multipart_uploads_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -6899,6 +6971,7 @@ pub fn list_object_annotations(req: ListObjectAnnotationsRequest) -> ListObjectA
     }
     let call = distilled.Call { method: http.Method.Get, target, headers, accept: "" }
     let op = described(distilled.Operation { name: "S3.ListObjectAnnotations", method: "S3/ListObjectAnnotations", system: "aws-api", attributes: [("url.template", .Str("/{Bucket}/{Key+}")), ("aws.s3.bucket", .Str(req.bucket.clone())), ("aws.s3.key", .Str(req.key.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("Bucket", distilled.to_value(req.bucket)), ("Key", distilled.to_value(req.key)), ("versionId", distilled.told(req.version_id)), ("max-annotation-results", distilled.told(req.max_annotation_results)), ("annotation-prefix", distilled.told(req.annotation_prefix)), ("continuation-token", distilled.told(req.continuation_token)), ("x-amz-request-payer", distilled.told(req.request_payer)), ("x-amz-expected-bucket-owner", distilled.told(req.expected_bucket_owner))], [], [], [("x-amz-object-version-id", "x-amz-object-version-id"), ("x-amz-request-charged", "x-amz-request-charged")]) }
     match move distilled.execute(op, to, call, { f => list_object_annotations_match(f) }, { res, mode => list_object_annotations_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -7031,6 +7104,7 @@ pub fn list_objects(req: ListObjectsRequest) -> ListObjectsOutput
     }
     let call = distilled.Call { method: http.Method.Get, target, headers, accept: "" }
     let op = described(distilled.Operation { name: "S3.ListObjects", method: "S3/ListObjects", system: "aws-api", attributes: [("url.template", .Str("/{Bucket}")), ("aws.s3.bucket", .Str(req.bucket.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("Bucket", distilled.to_value(req.bucket)), ("delimiter", distilled.told(req.delimiter)), ("encoding-type", distilled.told(req.encoding_type)), ("marker", distilled.told(req.marker)), ("max-keys", distilled.told(req.max_keys)), ("prefix", distilled.told(req.prefix)), ("x-amz-request-payer", distilled.told(req.request_payer)), ("x-amz-expected-bucket-owner", distilled.told(req.expected_bucket_owner)), ("x-amz-optional-object-attributes", distilled.told(req.optional_object_attributes))], [], [], [("x-amz-request-charged", "x-amz-request-charged")]) }
     match move distilled.execute(op, to, call, { f => list_objects_match(f) }, { res, mode => list_objects_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -7177,6 +7251,7 @@ pub fn list_objects_v2(req: ListObjectsV2Request) -> ListObjectsV2Output
     }
     let call = distilled.Call { method: http.Method.Get, target, headers, accept: "" }
     let op = described(distilled.Operation { name: "S3.ListObjectsV2", method: "S3/ListObjectsV2", system: "aws-api", attributes: [("url.template", .Str("/{Bucket}")), ("aws.s3.bucket", .Str(req.bucket.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("Bucket", distilled.to_value(req.bucket)), ("delimiter", distilled.told(req.delimiter)), ("encoding-type", distilled.told(req.encoding_type)), ("max-keys", distilled.told(req.max_keys)), ("prefix", distilled.told(req.prefix)), ("continuation-token", distilled.told(req.continuation_token)), ("fetch-owner", distilled.told(req.fetch_owner)), ("start-after", distilled.told(req.start_after)), ("x-amz-request-payer", distilled.told(req.request_payer)), ("x-amz-expected-bucket-owner", distilled.told(req.expected_bucket_owner)), ("x-amz-optional-object-attributes", distilled.told(req.optional_object_attributes))], [], [], [("x-amz-request-charged", "x-amz-request-charged")]) }
     match move distilled.execute(op, to, call, { f => list_objects_v2_match(f) }, { res, mode => list_objects_v2_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -7290,6 +7365,7 @@ pub fn list_object_versions(req: ListObjectVersionsRequest) -> ListObjectVersion
     }
     let call = distilled.Call { method: http.Method.Get, target, headers, accept: "" }
     let op = described(distilled.Operation { name: "S3.ListObjectVersions", method: "S3/ListObjectVersions", system: "aws-api", attributes: [("url.template", .Str("/{Bucket}")), ("aws.s3.bucket", .Str(req.bucket.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("Bucket", distilled.to_value(req.bucket)), ("delimiter", distilled.told(req.delimiter)), ("encoding-type", distilled.told(req.encoding_type)), ("key-marker", distilled.told(req.key_marker)), ("max-keys", distilled.told(req.max_keys)), ("prefix", distilled.told(req.prefix)), ("version-id-marker", distilled.told(req.version_id_marker)), ("x-amz-expected-bucket-owner", distilled.told(req.expected_bucket_owner)), ("x-amz-request-payer", distilled.told(req.request_payer)), ("x-amz-optional-object-attributes", distilled.told(req.optional_object_attributes))], [], [], [("x-amz-request-charged", "x-amz-request-charged")]) }
     match move distilled.execute(op, to, call, { f => list_object_versions_match(f) }, { res, mode => list_object_versions_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -7426,6 +7502,7 @@ pub fn list_parts(req: ListPartsRequest) -> ListPartsOutput
     }
     let call = distilled.Call { method: http.Method.Get, target, headers, accept: "" }
     let op = described(distilled.Operation { name: "S3.ListParts", method: "S3/ListParts", system: "aws-api", attributes: [("url.template", .Str("/{Bucket}/{Key+}")), ("aws.s3.bucket", .Str(req.bucket.clone())), ("aws.s3.key", .Str(req.key.clone())), ("aws.s3.upload_id", .Str(req.upload_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("Bucket", distilled.to_value(req.bucket)), ("Key", distilled.to_value(req.key)), ("max-parts", distilled.told(req.max_parts)), ("part-number-marker", distilled.told(req.part_number_marker)), ("uploadId", distilled.to_value(req.upload_id)), ("x-amz-request-payer", distilled.told(req.request_payer)), ("x-amz-expected-bucket-owner", distilled.told(req.expected_bucket_owner)), ("x-amz-server-side-encryption-customer-algorithm", distilled.told(req.sse_customer_algorithm)), ("x-amz-server-side-encryption-customer-key", distilled.told_secret(req.sse_customer_key is .Some(_))), ("x-amz-server-side-encryption-customer-key-MD5", distilled.told(req.sse_customer_key_md5))], ["x-amz-server-side-encryption-customer-key"], [], [("x-amz-abort-date", "x-amz-abort-date"), ("x-amz-abort-rule-id", "x-amz-abort-rule-id"), ("x-amz-request-charged", "x-amz-request-charged"), ("x-amz-version-id", "x-amz-version-id")]) }
     match move distilled.execute(op, to, call, { f => list_parts_match(f) }, { res, mode => list_parts_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -7527,6 +7604,7 @@ pub fn put_bucket_abac(req: PutBucketAbacRequest) -> ()
     distilled.push_checksum(mut headers, content, false)
     let call = distilled.Call { method: http.Method.Put, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "S3.PutBucketAbac", method: "S3/PutBucketAbac", system: "aws-api", attributes: [("url.template", .Str("/{Bucket}")), ("aws.s3.bucket", .Str(req.bucket.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("Bucket", distilled.to_value(req.bucket)), ("Content-MD5", distilled.told(req.content_md5)), ("x-amz-sdk-checksum-algorithm", distilled.told(req.checksum_algorithm)), ("x-amz-expected-bucket-owner", distilled.told(req.expected_bucket_owner))], [], [], []) }
     match move distilled.execute(op, to, call, { f => put_bucket_abac_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -7604,6 +7682,7 @@ pub fn put_bucket_accelerate_configuration(req: PutBucketAccelerateConfiguration
     distilled.push_checksum(mut headers, content, false)
     let call = distilled.Call { method: http.Method.Put, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "S3.PutBucketAccelerateConfiguration", method: "S3/PutBucketAccelerateConfiguration", system: "aws-api", attributes: [("url.template", .Str("/{Bucket}")), ("aws.s3.bucket", .Str(req.bucket.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("Bucket", distilled.to_value(req.bucket)), ("x-amz-expected-bucket-owner", distilled.told(req.expected_bucket_owner)), ("x-amz-sdk-checksum-algorithm", distilled.told(req.checksum_algorithm))], [], [], []) }
     match move distilled.execute(op, to, call, { f => put_bucket_accelerate_configuration_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -7769,6 +7848,7 @@ pub fn put_bucket_acl(req: PutBucketAclRequest) -> ()
     distilled.push_checksum(mut headers, content, true)
     let call = distilled.Call { method: http.Method.Put, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "S3.PutBucketAcl", method: "S3/PutBucketAcl", system: "aws-api", attributes: [("url.template", .Str("/{Bucket}")), ("aws.s3.bucket", .Str(req.bucket.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("x-amz-acl", distilled.told(req.acl)), ("Bucket", distilled.to_value(req.bucket)), ("Content-MD5", distilled.told(req.content_md5)), ("x-amz-sdk-checksum-algorithm", distilled.told(req.checksum_algorithm)), ("x-amz-grant-full-control", distilled.told(req.grant_full_control)), ("x-amz-grant-read", distilled.told(req.grant_read)), ("x-amz-grant-read-acp", distilled.told(req.grant_read_acp)), ("x-amz-grant-write", distilled.told(req.grant_write)), ("x-amz-grant-write-acp", distilled.told(req.grant_write_acp)), ("x-amz-expected-bucket-owner", distilled.told(req.expected_bucket_owner))], [], [], []) }
     match move distilled.execute(op, to, call, { f => put_bucket_acl_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -7856,6 +7936,7 @@ pub fn put_bucket_analytics_configuration(req: PutBucketAnalyticsConfigurationRe
     headers.push(("Content-Type", "application/xml"))
     let call = distilled.Call { method: http.Method.Put, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "S3.PutBucketAnalyticsConfiguration", method: "S3/PutBucketAnalyticsConfiguration", system: "aws-api", attributes: [("url.template", .Str("/{Bucket}")), ("aws.s3.bucket", .Str(req.bucket.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("Bucket", distilled.to_value(req.bucket)), ("id", distilled.to_value(req.id)), ("x-amz-expected-bucket-owner", distilled.told(req.expected_bucket_owner))], [], [], []) }
     match move distilled.execute(op, to, call, { f => put_bucket_analytics_configuration_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -7940,6 +8021,7 @@ pub fn put_bucket_cors(req: PutBucketCorsRequest) -> ()
     distilled.push_checksum(mut headers, content, true)
     let call = distilled.Call { method: http.Method.Put, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "S3.PutBucketCors", method: "S3/PutBucketCors", system: "aws-api", attributes: [("url.template", .Str("/{Bucket}")), ("aws.s3.bucket", .Str(req.bucket.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("Bucket", distilled.to_value(req.bucket)), ("Content-MD5", distilled.told(req.content_md5)), ("x-amz-sdk-checksum-algorithm", distilled.told(req.checksum_algorithm)), ("x-amz-expected-bucket-owner", distilled.told(req.expected_bucket_owner))], [], [], []) }
     match move distilled.execute(op, to, call, { f => put_bucket_cors_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -8011,6 +8093,7 @@ pub fn put_bucket_default_storage_class(req: PutBucketDefaultStorageClassRequest
     distilled.push_checksum(mut headers, content, true)
     let call = distilled.Call { method: http.Method.Put, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "S3.PutBucketDefaultStorageClass", method: "S3/PutBucketDefaultStorageClass", system: "aws-api", attributes: [("url.template", .Str("/{Bucket}")), ("aws.s3.bucket", .Str(req.bucket.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("Bucket", distilled.to_value(req.bucket)), ("Content-MD5", distilled.told(req.content_md5)), ("x-amz-sdk-checksum-algorithm", distilled.told(req.checksum_algorithm)), ("x-amz-expected-bucket-owner", distilled.told(req.expected_bucket_owner))], [], [], []) }
     match move distilled.execute(op, to, call, { f => put_bucket_default_storage_class_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -8158,6 +8241,7 @@ pub fn put_bucket_encryption(req: PutBucketEncryptionRequest) -> ()
     distilled.push_checksum(mut headers, content, true)
     let call = distilled.Call { method: http.Method.Put, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "S3.PutBucketEncryption", method: "S3/PutBucketEncryption", system: "aws-api", attributes: [("url.template", .Str("/{Bucket}")), ("aws.s3.bucket", .Str(req.bucket.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("Bucket", distilled.to_value(req.bucket)), ("Content-MD5", distilled.told(req.content_md5)), ("x-amz-sdk-checksum-algorithm", distilled.told(req.checksum_algorithm)), ("x-amz-expected-bucket-owner", distilled.told(req.expected_bucket_owner))], ["KMSMasterKeyID"], [], []) }
     match move distilled.execute(op, to, call, { f => put_bucket_encryption_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -8241,6 +8325,7 @@ pub fn put_bucket_intelligent_tiering_configuration(req: PutBucketIntelligentTie
     headers.push(("Content-Type", "application/xml"))
     let call = distilled.Call { method: http.Method.Put, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "S3.PutBucketIntelligentTieringConfiguration", method: "S3/PutBucketIntelligentTieringConfiguration", system: "aws-api", attributes: [("url.template", .Str("/{Bucket}")), ("aws.s3.bucket", .Str(req.bucket.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("Bucket", distilled.to_value(req.bucket)), ("id", distilled.to_value(req.id)), ("x-amz-expected-bucket-owner", distilled.told(req.expected_bucket_owner))], [], [], []) }
     match move distilled.execute(op, to, call, { f => put_bucket_intelligent_tiering_configuration_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -8364,6 +8449,7 @@ pub fn put_bucket_inventory_configuration(req: PutBucketInventoryConfigurationRe
     headers.push(("Content-Type", "application/xml"))
     let call = distilled.Call { method: http.Method.Put, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "S3.PutBucketInventoryConfiguration", method: "S3/PutBucketInventoryConfiguration", system: "aws-api", attributes: [("url.template", .Str("/{Bucket}")), ("aws.s3.bucket", .Str(req.bucket.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("Bucket", distilled.to_value(req.bucket)), ("id", distilled.to_value(req.id)), ("x-amz-expected-bucket-owner", distilled.told(req.expected_bucket_owner))], ["KeyId"], [], []) }
     match move distilled.execute(op, to, call, { f => put_bucket_inventory_configuration_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -8504,6 +8590,7 @@ pub fn put_bucket_lifecycle_configuration(req: PutBucketLifecycleConfigurationRe
     distilled.push_checksum(mut headers, content, true)
     let call = distilled.Call { method: http.Method.Put, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "S3.PutBucketLifecycleConfiguration", method: "S3/PutBucketLifecycleConfiguration", system: "aws-api", attributes: [("url.template", .Str("/{Bucket}")), ("aws.s3.bucket", .Str(req.bucket.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("Bucket", distilled.to_value(req.bucket)), ("x-amz-sdk-checksum-algorithm", distilled.told(req.checksum_algorithm)), ("x-amz-expected-bucket-owner", distilled.told(req.expected_bucket_owner)), ("x-amz-transition-default-minimum-object-size", distilled.told(req.transition_default_minimum_object_size))], [], [], [("x-amz-transition-default-minimum-object-size", "x-amz-transition-default-minimum-object-size")]) }
     match move distilled.execute(op, to, call, { f => put_bucket_lifecycle_configuration_match(f) }, { res, mode => put_bucket_lifecycle_configuration_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -8617,6 +8704,7 @@ pub fn put_bucket_logging(req: PutBucketLoggingRequest) -> ()
     distilled.push_checksum(mut headers, content, true)
     let call = distilled.Call { method: http.Method.Put, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "S3.PutBucketLogging", method: "S3/PutBucketLogging", system: "aws-api", attributes: [("url.template", .Str("/{Bucket}")), ("aws.s3.bucket", .Str(req.bucket.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("Bucket", distilled.to_value(req.bucket)), ("Content-MD5", distilled.told(req.content_md5)), ("x-amz-sdk-checksum-algorithm", distilled.told(req.checksum_algorithm)), ("x-amz-expected-bucket-owner", distilled.told(req.expected_bucket_owner))], [], [], []) }
     match move distilled.execute(op, to, call, { f => put_bucket_logging_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -8717,6 +8805,7 @@ pub fn put_bucket_metrics_configuration(req: PutBucketMetricsConfigurationReques
     headers.push(("Content-Type", "application/xml"))
     let call = distilled.Call { method: http.Method.Put, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "S3.PutBucketMetricsConfiguration", method: "S3/PutBucketMetricsConfiguration", system: "aws-api", attributes: [("url.template", .Str("/{Bucket}")), ("aws.s3.bucket", .Str(req.bucket.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("Bucket", distilled.to_value(req.bucket)), ("id", distilled.to_value(req.id)), ("x-amz-expected-bucket-owner", distilled.told(req.expected_bucket_owner))], [], [], []) }
     match move distilled.execute(op, to, call, { f => put_bucket_metrics_configuration_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -8804,6 +8893,7 @@ pub fn put_bucket_notification_configuration(req: PutBucketNotificationConfigura
     headers.push(("Content-Type", "application/xml"))
     let call = distilled.Call { method: http.Method.Put, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "S3.PutBucketNotificationConfiguration", method: "S3/PutBucketNotificationConfiguration", system: "aws-api", attributes: [("url.template", .Str("/{Bucket}")), ("aws.s3.bucket", .Str(req.bucket.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("Bucket", distilled.to_value(req.bucket)), ("x-amz-expected-bucket-owner", distilled.told(req.expected_bucket_owner)), ("x-amz-skip-destination-validation", distilled.told(req.skip_destination_validation))], [], [], []) }
     match move distilled.execute(op, to, call, { f => put_bucket_notification_configuration_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -8869,6 +8959,7 @@ pub fn put_bucket_ownership_controls(req: PutBucketOwnershipControlsRequest) -> 
     distilled.push_checksum(mut headers, content, true)
     let call = distilled.Call { method: http.Method.Put, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "S3.PutBucketOwnershipControls", method: "S3/PutBucketOwnershipControls", system: "aws-api", attributes: [("url.template", .Str("/{Bucket}")), ("aws.s3.bucket", .Str(req.bucket.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("Bucket", distilled.to_value(req.bucket)), ("Content-MD5", distilled.told(req.content_md5)), ("x-amz-expected-bucket-owner", distilled.told(req.expected_bucket_owner)), ("x-amz-sdk-checksum-algorithm", distilled.told(req.checksum_algorithm))], [], [], []) }
     match move distilled.execute(op, to, call, { f => put_bucket_ownership_controls_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -8981,6 +9072,7 @@ pub fn put_bucket_policy(req: PutBucketPolicyRequest) -> ()
     distilled.push_checksum(mut headers, content, true)
     let call = distilled.Call { method: http.Method.Put, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "S3.PutBucketPolicy", method: "S3/PutBucketPolicy", system: "aws-api", attributes: [("url.template", .Str("/{Bucket}")), ("aws.s3.bucket", .Str(req.bucket.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("Bucket", distilled.to_value(req.bucket)), ("Content-MD5", distilled.told(req.content_md5)), ("x-amz-sdk-checksum-algorithm", distilled.told(req.checksum_algorithm)), ("x-amz-confirm-remove-self-bucket-access", distilled.told(req.confirm_remove_self_bucket_access)), ("x-amz-expected-bucket-owner", distilled.told(req.expected_bucket_owner))], [], [], []) }
     match move distilled.execute(op, to, call, { f => put_bucket_policy_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -9098,6 +9190,7 @@ pub fn put_bucket_replication(req: PutBucketReplicationRequest) -> ()
     distilled.push_checksum(mut headers, content, true)
     let call = distilled.Call { method: http.Method.Put, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "S3.PutBucketReplication", method: "S3/PutBucketReplication", system: "aws-api", attributes: [("url.template", .Str("/{Bucket}")), ("aws.s3.bucket", .Str(req.bucket.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("Bucket", distilled.to_value(req.bucket)), ("Content-MD5", distilled.told(req.content_md5)), ("x-amz-sdk-checksum-algorithm", distilled.told(req.checksum_algorithm)), ("x-amz-bucket-object-lock-token", distilled.told(req.token)), ("x-amz-expected-bucket-owner", distilled.told(req.expected_bucket_owner))], [], [], []) }
     match move distilled.execute(op, to, call, { f => put_bucket_replication_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -9166,6 +9259,7 @@ pub fn put_bucket_request_payment(req: PutBucketRequestPaymentRequest) -> ()
     distilled.push_checksum(mut headers, content, true)
     let call = distilled.Call { method: http.Method.Put, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "S3.PutBucketRequestPayment", method: "S3/PutBucketRequestPayment", system: "aws-api", attributes: [("url.template", .Str("/{Bucket}")), ("aws.s3.bucket", .Str(req.bucket.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("Bucket", distilled.to_value(req.bucket)), ("Content-MD5", distilled.told(req.content_md5)), ("x-amz-sdk-checksum-algorithm", distilled.told(req.checksum_algorithm)), ("x-amz-expected-bucket-owner", distilled.told(req.expected_bucket_owner))], [], [], []) }
     match move distilled.execute(op, to, call, { f => put_bucket_request_payment_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -9266,6 +9360,7 @@ pub fn put_bucket_tagging(req: PutBucketTaggingRequest) -> ()
     distilled.push_checksum(mut headers, content, true)
     let call = distilled.Call { method: http.Method.Put, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "S3.PutBucketTagging", method: "S3/PutBucketTagging", system: "aws-api", attributes: [("url.template", .Str("/{Bucket}")), ("aws.s3.bucket", .Str(req.bucket.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("Bucket", distilled.to_value(req.bucket)), ("Content-MD5", distilled.told(req.content_md5)), ("x-amz-sdk-checksum-algorithm", distilled.told(req.checksum_algorithm)), ("x-amz-expected-bucket-owner", distilled.told(req.expected_bucket_owner))], [], [], []) }
     match move distilled.execute(op, to, call, { f => put_bucket_tagging_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -9358,6 +9453,7 @@ pub fn put_bucket_versioning(req: PutBucketVersioningRequest) -> ()
     distilled.push_checksum(mut headers, content, true)
     let call = distilled.Call { method: http.Method.Put, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "S3.PutBucketVersioning", method: "S3/PutBucketVersioning", system: "aws-api", attributes: [("url.template", .Str("/{Bucket}")), ("aws.s3.bucket", .Str(req.bucket.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("Bucket", distilled.to_value(req.bucket)), ("Content-MD5", distilled.told(req.content_md5)), ("x-amz-sdk-checksum-algorithm", distilled.told(req.checksum_algorithm)), ("x-amz-mfa", distilled.told(req.mfa)), ("x-amz-expected-bucket-owner", distilled.told(req.expected_bucket_owner))], [], [], []) }
     match move distilled.execute(op, to, call, { f => put_bucket_versioning_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -9447,6 +9543,7 @@ pub fn put_bucket_website(req: PutBucketWebsiteRequest) -> ()
     distilled.push_checksum(mut headers, content, true)
     let call = distilled.Call { method: http.Method.Put, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "S3.PutBucketWebsite", method: "S3/PutBucketWebsite", system: "aws-api", attributes: [("url.template", .Str("/{Bucket}")), ("aws.s3.bucket", .Str(req.bucket.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("Bucket", distilled.to_value(req.bucket)), ("Content-MD5", distilled.told(req.content_md5)), ("x-amz-sdk-checksum-algorithm", distilled.told(req.checksum_algorithm)), ("x-amz-expected-bucket-owner", distilled.told(req.expected_bucket_owner))], [], [], []) }
     match move distilled.execute(op, to, call, { f => put_bucket_website_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -9763,6 +9860,7 @@ pub fn put_object(req: PutObjectRequest) -> PutObjectOutput
     distilled.push_checksum(mut headers, content, false)
     let call = distilled.Call { method: http.Method.Put, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "S3.PutObject", method: "S3/PutObject", system: "aws-api", attributes: [("url.template", .Str("/{Bucket}/{Key+}")), ("aws.s3.bucket", .Str(req.bucket.clone())), ("aws.s3.key", .Str(req.key.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("x-amz-acl", distilled.told(req.acl)), ("Bucket", distilled.to_value(req.bucket)), ("Cache-Control", distilled.told(req.cache_control)), ("Content-Disposition", distilled.told(req.content_disposition)), ("Content-Encoding", distilled.told(req.content_encoding)), ("Content-Language", distilled.told(req.content_language)), ("Content-Length", distilled.told(req.content_length)), ("Content-MD5", distilled.told(req.content_md5)), ("Content-Type", distilled.told(req.content_type)), ("x-amz-sdk-checksum-algorithm", distilled.told(req.checksum_algorithm)), ("x-amz-checksum-crc32", distilled.told(req.checksum_crc32)), ("x-amz-checksum-crc32c", distilled.told(req.checksum_crc32_c)), ("x-amz-checksum-crc64nvme", distilled.told(req.checksum_crc64_nvme)), ("x-amz-checksum-sha1", distilled.told(req.checksum_sha1)), ("x-amz-checksum-sha256", distilled.told(req.checksum_sha256)), ("x-amz-checksum-sha512", distilled.told(req.checksum_sha512)), ("x-amz-checksum-md5", distilled.told(req.checksum_md5)), ("x-amz-checksum-xxhash64", distilled.told(req.checksum_xxhash64)), ("x-amz-checksum-xxhash3", distilled.told(req.checksum_xxhash3)), ("x-amz-checksum-xxhash128", distilled.told(req.checksum_xxhash128)), ("Expires", distilled.told(req.expires)), ("If-Match", distilled.told(req.if_match)), ("If-None-Match", distilled.told(req.if_none_match)), ("x-amz-grant-full-control", distilled.told(req.grant_full_control)), ("x-amz-grant-read", distilled.told(req.grant_read)), ("x-amz-grant-read-acp", distilled.told(req.grant_read_acp)), ("x-amz-grant-write-acp", distilled.told(req.grant_write_acp)), ("Key", distilled.to_value(req.key)), ("x-amz-write-offset-bytes", distilled.told(req.write_offset_bytes)), ("Metadata", distilled.told(req.metadata)), ("x-amz-server-side-encryption", distilled.told(req.server_side_encryption)), ("x-amz-storage-class", distilled.told(req.storage_class)), ("x-amz-website-redirect-location", distilled.told(req.website_redirect_location)), ("x-amz-server-side-encryption-customer-algorithm", distilled.told(req.sse_customer_algorithm)), ("x-amz-server-side-encryption-customer-key", distilled.told_secret(req.sse_customer_key is .Some(_))), ("x-amz-server-side-encryption-customer-key-MD5", distilled.told(req.sse_customer_key_md5)), ("x-amz-server-side-encryption-aws-kms-key-id", distilled.told_secret(req.ssekms_key_id is .Some(_))), ("x-amz-server-side-encryption-context", distilled.told_secret(req.ssekms_encryption_context is .Some(_))), ("x-amz-server-side-encryption-bucket-key-enabled", distilled.told(req.bucket_key_enabled)), ("x-amz-request-payer", distilled.told(req.request_payer)), ("x-amz-tagging", distilled.told(req.tagging)), ("x-amz-object-lock-mode", distilled.told(req.object_lock_mode)), ("x-amz-object-lock-retain-until-date", distilled.told(req.object_lock_retain_until_date)), ("x-amz-object-lock-legal-hold", distilled.told(req.object_lock_legal_hold_status)), ("x-amz-object-lock-event-hold", distilled.told(req.object_lock_event_hold)), ("x-amz-object-lock-event-hold-duration-days", distilled.told(req.object_lock_event_hold_duration_days)), ("x-amz-object-lock-event-hold-duration-years", distilled.told(req.object_lock_event_hold_duration_years)), ("x-amz-expected-bucket-owner", distilled.told(req.expected_bucket_owner))], ["x-amz-server-side-encryption-aws-kms-key-id", "x-amz-server-side-encryption-context", "x-amz-server-side-encryption-customer-key"], ["x-amz-server-side-encryption-aws-kms-key-id", "x-amz-server-side-encryption-context"], [("x-amz-expiration", "x-amz-expiration"), ("ETag", "etag"), ("x-amz-checksum-crc32", "x-amz-checksum-crc32"), ("x-amz-checksum-crc32c", "x-amz-checksum-crc32c"), ("x-amz-checksum-crc64nvme", "x-amz-checksum-crc64nvme"), ("x-amz-checksum-sha1", "x-amz-checksum-sha1"), ("x-amz-checksum-sha256", "x-amz-checksum-sha256"), ("x-amz-checksum-sha512", "x-amz-checksum-sha512"), ("x-amz-checksum-md5", "x-amz-checksum-md5"), ("x-amz-checksum-xxhash64", "x-amz-checksum-xxhash64"), ("x-amz-checksum-xxhash3", "x-amz-checksum-xxhash3"), ("x-amz-checksum-xxhash128", "x-amz-checksum-xxhash128"), ("x-amz-checksum-type", "x-amz-checksum-type"), ("x-amz-server-side-encryption", "x-amz-server-side-encryption"), ("x-amz-version-id", "x-amz-version-id"), ("x-amz-server-side-encryption-customer-algorithm", "x-amz-server-side-encryption-customer-algorithm"), ("x-amz-server-side-encryption-customer-key-MD5", "x-amz-server-side-encryption-customer-key-md5"), ("x-amz-server-side-encryption-aws-kms-key-id", "x-amz-server-side-encryption-aws-kms-key-id"), ("x-amz-server-side-encryption-context", "x-amz-server-side-encryption-context"), ("x-amz-server-side-encryption-bucket-key-enabled", "x-amz-server-side-encryption-bucket-key-enabled"), ("x-amz-object-size", "x-amz-object-size"), ("x-amz-request-charged", "x-amz-request-charged")]) }
     match move distilled.execute(op, to, call, { f => put_object_match(f) }, { res, mode => put_object_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -9950,6 +10048,7 @@ pub fn put_object_acl(req: PutObjectAclRequest) -> PutObjectAclOutput
     distilled.push_checksum(mut headers, content, true)
     let call = distilled.Call { method: http.Method.Put, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "S3.PutObjectAcl", method: "S3/PutObjectAcl", system: "aws-api", attributes: [("url.template", .Str("/{Bucket}/{Key+}")), ("aws.s3.bucket", .Str(req.bucket.clone())), ("aws.s3.key", .Str(req.key.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("x-amz-acl", distilled.told(req.acl)), ("Bucket", distilled.to_value(req.bucket)), ("Content-MD5", distilled.told(req.content_md5)), ("x-amz-sdk-checksum-algorithm", distilled.told(req.checksum_algorithm)), ("x-amz-grant-full-control", distilled.told(req.grant_full_control)), ("x-amz-grant-read", distilled.told(req.grant_read)), ("x-amz-grant-read-acp", distilled.told(req.grant_read_acp)), ("x-amz-grant-write", distilled.told(req.grant_write)), ("x-amz-grant-write-acp", distilled.told(req.grant_write_acp)), ("Key", distilled.to_value(req.key)), ("x-amz-request-payer", distilled.told(req.request_payer)), ("versionId", distilled.told(req.version_id)), ("x-amz-expected-bucket-owner", distilled.told(req.expected_bucket_owner))], [], [], [("x-amz-request-charged", "x-amz-request-charged")]) }
     match move distilled.execute(op, to, call, { f => put_object_acl_match(f) }, { res, mode => put_object_acl_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -10088,6 +10187,7 @@ pub fn put_object_annotation(req: PutObjectAnnotationRequest) -> PutObjectAnnota
     distilled.push_checksum(mut headers, content, false)
     let call = distilled.Call { method: http.Method.Put, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "S3.PutObjectAnnotation", method: "S3/PutObjectAnnotation", system: "aws-api", attributes: [("url.template", .Str("/{Bucket}/{Key+}")), ("aws.s3.bucket", .Str(req.bucket.clone())), ("aws.s3.key", .Str(req.key.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("Bucket", distilled.to_value(req.bucket)), ("Key", distilled.to_value(req.key)), ("versionId", distilled.told(req.version_id)), ("annotationName", distilled.to_value(req.annotation_name)), ("x-amz-object-if-match", distilled.told(req.object_if_match)), ("x-amz-sdk-checksum-algorithm", distilled.told(req.checksum_algorithm)), ("x-amz-checksum-crc32", distilled.told(req.checksum_crc32)), ("x-amz-checksum-crc32c", distilled.told(req.checksum_crc32_c)), ("x-amz-checksum-crc64nvme", distilled.told(req.checksum_crc64_nvme)), ("x-amz-checksum-sha1", distilled.told(req.checksum_sha1)), ("x-amz-checksum-sha256", distilled.told(req.checksum_sha256)), ("x-amz-checksum-sha512", distilled.told(req.checksum_sha512)), ("x-amz-checksum-md5", distilled.told(req.checksum_md5)), ("x-amz-checksum-xxhash64", distilled.told(req.checksum_xxhash64)), ("x-amz-checksum-xxhash3", distilled.told(req.checksum_xxhash3)), ("x-amz-checksum-xxhash128", distilled.told(req.checksum_xxhash128)), ("Content-MD5", distilled.told(req.content_md5)), ("x-amz-request-payer", distilled.told(req.request_payer)), ("x-amz-expected-bucket-owner", distilled.told(req.expected_bucket_owner))], [], [], [("x-amz-object-version-id", "x-amz-object-version-id"), ("ETag", "etag"), ("x-amz-checksum-crc32", "x-amz-checksum-crc32"), ("x-amz-checksum-crc32c", "x-amz-checksum-crc32c"), ("x-amz-checksum-crc64nvme", "x-amz-checksum-crc64nvme"), ("x-amz-checksum-sha1", "x-amz-checksum-sha1"), ("x-amz-checksum-sha256", "x-amz-checksum-sha256"), ("x-amz-checksum-sha512", "x-amz-checksum-sha512"), ("x-amz-checksum-md5", "x-amz-checksum-md5"), ("x-amz-checksum-xxhash64", "x-amz-checksum-xxhash64"), ("x-amz-checksum-xxhash3", "x-amz-checksum-xxhash3"), ("x-amz-checksum-xxhash128", "x-amz-checksum-xxhash128"), ("x-amz-checksum-type", "x-amz-checksum-type"), ("x-amz-server-side-encryption", "x-amz-server-side-encryption"), ("x-amz-request-charged", "x-amz-request-charged")]) }
     match move distilled.execute(op, to, call, { f => put_object_annotation_match(f) }, { res, mode => put_object_annotation_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -10170,6 +10270,7 @@ pub fn put_object_legal_hold(req: PutObjectLegalHoldRequest) -> PutObjectLegalHo
     distilled.push_checksum(mut headers, content, true)
     let call = distilled.Call { method: http.Method.Put, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "S3.PutObjectLegalHold", method: "S3/PutObjectLegalHold", system: "aws-api", attributes: [("url.template", .Str("/{Bucket}/{Key+}")), ("aws.s3.bucket", .Str(req.bucket.clone())), ("aws.s3.key", .Str(req.key.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("Bucket", distilled.to_value(req.bucket)), ("Key", distilled.to_value(req.key)), ("x-amz-request-payer", distilled.told(req.request_payer)), ("versionId", distilled.told(req.version_id)), ("Content-MD5", distilled.told(req.content_md5)), ("x-amz-sdk-checksum-algorithm", distilled.told(req.checksum_algorithm)), ("x-amz-expected-bucket-owner", distilled.told(req.expected_bucket_owner))], [], [], [("x-amz-request-charged", "x-amz-request-charged")]) }
     match move distilled.execute(op, to, call, { f => put_object_legal_hold_match(f) }, { res, mode => put_object_legal_hold_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -10256,6 +10357,7 @@ pub fn put_object_lock_configuration(req: PutObjectLockConfigurationRequest) -> 
     distilled.push_checksum(mut headers, content, true)
     let call = distilled.Call { method: http.Method.Put, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "S3.PutObjectLockConfiguration", method: "S3/PutObjectLockConfiguration", system: "aws-api", attributes: [("url.template", .Str("/{Bucket}")), ("aws.s3.bucket", .Str(req.bucket.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("Bucket", distilled.to_value(req.bucket)), ("x-amz-request-payer", distilled.told(req.request_payer)), ("x-amz-bucket-object-lock-token", distilled.told(req.token)), ("Content-MD5", distilled.told(req.content_md5)), ("x-amz-sdk-checksum-algorithm", distilled.told(req.checksum_algorithm)), ("x-amz-expected-bucket-owner", distilled.told(req.expected_bucket_owner))], [], [], [("x-amz-request-charged", "x-amz-request-charged")]) }
     match move distilled.execute(op, to, call, { f => put_object_lock_configuration_match(f) }, { res, mode => put_object_lock_configuration_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -10341,6 +10443,7 @@ pub fn put_object_retention(req: PutObjectRetentionRequest) -> PutObjectRetentio
     distilled.push_checksum(mut headers, content, true)
     let call = distilled.Call { method: http.Method.Put, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "S3.PutObjectRetention", method: "S3/PutObjectRetention", system: "aws-api", attributes: [("url.template", .Str("/{Bucket}/{Key+}")), ("aws.s3.bucket", .Str(req.bucket.clone())), ("aws.s3.key", .Str(req.key.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("Bucket", distilled.to_value(req.bucket)), ("Key", distilled.to_value(req.key)), ("x-amz-request-payer", distilled.told(req.request_payer)), ("versionId", distilled.told(req.version_id)), ("x-amz-bypass-governance-retention", distilled.told(req.bypass_governance_retention)), ("Content-MD5", distilled.told(req.content_md5)), ("x-amz-sdk-checksum-algorithm", distilled.told(req.checksum_algorithm)), ("x-amz-expected-bucket-owner", distilled.told(req.expected_bucket_owner))], [], [], [("x-amz-request-charged", "x-amz-request-charged")]) }
     match move distilled.execute(op, to, call, { f => put_object_retention_match(f) }, { res, mode => put_object_retention_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -10446,6 +10549,7 @@ pub fn put_object_tagging(req: PutObjectTaggingRequest) -> PutObjectTaggingOutpu
     distilled.push_checksum(mut headers, content, true)
     let call = distilled.Call { method: http.Method.Put, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "S3.PutObjectTagging", method: "S3/PutObjectTagging", system: "aws-api", attributes: [("url.template", .Str("/{Bucket}/{Key+}")), ("aws.s3.bucket", .Str(req.bucket.clone())), ("aws.s3.key", .Str(req.key.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("Bucket", distilled.to_value(req.bucket)), ("Key", distilled.to_value(req.key)), ("versionId", distilled.told(req.version_id)), ("Content-MD5", distilled.told(req.content_md5)), ("x-amz-sdk-checksum-algorithm", distilled.told(req.checksum_algorithm)), ("x-amz-expected-bucket-owner", distilled.told(req.expected_bucket_owner)), ("x-amz-request-payer", distilled.told(req.request_payer))], [], [], [("x-amz-version-id", "x-amz-version-id")]) }
     match move distilled.execute(op, to, call, { f => put_object_tagging_match(f) }, { res, mode => put_object_tagging_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -10529,6 +10633,7 @@ pub fn put_public_access_block(req: PutPublicAccessBlockRequest) -> ()
     distilled.push_checksum(mut headers, content, true)
     let call = distilled.Call { method: http.Method.Put, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "S3.PutPublicAccessBlock", method: "S3/PutPublicAccessBlock", system: "aws-api", attributes: [("url.template", .Str("/{Bucket}")), ("aws.s3.bucket", .Str(req.bucket.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("Bucket", distilled.to_value(req.bucket)), ("Content-MD5", distilled.told(req.content_md5)), ("x-amz-sdk-checksum-algorithm", distilled.told(req.checksum_algorithm)), ("x-amz-expected-bucket-owner", distilled.told(req.expected_bucket_owner))], [], [], []) }
     match move distilled.execute(op, to, call, { f => put_public_access_block_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -10630,6 +10735,7 @@ pub fn rename_object(req: RenameObjectRequest) -> ()
     headers.push(("x-amz-client-token", distilled.idempotency_key(req.client_token)?))
     let call = distilled.Call { method: http.Method.Put, target, headers, accept: "" }
     let op = described(distilled.Operation { name: "S3.RenameObject", method: "S3/RenameObject", system: "aws-api", attributes: [("url.template", .Str("/{Bucket}/{Key+}")), ("aws.s3.bucket", .Str(req.bucket.clone())), ("aws.s3.key", .Str(req.key.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("Bucket", distilled.to_value(req.bucket)), ("Key", distilled.to_value(req.key)), ("x-amz-rename-source", distilled.to_value(req.rename_source)), ("If-Match", distilled.told(req.destination_if_match)), ("If-None-Match", distilled.told(req.destination_if_none_match)), ("If-Modified-Since", distilled.told(req.destination_if_modified_since)), ("If-Unmodified-Since", distilled.told(req.destination_if_unmodified_since)), ("x-amz-rename-source-if-match", distilled.told(req.source_if_match)), ("x-amz-rename-source-if-none-match", distilled.told(req.source_if_none_match)), ("x-amz-rename-source-if-modified-since", distilled.told(req.source_if_modified_since)), ("x-amz-rename-source-if-unmodified-since", distilled.told(req.source_if_unmodified_since)), ("x-amz-client-token", distilled.told(req.client_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => rename_object_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -10796,6 +10902,7 @@ pub fn restore_object(req: RestoreObjectRequest) -> RestoreObjectOutput
     distilled.push_checksum(mut headers, content, false)
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "S3.RestoreObject", method: "S3/RestoreObject", system: "aws-api", attributes: [("url.template", .Str("/{Bucket}/{Key+}")), ("aws.s3.bucket", .Str(req.bucket.clone())), ("aws.s3.key", .Str(req.key.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("Bucket", distilled.to_value(req.bucket)), ("Key", distilled.to_value(req.key)), ("versionId", distilled.told(req.version_id)), ("x-amz-request-payer", distilled.told(req.request_payer)), ("x-amz-sdk-checksum-algorithm", distilled.told(req.checksum_algorithm)), ("x-amz-expected-bucket-owner", distilled.told(req.expected_bucket_owner))], ["KMSKeyId"], [], [("x-amz-request-charged", "x-amz-request-charged"), ("x-amz-restore-output-path", "x-amz-restore-output-path")]) }
     match move distilled.execute(op, to, call, { f => restore_object_match(f) }, { res, mode => restore_object_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -10934,6 +11041,7 @@ pub fn select_object_content(req: SelectObjectContentRequest, f: (move SelectObj
     headers.push(("Content-Type", "application/xml"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "S3.SelectObjectContent", method: "S3/SelectObjectContent", system: "aws-api", attributes: [("url.template", .Str("/{Bucket}/{Key+}")), ("aws.s3.bucket", .Str(req.bucket.clone())), ("aws.s3.key", .Str(req.key.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("Bucket", distilled.to_value(req.bucket)), ("Key", distilled.to_value(req.key)), ("x-amz-server-side-encryption-customer-algorithm", distilled.told(req.sse_customer_algorithm)), ("x-amz-server-side-encryption-customer-key", distilled.told_secret(req.sse_customer_key is .Some(_))), ("x-amz-server-side-encryption-customer-key-MD5", distilled.told(req.sse_customer_key_md5)), ("x-amz-expected-bucket-owner", distilled.told(req.expected_bucket_owner))], ["x-amz-server-side-encryption-customer-key"], [], []) }
     match move distilled.stream<std.json.Value>(op, to, call, { f => select_object_content_match(f) }, .EventStream(distilled.EventStreamOptions { payloads: [distilled.EventPayload { event: "Records", member: "Payload", kind: .Bytes }, distilled.EventPayload { event: "Stats", member: "Details", kind: .Xml }, distilled.EventPayload { event: "Progress", member: "Details", kind: .Xml }] }), { move v => f(try { aws.FromXml.read<SelectObjectContentEventStream>(v)? } catch { aws.BadXml { at } => fail distilled.StreamFailed { event: "", data: at } })? })? {
         .Done(headers) => headers
         .Failed { failure, found } => match found.id {
@@ -10999,6 +11107,7 @@ pub fn update_bucket_metadata_annotation_table_configuration(req: UpdateBucketMe
     distilled.push_checksum(mut headers, content, true)
     let call = distilled.Call { method: http.Method.Put, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "S3.UpdateBucketMetadataAnnotationTableConfiguration", method: "S3/UpdateBucketMetadataAnnotationTableConfiguration", system: "aws-api", attributes: [("url.template", .Str("/{Bucket}")), ("aws.s3.bucket", .Str(req.bucket.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("Bucket", distilled.to_value(req.bucket)), ("Content-MD5", distilled.told(req.content_md5)), ("x-amz-sdk-checksum-algorithm", distilled.told(req.checksum_algorithm)), ("x-amz-expected-bucket-owner", distilled.told(req.expected_bucket_owner))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_bucket_metadata_annotation_table_configuration_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -11077,6 +11186,7 @@ pub fn update_bucket_metadata_inventory_table_configuration(req: UpdateBucketMet
     distilled.push_checksum(mut headers, content, true)
     let call = distilled.Call { method: http.Method.Put, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "S3.UpdateBucketMetadataInventoryTableConfiguration", method: "S3/UpdateBucketMetadataInventoryTableConfiguration", system: "aws-api", attributes: [("url.template", .Str("/{Bucket}")), ("aws.s3.bucket", .Str(req.bucket.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("Bucket", distilled.to_value(req.bucket)), ("Content-MD5", distilled.told(req.content_md5)), ("x-amz-sdk-checksum-algorithm", distilled.told(req.checksum_algorithm)), ("x-amz-expected-bucket-owner", distilled.told(req.expected_bucket_owner))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_bucket_metadata_inventory_table_configuration_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -11145,6 +11255,7 @@ pub fn update_bucket_metadata_journal_table_configuration(req: UpdateBucketMetad
     distilled.push_checksum(mut headers, content, true)
     let call = distilled.Call { method: http.Method.Put, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "S3.UpdateBucketMetadataJournalTableConfiguration", method: "S3/UpdateBucketMetadataJournalTableConfiguration", system: "aws-api", attributes: [("url.template", .Str("/{Bucket}")), ("aws.s3.bucket", .Str(req.bucket.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("Bucket", distilled.to_value(req.bucket)), ("Content-MD5", distilled.told(req.content_md5)), ("x-amz-sdk-checksum-algorithm", distilled.told(req.checksum_algorithm)), ("x-amz-expected-bucket-owner", distilled.told(req.expected_bucket_owner))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_bucket_metadata_journal_table_configuration_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -11280,6 +11391,7 @@ pub fn update_object_encryption(req: UpdateObjectEncryptionRequest) -> UpdateObj
     distilled.push_checksum(mut headers, content, true)
     let call = distilled.Call { method: http.Method.Put, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "S3.UpdateObjectEncryption", method: "S3/UpdateObjectEncryption", system: "aws-api", attributes: [("url.template", .Str("/{Bucket}/{Key+}")), ("aws.s3.bucket", .Str(req.bucket.clone())), ("aws.s3.key", .Str(req.key.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("Bucket", distilled.to_value(req.bucket)), ("Key", distilled.to_value(req.key)), ("versionId", distilled.told(req.version_id)), ("x-amz-request-payer", distilled.told(req.request_payer)), ("x-amz-expected-bucket-owner", distilled.told(req.expected_bucket_owner)), ("Content-MD5", distilled.told(req.content_md5)), ("x-amz-sdk-checksum-algorithm", distilled.told(req.checksum_algorithm))], ["KMSKeyArn"], [], [("x-amz-request-charged", "x-amz-request-charged")]) }
     match move distilled.execute(op, to, call, { f => update_object_encryption_match(f) }, { res, mode => update_object_encryption_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -11532,6 +11644,7 @@ pub fn upload_part(req: UploadPartRequest) -> UploadPartOutput
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/{Bucket}/{Key+}")), ("aws.s3.bucket", .Str(req.bucket.clone())), ("aws.s3.key", .Str(req.key.clone())), ("aws.s3.upload_id", .Str(req.upload_id.clone()))]
     distilled.set_fact(mut facts, "aws.s3.part_number", .Int(req.part_number))
     let op = described(distilled.Operation { name: "S3.UploadPart", method: "S3/UploadPart", system: "aws-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("Bucket", distilled.to_value(req.bucket)), ("Content-Length", distilled.told(req.content_length)), ("Content-MD5", distilled.told(req.content_md5)), ("x-amz-sdk-checksum-algorithm", distilled.told(req.checksum_algorithm)), ("x-amz-checksum-crc32", distilled.told(req.checksum_crc32)), ("x-amz-checksum-crc32c", distilled.told(req.checksum_crc32_c)), ("x-amz-checksum-crc64nvme", distilled.told(req.checksum_crc64_nvme)), ("x-amz-checksum-sha1", distilled.told(req.checksum_sha1)), ("x-amz-checksum-sha256", distilled.told(req.checksum_sha256)), ("x-amz-checksum-sha512", distilled.told(req.checksum_sha512)), ("x-amz-checksum-md5", distilled.told(req.checksum_md5)), ("x-amz-checksum-xxhash64", distilled.told(req.checksum_xxhash64)), ("x-amz-checksum-xxhash3", distilled.told(req.checksum_xxhash3)), ("x-amz-checksum-xxhash128", distilled.told(req.checksum_xxhash128)), ("Key", distilled.to_value(req.key)), ("partNumber", distilled.to_value(req.part_number)), ("uploadId", distilled.to_value(req.upload_id)), ("x-amz-server-side-encryption-customer-algorithm", distilled.told(req.sse_customer_algorithm)), ("x-amz-server-side-encryption-customer-key", distilled.told_secret(req.sse_customer_key is .Some(_))), ("x-amz-server-side-encryption-customer-key-MD5", distilled.told(req.sse_customer_key_md5)), ("x-amz-request-payer", distilled.told(req.request_payer)), ("x-amz-expected-bucket-owner", distilled.told(req.expected_bucket_owner))], ["x-amz-server-side-encryption-customer-key"], ["x-amz-server-side-encryption-aws-kms-key-id"], [("x-amz-server-side-encryption", "x-amz-server-side-encryption"), ("ETag", "etag"), ("x-amz-checksum-crc32", "x-amz-checksum-crc32"), ("x-amz-checksum-crc32c", "x-amz-checksum-crc32c"), ("x-amz-checksum-crc64nvme", "x-amz-checksum-crc64nvme"), ("x-amz-checksum-sha1", "x-amz-checksum-sha1"), ("x-amz-checksum-sha256", "x-amz-checksum-sha256"), ("x-amz-checksum-sha512", "x-amz-checksum-sha512"), ("x-amz-checksum-md5", "x-amz-checksum-md5"), ("x-amz-checksum-xxhash64", "x-amz-checksum-xxhash64"), ("x-amz-checksum-xxhash3", "x-amz-checksum-xxhash3"), ("x-amz-checksum-xxhash128", "x-amz-checksum-xxhash128"), ("x-amz-server-side-encryption-customer-algorithm", "x-amz-server-side-encryption-customer-algorithm"), ("x-amz-server-side-encryption-customer-key-MD5", "x-amz-server-side-encryption-customer-key-md5"), ("x-amz-server-side-encryption-aws-kms-key-id", "x-amz-server-side-encryption-aws-kms-key-id"), ("x-amz-server-side-encryption-bucket-key-enabled", "x-amz-server-side-encryption-bucket-key-enabled"), ("x-amz-request-charged", "x-amz-request-charged"), ("x-amz-version-id", "x-amz-version-id")]) }
     match move distilled.execute(op, to, call, { f => upload_part_match(f) }, { res, mode => upload_part_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -11767,6 +11880,7 @@ pub fn upload_part_copy(req: UploadPartCopyRequest) -> UploadPartCopyOutput
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/{Bucket}/{Key+}")), ("aws.s3.bucket", .Str(req.bucket.clone())), ("aws.s3.copy_source", .Str(req.copy_source.clone())), ("aws.s3.key", .Str(req.key.clone())), ("aws.s3.upload_id", .Str(req.upload_id.clone()))]
     distilled.set_fact(mut facts, "aws.s3.part_number", .Int(req.part_number))
     let op = described(distilled.Operation { name: "S3.UploadPartCopy", method: "S3/UploadPartCopy", system: "aws-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("Bucket", distilled.to_value(req.bucket)), ("x-amz-copy-source", distilled.to_value(req.copy_source)), ("x-amz-copy-source-if-match", distilled.told(req.copy_source_if_match)), ("x-amz-copy-source-if-modified-since", distilled.told(req.copy_source_if_modified_since)), ("x-amz-copy-source-if-none-match", distilled.told(req.copy_source_if_none_match)), ("x-amz-copy-source-if-unmodified-since", distilled.told(req.copy_source_if_unmodified_since)), ("x-amz-copy-source-range", distilled.told(req.copy_source_range)), ("Key", distilled.to_value(req.key)), ("partNumber", distilled.to_value(req.part_number)), ("uploadId", distilled.to_value(req.upload_id)), ("x-amz-server-side-encryption-customer-algorithm", distilled.told(req.sse_customer_algorithm)), ("x-amz-server-side-encryption-customer-key", distilled.told_secret(req.sse_customer_key is .Some(_))), ("x-amz-server-side-encryption-customer-key-MD5", distilled.told(req.sse_customer_key_md5)), ("x-amz-copy-source-server-side-encryption-customer-algorithm", distilled.told(req.copy_source_sse_customer_algorithm)), ("x-amz-copy-source-server-side-encryption-customer-key", distilled.told_secret(req.copy_source_sse_customer_key is .Some(_))), ("x-amz-copy-source-server-side-encryption-customer-key-MD5", distilled.told(req.copy_source_sse_customer_key_md5)), ("x-amz-request-payer", distilled.told(req.request_payer)), ("x-amz-expected-bucket-owner", distilled.told(req.expected_bucket_owner)), ("x-amz-source-expected-bucket-owner", distilled.told(req.expected_source_bucket_owner))], ["x-amz-copy-source-server-side-encryption-customer-key", "x-amz-server-side-encryption-customer-key"], ["x-amz-server-side-encryption-aws-kms-key-id"], [("x-amz-copy-source-version-id", "x-amz-copy-source-version-id"), ("x-amz-server-side-encryption", "x-amz-server-side-encryption"), ("x-amz-server-side-encryption-customer-algorithm", "x-amz-server-side-encryption-customer-algorithm"), ("x-amz-server-side-encryption-customer-key-MD5", "x-amz-server-side-encryption-customer-key-md5"), ("x-amz-server-side-encryption-aws-kms-key-id", "x-amz-server-side-encryption-aws-kms-key-id"), ("x-amz-server-side-encryption-bucket-key-enabled", "x-amz-server-side-encryption-bucket-key-enabled"), ("x-amz-request-charged", "x-amz-request-charged"), ("x-amz-version-id", "x-amz-version-id")]) }
     match move distilled.execute(op, to, call, { f => upload_part_copy_match(f) }, { res, mode => upload_part_copy_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -11980,6 +12094,7 @@ pub fn write_get_object_response(req: WriteGetObjectResponseRequest) -> ()
     }
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "S3.WriteGetObjectResponse", method: "S3/WriteGetObjectResponse", system: "aws-api", attributes: [("url.template", .Str("/WriteGetObjectResponse"))] })
+    if distilled.Telemetry.verbose() { op.tell([("x-amz-request-route", distilled.to_value(req.request_route)), ("x-amz-request-token", distilled.to_value(req.request_token)), ("x-amz-fwd-status", distilled.told(req.status_code)), ("x-amz-fwd-error-code", distilled.told(req.error_code)), ("x-amz-fwd-error-message", distilled.told(req.error_message)), ("x-amz-fwd-header-accept-ranges", distilled.told(req.accept_ranges)), ("x-amz-fwd-header-Cache-Control", distilled.told(req.cache_control)), ("x-amz-fwd-header-Content-Disposition", distilled.told(req.content_disposition)), ("x-amz-fwd-header-Content-Encoding", distilled.told(req.content_encoding)), ("x-amz-fwd-header-Content-Language", distilled.told(req.content_language)), ("Content-Length", distilled.told(req.content_length)), ("x-amz-fwd-header-Content-Range", distilled.told(req.content_range)), ("x-amz-fwd-header-Content-Type", distilled.told(req.content_type)), ("x-amz-fwd-header-x-amz-checksum-crc32", distilled.told(req.checksum_crc32)), ("x-amz-fwd-header-x-amz-checksum-crc32c", distilled.told(req.checksum_crc32_c)), ("x-amz-fwd-header-x-amz-checksum-crc64nvme", distilled.told(req.checksum_crc64_nvme)), ("x-amz-fwd-header-x-amz-checksum-sha1", distilled.told(req.checksum_sha1)), ("x-amz-fwd-header-x-amz-checksum-sha256", distilled.told(req.checksum_sha256)), ("x-amz-fwd-header-x-amz-checksum-sha512", distilled.told(req.checksum_sha512)), ("x-amz-fwd-header-x-amz-checksum-md5", distilled.told(req.checksum_md5)), ("x-amz-fwd-header-x-amz-checksum-xxhash64", distilled.told(req.checksum_xxhash64)), ("x-amz-fwd-header-x-amz-checksum-xxhash3", distilled.told(req.checksum_xxhash3)), ("x-amz-fwd-header-x-amz-checksum-xxhash128", distilled.told(req.checksum_xxhash128)), ("x-amz-fwd-header-x-amz-delete-marker", distilled.told(req.delete_marker)), ("x-amz-fwd-header-ETag", distilled.told(req.e_tag)), ("x-amz-fwd-header-Expires", distilled.told(req.expires)), ("x-amz-fwd-header-x-amz-expiration", distilled.told(req.expiration)), ("x-amz-fwd-header-Last-Modified", distilled.told(req.last_modified)), ("x-amz-fwd-header-x-amz-missing-meta", distilled.told(req.missing_meta)), ("Metadata", distilled.told(req.metadata)), ("x-amz-fwd-header-x-amz-object-lock-mode", distilled.told(req.object_lock_mode)), ("x-amz-fwd-header-x-amz-object-lock-legal-hold", distilled.told(req.object_lock_legal_hold_status)), ("x-amz-fwd-header-x-amz-object-lock-retain-until-date", distilled.told(req.object_lock_retain_until_date)), ("x-amz-fwd-header-x-amz-mp-parts-count", distilled.told(req.parts_count)), ("x-amz-fwd-header-x-amz-replication-status", distilled.told(req.replication_status)), ("x-amz-fwd-header-x-amz-request-charged", distilled.told(req.request_charged)), ("x-amz-fwd-header-x-amz-restore", distilled.told(req.restore)), ("x-amz-fwd-header-x-amz-server-side-encryption", distilled.told(req.server_side_encryption)), ("x-amz-fwd-header-x-amz-server-side-encryption-customer-algorithm", distilled.told(req.sse_customer_algorithm)), ("x-amz-fwd-header-x-amz-server-side-encryption-aws-kms-key-id", distilled.told_secret(req.ssekms_key_id is .Some(_))), ("x-amz-fwd-header-x-amz-server-side-encryption-customer-key-MD5", distilled.told(req.sse_customer_key_md5)), ("x-amz-fwd-header-x-amz-storage-class", distilled.told(req.storage_class)), ("x-amz-fwd-header-x-amz-tagging-count", distilled.told(req.tag_count)), ("x-amz-fwd-header-x-amz-version-id", distilled.told(req.version_id)), ("x-amz-fwd-header-x-amz-server-side-encryption-bucket-key-enabled", distilled.told(req.bucket_key_enabled))], ["x-amz-fwd-header-x-amz-server-side-encryption-aws-kms-key-id"], [], []) }
     match move distilled.execute(op, to, call, { f => write_get_object_response_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

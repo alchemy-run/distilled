@@ -34,6 +34,7 @@ priv fn get_project_merge_train_linked(req: GetProjectMergeTrainRequest) -> (Vec
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Gitlab.GetProjectMergeTrain", method: "GitLabMergeTrains/GetProjectMergeTrain", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/projects/{id}/merge_trains/{target_branch}")), ("gitlab.id", .Str(req.id.clone())), ("gitlab.target_branch", .Str(req.target_branch.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("target_branch", distilled.to_value(req.target_branch)), ("scope", distilled.told(req.r#scope)), ("sort", distilled.told(req.sort)), ("page", distilled.told(req.page)), ("per_page", distilled.told(req.per_page))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => get_project_merge_train_link(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -108,6 +109,7 @@ priv fn get_project_merge_trains_linked(req: GetProjectMergeTrainsRequest) -> (V
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Gitlab.GetProjectMergeTrains", method: "GitLabMergeTrains/GetProjectMergeTrains", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/projects/{id}/merge_trains")), ("gitlab.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("scope", distilled.told(req.r#scope)), ("sort", distilled.told(req.sort)), ("page", distilled.told(req.page)), ("per_page", distilled.told(req.per_page))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => get_project_merge_trains_link(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -168,6 +170,7 @@ pub fn get_project_merge_trains_merge_request(req: GetProjectMergeTrainsMergeReq
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/api/v4/projects/{id}/merge_trains/merge_requests/{merge_request_iid}")), ("gitlab.id", .Str(req.id.clone()))]
     distilled.set_fact(mut facts, "gitlab.merge_request_iid", .Int(req.merge_request_iid))
     let op = described(distilled.Operation { name: "Gitlab.GetProjectMergeTrainsMergeRequest", method: "GitLabMergeTrains/GetProjectMergeTrainsMergeRequest", system: "gitlab-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("merge_request_iid", distilled.to_value(req.merge_request_iid))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => distilled.json_body<APIEntitiesMergeTrainsCar>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -196,6 +199,7 @@ pub fn update_project_merge_trains_merge_request(req: UpdateProjectMergeTrainsMe
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/api/v4/projects/{id}/merge_trains/merge_requests/{merge_request_iid}")), ("gitlab.id", .Str(req.id.clone()))]
     distilled.set_fact(mut facts, "gitlab.merge_request_iid", .Int(req.merge_request_iid))
     let op = described(distilled.Operation { name: "Gitlab.UpdateProjectMergeTrainsMergeRequest", method: "GitLabMergeTrains/UpdateProjectMergeTrainsMergeRequest", system: "gitlab-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("merge_request_iid", distilled.to_value(req.merge_request_iid))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => distilled.json_body<Vec<APIEntitiesMergeTrainsCar>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)

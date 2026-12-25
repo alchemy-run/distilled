@@ -15,6 +15,7 @@ pub fn get_all_codes_of_conduct(req: GetAllCodesOfConductRequest) -> Vec<CodeOfC
     let target: str = "/codes_of_conduct"
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "GitHub.GetAllCodesOfConduct", method: "CodesOfConduct/GetAllCodesOfConduct", system: "github-api", attributes: [("url.template", .Str("/codes_of_conduct"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => github.api_match(f) }, { res, mode => distilled.json_body<Vec<CodeOfConduct>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail github.api_error(found.id, failure)
@@ -30,6 +31,7 @@ pub fn get_conduct_code(req: GetConductCodeRequest) -> CodeOfConduct
     distilled.push_label(mut target, "key", req.key)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "GitHub.GetConductCode", method: "CodesOfConduct/GetConductCode", system: "github-api", attributes: [("url.template", .Str("/codes_of_conduct/{key}")), ("github.key", .Str(req.key.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("key", distilled.to_value(req.key))], [], [], []) }
     match move distilled.execute(op, to, call, { f => github.api_match(f) }, { res, mode => distilled.json_body<CodeOfConduct>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail github.api_error(found.id, failure)

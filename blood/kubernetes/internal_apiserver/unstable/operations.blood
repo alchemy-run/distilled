@@ -43,6 +43,7 @@ pub fn create_internal_apiserver_v1alpha1_storage_version(req: CreateInternalApi
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Kubernetes.CreateInternalApiserverV1alpha1StorageVersion", method: "InternalApiserver/CreateInternalApiserverV1alpha1StorageVersion", system: "kubernetes-api", attributes: [("url.template", .Str("/apis/internal.apiserver.k8s.io/v1alpha1/storageversions"))] })
+    if distilled.Telemetry.verbose() { op.tell([("pretty", distilled.told(req.pretty)), ("dryRun", distilled.told(req.dry_run)), ("fieldManager", distilled.told(req.field_manager)), ("fieldValidation", distilled.told(req.field_validation))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_internal_apiserver_v1alpha1_storage_version_match(f) }, { res, mode => distilled.json_body<IoK8sApiApiserverinternalV1alpha1StorageVersion>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -114,6 +115,7 @@ pub fn delete_internal_apiserver_v1alpha1_collection_storage_version(req: Delete
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Delete, target, body: content }
     let op = described(distilled.Operation { name: "Kubernetes.DeleteInternalApiserverV1alpha1CollectionStorageVersion", method: "InternalApiserver/DeleteInternalApiserverV1alpha1CollectionStorageVersion", system: "kubernetes-api", attributes: [("url.template", .Str("/apis/internal.apiserver.k8s.io/v1alpha1/storageversions"))] })
+    if distilled.Telemetry.verbose() { op.tell([("pretty", distilled.told(req.pretty)), ("continue", distilled.told(req.r#continue)), ("dryRun", distilled.told(req.dry_run)), ("fieldSelector", distilled.told(req.field_selector)), ("gracePeriodSeconds", distilled.told(req.grace_period_seconds)), ("ignoreStoreReadErrorWithClusterBreakingPotential", distilled.told(req.ignore_store_read_error_with_cluster_breaking_potential)), ("labelSelector", distilled.told(req.label_selector)), ("limit", distilled.told(req.limit)), ("orphanDependents", distilled.told(req.orphan_dependents)), ("propagationPolicy", distilled.told(req.propagation_policy)), ("resourceVersion", distilled.told(req.resource_version)), ("resourceVersionMatch", distilled.told(req.resource_version_match)), ("sendInitialEvents", distilled.told(req.send_initial_events)), ("shardSelector", distilled.told(req.shard_selector)), ("timeoutSeconds", distilled.told(req.timeout_seconds))], [], [], []) }
     match move distilled.execute(op, to, call, { f => kubernetes.api_match(f) }, { res, mode => distilled.json_body<IoK8sApimachineryPkgApisMetaV1Status>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail kubernetes.api_error(found.id, failure)
@@ -161,6 +163,7 @@ pub fn delete_internal_apiserver_v1alpha1_storage_version(req: DeleteInternalApi
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Delete, target, body: content }
     let op = described(distilled.Operation { name: "Kubernetes.DeleteInternalApiserverV1alpha1StorageVersion", method: "InternalApiserver/DeleteInternalApiserverV1alpha1StorageVersion", system: "kubernetes-api", attributes: [("url.template", .Str("/apis/internal.apiserver.k8s.io/v1alpha1/storageversions/{name}")), ("kubernetes.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("name", distilled.to_value(req.name)), ("pretty", distilled.told(req.pretty)), ("dryRun", distilled.told(req.dry_run)), ("gracePeriodSeconds", distilled.told(req.grace_period_seconds)), ("ignoreStoreReadErrorWithClusterBreakingPotential", distilled.told(req.ignore_store_read_error_with_cluster_breaking_potential)), ("orphanDependents", distilled.told(req.orphan_dependents)), ("propagationPolicy", distilled.told(req.propagation_policy))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_internal_apiserver_v1alpha1_storage_version_match(f) }, { res, mode => distilled.json_body<IoK8sApimachineryPkgApisMetaV1Status>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -179,6 +182,7 @@ pub fn get_internal_apiserver_api_group(req: GetInternalApiserverAPIGroupRequest
     let target: str = "/apis/internal.apiserver.k8s.io/"
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Kubernetes.GetInternalApiserverAPIGroup", method: "InternalApiserver/GetInternalApiserverAPIGroup", system: "kubernetes-api", attributes: [("url.template", .Str("/apis/internal.apiserver.k8s.io/"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => kubernetes.api_match(f) }, { res, mode => distilled.json_body<IoK8sApimachineryPkgApisMetaV1APIGroup>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail kubernetes.api_error(found.id, failure)
@@ -193,6 +197,7 @@ pub fn get_internal_apiserver_v1alpha1_api_resources(req: GetInternalApiserverV1
     let target: str = "/apis/internal.apiserver.k8s.io/v1alpha1/"
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Kubernetes.GetInternalApiserverV1alpha1APIResources", method: "InternalApiserver/GetInternalApiserverV1alpha1APIResources", system: "kubernetes-api", attributes: [("url.template", .Str("/apis/internal.apiserver.k8s.io/v1alpha1/"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => kubernetes.api_match(f) }, { res, mode => distilled.json_body<IoK8sApimachineryPkgApisMetaV1APIResourceList>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail kubernetes.api_error(found.id, failure)
@@ -243,6 +248,7 @@ pub fn list_internal_apiserver_v1alpha1_storage_version(req: ListInternalApiserv
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Kubernetes.ListInternalApiserverV1alpha1StorageVersion", method: "InternalApiserver/ListInternalApiserverV1alpha1StorageVersion", system: "kubernetes-api", attributes: [("url.template", .Str("/apis/internal.apiserver.k8s.io/v1alpha1/storageversions"))] })
+    if distilled.Telemetry.verbose() { op.tell([("pretty", distilled.told(req.pretty)), ("allowWatchBookmarks", distilled.told(req.allow_watch_bookmarks)), ("continue", distilled.told(req.r#continue)), ("fieldSelector", distilled.told(req.field_selector)), ("labelSelector", distilled.told(req.label_selector)), ("limit", distilled.told(req.limit)), ("resourceVersion", distilled.told(req.resource_version)), ("resourceVersionMatch", distilled.told(req.resource_version_match)), ("sendInitialEvents", distilled.told(req.send_initial_events)), ("shardSelector", distilled.told(req.shard_selector)), ("timeoutSeconds", distilled.told(req.timeout_seconds)), ("watch", distilled.told(req.watch))], [], [], []) }
     match move distilled.execute(op, to, call, { f => kubernetes.api_match(f) }, { res, mode => distilled.json_body<IoK8sApiApiserverinternalV1alpha1StorageVersionList>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail kubernetes.api_error(found.id, failure)
@@ -295,6 +301,7 @@ pub fn patch_internal_apiserver_v1alpha1_storage_version(req: PatchInternalApise
     headers.push(("Content-Type", req.content_type.to_str()))
     let call = distilled.Call { method: http.Method.Patch, target, headers, body: content }
     let op = described(distilled.Operation { name: "Kubernetes.PatchInternalApiserverV1alpha1StorageVersion", method: "InternalApiserver/PatchInternalApiserverV1alpha1StorageVersion", system: "kubernetes-api", attributes: [("url.template", .Str("/apis/internal.apiserver.k8s.io/v1alpha1/storageversions/{name}")), ("kubernetes.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("name", distilled.to_value(req.name)), ("pretty", distilled.told(req.pretty)), ("dryRun", distilled.told(req.dry_run)), ("fieldManager", distilled.told(req.field_manager)), ("fieldValidation", distilled.told(req.field_validation)), ("force", distilled.told(req.force)), ("Content-Type", distilled.to_value(req.content_type))], [], [], []) }
     match move distilled.execute(op, to, call, { f => patch_internal_apiserver_v1alpha1_storage_version_match(f) }, { res, mode => distilled.json_body<IoK8sApiApiserverinternalV1alpha1StorageVersion>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -353,6 +360,7 @@ pub fn patch_internal_apiserver_v1alpha1_storage_version_status(req: PatchIntern
     headers.push(("Content-Type", req.content_type.to_str()))
     let call = distilled.Call { method: http.Method.Patch, target, headers, body: content }
     let op = described(distilled.Operation { name: "Kubernetes.PatchInternalApiserverV1alpha1StorageVersionStatus", method: "InternalApiserver/PatchInternalApiserverV1alpha1StorageVersionStatus", system: "kubernetes-api", attributes: [("url.template", .Str("/apis/internal.apiserver.k8s.io/v1alpha1/storageversions/{name}/status")), ("kubernetes.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("name", distilled.to_value(req.name)), ("pretty", distilled.told(req.pretty)), ("dryRun", distilled.told(req.dry_run)), ("fieldManager", distilled.told(req.field_manager)), ("fieldValidation", distilled.told(req.field_validation)), ("force", distilled.told(req.force)), ("Content-Type", distilled.to_value(req.content_type))], [], [], []) }
     match move distilled.execute(op, to, call, { f => patch_internal_apiserver_v1alpha1_storage_version_status_match(f) }, { res, mode => distilled.json_body<IoK8sApiApiserverinternalV1alpha1StorageVersion>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -381,6 +389,7 @@ pub fn read_internal_apiserver_v1alpha1_storage_version(req: ReadInternalApiserv
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Kubernetes.ReadInternalApiserverV1alpha1StorageVersion", method: "InternalApiserver/ReadInternalApiserverV1alpha1StorageVersion", system: "kubernetes-api", attributes: [("url.template", .Str("/apis/internal.apiserver.k8s.io/v1alpha1/storageversions/{name}")), ("kubernetes.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("name", distilled.to_value(req.name)), ("pretty", distilled.told(req.pretty))], [], [], []) }
     match move distilled.execute(op, to, call, { f => read_internal_apiserver_v1alpha1_storage_version_match(f) }, { res, mode => distilled.json_body<IoK8sApiApiserverinternalV1alpha1StorageVersion>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -408,6 +417,7 @@ pub fn read_internal_apiserver_v1alpha1_storage_version_status(req: ReadInternal
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Kubernetes.ReadInternalApiserverV1alpha1StorageVersionStatus", method: "InternalApiserver/ReadInternalApiserverV1alpha1StorageVersionStatus", system: "kubernetes-api", attributes: [("url.template", .Str("/apis/internal.apiserver.k8s.io/v1alpha1/storageversions/{name}/status")), ("kubernetes.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("name", distilled.to_value(req.name)), ("pretty", distilled.told(req.pretty))], [], [], []) }
     match move distilled.execute(op, to, call, { f => read_internal_apiserver_v1alpha1_storage_version_status_match(f) }, { res, mode => distilled.json_body<IoK8sApiApiserverinternalV1alpha1StorageVersion>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -455,6 +465,7 @@ pub fn replace_internal_apiserver_v1alpha1_storage_version(req: ReplaceInternalA
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Kubernetes.ReplaceInternalApiserverV1alpha1StorageVersion", method: "InternalApiserver/ReplaceInternalApiserverV1alpha1StorageVersion", system: "kubernetes-api", attributes: [("url.template", .Str("/apis/internal.apiserver.k8s.io/v1alpha1/storageversions/{name}")), ("kubernetes.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("name", distilled.to_value(req.name)), ("pretty", distilled.told(req.pretty)), ("dryRun", distilled.told(req.dry_run)), ("fieldManager", distilled.told(req.field_manager)), ("fieldValidation", distilled.told(req.field_validation))], [], [], []) }
     match move distilled.execute(op, to, call, { f => replace_internal_apiserver_v1alpha1_storage_version_match(f) }, { res, mode => distilled.json_body<IoK8sApiApiserverinternalV1alpha1StorageVersion>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -505,6 +516,7 @@ pub fn replace_internal_apiserver_v1alpha1_storage_version_status(req: ReplaceIn
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Kubernetes.ReplaceInternalApiserverV1alpha1StorageVersionStatus", method: "InternalApiserver/ReplaceInternalApiserverV1alpha1StorageVersionStatus", system: "kubernetes-api", attributes: [("url.template", .Str("/apis/internal.apiserver.k8s.io/v1alpha1/storageversions/{name}/status")), ("kubernetes.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("name", distilled.to_value(req.name)), ("pretty", distilled.told(req.pretty)), ("dryRun", distilled.told(req.dry_run)), ("fieldManager", distilled.told(req.field_manager)), ("fieldValidation", distilled.told(req.field_validation))], [], [], []) }
     match move distilled.execute(op, to, call, { f => replace_internal_apiserver_v1alpha1_storage_version_status_match(f) }, { res, mode => distilled.json_body<IoK8sApiApiserverinternalV1alpha1StorageVersion>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -562,6 +574,7 @@ pub fn watch_internal_apiserver_v1alpha1_storage_version(req: WatchInternalApise
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Kubernetes.WatchInternalApiserverV1alpha1StorageVersion", method: "InternalApiserver/WatchInternalApiserverV1alpha1StorageVersion", system: "kubernetes-api", attributes: [("url.template", .Str("/apis/internal.apiserver.k8s.io/v1alpha1/watch/storageversions/{name}")), ("kubernetes.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("name", distilled.to_value(req.name)), ("allowWatchBookmarks", distilled.told(req.allow_watch_bookmarks)), ("continue", distilled.told(req.r#continue)), ("fieldSelector", distilled.told(req.field_selector)), ("labelSelector", distilled.told(req.label_selector)), ("limit", distilled.told(req.limit)), ("pretty", distilled.told(req.pretty)), ("resourceVersion", distilled.told(req.resource_version)), ("resourceVersionMatch", distilled.told(req.resource_version_match)), ("sendInitialEvents", distilled.told(req.send_initial_events)), ("shardSelector", distilled.told(req.shard_selector)), ("timeoutSeconds", distilled.told(req.timeout_seconds)), ("watch", distilled.told(req.watch))], [], [], []) }
     match move distilled.execute(op, to, call, { f => kubernetes.api_match(f) }, { res, mode => distilled.json_body<IoK8sApimachineryPkgApisMetaV1WatchEvent>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail kubernetes.api_error(found.id, failure)
@@ -613,6 +626,7 @@ pub fn watch_internal_apiserver_v1alpha1_storage_version_list(req: WatchInternal
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Kubernetes.WatchInternalApiserverV1alpha1StorageVersionList", method: "InternalApiserver/WatchInternalApiserverV1alpha1StorageVersionList", system: "kubernetes-api", attributes: [("url.template", .Str("/apis/internal.apiserver.k8s.io/v1alpha1/watch/storageversions"))] })
+    if distilled.Telemetry.verbose() { op.tell([("allowWatchBookmarks", distilled.told(req.allow_watch_bookmarks)), ("continue", distilled.told(req.r#continue)), ("fieldSelector", distilled.told(req.field_selector)), ("labelSelector", distilled.told(req.label_selector)), ("limit", distilled.told(req.limit)), ("pretty", distilled.told(req.pretty)), ("resourceVersion", distilled.told(req.resource_version)), ("resourceVersionMatch", distilled.told(req.resource_version_match)), ("sendInitialEvents", distilled.told(req.send_initial_events)), ("shardSelector", distilled.told(req.shard_selector)), ("timeoutSeconds", distilled.told(req.timeout_seconds)), ("watch", distilled.told(req.watch))], [], [], []) }
     match move distilled.execute(op, to, call, { f => kubernetes.api_match(f) }, { res, mode => distilled.json_body<IoK8sApimachineryPkgApisMetaV1WatchEvent>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail kubernetes.api_error(found.id, failure)

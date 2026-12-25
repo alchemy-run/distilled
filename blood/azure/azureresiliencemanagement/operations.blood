@@ -37,6 +37,7 @@ pub fn add_drill_run_notes(req: AddDrillRunNotesRequest) -> DrillRunActionRespon
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Azureresiliencemanagement.AddDrillRunNotes", method: "Azureresiliencemanagement/AddDrillRunNotes", system: "azure-api", attributes: [("url.template", .Str("/providers/Microsoft.Management/serviceGroups/{serviceGroupName}/providers/Microsoft.AzureResilienceManagement/drills/{drillName}/drillRuns/{drillRunName}/addNotes")), ("azure.resource_provider.namespace", .Str("Microsoft.AzureResilienceManagement")), ("azure.service_group_name", .Str(req.service_group_name.clone())), ("azure.drill_name", .Str(req.drill_name.clone())), ("azure.drill_run_name", .Str(req.drill_run_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceGroupName", distilled.to_value(req.service_group_name)), ("drillName", distilled.to_value(req.drill_name)), ("drillRunName", distilled.to_value(req.drill_run_name))], [], [], [("Azure-AsyncOperation", "azure-asyncoperation"), ("Location", "location"), ("Retry-After", "retry-after")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => add_drill_run_notes_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -72,6 +73,7 @@ pub fn cancel_recovery_job(req: CancelRecoveryJobRequest) -> CancelRecoveryJobRe
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Azureresiliencemanagement.CancelRecoveryJob", method: "Azureresiliencemanagement/CancelRecoveryJob", system: "azure-api", attributes: [("url.template", .Str("/providers/Microsoft.Management/serviceGroups/{serviceGroupName}/providers/Microsoft.AzureResilienceManagement/recoveryPlans/{recoveryPlanName}/recoveryJobs/{recoveryJobName}/cancel")), ("azure.resource_provider.namespace", .Str("Microsoft.AzureResilienceManagement")), ("azure.service_group_name", .Str(req.service_group_name.clone())), ("azure.recovery_plan_name", .Str(req.recovery_plan_name.clone())), ("azure.recovery_job_name", .Str(req.recovery_job_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceGroupName", distilled.to_value(req.service_group_name)), ("recoveryPlanName", distilled.to_value(req.recovery_plan_name)), ("recoveryJobName", distilled.to_value(req.recovery_job_name))], [], [], [("Location", "location"), ("Retry-After", "retry-after")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => cancel_recovery_job_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -99,6 +101,7 @@ pub fn check_drills_resync_readiness(req: CheckDrillsResyncReadinessRequest) -> 
     distilled.push_query(mut target, "api-version", "2026-10-01")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Azureresiliencemanagement.CheckDrillsResyncReadiness", method: "Azureresiliencemanagement/CheckDrillsResyncReadiness", system: "azure-api", attributes: [("url.template", .Str("/providers/Microsoft.Management/serviceGroups/{serviceGroupName}/providers/Microsoft.AzureResilienceManagement/drills/{drillName}/resyncReadinessCheck")), ("azure.resource_provider.namespace", .Str("Microsoft.AzureResilienceManagement")), ("azure.service_group_name", .Str(req.service_group_name.clone())), ("azure.drill_name", .Str(req.drill_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceGroupName", distilled.to_value(req.service_group_name)), ("drillName", distilled.to_value(req.drill_name))], [], [], [("Azure-AsyncOperation", "azure-asyncoperation"), ("Location", "location"), ("Retry-After", "retry-after")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => check_drills_resync_readiness_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -129,6 +132,7 @@ pub fn check_recovery_plan_action_readiness(req: CheckRecoveryPlanActionReadines
     distilled.push_query(mut target, "api-version", "2026-10-01")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Azureresiliencemanagement.CheckRecoveryPlanActionReadiness", method: "Azureresiliencemanagement/CheckRecoveryPlanActionReadiness", system: "azure-api", attributes: [("url.template", .Str("/providers/Microsoft.Management/serviceGroups/{serviceGroupName}/providers/Microsoft.AzureResilienceManagement/recoveryPlans/{recoveryPlanName}/checkReadiness")), ("azure.resource_provider.namespace", .Str("Microsoft.AzureResilienceManagement")), ("azure.service_group_name", .Str(req.service_group_name.clone())), ("azure.recovery_plan_name", .Str(req.recovery_plan_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceGroupName", distilled.to_value(req.service_group_name)), ("recoveryPlanName", distilled.to_value(req.recovery_plan_name))], [], [], [("Azure-AsyncOperation", "azure-asyncoperation"), ("Location", "location"), ("Retry-After", "retry-after")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => check_recovery_plan_action_readiness_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -158,6 +162,7 @@ pub fn commit_recovery_plan_actions_failover(req: CommitRecoveryPlanActionsFailo
     distilled.push_query(mut target, "api-version", "2026-10-01")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Azureresiliencemanagement.CommitRecoveryPlanActionsFailover", method: "Azureresiliencemanagement/CommitRecoveryPlanActionsFailover", system: "azure-api", attributes: [("url.template", .Str("/providers/Microsoft.Management/serviceGroups/{serviceGroupName}/providers/Microsoft.AzureResilienceManagement/recoveryPlans/{recoveryPlanName}/failoverCommit")), ("azure.resource_provider.namespace", .Str("Microsoft.AzureResilienceManagement")), ("azure.service_group_name", .Str(req.service_group_name.clone())), ("azure.recovery_plan_name", .Str(req.recovery_plan_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceGroupName", distilled.to_value(req.service_group_name)), ("recoveryPlanName", distilled.to_value(req.recovery_plan_name))], [], [], [("Azure-AsyncOperation", "azure-asyncoperation"), ("Location", "location"), ("Retry-After", "retry-after")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => commit_recovery_plan_actions_failover_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -194,6 +199,7 @@ pub fn complete_drill_runs_mark_as(req: CompleteDrillRunsMarkAsRequest) -> MarkA
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Azureresiliencemanagement.CompleteDrillRunsMarkAs", method: "Azureresiliencemanagement/CompleteDrillRunsMarkAs", system: "azure-api", attributes: [("url.template", .Str("/providers/Microsoft.Management/serviceGroups/{serviceGroupName}/providers/Microsoft.AzureResilienceManagement/drills/{drillName}/drillRuns/{drillRunName}/markAsComplete")), ("azure.resource_provider.namespace", .Str("Microsoft.AzureResilienceManagement")), ("azure.service_group_name", .Str(req.service_group_name.clone())), ("azure.drill_name", .Str(req.drill_name.clone())), ("azure.drill_run_name", .Str(req.drill_run_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceGroupName", distilled.to_value(req.service_group_name)), ("drillName", distilled.to_value(req.drill_name)), ("drillRunName", distilled.to_value(req.drill_run_name))], [], [], [("Azure-AsyncOperation", "azure-asyncoperation"), ("Location", "location"), ("Retry-After", "retry-after")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => complete_drill_runs_mark_as_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -227,6 +233,7 @@ pub fn create_drill(req: CreateDrillRequest) -> CreateDrillResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Azureresiliencemanagement.CreateDrill", method: "Azureresiliencemanagement/CreateDrill", system: "azure-api", attributes: [("url.template", .Str("/providers/Microsoft.Management/serviceGroups/{serviceGroupName}/providers/Microsoft.AzureResilienceManagement/drills/{drillName}")), ("azure.resource_provider.namespace", .Str("Microsoft.AzureResilienceManagement")), ("azure.service_group_name", .Str(req.service_group_name.clone())), ("azure.drill_name", .Str(req.drill_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceGroupName", distilled.to_value(req.service_group_name)), ("drillName", distilled.to_value(req.drill_name))], [], [], [("Azure-AsyncOperation", "azure-asyncoperation"), ("Retry-After", "retry-after")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => create_drill_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -252,6 +259,7 @@ pub fn delete_drill(req: DeleteDrillRequest) -> DeleteDrillResponse
     distilled.push_query(mut target, "api-version", "2026-10-01")
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Azureresiliencemanagement.DeleteDrill", method: "Azureresiliencemanagement/DeleteDrill", system: "azure-api", attributes: [("url.template", .Str("/providers/Microsoft.Management/serviceGroups/{serviceGroupName}/providers/Microsoft.AzureResilienceManagement/drills/{drillName}")), ("azure.resource_provider.namespace", .Str("Microsoft.AzureResilienceManagement")), ("azure.service_group_name", .Str(req.service_group_name.clone())), ("azure.drill_name", .Str(req.drill_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceGroupName", distilled.to_value(req.service_group_name)), ("drillName", distilled.to_value(req.drill_name))], [], [], [("Location", "location"), ("Retry-After", "retry-after")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => delete_drill_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -281,6 +289,7 @@ pub fn delete_enrollment(req: DeleteEnrollmentRequest) -> DeleteEnrollmentRespon
     distilled.push_query(mut target, "api-version", "2026-10-01")
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Azureresiliencemanagement.DeleteEnrollment", method: "Azureresiliencemanagement/DeleteEnrollment", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.AzureResilienceManagement/usagePlans/{usagePlanName}/enrollments/{enrollmentName}")), ("azure.resource_provider.namespace", .Str("Microsoft.AzureResilienceManagement")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.usage_plan_name", .Str(req.usage_plan_name.clone())), ("azure.enrollment_name", .Str(req.enrollment_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("usagePlanName", distilled.to_value(req.usage_plan_name)), ("enrollmentName", distilled.to_value(req.enrollment_name))], [], [], [("Location", "location"), ("Retry-After", "retry-after")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => delete_enrollment_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -307,6 +316,7 @@ pub fn delete_goal_assignment(req: DeleteGoalAssignmentRequest) -> DeleteGoalAss
     distilled.push_query(mut target, "api-version", "2026-10-01")
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Azureresiliencemanagement.DeleteGoalAssignment", method: "Azureresiliencemanagement/DeleteGoalAssignment", system: "azure-api", attributes: [("url.template", .Str("/providers/Microsoft.Management/serviceGroups/{serviceGroupName}/providers/Microsoft.AzureResilienceManagement/goalAssignments/{goalAssignmentName}")), ("azure.resource_provider.namespace", .Str("Microsoft.AzureResilienceManagement")), ("azure.service_group_name", .Str(req.service_group_name.clone())), ("azure.goal_assignment_name", .Str(req.goal_assignment_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceGroupName", distilled.to_value(req.service_group_name)), ("goalAssignmentName", distilled.to_value(req.goal_assignment_name))], [], [], [("Azure-AsyncOperation", "azure-asyncoperation"), ("Location", "location"), ("Retry-After", "retry-after")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => delete_goal_assignment_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -332,6 +342,7 @@ pub fn delete_recovery_plan(req: DeleteRecoveryPlanRequest) -> DeleteRecoveryPla
     distilled.push_query(mut target, "api-version", "2026-10-01")
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Azureresiliencemanagement.DeleteRecoveryPlan", method: "Azureresiliencemanagement/DeleteRecoveryPlan", system: "azure-api", attributes: [("url.template", .Str("/providers/Microsoft.Management/serviceGroups/{serviceGroupName}/providers/Microsoft.AzureResilienceManagement/recoveryPlans/{recoveryPlanName}")), ("azure.resource_provider.namespace", .Str("Microsoft.AzureResilienceManagement")), ("azure.service_group_name", .Str(req.service_group_name.clone())), ("azure.recovery_plan_name", .Str(req.recovery_plan_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceGroupName", distilled.to_value(req.service_group_name)), ("recoveryPlanName", distilled.to_value(req.recovery_plan_name))], [], [], [("Location", "location"), ("Retry-After", "retry-after")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => delete_recovery_plan_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -359,6 +370,7 @@ pub fn delete_usage_plan(req: DeleteUsagePlanRequest) -> DeleteUsagePlanResponse
     distilled.push_query(mut target, "api-version", "2026-10-01")
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Azureresiliencemanagement.DeleteUsagePlan", method: "Azureresiliencemanagement/DeleteUsagePlan", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.AzureResilienceManagement/usagePlans/{usagePlanName}")), ("azure.resource_provider.namespace", .Str("Microsoft.AzureResilienceManagement")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.usage_plan_name", .Str(req.usage_plan_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("usagePlanName", distilled.to_value(req.usage_plan_name))], [], [], [("Location", "location"), ("Retry-After", "retry-after")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => delete_usage_plan_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -396,6 +408,7 @@ pub fn drill_runs_fail_over(req: DrillRunsFailOverRequest) -> DrillRunActionResp
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Azureresiliencemanagement.DrillRunsFailOver", method: "Azureresiliencemanagement/DrillRunsFailOver", system: "azure-api", attributes: [("url.template", .Str("/providers/Microsoft.Management/serviceGroups/{serviceGroupName}/providers/Microsoft.AzureResilienceManagement/drills/{drillName}/drillRuns/{drillRunName}/failOver")), ("azure.resource_provider.namespace", .Str("Microsoft.AzureResilienceManagement")), ("azure.service_group_name", .Str(req.service_group_name.clone())), ("azure.drill_name", .Str(req.drill_name.clone())), ("azure.drill_run_name", .Str(req.drill_run_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceGroupName", distilled.to_value(req.service_group_name)), ("drillName", distilled.to_value(req.drill_name)), ("drillRunName", distilled.to_value(req.drill_run_name))], [], [], [("Azure-AsyncOperation", "azure-asyncoperation"), ("Location", "location"), ("Retry-After", "retry-after")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => drill_runs_fail_over_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -433,6 +446,7 @@ pub fn drill_runs_list_report_download_url(req: DrillRunsListReportDownloadUrlRe
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Azureresiliencemanagement.DrillRunsListReportDownloadUrl", method: "Azureresiliencemanagement/DrillRunsListReportDownloadUrl", system: "azure-api", attributes: [("url.template", .Str("/providers/Microsoft.Management/serviceGroups/{serviceGroupName}/providers/Microsoft.AzureResilienceManagement/drills/{drillName}/drillRuns/{drillRunName}/listReportDownloadUrl")), ("azure.resource_provider.namespace", .Str("Microsoft.AzureResilienceManagement")), ("azure.service_group_name", .Str(req.service_group_name.clone())), ("azure.drill_name", .Str(req.drill_name.clone())), ("azure.drill_run_name", .Str(req.drill_run_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceGroupName", distilled.to_value(req.service_group_name)), ("drillName", distilled.to_value(req.drill_name)), ("drillRunName", distilled.to_value(req.drill_run_name))], [], ["downloadUrl"], [("Azure-AsyncOperation", "azure-asyncoperation"), ("Location", "location"), ("Retry-After", "retry-after")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => drill_runs_list_report_download_url_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -469,6 +483,7 @@ pub fn drill_runs_reprotect(req: DrillRunsReprotectRequest) -> DrillRunActionRes
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Azureresiliencemanagement.DrillRunsReprotect", method: "Azureresiliencemanagement/DrillRunsReprotect", system: "azure-api", attributes: [("url.template", .Str("/providers/Microsoft.Management/serviceGroups/{serviceGroupName}/providers/Microsoft.AzureResilienceManagement/drills/{drillName}/drillRuns/{drillRunName}/reprotect")), ("azure.resource_provider.namespace", .Str("Microsoft.AzureResilienceManagement")), ("azure.service_group_name", .Str(req.service_group_name.clone())), ("azure.drill_name", .Str(req.drill_name.clone())), ("azure.drill_run_name", .Str(req.drill_run_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceGroupName", distilled.to_value(req.service_group_name)), ("drillName", distilled.to_value(req.drill_name)), ("drillRunName", distilled.to_value(req.drill_run_name))], [], [], [("Azure-AsyncOperation", "azure-asyncoperation"), ("Location", "location"), ("Retry-After", "retry-after")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => drill_runs_reprotect_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -504,6 +519,7 @@ pub fn drills_add_or_update_resources(req: DrillsAddOrUpdateResourcesRequest) ->
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Azureresiliencemanagement.DrillsAddOrUpdateResources", method: "Azureresiliencemanagement/DrillsAddOrUpdateResources", system: "azure-api", attributes: [("url.template", .Str("/providers/Microsoft.Management/serviceGroups/{serviceGroupName}/providers/Microsoft.AzureResilienceManagement/drills/{drillName}/addOrUpdateResources")), ("azure.resource_provider.namespace", .Str("Microsoft.AzureResilienceManagement")), ("azure.service_group_name", .Str(req.service_group_name.clone())), ("azure.drill_name", .Str(req.drill_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceGroupName", distilled.to_value(req.service_group_name)), ("drillName", distilled.to_value(req.drill_name))], [], [], [("Azure-AsyncOperation", "azure-asyncoperation"), ("Location", "location"), ("Retry-After", "retry-after")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => drills_add_or_update_resources_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -539,6 +555,7 @@ pub fn drills_end(req: DrillsEndRequest) -> DrillActionResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Azureresiliencemanagement.DrillsEnd", method: "Azureresiliencemanagement/DrillsEnd", system: "azure-api", attributes: [("url.template", .Str("/providers/Microsoft.Management/serviceGroups/{serviceGroupName}/providers/Microsoft.AzureResilienceManagement/drills/{drillName}/end")), ("azure.resource_provider.namespace", .Str("Microsoft.AzureResilienceManagement")), ("azure.service_group_name", .Str(req.service_group_name.clone())), ("azure.drill_name", .Str(req.drill_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceGroupName", distilled.to_value(req.service_group_name)), ("drillName", distilled.to_value(req.drill_name))], [], [], [("Azure-AsyncOperation", "azure-asyncoperation"), ("Location", "location"), ("Retry-After", "retry-after")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => drills_end_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -575,6 +592,7 @@ pub fn enrollments_create_or_update(req: EnrollmentsCreateOrUpdateRequest) -> En
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Azureresiliencemanagement.EnrollmentsCreateOrUpdate", method: "Azureresiliencemanagement/EnrollmentsCreateOrUpdate", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.AzureResilienceManagement/usagePlans/{usagePlanName}/enrollments/{enrollmentName}")), ("azure.resource_provider.namespace", .Str("Microsoft.AzureResilienceManagement")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.usage_plan_name", .Str(req.usage_plan_name.clone())), ("azure.enrollment_name", .Str(req.enrollment_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("usagePlanName", distilled.to_value(req.usage_plan_name)), ("enrollmentName", distilled.to_value(req.enrollment_name))], [], [], [("Azure-AsyncOperation", "azure-asyncoperation"), ("Retry-After", "retry-after")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => enrollments_create_or_update_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -603,6 +621,7 @@ pub fn finalize_recovery_plan_action(req: FinalizeRecoveryPlanActionRequest) -> 
     distilled.push_query(mut target, "api-version", "2026-10-01")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Azureresiliencemanagement.FinalizeRecoveryPlanAction", method: "Azureresiliencemanagement/FinalizeRecoveryPlanAction", system: "azure-api", attributes: [("url.template", .Str("/providers/Microsoft.Management/serviceGroups/{serviceGroupName}/providers/Microsoft.AzureResilienceManagement/recoveryPlans/{recoveryPlanName}/finalize")), ("azure.resource_provider.namespace", .Str("Microsoft.AzureResilienceManagement")), ("azure.service_group_name", .Str(req.service_group_name.clone())), ("azure.recovery_plan_name", .Str(req.recovery_plan_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceGroupName", distilled.to_value(req.service_group_name)), ("recoveryPlanName", distilled.to_value(req.recovery_plan_name))], [], [], [("Location", "location"), ("Retry-After", "retry-after")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => finalize_recovery_plan_action_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -636,6 +655,7 @@ pub fn generate_drill_run_report(req: GenerateDrillRunReportRequest) -> Generate
     distilled.push_query(mut target, "api-version", "2026-10-01")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Azureresiliencemanagement.GenerateDrillRunReport", method: "Azureresiliencemanagement/GenerateDrillRunReport", system: "azure-api", attributes: [("url.template", .Str("/providers/Microsoft.Management/serviceGroups/{serviceGroupName}/providers/Microsoft.AzureResilienceManagement/drills/{drillName}/drillRuns/{drillRunName}/generateReport")), ("azure.resource_provider.namespace", .Str("Microsoft.AzureResilienceManagement")), ("azure.service_group_name", .Str(req.service_group_name.clone())), ("azure.drill_name", .Str(req.drill_name.clone())), ("azure.drill_run_name", .Str(req.drill_run_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceGroupName", distilled.to_value(req.service_group_name)), ("drillName", distilled.to_value(req.drill_name)), ("drillRunName", distilled.to_value(req.drill_run_name))], [], [], [("Azure-AsyncOperation", "azure-asyncoperation"), ("Location", "location"), ("Retry-After", "retry-after")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => generate_drill_run_report_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -654,6 +674,7 @@ pub fn get_drill(req: GetDrillRequest) -> GetDrillResponse
     distilled.push_query(mut target, "api-version", "2026-10-01")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Azureresiliencemanagement.GetDrill", method: "Azureresiliencemanagement/GetDrill", system: "azure-api", attributes: [("url.template", .Str("/providers/Microsoft.Management/serviceGroups/{serviceGroupName}/providers/Microsoft.AzureResilienceManagement/drills/{drillName}")), ("azure.resource_provider.namespace", .Str("Microsoft.AzureResilienceManagement")), ("azure.service_group_name", .Str(req.service_group_name.clone())), ("azure.drill_name", .Str(req.drill_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceGroupName", distilled.to_value(req.service_group_name)), ("drillName", distilled.to_value(req.drill_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<GetDrillResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -674,6 +695,7 @@ pub fn get_drill_resource(req: GetDrillResourceRequest) -> GetDrillResourceRespo
     distilled.push_query(mut target, "api-version", "2026-10-01")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Azureresiliencemanagement.GetDrillResource", method: "Azureresiliencemanagement/GetDrillResource", system: "azure-api", attributes: [("url.template", .Str("/providers/Microsoft.Management/serviceGroups/{serviceGroupName}/providers/Microsoft.AzureResilienceManagement/drills/{drillName}/drillResources/{drillResourceName}")), ("azure.resource_provider.namespace", .Str("Microsoft.AzureResilienceManagement")), ("azure.service_group_name", .Str(req.service_group_name.clone())), ("azure.drill_name", .Str(req.drill_name.clone())), ("azure.drill_resource_name", .Str(req.drill_resource_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceGroupName", distilled.to_value(req.service_group_name)), ("drillName", distilled.to_value(req.drill_name)), ("drillResourceName", distilled.to_value(req.drill_resource_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<GetDrillResourceResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -694,6 +716,7 @@ pub fn get_drill_run(req: GetDrillRunRequest) -> GetDrillRunResponse
     distilled.push_query(mut target, "api-version", "2026-10-01")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Azureresiliencemanagement.GetDrillRun", method: "Azureresiliencemanagement/GetDrillRun", system: "azure-api", attributes: [("url.template", .Str("/providers/Microsoft.Management/serviceGroups/{serviceGroupName}/providers/Microsoft.AzureResilienceManagement/drills/{drillName}/drillRuns/{drillRunName}")), ("azure.resource_provider.namespace", .Str("Microsoft.AzureResilienceManagement")), ("azure.service_group_name", .Str(req.service_group_name.clone())), ("azure.drill_name", .Str(req.drill_name.clone())), ("azure.drill_run_name", .Str(req.drill_run_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceGroupName", distilled.to_value(req.service_group_name)), ("drillName", distilled.to_value(req.drill_name)), ("drillRunName", distilled.to_value(req.drill_run_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<GetDrillRunResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -716,6 +739,7 @@ pub fn get_drill_run_resource(req: GetDrillRunResourceRequest) -> GetDrillRunRes
     distilled.push_query(mut target, "api-version", "2026-10-01")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Azureresiliencemanagement.GetDrillRunResource", method: "Azureresiliencemanagement/GetDrillRunResource", system: "azure-api", attributes: [("url.template", .Str("/providers/Microsoft.Management/serviceGroups/{serviceGroupName}/providers/Microsoft.AzureResilienceManagement/drills/{drillName}/drillRuns/{drillRunName}/drillRunResources/{drillRunResourceName}")), ("azure.resource_provider.namespace", .Str("Microsoft.AzureResilienceManagement")), ("azure.service_group_name", .Str(req.service_group_name.clone())), ("azure.drill_name", .Str(req.drill_name.clone())), ("azure.drill_run_name", .Str(req.drill_run_name.clone())), ("azure.drill_run_resource_name", .Str(req.drill_run_resource_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceGroupName", distilled.to_value(req.service_group_name)), ("drillName", distilled.to_value(req.drill_name)), ("drillRunName", distilled.to_value(req.drill_run_name)), ("drillRunResourceName", distilled.to_value(req.drill_run_resource_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<GetDrillRunResourceResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -738,6 +762,7 @@ pub fn get_enrollment(req: GetEnrollmentRequest) -> GetEnrollmentResponse
     distilled.push_query(mut target, "api-version", "2026-10-01")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Azureresiliencemanagement.GetEnrollment", method: "Azureresiliencemanagement/GetEnrollment", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.AzureResilienceManagement/usagePlans/{usagePlanName}/enrollments/{enrollmentName}")), ("azure.resource_provider.namespace", .Str("Microsoft.AzureResilienceManagement")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.usage_plan_name", .Str(req.usage_plan_name.clone())), ("azure.enrollment_name", .Str(req.enrollment_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("usagePlanName", distilled.to_value(req.usage_plan_name)), ("enrollmentName", distilled.to_value(req.enrollment_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<GetEnrollmentResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -756,6 +781,7 @@ pub fn get_goal_assignment(req: GetGoalAssignmentRequest) -> GetGoalAssignmentRe
     distilled.push_query(mut target, "api-version", "2026-10-01")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Azureresiliencemanagement.GetGoalAssignment", method: "Azureresiliencemanagement/GetGoalAssignment", system: "azure-api", attributes: [("url.template", .Str("/providers/Microsoft.Management/serviceGroups/{serviceGroupName}/providers/Microsoft.AzureResilienceManagement/goalAssignments/{goalAssignmentName}")), ("azure.resource_provider.namespace", .Str("Microsoft.AzureResilienceManagement")), ("azure.service_group_name", .Str(req.service_group_name.clone())), ("azure.goal_assignment_name", .Str(req.goal_assignment_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceGroupName", distilled.to_value(req.service_group_name)), ("goalAssignmentName", distilled.to_value(req.goal_assignment_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<GetGoalAssignmentResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -776,6 +802,7 @@ pub fn get_goal_resource(req: GetGoalResourceRequest) -> GetGoalResourceResponse
     distilled.push_query(mut target, "api-version", "2026-10-01")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Azureresiliencemanagement.GetGoalResource", method: "Azureresiliencemanagement/GetGoalResource", system: "azure-api", attributes: [("url.template", .Str("/providers/Microsoft.Management/serviceGroups/{serviceGroupName}/providers/Microsoft.AzureResilienceManagement/goalAssignments/{goalAssignmentName}/goalResources/{goalResourceName}")), ("azure.resource_provider.namespace", .Str("Microsoft.AzureResilienceManagement")), ("azure.service_group_name", .Str(req.service_group_name.clone())), ("azure.goal_assignment_name", .Str(req.goal_assignment_name.clone())), ("azure.goal_resource_name", .Str(req.goal_resource_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceGroupName", distilled.to_value(req.service_group_name)), ("goalAssignmentName", distilled.to_value(req.goal_assignment_name)), ("goalResourceName", distilled.to_value(req.goal_resource_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<GetGoalResourceResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -794,6 +821,7 @@ pub fn get_operation_status(req: GetOperationStatusRequest) -> GetOperationStatu
     distilled.push_query(mut target, "api-version", "2026-10-01")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Azureresiliencemanagement.GetOperationStatus", method: "Azureresiliencemanagement/GetOperationStatus", system: "azure-api", attributes: [("url.template", .Str("/providers/Microsoft.AzureResilienceManagement/locations/{location}/operationStatuses/{operationId}")), ("azure.resource_provider.namespace", .Str("Microsoft.AzureResilienceManagement")), ("azure.location", .Str(req.location.clone())), ("azure.operation_id", .Str(req.operation_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("location", distilled.to_value(req.location)), ("operationId", distilled.to_value(req.operation_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<GetOperationStatusResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -814,6 +842,7 @@ pub fn get_recovery_job(req: GetRecoveryJobRequest) -> GetRecoveryJobResponse
     distilled.push_query(mut target, "api-version", "2026-10-01")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Azureresiliencemanagement.GetRecoveryJob", method: "Azureresiliencemanagement/GetRecoveryJob", system: "azure-api", attributes: [("url.template", .Str("/providers/Microsoft.Management/serviceGroups/{serviceGroupName}/providers/Microsoft.AzureResilienceManagement/recoveryPlans/{recoveryPlanName}/recoveryJobs/{recoveryJobName}")), ("azure.resource_provider.namespace", .Str("Microsoft.AzureResilienceManagement")), ("azure.service_group_name", .Str(req.service_group_name.clone())), ("azure.recovery_plan_name", .Str(req.recovery_plan_name.clone())), ("azure.recovery_job_name", .Str(req.recovery_job_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceGroupName", distilled.to_value(req.service_group_name)), ("recoveryPlanName", distilled.to_value(req.recovery_plan_name)), ("recoveryJobName", distilled.to_value(req.recovery_job_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<GetRecoveryJobResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -836,6 +865,7 @@ pub fn get_recovery_job_resource(req: GetRecoveryJobResourceRequest) -> GetRecov
     distilled.push_query(mut target, "api-version", "2026-10-01")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Azureresiliencemanagement.GetRecoveryJobResource", method: "Azureresiliencemanagement/GetRecoveryJobResource", system: "azure-api", attributes: [("url.template", .Str("/providers/Microsoft.Management/serviceGroups/{serviceGroupName}/providers/Microsoft.AzureResilienceManagement/recoveryPlans/{recoveryPlanName}/recoveryJobs/{recoveryJobName}/recoveryJobResources/{recoveryJobResourceName}")), ("azure.resource_provider.namespace", .Str("Microsoft.AzureResilienceManagement")), ("azure.service_group_name", .Str(req.service_group_name.clone())), ("azure.recovery_plan_name", .Str(req.recovery_plan_name.clone())), ("azure.recovery_job_name", .Str(req.recovery_job_name.clone())), ("azure.recovery_job_resource_name", .Str(req.recovery_job_resource_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceGroupName", distilled.to_value(req.service_group_name)), ("recoveryPlanName", distilled.to_value(req.recovery_plan_name)), ("recoveryJobName", distilled.to_value(req.recovery_job_name)), ("recoveryJobResourceName", distilled.to_value(req.recovery_job_resource_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<GetRecoveryJobResourceResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -854,6 +884,7 @@ pub fn get_recovery_plan(req: GetRecoveryPlanRequest) -> GetRecoveryPlanResponse
     distilled.push_query(mut target, "api-version", "2026-10-01")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Azureresiliencemanagement.GetRecoveryPlan", method: "Azureresiliencemanagement/GetRecoveryPlan", system: "azure-api", attributes: [("url.template", .Str("/providers/Microsoft.Management/serviceGroups/{serviceGroupName}/providers/Microsoft.AzureResilienceManagement/recoveryPlans/{recoveryPlanName}")), ("azure.resource_provider.namespace", .Str("Microsoft.AzureResilienceManagement")), ("azure.service_group_name", .Str(req.service_group_name.clone())), ("azure.recovery_plan_name", .Str(req.recovery_plan_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceGroupName", distilled.to_value(req.service_group_name)), ("recoveryPlanName", distilled.to_value(req.recovery_plan_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<GetRecoveryPlanResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -874,6 +905,7 @@ pub fn get_recovery_resource(req: GetRecoveryResourceRequest) -> GetRecoveryReso
     distilled.push_query(mut target, "api-version", "2026-10-01")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Azureresiliencemanagement.GetRecoveryResource", method: "Azureresiliencemanagement/GetRecoveryResource", system: "azure-api", attributes: [("url.template", .Str("/providers/Microsoft.Management/serviceGroups/{serviceGroupName}/providers/Microsoft.AzureResilienceManagement/recoveryPlans/{recoveryPlanName}/recoveryResources/{recoveryResourceName}")), ("azure.resource_provider.namespace", .Str("Microsoft.AzureResilienceManagement")), ("azure.service_group_name", .Str(req.service_group_name.clone())), ("azure.recovery_plan_name", .Str(req.recovery_plan_name.clone())), ("azure.recovery_resource_name", .Str(req.recovery_resource_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceGroupName", distilled.to_value(req.service_group_name)), ("recoveryPlanName", distilled.to_value(req.recovery_plan_name)), ("recoveryResourceName", distilled.to_value(req.recovery_resource_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<GetRecoveryResourceResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -892,6 +924,7 @@ pub fn get_unified_resilience_item(req: GetUnifiedResilienceItemRequest) -> GetU
     distilled.push_query(mut target, "api-version", "2026-10-01")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Azureresiliencemanagement.GetUnifiedResilienceItem", method: "Azureresiliencemanagement/GetUnifiedResilienceItem", system: "azure-api", attributes: [("url.template", .Str("/providers/Microsoft.Management/serviceGroups/{serviceGroupName}/providers/Microsoft.AzureResilienceManagement/unifiedResilienceItems/{unifiedResilienceItemName}")), ("azure.resource_provider.namespace", .Str("Microsoft.AzureResilienceManagement")), ("azure.service_group_name", .Str(req.service_group_name.clone())), ("azure.unified_resilience_item_name", .Str(req.unified_resilience_item_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceGroupName", distilled.to_value(req.service_group_name)), ("unifiedResilienceItemName", distilled.to_value(req.unified_resilience_item_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<GetUnifiedResilienceItemResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -912,6 +945,7 @@ pub fn get_usage_plan(req: GetUsagePlanRequest) -> GetUsagePlanResponse
     distilled.push_query(mut target, "api-version", "2026-10-01")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Azureresiliencemanagement.GetUsagePlan", method: "Azureresiliencemanagement/GetUsagePlan", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.AzureResilienceManagement/usagePlans/{usagePlanName}")), ("azure.resource_provider.namespace", .Str("Microsoft.AzureResilienceManagement")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.usage_plan_name", .Str(req.usage_plan_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("usagePlanName", distilled.to_value(req.usage_plan_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<GetUsagePlanResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -945,6 +979,7 @@ pub fn goal_assignments_create_or_update(req: GoalAssignmentsCreateOrUpdateReque
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Azureresiliencemanagement.GoalAssignmentsCreateOrUpdate", method: "Azureresiliencemanagement/GoalAssignmentsCreateOrUpdate", system: "azure-api", attributes: [("url.template", .Str("/providers/Microsoft.Management/serviceGroups/{serviceGroupName}/providers/Microsoft.AzureResilienceManagement/goalAssignments/{goalAssignmentName}")), ("azure.resource_provider.namespace", .Str("Microsoft.AzureResilienceManagement")), ("azure.service_group_name", .Str(req.service_group_name.clone())), ("azure.goal_assignment_name", .Str(req.goal_assignment_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceGroupName", distilled.to_value(req.service_group_name)), ("goalAssignmentName", distilled.to_value(req.goal_assignment_name))], [], [], [("Azure-AsyncOperation", "azure-asyncoperation"), ("Location", "location"), ("Retry-After", "retry-after")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => goal_assignments_create_or_update_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -980,6 +1015,7 @@ pub fn goal_assignments_recommend_capacity(req: GoalAssignmentsRecommendCapacity
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Azureresiliencemanagement.GoalAssignmentsRecommendCapacity", method: "Azureresiliencemanagement/GoalAssignmentsRecommendCapacity", system: "azure-api", attributes: [("url.template", .Str("/providers/Microsoft.Management/serviceGroups/{serviceGroupName}/providers/Microsoft.AzureResilienceManagement/goalAssignments/{goalAssignmentName}/recommendCapacity")), ("azure.resource_provider.namespace", .Str("Microsoft.AzureResilienceManagement")), ("azure.service_group_name", .Str(req.service_group_name.clone())), ("azure.goal_assignment_name", .Str(req.goal_assignment_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceGroupName", distilled.to_value(req.service_group_name)), ("goalAssignmentName", distilled.to_value(req.goal_assignment_name))], [], [], [("Azure-AsyncOperation", "azure-asyncoperation"), ("Location", "location"), ("Retry-After", "retry-after")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => goal_assignments_recommend_capacity_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1006,6 +1042,7 @@ pub fn list_drill_resources(req: ListDrillResourcesRequest) -> DrillResourceList
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2026-10-01")? }
     let op = described(distilled.Operation { name: "Azureresiliencemanagement.ListDrillResources", method: "Azureresiliencemanagement/ListDrillResources", system: "azure-api", attributes: [("url.template", .Str("/providers/Microsoft.Management/serviceGroups/{serviceGroupName}/providers/Microsoft.AzureResilienceManagement/drills/{drillName}/drillResources")), ("azure.resource_provider.namespace", .Str("Microsoft.AzureResilienceManagement")), ("azure.service_group_name", .Str(req.service_group_name.clone())), ("azure.drill_name", .Str(req.drill_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceGroupName", distilled.to_value(req.service_group_name)), ("drillName", distilled.to_value(req.drill_name)), ("$$skipToken", distilled.told(req.skip_token)), ("$$top", distilled.told(req.top)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<DrillResourceListResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1062,6 +1099,7 @@ pub fn list_drill_run_resources(req: ListDrillRunResourcesRequest) -> DrillRunRe
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2026-10-01")? }
     let op = described(distilled.Operation { name: "Azureresiliencemanagement.ListDrillRunResources", method: "Azureresiliencemanagement/ListDrillRunResources", system: "azure-api", attributes: [("url.template", .Str("/providers/Microsoft.Management/serviceGroups/{serviceGroupName}/providers/Microsoft.AzureResilienceManagement/drills/{drillName}/drillRuns/{drillRunName}/drillRunResources")), ("azure.resource_provider.namespace", .Str("Microsoft.AzureResilienceManagement")), ("azure.service_group_name", .Str(req.service_group_name.clone())), ("azure.drill_name", .Str(req.drill_name.clone())), ("azure.drill_run_name", .Str(req.drill_run_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceGroupName", distilled.to_value(req.service_group_name)), ("drillName", distilled.to_value(req.drill_name)), ("drillRunName", distilled.to_value(req.drill_run_name)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<DrillRunResourceListResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1116,6 +1154,7 @@ pub fn list_drill_runs(req: ListDrillRunsRequest) -> DrillRunListResult
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2026-10-01")? }
     let op = described(distilled.Operation { name: "Azureresiliencemanagement.ListDrillRuns", method: "Azureresiliencemanagement/ListDrillRuns", system: "azure-api", attributes: [("url.template", .Str("/providers/Microsoft.Management/serviceGroups/{serviceGroupName}/providers/Microsoft.AzureResilienceManagement/drills/{drillName}/drillRuns")), ("azure.resource_provider.namespace", .Str("Microsoft.AzureResilienceManagement")), ("azure.service_group_name", .Str(req.service_group_name.clone())), ("azure.drill_name", .Str(req.drill_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceGroupName", distilled.to_value(req.service_group_name)), ("drillName", distilled.to_value(req.drill_name)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<DrillRunListResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1174,6 +1213,7 @@ pub fn list_drills(req: ListDrillsRequest) -> DrillListResult
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2026-10-01")? }
     let op = described(distilled.Operation { name: "Azureresiliencemanagement.ListDrills", method: "Azureresiliencemanagement/ListDrills", system: "azure-api", attributes: [("url.template", .Str("/providers/Microsoft.Management/serviceGroups/{serviceGroupName}/providers/Microsoft.AzureResilienceManagement/drills")), ("azure.resource_provider.namespace", .Str("Microsoft.AzureResilienceManagement")), ("azure.service_group_name", .Str(req.service_group_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceGroupName", distilled.to_value(req.service_group_name)), ("$$skipToken", distilled.told(req.skip_token)), ("$$top", distilled.told(req.top)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<DrillListResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1230,6 +1270,7 @@ pub fn list_enrollments(req: ListEnrollmentsRequest) -> EnrollmentListResult
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2026-10-01")? }
     let op = described(distilled.Operation { name: "Azureresiliencemanagement.ListEnrollments", method: "Azureresiliencemanagement/ListEnrollments", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.AzureResilienceManagement/usagePlans/{usagePlanName}/enrollments")), ("azure.resource_provider.namespace", .Str("Microsoft.AzureResilienceManagement")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.usage_plan_name", .Str(req.usage_plan_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("usagePlanName", distilled.to_value(req.usage_plan_name)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<EnrollmentListResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1288,6 +1329,7 @@ pub fn list_goal_assignments(req: ListGoalAssignmentsRequest) -> GoalAssignmentL
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2026-10-01")? }
     let op = described(distilled.Operation { name: "Azureresiliencemanagement.ListGoalAssignments", method: "Azureresiliencemanagement/ListGoalAssignments", system: "azure-api", attributes: [("url.template", .Str("/providers/Microsoft.Management/serviceGroups/{serviceGroupName}/providers/Microsoft.AzureResilienceManagement/goalAssignments")), ("azure.resource_provider.namespace", .Str("Microsoft.AzureResilienceManagement")), ("azure.service_group_name", .Str(req.service_group_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceGroupName", distilled.to_value(req.service_group_name)), ("$$skipToken", distilled.told(req.skip_token)), ("$$top", distilled.told(req.top)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<GoalAssignmentListResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1348,6 +1390,7 @@ pub fn list_goal_resources(req: ListGoalResourcesRequest) -> GoalResourceListRes
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2026-10-01")? }
     let op = described(distilled.Operation { name: "Azureresiliencemanagement.ListGoalResources", method: "Azureresiliencemanagement/ListGoalResources", system: "azure-api", attributes: [("url.template", .Str("/providers/Microsoft.Management/serviceGroups/{serviceGroupName}/providers/Microsoft.AzureResilienceManagement/goalAssignments/{goalAssignmentName}/goalResources")), ("azure.resource_provider.namespace", .Str("Microsoft.AzureResilienceManagement")), ("azure.service_group_name", .Str(req.service_group_name.clone())), ("azure.goal_assignment_name", .Str(req.goal_assignment_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceGroupName", distilled.to_value(req.service_group_name)), ("goalAssignmentName", distilled.to_value(req.goal_assignment_name)), ("$$skipToken", distilled.told(req.skip_token)), ("$$top", distilled.told(req.top)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<GoalResourceListResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1398,6 +1441,7 @@ pub fn list_operations(req: ListOperationsRequest) -> ListOperationsResponse
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2026-10-01")? }
     let op = described(distilled.Operation { name: "Azureresiliencemanagement.ListOperations", method: "Azureresiliencemanagement/ListOperations", system: "azure-api", attributes: [("url.template", .Str("/providers/Microsoft.AzureResilienceManagement/operations")), ("azure.resource_provider.namespace", .Str("Microsoft.AzureResilienceManagement"))] })
+    if distilled.Telemetry.verbose() { op.tell([("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<ListOperationsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1454,6 +1498,7 @@ pub fn list_recovery_job_resources(req: ListRecoveryJobResourcesRequest) -> Reco
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2026-10-01")? }
     let op = described(distilled.Operation { name: "Azureresiliencemanagement.ListRecoveryJobResources", method: "Azureresiliencemanagement/ListRecoveryJobResources", system: "azure-api", attributes: [("url.template", .Str("/providers/Microsoft.Management/serviceGroups/{serviceGroupName}/providers/Microsoft.AzureResilienceManagement/recoveryPlans/{recoveryPlanName}/recoveryJobs/{recoveryJobName}/recoveryJobResources")), ("azure.resource_provider.namespace", .Str("Microsoft.AzureResilienceManagement")), ("azure.service_group_name", .Str(req.service_group_name.clone())), ("azure.recovery_plan_name", .Str(req.recovery_plan_name.clone())), ("azure.recovery_job_name", .Str(req.recovery_job_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceGroupName", distilled.to_value(req.service_group_name)), ("recoveryPlanName", distilled.to_value(req.recovery_plan_name)), ("recoveryJobName", distilled.to_value(req.recovery_job_name)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<RecoveryJobResourceListResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1508,6 +1553,7 @@ pub fn list_recovery_jobs(req: ListRecoveryJobsRequest) -> RecoveryJobListResult
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2026-10-01")? }
     let op = described(distilled.Operation { name: "Azureresiliencemanagement.ListRecoveryJobs", method: "Azureresiliencemanagement/ListRecoveryJobs", system: "azure-api", attributes: [("url.template", .Str("/providers/Microsoft.Management/serviceGroups/{serviceGroupName}/providers/Microsoft.AzureResilienceManagement/recoveryPlans/{recoveryPlanName}/recoveryJobs")), ("azure.resource_provider.namespace", .Str("Microsoft.AzureResilienceManagement")), ("azure.service_group_name", .Str(req.service_group_name.clone())), ("azure.recovery_plan_name", .Str(req.recovery_plan_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceGroupName", distilled.to_value(req.service_group_name)), ("recoveryPlanName", distilled.to_value(req.recovery_plan_name)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<RecoveryJobListResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1566,6 +1612,7 @@ pub fn list_recovery_plans(req: ListRecoveryPlansRequest) -> RecoveryPlanListRes
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2026-10-01")? }
     let op = described(distilled.Operation { name: "Azureresiliencemanagement.ListRecoveryPlans", method: "Azureresiliencemanagement/ListRecoveryPlans", system: "azure-api", attributes: [("url.template", .Str("/providers/Microsoft.Management/serviceGroups/{serviceGroupName}/providers/Microsoft.AzureResilienceManagement/recoveryPlans")), ("azure.resource_provider.namespace", .Str("Microsoft.AzureResilienceManagement")), ("azure.service_group_name", .Str(req.service_group_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceGroupName", distilled.to_value(req.service_group_name)), ("$$skipToken", distilled.told(req.skip_token)), ("$$top", distilled.told(req.top)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<RecoveryPlanListResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1620,6 +1667,7 @@ pub fn list_recovery_resources(req: ListRecoveryResourcesRequest) -> RecoveryRes
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2026-10-01")? }
     let op = described(distilled.Operation { name: "Azureresiliencemanagement.ListRecoveryResources", method: "Azureresiliencemanagement/ListRecoveryResources", system: "azure-api", attributes: [("url.template", .Str("/providers/Microsoft.Management/serviceGroups/{serviceGroupName}/providers/Microsoft.AzureResilienceManagement/recoveryPlans/{recoveryPlanName}/recoveryResources")), ("azure.resource_provider.namespace", .Str("Microsoft.AzureResilienceManagement")), ("azure.service_group_name", .Str(req.service_group_name.clone())), ("azure.recovery_plan_name", .Str(req.recovery_plan_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceGroupName", distilled.to_value(req.service_group_name)), ("recoveryPlanName", distilled.to_value(req.recovery_plan_name)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<RecoveryResourceListResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1678,6 +1726,7 @@ pub fn list_unified_resilience_items(req: ListUnifiedResilienceItemsRequest) -> 
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2026-10-01")? }
     let op = described(distilled.Operation { name: "Azureresiliencemanagement.ListUnifiedResilienceItems", method: "Azureresiliencemanagement/ListUnifiedResilienceItems", system: "azure-api", attributes: [("url.template", .Str("/providers/Microsoft.Management/serviceGroups/{serviceGroupName}/providers/Microsoft.AzureResilienceManagement/unifiedResilienceItems")), ("azure.resource_provider.namespace", .Str("Microsoft.AzureResilienceManagement")), ("azure.service_group_name", .Str(req.service_group_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceGroupName", distilled.to_value(req.service_group_name)), ("$$skipToken", distilled.told(req.skip_token)), ("$$top", distilled.told(req.top)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<UnifiedResilienceItemListResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1732,6 +1781,7 @@ pub fn list_usage_plan_by_resource_group(req: ListUsagePlanByResourceGroupReques
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2026-10-01")? }
     let op = described(distilled.Operation { name: "Azureresiliencemanagement.ListUsagePlanByResourceGroup", method: "Azureresiliencemanagement/ListUsagePlanByResourceGroup", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.AzureResilienceManagement/usagePlans")), ("azure.resource_provider.namespace", .Str("Microsoft.AzureResilienceManagement")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<UsagePlanListResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1784,6 +1834,7 @@ pub fn list_usage_plan_by_subscription(req: ListUsagePlanBySubscriptionRequest) 
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2026-10-01")? }
     let op = described(distilled.Operation { name: "Azureresiliencemanagement.ListUsagePlanBySubscription", method: "Azureresiliencemanagement/ListUsagePlanBySubscription", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/providers/Microsoft.AzureResilienceManagement/usagePlans")), ("azure.resource_provider.namespace", .Str("Microsoft.AzureResilienceManagement")), ("azure.subscription_id", .Str(req.subscription_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<UsagePlanListResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1854,6 +1905,7 @@ pub fn recovery_plan_actions_failover(req: RecoveryPlanActionsFailoverRequest) -
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Azureresiliencemanagement.RecoveryPlanActionsFailover", method: "Azureresiliencemanagement/RecoveryPlanActionsFailover", system: "azure-api", attributes: [("url.template", .Str("/providers/Microsoft.Management/serviceGroups/{serviceGroupName}/providers/Microsoft.AzureResilienceManagement/recoveryPlans/{recoveryPlanName}/failover")), ("azure.resource_provider.namespace", .Str("Microsoft.AzureResilienceManagement")), ("azure.service_group_name", .Str(req.service_group_name.clone())), ("azure.recovery_plan_name", .Str(req.recovery_plan_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceGroupName", distilled.to_value(req.service_group_name)), ("recoveryPlanName", distilled.to_value(req.recovery_plan_name))], [], [], [("Azure-AsyncOperation", "azure-asyncoperation"), ("Location", "location"), ("Retry-After", "retry-after")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => recovery_plan_actions_failover_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1889,6 +1941,7 @@ pub fn recovery_plan_actions_reprotect(req: RecoveryPlanActionsReprotectRequest)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Azureresiliencemanagement.RecoveryPlanActionsReprotect", method: "Azureresiliencemanagement/RecoveryPlanActionsReprotect", system: "azure-api", attributes: [("url.template", .Str("/providers/Microsoft.Management/serviceGroups/{serviceGroupName}/providers/Microsoft.AzureResilienceManagement/recoveryPlans/{recoveryPlanName}/reprotect")), ("azure.resource_provider.namespace", .Str("Microsoft.AzureResilienceManagement")), ("azure.service_group_name", .Str(req.service_group_name.clone())), ("azure.recovery_plan_name", .Str(req.recovery_plan_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceGroupName", distilled.to_value(req.service_group_name)), ("recoveryPlanName", distilled.to_value(req.recovery_plan_name))], [], [], [("Azure-AsyncOperation", "azure-asyncoperation"), ("Location", "location"), ("Retry-After", "retry-after")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => recovery_plan_actions_reprotect_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1922,6 +1975,7 @@ pub fn recovery_plans_create_or_update(req: RecoveryPlansCreateOrUpdateRequest) 
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Azureresiliencemanagement.RecoveryPlansCreateOrUpdate", method: "Azureresiliencemanagement/RecoveryPlansCreateOrUpdate", system: "azure-api", attributes: [("url.template", .Str("/providers/Microsoft.Management/serviceGroups/{serviceGroupName}/providers/Microsoft.AzureResilienceManagement/recoveryPlans/{recoveryPlanName}")), ("azure.resource_provider.namespace", .Str("Microsoft.AzureResilienceManagement")), ("azure.service_group_name", .Str(req.service_group_name.clone())), ("azure.recovery_plan_name", .Str(req.recovery_plan_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceGroupName", distilled.to_value(req.service_group_name)), ("recoveryPlanName", distilled.to_value(req.recovery_plan_name))], [], [], [("Azure-AsyncOperation", "azure-asyncoperation"), ("Retry-After", "retry-after")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => recovery_plans_create_or_update_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1951,6 +2005,7 @@ pub fn refresh_goal_assignment_goal_resources(req: RefreshGoalAssignmentGoalReso
     distilled.push_query(mut target, "api-version", "2026-10-01")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Azureresiliencemanagement.RefreshGoalAssignmentGoalResources", method: "Azureresiliencemanagement/RefreshGoalAssignmentGoalResources", system: "azure-api", attributes: [("url.template", .Str("/providers/Microsoft.Management/serviceGroups/{serviceGroupName}/providers/Microsoft.AzureResilienceManagement/goalAssignments/{goalAssignmentName}/refreshGoalResources")), ("azure.resource_provider.namespace", .Str("Microsoft.AzureResilienceManagement")), ("azure.service_group_name", .Str(req.service_group_name.clone())), ("azure.goal_assignment_name", .Str(req.goal_assignment_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceGroupName", distilled.to_value(req.service_group_name)), ("goalAssignmentName", distilled.to_value(req.goal_assignment_name))], [], [], [("Azure-AsyncOperation", "azure-asyncoperation"), ("Location", "location"), ("Retry-After", "retry-after")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => refresh_goal_assignment_goal_resources_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1982,6 +2037,7 @@ pub fn resume_drill_run(req: ResumeDrillRunRequest) -> DrillRunActionResponse
     distilled.push_query(mut target, "api-version", "2026-10-01")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Azureresiliencemanagement.ResumeDrillRun", method: "Azureresiliencemanagement/ResumeDrillRun", system: "azure-api", attributes: [("url.template", .Str("/providers/Microsoft.Management/serviceGroups/{serviceGroupName}/providers/Microsoft.AzureResilienceManagement/drills/{drillName}/drillRuns/{drillRunName}/resume")), ("azure.resource_provider.namespace", .Str("Microsoft.AzureResilienceManagement")), ("azure.service_group_name", .Str(req.service_group_name.clone())), ("azure.drill_name", .Str(req.drill_name.clone())), ("azure.drill_run_name", .Str(req.drill_run_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceGroupName", distilled.to_value(req.service_group_name)), ("drillName", distilled.to_value(req.drill_name)), ("drillRunName", distilled.to_value(req.drill_run_name))], [], [], [("Azure-AsyncOperation", "azure-asyncoperation"), ("Location", "location"), ("Retry-After", "retry-after")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => resume_drill_run_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -2018,6 +2074,7 @@ pub fn resume_recovery_job(req: ResumeRecoveryJobRequest) -> ResumeRecoveryJobRe
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Azureresiliencemanagement.ResumeRecoveryJob", method: "Azureresiliencemanagement/ResumeRecoveryJob", system: "azure-api", attributes: [("url.template", .Str("/providers/Microsoft.Management/serviceGroups/{serviceGroupName}/providers/Microsoft.AzureResilienceManagement/recoveryPlans/{recoveryPlanName}/recoveryJobs/{recoveryJobName}/resume")), ("azure.resource_provider.namespace", .Str("Microsoft.AzureResilienceManagement")), ("azure.service_group_name", .Str(req.service_group_name.clone())), ("azure.recovery_plan_name", .Str(req.recovery_plan_name.clone())), ("azure.recovery_job_name", .Str(req.recovery_job_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceGroupName", distilled.to_value(req.service_group_name)), ("recoveryPlanName", distilled.to_value(req.recovery_plan_name)), ("recoveryJobName", distilled.to_value(req.recovery_job_name))], [], [], [("Location", "location"), ("Retry-After", "retry-after")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => resume_recovery_job_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -2048,6 +2105,7 @@ pub fn retry_recovery_job(req: RetryRecoveryJobRequest) -> RetryRecoveryJobRespo
     distilled.push_query(mut target, "api-version", "2026-10-01")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Azureresiliencemanagement.RetryRecoveryJob", method: "Azureresiliencemanagement/RetryRecoveryJob", system: "azure-api", attributes: [("url.template", .Str("/providers/Microsoft.Management/serviceGroups/{serviceGroupName}/providers/Microsoft.AzureResilienceManagement/recoveryPlans/{recoveryPlanName}/recoveryJobs/{recoveryJobName}/retry")), ("azure.resource_provider.namespace", .Str("Microsoft.AzureResilienceManagement")), ("azure.service_group_name", .Str(req.service_group_name.clone())), ("azure.recovery_plan_name", .Str(req.recovery_plan_name.clone())), ("azure.recovery_job_name", .Str(req.recovery_job_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceGroupName", distilled.to_value(req.service_group_name)), ("recoveryPlanName", distilled.to_value(req.recovery_plan_name)), ("recoveryJobName", distilled.to_value(req.recovery_job_name))], [], [], [("Location", "location"), ("Retry-After", "retry-after")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => retry_recovery_job_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -2082,6 +2140,7 @@ pub fn start_drill(req: StartDrillRequest) -> DrillActionResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Azureresiliencemanagement.StartDrill", method: "Azureresiliencemanagement/StartDrill", system: "azure-api", attributes: [("url.template", .Str("/providers/Microsoft.Management/serviceGroups/{serviceGroupName}/providers/Microsoft.AzureResilienceManagement/drills/{drillName}/start")), ("azure.resource_provider.namespace", .Str("Microsoft.AzureResilienceManagement")), ("azure.service_group_name", .Str(req.service_group_name.clone())), ("azure.drill_name", .Str(req.drill_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceGroupName", distilled.to_value(req.service_group_name)), ("drillName", distilled.to_value(req.drill_name))], [], [], [("Azure-AsyncOperation", "azure-asyncoperation"), ("Location", "location"), ("Retry-After", "retry-after")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => start_drill_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -2118,6 +2177,7 @@ pub fn test_recovery_plan_action_failover(req: TestRecoveryPlanActionFailoverReq
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Azureresiliencemanagement.TestRecoveryPlanActionFailover", method: "Azureresiliencemanagement/TestRecoveryPlanActionFailover", system: "azure-api", attributes: [("url.template", .Str("/providers/Microsoft.Management/serviceGroups/{serviceGroupName}/providers/Microsoft.AzureResilienceManagement/recoveryPlans/{recoveryPlanName}/testFailover")), ("azure.resource_provider.namespace", .Str("Microsoft.AzureResilienceManagement")), ("azure.service_group_name", .Str(req.service_group_name.clone())), ("azure.recovery_plan_name", .Str(req.recovery_plan_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceGroupName", distilled.to_value(req.service_group_name)), ("recoveryPlanName", distilled.to_value(req.recovery_plan_name))], [], [], [("Azure-AsyncOperation", "azure-asyncoperation"), ("Location", "location"), ("Retry-After", "retry-after")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => test_recovery_plan_action_failover_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -2153,6 +2213,7 @@ pub fn test_recovery_plan_action_failover_cleanup(req: TestRecoveryPlanActionFai
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Azureresiliencemanagement.TestRecoveryPlanActionFailoverCleanup", method: "Azureresiliencemanagement/TestRecoveryPlanActionFailoverCleanup", system: "azure-api", attributes: [("url.template", .Str("/providers/Microsoft.Management/serviceGroups/{serviceGroupName}/providers/Microsoft.AzureResilienceManagement/recoveryPlans/{recoveryPlanName}/testFailoverCleanup")), ("azure.resource_provider.namespace", .Str("Microsoft.AzureResilienceManagement")), ("azure.service_group_name", .Str(req.service_group_name.clone())), ("azure.recovery_plan_name", .Str(req.recovery_plan_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceGroupName", distilled.to_value(req.service_group_name)), ("recoveryPlanName", distilled.to_value(req.recovery_plan_name))], [], [], [("Azure-AsyncOperation", "azure-asyncoperation"), ("Location", "location"), ("Retry-After", "retry-after")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => test_recovery_plan_action_failover_cleanup_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -2187,6 +2248,7 @@ pub fn update_drill(req: UpdateDrillRequest) -> UpdateDrillResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Azureresiliencemanagement.UpdateDrill", method: "Azureresiliencemanagement/UpdateDrill", system: "azure-api", attributes: [("url.template", .Str("/providers/Microsoft.Management/serviceGroups/{serviceGroupName}/providers/Microsoft.AzureResilienceManagement/drills/{drillName}")), ("azure.resource_provider.namespace", .Str("Microsoft.AzureResilienceManagement")), ("azure.service_group_name", .Str(req.service_group_name.clone())), ("azure.drill_name", .Str(req.drill_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceGroupName", distilled.to_value(req.service_group_name)), ("drillName", distilled.to_value(req.drill_name))], [], [], [("Azure-AsyncOperation", "azure-asyncoperation"), ("Location", "location"), ("Retry-After", "retry-after")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => update_drill_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -2220,6 +2282,7 @@ pub fn update_goal_assignment(req: UpdateGoalAssignmentRequest) -> UpdateGoalAss
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Azureresiliencemanagement.UpdateGoalAssignment", method: "Azureresiliencemanagement/UpdateGoalAssignment", system: "azure-api", attributes: [("url.template", .Str("/providers/Microsoft.Management/serviceGroups/{serviceGroupName}/providers/Microsoft.AzureResilienceManagement/goalAssignments/{goalAssignmentName}")), ("azure.resource_provider.namespace", .Str("Microsoft.AzureResilienceManagement")), ("azure.service_group_name", .Str(req.service_group_name.clone())), ("azure.goal_assignment_name", .Str(req.goal_assignment_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceGroupName", distilled.to_value(req.service_group_name)), ("goalAssignmentName", distilled.to_value(req.goal_assignment_name))], [], [], [("Azure-AsyncOperation", "azure-asyncoperation"), ("Location", "location"), ("Retry-After", "retry-after")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => update_goal_assignment_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -2254,6 +2317,7 @@ pub fn update_goal_assignment_goal_resources(req: UpdateGoalAssignmentGoalResour
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Azureresiliencemanagement.UpdateGoalAssignmentGoalResources", method: "Azureresiliencemanagement/UpdateGoalAssignmentGoalResources", system: "azure-api", attributes: [("url.template", .Str("/providers/Microsoft.Management/serviceGroups/{serviceGroupName}/providers/Microsoft.AzureResilienceManagement/goalAssignments/{goalAssignmentName}/updateGoalResources")), ("azure.resource_provider.namespace", .Str("Microsoft.AzureResilienceManagement")), ("azure.service_group_name", .Str(req.service_group_name.clone())), ("azure.goal_assignment_name", .Str(req.goal_assignment_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceGroupName", distilled.to_value(req.service_group_name)), ("goalAssignmentName", distilled.to_value(req.goal_assignment_name))], [], [], [("Azure-AsyncOperation", "azure-asyncoperation"), ("Location", "location"), ("Retry-After", "retry-after")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => update_goal_assignment_goal_resources_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -2287,6 +2351,7 @@ pub fn update_recovery_plan(req: UpdateRecoveryPlanRequest) -> UpdateRecoveryPla
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Azureresiliencemanagement.UpdateRecoveryPlan", method: "Azureresiliencemanagement/UpdateRecoveryPlan", system: "azure-api", attributes: [("url.template", .Str("/providers/Microsoft.Management/serviceGroups/{serviceGroupName}/providers/Microsoft.AzureResilienceManagement/recoveryPlans/{recoveryPlanName}")), ("azure.resource_provider.namespace", .Str("Microsoft.AzureResilienceManagement")), ("azure.service_group_name", .Str(req.service_group_name.clone())), ("azure.recovery_plan_name", .Str(req.recovery_plan_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceGroupName", distilled.to_value(req.service_group_name)), ("recoveryPlanName", distilled.to_value(req.recovery_plan_name))], [], [], [("Location", "location"), ("Retry-After", "retry-after")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => update_recovery_plan_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -2321,6 +2386,7 @@ pub fn update_recovery_plan_action_resources(req: UpdateRecoveryPlanActionResour
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Azureresiliencemanagement.UpdateRecoveryPlanActionResources", method: "Azureresiliencemanagement/UpdateRecoveryPlanActionResources", system: "azure-api", attributes: [("url.template", .Str("/providers/Microsoft.Management/serviceGroups/{serviceGroupName}/providers/Microsoft.AzureResilienceManagement/recoveryPlans/{recoveryPlanName}/updateResources")), ("azure.resource_provider.namespace", .Str("Microsoft.AzureResilienceManagement")), ("azure.service_group_name", .Str(req.service_group_name.clone())), ("azure.recovery_plan_name", .Str(req.recovery_plan_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceGroupName", distilled.to_value(req.service_group_name)), ("recoveryPlanName", distilled.to_value(req.recovery_plan_name))], [], [], [("Location", "location"), ("Retry-After", "retry-after")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => update_recovery_plan_action_resources_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -2355,6 +2421,7 @@ pub fn update_usage_plan(req: UpdateUsagePlanRequest) -> UpdateUsagePlanResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Azureresiliencemanagement.UpdateUsagePlan", method: "Azureresiliencemanagement/UpdateUsagePlan", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.AzureResilienceManagement/usagePlans/{usagePlanName}")), ("azure.resource_provider.namespace", .Str("Microsoft.AzureResilienceManagement")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.usage_plan_name", .Str(req.usage_plan_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("usagePlanName", distilled.to_value(req.usage_plan_name))], [], [], [("Location", "location"), ("Retry-After", "retry-after")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => update_usage_plan_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -2391,6 +2458,7 @@ pub fn usage_plans_create_or_update(req: UsagePlansCreateOrUpdateRequest) -> Usa
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Azureresiliencemanagement.UsagePlansCreateOrUpdate", method: "Azureresiliencemanagement/UsagePlansCreateOrUpdate", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.AzureResilienceManagement/usagePlans/{usagePlanName}")), ("azure.resource_provider.namespace", .Str("Microsoft.AzureResilienceManagement")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.usage_plan_name", .Str(req.usage_plan_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("usagePlanName", distilled.to_value(req.usage_plan_name))], [], [], [("Azure-AsyncOperation", "azure-asyncoperation"), ("Retry-After", "retry-after")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => usage_plans_create_or_update_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -2425,6 +2493,7 @@ pub fn validate_drill_for_execution(req: ValidateDrillForExecutionRequest) -> Va
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Azureresiliencemanagement.ValidateDrillForExecution", method: "Azureresiliencemanagement/ValidateDrillForExecution", system: "azure-api", attributes: [("url.template", .Str("/providers/Microsoft.Management/serviceGroups/{serviceGroupName}/providers/Microsoft.AzureResilienceManagement/drills/{drillName}/validateForExecution")), ("azure.resource_provider.namespace", .Str("Microsoft.AzureResilienceManagement")), ("azure.service_group_name", .Str(req.service_group_name.clone())), ("azure.drill_name", .Str(req.drill_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceGroupName", distilled.to_value(req.service_group_name)), ("drillName", distilled.to_value(req.drill_name))], [], [], [("Azure-AsyncOperation", "azure-asyncoperation"), ("Location", "location"), ("Retry-After", "retry-after")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => validate_drill_for_execution_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -2461,6 +2530,7 @@ pub fn validate_recovery_plan_action_for_failover(req: ValidateRecoveryPlanActio
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Azureresiliencemanagement.ValidateRecoveryPlanActionForFailover", method: "Azureresiliencemanagement/ValidateRecoveryPlanActionForFailover", system: "azure-api", attributes: [("url.template", .Str("/providers/Microsoft.Management/serviceGroups/{serviceGroupName}/providers/Microsoft.AzureResilienceManagement/recoveryPlans/{recoveryPlanName}/validateForFailover")), ("azure.resource_provider.namespace", .Str("Microsoft.AzureResilienceManagement")), ("azure.service_group_name", .Str(req.service_group_name.clone())), ("azure.recovery_plan_name", .Str(req.recovery_plan_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceGroupName", distilled.to_value(req.service_group_name)), ("recoveryPlanName", distilled.to_value(req.recovery_plan_name))], [], [], [("Location", "location"), ("Retry-After", "retry-after")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => validate_recovery_plan_action_for_failover_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -2490,6 +2560,7 @@ pub fn validate_recovery_plan_action_for_failover_commit(req: ValidateRecoveryPl
     distilled.push_query(mut target, "api-version", "2026-10-01")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Azureresiliencemanagement.ValidateRecoveryPlanActionForFailoverCommit", method: "Azureresiliencemanagement/ValidateRecoveryPlanActionForFailoverCommit", system: "azure-api", attributes: [("url.template", .Str("/providers/Microsoft.Management/serviceGroups/{serviceGroupName}/providers/Microsoft.AzureResilienceManagement/recoveryPlans/{recoveryPlanName}/validateForFailoverCommit")), ("azure.resource_provider.namespace", .Str("Microsoft.AzureResilienceManagement")), ("azure.service_group_name", .Str(req.service_group_name.clone())), ("azure.recovery_plan_name", .Str(req.recovery_plan_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceGroupName", distilled.to_value(req.service_group_name)), ("recoveryPlanName", distilled.to_value(req.recovery_plan_name))], [], [], [("Location", "location"), ("Retry-After", "retry-after")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => validate_recovery_plan_action_for_failover_commit_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -2524,6 +2595,7 @@ pub fn validate_recovery_plan_action_for_operation(req: ValidateRecoveryPlanActi
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Azureresiliencemanagement.ValidateRecoveryPlanActionForOperation", method: "Azureresiliencemanagement/ValidateRecoveryPlanActionForOperation", system: "azure-api", attributes: [("url.template", .Str("/providers/Microsoft.Management/serviceGroups/{serviceGroupName}/providers/Microsoft.AzureResilienceManagement/recoveryPlans/{recoveryPlanName}/validateForOperation")), ("azure.resource_provider.namespace", .Str("Microsoft.AzureResilienceManagement")), ("azure.service_group_name", .Str(req.service_group_name.clone())), ("azure.recovery_plan_name", .Str(req.recovery_plan_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceGroupName", distilled.to_value(req.service_group_name)), ("recoveryPlanName", distilled.to_value(req.recovery_plan_name))], [], [], [("Location", "location"), ("Retry-After", "retry-after")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => validate_recovery_plan_action_for_operation_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -2559,6 +2631,7 @@ pub fn validate_recovery_plan_action_for_reprotect(req: ValidateRecoveryPlanActi
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Azureresiliencemanagement.ValidateRecoveryPlanActionForReprotect", method: "Azureresiliencemanagement/ValidateRecoveryPlanActionForReprotect", system: "azure-api", attributes: [("url.template", .Str("/providers/Microsoft.Management/serviceGroups/{serviceGroupName}/providers/Microsoft.AzureResilienceManagement/recoveryPlans/{recoveryPlanName}/validateForReprotect")), ("azure.resource_provider.namespace", .Str("Microsoft.AzureResilienceManagement")), ("azure.service_group_name", .Str(req.service_group_name.clone())), ("azure.recovery_plan_name", .Str(req.recovery_plan_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceGroupName", distilled.to_value(req.service_group_name)), ("recoveryPlanName", distilled.to_value(req.recovery_plan_name))], [], [], [("Location", "location"), ("Retry-After", "retry-after")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => validate_recovery_plan_action_for_reprotect_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -2595,6 +2668,7 @@ pub fn validate_recovery_plan_action_for_test_failover(req: ValidateRecoveryPlan
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Azureresiliencemanagement.ValidateRecoveryPlanActionForTestFailover", method: "Azureresiliencemanagement/ValidateRecoveryPlanActionForTestFailover", system: "azure-api", attributes: [("url.template", .Str("/providers/Microsoft.Management/serviceGroups/{serviceGroupName}/providers/Microsoft.AzureResilienceManagement/recoveryPlans/{recoveryPlanName}/validateForTestFailover")), ("azure.resource_provider.namespace", .Str("Microsoft.AzureResilienceManagement")), ("azure.service_group_name", .Str(req.service_group_name.clone())), ("azure.recovery_plan_name", .Str(req.recovery_plan_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceGroupName", distilled.to_value(req.service_group_name)), ("recoveryPlanName", distilled.to_value(req.recovery_plan_name))], [], [], [("Location", "location"), ("Retry-After", "retry-after")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => validate_recovery_plan_action_for_test_failover_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -2624,6 +2698,7 @@ pub fn validate_recovery_plan_action_for_test_failover_cleanup(req: ValidateReco
     distilled.push_query(mut target, "api-version", "2026-10-01")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Azureresiliencemanagement.ValidateRecoveryPlanActionForTestFailoverCleanup", method: "Azureresiliencemanagement/ValidateRecoveryPlanActionForTestFailoverCleanup", system: "azure-api", attributes: [("url.template", .Str("/providers/Microsoft.Management/serviceGroups/{serviceGroupName}/providers/Microsoft.AzureResilienceManagement/recoveryPlans/{recoveryPlanName}/validateForTestFailoverCleanup")), ("azure.resource_provider.namespace", .Str("Microsoft.AzureResilienceManagement")), ("azure.service_group_name", .Str(req.service_group_name.clone())), ("azure.recovery_plan_name", .Str(req.recovery_plan_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceGroupName", distilled.to_value(req.service_group_name)), ("recoveryPlanName", distilled.to_value(req.recovery_plan_name))], [], [], [("Location", "location"), ("Retry-After", "retry-after")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => validate_recovery_plan_action_for_test_failover_cleanup_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)

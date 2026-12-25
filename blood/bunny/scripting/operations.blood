@@ -32,6 +32,7 @@ pub fn add_edge_script(req: AddEdgeScriptRequest) -> EdgeScriptModel
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Bunny.AddEdgeScript", method: "Scripting/AddEdgeScript", system: "bunny-api", attributes: [("url.template", .Str("/compute/script"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], ["DeploymentKey"], []) }
     match move distilled.execute(op, to, call, { f => add_edge_script_match(f) }, { res, mode => distilled.json_body<EdgeScriptModel>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -69,6 +70,7 @@ pub fn add_edge_script_secret(req: AddEdgeScriptSecretRequest) -> EdgeScriptSecr
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/compute/script/{id}/secrets"))]
     distilled.set_fact(mut facts, "bunny.id", .Int(req.id))
     let op = described(distilled.Operation { name: "Bunny.AddEdgeScriptSecret", method: "Scripting/AddEdgeScriptSecret", system: "bunny-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], ["Secret"], [], []) }
     match move distilled.execute(op, to, call, { f => add_edge_script_secret_match(f) }, { res, mode => distilled.json_body<EdgeScriptSecretModel>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -107,6 +109,7 @@ pub fn add_edge_script_variable(req: AddEdgeScriptVariableRequest) -> EdgeScript
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/compute/script/{id}/variables/add"))]
     distilled.set_fact(mut facts, "bunny.id", .Int(req.id))
     let op = described(distilled.Operation { name: "Bunny.AddEdgeScriptVariable", method: "Scripting/AddEdgeScriptVariable", system: "bunny-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => add_edge_script_variable_match(f) }, { res, mode => distilled.json_body<EdgeScriptVariableModel>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -138,6 +141,7 @@ pub fn delete_edge_script(req: DeleteEdgeScriptRequest) -> ()
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/compute/script/{id}"))]
     distilled.set_fact(mut facts, "bunny.id", .Int(req.id))
     let op = described(distilled.Operation { name: "Bunny.DeleteEdgeScript", method: "Scripting/DeleteEdgeScript", system: "bunny-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("deleteLinkedPullZones", distilled.told(req.delete_linked_pull_zones))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_edge_script_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -172,6 +176,7 @@ pub fn delete_edge_script_secret(req: DeleteEdgeScriptSecretRequest) -> ()
     distilled.set_fact(mut facts, "bunny.id", .Int(req.id))
     distilled.set_fact(mut facts, "bunny.secret_id", .Int(req.secret_id))
     let op = described(distilled.Operation { name: "Bunny.DeleteEdgeScriptSecret", method: "Scripting/DeleteEdgeScriptSecret", system: "bunny-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("secretId", distilled.to_value(req.secret_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_edge_script_secret_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -206,6 +211,7 @@ pub fn delete_edge_script_variable(req: DeleteEdgeScriptVariableRequest) -> ()
     distilled.set_fact(mut facts, "bunny.id", .Int(req.id))
     distilled.set_fact(mut facts, "bunny.variable_id", .Int(req.variable_id))
     let op = described(distilled.Operation { name: "Bunny.DeleteEdgeScriptVariable", method: "Scripting/DeleteEdgeScriptVariable", system: "bunny-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("variableId", distilled.to_value(req.variable_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_edge_script_variable_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -239,6 +245,7 @@ pub fn disconnect_edge_script_integration(req: DisconnectEdgeScriptIntegrationRe
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/compute/script/{id}/integration"))]
     distilled.set_fact(mut facts, "bunny.id", .Int(req.id))
     let op = described(distilled.Operation { name: "Bunny.DisconnectEdgeScriptIntegration", method: "Scripting/DisconnectEdgeScriptIntegration", system: "bunny-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => disconnect_edge_script_integration_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -271,6 +278,7 @@ pub fn get_active_edge_script_release(req: GetActiveEdgeScriptReleaseRequest) ->
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/compute/script/{id}/releases/active"))]
     distilled.set_fact(mut facts, "bunny.id", .Int(req.id))
     let op = described(distilled.Operation { name: "Bunny.GetActiveEdgeScriptRelease", method: "Scripting/GetActiveEdgeScriptRelease", system: "bunny-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_active_edge_script_release_match(f) }, { res, mode => distilled.json_body<EdgeScriptReleaseModel>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -299,6 +307,7 @@ pub fn get_edge_script(req: GetEdgeScriptRequest) -> EdgeScriptModel
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/compute/script/{id}"))]
     distilled.set_fact(mut facts, "bunny.id", .Int(req.id))
     let op = described(distilled.Operation { name: "Bunny.GetEdgeScript", method: "Scripting/GetEdgeScript", system: "bunny-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], ["DeploymentKey"], []) }
     match move distilled.execute(op, to, call, { f => get_edge_script_match(f) }, { res, mode => distilled.json_body<EdgeScriptModel>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -327,6 +336,7 @@ pub fn get_edge_script_code(req: GetEdgeScriptCodeRequest) -> EdgeScriptCodeMode
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/compute/script/{id}/code"))]
     distilled.set_fact(mut facts, "bunny.id", .Int(req.id))
     let op = described(distilled.Operation { name: "Bunny.GetEdgeScriptCode", method: "Scripting/GetEdgeScriptCode", system: "bunny-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_edge_script_code_match(f) }, { res, mode => distilled.json_body<EdgeScriptCodeModel>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -367,6 +377,7 @@ pub fn get_edge_script_statistics(req: GetEdgeScriptStatisticsRequest) -> EdgeSc
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/compute/script/{id}/statistics"))]
     distilled.set_fact(mut facts, "bunny.id", .Int(req.id))
     let op = described(distilled.Operation { name: "Bunny.GetEdgeScriptStatistics", method: "Scripting/GetEdgeScriptStatistics", system: "bunny-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("dateFrom", distilled.told(req.date_from)), ("dateTo", distilled.told(req.date_to)), ("loadLatest", distilled.told(req.load_latest)), ("hourly", distilled.told(req.hourly))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_edge_script_statistics_match(f) }, { res, mode => distilled.json_body<EdgeScriptStatisticsModel>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -398,6 +409,7 @@ pub fn get_edge_script_variable(req: GetEdgeScriptVariableRequest) -> EdgeScript
     distilled.set_fact(mut facts, "bunny.id", .Int(req.id))
     distilled.set_fact(mut facts, "bunny.variable_id", .Int(req.variable_id))
     let op = described(distilled.Operation { name: "Bunny.GetEdgeScriptVariable", method: "Scripting/GetEdgeScriptVariable", system: "bunny-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("variableId", distilled.to_value(req.variable_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_edge_script_variable_match(f) }, { res, mode => distilled.json_body<EdgeScriptVariableModel>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -448,6 +460,7 @@ pub fn list_edge_script_logs(req: ListEdgeScriptLogsRequest) -> EdgeScriptLogsRe
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/{scriptId}"))]
     distilled.set_fact(mut facts, "bunny.script_id", .Int(req.script_id))
     let op = described(distilled.Operation { name: "Bunny.ListEdgeScriptLogs", method: "Scripting/ListEdgeScriptLogs", system: "bunny-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("scriptId", distilled.to_value(req.script_id)), ("logsToReturn", distilled.told(req.logs_to_return)), ("order", distilled.told(req.order)), ("filterByDate", distilled.told(req.filter_by_date)), ("type", distilled.told(req.r#type)), ("ServerZone", distilled.told(req.server_zone)), ("Type", distilled.told(req.r#type2)), ("Level", distilled.told(req.level))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_edge_script_logs_match(f) }, { res, mode => distilled.json_body<EdgeScriptLogsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -498,6 +511,7 @@ pub fn list_edge_script_logs_by_date(req: ListEdgeScriptLogsByDateRequest) -> Ed
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/{scriptId}/{date}")), ("bunny.date", .Str(req.date.clone()))]
     distilled.set_fact(mut facts, "bunny.script_id", .Int(req.script_id))
     let op = described(distilled.Operation { name: "Bunny.ListEdgeScriptLogsByDate", method: "Scripting/ListEdgeScriptLogsByDate", system: "bunny-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("scriptId", distilled.to_value(req.script_id)), ("date", distilled.to_value(req.date)), ("logsToReturn", distilled.told(req.logs_to_return)), ("order", distilled.told(req.order)), ("filterByDate", distilled.told(req.filter_by_date)), ("type", distilled.told(req.r#type)), ("ServerZone", distilled.told(req.server_zone)), ("Type", distilled.told(req.r#type2)), ("Level", distilled.told(req.level))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_edge_script_logs_by_date_match(f) }, { res, mode => distilled.json_body<EdgeScriptLogsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -531,6 +545,7 @@ pub fn list_edge_script_releases(req: ListEdgeScriptReleasesRequest) -> Paginati
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/compute/script/{id}/releases"))]
     distilled.set_fact(mut facts, "bunny.id", .Int(req.id))
     let op = described(distilled.Operation { name: "Bunny.ListEdgeScriptReleases", method: "Scripting/ListEdgeScriptReleases", system: "bunny-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("page", distilled.told(req.page)), ("perPage", distilled.told(req.per_page))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_edge_script_releases_match(f) }, { res, mode => distilled.json_body<PaginationListModelOfEdgeScriptReleaseModel>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -602,6 +617,7 @@ pub fn list_edge_scripts(req: ListEdgeScriptsRequest) -> PaginationListModelOfEd
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Bunny.ListEdgeScripts", method: "Scripting/ListEdgeScripts", system: "bunny-api", attributes: [("url.template", .Str("/compute/script"))] })
+    if distilled.Telemetry.verbose() { op.tell([("type", distilled.told(req.r#type)), ("page", distilled.told(req.page)), ("perPage", distilled.told(req.per_page)), ("search", distilled.told(req.search)), ("includeLinkedPullzones", distilled.told(req.include_linked_pullzones)), ("integrationId", distilled.told(req.integration_id))], [], ["DeploymentKey"], []) }
     match move distilled.execute(op, to, call, { f => bunny.api_match(f) }, { res, mode => distilled.json_body<PaginationListModelOfEdgeScriptModel>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail bunny.api_error(found.id, failure)
@@ -659,6 +675,7 @@ pub fn list_edge_script_secrets(req: ListEdgeScriptSecretsRequest) -> ListEdgeSc
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/compute/script/{id}/secrets"))]
     distilled.set_fact(mut facts, "bunny.id", .Int(req.id))
     let op = described(distilled.Operation { name: "Bunny.ListEdgeScriptSecrets", method: "Scripting/ListEdgeScriptSecrets", system: "bunny-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_edge_script_secrets_match(f) }, { res, mode => distilled.json_body<ListEdgeScriptSecretsModel>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -693,6 +710,7 @@ pub fn publish_edge_script_release(req: PublishEdgeScriptReleaseRequest) -> ()
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/compute/script/{id}/publish"))]
     distilled.set_fact(mut facts, "bunny.id", .Int(req.id))
     let op = described(distilled.Operation { name: "Bunny.PublishEdgeScriptRelease", method: "Scripting/PublishEdgeScriptRelease", system: "bunny-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => publish_edge_script_release_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -730,6 +748,7 @@ pub fn publish_edge_script_release_by_uuid(req: PublishEdgeScriptReleaseByUuidRe
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/compute/script/{id}/publish/{uuid}")), ("bunny.uuid", .Str(req.uuid.clone()))]
     distilled.set_fact(mut facts, "bunny.id", .Int(req.id))
     let op = described(distilled.Operation { name: "Bunny.PublishEdgeScriptReleaseByUuid", method: "Scripting/PublishEdgeScriptReleaseByUuid", system: "bunny-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("uuid", distilled.to_value(req.uuid))], [], [], []) }
     match move distilled.execute(op, to, call, { f => publish_edge_script_release_by_uuid_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -759,6 +778,7 @@ pub fn rotate_edge_script_deployment_key(req: RotateEdgeScriptDeploymentKeyReque
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/compute/script/{id}/deploymentKey/rotate"))]
     distilled.set_fact(mut facts, "bunny.id", .Int(req.id))
     let op = described(distilled.Operation { name: "Bunny.RotateEdgeScriptDeploymentKey", method: "Scripting/RotateEdgeScriptDeploymentKey", system: "bunny-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], ["DeploymentKey"], []) }
     match move distilled.execute(op, to, call, { f => rotate_edge_script_deployment_key_match(f) }, { res, mode => distilled.json_body<EdgeScriptDeploymentKeyModel>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -793,6 +813,7 @@ pub fn set_edge_script_code(req: SetEdgeScriptCodeRequest) -> ()
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/compute/script/{id}/code"))]
     distilled.set_fact(mut facts, "bunny.id", .Int(req.id))
     let op = described(distilled.Operation { name: "Bunny.SetEdgeScriptCode", method: "Scripting/SetEdgeScriptCode", system: "bunny-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => set_edge_script_code_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -832,6 +853,7 @@ pub fn update_edge_script(req: UpdateEdgeScriptRequest) -> EdgeScriptModel
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/compute/script/{id}"))]
     distilled.set_fact(mut facts, "bunny.id", .Int(req.id))
     let op = described(distilled.Operation { name: "Bunny.UpdateEdgeScript", method: "Scripting/UpdateEdgeScript", system: "bunny-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], ["DeploymentKey"], []) }
     match move distilled.execute(op, to, call, { f => update_edge_script_match(f) }, { res, mode => distilled.json_body<EdgeScriptModel>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -874,6 +896,7 @@ pub fn update_edge_script_secret(req: UpdateEdgeScriptSecretRequest) -> EdgeScri
     distilled.set_fact(mut facts, "bunny.id", .Int(req.id))
     distilled.set_fact(mut facts, "bunny.secret_id", .Int(req.secret_id))
     let op = described(distilled.Operation { name: "Bunny.UpdateEdgeScriptSecret", method: "Scripting/UpdateEdgeScriptSecret", system: "bunny-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("secretId", distilled.to_value(req.secret_id))], ["Secret"], [], []) }
     match move distilled.execute(op, to, call, { f => update_edge_script_secret_match(f) }, { res, mode => distilled.json_body<EdgeScriptSecretModel>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -914,6 +937,7 @@ pub fn update_edge_script_variable(req: UpdateEdgeScriptVariableRequest) -> Edge
     distilled.set_fact(mut facts, "bunny.id", .Int(req.id))
     distilled.set_fact(mut facts, "bunny.variable_id", .Int(req.variable_id))
     let op = described(distilled.Operation { name: "Bunny.UpdateEdgeScriptVariable", method: "Scripting/UpdateEdgeScriptVariable", system: "bunny-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("variableId", distilled.to_value(req.variable_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_edge_script_variable_match(f) }, { res, mode => distilled.json_body<EdgeScriptVariableModel>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -951,6 +975,7 @@ pub fn upsert_edge_script_secret(req: UpsertEdgeScriptSecretRequest) -> EdgeScri
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/compute/script/{id}/secrets"))]
     distilled.set_fact(mut facts, "bunny.id", .Int(req.id))
     let op = described(distilled.Operation { name: "Bunny.UpsertEdgeScriptSecret", method: "Scripting/UpsertEdgeScriptSecret", system: "bunny-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], ["Secret"], [], []) }
     match move distilled.execute(op, to, call, { f => upsert_edge_script_secret_match(f) }, { res, mode => distilled.json_body<EdgeScriptSecretModel>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -988,6 +1013,7 @@ pub fn upsert_edge_script_variable(req: UpsertEdgeScriptVariableRequest) -> Edge
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/compute/script/{id}/variables"))]
     distilled.set_fact(mut facts, "bunny.id", .Int(req.id))
     let op = described(distilled.Operation { name: "Bunny.UpsertEdgeScriptVariable", method: "Scripting/UpsertEdgeScriptVariable", system: "bunny-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => upsert_edge_script_variable_match(f) }, { res, mode => distilled.json_body<EdgeScriptVariableModel>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

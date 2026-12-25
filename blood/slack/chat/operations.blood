@@ -69,6 +69,7 @@ pub fn append_stream(req: AppendStreamRequest) -> AppendStreamResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Slack.AppendStream", method: "Chat/AppendStream", system: "slack-api", attributes: [("url.template", .Str("/chat.appendStream"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => slack.api_match(f) }, { res, mode => distilled.json_body<AppendStreamResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail slack.api_error(found.id, failure)
@@ -116,6 +117,7 @@ pub fn chat_unfurl(req: ChatUnfurlRequest) -> ChatUnfurlResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Slack.ChatUnfurl", method: "Chat/ChatUnfurl", system: "slack-api", attributes: [("url.template", .Str("/chat.unfurl"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => slack.api_match(f) }, { res, mode => distilled.json_body<ChatUnfurlResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail slack.api_error(found.id, failure)
@@ -143,6 +145,7 @@ pub fn delete_chat(req: DeleteChatRequest) -> DeleteChatResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Slack.DeleteChat", method: "Chat/DeleteChat", system: "slack-api", attributes: [("url.template", .Str("/chat.delete"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => slack.api_match(f) }, { res, mode => distilled.json_body<DeleteChatResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail slack.api_error(found.id, failure)
@@ -171,6 +174,7 @@ pub fn delete_scheduled_message(req: DeleteScheduledMessageRequest) -> DeleteSch
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Slack.DeleteScheduledMessage", method: "Chat/DeleteScheduledMessage", system: "slack-api", attributes: [("url.template", .Str("/chat.deleteScheduledMessage"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => slack.api_match(f) }, { res, mode => distilled.json_body<DeleteScheduledMessageResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail slack.api_error(found.id, failure)
@@ -190,6 +194,7 @@ pub fn get_permalink(req: GetPermalinkRequest) -> GetPermalinkResponse
     distilled.push_query(mut target, "message_ts", req.message_ts)
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Slack.GetPermalink", method: "Chat/GetPermalink", system: "slack-api", attributes: [("url.template", .Str("/chat.getPermalink"))] })
+    if distilled.Telemetry.verbose() { op.tell([("channel", distilled.to_value(req.channel)), ("message_ts", distilled.to_value(req.message_ts))], [], [], []) }
     match move distilled.execute(op, to, call, { f => slack.api_match(f) }, { res, mode => distilled.json_body<GetPermalinkResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail slack.api_error(found.id, failure)
@@ -218,6 +223,7 @@ pub fn list_scheduled_messages(req: ListScheduledMessagesRequest) -> ListSchedul
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Slack.ListScheduledMessages", method: "Chat/ListScheduledMessages", system: "slack-api", attributes: [("url.template", .Str("/chat.scheduledMessages.list"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => slack.api_match(f) }, { res, mode => distilled.json_body<ListScheduledMessagesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail slack.api_error(found.id, failure)
@@ -280,6 +286,7 @@ pub fn me_message(req: MeMessageRequest) -> MeMessageResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Slack.MeMessage", method: "Chat/MeMessage", system: "slack-api", attributes: [("url.template", .Str("/chat.meMessage"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => slack.api_match(f) }, { res, mode => distilled.json_body<MeMessageResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail slack.api_error(found.id, failure)
@@ -331,6 +338,7 @@ pub fn post_ephemeral(req: PostEphemeralRequest) -> PostEphemeralResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Slack.PostEphemeral", method: "Chat/PostEphemeral", system: "slack-api", attributes: [("url.template", .Str("/chat.postEphemeral"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => slack.api_match(f) }, { res, mode => distilled.json_body<PostEphemeralResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail slack.api_error(found.id, failure)
@@ -415,6 +423,7 @@ pub fn post_message(req: PostMessageRequest) -> PostMessageResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Slack.PostMessage", method: "Chat/PostMessage", system: "slack-api", attributes: [("url.template", .Str("/chat.postMessage"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => slack.api_match(f) }, { res, mode => distilled.json_body<PostMessageResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail slack.api_error(found.id, failure)
@@ -479,6 +488,7 @@ pub fn schedule_message(req: ScheduleMessageRequest) -> ScheduleMessageResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Slack.ScheduleMessage", method: "Chat/ScheduleMessage", system: "slack-api", attributes: [("url.template", .Str("/chat.scheduleMessage"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => slack.api_match(f) }, { res, mode => distilled.json_body<ScheduleMessageResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail slack.api_error(found.id, failure)
@@ -544,6 +554,7 @@ pub fn start_stream(req: StartStreamRequest) -> StartStreamResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Slack.StartStream", method: "Chat/StartStream", system: "slack-api", attributes: [("url.template", .Str("/chat.startStream"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => slack.api_match(f) }, { res, mode => distilled.json_body<StartStreamResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail slack.api_error(found.id, failure)
@@ -612,6 +623,7 @@ pub fn stop_stream(req: StopStreamRequest) -> StopStreamResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Slack.StopStream", method: "Chat/StopStream", system: "slack-api", attributes: [("url.template", .Str("/chat.stopStream"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => slack.api_match(f) }, { res, mode => distilled.json_body<StopStreamResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail slack.api_error(found.id, failure)
@@ -685,6 +697,7 @@ pub fn update_chat(req: UpdateChatRequest) -> UpdateChatResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Slack.UpdateChat", method: "Chat/UpdateChat", system: "slack-api", attributes: [("url.template", .Str("/chat.update"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => slack.api_match(f) }, { res, mode => distilled.json_body<UpdateChatResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail slack.api_error(found.id, failure)

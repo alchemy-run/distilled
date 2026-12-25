@@ -22,6 +22,7 @@ pub fn confirm_compromised(req: ConfirmCompromisedRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "MicrosoftGraph.ConfirmCompromised", method: "IdentityProtection/ConfirmCompromised", system: "microsoft-graph-api", attributes: [("url.template", .Str("/identityProtection/riskyUsers/confirmCompromised"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -43,6 +44,7 @@ pub fn confirm_safe(req: ConfirmSafeRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "MicrosoftGraph.ConfirmSafe", method: "IdentityProtection/ConfirmSafe", system: "microsoft-graph-api", attributes: [("url.template", .Str("/identityProtection/riskyUsers/confirmSafe"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -77,6 +79,7 @@ pub fn create_history(req: CreateHistoryRequest) -> CreateHistoryResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "MicrosoftGraph.CreateHistory", method: "IdentityProtection/CreateHistory", system: "microsoft-graph-api", attributes: [("url.template", .Str("/identityProtection/riskyUsers/{riskyUserId}/history")), ("microsoft_graph.risky_user_id", .Str(req.risky_user_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("riskyUserId", distilled.to_value(req.risky_user_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { res, mode => distilled.json_body<CreateHistoryResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -117,6 +120,7 @@ pub fn create_risk_detections(req: CreateRiskDetectionsRequest) -> CreateRiskDet
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "MicrosoftGraph.CreateRiskDetections", method: "IdentityProtection/CreateRiskDetections", system: "microsoft-graph-api", attributes: [("url.template", .Str("/identityProtection/riskDetections"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { res, mode => distilled.json_body<CreateRiskDetectionsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -147,6 +151,7 @@ pub fn create_risky_service_principals(req: CreateRiskyServicePrincipalsRequest)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "MicrosoftGraph.CreateRiskyServicePrincipals", method: "IdentityProtection/CreateRiskyServicePrincipals", system: "microsoft-graph-api", attributes: [("url.template", .Str("/identityProtection/riskyServicePrincipals"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { res, mode => distilled.json_body<CreateRiskyServicePrincipalsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -181,6 +186,7 @@ pub fn create_risky_service_principals_history(req: CreateRiskyServicePrincipals
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "MicrosoftGraph.CreateRiskyServicePrincipalsHistory", method: "IdentityProtection/CreateRiskyServicePrincipalsHistory", system: "microsoft-graph-api", attributes: [("url.template", .Str("/identityProtection/riskyServicePrincipals/{riskyServicePrincipalId}/history")), ("microsoft_graph.risky_service_principal_id", .Str(req.risky_service_principal_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("riskyServicePrincipalId", distilled.to_value(req.risky_service_principal_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { res, mode => distilled.json_body<CreateRiskyServicePrincipalsHistoryResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -210,6 +216,7 @@ pub fn create_risky_users(req: CreateRiskyUsersRequest) -> CreateRiskyUsersRespo
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "MicrosoftGraph.CreateRiskyUsers", method: "IdentityProtection/CreateRiskyUsers", system: "microsoft-graph-api", attributes: [("url.template", .Str("/identityProtection/riskyUsers"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { res, mode => distilled.json_body<CreateRiskyUsersResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -251,6 +258,7 @@ pub fn create_service_principal_risk_detections(req: CreateServicePrincipalRiskD
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "MicrosoftGraph.CreateServicePrincipalRiskDetections", method: "IdentityProtection/CreateServicePrincipalRiskDetections", system: "microsoft-graph-api", attributes: [("url.template", .Str("/identityProtection/servicePrincipalRiskDetections"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { res, mode => distilled.json_body<CreateServicePrincipalRiskDetectionsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -272,6 +280,7 @@ pub fn delete_history(req: DeleteHistoryRequest) -> ()
     }
     let call = distilled.Call { method: http.Method.Delete, target, headers }
     let op = described(distilled.Operation { name: "MicrosoftGraph.DeleteHistory", method: "IdentityProtection/DeleteHistory", system: "microsoft-graph-api", attributes: [("url.template", .Str("/identityProtection/riskyUsers/{riskyUserId}/history/{riskyUserHistoryItemId}")), ("microsoft_graph.risky_user_id", .Str(req.risky_user_id.clone())), ("microsoft_graph.risky_user_history_item_id", .Str(req.risky_user_history_item_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("riskyUserId", distilled.to_value(req.risky_user_id)), ("riskyUserHistoryItemId", distilled.to_value(req.risky_user_history_item_id)), ("If-Match", distilled.told(req.if_match))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -291,6 +300,7 @@ pub fn delete_risk_detections(req: DeleteRiskDetectionsRequest) -> ()
     }
     let call = distilled.Call { method: http.Method.Delete, target, headers }
     let op = described(distilled.Operation { name: "MicrosoftGraph.DeleteRiskDetections", method: "IdentityProtection/DeleteRiskDetections", system: "microsoft-graph-api", attributes: [("url.template", .Str("/identityProtection/riskDetections/{riskDetectionId}")), ("microsoft_graph.risk_detection_id", .Str(req.risk_detection_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("riskDetectionId", distilled.to_value(req.risk_detection_id)), ("If-Match", distilled.told(req.if_match))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -310,6 +320,7 @@ pub fn delete_risky_service_principals(req: DeleteRiskyServicePrincipalsRequest)
     }
     let call = distilled.Call { method: http.Method.Delete, target, headers }
     let op = described(distilled.Operation { name: "MicrosoftGraph.DeleteRiskyServicePrincipals", method: "IdentityProtection/DeleteRiskyServicePrincipals", system: "microsoft-graph-api", attributes: [("url.template", .Str("/identityProtection/riskyServicePrincipals/{riskyServicePrincipalId}")), ("microsoft_graph.risky_service_principal_id", .Str(req.risky_service_principal_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("riskyServicePrincipalId", distilled.to_value(req.risky_service_principal_id)), ("If-Match", distilled.told(req.if_match))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -331,6 +342,7 @@ pub fn delete_risky_service_principals_history(req: DeleteRiskyServicePrincipals
     }
     let call = distilled.Call { method: http.Method.Delete, target, headers }
     let op = described(distilled.Operation { name: "MicrosoftGraph.DeleteRiskyServicePrincipalsHistory", method: "IdentityProtection/DeleteRiskyServicePrincipalsHistory", system: "microsoft-graph-api", attributes: [("url.template", .Str("/identityProtection/riskyServicePrincipals/{riskyServicePrincipalId}/history/{riskyServicePrincipalHistoryItemId}")), ("microsoft_graph.risky_service_principal_id", .Str(req.risky_service_principal_id.clone())), ("microsoft_graph.risky_service_principal_history_item_id", .Str(req.risky_service_principal_history_item_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("riskyServicePrincipalId", distilled.to_value(req.risky_service_principal_id)), ("riskyServicePrincipalHistoryItemId", distilled.to_value(req.risky_service_principal_history_item_id)), ("If-Match", distilled.told(req.if_match))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -350,6 +362,7 @@ pub fn delete_risky_users(req: DeleteRiskyUsersRequest) -> ()
     }
     let call = distilled.Call { method: http.Method.Delete, target, headers }
     let op = described(distilled.Operation { name: "MicrosoftGraph.DeleteRiskyUsers", method: "IdentityProtection/DeleteRiskyUsers", system: "microsoft-graph-api", attributes: [("url.template", .Str("/identityProtection/riskyUsers/{riskyUserId}")), ("microsoft_graph.risky_user_id", .Str(req.risky_user_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("riskyUserId", distilled.to_value(req.risky_user_id)), ("If-Match", distilled.told(req.if_match))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -369,6 +382,7 @@ pub fn delete_service_principal_risk_detections(req: DeleteServicePrincipalRiskD
     }
     let call = distilled.Call { method: http.Method.Delete, target, headers }
     let op = described(distilled.Operation { name: "MicrosoftGraph.DeleteServicePrincipalRiskDetections", method: "IdentityProtection/DeleteServicePrincipalRiskDetections", system: "microsoft-graph-api", attributes: [("url.template", .Str("/identityProtection/servicePrincipalRiskDetections/{servicePrincipalRiskDetectionId}")), ("microsoft_graph.service_principal_risk_detection_id", .Str(req.service_principal_risk_detection_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("servicePrincipalRiskDetectionId", distilled.to_value(req.service_principal_risk_detection_id)), ("If-Match", distilled.told(req.if_match))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -390,6 +404,7 @@ pub fn dismiss(req: DismissRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "MicrosoftGraph.Dismiss", method: "IdentityProtection/Dismiss", system: "microsoft-graph-api", attributes: [("url.template", .Str("/identityProtection/riskyUsers/dismiss"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -412,6 +427,7 @@ pub fn dismiss_risky_service_principal(req: DismissRiskyServicePrincipalRequest)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "MicrosoftGraph.DismissRiskyServicePrincipal", method: "IdentityProtection/DismissRiskyServicePrincipal", system: "microsoft-graph-api", attributes: [("url.template", .Str("/identityProtection/riskyServicePrincipals/dismiss"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -432,6 +448,7 @@ pub fn get_count(req: GetCountRequest) -> ()
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "MicrosoftGraph.GetCount", method: "IdentityProtection/GetCount", system: "microsoft-graph-api", attributes: [("url.template", .Str("/identityProtection/riskyUsers/$$count"))] })
+    if distilled.Telemetry.verbose() { op.tell([("$$search", distilled.told(req.search)), ("$$filter", distilled.told(req.filter))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -459,6 +476,7 @@ pub fn get_history(req: GetHistoryRequest) -> GetHistoryResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "MicrosoftGraph.GetHistory", method: "IdentityProtection/GetHistory", system: "microsoft-graph-api", attributes: [("url.template", .Str("/identityProtection/riskyUsers/{riskyUserId}/history/{riskyUserHistoryItemId}")), ("microsoft_graph.risky_user_id", .Str(req.risky_user_id.clone())), ("microsoft_graph.risky_user_history_item_id", .Str(req.risky_user_history_item_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("riskyUserId", distilled.to_value(req.risky_user_id)), ("riskyUserHistoryItemId", distilled.to_value(req.risky_user_history_item_id)), ("$$select", distilled.told(req.select)), ("$$expand", distilled.told(req.expand))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { res, mode => distilled.json_body<GetHistoryResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -481,6 +499,7 @@ pub fn get_history_count(req: GetHistoryCountRequest) -> ()
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "MicrosoftGraph.GetHistoryCount", method: "IdentityProtection/GetHistoryCount", system: "microsoft-graph-api", attributes: [("url.template", .Str("/identityProtection/riskyUsers/{riskyUserId}/history/$$count")), ("microsoft_graph.risky_user_id", .Str(req.risky_user_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("riskyUserId", distilled.to_value(req.risky_user_id)), ("$$search", distilled.told(req.search)), ("$$filter", distilled.told(req.filter))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -505,6 +524,7 @@ pub fn get_identity_protection_root(req: GetIdentityProtectionRootRequest) -> Id
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "MicrosoftGraph.GetIdentityProtectionRoot", method: "IdentityProtection/GetIdentityProtectionRoot", system: "microsoft-graph-api", attributes: [("url.template", .Str("/identityProtection"))] })
+    if distilled.Telemetry.verbose() { op.tell([("$$select", distilled.told(req.select)), ("$$expand", distilled.told(req.expand))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { res, mode => distilled.json_body<IdentityProtectionRoot>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -530,6 +550,7 @@ pub fn get_risk_detections(req: GetRiskDetectionsRequest) -> GetRiskDetectionsRe
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "MicrosoftGraph.GetRiskDetections", method: "IdentityProtection/GetRiskDetections", system: "microsoft-graph-api", attributes: [("url.template", .Str("/identityProtection/riskDetections/{riskDetectionId}")), ("microsoft_graph.risk_detection_id", .Str(req.risk_detection_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("riskDetectionId", distilled.to_value(req.risk_detection_id)), ("$$select", distilled.told(req.select)), ("$$expand", distilled.told(req.expand))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { res, mode => distilled.json_body<GetRiskDetectionsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -550,6 +571,7 @@ pub fn get_risk_detections_count(req: GetRiskDetectionsCountRequest) -> ()
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "MicrosoftGraph.GetRiskDetectionsCount", method: "IdentityProtection/GetRiskDetectionsCount", system: "microsoft-graph-api", attributes: [("url.template", .Str("/identityProtection/riskDetections/$$count"))] })
+    if distilled.Telemetry.verbose() { op.tell([("$$search", distilled.told(req.search)), ("$$filter", distilled.told(req.filter))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -576,6 +598,7 @@ pub fn get_risky_service_principals(req: GetRiskyServicePrincipalsRequest) -> Ge
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "MicrosoftGraph.GetRiskyServicePrincipals", method: "IdentityProtection/GetRiskyServicePrincipals", system: "microsoft-graph-api", attributes: [("url.template", .Str("/identityProtection/riskyServicePrincipals/{riskyServicePrincipalId}")), ("microsoft_graph.risky_service_principal_id", .Str(req.risky_service_principal_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("riskyServicePrincipalId", distilled.to_value(req.risky_service_principal_id)), ("$$select", distilled.told(req.select)), ("$$expand", distilled.told(req.expand))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { res, mode => distilled.json_body<GetRiskyServicePrincipalsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -596,6 +619,7 @@ pub fn get_risky_service_principals_count(req: GetRiskyServicePrincipalsCountReq
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "MicrosoftGraph.GetRiskyServicePrincipalsCount", method: "IdentityProtection/GetRiskyServicePrincipalsCount", system: "microsoft-graph-api", attributes: [("url.template", .Str("/identityProtection/riskyServicePrincipals/$$count"))] })
+    if distilled.Telemetry.verbose() { op.tell([("$$search", distilled.told(req.search)), ("$$filter", distilled.told(req.filter))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -624,6 +648,7 @@ pub fn get_risky_service_principals_history(req: GetRiskyServicePrincipalsHistor
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "MicrosoftGraph.GetRiskyServicePrincipalsHistory", method: "IdentityProtection/GetRiskyServicePrincipalsHistory", system: "microsoft-graph-api", attributes: [("url.template", .Str("/identityProtection/riskyServicePrincipals/{riskyServicePrincipalId}/history/{riskyServicePrincipalHistoryItemId}")), ("microsoft_graph.risky_service_principal_id", .Str(req.risky_service_principal_id.clone())), ("microsoft_graph.risky_service_principal_history_item_id", .Str(req.risky_service_principal_history_item_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("riskyServicePrincipalId", distilled.to_value(req.risky_service_principal_id)), ("riskyServicePrincipalHistoryItemId", distilled.to_value(req.risky_service_principal_history_item_id)), ("$$select", distilled.told(req.select)), ("$$expand", distilled.told(req.expand))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { res, mode => distilled.json_body<GetRiskyServicePrincipalsHistoryResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -646,6 +671,7 @@ pub fn get_risky_service_principals_history_count(req: GetRiskyServicePrincipals
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "MicrosoftGraph.GetRiskyServicePrincipalsHistoryCount", method: "IdentityProtection/GetRiskyServicePrincipalsHistoryCount", system: "microsoft-graph-api", attributes: [("url.template", .Str("/identityProtection/riskyServicePrincipals/{riskyServicePrincipalId}/history/$$count")), ("microsoft_graph.risky_service_principal_id", .Str(req.risky_service_principal_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("riskyServicePrincipalId", distilled.to_value(req.risky_service_principal_id)), ("$$search", distilled.told(req.search)), ("$$filter", distilled.told(req.filter))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -671,6 +697,7 @@ pub fn get_risky_users(req: GetRiskyUsersRequest) -> GetRiskyUsersResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "MicrosoftGraph.GetRiskyUsers", method: "IdentityProtection/GetRiskyUsers", system: "microsoft-graph-api", attributes: [("url.template", .Str("/identityProtection/riskyUsers/{riskyUserId}")), ("microsoft_graph.risky_user_id", .Str(req.risky_user_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("riskyUserId", distilled.to_value(req.risky_user_id)), ("$$select", distilled.told(req.select)), ("$$expand", distilled.told(req.expand))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { res, mode => distilled.json_body<GetRiskyUsersResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -697,6 +724,7 @@ pub fn get_service_principal_risk_detections(req: GetServicePrincipalRiskDetecti
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "MicrosoftGraph.GetServicePrincipalRiskDetections", method: "IdentityProtection/GetServicePrincipalRiskDetections", system: "microsoft-graph-api", attributes: [("url.template", .Str("/identityProtection/servicePrincipalRiskDetections/{servicePrincipalRiskDetectionId}")), ("microsoft_graph.service_principal_risk_detection_id", .Str(req.service_principal_risk_detection_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("servicePrincipalRiskDetectionId", distilled.to_value(req.service_principal_risk_detection_id)), ("$$select", distilled.told(req.select)), ("$$expand", distilled.told(req.expand))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { res, mode => distilled.json_body<GetServicePrincipalRiskDetectionsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -717,6 +745,7 @@ pub fn get_service_principal_risk_detections_count(req: GetServicePrincipalRiskD
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "MicrosoftGraph.GetServicePrincipalRiskDetectionsCount", method: "IdentityProtection/GetServicePrincipalRiskDetectionsCount", system: "microsoft-graph-api", attributes: [("url.template", .Str("/identityProtection/servicePrincipalRiskDetections/$$count"))] })
+    if distilled.Telemetry.verbose() { op.tell([("$$search", distilled.told(req.search)), ("$$filter", distilled.told(req.filter))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -764,6 +793,7 @@ pub fn list_history(req: ListHistoryRequest) -> ListHistoryResponse
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "")? }
     let op = described(distilled.Operation { name: "MicrosoftGraph.ListHistory", method: "IdentityProtection/ListHistory", system: "microsoft-graph-api", attributes: [("url.template", .Str("/identityProtection/riskyUsers/{riskyUserId}/history")), ("microsoft_graph.risky_user_id", .Str(req.risky_user_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("riskyUserId", distilled.to_value(req.risky_user_id)), ("$$top", distilled.told(req.top)), ("$$skip", distilled.told(req.skip)), ("$$search", distilled.told(req.search)), ("$$filter", distilled.told(req.filter)), ("$$count", distilled.told(req.count)), ("$$orderby", distilled.told(req.orderby)), ("$$select", distilled.told(req.select)), ("$$expand", distilled.told(req.expand)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { res, mode => distilled.json_body<ListHistoryResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -843,6 +873,7 @@ pub fn list_risk_detections(req: ListRiskDetectionsRequest) -> ListRiskDetection
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "")? }
     let op = described(distilled.Operation { name: "MicrosoftGraph.ListRiskDetections", method: "IdentityProtection/ListRiskDetections", system: "microsoft-graph-api", attributes: [("url.template", .Str("/identityProtection/riskDetections"))] })
+    if distilled.Telemetry.verbose() { op.tell([("$$top", distilled.told(req.top)), ("$$skip", distilled.told(req.skip)), ("$$search", distilled.told(req.search)), ("$$filter", distilled.told(req.filter)), ("$$count", distilled.told(req.count)), ("$$orderby", distilled.told(req.orderby)), ("$$select", distilled.told(req.select)), ("$$expand", distilled.told(req.expand)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { res, mode => distilled.json_body<ListRiskDetectionsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -923,6 +954,7 @@ pub fn list_risky_service_principals(req: ListRiskyServicePrincipalsRequest) -> 
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "")? }
     let op = described(distilled.Operation { name: "MicrosoftGraph.ListRiskyServicePrincipals", method: "IdentityProtection/ListRiskyServicePrincipals", system: "microsoft-graph-api", attributes: [("url.template", .Str("/identityProtection/riskyServicePrincipals"))] })
+    if distilled.Telemetry.verbose() { op.tell([("$$top", distilled.told(req.top)), ("$$skip", distilled.told(req.skip)), ("$$search", distilled.told(req.search)), ("$$filter", distilled.told(req.filter)), ("$$count", distilled.told(req.count)), ("$$orderby", distilled.told(req.orderby)), ("$$select", distilled.told(req.select)), ("$$expand", distilled.told(req.expand)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { res, mode => distilled.json_body<ListRiskyServicePrincipalsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -1005,6 +1037,7 @@ pub fn list_risky_service_principals_history(req: ListRiskyServicePrincipalsHist
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "")? }
     let op = described(distilled.Operation { name: "MicrosoftGraph.ListRiskyServicePrincipalsHistory", method: "IdentityProtection/ListRiskyServicePrincipalsHistory", system: "microsoft-graph-api", attributes: [("url.template", .Str("/identityProtection/riskyServicePrincipals/{riskyServicePrincipalId}/history")), ("microsoft_graph.risky_service_principal_id", .Str(req.risky_service_principal_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("riskyServicePrincipalId", distilled.to_value(req.risky_service_principal_id)), ("$$top", distilled.told(req.top)), ("$$skip", distilled.told(req.skip)), ("$$search", distilled.told(req.search)), ("$$filter", distilled.told(req.filter)), ("$$count", distilled.told(req.count)), ("$$orderby", distilled.told(req.orderby)), ("$$select", distilled.told(req.select)), ("$$expand", distilled.told(req.expand)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { res, mode => distilled.json_body<ListRiskyServicePrincipalsHistoryResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -1084,6 +1117,7 @@ pub fn list_risky_users(req: ListRiskyUsersRequest) -> ListRiskyUsersResponse
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "")? }
     let op = described(distilled.Operation { name: "MicrosoftGraph.ListRiskyUsers", method: "IdentityProtection/ListRiskyUsers", system: "microsoft-graph-api", attributes: [("url.template", .Str("/identityProtection/riskyUsers"))] })
+    if distilled.Telemetry.verbose() { op.tell([("$$top", distilled.told(req.top)), ("$$skip", distilled.told(req.skip)), ("$$search", distilled.told(req.search)), ("$$filter", distilled.told(req.filter)), ("$$count", distilled.told(req.count)), ("$$orderby", distilled.told(req.orderby)), ("$$select", distilled.told(req.select)), ("$$expand", distilled.told(req.expand)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { res, mode => distilled.json_body<ListRiskyUsersResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -1164,6 +1198,7 @@ pub fn list_service_principal_risk_detections(req: ListServicePrincipalRiskDetec
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "")? }
     let op = described(distilled.Operation { name: "MicrosoftGraph.ListServicePrincipalRiskDetections", method: "IdentityProtection/ListServicePrincipalRiskDetections", system: "microsoft-graph-api", attributes: [("url.template", .Str("/identityProtection/servicePrincipalRiskDetections"))] })
+    if distilled.Telemetry.verbose() { op.tell([("$$top", distilled.told(req.top)), ("$$skip", distilled.told(req.skip)), ("$$search", distilled.told(req.search)), ("$$filter", distilled.told(req.filter)), ("$$count", distilled.told(req.count)), ("$$orderby", distilled.told(req.orderby)), ("$$select", distilled.told(req.select)), ("$$expand", distilled.told(req.expand)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { res, mode => distilled.json_body<ListServicePrincipalRiskDetectionsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -1219,6 +1254,7 @@ pub fn risky_service_principals_confirm_compromised(req: RiskyServicePrincipalsC
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "MicrosoftGraph.RiskyServicePrincipalsConfirmCompromised", method: "IdentityProtection/RiskyServicePrincipalsConfirmCompromised", system: "microsoft-graph-api", attributes: [("url.template", .Str("/identityProtection/riskyServicePrincipals/confirmCompromised"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -1254,6 +1290,7 @@ pub fn update_history(req: UpdateHistoryRequest) -> UpdateHistoryResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "MicrosoftGraph.UpdateHistory", method: "IdentityProtection/UpdateHistory", system: "microsoft-graph-api", attributes: [("url.template", .Str("/identityProtection/riskyUsers/{riskyUserId}/history/{riskyUserHistoryItemId}")), ("microsoft_graph.risky_user_id", .Str(req.risky_user_id.clone())), ("microsoft_graph.risky_user_history_item_id", .Str(req.risky_user_history_item_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("riskyUserId", distilled.to_value(req.risky_user_id)), ("riskyUserHistoryItemId", distilled.to_value(req.risky_user_history_item_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { res, mode => distilled.json_body<UpdateHistoryResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -1274,6 +1311,7 @@ pub fn update_identity_protection_root(req: UpdateIdentityProtectionRootRequest)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "MicrosoftGraph.UpdateIdentityProtectionRoot", method: "IdentityProtection/UpdateIdentityProtectionRoot", system: "microsoft-graph-api", attributes: [("url.template", .Str("/identityProtection"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { res, mode => distilled.json_body<IdentityProtectionRoot>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -1315,6 +1353,7 @@ pub fn update_risk_detections(req: UpdateRiskDetectionsRequest) -> UpdateRiskDet
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "MicrosoftGraph.UpdateRiskDetections", method: "IdentityProtection/UpdateRiskDetections", system: "microsoft-graph-api", attributes: [("url.template", .Str("/identityProtection/riskDetections/{riskDetectionId}")), ("microsoft_graph.risk_detection_id", .Str(req.risk_detection_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("riskDetectionId", distilled.to_value(req.risk_detection_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { res, mode => distilled.json_body<UpdateRiskDetectionsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -1346,6 +1385,7 @@ pub fn update_risky_service_principals(req: UpdateRiskyServicePrincipalsRequest)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "MicrosoftGraph.UpdateRiskyServicePrincipals", method: "IdentityProtection/UpdateRiskyServicePrincipals", system: "microsoft-graph-api", attributes: [("url.template", .Str("/identityProtection/riskyServicePrincipals/{riskyServicePrincipalId}")), ("microsoft_graph.risky_service_principal_id", .Str(req.risky_service_principal_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("riskyServicePrincipalId", distilled.to_value(req.risky_service_principal_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { res, mode => distilled.json_body<UpdateRiskyServicePrincipalsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -1381,6 +1421,7 @@ pub fn update_risky_service_principals_history(req: UpdateRiskyServicePrincipals
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "MicrosoftGraph.UpdateRiskyServicePrincipalsHistory", method: "IdentityProtection/UpdateRiskyServicePrincipalsHistory", system: "microsoft-graph-api", attributes: [("url.template", .Str("/identityProtection/riskyServicePrincipals/{riskyServicePrincipalId}/history/{riskyServicePrincipalHistoryItemId}")), ("microsoft_graph.risky_service_principal_id", .Str(req.risky_service_principal_id.clone())), ("microsoft_graph.risky_service_principal_history_item_id", .Str(req.risky_service_principal_history_item_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("riskyServicePrincipalId", distilled.to_value(req.risky_service_principal_id)), ("riskyServicePrincipalHistoryItemId", distilled.to_value(req.risky_service_principal_history_item_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { res, mode => distilled.json_body<UpdateRiskyServicePrincipalsHistoryResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -1411,6 +1452,7 @@ pub fn update_risky_users(req: UpdateRiskyUsersRequest) -> UpdateRiskyUsersRespo
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "MicrosoftGraph.UpdateRiskyUsers", method: "IdentityProtection/UpdateRiskyUsers", system: "microsoft-graph-api", attributes: [("url.template", .Str("/identityProtection/riskyUsers/{riskyUserId}")), ("microsoft_graph.risky_user_id", .Str(req.risky_user_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("riskyUserId", distilled.to_value(req.risky_user_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { res, mode => distilled.json_body<UpdateRiskyUsersResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -1453,6 +1495,7 @@ pub fn update_service_principal_risk_detections(req: UpdateServicePrincipalRiskD
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "MicrosoftGraph.UpdateServicePrincipalRiskDetections", method: "IdentityProtection/UpdateServicePrincipalRiskDetections", system: "microsoft-graph-api", attributes: [("url.template", .Str("/identityProtection/servicePrincipalRiskDetections/{servicePrincipalRiskDetectionId}")), ("microsoft_graph.service_principal_risk_detection_id", .Str(req.service_principal_risk_detection_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("servicePrincipalRiskDetectionId", distilled.to_value(req.service_principal_risk_detection_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { res, mode => distilled.json_body<UpdateServicePrincipalRiskDetectionsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)

@@ -31,6 +31,7 @@ pub fn acknowledge_cloud_events(req: AcknowledgeCloudEventsRequest) -> Acknowled
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "EventgridNamespace.AcknowledgeCloudEvents", method: "EventgridNamespace/AcknowledgeCloudEvents", system: "azure-api", attributes: [("url.template", .Str("/topics/{topicName}/eventsubscriptions/{eventSubscriptionName}:acknowledge")), ("azure.topic_name", .Str(req.topic_name.clone())), ("azure.event_subscription_name", .Str(req.event_subscription_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("topicName", distilled.to_value(req.topic_name)), ("eventSubscriptionName", distilled.to_value(req.event_subscription_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<AcknowledgeResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -67,6 +68,7 @@ pub fn publish_cloud_event(req: PublishCloudEventRequest) -> std.json.Value
     headers.push(("Content-Type", "application/cloudevents+json; charset=utf-8"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "EventgridNamespace.PublishCloudEvent", method: "EventgridNamespace/PublishCloudEvent", system: "azure-api", attributes: [("url.template", .Str("/topics/{topicName}:publish")), ("azure.topic_name", .Str(req.topic_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("topicName", distilled.to_value(req.topic_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -91,6 +93,7 @@ pub fn publish_cloud_events(req: PublishCloudEventsRequest) -> std.json.Value
     headers.push(("Content-Type", "application/cloudevents-batch+json; charset=utf-8"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "EventgridNamespace.PublishCloudEvents", method: "EventgridNamespace/PublishCloudEvents", system: "azure-api", attributes: [("url.template", .Str("/topics/{topicName}:publish")), ("azure.topic_name", .Str(req.topic_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("topicName", distilled.to_value(req.topic_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -119,6 +122,7 @@ pub fn receive_cloud_events(req: ReceiveCloudEventsRequest) -> ReceiveResult
     let content = http.ClientBody.Json { data: "{}" }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "EventgridNamespace.ReceiveCloudEvents", method: "EventgridNamespace/ReceiveCloudEvents", system: "azure-api", attributes: [("url.template", .Str("/topics/{topicName}/eventsubscriptions/{eventSubscriptionName}:receive")), ("azure.topic_name", .Str(req.topic_name.clone())), ("azure.event_subscription_name", .Str(req.event_subscription_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("topicName", distilled.to_value(req.topic_name)), ("eventSubscriptionName", distilled.to_value(req.event_subscription_name)), ("maxEvents", distilled.told(req.max_events)), ("maxWaitTime", distilled.told(req.max_wait_time))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<ReceiveResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -148,6 +152,7 @@ pub fn reject_cloud_events(req: RejectCloudEventsRequest) -> RejectResult
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "EventgridNamespace.RejectCloudEvents", method: "EventgridNamespace/RejectCloudEvents", system: "azure-api", attributes: [("url.template", .Str("/topics/{topicName}/eventsubscriptions/{eventSubscriptionName}:reject")), ("azure.topic_name", .Str(req.topic_name.clone())), ("azure.event_subscription_name", .Str(req.event_subscription_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("topicName", distilled.to_value(req.topic_name)), ("eventSubscriptionName", distilled.to_value(req.event_subscription_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<RejectResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -180,6 +185,7 @@ pub fn release_cloud_events(req: ReleaseCloudEventsRequest) -> ReleaseResult
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "EventgridNamespace.ReleaseCloudEvents", method: "EventgridNamespace/ReleaseCloudEvents", system: "azure-api", attributes: [("url.template", .Str("/topics/{topicName}/eventsubscriptions/{eventSubscriptionName}:release")), ("azure.topic_name", .Str(req.topic_name.clone())), ("azure.event_subscription_name", .Str(req.event_subscription_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("topicName", distilled.to_value(req.topic_name)), ("eventSubscriptionName", distilled.to_value(req.event_subscription_name)), ("releaseDelayInSeconds", distilled.told(req.release_delay_in_seconds))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<ReleaseResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -210,6 +216,7 @@ pub fn renew_cloud_event_locks(req: RenewCloudEventLocksRequest) -> RenewCloudEv
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "EventgridNamespace.RenewCloudEventLocks", method: "EventgridNamespace/RenewCloudEventLocks", system: "azure-api", attributes: [("url.template", .Str("/topics/{topicName}/eventsubscriptions/{eventSubscriptionName}:renewLock")), ("azure.topic_name", .Str(req.topic_name.clone())), ("azure.event_subscription_name", .Str(req.event_subscription_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("topicName", distilled.to_value(req.topic_name)), ("eventSubscriptionName", distilled.to_value(req.event_subscription_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<RenewCloudEventLocksResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)

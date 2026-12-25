@@ -26,6 +26,7 @@ pub fn create_route(req: CreateRouteRequest) -> CreateRouteResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Cloudflare.CreateRoute", method: "Network/CreateRoute", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/teamnet/routes")), ("cloudflare.account_id", .Str(req.account_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<CreateRouteResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -51,6 +52,7 @@ pub fn create_route_by_network(req: CreateRouteByNetworkRequest) -> CreateRouteB
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Cloudflare.CreateRouteByNetwork", method: "Network/CreateRouteByNetwork", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/teamnet/routes/network/{ip_network_encoded}")), ("cloudflare.account_id", .Str(req.account_id.clone())), ("cloudflare.ip_network_encoded", .Str(req.ip_network_encoded.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("ip_network_encoded", distilled.to_value(req.ip_network_encoded))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<CreateRouteByNetworkResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -83,6 +85,7 @@ pub fn create_route_hostname(req: CreateRouteHostnameRequest) -> CreateRouteHost
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Cloudflare.CreateRouteHostname", method: "Network/CreateRouteHostname", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/zerotrust/routes/hostname")), ("cloudflare.account_id", .Str(req.account_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_route_hostname_match(f) }, { res, mode => distilled.json_body<CreateRouteHostnameResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -116,6 +119,7 @@ pub fn create_subnet_warp(req: CreateSubnetWarpRequest) -> CreateSubnetWarpRespo
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Cloudflare.CreateSubnetWarp", method: "Network/CreateSubnetWarp", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/zerotrust/subnets/warp")), ("cloudflare.account_id", .Str(req.account_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<CreateSubnetWarpResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -146,6 +150,7 @@ pub fn create_virtual_network(req: CreateVirtualNetworkRequest) -> CreateVirtual
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Cloudflare.CreateVirtualNetwork", method: "Network/CreateVirtualNetwork", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/teamnet/virtual_networks")), ("cloudflare.account_id", .Str(req.account_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_virtual_network_match(f) }, { res, mode => distilled.json_body<CreateVirtualNetworkResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -166,6 +171,7 @@ pub fn delete_route(req: DeleteRouteRequest) -> DeleteRouteResponse
     distilled.push_label(mut target, "route_id", req.route_id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Cloudflare.DeleteRoute", method: "Network/DeleteRoute", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/teamnet/routes/{route_id}")), ("cloudflare.account_id", .Str(req.account_id.clone())), ("cloudflare.route_id", .Str(req.route_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("route_id", distilled.to_value(req.route_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<DeleteRouteResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -197,6 +203,7 @@ pub fn delete_route_by_network(req: DeleteRouteByNetworkRequest) -> DeleteRouteB
     }
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Cloudflare.DeleteRouteByNetwork", method: "Network/DeleteRouteByNetwork", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/teamnet/routes/network/{ip_network_encoded}")), ("cloudflare.account_id", .Str(req.account_id.clone())), ("cloudflare.ip_network_encoded", .Str(req.ip_network_encoded.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("ip_network_encoded", distilled.to_value(req.ip_network_encoded)), ("virtual_network_id", distilled.told(req.virtual_network_id)), ("tun_type", distilled.told(req.tun_type)), ("tunnel_id", distilled.told(req.tunnel_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<DeleteRouteByNetworkResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -220,6 +227,7 @@ pub fn delete_route_hostname(req: DeleteRouteHostnameRequest) -> DeleteRouteHost
     distilled.push_label(mut target, "hostname_route_id", req.hostname_route_id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Cloudflare.DeleteRouteHostname", method: "Network/DeleteRouteHostname", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/zerotrust/routes/hostname/{hostname_route_id}")), ("cloudflare.account_id", .Str(req.account_id.clone())), ("cloudflare.hostname_route_id", .Str(req.hostname_route_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("hostname_route_id", distilled.to_value(req.hostname_route_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_route_hostname_match(f) }, { res, mode => distilled.json_body<DeleteRouteHostnameResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -242,6 +250,7 @@ pub fn delete_subnet_warp(req: DeleteSubnetWarpRequest) -> DeleteSubnetWarpRespo
     distilled.push_label(mut target, "subnet_id", req.subnet_id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Cloudflare.DeleteSubnetWarp", method: "Network/DeleteSubnetWarp", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/zerotrust/subnets/warp/{subnet_id}")), ("cloudflare.account_id", .Str(req.account_id.clone())), ("cloudflare.subnet_id", .Str(req.subnet_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("subnet_id", distilled.to_value(req.subnet_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<DeleteSubnetWarpResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -265,6 +274,7 @@ pub fn delete_virtual_network(req: DeleteVirtualNetworkRequest) -> DeleteVirtual
     distilled.push_label(mut target, "virtual_network_id", req.virtual_network_id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Cloudflare.DeleteVirtualNetwork", method: "Network/DeleteVirtualNetwork", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/teamnet/virtual_networks/{virtual_network_id}")), ("cloudflare.account_id", .Str(req.account_id.clone())), ("cloudflare.virtual_network_id", .Str(req.virtual_network_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("virtual_network_id", distilled.to_value(req.virtual_network_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_virtual_network_match(f) }, { res, mode => distilled.json_body<DeleteVirtualNetworkResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -296,6 +306,7 @@ pub fn edit_route(req: EditRouteRequest) -> EditRouteResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Cloudflare.EditRoute", method: "Network/EditRoute", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/teamnet/routes/{route_id}")), ("cloudflare.account_id", .Str(req.account_id.clone())), ("cloudflare.route_id", .Str(req.route_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("route_id", distilled.to_value(req.route_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<EditRouteResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -314,6 +325,7 @@ pub fn edit_route_by_network(req: EditRouteByNetworkRequest) -> EditRouteByNetwo
     distilled.push_label(mut target, "ip_network_encoded", req.ip_network_encoded)?
     let call = distilled.Call { method: http.Method.Patch, target }
     let op = described(distilled.Operation { name: "Cloudflare.EditRouteByNetwork", method: "Network/EditRouteByNetwork", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/teamnet/routes/network/{ip_network_encoded}")), ("cloudflare.account_id", .Str(req.account_id.clone())), ("cloudflare.ip_network_encoded", .Str(req.ip_network_encoded.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("ip_network_encoded", distilled.to_value(req.ip_network_encoded))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<EditRouteByNetworkResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -348,6 +360,7 @@ pub fn edit_route_hostname(req: EditRouteHostnameRequest) -> EditRouteHostnameRe
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Cloudflare.EditRouteHostname", method: "Network/EditRouteHostname", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/zerotrust/routes/hostname/{hostname_route_id}")), ("cloudflare.account_id", .Str(req.account_id.clone())), ("cloudflare.hostname_route_id", .Str(req.hostname_route_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("hostname_route_id", distilled.to_value(req.hostname_route_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => edit_route_hostname_match(f) }, { res, mode => distilled.json_body<EditRouteHostnameResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -380,6 +393,7 @@ pub fn edit_subnet_cloudflare_source(req: EditSubnetCloudflareSourceRequest) -> 
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/accounts/{account_id}/zerotrust/subnets/cloudflare_source/{address_family}")), ("cloudflare.account_id", .Str(req.account_id.clone()))]
     distilled.set_fact(mut facts, "cloudflare.address_family", .Str(req.address_family.to_str()))
     let op = described(distilled.Operation { name: "Cloudflare.EditSubnetCloudflareSource", method: "Network/EditSubnetCloudflareSource", system: "cloudflare-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("address_family", distilled.to_value(req.address_family))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<EditSubnetCloudflareSourceResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -407,6 +421,7 @@ pub fn edit_subnet_warp(req: EditSubnetWarpRequest) -> EditSubnetWarpResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Cloudflare.EditSubnetWarp", method: "Network/EditSubnetWarp", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/zerotrust/subnets/warp/{subnet_id}")), ("cloudflare.account_id", .Str(req.account_id.clone())), ("cloudflare.subnet_id", .Str(req.subnet_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("subnet_id", distilled.to_value(req.subnet_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<EditSubnetWarpResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -437,6 +452,7 @@ pub fn edit_virtual_network(req: EditVirtualNetworkRequest) -> EditVirtualNetwor
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Cloudflare.EditVirtualNetwork", method: "Network/EditVirtualNetwork", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/teamnet/virtual_networks/{virtual_network_id}")), ("cloudflare.account_id", .Str(req.account_id.clone())), ("cloudflare.virtual_network_id", .Str(req.virtual_network_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("virtual_network_id", distilled.to_value(req.virtual_network_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => edit_virtual_network_match(f) }, { res, mode => distilled.json_body<EditVirtualNetworkResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -457,6 +473,7 @@ pub fn get_route_cidr(req: GetRouteCidrRequest) -> GetRouteCidrResponse
     distilled.push_label(mut target, "route_id", req.route_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudflare.GetRouteCidr", method: "Network/GetRouteCidr", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/teamnet/routes/{route_id}")), ("cloudflare.account_id", .Str(req.account_id.clone())), ("cloudflare.route_id", .Str(req.route_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("route_id", distilled.to_value(req.route_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<GetRouteCidrResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -480,6 +497,7 @@ pub fn get_route_hostname(req: GetRouteHostnameRequest) -> GetRouteHostnameRespo
     distilled.push_label(mut target, "hostname_route_id", req.hostname_route_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudflare.GetRouteHostname", method: "Network/GetRouteHostname", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/zerotrust/routes/hostname/{hostname_route_id}")), ("cloudflare.account_id", .Str(req.account_id.clone())), ("cloudflare.hostname_route_id", .Str(req.hostname_route_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("hostname_route_id", distilled.to_value(req.hostname_route_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_route_hostname_match(f) }, { res, mode => distilled.json_body<GetRouteHostnameResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -504,6 +522,7 @@ pub fn get_subnet_cloudflare_source(req: GetSubnetCloudflareSourceRequest) -> Ge
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/accounts/{account_id}/zerotrust/subnets/cloudflare_source/{address_family}")), ("cloudflare.account_id", .Str(req.account_id.clone()))]
     distilled.set_fact(mut facts, "cloudflare.address_family", .Str(req.address_family.to_str()))
     let op = described(distilled.Operation { name: "Cloudflare.GetSubnetCloudflareSource", method: "Network/GetSubnetCloudflareSource", system: "cloudflare-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("address_family", distilled.to_value(req.address_family))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<GetSubnetCloudflareSourceResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -524,6 +543,7 @@ pub fn get_subnet_initial_resolved_ip(req: GetSubnetInitialResolvedIpRequest) ->
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/accounts/{account_id}/zerotrust/subnets/initial_resolved_ip/{address_family}")), ("cloudflare.account_id", .Str(req.account_id.clone()))]
     distilled.set_fact(mut facts, "cloudflare.address_family", .Str(req.address_family.to_str()))
     let op = described(distilled.Operation { name: "Cloudflare.GetSubnetInitialResolvedIp", method: "Network/GetSubnetInitialResolvedIp", system: "cloudflare-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("address_family", distilled.to_value(req.address_family))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<GetSubnetInitialResolvedIpResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -541,6 +561,7 @@ pub fn get_subnet_warp(req: GetSubnetWarpRequest) -> GetSubnetWarpResponse
     distilled.push_label(mut target, "subnet_id", req.subnet_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudflare.GetSubnetWarp", method: "Network/GetSubnetWarp", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/zerotrust/subnets/warp/{subnet_id}")), ("cloudflare.account_id", .Str(req.account_id.clone())), ("cloudflare.subnet_id", .Str(req.subnet_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("subnet_id", distilled.to_value(req.subnet_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<GetSubnetWarpResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -564,6 +585,7 @@ pub fn get_virtual_network(req: GetVirtualNetworkRequest) -> GetVirtualNetworkRe
     distilled.push_label(mut target, "virtual_network_id", req.virtual_network_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudflare.GetVirtualNetwork", method: "Network/GetVirtualNetwork", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/teamnet/virtual_networks/{virtual_network_id}")), ("cloudflare.account_id", .Str(req.account_id.clone())), ("cloudflare.virtual_network_id", .Str(req.virtual_network_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("virtual_network_id", distilled.to_value(req.virtual_network_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_virtual_network_match(f) }, { res, mode => distilled.json_body<GetVirtualNetworkResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -621,6 +643,7 @@ priv fn list_route_cidr_linked(req: ListRouteCidrRequest) -> (Option<Vec<TunnelT
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudflare.ListRouteCidr", method: "Network/ListRouteCidr", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/teamnet/routes")), ("cloudflare.account_id", .Str(req.account_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("comment", distilled.told(req.comment)), ("is_deleted", distilled.told(req.is_deleted)), ("network_subset", distilled.told(req.network_subset)), ("network_superset", distilled.told(req.network_superset)), ("existed_at", distilled.told(req.existed_at)), ("tunnel_id", distilled.told(req.tunnel_id)), ("route_id", distilled.told(req.route_id)), ("tun_types", distilled.told(req.tun_types)), ("virtual_network_id", distilled.told(req.virtual_network_id)), ("per_page", distilled.told(req.per_page)), ("page", distilled.told(req.page))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => list_route_cidr_link(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -717,6 +740,7 @@ priv fn list_route_hostname_linked(req: ListRouteHostnameRequest) -> (Option<Vec
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudflare.ListRouteHostname", method: "Network/ListRouteHostname", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/zerotrust/routes/hostname")), ("cloudflare.account_id", .Str(req.account_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("id", distilled.told(req.id)), ("hostname", distilled.told(req.hostname)), ("match_type", distilled.told(req.match_type)), ("hostname_suffix", distilled.told(req.hostname_suffix)), ("tunnel_id", distilled.told(req.tunnel_id)), ("comment", distilled.told(req.comment)), ("existed_at", distilled.told(req.existed_at)), ("is_deleted", distilled.told(req.is_deleted)), ("per_page", distilled.told(req.per_page)), ("page", distilled.told(req.page))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_route_hostname_match(f) }, { res, mode => list_route_hostname_link(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -814,6 +838,7 @@ priv fn list_subnets_linked(req: ListSubnetsRequest) -> (Option<Vec<TunnelSubnet
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudflare.ListSubnets", method: "Network/ListSubnets", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/zerotrust/subnets")), ("cloudflare.account_id", .Str(req.account_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("name", distilled.told(req.name)), ("comment", distilled.told(req.comment)), ("network", distilled.told(req.network)), ("existed_at", distilled.told(req.existed_at)), ("address_family", distilled.told(req.address_family)), ("is_default_network", distilled.told(req.is_default_network)), ("is_deleted", distilled.told(req.is_deleted)), ("sort_order", distilled.told(req.sort_order)), ("subnet_types", distilled.told(req.subnet_types)), ("per_page", distilled.told(req.per_page)), ("page", distilled.told(req.page))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => list_subnets_link(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -892,6 +917,7 @@ pub fn list_virtual_networks(req: ListVirtualNetworksRequest) -> Option<Vec<Virt
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudflare.ListVirtualNetworks", method: "Network/ListVirtualNetworks", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/teamnet/virtual_networks")), ("cloudflare.account_id", .Str(req.account_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("page", distilled.told(req.page)), ("per_page", distilled.told(req.per_page)), ("id", distilled.told(req.id)), ("name", distilled.told(req.name)), ("is_default", distilled.told(req.is_default)), ("is_default_network", distilled.told(req.is_default_network)), ("is_deleted", distilled.told(req.is_deleted))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<Option<Vec<VirtualNetwork>>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -921,6 +947,7 @@ pub fn replace_subnet_initial_resolved_ip(req: ReplaceSubnetInitialResolvedIpReq
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/accounts/{account_id}/zerotrust/subnets/initial_resolved_ip/{address_family}")), ("cloudflare.account_id", .Str(req.account_id.clone()))]
     distilled.set_fact(mut facts, "cloudflare.address_family", .Str(req.address_family.to_str()))
     let op = described(distilled.Operation { name: "Cloudflare.ReplaceSubnetInitialResolvedIp", method: "Network/ReplaceSubnetInitialResolvedIp", system: "cloudflare-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("address_family", distilled.to_value(req.address_family))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<ReplaceSubnetInitialResolvedIpResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -944,6 +971,7 @@ pub fn resolve_route(req: ResolveRouteRequest) -> ResolveRouteResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudflare.ResolveRoute", method: "Network/ResolveRoute", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/teamnet/routes/ip/{ip}")), ("cloudflare.account_id", .Str(req.account_id.clone())), ("cloudflare.ip", .Str(req.ip.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("ip", distilled.to_value(req.ip)), ("virtual_network_id", distilled.told(req.virtual_network_id)), ("default_virtual_network_fallback", distilled.told(req.default_virtual_network_fallback))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<ResolveRouteResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -962,6 +990,7 @@ pub fn resolve_route_hostname(req: ResolveRouteHostnameRequest) -> ResolveRouteH
     distilled.push_label(mut target, "hostname", req.hostname)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudflare.ResolveRouteHostname", method: "Network/ResolveRouteHostname", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/zerotrust/routes/hostname/resolve/{hostname}")), ("cloudflare.account_id", .Str(req.account_id.clone())), ("cloudflare.hostname", .Str(req.hostname.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("hostname", distilled.to_value(req.hostname))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<ResolveRouteHostnameResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)

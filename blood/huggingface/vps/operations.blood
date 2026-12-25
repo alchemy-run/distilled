@@ -29,6 +29,7 @@ pub fn create_vps(req: CreateVpsRequest) -> CreateVpsResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "HuggingFace.CreateVps", method: "Vps/CreateVps", system: "huggingface-api", attributes: [("url.template", .Str("/api/vps/{namespace}")), ("huggingface.namespace", .Str(req.r#namespace.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("namespace", distilled.to_value(req.r#namespace))], [], [], []) }
     match move distilled.execute(op, to, call, { f => huggingface.api_match(f) }, { res, mode => distilled.json_body<CreateVpsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail huggingface.api_error(found.id, failure)
@@ -46,6 +47,7 @@ pub fn delete_vps(req: DeleteVpsRequest) -> ()
     distilled.push_label(mut target, "vpsId", req.vps_id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "HuggingFace.DeleteVps", method: "Vps/DeleteVps", system: "huggingface-api", attributes: [("url.template", .Str("/api/vps/{namespace}/{vpsId}")), ("huggingface.namespace", .Str(req.r#namespace.clone())), ("huggingface.vps_id", .Str(req.vps_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("namespace", distilled.to_value(req.r#namespace)), ("vpsId", distilled.to_value(req.vps_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => huggingface.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail huggingface.api_error(found.id, failure)
@@ -60,6 +62,7 @@ pub fn get_disk_performances(req: GetDiskPerformancesRequest) -> Vec<GetDiskPerf
     let target: str = "/api/vps/disk-performances"
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "HuggingFace.GetDiskPerformances", method: "Vps/GetDiskPerformances", system: "huggingface-api", attributes: [("url.template", .Str("/api/vps/disk-performances"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => huggingface.api_match(f) }, { res, mode => distilled.json_body<Vec<GetDiskPerformancesResponseBodyItem>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail huggingface.api_error(found.id, failure)
@@ -77,6 +80,7 @@ pub fn get_vps(req: GetVpsRequest) -> GetVpsResponse
     distilled.push_label(mut target, "vpsId", req.vps_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "HuggingFace.GetVps", method: "Vps/GetVps", system: "huggingface-api", attributes: [("url.template", .Str("/api/vps/{namespace}/{vpsId}")), ("huggingface.namespace", .Str(req.r#namespace.clone())), ("huggingface.vps_id", .Str(req.vps_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("namespace", distilled.to_value(req.r#namespace)), ("vpsId", distilled.to_value(req.vps_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => huggingface.api_match(f) }, { res, mode => distilled.json_body<GetVpsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail huggingface.api_error(found.id, failure)
@@ -95,6 +99,7 @@ pub fn get_vps_disk(req: GetVpsDiskRequest) -> GetVpsDiskResponse
     target.push("/disk")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "HuggingFace.GetVpsDisk", method: "Vps/GetVpsDisk", system: "huggingface-api", attributes: [("url.template", .Str("/api/vps/{namespace}/{vpsId}/disk")), ("huggingface.namespace", .Str(req.r#namespace.clone())), ("huggingface.vps_id", .Str(req.vps_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("namespace", distilled.to_value(req.r#namespace)), ("vpsId", distilled.to_value(req.vps_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => huggingface.api_match(f) }, { res, mode => distilled.json_body<GetVpsDiskResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail huggingface.api_error(found.id, failure)
@@ -109,6 +114,7 @@ pub fn get_vps_hardware(req: GetVpsHardwareRequest) -> Vec<GetVpsHardwareRespons
     let target: str = "/api/vps/hardware"
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "HuggingFace.GetVpsHardware", method: "Vps/GetVpsHardware", system: "huggingface-api", attributes: [("url.template", .Str("/api/vps/hardware"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => huggingface.api_match(f) }, { res, mode => distilled.json_body<Vec<GetVpsHardwareResponseBodyItem>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail huggingface.api_error(found.id, failure)
@@ -155,6 +161,7 @@ pub fn get_vps_logs(req: GetVpsLogsRequest) -> Vec<GetVpsLogsResponseBodyItem>
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "HuggingFace.GetVpsLogs", method: "Vps/GetVpsLogs", system: "huggingface-api", attributes: [("url.template", .Str("/api/vps/{namespace}/{vpsId}/logs")), ("huggingface.namespace", .Str(req.r#namespace.clone())), ("huggingface.vps_id", .Str(req.vps_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("namespace", distilled.to_value(req.r#namespace)), ("vpsId", distilled.to_value(req.vps_id)), ("level", distilled.told(req.level)), ("search", distilled.told(req.search)), ("since", distilled.told(req.since)), ("until", distilled.told(req.until)), ("order", distilled.told(req.order)), ("limit", distilled.told(req.limit)), ("tail", distilled.told(req.tail)), ("line_max_length", distilled.told(req.line_max_length)), ("cursor", distilled.told(req.cursor))], [], [], []) }
     match move distilled.execute(op, to, call, { f => huggingface.api_match(f) }, { res, mode => distilled.json_body<Vec<GetVpsLogsResponseBodyItem>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail huggingface.api_error(found.id, failure)
@@ -179,6 +186,7 @@ pub fn grow_vps_disk(req: GrowVpsDiskRequest) -> GrowVpsDiskResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "HuggingFace.GrowVpsDisk", method: "Vps/GrowVpsDisk", system: "huggingface-api", attributes: [("url.template", .Str("/api/vps/{namespace}/{vpsId}/disk")), ("huggingface.namespace", .Str(req.r#namespace.clone())), ("huggingface.vps_id", .Str(req.vps_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("namespace", distilled.to_value(req.r#namespace)), ("vpsId", distilled.to_value(req.vps_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => huggingface.api_match(f) }, { res, mode => distilled.json_body<GrowVpsDiskResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail huggingface.api_error(found.id, failure)
@@ -200,6 +208,7 @@ pub fn list_vps(req: ListVpsRequest) -> Vec<ListVpsResponseBodyItem>
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "HuggingFace.ListVps", method: "Vps/ListVps", system: "huggingface-api", attributes: [("url.template", .Str("/api/vps/{namespace}")), ("huggingface.namespace", .Str(req.r#namespace.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("namespace", distilled.to_value(req.r#namespace)), ("limit", distilled.told(req.limit)), ("cursor", distilled.told(req.cursor))], [], [], []) }
     match move distilled.execute(op, to, call, { f => huggingface.api_match(f) }, { res, mode => distilled.json_body<Vec<ListVpsResponseBodyItem>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail huggingface.api_error(found.id, failure)
@@ -218,6 +227,7 @@ pub fn restart_vps(req: RestartVpsRequest) -> RestartVpsResponse
     target.push("/restart")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "HuggingFace.RestartVps", method: "Vps/RestartVps", system: "huggingface-api", attributes: [("url.template", .Str("/api/vps/{namespace}/{vpsId}/restart")), ("huggingface.namespace", .Str(req.r#namespace.clone())), ("huggingface.vps_id", .Str(req.vps_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("namespace", distilled.to_value(req.r#namespace)), ("vpsId", distilled.to_value(req.vps_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => huggingface.api_match(f) }, { res, mode => distilled.json_body<RestartVpsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail huggingface.api_error(found.id, failure)
@@ -236,6 +246,7 @@ pub fn start_vps(req: StartVpsRequest) -> StartVpsResponse
     target.push("/start")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "HuggingFace.StartVps", method: "Vps/StartVps", system: "huggingface-api", attributes: [("url.template", .Str("/api/vps/{namespace}/{vpsId}/start")), ("huggingface.namespace", .Str(req.r#namespace.clone())), ("huggingface.vps_id", .Str(req.vps_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("namespace", distilled.to_value(req.r#namespace)), ("vpsId", distilled.to_value(req.vps_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => huggingface.api_match(f) }, { res, mode => distilled.json_body<StartVpsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail huggingface.api_error(found.id, failure)
@@ -254,6 +265,7 @@ pub fn stop_vps(req: StopVpsRequest) -> StopVpsResponse
     target.push("/stop")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "HuggingFace.StopVps", method: "Vps/StopVps", system: "huggingface-api", attributes: [("url.template", .Str("/api/vps/{namespace}/{vpsId}/stop")), ("huggingface.namespace", .Str(req.r#namespace.clone())), ("huggingface.vps_id", .Str(req.vps_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("namespace", distilled.to_value(req.r#namespace)), ("vpsId", distilled.to_value(req.vps_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => huggingface.api_match(f) }, { res, mode => distilled.json_body<StopVpsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail huggingface.api_error(found.id, failure)
@@ -281,6 +293,7 @@ pub fn update_vps(req: UpdateVpsRequest) -> UpdateVpsResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "HuggingFace.UpdateVps", method: "Vps/UpdateVps", system: "huggingface-api", attributes: [("url.template", .Str("/api/vps/{namespace}/{vpsId}")), ("huggingface.namespace", .Str(req.r#namespace.clone())), ("huggingface.vps_id", .Str(req.vps_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("namespace", distilled.to_value(req.r#namespace)), ("vpsId", distilled.to_value(req.vps_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => huggingface.api_match(f) }, { res, mode => distilled.json_body<UpdateVpsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail huggingface.api_error(found.id, failure)

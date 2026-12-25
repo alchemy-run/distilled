@@ -34,6 +34,7 @@ pub fn delete_publications_readers(req: DeletePublicationsReadersRequest) -> ()
     }
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Readerrevenuesubscriptionlinking.DeletePublicationsReaders", method: "readerrevenuesubscriptionlinking/DeletePublicationsReaders", system: "gcp-api", attributes: [("gcp.client.service", .Str("readerrevenuesubscriptionlinking")), ("url.template", .Str("v1/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name)), ("force", distilled.told(req.force))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_publications_readers_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -65,6 +66,7 @@ pub fn get_entitlements_publications_readers(req: GetEntitlementsPublicationsRea
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Readerrevenuesubscriptionlinking.GetEntitlementsPublicationsReaders", method: "readerrevenuesubscriptionlinking/GetEntitlementsPublicationsReaders", system: "gcp-api", attributes: [("gcp.client.service", .Str("readerrevenuesubscriptionlinking")), ("url.template", .Str("v1/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], ["subscriptionToken"], []) }
     match move distilled.execute(op, to, call, { f => get_entitlements_publications_readers_match(f) }, { res, mode => distilled.json_body<ReaderEntitlements>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -93,6 +95,7 @@ pub fn get_publications_readers(req: GetPublicationsReadersRequest) -> Reader
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Readerrevenuesubscriptionlinking.GetPublicationsReaders", method: "readerrevenuesubscriptionlinking/GetPublicationsReaders", system: "gcp-api", attributes: [("gcp.client.service", .Str("readerrevenuesubscriptionlinking")), ("url.template", .Str("v1/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_publications_readers_match(f) }, { res, mode => distilled.json_body<Reader>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -135,6 +138,7 @@ pub fn update_entitlements_publications_readers(req: UpdateEntitlementsPublicati
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Readerrevenuesubscriptionlinking.UpdateEntitlementsPublicationsReaders", method: "readerrevenuesubscriptionlinking/UpdateEntitlementsPublicationsReaders", system: "gcp-api", attributes: [("gcp.client.service", .Str("readerrevenuesubscriptionlinking")), ("url.template", .Str("v1/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name)), ("updateMask", distilled.told(req.update_mask))], ["subscriptionToken"], ["subscriptionToken"], []) }
     match move distilled.execute(op, to, call, { f => update_entitlements_publications_readers_match(f) }, { res, mode => distilled.json_body<ReaderEntitlements>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

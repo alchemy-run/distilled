@@ -21,6 +21,7 @@ pub fn get_sql(req: GetSqlRequest) -> GetSqlResponse
     distilled.push_query(mut target, "query", req.query)
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudflare.GetSql", method: "AnalyticsEngine/GetSql", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/analytics_engine/sql")), ("cloudflare.account_id", .Str(req.account_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("query", distilled.to_value(req.query))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<GetSqlResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -40,6 +41,7 @@ pub fn query_sql(req: QuerySqlRequest) -> GetSqlResponse
     target.push("/analytics_engine/sql")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Cloudflare.QuerySql", method: "AnalyticsEngine/QuerySql", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/analytics_engine/sql")), ("cloudflare.account_id", .Str(req.account_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<GetSqlResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)

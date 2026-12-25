@@ -28,6 +28,7 @@ pub fn calculate_folders_container_threat_detection_settings(req: CalculateFolde
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Securitycenter.CalculateFoldersContainerThreatDetectionSettings", method: "securitycenter/CalculateFoldersContainerThreatDetectionSettings", system: "gcp-api", attributes: [("gcp.client.service", .Str("securitycenter")), ("url.template", .Str("v1beta2/{+name}:calculate")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("showEligibleModulesOnly", distilled.told(req.show_eligible_modules_only)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => calculate_folders_container_threat_detection_settings_match(f) }, { res, mode => distilled.json_body<ContainerThreatDetectionSettings>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -59,6 +60,7 @@ pub fn calculate_folders_event_threat_detection_settings(req: CalculateFoldersEv
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Securitycenter.CalculateFoldersEventThreatDetectionSettings", method: "securitycenter/CalculateFoldersEventThreatDetectionSettings", system: "gcp-api", attributes: [("gcp.client.service", .Str("securitycenter")), ("url.template", .Str("v1beta2/{+name}:calculate")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("showEligibleModulesOnly", distilled.told(req.show_eligible_modules_only)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => calculate_folders_event_threat_detection_settings_match(f) }, { res, mode => distilled.json_body<EventThreatDetectionSettings>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -87,6 +89,7 @@ pub fn calculate_folders_rapid_vulnerability_detection_settings(req: CalculateFo
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Securitycenter.CalculateFoldersRapidVulnerabilityDetectionSettings", method: "securitycenter/CalculateFoldersRapidVulnerabilityDetectionSettings", system: "gcp-api", attributes: [("gcp.client.service", .Str("securitycenter")), ("url.template", .Str("v1beta2/{+name}:calculate")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => calculate_folders_rapid_vulnerability_detection_settings_match(f) }, { res, mode => distilled.json_body<RapidVulnerabilityDetectionSettings>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -118,6 +121,7 @@ pub fn calculate_folders_security_health_analytics_settings(req: CalculateFolder
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Securitycenter.CalculateFoldersSecurityHealthAnalyticsSettings", method: "securitycenter/CalculateFoldersSecurityHealthAnalyticsSettings", system: "gcp-api", attributes: [("gcp.client.service", .Str("securitycenter")), ("url.template", .Str("v1beta2/{+name}:calculate")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name)), ("showEligibleModulesOnly", distilled.told(req.show_eligible_modules_only))], [], [], []) }
     match move distilled.execute(op, to, call, { f => calculate_folders_security_health_analytics_settings_match(f) }, { res, mode => distilled.json_body<SecurityHealthAnalyticsSettings>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -149,6 +153,7 @@ pub fn calculate_folders_virtual_machine_threat_detection_settings(req: Calculat
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Securitycenter.CalculateFoldersVirtualMachineThreatDetectionSettings", method: "securitycenter/CalculateFoldersVirtualMachineThreatDetectionSettings", system: "gcp-api", attributes: [("gcp.client.service", .Str("securitycenter")), ("url.template", .Str("v1beta2/{+name}:calculate")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("showEligibleModulesOnly", distilled.told(req.show_eligible_modules_only)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => calculate_folders_virtual_machine_threat_detection_settings_match(f) }, { res, mode => distilled.json_body<VirtualMachineThreatDetectionSettings>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -180,6 +185,7 @@ pub fn calculate_folders_web_security_scanner_settings(req: CalculateFoldersWebS
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Securitycenter.CalculateFoldersWebSecurityScannerSettings", method: "securitycenter/CalculateFoldersWebSecurityScannerSettings", system: "gcp-api", attributes: [("gcp.client.service", .Str("securitycenter")), ("url.template", .Str("v1beta2/{+name}:calculate")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("showEligibleModulesOnly", distilled.told(req.show_eligible_modules_only)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => calculate_folders_web_security_scanner_settings_match(f) }, { res, mode => distilled.json_body<WebSecurityScannerSettings>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -211,6 +217,7 @@ pub fn calculate_organizations_container_threat_detection_settings(req: Calculat
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Securitycenter.CalculateOrganizationsContainerThreatDetectionSettings", method: "securitycenter/CalculateOrganizationsContainerThreatDetectionSettings", system: "gcp-api", attributes: [("gcp.client.service", .Str("securitycenter")), ("url.template", .Str("v1beta2/{+name}:calculate")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("showEligibleModulesOnly", distilled.told(req.show_eligible_modules_only)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => calculate_organizations_container_threat_detection_settings_match(f) }, { res, mode => distilled.json_body<ContainerThreatDetectionSettings>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -242,6 +249,7 @@ pub fn calculate_organizations_event_threat_detection_settings(req: CalculateOrg
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Securitycenter.CalculateOrganizationsEventThreatDetectionSettings", method: "securitycenter/CalculateOrganizationsEventThreatDetectionSettings", system: "gcp-api", attributes: [("gcp.client.service", .Str("securitycenter")), ("url.template", .Str("v1beta2/{+name}:calculate")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("showEligibleModulesOnly", distilled.told(req.show_eligible_modules_only)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => calculate_organizations_event_threat_detection_settings_match(f) }, { res, mode => distilled.json_body<EventThreatDetectionSettings>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -270,6 +278,7 @@ pub fn calculate_organizations_rapid_vulnerability_detection_settings(req: Calcu
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Securitycenter.CalculateOrganizationsRapidVulnerabilityDetectionSettings", method: "securitycenter/CalculateOrganizationsRapidVulnerabilityDetectionSettings", system: "gcp-api", attributes: [("gcp.client.service", .Str("securitycenter")), ("url.template", .Str("v1beta2/{+name}:calculate")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => calculate_organizations_rapid_vulnerability_detection_settings_match(f) }, { res, mode => distilled.json_body<RapidVulnerabilityDetectionSettings>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -301,6 +310,7 @@ pub fn calculate_organizations_security_health_analytics_settings(req: Calculate
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Securitycenter.CalculateOrganizationsSecurityHealthAnalyticsSettings", method: "securitycenter/CalculateOrganizationsSecurityHealthAnalyticsSettings", system: "gcp-api", attributes: [("gcp.client.service", .Str("securitycenter")), ("url.template", .Str("v1beta2/{+name}:calculate")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name)), ("showEligibleModulesOnly", distilled.told(req.show_eligible_modules_only))], [], [], []) }
     match move distilled.execute(op, to, call, { f => calculate_organizations_security_health_analytics_settings_match(f) }, { res, mode => distilled.json_body<SecurityHealthAnalyticsSettings>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -332,6 +342,7 @@ pub fn calculate_organizations_virtual_machine_threat_detection_settings(req: Ca
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Securitycenter.CalculateOrganizationsVirtualMachineThreatDetectionSettings", method: "securitycenter/CalculateOrganizationsVirtualMachineThreatDetectionSettings", system: "gcp-api", attributes: [("gcp.client.service", .Str("securitycenter")), ("url.template", .Str("v1beta2/{+name}:calculate")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("showEligibleModulesOnly", distilled.told(req.show_eligible_modules_only)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => calculate_organizations_virtual_machine_threat_detection_settings_match(f) }, { res, mode => distilled.json_body<VirtualMachineThreatDetectionSettings>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -363,6 +374,7 @@ pub fn calculate_organizations_web_security_scanner_settings(req: CalculateOrgan
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Securitycenter.CalculateOrganizationsWebSecurityScannerSettings", method: "securitycenter/CalculateOrganizationsWebSecurityScannerSettings", system: "gcp-api", attributes: [("gcp.client.service", .Str("securitycenter")), ("url.template", .Str("v1beta2/{+name}:calculate")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("showEligibleModulesOnly", distilled.told(req.show_eligible_modules_only)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => calculate_organizations_web_security_scanner_settings_match(f) }, { res, mode => distilled.json_body<WebSecurityScannerSettings>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -394,6 +406,7 @@ pub fn calculate_projects_container_threat_detection_settings(req: CalculateProj
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Securitycenter.CalculateProjectsContainerThreatDetectionSettings", method: "securitycenter/CalculateProjectsContainerThreatDetectionSettings", system: "gcp-api", attributes: [("gcp.client.service", .Str("securitycenter")), ("url.template", .Str("v1beta2/{+name}:calculate")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name)), ("showEligibleModulesOnly", distilled.told(req.show_eligible_modules_only))], [], [], []) }
     match move distilled.execute(op, to, call, { f => calculate_projects_container_threat_detection_settings_match(f) }, { res, mode => distilled.json_body<ContainerThreatDetectionSettings>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -425,6 +438,7 @@ pub fn calculate_projects_event_threat_detection_settings(req: CalculateProjects
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Securitycenter.CalculateProjectsEventThreatDetectionSettings", method: "securitycenter/CalculateProjectsEventThreatDetectionSettings", system: "gcp-api", attributes: [("gcp.client.service", .Str("securitycenter")), ("url.template", .Str("v1beta2/{+name}:calculate")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("showEligibleModulesOnly", distilled.told(req.show_eligible_modules_only)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => calculate_projects_event_threat_detection_settings_match(f) }, { res, mode => distilled.json_body<EventThreatDetectionSettings>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -456,6 +470,7 @@ pub fn calculate_projects_locations_clusters_container_threat_detection_settings
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Securitycenter.CalculateProjectsLocationsClustersContainerThreatDetectionSettings", method: "securitycenter/CalculateProjectsLocationsClustersContainerThreatDetectionSettings", system: "gcp-api", attributes: [("gcp.client.service", .Str("securitycenter")), ("url.template", .Str("v1beta2/{+name}:calculate")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name)), ("showEligibleModulesOnly", distilled.told(req.show_eligible_modules_only))], [], [], []) }
     match move distilled.execute(op, to, call, { f => calculate_projects_locations_clusters_container_threat_detection_settings_match(f) }, { res, mode => distilled.json_body<ContainerThreatDetectionSettings>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -484,6 +499,7 @@ pub fn calculate_projects_rapid_vulnerability_detection_settings(req: CalculateP
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Securitycenter.CalculateProjectsRapidVulnerabilityDetectionSettings", method: "securitycenter/CalculateProjectsRapidVulnerabilityDetectionSettings", system: "gcp-api", attributes: [("gcp.client.service", .Str("securitycenter")), ("url.template", .Str("v1beta2/{+name}:calculate")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => calculate_projects_rapid_vulnerability_detection_settings_match(f) }, { res, mode => distilled.json_body<RapidVulnerabilityDetectionSettings>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -515,6 +531,7 @@ pub fn calculate_projects_security_health_analytics_settings(req: CalculateProje
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Securitycenter.CalculateProjectsSecurityHealthAnalyticsSettings", method: "securitycenter/CalculateProjectsSecurityHealthAnalyticsSettings", system: "gcp-api", attributes: [("gcp.client.service", .Str("securitycenter")), ("url.template", .Str("v1beta2/{+name}:calculate")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("showEligibleModulesOnly", distilled.told(req.show_eligible_modules_only)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => calculate_projects_security_health_analytics_settings_match(f) }, { res, mode => distilled.json_body<SecurityHealthAnalyticsSettings>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -546,6 +563,7 @@ pub fn calculate_projects_virtual_machine_threat_detection_settings(req: Calcula
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Securitycenter.CalculateProjectsVirtualMachineThreatDetectionSettings", method: "securitycenter/CalculateProjectsVirtualMachineThreatDetectionSettings", system: "gcp-api", attributes: [("gcp.client.service", .Str("securitycenter")), ("url.template", .Str("v1beta2/{+name}:calculate")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("showEligibleModulesOnly", distilled.told(req.show_eligible_modules_only)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => calculate_projects_virtual_machine_threat_detection_settings_match(f) }, { res, mode => distilled.json_body<VirtualMachineThreatDetectionSettings>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -577,6 +595,7 @@ pub fn calculate_projects_web_security_scanner_settings(req: CalculateProjectsWe
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Securitycenter.CalculateProjectsWebSecurityScannerSettings", method: "securitycenter/CalculateProjectsWebSecurityScannerSettings", system: "gcp-api", attributes: [("gcp.client.service", .Str("securitycenter")), ("url.template", .Str("v1beta2/{+name}:calculate")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("showEligibleModulesOnly", distilled.told(req.show_eligible_modules_only)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => calculate_projects_web_security_scanner_settings_match(f) }, { res, mode => distilled.json_body<WebSecurityScannerSettings>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -604,6 +623,7 @@ pub fn get_container_threat_detection_settings_folders(req: GetContainerThreatDe
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Securitycenter.GetContainerThreatDetectionSettingsFolders", method: "securitycenter/GetContainerThreatDetectionSettingsFolders", system: "gcp-api", attributes: [("gcp.client.service", .Str("securitycenter")), ("url.template", .Str("v1beta2/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_container_threat_detection_settings_folders_match(f) }, { res, mode => distilled.json_body<ContainerThreatDetectionSettings>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -631,6 +651,7 @@ pub fn get_container_threat_detection_settings_organizations(req: GetContainerTh
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Securitycenter.GetContainerThreatDetectionSettingsOrganizations", method: "securitycenter/GetContainerThreatDetectionSettingsOrganizations", system: "gcp-api", attributes: [("gcp.client.service", .Str("securitycenter")), ("url.template", .Str("v1beta2/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_container_threat_detection_settings_organizations_match(f) }, { res, mode => distilled.json_body<ContainerThreatDetectionSettings>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -658,6 +679,7 @@ pub fn get_container_threat_detection_settings_projects(req: GetContainerThreatD
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Securitycenter.GetContainerThreatDetectionSettingsProjects", method: "securitycenter/GetContainerThreatDetectionSettingsProjects", system: "gcp-api", attributes: [("gcp.client.service", .Str("securitycenter")), ("url.template", .Str("v1beta2/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_container_threat_detection_settings_projects_match(f) }, { res, mode => distilled.json_body<ContainerThreatDetectionSettings>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -685,6 +707,7 @@ pub fn get_container_threat_detection_settings_projects_locations_clusters(req: 
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Securitycenter.GetContainerThreatDetectionSettingsProjectsLocationsClusters", method: "securitycenter/GetContainerThreatDetectionSettingsProjectsLocationsClusters", system: "gcp-api", attributes: [("gcp.client.service", .Str("securitycenter")), ("url.template", .Str("v1beta2/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_container_threat_detection_settings_projects_locations_clusters_match(f) }, { res, mode => distilled.json_body<ContainerThreatDetectionSettings>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -712,6 +735,7 @@ pub fn get_event_threat_detection_settings_folders(req: GetEventThreatDetectionS
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Securitycenter.GetEventThreatDetectionSettingsFolders", method: "securitycenter/GetEventThreatDetectionSettingsFolders", system: "gcp-api", attributes: [("gcp.client.service", .Str("securitycenter")), ("url.template", .Str("v1beta2/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_event_threat_detection_settings_folders_match(f) }, { res, mode => distilled.json_body<EventThreatDetectionSettings>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -739,6 +763,7 @@ pub fn get_event_threat_detection_settings_organizations(req: GetEventThreatDete
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Securitycenter.GetEventThreatDetectionSettingsOrganizations", method: "securitycenter/GetEventThreatDetectionSettingsOrganizations", system: "gcp-api", attributes: [("gcp.client.service", .Str("securitycenter")), ("url.template", .Str("v1beta2/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_event_threat_detection_settings_organizations_match(f) }, { res, mode => distilled.json_body<EventThreatDetectionSettings>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -766,6 +791,7 @@ pub fn get_event_threat_detection_settings_projects(req: GetEventThreatDetection
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Securitycenter.GetEventThreatDetectionSettingsProjects", method: "securitycenter/GetEventThreatDetectionSettingsProjects", system: "gcp-api", attributes: [("gcp.client.service", .Str("securitycenter")), ("url.template", .Str("v1beta2/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_event_threat_detection_settings_projects_match(f) }, { res, mode => distilled.json_body<EventThreatDetectionSettings>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -793,6 +819,7 @@ pub fn get_rapid_vulnerability_detection_settings_folders(req: GetRapidVulnerabi
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Securitycenter.GetRapidVulnerabilityDetectionSettingsFolders", method: "securitycenter/GetRapidVulnerabilityDetectionSettingsFolders", system: "gcp-api", attributes: [("gcp.client.service", .Str("securitycenter")), ("url.template", .Str("v1beta2/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_rapid_vulnerability_detection_settings_folders_match(f) }, { res, mode => distilled.json_body<RapidVulnerabilityDetectionSettings>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -820,6 +847,7 @@ pub fn get_rapid_vulnerability_detection_settings_organizations(req: GetRapidVul
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Securitycenter.GetRapidVulnerabilityDetectionSettingsOrganizations", method: "securitycenter/GetRapidVulnerabilityDetectionSettingsOrganizations", system: "gcp-api", attributes: [("gcp.client.service", .Str("securitycenter")), ("url.template", .Str("v1beta2/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_rapid_vulnerability_detection_settings_organizations_match(f) }, { res, mode => distilled.json_body<RapidVulnerabilityDetectionSettings>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -847,6 +875,7 @@ pub fn get_rapid_vulnerability_detection_settings_projects(req: GetRapidVulnerab
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Securitycenter.GetRapidVulnerabilityDetectionSettingsProjects", method: "securitycenter/GetRapidVulnerabilityDetectionSettingsProjects", system: "gcp-api", attributes: [("gcp.client.service", .Str("securitycenter")), ("url.template", .Str("v1beta2/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_rapid_vulnerability_detection_settings_projects_match(f) }, { res, mode => distilled.json_body<RapidVulnerabilityDetectionSettings>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -874,6 +903,7 @@ pub fn get_security_center_settings_folders(req: GetSecurityCenterSettingsFolder
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Securitycenter.GetSecurityCenterSettingsFolders", method: "securitycenter/GetSecurityCenterSettingsFolders", system: "gcp-api", attributes: [("gcp.client.service", .Str("securitycenter")), ("url.template", .Str("v1beta2/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_security_center_settings_folders_match(f) }, { res, mode => distilled.json_body<SecurityCenterSettings>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -901,6 +931,7 @@ pub fn get_security_center_settings_organizations(req: GetSecurityCenterSettings
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Securitycenter.GetSecurityCenterSettingsOrganizations", method: "securitycenter/GetSecurityCenterSettingsOrganizations", system: "gcp-api", attributes: [("gcp.client.service", .Str("securitycenter")), ("url.template", .Str("v1beta2/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_security_center_settings_organizations_match(f) }, { res, mode => distilled.json_body<SecurityCenterSettings>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -928,6 +959,7 @@ pub fn get_security_center_settings_projects(req: GetSecurityCenterSettingsProje
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Securitycenter.GetSecurityCenterSettingsProjects", method: "securitycenter/GetSecurityCenterSettingsProjects", system: "gcp-api", attributes: [("gcp.client.service", .Str("securitycenter")), ("url.template", .Str("v1beta2/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_security_center_settings_projects_match(f) }, { res, mode => distilled.json_body<SecurityCenterSettings>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -955,6 +987,7 @@ pub fn get_security_health_analytics_settings_folders(req: GetSecurityHealthAnal
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Securitycenter.GetSecurityHealthAnalyticsSettingsFolders", method: "securitycenter/GetSecurityHealthAnalyticsSettingsFolders", system: "gcp-api", attributes: [("gcp.client.service", .Str("securitycenter")), ("url.template", .Str("v1beta2/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_security_health_analytics_settings_folders_match(f) }, { res, mode => distilled.json_body<SecurityHealthAnalyticsSettings>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -982,6 +1015,7 @@ pub fn get_security_health_analytics_settings_organizations(req: GetSecurityHeal
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Securitycenter.GetSecurityHealthAnalyticsSettingsOrganizations", method: "securitycenter/GetSecurityHealthAnalyticsSettingsOrganizations", system: "gcp-api", attributes: [("gcp.client.service", .Str("securitycenter")), ("url.template", .Str("v1beta2/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_security_health_analytics_settings_organizations_match(f) }, { res, mode => distilled.json_body<SecurityHealthAnalyticsSettings>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1009,6 +1043,7 @@ pub fn get_security_health_analytics_settings_projects(req: GetSecurityHealthAna
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Securitycenter.GetSecurityHealthAnalyticsSettingsProjects", method: "securitycenter/GetSecurityHealthAnalyticsSettingsProjects", system: "gcp-api", attributes: [("gcp.client.service", .Str("securitycenter")), ("url.template", .Str("v1beta2/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_security_health_analytics_settings_projects_match(f) }, { res, mode => distilled.json_body<SecurityHealthAnalyticsSettings>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1036,6 +1071,7 @@ pub fn get_subscription_organizations(req: GetSubscriptionOrganizationsRequest) 
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Securitycenter.GetSubscriptionOrganizations", method: "securitycenter/GetSubscriptionOrganizations", system: "gcp-api", attributes: [("gcp.client.service", .Str("securitycenter")), ("url.template", .Str("v1beta2/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_subscription_organizations_match(f) }, { res, mode => distilled.json_body<Subscription>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1063,6 +1099,7 @@ pub fn get_virtual_machine_threat_detection_settings_folders(req: GetVirtualMach
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Securitycenter.GetVirtualMachineThreatDetectionSettingsFolders", method: "securitycenter/GetVirtualMachineThreatDetectionSettingsFolders", system: "gcp-api", attributes: [("gcp.client.service", .Str("securitycenter")), ("url.template", .Str("v1beta2/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_virtual_machine_threat_detection_settings_folders_match(f) }, { res, mode => distilled.json_body<VirtualMachineThreatDetectionSettings>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1090,6 +1127,7 @@ pub fn get_virtual_machine_threat_detection_settings_organizations(req: GetVirtu
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Securitycenter.GetVirtualMachineThreatDetectionSettingsOrganizations", method: "securitycenter/GetVirtualMachineThreatDetectionSettingsOrganizations", system: "gcp-api", attributes: [("gcp.client.service", .Str("securitycenter")), ("url.template", .Str("v1beta2/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_virtual_machine_threat_detection_settings_organizations_match(f) }, { res, mode => distilled.json_body<VirtualMachineThreatDetectionSettings>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1117,6 +1155,7 @@ pub fn get_virtual_machine_threat_detection_settings_projects(req: GetVirtualMac
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Securitycenter.GetVirtualMachineThreatDetectionSettingsProjects", method: "securitycenter/GetVirtualMachineThreatDetectionSettingsProjects", system: "gcp-api", attributes: [("gcp.client.service", .Str("securitycenter")), ("url.template", .Str("v1beta2/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_virtual_machine_threat_detection_settings_projects_match(f) }, { res, mode => distilled.json_body<VirtualMachineThreatDetectionSettings>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1144,6 +1183,7 @@ pub fn get_web_security_scanner_settings_folders(req: GetWebSecurityScannerSetti
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Securitycenter.GetWebSecurityScannerSettingsFolders", method: "securitycenter/GetWebSecurityScannerSettingsFolders", system: "gcp-api", attributes: [("gcp.client.service", .Str("securitycenter")), ("url.template", .Str("v1beta2/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_web_security_scanner_settings_folders_match(f) }, { res, mode => distilled.json_body<WebSecurityScannerSettings>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1171,6 +1211,7 @@ pub fn get_web_security_scanner_settings_organizations(req: GetWebSecurityScanne
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Securitycenter.GetWebSecurityScannerSettingsOrganizations", method: "securitycenter/GetWebSecurityScannerSettingsOrganizations", system: "gcp-api", attributes: [("gcp.client.service", .Str("securitycenter")), ("url.template", .Str("v1beta2/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_web_security_scanner_settings_organizations_match(f) }, { res, mode => distilled.json_body<WebSecurityScannerSettings>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1198,6 +1239,7 @@ pub fn get_web_security_scanner_settings_projects(req: GetWebSecurityScannerSett
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Securitycenter.GetWebSecurityScannerSettingsProjects", method: "securitycenter/GetWebSecurityScannerSettingsProjects", system: "gcp-api", attributes: [("gcp.client.service", .Str("securitycenter")), ("url.template", .Str("v1beta2/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_web_security_scanner_settings_projects_match(f) }, { res, mode => distilled.json_body<WebSecurityScannerSettings>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1239,6 +1281,7 @@ pub fn update_container_threat_detection_settings_folders(req: UpdateContainerTh
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Securitycenter.UpdateContainerThreatDetectionSettingsFolders", method: "securitycenter/UpdateContainerThreatDetectionSettingsFolders", system: "gcp-api", attributes: [("gcp.client.service", .Str("securitycenter")), ("url.template", .Str("v1beta2/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name)), ("updateMask", distilled.told(req.update_mask))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_container_threat_detection_settings_folders_match(f) }, { res, mode => distilled.json_body<ContainerThreatDetectionSettings>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1282,6 +1325,7 @@ pub fn update_container_threat_detection_settings_organizations(req: UpdateConta
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Securitycenter.UpdateContainerThreatDetectionSettingsOrganizations", method: "securitycenter/UpdateContainerThreatDetectionSettingsOrganizations", system: "gcp-api", attributes: [("gcp.client.service", .Str("securitycenter")), ("url.template", .Str("v1beta2/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("updateMask", distilled.told(req.update_mask)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_container_threat_detection_settings_organizations_match(f) }, { res, mode => distilled.json_body<ContainerThreatDetectionSettings>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1325,6 +1369,7 @@ pub fn update_container_threat_detection_settings_projects(req: UpdateContainerT
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Securitycenter.UpdateContainerThreatDetectionSettingsProjects", method: "securitycenter/UpdateContainerThreatDetectionSettingsProjects", system: "gcp-api", attributes: [("gcp.client.service", .Str("securitycenter")), ("url.template", .Str("v1beta2/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("updateMask", distilled.told(req.update_mask)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_container_threat_detection_settings_projects_match(f) }, { res, mode => distilled.json_body<ContainerThreatDetectionSettings>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1368,6 +1413,7 @@ pub fn update_container_threat_detection_settings_projects_locations_clusters(re
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Securitycenter.UpdateContainerThreatDetectionSettingsProjectsLocationsClusters", method: "securitycenter/UpdateContainerThreatDetectionSettingsProjectsLocationsClusters", system: "gcp-api", attributes: [("gcp.client.service", .Str("securitycenter")), ("url.template", .Str("v1beta2/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name)), ("updateMask", distilled.told(req.update_mask))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_container_threat_detection_settings_projects_locations_clusters_match(f) }, { res, mode => distilled.json_body<ContainerThreatDetectionSettings>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1410,6 +1456,7 @@ pub fn update_event_threat_detection_settings_folders(req: UpdateEventThreatDete
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Securitycenter.UpdateEventThreatDetectionSettingsFolders", method: "securitycenter/UpdateEventThreatDetectionSettingsFolders", system: "gcp-api", attributes: [("gcp.client.service", .Str("securitycenter")), ("url.template", .Str("v1beta2/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name)), ("updateMask", distilled.told(req.update_mask))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_event_threat_detection_settings_folders_match(f) }, { res, mode => distilled.json_body<EventThreatDetectionSettings>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1452,6 +1499,7 @@ pub fn update_event_threat_detection_settings_organizations(req: UpdateEventThre
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Securitycenter.UpdateEventThreatDetectionSettingsOrganizations", method: "securitycenter/UpdateEventThreatDetectionSettingsOrganizations", system: "gcp-api", attributes: [("gcp.client.service", .Str("securitycenter")), ("url.template", .Str("v1beta2/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("updateMask", distilled.told(req.update_mask)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_event_threat_detection_settings_organizations_match(f) }, { res, mode => distilled.json_body<EventThreatDetectionSettings>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1494,6 +1542,7 @@ pub fn update_event_threat_detection_settings_projects(req: UpdateEventThreatDet
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Securitycenter.UpdateEventThreatDetectionSettingsProjects", method: "securitycenter/UpdateEventThreatDetectionSettingsProjects", system: "gcp-api", attributes: [("gcp.client.service", .Str("securitycenter")), ("url.template", .Str("v1beta2/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("updateMask", distilled.told(req.update_mask)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_event_threat_detection_settings_projects_match(f) }, { res, mode => distilled.json_body<EventThreatDetectionSettings>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1536,6 +1585,7 @@ pub fn update_rapid_vulnerability_detection_settings_folders(req: UpdateRapidVul
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Securitycenter.UpdateRapidVulnerabilityDetectionSettingsFolders", method: "securitycenter/UpdateRapidVulnerabilityDetectionSettingsFolders", system: "gcp-api", attributes: [("gcp.client.service", .Str("securitycenter")), ("url.template", .Str("v1beta2/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name)), ("updateMask", distilled.told(req.update_mask))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_rapid_vulnerability_detection_settings_folders_match(f) }, { res, mode => distilled.json_body<RapidVulnerabilityDetectionSettings>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1578,6 +1628,7 @@ pub fn update_rapid_vulnerability_detection_settings_organizations(req: UpdateRa
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Securitycenter.UpdateRapidVulnerabilityDetectionSettingsOrganizations", method: "securitycenter/UpdateRapidVulnerabilityDetectionSettingsOrganizations", system: "gcp-api", attributes: [("gcp.client.service", .Str("securitycenter")), ("url.template", .Str("v1beta2/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("updateMask", distilled.told(req.update_mask)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_rapid_vulnerability_detection_settings_organizations_match(f) }, { res, mode => distilled.json_body<RapidVulnerabilityDetectionSettings>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1620,6 +1671,7 @@ pub fn update_rapid_vulnerability_detection_settings_projects(req: UpdateRapidVu
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Securitycenter.UpdateRapidVulnerabilityDetectionSettingsProjects", method: "securitycenter/UpdateRapidVulnerabilityDetectionSettingsProjects", system: "gcp-api", attributes: [("gcp.client.service", .Str("securitycenter")), ("url.template", .Str("v1beta2/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name)), ("updateMask", distilled.told(req.update_mask))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_rapid_vulnerability_detection_settings_projects_match(f) }, { res, mode => distilled.json_body<RapidVulnerabilityDetectionSettings>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1663,6 +1715,7 @@ pub fn update_security_health_analytics_settings_folders(req: UpdateSecurityHeal
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Securitycenter.UpdateSecurityHealthAnalyticsSettingsFolders", method: "securitycenter/UpdateSecurityHealthAnalyticsSettingsFolders", system: "gcp-api", attributes: [("gcp.client.service", .Str("securitycenter")), ("url.template", .Str("v1beta2/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name)), ("updateMask", distilled.told(req.update_mask))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_security_health_analytics_settings_folders_match(f) }, { res, mode => distilled.json_body<SecurityHealthAnalyticsSettings>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1706,6 +1759,7 @@ pub fn update_security_health_analytics_settings_organizations(req: UpdateSecuri
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Securitycenter.UpdateSecurityHealthAnalyticsSettingsOrganizations", method: "securitycenter/UpdateSecurityHealthAnalyticsSettingsOrganizations", system: "gcp-api", attributes: [("gcp.client.service", .Str("securitycenter")), ("url.template", .Str("v1beta2/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name)), ("updateMask", distilled.told(req.update_mask))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_security_health_analytics_settings_organizations_match(f) }, { res, mode => distilled.json_body<SecurityHealthAnalyticsSettings>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1749,6 +1803,7 @@ pub fn update_security_health_analytics_settings_projects(req: UpdateSecurityHea
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Securitycenter.UpdateSecurityHealthAnalyticsSettingsProjects", method: "securitycenter/UpdateSecurityHealthAnalyticsSettingsProjects", system: "gcp-api", attributes: [("gcp.client.service", .Str("securitycenter")), ("url.template", .Str("v1beta2/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("updateMask", distilled.told(req.update_mask)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_security_health_analytics_settings_projects_match(f) }, { res, mode => distilled.json_body<SecurityHealthAnalyticsSettings>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1792,6 +1847,7 @@ pub fn update_virtual_machine_threat_detection_settings_folders(req: UpdateVirtu
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Securitycenter.UpdateVirtualMachineThreatDetectionSettingsFolders", method: "securitycenter/UpdateVirtualMachineThreatDetectionSettingsFolders", system: "gcp-api", attributes: [("gcp.client.service", .Str("securitycenter")), ("url.template", .Str("v1beta2/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("updateMask", distilled.told(req.update_mask)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_virtual_machine_threat_detection_settings_folders_match(f) }, { res, mode => distilled.json_body<VirtualMachineThreatDetectionSettings>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1835,6 +1891,7 @@ pub fn update_virtual_machine_threat_detection_settings_organizations(req: Updat
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Securitycenter.UpdateVirtualMachineThreatDetectionSettingsOrganizations", method: "securitycenter/UpdateVirtualMachineThreatDetectionSettingsOrganizations", system: "gcp-api", attributes: [("gcp.client.service", .Str("securitycenter")), ("url.template", .Str("v1beta2/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("updateMask", distilled.told(req.update_mask)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_virtual_machine_threat_detection_settings_organizations_match(f) }, { res, mode => distilled.json_body<VirtualMachineThreatDetectionSettings>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1878,6 +1935,7 @@ pub fn update_virtual_machine_threat_detection_settings_projects(req: UpdateVirt
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Securitycenter.UpdateVirtualMachineThreatDetectionSettingsProjects", method: "securitycenter/UpdateVirtualMachineThreatDetectionSettingsProjects", system: "gcp-api", attributes: [("gcp.client.service", .Str("securitycenter")), ("url.template", .Str("v1beta2/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("updateMask", distilled.told(req.update_mask)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_virtual_machine_threat_detection_settings_projects_match(f) }, { res, mode => distilled.json_body<VirtualMachineThreatDetectionSettings>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1920,6 +1978,7 @@ pub fn update_web_security_scanner_settings_folders(req: UpdateWebSecurityScanne
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Securitycenter.UpdateWebSecurityScannerSettingsFolders", method: "securitycenter/UpdateWebSecurityScannerSettingsFolders", system: "gcp-api", attributes: [("gcp.client.service", .Str("securitycenter")), ("url.template", .Str("v1beta2/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name)), ("updateMask", distilled.told(req.update_mask))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_web_security_scanner_settings_folders_match(f) }, { res, mode => distilled.json_body<WebSecurityScannerSettings>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1962,6 +2021,7 @@ pub fn update_web_security_scanner_settings_organizations(req: UpdateWebSecurity
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Securitycenter.UpdateWebSecurityScannerSettingsOrganizations", method: "securitycenter/UpdateWebSecurityScannerSettingsOrganizations", system: "gcp-api", attributes: [("gcp.client.service", .Str("securitycenter")), ("url.template", .Str("v1beta2/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("updateMask", distilled.told(req.update_mask)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_web_security_scanner_settings_organizations_match(f) }, { res, mode => distilled.json_body<WebSecurityScannerSettings>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2004,6 +2064,7 @@ pub fn update_web_security_scanner_settings_projects(req: UpdateWebSecurityScann
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Securitycenter.UpdateWebSecurityScannerSettingsProjects", method: "securitycenter/UpdateWebSecurityScannerSettingsProjects", system: "gcp-api", attributes: [("gcp.client.service", .Str("securitycenter")), ("url.template", .Str("v1beta2/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("updateMask", distilled.told(req.update_mask)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_web_security_scanner_settings_projects_match(f) }, { res, mode => distilled.json_body<WebSecurityScannerSettings>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

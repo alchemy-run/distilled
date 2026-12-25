@@ -36,6 +36,7 @@ pub fn bulk_dns_resolver_domain_list(req: BulkDnsResolverDomainListRequest) -> B
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Dnsresolver.BulkDnsResolverDomainList", method: "Dnsresolver/BulkDnsResolverDomainList", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Network/dnsResolverDomainLists/{dnsResolverDomainListName}/bulk")), ("azure.resource_provider.namespace", .Str("Microsoft.Network")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.dns_resolver_domain_list_name", .Str(req.dns_resolver_domain_list_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("dnsResolverDomainListName", distilled.to_value(req.dns_resolver_domain_list_name))], [], [], [("Location", "location"), ("Retry-After", "retry-after")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => bulk_dns_resolver_domain_list_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -64,6 +65,7 @@ pub fn delete_dns_forwarding_ruleset(req: DeleteDnsForwardingRulesetRequest) -> 
     distilled.push_query(mut target, "api-version", "2025-05-01")
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Dnsresolver.DeleteDnsForwardingRuleset", method: "Dnsresolver/DeleteDnsForwardingRuleset", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Network/dnsForwardingRulesets/{dnsForwardingRulesetName}")), ("azure.resource_provider.namespace", .Str("Microsoft.Network")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.dns_forwarding_ruleset_name", .Str(req.dns_forwarding_ruleset_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("dnsForwardingRulesetName", distilled.to_value(req.dns_forwarding_ruleset_name))], [], [], [("Location", "location"), ("Retry-After", "retry-after")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => delete_dns_forwarding_ruleset_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -91,6 +93,7 @@ pub fn delete_dns_resolver(req: DeleteDnsResolverRequest) -> DeleteDnsResolverRe
     distilled.push_query(mut target, "api-version", "2025-05-01")
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Dnsresolver.DeleteDnsResolver", method: "Dnsresolver/DeleteDnsResolver", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Network/dnsResolvers/{dnsResolverName}")), ("azure.resource_provider.namespace", .Str("Microsoft.Network")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.dns_resolver_name", .Str(req.dns_resolver_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("dnsResolverName", distilled.to_value(req.dns_resolver_name))], [], [], [("Location", "location"), ("Retry-After", "retry-after")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => delete_dns_resolver_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -118,6 +121,7 @@ pub fn delete_dns_resolver_domain_list(req: DeleteDnsResolverDomainListRequest) 
     distilled.push_query(mut target, "api-version", "2025-05-01")
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Dnsresolver.DeleteDnsResolverDomainList", method: "Dnsresolver/DeleteDnsResolverDomainList", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Network/dnsResolverDomainLists/{dnsResolverDomainListName}")), ("azure.resource_provider.namespace", .Str("Microsoft.Network")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.dns_resolver_domain_list_name", .Str(req.dns_resolver_domain_list_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("dnsResolverDomainListName", distilled.to_value(req.dns_resolver_domain_list_name))], [], [], [("Location", "location"), ("Retry-After", "retry-after")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => delete_dns_resolver_domain_list_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -145,6 +149,7 @@ pub fn delete_dns_resolver_policy(req: DeleteDnsResolverPolicyRequest) -> Delete
     distilled.push_query(mut target, "api-version", "2025-05-01")
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Dnsresolver.DeleteDnsResolverPolicy", method: "Dnsresolver/DeleteDnsResolverPolicy", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Network/dnsResolverPolicies/{dnsResolverPolicyName}")), ("azure.resource_provider.namespace", .Str("Microsoft.Network")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.dns_resolver_policy_name", .Str(req.dns_resolver_policy_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("dnsResolverPolicyName", distilled.to_value(req.dns_resolver_policy_name))], [], [], [("Location", "location"), ("Retry-After", "retry-after")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => delete_dns_resolver_policy_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -174,6 +179,7 @@ pub fn delete_dns_resolver_policy_virtual_network_link(req: DeleteDnsResolverPol
     distilled.push_query(mut target, "api-version", "2025-05-01")
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Dnsresolver.DeleteDnsResolverPolicyVirtualNetworkLink", method: "Dnsresolver/DeleteDnsResolverPolicyVirtualNetworkLink", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Network/dnsResolverPolicies/{dnsResolverPolicyName}/virtualNetworkLinks/{dnsResolverPolicyVirtualNetworkLinkName}")), ("azure.resource_provider.namespace", .Str("Microsoft.Network")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.dns_resolver_policy_name", .Str(req.dns_resolver_policy_name.clone())), ("azure.dns_resolver_policy_virtual_network_link_name", .Str(req.dns_resolver_policy_virtual_network_link_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("dnsResolverPolicyName", distilled.to_value(req.dns_resolver_policy_name)), ("dnsResolverPolicyVirtualNetworkLinkName", distilled.to_value(req.dns_resolver_policy_virtual_network_link_name))], [], [], [("Location", "location"), ("Retry-After", "retry-after")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => delete_dns_resolver_policy_virtual_network_link_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -203,6 +209,7 @@ pub fn delete_dns_security_rule(req: DeleteDnsSecurityRuleRequest) -> DeleteDnsS
     distilled.push_query(mut target, "api-version", "2025-05-01")
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Dnsresolver.DeleteDnsSecurityRule", method: "Dnsresolver/DeleteDnsSecurityRule", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Network/dnsResolverPolicies/{dnsResolverPolicyName}/dnsSecurityRules/{dnsSecurityRuleName}")), ("azure.resource_provider.namespace", .Str("Microsoft.Network")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.dns_resolver_policy_name", .Str(req.dns_resolver_policy_name.clone())), ("azure.dns_security_rule_name", .Str(req.dns_security_rule_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("dnsResolverPolicyName", distilled.to_value(req.dns_resolver_policy_name)), ("dnsSecurityRuleName", distilled.to_value(req.dns_security_rule_name))], [], [], [("Location", "location"), ("Retry-After", "retry-after")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => delete_dns_security_rule_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -225,6 +232,7 @@ pub fn delete_forwarding_rule(req: DeleteForwardingRuleRequest) -> ()
     distilled.push_query(mut target, "api-version", "2025-05-01")
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Dnsresolver.DeleteForwardingRule", method: "Dnsresolver/DeleteForwardingRule", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Network/dnsForwardingRulesets/{dnsForwardingRulesetName}/forwardingRules/{forwardingRuleName}")), ("azure.resource_provider.namespace", .Str("Microsoft.Network")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.dns_forwarding_ruleset_name", .Str(req.dns_forwarding_ruleset_name.clone())), ("azure.forwarding_rule_name", .Str(req.forwarding_rule_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("dnsForwardingRulesetName", distilled.to_value(req.dns_forwarding_ruleset_name)), ("forwardingRuleName", distilled.to_value(req.forwarding_rule_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -254,6 +262,7 @@ pub fn delete_inbound_endpoint(req: DeleteInboundEndpointRequest) -> DeleteInbou
     distilled.push_query(mut target, "api-version", "2025-05-01")
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Dnsresolver.DeleteInboundEndpoint", method: "Dnsresolver/DeleteInboundEndpoint", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Network/dnsResolvers/{dnsResolverName}/inboundEndpoints/{inboundEndpointName}")), ("azure.resource_provider.namespace", .Str("Microsoft.Network")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.dns_resolver_name", .Str(req.dns_resolver_name.clone())), ("azure.inbound_endpoint_name", .Str(req.inbound_endpoint_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("dnsResolverName", distilled.to_value(req.dns_resolver_name)), ("inboundEndpointName", distilled.to_value(req.inbound_endpoint_name))], [], [], [("Location", "location"), ("Retry-After", "retry-after")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => delete_inbound_endpoint_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -283,6 +292,7 @@ pub fn delete_outbound_endpoint(req: DeleteOutboundEndpointRequest) -> DeleteOut
     distilled.push_query(mut target, "api-version", "2025-05-01")
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Dnsresolver.DeleteOutboundEndpoint", method: "Dnsresolver/DeleteOutboundEndpoint", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Network/dnsResolvers/{dnsResolverName}/outboundEndpoints/{outboundEndpointName}")), ("azure.resource_provider.namespace", .Str("Microsoft.Network")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.dns_resolver_name", .Str(req.dns_resolver_name.clone())), ("azure.outbound_endpoint_name", .Str(req.outbound_endpoint_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("dnsResolverName", distilled.to_value(req.dns_resolver_name)), ("outboundEndpointName", distilled.to_value(req.outbound_endpoint_name))], [], [], [("Location", "location"), ("Retry-After", "retry-after")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => delete_outbound_endpoint_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -313,6 +323,7 @@ pub fn delete_virtual_network_link(req: DeleteVirtualNetworkLinkRequest) -> Dele
     distilled.push_query(mut target, "api-version", "2025-05-01")
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Dnsresolver.DeleteVirtualNetworkLink", method: "Dnsresolver/DeleteVirtualNetworkLink", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Network/dnsForwardingRulesets/{dnsForwardingRulesetName}/virtualNetworkLinks/{virtualNetworkLinkName}")), ("azure.resource_provider.namespace", .Str("Microsoft.Network")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.dns_forwarding_ruleset_name", .Str(req.dns_forwarding_ruleset_name.clone())), ("azure.virtual_network_link_name", .Str(req.virtual_network_link_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("dnsForwardingRulesetName", distilled.to_value(req.dns_forwarding_ruleset_name)), ("virtualNetworkLinkName", distilled.to_value(req.virtual_network_link_name))], [], [], [("Location", "location"), ("Retry-After", "retry-after")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => delete_virtual_network_link_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -349,6 +360,7 @@ pub fn dns_forwarding_rulesets_create_or_update(req: DnsForwardingRulesetsCreate
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Dnsresolver.DnsForwardingRulesetsCreateOrUpdate", method: "Dnsresolver/DnsForwardingRulesetsCreateOrUpdate", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Network/dnsForwardingRulesets/{dnsForwardingRulesetName}")), ("azure.resource_provider.namespace", .Str("Microsoft.Network")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.dns_forwarding_ruleset_name", .Str(req.dns_forwarding_ruleset_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("dnsForwardingRulesetName", distilled.to_value(req.dns_forwarding_ruleset_name))], [], [], [("Location", "location"), ("Retry-After", "retry-after")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => dns_forwarding_rulesets_create_or_update_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -385,6 +397,7 @@ pub fn dns_resolver_domain_lists_create_or_update(req: DnsResolverDomainListsCre
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Dnsresolver.DnsResolverDomainListsCreateOrUpdate", method: "Dnsresolver/DnsResolverDomainListsCreateOrUpdate", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Network/dnsResolverDomainLists/{dnsResolverDomainListName}")), ("azure.resource_provider.namespace", .Str("Microsoft.Network")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.dns_resolver_domain_list_name", .Str(req.dns_resolver_domain_list_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("dnsResolverDomainListName", distilled.to_value(req.dns_resolver_domain_list_name))], [], [], [("Location", "location"), ("Retry-After", "retry-after")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => dns_resolver_domain_lists_create_or_update_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -421,6 +434,7 @@ pub fn dns_resolver_policies_create_or_update(req: DnsResolverPoliciesCreateOrUp
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Dnsresolver.DnsResolverPoliciesCreateOrUpdate", method: "Dnsresolver/DnsResolverPoliciesCreateOrUpdate", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Network/dnsResolverPolicies/{dnsResolverPolicyName}")), ("azure.resource_provider.namespace", .Str("Microsoft.Network")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.dns_resolver_policy_name", .Str(req.dns_resolver_policy_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("dnsResolverPolicyName", distilled.to_value(req.dns_resolver_policy_name))], [], [], [("Location", "location"), ("Retry-After", "retry-after")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => dns_resolver_policies_create_or_update_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -459,6 +473,7 @@ pub fn dns_resolver_policy_virtual_network_links_create_or_update(req: DnsResolv
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Dnsresolver.DnsResolverPolicyVirtualNetworkLinksCreateOrUpdate", method: "Dnsresolver/DnsResolverPolicyVirtualNetworkLinksCreateOrUpdate", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Network/dnsResolverPolicies/{dnsResolverPolicyName}/virtualNetworkLinks/{dnsResolverPolicyVirtualNetworkLinkName}")), ("azure.resource_provider.namespace", .Str("Microsoft.Network")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.dns_resolver_policy_name", .Str(req.dns_resolver_policy_name.clone())), ("azure.dns_resolver_policy_virtual_network_link_name", .Str(req.dns_resolver_policy_virtual_network_link_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("dnsResolverPolicyName", distilled.to_value(req.dns_resolver_policy_name)), ("dnsResolverPolicyVirtualNetworkLinkName", distilled.to_value(req.dns_resolver_policy_virtual_network_link_name))], [], [], [("Location", "location"), ("Retry-After", "retry-after")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => dns_resolver_policy_virtual_network_links_create_or_update_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -495,6 +510,7 @@ pub fn dns_resolvers_create_or_update(req: DnsResolversCreateOrUpdateRequest) ->
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Dnsresolver.DnsResolversCreateOrUpdate", method: "Dnsresolver/DnsResolversCreateOrUpdate", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Network/dnsResolvers/{dnsResolverName}")), ("azure.resource_provider.namespace", .Str("Microsoft.Network")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.dns_resolver_name", .Str(req.dns_resolver_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("dnsResolverName", distilled.to_value(req.dns_resolver_name))], [], [], [("Location", "location"), ("Retry-After", "retry-after")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => dns_resolvers_create_or_update_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -533,6 +549,7 @@ pub fn dns_security_rules_create_or_update(req: DnsSecurityRulesCreateOrUpdateRe
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Dnsresolver.DnsSecurityRulesCreateOrUpdate", method: "Dnsresolver/DnsSecurityRulesCreateOrUpdate", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Network/dnsResolverPolicies/{dnsResolverPolicyName}/dnsSecurityRules/{dnsSecurityRuleName}")), ("azure.resource_provider.namespace", .Str("Microsoft.Network")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.dns_resolver_policy_name", .Str(req.dns_resolver_policy_name.clone())), ("azure.dns_security_rule_name", .Str(req.dns_security_rule_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("dnsResolverPolicyName", distilled.to_value(req.dns_resolver_policy_name)), ("dnsSecurityRuleName", distilled.to_value(req.dns_security_rule_name))], [], [], [("Location", "location"), ("Retry-After", "retry-after")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => dns_security_rules_create_or_update_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -561,6 +578,7 @@ pub fn forwarding_rules_create_or_update(req: ForwardingRulesCreateOrUpdateReque
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Dnsresolver.ForwardingRulesCreateOrUpdate", method: "Dnsresolver/ForwardingRulesCreateOrUpdate", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Network/dnsForwardingRulesets/{dnsForwardingRulesetName}/forwardingRules/{forwardingRuleName}")), ("azure.resource_provider.namespace", .Str("Microsoft.Network")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.dns_forwarding_ruleset_name", .Str(req.dns_forwarding_ruleset_name.clone())), ("azure.forwarding_rule_name", .Str(req.forwarding_rule_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("dnsForwardingRulesetName", distilled.to_value(req.dns_forwarding_ruleset_name)), ("forwardingRuleName", distilled.to_value(req.forwarding_rule_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<ForwardingRulesCreateOrUpdateResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -581,6 +599,7 @@ pub fn get_dns_forwarding_ruleset(req: GetDnsForwardingRulesetRequest) -> GetDns
     distilled.push_query(mut target, "api-version", "2025-05-01")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Dnsresolver.GetDnsForwardingRuleset", method: "Dnsresolver/GetDnsForwardingRuleset", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Network/dnsForwardingRulesets/{dnsForwardingRulesetName}")), ("azure.resource_provider.namespace", .Str("Microsoft.Network")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.dns_forwarding_ruleset_name", .Str(req.dns_forwarding_ruleset_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("dnsForwardingRulesetName", distilled.to_value(req.dns_forwarding_ruleset_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<GetDnsForwardingRulesetResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -601,6 +620,7 @@ pub fn get_dns_resolver(req: GetDnsResolverRequest) -> GetDnsResolverResponse
     distilled.push_query(mut target, "api-version", "2025-05-01")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Dnsresolver.GetDnsResolver", method: "Dnsresolver/GetDnsResolver", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Network/dnsResolvers/{dnsResolverName}")), ("azure.resource_provider.namespace", .Str("Microsoft.Network")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.dns_resolver_name", .Str(req.dns_resolver_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("dnsResolverName", distilled.to_value(req.dns_resolver_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<GetDnsResolverResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -621,6 +641,7 @@ pub fn get_dns_resolver_domain_list(req: GetDnsResolverDomainListRequest) -> Get
     distilled.push_query(mut target, "api-version", "2025-05-01")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Dnsresolver.GetDnsResolverDomainList", method: "Dnsresolver/GetDnsResolverDomainList", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Network/dnsResolverDomainLists/{dnsResolverDomainListName}")), ("azure.resource_provider.namespace", .Str("Microsoft.Network")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.dns_resolver_domain_list_name", .Str(req.dns_resolver_domain_list_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("dnsResolverDomainListName", distilled.to_value(req.dns_resolver_domain_list_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<GetDnsResolverDomainListResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -641,6 +662,7 @@ pub fn get_dns_resolver_policy(req: GetDnsResolverPolicyRequest) -> GetDnsResolv
     distilled.push_query(mut target, "api-version", "2025-05-01")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Dnsresolver.GetDnsResolverPolicy", method: "Dnsresolver/GetDnsResolverPolicy", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Network/dnsResolverPolicies/{dnsResolverPolicyName}")), ("azure.resource_provider.namespace", .Str("Microsoft.Network")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.dns_resolver_policy_name", .Str(req.dns_resolver_policy_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("dnsResolverPolicyName", distilled.to_value(req.dns_resolver_policy_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<GetDnsResolverPolicyResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -663,6 +685,7 @@ pub fn get_dns_resolver_policy_virtual_network_link(req: GetDnsResolverPolicyVir
     distilled.push_query(mut target, "api-version", "2025-05-01")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Dnsresolver.GetDnsResolverPolicyVirtualNetworkLink", method: "Dnsresolver/GetDnsResolverPolicyVirtualNetworkLink", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Network/dnsResolverPolicies/{dnsResolverPolicyName}/virtualNetworkLinks/{dnsResolverPolicyVirtualNetworkLinkName}")), ("azure.resource_provider.namespace", .Str("Microsoft.Network")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.dns_resolver_policy_name", .Str(req.dns_resolver_policy_name.clone())), ("azure.dns_resolver_policy_virtual_network_link_name", .Str(req.dns_resolver_policy_virtual_network_link_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("dnsResolverPolicyName", distilled.to_value(req.dns_resolver_policy_name)), ("dnsResolverPolicyVirtualNetworkLinkName", distilled.to_value(req.dns_resolver_policy_virtual_network_link_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<GetDnsResolverPolicyVirtualNetworkLinkResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -685,6 +708,7 @@ pub fn get_dns_security_rule(req: GetDnsSecurityRuleRequest) -> GetDnsSecurityRu
     distilled.push_query(mut target, "api-version", "2025-05-01")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Dnsresolver.GetDnsSecurityRule", method: "Dnsresolver/GetDnsSecurityRule", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Network/dnsResolverPolicies/{dnsResolverPolicyName}/dnsSecurityRules/{dnsSecurityRuleName}")), ("azure.resource_provider.namespace", .Str("Microsoft.Network")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.dns_resolver_policy_name", .Str(req.dns_resolver_policy_name.clone())), ("azure.dns_security_rule_name", .Str(req.dns_security_rule_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("dnsResolverPolicyName", distilled.to_value(req.dns_resolver_policy_name)), ("dnsSecurityRuleName", distilled.to_value(req.dns_security_rule_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<GetDnsSecurityRuleResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -707,6 +731,7 @@ pub fn get_forwarding_rule(req: GetForwardingRuleRequest) -> GetForwardingRuleRe
     distilled.push_query(mut target, "api-version", "2025-05-01")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Dnsresolver.GetForwardingRule", method: "Dnsresolver/GetForwardingRule", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Network/dnsForwardingRulesets/{dnsForwardingRulesetName}/forwardingRules/{forwardingRuleName}")), ("azure.resource_provider.namespace", .Str("Microsoft.Network")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.dns_forwarding_ruleset_name", .Str(req.dns_forwarding_ruleset_name.clone())), ("azure.forwarding_rule_name", .Str(req.forwarding_rule_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("dnsForwardingRulesetName", distilled.to_value(req.dns_forwarding_ruleset_name)), ("forwardingRuleName", distilled.to_value(req.forwarding_rule_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<GetForwardingRuleResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -729,6 +754,7 @@ pub fn get_inbound_endpoint(req: GetInboundEndpointRequest) -> GetInboundEndpoin
     distilled.push_query(mut target, "api-version", "2025-05-01")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Dnsresolver.GetInboundEndpoint", method: "Dnsresolver/GetInboundEndpoint", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Network/dnsResolvers/{dnsResolverName}/inboundEndpoints/{inboundEndpointName}")), ("azure.resource_provider.namespace", .Str("Microsoft.Network")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.dns_resolver_name", .Str(req.dns_resolver_name.clone())), ("azure.inbound_endpoint_name", .Str(req.inbound_endpoint_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("dnsResolverName", distilled.to_value(req.dns_resolver_name)), ("inboundEndpointName", distilled.to_value(req.inbound_endpoint_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<GetInboundEndpointResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -751,6 +777,7 @@ pub fn get_outbound_endpoint(req: GetOutboundEndpointRequest) -> GetOutboundEndp
     distilled.push_query(mut target, "api-version", "2025-05-01")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Dnsresolver.GetOutboundEndpoint", method: "Dnsresolver/GetOutboundEndpoint", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Network/dnsResolvers/{dnsResolverName}/outboundEndpoints/{outboundEndpointName}")), ("azure.resource_provider.namespace", .Str("Microsoft.Network")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.dns_resolver_name", .Str(req.dns_resolver_name.clone())), ("azure.outbound_endpoint_name", .Str(req.outbound_endpoint_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("dnsResolverName", distilled.to_value(req.dns_resolver_name)), ("outboundEndpointName", distilled.to_value(req.outbound_endpoint_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<GetOutboundEndpointResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -773,6 +800,7 @@ pub fn get_virtual_network_link(req: GetVirtualNetworkLinkRequest) -> GetVirtual
     distilled.push_query(mut target, "api-version", "2025-05-01")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Dnsresolver.GetVirtualNetworkLink", method: "Dnsresolver/GetVirtualNetworkLink", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Network/dnsForwardingRulesets/{dnsForwardingRulesetName}/virtualNetworkLinks/{virtualNetworkLinkName}")), ("azure.resource_provider.namespace", .Str("Microsoft.Network")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.dns_forwarding_ruleset_name", .Str(req.dns_forwarding_ruleset_name.clone())), ("azure.virtual_network_link_name", .Str(req.virtual_network_link_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("dnsForwardingRulesetName", distilled.to_value(req.dns_forwarding_ruleset_name)), ("virtualNetworkLinkName", distilled.to_value(req.virtual_network_link_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<GetVirtualNetworkLinkResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -811,6 +839,7 @@ pub fn inbound_endpoints_create_or_update(req: InboundEndpointsCreateOrUpdateReq
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Dnsresolver.InboundEndpointsCreateOrUpdate", method: "Dnsresolver/InboundEndpointsCreateOrUpdate", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Network/dnsResolvers/{dnsResolverName}/inboundEndpoints/{inboundEndpointName}")), ("azure.resource_provider.namespace", .Str("Microsoft.Network")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.dns_resolver_name", .Str(req.dns_resolver_name.clone())), ("azure.inbound_endpoint_name", .Str(req.inbound_endpoint_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("dnsResolverName", distilled.to_value(req.dns_resolver_name)), ("inboundEndpointName", distilled.to_value(req.inbound_endpoint_name))], [], [], [("Location", "location"), ("Retry-After", "retry-after")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => inbound_endpoints_create_or_update_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -834,6 +863,7 @@ pub fn list_dns_forwarding_ruleset_by_resource_group(req: ListDnsForwardingRules
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2025-05-01")? }
     let op = described(distilled.Operation { name: "Dnsresolver.ListDnsForwardingRulesetByResourceGroup", method: "Dnsresolver/ListDnsForwardingRulesetByResourceGroup", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Network/dnsForwardingRulesets")), ("azure.resource_provider.namespace", .Str("Microsoft.Network")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("$$top", distilled.told(req.top)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<DnsForwardingRulesetListResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -893,6 +923,7 @@ pub fn list_dns_forwarding_ruleset_by_virtual_network(req: ListDnsForwardingRule
     let call = distilled.Call { method: http.Method.Post, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2025-05-01")? }
     let op = described(distilled.Operation { name: "Dnsresolver.ListDnsForwardingRulesetByVirtualNetwork", method: "Dnsresolver/ListDnsForwardingRulesetByVirtualNetwork", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Network/virtualNetworks/{virtualNetworkName}/listDnsForwardingRulesets")), ("azure.resource_provider.namespace", .Str("Microsoft.Network")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.virtual_network_name", .Str(req.virtual_network_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("virtualNetworkName", distilled.to_value(req.virtual_network_name)), ("$$top", distilled.told(req.top)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<VirtualNetworkDnsForwardingRulesetListResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -948,6 +979,7 @@ pub fn list_dns_forwarding_rulesets(req: ListDnsForwardingRulesetsRequest) -> Dn
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2025-05-01")? }
     let op = described(distilled.Operation { name: "Dnsresolver.ListDnsForwardingRulesets", method: "Dnsresolver/ListDnsForwardingRulesets", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/providers/Microsoft.Network/dnsForwardingRulesets")), ("azure.resource_provider.namespace", .Str("Microsoft.Network")), ("azure.subscription_id", .Str(req.subscription_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("$$top", distilled.told(req.top)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<DnsForwardingRulesetListResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1005,6 +1037,7 @@ pub fn list_dns_resolver_by_resource_group(req: ListDnsResolverByResourceGroupRe
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2025-05-01")? }
     let op = described(distilled.Operation { name: "Dnsresolver.ListDnsResolverByResourceGroup", method: "Dnsresolver/ListDnsResolverByResourceGroup", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Network/dnsResolvers")), ("azure.resource_provider.namespace", .Str("Microsoft.Network")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("$$top", distilled.told(req.top)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<DnsResolverListResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1064,6 +1097,7 @@ pub fn list_dns_resolver_by_virtual_network(req: ListDnsResolverByVirtualNetwork
     let call = distilled.Call { method: http.Method.Post, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2025-05-01")? }
     let op = described(distilled.Operation { name: "Dnsresolver.ListDnsResolverByVirtualNetwork", method: "Dnsresolver/ListDnsResolverByVirtualNetwork", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Network/virtualNetworks/{virtualNetworkName}/listDnsResolvers")), ("azure.resource_provider.namespace", .Str("Microsoft.Network")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.virtual_network_name", .Str(req.virtual_network_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("virtualNetworkName", distilled.to_value(req.virtual_network_name)), ("$$top", distilled.told(req.top)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<SubResourceListResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1121,6 +1155,7 @@ pub fn list_dns_resolver_domain_list_by_resource_group(req: ListDnsResolverDomai
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2025-05-01")? }
     let op = described(distilled.Operation { name: "Dnsresolver.ListDnsResolverDomainListByResourceGroup", method: "Dnsresolver/ListDnsResolverDomainListByResourceGroup", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Network/dnsResolverDomainLists")), ("azure.resource_provider.namespace", .Str("Microsoft.Network")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("$$top", distilled.told(req.top)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<DnsResolverDomainListListResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1176,6 +1211,7 @@ pub fn list_dns_resolver_domain_lists(req: ListDnsResolverDomainListsRequest) ->
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2025-05-01")? }
     let op = described(distilled.Operation { name: "Dnsresolver.ListDnsResolverDomainLists", method: "Dnsresolver/ListDnsResolverDomainLists", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/providers/Microsoft.Network/dnsResolverDomainLists")), ("azure.resource_provider.namespace", .Str("Microsoft.Network")), ("azure.subscription_id", .Str(req.subscription_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("$$top", distilled.told(req.top)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<DnsResolverDomainListListResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1231,6 +1267,7 @@ pub fn list_dns_resolver_policies(req: ListDnsResolverPoliciesRequest) -> DnsRes
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2025-05-01")? }
     let op = described(distilled.Operation { name: "Dnsresolver.ListDnsResolverPolicies", method: "Dnsresolver/ListDnsResolverPolicies", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/providers/Microsoft.Network/dnsResolverPolicies")), ("azure.resource_provider.namespace", .Str("Microsoft.Network")), ("azure.subscription_id", .Str(req.subscription_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("$$top", distilled.told(req.top)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<DnsResolverPolicyListResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1288,6 +1325,7 @@ pub fn list_dns_resolver_policy_by_resource_group(req: ListDnsResolverPolicyByRe
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2025-05-01")? }
     let op = described(distilled.Operation { name: "Dnsresolver.ListDnsResolverPolicyByResourceGroup", method: "Dnsresolver/ListDnsResolverPolicyByResourceGroup", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Network/dnsResolverPolicies")), ("azure.resource_provider.namespace", .Str("Microsoft.Network")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("$$top", distilled.told(req.top)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<DnsResolverPolicyListResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1344,6 +1382,7 @@ pub fn list_dns_resolver_policy_by_virtual_network(req: ListDnsResolverPolicyByV
     let call = distilled.Call { method: http.Method.Post, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2025-05-01")? }
     let op = described(distilled.Operation { name: "Dnsresolver.ListDnsResolverPolicyByVirtualNetwork", method: "Dnsresolver/ListDnsResolverPolicyByVirtualNetwork", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Network/virtualNetworks/{virtualNetworkName}/listDnsResolverPolicies")), ("azure.resource_provider.namespace", .Str("Microsoft.Network")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.virtual_network_name", .Str(req.virtual_network_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("virtualNetworkName", distilled.to_value(req.virtual_network_name)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<SubResourceListResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1403,6 +1442,7 @@ pub fn list_dns_resolver_policy_virtual_network_links(req: ListDnsResolverPolicy
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2025-05-01")? }
     let op = described(distilled.Operation { name: "Dnsresolver.ListDnsResolverPolicyVirtualNetworkLinks", method: "Dnsresolver/ListDnsResolverPolicyVirtualNetworkLinks", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Network/dnsResolverPolicies/{dnsResolverPolicyName}/virtualNetworkLinks")), ("azure.resource_provider.namespace", .Str("Microsoft.Network")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.dns_resolver_policy_name", .Str(req.dns_resolver_policy_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("dnsResolverPolicyName", distilled.to_value(req.dns_resolver_policy_name)), ("$$top", distilled.told(req.top)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<DnsResolverPolicyVirtualNetworkLinkListResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1458,6 +1498,7 @@ pub fn list_dns_resolvers(req: ListDnsResolversRequest) -> DnsResolverListResult
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2025-05-01")? }
     let op = described(distilled.Operation { name: "Dnsresolver.ListDnsResolvers", method: "Dnsresolver/ListDnsResolvers", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/providers/Microsoft.Network/dnsResolvers")), ("azure.resource_provider.namespace", .Str("Microsoft.Network")), ("azure.subscription_id", .Str(req.subscription_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("$$top", distilled.told(req.top)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<DnsResolverListResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1517,6 +1558,7 @@ pub fn list_dns_security_rules(req: ListDnsSecurityRulesRequest) -> DnsSecurityR
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2025-05-01")? }
     let op = described(distilled.Operation { name: "Dnsresolver.ListDnsSecurityRules", method: "Dnsresolver/ListDnsSecurityRules", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Network/dnsResolverPolicies/{dnsResolverPolicyName}/dnsSecurityRules")), ("azure.resource_provider.namespace", .Str("Microsoft.Network")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.dns_resolver_policy_name", .Str(req.dns_resolver_policy_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("dnsResolverPolicyName", distilled.to_value(req.dns_resolver_policy_name)), ("$$top", distilled.told(req.top)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<DnsSecurityRuleListResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1576,6 +1618,7 @@ pub fn list_forwarding_rules(req: ListForwardingRulesRequest) -> ForwardingRuleL
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2025-05-01")? }
     let op = described(distilled.Operation { name: "Dnsresolver.ListForwardingRules", method: "Dnsresolver/ListForwardingRules", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Network/dnsForwardingRulesets/{dnsForwardingRulesetName}/forwardingRules")), ("azure.resource_provider.namespace", .Str("Microsoft.Network")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.dns_forwarding_ruleset_name", .Str(req.dns_forwarding_ruleset_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("dnsForwardingRulesetName", distilled.to_value(req.dns_forwarding_ruleset_name)), ("$$top", distilled.told(req.top)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<ForwardingRuleListResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1635,6 +1678,7 @@ pub fn list_inbound_endpoints(req: ListInboundEndpointsRequest) -> InboundEndpoi
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2025-05-01")? }
     let op = described(distilled.Operation { name: "Dnsresolver.ListInboundEndpoints", method: "Dnsresolver/ListInboundEndpoints", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Network/dnsResolvers/{dnsResolverName}/inboundEndpoints")), ("azure.resource_provider.namespace", .Str("Microsoft.Network")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.dns_resolver_name", .Str(req.dns_resolver_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("dnsResolverName", distilled.to_value(req.dns_resolver_name)), ("$$top", distilled.told(req.top)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<InboundEndpointListResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1694,6 +1738,7 @@ pub fn list_outbound_endpoints(req: ListOutboundEndpointsRequest) -> OutboundEnd
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2025-05-01")? }
     let op = described(distilled.Operation { name: "Dnsresolver.ListOutboundEndpoints", method: "Dnsresolver/ListOutboundEndpoints", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Network/dnsResolvers/{dnsResolverName}/outboundEndpoints")), ("azure.resource_provider.namespace", .Str("Microsoft.Network")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.dns_resolver_name", .Str(req.dns_resolver_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("dnsResolverName", distilled.to_value(req.dns_resolver_name)), ("$$top", distilled.told(req.top)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<OutboundEndpointListResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1753,6 +1798,7 @@ pub fn list_virtual_network_links(req: ListVirtualNetworkLinksRequest) -> Virtua
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2025-05-01")? }
     let op = described(distilled.Operation { name: "Dnsresolver.ListVirtualNetworkLinks", method: "Dnsresolver/ListVirtualNetworkLinks", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Network/dnsForwardingRulesets/{dnsForwardingRulesetName}/virtualNetworkLinks")), ("azure.resource_provider.namespace", .Str("Microsoft.Network")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.dns_forwarding_ruleset_name", .Str(req.dns_forwarding_ruleset_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("dnsForwardingRulesetName", distilled.to_value(req.dns_forwarding_ruleset_name)), ("$$top", distilled.told(req.top)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<VirtualNetworkLinkListResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1825,6 +1871,7 @@ pub fn outbound_endpoints_create_or_update(req: OutboundEndpointsCreateOrUpdateR
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Dnsresolver.OutboundEndpointsCreateOrUpdate", method: "Dnsresolver/OutboundEndpointsCreateOrUpdate", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Network/dnsResolvers/{dnsResolverName}/outboundEndpoints/{outboundEndpointName}")), ("azure.resource_provider.namespace", .Str("Microsoft.Network")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.dns_resolver_name", .Str(req.dns_resolver_name.clone())), ("azure.outbound_endpoint_name", .Str(req.outbound_endpoint_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("dnsResolverName", distilled.to_value(req.dns_resolver_name)), ("outboundEndpointName", distilled.to_value(req.outbound_endpoint_name))], [], [], [("Location", "location"), ("Retry-After", "retry-after")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => outbound_endpoints_create_or_update_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1860,6 +1907,7 @@ pub fn update_dns_forwarding_ruleset(req: UpdateDnsForwardingRulesetRequest) -> 
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Dnsresolver.UpdateDnsForwardingRuleset", method: "Dnsresolver/UpdateDnsForwardingRuleset", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Network/dnsForwardingRulesets/{dnsForwardingRulesetName}")), ("azure.resource_provider.namespace", .Str("Microsoft.Network")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.dns_forwarding_ruleset_name", .Str(req.dns_forwarding_ruleset_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("dnsForwardingRulesetName", distilled.to_value(req.dns_forwarding_ruleset_name))], [], [], [("Location", "location"), ("Retry-After", "retry-after")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => update_dns_forwarding_ruleset_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1894,6 +1942,7 @@ pub fn update_dns_resolver(req: UpdateDnsResolverRequest) -> UpdateDnsResolverRe
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Dnsresolver.UpdateDnsResolver", method: "Dnsresolver/UpdateDnsResolver", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Network/dnsResolvers/{dnsResolverName}")), ("azure.resource_provider.namespace", .Str("Microsoft.Network")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.dns_resolver_name", .Str(req.dns_resolver_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("dnsResolverName", distilled.to_value(req.dns_resolver_name))], [], [], [("Location", "location"), ("Retry-After", "retry-after")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => update_dns_resolver_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1929,6 +1978,7 @@ pub fn update_dns_resolver_domain_list(req: UpdateDnsResolverDomainListRequest) 
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Dnsresolver.UpdateDnsResolverDomainList", method: "Dnsresolver/UpdateDnsResolverDomainList", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Network/dnsResolverDomainLists/{dnsResolverDomainListName}")), ("azure.resource_provider.namespace", .Str("Microsoft.Network")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.dns_resolver_domain_list_name", .Str(req.dns_resolver_domain_list_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("dnsResolverDomainListName", distilled.to_value(req.dns_resolver_domain_list_name))], [], [], [("Location", "location"), ("Retry-After", "retry-after")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => update_dns_resolver_domain_list_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1963,6 +2013,7 @@ pub fn update_dns_resolver_policy(req: UpdateDnsResolverPolicyRequest) -> Update
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Dnsresolver.UpdateDnsResolverPolicy", method: "Dnsresolver/UpdateDnsResolverPolicy", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Network/dnsResolverPolicies/{dnsResolverPolicyName}")), ("azure.resource_provider.namespace", .Str("Microsoft.Network")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.dns_resolver_policy_name", .Str(req.dns_resolver_policy_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("dnsResolverPolicyName", distilled.to_value(req.dns_resolver_policy_name))], [], [], [("Location", "location"), ("Retry-After", "retry-after")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => update_dns_resolver_policy_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1999,6 +2050,7 @@ pub fn update_dns_resolver_policy_virtual_network_link(req: UpdateDnsResolverPol
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Dnsresolver.UpdateDnsResolverPolicyVirtualNetworkLink", method: "Dnsresolver/UpdateDnsResolverPolicyVirtualNetworkLink", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Network/dnsResolverPolicies/{dnsResolverPolicyName}/virtualNetworkLinks/{dnsResolverPolicyVirtualNetworkLinkName}")), ("azure.resource_provider.namespace", .Str("Microsoft.Network")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.dns_resolver_policy_name", .Str(req.dns_resolver_policy_name.clone())), ("azure.dns_resolver_policy_virtual_network_link_name", .Str(req.dns_resolver_policy_virtual_network_link_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("dnsResolverPolicyName", distilled.to_value(req.dns_resolver_policy_name)), ("dnsResolverPolicyVirtualNetworkLinkName", distilled.to_value(req.dns_resolver_policy_virtual_network_link_name))], [], [], [("Location", "location"), ("Retry-After", "retry-after")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => update_dns_resolver_policy_virtual_network_link_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -2036,6 +2088,7 @@ pub fn update_dns_security_rule(req: UpdateDnsSecurityRuleRequest) -> UpdateDnsS
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Dnsresolver.UpdateDnsSecurityRule", method: "Dnsresolver/UpdateDnsSecurityRule", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Network/dnsResolverPolicies/{dnsResolverPolicyName}/dnsSecurityRules/{dnsSecurityRuleName}")), ("azure.resource_provider.namespace", .Str("Microsoft.Network")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.dns_resolver_policy_name", .Str(req.dns_resolver_policy_name.clone())), ("azure.dns_security_rule_name", .Str(req.dns_security_rule_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("dnsResolverPolicyName", distilled.to_value(req.dns_resolver_policy_name)), ("dnsSecurityRuleName", distilled.to_value(req.dns_security_rule_name))], [], [], [("Location", "location"), ("Retry-After", "retry-after")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => update_dns_security_rule_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -2064,6 +2117,7 @@ pub fn update_forwarding_rule(req: UpdateForwardingRuleRequest) -> UpdateForward
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Dnsresolver.UpdateForwardingRule", method: "Dnsresolver/UpdateForwardingRule", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Network/dnsForwardingRulesets/{dnsForwardingRulesetName}/forwardingRules/{forwardingRuleName}")), ("azure.resource_provider.namespace", .Str("Microsoft.Network")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.dns_forwarding_ruleset_name", .Str(req.dns_forwarding_ruleset_name.clone())), ("azure.forwarding_rule_name", .Str(req.forwarding_rule_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("dnsForwardingRulesetName", distilled.to_value(req.dns_forwarding_ruleset_name)), ("forwardingRuleName", distilled.to_value(req.forwarding_rule_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<UpdateForwardingRuleResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -2100,6 +2154,7 @@ pub fn update_inbound_endpoint(req: UpdateInboundEndpointRequest) -> UpdateInbou
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Dnsresolver.UpdateInboundEndpoint", method: "Dnsresolver/UpdateInboundEndpoint", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Network/dnsResolvers/{dnsResolverName}/inboundEndpoints/{inboundEndpointName}")), ("azure.resource_provider.namespace", .Str("Microsoft.Network")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.dns_resolver_name", .Str(req.dns_resolver_name.clone())), ("azure.inbound_endpoint_name", .Str(req.inbound_endpoint_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("dnsResolverName", distilled.to_value(req.dns_resolver_name)), ("inboundEndpointName", distilled.to_value(req.inbound_endpoint_name))], [], [], [("Location", "location"), ("Retry-After", "retry-after")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => update_inbound_endpoint_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -2136,6 +2191,7 @@ pub fn update_outbound_endpoint(req: UpdateOutboundEndpointRequest) -> UpdateOut
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Dnsresolver.UpdateOutboundEndpoint", method: "Dnsresolver/UpdateOutboundEndpoint", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Network/dnsResolvers/{dnsResolverName}/outboundEndpoints/{outboundEndpointName}")), ("azure.resource_provider.namespace", .Str("Microsoft.Network")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.dns_resolver_name", .Str(req.dns_resolver_name.clone())), ("azure.outbound_endpoint_name", .Str(req.outbound_endpoint_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("dnsResolverName", distilled.to_value(req.dns_resolver_name)), ("outboundEndpointName", distilled.to_value(req.outbound_endpoint_name))], [], [], [("Location", "location"), ("Retry-After", "retry-after")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => update_outbound_endpoint_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -2172,6 +2228,7 @@ pub fn update_virtual_network_link(req: UpdateVirtualNetworkLinkRequest) -> Upda
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Dnsresolver.UpdateVirtualNetworkLink", method: "Dnsresolver/UpdateVirtualNetworkLink", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Network/dnsForwardingRulesets/{dnsForwardingRulesetName}/virtualNetworkLinks/{virtualNetworkLinkName}")), ("azure.resource_provider.namespace", .Str("Microsoft.Network")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.dns_forwarding_ruleset_name", .Str(req.dns_forwarding_ruleset_name.clone())), ("azure.virtual_network_link_name", .Str(req.virtual_network_link_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("dnsForwardingRulesetName", distilled.to_value(req.dns_forwarding_ruleset_name)), ("virtualNetworkLinkName", distilled.to_value(req.virtual_network_link_name))], [], [], [("Location", "location"), ("Retry-After", "retry-after")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => update_virtual_network_link_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -2208,6 +2265,7 @@ pub fn virtual_network_links_create_or_update(req: VirtualNetworkLinksCreateOrUp
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Dnsresolver.VirtualNetworkLinksCreateOrUpdate", method: "Dnsresolver/VirtualNetworkLinksCreateOrUpdate", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Network/dnsForwardingRulesets/{dnsForwardingRulesetName}/virtualNetworkLinks/{virtualNetworkLinkName}")), ("azure.resource_provider.namespace", .Str("Microsoft.Network")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.dns_forwarding_ruleset_name", .Str(req.dns_forwarding_ruleset_name.clone())), ("azure.virtual_network_link_name", .Str(req.virtual_network_link_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("dnsForwardingRulesetName", distilled.to_value(req.dns_forwarding_ruleset_name)), ("virtualNetworkLinkName", distilled.to_value(req.virtual_network_link_name))], [], [], [("Location", "location"), ("Retry-After", "retry-after")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => virtual_network_links_create_or_update_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)

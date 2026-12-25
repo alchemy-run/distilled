@@ -36,6 +36,7 @@ pub fn cancel_task(req: CancelTaskInput) -> CancelTaskOutput
     target.push("/cancel")
     let call = distilled.Call { method: http.Method.Post, target, accept: "" }
     let op = described(distilled.Operation { name: "SnowDeviceManagement.CancelTask", method: "SnowDeviceManagement/CancelTask", system: "aws-api", attributes: [("url.template", .Str("/task/{taskId}/cancel"))] })
+    if distilled.Telemetry.verbose() { op.tell([("taskId", distilled.to_value(req.task_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cancel_task_match(f) }, { res, mode => distilled.json_body<CancelTaskOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -85,6 +86,7 @@ pub fn create_task(req: CreateTaskInput) -> CreateTaskOutput
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "SnowDeviceManagement.CreateTask", method: "SnowDeviceManagement/CreateTask", system: "aws-api", attributes: [("url.template", .Str("/task"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_task_match(f) }, { res, mode => distilled.json_body<CreateTaskOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -125,6 +127,7 @@ pub fn describe_device(req: DescribeDeviceInput) -> DescribeDeviceOutput
     target.push("/describe")
     let call = distilled.Call { method: http.Method.Post, target, accept: "" }
     let op = described(distilled.Operation { name: "SnowDeviceManagement.DescribeDevice", method: "SnowDeviceManagement/DescribeDevice", system: "aws-api", attributes: [("url.template", .Str("/managed-device/{managedDeviceId}/describe"))] })
+    if distilled.Telemetry.verbose() { op.tell([("managedDeviceId", distilled.to_value(req.managed_device_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_device_match(f) }, { res, mode => distilled.json_body<DescribeDeviceOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -171,6 +174,7 @@ pub fn describe_device_ec2_instances(req: DescribeDeviceEc2Input) -> DescribeDev
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "SnowDeviceManagement.DescribeDeviceEc2Instances", method: "SnowDeviceManagement/DescribeDeviceEc2Instances", system: "aws-api", attributes: [("url.template", .Str("/managed-device/{managedDeviceId}/resources/ec2/describe"))] })
+    if distilled.Telemetry.verbose() { op.tell([("managedDeviceId", distilled.to_value(req.managed_device_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_device_ec2_instances_match(f) }, { res, mode => distilled.json_body<DescribeDeviceEc2Output>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -210,6 +214,7 @@ pub fn describe_execution(req: DescribeExecutionInput) -> DescribeExecutionOutpu
     distilled.push_label(mut target, "managedDeviceId", req.managed_device_id)?
     let call = distilled.Call { method: http.Method.Post, target, accept: "" }
     let op = described(distilled.Operation { name: "SnowDeviceManagement.DescribeExecution", method: "SnowDeviceManagement/DescribeExecution", system: "aws-api", attributes: [("url.template", .Str("/task/{taskId}/execution/{managedDeviceId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("taskId", distilled.to_value(req.task_id)), ("managedDeviceId", distilled.to_value(req.managed_device_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_execution_match(f) }, { res, mode => distilled.json_body<DescribeExecutionOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -247,6 +252,7 @@ pub fn describe_task(req: DescribeTaskInput) -> DescribeTaskOutput
     distilled.push_label(mut target, "taskId", req.task_id)?
     let call = distilled.Call { method: http.Method.Post, target, accept: "" }
     let op = described(distilled.Operation { name: "SnowDeviceManagement.DescribeTask", method: "SnowDeviceManagement/DescribeTask", system: "aws-api", attributes: [("url.template", .Str("/task/{taskId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("taskId", distilled.to_value(req.task_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_task_match(f) }, { res, mode => distilled.json_body<DescribeTaskOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -295,6 +301,7 @@ pub fn list_device_resources(req: ListDeviceResourcesInput) -> ListDeviceResourc
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "SnowDeviceManagement.ListDeviceResources", method: "SnowDeviceManagement/ListDeviceResources", system: "aws-api", attributes: [("url.template", .Str("/managed-device/{managedDeviceId}/resources"))] })
+    if distilled.Telemetry.verbose() { op.tell([("managedDeviceId", distilled.to_value(req.managed_device_id)), ("type", distilled.told(req.r#type)), ("maxResults", distilled.told(req.max_results)), ("nextToken", distilled.told(req.next_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_device_resources_match(f) }, { res, mode => distilled.json_body<ListDeviceResourcesOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -374,6 +381,7 @@ pub fn list_devices(req: ListDevicesInput) -> ListDevicesOutput
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "SnowDeviceManagement.ListDevices", method: "SnowDeviceManagement/ListDevices", system: "aws-api", attributes: [("url.template", .Str("/managed-devices"))] })
+    if distilled.Telemetry.verbose() { op.tell([("jobId", distilled.told(req.job_id)), ("maxResults", distilled.told(req.max_results)), ("nextToken", distilled.told(req.next_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_devices_match(f) }, { res, mode => distilled.json_body<ListDevicesOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -453,6 +461,7 @@ pub fn list_executions(req: ListExecutionsInput) -> ListExecutionsOutput
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "SnowDeviceManagement.ListExecutions", method: "SnowDeviceManagement/ListExecutions", system: "aws-api", attributes: [("url.template", .Str("/executions"))] })
+    if distilled.Telemetry.verbose() { op.tell([("taskId", distilled.to_value(req.task_id)), ("state", distilled.told(req.state)), ("maxResults", distilled.told(req.max_results)), ("nextToken", distilled.told(req.next_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_executions_match(f) }, { res, mode => distilled.json_body<ListExecutionsOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -520,6 +529,7 @@ pub fn list_tags_for_resource(req: ListTagsForResourceInput) -> ListTagsForResou
     distilled.push_label(mut target, "resourceArn", req.resource_arn)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "SnowDeviceManagement.ListTagsForResource", method: "SnowDeviceManagement/ListTagsForResource", system: "aws-api", attributes: [("url.template", .Str("/tags/{resourceArn}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("resourceArn", distilled.to_value(req.resource_arn))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_tags_for_resource_match(f) }, { res, mode => distilled.json_body<ListTagsForResourceOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -561,6 +571,7 @@ pub fn list_tasks(req: ListTasksInput) -> ListTasksOutput
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "SnowDeviceManagement.ListTasks", method: "SnowDeviceManagement/ListTasks", system: "aws-api", attributes: [("url.template", .Str("/tasks"))] })
+    if distilled.Telemetry.verbose() { op.tell([("state", distilled.told(req.state)), ("maxResults", distilled.told(req.max_results)), ("nextToken", distilled.told(req.next_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_tasks_match(f) }, { res, mode => distilled.json_body<ListTasksOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -633,6 +644,7 @@ pub fn tag_resource(req: TagResourceInput) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "SnowDeviceManagement.TagResource", method: "SnowDeviceManagement/TagResource", system: "aws-api", attributes: [("url.template", .Str("/tags/{resourceArn}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("resourceArn", distilled.to_value(req.resource_arn))], [], [], []) }
     match move distilled.execute(op, to, call, { f => tag_resource_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -665,6 +677,7 @@ pub fn untag_resource(req: UntagResourceInput) -> ()
     for item in req.tag_keys { distilled.push_query(mut target, "tagKeys", item) }
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "SnowDeviceManagement.UntagResource", method: "SnowDeviceManagement/UntagResource", system: "aws-api", attributes: [("url.template", .Str("/tags/{resourceArn}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("resourceArn", distilled.to_value(req.resource_arn)), ("tagKeys", distilled.to_value(req.tag_keys))], [], [], []) }
     match move distilled.execute(op, to, call, { f => untag_resource_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

@@ -43,6 +43,7 @@ pub fn create_accounts_containers(req: CreateAccountsContainersRequest) -> Conta
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Tagmanager.CreateAccountsContainers", method: "tagmanager/CreateAccountsContainers", system: "gcp-api", attributes: [("gcp.client.service", .Str("tagmanager")), ("url.template", .Str("tagmanager/v1/accounts/{accountId}/containers")), ("gcp.account_id", .Str(req.account_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("accountId", distilled.to_value(req.account_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_accounts_containers_match(f) }, { res, mode => distilled.json_body<Container>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -93,6 +94,7 @@ pub fn create_accounts_containers_environments(req: CreateAccountsContainersEnvi
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Tagmanager.CreateAccountsContainersEnvironments", method: "tagmanager/CreateAccountsContainersEnvironments", system: "gcp-api", attributes: [("gcp.client.service", .Str("tagmanager")), ("url.template", .Str("tagmanager/v1/accounts/{accountId}/containers/{containerId}/environments")), ("gcp.account_id", .Str(req.account_id.clone())), ("gcp.container_id", .Str(req.container_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("accountId", distilled.to_value(req.account_id)), ("containerId", distilled.to_value(req.container_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_accounts_containers_environments_match(f) }, { res, mode => distilled.json_body<Environment>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -136,6 +138,7 @@ pub fn create_accounts_containers_folders(req: CreateAccountsContainersFoldersRe
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Tagmanager.CreateAccountsContainersFolders", method: "tagmanager/CreateAccountsContainersFolders", system: "gcp-api", attributes: [("gcp.client.service", .Str("tagmanager")), ("url.template", .Str("tagmanager/v1/accounts/{accountId}/containers/{containerId}/folders")), ("gcp.account_id", .Str(req.account_id.clone())), ("gcp.container_id", .Str(req.container_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("accountId", distilled.to_value(req.account_id)), ("containerId", distilled.to_value(req.container_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_accounts_containers_folders_match(f) }, { res, mode => distilled.json_body<Folder>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -193,6 +196,7 @@ pub fn create_accounts_containers_tags(req: CreateAccountsContainersTagsRequest)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Tagmanager.CreateAccountsContainersTags", method: "tagmanager/CreateAccountsContainersTags", system: "gcp-api", attributes: [("gcp.client.service", .Str("tagmanager")), ("url.template", .Str("tagmanager/v1/accounts/{accountId}/containers/{containerId}/tags")), ("gcp.account_id", .Str(req.account_id.clone())), ("gcp.container_id", .Str(req.container_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("accountId", distilled.to_value(req.account_id)), ("containerId", distilled.to_value(req.container_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_accounts_containers_tags_match(f) }, { res, mode => distilled.json_body<Tag>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -259,6 +263,7 @@ pub fn create_accounts_containers_triggers(req: CreateAccountsContainersTriggers
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Tagmanager.CreateAccountsContainersTriggers", method: "tagmanager/CreateAccountsContainersTriggers", system: "gcp-api", attributes: [("gcp.client.service", .Str("tagmanager")), ("url.template", .Str("tagmanager/v1/accounts/{accountId}/containers/{containerId}/triggers")), ("gcp.account_id", .Str(req.account_id.clone())), ("gcp.container_id", .Str(req.container_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("accountId", distilled.to_value(req.account_id)), ("containerId", distilled.to_value(req.container_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_accounts_containers_triggers_match(f) }, { res, mode => distilled.json_body<Trigger>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -310,6 +315,7 @@ pub fn create_accounts_containers_variables(req: CreateAccountsContainersVariabl
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Tagmanager.CreateAccountsContainersVariables", method: "tagmanager/CreateAccountsContainersVariables", system: "gcp-api", attributes: [("gcp.client.service", .Str("tagmanager")), ("url.template", .Str("tagmanager/v1/accounts/{accountId}/containers/{containerId}/variables")), ("gcp.account_id", .Str(req.account_id.clone())), ("gcp.container_id", .Str(req.container_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("accountId", distilled.to_value(req.account_id)), ("containerId", distilled.to_value(req.container_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_accounts_containers_variables_match(f) }, { res, mode => distilled.json_body<Variable>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -353,6 +359,7 @@ pub fn create_accounts_containers_versions(req: CreateAccountsContainersVersions
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Tagmanager.CreateAccountsContainersVersions", method: "tagmanager/CreateAccountsContainersVersions", system: "gcp-api", attributes: [("gcp.client.service", .Str("tagmanager")), ("url.template", .Str("tagmanager/v1/accounts/{accountId}/containers/{containerId}/versions")), ("gcp.account_id", .Str(req.account_id.clone())), ("gcp.container_id", .Str(req.container_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("accountId", distilled.to_value(req.account_id)), ("containerId", distilled.to_value(req.container_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_accounts_containers_versions_match(f) }, { res, mode => distilled.json_body<CreateContainerVersionResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -395,6 +402,7 @@ pub fn create_accounts_permissions(req: CreateAccountsPermissionsRequest) -> Use
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Tagmanager.CreateAccountsPermissions", method: "tagmanager/CreateAccountsPermissions", system: "gcp-api", attributes: [("gcp.client.service", .Str("tagmanager")), ("url.template", .Str("tagmanager/v1/accounts/{accountId}/permissions")), ("gcp.account_id", .Str(req.account_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("accountId", distilled.to_value(req.account_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_accounts_permissions_match(f) }, { res, mode => distilled.json_body<UserAccess>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -429,6 +437,7 @@ pub fn delete_accounts_containers(req: DeleteAccountsContainersRequest) -> ()
     }
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Tagmanager.DeleteAccountsContainers", method: "tagmanager/DeleteAccountsContainers", system: "gcp-api", attributes: [("gcp.client.service", .Str("tagmanager")), ("url.template", .Str("tagmanager/v1/accounts/{accountId}/containers/{containerId}")), ("gcp.account_id", .Str(req.account_id.clone())), ("gcp.container_id", .Str(req.container_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("accountId", distilled.to_value(req.account_id)), ("containerId", distilled.to_value(req.container_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_accounts_containers_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -465,6 +474,7 @@ pub fn delete_accounts_containers_environments(req: DeleteAccountsContainersEnvi
     }
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Tagmanager.DeleteAccountsContainersEnvironments", method: "tagmanager/DeleteAccountsContainersEnvironments", system: "gcp-api", attributes: [("gcp.client.service", .Str("tagmanager")), ("url.template", .Str("tagmanager/v1/accounts/{accountId}/containers/{containerId}/environments/{environmentId}")), ("gcp.container_id", .Str(req.container_id.clone())), ("gcp.account_id", .Str(req.account_id.clone())), ("gcp.environment_id", .Str(req.environment_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("containerId", distilled.to_value(req.container_id)), ("accountId", distilled.to_value(req.account_id)), ("environmentId", distilled.to_value(req.environment_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_accounts_containers_environments_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -501,6 +511,7 @@ pub fn delete_accounts_containers_folders(req: DeleteAccountsContainersFoldersRe
     }
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Tagmanager.DeleteAccountsContainersFolders", method: "tagmanager/DeleteAccountsContainersFolders", system: "gcp-api", attributes: [("gcp.client.service", .Str("tagmanager")), ("url.template", .Str("tagmanager/v1/accounts/{accountId}/containers/{containerId}/folders/{folderId}")), ("gcp.account_id", .Str(req.account_id.clone())), ("gcp.container_id", .Str(req.container_id.clone())), ("gcp.folder_id", .Str(req.folder_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("accountId", distilled.to_value(req.account_id)), ("containerId", distilled.to_value(req.container_id)), ("folderId", distilled.to_value(req.folder_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_accounts_containers_folders_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -537,6 +548,7 @@ pub fn delete_accounts_containers_tags(req: DeleteAccountsContainersTagsRequest)
     }
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Tagmanager.DeleteAccountsContainersTags", method: "tagmanager/DeleteAccountsContainersTags", system: "gcp-api", attributes: [("gcp.client.service", .Str("tagmanager")), ("url.template", .Str("tagmanager/v1/accounts/{accountId}/containers/{containerId}/tags/{tagId}")), ("gcp.container_id", .Str(req.container_id.clone())), ("gcp.tag_id", .Str(req.tag_id.clone())), ("gcp.account_id", .Str(req.account_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("containerId", distilled.to_value(req.container_id)), ("tagId", distilled.to_value(req.tag_id)), ("accountId", distilled.to_value(req.account_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_accounts_containers_tags_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -573,6 +585,7 @@ pub fn delete_accounts_containers_triggers(req: DeleteAccountsContainersTriggers
     }
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Tagmanager.DeleteAccountsContainersTriggers", method: "tagmanager/DeleteAccountsContainersTriggers", system: "gcp-api", attributes: [("gcp.client.service", .Str("tagmanager")), ("url.template", .Str("tagmanager/v1/accounts/{accountId}/containers/{containerId}/triggers/{triggerId}")), ("gcp.account_id", .Str(req.account_id.clone())), ("gcp.container_id", .Str(req.container_id.clone())), ("gcp.trigger_id", .Str(req.trigger_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("accountId", distilled.to_value(req.account_id)), ("containerId", distilled.to_value(req.container_id)), ("triggerId", distilled.to_value(req.trigger_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_accounts_containers_triggers_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -609,6 +622,7 @@ pub fn delete_accounts_containers_variables(req: DeleteAccountsContainersVariabl
     }
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Tagmanager.DeleteAccountsContainersVariables", method: "tagmanager/DeleteAccountsContainersVariables", system: "gcp-api", attributes: [("gcp.client.service", .Str("tagmanager")), ("url.template", .Str("tagmanager/v1/accounts/{accountId}/containers/{containerId}/variables/{variableId}")), ("gcp.account_id", .Str(req.account_id.clone())), ("gcp.container_id", .Str(req.container_id.clone())), ("gcp.variable_id", .Str(req.variable_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("accountId", distilled.to_value(req.account_id)), ("containerId", distilled.to_value(req.container_id)), ("variableId", distilled.to_value(req.variable_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_accounts_containers_variables_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -645,6 +659,7 @@ pub fn delete_accounts_containers_versions(req: DeleteAccountsContainersVersions
     }
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Tagmanager.DeleteAccountsContainersVersions", method: "tagmanager/DeleteAccountsContainersVersions", system: "gcp-api", attributes: [("gcp.client.service", .Str("tagmanager")), ("url.template", .Str("tagmanager/v1/accounts/{accountId}/containers/{containerId}/versions/{containerVersionId}")), ("gcp.container_version_id", .Str(req.container_version_id.clone())), ("gcp.account_id", .Str(req.account_id.clone())), ("gcp.container_id", .Str(req.container_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("containerVersionId", distilled.to_value(req.container_version_id)), ("accountId", distilled.to_value(req.account_id)), ("containerId", distilled.to_value(req.container_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_accounts_containers_versions_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -679,6 +694,7 @@ pub fn delete_accounts_permissions(req: DeleteAccountsPermissionsRequest) -> ()
     }
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Tagmanager.DeleteAccountsPermissions", method: "tagmanager/DeleteAccountsPermissions", system: "gcp-api", attributes: [("gcp.client.service", .Str("tagmanager")), ("url.template", .Str("tagmanager/v1/accounts/{accountId}/permissions/{permissionId}")), ("gcp.account_id", .Str(req.account_id.clone())), ("gcp.permission_id", .Str(req.permission_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("accountId", distilled.to_value(req.account_id)), ("permissionId", distilled.to_value(req.permission_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_accounts_permissions_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -709,6 +725,7 @@ pub fn get_accounts(req: GetAccountsRequest) -> Account
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Tagmanager.GetAccounts", method: "tagmanager/GetAccounts", system: "gcp-api", attributes: [("gcp.client.service", .Str("tagmanager")), ("url.template", .Str("tagmanager/v1/accounts/{accountId}")), ("gcp.account_id", .Str(req.account_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("accountId", distilled.to_value(req.account_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_accounts_match(f) }, { res, mode => distilled.json_body<Account>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -739,6 +756,7 @@ pub fn get_accounts_containers(req: GetAccountsContainersRequest) -> Container
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Tagmanager.GetAccountsContainers", method: "tagmanager/GetAccountsContainers", system: "gcp-api", attributes: [("gcp.client.service", .Str("tagmanager")), ("url.template", .Str("tagmanager/v1/accounts/{accountId}/containers/{containerId}")), ("gcp.container_id", .Str(req.container_id.clone())), ("gcp.account_id", .Str(req.account_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("containerId", distilled.to_value(req.container_id)), ("accountId", distilled.to_value(req.account_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_accounts_containers_match(f) }, { res, mode => distilled.json_body<Container>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -771,6 +789,7 @@ pub fn get_accounts_containers_environments(req: GetAccountsContainersEnvironmen
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Tagmanager.GetAccountsContainersEnvironments", method: "tagmanager/GetAccountsContainersEnvironments", system: "gcp-api", attributes: [("gcp.client.service", .Str("tagmanager")), ("url.template", .Str("tagmanager/v1/accounts/{accountId}/containers/{containerId}/environments/{environmentId}")), ("gcp.environment_id", .Str(req.environment_id.clone())), ("gcp.account_id", .Str(req.account_id.clone())), ("gcp.container_id", .Str(req.container_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("environmentId", distilled.to_value(req.environment_id)), ("accountId", distilled.to_value(req.account_id)), ("containerId", distilled.to_value(req.container_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_accounts_containers_environments_match(f) }, { res, mode => distilled.json_body<Environment>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -803,6 +822,7 @@ pub fn get_accounts_containers_folders(req: GetAccountsContainersFoldersRequest)
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Tagmanager.GetAccountsContainersFolders", method: "tagmanager/GetAccountsContainersFolders", system: "gcp-api", attributes: [("gcp.client.service", .Str("tagmanager")), ("url.template", .Str("tagmanager/v1/accounts/{accountId}/containers/{containerId}/folders/{folderId}")), ("gcp.folder_id", .Str(req.folder_id.clone())), ("gcp.account_id", .Str(req.account_id.clone())), ("gcp.container_id", .Str(req.container_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("folderId", distilled.to_value(req.folder_id)), ("accountId", distilled.to_value(req.account_id)), ("containerId", distilled.to_value(req.container_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_accounts_containers_folders_match(f) }, { res, mode => distilled.json_body<Folder>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -835,6 +855,7 @@ pub fn get_accounts_containers_tags(req: GetAccountsContainersTagsRequest) -> Ta
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Tagmanager.GetAccountsContainersTags", method: "tagmanager/GetAccountsContainersTags", system: "gcp-api", attributes: [("gcp.client.service", .Str("tagmanager")), ("url.template", .Str("tagmanager/v1/accounts/{accountId}/containers/{containerId}/tags/{tagId}")), ("gcp.container_id", .Str(req.container_id.clone())), ("gcp.account_id", .Str(req.account_id.clone())), ("gcp.tag_id", .Str(req.tag_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("containerId", distilled.to_value(req.container_id)), ("accountId", distilled.to_value(req.account_id)), ("tagId", distilled.to_value(req.tag_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_accounts_containers_tags_match(f) }, { res, mode => distilled.json_body<Tag>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -867,6 +888,7 @@ pub fn get_accounts_containers_triggers(req: GetAccountsContainersTriggersReques
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Tagmanager.GetAccountsContainersTriggers", method: "tagmanager/GetAccountsContainersTriggers", system: "gcp-api", attributes: [("gcp.client.service", .Str("tagmanager")), ("url.template", .Str("tagmanager/v1/accounts/{accountId}/containers/{containerId}/triggers/{triggerId}")), ("gcp.trigger_id", .Str(req.trigger_id.clone())), ("gcp.container_id", .Str(req.container_id.clone())), ("gcp.account_id", .Str(req.account_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("triggerId", distilled.to_value(req.trigger_id)), ("containerId", distilled.to_value(req.container_id)), ("accountId", distilled.to_value(req.account_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_accounts_containers_triggers_match(f) }, { res, mode => distilled.json_body<Trigger>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -899,6 +921,7 @@ pub fn get_accounts_containers_variables(req: GetAccountsContainersVariablesRequ
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Tagmanager.GetAccountsContainersVariables", method: "tagmanager/GetAccountsContainersVariables", system: "gcp-api", attributes: [("gcp.client.service", .Str("tagmanager")), ("url.template", .Str("tagmanager/v1/accounts/{accountId}/containers/{containerId}/variables/{variableId}")), ("gcp.variable_id", .Str(req.variable_id.clone())), ("gcp.container_id", .Str(req.container_id.clone())), ("gcp.account_id", .Str(req.account_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("variableId", distilled.to_value(req.variable_id)), ("containerId", distilled.to_value(req.container_id)), ("accountId", distilled.to_value(req.account_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_accounts_containers_variables_match(f) }, { res, mode => distilled.json_body<Variable>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -931,6 +954,7 @@ pub fn get_accounts_containers_versions(req: GetAccountsContainersVersionsReques
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Tagmanager.GetAccountsContainersVersions", method: "tagmanager/GetAccountsContainersVersions", system: "gcp-api", attributes: [("gcp.client.service", .Str("tagmanager")), ("url.template", .Str("tagmanager/v1/accounts/{accountId}/containers/{containerId}/versions/{containerVersionId}")), ("gcp.container_version_id", .Str(req.container_version_id.clone())), ("gcp.account_id", .Str(req.account_id.clone())), ("gcp.container_id", .Str(req.container_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("containerVersionId", distilled.to_value(req.container_version_id)), ("accountId", distilled.to_value(req.account_id)), ("containerId", distilled.to_value(req.container_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_accounts_containers_versions_match(f) }, { res, mode => distilled.json_body<ContainerVersion>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -961,6 +985,7 @@ pub fn get_accounts_permissions(req: GetAccountsPermissionsRequest) -> UserAcces
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Tagmanager.GetAccountsPermissions", method: "tagmanager/GetAccountsPermissions", system: "gcp-api", attributes: [("gcp.client.service", .Str("tagmanager")), ("url.template", .Str("tagmanager/v1/accounts/{accountId}/permissions/{permissionId}")), ("gcp.permission_id", .Str(req.permission_id.clone())), ("gcp.account_id", .Str(req.account_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("permissionId", distilled.to_value(req.permission_id)), ("accountId", distilled.to_value(req.account_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_accounts_permissions_match(f) }, { res, mode => distilled.json_body<UserAccess>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -988,6 +1013,7 @@ pub fn list_accounts(req: ListAccountsRequest) -> ListAccountsResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Tagmanager.ListAccounts", method: "tagmanager/ListAccounts", system: "gcp-api", attributes: [("gcp.client.service", .Str("tagmanager")), ("url.template", .Str("tagmanager/v1/accounts"))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_accounts_match(f) }, { res, mode => distilled.json_body<ListAccountsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1017,6 +1043,7 @@ pub fn list_accounts_containers(req: ListAccountsContainersRequest) -> ListConta
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Tagmanager.ListAccountsContainers", method: "tagmanager/ListAccountsContainers", system: "gcp-api", attributes: [("gcp.client.service", .Str("tagmanager")), ("url.template", .Str("tagmanager/v1/accounts/{accountId}/containers")), ("gcp.account_id", .Str(req.account_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("accountId", distilled.to_value(req.account_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_accounts_containers_match(f) }, { res, mode => distilled.json_body<ListContainersResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1048,6 +1075,7 @@ pub fn list_accounts_containers_environments(req: ListAccountsContainersEnvironm
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Tagmanager.ListAccountsContainersEnvironments", method: "tagmanager/ListAccountsContainersEnvironments", system: "gcp-api", attributes: [("gcp.client.service", .Str("tagmanager")), ("url.template", .Str("tagmanager/v1/accounts/{accountId}/containers/{containerId}/environments")), ("gcp.account_id", .Str(req.account_id.clone())), ("gcp.container_id", .Str(req.container_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("accountId", distilled.to_value(req.account_id)), ("containerId", distilled.to_value(req.container_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_accounts_containers_environments_match(f) }, { res, mode => distilled.json_body<ListEnvironmentsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1079,6 +1107,7 @@ pub fn list_accounts_containers_folders(req: ListAccountsContainersFoldersReques
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Tagmanager.ListAccountsContainersFolders", method: "tagmanager/ListAccountsContainersFolders", system: "gcp-api", attributes: [("gcp.client.service", .Str("tagmanager")), ("url.template", .Str("tagmanager/v1/accounts/{accountId}/containers/{containerId}/folders")), ("gcp.account_id", .Str(req.account_id.clone())), ("gcp.container_id", .Str(req.container_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("accountId", distilled.to_value(req.account_id)), ("containerId", distilled.to_value(req.container_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_accounts_containers_folders_match(f) }, { res, mode => distilled.json_body<ListFoldersResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1112,6 +1141,7 @@ pub fn list_accounts_containers_folders_entities(req: ListAccountsContainersFold
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Tagmanager.ListAccountsContainersFoldersEntities", method: "tagmanager/ListAccountsContainersFoldersEntities", system: "gcp-api", attributes: [("gcp.client.service", .Str("tagmanager")), ("url.template", .Str("tagmanager/v1/accounts/{accountId}/containers/{containerId}/folders/{folderId}/entities")), ("gcp.folder_id", .Str(req.folder_id.clone())), ("gcp.container_id", .Str(req.container_id.clone())), ("gcp.account_id", .Str(req.account_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("folderId", distilled.to_value(req.folder_id)), ("containerId", distilled.to_value(req.container_id)), ("accountId", distilled.to_value(req.account_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_accounts_containers_folders_entities_match(f) }, { res, mode => distilled.json_body<FolderEntities>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1143,6 +1173,7 @@ pub fn list_accounts_containers_tags(req: ListAccountsContainersTagsRequest) -> 
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Tagmanager.ListAccountsContainersTags", method: "tagmanager/ListAccountsContainersTags", system: "gcp-api", attributes: [("gcp.client.service", .Str("tagmanager")), ("url.template", .Str("tagmanager/v1/accounts/{accountId}/containers/{containerId}/tags")), ("gcp.container_id", .Str(req.container_id.clone())), ("gcp.account_id", .Str(req.account_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("containerId", distilled.to_value(req.container_id)), ("accountId", distilled.to_value(req.account_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_accounts_containers_tags_match(f) }, { res, mode => distilled.json_body<ListTagsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1174,6 +1205,7 @@ pub fn list_accounts_containers_triggers(req: ListAccountsContainersTriggersRequ
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Tagmanager.ListAccountsContainersTriggers", method: "tagmanager/ListAccountsContainersTriggers", system: "gcp-api", attributes: [("gcp.client.service", .Str("tagmanager")), ("url.template", .Str("tagmanager/v1/accounts/{accountId}/containers/{containerId}/triggers")), ("gcp.container_id", .Str(req.container_id.clone())), ("gcp.account_id", .Str(req.account_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("containerId", distilled.to_value(req.container_id)), ("accountId", distilled.to_value(req.account_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_accounts_containers_triggers_match(f) }, { res, mode => distilled.json_body<ListTriggersResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1205,6 +1237,7 @@ pub fn list_accounts_containers_variables(req: ListAccountsContainersVariablesRe
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Tagmanager.ListAccountsContainersVariables", method: "tagmanager/ListAccountsContainersVariables", system: "gcp-api", attributes: [("gcp.client.service", .Str("tagmanager")), ("url.template", .Str("tagmanager/v1/accounts/{accountId}/containers/{containerId}/variables")), ("gcp.account_id", .Str(req.account_id.clone())), ("gcp.container_id", .Str(req.container_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("accountId", distilled.to_value(req.account_id)), ("containerId", distilled.to_value(req.container_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_accounts_containers_variables_match(f) }, { res, mode => distilled.json_body<ListVariablesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1242,6 +1275,7 @@ pub fn list_accounts_containers_versions(req: ListAccountsContainersVersionsRequ
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Tagmanager.ListAccountsContainersVersions", method: "tagmanager/ListAccountsContainersVersions", system: "gcp-api", attributes: [("gcp.client.service", .Str("tagmanager")), ("url.template", .Str("tagmanager/v1/accounts/{accountId}/containers/{containerId}/versions")), ("gcp.account_id", .Str(req.account_id.clone())), ("gcp.container_id", .Str(req.container_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("accountId", distilled.to_value(req.account_id)), ("includeDeleted", distilled.told(req.include_deleted)), ("headers", distilled.told(req.headers)), ("containerId", distilled.to_value(req.container_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_accounts_containers_versions_match(f) }, { res, mode => distilled.json_body<ListContainerVersionsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1272,6 +1306,7 @@ pub fn list_accounts_permissions(req: ListAccountsPermissionsRequest) -> ListAcc
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Tagmanager.ListAccountsPermissions", method: "tagmanager/ListAccountsPermissions", system: "gcp-api", attributes: [("gcp.client.service", .Str("tagmanager")), ("url.template", .Str("tagmanager/v1/accounts/{accountId}/permissions")), ("gcp.account_id", .Str(req.account_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("accountId", distilled.to_value(req.account_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_accounts_permissions_match(f) }, { res, mode => distilled.json_body<ListAccountUsersResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1310,6 +1345,7 @@ pub fn publish_accounts_containers_versions(req: PublishAccountsContainersVersio
     }
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Tagmanager.PublishAccountsContainersVersions", method: "tagmanager/PublishAccountsContainersVersions", system: "gcp-api", attributes: [("gcp.client.service", .Str("tagmanager")), ("url.template", .Str("tagmanager/v1/accounts/{accountId}/containers/{containerId}/versions/{containerVersionId}/publish")), ("gcp.container_version_id", .Str(req.container_version_id.clone())), ("gcp.account_id", .Str(req.account_id.clone())), ("gcp.container_id", .Str(req.container_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("containerVersionId", distilled.to_value(req.container_version_id)), ("fingerprint", distilled.told(req.fingerprint)), ("accountId", distilled.to_value(req.account_id)), ("containerId", distilled.to_value(req.container_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => publish_accounts_containers_versions_match(f) }, { res, mode => distilled.json_body<PublishContainerVersionResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1349,6 +1385,7 @@ pub fn restore_accounts_containers_versions(req: RestoreAccountsContainersVersio
     }
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Tagmanager.RestoreAccountsContainersVersions", method: "tagmanager/RestoreAccountsContainersVersions", system: "gcp-api", attributes: [("gcp.client.service", .Str("tagmanager")), ("url.template", .Str("tagmanager/v1/accounts/{accountId}/containers/{containerId}/versions/{containerVersionId}/restore")), ("gcp.account_id", .Str(req.account_id.clone())), ("gcp.container_version_id", .Str(req.container_version_id.clone())), ("gcp.container_id", .Str(req.container_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("accountId", distilled.to_value(req.account_id)), ("containerVersionId", distilled.to_value(req.container_version_id)), ("containerId", distilled.to_value(req.container_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => restore_accounts_containers_versions_match(f) }, { res, mode => distilled.json_body<ContainerVersion>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1386,6 +1423,7 @@ pub fn undelete_accounts_containers_versions(req: UndeleteAccountsContainersVers
     }
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Tagmanager.UndeleteAccountsContainersVersions", method: "tagmanager/UndeleteAccountsContainersVersions", system: "gcp-api", attributes: [("gcp.client.service", .Str("tagmanager")), ("url.template", .Str("tagmanager/v1/accounts/{accountId}/containers/{containerId}/versions/{containerVersionId}/undelete")), ("gcp.container_id", .Str(req.container_id.clone())), ("gcp.account_id", .Str(req.account_id.clone())), ("gcp.container_version_id", .Str(req.container_version_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("containerId", distilled.to_value(req.container_id)), ("accountId", distilled.to_value(req.account_id)), ("containerVersionId", distilled.to_value(req.container_version_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => undelete_accounts_containers_versions_match(f) }, { res, mode => distilled.json_body<ContainerVersion>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1428,6 +1466,7 @@ pub fn update_accounts(req: UpdateAccountsRequest) -> Account
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Tagmanager.UpdateAccounts", method: "tagmanager/UpdateAccounts", system: "gcp-api", attributes: [("gcp.client.service", .Str("tagmanager")), ("url.template", .Str("tagmanager/v1/accounts/{accountId}")), ("gcp.account_id", .Str(req.account_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("fingerprint", distilled.told(req.fingerprint)), ("accountId", distilled.to_value(req.account_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_accounts_match(f) }, { res, mode => distilled.json_body<Account>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1478,6 +1517,7 @@ pub fn update_accounts_containers(req: UpdateAccountsContainersRequest) -> Conta
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Tagmanager.UpdateAccountsContainers", method: "tagmanager/UpdateAccountsContainers", system: "gcp-api", attributes: [("gcp.client.service", .Str("tagmanager")), ("url.template", .Str("tagmanager/v1/accounts/{accountId}/containers/{containerId}")), ("gcp.account_id", .Str(req.account_id.clone())), ("gcp.container_id", .Str(req.container_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("fingerprint", distilled.told(req.fingerprint)), ("accountId", distilled.to_value(req.account_id)), ("containerId", distilled.to_value(req.container_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_accounts_containers_match(f) }, { res, mode => distilled.json_body<Container>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1530,6 +1570,7 @@ pub fn update_accounts_containers_environments(req: UpdateAccountsContainersEnvi
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Tagmanager.UpdateAccountsContainersEnvironments", method: "tagmanager/UpdateAccountsContainersEnvironments", system: "gcp-api", attributes: [("gcp.client.service", .Str("tagmanager")), ("url.template", .Str("tagmanager/v1/accounts/{accountId}/containers/{containerId}/environments/{environmentId}")), ("gcp.environment_id", .Str(req.environment_id.clone())), ("gcp.account_id", .Str(req.account_id.clone())), ("gcp.container_id", .Str(req.container_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("environmentId", distilled.to_value(req.environment_id)), ("accountId", distilled.to_value(req.account_id)), ("fingerprint", distilled.told(req.fingerprint)), ("containerId", distilled.to_value(req.container_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_accounts_containers_environments_match(f) }, { res, mode => distilled.json_body<Environment>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1575,6 +1616,7 @@ pub fn update_accounts_containers_folders(req: UpdateAccountsContainersFoldersRe
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Tagmanager.UpdateAccountsContainersFolders", method: "tagmanager/UpdateAccountsContainersFolders", system: "gcp-api", attributes: [("gcp.client.service", .Str("tagmanager")), ("url.template", .Str("tagmanager/v1/accounts/{accountId}/containers/{containerId}/folders/{folderId}")), ("gcp.container_id", .Str(req.container_id.clone())), ("gcp.folder_id", .Str(req.folder_id.clone())), ("gcp.account_id", .Str(req.account_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("containerId", distilled.to_value(req.container_id)), ("folderId", distilled.to_value(req.folder_id)), ("accountId", distilled.to_value(req.account_id)), ("fingerprint", distilled.told(req.fingerprint))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_accounts_containers_folders_match(f) }, { res, mode => distilled.json_body<Folder>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1627,6 +1669,7 @@ pub fn update_accounts_containers_move_folders(req: UpdateAccountsContainersMove
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Tagmanager.UpdateAccountsContainersMove_folders", method: "tagmanager/UpdateAccountsContainersMove_folders", system: "gcp-api", attributes: [("gcp.client.service", .Str("tagmanager")), ("url.template", .Str("tagmanager/v1/accounts/{accountId}/containers/{containerId}/move_folders/{folderId}")), ("gcp.container_id", .Str(req.container_id.clone())), ("gcp.folder_id", .Str(req.folder_id.clone())), ("gcp.account_id", .Str(req.account_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("containerId", distilled.to_value(req.container_id)), ("folderId", distilled.to_value(req.folder_id)), ("triggerId", distilled.told(req.trigger_id)), ("accountId", distilled.to_value(req.account_id)), ("tagId", distilled.told(req.tag_id)), ("variableId", distilled.told(req.variable_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_accounts_containers_move_folders_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1677,6 +1720,7 @@ pub fn update_accounts_containers_reauthorize_environments(req: UpdateAccountsCo
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Tagmanager.UpdateAccountsContainersReauthorize_environments", method: "tagmanager/UpdateAccountsContainersReauthorize_environments", system: "gcp-api", attributes: [("gcp.client.service", .Str("tagmanager")), ("url.template", .Str("tagmanager/v1/accounts/{accountId}/containers/{containerId}/reauthorize_environments/{environmentId}")), ("gcp.account_id", .Str(req.account_id.clone())), ("gcp.environment_id", .Str(req.environment_id.clone())), ("gcp.container_id", .Str(req.container_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("accountId", distilled.to_value(req.account_id)), ("environmentId", distilled.to_value(req.environment_id)), ("containerId", distilled.to_value(req.container_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_accounts_containers_reauthorize_environments_match(f) }, { res, mode => distilled.json_body<Environment>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1736,6 +1780,7 @@ pub fn update_accounts_containers_tags(req: UpdateAccountsContainersTagsRequest)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Tagmanager.UpdateAccountsContainersTags", method: "tagmanager/UpdateAccountsContainersTags", system: "gcp-api", attributes: [("gcp.client.service", .Str("tagmanager")), ("url.template", .Str("tagmanager/v1/accounts/{accountId}/containers/{containerId}/tags/{tagId}")), ("gcp.account_id", .Str(req.account_id.clone())), ("gcp.container_id", .Str(req.container_id.clone())), ("gcp.tag_id", .Str(req.tag_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("accountId", distilled.to_value(req.account_id)), ("containerId", distilled.to_value(req.container_id)), ("tagId", distilled.to_value(req.tag_id)), ("fingerprint", distilled.told(req.fingerprint))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_accounts_containers_tags_match(f) }, { res, mode => distilled.json_body<Tag>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1804,6 +1849,7 @@ pub fn update_accounts_containers_triggers(req: UpdateAccountsContainersTriggers
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Tagmanager.UpdateAccountsContainersTriggers", method: "tagmanager/UpdateAccountsContainersTriggers", system: "gcp-api", attributes: [("gcp.client.service", .Str("tagmanager")), ("url.template", .Str("tagmanager/v1/accounts/{accountId}/containers/{containerId}/triggers/{triggerId}")), ("gcp.container_id", .Str(req.container_id.clone())), ("gcp.account_id", .Str(req.account_id.clone())), ("gcp.trigger_id", .Str(req.trigger_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("containerId", distilled.to_value(req.container_id)), ("accountId", distilled.to_value(req.account_id)), ("triggerId", distilled.to_value(req.trigger_id)), ("fingerprint", distilled.told(req.fingerprint))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_accounts_containers_triggers_match(f) }, { res, mode => distilled.json_body<Trigger>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1857,6 +1903,7 @@ pub fn update_accounts_containers_variables(req: UpdateAccountsContainersVariabl
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Tagmanager.UpdateAccountsContainersVariables", method: "tagmanager/UpdateAccountsContainersVariables", system: "gcp-api", attributes: [("gcp.client.service", .Str("tagmanager")), ("url.template", .Str("tagmanager/v1/accounts/{accountId}/containers/{containerId}/variables/{variableId}")), ("gcp.variable_id", .Str(req.variable_id.clone())), ("gcp.account_id", .Str(req.account_id.clone())), ("gcp.container_id", .Str(req.container_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("fingerprint", distilled.told(req.fingerprint)), ("variableId", distilled.to_value(req.variable_id)), ("accountId", distilled.to_value(req.account_id)), ("containerId", distilled.to_value(req.container_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_accounts_containers_variables_match(f) }, { res, mode => distilled.json_body<Variable>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1909,6 +1956,7 @@ pub fn update_accounts_containers_versions(req: UpdateAccountsContainersVersions
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Tagmanager.UpdateAccountsContainersVersions", method: "tagmanager/UpdateAccountsContainersVersions", system: "gcp-api", attributes: [("gcp.client.service", .Str("tagmanager")), ("url.template", .Str("tagmanager/v1/accounts/{accountId}/containers/{containerId}/versions/{containerVersionId}")), ("gcp.container_id", .Str(req.container_id.clone())), ("gcp.container_version_id", .Str(req.container_version_id.clone())), ("gcp.account_id", .Str(req.account_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("containerId", distilled.to_value(req.container_id)), ("containerVersionId", distilled.to_value(req.container_version_id)), ("accountId", distilled.to_value(req.account_id)), ("fingerprint", distilled.told(req.fingerprint))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_accounts_containers_versions_match(f) }, { res, mode => distilled.json_body<ContainerVersion>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1951,6 +1999,7 @@ pub fn update_accounts_permissions(req: UpdateAccountsPermissionsRequest) -> Use
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Tagmanager.UpdateAccountsPermissions", method: "tagmanager/UpdateAccountsPermissions", system: "gcp-api", attributes: [("gcp.client.service", .Str("tagmanager")), ("url.template", .Str("tagmanager/v1/accounts/{accountId}/permissions/{permissionId}")), ("gcp.account_id", .Str(req.account_id.clone())), ("gcp.permission_id", .Str(req.permission_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("accountId", distilled.to_value(req.account_id)), ("permissionId", distilled.to_value(req.permission_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_accounts_permissions_match(f) }, { res, mode => distilled.json_body<UserAccess>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

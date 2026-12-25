@@ -18,6 +18,7 @@ pub fn accounts_destroy(req: AccountsDestroyRequest) -> ()
     target.push("/")
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "PostHog.AccountsDestroy", method: "Accounts/AccountsDestroy", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/accounts/{id}/")), ("posthog.project_id", .Str(req.project_id.clone())), ("posthog.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -45,6 +46,7 @@ pub fn create_account(req: CreateAccountRequest) -> Account
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "PostHog.CreateAccount", method: "Accounts/CreateAccount", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/accounts/")), ("posthog.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { res, mode => distilled.json_body<Account>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -68,6 +70,7 @@ pub fn create_accounts_persons_membership(req: CreateAccountsPersonsMembershipRe
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "PostHog.CreateAccountsPersonsMembership", method: "Accounts/CreateAccountsPersonsMembership", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/accounts/{id}/persons/memberships/")), ("posthog.project_id", .Str(req.project_id.clone())), ("posthog.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { res, mode => distilled.json_body<Vec<AccountPersonMemberships>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -99,6 +102,7 @@ pub fn create_accounts_persons_query(req: CreateAccountsPersonsQueryRequest) -> 
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "PostHog.CreateAccountsPersonsQuery", method: "Accounts/CreateAccountsPersonsQuery", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/accounts/{id}/persons/")), ("posthog.project_id", .Str(req.project_id.clone())), ("posthog.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { res, mode => distilled.json_body<ActorsQueryResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -116,6 +120,7 @@ pub fn create_accounts_presence(req: CreateAccountsPresenceRequest) -> Vec<Accou
     target.push("/presence/")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "PostHog.CreateAccountsPresence", method: "Accounts/CreateAccountsPresence", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/accounts/{id}/presence/")), ("posthog.project_id", .Str(req.project_id.clone())), ("posthog.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { res, mode => distilled.json_body<Vec<AccountPresenceViewer>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -133,6 +138,7 @@ pub fn get_account(req: GetAccountRequest) -> Account
     target.push("/")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "PostHog.GetAccount", method: "Accounts/GetAccount", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/accounts/{id}/")), ("posthog.project_id", .Str(req.project_id.clone())), ("posthog.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { res, mode => distilled.json_body<Account>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -149,6 +155,7 @@ pub fn get_accounts_by_external_id(req: GetAccountsByExternalIdRequest) -> Accou
     distilled.push_query(mut target, "external_id", req.external_id)
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "PostHog.GetAccountsByExternalId", method: "Accounts/GetAccountsByExternalId", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/accounts/by_external_id/")), ("posthog.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("external_id", distilled.to_value(req.external_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { res, mode => distilled.json_body<Account>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -187,6 +194,7 @@ pub fn get_accounts_person(req: GetAccountsPersonRequest) -> AccountPersonsPage
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "PostHog.GetAccountsPerson", method: "Accounts/GetAccountsPerson", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/accounts/{id}/persons/")), ("posthog.project_id", .Str(req.project_id.clone())), ("posthog.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("id", distilled.to_value(req.id)), ("filters", distilled.told(req.filters)), ("limit", distilled.told(req.limit)), ("offset", distilled.told(req.offset)), ("properties", distilled.told(req.properties)), ("search", distilled.told(req.search)), ("sort_column", distilled.told(req.sort_column)), ("sort_direction", distilled.told(req.sort_direction))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { res, mode => distilled.json_body<AccountPersonsPage>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -229,6 +237,7 @@ pub fn list_accounts(req: ListAccountsRequest) -> PaginatedAccountList
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "PostHog.ListAccounts", method: "Accounts/ListAccounts", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/accounts/")), ("posthog.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("all_roles_unassigned", distilled.told(req.all_roles_unassigned)), ("inactive_last", distilled.told(req.inactive_last)), ("include_churned", distilled.told(req.include_churned)), ("include_ignored", distilled.told(req.include_ignored)), ("limit", distilled.told(req.limit)), ("offset", distilled.told(req.offset)), ("ordering", distilled.told(req.ordering)), ("search", distilled.told(req.search)), ("tags", distilled.told(req.tags))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { res, mode => distilled.json_body<PaginatedAccountList>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -252,6 +261,7 @@ pub fn list_accounts_automations(req: ListAccountsAutomationsRequest) -> Paginat
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "PostHog.ListAccountsAutomations", method: "Accounts/ListAccountsAutomations", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/accounts/{id}/automations/")), ("posthog.project_id", .Str(req.project_id.clone())), ("posthog.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("id", distilled.to_value(req.id)), ("limit", distilled.told(req.limit)), ("offset", distilled.told(req.offset))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { res, mode => distilled.json_body<PaginatedAccountAutomationList>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -277,6 +287,7 @@ pub fn list_accounts_email_thread_messages(req: ListAccountsEmailThreadMessagesR
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "PostHog.ListAccountsEmailThreadMessages", method: "Accounts/ListAccountsEmailThreadMessages", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/accounts/{id}/email_threads/{thread_id}/")), ("posthog.project_id", .Str(req.project_id.clone())), ("posthog.id", .Str(req.id.clone())), ("posthog.thread_id", .Str(req.thread_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("id", distilled.to_value(req.id)), ("thread_id", distilled.to_value(req.thread_id)), ("limit", distilled.told(req.limit)), ("offset", distilled.told(req.offset))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { res, mode => distilled.json_body<PaginatedAccountEmailThreadMessageList>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -300,6 +311,7 @@ pub fn list_accounts_email_threads(req: ListAccountsEmailThreadsRequest) -> Pagi
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "PostHog.ListAccountsEmailThreads", method: "Accounts/ListAccountsEmailThreads", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/accounts/{id}/email_threads/")), ("posthog.project_id", .Str(req.project_id.clone())), ("posthog.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("id", distilled.to_value(req.id)), ("limit", distilled.told(req.limit)), ("offset", distilled.told(req.offset))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { res, mode => distilled.json_body<PaginatedAccountEmailThreadList>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -326,6 +338,7 @@ pub fn list_accounts_meetings(req: ListAccountsMeetingsRequest) -> PaginatedMeet
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "PostHog.ListAccountsMeetings", method: "Accounts/ListAccountsMeetings", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/accounts/{id}/meetings/")), ("posthog.project_id", .Str(req.project_id.clone())), ("posthog.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("id", distilled.to_value(req.id)), ("limit", distilled.told(req.limit)), ("offset", distilled.told(req.offset)), ("search", distilled.told(req.search))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { res, mode => distilled.json_body<PaginatedMeetingList>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -347,6 +360,7 @@ pub fn list_accounts_presence(req: ListAccountsPresenceRequest) -> Vec<AccountPr
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "PostHog.ListAccountsPresence", method: "Accounts/ListAccountsPresence", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/accounts/presence_list/")), ("posthog.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { res, mode => distilled.json_body<Vec<AccountPresence>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -370,6 +384,7 @@ pub fn list_accounts_summaries(req: ListAccountsSummariesRequest) -> PaginatedAc
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "PostHog.ListAccountsSummaries", method: "Accounts/ListAccountsSummaries", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/accounts/{id}/summaries/")), ("posthog.project_id", .Str(req.project_id.clone())), ("posthog.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("id", distilled.to_value(req.id)), ("limit", distilled.told(req.limit)), ("offset", distilled.told(req.offset))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { res, mode => distilled.json_body<PaginatedAccountChannelSummaryList>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -395,6 +410,7 @@ pub fn list_accounts_support_ticket_messages(req: ListAccountsSupportTicketMessa
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "PostHog.ListAccountsSupportTicketMessages", method: "Accounts/ListAccountsSupportTicketMessages", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/accounts/{id}/support_tickets/{ticket_id}/")), ("posthog.project_id", .Str(req.project_id.clone())), ("posthog.id", .Str(req.id.clone())), ("posthog.ticket_id", .Str(req.ticket_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("id", distilled.to_value(req.id)), ("ticket_id", distilled.to_value(req.ticket_id)), ("limit", distilled.told(req.limit)), ("offset", distilled.told(req.offset))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { res, mode => distilled.json_body<PaginatedAccountSupportTicketMessageList>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -412,6 +428,7 @@ pub fn list_accounts_support_tickets(req: ListAccountsSupportTicketsRequest) -> 
     target.push("/support_tickets/")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "PostHog.ListAccountsSupportTickets", method: "Accounts/ListAccountsSupportTickets", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/accounts/{id}/support_tickets/")), ("posthog.project_id", .Str(req.project_id.clone())), ("posthog.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { res, mode => distilled.json_body<Vec<SupportTicket>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -441,6 +458,7 @@ pub fn update_account(req: UpdateAccountRequest) -> Account
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "PostHog.UpdateAccount", method: "Accounts/UpdateAccount", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/accounts/{id}/")), ("posthog.project_id", .Str(req.project_id.clone())), ("posthog.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { res, mode => distilled.json_body<Account>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -470,6 +488,7 @@ pub fn update_accounts_partial(req: UpdateAccountsPartialRequest) -> Account
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "PostHog.UpdateAccountsPartial", method: "Accounts/UpdateAccountsPartial", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/accounts/{id}/")), ("posthog.project_id", .Str(req.project_id.clone())), ("posthog.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { res, mode => distilled.json_body<Account>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)

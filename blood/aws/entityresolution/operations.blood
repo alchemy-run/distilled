@@ -44,6 +44,7 @@ pub fn add_policy_statement(req: AddPolicyStatementInput) -> AddPolicyStatementO
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "EntityResolution.AddPolicyStatement", method: "EntityResolution/AddPolicyStatement", system: "aws-api", attributes: [("url.template", .Str("/policies/{arn}/{statementId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("arn", distilled.to_value(req.arn)), ("statementId", distilled.to_value(req.statement_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => add_policy_statement_match(f) }, { res, mode => distilled.json_body<AddPolicyStatementOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -86,6 +87,7 @@ pub fn batch_delete_unique_id(req: BatchDeleteUniqueIdInput) -> BatchDeleteUniqu
     headers.push(("uniqueIds", std.text.join(parts, ", ")))
     let call = distilled.Call { method: http.Method.Delete, target, headers, accept: "" }
     let op = described(distilled.Operation { name: "EntityResolution.BatchDeleteUniqueId", method: "EntityResolution/BatchDeleteUniqueId", system: "aws-api", attributes: [("url.template", .Str("/matchingworkflows/{workflowName}/uniqueids"))] })
+    if distilled.Telemetry.verbose() { op.tell([("workflowName", distilled.to_value(req.workflow_name)), ("inputSource", distilled.told(req.input_source)), ("uniqueIds", distilled.to_value(req.unique_ids))], [], [], []) }
     match move distilled.execute(op, to, call, { f => batch_delete_unique_id_match(f) }, { res, mode => distilled.json_body<BatchDeleteUniqueIdOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -136,6 +138,7 @@ pub fn create_id_mapping_workflow(req: CreateIdMappingWorkflowInput) -> CreateId
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "EntityResolution.CreateIdMappingWorkflow", method: "EntityResolution/CreateIdMappingWorkflow", system: "aws-api", attributes: [("url.template", .Str("/idmappingworkflows"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_id_mapping_workflow_match(f) }, { res, mode => distilled.json_body<CreateIdMappingWorkflowOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -187,6 +190,7 @@ pub fn create_id_namespace(req: CreateIdNamespaceInput) -> CreateIdNamespaceOutp
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "EntityResolution.CreateIdNamespace", method: "EntityResolution/CreateIdNamespace", system: "aws-api", attributes: [("url.template", .Str("/idnamespaces"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_id_namespace_match(f) }, { res, mode => distilled.json_body<CreateIdNamespaceOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -241,6 +245,7 @@ pub fn create_matching_workflow(req: CreateMatchingWorkflowInput) -> CreateMatch
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "EntityResolution.CreateMatchingWorkflow", method: "EntityResolution/CreateMatchingWorkflow", system: "aws-api", attributes: [("url.template", .Str("/matchingworkflows"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_matching_workflow_match(f) }, { res, mode => distilled.json_body<CreateMatchingWorkflowOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -289,6 +294,7 @@ pub fn create_schema_mapping(req: CreateSchemaMappingInput) -> CreateSchemaMappi
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "EntityResolution.CreateSchemaMapping", method: "EntityResolution/CreateSchemaMapping", system: "aws-api", attributes: [("url.template", .Str("/schemas"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_schema_mapping_match(f) }, { res, mode => distilled.json_body<CreateSchemaMappingOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -328,6 +334,7 @@ pub fn delete_id_mapping_workflow(req: DeleteIdMappingWorkflowInput) -> DeleteId
     distilled.push_label(mut target, "workflowName", req.workflow_name)?
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "EntityResolution.DeleteIdMappingWorkflow", method: "EntityResolution/DeleteIdMappingWorkflow", system: "aws-api", attributes: [("url.template", .Str("/idmappingworkflows/{workflowName}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("workflowName", distilled.to_value(req.workflow_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_id_mapping_workflow_match(f) }, { res, mode => distilled.json_body<DeleteIdMappingWorkflowOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -368,6 +375,7 @@ pub fn delete_id_namespace(req: DeleteIdNamespaceInput) -> DeleteIdNamespaceOutp
     distilled.push_label(mut target, "idNamespaceName", req.id_namespace_name)?
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "EntityResolution.DeleteIdNamespace", method: "EntityResolution/DeleteIdNamespace", system: "aws-api", attributes: [("url.template", .Str("/idnamespaces/{idNamespaceName}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("idNamespaceName", distilled.to_value(req.id_namespace_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_id_namespace_match(f) }, { res, mode => distilled.json_body<DeleteIdNamespaceOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -407,6 +415,7 @@ pub fn delete_matching_workflow(req: DeleteMatchingWorkflowInput) -> DeleteMatch
     distilled.push_label(mut target, "workflowName", req.workflow_name)?
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "EntityResolution.DeleteMatchingWorkflow", method: "EntityResolution/DeleteMatchingWorkflow", system: "aws-api", attributes: [("url.template", .Str("/matchingworkflows/{workflowName}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("workflowName", distilled.to_value(req.workflow_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_matching_workflow_match(f) }, { res, mode => distilled.json_body<DeleteMatchingWorkflowOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -447,6 +456,7 @@ pub fn delete_policy_statement(req: DeletePolicyStatementInput) -> DeletePolicyS
     distilled.push_label(mut target, "statementId", req.statement_id)?
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "EntityResolution.DeletePolicyStatement", method: "EntityResolution/DeletePolicyStatement", system: "aws-api", attributes: [("url.template", .Str("/policies/{arn}/{statementId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("arn", distilled.to_value(req.arn)), ("statementId", distilled.to_value(req.statement_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_policy_statement_match(f) }, { res, mode => distilled.json_body<DeletePolicyStatementOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -488,6 +498,7 @@ pub fn delete_schema_mapping(req: DeleteSchemaMappingInput) -> DeleteSchemaMappi
     distilled.push_label(mut target, "schemaName", req.schema_name)?
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "EntityResolution.DeleteSchemaMapping", method: "EntityResolution/DeleteSchemaMapping", system: "aws-api", attributes: [("url.template", .Str("/schemas/{schemaName}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("schemaName", distilled.to_value(req.schema_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_schema_mapping_match(f) }, { res, mode => distilled.json_body<DeleteSchemaMappingOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -541,6 +552,7 @@ pub fn generate_match_id(req: GenerateMatchIdInput) -> GenerateMatchIdOutput
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "EntityResolution.GenerateMatchId", method: "EntityResolution/GenerateMatchId", system: "aws-api", attributes: [("url.template", .Str("/matchingworkflows/{workflowName}/generateMatches"))] })
+    if distilled.Telemetry.verbose() { op.tell([("workflowName", distilled.to_value(req.workflow_name))], ["recordAttributeMap"], [], []) }
     match move distilled.execute(op, to, call, { f => generate_match_id_match(f) }, { res, mode => distilled.json_body<GenerateMatchIdOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -581,6 +593,7 @@ pub fn get_id_mapping_job(req: GetIdMappingJobInput) -> GetIdMappingJobOutput
     distilled.push_label(mut target, "jobId", req.job_id)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "EntityResolution.GetIdMappingJob", method: "EntityResolution/GetIdMappingJob", system: "aws-api", attributes: [("url.template", .Str("/idmappingworkflows/{workflowName}/jobs/{jobId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("workflowName", distilled.to_value(req.workflow_name)), ("jobId", distilled.to_value(req.job_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_id_mapping_job_match(f) }, { res, mode => distilled.json_body<GetIdMappingJobOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -618,6 +631,7 @@ pub fn get_id_mapping_workflow(req: GetIdMappingWorkflowInput) -> GetIdMappingWo
     distilled.push_label(mut target, "workflowName", req.workflow_name)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "EntityResolution.GetIdMappingWorkflow", method: "EntityResolution/GetIdMappingWorkflow", system: "aws-api", attributes: [("url.template", .Str("/idmappingworkflows/{workflowName}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("workflowName", distilled.to_value(req.workflow_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_id_mapping_workflow_match(f) }, { res, mode => distilled.json_body<GetIdMappingWorkflowOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -655,6 +669,7 @@ pub fn get_id_namespace(req: GetIdNamespaceInput) -> GetIdNamespaceOutput
     distilled.push_label(mut target, "idNamespaceName", req.id_namespace_name)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "EntityResolution.GetIdNamespace", method: "EntityResolution/GetIdNamespace", system: "aws-api", attributes: [("url.template", .Str("/idnamespaces/{idNamespaceName}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("idNamespaceName", distilled.to_value(req.id_namespace_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_id_namespace_match(f) }, { res, mode => distilled.json_body<GetIdNamespaceOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -702,6 +717,7 @@ pub fn get_match_id(req: GetMatchIdInput) -> GetMatchIdOutput
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "EntityResolution.GetMatchId", method: "EntityResolution/GetMatchId", system: "aws-api", attributes: [("url.template", .Str("/matchingworkflows/{workflowName}/matches"))] })
+    if distilled.Telemetry.verbose() { op.tell([("workflowName", distilled.to_value(req.workflow_name))], ["record"], [], []) }
     match move distilled.execute(op, to, call, { f => get_match_id_match(f) }, { res, mode => distilled.json_body<GetMatchIdOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -742,6 +758,7 @@ pub fn get_matching_job(req: GetMatchingJobInput) -> GetMatchingJobOutput
     distilled.push_label(mut target, "jobId", req.job_id)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "EntityResolution.GetMatchingJob", method: "EntityResolution/GetMatchingJob", system: "aws-api", attributes: [("url.template", .Str("/matchingworkflows/{workflowName}/jobs/{jobId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("workflowName", distilled.to_value(req.workflow_name)), ("jobId", distilled.to_value(req.job_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_matching_job_match(f) }, { res, mode => distilled.json_body<GetMatchingJobOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -779,6 +796,7 @@ pub fn get_matching_workflow(req: GetMatchingWorkflowInput) -> GetMatchingWorkfl
     distilled.push_label(mut target, "workflowName", req.workflow_name)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "EntityResolution.GetMatchingWorkflow", method: "EntityResolution/GetMatchingWorkflow", system: "aws-api", attributes: [("url.template", .Str("/matchingworkflows/{workflowName}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("workflowName", distilled.to_value(req.workflow_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_matching_workflow_match(f) }, { res, mode => distilled.json_body<GetMatchingWorkflowOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -816,6 +834,7 @@ pub fn get_policy(req: GetPolicyInput) -> GetPolicyOutput
     distilled.push_label(mut target, "arn", req.arn)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "EntityResolution.GetPolicy", method: "EntityResolution/GetPolicy", system: "aws-api", attributes: [("url.template", .Str("/policies/{arn}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("arn", distilled.to_value(req.arn))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_policy_match(f) }, { res, mode => distilled.json_body<GetPolicyOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -855,6 +874,7 @@ pub fn get_provider_service(req: GetProviderServiceInput) -> GetProviderServiceO
     distilled.push_label(mut target, "providerServiceName", req.provider_service_name)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "EntityResolution.GetProviderService", method: "EntityResolution/GetProviderService", system: "aws-api", attributes: [("url.template", .Str("/providerservices/{providerName}/{providerServiceName}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("providerName", distilled.to_value(req.provider_name)), ("providerServiceName", distilled.to_value(req.provider_service_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_provider_service_match(f) }, { res, mode => distilled.json_body<GetProviderServiceOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -892,6 +912,7 @@ pub fn get_schema_mapping(req: GetSchemaMappingInput) -> GetSchemaMappingOutput
     distilled.push_label(mut target, "schemaName", req.schema_name)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "EntityResolution.GetSchemaMapping", method: "EntityResolution/GetSchemaMapping", system: "aws-api", attributes: [("url.template", .Str("/schemas/{schemaName}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("schemaName", distilled.to_value(req.schema_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_schema_mapping_match(f) }, { res, mode => distilled.json_body<GetSchemaMappingOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -936,6 +957,7 @@ pub fn list_id_mapping_jobs(req: ListIdMappingJobsInput) -> ListIdMappingJobsOut
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "EntityResolution.ListIdMappingJobs", method: "EntityResolution/ListIdMappingJobs", system: "aws-api", attributes: [("url.template", .Str("/idmappingworkflows/{workflowName}/jobs"))] })
+    if distilled.Telemetry.verbose() { op.tell([("workflowName", distilled.to_value(req.workflow_name)), ("nextToken", distilled.told(req.next_token)), ("maxResults", distilled.told(req.max_results))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_id_mapping_jobs_match(f) }, { res, mode => distilled.json_body<ListIdMappingJobsOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1011,6 +1033,7 @@ pub fn list_id_mapping_workflows(req: ListIdMappingWorkflowsInput) -> ListIdMapp
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "EntityResolution.ListIdMappingWorkflows", method: "EntityResolution/ListIdMappingWorkflows", system: "aws-api", attributes: [("url.template", .Str("/idmappingworkflows"))] })
+    if distilled.Telemetry.verbose() { op.tell([("nextToken", distilled.told(req.next_token)), ("maxResults", distilled.told(req.max_results))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_id_mapping_workflows_match(f) }, { res, mode => distilled.json_body<ListIdMappingWorkflowsOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1084,6 +1107,7 @@ pub fn list_id_namespaces(req: ListIdNamespacesInput) -> ListIdNamespacesOutput
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "EntityResolution.ListIdNamespaces", method: "EntityResolution/ListIdNamespaces", system: "aws-api", attributes: [("url.template", .Str("/idnamespaces"))] })
+    if distilled.Telemetry.verbose() { op.tell([("nextToken", distilled.told(req.next_token)), ("maxResults", distilled.told(req.max_results))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_id_namespaces_match(f) }, { res, mode => distilled.json_body<ListIdNamespacesOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1161,6 +1185,7 @@ pub fn list_matching_jobs(req: ListMatchingJobsInput) -> ListMatchingJobsOutput
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "EntityResolution.ListMatchingJobs", method: "EntityResolution/ListMatchingJobs", system: "aws-api", attributes: [("url.template", .Str("/matchingworkflows/{workflowName}/jobs"))] })
+    if distilled.Telemetry.verbose() { op.tell([("workflowName", distilled.to_value(req.workflow_name)), ("nextToken", distilled.told(req.next_token)), ("maxResults", distilled.told(req.max_results))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_matching_jobs_match(f) }, { res, mode => distilled.json_body<ListMatchingJobsOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1236,6 +1261,7 @@ pub fn list_matching_workflows(req: ListMatchingWorkflowsInput) -> ListMatchingW
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "EntityResolution.ListMatchingWorkflows", method: "EntityResolution/ListMatchingWorkflows", system: "aws-api", attributes: [("url.template", .Str("/matchingworkflows"))] })
+    if distilled.Telemetry.verbose() { op.tell([("nextToken", distilled.told(req.next_token)), ("maxResults", distilled.told(req.max_results))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_matching_workflows_match(f) }, { res, mode => distilled.json_body<ListMatchingWorkflowsOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1313,6 +1339,7 @@ pub fn list_provider_services(req: ListProviderServicesInput) -> ListProviderSer
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "EntityResolution.ListProviderServices", method: "EntityResolution/ListProviderServices", system: "aws-api", attributes: [("url.template", .Str("/providerservices"))] })
+    if distilled.Telemetry.verbose() { op.tell([("nextToken", distilled.told(req.next_token)), ("maxResults", distilled.told(req.max_results)), ("providerName", distilled.told(req.provider_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_provider_services_match(f) }, { res, mode => distilled.json_body<ListProviderServicesOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1387,6 +1414,7 @@ pub fn list_schema_mappings(req: ListSchemaMappingsInput) -> ListSchemaMappingsO
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "EntityResolution.ListSchemaMappings", method: "EntityResolution/ListSchemaMappings", system: "aws-api", attributes: [("url.template", .Str("/schemas"))] })
+    if distilled.Telemetry.verbose() { op.tell([("nextToken", distilled.told(req.next_token)), ("maxResults", distilled.told(req.max_results))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_schema_mappings_match(f) }, { res, mode => distilled.json_body<ListSchemaMappingsOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1454,6 +1482,7 @@ pub fn list_tags_for_resource(req: ListTagsForResourceInput) -> ListTagsForResou
     distilled.push_label(mut target, "resourceArn", req.resource_arn)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "EntityResolution.ListTagsForResource", method: "EntityResolution/ListTagsForResource", system: "aws-api", attributes: [("url.template", .Str("/tags/{resourceArn}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("resourceArn", distilled.to_value(req.resource_arn))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_tags_for_resource_match(f) }, { res, mode => distilled.json_body<ListTagsForResourceOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1496,6 +1525,7 @@ pub fn put_policy(req: PutPolicyInput) -> PutPolicyOutput
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "EntityResolution.PutPolicy", method: "EntityResolution/PutPolicy", system: "aws-api", attributes: [("url.template", .Str("/policies/{arn}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("arn", distilled.to_value(req.arn))], [], [], []) }
     match move distilled.execute(op, to, call, { f => put_policy_match(f) }, { res, mode => distilled.json_body<PutPolicyOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1545,6 +1575,7 @@ pub fn start_id_mapping_job(req: StartIdMappingJobInput) -> StartIdMappingJobOut
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "EntityResolution.StartIdMappingJob", method: "EntityResolution/StartIdMappingJob", system: "aws-api", attributes: [("url.template", .Str("/idmappingworkflows/{workflowName}/jobs"))] })
+    if distilled.Telemetry.verbose() { op.tell([("workflowName", distilled.to_value(req.workflow_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => start_id_mapping_job_match(f) }, { res, mode => distilled.json_body<StartIdMappingJobOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1588,6 +1619,7 @@ pub fn start_matching_job(req: StartMatchingJobInput) -> StartMatchingJobOutput
     target.push("/jobs")
     let call = distilled.Call { method: http.Method.Post, target, accept: "" }
     let op = described(distilled.Operation { name: "EntityResolution.StartMatchingJob", method: "EntityResolution/StartMatchingJob", system: "aws-api", attributes: [("url.template", .Str("/matchingworkflows/{workflowName}/jobs"))] })
+    if distilled.Telemetry.verbose() { op.tell([("workflowName", distilled.to_value(req.workflow_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => start_matching_job_match(f) }, { res, mode => distilled.json_body<StartMatchingJobOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1637,6 +1669,7 @@ pub fn tag_resource(req: TagResourceInput) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "EntityResolution.TagResource", method: "EntityResolution/TagResource", system: "aws-api", attributes: [("url.template", .Str("/tags/{resourceArn}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("resourceArn", distilled.to_value(req.resource_arn))], [], [], []) }
     match move distilled.execute(op, to, call, { f => tag_resource_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1668,6 +1701,7 @@ pub fn untag_resource(req: UntagResourceInput) -> ()
     for item in req.tag_keys { distilled.push_query(mut target, "tagKeys", item) }
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "EntityResolution.UntagResource", method: "EntityResolution/UntagResource", system: "aws-api", attributes: [("url.template", .Str("/tags/{resourceArn}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("resourceArn", distilled.to_value(req.resource_arn)), ("tagKeys", distilled.to_value(req.tag_keys))], [], [], []) }
     match move distilled.execute(op, to, call, { f => untag_resource_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1717,6 +1751,7 @@ pub fn update_id_mapping_workflow(req: UpdateIdMappingWorkflowInput) -> UpdateId
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "EntityResolution.UpdateIdMappingWorkflow", method: "EntityResolution/UpdateIdMappingWorkflow", system: "aws-api", attributes: [("url.template", .Str("/idmappingworkflows/{workflowName}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("workflowName", distilled.to_value(req.workflow_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_id_mapping_workflow_match(f) }, { res, mode => distilled.json_body<UpdateIdMappingWorkflowOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1763,6 +1798,7 @@ pub fn update_id_namespace(req: UpdateIdNamespaceInput) -> UpdateIdNamespaceOutp
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "EntityResolution.UpdateIdNamespace", method: "EntityResolution/UpdateIdNamespace", system: "aws-api", attributes: [("url.template", .Str("/idnamespaces/{idNamespaceName}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("idNamespaceName", distilled.to_value(req.id_namespace_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_id_namespace_match(f) }, { res, mode => distilled.json_body<UpdateIdNamespaceOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1813,6 +1849,7 @@ pub fn update_matching_workflow(req: UpdateMatchingWorkflowInput) -> UpdateMatch
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "EntityResolution.UpdateMatchingWorkflow", method: "EntityResolution/UpdateMatchingWorkflow", system: "aws-api", attributes: [("url.template", .Str("/matchingworkflows/{workflowName}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("workflowName", distilled.to_value(req.workflow_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_matching_workflow_match(f) }, { res, mode => distilled.json_body<UpdateMatchingWorkflowOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1859,6 +1896,7 @@ pub fn update_schema_mapping(req: UpdateSchemaMappingInput) -> UpdateSchemaMappi
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "EntityResolution.UpdateSchemaMapping", method: "EntityResolution/UpdateSchemaMapping", system: "aws-api", attributes: [("url.template", .Str("/schemas/{schemaName}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("schemaName", distilled.to_value(req.schema_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_schema_mapping_match(f) }, { res, mode => distilled.json_body<UpdateSchemaMappingOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

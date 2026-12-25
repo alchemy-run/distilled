@@ -41,6 +41,7 @@ pub fn create_article(req: CreateArticleRequest) -> Article
     headers.push(("Idempotency-Key", distilled.idempotency_key(req.idempotency_key)?))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "Whop.CreateArticle", method: "Articles/CreateArticle", system: "whop-api", attributes: [("url.template", .Str("/articles"))] })
+    if distilled.Telemetry.verbose() { op.tell([("Idempotency-Key", distilled.told(req.idempotency_key))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_article_match(f) }, { res, mode => distilled.json_body<Article>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -68,6 +69,7 @@ pub fn delete_article(req: DeleteArticleRequest) -> DeleteArticleResponse
     distilled.push_label(mut target, "id", req.id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Whop.DeleteArticle", method: "Articles/DeleteArticle", system: "whop-api", attributes: [("url.template", .Str("/articles/{id}")), ("whop.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_article_match(f) }, { res, mode => distilled.json_body<DeleteArticleResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -93,6 +95,7 @@ pub fn get_article(req: GetArticleRequest) -> Article
     distilled.push_label(mut target, "id", req.id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Whop.GetArticle", method: "Articles/GetArticle", system: "whop-api", attributes: [("url.template", .Str("/articles/{id}")), ("whop.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_article_match(f) }, { res, mode => distilled.json_body<Article>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -149,6 +152,7 @@ pub fn list_articles(req: ListArticlesRequest) -> ListArticlesResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Whop.ListArticles", method: "Articles/ListArticles", system: "whop-api", attributes: [("url.template", .Str("/articles"))] })
+    if distilled.Telemetry.verbose() { op.tell([("experience_id", distilled.told(req.experience_id)), ("category", distilled.told(req.category)), ("query", distilled.told(req.query)), ("external_id", distilled.told(req.external_id)), ("order", distilled.told(req.order)), ("direction", distilled.told(req.direction)), ("first", distilled.told(req.first)), ("after", distilled.told(req.after)), ("last", distilled.told(req.last)), ("before", distilled.told(req.before))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_articles_match(f) }, { res, mode => distilled.json_body<ListArticlesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -224,6 +228,7 @@ pub fn update_article(req: UpdateArticleRequest) -> Article
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Whop.UpdateArticle", method: "Articles/UpdateArticle", system: "whop-api", attributes: [("url.template", .Str("/articles/{id}")), ("whop.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_article_match(f) }, { res, mode => distilled.json_body<Article>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

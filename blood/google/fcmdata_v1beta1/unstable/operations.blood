@@ -32,6 +32,7 @@ pub fn list_projects_android_apps_delivery_data(req: ListProjectsAndroidAppsDeli
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Fcmdata.ListProjectsAndroidAppsDeliveryData", method: "fcmdata/ListProjectsAndroidAppsDeliveryData", system: "gcp-api", attributes: [("gcp.client.service", .Str("fcmdata")), ("url.template", .Str("v1beta1/{+parent}/deliveryData")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("pageToken", distilled.told(req.page_token)), ("parent", distilled.to_value(req.parent)), ("pageSize", distilled.told(req.page_size))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_projects_android_apps_delivery_data_match(f) }, { res, mode => distilled.json_body<GoogleFirebaseFcmDataV1beta1ListAndroidDeliveryDataResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

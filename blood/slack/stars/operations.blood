@@ -33,6 +33,7 @@ pub fn add_star(req: AddStarRequest) -> AddStarResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Slack.AddStar", method: "Stars/AddStar", system: "slack-api", attributes: [("url.template", .Str("/stars.add"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => slack.api_match(f) }, { res, mode => distilled.json_body<AddStarResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail slack.api_error(found.id, failure)
@@ -65,6 +66,7 @@ pub fn list_stars(req: ListStarsRequest) -> ListStarsResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Slack.ListStars", method: "Stars/ListStars", system: "slack-api", attributes: [("url.template", .Str("/stars.list"))] })
+    if distilled.Telemetry.verbose() { op.tell([("count", distilled.told(req.count)), ("cursor", distilled.told(req.cursor)), ("limit", distilled.told(req.limit)), ("page", distilled.told(req.page)), ("team_id", distilled.told(req.team_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => slack.api_match(f) }, { res, mode => distilled.json_body<ListStarsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail slack.api_error(found.id, failure)
@@ -130,6 +132,7 @@ pub fn remove_star(req: RemoveStarRequest) -> RemoveStarResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Slack.RemoveStar", method: "Stars/RemoveStar", system: "slack-api", attributes: [("url.template", .Str("/stars.remove"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => slack.api_match(f) }, { res, mode => distilled.json_body<RemoveStarResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail slack.api_error(found.id, failure)

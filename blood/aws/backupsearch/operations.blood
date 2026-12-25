@@ -32,6 +32,7 @@ pub fn get_search_job(req: GetSearchJobInput) -> GetSearchJobOutput
     distilled.push_label(mut target, "SearchJobIdentifier", req.search_job_identifier)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "BackupSearch.GetSearchJob", method: "BackupSearch/GetSearchJob", system: "aws-api", attributes: [("url.template", .Str("/search-jobs/{SearchJobIdentifier}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("SearchJobIdentifier", distilled.to_value(req.search_job_identifier))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_search_job_match(f) }, { res, mode => distilled.json_body<GetSearchJobOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -72,6 +73,7 @@ pub fn get_search_result_export_job(req: GetSearchResultExportJobInput) -> GetSe
     distilled.push_label(mut target, "ExportJobIdentifier", req.export_job_identifier)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "BackupSearch.GetSearchResultExportJob", method: "BackupSearch/GetSearchResultExportJob", system: "aws-api", attributes: [("url.template", .Str("/export-search-jobs/{ExportJobIdentifier}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("ExportJobIdentifier", distilled.to_value(req.export_job_identifier))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_search_result_export_job_match(f) }, { res, mode => distilled.json_body<GetSearchResultExportJobOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -122,6 +124,7 @@ pub fn list_search_job_backups(req: ListSearchJobBackupsInput) -> ListSearchJobB
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "BackupSearch.ListSearchJobBackups", method: "BackupSearch/ListSearchJobBackups", system: "aws-api", attributes: [("url.template", .Str("/search-jobs/{SearchJobIdentifier}/backups"))] })
+    if distilled.Telemetry.verbose() { op.tell([("SearchJobIdentifier", distilled.to_value(req.search_job_identifier)), ("nextToken", distilled.told(req.next_token)), ("maxResults", distilled.told(req.max_results))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_search_job_backups_match(f) }, { res, mode => distilled.json_body<ListSearchJobBackupsOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -200,6 +203,7 @@ pub fn list_search_job_results(req: ListSearchJobResultsInput) -> ListSearchJobR
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "BackupSearch.ListSearchJobResults", method: "BackupSearch/ListSearchJobResults", system: "aws-api", attributes: [("url.template", .Str("/search-jobs/{SearchJobIdentifier}/search-results"))] })
+    if distilled.Telemetry.verbose() { op.tell([("SearchJobIdentifier", distilled.to_value(req.search_job_identifier)), ("nextToken", distilled.told(req.next_token)), ("maxResults", distilled.told(req.max_results))], [], ["FilePath", "ObjectKey"], []) }
     match move distilled.execute(op, to, call, { f => list_search_job_results_match(f) }, { res, mode => distilled.json_body<ListSearchJobResultsOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -277,6 +281,7 @@ pub fn list_search_jobs(req: ListSearchJobsInput) -> ListSearchJobsOutput
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "BackupSearch.ListSearchJobs", method: "BackupSearch/ListSearchJobs", system: "aws-api", attributes: [("url.template", .Str("/search-jobs"))] })
+    if distilled.Telemetry.verbose() { op.tell([("Status", distilled.told(req.by_status)), ("NextToken", distilled.told(req.next_token)), ("MaxResults", distilled.told(req.max_results))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_search_jobs_match(f) }, { res, mode => distilled.json_body<ListSearchJobsOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -361,6 +366,7 @@ pub fn list_search_result_export_jobs(req: ListSearchResultExportJobsInput) -> L
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "BackupSearch.ListSearchResultExportJobs", method: "BackupSearch/ListSearchResultExportJobs", system: "aws-api", attributes: [("url.template", .Str("/export-search-jobs"))] })
+    if distilled.Telemetry.verbose() { op.tell([("Status", distilled.told(req.status)), ("SearchJobIdentifier", distilled.told(req.search_job_identifier)), ("NextToken", distilled.told(req.next_token)), ("MaxResults", distilled.told(req.max_results))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_search_result_export_jobs_match(f) }, { res, mode => distilled.json_body<ListSearchResultExportJobsOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -433,6 +439,7 @@ pub fn list_tags_for_resource(req: ListTagsForResourceRequest) -> ListTagsForRes
     distilled.push_label(mut target, "ResourceArn", req.resource_arn)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "BackupSearch.ListTagsForResource", method: "BackupSearch/ListTagsForResource", system: "aws-api", attributes: [("url.template", .Str("/tags/{ResourceArn}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("ResourceArn", distilled.to_value(req.resource_arn))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_tags_for_resource_match(f) }, { res, mode => distilled.json_body<ListTagsForResourceResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -486,6 +493,7 @@ pub fn start_search_job(req: StartSearchJobInput) -> StartSearchJobOutput
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "BackupSearch.StartSearchJob", method: "BackupSearch/StartSearchJob", system: "aws-api", attributes: [("url.template", .Str("/search-jobs"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => start_search_job_match(f) }, { res, mode => distilled.json_body<StartSearchJobOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -539,6 +547,7 @@ pub fn start_search_result_export_job(req: StartSearchResultExportJobInput) -> S
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "BackupSearch.StartSearchResultExportJob", method: "BackupSearch/StartSearchResultExportJob", system: "aws-api", attributes: [("url.template", .Str("/export-search-jobs"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => start_search_result_export_job_match(f) }, { res, mode => distilled.json_body<StartSearchResultExportJobOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -582,6 +591,7 @@ pub fn stop_search_job(req: StopSearchJobInput) -> ()
     target.push("/actions/cancel")
     let call = distilled.Call { method: http.Method.Put, target, accept: "" }
     let op = described(distilled.Operation { name: "BackupSearch.StopSearchJob", method: "BackupSearch/StopSearchJob", system: "aws-api", attributes: [("url.template", .Str("/search-jobs/{SearchJobIdentifier}/actions/cancel"))] })
+    if distilled.Telemetry.verbose() { op.tell([("SearchJobIdentifier", distilled.to_value(req.search_job_identifier))], [], [], []) }
     match move distilled.execute(op, to, call, { f => stop_search_job_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -626,6 +636,7 @@ pub fn tag_resource(req: TagResourceRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "BackupSearch.TagResource", method: "BackupSearch/TagResource", system: "aws-api", attributes: [("url.template", .Str("/tags/{ResourceArn}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("ResourceArn", distilled.to_value(req.resource_arn))], [], [], []) }
     match move distilled.execute(op, to, call, { f => tag_resource_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -664,6 +675,7 @@ pub fn untag_resource(req: UntagResourceRequest) -> ()
     for item in req.tag_keys { distilled.push_query(mut target, "tagKeys", item) }
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "BackupSearch.UntagResource", method: "BackupSearch/UntagResource", system: "aws-api", attributes: [("url.template", .Str("/tags/{ResourceArn}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("ResourceArn", distilled.to_value(req.resource_arn)), ("tagKeys", distilled.to_value(req.tag_keys))], [], [], []) }
     match move distilled.execute(op, to, call, { f => untag_resource_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

@@ -48,6 +48,7 @@ pub fn create_projects_scan_configs(req: CreateProjectsScanConfigsRequest) -> Sc
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Websecurityscanner.CreateProjectsScanConfigs", method: "websecurityscanner/CreateProjectsScanConfigs", system: "gcp-api", attributes: [("gcp.client.service", .Str("websecurityscanner")), ("url.template", .Str("v1beta/{+parent}/scanConfigs")), ("gcp.parent", .Str(req.parent.clone()))], retry: distilled.RetryOverride { max_attempts: .Some(1) } })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("parent", distilled.to_value(req.parent))], ["password"], ["password"], []) }
     match move distilled.execute(op, to, call, { f => create_projects_scan_configs_match(f) }, { res, mode => distilled.json_body<ScanConfig>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -80,6 +81,7 @@ pub fn delete_projects_scan_configs(req: DeleteProjectsScanConfigsRequest) -> ()
     }
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Websecurityscanner.DeleteProjectsScanConfigs", method: "websecurityscanner/DeleteProjectsScanConfigs", system: "gcp-api", attributes: [("gcp.client.service", .Str("websecurityscanner")), ("url.template", .Str("v1beta/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_projects_scan_configs_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -110,6 +112,7 @@ pub fn get_projects_scan_configs(req: GetProjectsScanConfigsRequest) -> ScanConf
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Websecurityscanner.GetProjectsScanConfigs", method: "websecurityscanner/GetProjectsScanConfigs", system: "gcp-api", attributes: [("gcp.client.service", .Str("websecurityscanner")), ("url.template", .Str("v1beta/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], ["password"], []) }
     match move distilled.execute(op, to, call, { f => get_projects_scan_configs_match(f) }, { res, mode => distilled.json_body<ScanConfig>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -138,6 +141,7 @@ pub fn get_projects_scan_configs_scan_runs(req: GetProjectsScanConfigsScanRunsRe
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Websecurityscanner.GetProjectsScanConfigsScanRuns", method: "websecurityscanner/GetProjectsScanConfigsScanRuns", system: "gcp-api", attributes: [("gcp.client.service", .Str("websecurityscanner")), ("url.template", .Str("v1beta/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_projects_scan_configs_scan_runs_match(f) }, { res, mode => distilled.json_body<ScanRun>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -166,6 +170,7 @@ pub fn get_projects_scan_configs_scan_runs_findings(req: GetProjectsScanConfigsS
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Websecurityscanner.GetProjectsScanConfigsScanRunsFindings", method: "websecurityscanner/GetProjectsScanConfigsScanRunsFindings", system: "gcp-api", attributes: [("gcp.client.service", .Str("websecurityscanner")), ("url.template", .Str("v1beta/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_projects_scan_configs_scan_runs_findings_match(f) }, { res, mode => distilled.json_body<Finding>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -201,6 +206,7 @@ pub fn list_projects_scan_configs(req: ListProjectsScanConfigsRequest) -> ListSc
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Websecurityscanner.ListProjectsScanConfigs", method: "websecurityscanner/ListProjectsScanConfigs", system: "gcp-api", attributes: [("gcp.client.service", .Str("websecurityscanner")), ("url.template", .Str("v1beta/{+parent}/scanConfigs")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("pageToken", distilled.told(req.page_token)), ("parent", distilled.to_value(req.parent)), ("pageSize", distilled.told(req.page_size))], [], ["password"], []) }
     match move distilled.execute(op, to, call, { f => list_projects_scan_configs_match(f) }, { res, mode => distilled.json_body<ListScanConfigsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -252,6 +258,7 @@ pub fn list_projects_scan_configs_scan_runs(req: ListProjectsScanConfigsScanRuns
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Websecurityscanner.ListProjectsScanConfigsScanRuns", method: "websecurityscanner/ListProjectsScanConfigsScanRuns", system: "gcp-api", attributes: [("gcp.client.service", .Str("websecurityscanner")), ("url.template", .Str("v1beta/{+parent}/scanRuns")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("pageSize", distilled.told(req.page_size)), ("parent", distilled.to_value(req.parent)), ("pageToken", distilled.told(req.page_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_projects_scan_configs_scan_runs_match(f) }, { res, mode => distilled.json_body<ListScanRunsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -303,6 +310,7 @@ pub fn list_projects_scan_configs_scan_runs_crawled_urls(req: ListProjectsScanCo
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Websecurityscanner.ListProjectsScanConfigsScanRunsCrawledUrls", method: "websecurityscanner/ListProjectsScanConfigsScanRunsCrawledUrls", system: "gcp-api", attributes: [("gcp.client.service", .Str("websecurityscanner")), ("url.template", .Str("v1beta/{+parent}/crawledUrls")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("pageToken", distilled.told(req.page_token)), ("pageSize", distilled.told(req.page_size)), ("parent", distilled.to_value(req.parent))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_projects_scan_configs_scan_runs_crawled_urls_match(f) }, { res, mode => distilled.json_body<ListCrawledUrlsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -357,6 +365,7 @@ pub fn list_projects_scan_configs_scan_runs_findings(req: ListProjectsScanConfig
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Websecurityscanner.ListProjectsScanConfigsScanRunsFindings", method: "websecurityscanner/ListProjectsScanConfigsScanRunsFindings", system: "gcp-api", attributes: [("gcp.client.service", .Str("websecurityscanner")), ("url.template", .Str("v1beta/{+parent}/findings")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("pageSize", distilled.told(req.page_size)), ("filter", distilled.told(req.filter)), ("pageToken", distilled.told(req.page_token)), ("parent", distilled.to_value(req.parent))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_projects_scan_configs_scan_runs_findings_match(f) }, { res, mode => distilled.json_body<ListFindingsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -402,6 +411,7 @@ pub fn list_projects_scan_configs_scan_runs_finding_type_stats(req: ListProjects
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Websecurityscanner.ListProjectsScanConfigsScanRunsFindingTypeStats", method: "websecurityscanner/ListProjectsScanConfigsScanRunsFindingTypeStats", system: "gcp-api", attributes: [("gcp.client.service", .Str("websecurityscanner")), ("url.template", .Str("v1beta/{+parent}/findingTypeStats")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("parent", distilled.to_value(req.parent))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_projects_scan_configs_scan_runs_finding_type_stats_match(f) }, { res, mode => distilled.json_body<ListFindingTypeStatsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -456,6 +466,7 @@ pub fn patch_projects_scan_configs(req: PatchProjectsScanConfigsRequest) -> Scan
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Websecurityscanner.PatchProjectsScanConfigs", method: "websecurityscanner/PatchProjectsScanConfigs", system: "gcp-api", attributes: [("gcp.client.service", .Str("websecurityscanner")), ("url.template", .Str("v1beta/{+name}")), ("gcp.name", .Str(req.name.clone()))], retry: distilled.RetryOverride { max_attempts: .Some(1) } })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name)), ("updateMask", distilled.told(req.update_mask))], ["password"], ["password"], []) }
     match move distilled.execute(op, to, call, { f => patch_projects_scan_configs_match(f) }, { res, mode => distilled.json_body<ScanConfig>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -494,6 +505,7 @@ pub fn start_projects_scan_configs(req: StartProjectsScanConfigsRequest) -> Scan
     let content = if data.len() == 0 { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Websecurityscanner.StartProjectsScanConfigs", method: "websecurityscanner/StartProjectsScanConfigs", system: "gcp-api", attributes: [("gcp.client.service", .Str("websecurityscanner")), ("url.template", .Str("v1beta/{+name}:start")), ("gcp.name", .Str(req.name.clone()))], retry: distilled.RetryOverride { max_attempts: .Some(1) } })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => start_projects_scan_configs_match(f) }, { res, mode => distilled.json_body<ScanRun>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -532,6 +544,7 @@ pub fn stop_projects_scan_configs_scan_runs(req: StopProjectsScanConfigsScanRuns
     let content = if data.len() == 0 { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Websecurityscanner.StopProjectsScanConfigsScanRuns", method: "websecurityscanner/StopProjectsScanConfigsScanRuns", system: "gcp-api", attributes: [("gcp.client.service", .Str("websecurityscanner")), ("url.template", .Str("v1beta/{+name}:stop")), ("gcp.name", .Str(req.name.clone()))], retry: distilled.RetryOverride { max_attempts: .Some(1) } })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => stop_projects_scan_configs_scan_runs_match(f) }, { res, mode => distilled.json_body<ScanRun>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

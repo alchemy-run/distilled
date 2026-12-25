@@ -26,6 +26,7 @@ pub fn archive_service_account(req: ArchiveServiceAccountRequest) -> ()
     distilled.push_label(mut target, "service_account_id", req.service_account_id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "DaytonaV2.ArchiveServiceAccount", method: "ServiceAccounts/ArchiveServiceAccount", system: "daytona-v2-api", attributes: [("url.template", .Str("/orgs/{org_id}/service-accounts/{service_account_id}")), ("daytona_v2.org_id", .Str(req.org_id.clone())), ("daytona_v2.service_account_id", .Str(req.service_account_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("org_id", distilled.to_value(req.org_id)), ("service_account_id", distilled.to_value(req.service_account_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => archive_service_account_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -64,6 +65,7 @@ pub fn create_service_account(req: CreateServiceAccountRequest) -> OrganizationS
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "DaytonaV2.CreateServiceAccount", method: "ServiceAccounts/CreateServiceAccount", system: "daytona-v2-api", attributes: [("url.template", .Str("/orgs/{org_id}/service-accounts")), ("daytona_v2.org_id", .Str(req.org_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("org_id", distilled.to_value(req.org_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_service_account_match(f) }, { res, mode => distilled.json_body<OrganizationServiceAccount>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -95,6 +97,7 @@ pub fn get_service_account(req: GetServiceAccountRequest) -> OrganizationService
     distilled.push_label(mut target, "service_account_id", req.service_account_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "DaytonaV2.GetServiceAccount", method: "ServiceAccounts/GetServiceAccount", system: "daytona-v2-api", attributes: [("url.template", .Str("/orgs/{org_id}/service-accounts/{service_account_id}")), ("daytona_v2.org_id", .Str(req.org_id.clone())), ("daytona_v2.service_account_id", .Str(req.service_account_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("org_id", distilled.to_value(req.org_id)), ("service_account_id", distilled.to_value(req.service_account_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_service_account_match(f) }, { res, mode => distilled.json_body<OrganizationServiceAccount>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -131,6 +134,7 @@ pub fn list_service_accounts(req: ListServiceAccountsRequest) -> OrganizationSer
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "DaytonaV2.ListServiceAccounts", method: "ServiceAccounts/ListServiceAccounts", system: "daytona-v2-api", attributes: [("url.template", .Str("/orgs/{org_id}/service-accounts")), ("daytona_v2.org_id", .Str(req.org_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("org_id", distilled.to_value(req.org_id)), ("limit", distilled.told(req.limit)), ("cursor", distilled.told(req.cursor))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_service_accounts_match(f) }, { res, mode => distilled.json_body<OrganizationServiceAccountPage>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -205,6 +209,7 @@ pub fn update_preview_service_account(req: UpdatePreviewServiceAccountRequest) -
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "DaytonaV2.UpdatePreviewServiceAccount", method: "ServiceAccounts/UpdatePreviewServiceAccount", system: "daytona-v2-api", attributes: [("url.template", .Str("/orgs/{org_id}/service-accounts/{service_account_id}/update-preview")), ("daytona_v2.org_id", .Str(req.org_id.clone())), ("daytona_v2.service_account_id", .Str(req.service_account_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("org_id", distilled.to_value(req.org_id)), ("service_account_id", distilled.to_value(req.service_account_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_preview_service_account_match(f) }, { res, mode => distilled.json_body<ChangeImpact>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -245,6 +250,7 @@ pub fn update_service_account(req: UpdateServiceAccountRequest) -> OrganizationS
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "DaytonaV2.UpdateServiceAccount", method: "ServiceAccounts/UpdateServiceAccount", system: "daytona-v2-api", attributes: [("url.template", .Str("/orgs/{org_id}/service-accounts/{service_account_id}")), ("daytona_v2.org_id", .Str(req.org_id.clone())), ("daytona_v2.service_account_id", .Str(req.service_account_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("org_id", distilled.to_value(req.org_id)), ("service_account_id", distilled.to_value(req.service_account_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_service_account_match(f) }, { res, mode => distilled.json_body<OrganizationServiceAccount>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

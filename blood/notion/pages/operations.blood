@@ -36,6 +36,7 @@ pub fn create_page(req: CreatePageRequest) -> CreatePageResponseBody
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Notion.CreatePage", method: "Pages/CreatePage", system: "notion-api", attributes: [("url.template", .Str("/v1/pages"))] })
+    if distilled.Telemetry.verbose() { op.tell([("filter_properties", distilled.told(req.filter_properties))], [], ["plain_text"], []) }
     match move distilled.execute(op, to, call, { f => notion.api_match(f) }, { res, mode => distilled.json_body<CreatePageResponseBody>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail notion.api_error(found.id, failure)
@@ -54,6 +55,7 @@ pub fn get_page(req: GetPageRequest) -> GetPageResponseBody
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Notion.GetPage", method: "Pages/GetPage", system: "notion-api", attributes: [("url.template", .Str("/v1/pages/{page_id}")), ("notion.page_id", .Str(req.page_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("page_id", distilled.to_value(req.page_id)), ("filter_properties", distilled.told(req.filter_properties))], [], ["plain_text"], []) }
     match move distilled.execute(op, to, call, { f => notion.api_match(f) }, { res, mode => distilled.json_body<GetPageResponseBody>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail notion.api_error(found.id, failure)
@@ -76,6 +78,7 @@ pub fn get_page_markdown(req: GetPageMarkdownRequest) -> PageMarkdownResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Notion.GetPageMarkdown", method: "Pages/GetPageMarkdown", system: "notion-api", attributes: [("url.template", .Str("/v1/pages/{page_id}/markdown")), ("notion.page_id", .Str(req.page_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("page_id", distilled.to_value(req.page_id)), ("include_transcript", distilled.told(req.include_transcript)), ("markdown_version", distilled.told(req.markdown_version))], [], [], []) }
     match move distilled.execute(op, to, call, { f => notion.api_match(f) }, { res, mode => distilled.json_body<PageMarkdownResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail notion.api_error(found.id, failure)
@@ -99,6 +102,7 @@ pub fn get_page_property(req: GetPagePropertyRequest) -> GetPagePropertyResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Notion.GetPageProperty", method: "Pages/GetPageProperty", system: "notion-api", attributes: [("url.template", .Str("/v1/pages/{page_id}/properties/{property_id}")), ("notion.page_id", .Str(req.page_id.clone())), ("notion.property_id", .Str(req.property_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("page_id", distilled.to_value(req.page_id)), ("property_id", distilled.to_value(req.property_id)), ("start_cursor", distilled.told(req.start_cursor)), ("page_size", distilled.told(req.page_size))], [], ["plain_text"], []) }
     match move distilled.execute(op, to, call, { f => notion.api_match(f) }, { res, mode => distilled.json_body<GetPagePropertyResponseBody>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail notion.api_error(found.id, failure)
@@ -122,6 +126,7 @@ pub fn move_page(req: MovePageRequest) -> MovePageResponseBody
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Notion.MovePage", method: "Pages/MovePage", system: "notion-api", attributes: [("url.template", .Str("/v1/pages/{page_id}/move")), ("notion.page_id", .Str(req.page_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("page_id", distilled.to_value(req.page_id))], [], ["plain_text"], []) }
     match move distilled.execute(op, to, call, { f => notion.api_match(f) }, { res, mode => distilled.json_body<MovePageResponseBody>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail notion.api_error(found.id, failure)
@@ -155,6 +160,7 @@ pub fn update_page(req: UpdatePageRequest) -> UpdatePageResponseBody
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Notion.UpdatePage", method: "Pages/UpdatePage", system: "notion-api", attributes: [("url.template", .Str("/v1/pages/{page_id}")), ("notion.page_id", .Str(req.page_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("page_id", distilled.to_value(req.page_id)), ("filter_properties", distilled.told(req.filter_properties))], [], ["plain_text"], []) }
     match move distilled.execute(op, to, call, { f => notion.api_match(f) }, { res, mode => distilled.json_body<UpdatePageResponseBody>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail notion.api_error(found.id, failure)
@@ -183,6 +189,7 @@ pub fn update_page_markdown(req: UpdatePageMarkdownRequest) -> PageMarkdownRespo
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Notion.UpdatePageMarkdown", method: "Pages/UpdatePageMarkdown", system: "notion-api", attributes: [("url.template", .Str("/v1/pages/{page_id}/markdown")), ("notion.page_id", .Str(req.page_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("page_id", distilled.to_value(req.page_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => notion.api_match(f) }, { res, mode => distilled.json_body<PageMarkdownResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail notion.api_error(found.id, failure)

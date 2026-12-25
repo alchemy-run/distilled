@@ -32,6 +32,7 @@ pub fn create_visual_review_repos(req: CreateVisualReviewReposRequest) -> Repo
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "PostHog.CreateVisualReviewRepos", method: "VisualReview/CreateVisualReviewRepos", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/visual_review/repos/")), ("posthog.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_visual_review_repos_match(f) }, { res, mode => distilled.json_body<Repo>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -74,6 +75,7 @@ pub fn create_visual_review_repos_quarantine(req: CreateVisualReviewReposQuarant
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "PostHog.CreateVisualReviewReposQuarantine", method: "VisualReview/CreateVisualReviewReposQuarantine", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/visual_review/repos/{id}/quarantine/{run_type}/")), ("posthog.project_id", .Str(req.project_id.clone())), ("posthog.id", .Str(req.id.clone())), ("posthog.run_type", .Str(req.run_type.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("id", distilled.to_value(req.id)), ("run_type", distilled.to_value(req.run_type))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_visual_review_repos_quarantine_match(f) }, { res, mode => distilled.json_body<QuarantinedIdentifierEntry>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -112,6 +114,7 @@ pub fn create_visual_review_repos_quarantine_expire(req: CreateVisualReviewRepos
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "PostHog.CreateVisualReviewReposQuarantineExpire", method: "VisualReview/CreateVisualReviewReposQuarantineExpire", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/visual_review/repos/{id}/quarantine/{run_type}/expire/")), ("posthog.project_id", .Str(req.project_id.clone())), ("posthog.id", .Str(req.id.clone())), ("posthog.run_type", .Str(req.run_type.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("id", distilled.to_value(req.id)), ("run_type", distilled.to_value(req.run_type))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_visual_review_repos_quarantine_expire_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -158,6 +161,7 @@ pub fn create_visual_review_run(req: CreateVisualReviewRunRequest) -> CreateRunR
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "PostHog.CreateVisualReviewRun", method: "VisualReview/CreateVisualReviewRun", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/visual_review/runs/")), ("posthog.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_visual_review_run_match(f) }, { res, mode => distilled.json_body<CreateRunResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -196,6 +200,7 @@ pub fn create_visual_review_runs_clear(req: CreateVisualReviewRunsClearRequest) 
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "PostHog.CreateVisualReviewRunsClear", method: "VisualReview/CreateVisualReviewRunsClear", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/visual_review/runs/{id}/clear/")), ("posthog.project_id", .Str(req.project_id.clone())), ("posthog.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_visual_review_runs_clear_match(f) }, { res, mode => distilled.json_body<DecisionResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -231,6 +236,7 @@ pub fn create_visual_review_runs_complete(req: CreateVisualReviewRunsCompleteReq
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "PostHog.CreateVisualReviewRunsComplete", method: "VisualReview/CreateVisualReviewRunsComplete", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/visual_review/runs/{id}/complete/")), ("posthog.project_id", .Str(req.project_id.clone())), ("posthog.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_visual_review_runs_complete_match(f) }, { res, mode => distilled.json_body<Run>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -272,6 +278,7 @@ pub fn create_visual_review_runs_finalize(req: CreateVisualReviewRunsFinalizeReq
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "PostHog.CreateVisualReviewRunsFinalize", method: "VisualReview/CreateVisualReviewRunsFinalize", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/visual_review/runs/{id}/finalize/")), ("posthog.project_id", .Str(req.project_id.clone())), ("posthog.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_visual_review_runs_finalize_match(f) }, { res, mode => distilled.json_body<FinalizeResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -303,6 +310,7 @@ pub fn create_visual_review_runs_lift_on_merge(req: CreateVisualReviewRunsLiftOn
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "PostHog.CreateVisualReviewRunsLiftOnMerge", method: "VisualReview/CreateVisualReviewRunsLiftOnMerge", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/visual_review/runs/{id}/lift_on_merge/")), ("posthog.project_id", .Str(req.project_id.clone())), ("posthog.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { res, mode => distilled.json_body<QuarantineLiftEntry>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -327,6 +335,7 @@ pub fn create_visual_review_runs_recompute(req: CreateVisualReviewRunsRecomputeR
     target.push("/recompute/")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "PostHog.CreateVisualReviewRunsRecompute", method: "VisualReview/CreateVisualReviewRunsRecompute", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/visual_review/runs/{id}/recompute/")), ("posthog.project_id", .Str(req.project_id.clone())), ("posthog.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_visual_review_runs_recompute_match(f) }, { res, mode => distilled.json_body<RecomputeResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -366,6 +375,7 @@ pub fn create_visual_review_runs_skip(req: CreateVisualReviewRunsSkipRequest) ->
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "PostHog.CreateVisualReviewRunsSkip", method: "VisualReview/CreateVisualReviewRunsSkip", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/visual_review/runs/skip/")), ("posthog.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_visual_review_runs_skip_match(f) }, { res, mode => distilled.json_body<NoRunNeededResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -401,6 +411,7 @@ pub fn create_visual_review_runs_tolerate(req: CreateVisualReviewRunsTolerateReq
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "PostHog.CreateVisualReviewRunsTolerate", method: "VisualReview/CreateVisualReviewRunsTolerate", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/visual_review/runs/{id}/tolerate/")), ("posthog.project_id", .Str(req.project_id.clone())), ("posthog.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_visual_review_runs_tolerate_match(f) }, { res, mode => distilled.json_body<Snapshot>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -430,6 +441,7 @@ pub fn get_visual_review_repos(req: GetVisualReviewReposRequest) -> Repo
     target.push("/")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "PostHog.GetVisualReviewRepos", method: "VisualReview/GetVisualReviewRepos", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/visual_review/repos/{id}/")), ("posthog.project_id", .Str(req.project_id.clone())), ("posthog.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_visual_review_repos_match(f) }, { res, mode => distilled.json_body<Repo>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -456,6 +468,7 @@ pub fn get_visual_review_repos_baseline(req: GetVisualReviewReposBaselineRequest
     target.push("/baselines/")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "PostHog.GetVisualReviewReposBaseline", method: "VisualReview/GetVisualReviewReposBaseline", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/visual_review/repos/{id}/baselines/")), ("posthog.project_id", .Str(req.project_id.clone())), ("posthog.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { res, mode => distilled.json_body<BaselineOverview>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -482,6 +495,7 @@ pub fn get_visual_review_repos_flakiness(req: GetVisualReviewReposFlakinessReque
     target.push("/flakiness/")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "PostHog.GetVisualReviewReposFlakiness", method: "VisualReview/GetVisualReviewReposFlakiness", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/visual_review/repos/{id}/flakiness/")), ("posthog.project_id", .Str(req.project_id.clone())), ("posthog.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { res, mode => distilled.json_body<FlakinessOverview>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -500,6 +514,7 @@ pub fn get_visual_review_repos_runs_count(req: GetVisualReviewReposRunsCountRequ
     target.push("/runs/counts/")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "PostHog.GetVisualReviewReposRunsCount", method: "VisualReview/GetVisualReviewReposRunsCount", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/visual_review/repos/{repo_id}/runs/counts/")), ("posthog.project_id", .Str(req.project_id.clone())), ("posthog.repo_id", .Str(req.repo_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("repo_id", distilled.to_value(req.repo_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { res, mode => distilled.json_body<ReviewStateCounts>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -523,6 +538,7 @@ pub fn get_visual_review_repos_thumbnail(req: GetVisualReviewReposThumbnailReque
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "PostHog.GetVisualReviewReposThumbnail", method: "VisualReview/GetVisualReviewReposThumbnail", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/visual_review/repos/{id}/thumbnails/{identifier}/")), ("posthog.project_id", .Str(req.project_id.clone())), ("posthog.id", .Str(req.id.clone())), ("posthog.identifier", .Str(req.identifier.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("id", distilled.to_value(req.id)), ("identifier", distilled.to_value(req.identifier)), ("run_type", distilled.told(req.run_type))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -565,6 +581,7 @@ pub fn get_visual_review_repos_toleration_pileup(req: GetVisualReviewReposTolera
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "PostHog.GetVisualReviewReposTolerationPileup", method: "VisualReview/GetVisualReviewReposTolerationPileup", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/visual_review/repos/{id}/toleration-pileups/")), ("posthog.project_id", .Str(req.project_id.clone())), ("posthog.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("id", distilled.to_value(req.id)), ("include_quarantined", distilled.told(req.include_quarantined)), ("limit", distilled.told(req.limit)), ("min_automatic_tolerations", distilled.told(req.min_automatic_tolerations)), ("min_tolerations", distilled.told(req.min_tolerations)), ("run_type", distilled.told(req.run_type)), ("window_days", distilled.told(req.window_days))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { res, mode => distilled.json_body<TolerationPileups>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -589,6 +606,7 @@ pub fn get_visual_review_run(req: GetVisualReviewRunRequest) -> Run
     target.push("/")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "PostHog.GetVisualReviewRun", method: "VisualReview/GetVisualReviewRun", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/visual_review/runs/{id}/")), ("posthog.project_id", .Str(req.project_id.clone())), ("posthog.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_visual_review_run_match(f) }, { res, mode => distilled.json_body<Run>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -615,6 +633,7 @@ pub fn get_visual_review_runs_count(req: GetVisualReviewRunsCountRequest) -> Rev
     target.push("/visual_review/runs/counts/")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "PostHog.GetVisualReviewRunsCount", method: "VisualReview/GetVisualReviewRunsCount", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/visual_review/runs/counts/")), ("posthog.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_visual_review_runs_count_match(f) }, { res, mode => distilled.json_body<ReviewStateCounts>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -640,6 +659,7 @@ pub fn get_visual_review_runs_storybook_preview(req: GetVisualReviewRunsStoryboo
     distilled.push_query(mut target, "repo_id", req.repo_id)
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "PostHog.GetVisualReviewRunsStorybookPreview", method: "VisualReview/GetVisualReviewRunsStorybookPreview", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/visual_review/runs/storybook_preview/")), ("posthog.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("commit_sha", distilled.to_value(req.commit_sha)), ("github_repo_id", distilled.to_value(req.github_repo_id)), ("github_run_id", distilled.to_value(req.github_run_id)), ("pr_number", distilled.to_value(req.pr_number)), ("repo_id", distilled.to_value(req.repo_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { res, mode => distilled.json_body<StorybookPreview>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -669,6 +689,7 @@ pub fn list_visual_review_repos(req: ListVisualReviewReposRequest) -> PaginatedR
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "PostHog.ListVisualReviewRepos", method: "VisualReview/ListVisualReviewRepos", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/visual_review/repos/")), ("posthog.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("limit", distilled.told(req.limit)), ("offset", distilled.told(req.offset))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_visual_review_repos_match(f) }, { res, mode => distilled.json_body<PaginatedRepoList>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -711,6 +732,7 @@ pub fn list_visual_review_repos_quarantine(req: ListVisualReviewReposQuarantineR
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "PostHog.ListVisualReviewReposQuarantine", method: "VisualReview/ListVisualReviewReposQuarantine", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/visual_review/repos/{id}/quarantine/")), ("posthog.project_id", .Str(req.project_id.clone())), ("posthog.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("id", distilled.to_value(req.id)), ("identifier", distilled.told(req.identifier)), ("limit", distilled.told(req.limit)), ("offset", distilled.told(req.offset)), ("run_type", distilled.told(req.run_type))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_visual_review_repos_quarantine_match(f) }, { res, mode => distilled.json_body<PaginatedQuarantinedIdentifierEntryList>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -746,6 +768,7 @@ pub fn list_visual_review_repos_runs(req: ListVisualReviewReposRunsRequest) -> P
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "PostHog.ListVisualReviewReposRuns", method: "VisualReview/ListVisualReviewReposRuns", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/visual_review/repos/{repo_id}/runs/")), ("posthog.project_id", .Str(req.project_id.clone())), ("posthog.repo_id", .Str(req.repo_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("repo_id", distilled.to_value(req.repo_id)), ("limit", distilled.told(req.limit)), ("offset", distilled.told(req.offset)), ("review_state", distilled.told(req.review_state)), ("search", distilled.told(req.search))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { res, mode => distilled.json_body<PaginatedRunList>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -774,6 +797,7 @@ pub fn list_visual_review_repos_snapshots(req: ListVisualReviewReposSnapshotsReq
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "PostHog.ListVisualReviewReposSnapshots", method: "VisualReview/ListVisualReviewReposSnapshots", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/visual_review/repos/{repo_id}/snapshots/{run_type}/{identifier}/")), ("posthog.project_id", .Str(req.project_id.clone())), ("posthog.repo_id", .Str(req.repo_id.clone())), ("posthog.run_type", .Str(req.run_type.clone())), ("posthog.identifier", .Str(req.identifier.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("repo_id", distilled.to_value(req.repo_id)), ("run_type", distilled.to_value(req.run_type)), ("identifier", distilled.to_value(req.identifier)), ("limit", distilled.told(req.limit)), ("offset", distilled.told(req.offset))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { res, mode => distilled.json_body<PaginatedSnapshotHistoryEntryList>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -819,6 +843,7 @@ pub fn list_visual_review_runs(req: ListVisualReviewRunsRequest) -> PaginatedRun
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "PostHog.ListVisualReviewRuns", method: "VisualReview/ListVisualReviewRuns", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/visual_review/runs/")), ("posthog.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("branch", distilled.told(req.branch)), ("commit_sha", distilled.told(req.commit_sha)), ("limit", distilled.told(req.limit)), ("offset", distilled.told(req.offset)), ("pr_number", distilled.told(req.pr_number)), ("review_state", distilled.told(req.review_state)), ("search", distilled.told(req.search))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_visual_review_runs_match(f) }, { res, mode => distilled.json_body<PaginatedRunList>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -843,6 +868,7 @@ pub fn list_visual_review_runs_quarantine_lifts(req: ListVisualReviewRunsQuarant
     target.push("/quarantine_lifts/")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "PostHog.ListVisualReviewRunsQuarantineLifts", method: "VisualReview/ListVisualReviewRunsQuarantineLifts", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/visual_review/runs/{id}/quarantine_lifts/")), ("posthog.project_id", .Str(req.project_id.clone())), ("posthog.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { res, mode => distilled.json_body<Vec<QuarantineLiftEntry>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -875,6 +901,7 @@ pub fn list_visual_review_runs_snapshot_history(req: ListVisualReviewRunsSnapsho
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "PostHog.ListVisualReviewRunsSnapshotHistory", method: "VisualReview/ListVisualReviewRunsSnapshotHistory", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/visual_review/runs/{id}/snapshot-history/")), ("posthog.project_id", .Str(req.project_id.clone())), ("posthog.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("id", distilled.to_value(req.id)), ("identifier", distilled.to_value(req.identifier)), ("limit", distilled.told(req.limit)), ("offset", distilled.told(req.offset))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_visual_review_runs_snapshot_history_match(f) }, { res, mode => distilled.json_body<PaginatedSnapshotHistoryEntryList>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -927,6 +954,7 @@ pub fn list_visual_review_runs_snapshots(req: ListVisualReviewRunsSnapshotsReque
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "PostHog.ListVisualReviewRunsSnapshots", method: "VisualReview/ListVisualReviewRunsSnapshots", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/visual_review/runs/{id}/snapshots/")), ("posthog.project_id", .Str(req.project_id.clone())), ("posthog.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("id", distilled.to_value(req.id)), ("exclude_unchanged", distilled.told(req.exclude_unchanged)), ("include_quarantined", distilled.told(req.include_quarantined)), ("limit", distilled.told(req.limit)), ("offset", distilled.told(req.offset)), ("quarantined_only", distilled.told(req.quarantined_only)), ("review_state", distilled.told(req.review_state)), ("snapshot_id", distilled.told(req.snapshot_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_visual_review_runs_snapshots_match(f) }, { res, mode => distilled.json_body<PaginatedSnapshotList>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -964,6 +992,7 @@ pub fn list_visual_review_runs_tolerated_hashes(req: ListVisualReviewRunsTolerat
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "PostHog.ListVisualReviewRunsToleratedHashes", method: "VisualReview/ListVisualReviewRunsToleratedHashes", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/visual_review/runs/{id}/tolerated-hashes/")), ("posthog.project_id", .Str(req.project_id.clone())), ("posthog.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("id", distilled.to_value(req.id)), ("identifier", distilled.to_value(req.identifier)), ("limit", distilled.told(req.limit)), ("offset", distilled.told(req.offset))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_visual_review_runs_tolerated_hashes_match(f) }, { res, mode => distilled.json_body<PaginatedToleratedHashEntryList>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1003,6 +1032,7 @@ pub fn update_visual_review_repos_partial(req: UpdateVisualReviewReposPartialReq
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "PostHog.UpdateVisualReviewReposPartial", method: "VisualReview/UpdateVisualReviewReposPartial", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/visual_review/repos/{id}/")), ("posthog.project_id", .Str(req.project_id.clone())), ("posthog.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_visual_review_repos_partial_match(f) }, { res, mode => distilled.json_body<Repo>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1041,6 +1071,7 @@ pub fn visual_review_runs_add_snapshots_create(req: VisualReviewRunsAddSnapshots
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "PostHog.VisualReviewRunsAddSnapshotsCreate", method: "VisualReview/VisualReviewRunsAddSnapshotsCreate", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/visual_review/runs/{id}/add-snapshots/")), ("posthog.project_id", .Str(req.project_id.clone())), ("posthog.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => visual_review_runs_add_snapshots_create_match(f) }, { res, mode => distilled.json_body<AddSnapshotsResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1083,6 +1114,7 @@ pub fn visual_review_runs_approve_create(req: VisualReviewRunsApproveCreateReque
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "PostHog.VisualReviewRunsApproveCreate", method: "VisualReview/VisualReviewRunsApproveCreate", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/visual_review/runs/{id}/approve/")), ("posthog.project_id", .Str(req.project_id.clone())), ("posthog.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => visual_review_runs_approve_create_match(f) }, { res, mode => distilled.json_body<DecisionResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1108,6 +1140,7 @@ pub fn visual_review_runs_quarantine_lifts_cancel_create(req: VisualReviewRunsQu
     target.push("/cancel/")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "PostHog.VisualReviewRunsQuarantineLiftsCancelCreate", method: "VisualReview/VisualReviewRunsQuarantineLiftsCancelCreate", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/visual_review/runs/{id}/quarantine_lifts/{request_id}/cancel/")), ("posthog.project_id", .Str(req.project_id.clone())), ("posthog.id", .Str(req.id.clone())), ("posthog.request_id", .Str(req.request_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("id", distilled.to_value(req.id)), ("request_id", distilled.to_value(req.request_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -1141,6 +1174,7 @@ pub fn visual_review_runs_reject_create(req: VisualReviewRunsRejectCreateRequest
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "PostHog.VisualReviewRunsRejectCreate", method: "VisualReview/VisualReviewRunsRejectCreate", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/visual_review/runs/{id}/reject/")), ("posthog.project_id", .Str(req.project_id.clone())), ("posthog.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => visual_review_runs_reject_create_match(f) }, { res, mode => distilled.json_body<DecisionResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

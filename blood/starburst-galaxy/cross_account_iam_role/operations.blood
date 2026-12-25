@@ -29,6 +29,7 @@ pub fn create_cross_account_iam_role(req: CreateCrossAccountIamRoleRequest) -> C
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "StarburstGalaxy.CreateCrossAccountIamRole", method: "CrossAccountIamRoleService/CreateCrossAccountIamRole", system: "starburst-galaxy-api", attributes: [("url.template", .Str("/public/api/v1/crossAccountIamRole"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_cross_account_iam_role_match(f) }, { res, mode => distilled.json_body<CrossAccountIamRole>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -56,6 +57,7 @@ pub fn delete_cross_account_iam_role(req: DeleteCrossAccountIamRoleRequest) -> (
     distilled.push_label(mut target, "crossAccountIamRoleId", req.cross_account_iam_role_id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "StarburstGalaxy.DeleteCrossAccountIamRole", method: "CrossAccountIamRoleService/DeleteCrossAccountIamRole", system: "starburst-galaxy-api", attributes: [("url.template", .Str("/public/api/v1/crossAccountIamRole/{crossAccountIamRoleId}")), ("starburst_galaxy.cross_account_iam_role_id", .Str(req.cross_account_iam_role_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("crossAccountIamRoleId", distilled.to_value(req.cross_account_iam_role_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_cross_account_iam_role_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -82,6 +84,7 @@ pub fn get_cross_account_iam_role_metadata(req: GetCrossAccountIamRoleMetadataRe
     let target: str = "/public/api/v1/crossAccountIamRoleMetadata"
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "StarburstGalaxy.GetCrossAccountIamRoleMetadata", method: "CrossAccountIamRoleService/GetCrossAccountIamRoleMetadata", system: "starburst-galaxy-api", attributes: [("url.template", .Str("/public/api/v1/crossAccountIamRoleMetadata"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_cross_account_iam_role_metadata_match(f) }, { res, mode => distilled.json_body<CrossAccountIamRoleMetadata>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -114,6 +117,7 @@ pub fn list_cross_account_iam_roles(req: ListCrossAccountIamRolesRequest) -> Pag
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "StarburstGalaxy.ListCrossAccountIamRoles", method: "CrossAccountIamRoleService/ListCrossAccountIamRoles", system: "starburst-galaxy-api", attributes: [("url.template", .Str("/public/api/v1/crossAccountIamRole"))] })
+    if distilled.Telemetry.verbose() { op.tell([("pageToken", distilled.told(req.page_token)), ("pageSize", distilled.told(req.page_size))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_cross_account_iam_roles_match(f) }, { res, mode => distilled.json_body<PaginatedCrossAccountIamRole>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

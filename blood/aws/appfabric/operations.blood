@@ -39,6 +39,7 @@ pub fn batch_get_user_access_tasks(req: BatchGetUserAccessTasksRequest) -> Batch
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "AppFabric.BatchGetUserAccessTasks", method: "AppFabric/BatchGetUserAccessTasks", system: "aws-api", attributes: [("url.template", .Str("/useraccess/batchget"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], ["email", "userFirstName", "userFullName", "userId", "userLastName"], []) }
     match move distilled.execute(op, to, call, { f => batch_get_user_access_tasks_match(f) }, { res, mode => distilled.json_body<BatchGetUserAccessTasksResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -86,6 +87,7 @@ pub fn connect_app_authorization(req: ConnectAppAuthorizationRequest) -> Connect
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "AppFabric.ConnectAppAuthorization", method: "AppFabric/ConnectAppAuthorization", system: "aws-api", attributes: [("url.template", .Str("/appbundles/{appBundleIdentifier}/appauthorizations/{appAuthorizationIdentifier}/connect"))] })
+    if distilled.Telemetry.verbose() { op.tell([("appBundleIdentifier", distilled.to_value(req.app_bundle_identifier)), ("appAuthorizationIdentifier", distilled.to_value(req.app_authorization_identifier))], ["code"], [], []) }
     match move distilled.execute(op, to, call, { f => connect_app_authorization_match(f) }, { res, mode => distilled.json_body<ConnectAppAuthorizationResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -141,6 +143,7 @@ pub fn create_app_authorization(req: CreateAppAuthorizationRequest) -> CreateApp
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "AppFabric.CreateAppAuthorization", method: "AppFabric/CreateAppAuthorization", system: "aws-api", attributes: [("url.template", .Str("/appbundles/{appBundleIdentifier}/appauthorizations"))] })
+    if distilled.Telemetry.verbose() { op.tell([("appBundleIdentifier", distilled.to_value(req.app_bundle_identifier))], ["apiKey", "clientSecret"], [], []) }
     match move distilled.execute(op, to, call, { f => create_app_authorization_match(f) }, { res, mode => distilled.json_body<CreateAppAuthorizationResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -190,6 +193,7 @@ pub fn create_app_bundle(req: CreateAppBundleRequest) -> CreateAppBundleResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "AppFabric.CreateAppBundle", method: "AppFabric/CreateAppBundle", system: "aws-api", attributes: [("url.template", .Str("/appbundles"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_app_bundle_match(f) }, { res, mode => distilled.json_body<CreateAppBundleResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -242,6 +246,7 @@ pub fn create_ingestion(req: CreateIngestionRequest) -> CreateIngestionResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "AppFabric.CreateIngestion", method: "AppFabric/CreateIngestion", system: "aws-api", attributes: [("url.template", .Str("/appbundles/{appBundleIdentifier}/ingestions"))] })
+    if distilled.Telemetry.verbose() { op.tell([("appBundleIdentifier", distilled.to_value(req.app_bundle_identifier))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_ingestion_match(f) }, { res, mode => distilled.json_body<CreateIngestionResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -296,6 +301,7 @@ pub fn create_ingestion_destination(req: CreateIngestionDestinationRequest) -> C
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "AppFabric.CreateIngestionDestination", method: "AppFabric/CreateIngestionDestination", system: "aws-api", attributes: [("url.template", .Str("/appbundles/{appBundleIdentifier}/ingestions/{ingestionIdentifier}/ingestiondestinations"))] })
+    if distilled.Telemetry.verbose() { op.tell([("appBundleIdentifier", distilled.to_value(req.app_bundle_identifier)), ("ingestionIdentifier", distilled.to_value(req.ingestion_identifier))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_ingestion_destination_match(f) }, { res, mode => distilled.json_body<CreateIngestionDestinationResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -337,6 +343,7 @@ pub fn delete_app_authorization(req: DeleteAppAuthorizationRequest) -> ()
     distilled.push_label(mut target, "appAuthorizationIdentifier", req.app_authorization_identifier)?
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "AppFabric.DeleteAppAuthorization", method: "AppFabric/DeleteAppAuthorization", system: "aws-api", attributes: [("url.template", .Str("/appbundles/{appBundleIdentifier}/appauthorizations/{appAuthorizationIdentifier}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("appBundleIdentifier", distilled.to_value(req.app_bundle_identifier)), ("appAuthorizationIdentifier", distilled.to_value(req.app_authorization_identifier))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_app_authorization_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -375,6 +382,7 @@ pub fn delete_app_bundle(req: DeleteAppBundleRequest) -> ()
     distilled.push_label(mut target, "appBundleIdentifier", req.app_bundle_identifier)?
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "AppFabric.DeleteAppBundle", method: "AppFabric/DeleteAppBundle", system: "aws-api", attributes: [("url.template", .Str("/appbundles/{appBundleIdentifier}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("appBundleIdentifier", distilled.to_value(req.app_bundle_identifier))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_app_bundle_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -415,6 +423,7 @@ pub fn delete_ingestion(req: DeleteIngestionRequest) -> ()
     distilled.push_label(mut target, "ingestionIdentifier", req.ingestion_identifier)?
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "AppFabric.DeleteIngestion", method: "AppFabric/DeleteIngestion", system: "aws-api", attributes: [("url.template", .Str("/appbundles/{appBundleIdentifier}/ingestions/{ingestionIdentifier}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("appBundleIdentifier", distilled.to_value(req.app_bundle_identifier)), ("ingestionIdentifier", distilled.to_value(req.ingestion_identifier))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_ingestion_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -460,6 +469,7 @@ pub fn delete_ingestion_destination(req: DeleteIngestionDestinationRequest) -> (
     distilled.push_label(mut target, "ingestionDestinationIdentifier", req.ingestion_destination_identifier)?
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "AppFabric.DeleteIngestionDestination", method: "AppFabric/DeleteIngestionDestination", system: "aws-api", attributes: [("url.template", .Str("/appbundles/{appBundleIdentifier}/ingestions/{ingestionIdentifier}/ingestiondestinations/{ingestionDestinationIdentifier}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("appBundleIdentifier", distilled.to_value(req.app_bundle_identifier)), ("ingestionIdentifier", distilled.to_value(req.ingestion_identifier)), ("ingestionDestinationIdentifier", distilled.to_value(req.ingestion_destination_identifier))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_ingestion_destination_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -499,6 +509,7 @@ pub fn get_app_authorization(req: GetAppAuthorizationRequest) -> GetAppAuthoriza
     distilled.push_label(mut target, "appAuthorizationIdentifier", req.app_authorization_identifier)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "AppFabric.GetAppAuthorization", method: "AppFabric/GetAppAuthorization", system: "aws-api", attributes: [("url.template", .Str("/appbundles/{appBundleIdentifier}/appauthorizations/{appAuthorizationIdentifier}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("appBundleIdentifier", distilled.to_value(req.app_bundle_identifier)), ("appAuthorizationIdentifier", distilled.to_value(req.app_authorization_identifier))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_app_authorization_match(f) }, { res, mode => distilled.json_body<GetAppAuthorizationResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -536,6 +547,7 @@ pub fn get_app_bundle(req: GetAppBundleRequest) -> GetAppBundleResponse
     distilled.push_label(mut target, "appBundleIdentifier", req.app_bundle_identifier)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "AppFabric.GetAppBundle", method: "AppFabric/GetAppBundle", system: "aws-api", attributes: [("url.template", .Str("/appbundles/{appBundleIdentifier}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("appBundleIdentifier", distilled.to_value(req.app_bundle_identifier))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_app_bundle_match(f) }, { res, mode => distilled.json_body<GetAppBundleResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -575,6 +587,7 @@ pub fn get_ingestion(req: GetIngestionRequest) -> GetIngestionResponse
     distilled.push_label(mut target, "ingestionIdentifier", req.ingestion_identifier)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "AppFabric.GetIngestion", method: "AppFabric/GetIngestion", system: "aws-api", attributes: [("url.template", .Str("/appbundles/{appBundleIdentifier}/ingestions/{ingestionIdentifier}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("appBundleIdentifier", distilled.to_value(req.app_bundle_identifier)), ("ingestionIdentifier", distilled.to_value(req.ingestion_identifier))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_ingestion_match(f) }, { res, mode => distilled.json_body<GetIngestionResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -616,6 +629,7 @@ pub fn get_ingestion_destination(req: GetIngestionDestinationRequest) -> GetInge
     distilled.push_label(mut target, "ingestionDestinationIdentifier", req.ingestion_destination_identifier)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "AppFabric.GetIngestionDestination", method: "AppFabric/GetIngestionDestination", system: "aws-api", attributes: [("url.template", .Str("/appbundles/{appBundleIdentifier}/ingestions/{ingestionIdentifier}/ingestiondestinations/{ingestionDestinationIdentifier}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("appBundleIdentifier", distilled.to_value(req.app_bundle_identifier)), ("ingestionIdentifier", distilled.to_value(req.ingestion_identifier)), ("ingestionDestinationIdentifier", distilled.to_value(req.ingestion_destination_identifier))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_ingestion_destination_match(f) }, { res, mode => distilled.json_body<GetIngestionDestinationResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -660,6 +674,7 @@ pub fn list_app_authorizations(req: ListAppAuthorizationsRequest) -> ListAppAuth
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "AppFabric.ListAppAuthorizations", method: "AppFabric/ListAppAuthorizations", system: "aws-api", attributes: [("url.template", .Str("/appbundles/{appBundleIdentifier}/appauthorizations"))] })
+    if distilled.Telemetry.verbose() { op.tell([("appBundleIdentifier", distilled.to_value(req.app_bundle_identifier)), ("maxResults", distilled.told(req.max_results)), ("nextToken", distilled.told(req.next_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_app_authorizations_match(f) }, { res, mode => distilled.json_body<ListAppAuthorizationsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -734,6 +749,7 @@ pub fn list_app_bundles(req: ListAppBundlesRequest) -> ListAppBundlesResponse
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "AppFabric.ListAppBundles", method: "AppFabric/ListAppBundles", system: "aws-api", attributes: [("url.template", .Str("/appbundles"))] })
+    if distilled.Telemetry.verbose() { op.tell([("maxResults", distilled.told(req.max_results)), ("nextToken", distilled.told(req.next_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_app_bundles_match(f) }, { res, mode => distilled.json_body<ListAppBundlesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -813,6 +829,7 @@ pub fn list_ingestion_destinations(req: ListIngestionDestinationsRequest) -> Lis
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "AppFabric.ListIngestionDestinations", method: "AppFabric/ListIngestionDestinations", system: "aws-api", attributes: [("url.template", .Str("/appbundles/{appBundleIdentifier}/ingestions/{ingestionIdentifier}/ingestiondestinations"))] })
+    if distilled.Telemetry.verbose() { op.tell([("appBundleIdentifier", distilled.to_value(req.app_bundle_identifier)), ("ingestionIdentifier", distilled.to_value(req.ingestion_identifier)), ("maxResults", distilled.told(req.max_results)), ("nextToken", distilled.told(req.next_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_ingestion_destinations_match(f) }, { res, mode => distilled.json_body<ListIngestionDestinationsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -891,6 +908,7 @@ pub fn list_ingestions(req: ListIngestionsRequest) -> ListIngestionsResponse
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "AppFabric.ListIngestions", method: "AppFabric/ListIngestions", system: "aws-api", attributes: [("url.template", .Str("/appbundles/{appBundleIdentifier}/ingestions"))] })
+    if distilled.Telemetry.verbose() { op.tell([("appBundleIdentifier", distilled.to_value(req.app_bundle_identifier)), ("maxResults", distilled.told(req.max_results)), ("nextToken", distilled.told(req.next_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_ingestions_match(f) }, { res, mode => distilled.json_body<ListIngestionsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -962,6 +980,7 @@ pub fn list_tags_for_resource(req: ListTagsForResourceRequest) -> ListTagsForRes
     distilled.push_label(mut target, "resourceArn", req.resource_arn)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "AppFabric.ListTagsForResource", method: "AppFabric/ListTagsForResource", system: "aws-api", attributes: [("url.template", .Str("/tags/{resourceArn}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("resourceArn", distilled.to_value(req.resource_arn))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_tags_for_resource_match(f) }, { res, mode => distilled.json_body<ListTagsForResourceResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1004,6 +1023,7 @@ pub fn start_ingestion(req: StartIngestionRequest) -> ()
     target.push("/start")
     let call = distilled.Call { method: http.Method.Post, target, accept: "" }
     let op = described(distilled.Operation { name: "AppFabric.StartIngestion", method: "AppFabric/StartIngestion", system: "aws-api", attributes: [("url.template", .Str("/appbundles/{appBundleIdentifier}/ingestions/{ingestionIdentifier}/start"))] })
+    if distilled.Telemetry.verbose() { op.tell([("ingestionIdentifier", distilled.to_value(req.ingestion_identifier)), ("appBundleIdentifier", distilled.to_value(req.app_bundle_identifier))], [], [], []) }
     match move distilled.execute(op, to, call, { f => start_ingestion_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1050,6 +1070,7 @@ pub fn start_user_access_tasks(req: StartUserAccessTasksRequest) -> StartUserAcc
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "AppFabric.StartUserAccessTasks", method: "AppFabric/StartUserAccessTasks", system: "aws-api", attributes: [("url.template", .Str("/useraccess/start"))] })
+    if distilled.Telemetry.verbose() { op.tell([], ["email"], [], []) }
     match move distilled.execute(op, to, call, { f => start_user_access_tasks_match(f) }, { res, mode => distilled.json_body<StartUserAccessTasksResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1092,6 +1113,7 @@ pub fn stop_ingestion(req: StopIngestionRequest) -> ()
     target.push("/stop")
     let call = distilled.Call { method: http.Method.Post, target, accept: "" }
     let op = described(distilled.Operation { name: "AppFabric.StopIngestion", method: "AppFabric/StopIngestion", system: "aws-api", attributes: [("url.template", .Str("/appbundles/{appBundleIdentifier}/ingestions/{ingestionIdentifier}/stop"))] })
+    if distilled.Telemetry.verbose() { op.tell([("ingestionIdentifier", distilled.to_value(req.ingestion_identifier)), ("appBundleIdentifier", distilled.to_value(req.app_bundle_identifier))], [], [], []) }
     match move distilled.execute(op, to, call, { f => stop_ingestion_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1136,6 +1158,7 @@ pub fn tag_resource(req: TagResourceRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "AppFabric.TagResource", method: "AppFabric/TagResource", system: "aws-api", attributes: [("url.template", .Str("/tags/{resourceArn}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("resourceArn", distilled.to_value(req.resource_arn))], [], [], []) }
     match move distilled.execute(op, to, call, { f => tag_resource_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1174,6 +1197,7 @@ pub fn untag_resource(req: UntagResourceRequest) -> ()
     for item in req.tag_keys { distilled.push_query(mut target, "tagKeys", item) }
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "AppFabric.UntagResource", method: "AppFabric/UntagResource", system: "aws-api", attributes: [("url.template", .Str("/tags/{resourceArn}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("resourceArn", distilled.to_value(req.resource_arn)), ("tagKeys", distilled.to_value(req.tag_keys))], [], [], []) }
     match move distilled.execute(op, to, call, { f => untag_resource_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1222,6 +1246,7 @@ pub fn update_app_authorization(req: UpdateAppAuthorizationRequest) -> UpdateApp
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "AppFabric.UpdateAppAuthorization", method: "AppFabric/UpdateAppAuthorization", system: "aws-api", attributes: [("url.template", .Str("/appbundles/{appBundleIdentifier}/appauthorizations/{appAuthorizationIdentifier}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("appBundleIdentifier", distilled.to_value(req.app_bundle_identifier)), ("appAuthorizationIdentifier", distilled.to_value(req.app_authorization_identifier))], ["apiKey", "clientSecret"], [], []) }
     match move distilled.execute(op, to, call, { f => update_app_authorization_match(f) }, { res, mode => distilled.json_body<UpdateAppAuthorizationResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1274,6 +1299,7 @@ pub fn update_ingestion_destination(req: UpdateIngestionDestinationRequest) -> U
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "AppFabric.UpdateIngestionDestination", method: "AppFabric/UpdateIngestionDestination", system: "aws-api", attributes: [("url.template", .Str("/appbundles/{appBundleIdentifier}/ingestions/{ingestionIdentifier}/ingestiondestinations/{ingestionDestinationIdentifier}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("appBundleIdentifier", distilled.to_value(req.app_bundle_identifier)), ("ingestionIdentifier", distilled.to_value(req.ingestion_identifier)), ("ingestionDestinationIdentifier", distilled.to_value(req.ingestion_destination_identifier))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_ingestion_destination_match(f) }, { res, mode => distilled.json_body<UpdateIngestionDestinationResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

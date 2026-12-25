@@ -27,6 +27,7 @@ pub fn create_guest_subscription(req: CreateGuestSubscriptionRequest) -> CreateG
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Computelimit.CreateGuestSubscription", method: "Computelimit/CreateGuestSubscription", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/providers/Microsoft.ComputeLimit/locations/{location}/guestSubscriptions/{guestSubscriptionId}")), ("azure.resource_provider.namespace", .Str("Microsoft.ComputeLimit")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.location", .Str(req.location.clone())), ("azure.guest_subscription_id", .Str(req.guest_subscription_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("location", distilled.to_value(req.location)), ("guestSubscriptionId", distilled.to_value(req.guest_subscription_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<CreateGuestSubscriptionResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -53,6 +54,7 @@ pub fn create_shared_limit(req: CreateSharedLimitRequest) -> CreateSharedLimitRe
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Computelimit.CreateSharedLimit", method: "Computelimit/CreateSharedLimit", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/providers/Microsoft.ComputeLimit/locations/{location}/sharedLimits/{name}")), ("azure.resource_provider.namespace", .Str("Microsoft.ComputeLimit")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.location", .Str(req.location.clone())), ("azure.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("location", distilled.to_value(req.location)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<CreateSharedLimitResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -76,6 +78,7 @@ pub fn create_trusted_host_subscription(req: CreateTrustedHostSubscriptionReques
     distilled.push_query(mut target, "api-version", "2026-07-31")
     let call = distilled.Call { method: http.Method.Put, target }
     let op = described(distilled.Operation { name: "Computelimit.CreateTrustedHostSubscription", method: "Computelimit/CreateTrustedHostSubscription", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/providers/Microsoft.ComputeLimit/locations/{location}/trustedHostSubscriptions/{hostSubscriptionId}")), ("azure.resource_provider.namespace", .Str("Microsoft.ComputeLimit")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.location", .Str(req.location.clone())), ("azure.host_subscription_id", .Str(req.host_subscription_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("location", distilled.to_value(req.location)), ("hostSubscriptionId", distilled.to_value(req.host_subscription_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<CreateTrustedHostSubscriptionResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -97,6 +100,7 @@ pub fn delete_guest_subscription(req: DeleteGuestSubscriptionRequest) -> ()
     distilled.push_query(mut target, "api-version", "2026-07-31")
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Computelimit.DeleteGuestSubscription", method: "Computelimit/DeleteGuestSubscription", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/providers/Microsoft.ComputeLimit/locations/{location}/guestSubscriptions/{guestSubscriptionId}")), ("azure.resource_provider.namespace", .Str("Microsoft.ComputeLimit")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.location", .Str(req.location.clone())), ("azure.guest_subscription_id", .Str(req.guest_subscription_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("location", distilled.to_value(req.location)), ("guestSubscriptionId", distilled.to_value(req.guest_subscription_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -119,6 +123,7 @@ pub fn delete_member_cap_override(req: DeleteMemberCapOverrideRequest) -> ()
     distilled.push_query(mut target, "api-version", "2026-07-31")
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Computelimit.DeleteMemberCapOverride", method: "Computelimit/DeleteMemberCapOverride", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/providers/Microsoft.ComputeLimit/locations/{location}/sharedLimitCaps/{vmFamilyName}/memberCapOverrides/{memberSubscriptionId}")), ("azure.resource_provider.namespace", .Str("Microsoft.ComputeLimit")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.location", .Str(req.location.clone())), ("azure.vm_family_name", .Str(req.vm_family_name.clone())), ("azure.member_subscription_id", .Str(req.member_subscription_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("location", distilled.to_value(req.location)), ("vmFamilyName", distilled.to_value(req.vm_family_name)), ("memberSubscriptionId", distilled.to_value(req.member_subscription_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -139,6 +144,7 @@ pub fn delete_shared_limit(req: DeleteSharedLimitRequest) -> ()
     distilled.push_query(mut target, "api-version", "2026-07-31")
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Computelimit.DeleteSharedLimit", method: "Computelimit/DeleteSharedLimit", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/providers/Microsoft.ComputeLimit/locations/{location}/sharedLimits/{name}")), ("azure.resource_provider.namespace", .Str("Microsoft.ComputeLimit")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.location", .Str(req.location.clone())), ("azure.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("location", distilled.to_value(req.location)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -160,6 +166,7 @@ pub fn delete_shared_limit_cap(req: DeleteSharedLimitCapRequest) -> ()
     distilled.push_query(mut target, "api-version", "2026-07-31")
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Computelimit.DeleteSharedLimitCap", method: "Computelimit/DeleteSharedLimitCap", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/providers/Microsoft.ComputeLimit/locations/{location}/sharedLimitCaps/{vmFamilyName}")), ("azure.resource_provider.namespace", .Str("Microsoft.ComputeLimit")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.location", .Str(req.location.clone())), ("azure.vm_family_name", .Str(req.vm_family_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("location", distilled.to_value(req.location)), ("vmFamilyName", distilled.to_value(req.vm_family_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -180,6 +187,7 @@ pub fn delete_trusted_host_subscription(req: DeleteTrustedHostSubscriptionReques
     distilled.push_query(mut target, "api-version", "2026-07-31")
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Computelimit.DeleteTrustedHostSubscription", method: "Computelimit/DeleteTrustedHostSubscription", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/providers/Microsoft.ComputeLimit/locations/{location}/trustedHostSubscriptions/{hostSubscriptionId}")), ("azure.resource_provider.namespace", .Str("Microsoft.ComputeLimit")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.location", .Str(req.location.clone())), ("azure.host_subscription_id", .Str(req.host_subscription_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("location", distilled.to_value(req.location)), ("hostSubscriptionId", distilled.to_value(req.host_subscription_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -210,6 +218,7 @@ pub fn disable_feature(req: DisableFeatureRequest) -> DisableFeatureResponse
     distilled.push_query(mut target, "api-version", "2026-07-31")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Computelimit.DisableFeature", method: "Computelimit/DisableFeature", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/providers/Microsoft.ComputeLimit/locations/{location}/features/{featureName}/disable")), ("azure.resource_provider.namespace", .Str("Microsoft.ComputeLimit")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.location", .Str(req.location.clone())), ("azure.feature_name", .Str(req.feature_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("location", distilled.to_value(req.location)), ("featureName", distilled.to_value(req.feature_name))], [], [], [("Location", "location"), ("Retry-After", "retry-after")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => disable_feature_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -246,6 +255,7 @@ pub fn enable_feature(req: EnableFeatureRequest) -> EnableFeatureResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Computelimit.EnableFeature", method: "Computelimit/EnableFeature", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/providers/Microsoft.ComputeLimit/locations/{location}/features/{featureName}/enable")), ("azure.resource_provider.namespace", .Str("Microsoft.ComputeLimit")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.location", .Str(req.location.clone())), ("azure.feature_name", .Str(req.feature_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("location", distilled.to_value(req.location)), ("featureName", distilled.to_value(req.feature_name))], [], [], [("Location", "location"), ("Retry-After", "retry-after")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => enable_feature_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -266,6 +276,7 @@ pub fn get_feature(req: GetFeatureRequest) -> GetFeatureResponse
     distilled.push_query(mut target, "api-version", "2026-07-31")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Computelimit.GetFeature", method: "Computelimit/GetFeature", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/providers/Microsoft.ComputeLimit/locations/{location}/features/{featureName}")), ("azure.resource_provider.namespace", .Str("Microsoft.ComputeLimit")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.location", .Str(req.location.clone())), ("azure.feature_name", .Str(req.feature_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("location", distilled.to_value(req.location)), ("featureName", distilled.to_value(req.feature_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<GetFeatureResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -286,6 +297,7 @@ pub fn get_guest_subscription(req: GetGuestSubscriptionRequest) -> GetGuestSubsc
     distilled.push_query(mut target, "api-version", "2026-07-31")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Computelimit.GetGuestSubscription", method: "Computelimit/GetGuestSubscription", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/providers/Microsoft.ComputeLimit/locations/{location}/guestSubscriptions/{guestSubscriptionId}")), ("azure.resource_provider.namespace", .Str("Microsoft.ComputeLimit")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.location", .Str(req.location.clone())), ("azure.guest_subscription_id", .Str(req.guest_subscription_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("location", distilled.to_value(req.location)), ("guestSubscriptionId", distilled.to_value(req.guest_subscription_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<GetGuestSubscriptionResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -308,6 +320,7 @@ pub fn get_member_cap_override(req: GetMemberCapOverrideRequest) -> GetMemberCap
     distilled.push_query(mut target, "api-version", "2026-07-31")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Computelimit.GetMemberCapOverride", method: "Computelimit/GetMemberCapOverride", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/providers/Microsoft.ComputeLimit/locations/{location}/sharedLimitCaps/{vmFamilyName}/memberCapOverrides/{memberSubscriptionId}")), ("azure.resource_provider.namespace", .Str("Microsoft.ComputeLimit")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.location", .Str(req.location.clone())), ("azure.vm_family_name", .Str(req.vm_family_name.clone())), ("azure.member_subscription_id", .Str(req.member_subscription_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("location", distilled.to_value(req.location)), ("vmFamilyName", distilled.to_value(req.vm_family_name)), ("memberSubscriptionId", distilled.to_value(req.member_subscription_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<GetMemberCapOverrideResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -329,6 +342,7 @@ pub fn get_shared_limit(req: GetSharedLimitRequest) -> GetSharedLimitResponse
     distilled.push_query(mut target, "api-version", "2026-07-31")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Computelimit.GetSharedLimit", method: "Computelimit/GetSharedLimit", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/providers/Microsoft.ComputeLimit/locations/{location}/sharedLimits/{name}")), ("azure.resource_provider.namespace", .Str("Microsoft.ComputeLimit")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.location", .Str(req.location.clone())), ("azure.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("location", distilled.to_value(req.location)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<GetSharedLimitResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -350,6 +364,7 @@ pub fn get_shared_limit_cap(req: GetSharedLimitCapRequest) -> GetSharedLimitCapR
     distilled.push_query(mut target, "api-version", "2026-07-31")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Computelimit.GetSharedLimitCap", method: "Computelimit/GetSharedLimitCap", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/providers/Microsoft.ComputeLimit/locations/{location}/sharedLimitCaps/{vmFamilyName}")), ("azure.resource_provider.namespace", .Str("Microsoft.ComputeLimit")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.location", .Str(req.location.clone())), ("azure.vm_family_name", .Str(req.vm_family_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("location", distilled.to_value(req.location)), ("vmFamilyName", distilled.to_value(req.vm_family_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<GetSharedLimitCapResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -370,6 +385,7 @@ pub fn get_trusted_host_subscription(req: GetTrustedHostSubscriptionRequest) -> 
     distilled.push_query(mut target, "api-version", "2026-07-31")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Computelimit.GetTrustedHostSubscription", method: "Computelimit/GetTrustedHostSubscription", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/providers/Microsoft.ComputeLimit/locations/{location}/trustedHostSubscriptions/{hostSubscriptionId}")), ("azure.resource_provider.namespace", .Str("Microsoft.ComputeLimit")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.location", .Str(req.location.clone())), ("azure.host_subscription_id", .Str(req.host_subscription_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("location", distilled.to_value(req.location)), ("hostSubscriptionId", distilled.to_value(req.host_subscription_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<GetTrustedHostSubscriptionResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -390,6 +406,7 @@ pub fn get_vm_family(req: GetVmFamilyRequest) -> GetVmFamilyResponse
     distilled.push_query(mut target, "api-version", "2026-07-31")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Computelimit.GetVmFamily", method: "Computelimit/GetVmFamily", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/providers/Microsoft.ComputeLimit/locations/{location}/vmFamilies/{vmFamilyName}")), ("azure.resource_provider.namespace", .Str("Microsoft.ComputeLimit")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.location", .Str(req.location.clone())), ("azure.vm_family_name", .Str(req.vm_family_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("location", distilled.to_value(req.location)), ("vmFamilyName", distilled.to_value(req.vm_family_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<GetVmFamilyResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -410,6 +427,7 @@ pub fn list_feature_by_subscription_location_resource(req: ListFeatureBySubscrip
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2026-07-31")? }
     let op = described(distilled.Operation { name: "Computelimit.ListFeatureBySubscriptionLocationResource", method: "Computelimit/ListFeatureBySubscriptionLocationResource", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/providers/Microsoft.ComputeLimit/locations/{location}/features")), ("azure.resource_provider.namespace", .Str("Microsoft.ComputeLimit")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.location", .Str(req.location.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("location", distilled.to_value(req.location)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<FeatureListResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -464,6 +482,7 @@ pub fn list_guest_subscription_by_subscription_location_resource(req: ListGuestS
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2026-07-31")? }
     let op = described(distilled.Operation { name: "Computelimit.ListGuestSubscriptionBySubscriptionLocationResource", method: "Computelimit/ListGuestSubscriptionBySubscriptionLocationResource", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/providers/Microsoft.ComputeLimit/locations/{location}/guestSubscriptions")), ("azure.resource_provider.namespace", .Str("Microsoft.ComputeLimit")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.location", .Str(req.location.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("location", distilled.to_value(req.location)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<GuestSubscriptionListResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -520,6 +539,7 @@ pub fn list_member_cap_override_by_parent(req: ListMemberCapOverrideByParentRequ
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2026-07-31")? }
     let op = described(distilled.Operation { name: "Computelimit.ListMemberCapOverrideByParent", method: "Computelimit/ListMemberCapOverrideByParent", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/providers/Microsoft.ComputeLimit/locations/{location}/sharedLimitCaps/{vmFamilyName}/memberCapOverrides")), ("azure.resource_provider.namespace", .Str("Microsoft.ComputeLimit")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.location", .Str(req.location.clone())), ("azure.vm_family_name", .Str(req.vm_family_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("location", distilled.to_value(req.location)), ("vmFamilyName", distilled.to_value(req.vm_family_name)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<MemberCapOverrideListResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -570,6 +590,7 @@ pub fn list_operations(req: ListOperationsRequest) -> ListOperationsResponse
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2026-07-31")? }
     let op = described(distilled.Operation { name: "Computelimit.ListOperations", method: "Computelimit/ListOperations", system: "azure-api", attributes: [("url.template", .Str("/providers/Microsoft.ComputeLimit/operations")), ("azure.resource_provider.namespace", .Str("Microsoft.ComputeLimit"))] })
+    if distilled.Telemetry.verbose() { op.tell([("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<ListOperationsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -624,6 +645,7 @@ pub fn list_shared_limit_by_subscription_location_resource(req: ListSharedLimitB
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2026-07-31")? }
     let op = described(distilled.Operation { name: "Computelimit.ListSharedLimitBySubscriptionLocationResource", method: "Computelimit/ListSharedLimitBySubscriptionLocationResource", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/providers/Microsoft.ComputeLimit/locations/{location}/sharedLimits")), ("azure.resource_provider.namespace", .Str("Microsoft.ComputeLimit")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.location", .Str(req.location.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("location", distilled.to_value(req.location)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<SharedLimitListResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -678,6 +700,7 @@ pub fn list_shared_limit_cap_by_subscription_location_resource(req: ListSharedLi
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2026-07-31")? }
     let op = described(distilled.Operation { name: "Computelimit.ListSharedLimitCapBySubscriptionLocationResource", method: "Computelimit/ListSharedLimitCapBySubscriptionLocationResource", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/providers/Microsoft.ComputeLimit/locations/{location}/sharedLimitCaps")), ("azure.resource_provider.namespace", .Str("Microsoft.ComputeLimit")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.location", .Str(req.location.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("location", distilled.to_value(req.location)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<SharedLimitCapListResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -732,6 +755,7 @@ pub fn list_trusted_host_subscription_by_subscription_location_resource(req: Lis
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2026-07-31")? }
     let op = described(distilled.Operation { name: "Computelimit.ListTrustedHostSubscriptionBySubscriptionLocationResource", method: "Computelimit/ListTrustedHostSubscriptionBySubscriptionLocationResource", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/providers/Microsoft.ComputeLimit/locations/{location}/trustedHostSubscriptions")), ("azure.resource_provider.namespace", .Str("Microsoft.ComputeLimit")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.location", .Str(req.location.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("location", distilled.to_value(req.location)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<TrustedHostSubscriptionListResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -789,6 +813,7 @@ pub fn list_vm_family_by_subscription_location_resource(req: ListVmFamilyBySubsc
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2026-07-31")? }
     let op = described(distilled.Operation { name: "Computelimit.ListVmFamilyBySubscriptionLocationResource", method: "Computelimit/ListVmFamilyBySubscriptionLocationResource", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/providers/Microsoft.ComputeLimit/locations/{location}/vmFamilies")), ("azure.resource_provider.namespace", .Str("Microsoft.ComputeLimit")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.location", .Str(req.location.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("location", distilled.to_value(req.location)), ("$$filter", distilled.told(req.filter)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<VmFamilyListResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -851,6 +876,7 @@ pub fn member_cap_overrides_create_or_update(req: MemberCapOverridesCreateOrUpda
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Computelimit.MemberCapOverridesCreateOrUpdate", method: "Computelimit/MemberCapOverridesCreateOrUpdate", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/providers/Microsoft.ComputeLimit/locations/{location}/sharedLimitCaps/{vmFamilyName}/memberCapOverrides/{memberSubscriptionId}")), ("azure.resource_provider.namespace", .Str("Microsoft.ComputeLimit")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.location", .Str(req.location.clone())), ("azure.vm_family_name", .Str(req.vm_family_name.clone())), ("azure.member_subscription_id", .Str(req.member_subscription_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("location", distilled.to_value(req.location)), ("vmFamilyName", distilled.to_value(req.vm_family_name)), ("memberSubscriptionId", distilled.to_value(req.member_subscription_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<MemberCapOverridesCreateOrUpdateResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -880,6 +906,7 @@ pub fn set_shared_limit_cap_member_cap_overrides(req: SetSharedLimitCapMemberCap
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Computelimit.SetSharedLimitCapMemberCapOverrides", method: "Computelimit/SetSharedLimitCapMemberCapOverrides", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/providers/Microsoft.ComputeLimit/locations/{location}/sharedLimitCaps/{vmFamilyName}/setMemberCapOverrides")), ("azure.resource_provider.namespace", .Str("Microsoft.ComputeLimit")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.location", .Str(req.location.clone())), ("azure.vm_family_name", .Str(req.vm_family_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("location", distilled.to_value(req.location)), ("vmFamilyName", distilled.to_value(req.vm_family_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<SetMemberCapOverridesResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -906,6 +933,7 @@ pub fn shared_limit_caps_create_or_update(req: SharedLimitCapsCreateOrUpdateRequ
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Computelimit.SharedLimitCapsCreateOrUpdate", method: "Computelimit/SharedLimitCapsCreateOrUpdate", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/providers/Microsoft.ComputeLimit/locations/{location}/sharedLimitCaps/{vmFamilyName}")), ("azure.resource_provider.namespace", .Str("Microsoft.ComputeLimit")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.location", .Str(req.location.clone())), ("azure.vm_family_name", .Str(req.vm_family_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("location", distilled.to_value(req.location)), ("vmFamilyName", distilled.to_value(req.vm_family_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<SharedLimitCapsCreateOrUpdateResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)

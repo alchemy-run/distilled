@@ -51,6 +51,7 @@ pub fn create_identity_pool(req: CreateIdentityPoolInput) -> IdentityPool
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "CognitoIdentity.CreateIdentityPool", method: "CognitoIdentity/CreateIdentityPool", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_identity_pool_match(f) }, { res, mode => distilled.json_body<IdentityPool>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -91,6 +92,7 @@ pub fn delete_identities(req: DeleteIdentitiesInput) -> DeleteIdentitiesResponse
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "CognitoIdentity.DeleteIdentities", method: "CognitoIdentity/DeleteIdentities", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_identities_match(f) }, { res, mode => distilled.json_body<DeleteIdentitiesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -130,6 +132,7 @@ pub fn delete_identity_pool(req: DeleteIdentityPoolInput) -> ()
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "CognitoIdentity.DeleteIdentityPool", method: "CognitoIdentity/DeleteIdentityPool", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_identity_pool_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -171,6 +174,7 @@ pub fn describe_identity(req: DescribeIdentityInput) -> IdentityDescription
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "CognitoIdentity.DescribeIdentity", method: "CognitoIdentity/DescribeIdentity", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_identity_match(f) }, { res, mode => distilled.json_body<IdentityDescription>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -212,6 +216,7 @@ pub fn describe_identity_pool(req: DescribeIdentityPoolInput) -> IdentityPool
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "CognitoIdentity.DescribeIdentityPool", method: "CognitoIdentity/DescribeIdentityPool", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_identity_pool_match(f) }, { res, mode => distilled.json_body<IdentityPool>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -260,6 +265,7 @@ pub fn get_credentials_for_identity(req: GetCredentialsForIdentityInput) -> GetC
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "CognitoIdentity.GetCredentialsForIdentity", method: "CognitoIdentity/GetCredentialsForIdentity", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], ["Logins"], ["SecretKey", "SessionToken"], []) }
     match move distilled.execute(op, to, call, { f => get_credentials_for_identity_match(f) }, { res, mode => distilled.json_body<GetCredentialsForIdentityResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -308,6 +314,7 @@ pub fn get_id(req: GetIdInput) -> GetIdResponse
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "CognitoIdentity.GetId", method: "CognitoIdentity/GetId", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], ["Logins"], [], []) }
     match move distilled.execute(op, to, call, { f => get_id_match(f) }, { res, mode => distilled.json_body<GetIdResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -352,6 +359,7 @@ pub fn get_identity_pool_roles(req: GetIdentityPoolRolesInput) -> GetIdentityPoo
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "CognitoIdentity.GetIdentityPoolRoles", method: "CognitoIdentity/GetIdentityPoolRoles", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_identity_pool_roles_match(f) }, { res, mode => distilled.json_body<GetIdentityPoolRolesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -398,6 +406,7 @@ pub fn get_open_id_token(req: GetOpenIdTokenInput) -> GetOpenIdTokenResponse
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "CognitoIdentity.GetOpenIdToken", method: "CognitoIdentity/GetOpenIdToken", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], ["Logins"], ["Token"], []) }
     match move distilled.execute(op, to, call, { f => get_open_id_token_match(f) }, { res, mode => distilled.json_body<GetOpenIdTokenResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -456,6 +465,7 @@ pub fn get_open_id_token_for_developer_identity(req: GetOpenIdTokenForDeveloperI
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "CognitoIdentity.GetOpenIdTokenForDeveloperIdentity", method: "CognitoIdentity/GetOpenIdTokenForDeveloperIdentity", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], ["Logins"], ["Token"], []) }
     match move distilled.execute(op, to, call, { f => get_open_id_token_for_developer_identity_match(f) }, { res, mode => distilled.json_body<GetOpenIdTokenForDeveloperIdentityResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -499,6 +509,7 @@ pub fn get_principal_tag_attribute_map(req: GetPrincipalTagAttributeMapInput) ->
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "CognitoIdentity.GetPrincipalTagAttributeMap", method: "CognitoIdentity/GetPrincipalTagAttributeMap", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_principal_tag_attribute_map_match(f) }, { res, mode => distilled.json_body<GetPrincipalTagAttributeMapResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -542,6 +553,7 @@ pub fn list_identities(req: ListIdentitiesInput) -> ListIdentitiesResponse
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "CognitoIdentity.ListIdentities", method: "CognitoIdentity/ListIdentities", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_identities_match(f) }, { res, mode => distilled.json_body<ListIdentitiesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -583,6 +595,7 @@ pub fn list_identity_pools(req: ListIdentityPoolsInput) -> ListIdentityPoolsResp
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "CognitoIdentity.ListIdentityPools", method: "CognitoIdentity/ListIdentityPools", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_identity_pools_match(f) }, { res, mode => distilled.json_body<ListIdentityPoolsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -659,6 +672,7 @@ pub fn list_tags_for_resource(req: ListTagsForResourceInput) -> ListTagsForResou
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "CognitoIdentity.ListTagsForResource", method: "CognitoIdentity/ListTagsForResource", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_tags_for_resource_match(f) }, { res, mode => distilled.json_body<ListTagsForResourceResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -716,6 +730,7 @@ pub fn lookup_developer_identity(req: LookupDeveloperIdentityInput) -> LookupDev
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "CognitoIdentity.LookupDeveloperIdentity", method: "CognitoIdentity/LookupDeveloperIdentity", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => lookup_developer_identity_match(f) }, { res, mode => distilled.json_body<LookupDeveloperIdentityResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -771,6 +786,7 @@ pub fn merge_developer_identities(req: MergeDeveloperIdentitiesInput) -> MergeDe
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "CognitoIdentity.MergeDeveloperIdentities", method: "CognitoIdentity/MergeDeveloperIdentities", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => merge_developer_identities_match(f) }, { res, mode => distilled.json_body<MergeDeveloperIdentitiesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -817,6 +833,7 @@ pub fn set_identity_pool_roles(req: SetIdentityPoolRolesInput) -> ()
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "CognitoIdentity.SetIdentityPoolRoles", method: "CognitoIdentity/SetIdentityPoolRoles", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => set_identity_pool_roles_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -862,6 +879,7 @@ pub fn set_principal_tag_attribute_map(req: SetPrincipalTagAttributeMapInput) ->
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "CognitoIdentity.SetPrincipalTagAttributeMap", method: "CognitoIdentity/SetPrincipalTagAttributeMap", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => set_principal_tag_attribute_map_match(f) }, { res, mode => distilled.json_body<SetPrincipalTagAttributeMapResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -913,6 +931,7 @@ pub fn tag_resource(req: TagResourceInput) -> ()
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "CognitoIdentity.TagResource", method: "CognitoIdentity/TagResource", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => tag_resource_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -960,6 +979,7 @@ pub fn unlink_developer_identity(req: UnlinkDeveloperIdentityInput) -> ()
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "CognitoIdentity.UnlinkDeveloperIdentity", method: "CognitoIdentity/UnlinkDeveloperIdentity", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => unlink_developer_identity_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1006,6 +1026,7 @@ pub fn unlink_identity(req: UnlinkIdentityInput) -> ()
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "CognitoIdentity.UnlinkIdentity", method: "CognitoIdentity/UnlinkIdentity", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], ["Logins"], [], []) }
     match move distilled.execute(op, to, call, { f => unlink_identity_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1049,6 +1070,7 @@ pub fn untag_resource(req: UntagResourceInput) -> ()
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "CognitoIdentity.UntagResource", method: "CognitoIdentity/UntagResource", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => untag_resource_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1102,6 +1124,7 @@ pub fn update_identity_pool(req: IdentityPool) -> IdentityPool
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "CognitoIdentity.UpdateIdentityPool", method: "CognitoIdentity/UpdateIdentityPool", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_identity_pool_match(f) }, { res, mode => distilled.json_body<IdentityPool>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

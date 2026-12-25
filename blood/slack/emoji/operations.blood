@@ -21,6 +21,7 @@ pub fn list_emoji(req: ListEmojiRequest) -> ListEmojiResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Slack.ListEmoji", method: "Emoji/ListEmoji", system: "slack-api", attributes: [("url.template", .Str("/emoji.list"))] })
+    if distilled.Telemetry.verbose() { op.tell([("include_categories", distilled.told(req.include_categories))], [], [], []) }
     match move distilled.execute(op, to, call, { f => slack.api_match(f) }, { res, mode => distilled.json_body<ListEmojiResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail slack.api_error(found.id, failure)

@@ -44,6 +44,7 @@ pub fn create_hog_function(req: CreateHogFunctionRequest) -> HogFunctionOutput
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "PostHog.CreateHogFunction", method: "HogFunctions/CreateHogFunction", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/hog_functions/")), ("posthog.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_hog_function_match(f) }, { res, mode => distilled.json_body<HogFunctionOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -66,6 +67,7 @@ pub fn create_hog_functions_discard_draft(req: CreateHogFunctionsDiscardDraftReq
     target.push("/discard_draft/")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "PostHog.CreateHogFunctionsDiscardDraft", method: "HogFunctions/CreateHogFunctionsDiscardDraft", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/hog_functions/{id}/discard_draft/")), ("posthog.project_id", .Str(req.project_id.clone())), ("posthog.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { res, mode => distilled.json_body<HogFunctionOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -101,6 +103,7 @@ pub fn create_hog_functions_invocation(req: CreateHogFunctionsInvocationRequest)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "PostHog.CreateHogFunctionsInvocation", method: "HogFunctions/CreateHogFunctionsInvocation", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/hog_functions/{id}/invocations/")), ("posthog.project_id", .Str(req.project_id.clone())), ("posthog.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_hog_functions_invocation_match(f) }, { res, mode => distilled.json_body<HogFunctionInvocationOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -146,6 +149,7 @@ pub fn create_hog_functions_rerun(req: CreateHogFunctionsRerunRequest) -> HogInv
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "PostHog.CreateHogFunctionsRerun", method: "HogFunctions/CreateHogFunctionsRerun", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/hog_functions/{id}/rerun/")), ("posthog.project_id", .Str(req.project_id.clone())), ("posthog.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_hog_functions_rerun_match(f) }, { res, mode => distilled.json_body<HogInvocationRerunResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -172,6 +176,7 @@ pub fn get_hog_function(req: GetHogFunctionRequest) -> HogFunctionOutput
     target.push("/")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "PostHog.GetHogFunction", method: "HogFunctions/GetHogFunction", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/hog_functions/{id}/")), ("posthog.project_id", .Str(req.project_id.clone())), ("posthog.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_hog_function_match(f) }, { res, mode => distilled.json_body<HogFunctionOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -197,6 +202,7 @@ pub fn get_hog_functions_icon(req: GetHogFunctionsIconRequest) -> ()
     target.push("/hog_functions/icon/")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "PostHog.GetHogFunctionsIcon", method: "HogFunctions/GetHogFunctionsIcon", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/hog_functions/icon/")), ("posthog.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_hog_functions_icon_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -222,6 +228,7 @@ pub fn get_hog_functions_icon2(req: GetHogFunctionsIconRequest2) -> ()
     target.push("/hog_functions/icons/")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "PostHog.GetHogFunctionsIcon2", method: "HogFunctions/GetHogFunctionsIcon2", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/hog_functions/icons/")), ("posthog.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_hog_functions_icon2_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -271,6 +278,7 @@ pub fn get_hog_functions_log(req: GetHogFunctionsLogRequest) -> ()
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "PostHog.GetHogFunctionsLog", method: "HogFunctions/GetHogFunctionsLog", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/hog_functions/{id}/logs/")), ("posthog.project_id", .Str(req.project_id.clone())), ("posthog.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("id", distilled.to_value(req.id)), ("after", distilled.told(req.after)), ("before", distilled.told(req.before)), ("instance_id", distilled.told(req.instance_id)), ("level", distilled.told(req.level)), ("limit", distilled.told(req.limit)), ("offset", distilled.told(req.offset)), ("search", distilled.told(req.search))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_hog_functions_log_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -294,6 +302,7 @@ pub fn get_hog_functions_masked_secret(req: GetHogFunctionsMaskedSecretRequest) 
     target.push("/hog_functions/masked_secrets/")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "PostHog.GetHogFunctionsMaskedSecret", method: "HogFunctions/GetHogFunctionsMaskedSecret", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/hog_functions/masked_secrets/")), ("posthog.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { res, mode => distilled.json_body<Vec<HogFunctionMaskedSecret>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -339,6 +348,7 @@ pub fn get_hog_functions_metrics(req: GetHogFunctionsMetricsRequest) -> AppMetri
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "PostHog.GetHogFunctionsMetrics", method: "HogFunctions/GetHogFunctionsMetrics", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/hog_functions/{id}/metrics/")), ("posthog.project_id", .Str(req.project_id.clone())), ("posthog.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("id", distilled.to_value(req.id)), ("after", distilled.told(req.after)), ("before", distilled.told(req.before)), ("breakdown_by", distilled.told(req.breakdown_by)), ("instance_id", distilled.told(req.instance_id)), ("interval", distilled.told(req.interval)), ("kind", distilled.told(req.kind)), ("name", distilled.told(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_hog_functions_metrics_match(f) }, { res, mode => distilled.json_body<AppMetricsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -389,6 +399,7 @@ pub fn get_hog_functions_metrics_total(req: GetHogFunctionsMetricsTotalRequest) 
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "PostHog.GetHogFunctionsMetricsTotal", method: "HogFunctions/GetHogFunctionsMetricsTotal", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/hog_functions/{id}/metrics/totals/")), ("posthog.project_id", .Str(req.project_id.clone())), ("posthog.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("id", distilled.to_value(req.id)), ("after", distilled.told(req.after)), ("before", distilled.told(req.before)), ("breakdown_by", distilled.told(req.breakdown_by)), ("instance_id", distilled.told(req.instance_id)), ("interval", distilled.told(req.interval)), ("kind", distilled.told(req.kind)), ("name", distilled.told(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_hog_functions_metrics_total_match(f) }, { res, mode => distilled.json_body<AppMetricsTotalsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -415,6 +426,7 @@ pub fn get_hog_functions_revision(req: GetHogFunctionsRevisionRequest) -> HogFun
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/api/projects/{project_id}/hog_functions/{id}/revisions/{version}/")), ("posthog.project_id", .Str(req.project_id.clone())), ("posthog.id", .Str(req.id.clone()))]
     distilled.set_fact(mut facts, "posthog.version", .Int(req.version))
     let op = described(distilled.Operation { name: "PostHog.GetHogFunctionsRevision", method: "HogFunctions/GetHogFunctionsRevision", system: "posthog-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("id", distilled.to_value(req.id)), ("version", distilled.to_value(req.version))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { res, mode => distilled.json_body<HogFunctionRevision>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -439,6 +451,7 @@ pub fn hog_functions_destroy(req: HogFunctionsDestroyRequest) -> ()
     target.push("/")
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "PostHog.HogFunctionsDestroy", method: "HogFunctions/HogFunctionsDestroy", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/hog_functions/{id}/")), ("posthog.project_id", .Str(req.project_id.clone())), ("posthog.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => hog_functions_destroy_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -467,6 +480,7 @@ pub fn hog_functions_publish_create(req: HogFunctionsPublishCreateRequest) -> Ho
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "PostHog.HogFunctionsPublishCreate", method: "HogFunctions/HogFunctionsPublishCreate", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/hog_functions/{id}/publish/")), ("posthog.project_id", .Str(req.project_id.clone())), ("posthog.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("id", distilled.to_value(req.id))], ["confirm_token"], ["confirm_token"], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { res, mode => distilled.json_body<HogFunctionPublishResponseOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -495,6 +509,7 @@ pub fn hog_functions_revisions_restore_create(req: HogFunctionsRevisionsRestoreC
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/api/projects/{project_id}/hog_functions/{id}/revisions/{version}/restore/")), ("posthog.project_id", .Str(req.project_id.clone())), ("posthog.id", .Str(req.id.clone()))]
     distilled.set_fact(mut facts, "posthog.version", .Int(req.version))
     let op = described(distilled.Operation { name: "PostHog.HogFunctionsRevisionsRestoreCreate", method: "HogFunctions/HogFunctionsRevisionsRestoreCreate", system: "posthog-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("id", distilled.to_value(req.id)), ("version", distilled.to_value(req.version))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { res, mode => distilled.json_body<HogFunctionOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -543,6 +558,7 @@ pub fn list_hog_functions(req: ListHogFunctionsRequest) -> PaginatedHogFunctionM
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "PostHog.ListHogFunctions", method: "HogFunctions/ListHogFunctions", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/hog_functions/")), ("posthog.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("created_at", distilled.told(req.created_at)), ("created_by", distilled.told(req.created_by)), ("enabled", distilled.told(req.enabled)), ("id", distilled.told(req.id)), ("limit", distilled.told(req.limit)), ("offset", distilled.told(req.offset)), ("type", distilled.told(req.r#type)), ("updated_at", distilled.told(req.updated_at))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_hog_functions_match(f) }, { res, mode => distilled.json_body<PaginatedHogFunctionMinimalList>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -571,6 +587,7 @@ pub fn list_hog_functions_revisions(req: ListHogFunctionsRevisionsRequest) -> Pa
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "PostHog.ListHogFunctionsRevisions", method: "HogFunctions/ListHogFunctionsRevisions", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/hog_functions/{id}/revisions/")), ("posthog.project_id", .Str(req.project_id.clone())), ("posthog.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("id", distilled.to_value(req.id)), ("limit", distilled.told(req.limit)), ("offset", distilled.told(req.offset))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { res, mode => distilled.json_body<PaginatedHogFunctionRevisionBasicList>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -616,6 +633,7 @@ pub fn update_hog_function(req: UpdateHogFunctionRequest) -> HogFunctionOutput
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "PostHog.UpdateHogFunction", method: "HogFunctions/UpdateHogFunction", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/hog_functions/{id}/")), ("posthog.project_id", .Str(req.project_id.clone())), ("posthog.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_hog_function_match(f) }, { res, mode => distilled.json_body<HogFunctionOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -666,6 +684,7 @@ pub fn update_hog_functions_partial(req: UpdateHogFunctionsPartialRequest) -> Ho
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "PostHog.UpdateHogFunctionsPartial", method: "HogFunctions/UpdateHogFunctionsPartial", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/hog_functions/{id}/")), ("posthog.project_id", .Str(req.project_id.clone())), ("posthog.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_hog_functions_partial_match(f) }, { res, mode => distilled.json_body<HogFunctionOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -700,6 +719,7 @@ pub fn update_hog_functions_rearrange_partial(req: UpdateHogFunctionsRearrangePa
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "PostHog.UpdateHogFunctionsRearrangePartial", method: "HogFunctions/UpdateHogFunctionsRearrangePartial", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/hog_functions/rearrange/")), ("posthog.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_hog_functions_rearrange_partial_match(f) }, { res, mode => distilled.json_body<Vec<HogFunctionOutput>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

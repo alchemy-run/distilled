@@ -35,6 +35,7 @@ pub fn create_insight_variable(req: CreateInsightVariableRequest) -> InsightVari
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "PostHog.CreateInsightVariable", method: "InsightVariables/CreateInsightVariable", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/insight_variables/")), ("posthog.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_insight_variable_match(f) }, { res, mode => distilled.json_body<InsightVariable>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -63,6 +64,7 @@ pub fn get_insight_variable(req: GetInsightVariableRequest) -> InsightVariable
     target.push("/")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "PostHog.GetInsightVariable", method: "InsightVariables/GetInsightVariable", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/insight_variables/{id}/")), ("posthog.project_id", .Str(req.project_id.clone())), ("posthog.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_insight_variable_match(f) }, { res, mode => distilled.json_body<InsightVariable>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -90,6 +92,7 @@ pub fn insight_variables_destroy(req: InsightVariablesDestroyRequest) -> ()
     target.push("/")
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "PostHog.InsightVariablesDestroy", method: "InsightVariables/InsightVariablesDestroy", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/insight_variables/{id}/")), ("posthog.project_id", .Str(req.project_id.clone())), ("posthog.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => insight_variables_destroy_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -119,6 +122,7 @@ pub fn list_insight_variables(req: ListInsightVariablesRequest) -> PaginatedInsi
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "PostHog.ListInsightVariables", method: "InsightVariables/ListInsightVariables", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/insight_variables/")), ("posthog.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("page", distilled.told(req.page))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_insight_variables_match(f) }, { res, mode => distilled.json_body<PaginatedInsightVariableList>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -160,6 +164,7 @@ pub fn update_insight_variable(req: UpdateInsightVariableRequest) -> InsightVari
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "PostHog.UpdateInsightVariable", method: "InsightVariables/UpdateInsightVariable", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/insight_variables/{id}/")), ("posthog.project_id", .Str(req.project_id.clone())), ("posthog.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_insight_variable_match(f) }, { res, mode => distilled.json_body<InsightVariable>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -201,6 +206,7 @@ pub fn update_insight_variables_partial(req: UpdateInsightVariablesPartialReques
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "PostHog.UpdateInsightVariablesPartial", method: "InsightVariables/UpdateInsightVariablesPartial", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/insight_variables/{id}/")), ("posthog.project_id", .Str(req.project_id.clone())), ("posthog.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_insight_variables_partial_match(f) }, { res, mode => distilled.json_body<InsightVariable>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

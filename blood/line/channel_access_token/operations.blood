@@ -17,6 +17,7 @@ pub fn gets_all_valid_channel_access_token_key_ids(req: GetsAllValidChannelAcces
     distilled.push_query(mut target, "client_assertion", "${req.client_assertion.expose()}")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Line.GetsAllValidChannelAccessTokenKeyIds", method: "LineChannelAccessToken/GetsAllValidChannelAccessTokenKeyIds", system: "line-api", attributes: [("url.template", .Str("/oauth2/v2.1/tokens/kid"))] })
+    if distilled.Telemetry.verbose() { op.tell([("client_assertion_type", distilled.to_value(req.client_assertion_type)), ("client_assertion", distilled.told_secret(true))], ["client_assertion"], [], []) }
     match move distilled.execute(op, to, call, { f => line.api_match(f) }, { res, mode => distilled.json_body<ChannelAccessTokenKeyIdsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail line.api_error(found.id, failure)
@@ -46,6 +47,7 @@ pub fn issue_channel_token(req: IssueChannelTokenRequest) -> IssueShortLivedChan
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "Line.IssueChannelToken", method: "LineChannelAccessToken/IssueChannelToken", system: "line-api", attributes: [("url.template", .Str("/v2/oauth/accessToken"))] })
+    if distilled.Telemetry.verbose() { op.tell([], ["client_secret"], ["access_token"], []) }
     match move distilled.execute(op, to, call, { f => issue_channel_token_match(f) }, { res, mode => distilled.json_body<IssueShortLivedChannelAccessTokenResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -74,6 +76,7 @@ pub fn issue_channel_token_by_jwt(req: IssueChannelTokenByJWTRequest) -> IssueCh
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "Line.IssueChannelTokenByJWT", method: "LineChannelAccessToken/IssueChannelTokenByJWT", system: "line-api", attributes: [("url.template", .Str("/oauth2/v2.1/token"))] })
+    if distilled.Telemetry.verbose() { op.tell([], ["client_assertion"], ["access_token"], []) }
     match move distilled.execute(op, to, call, { f => line.api_match(f) }, { res, mode => distilled.json_body<IssueChannelAccessTokenResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail line.api_error(found.id, failure)
@@ -95,6 +98,7 @@ pub fn issue_stateless_channel_token(req: IssueStatelessChannelTokenRequest) -> 
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "Line.IssueStatelessChannelToken", method: "LineChannelAccessToken/IssueStatelessChannelToken", system: "line-api", attributes: [("url.template", .Str("/oauth2/v3/token"))] })
+    if distilled.Telemetry.verbose() { op.tell([], ["client_assertion", "client_secret"], ["access_token"], []) }
     match move distilled.execute(op, to, call, { f => line.api_match(f) }, { res, mode => distilled.json_body<IssueStatelessChannelAccessTokenResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail line.api_error(found.id, failure)
@@ -117,6 +121,7 @@ pub fn revoke_channel_token(req: RevokeChannelTokenRequest) -> ()
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "Line.RevokeChannelToken", method: "LineChannelAccessToken/RevokeChannelToken", system: "line-api", attributes: [("url.template", .Str("/v2/oauth/revoke"))] })
+    if distilled.Telemetry.verbose() { op.tell([], ["access_token"], [], []) }
     match move distilled.execute(op, to, call, { f => line.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail line.api_error(found.id, failure)
@@ -141,6 +146,7 @@ pub fn revoke_channel_token_by_jwt(req: RevokeChannelTokenByJWTRequest) -> ()
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "Line.RevokeChannelTokenByJWT", method: "LineChannelAccessToken/RevokeChannelTokenByJWT", system: "line-api", attributes: [("url.template", .Str("/oauth2/v2.1/revoke"))] })
+    if distilled.Telemetry.verbose() { op.tell([], ["access_token", "client_secret"], [], []) }
     match move distilled.execute(op, to, call, { f => line.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail line.api_error(found.id, failure)
@@ -163,6 +169,7 @@ pub fn verify_channel_token(req: VerifyChannelTokenRequest) -> VerifyChannelAcce
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "Line.VerifyChannelToken", method: "LineChannelAccessToken/VerifyChannelToken", system: "line-api", attributes: [("url.template", .Str("/v2/oauth/verify"))] })
+    if distilled.Telemetry.verbose() { op.tell([], ["access_token"], [], []) }
     match move distilled.execute(op, to, call, { f => line.api_match(f) }, { res, mode => distilled.json_body<VerifyChannelAccessTokenResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail line.api_error(found.id, failure)
@@ -179,6 +186,7 @@ pub fn verify_channel_token_by_jwt(req: VerifyChannelTokenByJWTRequest) -> Verif
     distilled.push_query(mut target, "access_token", "${req.access_token.expose()}")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Line.VerifyChannelTokenByJWT", method: "LineChannelAccessToken/VerifyChannelTokenByJWT", system: "line-api", attributes: [("url.template", .Str("/oauth2/v2.1/verify"))] })
+    if distilled.Telemetry.verbose() { op.tell([("access_token", distilled.told_secret(true))], ["access_token"], [], []) }
     match move distilled.execute(op, to, call, { f => line.api_match(f) }, { res, mode => distilled.json_body<VerifyChannelAccessTokenResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail line.api_error(found.id, failure)

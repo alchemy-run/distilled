@@ -43,6 +43,7 @@ pub fn create_cluster(req: CreateClusterRequest) -> Cluster
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "StarburstGalaxy.CreateCluster", method: "ClusterService/CreateCluster", system: "starburst-galaxy-api", attributes: [("url.template", .Str("/public/api/v1/cluster"))] })
+    if distilled.Telemetry.verbose() { op.tell([("extended", distilled.told(req.extended))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_cluster_match(f) }, { res, mode => distilled.json_body<Cluster>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -71,6 +72,7 @@ pub fn delete_cluster(req: DeleteClusterRequest) -> ()
     distilled.push_label(mut target, "clusterId", req.cluster_id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "StarburstGalaxy.DeleteCluster", method: "ClusterService/DeleteCluster", system: "starburst-galaxy-api", attributes: [("url.template", .Str("/public/api/v1/cluster/{clusterId}")), ("starburst_galaxy.cluster_id", .Str(req.cluster_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("clusterId", distilled.to_value(req.cluster_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_cluster_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -101,6 +103,7 @@ pub fn get_cluster(req: GetClusterRequest) -> Cluster
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "StarburstGalaxy.GetCluster", method: "ClusterService/GetCluster", system: "starburst-galaxy-api", attributes: [("url.template", .Str("/public/api/v1/cluster/{clusterId}")), ("starburst_galaxy.cluster_id", .Str(req.cluster_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("clusterId", distilled.to_value(req.cluster_id)), ("extended", distilled.told(req.extended))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_cluster_match(f) }, { res, mode => distilled.json_body<Cluster>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -136,6 +139,7 @@ pub fn list_clusters(req: ListClustersRequest) -> PaginatedCluster
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "StarburstGalaxy.ListClusters", method: "ClusterService/ListClusters", system: "starburst-galaxy-api", attributes: [("url.template", .Str("/public/api/v1/cluster"))] })
+    if distilled.Telemetry.verbose() { op.tell([("pageToken", distilled.told(req.page_token)), ("pageSize", distilled.told(req.page_size)), ("extended", distilled.told(req.extended))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_clusters_match(f) }, { res, mode => distilled.json_body<PaginatedCluster>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -219,6 +223,7 @@ pub fn update_cluster(req: UpdateClusterRequest) -> Cluster
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "StarburstGalaxy.UpdateCluster", method: "ClusterService/UpdateCluster", system: "starburst-galaxy-api", attributes: [("url.template", .Str("/public/api/v1/cluster/{clusterId}")), ("starburst_galaxy.cluster_id", .Str(req.cluster_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("clusterId", distilled.to_value(req.cluster_id)), ("extended", distilled.told(req.extended))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_cluster_match(f) }, { res, mode => distilled.json_body<Cluster>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

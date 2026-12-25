@@ -38,6 +38,7 @@ pub fn create_access_token(req: CreateAccessTokenRequest) -> CreateAccessTokenRe
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/v1/projects/{projectId}/regions/{regionId}/telemetry-routers/{telemetryRouterId}/access-tokens")), ("stackit.project_id", .Str(req.project_id.clone())), ("stackit.telemetry_router_id", .Str(req.telemetry_router_id.clone()))]
     distilled.set_fact(mut facts, "stackit.region_id", .Str(req.region_id.to_str()))
     let op = described(distilled.Operation { name: "STACKIT.CreateAccessToken", method: "TelemetryRouter/CreateAccessToken", system: "stackit-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("projectId", distilled.to_value(req.project_id)), ("regionId", distilled.to_value(req.region_id)), ("telemetryRouterId", distilled.to_value(req.telemetry_router_id))], [], ["accessToken"], []) }
     match move distilled.execute(op, to, call, { f => create_access_token_match(f) }, { res, mode => distilled.json_body<CreateAccessTokenResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -79,6 +80,7 @@ pub fn create_destination(req: CreateDestinationRequest) -> DestinationResponse
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/v1/projects/{projectId}/regions/{regionId}/telemetry-routers/{telemetryRouterId}/destinations")), ("stackit.project_id", .Str(req.project_id.clone())), ("stackit.telemetry_router_id", .Str(req.telemetry_router_id.clone()))]
     distilled.set_fact(mut facts, "stackit.region_id", .Str(req.region_id.to_str()))
     let op = described(distilled.Operation { name: "STACKIT.CreateDestination", method: "TelemetryRouter/CreateDestination", system: "stackit-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("projectId", distilled.to_value(req.project_id)), ("regionId", distilled.to_value(req.region_id)), ("telemetryRouterId", distilled.to_value(req.telemetry_router_id))], ["bearerToken", "password", "secret"], ["bearerToken", "password", "secret"], []) }
     match move distilled.execute(op, to, call, { f => create_destination_match(f) }, { res, mode => distilled.json_body<DestinationResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -118,6 +120,7 @@ pub fn create_telemetry_router(req: CreateTelemetryRouterRequest) -> TelemetryRo
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/v1/projects/{projectId}/regions/{regionId}/telemetry-routers")), ("stackit.project_id", .Str(req.project_id.clone()))]
     distilled.set_fact(mut facts, "stackit.region_id", .Str(req.region_id.to_str()))
     let op = described(distilled.Operation { name: "STACKIT.CreateTelemetryRouter", method: "TelemetryRouter/CreateTelemetryRouter", system: "stackit-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("projectId", distilled.to_value(req.project_id)), ("regionId", distilled.to_value(req.region_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_telemetry_router_match(f) }, { res, mode => distilled.json_body<TelemetryRouterResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -152,6 +155,7 @@ pub fn delete_access_token(req: DeleteAccessTokenRequest) -> ()
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/v1/projects/{projectId}/regions/{regionId}/telemetry-routers/{telemetryRouterId}/access-tokens/{accessTokenId}")), ("stackit.project_id", .Str(req.project_id.clone())), ("stackit.telemetry_router_id", .Str(req.telemetry_router_id.clone())), ("stackit.access_token_id", .Str(req.access_token_id.clone()))]
     distilled.set_fact(mut facts, "stackit.region_id", .Str(req.region_id.to_str()))
     let op = described(distilled.Operation { name: "STACKIT.DeleteAccessToken", method: "TelemetryRouter/DeleteAccessToken", system: "stackit-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("projectId", distilled.to_value(req.project_id)), ("regionId", distilled.to_value(req.region_id)), ("telemetryRouterId", distilled.to_value(req.telemetry_router_id)), ("accessTokenId", distilled.to_value(req.access_token_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_access_token_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -187,6 +191,7 @@ pub fn delete_destination(req: DeleteDestinationRequest) -> ()
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/v1/projects/{projectId}/regions/{regionId}/telemetry-routers/{telemetryRouterId}/destinations/{destinationId}")), ("stackit.project_id", .Str(req.project_id.clone())), ("stackit.telemetry_router_id", .Str(req.telemetry_router_id.clone())), ("stackit.destination_id", .Str(req.destination_id.clone()))]
     distilled.set_fact(mut facts, "stackit.region_id", .Str(req.region_id.to_str()))
     let op = described(distilled.Operation { name: "STACKIT.DeleteDestination", method: "TelemetryRouter/DeleteDestination", system: "stackit-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("projectId", distilled.to_value(req.project_id)), ("regionId", distilled.to_value(req.region_id)), ("telemetryRouterId", distilled.to_value(req.telemetry_router_id)), ("destinationId", distilled.to_value(req.destination_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_destination_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -223,6 +228,7 @@ pub fn delete_telemetry_router(req: DeleteTelemetryRouterRequest) -> ()
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/v1/projects/{projectId}/regions/{regionId}/telemetry-routers/{telemetryRouterId}")), ("stackit.project_id", .Str(req.project_id.clone())), ("stackit.telemetry_router_id", .Str(req.telemetry_router_id.clone()))]
     distilled.set_fact(mut facts, "stackit.region_id", .Str(req.region_id.to_str()))
     let op = described(distilled.Operation { name: "STACKIT.DeleteTelemetryRouter", method: "TelemetryRouter/DeleteTelemetryRouter", system: "stackit-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("projectId", distilled.to_value(req.project_id)), ("regionId", distilled.to_value(req.region_id)), ("telemetryRouterId", distilled.to_value(req.telemetry_router_id)), ("force", distilled.told(req.force))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_telemetry_router_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -258,6 +264,7 @@ pub fn get_access_token(req: GetAccessTokenRequest) -> GetAccessTokenResponse2
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/v1/projects/{projectId}/regions/{regionId}/telemetry-routers/{telemetryRouterId}/access-tokens/{accessTokenId}")), ("stackit.project_id", .Str(req.project_id.clone())), ("stackit.telemetry_router_id", .Str(req.telemetry_router_id.clone())), ("stackit.access_token_id", .Str(req.access_token_id.clone()))]
     distilled.set_fact(mut facts, "stackit.region_id", .Str(req.region_id.to_str()))
     let op = described(distilled.Operation { name: "STACKIT.GetAccessToken", method: "TelemetryRouter/GetAccessToken", system: "stackit-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("projectId", distilled.to_value(req.project_id)), ("regionId", distilled.to_value(req.region_id)), ("telemetryRouterId", distilled.to_value(req.telemetry_router_id)), ("accessTokenId", distilled.to_value(req.access_token_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_access_token_match(f) }, { res, mode => distilled.json_body<GetAccessTokenResponse2>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -292,6 +299,7 @@ pub fn get_destination(req: GetDestinationRequest) -> DestinationResponse
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/v1/projects/{projectId}/regions/{regionId}/telemetry-routers/{telemetryRouterId}/destinations/{destinationId}")), ("stackit.project_id", .Str(req.project_id.clone())), ("stackit.telemetry_router_id", .Str(req.telemetry_router_id.clone())), ("stackit.destination_id", .Str(req.destination_id.clone()))]
     distilled.set_fact(mut facts, "stackit.region_id", .Str(req.region_id.to_str()))
     let op = described(distilled.Operation { name: "STACKIT.GetDestination", method: "TelemetryRouter/GetDestination", system: "stackit-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("projectId", distilled.to_value(req.project_id)), ("regionId", distilled.to_value(req.region_id)), ("telemetryRouterId", distilled.to_value(req.telemetry_router_id)), ("destinationId", distilled.to_value(req.destination_id))], [], ["bearerToken", "password", "secret"], []) }
     match move distilled.execute(op, to, call, { f => get_destination_match(f) }, { res, mode => distilled.json_body<DestinationResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -323,6 +331,7 @@ pub fn get_telemetry_router(req: GetTelemetryRouterRequest) -> TelemetryRouterRe
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/v1/projects/{projectId}/regions/{regionId}/telemetry-routers/{telemetryRouterId}")), ("stackit.project_id", .Str(req.project_id.clone())), ("stackit.telemetry_router_id", .Str(req.telemetry_router_id.clone()))]
     distilled.set_fact(mut facts, "stackit.region_id", .Str(req.region_id.to_str()))
     let op = described(distilled.Operation { name: "STACKIT.GetTelemetryRouter", method: "TelemetryRouter/GetTelemetryRouter", system: "stackit-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("projectId", distilled.to_value(req.project_id)), ("regionId", distilled.to_value(req.region_id)), ("telemetryRouterId", distilled.to_value(req.telemetry_router_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_telemetry_router_match(f) }, { res, mode => distilled.json_body<TelemetryRouterResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -362,6 +371,7 @@ pub fn list_access_tokens(req: ListAccessTokensRequest) -> ListAccessTokensRespo
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/v1/projects/{projectId}/regions/{regionId}/telemetry-routers/{telemetryRouterId}/access-tokens")), ("stackit.project_id", .Str(req.project_id.clone())), ("stackit.telemetry_router_id", .Str(req.telemetry_router_id.clone()))]
     distilled.set_fact(mut facts, "stackit.region_id", .Str(req.region_id.to_str()))
     let op = described(distilled.Operation { name: "STACKIT.ListAccessTokens", method: "TelemetryRouter/ListAccessTokens", system: "stackit-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("projectId", distilled.to_value(req.project_id)), ("regionId", distilled.to_value(req.region_id)), ("telemetryRouterId", distilled.to_value(req.telemetry_router_id)), ("pageToken", distilled.told(req.page_token)), ("pageSize", distilled.told(req.page_size))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_access_tokens_match(f) }, { res, mode => distilled.json_body<ListAccessTokensResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -400,6 +410,7 @@ pub fn list_destinations(req: ListDestinationsRequest) -> ListDestinationsRespon
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/v1/projects/{projectId}/regions/{regionId}/telemetry-routers/{telemetryRouterId}/destinations")), ("stackit.project_id", .Str(req.project_id.clone())), ("stackit.telemetry_router_id", .Str(req.telemetry_router_id.clone()))]
     distilled.set_fact(mut facts, "stackit.region_id", .Str(req.region_id.to_str()))
     let op = described(distilled.Operation { name: "STACKIT.ListDestinations", method: "TelemetryRouter/ListDestinations", system: "stackit-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("projectId", distilled.to_value(req.project_id)), ("regionId", distilled.to_value(req.region_id)), ("telemetryRouterId", distilled.to_value(req.telemetry_router_id)), ("pageToken", distilled.told(req.page_token)), ("pageSize", distilled.told(req.page_size))], [], ["bearerToken", "password", "secret"], []) }
     match move distilled.execute(op, to, call, { f => list_destinations_match(f) }, { res, mode => distilled.json_body<ListDestinationsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -434,6 +445,7 @@ pub fn list_telemetry_routers(req: ListTelemetryRoutersRequest) -> ListTelemetry
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/v1/projects/{projectId}/regions/{regionId}/telemetry-routers")), ("stackit.project_id", .Str(req.project_id.clone()))]
     distilled.set_fact(mut facts, "stackit.region_id", .Str(req.region_id.to_str()))
     let op = described(distilled.Operation { name: "STACKIT.ListTelemetryRouters", method: "TelemetryRouter/ListTelemetryRouters", system: "stackit-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("projectId", distilled.to_value(req.project_id)), ("regionId", distilled.to_value(req.region_id)), ("pageToken", distilled.told(req.page_token)), ("pageSize", distilled.told(req.page_size))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_telemetry_routers_match(f) }, { res, mode => distilled.json_body<ListTelemetryRoutersResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -474,6 +486,7 @@ pub fn partial_update_access_token(req: PartialUpdateAccessTokenRequest) -> Part
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/v1/projects/{projectId}/regions/{regionId}/telemetry-routers/{telemetryRouterId}/access-tokens/{accessTokenId}")), ("stackit.project_id", .Str(req.project_id.clone())), ("stackit.telemetry_router_id", .Str(req.telemetry_router_id.clone())), ("stackit.access_token_id", .Str(req.access_token_id.clone()))]
     distilled.set_fact(mut facts, "stackit.region_id", .Str(req.region_id.to_str()))
     let op = described(distilled.Operation { name: "STACKIT.PartialUpdateAccessToken", method: "TelemetryRouter/PartialUpdateAccessToken", system: "stackit-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("projectId", distilled.to_value(req.project_id)), ("regionId", distilled.to_value(req.region_id)), ("telemetryRouterId", distilled.to_value(req.telemetry_router_id)), ("accessTokenId", distilled.to_value(req.access_token_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => partial_update_access_token_match(f) }, { res, mode => distilled.json_body<PartialUpdateAccessTokenResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -517,6 +530,7 @@ pub fn partial_update_destination(req: PartialUpdateDestinationRequest) -> Desti
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/v1/projects/{projectId}/regions/{regionId}/telemetry-routers/{telemetryRouterId}/destinations/{destinationId}")), ("stackit.project_id", .Str(req.project_id.clone())), ("stackit.telemetry_router_id", .Str(req.telemetry_router_id.clone())), ("stackit.destination_id", .Str(req.destination_id.clone()))]
     distilled.set_fact(mut facts, "stackit.region_id", .Str(req.region_id.to_str()))
     let op = described(distilled.Operation { name: "STACKIT.PartialUpdateDestination", method: "TelemetryRouter/PartialUpdateDestination", system: "stackit-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("projectId", distilled.to_value(req.project_id)), ("regionId", distilled.to_value(req.region_id)), ("telemetryRouterId", distilled.to_value(req.telemetry_router_id)), ("destinationId", distilled.to_value(req.destination_id))], ["bearerToken", "password", "secret"], ["bearerToken", "password", "secret"], []) }
     match move distilled.execute(op, to, call, { f => partial_update_destination_match(f) }, { res, mode => distilled.json_body<DestinationResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -559,6 +573,7 @@ pub fn partial_update_telemetry_router(req: PartialUpdateTelemetryRouterRequest)
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/v1/projects/{projectId}/regions/{regionId}/telemetry-routers/{telemetryRouterId}")), ("stackit.project_id", .Str(req.project_id.clone())), ("stackit.telemetry_router_id", .Str(req.telemetry_router_id.clone()))]
     distilled.set_fact(mut facts, "stackit.region_id", .Str(req.region_id.to_str()))
     let op = described(distilled.Operation { name: "STACKIT.PartialUpdateTelemetryRouter", method: "TelemetryRouter/PartialUpdateTelemetryRouter", system: "stackit-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("projectId", distilled.to_value(req.project_id)), ("regionId", distilled.to_value(req.region_id)), ("telemetryRouterId", distilled.to_value(req.telemetry_router_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => partial_update_telemetry_router_match(f) }, { res, mode => distilled.json_body<TelemetryRouterResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -601,6 +616,7 @@ pub fn update_access_token(req: UpdateAccessTokenRequest) -> UpdateAccessTokenRe
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/v1/projects/{projectId}/regions/{regionId}/telemetry-routers/{telemetryRouterId}/access-tokens/{accessTokenId}")), ("stackit.project_id", .Str(req.project_id.clone())), ("stackit.telemetry_router_id", .Str(req.telemetry_router_id.clone())), ("stackit.access_token_id", .Str(req.access_token_id.clone()))]
     distilled.set_fact(mut facts, "stackit.region_id", .Str(req.region_id.to_str()))
     let op = described(distilled.Operation { name: "STACKIT.UpdateAccessToken", method: "TelemetryRouter/UpdateAccessToken", system: "stackit-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("projectId", distilled.to_value(req.project_id)), ("regionId", distilled.to_value(req.region_id)), ("telemetryRouterId", distilled.to_value(req.telemetry_router_id)), ("accessTokenId", distilled.to_value(req.access_token_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_access_token_match(f) }, { res, mode => distilled.json_body<UpdateAccessTokenResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -644,6 +660,7 @@ pub fn update_destination(req: UpdateDestinationRequest) -> DestinationResponse
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/v1/projects/{projectId}/regions/{regionId}/telemetry-routers/{telemetryRouterId}/destinations/{destinationId}")), ("stackit.project_id", .Str(req.project_id.clone())), ("stackit.telemetry_router_id", .Str(req.telemetry_router_id.clone())), ("stackit.destination_id", .Str(req.destination_id.clone()))]
     distilled.set_fact(mut facts, "stackit.region_id", .Str(req.region_id.to_str()))
     let op = described(distilled.Operation { name: "STACKIT.UpdateDestination", method: "TelemetryRouter/UpdateDestination", system: "stackit-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("projectId", distilled.to_value(req.project_id)), ("regionId", distilled.to_value(req.region_id)), ("telemetryRouterId", distilled.to_value(req.telemetry_router_id)), ("destinationId", distilled.to_value(req.destination_id))], ["bearerToken", "password", "secret"], ["bearerToken", "password", "secret"], []) }
     match move distilled.execute(op, to, call, { f => update_destination_match(f) }, { res, mode => distilled.json_body<DestinationResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -686,6 +703,7 @@ pub fn update_telemetry_router(req: UpdateTelemetryRouterRequest) -> TelemetryRo
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/v1/projects/{projectId}/regions/{regionId}/telemetry-routers/{telemetryRouterId}")), ("stackit.project_id", .Str(req.project_id.clone())), ("stackit.telemetry_router_id", .Str(req.telemetry_router_id.clone()))]
     distilled.set_fact(mut facts, "stackit.region_id", .Str(req.region_id.to_str()))
     let op = described(distilled.Operation { name: "STACKIT.UpdateTelemetryRouter", method: "TelemetryRouter/UpdateTelemetryRouter", system: "stackit-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("projectId", distilled.to_value(req.project_id)), ("regionId", distilled.to_value(req.region_id)), ("telemetryRouterId", distilled.to_value(req.telemetry_router_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_telemetry_router_match(f) }, { res, mode => distilled.json_body<TelemetryRouterResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

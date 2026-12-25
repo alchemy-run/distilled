@@ -40,6 +40,7 @@ pub fn allocate_quota_services(req: AllocateQuotaServicesRequest) -> AllocateQuo
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Servicecontrol.AllocateQuotaServices", method: "servicecontrol/AllocateQuotaServices", system: "gcp-api", attributes: [("gcp.client.service", .Str("servicecontrol")), ("url.template", .Str("v1/services/{serviceName}:allocateQuota")), ("gcp.service_name", .Str(req.service_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("serviceName", distilled.to_value(req.service_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => allocate_quota_services_match(f) }, { res, mode => distilled.json_body<AllocateQuotaResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -90,6 +91,7 @@ pub fn check_services(req: CheckServicesRequest) -> CheckResponse
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Servicecontrol.CheckServices", method: "servicecontrol/CheckServices", system: "gcp-api", attributes: [("gcp.client.service", .Str("servicecontrol")), ("url.template", .Str("v1/services/{serviceName}:check")), ("gcp.service_name", .Str(req.service_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("serviceName", distilled.to_value(req.service_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => check_services_match(f) }, { res, mode => distilled.json_body<CheckResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -137,6 +139,7 @@ pub fn report_services(req: ReportServicesRequest) -> ReportResponse
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Servicecontrol.ReportServices", method: "servicecontrol/ReportServices", system: "gcp-api", attributes: [("gcp.client.service", .Str("servicecontrol")), ("url.template", .Str("v1/services/{serviceName}:report")), ("gcp.service_name", .Str(req.service_name.clone()))], retry: distilled.RetryOverride { max_attempts: .Some(1) } })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("serviceName", distilled.to_value(req.service_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => report_services_match(f) }, { res, mode => distilled.json_body<ReportResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

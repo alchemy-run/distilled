@@ -26,6 +26,7 @@ pub fn create_bgp_filter_profile(req: CreateBgpFilterProfileRequest) -> CreateBg
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Cloudflare.CreateBgpFilterProfile", method: "MagicTransit/CreateBgpFilterProfile", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/magic/bgp/filter_profiles")), ("cloudflare.account_id", .Str(req.account_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<CreateBgpFilterProfileResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -43,6 +44,7 @@ pub fn delete_bgp_filter_profile(req: DeleteBgpFilterProfileRequest) -> DeleteBg
     distilled.push_label(mut target, "profile_id", req.profile_id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Cloudflare.DeleteBgpFilterProfile", method: "MagicTransit/DeleteBgpFilterProfile", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/magic/bgp/filter_profiles/{profile_id}")), ("cloudflare.account_id", .Str(req.account_id.clone())), ("cloudflare.profile_id", .Str(req.profile_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("profile_id", distilled.to_value(req.profile_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<DeleteBgpFilterProfileResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -60,6 +62,7 @@ pub fn get_bgp_filter_profile(req: GetBgpFilterProfileRequest) -> GetBgpFilterPr
     distilled.push_label(mut target, "profile_id", req.profile_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudflare.GetBgpFilterProfile", method: "MagicTransit/GetBgpFilterProfile", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/magic/bgp/filter_profiles/{profile_id}")), ("cloudflare.account_id", .Str(req.account_id.clone())), ("cloudflare.profile_id", .Str(req.profile_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("profile_id", distilled.to_value(req.profile_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<GetBgpFilterProfileResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -77,6 +80,7 @@ pub fn get_bgp_settings(req: GetBgpSettingsRequest) -> GetBgpSettingsResponse
     target.push("/magic/bgp/settings")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudflare.GetBgpSettings", method: "MagicTransit/GetBgpSettings", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/magic/bgp/settings")), ("cloudflare.account_id", .Str(req.account_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<GetBgpSettingsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -93,6 +97,7 @@ pub fn list_bgp_filter_profiles(req: ListBgpFilterProfilesRequest) -> Option<Vec
     target.push("/magic/bgp/filter_profiles")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudflare.ListBgpFilterProfiles", method: "MagicTransit/ListBgpFilterProfiles", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/magic/bgp/filter_profiles")), ("cloudflare.account_id", .Str(req.account_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<Option<Vec<BgpFilterProfile>>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -120,6 +125,7 @@ pub fn update_bgp_filter_profile(req: UpdateBgpFilterProfileRequest) -> UpdateBg
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Cloudflare.UpdateBgpFilterProfile", method: "MagicTransit/UpdateBgpFilterProfile", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/magic/bgp/filter_profiles/{profile_id}")), ("cloudflare.account_id", .Str(req.account_id.clone())), ("cloudflare.profile_id", .Str(req.profile_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("profile_id", distilled.to_value(req.profile_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<UpdateBgpFilterProfileResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -144,6 +150,7 @@ pub fn update_bgp_settings(req: UpdateBgpSettingsRequest) -> UpdateBgpSettingsRe
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Cloudflare.UpdateBgpSettings", method: "MagicTransit/UpdateBgpSettings", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/magic/bgp/settings")), ("cloudflare.account_id", .Str(req.account_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<UpdateBgpSettingsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)

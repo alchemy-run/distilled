@@ -32,6 +32,7 @@ pub fn ban_user(req: BanUserRequest) -> User
     target.push("/ban")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Clerk.BanUser", method: "ClerkPlatform/BanUser", system: "clerk-api", attributes: [("url.template", .Str("/platform/applications/{applicationID}/instances/{envOrInsID}/users/{userID}/ban")), ("clerk.application_id", .Str(req.application_id.clone())), ("clerk.env_or_ins_id", .Str(req.env_or_ins_id.clone())), ("clerk.user_id", .Str(req.user_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("applicationID", distilled.to_value(req.application_id)), ("envOrInsID", distilled.to_value(req.env_or_ins_id)), ("userID", distilled.to_value(req.user_id))], [], ["backup_codes"], []) }
     match move distilled.execute(op, to, call, { f => ban_user_match(f) }, { res, mode => distilled.json_body<User>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -64,6 +65,7 @@ pub fn cancel_application_transfer(req: CancelApplicationTransferRequest) -> Pla
     distilled.push_label(mut target, "transferID", req.transfer_id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Clerk.CancelApplicationTransfer", method: "ClerkPlatform/CancelApplicationTransfer", system: "clerk-api", attributes: [("url.template", .Str("/platform/applications/{applicationID}/transfers/{transferID}")), ("clerk.application_id", .Str(req.application_id.clone())), ("clerk.transfer_id", .Str(req.transfer_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("applicationID", distilled.to_value(req.application_id)), ("transferID", distilled.to_value(req.transfer_id))], [], ["code"], []) }
     match move distilled.execute(op, to, call, { f => cancel_application_transfer_match(f) }, { res, mode => distilled.json_body<PlatformApplicationTransferResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -93,6 +95,7 @@ pub fn cancel_domain_intent(req: CancelDomainIntentRequest) -> PlatformDomainInt
     distilled.push_label(mut target, "domainIntentID", req.domain_intent_id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Clerk.CancelDomainIntent", method: "ClerkPlatform/CancelDomainIntent", system: "clerk-api", attributes: [("url.template", .Str("/platform/domain_intents/{domainIntentID}")), ("clerk.domain_intent_id", .Str(req.domain_intent_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("domainIntentID", distilled.to_value(req.domain_intent_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cancel_domain_intent_match(f) }, { res, mode => distilled.json_body<PlatformDomainIntentResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -132,6 +135,7 @@ pub fn claim_accountless_application(req: ClaimAccountlessApplicationRequest) ->
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Clerk.ClaimAccountlessApplication", method: "ClerkPlatform/ClaimAccountlessApplication", system: "clerk-api", attributes: [("url.template", .Str("/platform/accountless_applications/claim"))] })
+    if distilled.Telemetry.verbose() { op.tell([], ["token"], ["encrypted_secret_key", "secret_key"], []) }
     match move distilled.execute(op, to, call, { f => claim_accountless_application_match(f) }, { res, mode => distilled.json_body<PlatformApplicationResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -178,6 +182,7 @@ pub fn create_android_application(req: CreateAndroidApplicationRequest) -> Platf
     headers.push(("Idempotency-Key", distilled.idempotency_key(req.idempotency_key)?))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "Clerk.CreateAndroidApplication", method: "ClerkPlatform/CreateAndroidApplication", system: "clerk-api", attributes: [("url.template", .Str("/platform/applications/{applicationID}/instances/{envOrInsID}/native_applications/android")), ("clerk.application_id", .Str(req.application_id.clone())), ("clerk.env_or_ins_id", .Str(req.env_or_ins_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("applicationID", distilled.to_value(req.application_id)), ("envOrInsID", distilled.to_value(req.env_or_ins_id)), ("Idempotency-Key", distilled.told(req.idempotency_key))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_android_application_match(f) }, { res, mode => distilled.json_body<PlatformAndroidApplication>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -220,6 +225,7 @@ pub fn create_application(req: CreateApplicationRequest) -> PlatformApplicationR
     }
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "Clerk.CreateApplication", method: "ClerkPlatform/CreateApplication", system: "clerk-api", attributes: [("url.template", .Str("/platform/applications"))] })
+    if distilled.Telemetry.verbose() { op.tell([("Clerk-Recipient-Public-Key", distilled.told(req.clerk_recipient_public_key))], [], ["encrypted_secret_key", "secret_key"], []) }
     match move distilled.execute(op, to, call, { f => create_application_match(f) }, { res, mode => distilled.json_body<PlatformApplicationResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -259,6 +265,7 @@ pub fn create_application_domain(req: CreateApplicationDomainRequest) -> Platfor
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Clerk.CreateApplicationDomain", method: "ClerkPlatform/CreateApplicationDomain", system: "clerk-api", attributes: [("url.template", .Str("/platform/applications/{applicationID}/domains")), ("clerk.application_id", .Str(req.application_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("applicationID", distilled.to_value(req.application_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_application_domain_match(f) }, { res, mode => distilled.json_body<PlatformDomainResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -297,6 +304,7 @@ pub fn create_application_transfer(req: CreateApplicationTransferRequest) -> Pla
     let content = if data.len() == 0 { http.ClientBody.Json { data: "{}" } } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Clerk.CreateApplicationTransfer", method: "ClerkPlatform/CreateApplicationTransfer", system: "clerk-api", attributes: [("url.template", .Str("/platform/applications/{applicationID}/transfers")), ("clerk.application_id", .Str(req.application_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("applicationID", distilled.to_value(req.application_id))], [], ["code"], []) }
     match move distilled.execute(op, to, call, { f => create_application_transfer_match(f) }, { res, mode => distilled.json_body<PlatformApplicationTransferResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -330,6 +338,7 @@ pub fn create_domain_intent(req: CreateDomainIntentRequest) -> PlatformDomainInt
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Clerk.CreateDomainIntent", method: "ClerkPlatform/CreateDomainIntent", system: "clerk-api", attributes: [("url.template", .Str("/platform/domain_intents"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_domain_intent_match(f) }, { res, mode => distilled.json_body<PlatformDomainIntentResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -374,6 +383,7 @@ pub fn create_instance(req: CreateInstanceRequest) -> CreateInstanceResponse
     }
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "Clerk.CreateInstance", method: "ClerkPlatform/CreateInstance", system: "clerk-api", attributes: [("url.template", .Str("/platform/applications/{applicationID}/instances")), ("clerk.application_id", .Str(req.application_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("applicationID", distilled.to_value(req.application_id)), ("Clerk-Recipient-Public-Key", distilled.told(req.clerk_recipient_public_key))], [], ["encrypted_secret_key", "secret_key"], []) }
     match move distilled.execute(op, to, call, { f => create_instance_match(f) }, { res, mode => distilled.json_body<CreateInstanceResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -446,6 +456,7 @@ pub fn create_instance_user(req: CreateInstanceUserRequest) -> User
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Clerk.CreateInstanceUser", method: "ClerkPlatform/CreateInstanceUser", system: "clerk-api", attributes: [("url.template", .Str("/platform/applications/{applicationID}/instances/{envOrInsID}/users")), ("clerk.application_id", .Str(req.application_id.clone())), ("clerk.env_or_ins_id", .Str(req.env_or_ins_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("applicationID", distilled.to_value(req.application_id)), ("envOrInsID", distilled.to_value(req.env_or_ins_id))], ["backup_codes", "password", "password_digest", "password_hasher", "totp_secret"], ["backup_codes"], []) }
     match move distilled.execute(op, to, call, { f => create_instance_user_match(f) }, { res, mode => distilled.json_body<User>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -491,6 +502,7 @@ pub fn create_ios_application(req: CreateIOSApplicationRequest) -> PlatformIOSAp
     headers.push(("Idempotency-Key", distilled.idempotency_key(req.idempotency_key)?))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "Clerk.CreateIOSApplication", method: "ClerkPlatform/CreateIOSApplication", system: "clerk-api", attributes: [("url.template", .Str("/platform/applications/{applicationID}/instances/{envOrInsID}/native_applications/ios")), ("clerk.application_id", .Str(req.application_id.clone())), ("clerk.env_or_ins_id", .Str(req.env_or_ins_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("applicationID", distilled.to_value(req.application_id)), ("envOrInsID", distilled.to_value(req.env_or_ins_id)), ("Idempotency-Key", distilled.told(req.idempotency_key))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_ios_application_match(f) }, { res, mode => distilled.json_body<PlatformIOSApplication>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -538,6 +550,7 @@ pub fn create_jwt_template(req: CreateJWTTemplateRequest) -> JWTTemplate
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Clerk.CreateJWTTemplate", method: "ClerkPlatform/CreateJWTTemplate", system: "clerk-api", attributes: [("url.template", .Str("/platform/applications/{applicationID}/instances/{envOrInsID}/jwt_templates")), ("clerk.application_id", .Str(req.application_id.clone())), ("clerk.env_or_ins_id", .Str(req.env_or_ins_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("applicationID", distilled.to_value(req.application_id)), ("envOrInsID", distilled.to_value(req.env_or_ins_id))], ["signing_key"], [], []) }
     match move distilled.execute(op, to, call, { f => create_jwt_template_match(f) }, { res, mode => distilled.json_body<JWTTemplate>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -588,6 +601,7 @@ pub fn create_o_auth_resource(req: CreateOAuthResourceRequest) -> PlatformOAuthR
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Clerk.CreateOAuthResource", method: "ClerkPlatform/CreateOAuthResource", system: "clerk-api", attributes: [("url.template", .Str("/platform/applications/{applicationID}/instances/{envOrInsID}/oauth_resources")), ("clerk.application_id", .Str(req.application_id.clone())), ("clerk.env_or_ins_id", .Str(req.env_or_ins_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("applicationID", distilled.to_value(req.application_id)), ("envOrInsID", distilled.to_value(req.env_or_ins_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_o_auth_resource_match(f) }, { res, mode => distilled.json_body<PlatformOAuthResource>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -630,6 +644,7 @@ pub fn create_redirect_url(req: CreateRedirectURLRequest) -> RedirectURL
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Clerk.CreateRedirectURL", method: "ClerkPlatform/CreateRedirectURL", system: "clerk-api", attributes: [("url.template", .Str("/platform/applications/{applicationID}/instances/{envOrInsID}/redirect_urls")), ("clerk.application_id", .Str(req.application_id.clone())), ("clerk.env_or_ins_id", .Str(req.env_or_ins_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("applicationID", distilled.to_value(req.application_id)), ("envOrInsID", distilled.to_value(req.env_or_ins_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_redirect_url_match(f) }, { res, mode => distilled.json_body<RedirectURL>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -660,6 +675,7 @@ pub fn delete_application(req: DeleteApplicationRequest) -> PlatformDeletedObjec
     distilled.push_label(mut target, "applicationID", req.application_id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Clerk.DeleteApplication", method: "ClerkPlatform/DeleteApplication", system: "clerk-api", attributes: [("url.template", .Str("/platform/applications/{applicationID}")), ("clerk.application_id", .Str(req.application_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("applicationID", distilled.to_value(req.application_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_application_match(f) }, { res, mode => distilled.json_body<PlatformDeletedObjectResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -693,6 +709,7 @@ pub fn delete_application_domain(req: DeleteApplicationDomainRequest) -> Platfor
     distilled.push_label(mut target, "domainIDOrName", req.domain_id_or_name)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Clerk.DeleteApplicationDomain", method: "ClerkPlatform/DeleteApplicationDomain", system: "clerk-api", attributes: [("url.template", .Str("/platform/applications/{applicationID}/domains/{domainIDOrName}")), ("clerk.application_id", .Str(req.application_id.clone())), ("clerk.domain_id_or_name", .Str(req.domain_id_or_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("applicationID", distilled.to_value(req.application_id)), ("domainIDOrName", distilled.to_value(req.domain_id_or_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_application_domain_match(f) }, { res, mode => distilled.json_body<PlatformDeletedObjectResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -724,6 +741,7 @@ pub fn delete_application_favicon(req: DeleteApplicationFaviconRequest) -> Platf
     target.push("/favicon")
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Clerk.DeleteApplicationFavicon", method: "ClerkPlatform/DeleteApplicationFavicon", system: "clerk-api", attributes: [("url.template", .Str("/platform/applications/{applicationID}/favicon")), ("clerk.application_id", .Str(req.application_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("applicationID", distilled.to_value(req.application_id))], [], ["encrypted_secret_key", "secret_key"], []) }
     match move distilled.execute(op, to, call, { f => delete_application_favicon_match(f) }, { res, mode => distilled.json_body<PlatformApplicationResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -754,6 +772,7 @@ pub fn delete_application_logo(req: DeleteApplicationLogoRequest) -> PlatformApp
     target.push("/logo")
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Clerk.DeleteApplicationLogo", method: "ClerkPlatform/DeleteApplicationLogo", system: "clerk-api", attributes: [("url.template", .Str("/platform/applications/{applicationID}/logo")), ("clerk.application_id", .Str(req.application_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("applicationID", distilled.to_value(req.application_id))], [], ["encrypted_secret_key", "secret_key"], []) }
     match move distilled.execute(op, to, call, { f => delete_application_logo_match(f) }, { res, mode => distilled.json_body<PlatformApplicationResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -788,6 +807,7 @@ pub fn delete_jwt_template(req: DeleteJWTTemplateRequest) -> DeletedObject
     distilled.push_label(mut target, "templateID", req.template_id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Clerk.DeleteJWTTemplate", method: "ClerkPlatform/DeleteJWTTemplate", system: "clerk-api", attributes: [("url.template", .Str("/platform/applications/{applicationID}/instances/{envOrInsID}/jwt_templates/{templateID}")), ("clerk.application_id", .Str(req.application_id.clone())), ("clerk.env_or_ins_id", .Str(req.env_or_ins_id.clone())), ("clerk.template_id", .Str(req.template_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("applicationID", distilled.to_value(req.application_id)), ("envOrInsID", distilled.to_value(req.env_or_ins_id)), ("templateID", distilled.to_value(req.template_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_jwt_template_match(f) }, { res, mode => distilled.json_body<DeletedObject>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -826,6 +846,7 @@ pub fn delete_o_auth_resource(req: DeleteOAuthResourceRequest) -> DeletedObject
     distilled.push_label(mut target, "oauthResourceID", req.oauth_resource_id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Clerk.DeleteOAuthResource", method: "ClerkPlatform/DeleteOAuthResource", system: "clerk-api", attributes: [("url.template", .Str("/platform/applications/{applicationID}/instances/{envOrInsID}/oauth_resources/{oauthResourceID}")), ("clerk.application_id", .Str(req.application_id.clone())), ("clerk.env_or_ins_id", .Str(req.env_or_ins_id.clone())), ("clerk.oauth_resource_id", .Str(req.oauth_resource_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("applicationID", distilled.to_value(req.application_id)), ("envOrInsID", distilled.to_value(req.env_or_ins_id)), ("oauthResourceID", distilled.to_value(req.oauth_resource_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_o_auth_resource_match(f) }, { res, mode => distilled.json_body<DeletedObject>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -862,6 +883,7 @@ pub fn delete_redirect_url(req: DeleteRedirectURLRequest) -> DeletedObject
     distilled.push_label(mut target, "redirectURLID", req.redirect_urlid)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Clerk.DeleteRedirectURL", method: "ClerkPlatform/DeleteRedirectURL", system: "clerk-api", attributes: [("url.template", .Str("/platform/applications/{applicationID}/instances/{envOrInsID}/redirect_urls/{redirectURLID}")), ("clerk.application_id", .Str(req.application_id.clone())), ("clerk.env_or_ins_id", .Str(req.env_or_ins_id.clone())), ("clerk.redirect_urlid", .Str(req.redirect_urlid.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("applicationID", distilled.to_value(req.application_id)), ("envOrInsID", distilled.to_value(req.env_or_ins_id)), ("redirectURLID", distilled.to_value(req.redirect_urlid))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_redirect_url_match(f) }, { res, mode => distilled.json_body<DeletedObject>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -898,6 +920,7 @@ pub fn delete_user(req: DeleteUserRequest) -> DeletedObject
     distilled.push_label(mut target, "userID", req.user_id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Clerk.DeleteUser", method: "ClerkPlatform/DeleteUser", system: "clerk-api", attributes: [("url.template", .Str("/platform/applications/{applicationID}/instances/{envOrInsID}/users/{userID}")), ("clerk.application_id", .Str(req.application_id.clone())), ("clerk.env_or_ins_id", .Str(req.env_or_ins_id.clone())), ("clerk.user_id", .Str(req.user_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("applicationID", distilled.to_value(req.application_id)), ("envOrInsID", distilled.to_value(req.env_or_ins_id)), ("userID", distilled.to_value(req.user_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_user_match(f) }, { res, mode => distilled.json_body<DeletedObject>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -934,6 +957,7 @@ pub fn delete_user_profile_image(req: DeleteUserProfileImageRequest) -> User
     target.push("/profile_image")
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Clerk.DeleteUserProfileImage", method: "ClerkPlatform/DeleteUserProfileImage", system: "clerk-api", attributes: [("url.template", .Str("/platform/applications/{applicationID}/instances/{envOrInsID}/users/{userID}/profile_image")), ("clerk.application_id", .Str(req.application_id.clone())), ("clerk.env_or_ins_id", .Str(req.env_or_ins_id.clone())), ("clerk.user_id", .Str(req.user_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("applicationID", distilled.to_value(req.application_id)), ("envOrInsID", distilled.to_value(req.env_or_ins_id)), ("userID", distilled.to_value(req.user_id))], [], ["backup_codes"], []) }
     match move distilled.execute(op, to, call, { f => delete_user_profile_image_match(f) }, { res, mode => distilled.json_body<User>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -966,6 +990,7 @@ pub fn get_application(req: GetApplicationRequest) -> PlatformApplicationRespons
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Clerk.GetApplication", method: "ClerkPlatform/GetApplication", system: "clerk-api", attributes: [("url.template", .Str("/platform/applications/{applicationID}")), ("clerk.application_id", .Str(req.application_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("applicationID", distilled.to_value(req.application_id)), ("include_secret_keys", distilled.told(req.include_secret_keys))], [], ["encrypted_secret_key", "secret_key"], []) }
     match move distilled.execute(op, to, call, { f => get_application_match(f) }, { res, mode => distilled.json_body<PlatformApplicationResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -997,6 +1022,7 @@ pub fn get_application_domain(req: GetApplicationDomainRequest) -> PlatformDomai
     distilled.push_label(mut target, "domainIDOrName", req.domain_id_or_name)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Clerk.GetApplicationDomain", method: "ClerkPlatform/GetApplicationDomain", system: "clerk-api", attributes: [("url.template", .Str("/platform/applications/{applicationID}/domains/{domainIDOrName}")), ("clerk.application_id", .Str(req.application_id.clone())), ("clerk.domain_id_or_name", .Str(req.domain_id_or_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("applicationID", distilled.to_value(req.application_id)), ("domainIDOrName", distilled.to_value(req.domain_id_or_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_application_domain_match(f) }, { res, mode => distilled.json_body<PlatformDomainResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1029,6 +1055,7 @@ pub fn get_application_domain_status(req: GetApplicationDomainStatusRequest) -> 
     target.push("/status")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Clerk.GetApplicationDomainStatus", method: "ClerkPlatform/GetApplicationDomainStatus", system: "clerk-api", attributes: [("url.template", .Str("/platform/applications/{applicationID}/domains/{domainIDOrName}/status")), ("clerk.application_id", .Str(req.application_id.clone())), ("clerk.domain_id_or_name", .Str(req.domain_id_or_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("applicationID", distilled.to_value(req.application_id)), ("domainIDOrName", distilled.to_value(req.domain_id_or_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_application_domain_status_match(f) }, { res, mode => distilled.json_body<PlatformDomainStatusResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1059,6 +1086,7 @@ pub fn get_application_transfer(req: GetApplicationTransferRequest) -> PlatformA
     distilled.push_label(mut target, "transferID", req.transfer_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Clerk.GetApplicationTransfer", method: "ClerkPlatform/GetApplicationTransfer", system: "clerk-api", attributes: [("url.template", .Str("/platform/applications/{applicationID}/transfers/{transferID}")), ("clerk.application_id", .Str(req.application_id.clone())), ("clerk.transfer_id", .Str(req.transfer_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("applicationID", distilled.to_value(req.application_id)), ("transferID", distilled.to_value(req.transfer_id))], [], ["code"], []) }
     match move distilled.execute(op, to, call, { f => get_application_transfer_match(f) }, { res, mode => distilled.json_body<PlatformApplicationTransferResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1096,6 +1124,7 @@ pub fn get_config(req: GetConfigRequest) -> PlatformConfigResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Clerk.GetConfig", method: "ClerkPlatform/GetConfig", system: "clerk-api", attributes: [("url.template", .Str("/platform/applications/{applicationID}/instances/{envOrInsID}/config")), ("clerk.application_id", .Str(req.application_id.clone())), ("clerk.env_or_ins_id", .Str(req.env_or_ins_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("applicationID", distilled.to_value(req.application_id)), ("envOrInsID", distilled.to_value(req.env_or_ins_id)), ("keys", distilled.told(req.keys))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_config_match(f) }, { res, mode => distilled.json_body<PlatformConfigResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1134,6 +1163,7 @@ pub fn get_config_schema(req: GetConfigSchemaRequest) -> PlatformConfigSchemaRes
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Clerk.GetConfigSchema", method: "ClerkPlatform/GetConfigSchema", system: "clerk-api", attributes: [("url.template", .Str("/platform/applications/{applicationID}/instances/{envOrInsID}/config/schema")), ("clerk.application_id", .Str(req.application_id.clone())), ("clerk.env_or_ins_id", .Str(req.env_or_ins_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("applicationID", distilled.to_value(req.application_id)), ("envOrInsID", distilled.to_value(req.env_or_ins_id)), ("keys", distilled.told(req.keys))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_config_schema_match(f) }, { res, mode => distilled.json_body<PlatformConfigSchemaResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1162,6 +1192,7 @@ pub fn get_domain(req: GetDomainRequest) -> GetDomainResponse
     distilled.push_label(mut target, "domainIDOrName", req.domain_id_or_name)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Clerk.GetDomain", method: "ClerkPlatform/GetDomain", system: "clerk-api", attributes: [("url.template", .Str("/platform/domains/{domainIDOrName}")), ("clerk.domain_id_or_name", .Str(req.domain_id_or_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("domainIDOrName", distilled.to_value(req.domain_id_or_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_domain_match(f) }, { res, mode => distilled.json_body<GetDomainResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1189,6 +1220,7 @@ pub fn get_domain_intent(req: GetDomainIntentRequest) -> PlatformDomainIntentRes
     distilled.push_label(mut target, "domainIntentID", req.domain_intent_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Clerk.GetDomainIntent", method: "ClerkPlatform/GetDomainIntent", system: "clerk-api", attributes: [("url.template", .Str("/platform/domain_intents/{domainIntentID}")), ("clerk.domain_intent_id", .Str(req.domain_intent_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("domainIntentID", distilled.to_value(req.domain_intent_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_domain_intent_match(f) }, { res, mode => distilled.json_body<PlatformDomainIntentResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1251,6 +1283,7 @@ pub fn get_instance_agent_activity(req: GetInstanceAgentActivityRequest) -> Plat
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Clerk.GetInstanceAgentActivity", method: "ClerkPlatform/GetInstanceAgentActivity", system: "clerk-api", attributes: [("url.template", .Str("/platform/applications/{applicationID}/instances/{envOrInsID}/analytics/agent_activity")), ("clerk.application_id", .Str(req.application_id.clone())), ("clerk.env_or_ins_id", .Str(req.env_or_ins_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("applicationID", distilled.to_value(req.application_id)), ("envOrInsID", distilled.to_value(req.env_or_ins_id)), ("start", distilled.told(req.start)), ("end", distilled.told(req.end)), ("interval", distilled.told(req.interval))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_instance_agent_activity_match(f) }, { res, mode => distilled.json_body<PlatformAgentActivityResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1312,6 +1345,7 @@ pub fn get_instance_organization_activity(req: GetInstanceOrganizationActivityRe
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Clerk.GetInstanceOrganizationActivity", method: "ClerkPlatform/GetInstanceOrganizationActivity", system: "clerk-api", attributes: [("url.template", .Str("/platform/applications/{applicationID}/instances/{envOrInsID}/analytics/organization_activity")), ("clerk.application_id", .Str(req.application_id.clone())), ("clerk.env_or_ins_id", .Str(req.env_or_ins_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("applicationID", distilled.to_value(req.application_id)), ("envOrInsID", distilled.to_value(req.env_or_ins_id)), ("start", distilled.told(req.start)), ("end", distilled.told(req.end)), ("interval", distilled.told(req.interval))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_instance_organization_activity_match(f) }, { res, mode => distilled.json_body<PlatformOrganizationActivityResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1352,6 +1386,7 @@ pub fn get_instance_usage(req: GetInstanceUsageRequest) -> PlatformInstanceUsage
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Clerk.GetInstanceUsage", method: "ClerkPlatform/GetInstanceUsage", system: "clerk-api", attributes: [("url.template", .Str("/platform/applications/{applicationID}/instances/{envOrInsID}/usage")), ("clerk.application_id", .Str(req.application_id.clone())), ("clerk.env_or_ins_id", .Str(req.env_or_ins_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("applicationID", distilled.to_value(req.application_id)), ("envOrInsID", distilled.to_value(req.env_or_ins_id)), ("start", distilled.told(req.start)), ("end", distilled.told(req.end))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_instance_usage_match(f) }, { res, mode => distilled.json_body<PlatformInstanceUsageResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1418,6 +1453,7 @@ pub fn get_instance_user_activity(req: GetInstanceUserActivityRequest) -> Platfo
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Clerk.GetInstanceUserActivity", method: "ClerkPlatform/GetInstanceUserActivity", system: "clerk-api", attributes: [("url.template", .Str("/platform/applications/{applicationID}/instances/{envOrInsID}/analytics/user_activity")), ("clerk.application_id", .Str(req.application_id.clone())), ("clerk.env_or_ins_id", .Str(req.env_or_ins_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("applicationID", distilled.to_value(req.application_id)), ("envOrInsID", distilled.to_value(req.env_or_ins_id)), ("start", distilled.told(req.start)), ("end", distilled.told(req.end)), ("interval", distilled.told(req.interval))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_instance_user_activity_match(f) }, { res, mode => distilled.json_body<PlatformUserActivityResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1451,6 +1487,7 @@ pub fn get_jwt_template(req: GetJWTTemplateRequest) -> JWTTemplate
     distilled.push_label(mut target, "templateID", req.template_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Clerk.GetJWTTemplate", method: "ClerkPlatform/GetJWTTemplate", system: "clerk-api", attributes: [("url.template", .Str("/platform/applications/{applicationID}/instances/{envOrInsID}/jwt_templates/{templateID}")), ("clerk.application_id", .Str(req.application_id.clone())), ("clerk.env_or_ins_id", .Str(req.env_or_ins_id.clone())), ("clerk.template_id", .Str(req.template_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("applicationID", distilled.to_value(req.application_id)), ("envOrInsID", distilled.to_value(req.env_or_ins_id)), ("templateID", distilled.to_value(req.template_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_jwt_template_match(f) }, { res, mode => distilled.json_body<JWTTemplate>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1478,6 +1515,7 @@ pub fn get_me(req: GetMeRequest) -> PlatformPrincipalResponse
     let target: str = "/platform/me"
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Clerk.GetMe", method: "ClerkPlatform/GetMe", system: "clerk-api", attributes: [("url.template", .Str("/platform/me"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_me_match(f) }, { res, mode => distilled.json_body<PlatformPrincipalResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1509,6 +1547,7 @@ pub fn get_native_settings(req: GetNativeSettingsRequest) -> PlatformNativeSetti
     target.push("/native_settings")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Clerk.GetNativeSettings", method: "ClerkPlatform/GetNativeSettings", system: "clerk-api", attributes: [("url.template", .Str("/platform/applications/{applicationID}/instances/{envOrInsID}/native_settings")), ("clerk.application_id", .Str(req.application_id.clone())), ("clerk.env_or_ins_id", .Str(req.env_or_ins_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("applicationID", distilled.to_value(req.application_id)), ("envOrInsID", distilled.to_value(req.env_or_ins_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_native_settings_match(f) }, { res, mode => distilled.json_body<PlatformNativeSettings>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1545,6 +1584,7 @@ pub fn get_o_auth_application_settings(req: GetOAuthApplicationSettingsRequest) 
     target.push("/oauth_application_settings")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Clerk.GetOAuthApplicationSettings", method: "ClerkPlatform/GetOAuthApplicationSettings", system: "clerk-api", attributes: [("url.template", .Str("/platform/applications/{applicationID}/instances/{envOrInsID}/oauth_application_settings")), ("clerk.application_id", .Str(req.application_id.clone())), ("clerk.env_or_ins_id", .Str(req.env_or_ins_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("applicationID", distilled.to_value(req.application_id)), ("envOrInsID", distilled.to_value(req.env_or_ins_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_o_auth_application_settings_match(f) }, { res, mode => distilled.json_body<PlatformOAuthApplicationSettings>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1581,6 +1621,7 @@ pub fn get_o_auth_resource(req: GetOAuthResourceRequest) -> PlatformOAuthResourc
     distilled.push_label(mut target, "oauthResourceID", req.oauth_resource_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Clerk.GetOAuthResource", method: "ClerkPlatform/GetOAuthResource", system: "clerk-api", attributes: [("url.template", .Str("/platform/applications/{applicationID}/instances/{envOrInsID}/oauth_resources/{oauthResourceID}")), ("clerk.application_id", .Str(req.application_id.clone())), ("clerk.env_or_ins_id", .Str(req.env_or_ins_id.clone())), ("clerk.oauth_resource_id", .Str(req.oauth_resource_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("applicationID", distilled.to_value(req.application_id)), ("envOrInsID", distilled.to_value(req.env_or_ins_id)), ("oauthResourceID", distilled.to_value(req.oauth_resource_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_o_auth_resource_match(f) }, { res, mode => distilled.json_body<PlatformOAuthResource>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1616,6 +1657,7 @@ pub fn get_redirect_url(req: GetRedirectURLRequest) -> RedirectURL
     distilled.push_label(mut target, "redirectURLID", req.redirect_urlid)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Clerk.GetRedirectURL", method: "ClerkPlatform/GetRedirectURL", system: "clerk-api", attributes: [("url.template", .Str("/platform/applications/{applicationID}/instances/{envOrInsID}/redirect_urls/{redirectURLID}")), ("clerk.application_id", .Str(req.application_id.clone())), ("clerk.env_or_ins_id", .Str(req.env_or_ins_id.clone())), ("clerk.redirect_urlid", .Str(req.redirect_urlid.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("applicationID", distilled.to_value(req.application_id)), ("envOrInsID", distilled.to_value(req.env_or_ins_id)), ("redirectURLID", distilled.to_value(req.redirect_urlid))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_redirect_url_match(f) }, { res, mode => distilled.json_body<RedirectURL>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1650,6 +1692,7 @@ pub fn list_android_applications(req: ListAndroidApplicationsRequest) -> Vec<Pla
     target.push("/native_applications/android")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Clerk.ListAndroidApplications", method: "ClerkPlatform/ListAndroidApplications", system: "clerk-api", attributes: [("url.template", .Str("/platform/applications/{applicationID}/instances/{envOrInsID}/native_applications/android")), ("clerk.application_id", .Str(req.application_id.clone())), ("clerk.env_or_ins_id", .Str(req.env_or_ins_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("applicationID", distilled.to_value(req.application_id)), ("envOrInsID", distilled.to_value(req.env_or_ins_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_android_applications_match(f) }, { res, mode => distilled.json_body<Vec<PlatformAndroidApplication>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1679,6 +1722,7 @@ pub fn list_application_domains(req: ListApplicationDomainsRequest) -> PlatformL
     target.push("/domains")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Clerk.ListApplicationDomains", method: "ClerkPlatform/ListApplicationDomains", system: "clerk-api", attributes: [("url.template", .Str("/platform/applications/{applicationID}/domains")), ("clerk.application_id", .Str(req.application_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("applicationID", distilled.to_value(req.application_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_application_domains_match(f) }, { res, mode => distilled.json_body<PlatformListApplicationDomainsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1723,6 +1767,7 @@ pub fn list_applications(req: ListApplicationsRequest) -> ListApplicationsRespon
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Clerk.ListApplications", method: "ClerkPlatform/ListApplications", system: "clerk-api", attributes: [("url.template", .Str("/platform/applications"))] })
+    if distilled.Telemetry.verbose() { op.tell([("include_secret_keys", distilled.told(req.include_secret_keys)), ("paginated", distilled.told(req.paginated)), ("limit", distilled.told(req.limit)), ("starting_after", distilled.told(req.starting_after)), ("ending_before", distilled.told(req.ending_before))], [], ["encrypted_secret_key", "secret_key"], []) }
     match move distilled.execute(op, to, call, { f => list_applications_match(f) }, { res, mode => distilled.json_body<ListApplicationsResponseBody>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1762,6 +1807,7 @@ pub fn list_application_transfers(req: ListApplicationTransfersRequest) -> Platf
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Clerk.ListApplicationTransfers", method: "ClerkPlatform/ListApplicationTransfers", system: "clerk-api", attributes: [("url.template", .Str("/platform/application_transfers"))] })
+    if distilled.Telemetry.verbose() { op.tell([("status", distilled.told(req.status)), ("limit", distilled.told(req.limit)), ("starting_after", distilled.told(req.starting_after)), ("ending_before", distilled.told(req.ending_before))], [], ["code"], []) }
     match move distilled.execute(op, to, call, { f => list_application_transfers_match(f) }, { res, mode => distilled.json_body<PlatformListApplicationTransfersResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1802,6 +1848,7 @@ pub fn list_domain_intents(req: ListDomainIntentsRequest) -> PlatformListDomainI
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Clerk.ListDomainIntents", method: "ClerkPlatform/ListDomainIntents", system: "clerk-api", attributes: [("url.template", .Str("/platform/domain_intents"))] })
+    if distilled.Telemetry.verbose() { op.tell([("name", distilled.told(req.name)), ("status", distilled.told(req.status)), ("limit", distilled.told(req.limit)), ("starting_after", distilled.told(req.starting_after)), ("ending_before", distilled.told(req.ending_before))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_domain_intents_match(f) }, { res, mode => distilled.json_body<PlatformListDomainIntentsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1843,6 +1890,7 @@ pub fn list_domains(req: ListDomainsRequest) -> PlatformListDomainsResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Clerk.ListDomains", method: "ClerkPlatform/ListDomains", system: "clerk-api", attributes: [("url.template", .Str("/platform/domains"))] })
+    if distilled.Telemetry.verbose() { op.tell([("name", distilled.told(req.name)), ("include_development", distilled.told(req.include_development)), ("limit", distilled.told(req.limit)), ("starting_after", distilled.told(req.starting_after)), ("ending_before", distilled.told(req.ending_before))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_domains_match(f) }, { res, mode => distilled.json_body<PlatformListDomainsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1930,6 +1978,7 @@ pub fn list_instance_log_group_events(req: ListInstanceLogGroupEventsRequest) ->
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Clerk.ListInstanceLogGroupEvents", method: "ClerkPlatform/ListInstanceLogGroupEvents", system: "clerk-api", attributes: [("url.template", .Str("/platform/applications/{applicationID}/instances/{envOrInsID}/logs/groups/{groupID}/events")), ("clerk.application_id", .Str(req.application_id.clone())), ("clerk.env_or_ins_id", .Str(req.env_or_ins_id.clone())), ("clerk.group_id", .Str(req.group_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("applicationID", distilled.to_value(req.application_id)), ("envOrInsID", distilled.to_value(req.env_or_ins_id)), ("groupID", distilled.to_value(req.group_id)), ("user_id", distilled.told(req.user_id)), ("identifier", distilled.told(req.identifier)), ("type", distilled.told(req.r#type)), ("actor", distilled.told(req.actor)), ("subject", distilled.told(req.subject)), ("trace_id", distilled.told(req.trace_id)), ("session_id", distilled.told(req.session_id)), ("client_id", distilled.told(req.client_id)), ("impersonator_user_id", distilled.told(req.impersonator_user_id)), ("ip_address", distilled.told(req.ip_address)), ("filter_match", distilled.told(req.filter_match)), ("event_time_after", distilled.told(req.event_time_after)), ("event_time_before", distilled.told(req.event_time_before)), ("limit", distilled.told(req.limit)), ("starting_after", distilled.told(req.starting_after)), ("started_at", distilled.told(req.started_at))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_instance_log_group_events_match(f) }, { res, mode => distilled.json_body<GroupEventList>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2022,6 +2071,7 @@ pub fn list_instance_logs(req: ListInstanceLogsRequest) -> GroupedLogList
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Clerk.ListInstanceLogs", method: "ClerkPlatform/ListInstanceLogs", system: "clerk-api", attributes: [("url.template", .Str("/platform/applications/{applicationID}/instances/{envOrInsID}/logs")), ("clerk.application_id", .Str(req.application_id.clone())), ("clerk.env_or_ins_id", .Str(req.env_or_ins_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("applicationID", distilled.to_value(req.application_id)), ("envOrInsID", distilled.to_value(req.env_or_ins_id)), ("user_id", distilled.told(req.user_id)), ("identifier", distilled.told(req.identifier)), ("type", distilled.told(req.r#type)), ("actor", distilled.told(req.actor)), ("subject", distilled.told(req.subject)), ("trace_id", distilled.told(req.trace_id)), ("session_id", distilled.told(req.session_id)), ("client_id", distilled.told(req.client_id)), ("impersonator_user_id", distilled.told(req.impersonator_user_id)), ("ip_address", distilled.told(req.ip_address)), ("filter_match", distilled.told(req.filter_match)), ("event_time_after", distilled.told(req.event_time_after)), ("event_time_before", distilled.told(req.event_time_before)), ("limit", distilled.told(req.limit)), ("starting_after", distilled.told(req.starting_after)), ("group_type", distilled.told(req.group_type)), ("status", distilled.told(req.status))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_instance_logs_match(f) }, { res, mode => distilled.json_body<GroupedLogList>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2116,6 +2166,7 @@ pub fn list_instance_organization_memberships(req: ListInstanceOrganizationMembe
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Clerk.ListInstanceOrganizationMemberships", method: "ClerkPlatform/ListInstanceOrganizationMemberships", system: "clerk-api", attributes: [("url.template", .Str("/platform/applications/{applicationID}/instances/{envOrInsID}/organizations/{organizationID}/memberships")), ("clerk.application_id", .Str(req.application_id.clone())), ("clerk.env_or_ins_id", .Str(req.env_or_ins_id.clone())), ("clerk.organization_id", .Str(req.organization_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("applicationID", distilled.to_value(req.application_id)), ("envOrInsID", distilled.to_value(req.env_or_ins_id)), ("organizationID", distilled.to_value(req.organization_id)), ("order_by", distilled.told(req.order_by)), ("user_id", distilled.told(req.user_id)), ("email_address", distilled.told(req.email_address)), ("phone_number", distilled.told(req.phone_number)), ("username", distilled.told(req.username)), ("web3_wallet", distilled.told(req.web3_wallet)), ("role", distilled.told(req.role)), ("query", distilled.told(req.query)), ("email_address_query", distilled.told(req.email_address_query)), ("phone_number_query", distilled.told(req.phone_number_query)), ("username_query", distilled.told(req.username_query)), ("name_query", distilled.told(req.name_query)), ("last_active_at_before", distilled.told(req.last_active_at_before)), ("last_active_at_after", distilled.told(req.last_active_at_after)), ("created_at_before", distilled.told(req.created_at_before)), ("created_at_after", distilled.told(req.created_at_after)), ("limit", distilled.told(req.limit)), ("offset", distilled.told(req.offset))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_instance_organization_memberships_match(f) }, { res, mode => distilled.json_body<OrganizationMemberships>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2192,6 +2243,7 @@ pub fn list_instance_organizations(req: ListInstanceOrganizationsRequest) -> Org
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Clerk.ListInstanceOrganizations", method: "ClerkPlatform/ListInstanceOrganizations", system: "clerk-api", attributes: [("url.template", .Str("/platform/applications/{applicationID}/instances/{envOrInsID}/organizations")), ("clerk.application_id", .Str(req.application_id.clone())), ("clerk.env_or_ins_id", .Str(req.env_or_ins_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("applicationID", distilled.to_value(req.application_id)), ("envOrInsID", distilled.to_value(req.env_or_ins_id)), ("include_members_count", distilled.told(req.include_members_count)), ("include_missing_member_with_elevated_permissions", distilled.told(req.include_missing_member_with_elevated_permissions)), ("query", distilled.told(req.query)), ("user_id", distilled.told(req.user_id)), ("organization_id", distilled.told(req.organization_id)), ("order_by", distilled.told(req.order_by)), ("limit", distilled.told(req.limit)), ("offset", distilled.told(req.offset)), ("name", distilled.told(req.name)), ("slug", distilled.told(req.slug)), ("created_at_before", distilled.told(req.created_at_before)), ("created_at_after", distilled.told(req.created_at_after)), ("filter_by", distilled.told(req.filter_by))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_instance_organizations_match(f) }, { res, mode => distilled.json_body<Organizations>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2263,6 +2315,7 @@ pub fn list_instance_users(req: ListInstanceUsersRequest) -> ListInstanceUsersRe
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Clerk.ListInstanceUsers", method: "ClerkPlatform/ListInstanceUsers", system: "clerk-api", attributes: [("url.template", .Str("/platform/applications/{applicationID}/instances/{envOrInsID}/users")), ("clerk.application_id", .Str(req.application_id.clone())), ("clerk.env_or_ins_id", .Str(req.env_or_ins_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("applicationID", distilled.to_value(req.application_id)), ("envOrInsID", distilled.to_value(req.env_or_ins_id)), ("query", distilled.told(req.query)), ("metadata", distilled.told(req.metadata)), ("order_by", distilled.told(req.order_by)), ("limit", distilled.told(req.limit)), ("offset", distilled.told(req.offset)), ("pagination", distilled.told(req.pagination)), ("starting_after", distilled.told(req.starting_after)), ("ending_before", distilled.told(req.ending_before)), ("remaining_count", distilled.told(req.remaining_count))], [], ["backup_codes"], []) }
     match move distilled.execute(op, to, call, { f => list_instance_users_match(f) }, { res, mode => distilled.json_body<ListInstanceUsersResponseBody>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2298,6 +2351,7 @@ pub fn list_ios_applications(req: ListIOSApplicationsRequest) -> Vec<PlatformIOS
     target.push("/native_applications/ios")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Clerk.ListIOSApplications", method: "ClerkPlatform/ListIOSApplications", system: "clerk-api", attributes: [("url.template", .Str("/platform/applications/{applicationID}/instances/{envOrInsID}/native_applications/ios")), ("clerk.application_id", .Str(req.application_id.clone())), ("clerk.env_or_ins_id", .Str(req.env_or_ins_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("applicationID", distilled.to_value(req.application_id)), ("envOrInsID", distilled.to_value(req.env_or_ins_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_ios_applications_match(f) }, { res, mode => distilled.json_body<Vec<PlatformIOSApplication>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2331,6 +2385,7 @@ pub fn list_jwt_templates(req: ListJWTTemplatesRequest) -> Vec<JWTTemplate>
     target.push("/jwt_templates")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Clerk.ListJWTTemplates", method: "ClerkPlatform/ListJWTTemplates", system: "clerk-api", attributes: [("url.template", .Str("/platform/applications/{applicationID}/instances/{envOrInsID}/jwt_templates")), ("clerk.application_id", .Str(req.application_id.clone())), ("clerk.env_or_ins_id", .Str(req.env_or_ins_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("applicationID", distilled.to_value(req.application_id)), ("envOrInsID", distilled.to_value(req.env_or_ins_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_jwt_templates_match(f) }, { res, mode => distilled.json_body<Vec<JWTTemplate>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2379,6 +2434,7 @@ pub fn list_o_auth_resources(req: ListOAuthResourcesRequest) -> PlatformListOAut
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Clerk.ListOAuthResources", method: "ClerkPlatform/ListOAuthResources", system: "clerk-api", attributes: [("url.template", .Str("/platform/applications/{applicationID}/instances/{envOrInsID}/oauth_resources")), ("clerk.application_id", .Str(req.application_id.clone())), ("clerk.env_or_ins_id", .Str(req.env_or_ins_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("applicationID", distilled.to_value(req.application_id)), ("envOrInsID", distilled.to_value(req.env_or_ins_id)), ("limit", distilled.told(req.limit)), ("offset", distilled.told(req.offset)), ("oauth_application_id", distilled.told(req.oauth_application_id)), ("mcp_server", distilled.told(req.mcp_server))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_o_auth_resources_match(f) }, { res, mode => distilled.json_body<PlatformListOAuthResourcesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2421,6 +2477,7 @@ pub fn list_redirect_ur_ls(req: ListRedirectURLsRequest) -> PlatformListRedirect
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Clerk.ListRedirectURLs", method: "ClerkPlatform/ListRedirectURLs", system: "clerk-api", attributes: [("url.template", .Str("/platform/applications/{applicationID}/instances/{envOrInsID}/redirect_urls")), ("clerk.application_id", .Str(req.application_id.clone())), ("clerk.env_or_ins_id", .Str(req.env_or_ins_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("applicationID", distilled.to_value(req.application_id)), ("envOrInsID", distilled.to_value(req.env_or_ins_id)), ("limit", distilled.told(req.limit)), ("offset", distilled.told(req.offset))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_redirect_ur_ls_match(f) }, { res, mode => distilled.json_body<PlatformListRedirectURLsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2467,6 +2524,7 @@ pub fn list_user_organization_memberships(req: ListUserOrganizationMembershipsRe
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Clerk.ListUserOrganizationMemberships", method: "ClerkPlatform/ListUserOrganizationMemberships", system: "clerk-api", attributes: [("url.template", .Str("/platform/applications/{applicationID}/instances/{envOrInsID}/users/{userID}/organization_memberships")), ("clerk.application_id", .Str(req.application_id.clone())), ("clerk.env_or_ins_id", .Str(req.env_or_ins_id.clone())), ("clerk.user_id", .Str(req.user_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("applicationID", distilled.to_value(req.application_id)), ("envOrInsID", distilled.to_value(req.env_or_ins_id)), ("userID", distilled.to_value(req.user_id)), ("limit", distilled.told(req.limit)), ("offset", distilled.told(req.offset))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_user_organization_memberships_match(f) }, { res, mode => distilled.json_body<OrganizationMemberships>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2524,6 +2582,7 @@ pub fn patch_config(req: PatchConfigRequest) -> PlatformConfigPatchResponse
     }
     let call = distilled.Call { method: http.Method.Patch, target, headers, body: content }
     let op = described(distilled.Operation { name: "Clerk.PatchConfig", method: "ClerkPlatform/PatchConfig", system: "clerk-api", attributes: [("url.template", .Str("/platform/applications/{applicationID}/instances/{envOrInsID}/config")), ("clerk.application_id", .Str(req.application_id.clone())), ("clerk.env_or_ins_id", .Str(req.env_or_ins_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("applicationID", distilled.to_value(req.application_id)), ("envOrInsID", distilled.to_value(req.env_or_ins_id)), ("dry_run", distilled.told(req.dry_run)), ("destructive", distilled.told(req.destructive)), ("keys", distilled.told(req.keys)), ("If-Match", distilled.told(req.if_match))], [], [], []) }
     match move distilled.execute(op, to, call, { f => patch_config_match(f) }, { res, mode => distilled.json_body<PlatformConfigPatchResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2581,6 +2640,7 @@ pub fn put_config(req: PutConfigRequest) -> PlatformConfigPatchResponse
     }
     let call = distilled.Call { method: http.Method.Put, target, headers, body: content }
     let op = described(distilled.Operation { name: "Clerk.PutConfig", method: "ClerkPlatform/PutConfig", system: "clerk-api", attributes: [("url.template", .Str("/platform/applications/{applicationID}/instances/{envOrInsID}/config")), ("clerk.application_id", .Str(req.application_id.clone())), ("clerk.env_or_ins_id", .Str(req.env_or_ins_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("applicationID", distilled.to_value(req.application_id)), ("envOrInsID", distilled.to_value(req.env_or_ins_id)), ("dry_run", distilled.told(req.dry_run)), ("destructive", distilled.told(req.destructive)), ("If-Match", distilled.told(req.if_match))], [], [], []) }
     match move distilled.execute(op, to, call, { f => put_config_match(f) }, { res, mode => distilled.json_body<PlatformConfigPatchResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2620,6 +2680,7 @@ pub fn revoke_instance_client(req: RevokeInstanceClientRequest) -> RevokeInstanc
     target.push("/revoke")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Clerk.RevokeInstanceClient", method: "ClerkPlatform/RevokeInstanceClient", system: "clerk-api", attributes: [("url.template", .Str("/platform/applications/{applicationID}/instances/{envOrInsID}/clients/{clientID}/revoke")), ("clerk.application_id", .Str(req.application_id.clone())), ("clerk.env_or_ins_id", .Str(req.env_or_ins_id.clone())), ("clerk.client_id", .Str(req.client_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("applicationID", distilled.to_value(req.application_id)), ("envOrInsID", distilled.to_value(req.env_or_ins_id)), ("clientID", distilled.to_value(req.client_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => revoke_instance_client_match(f) }, { res, mode => distilled.json_body<RevokeInstanceClientResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2661,6 +2722,7 @@ pub fn rotate_instance_secret_keys(req: RotateInstanceSecretKeysRequest) -> Plat
     }
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "Clerk.RotateInstanceSecretKeys", method: "ClerkPlatform/RotateInstanceSecretKeys", system: "clerk-api", attributes: [("url.template", .Str("/platform/applications/{applicationID}/instances/{envOrInsID}/rotate_secret_keys")), ("clerk.application_id", .Str(req.application_id.clone())), ("clerk.env_or_ins_id", .Str(req.env_or_ins_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("applicationID", distilled.to_value(req.application_id)), ("envOrInsID", distilled.to_value(req.env_or_ins_id)), ("Clerk-Recipient-Public-Key", distilled.told(req.clerk_recipient_public_key))], [], ["encrypted_secret_key", "secret_key"], []) }
     match move distilled.execute(op, to, call, { f => rotate_instance_secret_keys_match(f) }, { res, mode => distilled.json_body<PlatformRotateSecretKeysResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2702,6 +2764,7 @@ pub fn rotate_secret_keys(req: RotateSecretKeysRequest) -> PlatformRotateSecretK
     }
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "Clerk.RotateSecretKeys", method: "ClerkPlatform/RotateSecretKeys", system: "clerk-api", attributes: [("url.template", .Str("/platform/applications/{applicationID}/rotate_secret_keys")), ("clerk.application_id", .Str(req.application_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("applicationID", distilled.to_value(req.application_id)), ("Clerk-Recipient-Public-Key", distilled.told(req.clerk_recipient_public_key))], [], ["encrypted_secret_key", "secret_key"], []) }
     match move distilled.execute(op, to, call, { f => rotate_secret_keys_match(f) }, { res, mode => distilled.json_body<PlatformRotateSecretKeysResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2744,6 +2807,7 @@ pub fn set_user_profile_image(req: SetUserProfileImageRequest) -> User
     headers.push(("Content-Type", content_type))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "Clerk.SetUserProfileImage", method: "ClerkPlatform/SetUserProfileImage", system: "clerk-api", attributes: [("url.template", .Str("/platform/applications/{applicationID}/instances/{envOrInsID}/users/{userID}/profile_image")), ("clerk.application_id", .Str(req.application_id.clone())), ("clerk.env_or_ins_id", .Str(req.env_or_ins_id.clone())), ("clerk.user_id", .Str(req.user_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("applicationID", distilled.to_value(req.application_id)), ("envOrInsID", distilled.to_value(req.env_or_ins_id)), ("userID", distilled.to_value(req.user_id))], [], ["backup_codes"], []) }
     match move distilled.execute(op, to, call, { f => set_user_profile_image_match(f) }, { res, mode => distilled.json_body<User>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2780,6 +2844,7 @@ pub fn trigger_dns_check(req: TriggerDNSCheckRequest) -> TriggerDNSCheckResponse
     target.push("/dns_check")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Clerk.TriggerDNSCheck", method: "ClerkPlatform/TriggerDNSCheck", system: "clerk-api", attributes: [("url.template", .Str("/platform/applications/{applicationID}/domains/{domainIDOrName}/dns_check")), ("clerk.application_id", .Str(req.application_id.clone())), ("clerk.domain_id_or_name", .Str(req.domain_id_or_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("applicationID", distilled.to_value(req.application_id)), ("domainIDOrName", distilled.to_value(req.domain_id_or_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => trigger_dns_check_match(f) }, { res, mode => distilled.json_body<TriggerDNSCheckResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2816,6 +2881,7 @@ pub fn unban_user(req: UnbanUserRequest) -> User
     target.push("/unban")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Clerk.UnbanUser", method: "ClerkPlatform/UnbanUser", system: "clerk-api", attributes: [("url.template", .Str("/platform/applications/{applicationID}/instances/{envOrInsID}/users/{userID}/unban")), ("clerk.application_id", .Str(req.application_id.clone())), ("clerk.env_or_ins_id", .Str(req.env_or_ins_id.clone())), ("clerk.user_id", .Str(req.user_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("applicationID", distilled.to_value(req.application_id)), ("envOrInsID", distilled.to_value(req.env_or_ins_id)), ("userID", distilled.to_value(req.user_id))], [], ["backup_codes"], []) }
     match move distilled.execute(op, to, call, { f => unban_user_match(f) }, { res, mode => distilled.json_body<User>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2852,6 +2918,7 @@ pub fn update_application(req: UpdateApplicationRequest) -> PlatformApplicationR
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Clerk.UpdateApplication", method: "ClerkPlatform/UpdateApplication", system: "clerk-api", attributes: [("url.template", .Str("/platform/applications/{applicationID}")), ("clerk.application_id", .Str(req.application_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("applicationID", distilled.to_value(req.application_id))], [], ["encrypted_secret_key", "secret_key"], []) }
     match move distilled.execute(op, to, call, { f => update_application_match(f) }, { res, mode => distilled.json_body<PlatformApplicationResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2891,6 +2958,7 @@ pub fn update_application_domain(req: UpdateApplicationDomainRequest) -> Platfor
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Clerk.UpdateApplicationDomain", method: "ClerkPlatform/UpdateApplicationDomain", system: "clerk-api", attributes: [("url.template", .Str("/platform/applications/{applicationID}/domain")), ("clerk.application_id", .Str(req.application_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("applicationID", distilled.to_value(req.application_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_application_domain_match(f) }, { res, mode => distilled.json_body<PlatformDomainResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2945,6 +3013,7 @@ pub fn update_instance_user(req: UpdateInstanceUserRequest) -> User
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Clerk.UpdateInstanceUser", method: "ClerkPlatform/UpdateInstanceUser", system: "clerk-api", attributes: [("url.template", .Str("/platform/applications/{applicationID}/instances/{envOrInsID}/users/{userID}")), ("clerk.application_id", .Str(req.application_id.clone())), ("clerk.env_or_ins_id", .Str(req.env_or_ins_id.clone())), ("clerk.user_id", .Str(req.user_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("applicationID", distilled.to_value(req.application_id)), ("envOrInsID", distilled.to_value(req.env_or_ins_id)), ("userID", distilled.to_value(req.user_id))], [], ["backup_codes"], []) }
     match move distilled.execute(op, to, call, { f => update_instance_user_match(f) }, { res, mode => distilled.json_body<User>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2993,6 +3062,7 @@ pub fn update_jwt_template(req: UpdateJWTTemplateRequest) -> JWTTemplate
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Clerk.UpdateJWTTemplate", method: "ClerkPlatform/UpdateJWTTemplate", system: "clerk-api", attributes: [("url.template", .Str("/platform/applications/{applicationID}/instances/{envOrInsID}/jwt_templates/{templateID}")), ("clerk.application_id", .Str(req.application_id.clone())), ("clerk.env_or_ins_id", .Str(req.env_or_ins_id.clone())), ("clerk.template_id", .Str(req.template_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("applicationID", distilled.to_value(req.application_id)), ("envOrInsID", distilled.to_value(req.env_or_ins_id)), ("templateID", distilled.to_value(req.template_id))], ["signing_key"], [], []) }
     match move distilled.execute(op, to, call, { f => update_jwt_template_match(f) }, { res, mode => distilled.json_body<JWTTemplate>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3035,6 +3105,7 @@ pub fn update_native_settings(req: UpdateNativeSettingsRequest) -> PlatformNativ
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Clerk.UpdateNativeSettings", method: "ClerkPlatform/UpdateNativeSettings", system: "clerk-api", attributes: [("url.template", .Str("/platform/applications/{applicationID}/instances/{envOrInsID}/native_settings")), ("clerk.application_id", .Str(req.application_id.clone())), ("clerk.env_or_ins_id", .Str(req.env_or_ins_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("applicationID", distilled.to_value(req.application_id)), ("envOrInsID", distilled.to_value(req.env_or_ins_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_native_settings_match(f) }, { res, mode => distilled.json_body<PlatformNativeSettings>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3096,6 +3167,7 @@ pub fn update_o_auth_application_settings(req: UpdateOAuthApplicationSettingsReq
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Clerk.UpdateOAuthApplicationSettings", method: "ClerkPlatform/UpdateOAuthApplicationSettings", system: "clerk-api", attributes: [("url.template", .Str("/platform/applications/{applicationID}/instances/{envOrInsID}/oauth_application_settings")), ("clerk.application_id", .Str(req.application_id.clone())), ("clerk.env_or_ins_id", .Str(req.env_or_ins_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("applicationID", distilled.to_value(req.application_id)), ("envOrInsID", distilled.to_value(req.env_or_ins_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_o_auth_application_settings_match(f) }, { res, mode => distilled.json_body<PlatformOAuthApplicationSettings>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3143,6 +3215,7 @@ pub fn update_o_auth_resource(req: UpdateOAuthResourceRequest) -> PlatformOAuthR
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Clerk.UpdateOAuthResource", method: "ClerkPlatform/UpdateOAuthResource", system: "clerk-api", attributes: [("url.template", .Str("/platform/applications/{applicationID}/instances/{envOrInsID}/oauth_resources/{oauthResourceID}")), ("clerk.application_id", .Str(req.application_id.clone())), ("clerk.env_or_ins_id", .Str(req.env_or_ins_id.clone())), ("clerk.oauth_resource_id", .Str(req.oauth_resource_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("applicationID", distilled.to_value(req.application_id)), ("envOrInsID", distilled.to_value(req.env_or_ins_id)), ("oauthResourceID", distilled.to_value(req.oauth_resource_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_o_auth_resource_match(f) }, { res, mode => distilled.json_body<PlatformOAuthResource>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3197,6 +3270,7 @@ pub fn update_user_metadata(req: UpdateUserMetadataRequest) -> User
     headers.push(("Idempotency-Key", distilled.idempotency_key(req.idempotency_key)?))
     let call = distilled.Call { method: http.Method.Patch, target, headers, body: content }
     let op = described(distilled.Operation { name: "Clerk.UpdateUserMetadata", method: "ClerkPlatform/UpdateUserMetadata", system: "clerk-api", attributes: [("url.template", .Str("/platform/applications/{applicationID}/instances/{envOrInsID}/users/{userID}/metadata")), ("clerk.application_id", .Str(req.application_id.clone())), ("clerk.env_or_ins_id", .Str(req.env_or_ins_id.clone())), ("clerk.user_id", .Str(req.user_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("applicationID", distilled.to_value(req.application_id)), ("envOrInsID", distilled.to_value(req.env_or_ins_id)), ("userID", distilled.to_value(req.user_id)), ("Idempotency-Key", distilled.told(req.idempotency_key))], [], ["backup_codes"], []) }
     match move distilled.execute(op, to, call, { f => update_user_metadata_match(f) }, { res, mode => distilled.json_body<User>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3235,6 +3309,7 @@ pub fn upload_application_favicon(req: UploadApplicationFaviconRequest) -> Platf
     headers.push(("Content-Type", content_type))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "Clerk.UploadApplicationFavicon", method: "ClerkPlatform/UploadApplicationFavicon", system: "clerk-api", attributes: [("url.template", .Str("/platform/applications/{applicationID}/favicon")), ("clerk.application_id", .Str(req.application_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("applicationID", distilled.to_value(req.application_id))], [], ["encrypted_secret_key", "secret_key"], []) }
     match move distilled.execute(op, to, call, { f => upload_application_favicon_match(f) }, { res, mode => distilled.json_body<PlatformApplicationResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3273,6 +3348,7 @@ pub fn upload_application_logo(req: UploadApplicationLogoRequest) -> PlatformApp
     headers.push(("Content-Type", content_type))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "Clerk.UploadApplicationLogo", method: "ClerkPlatform/UploadApplicationLogo", system: "clerk-api", attributes: [("url.template", .Str("/platform/applications/{applicationID}/logo")), ("clerk.application_id", .Str(req.application_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("applicationID", distilled.to_value(req.application_id))], [], ["encrypted_secret_key", "secret_key"], []) }
     match move distilled.execute(op, to, call, { f => upload_application_logo_match(f) }, { res, mode => distilled.json_body<PlatformApplicationResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

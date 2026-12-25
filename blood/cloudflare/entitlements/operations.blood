@@ -19,6 +19,7 @@ pub fn list_entitlements_for_account(req: ListEntitlementsForAccountRequest) -> 
     target.push("/entitlements")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudflare.ListEntitlementsForAccount", method: "Entitlements/ListEntitlementsForAccount", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/entitlements")), ("cloudflare.account_id", .Str(req.account_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<Option<Vec<Entitlement>>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -37,6 +38,7 @@ pub fn list_entitlements_for_zone(req: ListEntitlementsForZoneRequest) -> Option
     target.push("/entitlements")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudflare.ListEntitlementsForZone", method: "Entitlements/ListEntitlementsForZone", system: "cloudflare-api", attributes: [("url.template", .Str("/zones/{zone_id}/entitlements")), ("cloudflare.zone_id", .Str(req.zone_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("zone_id", distilled.to_value(req.zone_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<Option<Vec<Entitlement>>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)

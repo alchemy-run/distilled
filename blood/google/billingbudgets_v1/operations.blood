@@ -43,6 +43,7 @@ pub fn create_billing_accounts_budgets(req: CreateBillingAccountsBudgetsRequest)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Billingbudgets.CreateBillingAccountsBudgets", method: "billingbudgets/CreateBillingAccountsBudgets", system: "gcp-api", attributes: [("gcp.client.service", .Str("billingbudgets")), ("url.template", .Str("v1/{+parent}/budgets")), ("gcp.parent", .Str(req.parent.clone()))], retry: distilled.RetryOverride { max_attempts: .Some(1) } })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("parent", distilled.to_value(req.parent))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_billing_accounts_budgets_match(f) }, { res, mode => distilled.json_body<GoogleCloudBillingBudgetsV1Budget>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -76,6 +77,7 @@ pub fn delete_billing_accounts_budgets(req: DeleteBillingAccountsBudgetsRequest)
     }
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Billingbudgets.DeleteBillingAccountsBudgets", method: "billingbudgets/DeleteBillingAccountsBudgets", system: "gcp-api", attributes: [("gcp.client.service", .Str("billingbudgets")), ("url.template", .Str("v1/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_billing_accounts_budgets_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -110,6 +112,7 @@ pub fn get_billing_accounts_budgets(req: GetBillingAccountsBudgetsRequest) -> Go
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Billingbudgets.GetBillingAccountsBudgets", method: "billingbudgets/GetBillingAccountsBudgets", system: "gcp-api", attributes: [("gcp.client.service", .Str("billingbudgets")), ("url.template", .Str("v1/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_billing_accounts_budgets_match(f) }, { res, mode => distilled.json_body<GoogleCloudBillingBudgetsV1Budget>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -151,6 +154,7 @@ pub fn list_billing_accounts_budgets(req: ListBillingAccountsBudgetsRequest) -> 
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Billingbudgets.ListBillingAccountsBudgets", method: "billingbudgets/ListBillingAccountsBudgets", system: "gcp-api", attributes: [("gcp.client.service", .Str("billingbudgets")), ("url.template", .Str("v1/{+parent}/budgets")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("pageToken", distilled.told(req.page_token)), ("scope", distilled.told(req.r#scope)), ("parent", distilled.to_value(req.parent)), ("pageSize", distilled.told(req.page_size))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_billing_accounts_budgets_match(f) }, { res, mode => distilled.json_body<GoogleCloudBillingBudgetsV1ListBudgetsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -216,6 +220,7 @@ pub fn patch_billing_accounts_budgets(req: PatchBillingAccountsBudgetsRequest) -
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Billingbudgets.PatchBillingAccountsBudgets", method: "billingbudgets/PatchBillingAccountsBudgets", system: "gcp-api", attributes: [("gcp.client.service", .Str("billingbudgets")), ("url.template", .Str("v1/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name)), ("updateMask", distilled.told(req.update_mask))], [], [], []) }
     match move distilled.execute(op, to, call, { f => patch_billing_accounts_budgets_match(f) }, { res, mode => distilled.json_body<GoogleCloudBillingBudgetsV1Budget>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

@@ -32,6 +32,7 @@ pub fn add_session_resource(req: AddSessionResourceRequest) -> BetaManagedAgents
     }
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "Anthropic.AddSessionResource", method: "BetaSessions/AddSessionResource", system: "anthropic-api", attributes: [("url.template", .Str("/v1/sessions/{session_id}/resources")), ("anthropic.session_id", .Str(req.session_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("session_id", distilled.to_value(req.session_id)), ("anthropic-version", distilled.told(req.anthropic_version)), ("anthropic-beta", distilled.told(req.anthropic_beta)), ("anthropic-workspace-id", distilled.told(req.anthropic_workspace_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => anthropic.api_match(f) }, { res, mode => distilled.json_body<BetaManagedAgentsFileResource>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail anthropic.api_error(found.id, failure)
@@ -60,6 +61,7 @@ pub fn archive_session(req: ArchiveSessionRequest) -> BetaManagedAgentsSession
     }
     let call = distilled.Call { method: http.Method.Post, target, headers }
     let op = described(distilled.Operation { name: "Anthropic.ArchiveSession", method: "BetaSessions/ArchiveSession", system: "anthropic-api", attributes: [("url.template", .Str("/v1/sessions/{session_id}/archive")), ("anthropic.session_id", .Str(req.session_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("session_id", distilled.to_value(req.session_id)), ("anthropic-version", distilled.told(req.anthropic_version)), ("anthropic-beta", distilled.told(req.anthropic_beta)), ("anthropic-workspace-id", distilled.told(req.anthropic_workspace_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => anthropic.api_match(f) }, { res, mode => distilled.json_body<BetaManagedAgentsSession>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail anthropic.api_error(found.id, failure)
@@ -90,6 +92,7 @@ pub fn archive_session_thread(req: ArchiveSessionThreadRequest) -> BetaManagedAg
     }
     let call = distilled.Call { method: http.Method.Post, target, headers }
     let op = described(distilled.Operation { name: "Anthropic.ArchiveSessionThread", method: "BetaSessions/ArchiveSessionThread", system: "anthropic-api", attributes: [("url.template", .Str("/v1/sessions/{session_id}/threads/{thread_id}/archive")), ("anthropic.session_id", .Str(req.session_id.clone())), ("anthropic.thread_id", .Str(req.thread_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("session_id", distilled.to_value(req.session_id)), ("thread_id", distilled.to_value(req.thread_id)), ("anthropic-version", distilled.told(req.anthropic_version)), ("anthropic-beta", distilled.told(req.anthropic_beta)), ("anthropic-workspace-id", distilled.told(req.anthropic_workspace_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => anthropic.api_match(f) }, { res, mode => distilled.json_body<BetaManagedAgentsSessionThread>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail anthropic.api_error(found.id, failure)
@@ -130,6 +133,7 @@ pub fn create_session(req: CreateSessionRequest) -> BetaManagedAgentsSession
     }
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "Anthropic.CreateSession", method: "BetaSessions/CreateSession", system: "anthropic-api", attributes: [("url.template", .Str("/v1/sessions"))] })
+    if distilled.Telemetry.verbose() { op.tell([("anthropic-version", distilled.told(req.anthropic_version)), ("anthropic-beta", distilled.told(req.anthropic_beta)), ("anthropic-workspace-id", distilled.told(req.anthropic_workspace_id))], ["authorization_token"], [], []) }
     match move distilled.execute(op, to, call, { f => anthropic.api_match(f) }, { res, mode => distilled.json_body<BetaManagedAgentsSession>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail anthropic.api_error(found.id, failure)
@@ -157,6 +161,7 @@ pub fn delete_session(req: DeleteSessionRequest) -> BetaManagedAgentsDeletedSess
     }
     let call = distilled.Call { method: http.Method.Delete, target, headers }
     let op = described(distilled.Operation { name: "Anthropic.DeleteSession", method: "BetaSessions/DeleteSession", system: "anthropic-api", attributes: [("url.template", .Str("/v1/sessions/{session_id}")), ("anthropic.session_id", .Str(req.session_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("session_id", distilled.to_value(req.session_id)), ("anthropic-version", distilled.told(req.anthropic_version)), ("anthropic-beta", distilled.told(req.anthropic_beta)), ("anthropic-workspace-id", distilled.told(req.anthropic_workspace_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => anthropic.api_match(f) }, { res, mode => distilled.json_body<BetaManagedAgentsDeletedSession>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail anthropic.api_error(found.id, failure)
@@ -186,6 +191,7 @@ pub fn delete_session_resource(req: DeleteSessionResourceRequest) -> BetaManaged
     }
     let call = distilled.Call { method: http.Method.Delete, target, headers }
     let op = described(distilled.Operation { name: "Anthropic.DeleteSessionResource", method: "BetaSessions/DeleteSessionResource", system: "anthropic-api", attributes: [("url.template", .Str("/v1/sessions/{session_id}/resources/{resource_id}")), ("anthropic.session_id", .Str(req.session_id.clone())), ("anthropic.resource_id", .Str(req.resource_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("session_id", distilled.to_value(req.session_id)), ("resource_id", distilled.to_value(req.resource_id)), ("anthropic-version", distilled.told(req.anthropic_version)), ("anthropic-beta", distilled.told(req.anthropic_beta)), ("anthropic-workspace-id", distilled.told(req.anthropic_workspace_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => anthropic.api_match(f) }, { res, mode => distilled.json_body<BetaManagedAgentsDeleteSessionResource>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail anthropic.api_error(found.id, failure)
@@ -213,6 +219,7 @@ pub fn get_session(req: GetSessionRequest) -> BetaManagedAgentsSession
     }
     let call = distilled.Call { method: http.Method.Get, target, headers }
     let op = described(distilled.Operation { name: "Anthropic.GetSession", method: "BetaSessions/GetSession", system: "anthropic-api", attributes: [("url.template", .Str("/v1/sessions/{session_id}")), ("anthropic.session_id", .Str(req.session_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("session_id", distilled.to_value(req.session_id)), ("anthropic-version", distilled.told(req.anthropic_version)), ("anthropic-beta", distilled.told(req.anthropic_beta)), ("anthropic-workspace-id", distilled.told(req.anthropic_workspace_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => anthropic.api_match(f) }, { res, mode => distilled.json_body<BetaManagedAgentsSession>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail anthropic.api_error(found.id, failure)
@@ -242,6 +249,7 @@ pub fn get_session_resource(req: GetSessionResourceRequest) -> BetaManagedAgents
     }
     let call = distilled.Call { method: http.Method.Get, target, headers }
     let op = described(distilled.Operation { name: "Anthropic.GetSessionResource", method: "BetaSessions/GetSessionResource", system: "anthropic-api", attributes: [("url.template", .Str("/v1/sessions/{session_id}/resources/{resource_id}")), ("anthropic.session_id", .Str(req.session_id.clone())), ("anthropic.resource_id", .Str(req.resource_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("session_id", distilled.to_value(req.session_id)), ("resource_id", distilled.to_value(req.resource_id)), ("anthropic-version", distilled.told(req.anthropic_version)), ("anthropic-beta", distilled.told(req.anthropic_beta)), ("anthropic-workspace-id", distilled.told(req.anthropic_workspace_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => anthropic.api_match(f) }, { res, mode => distilled.json_body<BetaManagedAgentsGetSessionResource>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail anthropic.api_error(found.id, failure)
@@ -271,6 +279,7 @@ pub fn get_session_thread(req: GetSessionThreadRequest) -> BetaManagedAgentsSess
     }
     let call = distilled.Call { method: http.Method.Get, target, headers }
     let op = described(distilled.Operation { name: "Anthropic.GetSessionThread", method: "BetaSessions/GetSessionThread", system: "anthropic-api", attributes: [("url.template", .Str("/v1/sessions/{session_id}/threads/{thread_id}")), ("anthropic.session_id", .Str(req.session_id.clone())), ("anthropic.thread_id", .Str(req.thread_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("session_id", distilled.to_value(req.session_id)), ("thread_id", distilled.to_value(req.thread_id)), ("anthropic-version", distilled.told(req.anthropic_version)), ("anthropic-beta", distilled.told(req.anthropic_beta)), ("anthropic-workspace-id", distilled.told(req.anthropic_workspace_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => anthropic.api_match(f) }, { res, mode => distilled.json_body<BetaManagedAgentsSessionThread>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail anthropic.api_error(found.id, failure)
@@ -323,6 +332,7 @@ pub fn list_session_events(req: ListSessionEventsRequest) -> BetaManagedAgentsLi
     }
     let call = distilled.Call { method: http.Method.Get, target, headers }
     let op = described(distilled.Operation { name: "Anthropic.ListSessionEvents", method: "BetaSessions/ListSessionEvents", system: "anthropic-api", attributes: [("url.template", .Str("/v1/sessions/{session_id}/events")), ("anthropic.session_id", .Str(req.session_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("session_id", distilled.to_value(req.session_id)), ("limit", distilled.told(req.limit)), ("page", distilled.told(req.page)), ("order", distilled.told(req.order)), ("types[]", distilled.told(req.types_)), ("created_at[gte]", distilled.told(req.created_at_gte_)), ("created_at[gt]", distilled.told(req.created_at_gt_)), ("created_at[lte]", distilled.told(req.created_at_lte_)), ("created_at[lt]", distilled.told(req.created_at_lt_)), ("anthropic-version", distilled.told(req.anthropic_version)), ("anthropic-beta", distilled.told(req.anthropic_beta)), ("anthropic-workspace-id", distilled.told(req.anthropic_workspace_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => anthropic.api_match(f) }, { res, mode => distilled.json_body<BetaManagedAgentsListSessionEvents>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail anthropic.api_error(found.id, failure)
@@ -391,6 +401,7 @@ pub fn list_session_resources(req: ListSessionResourcesRequest) -> BetaManagedAg
     }
     let call = distilled.Call { method: http.Method.Get, target, headers }
     let op = described(distilled.Operation { name: "Anthropic.ListSessionResources", method: "BetaSessions/ListSessionResources", system: "anthropic-api", attributes: [("url.template", .Str("/v1/sessions/{session_id}/resources")), ("anthropic.session_id", .Str(req.session_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("session_id", distilled.to_value(req.session_id)), ("limit", distilled.told(req.limit)), ("page", distilled.told(req.page)), ("anthropic-version", distilled.told(req.anthropic_version)), ("anthropic-beta", distilled.told(req.anthropic_beta)), ("anthropic-workspace-id", distilled.told(req.anthropic_workspace_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => anthropic.api_match(f) }, { res, mode => distilled.json_body<BetaManagedAgentsListSessionResources>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail anthropic.api_error(found.id, failure)
@@ -490,6 +501,7 @@ pub fn list_sessions(req: ListSessionsRequest) -> BetaManagedAgentsListSessions
     }
     let call = distilled.Call { method: http.Method.Get, target, headers }
     let op = described(distilled.Operation { name: "Anthropic.ListSessions", method: "BetaSessions/ListSessions", system: "anthropic-api", attributes: [("url.template", .Str("/v1/sessions"))] })
+    if distilled.Telemetry.verbose() { op.tell([("limit", distilled.told(req.limit)), ("page", distilled.told(req.page)), ("include_archived", distilled.told(req.include_archived)), ("created_at[gte]", distilled.told(req.created_at_gte_)), ("created_at[gt]", distilled.told(req.created_at_gt_)), ("created_at[lte]", distilled.told(req.created_at_lte_)), ("created_at[lt]", distilled.told(req.created_at_lt_)), ("agent_id", distilled.told(req.agent_id)), ("agent_version", distilled.told(req.agent_version)), ("order", distilled.told(req.order)), ("memory_store_id", distilled.told(req.memory_store_id)), ("deployment_id", distilled.told(req.deployment_id)), ("statuses[]", distilled.told(req.statuses_)), ("anthropic-version", distilled.told(req.anthropic_version)), ("anthropic-beta", distilled.told(req.anthropic_beta)), ("anthropic-workspace-id", distilled.told(req.anthropic_workspace_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => anthropic.api_match(f) }, { res, mode => distilled.json_body<BetaManagedAgentsListSessions>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail anthropic.api_error(found.id, failure)
@@ -560,6 +572,7 @@ pub fn list_session_thread_events(req: ListSessionThreadEventsRequest) -> BetaMa
     }
     let call = distilled.Call { method: http.Method.Get, target, headers }
     let op = described(distilled.Operation { name: "Anthropic.ListSessionThreadEvents", method: "BetaSessions/ListSessionThreadEvents", system: "anthropic-api", attributes: [("url.template", .Str("/v1/sessions/{session_id}/threads/{thread_id}/events")), ("anthropic.session_id", .Str(req.session_id.clone())), ("anthropic.thread_id", .Str(req.thread_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("session_id", distilled.to_value(req.session_id)), ("thread_id", distilled.to_value(req.thread_id)), ("limit", distilled.told(req.limit)), ("page", distilled.told(req.page)), ("anthropic-version", distilled.told(req.anthropic_version)), ("anthropic-beta", distilled.told(req.anthropic_beta)), ("anthropic-workspace-id", distilled.told(req.anthropic_workspace_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => anthropic.api_match(f) }, { res, mode => distilled.json_body<BetaManagedAgentsListSessionThreadEvents>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail anthropic.api_error(found.id, failure)
@@ -631,6 +644,7 @@ pub fn list_session_threads(req: ListSessionThreadsRequest) -> BetaManagedAgents
     }
     let call = distilled.Call { method: http.Method.Get, target, headers }
     let op = described(distilled.Operation { name: "Anthropic.ListSessionThreads", method: "BetaSessions/ListSessionThreads", system: "anthropic-api", attributes: [("url.template", .Str("/v1/sessions/{session_id}/threads")), ("anthropic.session_id", .Str(req.session_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("session_id", distilled.to_value(req.session_id)), ("limit", distilled.told(req.limit)), ("page", distilled.told(req.page)), ("statuses[]", distilled.told(req.statuses_)), ("anthropic-version", distilled.told(req.anthropic_version)), ("anthropic-beta", distilled.told(req.anthropic_beta)), ("anthropic-workspace-id", distilled.told(req.anthropic_workspace_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => anthropic.api_match(f) }, { res, mode => distilled.json_body<BetaManagedAgentsListSessionThreads>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail anthropic.api_error(found.id, failure)
@@ -699,6 +713,7 @@ pub fn send_session_events(req: SendSessionEventsRequest) -> BetaManagedAgentsSe
     }
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "Anthropic.SendSessionEvents", method: "BetaSessions/SendSessionEvents", system: "anthropic-api", attributes: [("url.template", .Str("/v1/sessions/{session_id}/events")), ("anthropic.session_id", .Str(req.session_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("session_id", distilled.to_value(req.session_id)), ("anthropic-version", distilled.told(req.anthropic_version)), ("anthropic-beta", distilled.told(req.anthropic_beta)), ("anthropic-workspace-id", distilled.told(req.anthropic_workspace_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => anthropic.api_match(f) }, { res, mode => distilled.json_body<BetaManagedAgentsSendSessionEvents>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail anthropic.api_error(found.id, failure)
@@ -736,6 +751,7 @@ pub fn update_session(req: UpdateSessionRequest) -> BetaManagedAgentsSession
     }
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "Anthropic.UpdateSession", method: "BetaSessions/UpdateSession", system: "anthropic-api", attributes: [("url.template", .Str("/v1/sessions/{session_id}")), ("anthropic.session_id", .Str(req.session_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("session_id", distilled.to_value(req.session_id)), ("anthropic-version", distilled.told(req.anthropic_version)), ("anthropic-beta", distilled.told(req.anthropic_beta)), ("anthropic-workspace-id", distilled.told(req.anthropic_workspace_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => anthropic.api_match(f) }, { res, mode => distilled.json_body<BetaManagedAgentsSession>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail anthropic.api_error(found.id, failure)
@@ -771,6 +787,7 @@ pub fn update_session_resource(req: UpdateSessionResourceRequest) -> BetaManaged
     }
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "Anthropic.UpdateSessionResource", method: "BetaSessions/UpdateSessionResource", system: "anthropic-api", attributes: [("url.template", .Str("/v1/sessions/{session_id}/resources/{resource_id}")), ("anthropic.session_id", .Str(req.session_id.clone())), ("anthropic.resource_id", .Str(req.resource_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("session_id", distilled.to_value(req.session_id)), ("resource_id", distilled.to_value(req.resource_id)), ("anthropic-version", distilled.told(req.anthropic_version)), ("anthropic-beta", distilled.told(req.anthropic_beta)), ("anthropic-workspace-id", distilled.told(req.anthropic_workspace_id))], ["authorization_token"], [], []) }
     match move distilled.execute(op, to, call, { f => anthropic.api_match(f) }, { res, mode => distilled.json_body<BetaManagedAgentsUpdateSessionResource>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail anthropic.api_error(found.id, failure)

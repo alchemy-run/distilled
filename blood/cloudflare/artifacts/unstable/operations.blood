@@ -29,6 +29,7 @@ pub fn create_namespace(req: CreateNamespaceRequest) -> CreateNamespaceResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Cloudflare.CreateNamespace", method: "Artifacts/CreateNamespace", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/artifacts/namespaces")), ("cloudflare.account_id", .Str(req.account_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_namespace_match(f) }, { res, mode => distilled.json_body<CreateNamespaceResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -66,6 +67,7 @@ pub fn create_namespace_repo(req: CreateNamespaceRepoRequest) -> CreateNamespace
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Cloudflare.CreateNamespaceRepo", method: "Artifacts/CreateNamespaceRepo", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/artifacts/namespaces/{namespace}/repos")), ("cloudflare.account_id", .Str(req.account_id.clone())), ("cloudflare.namespace", .Str(req.r#namespace.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("namespace", distilled.to_value(req.r#namespace))], [], ["token"], []) }
     match move distilled.execute(op, to, call, { f => create_namespace_repo_match(f) }, { res, mode => distilled.json_body<CreateNamespaceRepoResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -103,6 +105,7 @@ pub fn create_namespace_token(req: CreateNamespaceTokenRequest) -> CreateNamespa
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Cloudflare.CreateNamespaceToken", method: "Artifacts/CreateNamespaceToken", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/artifacts/namespaces/{namespace}/tokens")), ("cloudflare.account_id", .Str(req.account_id.clone())), ("cloudflare.namespace", .Str(req.r#namespace.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("namespace", distilled.to_value(req.r#namespace))], [], ["plaintext"], []) }
     match move distilled.execute(op, to, call, { f => create_namespace_token_match(f) }, { res, mode => distilled.json_body<CreateNamespaceTokenResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -129,6 +132,7 @@ pub fn delete_namespace(req: DeleteNamespaceRequest) -> ()
     distilled.push_label(mut target, "namespace", req.r#namespace)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Cloudflare.DeleteNamespace", method: "Artifacts/DeleteNamespace", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/artifacts/namespaces/{namespace}")), ("cloudflare.account_id", .Str(req.account_id.clone())), ("cloudflare.namespace", .Str(req.r#namespace.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("namespace", distilled.to_value(req.r#namespace))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_namespace_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -156,6 +160,7 @@ pub fn delete_namespace_repo(req: DeleteNamespaceRepoRequest) -> DeleteNamespace
     distilled.push_label(mut target, "name", req.name)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Cloudflare.DeleteNamespaceRepo", method: "Artifacts/DeleteNamespaceRepo", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/artifacts/namespaces/{namespace}/repos/{name}")), ("cloudflare.account_id", .Str(req.account_id.clone())), ("cloudflare.namespace", .Str(req.r#namespace.clone())), ("cloudflare.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("namespace", distilled.to_value(req.r#namespace)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_namespace_repo_match(f) }, { res, mode => distilled.json_body<DeleteNamespaceRepoResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -187,6 +192,7 @@ pub fn fork_namespace_repo(req: ForkNamespaceRepoRequest) -> ForkNamespaceRepoRe
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Cloudflare.ForkNamespaceRepo", method: "Artifacts/ForkNamespaceRepo", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/artifacts/namespaces/{namespace}/repos/{name}/fork")), ("cloudflare.account_id", .Str(req.account_id.clone())), ("cloudflare.namespace", .Str(req.r#namespace.clone())), ("cloudflare.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("namespace", distilled.to_value(req.r#namespace)), ("name", distilled.to_value(req.name))], [], ["token"], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<ForkNamespaceRepoResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -204,6 +210,7 @@ pub fn get_namespace(req: GetNamespaceRequest) -> GetNamespaceResponse
     distilled.push_label(mut target, "namespace", req.r#namespace)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudflare.GetNamespace", method: "Artifacts/GetNamespace", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/artifacts/namespaces/{namespace}")), ("cloudflare.account_id", .Str(req.account_id.clone())), ("cloudflare.namespace", .Str(req.r#namespace.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("namespace", distilled.to_value(req.r#namespace))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<GetNamespaceResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -228,6 +235,7 @@ pub fn get_namespace_repo(req: GetNamespaceRepoRequest) -> GetNamespaceRepoRespo
     distilled.push_label(mut target, "name", req.name)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudflare.GetNamespaceRepo", method: "Artifacts/GetNamespaceRepo", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/artifacts/namespaces/{namespace}/repos/{name}")), ("cloudflare.account_id", .Str(req.account_id.clone())), ("cloudflare.namespace", .Str(req.r#namespace.clone())), ("cloudflare.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("namespace", distilled.to_value(req.r#namespace)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_namespace_repo_match(f) }, { res, mode => distilled.json_body<GetNamespaceRepoResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -254,6 +262,7 @@ pub fn get_namespace_repo_blob(req: GetNamespaceRepoBlobRequest, f: ([u8]) -> ()
     distilled.push_label(mut target, "hash", req.hash)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "*/*" }
     let op = described(distilled.Operation { name: "Cloudflare.GetNamespaceRepoBlob", method: "Artifacts/GetNamespaceRepoBlob", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/artifacts/namespaces/{namespace}/repos/{name}/blob/{hash}")), ("cloudflare.account_id", .Str(req.account_id.clone())), ("cloudflare.namespace", .Str(req.r#namespace.clone())), ("cloudflare.name", .Str(req.name.clone())), ("cloudflare.hash", .Str(req.hash.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("namespace", distilled.to_value(req.r#namespace)), ("name", distilled.to_value(req.name)), ("hash", distilled.to_value(req.hash))], [], [], []) }
     match move distilled.download(op, to, call, { f => cloudflare.api_match(f) }, { chunk => f(chunk)? })? {
         .Done(headers) => headers
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -276,6 +285,7 @@ pub fn get_namespace_repo_commit(req: GetNamespaceRepoCommitRequest) -> GetNames
     distilled.push_label(mut target, "hash", req.hash)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudflare.GetNamespaceRepoCommit", method: "Artifacts/GetNamespaceRepoCommit", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/artifacts/namespaces/{namespace}/repos/{name}/commit/{hash}")), ("cloudflare.account_id", .Str(req.account_id.clone())), ("cloudflare.namespace", .Str(req.r#namespace.clone())), ("cloudflare.name", .Str(req.name.clone())), ("cloudflare.hash", .Str(req.hash.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("namespace", distilled.to_value(req.r#namespace)), ("name", distilled.to_value(req.name)), ("hash", distilled.to_value(req.hash))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<GetNamespaceRepoCommitResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -299,6 +309,7 @@ pub fn get_namespace_repo_file(req: GetNamespaceRepoFileRequest, f: ([u8]) -> ()
     distilled.push_query(mut target, "path", req.path)
     let call = distilled.Call { method: http.Method.Get, target, accept: "*/*" }
     let op = described(distilled.Operation { name: "Cloudflare.GetNamespaceRepoFile", method: "Artifacts/GetNamespaceRepoFile", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/artifacts/namespaces/{namespace}/repos/{name}/file")), ("cloudflare.account_id", .Str(req.account_id.clone())), ("cloudflare.namespace", .Str(req.r#namespace.clone())), ("cloudflare.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("namespace", distilled.to_value(req.r#namespace)), ("name", distilled.to_value(req.name)), ("ref", distilled.to_value(req.ref)), ("path", distilled.to_value(req.path))], [], [], []) }
     match move distilled.download(op, to, call, { f => cloudflare.api_match(f) }, { chunk => f(chunk)? })? {
         .Done(headers) => headers
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -328,6 +339,7 @@ pub fn get_namespace_repo_log(req: GetNamespaceRepoLogRequest) -> Option<Vec<Get
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudflare.GetNamespaceRepoLog", method: "Artifacts/GetNamespaceRepoLog", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/artifacts/namespaces/{namespace}/repos/{name}/log")), ("cloudflare.account_id", .Str(req.account_id.clone())), ("cloudflare.namespace", .Str(req.r#namespace.clone())), ("cloudflare.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("namespace", distilled.to_value(req.r#namespace)), ("name", distilled.to_value(req.name)), ("ref", distilled.told(req.ref)), ("limit", distilled.told(req.limit)), ("offset", distilled.told(req.offset))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<Option<Vec<GetNamespaceRepoLogResponseResultItem>>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -352,6 +364,7 @@ pub fn get_namespace_repo_raw(req: GetNamespaceRepoRawRequest) -> Option<str>
     distilled.push_label(mut target, "path", req.path)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "*/*" }
     let op = described(distilled.Operation { name: "Cloudflare.GetNamespaceRepoRaw", method: "Artifacts/GetNamespaceRepoRaw", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/artifacts/namespaces/{namespace}/repos/{name}/raw/{ref}/{path}")), ("cloudflare.account_id", .Str(req.account_id.clone())), ("cloudflare.namespace", .Str(req.r#namespace.clone())), ("cloudflare.name", .Str(req.name.clone())), ("cloudflare.ref", .Str(req.ref.clone())), ("cloudflare.path", .Str(req.path.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("namespace", distilled.to_value(req.r#namespace)), ("name", distilled.to_value(req.name)), ("ref", distilled.to_value(req.ref)), ("path", distilled.to_value(req.path))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.optional_text_body(res) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -375,6 +388,7 @@ pub fn get_namespace_repo_tree(req: GetNamespaceRepoTreeRequest) -> Option<Vec<G
     distilled.push_label(mut target, "hash", req.hash)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudflare.GetNamespaceRepoTree", method: "Artifacts/GetNamespaceRepoTree", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/artifacts/namespaces/{namespace}/repos/{name}/tree/{hash}")), ("cloudflare.account_id", .Str(req.account_id.clone())), ("cloudflare.namespace", .Str(req.r#namespace.clone())), ("cloudflare.name", .Str(req.name.clone())), ("cloudflare.hash", .Str(req.hash.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("namespace", distilled.to_value(req.r#namespace)), ("name", distilled.to_value(req.name)), ("hash", distilled.to_value(req.hash))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<Option<Vec<GetNamespaceRepoTreeResponseResultItem>>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -404,6 +418,7 @@ pub fn import_namespace_repo(req: ImportNamespaceRepoRequest) -> ImportNamespace
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Cloudflare.ImportNamespaceRepo", method: "Artifacts/ImportNamespaceRepo", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/artifacts/namespaces/{namespace}/repos/{name}/import")), ("cloudflare.account_id", .Str(req.account_id.clone())), ("cloudflare.namespace", .Str(req.r#namespace.clone())), ("cloudflare.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("namespace", distilled.to_value(req.r#namespace)), ("name", distilled.to_value(req.name))], [], ["token"], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<ImportNamespaceRepoResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -436,6 +451,7 @@ pub fn list_namespace_repo_refs(req: ListNamespaceRepoRefsRequest) -> ListNamesp
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudflare.ListNamespaceRepoRefs", method: "Artifacts/ListNamespaceRepoRefs", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/artifacts/namespaces/{namespace}/repos/{name}/refs")), ("cloudflare.account_id", .Str(req.account_id.clone())), ("cloudflare.namespace", .Str(req.r#namespace.clone())), ("cloudflare.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("namespace", distilled.to_value(req.r#namespace)), ("name", distilled.to_value(req.name)), ("prefix", distilled.told(req.prefix)), ("limit", distilled.told(req.limit)), ("cursor", distilled.told(req.cursor))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<ListNamespaceRepoRefsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -473,6 +489,7 @@ priv fn list_namespace_repos_linked(req: ListNamespaceReposRequest) -> (Option<V
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudflare.ListNamespaceRepos", method: "Artifacts/ListNamespaceRepos", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/artifacts/namespaces/{namespace}/repos")), ("cloudflare.account_id", .Str(req.account_id.clone())), ("cloudflare.namespace", .Str(req.r#namespace.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("namespace", distilled.to_value(req.r#namespace)), ("limit", distilled.told(req.limit)), ("cursor", distilled.told(req.cursor)), ("search", distilled.told(req.search)), ("sort", distilled.told(req.sort)), ("direction", distilled.told(req.direction))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => list_namespace_repos_link(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -547,6 +564,7 @@ priv fn list_namespace_repo_tokens_linked(req: ListNamespaceRepoTokensRequest) -
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudflare.ListNamespaceRepoTokens", method: "Artifacts/ListNamespaceRepoTokens", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/artifacts/namespaces/{namespace}/repos/{name}/tokens")), ("cloudflare.account_id", .Str(req.account_id.clone())), ("cloudflare.namespace", .Str(req.r#namespace.clone())), ("cloudflare.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("namespace", distilled.to_value(req.r#namespace)), ("name", distilled.to_value(req.name)), ("state", distilled.told(req.state)), ("page", distilled.told(req.page)), ("per_page", distilled.told(req.per_page))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => list_namespace_repo_tokens_link(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -628,6 +646,7 @@ pub fn list_namespace_repo_trees(req: ListNamespaceRepoTreesRequest) -> ListName
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudflare.ListNamespaceRepoTrees", method: "Artifacts/ListNamespaceRepoTrees", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/artifacts/namespaces/{namespace}/repos/{name}/tree")), ("cloudflare.account_id", .Str(req.account_id.clone())), ("cloudflare.namespace", .Str(req.r#namespace.clone())), ("cloudflare.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("namespace", distilled.to_value(req.r#namespace)), ("name", distilled.to_value(req.name)), ("ref", distilled.told(req.ref)), ("path", distilled.told(req.path)), ("recursive", distilled.told(req.recursive)), ("limit", distilled.told(req.limit)), ("max_depth", distilled.told(req.max_depth)), ("cursor", distilled.told(req.cursor))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<ListNamespaceRepoTreesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -654,6 +673,7 @@ priv fn list_namespaces_linked(req: ListNamespacesRequest) -> (Option<Vec<ListNa
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudflare.ListNamespaces", method: "Artifacts/ListNamespaces", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/artifacts/namespaces")), ("cloudflare.account_id", .Str(req.account_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("limit", distilled.told(req.limit)), ("cursor", distilled.told(req.cursor))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => list_namespaces_link(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -716,6 +736,7 @@ pub fn revoke_namespace_token(req: RevokeNamespaceTokenRequest) -> RevokeNamespa
     distilled.push_label(mut target, "id", req.id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Cloudflare.RevokeNamespaceToken", method: "Artifacts/RevokeNamespaceToken", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/artifacts/namespaces/{namespace}/tokens/{id}")), ("cloudflare.account_id", .Str(req.account_id.clone())), ("cloudflare.namespace", .Str(req.r#namespace.clone())), ("cloudflare.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("namespace", distilled.to_value(req.r#namespace)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<RevokeNamespaceTokenResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -747,6 +768,7 @@ pub fn shallow_namespace_repo_fork(req: ShallowNamespaceRepoForkRequest) -> Shal
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Cloudflare.ShallowNamespaceRepoFork", method: "Artifacts/ShallowNamespaceRepoFork", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/artifacts/namespaces/{namespace}/repos/{name}/shallow-fork")), ("cloudflare.account_id", .Str(req.account_id.clone())), ("cloudflare.namespace", .Str(req.r#namespace.clone())), ("cloudflare.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("namespace", distilled.to_value(req.r#namespace)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<ShallowNamespaceRepoForkResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)

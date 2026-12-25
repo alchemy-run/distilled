@@ -49,6 +49,7 @@ pub fn create_projects_locations_keys(req: CreateProjectsLocationsKeysRequest) -
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Apikeys.CreateProjectsLocationsKeys", method: "apikeys/CreateProjectsLocationsKeys", system: "gcp-api", attributes: [("gcp.client.service", .Str("apikeys")), ("url.template", .Str("v2/{+parent}/keys")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("parent", distilled.to_value(req.parent)), ("keyId", distilled.told(req.key_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_projects_locations_keys_match(f) }, { res, mode => distilled.json_body<Operation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -90,6 +91,7 @@ pub fn delete_projects_locations_keys(req: DeleteProjectsLocationsKeysRequest) -
     }
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Apikeys.DeleteProjectsLocationsKeys", method: "apikeys/DeleteProjectsLocationsKeys", system: "gcp-api", attributes: [("gcp.client.service", .Str("apikeys")), ("url.template", .Str("v2/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("etag", distilled.told(req.etag)), ("checkExistingUsage", distilled.told(req.check_existing_usage)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_projects_locations_keys_match(f) }, { res, mode => distilled.json_body<Operation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -122,6 +124,7 @@ pub fn get_key_string_projects_locations_keys(req: GetKeyStringProjectsLocations
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Apikeys.GetKeyStringProjectsLocationsKeys", method: "apikeys/GetKeyStringProjectsLocationsKeys", system: "gcp-api", attributes: [("gcp.client.service", .Str("apikeys")), ("url.template", .Str("v2/{+name}/keyString")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_key_string_projects_locations_keys_match(f) }, { res, mode => distilled.json_body<V2GetKeyStringResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -151,6 +154,7 @@ pub fn get_operations(req: GetOperationsRequest) -> Operation
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Apikeys.GetOperations", method: "apikeys/GetOperations", system: "gcp-api", attributes: [("gcp.client.service", .Str("apikeys")), ("url.template", .Str("v2/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_operations_match(f) }, { res, mode => distilled.json_body<Operation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -180,6 +184,7 @@ pub fn get_projects_locations_keys(req: GetProjectsLocationsKeysRequest) -> V2Ke
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Apikeys.GetProjectsLocationsKeys", method: "apikeys/GetProjectsLocationsKeys", system: "gcp-api", attributes: [("gcp.client.service", .Str("apikeys")), ("url.template", .Str("v2/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_projects_locations_keys_match(f) }, { res, mode => distilled.json_body<V2Key>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -220,6 +225,7 @@ pub fn list_projects_locations_keys(req: ListProjectsLocationsKeysRequest) -> V2
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Apikeys.ListProjectsLocationsKeys", method: "apikeys/ListProjectsLocationsKeys", system: "gcp-api", attributes: [("gcp.client.service", .Str("apikeys")), ("url.template", .Str("v2/{+parent}/keys")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("pageSize", distilled.told(req.page_size)), ("showDeleted", distilled.told(req.show_deleted)), ("parent", distilled.to_value(req.parent)), ("pageToken", distilled.told(req.page_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_projects_locations_keys_match(f) }, { res, mode => distilled.json_body<V2ListKeysResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -268,6 +274,7 @@ pub fn lookup_key_keys(req: LookupKeyKeysRequest) -> V2LookupKeyResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Apikeys.LookupKeyKeys", method: "apikeys/LookupKeyKeys", system: "gcp-api", attributes: [("gcp.client.service", .Str("apikeys")), ("url.template", .Str("v2/keys:lookupKey"))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("keyString", distilled.told(req.key_string))], [], [], []) }
     match move distilled.execute(op, to, call, { f => lookup_key_keys_match(f) }, { res, mode => distilled.json_body<V2LookupKeyResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -321,6 +328,7 @@ pub fn patch_projects_locations_keys(req: PatchProjectsLocationsKeysRequest) -> 
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Apikeys.PatchProjectsLocationsKeys", method: "apikeys/PatchProjectsLocationsKeys", system: "gcp-api", attributes: [("gcp.client.service", .Str("apikeys")), ("url.template", .Str("v2/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name)), ("updateMask", distilled.told(req.update_mask)), ("checkExistingUsage", distilled.told(req.check_existing_usage))], [], [], []) }
     match move distilled.execute(op, to, call, { f => patch_projects_locations_keys_match(f) }, { res, mode => distilled.json_body<Operation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -361,6 +369,7 @@ pub fn undelete_projects_locations_keys(req: UndeleteProjectsLocationsKeysReques
     let content = if data.len() == 0 { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Apikeys.UndeleteProjectsLocationsKeys", method: "apikeys/UndeleteProjectsLocationsKeys", system: "gcp-api", attributes: [("gcp.client.service", .Str("apikeys")), ("url.template", .Str("v2/{+name}:undelete")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => undelete_projects_locations_keys_match(f) }, { res, mode => distilled.json_body<Operation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

@@ -25,6 +25,7 @@ pub fn confirm_email_domain_termination(req: ConfirmEmailDomainTerminationReques
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "*/*" }
     let op = described(distilled.Operation { name: "OVH.ConfirmEmailDomainTermination", method: "Emaildomain/ConfirmEmailDomainTermination", system: "ovh-api", attributes: [("url.template", .Str("/email/domain/{domain}/confirmTermination")), ("ovh.domain", .Str(req.domain.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("domain", distilled.to_value(req.domain))], ["token"], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.text_body(res) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -50,6 +51,7 @@ pub fn create_email_domain_account(req: CreateEmailDomainAccountRequest) -> Emai
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "OVH.CreateEmailDomainAccount", method: "Emaildomain/CreateEmailDomainAccount", system: "ovh-api", attributes: [("url.template", .Str("/email/domain/{domain}/account")), ("ovh.domain", .Str(req.domain.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("domain", distilled.to_value(req.domain))], ["password"], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<EmailDomainTaskPop>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -74,6 +76,7 @@ pub fn create_email_domain_account_change_password(req: CreateEmailDomainAccount
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "OVH.CreateEmailDomainAccountChangePassword", method: "Emaildomain/CreateEmailDomainAccountChangePassword", system: "ovh-api", attributes: [("url.template", .Str("/email/domain/{domain}/account/{accountName}/changePassword")), ("ovh.domain", .Str(req.domain.clone())), ("ovh.account_name", .Str(req.account_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("domain", distilled.to_value(req.domain)), ("accountName", distilled.to_value(req.account_name))], ["password"], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<EmailDomainTaskPop>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -98,6 +101,7 @@ pub fn create_email_domain_account_delegation(req: CreateEmailDomainAccountDeleg
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "*/*" }
     let op = described(distilled.Operation { name: "OVH.CreateEmailDomainAccountDelegation", method: "Emaildomain/CreateEmailDomainAccountDelegation", system: "ovh-api", attributes: [("url.template", .Str("/email/domain/{domain}/account/{accountName}/delegation")), ("ovh.domain", .Str(req.domain.clone())), ("ovh.account_name", .Str(req.account_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("domain", distilled.to_value(req.domain)), ("accountName", distilled.to_value(req.account_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.text_body(res) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -129,6 +133,7 @@ pub fn create_email_domain_account_filter(req: CreateEmailDomainAccountFilterReq
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "OVH.CreateEmailDomainAccountFilter", method: "Emaildomain/CreateEmailDomainAccountFilter", system: "ovh-api", attributes: [("url.template", .Str("/email/domain/{domain}/account/{accountName}/filter")), ("ovh.domain", .Str(req.domain.clone())), ("ovh.account_name", .Str(req.account_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("domain", distilled.to_value(req.domain)), ("accountName", distilled.to_value(req.account_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<EmailDomainTaskFilter>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -155,6 +160,7 @@ pub fn create_email_domain_account_filter_change_activity(req: CreateEmailDomain
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "OVH.CreateEmailDomainAccountFilterChangeActivity", method: "Emaildomain/CreateEmailDomainAccountFilterChangeActivity", system: "ovh-api", attributes: [("url.template", .Str("/email/domain/{domain}/account/{accountName}/filter/{name}/changeActivity")), ("ovh.domain", .Str(req.domain.clone())), ("ovh.account_name", .Str(req.account_name.clone())), ("ovh.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("domain", distilled.to_value(req.domain)), ("accountName", distilled.to_value(req.account_name)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<EmailDomainTaskFilter>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -181,6 +187,7 @@ pub fn create_email_domain_account_filter_change_priority(req: CreateEmailDomain
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "OVH.CreateEmailDomainAccountFilterChangePriority", method: "Emaildomain/CreateEmailDomainAccountFilterChangePriority", system: "ovh-api", attributes: [("url.template", .Str("/email/domain/{domain}/account/{accountName}/filter/{name}/changePriority")), ("ovh.domain", .Str(req.domain.clone())), ("ovh.account_name", .Str(req.account_name.clone())), ("ovh.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("domain", distilled.to_value(req.domain)), ("accountName", distilled.to_value(req.account_name)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<EmailDomainTaskFilter>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -209,6 +216,7 @@ pub fn create_email_domain_account_filter_rule(req: CreateEmailDomainAccountFilt
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "OVH.CreateEmailDomainAccountFilterRule", method: "Emaildomain/CreateEmailDomainAccountFilterRule", system: "ovh-api", attributes: [("url.template", .Str("/email/domain/{domain}/account/{accountName}/filter/{name}/rule")), ("ovh.domain", .Str(req.domain.clone())), ("ovh.account_name", .Str(req.account_name.clone())), ("ovh.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("domain", distilled.to_value(req.domain)), ("accountName", distilled.to_value(req.account_name)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<EmailDomainTaskFilter>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -231,6 +239,7 @@ pub fn create_email_domain_acl(req: CreateEmailDomainAclRequest) -> EmailDomainA
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "OVH.CreateEmailDomainAcl", method: "Emaildomain/CreateEmailDomainAcl", system: "ovh-api", attributes: [("url.template", .Str("/email/domain/{domain}/acl")), ("ovh.domain", .Str(req.domain.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("domain", distilled.to_value(req.domain))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<EmailDomainAcl>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -255,6 +264,7 @@ pub fn create_email_domain_change_contact(req: CreateEmailDomainChangeContactReq
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "OVH.CreateEmailDomainChangeContact", method: "Emaildomain/CreateEmailDomainChangeContact", system: "ovh-api", attributes: [("url.template", .Str("/email/domain/{domain}/changeContact")), ("ovh.domain", .Str(req.domain.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("domain", distilled.to_value(req.domain))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<Vec<i64>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -279,6 +289,7 @@ pub fn create_email_domain_change_dns_mx_filter(req: CreateEmailDomainChangeDnsM
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "OVH.CreateEmailDomainChangeDnsMXFilter", method: "Emaildomain/CreateEmailDomainChangeDnsMXFilter", system: "ovh-api", attributes: [("url.template", .Str("/email/domain/{domain}/changeDnsMXFilter")), ("ovh.domain", .Str(req.domain.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("domain", distilled.to_value(req.domain))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -301,6 +312,7 @@ pub fn create_email_domain_delegated_account_change_password(req: CreateEmailDom
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "OVH.CreateEmailDomainDelegatedAccountChangePassword", method: "Emaildomain/CreateEmailDomainDelegatedAccountChangePassword", system: "ovh-api", attributes: [("url.template", .Str("/email/domain/delegatedAccount/{email}/changePassword")), ("ovh.email", .Str(req.email.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("email", distilled.to_value(req.email))], ["password"], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<EmailDomainTaskPop>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -330,6 +342,7 @@ pub fn create_email_domain_delegated_account_filter(req: CreateEmailDomainDelega
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "OVH.CreateEmailDomainDelegatedAccountFilter", method: "Emaildomain/CreateEmailDomainDelegatedAccountFilter", system: "ovh-api", attributes: [("url.template", .Str("/email/domain/delegatedAccount/{email}/filter")), ("ovh.email", .Str(req.email.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("email", distilled.to_value(req.email))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<EmailDomainTaskFilter>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -354,6 +367,7 @@ pub fn create_email_domain_delegated_account_filter_change_activity(req: CreateE
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "OVH.CreateEmailDomainDelegatedAccountFilterChangeActivity", method: "Emaildomain/CreateEmailDomainDelegatedAccountFilterChangeActivity", system: "ovh-api", attributes: [("url.template", .Str("/email/domain/delegatedAccount/{email}/filter/{name}/changeActivity")), ("ovh.email", .Str(req.email.clone())), ("ovh.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("email", distilled.to_value(req.email)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<EmailDomainTaskFilter>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -378,6 +392,7 @@ pub fn create_email_domain_delegated_account_filter_change_priority(req: CreateE
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "OVH.CreateEmailDomainDelegatedAccountFilterChangePriority", method: "Emaildomain/CreateEmailDomainDelegatedAccountFilterChangePriority", system: "ovh-api", attributes: [("url.template", .Str("/email/domain/delegatedAccount/{email}/filter/{name}/changePriority")), ("ovh.email", .Str(req.email.clone())), ("ovh.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("email", distilled.to_value(req.email)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<EmailDomainTaskFilter>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -404,6 +419,7 @@ pub fn create_email_domain_delegated_account_filter_rule(req: CreateEmailDomainD
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "OVH.CreateEmailDomainDelegatedAccountFilterRule", method: "Emaildomain/CreateEmailDomainDelegatedAccountFilterRule", system: "ovh-api", attributes: [("url.template", .Str("/email/domain/delegatedAccount/{email}/filter/{name}/rule")), ("ovh.email", .Str(req.email.clone())), ("ovh.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("email", distilled.to_value(req.email)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<EmailDomainTaskFilter>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -430,6 +446,7 @@ pub fn create_email_domain_delegated_account_responder(req: CreateEmailDomainDel
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "OVH.CreateEmailDomainDelegatedAccountResponder", method: "Emaildomain/CreateEmailDomainDelegatedAccountResponder", system: "ovh-api", attributes: [("url.template", .Str("/email/domain/delegatedAccount/{email}/responder")), ("ovh.email", .Str(req.email.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("email", distilled.to_value(req.email))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<EmailDomainTaskSpecialAccount>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -446,6 +463,7 @@ pub fn create_email_domain_delegated_account_usage(req: CreateEmailDomainDelegat
     target.push("/usage")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "OVH.CreateEmailDomainDelegatedAccountUsage", method: "Emaildomain/CreateEmailDomainDelegatedAccountUsage", system: "ovh-api", attributes: [("url.template", .Str("/email/domain/delegatedAccount/{email}/usage")), ("ovh.email", .Str(req.email.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("email", distilled.to_value(req.email))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<DomainDomainUsageAccountStruct>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -472,6 +490,7 @@ pub fn create_email_domain_mailing_list(req: CreateEmailDomainMailingListRequest
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "OVH.CreateEmailDomainMailingList", method: "Emaildomain/CreateEmailDomainMailingList", system: "ovh-api", attributes: [("url.template", .Str("/email/domain/{domain}/mailingList")), ("ovh.domain", .Str(req.domain.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("domain", distilled.to_value(req.domain))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<EmailDomainTaskMl>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -496,6 +515,7 @@ pub fn create_email_domain_mailing_list_change_option(req: CreateEmailDomainMail
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "OVH.CreateEmailDomainMailingListChangeOption", method: "Emaildomain/CreateEmailDomainMailingListChangeOption", system: "ovh-api", attributes: [("url.template", .Str("/email/domain/{domain}/mailingList/{name}/changeOptions")), ("ovh.domain", .Str(req.domain.clone())), ("ovh.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("domain", distilled.to_value(req.domain)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<EmailDomainTaskMl>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -520,6 +540,7 @@ pub fn create_email_domain_mailing_list_moderator(req: CreateEmailDomainMailingL
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "OVH.CreateEmailDomainMailingListModerator", method: "Emaildomain/CreateEmailDomainMailingListModerator", system: "ovh-api", attributes: [("url.template", .Str("/email/domain/{domain}/mailingList/{name}/moderator")), ("ovh.domain", .Str(req.domain.clone())), ("ovh.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("domain", distilled.to_value(req.domain)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<EmailDomainTaskMl>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -544,6 +565,7 @@ pub fn create_email_domain_mailing_list_subscriber(req: CreateEmailDomainMailing
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "OVH.CreateEmailDomainMailingListSubscriber", method: "Emaildomain/CreateEmailDomainMailingListSubscriber", system: "ovh-api", attributes: [("url.template", .Str("/email/domain/{domain}/mailingList/{name}/subscriber")), ("ovh.domain", .Str(req.domain.clone())), ("ovh.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("domain", distilled.to_value(req.domain)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<EmailDomainTaskMl>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -568,6 +590,7 @@ pub fn create_email_domain_redirection(req: CreateEmailDomainRedirectionRequest)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "OVH.CreateEmailDomainRedirection", method: "Emaildomain/CreateEmailDomainRedirection", system: "ovh-api", attributes: [("url.template", .Str("/email/domain/{domain}/redirection")), ("ovh.domain", .Str(req.domain.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("domain", distilled.to_value(req.domain))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<EmailDomainTaskSpecialAccount>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -592,6 +615,7 @@ pub fn create_email_domain_redirection_change_redirection(req: CreateEmailDomain
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "OVH.CreateEmailDomainRedirectionChangeRedirection", method: "Emaildomain/CreateEmailDomainRedirectionChangeRedirection", system: "ovh-api", attributes: [("url.template", .Str("/email/domain/{domain}/redirection/{id}/changeRedirection")), ("ovh.domain", .Str(req.domain.clone())), ("ovh.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("domain", distilled.to_value(req.domain)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<EmailDomainTaskSpecialAccount>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -619,6 +643,7 @@ pub fn create_email_domain_responder(req: CreateEmailDomainResponderRequest) -> 
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "OVH.CreateEmailDomainResponder", method: "Emaildomain/CreateEmailDomainResponder", system: "ovh-api", attributes: [("url.template", .Str("/email/domain/{domain}/responder")), ("ovh.domain", .Str(req.domain.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("domain", distilled.to_value(req.domain))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<EmailDomainTaskSpecialAccount>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -636,6 +661,7 @@ pub fn delete_email_domain_account(req: DeleteEmailDomainAccountRequest) -> Emai
     distilled.push_label(mut target, "accountName", req.account_name)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "OVH.DeleteEmailDomainAccount", method: "Emaildomain/DeleteEmailDomainAccount", system: "ovh-api", attributes: [("url.template", .Str("/email/domain/{domain}/account/{accountName}")), ("ovh.domain", .Str(req.domain.clone())), ("ovh.account_name", .Str(req.account_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("domain", distilled.to_value(req.domain)), ("accountName", distilled.to_value(req.account_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<EmailDomainTaskPop>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -655,6 +681,7 @@ pub fn delete_email_domain_account_delegation(req: DeleteEmailDomainAccountDeleg
     distilled.push_label(mut target, "accountId", req.account_id)?
     let call = distilled.Call { method: http.Method.Delete, target, accept: "*/*" }
     let op = described(distilled.Operation { name: "OVH.DeleteEmailDomainAccountDelegation", method: "Emaildomain/DeleteEmailDomainAccountDelegation", system: "ovh-api", attributes: [("url.template", .Str("/email/domain/{domain}/account/{accountName}/delegation/{accountId}")), ("ovh.domain", .Str(req.domain.clone())), ("ovh.account_name", .Str(req.account_name.clone())), ("ovh.account_id", .Str(req.account_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("domain", distilled.to_value(req.domain)), ("accountName", distilled.to_value(req.account_name)), ("accountId", distilled.to_value(req.account_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.text_body(res) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -674,6 +701,7 @@ pub fn delete_email_domain_account_filter(req: DeleteEmailDomainAccountFilterReq
     distilled.push_label(mut target, "name", req.name)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "OVH.DeleteEmailDomainAccountFilter", method: "Emaildomain/DeleteEmailDomainAccountFilter", system: "ovh-api", attributes: [("url.template", .Str("/email/domain/{domain}/account/{accountName}/filter/{name}")), ("ovh.domain", .Str(req.domain.clone())), ("ovh.account_name", .Str(req.account_name.clone())), ("ovh.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("domain", distilled.to_value(req.domain)), ("accountName", distilled.to_value(req.account_name)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<Vec<EmailDomainTaskFilter>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -697,6 +725,7 @@ pub fn delete_email_domain_account_filter_rule(req: DeleteEmailDomainAccountFilt
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/email/domain/{domain}/account/{accountName}/filter/{name}/rule/{id}")), ("ovh.domain", .Str(req.domain.clone())), ("ovh.account_name", .Str(req.account_name.clone())), ("ovh.name", .Str(req.name.clone()))]
     distilled.set_fact(mut facts, "ovh.id", .Int(req.id))
     let op = described(distilled.Operation { name: "OVH.DeleteEmailDomainAccountFilterRule", method: "Emaildomain/DeleteEmailDomainAccountFilterRule", system: "ovh-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("domain", distilled.to_value(req.domain)), ("accountName", distilled.to_value(req.account_name)), ("name", distilled.to_value(req.name)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<Vec<EmailDomainTaskFilter>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -714,6 +743,7 @@ pub fn delete_email_domain_acl(req: DeleteEmailDomainAclRequest) -> ()
     distilled.push_label(mut target, "accountId", req.account_id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "OVH.DeleteEmailDomainAcl", method: "Emaildomain/DeleteEmailDomainAcl", system: "ovh-api", attributes: [("url.template", .Str("/email/domain/{domain}/acl/{accountId}")), ("ovh.domain", .Str(req.domain.clone())), ("ovh.account_id", .Str(req.account_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("domain", distilled.to_value(req.domain)), ("accountId", distilled.to_value(req.account_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -731,6 +761,7 @@ pub fn delete_email_domain_delegated_account_filter(req: DeleteEmailDomainDelega
     distilled.push_label(mut target, "name", req.name)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "OVH.DeleteEmailDomainDelegatedAccountFilter", method: "Emaildomain/DeleteEmailDomainDelegatedAccountFilter", system: "ovh-api", attributes: [("url.template", .Str("/email/domain/delegatedAccount/{email}/filter/{name}")), ("ovh.email", .Str(req.email.clone())), ("ovh.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("email", distilled.to_value(req.email)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<Vec<EmailDomainTaskFilter>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -752,6 +783,7 @@ pub fn delete_email_domain_delegated_account_filter_rule(req: DeleteEmailDomainD
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/email/domain/delegatedAccount/{email}/filter/{name}/rule/{id}")), ("ovh.email", .Str(req.email.clone())), ("ovh.name", .Str(req.name.clone()))]
     distilled.set_fact(mut facts, "ovh.id", .Int(req.id))
     let op = described(distilled.Operation { name: "OVH.DeleteEmailDomainDelegatedAccountFilterRule", method: "Emaildomain/DeleteEmailDomainDelegatedAccountFilterRule", system: "ovh-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("email", distilled.to_value(req.email)), ("name", distilled.to_value(req.name)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<Vec<EmailDomainTaskFilter>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -768,6 +800,7 @@ pub fn delete_email_domain_delegated_account_responder(req: DeleteEmailDomainDel
     target.push("/responder")
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "OVH.DeleteEmailDomainDelegatedAccountResponder", method: "Emaildomain/DeleteEmailDomainDelegatedAccountResponder", system: "ovh-api", attributes: [("url.template", .Str("/email/domain/delegatedAccount/{email}/responder")), ("ovh.email", .Str(req.email.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("email", distilled.to_value(req.email))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<EmailDomainTaskSpecialAccount>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -785,6 +818,7 @@ pub fn delete_email_domain_mailing_list(req: DeleteEmailDomainMailingListRequest
     distilled.push_label(mut target, "name", req.name)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "OVH.DeleteEmailDomainMailingList", method: "Emaildomain/DeleteEmailDomainMailingList", system: "ovh-api", attributes: [("url.template", .Str("/email/domain/{domain}/mailingList/{name}")), ("ovh.domain", .Str(req.domain.clone())), ("ovh.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("domain", distilled.to_value(req.domain)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<EmailDomainTaskMl>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -804,6 +838,7 @@ pub fn delete_email_domain_mailing_list_moderator(req: DeleteEmailDomainMailingL
     distilled.push_label(mut target, "email", req.email)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "OVH.DeleteEmailDomainMailingListModerator", method: "Emaildomain/DeleteEmailDomainMailingListModerator", system: "ovh-api", attributes: [("url.template", .Str("/email/domain/{domain}/mailingList/{name}/moderator/{email}")), ("ovh.domain", .Str(req.domain.clone())), ("ovh.name", .Str(req.name.clone())), ("ovh.email", .Str(req.email.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("domain", distilled.to_value(req.domain)), ("name", distilled.to_value(req.name)), ("email", distilled.to_value(req.email))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<EmailDomainTaskMl>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -823,6 +858,7 @@ pub fn delete_email_domain_mailing_list_subscriber(req: DeleteEmailDomainMailing
     distilled.push_label(mut target, "email", req.email)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "OVH.DeleteEmailDomainMailingListSubscriber", method: "Emaildomain/DeleteEmailDomainMailingListSubscriber", system: "ovh-api", attributes: [("url.template", .Str("/email/domain/{domain}/mailingList/{name}/subscriber/{email}")), ("ovh.domain", .Str(req.domain.clone())), ("ovh.name", .Str(req.name.clone())), ("ovh.email", .Str(req.email.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("domain", distilled.to_value(req.domain)), ("name", distilled.to_value(req.name)), ("email", distilled.to_value(req.email))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<EmailDomainTaskMl>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -840,6 +876,7 @@ pub fn delete_email_domain_redirection(req: DeleteEmailDomainRedirectionRequest)
     distilled.push_label(mut target, "id", req.id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "OVH.DeleteEmailDomainRedirection", method: "Emaildomain/DeleteEmailDomainRedirection", system: "ovh-api", attributes: [("url.template", .Str("/email/domain/{domain}/redirection/{id}")), ("ovh.domain", .Str(req.domain.clone())), ("ovh.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("domain", distilled.to_value(req.domain)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<EmailDomainTaskSpecialAccount>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -857,6 +894,7 @@ pub fn delete_email_domain_responder(req: DeleteEmailDomainResponderRequest) -> 
     distilled.push_label(mut target, "account", req.account)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "OVH.DeleteEmailDomainResponder", method: "Emaildomain/DeleteEmailDomainResponder", system: "ovh-api", attributes: [("url.template", .Str("/email/domain/{domain}/responder/{account}")), ("ovh.domain", .Str(req.domain.clone())), ("ovh.account", .Str(req.account.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("domain", distilled.to_value(req.domain)), ("account", distilled.to_value(req.account))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<EmailDomainTaskSpecialAccount>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -872,6 +910,7 @@ pub fn get_email_domain(req: GetEmailDomainRequest) -> EmailDomainDomainServiceW
     distilled.push_label(mut target, "domain", req.domain)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "OVH.GetEmailDomain", method: "Emaildomain/GetEmailDomain", system: "ovh-api", attributes: [("url.template", .Str("/email/domain/{domain}")), ("ovh.domain", .Str(req.domain.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("domain", distilled.to_value(req.domain))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<EmailDomainDomainServiceWithIAM>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -889,6 +928,7 @@ pub fn get_email_domain_account(req: GetEmailDomainAccountRequest) -> EmailDomai
     distilled.push_label(mut target, "accountName", req.account_name)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "OVH.GetEmailDomainAccount", method: "Emaildomain/GetEmailDomainAccount", system: "ovh-api", attributes: [("url.template", .Str("/email/domain/{domain}/account/{accountName}")), ("ovh.domain", .Str(req.domain.clone())), ("ovh.account_name", .Str(req.account_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("domain", distilled.to_value(req.domain)), ("accountName", distilled.to_value(req.account_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<EmailDomainAccount>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -908,6 +948,7 @@ pub fn get_email_domain_account_delegation(req: GetEmailDomainAccountDelegationR
     distilled.push_label(mut target, "accountId", req.account_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "OVH.GetEmailDomainAccountDelegation", method: "Emaildomain/GetEmailDomainAccountDelegation", system: "ovh-api", attributes: [("url.template", .Str("/email/domain/{domain}/account/{accountName}/delegation/{accountId}")), ("ovh.domain", .Str(req.domain.clone())), ("ovh.account_name", .Str(req.account_name.clone())), ("ovh.account_id", .Str(req.account_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("domain", distilled.to_value(req.domain)), ("accountName", distilled.to_value(req.account_name)), ("accountId", distilled.to_value(req.account_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<EmailDomainDelegation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -927,6 +968,7 @@ pub fn get_email_domain_account_filter(req: GetEmailDomainAccountFilterRequest) 
     distilled.push_label(mut target, "name", req.name)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "OVH.GetEmailDomainAccountFilter", method: "Emaildomain/GetEmailDomainAccountFilter", system: "ovh-api", attributes: [("url.template", .Str("/email/domain/{domain}/account/{accountName}/filter/{name}")), ("ovh.domain", .Str(req.domain.clone())), ("ovh.account_name", .Str(req.account_name.clone())), ("ovh.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("domain", distilled.to_value(req.domain)), ("accountName", distilled.to_value(req.account_name)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<EmailDomainFilter>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -950,6 +992,7 @@ pub fn get_email_domain_account_filter_rule(req: GetEmailDomainAccountFilterRule
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/email/domain/{domain}/account/{accountName}/filter/{name}/rule/{id}")), ("ovh.domain", .Str(req.domain.clone())), ("ovh.account_name", .Str(req.account_name.clone())), ("ovh.name", .Str(req.name.clone()))]
     distilled.set_fact(mut facts, "ovh.id", .Int(req.id))
     let op = described(distilled.Operation { name: "OVH.GetEmailDomainAccountFilterRule", method: "Emaildomain/GetEmailDomainAccountFilterRule", system: "ovh-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("domain", distilled.to_value(req.domain)), ("accountName", distilled.to_value(req.account_name)), ("name", distilled.to_value(req.name)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<EmailDomainRule>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -969,6 +1012,7 @@ pub fn get_email_domain_account_migrate(req: GetEmailDomainAccountMigrateRequest
     distilled.push_label(mut target, "destinationServiceName", req.destination_service_name)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "OVH.GetEmailDomainAccountMigrate", method: "Emaildomain/GetEmailDomainAccountMigrate", system: "ovh-api", attributes: [("url.template", .Str("/email/domain/{domain}/account/{accountName}/migrate/{destinationServiceName}")), ("ovh.domain", .Str(req.domain.clone())), ("ovh.account_name", .Str(req.account_name.clone())), ("ovh.destination_service_name", .Str(req.destination_service_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("domain", distilled.to_value(req.domain)), ("accountName", distilled.to_value(req.account_name)), ("destinationServiceName", distilled.to_value(req.destination_service_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<EmailDomainMigrationService>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -990,6 +1034,7 @@ pub fn get_email_domain_account_migrate_destination_email_address(req: GetEmailD
     distilled.push_label(mut target, "destinationEmailAddress", req.destination_email_address)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "OVH.GetEmailDomainAccountMigrateDestinationEmailAddress", method: "Emaildomain/GetEmailDomainAccountMigrateDestinationEmailAddress", system: "ovh-api", attributes: [("url.template", .Str("/email/domain/{domain}/account/{accountName}/migrate/{destinationServiceName}/destinationEmailAddress/{destinationEmailAddress}")), ("ovh.domain", .Str(req.domain.clone())), ("ovh.account_name", .Str(req.account_name.clone())), ("ovh.destination_service_name", .Str(req.destination_service_name.clone())), ("ovh.destination_email_address", .Str(req.destination_email_address.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("domain", distilled.to_value(req.domain)), ("accountName", distilled.to_value(req.account_name)), ("destinationServiceName", distilled.to_value(req.destination_service_name)), ("destinationEmailAddress", distilled.to_value(req.destination_email_address))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<EmailDomainMigrationAccount>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -1008,6 +1053,7 @@ pub fn get_email_domain_account_usage(req: GetEmailDomainAccountUsageRequest) ->
     target.push("/usage")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "OVH.GetEmailDomainAccountUsage", method: "Emaildomain/GetEmailDomainAccountUsage", system: "ovh-api", attributes: [("url.template", .Str("/email/domain/{domain}/account/{accountName}/usage")), ("ovh.domain", .Str(req.domain.clone())), ("ovh.account_name", .Str(req.account_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("domain", distilled.to_value(req.domain)), ("accountName", distilled.to_value(req.account_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<DomainDomainUsageAccountStruct>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -1025,6 +1071,7 @@ pub fn get_email_domain_acl(req: GetEmailDomainAclRequest) -> EmailDomainAcl
     distilled.push_label(mut target, "accountId", req.account_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "OVH.GetEmailDomainAcl", method: "Emaildomain/GetEmailDomainAcl", system: "ovh-api", attributes: [("url.template", .Str("/email/domain/{domain}/acl/{accountId}")), ("ovh.domain", .Str(req.domain.clone())), ("ovh.account_id", .Str(req.account_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("domain", distilled.to_value(req.domain)), ("accountId", distilled.to_value(req.account_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<EmailDomainAcl>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -1040,6 +1087,7 @@ pub fn get_email_domain_delegated_account(req: GetEmailDomainDelegatedAccountReq
     distilled.push_label(mut target, "email", req.email)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "OVH.GetEmailDomainDelegatedAccount", method: "Emaildomain/GetEmailDomainDelegatedAccount", system: "ovh-api", attributes: [("url.template", .Str("/email/domain/delegatedAccount/{email}")), ("ovh.email", .Str(req.email.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("email", distilled.to_value(req.email))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<EmailDomainAccountDelegated>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -1057,6 +1105,7 @@ pub fn get_email_domain_delegated_account_filter(req: GetEmailDomainDelegatedAcc
     distilled.push_label(mut target, "name", req.name)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "OVH.GetEmailDomainDelegatedAccountFilter", method: "Emaildomain/GetEmailDomainDelegatedAccountFilter", system: "ovh-api", attributes: [("url.template", .Str("/email/domain/delegatedAccount/{email}/filter/{name}")), ("ovh.email", .Str(req.email.clone())), ("ovh.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("email", distilled.to_value(req.email)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<EmailDomainFilter>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -1078,6 +1127,7 @@ pub fn get_email_domain_delegated_account_filter_rule(req: GetEmailDomainDelegat
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/email/domain/delegatedAccount/{email}/filter/{name}/rule/{id}")), ("ovh.email", .Str(req.email.clone())), ("ovh.name", .Str(req.name.clone()))]
     distilled.set_fact(mut facts, "ovh.id", .Int(req.id))
     let op = described(distilled.Operation { name: "OVH.GetEmailDomainDelegatedAccountFilterRule", method: "Emaildomain/GetEmailDomainDelegatedAccountFilterRule", system: "ovh-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("email", distilled.to_value(req.email)), ("name", distilled.to_value(req.name)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<EmailDomainRule>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -1094,6 +1144,7 @@ pub fn get_email_domain_delegated_account_responder(req: GetEmailDomainDelegated
     target.push("/responder")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "OVH.GetEmailDomainDelegatedAccountResponder", method: "Emaildomain/GetEmailDomainDelegatedAccountResponder", system: "ovh-api", attributes: [("url.template", .Str("/email/domain/delegatedAccount/{email}/responder")), ("ovh.email", .Str(req.email.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("email", distilled.to_value(req.email))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<EmailDomainResponderAccount>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -1113,6 +1164,7 @@ pub fn get_email_domain_dns_mx_filter(req: GetEmailDomainDnsMXFilterRequest) -> 
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "OVH.GetEmailDomainDnsMXFilter", method: "Emaildomain/GetEmailDomainDnsMXFilter", system: "ovh-api", attributes: [("url.template", .Str("/email/domain/{domain}/dnsMXFilter")), ("ovh.domain", .Str(req.domain.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("domain", distilled.to_value(req.domain)), ("subDomain", distilled.told(req.sub_domain))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<DomainDomainMXFilterEnum>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -1130,6 +1182,7 @@ pub fn get_email_domain_mailing_list(req: GetEmailDomainMailingListRequest) -> E
     distilled.push_label(mut target, "name", req.name)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "OVH.GetEmailDomainMailingList", method: "Emaildomain/GetEmailDomainMailingList", system: "ovh-api", attributes: [("url.template", .Str("/email/domain/{domain}/mailingList/{name}")), ("ovh.domain", .Str(req.domain.clone())), ("ovh.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("domain", distilled.to_value(req.domain)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<EmailDomainMailingList>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -1145,6 +1198,7 @@ pub fn get_email_domain_mailing_list_limits(req: GetEmailDomainMailingListLimits
     distilled.push_query(mut target, "moderatorMessage", "${req.moderator_message}")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "OVH.GetEmailDomainMailingListLimits", method: "Emaildomain/GetEmailDomainMailingListLimits", system: "ovh-api", attributes: [("url.template", .Str("/email/domain/mailingListLimits"))] })
+    if distilled.Telemetry.verbose() { op.tell([("moderatorMessage", distilled.to_value(req.moderator_message))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<DomainDomainMlLimits>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -1164,6 +1218,7 @@ pub fn get_email_domain_mailing_list_moderator(req: GetEmailDomainMailingListMod
     distilled.push_label(mut target, "email", req.email)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "OVH.GetEmailDomainMailingListModerator", method: "Emaildomain/GetEmailDomainMailingListModerator", system: "ovh-api", attributes: [("url.template", .Str("/email/domain/{domain}/mailingList/{name}/moderator/{email}")), ("ovh.domain", .Str(req.domain.clone())), ("ovh.name", .Str(req.name.clone())), ("ovh.email", .Str(req.email.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("domain", distilled.to_value(req.domain)), ("name", distilled.to_value(req.name)), ("email", distilled.to_value(req.email))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<EmailDomainModerator>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -1183,6 +1238,7 @@ pub fn get_email_domain_mailing_list_subscriber(req: GetEmailDomainMailingListSu
     distilled.push_label(mut target, "email", req.email)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "OVH.GetEmailDomainMailingListSubscriber", method: "Emaildomain/GetEmailDomainMailingListSubscriber", system: "ovh-api", attributes: [("url.template", .Str("/email/domain/{domain}/mailingList/{name}/subscriber/{email}")), ("ovh.domain", .Str(req.domain.clone())), ("ovh.name", .Str(req.name.clone())), ("ovh.email", .Str(req.email.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("domain", distilled.to_value(req.domain)), ("name", distilled.to_value(req.name)), ("email", distilled.to_value(req.email))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<EmailDomainSubscriber>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -1199,6 +1255,7 @@ pub fn get_email_domain_quota(req: GetEmailDomainQuotaRequest) -> DomainDomainQu
     target.push("/quota")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "OVH.GetEmailDomainQuota", method: "Emaildomain/GetEmailDomainQuota", system: "ovh-api", attributes: [("url.template", .Str("/email/domain/{domain}/quota")), ("ovh.domain", .Str(req.domain.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("domain", distilled.to_value(req.domain))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<DomainDomainQuota>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -1216,6 +1273,7 @@ pub fn get_email_domain_redirection(req: GetEmailDomainRedirectionRequest) -> Em
     distilled.push_label(mut target, "id", req.id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "OVH.GetEmailDomainRedirection", method: "Emaildomain/GetEmailDomainRedirection", system: "ovh-api", attributes: [("url.template", .Str("/email/domain/{domain}/redirection/{id}")), ("ovh.domain", .Str(req.domain.clone())), ("ovh.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("domain", distilled.to_value(req.domain)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<EmailDomainRedirectionGlobal>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -1233,6 +1291,7 @@ pub fn get_email_domain_responder(req: GetEmailDomainResponderRequest) -> EmailD
     distilled.push_label(mut target, "account", req.account)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "OVH.GetEmailDomainResponder", method: "Emaildomain/GetEmailDomainResponder", system: "ovh-api", attributes: [("url.template", .Str("/email/domain/{domain}/responder/{account}")), ("ovh.domain", .Str(req.domain.clone())), ("ovh.account", .Str(req.account.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("domain", distilled.to_value(req.domain)), ("account", distilled.to_value(req.account))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<EmailDomainResponder>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -1249,6 +1308,7 @@ pub fn get_email_domain_service_infos(req: GetEmailDomainServiceInfosRequest) ->
     target.push("/serviceInfos")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "OVH.GetEmailDomainServiceInfos", method: "Emaildomain/GetEmailDomainServiceInfos", system: "ovh-api", attributes: [("url.template", .Str("/email/domain/{domain}/serviceInfos")), ("ovh.domain", .Str(req.domain.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("domain", distilled.to_value(req.domain))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<ServicesService>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -1265,6 +1325,7 @@ pub fn get_email_domain_summary(req: GetEmailDomainSummaryRequest) -> DomainDoma
     target.push("/summary")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "OVH.GetEmailDomainSummary", method: "Emaildomain/GetEmailDomainSummary", system: "ovh-api", attributes: [("url.template", .Str("/email/domain/{domain}/summary")), ("ovh.domain", .Str(req.domain.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("domain", distilled.to_value(req.domain))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<DomainDomainSummary>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -1284,6 +1345,7 @@ pub fn get_email_domain_task_account(req: GetEmailDomainTaskAccountRequest) -> E
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/email/domain/{domain}/task/account/{id}")), ("ovh.domain", .Str(req.domain.clone()))]
     distilled.set_fact(mut facts, "ovh.id", .Int(req.id))
     let op = described(distilled.Operation { name: "OVH.GetEmailDomainTaskAccount", method: "Emaildomain/GetEmailDomainTaskAccount", system: "ovh-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("domain", distilled.to_value(req.domain)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<EmailDomainTaskPop>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -1303,6 +1365,7 @@ pub fn get_email_domain_task_all(req: GetEmailDomainTaskAllRequest) -> EmailDoma
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/email/domain/{domain}/task/all/{id}")), ("ovh.domain", .Str(req.domain.clone()))]
     distilled.set_fact(mut facts, "ovh.id", .Int(req.id))
     let op = described(distilled.Operation { name: "OVH.GetEmailDomainTaskAll", method: "Emaildomain/GetEmailDomainTaskAll", system: "ovh-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("domain", distilled.to_value(req.domain)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<EmailDomainTask>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -1322,6 +1385,7 @@ pub fn get_email_domain_task_filter(req: GetEmailDomainTaskFilterRequest) -> Ema
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/email/domain/{domain}/task/filter/{id}")), ("ovh.domain", .Str(req.domain.clone()))]
     distilled.set_fact(mut facts, "ovh.id", .Int(req.id))
     let op = described(distilled.Operation { name: "OVH.GetEmailDomainTaskFilter", method: "Emaildomain/GetEmailDomainTaskFilter", system: "ovh-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("domain", distilled.to_value(req.domain)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<EmailDomainTaskFilter>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -1341,6 +1405,7 @@ pub fn get_email_domain_task_mailinglist(req: GetEmailDomainTaskMailinglistReque
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/email/domain/{domain}/task/mailinglist/{id}")), ("ovh.domain", .Str(req.domain.clone()))]
     distilled.set_fact(mut facts, "ovh.id", .Int(req.id))
     let op = described(distilled.Operation { name: "OVH.GetEmailDomainTaskMailinglist", method: "Emaildomain/GetEmailDomainTaskMailinglist", system: "ovh-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("domain", distilled.to_value(req.domain)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<EmailDomainTaskMl>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -1358,6 +1423,7 @@ pub fn get_email_domain_task_redirection(req: GetEmailDomainTaskRedirectionReque
     distilled.push_label(mut target, "id", req.id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "OVH.GetEmailDomainTaskRedirection", method: "Emaildomain/GetEmailDomainTaskRedirection", system: "ovh-api", attributes: [("url.template", .Str("/email/domain/{domain}/task/redirection/{id}")), ("ovh.domain", .Str(req.domain.clone())), ("ovh.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("domain", distilled.to_value(req.domain)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<EmailDomainTaskSpecialAccount>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -1377,6 +1443,7 @@ pub fn get_email_domain_task_responder(req: GetEmailDomainTaskResponderRequest) 
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/email/domain/{domain}/task/responder/{id}")), ("ovh.domain", .Str(req.domain.clone()))]
     distilled.set_fact(mut facts, "ovh.id", .Int(req.id))
     let op = described(distilled.Operation { name: "OVH.GetEmailDomainTaskResponder", method: "Emaildomain/GetEmailDomainTaskResponder", system: "ovh-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("domain", distilled.to_value(req.domain)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<EmailDomainTaskSpecialAccount>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -1394,6 +1461,7 @@ pub fn list_email_domain(req: ListEmailDomainRequest) -> Vec<str>
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "OVH.ListEmailDomain", method: "Emaildomain/ListEmailDomain", system: "ovh-api", attributes: [("url.template", .Str("/email/domain"))] })
+    if distilled.Telemetry.verbose() { op.tell([("iamTags", distilled.told(req.iam_tags))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<Vec<str>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -1416,6 +1484,7 @@ pub fn list_email_domain_account(req: ListEmailDomainAccountRequest) -> Vec<str>
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "OVH.ListEmailDomainAccount", method: "Emaildomain/ListEmailDomainAccount", system: "ovh-api", attributes: [("url.template", .Str("/email/domain/{domain}/account")), ("ovh.domain", .Str(req.domain.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("domain", distilled.to_value(req.domain)), ("accountName", distilled.told(req.account_name)), ("description", distilled.told(req.description))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<Vec<str>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -1434,6 +1503,7 @@ pub fn list_email_domain_account_delegation(req: ListEmailDomainAccountDelegatio
     target.push("/delegation")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "OVH.ListEmailDomainAccountDelegation", method: "Emaildomain/ListEmailDomainAccountDelegation", system: "ovh-api", attributes: [("url.template", .Str("/email/domain/{domain}/account/{accountName}/delegation")), ("ovh.domain", .Str(req.domain.clone())), ("ovh.account_name", .Str(req.account_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("domain", distilled.to_value(req.domain)), ("accountName", distilled.to_value(req.account_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<Vec<str>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -1452,6 +1522,7 @@ pub fn list_email_domain_account_filter(req: ListEmailDomainAccountFilterRequest
     target.push("/filter")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "OVH.ListEmailDomainAccountFilter", method: "Emaildomain/ListEmailDomainAccountFilter", system: "ovh-api", attributes: [("url.template", .Str("/email/domain/{domain}/account/{accountName}/filter")), ("ovh.domain", .Str(req.domain.clone())), ("ovh.account_name", .Str(req.account_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("domain", distilled.to_value(req.domain)), ("accountName", distilled.to_value(req.account_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<Vec<str>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -1472,6 +1543,7 @@ pub fn list_email_domain_account_filter_rule(req: ListEmailDomainAccountFilterRu
     target.push("/rule")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "OVH.ListEmailDomainAccountFilterRule", method: "Emaildomain/ListEmailDomainAccountFilterRule", system: "ovh-api", attributes: [("url.template", .Str("/email/domain/{domain}/account/{accountName}/filter/{name}/rule")), ("ovh.domain", .Str(req.domain.clone())), ("ovh.account_name", .Str(req.account_name.clone())), ("ovh.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("domain", distilled.to_value(req.domain)), ("accountName", distilled.to_value(req.account_name)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<Vec<i64>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -1493,6 +1565,7 @@ pub fn list_email_domain_account_migrate(req: ListEmailDomainAccountMigrateReque
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "OVH.ListEmailDomainAccountMigrate", method: "Emaildomain/ListEmailDomainAccountMigrate", system: "ovh-api", attributes: [("url.template", .Str("/email/domain/{domain}/account/{accountName}/migrate")), ("ovh.domain", .Str(req.domain.clone())), ("ovh.account_name", .Str(req.account_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("domain", distilled.to_value(req.domain)), ("accountName", distilled.to_value(req.account_name)), ("type", distilled.told(req.r#type))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<Vec<str>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -1516,6 +1589,7 @@ pub fn list_email_domain_account_migrate_destination_email_address(req: ListEmai
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "OVH.ListEmailDomainAccountMigrateDestinationEmailAddress", method: "Emaildomain/ListEmailDomainAccountMigrateDestinationEmailAddress", system: "ovh-api", attributes: [("url.template", .Str("/email/domain/{domain}/account/{accountName}/migrate/{destinationServiceName}/destinationEmailAddress")), ("ovh.domain", .Str(req.domain.clone())), ("ovh.account_name", .Str(req.account_name.clone())), ("ovh.destination_service_name", .Str(req.destination_service_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("domain", distilled.to_value(req.domain)), ("accountName", distilled.to_value(req.account_name)), ("destinationServiceName", distilled.to_value(req.destination_service_name)), ("quota", distilled.told(req.quota))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<Vec<str>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -1538,6 +1612,7 @@ pub fn list_email_domain_account_migrate_destination_email_address_check_migrate
     target.push("/checkMigrate")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "OVH.ListEmailDomainAccountMigrateDestinationEmailAddressCheckMigrate", method: "Emaildomain/ListEmailDomainAccountMigrateDestinationEmailAddressCheckMigrate", system: "ovh-api", attributes: [("url.template", .Str("/email/domain/{domain}/account/{accountName}/migrate/{destinationServiceName}/destinationEmailAddress/{destinationEmailAddress}/checkMigrate")), ("ovh.domain", .Str(req.domain.clone())), ("ovh.account_name", .Str(req.account_name.clone())), ("ovh.destination_service_name", .Str(req.destination_service_name.clone())), ("ovh.destination_email_address", .Str(req.destination_email_address.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("domain", distilled.to_value(req.domain)), ("accountName", distilled.to_value(req.account_name)), ("destinationServiceName", distilled.to_value(req.destination_service_name)), ("destinationEmailAddress", distilled.to_value(req.destination_email_address))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<EmailDomainMigrationCheckStruct>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -1554,6 +1629,7 @@ pub fn list_email_domain_acl(req: ListEmailDomainAclRequest) -> Vec<str>
     target.push("/acl")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "OVH.ListEmailDomainAcl", method: "Emaildomain/ListEmailDomainAcl", system: "ovh-api", attributes: [("url.template", .Str("/email/domain/{domain}/acl")), ("ovh.domain", .Str(req.domain.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("domain", distilled.to_value(req.domain))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<Vec<str>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -1574,6 +1650,7 @@ pub fn list_email_domain_delegated_account(req: ListEmailDomainDelegatedAccountR
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "OVH.ListEmailDomainDelegatedAccount", method: "Emaildomain/ListEmailDomainDelegatedAccount", system: "ovh-api", attributes: [("url.template", .Str("/email/domain/delegatedAccount"))] })
+    if distilled.Telemetry.verbose() { op.tell([("accountName", distilled.told(req.account_name)), ("domain", distilled.told(req.domain))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<Vec<str>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -1590,6 +1667,7 @@ pub fn list_email_domain_delegated_account_filter(req: ListEmailDomainDelegatedA
     target.push("/filter")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "OVH.ListEmailDomainDelegatedAccountFilter", method: "Emaildomain/ListEmailDomainDelegatedAccountFilter", system: "ovh-api", attributes: [("url.template", .Str("/email/domain/delegatedAccount/{email}/filter")), ("ovh.email", .Str(req.email.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("email", distilled.to_value(req.email))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<Vec<str>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -1608,6 +1686,7 @@ pub fn list_email_domain_delegated_account_filter_rule(req: ListEmailDomainDeleg
     target.push("/rule")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "OVH.ListEmailDomainDelegatedAccountFilterRule", method: "Emaildomain/ListEmailDomainDelegatedAccountFilterRule", system: "ovh-api", attributes: [("url.template", .Str("/email/domain/delegatedAccount/{email}/filter/{name}/rule")), ("ovh.email", .Str(req.email.clone())), ("ovh.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("email", distilled.to_value(req.email)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<Vec<i64>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -1624,6 +1703,7 @@ pub fn list_email_domain_dkim(req: ListEmailDomainDkimRequest) -> EmailDomainDki
     target.push("/dkim")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "OVH.ListEmailDomainDkim", method: "Emaildomain/ListEmailDomainDkim", system: "ovh-api", attributes: [("url.template", .Str("/email/domain/{domain}/dkim")), ("ovh.domain", .Str(req.domain.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("domain", distilled.to_value(req.domain))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<EmailDomainDkimSimplified>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -1643,6 +1723,7 @@ pub fn list_email_domain_dns_mx_records(req: ListEmailDomainDnsMXRecordsRequest)
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "OVH.ListEmailDomainDnsMXRecords", method: "Emaildomain/ListEmailDomainDnsMXRecords", system: "ovh-api", attributes: [("url.template", .Str("/email/domain/{domain}/dnsMXRecords")), ("ovh.domain", .Str(req.domain.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("domain", distilled.to_value(req.domain)), ("subDomain", distilled.told(req.sub_domain))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<Vec<str>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -1662,6 +1743,7 @@ pub fn list_email_domain_mailing_list(req: ListEmailDomainMailingListRequest) ->
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "OVH.ListEmailDomainMailingList", method: "Emaildomain/ListEmailDomainMailingList", system: "ovh-api", attributes: [("url.template", .Str("/email/domain/{domain}/mailingList")), ("ovh.domain", .Str(req.domain.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("domain", distilled.to_value(req.domain)), ("name", distilled.told(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<Vec<str>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -1683,6 +1765,7 @@ pub fn list_email_domain_mailing_list_moderator(req: ListEmailDomainMailingListM
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "OVH.ListEmailDomainMailingListModerator", method: "Emaildomain/ListEmailDomainMailingListModerator", system: "ovh-api", attributes: [("url.template", .Str("/email/domain/{domain}/mailingList/{name}/moderator")), ("ovh.domain", .Str(req.domain.clone())), ("ovh.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("domain", distilled.to_value(req.domain)), ("name", distilled.to_value(req.name)), ("email", distilled.told(req.email))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<Vec<str>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -1704,6 +1787,7 @@ pub fn list_email_domain_mailing_list_subscriber(req: ListEmailDomainMailingList
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "OVH.ListEmailDomainMailingListSubscriber", method: "Emaildomain/ListEmailDomainMailingListSubscriber", system: "ovh-api", attributes: [("url.template", .Str("/email/domain/{domain}/mailingList/{name}/subscriber")), ("ovh.domain", .Str(req.domain.clone())), ("ovh.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("domain", distilled.to_value(req.domain)), ("name", distilled.to_value(req.name)), ("email", distilled.told(req.email))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<Vec<str>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -1720,6 +1804,7 @@ pub fn list_email_domain_recommended_dns_records(req: ListEmailDomainRecommended
     target.push("/recommendedDNSRecords")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "OVH.ListEmailDomainRecommendedDNSRecords", method: "Emaildomain/ListEmailDomainRecommendedDNSRecords", system: "ovh-api", attributes: [("url.template", .Str("/email/domain/{domain}/recommendedDNSRecords")), ("ovh.domain", .Str(req.domain.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("domain", distilled.to_value(req.domain))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<Vec<EmailDomainRecord>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -1742,6 +1827,7 @@ pub fn list_email_domain_redirection(req: ListEmailDomainRedirectionRequest) -> 
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "OVH.ListEmailDomainRedirection", method: "Emaildomain/ListEmailDomainRedirection", system: "ovh-api", attributes: [("url.template", .Str("/email/domain/{domain}/redirection")), ("ovh.domain", .Str(req.domain.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("domain", distilled.to_value(req.domain)), ("from", distilled.told(req.r#from)), ("to", distilled.told(req.to))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<Vec<str>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -1761,6 +1847,7 @@ pub fn list_email_domain_responder(req: ListEmailDomainResponderRequest) -> Vec<
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "OVH.ListEmailDomainResponder", method: "Emaildomain/ListEmailDomainResponder", system: "ovh-api", attributes: [("url.template", .Str("/email/domain/{domain}/responder")), ("ovh.domain", .Str(req.domain.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("domain", distilled.to_value(req.domain)), ("account", distilled.told(req.account))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<Vec<str>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -1780,6 +1867,7 @@ pub fn list_email_domain_task_account(req: ListEmailDomainTaskAccountRequest) ->
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "OVH.ListEmailDomainTaskAccount", method: "Emaildomain/ListEmailDomainTaskAccount", system: "ovh-api", attributes: [("url.template", .Str("/email/domain/{domain}/task/account")), ("ovh.domain", .Str(req.domain.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("domain", distilled.to_value(req.domain)), ("name", distilled.told(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<Vec<i64>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -1796,6 +1884,7 @@ pub fn list_email_domain_task_all(req: ListEmailDomainTaskAllRequest) -> Vec<i64
     target.push("/task/all")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "OVH.ListEmailDomainTaskAll", method: "Emaildomain/ListEmailDomainTaskAll", system: "ovh-api", attributes: [("url.template", .Str("/email/domain/{domain}/task/all")), ("ovh.domain", .Str(req.domain.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("domain", distilled.to_value(req.domain))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<Vec<i64>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -1815,6 +1904,7 @@ pub fn list_email_domain_task_filter(req: ListEmailDomainTaskFilterRequest) -> V
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "OVH.ListEmailDomainTaskFilter", method: "Emaildomain/ListEmailDomainTaskFilter", system: "ovh-api", attributes: [("url.template", .Str("/email/domain/{domain}/task/filter")), ("ovh.domain", .Str(req.domain.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("domain", distilled.to_value(req.domain)), ("account", distilled.told(req.account))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<Vec<i64>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -1834,6 +1924,7 @@ pub fn list_email_domain_task_mailinglist(req: ListEmailDomainTaskMailinglistReq
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "OVH.ListEmailDomainTaskMailinglist", method: "Emaildomain/ListEmailDomainTaskMailinglist", system: "ovh-api", attributes: [("url.template", .Str("/email/domain/{domain}/task/mailinglist")), ("ovh.domain", .Str(req.domain.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("domain", distilled.to_value(req.domain)), ("account", distilled.told(req.account))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<Vec<i64>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -1853,6 +1944,7 @@ pub fn list_email_domain_task_redirection(req: ListEmailDomainTaskRedirectionReq
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "OVH.ListEmailDomainTaskRedirection", method: "Emaildomain/ListEmailDomainTaskRedirection", system: "ovh-api", attributes: [("url.template", .Str("/email/domain/{domain}/task/redirection")), ("ovh.domain", .Str(req.domain.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("domain", distilled.to_value(req.domain)), ("account", distilled.told(req.account))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<Vec<str>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -1872,6 +1964,7 @@ pub fn list_email_domain_task_responder(req: ListEmailDomainTaskResponderRequest
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "OVH.ListEmailDomainTaskResponder", method: "Emaildomain/ListEmailDomainTaskResponder", system: "ovh-api", attributes: [("url.template", .Str("/email/domain/{domain}/task/responder")), ("ovh.domain", .Str(req.domain.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("domain", distilled.to_value(req.domain)), ("account", distilled.told(req.account))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<Vec<i64>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -1900,6 +1993,7 @@ pub fn migrate_email_domain_account_migrate_destination_email_address(req: Migra
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "OVH.MigrateEmailDomainAccountMigrateDestinationEmailAddress", method: "Emaildomain/MigrateEmailDomainAccountMigrateDestinationEmailAddress", system: "ovh-api", attributes: [("url.template", .Str("/email/domain/{domain}/account/{accountName}/migrate/{destinationServiceName}/destinationEmailAddress/{destinationEmailAddress}/migrate")), ("ovh.domain", .Str(req.domain.clone())), ("ovh.account_name", .Str(req.account_name.clone())), ("ovh.destination_service_name", .Str(req.destination_service_name.clone())), ("ovh.destination_email_address", .Str(req.destination_email_address.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("domain", distilled.to_value(req.domain)), ("accountName", distilled.to_value(req.account_name)), ("destinationServiceName", distilled.to_value(req.destination_service_name)), ("destinationEmailAddress", distilled.to_value(req.destination_email_address))], ["password"], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<EmailDomainTaskPop>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -1916,6 +2010,7 @@ pub fn migrate_email_domain_delegation_v3to_v6(req: MigrateEmailDomainDelegation
     target.push("/migrateDelegationV3toV6")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "OVH.MigrateEmailDomainDelegationV3toV6", method: "Emaildomain/MigrateEmailDomainDelegationV3toV6", system: "ovh-api", attributes: [("url.template", .Str("/email/domain/{domain}/migrateDelegationV3toV6")), ("ovh.domain", .Str(req.domain.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("domain", distilled.to_value(req.domain))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -1940,6 +2035,7 @@ pub fn put_email_domain_account(req: PutEmailDomainAccountRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "OVH.PutEmailDomainAccount", method: "Emaildomain/PutEmailDomainAccount", system: "ovh-api", attributes: [("url.template", .Str("/email/domain/{domain}/account/{accountName}")), ("ovh.domain", .Str(req.domain.clone())), ("ovh.account_name", .Str(req.account_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("domain", distilled.to_value(req.domain)), ("accountName", distilled.to_value(req.account_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -1962,6 +2058,7 @@ pub fn put_email_domain_delegated_account(req: PutEmailDomainDelegatedAccountReq
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "OVH.PutEmailDomainDelegatedAccount", method: "Emaildomain/PutEmailDomainDelegatedAccount", system: "ovh-api", attributes: [("url.template", .Str("/email/domain/delegatedAccount/{email}")), ("ovh.email", .Str(req.email.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("email", distilled.to_value(req.email))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -1986,6 +2083,7 @@ pub fn put_email_domain_delegated_account_responder(req: PutEmailDomainDelegated
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "OVH.PutEmailDomainDelegatedAccountResponder", method: "Emaildomain/PutEmailDomainDelegatedAccountResponder", system: "ovh-api", attributes: [("url.template", .Str("/email/domain/delegatedAccount/{email}/responder")), ("ovh.email", .Str(req.email.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("email", distilled.to_value(req.email))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -2002,6 +2100,7 @@ pub fn put_email_domain_dkim_disable(req: PutEmailDomainDkimDisableRequest) -> E
     target.push("/dkim/disable")
     let call = distilled.Call { method: http.Method.Put, target }
     let op = described(distilled.Operation { name: "OVH.PutEmailDomainDkimDisable", method: "Emaildomain/PutEmailDomainDkimDisable", system: "ovh-api", attributes: [("url.template", .Str("/email/domain/{domain}/dkim/disable")), ("ovh.domain", .Str(req.domain.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("domain", distilled.to_value(req.domain))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<EmailDomainTask>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -2018,6 +2117,7 @@ pub fn put_email_domain_dkim_enable(req: PutEmailDomainDkimEnableRequest) -> Ema
     target.push("/dkim/enable")
     let call = distilled.Call { method: http.Method.Put, target }
     let op = described(distilled.Operation { name: "OVH.PutEmailDomainDkimEnable", method: "Emaildomain/PutEmailDomainDkimEnable", system: "ovh-api", attributes: [("url.template", .Str("/email/domain/{domain}/dkim/enable")), ("ovh.domain", .Str(req.domain.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("domain", distilled.to_value(req.domain))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<EmailDomainTask>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -2043,6 +2143,7 @@ pub fn put_email_domain_mailing_list(req: PutEmailDomainMailingListRequest) -> (
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "OVH.PutEmailDomainMailingList", method: "Emaildomain/PutEmailDomainMailingList", system: "ovh-api", attributes: [("url.template", .Str("/email/domain/{domain}/mailingList/{name}")), ("ovh.domain", .Str(req.domain.clone())), ("ovh.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("domain", distilled.to_value(req.domain)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -2068,6 +2169,7 @@ pub fn put_email_domain_responder(req: PutEmailDomainResponderRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "OVH.PutEmailDomainResponder", method: "Emaildomain/PutEmailDomainResponder", system: "ovh-api", attributes: [("url.template", .Str("/email/domain/{domain}/responder/{account}")), ("ovh.domain", .Str(req.domain.clone())), ("ovh.account", .Str(req.account.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("domain", distilled.to_value(req.domain)), ("account", distilled.to_value(req.account))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -2090,6 +2192,7 @@ pub fn put_email_domain_service_infos(req: PutEmailDomainServiceInfosRequest) ->
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "OVH.PutEmailDomainServiceInfos", method: "Emaildomain/PutEmailDomainServiceInfos", system: "ovh-api", attributes: [("url.template", .Str("/email/domain/{domain}/serviceInfos")), ("ovh.domain", .Str(req.domain.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("domain", distilled.to_value(req.domain))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -2114,6 +2217,7 @@ pub fn send_email_domain_mailing_list_list_by_email(req: SendEmailDomainMailingL
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "OVH.SendEmailDomainMailingListListByEmail", method: "Emaildomain/SendEmailDomainMailingListListByEmail", system: "ovh-api", attributes: [("url.template", .Str("/email/domain/{domain}/mailingList/{name}/sendListByEmail")), ("ovh.domain", .Str(req.domain.clone())), ("ovh.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("domain", distilled.to_value(req.domain)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<EmailDomainTaskMl>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -2130,6 +2234,7 @@ pub fn terminate_email_domain(req: TerminateEmailDomainRequest) -> str
     target.push("/terminate")
     let call = distilled.Call { method: http.Method.Post, target, accept: "*/*" }
     let op = described(distilled.Operation { name: "OVH.TerminateEmailDomain", method: "Emaildomain/TerminateEmailDomain", system: "ovh-api", attributes: [("url.template", .Str("/email/domain/{domain}/terminate")), ("ovh.domain", .Str(req.domain.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("domain", distilled.to_value(req.domain))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.text_body(res) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -2148,6 +2253,7 @@ pub fn update_email_domain_account_usage(req: UpdateEmailDomainAccountUsageReque
     target.push("/updateUsage")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "OVH.UpdateEmailDomainAccountUsage", method: "Emaildomain/UpdateEmailDomainAccountUsage", system: "ovh-api", attributes: [("url.template", .Str("/email/domain/{domain}/account/{accountName}/updateUsage")), ("ovh.domain", .Str(req.domain.clone())), ("ovh.account_name", .Str(req.account_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("domain", distilled.to_value(req.domain)), ("accountName", distilled.to_value(req.account_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -2164,6 +2270,7 @@ pub fn update_email_domain_delegated_account_usage(req: UpdateEmailDomainDelegat
     target.push("/updateUsage")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "OVH.UpdateEmailDomainDelegatedAccountUsage", method: "Emaildomain/UpdateEmailDomainDelegatedAccountUsage", system: "ovh-api", attributes: [("url.template", .Str("/email/domain/delegatedAccount/{email}/updateUsage")), ("ovh.email", .Str(req.email.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("email", distilled.to_value(req.email))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)

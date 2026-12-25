@@ -25,6 +25,7 @@ pub fn post_nodes_by_node_spiceshell(req: PostNodesByNodeSpiceshellRequest) -> P
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Proxmox.PostNodesByNodeSpiceshell", method: "NodesSpiceshell/PostNodesByNodeSpiceshell", system: "proxmox-api", attributes: [("url.template", .Str("/nodes/{node}/spiceshell")), ("proxmox.node", .Str(req.node.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("node", distilled.to_value(req.node))], [], ["password"], []) }
     match move distilled.execute(op, to, call, { f => proxmox.api_match(f) }, { res, mode => distilled.json_body<PostNodesByNodeSpiceshellResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail proxmox.api_error(found.id, failure)

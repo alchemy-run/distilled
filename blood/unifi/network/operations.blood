@@ -24,6 +24,7 @@ pub fn adopt_device(req: AdoptDeviceRequest) -> AdoptedDeviceDetails
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Unifi.AdoptDevice", method: "UniFiNetwork/AdoptDevice", system: "unifi-api", attributes: [("url.template", .Str("/v1/sites/{siteId}/devices")), ("unifi.site_id", .Str(req.site_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("siteId", distilled.to_value(req.site_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => unifi.api_match(f) }, { res, mode => distilled.json_body<AdoptedDeviceDetails>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail unifi.api_error(found.id, failure)
@@ -43,6 +44,7 @@ pub fn create_acl_rule(req: CreateAclRuleRequest) -> ACLRule
     let content = if data.len() == 0 { http.ClientBody.Json { data: "{}" } } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Unifi.CreateAclRule", method: "UniFiNetwork/CreateAclRule", system: "unifi-api", attributes: [("url.template", .Str("/v1/sites/{siteId}/acl-rules")), ("unifi.site_id", .Str(req.site_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("siteId", distilled.to_value(req.site_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => unifi.api_match(f) }, { res, mode => distilled.json_body<ACLRule>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail unifi.api_error(found.id, failure)
@@ -62,6 +64,7 @@ pub fn create_dns_policy(req: CreateDnsPolicyRequest) -> DNSPolicy
     let content = if data.len() == 0 { http.ClientBody.Json { data: "{}" } } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Unifi.CreateDnsPolicy", method: "UniFiNetwork/CreateDnsPolicy", system: "unifi-api", attributes: [("url.template", .Str("/v1/sites/{siteId}/dns/policies")), ("unifi.site_id", .Str(req.site_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("siteId", distilled.to_value(req.site_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => unifi.api_match(f) }, { res, mode => distilled.json_body<DNSPolicy>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail unifi.api_error(found.id, failure)
@@ -95,6 +98,7 @@ pub fn create_firewall_policy(req: CreateFirewallPolicyRequest) -> FirewallPolic
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Unifi.CreateFirewallPolicy", method: "UniFiNetwork/CreateFirewallPolicy", system: "unifi-api", attributes: [("url.template", .Str("/v1/sites/{siteId}/firewall/policies")), ("unifi.site_id", .Str(req.site_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("siteId", distilled.to_value(req.site_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => unifi.api_match(f) }, { res, mode => distilled.json_body<FirewallPolicy>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail unifi.api_error(found.id, failure)
@@ -118,6 +122,7 @@ pub fn create_firewall_zone(req: CreateFirewallZoneRequest) -> FirewallZone
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Unifi.CreateFirewallZone", method: "UniFiNetwork/CreateFirewallZone", system: "unifi-api", attributes: [("url.template", .Str("/v1/sites/{siteId}/firewall/zones")), ("unifi.site_id", .Str(req.site_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("siteId", distilled.to_value(req.site_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => unifi.api_match(f) }, { res, mode => distilled.json_body<FirewallZone>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail unifi.api_error(found.id, failure)
@@ -137,6 +142,7 @@ pub fn create_network(req: CreateNetworkRequest) -> NetworkDetails
     let content = if data.len() == 0 { http.ClientBody.Json { data: "{}" } } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Unifi.CreateNetwork", method: "UniFiNetwork/CreateNetwork", system: "unifi-api", attributes: [("url.template", .Str("/v1/sites/{siteId}/networks")), ("unifi.site_id", .Str(req.site_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("siteId", distilled.to_value(req.site_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => unifi.api_match(f) }, { res, mode => distilled.json_body<NetworkDetails>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail unifi.api_error(found.id, failure)
@@ -156,6 +162,7 @@ pub fn create_traffic_matching_list(req: CreateTrafficMatchingListRequest) -> Tr
     let content = if data.len() == 0 { http.ClientBody.Json { data: "{}" } } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Unifi.CreateTrafficMatchingList", method: "UniFiNetwork/CreateTrafficMatchingList", system: "unifi-api", attributes: [("url.template", .Str("/v1/sites/{siteId}/traffic-matching-lists")), ("unifi.site_id", .Str(req.site_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("siteId", distilled.to_value(req.site_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => unifi.api_match(f) }, { res, mode => distilled.json_body<TrafficMatchingList>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail unifi.api_error(found.id, failure)
@@ -184,6 +191,7 @@ pub fn create_vouchers(req: CreateVouchersRequest) -> IntegrationVoucherCreation
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Unifi.CreateVouchers", method: "UniFiNetwork/CreateVouchers", system: "unifi-api", attributes: [("url.template", .Str("/v1/sites/{siteId}/hotspot/vouchers")), ("unifi.site_id", .Str(req.site_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("siteId", distilled.to_value(req.site_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => unifi.api_match(f) }, { res, mode => distilled.json_body<IntegrationVoucherCreationResultDto>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail unifi.api_error(found.id, failure)
@@ -203,6 +211,7 @@ pub fn create_wifi_broadcast(req: CreateWifiBroadcastRequest) -> WifiBroadcastDe
     let content = if data.len() == 0 { http.ClientBody.Json { data: "{}" } } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Unifi.CreateWifiBroadcast", method: "UniFiNetwork/CreateWifiBroadcast", system: "unifi-api", attributes: [("url.template", .Str("/v1/sites/{siteId}/wifi/broadcasts")), ("unifi.site_id", .Str(req.site_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("siteId", distilled.to_value(req.site_id))], ["passphrase"], ["passphrase"], []) }
     match move distilled.execute(op, to, call, { f => unifi.api_match(f) }, { res, mode => distilled.json_body<WifiBroadcastDetails>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail unifi.api_error(found.id, failure)
@@ -220,6 +229,7 @@ pub fn delete_acl_rule(req: DeleteAclRuleRequest) -> ()
     distilled.push_label(mut target, "aclRuleId", req.acl_rule_id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Unifi.DeleteAclRule", method: "UniFiNetwork/DeleteAclRule", system: "unifi-api", attributes: [("url.template", .Str("/v1/sites/{siteId}/acl-rules/{aclRuleId}")), ("unifi.site_id", .Str(req.site_id.clone())), ("unifi.acl_rule_id", .Str(req.acl_rule_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("siteId", distilled.to_value(req.site_id)), ("aclRuleId", distilled.to_value(req.acl_rule_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => unifi.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail unifi.api_error(found.id, failure)
@@ -237,6 +247,7 @@ pub fn delete_dns_policy(req: DeleteDnsPolicyRequest) -> ()
     distilled.push_label(mut target, "dnsPolicyId", req.dns_policy_id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Unifi.DeleteDnsPolicy", method: "UniFiNetwork/DeleteDnsPolicy", system: "unifi-api", attributes: [("url.template", .Str("/v1/sites/{siteId}/dns/policies/{dnsPolicyId}")), ("unifi.site_id", .Str(req.site_id.clone())), ("unifi.dns_policy_id", .Str(req.dns_policy_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("siteId", distilled.to_value(req.site_id)), ("dnsPolicyId", distilled.to_value(req.dns_policy_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => unifi.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail unifi.api_error(found.id, failure)
@@ -254,6 +265,7 @@ pub fn delete_firewall_policy(req: DeleteFirewallPolicyRequest) -> ()
     distilled.push_label(mut target, "firewallPolicyId", req.firewall_policy_id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Unifi.DeleteFirewallPolicy", method: "UniFiNetwork/DeleteFirewallPolicy", system: "unifi-api", attributes: [("url.template", .Str("/v1/sites/{siteId}/firewall/policies/{firewallPolicyId}")), ("unifi.site_id", .Str(req.site_id.clone())), ("unifi.firewall_policy_id", .Str(req.firewall_policy_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("siteId", distilled.to_value(req.site_id)), ("firewallPolicyId", distilled.to_value(req.firewall_policy_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => unifi.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail unifi.api_error(found.id, failure)
@@ -271,6 +283,7 @@ pub fn delete_firewall_zone(req: DeleteFirewallZoneRequest) -> ()
     distilled.push_label(mut target, "firewallZoneId", req.firewall_zone_id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Unifi.DeleteFirewallZone", method: "UniFiNetwork/DeleteFirewallZone", system: "unifi-api", attributes: [("url.template", .Str("/v1/sites/{siteId}/firewall/zones/{firewallZoneId}")), ("unifi.site_id", .Str(req.site_id.clone())), ("unifi.firewall_zone_id", .Str(req.firewall_zone_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("siteId", distilled.to_value(req.site_id)), ("firewallZoneId", distilled.to_value(req.firewall_zone_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => unifi.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail unifi.api_error(found.id, failure)
@@ -291,6 +304,7 @@ pub fn delete_network(req: DeleteNetworkRequest) -> ()
     }
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Unifi.DeleteNetwork", method: "UniFiNetwork/DeleteNetwork", system: "unifi-api", attributes: [("url.template", .Str("/v1/sites/{siteId}/networks/{networkId}")), ("unifi.site_id", .Str(req.site_id.clone())), ("unifi.network_id", .Str(req.network_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("siteId", distilled.to_value(req.site_id)), ("networkId", distilled.to_value(req.network_id)), ("force", distilled.told(req.force))], [], [], []) }
     match move distilled.execute(op, to, call, { f => unifi.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail unifi.api_error(found.id, failure)
@@ -308,6 +322,7 @@ pub fn delete_traffic_matching_list(req: DeleteTrafficMatchingListRequest) -> ()
     distilled.push_label(mut target, "trafficMatchingListId", req.traffic_matching_list_id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Unifi.DeleteTrafficMatchingList", method: "UniFiNetwork/DeleteTrafficMatchingList", system: "unifi-api", attributes: [("url.template", .Str("/v1/sites/{siteId}/traffic-matching-lists/{trafficMatchingListId}")), ("unifi.site_id", .Str(req.site_id.clone())), ("unifi.traffic_matching_list_id", .Str(req.traffic_matching_list_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("siteId", distilled.to_value(req.site_id)), ("trafficMatchingListId", distilled.to_value(req.traffic_matching_list_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => unifi.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail unifi.api_error(found.id, failure)
@@ -325,6 +340,7 @@ pub fn delete_voucher(req: DeleteVoucherRequest) -> VoucherDeletionResults
     distilled.push_label(mut target, "voucherId", req.voucher_id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Unifi.DeleteVoucher", method: "UniFiNetwork/DeleteVoucher", system: "unifi-api", attributes: [("url.template", .Str("/v1/sites/{siteId}/hotspot/vouchers/{voucherId}")), ("unifi.site_id", .Str(req.site_id.clone())), ("unifi.voucher_id", .Str(req.voucher_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("siteId", distilled.to_value(req.site_id)), ("voucherId", distilled.to_value(req.voucher_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => unifi.api_match(f) }, { res, mode => distilled.json_body<VoucherDeletionResults>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail unifi.api_error(found.id, failure)
@@ -343,6 +359,7 @@ pub fn delete_vouchers(req: DeleteVouchersRequest) -> VoucherDeletionResults
     distilled.push_query(mut target, "filter", req.filter)
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Unifi.DeleteVouchers", method: "UniFiNetwork/DeleteVouchers", system: "unifi-api", attributes: [("url.template", .Str("/v1/sites/{siteId}/hotspot/vouchers")), ("unifi.site_id", .Str(req.site_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("siteId", distilled.to_value(req.site_id)), ("filter", distilled.to_value(req.filter))], [], [], []) }
     match move distilled.execute(op, to, call, { f => unifi.api_match(f) }, { res, mode => distilled.json_body<VoucherDeletionResults>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail unifi.api_error(found.id, failure)
@@ -363,6 +380,7 @@ pub fn delete_wifi_broadcast(req: DeleteWifiBroadcastRequest) -> ()
     }
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Unifi.DeleteWifiBroadcast", method: "UniFiNetwork/DeleteWifiBroadcast", system: "unifi-api", attributes: [("url.template", .Str("/v1/sites/{siteId}/wifi/broadcasts/{wifiBroadcastId}")), ("unifi.site_id", .Str(req.site_id.clone())), ("unifi.wifi_broadcast_id", .Str(req.wifi_broadcast_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("siteId", distilled.to_value(req.site_id)), ("wifiBroadcastId", distilled.to_value(req.wifi_broadcast_id)), ("force", distilled.told(req.force))], [], [], []) }
     match move distilled.execute(op, to, call, { f => unifi.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail unifi.api_error(found.id, failure)
@@ -385,6 +403,7 @@ pub fn execute_adopted_device_action(req: ExecuteAdoptedDeviceActionRequest) -> 
     let content = if data.len() == 0 { http.ClientBody.Json { data: "{}" } } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Unifi.ExecuteAdoptedDeviceAction", method: "UniFiNetwork/ExecuteAdoptedDeviceAction", system: "unifi-api", attributes: [("url.template", .Str("/v1/sites/{siteId}/devices/{deviceId}/actions")), ("unifi.site_id", .Str(req.site_id.clone())), ("unifi.device_id", .Str(req.device_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("siteId", distilled.to_value(req.site_id)), ("deviceId", distilled.to_value(req.device_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => unifi.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail unifi.api_error(found.id, failure)
@@ -407,6 +426,7 @@ pub fn execute_connected_client_action(req: ExecuteConnectedClientActionRequest)
     let content = if data.len() == 0 { http.ClientBody.Json { data: "{}" } } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Unifi.ExecuteConnectedClientAction", method: "UniFiNetwork/ExecuteConnectedClientAction", system: "unifi-api", attributes: [("url.template", .Str("/v1/sites/{siteId}/clients/{clientId}/actions")), ("unifi.site_id", .Str(req.site_id.clone())), ("unifi.client_id", .Str(req.client_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("siteId", distilled.to_value(req.site_id)), ("clientId", distilled.to_value(req.client_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => unifi.api_match(f) }, { res, mode => distilled.json_body<ClientActionResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail unifi.api_error(found.id, failure)
@@ -433,6 +453,7 @@ pub fn execute_port_action(req: ExecutePortActionRequest) -> ()
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/v1/sites/{siteId}/devices/{deviceId}/interfaces/ports/{portIdx}/actions")), ("unifi.site_id", .Str(req.site_id.clone())), ("unifi.device_id", .Str(req.device_id.clone()))]
     distilled.set_fact(mut facts, "unifi.port_idx", .Int(req.port_idx))
     let op = described(distilled.Operation { name: "Unifi.ExecutePortAction", method: "UniFiNetwork/ExecutePortAction", system: "unifi-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("siteId", distilled.to_value(req.site_id)), ("deviceId", distilled.to_value(req.device_id)), ("portIdx", distilled.to_value(req.port_idx))], [], [], []) }
     match move distilled.execute(op, to, call, { f => unifi.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail unifi.api_error(found.id, failure)
@@ -450,6 +471,7 @@ pub fn get_acl_rule(req: GetAclRuleRequest) -> ACLRule
     distilled.push_label(mut target, "aclRuleId", req.acl_rule_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Unifi.GetAclRule", method: "UniFiNetwork/GetAclRule", system: "unifi-api", attributes: [("url.template", .Str("/v1/sites/{siteId}/acl-rules/{aclRuleId}")), ("unifi.site_id", .Str(req.site_id.clone())), ("unifi.acl_rule_id", .Str(req.acl_rule_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("siteId", distilled.to_value(req.site_id)), ("aclRuleId", distilled.to_value(req.acl_rule_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => unifi.api_match(f) }, { res, mode => distilled.json_body<ACLRule>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail unifi.api_error(found.id, failure)
@@ -466,6 +488,7 @@ pub fn get_acl_rule_ordering(req: GetAclRuleOrderingRequest) -> ACLRuleOrdering
     target.push("/acl-rules/ordering")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Unifi.GetAclRuleOrdering", method: "UniFiNetwork/GetAclRuleOrdering", system: "unifi-api", attributes: [("url.template", .Str("/v1/sites/{siteId}/acl-rules/ordering")), ("unifi.site_id", .Str(req.site_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("siteId", distilled.to_value(req.site_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => unifi.api_match(f) }, { res, mode => distilled.json_body<ACLRuleOrdering>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail unifi.api_error(found.id, failure)
@@ -492,6 +515,7 @@ pub fn get_acl_rule_page(req: GetAclRulePageRequest) -> IntegrationAclRulePageDt
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Unifi.GetAclRulePage", method: "UniFiNetwork/GetAclRulePage", system: "unifi-api", attributes: [("url.template", .Str("/v1/sites/{siteId}/acl-rules")), ("unifi.site_id", .Str(req.site_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("siteId", distilled.to_value(req.site_id)), ("offset", distilled.told(req.offset)), ("limit", distilled.told(req.limit)), ("filter", distilled.told(req.filter))], [], [], []) }
     match move distilled.execute(op, to, call, { f => unifi.api_match(f) }, { res, mode => distilled.json_body<IntegrationAclRulePageDto>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail unifi.api_error(found.id, failure)
@@ -545,6 +569,7 @@ pub fn get_adopted_device_details(req: GetAdoptedDeviceDetailsRequest) -> Adopte
     distilled.push_label(mut target, "deviceId", req.device_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Unifi.GetAdoptedDeviceDetails", method: "UniFiNetwork/GetAdoptedDeviceDetails", system: "unifi-api", attributes: [("url.template", .Str("/v1/sites/{siteId}/devices/{deviceId}")), ("unifi.site_id", .Str(req.site_id.clone())), ("unifi.device_id", .Str(req.device_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("siteId", distilled.to_value(req.site_id)), ("deviceId", distilled.to_value(req.device_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => unifi.api_match(f) }, { res, mode => distilled.json_body<AdoptedDeviceDetails>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail unifi.api_error(found.id, failure)
@@ -564,6 +589,7 @@ pub fn get_adopted_device_latest_statistics(req: GetAdoptedDeviceLatestStatistic
     target.push("/statistics/latest")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Unifi.GetAdoptedDeviceLatestStatistics", method: "UniFiNetwork/GetAdoptedDeviceLatestStatistics", system: "unifi-api", attributes: [("url.template", .Str("/v1/sites/{siteId}/devices/{deviceId}/statistics/latest")), ("unifi.site_id", .Str(req.site_id.clone())), ("unifi.device_id", .Str(req.device_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("siteId", distilled.to_value(req.site_id)), ("deviceId", distilled.to_value(req.device_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => unifi.api_match(f) }, { res, mode => distilled.json_body<LatestStatisticsForADevice>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail unifi.api_error(found.id, failure)
@@ -591,6 +617,7 @@ pub fn get_adopted_device_overview_page(req: GetAdoptedDeviceOverviewPageRequest
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Unifi.GetAdoptedDeviceOverviewPage", method: "UniFiNetwork/GetAdoptedDeviceOverviewPage", system: "unifi-api", attributes: [("url.template", .Str("/v1/sites/{siteId}/devices")), ("unifi.site_id", .Str(req.site_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("siteId", distilled.to_value(req.site_id)), ("offset", distilled.told(req.offset)), ("limit", distilled.told(req.limit)), ("filter", distilled.told(req.filter))], [], [], []) }
     match move distilled.execute(op, to, call, { f => unifi.api_match(f) }, { res, mode => distilled.json_body<AdoptedDeviceOverviewPage>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail unifi.api_error(found.id, failure)
@@ -643,6 +670,7 @@ pub fn get_connected_client_details(req: GetConnectedClientDetailsRequest) -> Cl
     distilled.push_label(mut target, "clientId", req.client_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Unifi.GetConnectedClientDetails", method: "UniFiNetwork/GetConnectedClientDetails", system: "unifi-api", attributes: [("url.template", .Str("/v1/sites/{siteId}/clients/{clientId}")), ("unifi.site_id", .Str(req.site_id.clone())), ("unifi.client_id", .Str(req.client_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("siteId", distilled.to_value(req.site_id)), ("clientId", distilled.to_value(req.client_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => unifi.api_match(f) }, { res, mode => distilled.json_body<ClientDetails>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail unifi.api_error(found.id, failure)
@@ -670,6 +698,7 @@ pub fn get_connected_client_overview_page(req: GetConnectedClientOverviewPageReq
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Unifi.GetConnectedClientOverviewPage", method: "UniFiNetwork/GetConnectedClientOverviewPage", system: "unifi-api", attributes: [("url.template", .Str("/v1/sites/{siteId}/clients")), ("unifi.site_id", .Str(req.site_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("siteId", distilled.to_value(req.site_id)), ("offset", distilled.told(req.offset)), ("limit", distilled.told(req.limit)), ("filter", distilled.told(req.filter))], [], [], []) }
     match move distilled.execute(op, to, call, { f => unifi.api_match(f) }, { res, mode => distilled.json_body<ClientOverviewPage>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail unifi.api_error(found.id, failure)
@@ -729,6 +758,7 @@ pub fn get_countries(req: GetCountriesRequest) -> CountryDefinitionPage
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Unifi.GetCountries", method: "UniFiNetwork/GetCountries", system: "unifi-api", attributes: [("url.template", .Str("/v1/countries"))] })
+    if distilled.Telemetry.verbose() { op.tell([("offset", distilled.told(req.offset)), ("limit", distilled.told(req.limit)), ("filter", distilled.told(req.filter))], [], [], []) }
     match move distilled.execute(op, to, call, { f => unifi.api_match(f) }, { res, mode => distilled.json_body<CountryDefinitionPage>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail unifi.api_error(found.id, failure)
@@ -790,6 +820,7 @@ pub fn get_device_tag_page(req: GetDeviceTagPageRequest) -> IntegrationDeviceTag
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Unifi.GetDeviceTagPage", method: "UniFiNetwork/GetDeviceTagPage", system: "unifi-api", attributes: [("url.template", .Str("/v1/sites/{siteId}/device-tags")), ("unifi.site_id", .Str(req.site_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("siteId", distilled.to_value(req.site_id)), ("offset", distilled.told(req.offset)), ("limit", distilled.told(req.limit)), ("filter", distilled.told(req.filter))], [], [], []) }
     match move distilled.execute(op, to, call, { f => unifi.api_match(f) }, { res, mode => distilled.json_body<IntegrationDeviceTagPageDto>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail unifi.api_error(found.id, failure)
@@ -841,6 +872,7 @@ pub fn get_dns_policy(req: GetDnsPolicyRequest) -> DNSPolicy
     distilled.push_label(mut target, "dnsPolicyId", req.dns_policy_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Unifi.GetDnsPolicy", method: "UniFiNetwork/GetDnsPolicy", system: "unifi-api", attributes: [("url.template", .Str("/v1/sites/{siteId}/dns/policies/{dnsPolicyId}")), ("unifi.site_id", .Str(req.site_id.clone())), ("unifi.dns_policy_id", .Str(req.dns_policy_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("siteId", distilled.to_value(req.site_id)), ("dnsPolicyId", distilled.to_value(req.dns_policy_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => unifi.api_match(f) }, { res, mode => distilled.json_body<DNSPolicy>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail unifi.api_error(found.id, failure)
@@ -867,6 +899,7 @@ pub fn get_dns_policy_page(req: GetDnsPolicyPageRequest) -> IntegrationDnsPolicy
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Unifi.GetDnsPolicyPage", method: "UniFiNetwork/GetDnsPolicyPage", system: "unifi-api", attributes: [("url.template", .Str("/v1/sites/{siteId}/dns/policies")), ("unifi.site_id", .Str(req.site_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("siteId", distilled.to_value(req.site_id)), ("offset", distilled.told(req.offset)), ("limit", distilled.told(req.limit)), ("filter", distilled.told(req.filter))], [], [], []) }
     match move distilled.execute(op, to, call, { f => unifi.api_match(f) }, { res, mode => distilled.json_body<IntegrationDnsPolicyPageDto>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail unifi.api_error(found.id, failure)
@@ -926,6 +959,7 @@ pub fn get_dpi_application_categories(req: GetDpiApplicationCategoriesRequest) -
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Unifi.GetDpiApplicationCategories", method: "UniFiNetwork/GetDpiApplicationCategories", system: "unifi-api", attributes: [("url.template", .Str("/v1/dpi/categories"))] })
+    if distilled.Telemetry.verbose() { op.tell([("offset", distilled.told(req.offset)), ("limit", distilled.told(req.limit)), ("filter", distilled.told(req.filter))], [], [], []) }
     match move distilled.execute(op, to, call, { f => unifi.api_match(f) }, { res, mode => distilled.json_body<DPICategoryPage>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail unifi.api_error(found.id, failure)
@@ -985,6 +1019,7 @@ pub fn get_dpi_applications(req: GetDpiApplicationsRequest) -> DPIApplicationPag
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Unifi.GetDpiApplications", method: "UniFiNetwork/GetDpiApplications", system: "unifi-api", attributes: [("url.template", .Str("/v1/dpi/applications"))] })
+    if distilled.Telemetry.verbose() { op.tell([("offset", distilled.told(req.offset)), ("limit", distilled.told(req.limit)), ("filter", distilled.told(req.filter))], [], [], []) }
     match move distilled.execute(op, to, call, { f => unifi.api_match(f) }, { res, mode => distilled.json_body<DPIApplicationPage>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail unifi.api_error(found.id, failure)
@@ -1045,6 +1080,7 @@ pub fn get_firewall_policies(req: GetFirewallPoliciesRequest) -> FirewallPolicyP
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Unifi.GetFirewallPolicies", method: "UniFiNetwork/GetFirewallPolicies", system: "unifi-api", attributes: [("url.template", .Str("/v1/sites/{siteId}/firewall/policies")), ("unifi.site_id", .Str(req.site_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("siteId", distilled.to_value(req.site_id)), ("offset", distilled.told(req.offset)), ("limit", distilled.told(req.limit)), ("filter", distilled.told(req.filter))], [], [], []) }
     match move distilled.execute(op, to, call, { f => unifi.api_match(f) }, { res, mode => distilled.json_body<FirewallPolicyPage>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail unifi.api_error(found.id, failure)
@@ -1096,6 +1132,7 @@ pub fn get_firewall_policy(req: GetFirewallPolicyRequest) -> FirewallPolicy
     distilled.push_label(mut target, "firewallPolicyId", req.firewall_policy_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Unifi.GetFirewallPolicy", method: "UniFiNetwork/GetFirewallPolicy", system: "unifi-api", attributes: [("url.template", .Str("/v1/sites/{siteId}/firewall/policies/{firewallPolicyId}")), ("unifi.site_id", .Str(req.site_id.clone())), ("unifi.firewall_policy_id", .Str(req.firewall_policy_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("siteId", distilled.to_value(req.site_id)), ("firewallPolicyId", distilled.to_value(req.firewall_policy_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => unifi.api_match(f) }, { res, mode => distilled.json_body<FirewallPolicy>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail unifi.api_error(found.id, failure)
@@ -1115,6 +1152,7 @@ pub fn get_firewall_policy_ordering(req: GetFirewallPolicyOrderingRequest) -> In
     distilled.push_query(mut target, "destinationFirewallZoneId", req.destination_firewall_zone_id)
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Unifi.GetFirewallPolicyOrdering", method: "UniFiNetwork/GetFirewallPolicyOrdering", system: "unifi-api", attributes: [("url.template", .Str("/v1/sites/{siteId}/firewall/policies/ordering")), ("unifi.site_id", .Str(req.site_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("siteId", distilled.to_value(req.site_id)), ("sourceFirewallZoneId", distilled.to_value(req.source_firewall_zone_id)), ("destinationFirewallZoneId", distilled.to_value(req.destination_firewall_zone_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => unifi.api_match(f) }, { res, mode => distilled.json_body<IntegrationFirewallPolicyOrderingDto>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail unifi.api_error(found.id, failure)
@@ -1132,6 +1170,7 @@ pub fn get_firewall_zone(req: GetFirewallZoneRequest) -> FirewallZone
     distilled.push_label(mut target, "firewallZoneId", req.firewall_zone_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Unifi.GetFirewallZone", method: "UniFiNetwork/GetFirewallZone", system: "unifi-api", attributes: [("url.template", .Str("/v1/sites/{siteId}/firewall/zones/{firewallZoneId}")), ("unifi.site_id", .Str(req.site_id.clone())), ("unifi.firewall_zone_id", .Str(req.firewall_zone_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("siteId", distilled.to_value(req.site_id)), ("firewallZoneId", distilled.to_value(req.firewall_zone_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => unifi.api_match(f) }, { res, mode => distilled.json_body<FirewallZone>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail unifi.api_error(found.id, failure)
@@ -1158,6 +1197,7 @@ pub fn get_firewall_zones(req: GetFirewallZonesRequest) -> FirewallZonesPage
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Unifi.GetFirewallZones", method: "UniFiNetwork/GetFirewallZones", system: "unifi-api", attributes: [("url.template", .Str("/v1/sites/{siteId}/firewall/zones")), ("unifi.site_id", .Str(req.site_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("siteId", distilled.to_value(req.site_id)), ("offset", distilled.told(req.offset)), ("limit", distilled.told(req.limit)), ("filter", distilled.told(req.filter))], [], [], []) }
     match move distilled.execute(op, to, call, { f => unifi.api_match(f) }, { res, mode => distilled.json_body<FirewallZonesPage>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail unifi.api_error(found.id, failure)
@@ -1206,6 +1246,7 @@ pub fn get_info(req: GetInfoRequest) -> ApplicationInfo
     let target: str = "/v1/info"
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Unifi.GetInfo", method: "UniFiNetwork/GetInfo", system: "unifi-api", attributes: [("url.template", .Str("/v1/info"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => unifi.api_match(f) }, { res, mode => distilled.json_body<ApplicationInfo>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail unifi.api_error(found.id, failure)
@@ -1223,6 +1264,7 @@ pub fn get_lag(req: GetLagRequest) -> LAGDetails
     distilled.push_label(mut target, "lagId", req.lag_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Unifi.GetLag", method: "UniFiNetwork/GetLag", system: "unifi-api", attributes: [("url.template", .Str("/v1/sites/{siteId}/switching/lags/{lagId}")), ("unifi.site_id", .Str(req.site_id.clone())), ("unifi.lag_id", .Str(req.lag_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("siteId", distilled.to_value(req.site_id)), ("lagId", distilled.to_value(req.lag_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => unifi.api_match(f) }, { res, mode => distilled.json_body<LAGDetails>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail unifi.api_error(found.id, failure)
@@ -1249,6 +1291,7 @@ pub fn get_lag_page(req: GetLagPageRequest) -> IntegrationLagPageDto
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Unifi.GetLagPage", method: "UniFiNetwork/GetLagPage", system: "unifi-api", attributes: [("url.template", .Str("/v1/sites/{siteId}/switching/lags")), ("unifi.site_id", .Str(req.site_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("siteId", distilled.to_value(req.site_id)), ("offset", distilled.told(req.offset)), ("limit", distilled.told(req.limit)), ("filter", distilled.told(req.filter))], [], [], []) }
     match move distilled.execute(op, to, call, { f => unifi.api_match(f) }, { res, mode => distilled.json_body<IntegrationLagPageDto>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail unifi.api_error(found.id, failure)
@@ -1300,6 +1343,7 @@ pub fn get_mc_lag_domain(req: GetMcLagDomainRequest) -> IntegrationMcLagDomainDt
     distilled.push_label(mut target, "mcLagDomainId", req.mc_lag_domain_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Unifi.GetMcLagDomain", method: "UniFiNetwork/GetMcLagDomain", system: "unifi-api", attributes: [("url.template", .Str("/v1/sites/{siteId}/switching/mc-lag-domains/{mcLagDomainId}")), ("unifi.site_id", .Str(req.site_id.clone())), ("unifi.mc_lag_domain_id", .Str(req.mc_lag_domain_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("siteId", distilled.to_value(req.site_id)), ("mcLagDomainId", distilled.to_value(req.mc_lag_domain_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => unifi.api_match(f) }, { res, mode => distilled.json_body<IntegrationMcLagDomainDto>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail unifi.api_error(found.id, failure)
@@ -1326,6 +1370,7 @@ pub fn get_mc_lag_domain_page(req: GetMcLagDomainPageRequest) -> IntegrationMcLa
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Unifi.GetMcLagDomainPage", method: "UniFiNetwork/GetMcLagDomainPage", system: "unifi-api", attributes: [("url.template", .Str("/v1/sites/{siteId}/switching/mc-lag-domains")), ("unifi.site_id", .Str(req.site_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("siteId", distilled.to_value(req.site_id)), ("offset", distilled.told(req.offset)), ("limit", distilled.told(req.limit)), ("filter", distilled.told(req.filter))], [], [], []) }
     match move distilled.execute(op, to, call, { f => unifi.api_match(f) }, { res, mode => distilled.json_body<IntegrationMcLagDomainDtoPageDto>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail unifi.api_error(found.id, failure)
@@ -1377,6 +1422,7 @@ pub fn get_network_details(req: GetNetworkDetailsRequest) -> NetworkDetails
     distilled.push_label(mut target, "networkId", req.network_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Unifi.GetNetworkDetails", method: "UniFiNetwork/GetNetworkDetails", system: "unifi-api", attributes: [("url.template", .Str("/v1/sites/{siteId}/networks/{networkId}")), ("unifi.site_id", .Str(req.site_id.clone())), ("unifi.network_id", .Str(req.network_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("siteId", distilled.to_value(req.site_id)), ("networkId", distilled.to_value(req.network_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => unifi.api_match(f) }, { res, mode => distilled.json_body<NetworkDetails>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail unifi.api_error(found.id, failure)
@@ -1395,6 +1441,7 @@ pub fn get_network_references(req: GetNetworkReferencesRequest) -> NetworkRefere
     target.push("/references")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Unifi.GetNetworkReferences", method: "UniFiNetwork/GetNetworkReferences", system: "unifi-api", attributes: [("url.template", .Str("/v1/sites/{siteId}/networks/{networkId}/references")), ("unifi.site_id", .Str(req.site_id.clone())), ("unifi.network_id", .Str(req.network_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("siteId", distilled.to_value(req.site_id)), ("networkId", distilled.to_value(req.network_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => unifi.api_match(f) }, { res, mode => distilled.json_body<NetworkReferences>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail unifi.api_error(found.id, failure)
@@ -1421,6 +1468,7 @@ pub fn get_networks_overview_page(req: GetNetworksOverviewPageRequest) -> Networ
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Unifi.GetNetworksOverviewPage", method: "UniFiNetwork/GetNetworksOverviewPage", system: "unifi-api", attributes: [("url.template", .Str("/v1/sites/{siteId}/networks")), ("unifi.site_id", .Str(req.site_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("siteId", distilled.to_value(req.site_id)), ("offset", distilled.told(req.offset)), ("limit", distilled.told(req.limit)), ("filter", distilled.told(req.filter))], [], [], []) }
     match move distilled.execute(op, to, call, { f => unifi.api_match(f) }, { res, mode => distilled.json_body<NetworkOverviewPage>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail unifi.api_error(found.id, failure)
@@ -1480,6 +1528,7 @@ pub fn get_pending_device_page(req: GetPendingDevicePageRequest) -> DevicePendin
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Unifi.GetPendingDevicePage", method: "UniFiNetwork/GetPendingDevicePage", system: "unifi-api", attributes: [("url.template", .Str("/v1/pending-devices"))] })
+    if distilled.Telemetry.verbose() { op.tell([("offset", distilled.told(req.offset)), ("limit", distilled.told(req.limit)), ("filter", distilled.told(req.filter))], [], [], []) }
     match move distilled.execute(op, to, call, { f => unifi.api_match(f) }, { res, mode => distilled.json_body<DevicePendingAdoptionPage>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail unifi.api_error(found.id, failure)
@@ -1540,6 +1589,7 @@ pub fn get_radius_profile_overview_page(req: GetRadiusProfileOverviewPageRequest
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Unifi.GetRadiusProfileOverviewPage", method: "UniFiNetwork/GetRadiusProfileOverviewPage", system: "unifi-api", attributes: [("url.template", .Str("/v1/sites/{siteId}/radius/profiles")), ("unifi.site_id", .Str(req.site_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("siteId", distilled.to_value(req.site_id)), ("offset", distilled.told(req.offset)), ("limit", distilled.told(req.limit)), ("filter", distilled.told(req.filter))], [], [], []) }
     match move distilled.execute(op, to, call, { f => unifi.api_match(f) }, { res, mode => distilled.json_body<RadiusProfileOverviewPage>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail unifi.api_error(found.id, failure)
@@ -1599,6 +1649,7 @@ pub fn get_site_overview_page(req: GetSiteOverviewPageRequest) -> SiteOverviewPa
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Unifi.GetSiteOverviewPage", method: "UniFiNetwork/GetSiteOverviewPage", system: "unifi-api", attributes: [("url.template", .Str("/v1/sites"))] })
+    if distilled.Telemetry.verbose() { op.tell([("offset", distilled.told(req.offset)), ("limit", distilled.told(req.limit)), ("filter", distilled.told(req.filter))], [], [], []) }
     match move distilled.execute(op, to, call, { f => unifi.api_match(f) }, { res, mode => distilled.json_body<SiteOverviewPage>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail unifi.api_error(found.id, failure)
@@ -1659,6 +1710,7 @@ pub fn get_site_to_site_vpn_tunnel_page(req: GetSiteToSiteVpnTunnelPageRequest) 
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Unifi.GetSiteToSiteVpnTunnelPage", method: "UniFiNetwork/GetSiteToSiteVpnTunnelPage", system: "unifi-api", attributes: [("url.template", .Str("/v1/sites/{siteId}/vpn/site-to-site-tunnels")), ("unifi.site_id", .Str(req.site_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("siteId", distilled.to_value(req.site_id)), ("offset", distilled.told(req.offset)), ("limit", distilled.told(req.limit)), ("filter", distilled.told(req.filter))], [], [], []) }
     match move distilled.execute(op, to, call, { f => unifi.api_match(f) }, { res, mode => distilled.json_body<IntegrationSiteToSiteVpnTunnelOverviewPageDto>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail unifi.api_error(found.id, failure)
@@ -1710,6 +1762,7 @@ pub fn get_switch_stack(req: GetSwitchStackRequest) -> IntegrationSwitchStackDto
     distilled.push_label(mut target, "switchStackId", req.switch_stack_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Unifi.GetSwitchStack", method: "UniFiNetwork/GetSwitchStack", system: "unifi-api", attributes: [("url.template", .Str("/v1/sites/{siteId}/switching/switch-stacks/{switchStackId}")), ("unifi.site_id", .Str(req.site_id.clone())), ("unifi.switch_stack_id", .Str(req.switch_stack_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("siteId", distilled.to_value(req.site_id)), ("switchStackId", distilled.to_value(req.switch_stack_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => unifi.api_match(f) }, { res, mode => distilled.json_body<IntegrationSwitchStackDto>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail unifi.api_error(found.id, failure)
@@ -1736,6 +1789,7 @@ pub fn get_switch_stack_page(req: GetSwitchStackPageRequest) -> IntegrationSwitc
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Unifi.GetSwitchStackPage", method: "UniFiNetwork/GetSwitchStackPage", system: "unifi-api", attributes: [("url.template", .Str("/v1/sites/{siteId}/switching/switch-stacks")), ("unifi.site_id", .Str(req.site_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("siteId", distilled.to_value(req.site_id)), ("offset", distilled.told(req.offset)), ("limit", distilled.told(req.limit)), ("filter", distilled.told(req.filter))], [], [], []) }
     match move distilled.execute(op, to, call, { f => unifi.api_match(f) }, { res, mode => distilled.json_body<IntegrationSwitchStackDtoPageDto>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail unifi.api_error(found.id, failure)
@@ -1787,6 +1841,7 @@ pub fn get_traffic_matching_list(req: GetTrafficMatchingListRequest) -> TrafficM
     distilled.push_label(mut target, "trafficMatchingListId", req.traffic_matching_list_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Unifi.GetTrafficMatchingList", method: "UniFiNetwork/GetTrafficMatchingList", system: "unifi-api", attributes: [("url.template", .Str("/v1/sites/{siteId}/traffic-matching-lists/{trafficMatchingListId}")), ("unifi.site_id", .Str(req.site_id.clone())), ("unifi.traffic_matching_list_id", .Str(req.traffic_matching_list_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("siteId", distilled.to_value(req.site_id)), ("trafficMatchingListId", distilled.to_value(req.traffic_matching_list_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => unifi.api_match(f) }, { res, mode => distilled.json_body<TrafficMatchingList>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail unifi.api_error(found.id, failure)
@@ -1813,6 +1868,7 @@ pub fn get_traffic_matching_lists(req: GetTrafficMatchingListsRequest) -> Traffi
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Unifi.GetTrafficMatchingLists", method: "UniFiNetwork/GetTrafficMatchingLists", system: "unifi-api", attributes: [("url.template", .Str("/v1/sites/{siteId}/traffic-matching-lists")), ("unifi.site_id", .Str(req.site_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("siteId", distilled.to_value(req.site_id)), ("offset", distilled.told(req.offset)), ("limit", distilled.told(req.limit)), ("filter", distilled.told(req.filter))], [], [], []) }
     match move distilled.execute(op, to, call, { f => unifi.api_match(f) }, { res, mode => distilled.json_body<TrafficMatchingListsPage>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail unifi.api_error(found.id, failure)
@@ -1864,6 +1920,7 @@ pub fn get_voucher(req: GetVoucherRequest) -> HotspotVoucherDetails
     distilled.push_label(mut target, "voucherId", req.voucher_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Unifi.GetVoucher", method: "UniFiNetwork/GetVoucher", system: "unifi-api", attributes: [("url.template", .Str("/v1/sites/{siteId}/hotspot/vouchers/{voucherId}")), ("unifi.site_id", .Str(req.site_id.clone())), ("unifi.voucher_id", .Str(req.voucher_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("siteId", distilled.to_value(req.site_id)), ("voucherId", distilled.to_value(req.voucher_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => unifi.api_match(f) }, { res, mode => distilled.json_body<HotspotVoucherDetails>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail unifi.api_error(found.id, failure)
@@ -1890,6 +1947,7 @@ pub fn get_vouchers(req: GetVouchersRequest) -> HotspotVoucherDetailPage
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Unifi.GetVouchers", method: "UniFiNetwork/GetVouchers", system: "unifi-api", attributes: [("url.template", .Str("/v1/sites/{siteId}/hotspot/vouchers")), ("unifi.site_id", .Str(req.site_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("siteId", distilled.to_value(req.site_id)), ("offset", distilled.told(req.offset)), ("limit", distilled.told(req.limit)), ("filter", distilled.told(req.filter))], [], [], []) }
     match move distilled.execute(op, to, call, { f => unifi.api_match(f) }, { res, mode => distilled.json_body<HotspotVoucherDetailPage>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail unifi.api_error(found.id, failure)
@@ -1950,6 +2008,7 @@ pub fn get_vpn_server_page(req: GetVpnServerPageRequest) -> IntegrationVpnServer
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Unifi.GetVpnServerPage", method: "UniFiNetwork/GetVpnServerPage", system: "unifi-api", attributes: [("url.template", .Str("/v1/sites/{siteId}/vpn/servers")), ("unifi.site_id", .Str(req.site_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("siteId", distilled.to_value(req.site_id)), ("offset", distilled.told(req.offset)), ("limit", distilled.told(req.limit)), ("filter", distilled.told(req.filter))], [], [], []) }
     match move distilled.execute(op, to, call, { f => unifi.api_match(f) }, { res, mode => distilled.json_body<IntegrationVpnServerOverviewPageDto>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail unifi.api_error(found.id, failure)
@@ -2007,6 +2066,7 @@ pub fn get_wans_overview_page(req: GetWansOverviewPageRequest) -> WANOverviewPag
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Unifi.GetWansOverviewPage", method: "UniFiNetwork/GetWansOverviewPage", system: "unifi-api", attributes: [("url.template", .Str("/v1/sites/{siteId}/wans")), ("unifi.site_id", .Str(req.site_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("siteId", distilled.to_value(req.site_id)), ("offset", distilled.told(req.offset)), ("limit", distilled.told(req.limit))], [], [], []) }
     match move distilled.execute(op, to, call, { f => unifi.api_match(f) }, { res, mode => distilled.json_body<WANOverviewPage>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail unifi.api_error(found.id, failure)
@@ -2058,6 +2118,7 @@ pub fn get_wifi_broadcast_details(req: GetWifiBroadcastDetailsRequest) -> WifiBr
     distilled.push_label(mut target, "wifiBroadcastId", req.wifi_broadcast_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Unifi.GetWifiBroadcastDetails", method: "UniFiNetwork/GetWifiBroadcastDetails", system: "unifi-api", attributes: [("url.template", .Str("/v1/sites/{siteId}/wifi/broadcasts/{wifiBroadcastId}")), ("unifi.site_id", .Str(req.site_id.clone())), ("unifi.wifi_broadcast_id", .Str(req.wifi_broadcast_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("siteId", distilled.to_value(req.site_id)), ("wifiBroadcastId", distilled.to_value(req.wifi_broadcast_id))], [], ["passphrase"], []) }
     match move distilled.execute(op, to, call, { f => unifi.api_match(f) }, { res, mode => distilled.json_body<WifiBroadcastDetails>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail unifi.api_error(found.id, failure)
@@ -2084,6 +2145,7 @@ pub fn get_wifi_broadcast_page(req: GetWifiBroadcastPageRequest) -> IntegrationW
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Unifi.GetWifiBroadcastPage", method: "UniFiNetwork/GetWifiBroadcastPage", system: "unifi-api", attributes: [("url.template", .Str("/v1/sites/{siteId}/wifi/broadcasts")), ("unifi.site_id", .Str(req.site_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("siteId", distilled.to_value(req.site_id)), ("offset", distilled.told(req.offset)), ("limit", distilled.told(req.limit)), ("filter", distilled.told(req.filter))], [], [], []) }
     match move distilled.execute(op, to, call, { f => unifi.api_match(f) }, { res, mode => distilled.json_body<IntegrationWifiBroadcastPageDto>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail unifi.api_error(found.id, failure)
@@ -2142,6 +2204,7 @@ pub fn patch_firewall_policy(req: PatchFirewallPolicyRequest) -> FirewallPolicy
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Unifi.PatchFirewallPolicy", method: "UniFiNetwork/PatchFirewallPolicy", system: "unifi-api", attributes: [("url.template", .Str("/v1/sites/{siteId}/firewall/policies/{firewallPolicyId}")), ("unifi.site_id", .Str(req.site_id.clone())), ("unifi.firewall_policy_id", .Str(req.firewall_policy_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("siteId", distilled.to_value(req.site_id)), ("firewallPolicyId", distilled.to_value(req.firewall_policy_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => unifi.api_match(f) }, { res, mode => distilled.json_body<FirewallPolicy>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail unifi.api_error(found.id, failure)
@@ -2160,6 +2223,7 @@ pub fn remove_device(req: RemoveDeviceRequest) -> ()
     distilled.push_label(mut target, "deviceId", req.device_id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Unifi.RemoveDevice", method: "UniFiNetwork/RemoveDevice", system: "unifi-api", attributes: [("url.template", .Str("/v1/sites/{siteId}/devices/{deviceId}")), ("unifi.site_id", .Str(req.site_id.clone())), ("unifi.device_id", .Str(req.device_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("siteId", distilled.to_value(req.site_id)), ("deviceId", distilled.to_value(req.device_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => unifi.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail unifi.api_error(found.id, failure)
@@ -2180,6 +2244,7 @@ pub fn update_acl_rule(req: UpdateAclRuleRequest) -> ACLRule
     let content = if data.len() == 0 { http.ClientBody.Json { data: "{}" } } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Unifi.UpdateAclRule", method: "UniFiNetwork/UpdateAclRule", system: "unifi-api", attributes: [("url.template", .Str("/v1/sites/{siteId}/acl-rules/{aclRuleId}")), ("unifi.site_id", .Str(req.site_id.clone())), ("unifi.acl_rule_id", .Str(req.acl_rule_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("siteId", distilled.to_value(req.site_id)), ("aclRuleId", distilled.to_value(req.acl_rule_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => unifi.api_match(f) }, { res, mode => distilled.json_body<ACLRule>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail unifi.api_error(found.id, failure)
@@ -2202,6 +2267,7 @@ pub fn update_acl_rule_ordering(req: UpdateAclRuleOrderingRequest) -> ACLRuleOrd
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Unifi.UpdateAclRuleOrdering", method: "UniFiNetwork/UpdateAclRuleOrdering", system: "unifi-api", attributes: [("url.template", .Str("/v1/sites/{siteId}/acl-rules/ordering")), ("unifi.site_id", .Str(req.site_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("siteId", distilled.to_value(req.site_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => unifi.api_match(f) }, { res, mode => distilled.json_body<ACLRuleOrdering>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail unifi.api_error(found.id, failure)
@@ -2222,6 +2288,7 @@ pub fn update_dns_policy(req: UpdateDnsPolicyRequest) -> DNSPolicy
     let content = if data.len() == 0 { http.ClientBody.Json { data: "{}" } } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Unifi.UpdateDnsPolicy", method: "UniFiNetwork/UpdateDnsPolicy", system: "unifi-api", attributes: [("url.template", .Str("/v1/sites/{siteId}/dns/policies/{dnsPolicyId}")), ("unifi.site_id", .Str(req.site_id.clone())), ("unifi.dns_policy_id", .Str(req.dns_policy_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("siteId", distilled.to_value(req.site_id)), ("dnsPolicyId", distilled.to_value(req.dns_policy_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => unifi.api_match(f) }, { res, mode => distilled.json_body<DNSPolicy>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail unifi.api_error(found.id, failure)
@@ -2256,6 +2323,7 @@ pub fn update_firewall_policy(req: UpdateFirewallPolicyRequest) -> FirewallPolic
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Unifi.UpdateFirewallPolicy", method: "UniFiNetwork/UpdateFirewallPolicy", system: "unifi-api", attributes: [("url.template", .Str("/v1/sites/{siteId}/firewall/policies/{firewallPolicyId}")), ("unifi.site_id", .Str(req.site_id.clone())), ("unifi.firewall_policy_id", .Str(req.firewall_policy_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("siteId", distilled.to_value(req.site_id)), ("firewallPolicyId", distilled.to_value(req.firewall_policy_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => unifi.api_match(f) }, { res, mode => distilled.json_body<FirewallPolicy>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail unifi.api_error(found.id, failure)
@@ -2281,6 +2349,7 @@ pub fn update_firewall_policy_ordering(req: UpdateFirewallPolicyOrderingRequest)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Unifi.UpdateFirewallPolicyOrdering", method: "UniFiNetwork/UpdateFirewallPolicyOrdering", system: "unifi-api", attributes: [("url.template", .Str("/v1/sites/{siteId}/firewall/policies/ordering")), ("unifi.site_id", .Str(req.site_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("siteId", distilled.to_value(req.site_id)), ("sourceFirewallZoneId", distilled.to_value(req.source_firewall_zone_id)), ("destinationFirewallZoneId", distilled.to_value(req.destination_firewall_zone_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => unifi.api_match(f) }, { res, mode => distilled.json_body<IntegrationFirewallPolicyOrderingDto>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail unifi.api_error(found.id, failure)
@@ -2305,6 +2374,7 @@ pub fn update_firewall_zone(req: UpdateFirewallZoneRequest) -> FirewallZone
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Unifi.UpdateFirewallZone", method: "UniFiNetwork/UpdateFirewallZone", system: "unifi-api", attributes: [("url.template", .Str("/v1/sites/{siteId}/firewall/zones/{firewallZoneId}")), ("unifi.site_id", .Str(req.site_id.clone())), ("unifi.firewall_zone_id", .Str(req.firewall_zone_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("siteId", distilled.to_value(req.site_id)), ("firewallZoneId", distilled.to_value(req.firewall_zone_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => unifi.api_match(f) }, { res, mode => distilled.json_body<FirewallZone>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail unifi.api_error(found.id, failure)
@@ -2325,6 +2395,7 @@ pub fn update_network(req: UpdateNetworkRequest) -> NetworkDetails
     let content = if data.len() == 0 { http.ClientBody.Json { data: "{}" } } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Unifi.UpdateNetwork", method: "UniFiNetwork/UpdateNetwork", system: "unifi-api", attributes: [("url.template", .Str("/v1/sites/{siteId}/networks/{networkId}")), ("unifi.site_id", .Str(req.site_id.clone())), ("unifi.network_id", .Str(req.network_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("siteId", distilled.to_value(req.site_id)), ("networkId", distilled.to_value(req.network_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => unifi.api_match(f) }, { res, mode => distilled.json_body<NetworkDetails>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail unifi.api_error(found.id, failure)
@@ -2345,6 +2416,7 @@ pub fn update_traffic_matching_list(req: UpdateTrafficMatchingListRequest) -> Tr
     let content = if data.len() == 0 { http.ClientBody.Json { data: "{}" } } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Unifi.UpdateTrafficMatchingList", method: "UniFiNetwork/UpdateTrafficMatchingList", system: "unifi-api", attributes: [("url.template", .Str("/v1/sites/{siteId}/traffic-matching-lists/{trafficMatchingListId}")), ("unifi.site_id", .Str(req.site_id.clone())), ("unifi.traffic_matching_list_id", .Str(req.traffic_matching_list_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("siteId", distilled.to_value(req.site_id)), ("trafficMatchingListId", distilled.to_value(req.traffic_matching_list_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => unifi.api_match(f) }, { res, mode => distilled.json_body<TrafficMatchingList>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail unifi.api_error(found.id, failure)
@@ -2365,6 +2437,7 @@ pub fn update_wifi_broadcast(req: UpdateWifiBroadcastRequest) -> WifiBroadcastDe
     let content = if data.len() == 0 { http.ClientBody.Json { data: "{}" } } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Unifi.UpdateWifiBroadcast", method: "UniFiNetwork/UpdateWifiBroadcast", system: "unifi-api", attributes: [("url.template", .Str("/v1/sites/{siteId}/wifi/broadcasts/{wifiBroadcastId}")), ("unifi.site_id", .Str(req.site_id.clone())), ("unifi.wifi_broadcast_id", .Str(req.wifi_broadcast_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("siteId", distilled.to_value(req.site_id)), ("wifiBroadcastId", distilled.to_value(req.wifi_broadcast_id))], ["passphrase"], ["passphrase"], []) }
     match move distilled.execute(op, to, call, { f => unifi.api_match(f) }, { res, mode => distilled.json_body<WifiBroadcastDetails>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail unifi.api_error(found.id, failure)

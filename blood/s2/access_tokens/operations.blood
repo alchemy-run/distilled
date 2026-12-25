@@ -25,6 +25,7 @@ pub fn issue_access_token(req: IssueAccessTokenRequest) -> IssueAccessTokenRespo
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "S2.IssueAccessToken", method: "AccessTokens/IssueAccessToken", system: "s2-api", attributes: [("url.template", .Str("/access-tokens"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], ["access_token"], []) }
     match move distilled.execute(op, to, call, { f => s2.api_match(f) }, { res, mode => distilled.json_body<IssueAccessTokenResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail s2.api_error(found.id, failure)
@@ -48,6 +49,7 @@ pub fn list_access_tokens(req: ListAccessTokensRequest) -> ListAccessTokensRespo
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "S2.ListAccessTokens", method: "AccessTokens/ListAccessTokens", system: "s2-api", attributes: [("url.template", .Str("/access-tokens"))] })
+    if distilled.Telemetry.verbose() { op.tell([("prefix", distilled.told(req.prefix)), ("start_after", distilled.told(req.start_after)), ("limit", distilled.told(req.limit))], [], [], []) }
     match move distilled.execute(op, to, call, { f => s2.api_match(f) }, { res, mode => distilled.json_body<ListAccessTokensResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail s2.api_error(found.id, failure)
@@ -97,6 +99,7 @@ pub fn revoke_access_token(req: RevokeAccessTokenRequest) -> ()
     distilled.push_label(mut target, "id", req.id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "S2.RevokeAccessToken", method: "AccessTokens/RevokeAccessToken", system: "s2-api", attributes: [("url.template", .Str("/access-tokens/{id}")), ("s2.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => s2.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail s2.api_error(found.id, failure)

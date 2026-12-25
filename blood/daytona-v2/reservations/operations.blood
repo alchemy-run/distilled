@@ -42,6 +42,7 @@ pub fn create_reservation(req: CreateReservationRequest) -> MacReservation
     headers.push(("Idempotency-Key", req.idempotency_key.clone()))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "DaytonaV2.CreateReservation", method: "Reservations/CreateReservation", system: "daytona-v2-api", attributes: [("url.template", .Str("/reservations"))] })
+    if distilled.Telemetry.verbose() { op.tell([("Idempotency-Key", distilled.to_value(req.idempotency_key))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_reservation_match(f) }, { res, mode => distilled.json_body<MacReservation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -94,6 +95,7 @@ pub fn create_reservation_renewal(req: CreateReservationRenewalRequest2) -> MacR
     headers.push(("Idempotency-Key", req.idempotency_key.clone()))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "DaytonaV2.CreateReservationRenewal", method: "Reservations/CreateReservationRenewal", system: "daytona-v2-api", attributes: [("url.template", .Str("/reservations/{id}/renew")), ("daytona_v2.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("Idempotency-Key", distilled.to_value(req.idempotency_key))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_reservation_renewal_match(f) }, { res, mode => distilled.json_body<MacReservation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -150,6 +152,7 @@ pub fn create_reservations_bulk(req: CreateReservationsBulkRequest) -> MacReserv
     headers.push(("Idempotency-Key", req.idempotency_key.clone()))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "DaytonaV2.CreateReservationsBulk", method: "Reservations/CreateReservationsBulk", system: "daytona-v2-api", attributes: [("url.template", .Str("/reservations/bulk"))] })
+    if distilled.Telemetry.verbose() { op.tell([("Idempotency-Key", distilled.to_value(req.idempotency_key))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_reservations_bulk_match(f) }, { res, mode => distilled.json_body<MacReservationBatch>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -186,6 +189,7 @@ pub fn get_reservation(req: GetReservationRequest) -> MacReservation
     distilled.push_label(mut target, "id", req.id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "DaytonaV2.GetReservation", method: "Reservations/GetReservation", system: "daytona-v2-api", attributes: [("url.template", .Str("/reservations/{id}")), ("daytona_v2.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_reservation_match(f) }, { res, mode => distilled.json_body<MacReservation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -220,6 +224,7 @@ pub fn list_reservations(req: ListReservationsRequest) -> ReservationPage
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "DaytonaV2.ListReservations", method: "Reservations/ListReservations", system: "daytona-v2-api", attributes: [("url.template", .Str("/reservations"))] })
+    if distilled.Telemetry.verbose() { op.tell([("limit", distilled.told(req.limit)), ("cursor", distilled.told(req.cursor))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_reservations_match(f) }, { res, mode => distilled.json_body<ReservationPage>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -291,6 +296,7 @@ pub fn update_reservation(req: UpdateReservationRequest) -> MacReservation
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "DaytonaV2.UpdateReservation", method: "Reservations/UpdateReservation", system: "daytona-v2-api", attributes: [("url.template", .Str("/reservations/{id}")), ("daytona_v2.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_reservation_match(f) }, { res, mode => distilled.json_body<MacReservation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

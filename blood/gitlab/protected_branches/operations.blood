@@ -32,6 +32,7 @@ pub fn create_group_protected_branch(req: CreateGroupProtectedBranchRequest) -> 
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Gitlab.CreateGroupProtectedBranch", method: "GitLabProtectedBranches/CreateGroupProtectedBranch", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/groups/{id}/protected_branches")), ("gitlab.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => distilled.json_body<APIEntitiesGroupProtectedBranch>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -70,6 +71,7 @@ pub fn create_project_protected_branch(req: CreateProjectProtectedBranchRequest)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Gitlab.CreateProjectProtectedBranch", method: "GitLabProtectedBranches/CreateProjectProtectedBranch", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/projects/{id}/protected_branches")), ("gitlab.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => distilled.json_body<APIEntitiesProtectedBranch>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -88,6 +90,7 @@ pub fn delete_group_protected_branch(req: DeleteGroupProtectedBranchRequest) -> 
     distilled.push_label(mut target, "name", req.name)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Gitlab.DeleteGroupProtectedBranch", method: "GitLabProtectedBranches/DeleteGroupProtectedBranch", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/groups/{id}/protected_branches/{name}")), ("gitlab.id", .Str(req.id.clone())), ("gitlab.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -106,6 +109,7 @@ pub fn delete_project_protected_branch(req: DeleteProjectProtectedBranchRequest)
     distilled.push_label(mut target, "name", req.name)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Gitlab.DeleteProjectProtectedBranch", method: "GitLabProtectedBranches/DeleteProjectProtectedBranch", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/projects/{id}/protected_branches/{name}")), ("gitlab.id", .Str(req.id.clone())), ("gitlab.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -124,6 +128,7 @@ pub fn get_group_protected_branch(req: GetGroupProtectedBranchRequest) -> APIEnt
     distilled.push_label(mut target, "name", req.name)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Gitlab.GetGroupProtectedBranch", method: "GitLabProtectedBranches/GetGroupProtectedBranch", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/groups/{id}/protected_branches/{name}")), ("gitlab.id", .Str(req.id.clone())), ("gitlab.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => distilled.json_body<APIEntitiesGroupProtectedBranch>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -153,6 +158,7 @@ priv fn get_group_protected_branches_linked(req: GetGroupProtectedBranchesReques
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Gitlab.GetGroupProtectedBranches", method: "GitLabProtectedBranches/GetGroupProtectedBranches", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/groups/{id}/protected_branches")), ("gitlab.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("page", distilled.told(req.page)), ("per_page", distilled.told(req.per_page)), ("search", distilled.told(req.search))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => get_group_protected_branches_link(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -213,6 +219,7 @@ pub fn get_project_protected_branch(req: GetProjectProtectedBranchRequest) -> AP
     distilled.push_label(mut target, "name", req.name)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Gitlab.GetProjectProtectedBranch", method: "GitLabProtectedBranches/GetProjectProtectedBranch", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/projects/{id}/protected_branches/{name}")), ("gitlab.id", .Str(req.id.clone())), ("gitlab.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => distilled.json_body<APIEntitiesProtectedBranch>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -242,6 +249,7 @@ priv fn get_project_protected_branches_linked(req: GetProjectProtectedBranchesRe
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Gitlab.GetProjectProtectedBranches", method: "GitLabProtectedBranches/GetProjectProtectedBranches", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/projects/{id}/protected_branches")), ("gitlab.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("page", distilled.told(req.page)), ("per_page", distilled.told(req.per_page)), ("search", distilled.told(req.search))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => get_project_protected_branches_link(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -319,6 +327,7 @@ pub fn update_group_protected_branch(req: UpdateGroupProtectedBranchRequest) -> 
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Gitlab.UpdateGroupProtectedBranch", method: "GitLabProtectedBranches/UpdateGroupProtectedBranch", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/groups/{id}/protected_branches/{name}")), ("gitlab.id", .Str(req.id.clone())), ("gitlab.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => distilled.json_body<APIEntitiesGroupProtectedBranch>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -354,6 +363,7 @@ pub fn update_project_protected_branch(req: UpdateProjectProtectedBranchRequest)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Gitlab.UpdateProjectProtectedBranch", method: "GitLabProtectedBranches/UpdateProjectProtectedBranch", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/projects/{id}/protected_branches/{name}")), ("gitlab.id", .Str(req.id.clone())), ("gitlab.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => distilled.json_body<APIEntitiesProtectedBranch>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)

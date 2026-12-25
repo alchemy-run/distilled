@@ -26,6 +26,7 @@ pub fn create_group_label(req: CreateGroupLabelRequest) -> APIEntitiesGroupLabel
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Gitlab.CreateGroupLabel", method: "GitLabLabels/CreateGroupLabel", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/groups/{id}/labels")), ("gitlab.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => distilled.json_body<APIEntitiesGroupLabel>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -52,6 +53,7 @@ pub fn create_project_label(req: CreateProjectLabelRequest) -> APIEntitiesProjec
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Gitlab.CreateProjectLabel", method: "GitLabLabels/CreateProjectLabel", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/projects/{id}/labels")), ("gitlab.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => distilled.json_body<APIEntitiesProjectLabel>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -73,6 +75,7 @@ pub fn delete_group_label(req: DeleteGroupLabelRequest) -> APIEntitiesGroupLabel
     distilled.push_label(mut target, "name", req.name)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Gitlab.DeleteGroupLabel", method: "GitLabLabels/DeleteGroupLabel", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/groups/{id}/labels/{name}")), ("gitlab.id", .Str(req.id.clone())), ("gitlab.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => distilled.json_body<APIEntitiesGroupLabel>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -94,6 +97,7 @@ pub fn delete_project_label(req: DeleteProjectLabelRequest) -> APIEntitiesProjec
     distilled.push_label(mut target, "name", req.name)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Gitlab.DeleteProjectLabel", method: "GitLabLabels/DeleteProjectLabel", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/projects/{id}/labels/{name}")), ("gitlab.id", .Str(req.id.clone())), ("gitlab.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => distilled.json_body<APIEntitiesProjectLabel>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -120,6 +124,7 @@ pub fn get_group_label(req: GetGroupLabelRequest) -> APIEntitiesGroupLabel
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Gitlab.GetGroupLabel", method: "GitLabLabels/GetGroupLabel", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/groups/{id}/labels/{name}")), ("gitlab.id", .Str(req.id.clone())), ("gitlab.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("name", distilled.to_value(req.name)), ("include_ancestor_groups", distilled.told(req.include_ancestor_groups)), ("include_descendant_groups", distilled.told(req.include_descendant_groups)), ("only_group_labels", distilled.told(req.only_group_labels))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => distilled.json_body<APIEntitiesGroupLabel>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -164,6 +169,7 @@ priv fn get_group_labels_linked(req: GetGroupLabelsRequest) -> (Vec<APIEntitiesG
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Gitlab.GetGroupLabels", method: "GitLabLabels/GetGroupLabels", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/groups/{id}/labels")), ("gitlab.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("with_counts", distilled.told(req.with_counts)), ("include_ancestor_groups", distilled.told(req.include_ancestor_groups)), ("include_descendant_groups", distilled.told(req.include_descendant_groups)), ("only_group_labels", distilled.told(req.only_group_labels)), ("search", distilled.told(req.search)), ("archived", distilled.told(req.archived)), ("page", distilled.told(req.page)), ("per_page", distilled.told(req.per_page))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => get_group_labels_link(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -225,6 +231,7 @@ pub fn get_project_label(req: GetProjectLabelRequest) -> APIEntitiesProjectLabel
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Gitlab.GetProjectLabel", method: "GitLabLabels/GetProjectLabel", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/projects/{id}/labels/{name}")), ("gitlab.id", .Str(req.id.clone())), ("gitlab.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("name", distilled.to_value(req.name)), ("include_ancestor_groups", distilled.told(req.include_ancestor_groups))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => distilled.json_body<APIEntitiesProjectLabel>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -263,6 +270,7 @@ priv fn get_project_labels_linked(req: GetProjectLabelsRequest) -> (Vec<APIEntit
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Gitlab.GetProjectLabels", method: "GitLabLabels/GetProjectLabels", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/projects/{id}/labels")), ("gitlab.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("with_counts", distilled.told(req.with_counts)), ("include_ancestor_groups", distilled.told(req.include_ancestor_groups)), ("search", distilled.told(req.search)), ("archived", distilled.told(req.archived)), ("page", distilled.told(req.page)), ("per_page", distilled.told(req.per_page))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => get_project_labels_link(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -332,6 +340,7 @@ pub fn put_group_label(req: PutGroupLabelRequest) -> APIEntitiesGroupLabel
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Gitlab.PutGroupLabel", method: "GitLabLabels/PutGroupLabel", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/groups/{id}/labels/{name}")), ("gitlab.id", .Str(req.id.clone())), ("gitlab.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => distilled.json_body<APIEntitiesGroupLabel>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -360,6 +369,7 @@ pub fn put_project_label(req: PutProjectLabelRequest) -> APIEntitiesProjectLabel
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Gitlab.PutProjectLabel", method: "GitLabLabels/PutProjectLabel", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/projects/{id}/labels/{name}")), ("gitlab.id", .Str(req.id.clone())), ("gitlab.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => distilled.json_body<APIEntitiesProjectLabel>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -379,6 +389,7 @@ pub fn put_project_label_promote(req: PutProjectLabelPromoteRequest) -> APIEntit
     target.push("/promote")
     let call = distilled.Call { method: http.Method.Put, target }
     let op = described(distilled.Operation { name: "Gitlab.PutProjectLabelPromote", method: "GitLabLabels/PutProjectLabelPromote", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/projects/{id}/labels/{name}/promote")), ("gitlab.id", .Str(req.id.clone())), ("gitlab.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => distilled.json_body<APIEntitiesGroupLabel>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)

@@ -27,6 +27,7 @@ pub fn create_packages_conan_conans_package_name_package_version_parname_package
     target.push("/upload_urls")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Gitlab.CreatePackagesConanConansPackageNamePackageVersionPackageUsernamePackageChannelPackageUploadUrl", method: "GitLabPackagesConan/CreatePackagesConanConansPackageNamePackageVersionPackageUsernamePackageChannelPackageUploadUrl", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/packages/conan/v1/conans/{package_name}/{package_version}/{package_username}/{package_channel}/packages/{conan_package_reference}/upload_urls")), ("gitlab.package_name", .Str(req.package_name.clone())), ("gitlab.package_version", .Str(req.package_version.clone())), ("gitlab.package_username", .Str(req.package_username.clone())), ("gitlab.package_channel", .Str(req.package_channel.clone())), ("gitlab.conan_package_reference", .Str(req.conan_package_reference.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("package_name", distilled.to_value(req.package_name)), ("package_version", distilled.to_value(req.package_version)), ("package_username", distilled.to_value(req.package_username)), ("package_channel", distilled.to_value(req.package_channel)), ("conan_package_reference", distilled.to_value(req.conan_package_reference))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => distilled.json_body<APIEntitiesPackagesConanUploadUrls>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -51,6 +52,7 @@ pub fn create_packages_conan_conans_package_name_package_version_pakage_username
     target.push("/upload_urls")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Gitlab.CreatePackagesConanConansPackageNamePackageVersionPackageUsernamePackageChannelUploadUrl", method: "GitLabPackagesConan/CreatePackagesConanConansPackageNamePackageVersionPackageUsernamePackageChannelUploadUrl", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/packages/conan/v1/conans/{package_name}/{package_version}/{package_username}/{package_channel}/upload_urls")), ("gitlab.package_name", .Str(req.package_name.clone())), ("gitlab.package_version", .Str(req.package_version.clone())), ("gitlab.package_username", .Str(req.package_username.clone())), ("gitlab.package_channel", .Str(req.package_channel.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("package_name", distilled.to_value(req.package_name)), ("package_version", distilled.to_value(req.package_version)), ("package_username", distilled.to_value(req.package_username)), ("package_channel", distilled.to_value(req.package_channel))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => distilled.json_body<APIEntitiesPackagesConanUploadUrls>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -79,6 +81,7 @@ pub fn create_project_packages_conan_conans_package_name_package_vername_package
     target.push("/upload_urls")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Gitlab.CreateProjectPackagesConanConansPackageNamePackageVersionPackageUsernamePackageChannelPackageUploadUrl", method: "GitLabPackagesConan/CreateProjectPackagesConanConansPackageNamePackageVersionPackageUsernamePackageChannelPackageUploadUrl", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/projects/{id}/packages/conan/v1/conans/{package_name}/{package_version}/{package_username}/{package_channel}/packages/{conan_package_reference}/upload_urls")), ("gitlab.id", .Str(req.id.clone())), ("gitlab.package_name", .Str(req.package_name.clone())), ("gitlab.package_version", .Str(req.package_version.clone())), ("gitlab.package_username", .Str(req.package_username.clone())), ("gitlab.package_channel", .Str(req.package_channel.clone())), ("gitlab.conan_package_reference", .Str(req.conan_package_reference.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("package_name", distilled.to_value(req.package_name)), ("package_version", distilled.to_value(req.package_version)), ("package_username", distilled.to_value(req.package_username)), ("package_channel", distilled.to_value(req.package_channel)), ("conan_package_reference", distilled.to_value(req.conan_package_reference))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => distilled.json_body<APIEntitiesPackagesConanUploadUrls>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -105,6 +108,7 @@ pub fn create_project_packages_conan_conans_package_name_package_vekage_username
     target.push("/upload_urls")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Gitlab.CreateProjectPackagesConanConansPackageNamePackageVersionPackageUsernamePackageChannelUploadUrl", method: "GitLabPackagesConan/CreateProjectPackagesConanConansPackageNamePackageVersionPackageUsernamePackageChannelUploadUrl", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/projects/{id}/packages/conan/v1/conans/{package_name}/{package_version}/{package_username}/{package_channel}/upload_urls")), ("gitlab.id", .Str(req.id.clone())), ("gitlab.package_name", .Str(req.package_name.clone())), ("gitlab.package_version", .Str(req.package_version.clone())), ("gitlab.package_username", .Str(req.package_username.clone())), ("gitlab.package_channel", .Str(req.package_channel.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("package_name", distilled.to_value(req.package_name)), ("package_version", distilled.to_value(req.package_version)), ("package_username", distilled.to_value(req.package_username)), ("package_channel", distilled.to_value(req.package_channel))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => distilled.json_body<APIEntitiesPackagesConanUploadUrls>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -127,6 +131,7 @@ pub fn delete_packages_conan_conans_package_name_package_version_package_usernam
     distilled.push_label(mut target, "package_channel", req.package_channel)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Gitlab.DeletePackagesConanConansPackageNamePackageVersionPackageUsernamePackageChannel", method: "GitLabPackagesConan/DeletePackagesConanConansPackageNamePackageVersionPackageUsernamePackageChannel", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/packages/conan/v1/conans/{package_name}/{package_version}/{package_username}/{package_channel}")), ("gitlab.package_name", .Str(req.package_name.clone())), ("gitlab.package_version", .Str(req.package_version.clone())), ("gitlab.package_username", .Str(req.package_username.clone())), ("gitlab.package_channel", .Str(req.package_channel.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("package_name", distilled.to_value(req.package_name)), ("package_version", distilled.to_value(req.package_version)), ("package_username", distilled.to_value(req.package_username)), ("package_channel", distilled.to_value(req.package_channel))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -151,6 +156,7 @@ pub fn delete_project_packages_conan_conans_package_name_package_version_package
     distilled.push_label(mut target, "package_channel", req.package_channel)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Gitlab.DeleteProjectPackagesConanConansPackageNamePackageVersionPackageUsernamePackageChannel", method: "GitLabPackagesConan/DeleteProjectPackagesConanConansPackageNamePackageVersionPackageUsernamePackageChannel", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/projects/{id}/packages/conan/v1/conans/{package_name}/{package_version}/{package_username}/{package_channel}")), ("gitlab.id", .Str(req.id.clone())), ("gitlab.package_name", .Str(req.package_name.clone())), ("gitlab.package_version", .Str(req.package_version.clone())), ("gitlab.package_username", .Str(req.package_username.clone())), ("gitlab.package_channel", .Str(req.package_channel.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("package_name", distilled.to_value(req.package_name)), ("package_version", distilled.to_value(req.package_version)), ("package_username", distilled.to_value(req.package_username)), ("package_channel", distilled.to_value(req.package_channel))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -178,6 +184,7 @@ pub fn delete_project_packages_conan_conans_package_name_package_veackage_userna
     distilled.push_label(mut target, "recipe_revision", req.recipe_revision)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Gitlab.DeleteProjectPackagesConanConansPackageNamePackageVersionPackageUsernamePackageChannelRevision", method: "GitLabPackagesConan/DeleteProjectPackagesConanConansPackageNamePackageVersionPackageUsernamePackageChannelRevision", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/projects/{id}/packages/conan/v2/conans/{package_name}/{package_version}/{package_username}/{package_channel}/revisions/{recipe_revision}")), ("gitlab.id", .Str(req.id.clone())), ("gitlab.package_name", .Str(req.package_name.clone())), ("gitlab.package_version", .Str(req.package_version.clone())), ("gitlab.package_username", .Str(req.package_username.clone())), ("gitlab.package_channel", .Str(req.package_channel.clone())), ("gitlab.recipe_revision", .Str(req.recipe_revision.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("package_name", distilled.to_value(req.package_name)), ("package_version", distilled.to_value(req.package_version)), ("package_username", distilled.to_value(req.package_username)), ("package_channel", distilled.to_value(req.package_channel)), ("recipe_revision", distilled.to_value(req.recipe_revision))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -209,6 +216,7 @@ pub fn delete_project_packages_conan_conans_package_name_package_veackage_channe
     distilled.push_label(mut target, "package_revision", req.package_revision)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Gitlab.DeleteProjectPackagesConanConansPackageNamePackageVersionPackageUsernamePackageChannelRevisionPackageRevision", method: "GitLabPackagesConan/DeleteProjectPackagesConanConansPackageNamePackageVersionPackageUsernamePackageChannelRevisionPackageRevision", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/projects/{id}/packages/conan/v2/conans/{package_name}/{package_version}/{package_username}/{package_channel}/revisions/{recipe_revision}/packages/{conan_package_reference}/revisions/{package_revision}")), ("gitlab.id", .Str(req.id.clone())), ("gitlab.package_name", .Str(req.package_name.clone())), ("gitlab.package_version", .Str(req.package_version.clone())), ("gitlab.package_username", .Str(req.package_username.clone())), ("gitlab.package_channel", .Str(req.package_channel.clone())), ("gitlab.recipe_revision", .Str(req.recipe_revision.clone())), ("gitlab.conan_package_reference", .Str(req.conan_package_reference.clone())), ("gitlab.package_revision", .Str(req.package_revision.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("package_name", distilled.to_value(req.package_name)), ("package_version", distilled.to_value(req.package_version)), ("package_username", distilled.to_value(req.package_username)), ("package_channel", distilled.to_value(req.package_channel)), ("recipe_revision", distilled.to_value(req.recipe_revision)), ("conan_package_reference", distilled.to_value(req.conan_package_reference)), ("package_revision", distilled.to_value(req.package_revision))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -231,6 +239,7 @@ pub fn get_packages_conan_conans_package_name_package_version_package_username_p
     distilled.push_label(mut target, "package_channel", req.package_channel)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Gitlab.GetPackagesConanConansPackageNamePackageVersionPackageUsernamePackageChannel", method: "GitLabPackagesConan/GetPackagesConanConansPackageNamePackageVersionPackageUsernamePackageChannel", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/packages/conan/v1/conans/{package_name}/{package_version}/{package_username}/{package_channel}")), ("gitlab.package_name", .Str(req.package_name.clone())), ("gitlab.package_version", .Str(req.package_version.clone())), ("gitlab.package_username", .Str(req.package_username.clone())), ("gitlab.package_channel", .Str(req.package_channel.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("package_name", distilled.to_value(req.package_name)), ("package_version", distilled.to_value(req.package_version)), ("package_username", distilled.to_value(req.package_username)), ("package_channel", distilled.to_value(req.package_channel))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => distilled.json_body<APIEntitiesPackagesConanRecipeSnapshot>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -254,6 +263,7 @@ pub fn get_packages_conan_conans_package_name_package_version_package_username_p
     target.push("/digest")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Gitlab.GetPackagesConanConansPackageNamePackageVersionPackageUsernamePackageChannelDigest", method: "GitLabPackagesConan/GetPackagesConanConansPackageNamePackageVersionPackageUsernamePackageChannelDigest", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/packages/conan/v1/conans/{package_name}/{package_version}/{package_username}/{package_channel}/digest")), ("gitlab.package_name", .Str(req.package_name.clone())), ("gitlab.package_version", .Str(req.package_version.clone())), ("gitlab.package_username", .Str(req.package_username.clone())), ("gitlab.package_channel", .Str(req.package_channel.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("package_name", distilled.to_value(req.package_name)), ("package_version", distilled.to_value(req.package_version)), ("package_username", distilled.to_value(req.package_username)), ("package_channel", distilled.to_value(req.package_channel))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => distilled.json_body<APIEntitiesPackagesConanRecipeManifest>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -277,6 +287,7 @@ pub fn get_packages_conan_conans_package_name_package_version_packae_username_pa
     target.push("/download_urls")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Gitlab.GetPackagesConanConansPackageNamePackageVersionPackageUsernamePackageChannelDownloadUrls", method: "GitLabPackagesConan/GetPackagesConanConansPackageNamePackageVersionPackageUsernamePackageChannelDownloadUrls", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/packages/conan/v1/conans/{package_name}/{package_version}/{package_username}/{package_channel}/download_urls")), ("gitlab.package_name", .Str(req.package_name.clone())), ("gitlab.package_version", .Str(req.package_version.clone())), ("gitlab.package_username", .Str(req.package_username.clone())), ("gitlab.package_channel", .Str(req.package_channel.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("package_name", distilled.to_value(req.package_name)), ("package_version", distilled.to_value(req.package_version)), ("package_username", distilled.to_value(req.package_username)), ("package_channel", distilled.to_value(req.package_channel))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => distilled.json_body<APIEntitiesPackagesConanRecipeManifest>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -301,6 +312,7 @@ pub fn get_packages_conan_conans_package_name_package_version_package_username_p
     distilled.push_label(mut target, "conan_package_reference", req.conan_package_reference)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Gitlab.GetPackagesConanConansPackageNamePackageVersionPackageUsernamePackageChannelPackage", method: "GitLabPackagesConan/GetPackagesConanConansPackageNamePackageVersionPackageUsernamePackageChannelPackage", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/packages/conan/v1/conans/{package_name}/{package_version}/{package_username}/{package_channel}/packages/{conan_package_reference}")), ("gitlab.package_name", .Str(req.package_name.clone())), ("gitlab.package_version", .Str(req.package_version.clone())), ("gitlab.package_username", .Str(req.package_username.clone())), ("gitlab.package_channel", .Str(req.package_channel.clone())), ("gitlab.conan_package_reference", .Str(req.conan_package_reference.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("package_name", distilled.to_value(req.package_name)), ("package_version", distilled.to_value(req.package_version)), ("package_username", distilled.to_value(req.package_username)), ("package_channel", distilled.to_value(req.package_channel)), ("conan_package_reference", distilled.to_value(req.conan_package_reference))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => distilled.json_body<APIEntitiesPackagesConanPackageSnapshot>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -326,6 +338,7 @@ pub fn get_packages_conan_conans_package_name_package_version_packa_username_pac
     target.push("/digest")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Gitlab.GetPackagesConanConansPackageNamePackageVersionPackageUsernamePackageChannelPackageDigest", method: "GitLabPackagesConan/GetPackagesConanConansPackageNamePackageVersionPackageUsernamePackageChannelPackageDigest", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/packages/conan/v1/conans/{package_name}/{package_version}/{package_username}/{package_channel}/packages/{conan_package_reference}/digest")), ("gitlab.package_name", .Str(req.package_name.clone())), ("gitlab.package_version", .Str(req.package_version.clone())), ("gitlab.package_username", .Str(req.package_username.clone())), ("gitlab.package_channel", .Str(req.package_channel.clone())), ("gitlab.conan_package_reference", .Str(req.conan_package_reference.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("package_name", distilled.to_value(req.package_name)), ("package_version", distilled.to_value(req.package_version)), ("package_username", distilled.to_value(req.package_username)), ("package_channel", distilled.to_value(req.package_channel)), ("conan_package_reference", distilled.to_value(req.conan_package_reference))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => distilled.json_body<APIEntitiesPackagesConanPackageManifest>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -351,6 +364,7 @@ pub fn get_packages_conan_conans_package_name_package_version_packame_package_ch
     target.push("/download_urls")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Gitlab.GetPackagesConanConansPackageNamePackageVersionPackageUsernamePackageChannelPackageDownloadUrls", method: "GitLabPackagesConan/GetPackagesConanConansPackageNamePackageVersionPackageUsernamePackageChannelPackageDownloadUrls", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/packages/conan/v1/conans/{package_name}/{package_version}/{package_username}/{package_channel}/packages/{conan_package_reference}/download_urls")), ("gitlab.package_name", .Str(req.package_name.clone())), ("gitlab.package_version", .Str(req.package_version.clone())), ("gitlab.package_username", .Str(req.package_username.clone())), ("gitlab.package_channel", .Str(req.package_channel.clone())), ("gitlab.conan_package_reference", .Str(req.conan_package_reference.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("package_name", distilled.to_value(req.package_name)), ("package_version", distilled.to_value(req.package_version)), ("package_username", distilled.to_value(req.package_username)), ("package_channel", distilled.to_value(req.package_channel)), ("conan_package_reference", distilled.to_value(req.conan_package_reference))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => distilled.json_body<APIEntitiesPackagesConanPackageManifest>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -376,6 +390,7 @@ pub fn get_packages_conan_conans_package_name_package_version_package_username_p
     target.push("/search")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Gitlab.GetPackagesConanConansPackageNamePackageVersionPackageUsernamePackageChannelSearch", method: "GitLabPackagesConan/GetPackagesConanConansPackageNamePackageVersionPackageUsernamePackageChannelSearch", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/packages/conan/v1/conans/{package_name}/{package_version}/{package_username}/{package_channel}/search")), ("gitlab.package_name", .Str(req.package_name.clone())), ("gitlab.package_version", .Str(req.package_version.clone())), ("gitlab.package_username", .Str(req.package_username.clone())), ("gitlab.package_channel", .Str(req.package_channel.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("package_name", distilled.to_value(req.package_name)), ("package_version", distilled.to_value(req.package_version)), ("package_username", distilled.to_value(req.package_username)), ("package_channel", distilled.to_value(req.package_channel))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -395,6 +410,7 @@ pub fn get_packages_conan_conans_search(req: GetPackagesConanConansSearchRequest
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Gitlab.GetPackagesConanConansSearch", method: "GitLabPackagesConan/GetPackagesConanConansSearch", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/packages/conan/v1/conans/search"))] })
+    if distilled.Telemetry.verbose() { op.tell([("q", distilled.to_value(req.q)), ("ignorecase", distilled.told(req.ignorecase))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -423,6 +439,7 @@ pub fn get_packages_conan_files_package_name_package_version_packagsername_packa
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/api/v4/packages/conan/v1/files/{package_name}/{package_version}/{package_username}/{package_channel}/{recipe_revision}/export/{file_name}")), ("gitlab.package_name", .Str(req.package_name.clone())), ("gitlab.package_version", .Str(req.package_version.clone())), ("gitlab.package_username", .Str(req.package_username.clone())), ("gitlab.package_channel", .Str(req.package_channel.clone())), ("gitlab.recipe_revision", .Str(req.recipe_revision.clone()))]
     distilled.set_fact(mut facts, "gitlab.file_name", .Str(req.file_name.to_str()))
     let op = described(distilled.Operation { name: "Gitlab.GetPackagesConanFilesPackageNamePackageVersionPackageUsernamePackageChannelExportFileName", method: "GitLabPackagesConan/GetPackagesConanFilesPackageNamePackageVersionPackageUsernamePackageChannelExportFileName", system: "gitlab-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("package_name", distilled.to_value(req.package_name)), ("package_version", distilled.to_value(req.package_version)), ("package_username", distilled.to_value(req.package_username)), ("package_channel", distilled.to_value(req.package_channel)), ("recipe_revision", distilled.to_value(req.recipe_revision)), ("file_name", distilled.to_value(req.file_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -455,6 +472,7 @@ pub fn get_packages_conan_files_package_name_package_version_packagername_packag
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/api/v4/packages/conan/v1/files/{package_name}/{package_version}/{package_username}/{package_channel}/{recipe_revision}/package/{conan_package_reference}/{package_revision}/{file_name}")), ("gitlab.package_name", .Str(req.package_name.clone())), ("gitlab.package_version", .Str(req.package_version.clone())), ("gitlab.package_username", .Str(req.package_username.clone())), ("gitlab.package_channel", .Str(req.package_channel.clone())), ("gitlab.recipe_revision", .Str(req.recipe_revision.clone())), ("gitlab.conan_package_reference", .Str(req.conan_package_reference.clone())), ("gitlab.package_revision", .Str(req.package_revision.clone()))]
     distilled.set_fact(mut facts, "gitlab.file_name", .Str(req.file_name.to_str()))
     let op = described(distilled.Operation { name: "Gitlab.GetPackagesConanFilesPackageNamePackageVersionPackageUsernamePackageChannelPackageFileName", method: "GitLabPackagesConan/GetPackagesConanFilesPackageNamePackageVersionPackageUsernamePackageChannelPackageFileName", system: "gitlab-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("package_name", distilled.to_value(req.package_name)), ("package_version", distilled.to_value(req.package_version)), ("package_username", distilled.to_value(req.package_username)), ("package_channel", distilled.to_value(req.package_channel)), ("recipe_revision", distilled.to_value(req.recipe_revision)), ("conan_package_reference", distilled.to_value(req.conan_package_reference)), ("package_revision", distilled.to_value(req.package_revision)), ("file_name", distilled.to_value(req.file_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -469,6 +487,7 @@ pub fn get_packages_conan_ping(req: GetPackagesConanPingRequest) -> ()
     let target: str = "/api/v4/packages/conan/v1/ping"
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Gitlab.GetPackagesConanPing", method: "GitLabPackagesConan/GetPackagesConanPing", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/packages/conan/v1/ping"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -486,6 +505,7 @@ pub fn get_packages_conan_users_authenticate(req: GetPackagesConanUsersAuthentic
     let target: str = "/api/v4/packages/conan/v1/users/authenticate"
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Gitlab.GetPackagesConanUsersAuthenticate", method: "GitLabPackagesConan/GetPackagesConanUsersAuthenticate", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/packages/conan/v1/users/authenticate"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -502,6 +522,7 @@ pub fn get_packages_conan_users_check_credentials(req: GetPackagesConanUsersChec
     let target: str = "/api/v4/packages/conan/v1/users/check_credentials"
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Gitlab.GetPackagesConanUsersCheckCredentials", method: "GitLabPackagesConan/GetPackagesConanUsersCheckCredentials", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/packages/conan/v1/users/check_credentials"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -526,6 +547,7 @@ pub fn get_project_packages_conan_conans_package_name_package_version_package_us
     distilled.push_label(mut target, "package_channel", req.package_channel)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Gitlab.GetProjectPackagesConanConansPackageNamePackageVersionPackageUsernamePackageChannel", method: "GitLabPackagesConan/GetProjectPackagesConanConansPackageNamePackageVersionPackageUsernamePackageChannel", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/projects/{id}/packages/conan/v1/conans/{package_name}/{package_version}/{package_username}/{package_channel}")), ("gitlab.id", .Str(req.id.clone())), ("gitlab.package_name", .Str(req.package_name.clone())), ("gitlab.package_version", .Str(req.package_version.clone())), ("gitlab.package_username", .Str(req.package_username.clone())), ("gitlab.package_channel", .Str(req.package_channel.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("package_name", distilled.to_value(req.package_name)), ("package_version", distilled.to_value(req.package_version)), ("package_username", distilled.to_value(req.package_username)), ("package_channel", distilled.to_value(req.package_channel))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => distilled.json_body<APIEntitiesPackagesConanRecipeSnapshot>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -551,6 +573,7 @@ pub fn get_project_packages_conan_conans_package_name_package_versi_package_user
     target.push("/digest")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Gitlab.GetProjectPackagesConanConansPackageNamePackageVersionPackageUsernamePackageChannelDigest", method: "GitLabPackagesConan/GetProjectPackagesConanConansPackageNamePackageVersionPackageUsernamePackageChannelDigest", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/projects/{id}/packages/conan/v1/conans/{package_name}/{package_version}/{package_username}/{package_channel}/digest")), ("gitlab.id", .Str(req.id.clone())), ("gitlab.package_name", .Str(req.package_name.clone())), ("gitlab.package_version", .Str(req.package_version.clone())), ("gitlab.package_username", .Str(req.package_username.clone())), ("gitlab.package_channel", .Str(req.package_channel.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("package_name", distilled.to_value(req.package_name)), ("package_version", distilled.to_value(req.package_version)), ("package_username", distilled.to_value(req.package_username)), ("package_channel", distilled.to_value(req.package_channel))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => distilled.json_body<APIEntitiesPackagesConanRecipeManifest>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -576,6 +599,7 @@ pub fn get_project_packages_conan_conans_package_name_package_versie_username_pa
     target.push("/download_urls")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Gitlab.GetProjectPackagesConanConansPackageNamePackageVersionPackageUsernamePackageChannelDownloadUrls", method: "GitLabPackagesConan/GetProjectPackagesConanConansPackageNamePackageVersionPackageUsernamePackageChannelDownloadUrls", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/projects/{id}/packages/conan/v1/conans/{package_name}/{package_version}/{package_username}/{package_channel}/download_urls")), ("gitlab.id", .Str(req.id.clone())), ("gitlab.package_name", .Str(req.package_name.clone())), ("gitlab.package_version", .Str(req.package_version.clone())), ("gitlab.package_username", .Str(req.package_username.clone())), ("gitlab.package_channel", .Str(req.package_channel.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("package_name", distilled.to_value(req.package_name)), ("package_version", distilled.to_value(req.package_version)), ("package_username", distilled.to_value(req.package_username)), ("package_channel", distilled.to_value(req.package_channel))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => distilled.json_body<APIEntitiesPackagesConanRecipeManifest>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -601,6 +625,7 @@ pub fn get_project_packages_conan_conans_package_name_package_versi_package_user
     target.push("/latest")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Gitlab.GetProjectPackagesConanConansPackageNamePackageVersionPackageUsernamePackageChannelLatest", method: "GitLabPackagesConan/GetProjectPackagesConanConansPackageNamePackageVersionPackageUsernamePackageChannelLatest", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/projects/{id}/packages/conan/v2/conans/{package_name}/{package_version}/{package_username}/{package_channel}/latest")), ("gitlab.id", .Str(req.id.clone())), ("gitlab.package_name", .Str(req.package_name.clone())), ("gitlab.package_version", .Str(req.package_version.clone())), ("gitlab.package_username", .Str(req.package_username.clone())), ("gitlab.package_channel", .Str(req.package_channel.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("package_name", distilled.to_value(req.package_name)), ("package_version", distilled.to_value(req.package_version)), ("package_username", distilled.to_value(req.package_username)), ("package_channel", distilled.to_value(req.package_channel))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => distilled.json_body<APIEntitiesPackagesConanRevision>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -627,6 +652,7 @@ pub fn get_project_packages_conan_conans_package_name_package_versipackage_usern
     distilled.push_label(mut target, "conan_package_reference", req.conan_package_reference)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Gitlab.GetProjectPackagesConanConansPackageNamePackageVersionPackageUsernamePackageChannelPackage", method: "GitLabPackagesConan/GetProjectPackagesConanConansPackageNamePackageVersionPackageUsernamePackageChannelPackage", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/projects/{id}/packages/conan/v1/conans/{package_name}/{package_version}/{package_username}/{package_channel}/packages/{conan_package_reference}")), ("gitlab.id", .Str(req.id.clone())), ("gitlab.package_name", .Str(req.package_name.clone())), ("gitlab.package_version", .Str(req.package_version.clone())), ("gitlab.package_username", .Str(req.package_username.clone())), ("gitlab.package_channel", .Str(req.package_channel.clone())), ("gitlab.conan_package_reference", .Str(req.conan_package_reference.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("package_name", distilled.to_value(req.package_name)), ("package_version", distilled.to_value(req.package_version)), ("package_username", distilled.to_value(req.package_username)), ("package_channel", distilled.to_value(req.package_channel)), ("conan_package_reference", distilled.to_value(req.conan_package_reference))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => distilled.json_body<APIEntitiesPackagesConanPackageSnapshot>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -654,6 +680,7 @@ pub fn get_project_packages_conan_conans_package_name_package_versi_username_pac
     target.push("/digest")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Gitlab.GetProjectPackagesConanConansPackageNamePackageVersionPackageUsernamePackageChannelPackageDigest", method: "GitLabPackagesConan/GetProjectPackagesConanConansPackageNamePackageVersionPackageUsernamePackageChannelPackageDigest", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/projects/{id}/packages/conan/v1/conans/{package_name}/{package_version}/{package_username}/{package_channel}/packages/{conan_package_reference}/digest")), ("gitlab.id", .Str(req.id.clone())), ("gitlab.package_name", .Str(req.package_name.clone())), ("gitlab.package_version", .Str(req.package_version.clone())), ("gitlab.package_username", .Str(req.package_username.clone())), ("gitlab.package_channel", .Str(req.package_channel.clone())), ("gitlab.conan_package_reference", .Str(req.conan_package_reference.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("package_name", distilled.to_value(req.package_name)), ("package_version", distilled.to_value(req.package_version)), ("package_username", distilled.to_value(req.package_username)), ("package_channel", distilled.to_value(req.package_channel)), ("conan_package_reference", distilled.to_value(req.conan_package_reference))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => distilled.json_body<APIEntitiesPackagesConanPackageManifest>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -681,6 +708,7 @@ pub fn get_project_packages_conan_conans_package_name_package_versime_package_ch
     target.push("/download_urls")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Gitlab.GetProjectPackagesConanConansPackageNamePackageVersionPackageUsernamePackageChannelPackageDownloadUrls", method: "GitLabPackagesConan/GetProjectPackagesConanConansPackageNamePackageVersionPackageUsernamePackageChannelPackageDownloadUrls", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/projects/{id}/packages/conan/v1/conans/{package_name}/{package_version}/{package_username}/{package_channel}/packages/{conan_package_reference}/download_urls")), ("gitlab.id", .Str(req.id.clone())), ("gitlab.package_name", .Str(req.package_name.clone())), ("gitlab.package_version", .Str(req.package_version.clone())), ("gitlab.package_username", .Str(req.package_username.clone())), ("gitlab.package_channel", .Str(req.package_channel.clone())), ("gitlab.conan_package_reference", .Str(req.conan_package_reference.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("package_name", distilled.to_value(req.package_name)), ("package_version", distilled.to_value(req.package_version)), ("package_username", distilled.to_value(req.package_username)), ("package_channel", distilled.to_value(req.package_channel)), ("conan_package_reference", distilled.to_value(req.conan_package_reference))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => distilled.json_body<APIEntitiesPackagesConanPackageManifest>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -711,6 +739,7 @@ pub fn get_project_packages_conan_conans_package_name_package_versie_username_pa
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/api/v4/projects/{id}/packages/conan/v2/conans/{package_name}/{package_version}/{package_username}/{package_channel}/revisions/{recipe_revision}/files/{file_name}")), ("gitlab.id", .Str(req.id.clone())), ("gitlab.package_name", .Str(req.package_name.clone())), ("gitlab.package_version", .Str(req.package_version.clone())), ("gitlab.package_username", .Str(req.package_username.clone())), ("gitlab.package_channel", .Str(req.package_channel.clone())), ("gitlab.recipe_revision", .Str(req.recipe_revision.clone()))]
     distilled.set_fact(mut facts, "gitlab.file_name", .Str(req.file_name.to_str()))
     let op = described(distilled.Operation { name: "Gitlab.GetProjectPackagesConanConansPackageNamePackageVersionPackageUsernamePackageChannelRevisionFile", method: "GitLabPackagesConan/GetProjectPackagesConanConansPackageNamePackageVersionPackageUsernamePackageChannelRevisionFile", system: "gitlab-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("package_name", distilled.to_value(req.package_name)), ("package_version", distilled.to_value(req.package_version)), ("package_username", distilled.to_value(req.package_username)), ("package_channel", distilled.to_value(req.package_channel)), ("recipe_revision", distilled.to_value(req.recipe_revision)), ("file_name", distilled.to_value(req.file_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -738,6 +767,7 @@ pub fn get_project_packages_conan_conans_package_name_package_versi_username_pac
     target.push("/files")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Gitlab.GetProjectPackagesConanConansPackageNamePackageVersionPackageUsernamePackageChannelRevisionFiles", method: "GitLabPackagesConan/GetProjectPackagesConanConansPackageNamePackageVersionPackageUsernamePackageChannelRevisionFiles", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/projects/{id}/packages/conan/v2/conans/{package_name}/{package_version}/{package_username}/{package_channel}/revisions/{recipe_revision}/files")), ("gitlab.id", .Str(req.id.clone())), ("gitlab.package_name", .Str(req.package_name.clone())), ("gitlab.package_version", .Str(req.package_version.clone())), ("gitlab.package_username", .Str(req.package_username.clone())), ("gitlab.package_channel", .Str(req.package_channel.clone())), ("gitlab.recipe_revision", .Str(req.recipe_revision.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("package_name", distilled.to_value(req.package_name)), ("package_version", distilled.to_value(req.package_version)), ("package_username", distilled.to_value(req.package_username)), ("package_channel", distilled.to_value(req.package_channel)), ("recipe_revision", distilled.to_value(req.recipe_revision))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => distilled.json_body<APIEntitiesPackagesConanFilesList>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -768,6 +798,7 @@ pub fn get_project_packages_conan_conans_package_name_package_versi_package_chan
     target.push("/latest")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Gitlab.GetProjectPackagesConanConansPackageNamePackageVersionPackageUsernamePackageChannelRevisionPackageLatest", method: "GitLabPackagesConan/GetProjectPackagesConanConansPackageNamePackageVersionPackageUsernamePackageChannelRevisionPackageLatest", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/projects/{id}/packages/conan/v2/conans/{package_name}/{package_version}/{package_username}/{package_channel}/revisions/{recipe_revision}/packages/{conan_package_reference}/latest")), ("gitlab.id", .Str(req.id.clone())), ("gitlab.package_name", .Str(req.package_name.clone())), ("gitlab.package_version", .Str(req.package_version.clone())), ("gitlab.package_username", .Str(req.package_username.clone())), ("gitlab.package_channel", .Str(req.package_channel.clone())), ("gitlab.recipe_revision", .Str(req.recipe_revision.clone())), ("gitlab.conan_package_reference", .Str(req.conan_package_reference.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("package_name", distilled.to_value(req.package_name)), ("package_version", distilled.to_value(req.package_version)), ("package_username", distilled.to_value(req.package_username)), ("package_channel", distilled.to_value(req.package_channel)), ("recipe_revision", distilled.to_value(req.recipe_revision)), ("conan_package_reference", distilled.to_value(req.conan_package_reference))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => distilled.json_body<APIEntitiesPackagesConanRevision>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -802,6 +833,7 @@ pub fn get_project_packages_conan_conans_package_name_package_versie_channel_rev
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/api/v4/projects/{id}/packages/conan/v2/conans/{package_name}/{package_version}/{package_username}/{package_channel}/revisions/{recipe_revision}/packages/{conan_package_reference}/revisions/{package_revision}/files/{file_name}")), ("gitlab.id", .Str(req.id.clone())), ("gitlab.package_name", .Str(req.package_name.clone())), ("gitlab.package_version", .Str(req.package_version.clone())), ("gitlab.package_username", .Str(req.package_username.clone())), ("gitlab.package_channel", .Str(req.package_channel.clone())), ("gitlab.recipe_revision", .Str(req.recipe_revision.clone())), ("gitlab.conan_package_reference", .Str(req.conan_package_reference.clone())), ("gitlab.package_revision", .Str(req.package_revision.clone()))]
     distilled.set_fact(mut facts, "gitlab.file_name", .Str(req.file_name.to_str()))
     let op = described(distilled.Operation { name: "Gitlab.GetProjectPackagesConanConansPackageNamePackageVersionPackageUsernamePackageChannelRevisionPackageRevisionFile", method: "GitLabPackagesConan/GetProjectPackagesConanConansPackageNamePackageVersionPackageUsernamePackageChannelRevisionPackageRevisionFile", system: "gitlab-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("package_name", distilled.to_value(req.package_name)), ("package_version", distilled.to_value(req.package_version)), ("package_username", distilled.to_value(req.package_username)), ("package_channel", distilled.to_value(req.package_channel)), ("recipe_revision", distilled.to_value(req.recipe_revision)), ("conan_package_reference", distilled.to_value(req.conan_package_reference)), ("package_revision", distilled.to_value(req.package_revision)), ("file_name", distilled.to_value(req.file_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -832,6 +864,7 @@ pub fn get_project_packages_conan_conans_package_name_package_versi_channel_revi
     target.push("/files")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Gitlab.GetProjectPackagesConanConansPackageNamePackageVersionPackageUsernamePackageChannelRevisionPackageRevisionFiles", method: "GitLabPackagesConan/GetProjectPackagesConanConansPackageNamePackageVersionPackageUsernamePackageChannelRevisionPackageRevisionFiles", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/projects/{id}/packages/conan/v2/conans/{package_name}/{package_version}/{package_username}/{package_channel}/revisions/{recipe_revision}/packages/{conan_package_reference}/revisions/{package_revision}/files")), ("gitlab.id", .Str(req.id.clone())), ("gitlab.package_name", .Str(req.package_name.clone())), ("gitlab.package_version", .Str(req.package_version.clone())), ("gitlab.package_username", .Str(req.package_username.clone())), ("gitlab.package_channel", .Str(req.package_channel.clone())), ("gitlab.recipe_revision", .Str(req.recipe_revision.clone())), ("gitlab.conan_package_reference", .Str(req.conan_package_reference.clone())), ("gitlab.package_revision", .Str(req.package_revision.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("package_name", distilled.to_value(req.package_name)), ("package_version", distilled.to_value(req.package_version)), ("package_username", distilled.to_value(req.package_username)), ("package_channel", distilled.to_value(req.package_channel)), ("recipe_revision", distilled.to_value(req.recipe_revision)), ("conan_package_reference", distilled.to_value(req.conan_package_reference)), ("package_revision", distilled.to_value(req.package_revision))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => distilled.json_body<APIEntitiesPackagesConanFilesList>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -861,6 +894,7 @@ pub fn get_project_packages_conan_conans_package_name_package_versickage_channel
     target.push("/revisions")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Gitlab.GetProjectPackagesConanConansPackageNamePackageVersionPackageUsernamePackageChannelRevisionPackageRevisions", method: "GitLabPackagesConan/GetProjectPackagesConanConansPackageNamePackageVersionPackageUsernamePackageChannelRevisionPackageRevisions", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/projects/{id}/packages/conan/v2/conans/{package_name}/{package_version}/{package_username}/{package_channel}/revisions/{recipe_revision}/packages/{conan_package_reference}/revisions")), ("gitlab.id", .Str(req.id.clone())), ("gitlab.package_name", .Str(req.package_name.clone())), ("gitlab.package_version", .Str(req.package_version.clone())), ("gitlab.package_username", .Str(req.package_username.clone())), ("gitlab.package_channel", .Str(req.package_channel.clone())), ("gitlab.recipe_revision", .Str(req.recipe_revision.clone())), ("gitlab.conan_package_reference", .Str(req.conan_package_reference.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("package_name", distilled.to_value(req.package_name)), ("package_version", distilled.to_value(req.package_version)), ("package_username", distilled.to_value(req.package_username)), ("package_channel", distilled.to_value(req.package_channel)), ("recipe_revision", distilled.to_value(req.recipe_revision)), ("conan_package_reference", distilled.to_value(req.conan_package_reference))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => distilled.json_body<APIEntitiesPackagesConanPackageRevisions>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -886,6 +920,7 @@ pub fn get_project_packages_conan_conans_package_name_package_versickage_usernam
     target.push("/revisions")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Gitlab.GetProjectPackagesConanConansPackageNamePackageVersionPackageUsernamePackageChannelRevisions", method: "GitLabPackagesConan/GetProjectPackagesConanConansPackageNamePackageVersionPackageUsernamePackageChannelRevisions", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/projects/{id}/packages/conan/v2/conans/{package_name}/{package_version}/{package_username}/{package_channel}/revisions")), ("gitlab.id", .Str(req.id.clone())), ("gitlab.package_name", .Str(req.package_name.clone())), ("gitlab.package_version", .Str(req.package_version.clone())), ("gitlab.package_username", .Str(req.package_username.clone())), ("gitlab.package_channel", .Str(req.package_channel.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("package_name", distilled.to_value(req.package_name)), ("package_version", distilled.to_value(req.package_version)), ("package_username", distilled.to_value(req.package_username)), ("package_channel", distilled.to_value(req.package_channel))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => distilled.json_body<APIEntitiesPackagesConanRecipeRevisions>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -916,6 +951,7 @@ pub fn get_project_packages_conan_conans_package_name_package_versiusername_pack
     target.push("/search")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Gitlab.GetProjectPackagesConanConansPackageNamePackageVersionPackageUsernamePackageChannelRevisionSearch", method: "GitLabPackagesConan/GetProjectPackagesConanConansPackageNamePackageVersionPackageUsernamePackageChannelRevisionSearch", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/projects/{id}/packages/conan/v2/conans/{package_name}/{package_version}/{package_username}/{package_channel}/revisions/{recipe_revision}/search")), ("gitlab.id", .Str(req.id.clone())), ("gitlab.package_name", .Str(req.package_name.clone())), ("gitlab.package_version", .Str(req.package_version.clone())), ("gitlab.package_username", .Str(req.package_username.clone())), ("gitlab.package_channel", .Str(req.package_channel.clone())), ("gitlab.recipe_revision", .Str(req.recipe_revision.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("package_name", distilled.to_value(req.package_name)), ("package_version", distilled.to_value(req.package_version)), ("package_username", distilled.to_value(req.package_username)), ("package_channel", distilled.to_value(req.package_channel)), ("recipe_revision", distilled.to_value(req.recipe_revision))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -943,6 +979,7 @@ pub fn get_project_packages_conan_conans_package_name_package_versi_package_user
     target.push("/search")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Gitlab.GetProjectPackagesConanConansPackageNamePackageVersionPackageUsernamePackageChannelSearch", method: "GitLabPackagesConan/GetProjectPackagesConanConansPackageNamePackageVersionPackageUsernamePackageChannelSearch", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/projects/{id}/packages/conan/v2/conans/{package_name}/{package_version}/{package_username}/{package_channel}/search")), ("gitlab.id", .Str(req.id.clone())), ("gitlab.package_name", .Str(req.package_name.clone())), ("gitlab.package_version", .Str(req.package_version.clone())), ("gitlab.package_username", .Str(req.package_username.clone())), ("gitlab.package_channel", .Str(req.package_channel.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("package_name", distilled.to_value(req.package_name)), ("package_version", distilled.to_value(req.package_version)), ("package_username", distilled.to_value(req.package_username)), ("package_channel", distilled.to_value(req.package_channel))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -970,6 +1007,7 @@ pub fn get_project_packages_conan_conans_package_name_package_versipackage_usern
     target.push("/search")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Gitlab.GetProjectPackagesConanConansPackageNamePackageVersionPackageUsernamePackageChannelSearch2", method: "GitLabPackagesConan/GetProjectPackagesConanConansPackageNamePackageVersionPackageUsernamePackageChannelSearch2", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/projects/{id}/packages/conan/v1/conans/{package_name}/{package_version}/{package_username}/{package_channel}/search")), ("gitlab.id", .Str(req.id.clone())), ("gitlab.package_name", .Str(req.package_name.clone())), ("gitlab.package_version", .Str(req.package_version.clone())), ("gitlab.package_username", .Str(req.package_username.clone())), ("gitlab.package_channel", .Str(req.package_channel.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("package_name", distilled.to_value(req.package_name)), ("package_version", distilled.to_value(req.package_version)), ("package_username", distilled.to_value(req.package_username)), ("package_channel", distilled.to_value(req.package_channel))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -991,6 +1029,7 @@ pub fn get_project_packages_conan_conans_search(req: GetProjectPackagesConanCona
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Gitlab.GetProjectPackagesConanConansSearch", method: "GitLabPackagesConan/GetProjectPackagesConanConansSearch", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/projects/{id}/packages/conan/v2/conans/search")), ("gitlab.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("q", distilled.to_value(req.q)), ("ignorecase", distilled.told(req.ignorecase))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -1012,6 +1051,7 @@ pub fn get_project_packages_conan_conans_search2(req: GetProjectPackagesConanCon
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Gitlab.GetProjectPackagesConanConansSearch2", method: "GitLabPackagesConan/GetProjectPackagesConanConansSearch2", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/projects/{id}/packages/conan/v1/conans/search")), ("gitlab.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("q", distilled.to_value(req.q)), ("ignorecase", distilled.told(req.ignorecase))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -1042,6 +1082,7 @@ pub fn get_project_packages_conan_files_package_name_package_versiosername_packa
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/api/v4/projects/{id}/packages/conan/v1/files/{package_name}/{package_version}/{package_username}/{package_channel}/{recipe_revision}/export/{file_name}")), ("gitlab.id", .Str(req.id.clone())), ("gitlab.package_name", .Str(req.package_name.clone())), ("gitlab.package_version", .Str(req.package_version.clone())), ("gitlab.package_username", .Str(req.package_username.clone())), ("gitlab.package_channel", .Str(req.package_channel.clone())), ("gitlab.recipe_revision", .Str(req.recipe_revision.clone()))]
     distilled.set_fact(mut facts, "gitlab.file_name", .Str(req.file_name.to_str()))
     let op = described(distilled.Operation { name: "Gitlab.GetProjectPackagesConanFilesPackageNamePackageVersionPackageUsernamePackageChannelExportFileName", method: "GitLabPackagesConan/GetProjectPackagesConanFilesPackageNamePackageVersionPackageUsernamePackageChannelExportFileName", system: "gitlab-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("package_name", distilled.to_value(req.package_name)), ("package_version", distilled.to_value(req.package_version)), ("package_username", distilled.to_value(req.package_username)), ("package_channel", distilled.to_value(req.package_channel)), ("recipe_revision", distilled.to_value(req.recipe_revision)), ("file_name", distilled.to_value(req.file_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -1076,6 +1117,7 @@ pub fn get_project_packages_conan_files_package_name_package_versioername_packag
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/api/v4/projects/{id}/packages/conan/v1/files/{package_name}/{package_version}/{package_username}/{package_channel}/{recipe_revision}/package/{conan_package_reference}/{package_revision}/{file_name}")), ("gitlab.id", .Str(req.id.clone())), ("gitlab.package_name", .Str(req.package_name.clone())), ("gitlab.package_version", .Str(req.package_version.clone())), ("gitlab.package_username", .Str(req.package_username.clone())), ("gitlab.package_channel", .Str(req.package_channel.clone())), ("gitlab.recipe_revision", .Str(req.recipe_revision.clone())), ("gitlab.conan_package_reference", .Str(req.conan_package_reference.clone())), ("gitlab.package_revision", .Str(req.package_revision.clone()))]
     distilled.set_fact(mut facts, "gitlab.file_name", .Str(req.file_name.to_str()))
     let op = described(distilled.Operation { name: "Gitlab.GetProjectPackagesConanFilesPackageNamePackageVersionPackageUsernamePackageChannelPackageFileName", method: "GitLabPackagesConan/GetProjectPackagesConanFilesPackageNamePackageVersionPackageUsernamePackageChannelPackageFileName", system: "gitlab-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("package_name", distilled.to_value(req.package_name)), ("package_version", distilled.to_value(req.package_version)), ("package_username", distilled.to_value(req.package_username)), ("package_channel", distilled.to_value(req.package_channel)), ("recipe_revision", distilled.to_value(req.recipe_revision)), ("conan_package_reference", distilled.to_value(req.conan_package_reference)), ("package_revision", distilled.to_value(req.package_revision)), ("file_name", distilled.to_value(req.file_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -1092,6 +1134,7 @@ pub fn get_project_packages_conan_ping(req: GetProjectPackagesConanPingRequest) 
     target.push("/packages/conan/v1/ping")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Gitlab.GetProjectPackagesConanPing", method: "GitLabPackagesConan/GetProjectPackagesConanPing", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/projects/{id}/packages/conan/v1/ping")), ("gitlab.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -1111,6 +1154,7 @@ pub fn get_project_packages_conan_users_authenticate(req: GetProjectPackagesCona
     target.push("/packages/conan/v2/users/authenticate")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Gitlab.GetProjectPackagesConanUsersAuthenticate", method: "GitLabPackagesConan/GetProjectPackagesConanUsersAuthenticate", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/projects/{id}/packages/conan/v2/users/authenticate")), ("gitlab.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -1130,6 +1174,7 @@ pub fn get_project_packages_conan_users_authenticate2(req: GetProjectPackagesCon
     target.push("/packages/conan/v1/users/authenticate")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Gitlab.GetProjectPackagesConanUsersAuthenticate2", method: "GitLabPackagesConan/GetProjectPackagesConanUsersAuthenticate2", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/projects/{id}/packages/conan/v1/users/authenticate")), ("gitlab.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -1148,6 +1193,7 @@ pub fn get_project_packages_conan_users_check_credentials(req: GetProjectPackage
     target.push("/packages/conan/v2/users/check_credentials")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Gitlab.GetProjectPackagesConanUsersCheckCredentials", method: "GitLabPackagesConan/GetProjectPackagesConanUsersCheckCredentials", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/projects/{id}/packages/conan/v2/users/check_credentials")), ("gitlab.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -1166,6 +1212,7 @@ pub fn get_project_packages_conan_users_check_credentials2(req: GetProjectPackag
     target.push("/packages/conan/v1/users/check_credentials")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Gitlab.GetProjectPackagesConanUsersCheckCredentials2", method: "GitLabPackagesConan/GetProjectPackagesConanUsersCheckCredentials2", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/projects/{id}/packages/conan/v1/users/check_credentials")), ("gitlab.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -1202,6 +1249,7 @@ pub fn put_packages_conan_files_package_name_package_version_packagsername_packa
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/api/v4/packages/conan/v1/files/{package_name}/{package_version}/{package_username}/{package_channel}/{recipe_revision}/export/{file_name}")), ("gitlab.package_name", .Str(req.package_name.clone())), ("gitlab.package_version", .Str(req.package_version.clone())), ("gitlab.package_username", .Str(req.package_username.clone())), ("gitlab.package_channel", .Str(req.package_channel.clone())), ("gitlab.recipe_revision", .Str(req.recipe_revision.clone()))]
     distilled.set_fact(mut facts, "gitlab.file_name", .Str(req.file_name.to_str()))
     let op = described(distilled.Operation { name: "Gitlab.PutPackagesConanFilesPackageNamePackageVersionPackageUsernamePackageChannelExportFileName", method: "GitLabPackagesConan/PutPackagesConanFilesPackageNamePackageVersionPackageUsernamePackageChannelExportFileName", system: "gitlab-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("package_name", distilled.to_value(req.package_name)), ("package_version", distilled.to_value(req.package_version)), ("package_username", distilled.to_value(req.package_username)), ("package_channel", distilled.to_value(req.package_channel)), ("recipe_revision", distilled.to_value(req.recipe_revision)), ("file_name", distilled.to_value(req.file_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -1230,6 +1278,7 @@ pub fn put_packages_conan_files_package_name_package_version_packagckage_channel
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/api/v4/packages/conan/v1/files/{package_name}/{package_version}/{package_username}/{package_channel}/{recipe_revision}/export/{file_name}/authorize")), ("gitlab.package_name", .Str(req.package_name.clone())), ("gitlab.package_version", .Str(req.package_version.clone())), ("gitlab.package_username", .Str(req.package_username.clone())), ("gitlab.package_channel", .Str(req.package_channel.clone())), ("gitlab.recipe_revision", .Str(req.recipe_revision.clone()))]
     distilled.set_fact(mut facts, "gitlab.file_name", .Str(req.file_name.to_str()))
     let op = described(distilled.Operation { name: "Gitlab.PutPackagesConanFilesPackageNamePackageVersionPackageUsernamePackageChannelExportFileNameAuthorize", method: "GitLabPackagesConan/PutPackagesConanFilesPackageNamePackageVersionPackageUsernamePackageChannelExportFileNameAuthorize", system: "gitlab-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("package_name", distilled.to_value(req.package_name)), ("package_version", distilled.to_value(req.package_version)), ("package_username", distilled.to_value(req.package_username)), ("package_channel", distilled.to_value(req.package_channel)), ("recipe_revision", distilled.to_value(req.recipe_revision)), ("file_name", distilled.to_value(req.file_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -1270,6 +1319,7 @@ pub fn put_packages_conan_files_package_name_package_version_packagername_packag
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/api/v4/packages/conan/v1/files/{package_name}/{package_version}/{package_username}/{package_channel}/{recipe_revision}/package/{conan_package_reference}/{package_revision}/{file_name}")), ("gitlab.package_name", .Str(req.package_name.clone())), ("gitlab.package_version", .Str(req.package_version.clone())), ("gitlab.package_username", .Str(req.package_username.clone())), ("gitlab.package_channel", .Str(req.package_channel.clone())), ("gitlab.recipe_revision", .Str(req.recipe_revision.clone())), ("gitlab.conan_package_reference", .Str(req.conan_package_reference.clone())), ("gitlab.package_revision", .Str(req.package_revision.clone()))]
     distilled.set_fact(mut facts, "gitlab.file_name", .Str(req.file_name.to_str()))
     let op = described(distilled.Operation { name: "Gitlab.PutPackagesConanFilesPackageNamePackageVersionPackageUsernamePackageChannelPackageFileName", method: "GitLabPackagesConan/PutPackagesConanFilesPackageNamePackageVersionPackageUsernamePackageChannelPackageFileName", system: "gitlab-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("package_name", distilled.to_value(req.package_name)), ("package_version", distilled.to_value(req.package_version)), ("package_username", distilled.to_value(req.package_username)), ("package_channel", distilled.to_value(req.package_channel)), ("recipe_revision", distilled.to_value(req.recipe_revision)), ("conan_package_reference", distilled.to_value(req.conan_package_reference)), ("package_revision", distilled.to_value(req.package_revision)), ("file_name", distilled.to_value(req.file_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -1302,6 +1352,7 @@ pub fn put_packages_conan_files_package_name_package_version_packagkage_channel_
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/api/v4/packages/conan/v1/files/{package_name}/{package_version}/{package_username}/{package_channel}/{recipe_revision}/package/{conan_package_reference}/{package_revision}/{file_name}/authorize")), ("gitlab.package_name", .Str(req.package_name.clone())), ("gitlab.package_version", .Str(req.package_version.clone())), ("gitlab.package_username", .Str(req.package_username.clone())), ("gitlab.package_channel", .Str(req.package_channel.clone())), ("gitlab.recipe_revision", .Str(req.recipe_revision.clone())), ("gitlab.conan_package_reference", .Str(req.conan_package_reference.clone())), ("gitlab.package_revision", .Str(req.package_revision.clone()))]
     distilled.set_fact(mut facts, "gitlab.file_name", .Str(req.file_name.to_str()))
     let op = described(distilled.Operation { name: "Gitlab.PutPackagesConanFilesPackageNamePackageVersionPackageUsernamePackageChannelPackageFileNameAuthorize", method: "GitLabPackagesConan/PutPackagesConanFilesPackageNamePackageVersionPackageUsernamePackageChannelPackageFileNameAuthorize", system: "gitlab-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("package_name", distilled.to_value(req.package_name)), ("package_version", distilled.to_value(req.package_version)), ("package_username", distilled.to_value(req.package_username)), ("package_channel", distilled.to_value(req.package_channel)), ("recipe_revision", distilled.to_value(req.recipe_revision)), ("conan_package_reference", distilled.to_value(req.conan_package_reference)), ("package_revision", distilled.to_value(req.package_revision)), ("file_name", distilled.to_value(req.file_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -1340,6 +1391,7 @@ pub fn put_project_packages_conan_conans_package_name_package_versie_username_pa
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/api/v4/projects/{id}/packages/conan/v2/conans/{package_name}/{package_version}/{package_username}/{package_channel}/revisions/{recipe_revision}/files/{file_name}")), ("gitlab.id", .Str(req.id.clone())), ("gitlab.package_name", .Str(req.package_name.clone())), ("gitlab.package_version", .Str(req.package_version.clone())), ("gitlab.package_username", .Str(req.package_username.clone())), ("gitlab.package_channel", .Str(req.package_channel.clone())), ("gitlab.recipe_revision", .Str(req.recipe_revision.clone()))]
     distilled.set_fact(mut facts, "gitlab.file_name", .Str(req.file_name.to_str()))
     let op = described(distilled.Operation { name: "Gitlab.PutProjectPackagesConanConansPackageNamePackageVersionPackageUsernamePackageChannelRevisionFile", method: "GitLabPackagesConan/PutProjectPackagesConanConansPackageNamePackageVersionPackageUsernamePackageChannelRevisionFile", system: "gitlab-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("package_name", distilled.to_value(req.package_name)), ("package_version", distilled.to_value(req.package_version)), ("package_username", distilled.to_value(req.package_username)), ("package_channel", distilled.to_value(req.package_channel)), ("recipe_revision", distilled.to_value(req.recipe_revision)), ("file_name", distilled.to_value(req.file_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -1371,6 +1423,7 @@ pub fn put_project_packages_conan_conans_package_name_package_versi_package_chan
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/api/v4/projects/{id}/packages/conan/v2/conans/{package_name}/{package_version}/{package_username}/{package_channel}/revisions/{recipe_revision}/files/{file_name}/authorize")), ("gitlab.id", .Str(req.id.clone())), ("gitlab.package_name", .Str(req.package_name.clone())), ("gitlab.package_version", .Str(req.package_version.clone())), ("gitlab.package_username", .Str(req.package_username.clone())), ("gitlab.package_channel", .Str(req.package_channel.clone())), ("gitlab.recipe_revision", .Str(req.recipe_revision.clone()))]
     distilled.set_fact(mut facts, "gitlab.file_name", .Str(req.file_name.to_str()))
     let op = described(distilled.Operation { name: "Gitlab.PutProjectPackagesConanConansPackageNamePackageVersionPackageUsernamePackageChannelRevisionFileAuthorize", method: "GitLabPackagesConan/PutProjectPackagesConanConansPackageNamePackageVersionPackageUsernamePackageChannelRevisionFileAuthorize", system: "gitlab-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("package_name", distilled.to_value(req.package_name)), ("package_version", distilled.to_value(req.package_version)), ("package_username", distilled.to_value(req.package_username)), ("package_channel", distilled.to_value(req.package_channel)), ("recipe_revision", distilled.to_value(req.recipe_revision)), ("file_name", distilled.to_value(req.file_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -1413,6 +1466,7 @@ pub fn put_project_packages_conan_conans_package_name_package_versie_channel_rev
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/api/v4/projects/{id}/packages/conan/v2/conans/{package_name}/{package_version}/{package_username}/{package_channel}/revisions/{recipe_revision}/packages/{conan_package_reference}/revisions/{package_revision}/files/{file_name}")), ("gitlab.id", .Str(req.id.clone())), ("gitlab.package_name", .Str(req.package_name.clone())), ("gitlab.package_version", .Str(req.package_version.clone())), ("gitlab.package_username", .Str(req.package_username.clone())), ("gitlab.package_channel", .Str(req.package_channel.clone())), ("gitlab.recipe_revision", .Str(req.recipe_revision.clone())), ("gitlab.conan_package_reference", .Str(req.conan_package_reference.clone())), ("gitlab.package_revision", .Str(req.package_revision.clone()))]
     distilled.set_fact(mut facts, "gitlab.file_name", .Str(req.file_name.to_str()))
     let op = described(distilled.Operation { name: "Gitlab.PutProjectPackagesConanConansPackageNamePackageVersionPackageUsernamePackageChannelRevisionPackageRevisionFile", method: "GitLabPackagesConan/PutProjectPackagesConanConansPackageNamePackageVersionPackageUsernamePackageChannelRevisionPackageRevisionFile", system: "gitlab-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("package_name", distilled.to_value(req.package_name)), ("package_version", distilled.to_value(req.package_version)), ("package_username", distilled.to_value(req.package_username)), ("package_channel", distilled.to_value(req.package_channel)), ("recipe_revision", distilled.to_value(req.recipe_revision)), ("conan_package_reference", distilled.to_value(req.conan_package_reference)), ("package_revision", distilled.to_value(req.package_revision)), ("file_name", distilled.to_value(req.file_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -1448,6 +1502,7 @@ pub fn put_project_packages_conan_conans_package_name_package_versirevision_pack
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/api/v4/projects/{id}/packages/conan/v2/conans/{package_name}/{package_version}/{package_username}/{package_channel}/revisions/{recipe_revision}/packages/{conan_package_reference}/revisions/{package_revision}/files/{file_name}/authorize")), ("gitlab.id", .Str(req.id.clone())), ("gitlab.package_name", .Str(req.package_name.clone())), ("gitlab.package_version", .Str(req.package_version.clone())), ("gitlab.package_username", .Str(req.package_username.clone())), ("gitlab.package_channel", .Str(req.package_channel.clone())), ("gitlab.recipe_revision", .Str(req.recipe_revision.clone())), ("gitlab.conan_package_reference", .Str(req.conan_package_reference.clone())), ("gitlab.package_revision", .Str(req.package_revision.clone()))]
     distilled.set_fact(mut facts, "gitlab.file_name", .Str(req.file_name.to_str()))
     let op = described(distilled.Operation { name: "Gitlab.PutProjectPackagesConanConansPackageNamePackageVersionPackageUsernamePackageChannelRevisionPackageRevisionFileAuthorize", method: "GitLabPackagesConan/PutProjectPackagesConanConansPackageNamePackageVersionPackageUsernamePackageChannelRevisionPackageRevisionFileAuthorize", system: "gitlab-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("package_name", distilled.to_value(req.package_name)), ("package_version", distilled.to_value(req.package_version)), ("package_username", distilled.to_value(req.package_username)), ("package_channel", distilled.to_value(req.package_channel)), ("recipe_revision", distilled.to_value(req.recipe_revision)), ("conan_package_reference", distilled.to_value(req.conan_package_reference)), ("package_revision", distilled.to_value(req.package_revision)), ("file_name", distilled.to_value(req.file_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -1486,6 +1541,7 @@ pub fn put_project_packages_conan_files_package_name_package_versiosername_packa
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/api/v4/projects/{id}/packages/conan/v1/files/{package_name}/{package_version}/{package_username}/{package_channel}/{recipe_revision}/export/{file_name}")), ("gitlab.id", .Str(req.id.clone())), ("gitlab.package_name", .Str(req.package_name.clone())), ("gitlab.package_version", .Str(req.package_version.clone())), ("gitlab.package_username", .Str(req.package_username.clone())), ("gitlab.package_channel", .Str(req.package_channel.clone())), ("gitlab.recipe_revision", .Str(req.recipe_revision.clone()))]
     distilled.set_fact(mut facts, "gitlab.file_name", .Str(req.file_name.to_str()))
     let op = described(distilled.Operation { name: "Gitlab.PutProjectPackagesConanFilesPackageNamePackageVersionPackageUsernamePackageChannelExportFileName", method: "GitLabPackagesConan/PutProjectPackagesConanFilesPackageNamePackageVersionPackageUsernamePackageChannelExportFileName", system: "gitlab-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("package_name", distilled.to_value(req.package_name)), ("package_version", distilled.to_value(req.package_version)), ("package_username", distilled.to_value(req.package_username)), ("package_channel", distilled.to_value(req.package_channel)), ("recipe_revision", distilled.to_value(req.recipe_revision)), ("file_name", distilled.to_value(req.file_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -1516,6 +1572,7 @@ pub fn put_project_packages_conan_files_package_name_package_versiockage_channel
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/api/v4/projects/{id}/packages/conan/v1/files/{package_name}/{package_version}/{package_username}/{package_channel}/{recipe_revision}/export/{file_name}/authorize")), ("gitlab.id", .Str(req.id.clone())), ("gitlab.package_name", .Str(req.package_name.clone())), ("gitlab.package_version", .Str(req.package_version.clone())), ("gitlab.package_username", .Str(req.package_username.clone())), ("gitlab.package_channel", .Str(req.package_channel.clone())), ("gitlab.recipe_revision", .Str(req.recipe_revision.clone()))]
     distilled.set_fact(mut facts, "gitlab.file_name", .Str(req.file_name.to_str()))
     let op = described(distilled.Operation { name: "Gitlab.PutProjectPackagesConanFilesPackageNamePackageVersionPackageUsernamePackageChannelExportFileNameAuthorize", method: "GitLabPackagesConan/PutProjectPackagesConanFilesPackageNamePackageVersionPackageUsernamePackageChannelExportFileNameAuthorize", system: "gitlab-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("package_name", distilled.to_value(req.package_name)), ("package_version", distilled.to_value(req.package_version)), ("package_username", distilled.to_value(req.package_username)), ("package_channel", distilled.to_value(req.package_channel)), ("recipe_revision", distilled.to_value(req.recipe_revision)), ("file_name", distilled.to_value(req.file_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -1558,6 +1615,7 @@ pub fn put_project_packages_conan_files_package_name_package_versioername_packag
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/api/v4/projects/{id}/packages/conan/v1/files/{package_name}/{package_version}/{package_username}/{package_channel}/{recipe_revision}/package/{conan_package_reference}/{package_revision}/{file_name}")), ("gitlab.id", .Str(req.id.clone())), ("gitlab.package_name", .Str(req.package_name.clone())), ("gitlab.package_version", .Str(req.package_version.clone())), ("gitlab.package_username", .Str(req.package_username.clone())), ("gitlab.package_channel", .Str(req.package_channel.clone())), ("gitlab.recipe_revision", .Str(req.recipe_revision.clone())), ("gitlab.conan_package_reference", .Str(req.conan_package_reference.clone())), ("gitlab.package_revision", .Str(req.package_revision.clone()))]
     distilled.set_fact(mut facts, "gitlab.file_name", .Str(req.file_name.to_str()))
     let op = described(distilled.Operation { name: "Gitlab.PutProjectPackagesConanFilesPackageNamePackageVersionPackageUsernamePackageChannelPackageFileName", method: "GitLabPackagesConan/PutProjectPackagesConanFilesPackageNamePackageVersionPackageUsernamePackageChannelPackageFileName", system: "gitlab-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("package_name", distilled.to_value(req.package_name)), ("package_version", distilled.to_value(req.package_version)), ("package_username", distilled.to_value(req.package_username)), ("package_channel", distilled.to_value(req.package_channel)), ("recipe_revision", distilled.to_value(req.recipe_revision)), ("conan_package_reference", distilled.to_value(req.conan_package_reference)), ("package_revision", distilled.to_value(req.package_revision)), ("file_name", distilled.to_value(req.file_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -1592,6 +1650,7 @@ pub fn put_project_packages_conan_files_package_name_package_versiokage_channel_
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/api/v4/projects/{id}/packages/conan/v1/files/{package_name}/{package_version}/{package_username}/{package_channel}/{recipe_revision}/package/{conan_package_reference}/{package_revision}/{file_name}/authorize")), ("gitlab.id", .Str(req.id.clone())), ("gitlab.package_name", .Str(req.package_name.clone())), ("gitlab.package_version", .Str(req.package_version.clone())), ("gitlab.package_username", .Str(req.package_username.clone())), ("gitlab.package_channel", .Str(req.package_channel.clone())), ("gitlab.recipe_revision", .Str(req.recipe_revision.clone())), ("gitlab.conan_package_reference", .Str(req.conan_package_reference.clone())), ("gitlab.package_revision", .Str(req.package_revision.clone()))]
     distilled.set_fact(mut facts, "gitlab.file_name", .Str(req.file_name.to_str()))
     let op = described(distilled.Operation { name: "Gitlab.PutProjectPackagesConanFilesPackageNamePackageVersionPackageUsernamePackageChannelPackageFileNameAuthorize", method: "GitLabPackagesConan/PutProjectPackagesConanFilesPackageNamePackageVersionPackageUsernamePackageChannelPackageFileNameAuthorize", system: "gitlab-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("package_name", distilled.to_value(req.package_name)), ("package_version", distilled.to_value(req.package_version)), ("package_username", distilled.to_value(req.package_username)), ("package_channel", distilled.to_value(req.package_channel)), ("recipe_revision", distilled.to_value(req.recipe_revision)), ("conan_package_reference", distilled.to_value(req.conan_package_reference)), ("package_revision", distilled.to_value(req.package_revision)), ("file_name", distilled.to_value(req.file_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)

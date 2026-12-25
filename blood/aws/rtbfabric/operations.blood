@@ -47,6 +47,7 @@ pub fn accept_link(req: AcceptLinkRequest) -> AcceptLinkResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "RTBFabric.AcceptLink", method: "RTBFabric/AcceptLink", system: "aws-api", attributes: [("url.template", .Str("/gateway/{gatewayId}/link/{linkId}/accept"))] })
+    if distilled.Telemetry.verbose() { op.tell([("gatewayId", distilled.to_value(req.gateway_id)), ("linkId", distilled.to_value(req.link_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => accept_link_match(f) }, { res, mode => distilled.json_body<AcceptLinkResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -97,6 +98,7 @@ pub fn associate_certificate(req: AssociateCertificateRequest) -> AssociateCerti
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "RTBFabric.AssociateCertificate", method: "RTBFabric/AssociateCertificate", system: "aws-api", attributes: [("url.template", .Str("/responder-gateway/{gatewayId}/certificate"))] })
+    if distilled.Telemetry.verbose() { op.tell([("gatewayId", distilled.to_value(req.gateway_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => associate_certificate_match(f) }, { res, mode => distilled.json_body<AssociateCertificateResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -150,6 +152,7 @@ pub fn create_inbound_external_link(req: CreateInboundExternalLinkRequest) -> Cr
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "RTBFabric.CreateInboundExternalLink", method: "RTBFabric/CreateInboundExternalLink", system: "aws-api", attributes: [("url.template", .Str("/responder-gateway/{gatewayId}/inbound-external-link"))] })
+    if distilled.Telemetry.verbose() { op.tell([("gatewayId", distilled.to_value(req.gateway_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_inbound_external_link_match(f) }, { res, mode => distilled.json_body<CreateInboundExternalLinkResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -206,6 +209,7 @@ pub fn create_link(req: CreateLinkRequest) -> CreateLinkResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "RTBFabric.CreateLink", method: "RTBFabric/CreateLink", system: "aws-api", attributes: [("url.template", .Str("/gateway/{gatewayId}/create-link"))] })
+    if distilled.Telemetry.verbose() { op.tell([("gatewayId", distilled.to_value(req.gateway_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_link_match(f) }, { res, mode => distilled.json_body<CreateLinkResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -263,6 +267,7 @@ pub fn create_link_routing_rule(req: CreateLinkRoutingRuleRequest) -> CreateLink
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "RTBFabric.CreateLinkRoutingRule", method: "RTBFabric/CreateLinkRoutingRule", system: "aws-api", attributes: [("url.template", .Str("/responder-gateway/{gatewayId}/link/{linkId}/routing-rule"))] })
+    if distilled.Telemetry.verbose() { op.tell([("gatewayId", distilled.to_value(req.gateway_id)), ("linkId", distilled.to_value(req.link_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_link_routing_rule_match(f) }, { res, mode => distilled.json_body<CreateLinkRoutingRuleResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -317,6 +322,7 @@ pub fn create_outbound_external_link(req: CreateOutboundExternalLinkRequest) -> 
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "RTBFabric.CreateOutboundExternalLink", method: "RTBFabric/CreateOutboundExternalLink", system: "aws-api", attributes: [("url.template", .Str("/requester-gateway/{gatewayId}/outbound-external-link"))] })
+    if distilled.Telemetry.verbose() { op.tell([("gatewayId", distilled.to_value(req.gateway_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_outbound_external_link_match(f) }, { res, mode => distilled.json_body<CreateOutboundExternalLinkResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -368,6 +374,7 @@ pub fn create_requester_gateway(req: CreateRequesterGatewayRequest) -> CreateReq
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "RTBFabric.CreateRequesterGateway", method: "RTBFabric/CreateRequesterGateway", system: "aws-api", attributes: [("url.template", .Str("/requester-gateway"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_requester_gateway_match(f) }, { res, mode => distilled.json_body<CreateRequesterGatewayResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -427,6 +434,7 @@ pub fn create_responder_gateway(req: CreateResponderGatewayRequest) -> CreateRes
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "RTBFabric.CreateResponderGateway", method: "RTBFabric/CreateResponderGateway", system: "aws-api", attributes: [("url.template", .Str("/responder-gateway"))] })
+    if distilled.Telemetry.verbose() { op.tell([], ["certificateAuthorityCertificates", "clusterApiServerCaCertificateChain"], [], []) }
     match move distilled.execute(op, to, call, { f => create_responder_gateway_match(f) }, { res, mode => distilled.json_body<CreateResponderGatewayResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -469,6 +477,7 @@ pub fn delete_inbound_external_link(req: DeleteInboundExternalLinkRequest) -> De
     distilled.push_label(mut target, "linkId", req.link_id)?
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "RTBFabric.DeleteInboundExternalLink", method: "RTBFabric/DeleteInboundExternalLink", system: "aws-api", attributes: [("url.template", .Str("/responder-gateway/{gatewayId}/inbound-external-link/{linkId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("gatewayId", distilled.to_value(req.gateway_id)), ("linkId", distilled.to_value(req.link_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_inbound_external_link_match(f) }, { res, mode => distilled.json_body<DeleteInboundExternalLinkResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -512,6 +521,7 @@ pub fn delete_link(req: DeleteLinkRequest) -> DeleteLinkResponse
     distilled.push_label(mut target, "linkId", req.link_id)?
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "RTBFabric.DeleteLink", method: "RTBFabric/DeleteLink", system: "aws-api", attributes: [("url.template", .Str("/gateway/{gatewayId}/link/{linkId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("gatewayId", distilled.to_value(req.gateway_id)), ("linkId", distilled.to_value(req.link_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_link_match(f) }, { res, mode => distilled.json_body<DeleteLinkResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -556,6 +566,7 @@ pub fn delete_link_routing_rule(req: DeleteLinkRoutingRuleRequest) -> DeleteLink
     distilled.push_label(mut target, "ruleId", req.rule_id)?
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "RTBFabric.DeleteLinkRoutingRule", method: "RTBFabric/DeleteLinkRoutingRule", system: "aws-api", attributes: [("url.template", .Str("/responder-gateway/{gatewayId}/link/{linkId}/routing-rule/{ruleId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("gatewayId", distilled.to_value(req.gateway_id)), ("linkId", distilled.to_value(req.link_id)), ("ruleId", distilled.to_value(req.rule_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_link_routing_rule_match(f) }, { res, mode => distilled.json_body<DeleteLinkRoutingRuleResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -598,6 +609,7 @@ pub fn delete_outbound_external_link(req: DeleteOutboundExternalLinkRequest) -> 
     distilled.push_label(mut target, "linkId", req.link_id)?
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "RTBFabric.DeleteOutboundExternalLink", method: "RTBFabric/DeleteOutboundExternalLink", system: "aws-api", attributes: [("url.template", .Str("/requester-gateway/{gatewayId}/outbound-external-link/{linkId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("gatewayId", distilled.to_value(req.gateway_id)), ("linkId", distilled.to_value(req.link_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_outbound_external_link_match(f) }, { res, mode => distilled.json_body<DeleteOutboundExternalLinkResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -638,6 +650,7 @@ pub fn delete_requester_gateway(req: DeleteRequesterGatewayRequest) -> DeleteReq
     distilled.push_label(mut target, "gatewayId", req.gateway_id)?
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "RTBFabric.DeleteRequesterGateway", method: "RTBFabric/DeleteRequesterGateway", system: "aws-api", attributes: [("url.template", .Str("/requester-gateway/{gatewayId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("gatewayId", distilled.to_value(req.gateway_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_requester_gateway_match(f) }, { res, mode => distilled.json_body<DeleteRequesterGatewayResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -678,6 +691,7 @@ pub fn delete_responder_gateway(req: DeleteResponderGatewayRequest) -> DeleteRes
     distilled.push_label(mut target, "gatewayId", req.gateway_id)?
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "RTBFabric.DeleteResponderGateway", method: "RTBFabric/DeleteResponderGateway", system: "aws-api", attributes: [("url.template", .Str("/responder-gateway/{gatewayId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("gatewayId", distilled.to_value(req.gateway_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_responder_gateway_match(f) }, { res, mode => distilled.json_body<DeleteResponderGatewayResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -722,6 +736,7 @@ pub fn disassociate_certificate(req: DisassociateCertificateRequest) -> Disassoc
     distilled.push_query(mut target, "acmCertificateArn", req.acm_certificate_arn)
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "RTBFabric.DisassociateCertificate", method: "RTBFabric/DisassociateCertificate", system: "aws-api", attributes: [("url.template", .Str("/responder-gateway/{gatewayId}/certificate"))] })
+    if distilled.Telemetry.verbose() { op.tell([("gatewayId", distilled.to_value(req.gateway_id)), ("acmCertificateArn", distilled.to_value(req.acm_certificate_arn))], [], [], []) }
     match move distilled.execute(op, to, call, { f => disassociate_certificate_match(f) }, { res, mode => distilled.json_body<DisassociateCertificateResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -762,6 +777,7 @@ pub fn get_available_module(req: GetAvailableModuleRequest) -> GetAvailableModul
     distilled.push_label(mut target, "moduleId", req.module_id)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "RTBFabric.GetAvailableModule", method: "RTBFabric/GetAvailableModule", system: "aws-api", attributes: [("url.template", .Str("/available-modules/{moduleId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("moduleId", distilled.to_value(req.module_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_available_module_match(f) }, { res, mode => distilled.json_body<GetAvailableModuleResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -803,6 +819,7 @@ pub fn get_available_module_version(req: GetAvailableModuleVersionRequest) -> Ge
     distilled.push_label(mut target, "version", req.version)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "RTBFabric.GetAvailableModuleVersion", method: "RTBFabric/GetAvailableModuleVersion", system: "aws-api", attributes: [("url.template", .Str("/available-modules/{moduleId}/versions/{version}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("moduleId", distilled.to_value(req.module_id)), ("version", distilled.to_value(req.version))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_available_module_version_match(f) }, { res, mode => distilled.json_body<GetAvailableModuleVersionResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -842,6 +859,7 @@ pub fn get_certificate_association(req: GetCertificateAssociationRequest) -> Get
     distilled.push_query(mut target, "acmCertificateArn", req.acm_certificate_arn)
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "RTBFabric.GetCertificateAssociation", method: "RTBFabric/GetCertificateAssociation", system: "aws-api", attributes: [("url.template", .Str("/responder-gateway/{gatewayId}/certificate"))] })
+    if distilled.Telemetry.verbose() { op.tell([("gatewayId", distilled.to_value(req.gateway_id)), ("acmCertificateArn", distilled.to_value(req.acm_certificate_arn))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_certificate_association_match(f) }, { res, mode => distilled.json_body<GetCertificateAssociationResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -881,6 +899,7 @@ pub fn get_inbound_external_link(req: GetInboundExternalLinkRequest) -> GetInbou
     distilled.push_label(mut target, "linkId", req.link_id)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "RTBFabric.GetInboundExternalLink", method: "RTBFabric/GetInboundExternalLink", system: "aws-api", attributes: [("url.template", .Str("/responder-gateway/{gatewayId}/inbound-external-link/{linkId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("gatewayId", distilled.to_value(req.gateway_id)), ("linkId", distilled.to_value(req.link_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_inbound_external_link_match(f) }, { res, mode => distilled.json_body<GetInboundExternalLinkResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -923,6 +942,7 @@ pub fn get_link(req: GetLinkRequest) -> GetLinkResponse
     distilled.push_label(mut target, "linkId", req.link_id)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "RTBFabric.GetLink", method: "RTBFabric/GetLink", system: "aws-api", attributes: [("url.template", .Str("/gateway/{gatewayId}/link/{linkId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("gatewayId", distilled.to_value(req.gateway_id)), ("linkId", distilled.to_value(req.link_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_link_match(f) }, { res, mode => distilled.json_body<GetLinkResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -965,6 +985,7 @@ pub fn get_link_routing_rule(req: GetLinkRoutingRuleRequest) -> GetLinkRoutingRu
     distilled.push_label(mut target, "ruleId", req.rule_id)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "RTBFabric.GetLinkRoutingRule", method: "RTBFabric/GetLinkRoutingRule", system: "aws-api", attributes: [("url.template", .Str("/responder-gateway/{gatewayId}/link/{linkId}/routing-rule/{ruleId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("gatewayId", distilled.to_value(req.gateway_id)), ("linkId", distilled.to_value(req.link_id)), ("ruleId", distilled.to_value(req.rule_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_link_routing_rule_match(f) }, { res, mode => distilled.json_body<GetLinkRoutingRuleResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1004,6 +1025,7 @@ pub fn get_outbound_external_link(req: GetOutboundExternalLinkRequest) -> GetOut
     distilled.push_label(mut target, "linkId", req.link_id)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "RTBFabric.GetOutboundExternalLink", method: "RTBFabric/GetOutboundExternalLink", system: "aws-api", attributes: [("url.template", .Str("/requester-gateway/{gatewayId}/outbound-external-link/{linkId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("gatewayId", distilled.to_value(req.gateway_id)), ("linkId", distilled.to_value(req.link_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_outbound_external_link_match(f) }, { res, mode => distilled.json_body<GetOutboundExternalLinkResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1041,6 +1063,7 @@ pub fn get_requester_gateway(req: GetRequesterGatewayRequest) -> GetRequesterGat
     distilled.push_label(mut target, "gatewayId", req.gateway_id)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "RTBFabric.GetRequesterGateway", method: "RTBFabric/GetRequesterGateway", system: "aws-api", attributes: [("url.template", .Str("/requester-gateway/{gatewayId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("gatewayId", distilled.to_value(req.gateway_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_requester_gateway_match(f) }, { res, mode => distilled.json_body<GetRequesterGatewayResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1078,6 +1101,7 @@ pub fn get_responder_gateway(req: GetResponderGatewayRequest) -> GetResponderGat
     distilled.push_label(mut target, "gatewayId", req.gateway_id)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "RTBFabric.GetResponderGateway", method: "RTBFabric/GetResponderGateway", system: "aws-api", attributes: [("url.template", .Str("/responder-gateway/{gatewayId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("gatewayId", distilled.to_value(req.gateway_id))], [], ["certificateAuthorityCertificates", "clusterApiServerCaCertificateChain"], []) }
     match move distilled.execute(op, to, call, { f => get_responder_gateway_match(f) }, { res, mode => distilled.json_body<GetResponderGatewayResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1118,6 +1142,7 @@ pub fn get_update(req: GetUpdateRequest) -> GetUpdateResponse
     distilled.push_label(mut target, "updateId", req.update_id)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "RTBFabric.GetUpdate", method: "RTBFabric/GetUpdate", system: "aws-api", attributes: [("url.template", .Str("/gateway/{gatewayId}/updates/{updateId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("gatewayId", distilled.to_value(req.gateway_id)), ("updateId", distilled.to_value(req.update_id))], [], ["certificateAuthorityCertificates", "clusterApiServerCaCertificateChain"], []) }
     match move distilled.execute(op, to, call, { f => get_update_match(f) }, { res, mode => distilled.json_body<GetUpdateResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1162,6 +1187,7 @@ pub fn list_available_modules(req: ListAvailableModulesRequest) -> ListAvailable
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "RTBFabric.ListAvailableModules", method: "RTBFabric/ListAvailableModules", system: "aws-api", attributes: [("url.template", .Str("/available-modules"))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionType", distilled.told(req.subscription_type)), ("maxResults", distilled.told(req.max_results)), ("nextToken", distilled.told(req.next_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_available_modules_match(f) }, { res, mode => distilled.json_body<ListAvailableModulesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1247,6 +1273,7 @@ pub fn list_available_module_versions(req: ListAvailableModuleVersionsRequest) -
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "RTBFabric.ListAvailableModuleVersions", method: "RTBFabric/ListAvailableModuleVersions", system: "aws-api", attributes: [("url.template", .Str("/available-modules/{moduleId}/versions"))] })
+    if distilled.Telemetry.verbose() { op.tell([("moduleId", distilled.to_value(req.module_id)), ("status", distilled.told(req.status)), ("maxResults", distilled.told(req.max_results)), ("nextToken", distilled.told(req.next_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_available_module_versions_match(f) }, { res, mode => distilled.json_body<ListAvailableModuleVersionsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1325,6 +1352,7 @@ pub fn list_certificate_associations(req: ListCertificateAssociationsRequest) ->
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "RTBFabric.ListCertificateAssociations", method: "RTBFabric/ListCertificateAssociations", system: "aws-api", attributes: [("url.template", .Str("/responder-gateway/{gatewayId}/certificates"))] })
+    if distilled.Telemetry.verbose() { op.tell([("gatewayId", distilled.to_value(req.gateway_id)), ("nextToken", distilled.told(req.next_token)), ("maxResults", distilled.told(req.max_results))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_certificate_associations_match(f) }, { res, mode => distilled.json_body<ListCertificateAssociationsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1405,6 +1433,7 @@ pub fn list_link_routing_rules(req: ListLinkRoutingRulesRequest) -> ListLinkRout
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "RTBFabric.ListLinkRoutingRules", method: "RTBFabric/ListLinkRoutingRules", system: "aws-api", attributes: [("url.template", .Str("/responder-gateway/{gatewayId}/link/{linkId}/routing-rules"))] })
+    if distilled.Telemetry.verbose() { op.tell([("gatewayId", distilled.to_value(req.gateway_id)), ("linkId", distilled.to_value(req.link_id)), ("nextToken", distilled.told(req.next_token)), ("maxResults", distilled.told(req.max_results))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_link_routing_rules_match(f) }, { res, mode => distilled.json_body<ListLinkRoutingRulesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1484,6 +1513,7 @@ pub fn list_links(req: ListLinksRequest) -> ListLinksResponse
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "RTBFabric.ListLinks", method: "RTBFabric/ListLinks", system: "aws-api", attributes: [("url.template", .Str("/gateway/{gatewayId}/links/"))] })
+    if distilled.Telemetry.verbose() { op.tell([("gatewayId", distilled.to_value(req.gateway_id)), ("nextToken", distilled.told(req.next_token)), ("maxResults", distilled.told(req.max_results))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_links_match(f) }, { res, mode => distilled.json_body<ListLinksResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1554,6 +1584,7 @@ pub fn list_requester_gateways(req: ListRequesterGatewaysRequest) -> ListRequest
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "RTBFabric.ListRequesterGateways", method: "RTBFabric/ListRequesterGateways", system: "aws-api", attributes: [("url.template", .Str("/requester-gateways"))] })
+    if distilled.Telemetry.verbose() { op.tell([("maxResults", distilled.told(req.max_results)), ("nextToken", distilled.told(req.next_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_requester_gateways_match(f) }, { res, mode => distilled.json_body<ListRequesterGatewaysResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1621,6 +1652,7 @@ pub fn list_responder_gateways(req: ListResponderGatewaysRequest) -> ListRespond
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "RTBFabric.ListResponderGateways", method: "RTBFabric/ListResponderGateways", system: "aws-api", attributes: [("url.template", .Str("/responder-gateways"))] })
+    if distilled.Telemetry.verbose() { op.tell([("maxResults", distilled.told(req.max_results)), ("nextToken", distilled.told(req.next_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_responder_gateways_match(f) }, { res, mode => distilled.json_body<ListResponderGatewaysResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1689,6 +1721,7 @@ pub fn list_tags_for_resource(req: ListTagsForResourceRequest) -> ListTagsForRes
     distilled.push_label(mut target, "resourceArn", req.resource_arn)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "RTBFabric.ListTagsForResource", method: "RTBFabric/ListTagsForResource", system: "aws-api", attributes: [("url.template", .Str("/tags/{resourceArn}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("resourceArn", distilled.to_value(req.resource_arn))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_tags_for_resource_match(f) }, { res, mode => distilled.json_body<ListTagsForResourceResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1746,6 +1779,7 @@ pub fn list_updates(req: ListUpdatesRequest) -> ListUpdatesResponse
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "RTBFabric.ListUpdates", method: "RTBFabric/ListUpdates", system: "aws-api", attributes: [("url.template", .Str("/gateway/{gatewayId}/updates"))] })
+    if distilled.Telemetry.verbose() { op.tell([("gatewayId", distilled.to_value(req.gateway_id)), ("linkId", distilled.told(req.link_id)), ("ruleId", distilled.told(req.rule_id)), ("type", distilled.told(req.r#type)), ("status", distilled.told(req.status)), ("nextToken", distilled.told(req.next_token)), ("maxResults", distilled.told(req.max_results))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_updates_match(f) }, { res, mode => distilled.json_body<ListUpdatesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1837,6 +1871,7 @@ pub fn put_link_flows(req: PutLinkFlowsRequest) -> PutLinkFlowsResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "RTBFabric.PutLinkFlows", method: "RTBFabric/PutLinkFlows", system: "aws-api", attributes: [("url.template", .Str("/gateway/{gatewayId}/link/{linkId}/flows"))] })
+    if distilled.Telemetry.verbose() { op.tell([("gatewayId", distilled.to_value(req.gateway_id)), ("linkId", distilled.to_value(req.link_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => put_link_flows_match(f) }, { res, mode => distilled.json_body<PutLinkFlowsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1882,6 +1917,7 @@ pub fn reject_link(req: RejectLinkRequest) -> RejectLinkResponse
     target.push("/reject")
     let call = distilled.Call { method: http.Method.Post, target, accept: "" }
     let op = described(distilled.Operation { name: "RTBFabric.RejectLink", method: "RTBFabric/RejectLink", system: "aws-api", attributes: [("url.template", .Str("/gateway/{gatewayId}/link/{linkId}/reject"))] })
+    if distilled.Telemetry.verbose() { op.tell([("gatewayId", distilled.to_value(req.gateway_id)), ("linkId", distilled.to_value(req.link_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => reject_link_match(f) }, { res, mode => distilled.json_body<RejectLinkResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1926,6 +1962,7 @@ pub fn tag_resource(req: TagResourceRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "RTBFabric.TagResource", method: "RTBFabric/TagResource", system: "aws-api", attributes: [("url.template", .Str("/tags/{resourceArn}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("resourceArn", distilled.to_value(req.resource_arn))], [], [], []) }
     match move distilled.execute(op, to, call, { f => tag_resource_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1964,6 +2001,7 @@ pub fn untag_resource(req: UntagResourceRequest) -> ()
     for item in req.tag_keys { distilled.push_query(mut target, "tagKeys", item) }
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "RTBFabric.UntagResource", method: "RTBFabric/UntagResource", system: "aws-api", attributes: [("url.template", .Str("/tags/{resourceArn}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("resourceArn", distilled.to_value(req.resource_arn)), ("tagKeys", distilled.to_value(req.tag_keys))], [], [], []) }
     match move distilled.execute(op, to, call, { f => untag_resource_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2015,6 +2053,7 @@ pub fn update_link(req: UpdateLinkRequest) -> UpdateLinkResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "RTBFabric.UpdateLink", method: "RTBFabric/UpdateLink", system: "aws-api", attributes: [("url.template", .Str("/gateway/{gatewayId}/link/{linkId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("gatewayId", distilled.to_value(req.gateway_id)), ("linkId", distilled.to_value(req.link_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_link_match(f) }, { res, mode => distilled.json_body<UpdateLinkResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2067,6 +2106,7 @@ pub fn update_link_module_flow(req: UpdateLinkModuleFlowRequest) -> UpdateLinkMo
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "RTBFabric.UpdateLinkModuleFlow", method: "RTBFabric/UpdateLinkModuleFlow", system: "aws-api", attributes: [("url.template", .Str("/gateway/{gatewayId}/link/{linkId}/module-flow"))] })
+    if distilled.Telemetry.verbose() { op.tell([("gatewayId", distilled.to_value(req.gateway_id)), ("linkId", distilled.to_value(req.link_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_link_module_flow_match(f) }, { res, mode => distilled.json_body<UpdateLinkModuleFlowResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2121,6 +2161,7 @@ pub fn update_link_routing_rule(req: UpdateLinkRoutingRuleRequest) -> UpdateLink
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "RTBFabric.UpdateLinkRoutingRule", method: "RTBFabric/UpdateLinkRoutingRule", system: "aws-api", attributes: [("url.template", .Str("/responder-gateway/{gatewayId}/link/{linkId}/routing-rule/{ruleId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("gatewayId", distilled.to_value(req.gateway_id)), ("linkId", distilled.to_value(req.link_id)), ("ruleId", distilled.to_value(req.rule_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_link_routing_rule_match(f) }, { res, mode => distilled.json_body<UpdateLinkRoutingRuleResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2169,6 +2210,7 @@ pub fn update_requester_gateway(req: UpdateRequesterGatewayRequest) -> UpdateReq
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "RTBFabric.UpdateRequesterGateway", method: "RTBFabric/UpdateRequesterGateway", system: "aws-api", attributes: [("url.template", .Str("/requester-gateway/{gatewayId}/update"))] })
+    if distilled.Telemetry.verbose() { op.tell([("gatewayId", distilled.to_value(req.gateway_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_requester_gateway_match(f) }, { res, mode => distilled.json_body<UpdateRequesterGatewayResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2229,6 +2271,7 @@ pub fn update_responder_gateway(req: UpdateResponderGatewayRequest) -> UpdateRes
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "RTBFabric.UpdateResponderGateway", method: "RTBFabric/UpdateResponderGateway", system: "aws-api", attributes: [("url.template", .Str("/responder-gateway/{gatewayId}/update"))] })
+    if distilled.Telemetry.verbose() { op.tell([("gatewayId", distilled.to_value(req.gateway_id))], ["certificateAuthorityCertificates", "clusterApiServerCaCertificateChain"], [], []) }
     match move distilled.execute(op, to, call, { f => update_responder_gateway_match(f) }, { res, mode => distilled.json_body<UpdateResponderGatewayResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

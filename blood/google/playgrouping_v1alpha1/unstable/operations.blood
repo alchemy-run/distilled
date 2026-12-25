@@ -36,6 +36,7 @@ pub fn create_or_update_apps_tokens_tags(req: CreateOrUpdateAppsTokensTagsReques
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Playgrouping.CreateOrUpdateAppsTokensTags", method: "playgrouping/CreateOrUpdateAppsTokensTags", system: "gcp-api", attributes: [("gcp.client.service", .Str("playgrouping")), ("url.template", .Str("v1alpha1/{+appPackage}/{+token}/tags:createOrUpdate")), ("gcp.token", .Str(req.token.clone())), ("gcp.app_package", .Str(req.app_package.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("token", distilled.to_value(req.token)), ("appPackage", distilled.to_value(req.app_package))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_or_update_apps_tokens_tags_match(f) }, { res, mode => distilled.json_body<CreateOrUpdateTagsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -79,6 +80,7 @@ pub fn verify_apps_tokens(req: VerifyAppsTokensRequest) -> ()
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Playgrouping.VerifyAppsTokens", method: "playgrouping/VerifyAppsTokens", system: "gcp-api", attributes: [("gcp.client.service", .Str("playgrouping")), ("url.template", .Str("v1alpha1/{+appPackage}/{+token}:verify")), ("gcp.app_package", .Str(req.app_package.clone())), ("gcp.token", .Str(req.token.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("appPackage", distilled.to_value(req.app_package)), ("token", distilled.to_value(req.token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => verify_apps_tokens_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

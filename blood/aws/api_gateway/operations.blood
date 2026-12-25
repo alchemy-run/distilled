@@ -44,6 +44,7 @@ pub fn create_api_key(req: CreateApiKeyRequest) -> ApiKey
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "APIGateway.CreateApiKey", method: "APIGateway/CreateApiKey", system: "aws-api", attributes: [("url.template", .Str("/apikeys"))] })
+    if distilled.Telemetry.verbose() { op.tell([], ["value"], ["value"], []) }
     match move distilled.execute(op, to, call, { f => create_api_key_match(f) }, { res, mode => distilled.json_body<ApiKey>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -98,6 +99,7 @@ pub fn create_authorizer(req: CreateAuthorizerRequest) -> Authorizer
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "APIGateway.CreateAuthorizer", method: "APIGateway/CreateAuthorizer", system: "aws-api", attributes: [("url.template", .Str("/restapis/{restApiId}/authorizers"))] })
+    if distilled.Telemetry.verbose() { op.tell([("restApiId", distilled.to_value(req.rest_api_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_authorizer_match(f) }, { res, mode => distilled.json_body<Authorizer>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -148,6 +150,7 @@ pub fn create_base_path_mapping(req: CreateBasePathMappingRequest) -> BasePathMa
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "APIGateway.CreateBasePathMapping", method: "APIGateway/CreateBasePathMapping", system: "aws-api", attributes: [("url.template", .Str("/domainnames/{domainName}/basepathmappings"))] })
+    if distilled.Telemetry.verbose() { op.tell([("domainName", distilled.to_value(req.domain_name)), ("domainNameId", distilled.told(req.domain_name_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_base_path_mapping_match(f) }, { res, mode => distilled.json_body<BasePathMapping>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -203,6 +206,7 @@ pub fn create_deployment(req: CreateDeploymentRequest) -> Deployment
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "APIGateway.CreateDeployment", method: "APIGateway/CreateDeployment", system: "aws-api", attributes: [("url.template", .Str("/restapis/{restApiId}/deployments"))] })
+    if distilled.Telemetry.verbose() { op.tell([("restApiId", distilled.to_value(req.rest_api_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_deployment_match(f) }, { res, mode => distilled.json_body<Deployment>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -250,6 +254,7 @@ pub fn create_documentation_part(req: CreateDocumentationPartRequest) -> Documen
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "APIGateway.CreateDocumentationPart", method: "APIGateway/CreateDocumentationPart", system: "aws-api", attributes: [("url.template", .Str("/restapis/{restApiId}/documentation/parts"))] })
+    if distilled.Telemetry.verbose() { op.tell([("restApiId", distilled.to_value(req.rest_api_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_documentation_part_match(f) }, { res, mode => distilled.json_body<DocumentationPart>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -297,6 +302,7 @@ pub fn create_documentation_version(req: CreateDocumentationVersionRequest) -> D
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "APIGateway.CreateDocumentationVersion", method: "APIGateway/CreateDocumentationVersion", system: "aws-api", attributes: [("url.template", .Str("/restapis/{restApiId}/documentation/versions"))] })
+    if distilled.Telemetry.verbose() { op.tell([("restApiId", distilled.to_value(req.rest_api_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_documentation_version_match(f) }, { res, mode => distilled.json_body<DocumentationVersion>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -353,6 +359,7 @@ pub fn create_domain_name(req: CreateDomainNameRequest) -> DomainName
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "APIGateway.CreateDomainName", method: "APIGateway/CreateDomainName", system: "aws-api", attributes: [("url.template", .Str("/domainnames"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_domain_name_match(f) }, { res, mode => distilled.json_body<DomainName>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -397,6 +404,7 @@ pub fn create_domain_name_access_association(req: CreateDomainNameAccessAssociat
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "APIGateway.CreateDomainNameAccessAssociation", method: "APIGateway/CreateDomainNameAccessAssociation", system: "aws-api", attributes: [("url.template", .Str("/domainnameaccessassociations"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_domain_name_access_association_match(f) }, { res, mode => distilled.json_body<DomainNameAccessAssociation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -444,6 +452,7 @@ pub fn create_model(req: CreateModelRequest) -> Model
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "APIGateway.CreateModel", method: "APIGateway/CreateModel", system: "aws-api", attributes: [("url.template", .Str("/restapis/{restApiId}/models"))] })
+    if distilled.Telemetry.verbose() { op.tell([("restApiId", distilled.to_value(req.rest_api_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_model_match(f) }, { res, mode => distilled.json_body<Model>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -491,6 +500,7 @@ pub fn create_request_validator(req: CreateRequestValidatorRequest) -> RequestVa
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "APIGateway.CreateRequestValidator", method: "APIGateway/CreateRequestValidator", system: "aws-api", attributes: [("url.template", .Str("/restapis/{restApiId}/requestvalidators"))] })
+    if distilled.Telemetry.verbose() { op.tell([("restApiId", distilled.to_value(req.rest_api_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_request_validator_match(f) }, { res, mode => distilled.json_body<RequestValidator>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -537,6 +547,7 @@ pub fn create_resource(req: CreateResourceRequest) -> Resource
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "APIGateway.CreateResource", method: "APIGateway/CreateResource", system: "aws-api", attributes: [("url.template", .Str("/restapis/{restApiId}/resources/{parentId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("restApiId", distilled.to_value(req.rest_api_id)), ("parentId", distilled.to_value(req.parent_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_resource_match(f) }, { res, mode => distilled.json_body<Resource>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -590,6 +601,7 @@ pub fn create_rest_api(req: CreateRestApiRequest) -> RestApi
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "APIGateway.CreateRestApi", method: "APIGateway/CreateRestApi", system: "aws-api", attributes: [("url.template", .Str("/restapis"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_rest_api_match(f) }, { res, mode => distilled.json_body<RestApi>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -643,6 +655,7 @@ pub fn create_stage(req: CreateStageRequest) -> Stage
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "APIGateway.CreateStage", method: "APIGateway/CreateStage", system: "aws-api", attributes: [("url.template", .Str("/restapis/{restApiId}/stages"))] })
+    if distilled.Telemetry.verbose() { op.tell([("restApiId", distilled.to_value(req.rest_api_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_stage_match(f) }, { res, mode => distilled.json_body<Stage>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -692,6 +705,7 @@ pub fn create_usage_plan(req: CreateUsagePlanRequest) -> UsagePlan
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "APIGateway.CreateUsagePlan", method: "APIGateway/CreateUsagePlan", system: "aws-api", attributes: [("url.template", .Str("/usageplans"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_usage_plan_match(f) }, { res, mode => distilled.json_body<UsagePlan>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -738,6 +752,7 @@ pub fn create_usage_plan_key(req: CreateUsagePlanKeyRequest) -> UsagePlanKey
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "APIGateway.CreateUsagePlanKey", method: "APIGateway/CreateUsagePlanKey", system: "aws-api", attributes: [("url.template", .Str("/usageplans/{usagePlanId}/keys"))] })
+    if distilled.Telemetry.verbose() { op.tell([("usagePlanId", distilled.to_value(req.usage_plan_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_usage_plan_key_match(f) }, { res, mode => distilled.json_body<UsagePlanKey>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -784,6 +799,7 @@ pub fn create_vpc_link(req: CreateVpcLinkRequest) -> VpcLink
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "APIGateway.CreateVpcLink", method: "APIGateway/CreateVpcLink", system: "aws-api", attributes: [("url.template", .Str("/vpclinks"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_vpc_link_match(f) }, { res, mode => distilled.json_body<VpcLink>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -821,6 +837,7 @@ pub fn delete_api_key(req: DeleteApiKeyRequest) -> ()
     distilled.push_label(mut target, "apiKey", req.api_key)?
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "APIGateway.DeleteApiKey", method: "APIGateway/DeleteApiKey", system: "aws-api", attributes: [("url.template", .Str("/apikeys/{apiKey}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("apiKey", distilled.to_value(req.api_key))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_api_key_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -860,6 +877,7 @@ pub fn delete_authorizer(req: DeleteAuthorizerRequest) -> ()
     distilled.push_label(mut target, "authorizerId", req.authorizer_id)?
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "APIGateway.DeleteAuthorizer", method: "APIGateway/DeleteAuthorizer", system: "aws-api", attributes: [("url.template", .Str("/restapis/{restApiId}/authorizers/{authorizerId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("restApiId", distilled.to_value(req.rest_api_id)), ("authorizerId", distilled.to_value(req.authorizer_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_authorizer_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -902,6 +920,7 @@ pub fn delete_base_path_mapping(req: DeleteBasePathMappingRequest) -> ()
     }
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "APIGateway.DeleteBasePathMapping", method: "APIGateway/DeleteBasePathMapping", system: "aws-api", attributes: [("url.template", .Str("/domainnames/{domainName}/basepathmappings/{basePath}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("domainName", distilled.to_value(req.domain_name)), ("domainNameId", distilled.told(req.domain_name_id)), ("basePath", distilled.to_value(req.base_path))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_base_path_mapping_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -939,6 +958,7 @@ pub fn delete_client_certificate(req: DeleteClientCertificateRequest) -> ()
     distilled.push_label(mut target, "clientCertificateId", req.client_certificate_id)?
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "APIGateway.DeleteClientCertificate", method: "APIGateway/DeleteClientCertificate", system: "aws-api", attributes: [("url.template", .Str("/clientcertificates/{clientCertificateId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("clientCertificateId", distilled.to_value(req.client_certificate_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_client_certificate_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -979,6 +999,7 @@ pub fn delete_deployment(req: DeleteDeploymentRequest) -> ()
     distilled.push_label(mut target, "deploymentId", req.deployment_id)?
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "APIGateway.DeleteDeployment", method: "APIGateway/DeleteDeployment", system: "aws-api", attributes: [("url.template", .Str("/restapis/{restApiId}/deployments/{deploymentId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("restApiId", distilled.to_value(req.rest_api_id)), ("deploymentId", distilled.to_value(req.deployment_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_deployment_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1019,6 +1040,7 @@ pub fn delete_documentation_part(req: DeleteDocumentationPartRequest) -> ()
     distilled.push_label(mut target, "documentationPartId", req.documentation_part_id)?
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "APIGateway.DeleteDocumentationPart", method: "APIGateway/DeleteDocumentationPart", system: "aws-api", attributes: [("url.template", .Str("/restapis/{restApiId}/documentation/parts/{documentationPartId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("restApiId", distilled.to_value(req.rest_api_id)), ("documentationPartId", distilled.to_value(req.documentation_part_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_documentation_part_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1058,6 +1080,7 @@ pub fn delete_documentation_version(req: DeleteDocumentationVersionRequest) -> (
     distilled.push_label(mut target, "documentationVersion", req.documentation_version)?
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "APIGateway.DeleteDocumentationVersion", method: "APIGateway/DeleteDocumentationVersion", system: "aws-api", attributes: [("url.template", .Str("/restapis/{restApiId}/documentation/versions/{documentationVersion}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("restApiId", distilled.to_value(req.rest_api_id)), ("documentationVersion", distilled.to_value(req.documentation_version))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_documentation_version_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1098,6 +1121,7 @@ pub fn delete_domain_name(req: DeleteDomainNameRequest) -> ()
     }
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "APIGateway.DeleteDomainName", method: "APIGateway/DeleteDomainName", system: "aws-api", attributes: [("url.template", .Str("/domainnames/{domainName}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("domainName", distilled.to_value(req.domain_name)), ("domainNameId", distilled.told(req.domain_name_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_domain_name_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1138,6 +1162,7 @@ pub fn delete_domain_name_access_association(req: DeleteDomainNameAccessAssociat
     distilled.push_label(mut target, "domainNameAccessAssociationArn", req.domain_name_access_association_arn)?
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "APIGateway.DeleteDomainNameAccessAssociation", method: "APIGateway/DeleteDomainNameAccessAssociation", system: "aws-api", attributes: [("url.template", .Str("/domainnameaccessassociations/{domainNameAccessAssociationArn}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("domainNameAccessAssociationArn", distilled.to_value(req.domain_name_access_association_arn))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_domain_name_access_association_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1178,6 +1203,7 @@ pub fn delete_gateway_response(req: DeleteGatewayResponseRequest) -> ()
     distilled.push_label(mut target, "responseType", req.response_type.to_str())?
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "APIGateway.DeleteGatewayResponse", method: "APIGateway/DeleteGatewayResponse", system: "aws-api", attributes: [("url.template", .Str("/restapis/{restApiId}/gatewayresponses/{responseType}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("restApiId", distilled.to_value(req.rest_api_id)), ("responseType", distilled.to_value(req.response_type))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_gateway_response_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1220,6 +1246,7 @@ pub fn delete_integration(req: DeleteIntegrationRequest) -> ()
     target.push("/integration")
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "APIGateway.DeleteIntegration", method: "APIGateway/DeleteIntegration", system: "aws-api", attributes: [("url.template", .Str("/restapis/{restApiId}/resources/{resourceId}/methods/{httpMethod}/integration"))] })
+    if distilled.Telemetry.verbose() { op.tell([("restApiId", distilled.to_value(req.rest_api_id)), ("resourceId", distilled.to_value(req.resource_id)), ("httpMethod", distilled.to_value(req.http_method))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_integration_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1263,6 +1290,7 @@ pub fn delete_integration_response(req: DeleteIntegrationResponseRequest) -> ()
     distilled.push_label(mut target, "statusCode", req.status_code)?
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "APIGateway.DeleteIntegrationResponse", method: "APIGateway/DeleteIntegrationResponse", system: "aws-api", attributes: [("url.template", .Str("/restapis/{restApiId}/resources/{resourceId}/methods/{httpMethod}/integration/responses/{statusCode}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("restApiId", distilled.to_value(req.rest_api_id)), ("resourceId", distilled.to_value(req.resource_id)), ("httpMethod", distilled.to_value(req.http_method)), ("statusCode", distilled.to_value(req.status_code))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_integration_response_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1302,6 +1330,7 @@ pub fn delete_method(req: DeleteMethodRequest) -> ()
     distilled.push_label(mut target, "httpMethod", req.http_method)?
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "APIGateway.DeleteMethod", method: "APIGateway/DeleteMethod", system: "aws-api", attributes: [("url.template", .Str("/restapis/{restApiId}/resources/{resourceId}/methods/{httpMethod}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("restApiId", distilled.to_value(req.rest_api_id)), ("resourceId", distilled.to_value(req.resource_id)), ("httpMethod", distilled.to_value(req.http_method))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_method_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1344,6 +1373,7 @@ pub fn delete_method_response(req: DeleteMethodResponseRequest) -> ()
     distilled.push_label(mut target, "statusCode", req.status_code)?
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "APIGateway.DeleteMethodResponse", method: "APIGateway/DeleteMethodResponse", system: "aws-api", attributes: [("url.template", .Str("/restapis/{restApiId}/resources/{resourceId}/methods/{httpMethod}/responses/{statusCode}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("restApiId", distilled.to_value(req.rest_api_id)), ("resourceId", distilled.to_value(req.resource_id)), ("httpMethod", distilled.to_value(req.http_method)), ("statusCode", distilled.to_value(req.status_code))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_method_response_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1383,6 +1413,7 @@ pub fn delete_model(req: DeleteModelRequest) -> ()
     distilled.push_label(mut target, "modelName", req.model_name)?
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "APIGateway.DeleteModel", method: "APIGateway/DeleteModel", system: "aws-api", attributes: [("url.template", .Str("/restapis/{restApiId}/models/{modelName}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("restApiId", distilled.to_value(req.rest_api_id)), ("modelName", distilled.to_value(req.model_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_model_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1422,6 +1453,7 @@ pub fn delete_request_validator(req: DeleteRequestValidatorRequest) -> ()
     distilled.push_label(mut target, "requestValidatorId", req.request_validator_id)?
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "APIGateway.DeleteRequestValidator", method: "APIGateway/DeleteRequestValidator", system: "aws-api", attributes: [("url.template", .Str("/restapis/{restApiId}/requestvalidators/{requestValidatorId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("restApiId", distilled.to_value(req.rest_api_id)), ("requestValidatorId", distilled.to_value(req.request_validator_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_request_validator_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1461,6 +1493,7 @@ pub fn delete_resource(req: DeleteResourceRequest) -> ()
     distilled.push_label(mut target, "resourceId", req.resource_id)?
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "APIGateway.DeleteResource", method: "APIGateway/DeleteResource", system: "aws-api", attributes: [("url.template", .Str("/restapis/{restApiId}/resources/{resourceId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("restApiId", distilled.to_value(req.rest_api_id)), ("resourceId", distilled.to_value(req.resource_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_resource_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1498,6 +1531,7 @@ pub fn delete_rest_api(req: DeleteRestApiRequest) -> ()
     distilled.push_label(mut target, "restApiId", req.rest_api_id)?
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "APIGateway.DeleteRestApi", method: "APIGateway/DeleteRestApi", system: "aws-api", attributes: [("url.template", .Str("/restapis/{restApiId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("restApiId", distilled.to_value(req.rest_api_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_rest_api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1537,6 +1571,7 @@ pub fn delete_stage(req: DeleteStageRequest) -> ()
     distilled.push_label(mut target, "stageName", req.stage_name)?
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "APIGateway.DeleteStage", method: "APIGateway/DeleteStage", system: "aws-api", attributes: [("url.template", .Str("/restapis/{restApiId}/stages/{stageName}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("restApiId", distilled.to_value(req.rest_api_id)), ("stageName", distilled.to_value(req.stage_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_stage_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1575,6 +1610,7 @@ pub fn delete_usage_plan(req: DeleteUsagePlanRequest) -> ()
     distilled.push_label(mut target, "usagePlanId", req.usage_plan_id)?
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "APIGateway.DeleteUsagePlan", method: "APIGateway/DeleteUsagePlan", system: "aws-api", attributes: [("url.template", .Str("/usageplans/{usagePlanId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("usagePlanId", distilled.to_value(req.usage_plan_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_usage_plan_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1615,6 +1651,7 @@ pub fn delete_usage_plan_key(req: DeleteUsagePlanKeyRequest) -> ()
     distilled.push_label(mut target, "keyId", req.key_id)?
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "APIGateway.DeleteUsagePlanKey", method: "APIGateway/DeleteUsagePlanKey", system: "aws-api", attributes: [("url.template", .Str("/usageplans/{usagePlanId}/keys/{keyId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("usagePlanId", distilled.to_value(req.usage_plan_id)), ("keyId", distilled.to_value(req.key_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_usage_plan_key_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1652,6 +1689,7 @@ pub fn delete_vpc_link(req: DeleteVpcLinkRequest) -> ()
     distilled.push_label(mut target, "vpcLinkId", req.vpc_link_id)?
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "APIGateway.DeleteVpcLink", method: "APIGateway/DeleteVpcLink", system: "aws-api", attributes: [("url.template", .Str("/vpclinks/{vpcLinkId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("vpcLinkId", distilled.to_value(req.vpc_link_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_vpc_link_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1692,6 +1730,7 @@ pub fn flush_stage_authorizers_cache(req: FlushStageAuthorizersCacheRequest) -> 
     target.push("/cache/authorizers")
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "APIGateway.FlushStageAuthorizersCache", method: "APIGateway/FlushStageAuthorizersCache", system: "aws-api", attributes: [("url.template", .Str("/restapis/{restApiId}/stages/{stageName}/cache/authorizers"))] })
+    if distilled.Telemetry.verbose() { op.tell([("restApiId", distilled.to_value(req.rest_api_id)), ("stageName", distilled.to_value(req.stage_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => flush_stage_authorizers_cache_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1733,6 +1772,7 @@ pub fn flush_stage_cache(req: FlushStageCacheRequest) -> ()
     target.push("/cache/data")
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "APIGateway.FlushStageCache", method: "APIGateway/FlushStageCache", system: "aws-api", attributes: [("url.template", .Str("/restapis/{restApiId}/stages/{stageName}/cache/data"))] })
+    if distilled.Telemetry.verbose() { op.tell([("restApiId", distilled.to_value(req.rest_api_id)), ("stageName", distilled.to_value(req.stage_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => flush_stage_cache_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1775,6 +1815,7 @@ pub fn generate_client_certificate(req: GenerateClientCertificateRequest) -> Cli
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "APIGateway.GenerateClientCertificate", method: "APIGateway/GenerateClientCertificate", system: "aws-api", attributes: [("url.template", .Str("/clientcertificates"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => generate_client_certificate_match(f) }, { res, mode => distilled.json_body<ClientCertificate>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1809,6 +1850,7 @@ pub fn get_account(req: GetAccountRequest) -> Account
     let target: str = "/account"
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "APIGateway.GetAccount", method: "APIGateway/GetAccount", system: "aws-api", attributes: [("url.template", .Str("/account"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_account_match(f) }, { res, mode => distilled.json_body<Account>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1846,6 +1888,7 @@ pub fn get_api_key(req: GetApiKeyRequest) -> ApiKey
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "APIGateway.GetApiKey", method: "APIGateway/GetApiKey", system: "aws-api", attributes: [("url.template", .Str("/apikeys/{apiKey}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("apiKey", distilled.to_value(req.api_key)), ("includeValue", distilled.told(req.include_value))], [], ["value"], []) }
     match move distilled.execute(op, to, call, { f => get_api_key_match(f) }, { res, mode => distilled.json_body<ApiKey>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1894,6 +1937,7 @@ pub fn get_api_keys(req: GetApiKeysRequest) -> ApiKeys
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "APIGateway.GetApiKeys", method: "APIGateway/GetApiKeys", system: "aws-api", attributes: [("url.template", .Str("/apikeys"))] })
+    if distilled.Telemetry.verbose() { op.tell([("position", distilled.told(req.position)), ("limit", distilled.told(req.limit)), ("name", distilled.told(req.name_query)), ("customerId", distilled.told(req.customer_id)), ("includeValues", distilled.told(req.include_values))], [], ["value"], []) }
     match move distilled.execute(op, to, call, { f => get_api_keys_match(f) }, { res, mode => distilled.json_body<ApiKeys>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1964,6 +2008,7 @@ pub fn get_authorizer(req: GetAuthorizerRequest) -> Authorizer
     distilled.push_label(mut target, "authorizerId", req.authorizer_id)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "APIGateway.GetAuthorizer", method: "APIGateway/GetAuthorizer", system: "aws-api", attributes: [("url.template", .Str("/restapis/{restApiId}/authorizers/{authorizerId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("restApiId", distilled.to_value(req.rest_api_id)), ("authorizerId", distilled.to_value(req.authorizer_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_authorizer_match(f) }, { res, mode => distilled.json_body<Authorizer>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2005,6 +2050,7 @@ pub fn get_authorizers(req: GetAuthorizersRequest) -> Authorizers
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "APIGateway.GetAuthorizers", method: "APIGateway/GetAuthorizers", system: "aws-api", attributes: [("url.template", .Str("/restapis/{restApiId}/authorizers"))] })
+    if distilled.Telemetry.verbose() { op.tell([("restApiId", distilled.to_value(req.rest_api_id)), ("position", distilled.told(req.position)), ("limit", distilled.told(req.limit))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_authorizers_match(f) }, { res, mode => distilled.json_body<Authorizers>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2044,6 +2090,7 @@ pub fn get_base_path_mapping(req: GetBasePathMappingRequest) -> BasePathMapping
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "APIGateway.GetBasePathMapping", method: "APIGateway/GetBasePathMapping", system: "aws-api", attributes: [("url.template", .Str("/domainnames/{domainName}/basepathmappings/{basePath}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("domainName", distilled.to_value(req.domain_name)), ("domainNameId", distilled.told(req.domain_name_id)), ("basePath", distilled.to_value(req.base_path))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_base_path_mapping_match(f) }, { res, mode => distilled.json_body<BasePathMapping>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2088,6 +2135,7 @@ pub fn get_base_path_mappings(req: GetBasePathMappingsRequest) -> BasePathMappin
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "APIGateway.GetBasePathMappings", method: "APIGateway/GetBasePathMappings", system: "aws-api", attributes: [("url.template", .Str("/domainnames/{domainName}/basepathmappings"))] })
+    if distilled.Telemetry.verbose() { op.tell([("domainName", distilled.to_value(req.domain_name)), ("domainNameId", distilled.told(req.domain_name_id)), ("position", distilled.told(req.position)), ("limit", distilled.told(req.limit))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_base_path_mappings_match(f) }, { res, mode => distilled.json_body<BasePathMappings>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2156,6 +2204,7 @@ pub fn get_client_certificate(req: GetClientCertificateRequest) -> ClientCertifi
     distilled.push_label(mut target, "clientCertificateId", req.client_certificate_id)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "APIGateway.GetClientCertificate", method: "APIGateway/GetClientCertificate", system: "aws-api", attributes: [("url.template", .Str("/clientcertificates/{clientCertificateId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("clientCertificateId", distilled.to_value(req.client_certificate_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_client_certificate_match(f) }, { res, mode => distilled.json_body<ClientCertificate>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2195,6 +2244,7 @@ pub fn get_client_certificates(req: GetClientCertificatesRequest) -> ClientCerti
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "APIGateway.GetClientCertificates", method: "APIGateway/GetClientCertificates", system: "aws-api", attributes: [("url.template", .Str("/clientcertificates"))] })
+    if distilled.Telemetry.verbose() { op.tell([("position", distilled.told(req.position)), ("limit", distilled.told(req.limit))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_client_certificates_match(f) }, { res, mode => distilled.json_body<ClientCertificates>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2270,6 +2320,7 @@ pub fn get_deployment(req: GetDeploymentRequest) -> Deployment
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "APIGateway.GetDeployment", method: "APIGateway/GetDeployment", system: "aws-api", attributes: [("url.template", .Str("/restapis/{restApiId}/deployments/{deploymentId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("restApiId", distilled.to_value(req.rest_api_id)), ("deploymentId", distilled.to_value(req.deployment_id)), ("embed", distilled.told(req.embed))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_deployment_match(f) }, { res, mode => distilled.json_body<Deployment>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2314,6 +2365,7 @@ pub fn get_deployments(req: GetDeploymentsRequest) -> Deployments
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "APIGateway.GetDeployments", method: "APIGateway/GetDeployments", system: "aws-api", attributes: [("url.template", .Str("/restapis/{restApiId}/deployments"))] })
+    if distilled.Telemetry.verbose() { op.tell([("restApiId", distilled.to_value(req.rest_api_id)), ("position", distilled.told(req.position)), ("limit", distilled.told(req.limit))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_deployments_match(f) }, { res, mode => distilled.json_body<Deployments>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2385,6 +2437,7 @@ pub fn get_documentation_part(req: GetDocumentationPartRequest) -> Documentation
     distilled.push_label(mut target, "documentationPartId", req.documentation_part_id)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "APIGateway.GetDocumentationPart", method: "APIGateway/GetDocumentationPart", system: "aws-api", attributes: [("url.template", .Str("/restapis/{restApiId}/documentation/parts/{documentationPartId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("restApiId", distilled.to_value(req.rest_api_id)), ("documentationPartId", distilled.to_value(req.documentation_part_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_documentation_part_match(f) }, { res, mode => distilled.json_body<DocumentationPart>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2438,6 +2491,7 @@ pub fn get_documentation_parts(req: GetDocumentationPartsRequest) -> Documentati
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "APIGateway.GetDocumentationParts", method: "APIGateway/GetDocumentationParts", system: "aws-api", attributes: [("url.template", .Str("/restapis/{restApiId}/documentation/parts"))] })
+    if distilled.Telemetry.verbose() { op.tell([("restApiId", distilled.to_value(req.rest_api_id)), ("type", distilled.told(req.r#type)), ("name", distilled.told(req.name_query)), ("path", distilled.told(req.path)), ("position", distilled.told(req.position)), ("limit", distilled.told(req.limit)), ("locationStatus", distilled.told(req.location_status))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_documentation_parts_match(f) }, { res, mode => distilled.json_body<DocumentationParts>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2472,6 +2526,7 @@ pub fn get_documentation_version(req: GetDocumentationVersionRequest) -> Documen
     distilled.push_label(mut target, "documentationVersion", req.documentation_version)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "APIGateway.GetDocumentationVersion", method: "APIGateway/GetDocumentationVersion", system: "aws-api", attributes: [("url.template", .Str("/restapis/{restApiId}/documentation/versions/{documentationVersion}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("restApiId", distilled.to_value(req.rest_api_id)), ("documentationVersion", distilled.to_value(req.documentation_version))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_documentation_version_match(f) }, { res, mode => distilled.json_body<DocumentationVersion>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2512,6 +2567,7 @@ pub fn get_documentation_versions(req: GetDocumentationVersionsRequest) -> Docum
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "APIGateway.GetDocumentationVersions", method: "APIGateway/GetDocumentationVersions", system: "aws-api", attributes: [("url.template", .Str("/restapis/{restApiId}/documentation/versions"))] })
+    if distilled.Telemetry.verbose() { op.tell([("restApiId", distilled.to_value(req.rest_api_id)), ("position", distilled.told(req.position)), ("limit", distilled.told(req.limit))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_documentation_versions_match(f) }, { res, mode => distilled.json_body<DocumentationVersions>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2550,6 +2606,7 @@ pub fn get_domain_name(req: GetDomainNameRequest) -> DomainName
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "APIGateway.GetDomainName", method: "APIGateway/GetDomainName", system: "aws-api", attributes: [("url.template", .Str("/domainnames/{domainName}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("domainName", distilled.to_value(req.domain_name)), ("domainNameId", distilled.told(req.domain_name_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_domain_name_match(f) }, { res, mode => distilled.json_body<DomainName>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2592,6 +2649,7 @@ pub fn get_domain_name_access_associations(req: GetDomainNameAccessAssociationsR
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "APIGateway.GetDomainNameAccessAssociations", method: "APIGateway/GetDomainNameAccessAssociations", system: "aws-api", attributes: [("url.template", .Str("/domainnameaccessassociations"))] })
+    if distilled.Telemetry.verbose() { op.tell([("position", distilled.told(req.position)), ("limit", distilled.told(req.limit)), ("resourceOwner", distilled.told(req.resource_owner))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_domain_name_access_associations_match(f) }, { res, mode => distilled.json_body<DomainNameAccessAssociations>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2634,6 +2692,7 @@ pub fn get_domain_names(req: GetDomainNamesRequest) -> DomainNames
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "APIGateway.GetDomainNames", method: "APIGateway/GetDomainNames", system: "aws-api", attributes: [("url.template", .Str("/domainnames"))] })
+    if distilled.Telemetry.verbose() { op.tell([("position", distilled.told(req.position)), ("limit", distilled.told(req.limit)), ("resourceOwner", distilled.told(req.resource_owner))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_domain_names_match(f) }, { res, mode => distilled.json_body<DomainNames>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2718,6 +2777,7 @@ pub fn get_export(req: GetExportRequest, f: ([u8]) -> () fails E) -> http.Client
     }
     let call = distilled.Call { method: http.Method.Get, target, headers, accept: "" }
     let op = described(distilled.Operation { name: "APIGateway.GetExport", method: "APIGateway/GetExport", system: "aws-api", attributes: [("url.template", .Str("/restapis/{restApiId}/stages/{stageName}/exports/{exportType}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("restApiId", distilled.to_value(req.rest_api_id)), ("stageName", distilled.to_value(req.stage_name)), ("exportType", distilled.to_value(req.export_type)), ("parameters", distilled.told(req.parameters)), ("Accept", distilled.told(req.accepts))], [], [], [("Content-Type", "content-type"), ("Content-Disposition", "content-disposition")]) }
     match move distilled.download(op, to, call, { f => get_export_match(f) }, { chunk => f(chunk)? })? {
         .Done(headers) => headers
         .Failed { failure, found } => match found.id {
@@ -2756,6 +2816,7 @@ pub fn get_gateway_response(req: GetGatewayResponseRequest) -> GatewayResponse
     distilled.push_label(mut target, "responseType", req.response_type.to_str())?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "APIGateway.GetGatewayResponse", method: "APIGateway/GetGatewayResponse", system: "aws-api", attributes: [("url.template", .Str("/restapis/{restApiId}/gatewayresponses/{responseType}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("restApiId", distilled.to_value(req.rest_api_id)), ("responseType", distilled.to_value(req.response_type))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_gateway_response_match(f) }, { res, mode => distilled.json_body<GatewayResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2799,6 +2860,7 @@ pub fn get_gateway_responses(req: GetGatewayResponsesRequest) -> GatewayResponse
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "APIGateway.GetGatewayResponses", method: "APIGateway/GetGatewayResponses", system: "aws-api", attributes: [("url.template", .Str("/restapis/{restApiId}/gatewayresponses"))] })
+    if distilled.Telemetry.verbose() { op.tell([("restApiId", distilled.to_value(req.rest_api_id)), ("position", distilled.told(req.position)), ("limit", distilled.told(req.limit))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_gateway_responses_match(f) }, { res, mode => distilled.json_body<GatewayResponses>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2838,6 +2900,7 @@ pub fn get_integration(req: GetIntegrationRequest) -> Integration
     target.push("/integration")
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "APIGateway.GetIntegration", method: "APIGateway/GetIntegration", system: "aws-api", attributes: [("url.template", .Str("/restapis/{restApiId}/resources/{resourceId}/methods/{httpMethod}/integration"))] })
+    if distilled.Telemetry.verbose() { op.tell([("restApiId", distilled.to_value(req.rest_api_id)), ("resourceId", distilled.to_value(req.resource_id)), ("httpMethod", distilled.to_value(req.http_method))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_integration_match(f) }, { res, mode => distilled.json_body<Integration>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2878,6 +2941,7 @@ pub fn get_integration_response(req: GetIntegrationResponseRequest) -> Integrati
     distilled.push_label(mut target, "statusCode", req.status_code)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "APIGateway.GetIntegrationResponse", method: "APIGateway/GetIntegrationResponse", system: "aws-api", attributes: [("url.template", .Str("/restapis/{restApiId}/resources/{resourceId}/methods/{httpMethod}/integration/responses/{statusCode}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("restApiId", distilled.to_value(req.rest_api_id)), ("resourceId", distilled.to_value(req.resource_id)), ("httpMethod", distilled.to_value(req.http_method)), ("statusCode", distilled.to_value(req.status_code))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_integration_response_match(f) }, { res, mode => distilled.json_body<IntegrationResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2914,6 +2978,7 @@ pub fn get_method(req: GetMethodRequest) -> Method
     distilled.push_label(mut target, "httpMethod", req.http_method)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "APIGateway.GetMethod", method: "APIGateway/GetMethod", system: "aws-api", attributes: [("url.template", .Str("/restapis/{restApiId}/resources/{resourceId}/methods/{httpMethod}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("restApiId", distilled.to_value(req.rest_api_id)), ("resourceId", distilled.to_value(req.resource_id)), ("httpMethod", distilled.to_value(req.http_method))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_method_match(f) }, { res, mode => distilled.json_body<Method>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2951,6 +3016,7 @@ pub fn get_method_response(req: GetMethodResponseRequest) -> MethodResponse
     distilled.push_label(mut target, "statusCode", req.status_code)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "APIGateway.GetMethodResponse", method: "APIGateway/GetMethodResponse", system: "aws-api", attributes: [("url.template", .Str("/restapis/{restApiId}/resources/{resourceId}/methods/{httpMethod}/responses/{statusCode}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("restApiId", distilled.to_value(req.rest_api_id)), ("resourceId", distilled.to_value(req.resource_id)), ("httpMethod", distilled.to_value(req.http_method)), ("statusCode", distilled.to_value(req.status_code))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_method_response_match(f) }, { res, mode => distilled.json_body<MethodResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2989,6 +3055,7 @@ pub fn get_model(req: GetModelRequest) -> Model
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "APIGateway.GetModel", method: "APIGateway/GetModel", system: "aws-api", attributes: [("url.template", .Str("/restapis/{restApiId}/models/{modelName}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("restApiId", distilled.to_value(req.rest_api_id)), ("modelName", distilled.to_value(req.model_name)), ("flatten", distilled.told(req.flatten))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_model_match(f) }, { res, mode => distilled.json_body<Model>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3030,6 +3097,7 @@ pub fn get_models(req: GetModelsRequest) -> Models
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "APIGateway.GetModels", method: "APIGateway/GetModels", system: "aws-api", attributes: [("url.template", .Str("/restapis/{restApiId}/models"))] })
+    if distilled.Telemetry.verbose() { op.tell([("restApiId", distilled.to_value(req.rest_api_id)), ("position", distilled.told(req.position)), ("limit", distilled.told(req.limit))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_models_match(f) }, { res, mode => distilled.json_body<Models>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3102,6 +3170,7 @@ pub fn get_model_template(req: GetModelTemplateRequest) -> Template
     target.push("/default_template")
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "APIGateway.GetModelTemplate", method: "APIGateway/GetModelTemplate", system: "aws-api", attributes: [("url.template", .Str("/restapis/{restApiId}/models/{modelName}/default_template"))] })
+    if distilled.Telemetry.verbose() { op.tell([("restApiId", distilled.to_value(req.rest_api_id)), ("modelName", distilled.to_value(req.model_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_model_template_match(f) }, { res, mode => distilled.json_body<Template>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3138,6 +3207,7 @@ pub fn get_request_validator(req: GetRequestValidatorRequest) -> RequestValidato
     distilled.push_label(mut target, "requestValidatorId", req.request_validator_id)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "APIGateway.GetRequestValidator", method: "APIGateway/GetRequestValidator", system: "aws-api", attributes: [("url.template", .Str("/restapis/{restApiId}/requestvalidators/{requestValidatorId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("restApiId", distilled.to_value(req.rest_api_id)), ("requestValidatorId", distilled.to_value(req.request_validator_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_request_validator_match(f) }, { res, mode => distilled.json_body<RequestValidator>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3179,6 +3249,7 @@ pub fn get_request_validators(req: GetRequestValidatorsRequest) -> RequestValida
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "APIGateway.GetRequestValidators", method: "APIGateway/GetRequestValidators", system: "aws-api", attributes: [("url.template", .Str("/restapis/{restApiId}/requestvalidators"))] })
+    if distilled.Telemetry.verbose() { op.tell([("restApiId", distilled.to_value(req.rest_api_id)), ("position", distilled.told(req.position)), ("limit", distilled.told(req.limit))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_request_validators_match(f) }, { res, mode => distilled.json_body<RequestValidators>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3216,6 +3287,7 @@ pub fn get_resource(req: GetResourceRequest) -> Resource
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "APIGateway.GetResource", method: "APIGateway/GetResource", system: "aws-api", attributes: [("url.template", .Str("/restapis/{restApiId}/resources/{resourceId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("restApiId", distilled.to_value(req.rest_api_id)), ("resourceId", distilled.to_value(req.resource_id)), ("embed", distilled.told(req.embed))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_resource_match(f) }, { res, mode => distilled.json_body<Resource>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3259,6 +3331,7 @@ pub fn get_resources(req: GetResourcesRequest) -> Resources
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "APIGateway.GetResources", method: "APIGateway/GetResources", system: "aws-api", attributes: [("url.template", .Str("/restapis/{restApiId}/resources"))] })
+    if distilled.Telemetry.verbose() { op.tell([("restApiId", distilled.to_value(req.rest_api_id)), ("position", distilled.told(req.position)), ("limit", distilled.told(req.limit)), ("embed", distilled.told(req.embed))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_resources_match(f) }, { res, mode => distilled.json_body<Resources>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3327,6 +3400,7 @@ pub fn get_rest_api(req: GetRestApiRequest) -> RestApi
     distilled.push_label(mut target, "restApiId", req.rest_api_id)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "APIGateway.GetRestApi", method: "APIGateway/GetRestApi", system: "aws-api", attributes: [("url.template", .Str("/restapis/{restApiId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("restApiId", distilled.to_value(req.rest_api_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_rest_api_match(f) }, { res, mode => distilled.json_body<RestApi>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3366,6 +3440,7 @@ pub fn get_rest_apis(req: GetRestApisRequest) -> RestApis
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "APIGateway.GetRestApis", method: "APIGateway/GetRestApis", system: "aws-api", attributes: [("url.template", .Str("/restapis"))] })
+    if distilled.Telemetry.verbose() { op.tell([("position", distilled.told(req.position)), ("limit", distilled.told(req.limit))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_rest_apis_match(f) }, { res, mode => distilled.json_body<RestApis>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3446,6 +3521,7 @@ pub fn get_sdk(req: GetSdkRequest, f: ([u8]) -> () fails E) -> http.ClientHeader
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "APIGateway.GetSdk", method: "APIGateway/GetSdk", system: "aws-api", attributes: [("url.template", .Str("/restapis/{restApiId}/stages/{stageName}/sdks/{sdkType}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("restApiId", distilled.to_value(req.rest_api_id)), ("stageName", distilled.to_value(req.stage_name)), ("sdkType", distilled.to_value(req.sdk_type)), ("parameters", distilled.told(req.parameters))], [], [], [("Content-Type", "content-type"), ("Content-Disposition", "content-disposition")]) }
     match move distilled.download(op, to, call, { f => get_sdk_match(f) }, { chunk => f(chunk)? })? {
         .Done(headers) => headers
         .Failed { failure, found } => match found.id {
@@ -3482,6 +3558,7 @@ pub fn get_sdk_type(req: GetSdkTypeRequest) -> SdkType
     distilled.push_label(mut target, "id", req.id)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "APIGateway.GetSdkType", method: "APIGateway/GetSdkType", system: "aws-api", attributes: [("url.template", .Str("/sdktypes/{id}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_sdk_type_match(f) }, { res, mode => distilled.json_body<SdkType>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3521,6 +3598,7 @@ pub fn get_sdk_types(req: GetSdkTypesRequest) -> SdkTypes
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "APIGateway.GetSdkTypes", method: "APIGateway/GetSdkTypes", system: "aws-api", attributes: [("url.template", .Str("/sdktypes"))] })
+    if distilled.Telemetry.verbose() { op.tell([("position", distilled.told(req.position)), ("limit", distilled.told(req.limit))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_sdk_types_match(f) }, { res, mode => distilled.json_body<SdkTypes>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3559,6 +3637,7 @@ pub fn get_stage(req: GetStageRequest) -> Stage
     distilled.push_label(mut target, "stageName", req.stage_name)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "APIGateway.GetStage", method: "APIGateway/GetStage", system: "aws-api", attributes: [("url.template", .Str("/restapis/{restApiId}/stages/{stageName}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("restApiId", distilled.to_value(req.rest_api_id)), ("stageName", distilled.to_value(req.stage_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_stage_match(f) }, { res, mode => distilled.json_body<Stage>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3601,6 +3680,7 @@ pub fn get_stages(req: GetStagesRequest) -> Stages
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "APIGateway.GetStages", method: "APIGateway/GetStages", system: "aws-api", attributes: [("url.template", .Str("/restapis/{restApiId}/stages"))] })
+    if distilled.Telemetry.verbose() { op.tell([("restApiId", distilled.to_value(req.rest_api_id)), ("deploymentId", distilled.told(req.deployment_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_stages_match(f) }, { res, mode => distilled.json_body<Stages>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3643,6 +3723,7 @@ pub fn get_tags(req: GetTagsRequest) -> Tags
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "APIGateway.GetTags", method: "APIGateway/GetTags", system: "aws-api", attributes: [("url.template", .Str("/tags/{resourceArn}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("resourceArn", distilled.to_value(req.resource_arn)), ("position", distilled.told(req.position)), ("limit", distilled.told(req.limit))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_tags_match(f) }, { res, mode => distilled.json_body<Tags>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3689,6 +3770,7 @@ pub fn get_usage(req: GetUsageRequest) -> Usage
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "APIGateway.GetUsage", method: "APIGateway/GetUsage", system: "aws-api", attributes: [("url.template", .Str("/usageplans/{usagePlanId}/usage"))] })
+    if distilled.Telemetry.verbose() { op.tell([("usagePlanId", distilled.to_value(req.usage_plan_id)), ("keyId", distilled.told(req.key_id)), ("startDate", distilled.to_value(req.start_date)), ("endDate", distilled.to_value(req.end_date)), ("position", distilled.told(req.position)), ("limit", distilled.told(req.limit))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_usage_match(f) }, { res, mode => distilled.json_body<Usage>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3739,6 +3821,7 @@ pub fn get_usage_plan(req: GetUsagePlanRequest) -> UsagePlan
     distilled.push_label(mut target, "usagePlanId", req.usage_plan_id)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "APIGateway.GetUsagePlan", method: "APIGateway/GetUsagePlan", system: "aws-api", attributes: [("url.template", .Str("/usageplans/{usagePlanId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("usagePlanId", distilled.to_value(req.usage_plan_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_usage_plan_match(f) }, { res, mode => distilled.json_body<UsagePlan>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3775,6 +3858,7 @@ pub fn get_usage_plan_key(req: GetUsagePlanKeyRequest) -> UsagePlanKey
     distilled.push_label(mut target, "keyId", req.key_id)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "APIGateway.GetUsagePlanKey", method: "APIGateway/GetUsagePlanKey", system: "aws-api", attributes: [("url.template", .Str("/usageplans/{usagePlanId}/keys/{keyId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("usagePlanId", distilled.to_value(req.usage_plan_id)), ("keyId", distilled.to_value(req.key_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_usage_plan_key_match(f) }, { res, mode => distilled.json_body<UsagePlanKey>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3819,6 +3903,7 @@ pub fn get_usage_plan_keys(req: GetUsagePlanKeysRequest) -> UsagePlanKeys
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "APIGateway.GetUsagePlanKeys", method: "APIGateway/GetUsagePlanKeys", system: "aws-api", attributes: [("url.template", .Str("/usageplans/{usagePlanId}/keys"))] })
+    if distilled.Telemetry.verbose() { op.tell([("usagePlanId", distilled.to_value(req.usage_plan_id)), ("position", distilled.told(req.position)), ("limit", distilled.told(req.limit)), ("name", distilled.told(req.name_query))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_usage_plan_keys_match(f) }, { res, mode => distilled.json_body<UsagePlanKeys>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3895,6 +3980,7 @@ pub fn get_usage_plans(req: GetUsagePlansRequest) -> UsagePlans
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "APIGateway.GetUsagePlans", method: "APIGateway/GetUsagePlans", system: "aws-api", attributes: [("url.template", .Str("/usageplans"))] })
+    if distilled.Telemetry.verbose() { op.tell([("position", distilled.told(req.position)), ("keyId", distilled.told(req.key_id)), ("limit", distilled.told(req.limit))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_usage_plans_match(f) }, { res, mode => distilled.json_body<UsagePlans>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3963,6 +4049,7 @@ pub fn get_vpc_link(req: GetVpcLinkRequest) -> VpcLink
     distilled.push_label(mut target, "vpcLinkId", req.vpc_link_id)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "APIGateway.GetVpcLink", method: "APIGateway/GetVpcLink", system: "aws-api", attributes: [("url.template", .Str("/vpclinks/{vpcLinkId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("vpcLinkId", distilled.to_value(req.vpc_link_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_vpc_link_match(f) }, { res, mode => distilled.json_body<VpcLink>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4002,6 +4089,7 @@ pub fn get_vpc_links(req: GetVpcLinksRequest) -> VpcLinks
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "APIGateway.GetVpcLinks", method: "APIGateway/GetVpcLinks", system: "aws-api", attributes: [("url.template", .Str("/vpclinks"))] })
+    if distilled.Telemetry.verbose() { op.tell([("position", distilled.told(req.position)), ("limit", distilled.told(req.limit))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_vpc_links_match(f) }, { res, mode => distilled.json_body<VpcLinks>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4079,6 +4167,7 @@ pub fn import_api_keys(req: ImportApiKeysRequest) -> ApiKeyIds
     let content = http.ClientBody.Bytes { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "APIGateway.ImportApiKeys", method: "APIGateway/ImportApiKeys", system: "aws-api", attributes: [("url.template", .Str("/apikeys"))] })
+    if distilled.Telemetry.verbose() { op.tell([("format", distilled.to_value(req.format)), ("failonwarnings", distilled.told(req.fail_on_warnings))], [], [], []) }
     match move distilled.execute(op, to, call, { f => import_api_keys_match(f) }, { res, mode => distilled.json_body<ApiKeyIds>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4127,6 +4216,7 @@ pub fn import_documentation_parts(req: ImportDocumentationPartsRequest) -> Docum
     let content = http.ClientBody.Bytes { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "APIGateway.ImportDocumentationParts", method: "APIGateway/ImportDocumentationParts", system: "aws-api", attributes: [("url.template", .Str("/restapis/{restApiId}/documentation/parts"))] })
+    if distilled.Telemetry.verbose() { op.tell([("restApiId", distilled.to_value(req.rest_api_id)), ("mode", distilled.told(req.mode)), ("failonwarnings", distilled.told(req.fail_on_warnings))], [], [], []) }
     match move distilled.execute(op, to, call, { f => import_documentation_parts_match(f) }, { res, mode => distilled.json_body<DocumentationPartIds>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4177,6 +4267,7 @@ pub fn import_rest_api(req: ImportRestApiRequest) -> RestApi
     let content = http.ClientBody.Bytes { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "APIGateway.ImportRestApi", method: "APIGateway/ImportRestApi", system: "aws-api", attributes: [("url.template", .Str("/restapis"))] })
+    if distilled.Telemetry.verbose() { op.tell([("failonwarnings", distilled.told(req.fail_on_warnings)), ("parameters", distilled.told(req.parameters))], [], [], []) }
     match move distilled.execute(op, to, call, { f => import_rest_api_match(f) }, { res, mode => distilled.json_body<RestApi>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4226,6 +4317,7 @@ pub fn put_gateway_response(req: PutGatewayResponseRequest) -> GatewayResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "APIGateway.PutGatewayResponse", method: "APIGateway/PutGatewayResponse", system: "aws-api", attributes: [("url.template", .Str("/restapis/{restApiId}/gatewayresponses/{responseType}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("restApiId", distilled.to_value(req.rest_api_id)), ("responseType", distilled.to_value(req.response_type))], [], [], []) }
     match move distilled.execute(op, to, call, { f => put_gateway_response_match(f) }, { res, mode => distilled.json_body<GatewayResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4290,6 +4382,7 @@ pub fn put_integration(req: PutIntegrationRequest) -> Integration
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "APIGateway.PutIntegration", method: "APIGateway/PutIntegration", system: "aws-api", attributes: [("url.template", .Str("/restapis/{restApiId}/resources/{resourceId}/methods/{httpMethod}/integration"))] })
+    if distilled.Telemetry.verbose() { op.tell([("restApiId", distilled.to_value(req.rest_api_id)), ("resourceId", distilled.to_value(req.resource_id)), ("httpMethod", distilled.to_value(req.http_method))], [], [], []) }
     match move distilled.execute(op, to, call, { f => put_integration_match(f) }, { res, mode => distilled.json_body<Integration>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4343,6 +4436,7 @@ pub fn put_integration_response(req: PutIntegrationResponseRequest) -> Integrati
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "APIGateway.PutIntegrationResponse", method: "APIGateway/PutIntegrationResponse", system: "aws-api", attributes: [("url.template", .Str("/restapis/{restApiId}/resources/{resourceId}/methods/{httpMethod}/integration/responses/{statusCode}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("restApiId", distilled.to_value(req.rest_api_id)), ("resourceId", distilled.to_value(req.resource_id)), ("httpMethod", distilled.to_value(req.http_method)), ("statusCode", distilled.to_value(req.status_code))], [], [], []) }
     match move distilled.execute(op, to, call, { f => put_integration_response_match(f) }, { res, mode => distilled.json_body<IntegrationResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4398,6 +4492,7 @@ pub fn put_method(req: PutMethodRequest) -> Method
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "APIGateway.PutMethod", method: "APIGateway/PutMethod", system: "aws-api", attributes: [("url.template", .Str("/restapis/{restApiId}/resources/{resourceId}/methods/{httpMethod}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("restApiId", distilled.to_value(req.rest_api_id)), ("resourceId", distilled.to_value(req.resource_id)), ("httpMethod", distilled.to_value(req.http_method))], [], [], []) }
     match move distilled.execute(op, to, call, { f => put_method_match(f) }, { res, mode => distilled.json_body<Method>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4449,6 +4544,7 @@ pub fn put_method_response(req: PutMethodResponseRequest) -> MethodResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "APIGateway.PutMethodResponse", method: "APIGateway/PutMethodResponse", system: "aws-api", attributes: [("url.template", .Str("/restapis/{restApiId}/resources/{resourceId}/methods/{httpMethod}/responses/{statusCode}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("restApiId", distilled.to_value(req.rest_api_id)), ("resourceId", distilled.to_value(req.resource_id)), ("httpMethod", distilled.to_value(req.http_method)), ("statusCode", distilled.to_value(req.status_code))], [], [], []) }
     match move distilled.execute(op, to, call, { f => put_method_response_match(f) }, { res, mode => distilled.json_body<MethodResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4503,6 +4599,7 @@ pub fn put_rest_api(req: PutRestApiRequest) -> RestApi
     let content = http.ClientBody.Bytes { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "APIGateway.PutRestApi", method: "APIGateway/PutRestApi", system: "aws-api", attributes: [("url.template", .Str("/restapis/{restApiId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("restApiId", distilled.to_value(req.rest_api_id)), ("mode", distilled.told(req.mode)), ("failonwarnings", distilled.told(req.fail_on_warnings)), ("parameters", distilled.told(req.parameters))], [], [], []) }
     match move distilled.execute(op, to, call, { f => put_rest_api_match(f) }, { res, mode => distilled.json_body<RestApi>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4545,6 +4642,7 @@ pub fn reject_domain_name_access_association(req: RejectDomainNameAccessAssociat
     distilled.push_query(mut target, "domainNameArn", req.domain_name_arn)
     let call = distilled.Call { method: http.Method.Post, target, accept: "" }
     let op = described(distilled.Operation { name: "APIGateway.RejectDomainNameAccessAssociation", method: "APIGateway/RejectDomainNameAccessAssociation", system: "aws-api", attributes: [("url.template", .Str("/rejectdomainnameaccessassociations"))] })
+    if distilled.Telemetry.verbose() { op.tell([("domainNameAccessAssociationArn", distilled.to_value(req.domain_name_access_association_arn)), ("domainNameArn", distilled.to_value(req.domain_name_arn))], [], [], []) }
     match move distilled.execute(op, to, call, { f => reject_domain_name_access_association_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4588,6 +4686,7 @@ pub fn tag_resource(req: TagResourceRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "APIGateway.TagResource", method: "APIGateway/TagResource", system: "aws-api", attributes: [("url.template", .Str("/tags/{resourceArn}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("resourceArn", distilled.to_value(req.resource_arn))], [], [], []) }
     match move distilled.execute(op, to, call, { f => tag_resource_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4638,6 +4737,7 @@ pub fn test_invoke_authorizer(req: TestInvokeAuthorizerRequest) -> TestInvokeAut
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "APIGateway.TestInvokeAuthorizer", method: "APIGateway/TestInvokeAuthorizer", system: "aws-api", attributes: [("url.template", .Str("/restapis/{restApiId}/authorizers/{authorizerId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("restApiId", distilled.to_value(req.rest_api_id)), ("authorizerId", distilled.to_value(req.authorizer_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => test_invoke_authorizer_match(f) }, { res, mode => distilled.json_body<TestInvokeAuthorizerResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4688,6 +4788,7 @@ pub fn test_invoke_method(req: TestInvokeMethodRequest) -> TestInvokeMethodRespo
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "APIGateway.TestInvokeMethod", method: "APIGateway/TestInvokeMethod", system: "aws-api", attributes: [("url.template", .Str("/restapis/{restApiId}/resources/{resourceId}/methods/{httpMethod}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("restApiId", distilled.to_value(req.rest_api_id)), ("resourceId", distilled.to_value(req.resource_id)), ("httpMethod", distilled.to_value(req.http_method))], [], [], []) }
     match move distilled.execute(op, to, call, { f => test_invoke_method_match(f) }, { res, mode => distilled.json_body<TestInvokeMethodResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4725,6 +4826,7 @@ pub fn untag_resource(req: UntagResourceRequest) -> ()
     for item in req.tag_keys { distilled.push_query(mut target, "tagKeys", item) }
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "APIGateway.UntagResource", method: "APIGateway/UntagResource", system: "aws-api", attributes: [("url.template", .Str("/tags/{resourceArn}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("resourceArn", distilled.to_value(req.resource_arn)), ("tagKeys", distilled.to_value(req.tag_keys))], [], [], []) }
     match move distilled.execute(op, to, call, { f => untag_resource_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4768,6 +4870,7 @@ pub fn update_account(req: UpdateAccountRequest) -> Account
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "APIGateway.UpdateAccount", method: "APIGateway/UpdateAccount", system: "aws-api", attributes: [("url.template", .Str("/account"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_account_match(f) }, { res, mode => distilled.json_body<Account>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4812,6 +4915,7 @@ pub fn update_api_key(req: UpdateApiKeyRequest) -> ApiKey
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "APIGateway.UpdateApiKey", method: "APIGateway/UpdateApiKey", system: "aws-api", attributes: [("url.template", .Str("/apikeys/{apiKey}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("apiKey", distilled.to_value(req.api_key))], [], ["value"], []) }
     match move distilled.execute(op, to, call, { f => update_api_key_match(f) }, { res, mode => distilled.json_body<ApiKey>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4863,6 +4967,7 @@ pub fn update_authorizer(req: UpdateAuthorizerRequest) -> Authorizer
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "APIGateway.UpdateAuthorizer", method: "APIGateway/UpdateAuthorizer", system: "aws-api", attributes: [("url.template", .Str("/restapis/{restApiId}/authorizers/{authorizerId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("restApiId", distilled.to_value(req.rest_api_id)), ("authorizerId", distilled.to_value(req.authorizer_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_authorizer_match(f) }, { res, mode => distilled.json_body<Authorizer>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4912,6 +5017,7 @@ pub fn update_base_path_mapping(req: UpdateBasePathMappingRequest) -> BasePathMa
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "APIGateway.UpdateBasePathMapping", method: "APIGateway/UpdateBasePathMapping", system: "aws-api", attributes: [("url.template", .Str("/domainnames/{domainName}/basepathmappings/{basePath}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("domainName", distilled.to_value(req.domain_name)), ("domainNameId", distilled.told(req.domain_name_id)), ("basePath", distilled.to_value(req.base_path))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_base_path_mapping_match(f) }, { res, mode => distilled.json_body<BasePathMapping>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4956,6 +5062,7 @@ pub fn update_client_certificate(req: UpdateClientCertificateRequest) -> ClientC
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "APIGateway.UpdateClientCertificate", method: "APIGateway/UpdateClientCertificate", system: "aws-api", attributes: [("url.template", .Str("/clientcertificates/{clientCertificateId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("clientCertificateId", distilled.to_value(req.client_certificate_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_client_certificate_match(f) }, { res, mode => distilled.json_body<ClientCertificate>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -5004,6 +5111,7 @@ pub fn update_deployment(req: UpdateDeploymentRequest) -> Deployment
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "APIGateway.UpdateDeployment", method: "APIGateway/UpdateDeployment", system: "aws-api", attributes: [("url.template", .Str("/restapis/{restApiId}/deployments/{deploymentId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("restApiId", distilled.to_value(req.rest_api_id)), ("deploymentId", distilled.to_value(req.deployment_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_deployment_match(f) }, { res, mode => distilled.json_body<Deployment>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -5051,6 +5159,7 @@ pub fn update_documentation_part(req: UpdateDocumentationPartRequest) -> Documen
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "APIGateway.UpdateDocumentationPart", method: "APIGateway/UpdateDocumentationPart", system: "aws-api", attributes: [("url.template", .Str("/restapis/{restApiId}/documentation/parts/{documentationPartId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("restApiId", distilled.to_value(req.rest_api_id)), ("documentationPartId", distilled.to_value(req.documentation_part_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_documentation_part_match(f) }, { res, mode => distilled.json_body<DocumentationPart>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -5097,6 +5206,7 @@ pub fn update_documentation_version(req: UpdateDocumentationVersionRequest) -> D
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "APIGateway.UpdateDocumentationVersion", method: "APIGateway/UpdateDocumentationVersion", system: "aws-api", attributes: [("url.template", .Str("/restapis/{restApiId}/documentation/versions/{documentationVersion}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("restApiId", distilled.to_value(req.rest_api_id)), ("documentationVersion", distilled.to_value(req.documentation_version))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_documentation_version_match(f) }, { res, mode => distilled.json_body<DocumentationVersion>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -5144,6 +5254,7 @@ pub fn update_domain_name(req: UpdateDomainNameRequest) -> DomainName
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "APIGateway.UpdateDomainName", method: "APIGateway/UpdateDomainName", system: "aws-api", attributes: [("url.template", .Str("/domainnames/{domainName}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("domainName", distilled.to_value(req.domain_name)), ("domainNameId", distilled.told(req.domain_name_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_domain_name_match(f) }, { res, mode => distilled.json_body<DomainName>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -5190,6 +5301,7 @@ pub fn update_gateway_response(req: UpdateGatewayResponseRequest) -> GatewayResp
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "APIGateway.UpdateGatewayResponse", method: "APIGateway/UpdateGatewayResponse", system: "aws-api", attributes: [("url.template", .Str("/restapis/{restApiId}/gatewayresponses/{responseType}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("restApiId", distilled.to_value(req.rest_api_id)), ("responseType", distilled.to_value(req.response_type))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_gateway_response_match(f) }, { res, mode => distilled.json_body<GatewayResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -5239,6 +5351,7 @@ pub fn update_integration(req: UpdateIntegrationRequest) -> Integration
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "APIGateway.UpdateIntegration", method: "APIGateway/UpdateIntegration", system: "aws-api", attributes: [("url.template", .Str("/restapis/{restApiId}/resources/{resourceId}/methods/{httpMethod}/integration"))] })
+    if distilled.Telemetry.verbose() { op.tell([("restApiId", distilled.to_value(req.rest_api_id)), ("resourceId", distilled.to_value(req.resource_id)), ("httpMethod", distilled.to_value(req.http_method))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_integration_match(f) }, { res, mode => distilled.json_body<Integration>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -5289,6 +5402,7 @@ pub fn update_integration_response(req: UpdateIntegrationResponseRequest) -> Int
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "APIGateway.UpdateIntegrationResponse", method: "APIGateway/UpdateIntegrationResponse", system: "aws-api", attributes: [("url.template", .Str("/restapis/{restApiId}/resources/{resourceId}/methods/{httpMethod}/integration/responses/{statusCode}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("restApiId", distilled.to_value(req.rest_api_id)), ("resourceId", distilled.to_value(req.resource_id)), ("httpMethod", distilled.to_value(req.http_method)), ("statusCode", distilled.to_value(req.status_code))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_integration_response_match(f) }, { res, mode => distilled.json_body<IntegrationResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -5337,6 +5451,7 @@ pub fn update_method(req: UpdateMethodRequest) -> Method
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "APIGateway.UpdateMethod", method: "APIGateway/UpdateMethod", system: "aws-api", attributes: [("url.template", .Str("/restapis/{restApiId}/resources/{resourceId}/methods/{httpMethod}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("restApiId", distilled.to_value(req.rest_api_id)), ("resourceId", distilled.to_value(req.resource_id)), ("httpMethod", distilled.to_value(req.http_method))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_method_match(f) }, { res, mode => distilled.json_body<Method>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -5386,6 +5501,7 @@ pub fn update_method_response(req: UpdateMethodResponseRequest) -> MethodRespons
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "APIGateway.UpdateMethodResponse", method: "APIGateway/UpdateMethodResponse", system: "aws-api", attributes: [("url.template", .Str("/restapis/{restApiId}/resources/{resourceId}/methods/{httpMethod}/responses/{statusCode}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("restApiId", distilled.to_value(req.rest_api_id)), ("resourceId", distilled.to_value(req.resource_id)), ("httpMethod", distilled.to_value(req.http_method)), ("statusCode", distilled.to_value(req.status_code))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_method_response_match(f) }, { res, mode => distilled.json_body<MethodResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -5432,6 +5548,7 @@ pub fn update_model(req: UpdateModelRequest) -> Model
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "APIGateway.UpdateModel", method: "APIGateway/UpdateModel", system: "aws-api", attributes: [("url.template", .Str("/restapis/{restApiId}/models/{modelName}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("restApiId", distilled.to_value(req.rest_api_id)), ("modelName", distilled.to_value(req.model_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_model_match(f) }, { res, mode => distilled.json_body<Model>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -5478,6 +5595,7 @@ pub fn update_request_validator(req: UpdateRequestValidatorRequest) -> RequestVa
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "APIGateway.UpdateRequestValidator", method: "APIGateway/UpdateRequestValidator", system: "aws-api", attributes: [("url.template", .Str("/restapis/{restApiId}/requestvalidators/{requestValidatorId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("restApiId", distilled.to_value(req.rest_api_id)), ("requestValidatorId", distilled.to_value(req.request_validator_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_request_validator_match(f) }, { res, mode => distilled.json_body<RequestValidator>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -5524,6 +5642,7 @@ pub fn update_resource(req: UpdateResourceRequest) -> Resource
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "APIGateway.UpdateResource", method: "APIGateway/UpdateResource", system: "aws-api", attributes: [("url.template", .Str("/restapis/{restApiId}/resources/{resourceId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("restApiId", distilled.to_value(req.rest_api_id)), ("resourceId", distilled.to_value(req.resource_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_resource_match(f) }, { res, mode => distilled.json_body<Resource>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -5567,6 +5686,7 @@ pub fn update_rest_api(req: UpdateRestApiRequest) -> RestApi
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "APIGateway.UpdateRestApi", method: "APIGateway/UpdateRestApi", system: "aws-api", attributes: [("url.template", .Str("/restapis/{restApiId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("restApiId", distilled.to_value(req.rest_api_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_rest_api_match(f) }, { res, mode => distilled.json_body<RestApi>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -5613,6 +5733,7 @@ pub fn update_stage(req: UpdateStageRequest) -> Stage
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "APIGateway.UpdateStage", method: "APIGateway/UpdateStage", system: "aws-api", attributes: [("url.template", .Str("/restapis/{restApiId}/stages/{stageName}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("restApiId", distilled.to_value(req.rest_api_id)), ("stageName", distilled.to_value(req.stage_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_stage_match(f) }, { res, mode => distilled.json_body<Stage>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -5661,6 +5782,7 @@ pub fn update_usage(req: UpdateUsageRequest) -> Usage
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "APIGateway.UpdateUsage", method: "APIGateway/UpdateUsage", system: "aws-api", attributes: [("url.template", .Str("/usageplans/{usagePlanId}/keys/{keyId}/usage"))] })
+    if distilled.Telemetry.verbose() { op.tell([("usagePlanId", distilled.to_value(req.usage_plan_id)), ("keyId", distilled.to_value(req.key_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_usage_match(f) }, { res, mode => distilled.json_body<Usage>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -5705,6 +5827,7 @@ pub fn update_usage_plan(req: UpdateUsagePlanRequest) -> UsagePlan
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "APIGateway.UpdateUsagePlan", method: "APIGateway/UpdateUsagePlan", system: "aws-api", attributes: [("url.template", .Str("/usageplans/{usagePlanId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("usagePlanId", distilled.to_value(req.usage_plan_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_usage_plan_match(f) }, { res, mode => distilled.json_body<UsagePlan>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -5749,6 +5872,7 @@ pub fn update_vpc_link(req: UpdateVpcLinkRequest) -> VpcLink
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "APIGateway.UpdateVpcLink", method: "APIGateway/UpdateVpcLink", system: "aws-api", attributes: [("url.template", .Str("/vpclinks/{vpcLinkId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("vpcLinkId", distilled.to_value(req.vpc_link_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_vpc_link_match(f) }, { res, mode => distilled.json_body<VpcLink>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

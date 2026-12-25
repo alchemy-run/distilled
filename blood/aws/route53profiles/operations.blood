@@ -56,6 +56,7 @@ pub fn associate_profile(req: AssociateProfileRequest) -> AssociateProfileRespon
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Route53Profiles.AssociateProfile", method: "Route53Profiles/AssociateProfile", system: "aws-api", attributes: [("url.template", .Str("/profileassociation"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => associate_profile_match(f) }, { res, mode => distilled.json_body<AssociateProfileResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -101,6 +102,7 @@ pub fn associate_resource_to_profile(req: AssociateResourceToProfileRequest) -> 
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Route53Profiles.AssociateResourceToProfile", method: "Route53Profiles/AssociateResourceToProfile", system: "aws-api", attributes: [("url.template", .Str("/profileresourceassociation"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => associate_resource_to_profile_match(f) }, { res, mode => distilled.json_body<AssociateResourceToProfileResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -142,6 +144,7 @@ pub fn create_profile(req: CreateProfileRequest) -> CreateProfileResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Route53Profiles.CreateProfile", method: "Route53Profiles/CreateProfile", system: "aws-api", attributes: [("url.template", .Str("/profile"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_profile_match(f) }, { res, mode => distilled.json_body<CreateProfileResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -174,6 +177,7 @@ pub fn delete_profile(req: DeleteProfileRequest) -> DeleteProfileResponse
     distilled.push_label(mut target, "ProfileId", req.profile_id)?
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "Route53Profiles.DeleteProfile", method: "Route53Profiles/DeleteProfile", system: "aws-api", attributes: [("url.template", .Str("/profile/{ProfileId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("ProfileId", distilled.to_value(req.profile_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_profile_match(f) }, { res, mode => distilled.json_body<DeleteProfileResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -208,6 +212,7 @@ pub fn disassociate_profile(req: DisassociateProfileRequest) -> DisassociateProf
     distilled.push_label(mut target, "ResourceId", req.resource_id)?
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "Route53Profiles.DisassociateProfile", method: "Route53Profiles/DisassociateProfile", system: "aws-api", attributes: [("url.template", .Str("/profileassociation/Profileid/{ProfileId}/resourceid/{ResourceId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("ProfileId", distilled.to_value(req.profile_id)), ("ResourceId", distilled.to_value(req.resource_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => disassociate_profile_match(f) }, { res, mode => distilled.json_body<DisassociateProfileResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -245,6 +250,7 @@ pub fn disassociate_resource_from_profile(req: DisassociateResourceFromProfileRe
     distilled.push_label(mut target, "ResourceArn", req.resource_arn)?
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "Route53Profiles.DisassociateResourceFromProfile", method: "Route53Profiles/DisassociateResourceFromProfile", system: "aws-api", attributes: [("url.template", .Str("/profileresourceassociation/profileid/{ProfileId}/resourcearn/{ResourceArn}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("ProfileId", distilled.to_value(req.profile_id)), ("ResourceArn", distilled.to_value(req.resource_arn))], [], [], []) }
     match move distilled.execute(op, to, call, { f => disassociate_resource_from_profile_match(f) }, { res, mode => distilled.json_body<DisassociateResourceFromProfileResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -279,6 +285,7 @@ pub fn get_profile(req: GetProfileRequest) -> GetProfileResponse
     distilled.push_label(mut target, "ProfileId", req.profile_id)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "Route53Profiles.GetProfile", method: "Route53Profiles/GetProfile", system: "aws-api", attributes: [("url.template", .Str("/profile/{ProfileId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("ProfileId", distilled.to_value(req.profile_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_profile_match(f) }, { res, mode => distilled.json_body<GetProfileResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -309,6 +316,7 @@ pub fn get_profile_association(req: GetProfileAssociationRequest) -> GetProfileA
     distilled.push_label(mut target, "ProfileAssociationId", req.profile_association_id)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "Route53Profiles.GetProfileAssociation", method: "Route53Profiles/GetProfileAssociation", system: "aws-api", attributes: [("url.template", .Str("/profileassociation/{ProfileAssociationId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("ProfileAssociationId", distilled.to_value(req.profile_association_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_profile_association_match(f) }, { res, mode => distilled.json_body<GetProfileAssociationResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -339,6 +347,7 @@ pub fn get_profile_resource_association(req: GetProfileResourceAssociationReques
     distilled.push_label(mut target, "ProfileResourceAssociationId", req.profile_resource_association_id)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "Route53Profiles.GetProfileResourceAssociation", method: "Route53Profiles/GetProfileResourceAssociation", system: "aws-api", attributes: [("url.template", .Str("/profileresourceassociation/{ProfileResourceAssociationId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("ProfileResourceAssociationId", distilled.to_value(req.profile_resource_association_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_profile_resource_association_match(f) }, { res, mode => distilled.json_body<GetProfileResourceAssociationResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -381,6 +390,7 @@ pub fn list_profile_associations(req: ListProfileAssociationsRequest) -> ListPro
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "Route53Profiles.ListProfileAssociations", method: "Route53Profiles/ListProfileAssociations", system: "aws-api", attributes: [("url.template", .Str("/profileassociations"))] })
+    if distilled.Telemetry.verbose() { op.tell([("resourceId", distilled.told(req.resource_id)), ("profileId", distilled.told(req.profile_id)), ("maxResults", distilled.told(req.max_results)), ("nextToken", distilled.told(req.next_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_profile_associations_match(f) }, { res, mode => distilled.json_body<ListProfileAssociationsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -460,6 +470,7 @@ pub fn list_profile_resource_associations(req: ListProfileResourceAssociationsRe
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "Route53Profiles.ListProfileResourceAssociations", method: "Route53Profiles/ListProfileResourceAssociations", system: "aws-api", attributes: [("url.template", .Str("/profileresourceassociations/profileid/{ProfileId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("ProfileId", distilled.to_value(req.profile_id)), ("resourceType", distilled.told(req.resource_type)), ("resourceArn", distilled.told(req.resource_arn)), ("maxResults", distilled.told(req.max_results)), ("nextToken", distilled.told(req.next_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_profile_resource_associations_match(f) }, { res, mode => distilled.json_body<ListProfileResourceAssociationsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -532,6 +543,7 @@ pub fn list_profiles(req: ListProfilesRequest) -> ListProfilesResponse
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "Route53Profiles.ListProfiles", method: "Route53Profiles/ListProfiles", system: "aws-api", attributes: [("url.template", .Str("/profiles"))] })
+    if distilled.Telemetry.verbose() { op.tell([("maxResults", distilled.told(req.max_results)), ("nextToken", distilled.told(req.next_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_profiles_match(f) }, { res, mode => distilled.json_body<ListProfilesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -597,6 +609,7 @@ pub fn list_tags_for_resource(req: ListTagsForResourceRequest) -> ListTagsForRes
     distilled.push_label(mut target, "ResourceArn", req.resource_arn)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "Route53Profiles.ListTagsForResource", method: "Route53Profiles/ListTagsForResource", system: "aws-api", attributes: [("url.template", .Str("/tags/{ResourceArn}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("ResourceArn", distilled.to_value(req.resource_arn))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_tags_for_resource_match(f) }, { res, mode => distilled.json_body<ListTagsForResourceResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -633,6 +646,7 @@ pub fn tag_resource(req: TagResourceRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Route53Profiles.TagResource", method: "Route53Profiles/TagResource", system: "aws-api", attributes: [("url.template", .Str("/tags/{ResourceArn}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("ResourceArn", distilled.to_value(req.resource_arn))], [], [], []) }
     match move distilled.execute(op, to, call, { f => tag_resource_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -664,6 +678,7 @@ pub fn untag_resource(req: UntagResourceRequest) -> ()
     for item in req.tag_keys { distilled.push_query(mut target, "tagKeys", item) }
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "Route53Profiles.UntagResource", method: "Route53Profiles/UntagResource", system: "aws-api", attributes: [("url.template", .Str("/tags/{ResourceArn}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("ResourceArn", distilled.to_value(req.resource_arn)), ("tagKeys", distilled.to_value(req.tag_keys))], [], [], []) }
     match move distilled.execute(op, to, call, { f => untag_resource_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -718,6 +733,7 @@ pub fn update_profile_association(req: UpdateProfileAssociationRequest) -> Updat
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Route53Profiles.UpdateProfileAssociation", method: "Route53Profiles/UpdateProfileAssociation", system: "aws-api", attributes: [("url.template", .Str("/profileassociation/{ProfileAssociationId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("ProfileAssociationId", distilled.to_value(req.profile_association_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_profile_association_match(f) }, { res, mode => distilled.json_body<UpdateProfileAssociationResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -762,6 +778,7 @@ pub fn update_profile_resource_association(req: UpdateProfileResourceAssociation
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Route53Profiles.UpdateProfileResourceAssociation", method: "Route53Profiles/UpdateProfileResourceAssociation", system: "aws-api", attributes: [("url.template", .Str("/profileresourceassociation/{ProfileResourceAssociationId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("ProfileResourceAssociationId", distilled.to_value(req.profile_resource_association_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_profile_resource_association_match(f) }, { res, mode => distilled.json_body<UpdateProfileResourceAssociationResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

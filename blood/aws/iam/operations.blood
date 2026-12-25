@@ -37,6 +37,7 @@ pub fn accept_delegation_request(req: AcceptDelegationRequestRequest) -> ()
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "IAM.AcceptDelegationRequest", method: "IAM/AcceptDelegationRequest", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => accept_delegation_request_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -94,6 +95,7 @@ pub fn acquire_role(req: AcquireRoleRequest) -> AcquireRoleResponse
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "IAM.AcquireRole", method: "IAM/AcquireRole", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => acquire_role_match(f) }, { res, mode => aws.xml_body<AcquireRoleResponse>(res, ["AcquireRoleResult"]) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -143,6 +145,7 @@ pub fn add_client_id_to_open_id_connect_provider(req: AddClientIDToOpenIDConnect
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "IAM.AddClientIDToOpenIDConnectProvider", method: "IAM/AddClientIDToOpenIDConnectProvider", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => add_client_id_to_open_id_connect_provider_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -207,6 +210,7 @@ pub fn add_role_to_instance_profile(req: AddRoleToInstanceProfileRequest) -> ()
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "IAM.AddRoleToInstanceProfile", method: "IAM/AddRoleToInstanceProfile", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => add_role_to_instance_profile_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -244,6 +248,7 @@ pub fn add_user_to_group(req: AddUserToGroupRequest) -> ()
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "IAM.AddUserToGroup", method: "IAM/AddUserToGroup", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => add_user_to_group_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -292,6 +297,7 @@ pub fn associate_delegation_request(req: AssociateDelegationRequestRequest) -> (
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "IAM.AssociateDelegationRequest", method: "IAM/AssociateDelegationRequest", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => associate_delegation_request_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -341,6 +347,7 @@ pub fn attach_group_policy(req: AttachGroupPolicyRequest) -> ()
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "IAM.AttachGroupPolicy", method: "IAM/AttachGroupPolicy", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => attach_group_policy_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -399,6 +406,7 @@ pub fn attach_role_policy(req: AttachRolePolicyRequest) -> ()
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "IAM.AttachRolePolicy", method: "IAM/AttachRolePolicy", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => attach_role_policy_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -450,6 +458,7 @@ pub fn attach_user_policy(req: AttachUserPolicyRequest) -> ()
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "IAM.AttachUserPolicy", method: "IAM/AttachUserPolicy", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => attach_user_policy_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -501,6 +510,7 @@ pub fn change_password(req: ChangePasswordRequest) -> ()
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "IAM.ChangePassword", method: "IAM/ChangePassword", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], ["NewPassword", "OldPassword"], [], []) }
     match move distilled.execute(op, to, call, { f => change_password_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -551,6 +561,7 @@ pub fn create_access_key(req: CreateAccessKeyRequest) -> CreateAccessKeyResponse
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "IAM.CreateAccessKey", method: "IAM/CreateAccessKey", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], ["SecretAccessKey"], []) }
     match move distilled.execute(op, to, call, { f => create_access_key_match(f) }, { res, mode => aws.xml_body<CreateAccessKeyResponse>(res, ["CreateAccessKeyResult"]) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -591,6 +602,7 @@ pub fn create_account_alias(req: CreateAccountAliasRequest) -> ()
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "IAM.CreateAccountAlias", method: "IAM/CreateAccountAlias", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_account_alias_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -642,6 +654,7 @@ pub fn create_delegation_request(req: CreateDelegationRequestRequest) -> CreateD
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "IAM.CreateDelegationRequest", method: "IAM/CreateDelegationRequest", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_delegation_request_match(f) }, { res, mode => aws.xml_body<CreateDelegationRequestResponse>(res, ["CreateDelegationRequestResult"]) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -683,6 +696,7 @@ pub fn create_group(req: CreateGroupRequest) -> CreateGroupResponse
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "IAM.CreateGroup", method: "IAM/CreateGroup", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_group_match(f) }, { res, mode => aws.xml_body<CreateGroupResponse>(res, ["CreateGroupResult"]) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -731,6 +745,7 @@ pub fn create_instance_profile(req: CreateInstanceProfileRequest) -> CreateInsta
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "IAM.CreateInstanceProfile", method: "IAM/CreateInstanceProfile", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_instance_profile_match(f) }, { res, mode => aws.xml_body<CreateInstanceProfileResponse>(res, ["CreateInstanceProfileResult"]) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -782,6 +797,7 @@ pub fn create_login_profile(req: CreateLoginProfileRequest) -> CreateLoginProfil
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "IAM.CreateLoginProfile", method: "IAM/CreateLoginProfile", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], ["Password"], [], []) }
     match move distilled.execute(op, to, call, { f => create_login_profile_match(f) }, { res, mode => aws.xml_body<CreateLoginProfileResponse>(res, ["CreateLoginProfileResult"]) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -874,6 +890,7 @@ pub fn create_open_id_connect_provider(req: CreateOpenIDConnectProviderRequest) 
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "IAM.CreateOpenIDConnectProvider", method: "IAM/CreateOpenIDConnectProvider", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_open_id_connect_provider_match(f) }, { res, mode => aws.xml_body<CreateOpenIDConnectProviderResponse>(res, ["CreateOpenIDConnectProviderResult"]) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -931,6 +948,7 @@ pub fn create_policy(req: CreatePolicyRequest) -> CreatePolicyResponse
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "IAM.CreatePolicy", method: "IAM/CreatePolicy", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_policy_match(f) }, { res, mode => aws.xml_body<CreatePolicyResponse>(res, ["CreatePolicyResult"]) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -983,6 +1001,7 @@ pub fn create_policy_version(req: CreatePolicyVersionRequest) -> CreatePolicyVer
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "IAM.CreatePolicyVersion", method: "IAM/CreatePolicyVersion", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_policy_version_match(f) }, { res, mode => aws.xml_body<CreatePolicyVersionResponse>(res, ["CreatePolicyVersionResult"]) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1037,6 +1056,7 @@ pub fn create_role(req: CreateRoleRequest) -> CreateRoleResponse
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "IAM.CreateRole", method: "IAM/CreateRole", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_role_match(f) }, { res, mode => aws.xml_body<CreateRoleResponse>(res, ["CreateRoleResult"]) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1113,6 +1133,7 @@ pub fn create_saml_provider(req: CreateSAMLProviderRequest) -> CreateSAMLProvide
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "IAM.CreateSAMLProvider", method: "IAM/CreateSAMLProvider", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], ["AddPrivateKey"], [], []) }
     match move distilled.execute(op, to, call, { f => create_saml_provider_match(f) }, { res, mode => aws.xml_body<CreateSAMLProviderResponse>(res, ["CreateSAMLProviderResult"]) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1162,6 +1183,7 @@ pub fn create_service_linked_role(req: CreateServiceLinkedRoleRequest) -> Create
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "IAM.CreateServiceLinkedRole", method: "IAM/CreateServiceLinkedRole", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_service_linked_role_match(f) }, { res, mode => aws.xml_body<CreateServiceLinkedRoleResponse>(res, ["CreateServiceLinkedRoleResult"]) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1216,6 +1238,7 @@ pub fn create_service_specific_credential(req: CreateServiceSpecificCredentialRe
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "IAM.CreateServiceSpecificCredential", method: "IAM/CreateServiceSpecificCredential", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], ["ServiceCredentialSecret", "ServicePassword"], []) }
     match move distilled.execute(op, to, call, { f => create_service_specific_credential_match(f) }, { res, mode => aws.xml_body<CreateServiceSpecificCredentialResponse>(res, ["CreateServiceSpecificCredentialResult"]) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1262,6 +1285,7 @@ pub fn create_user(req: CreateUserRequest) -> CreateUserResponse
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "IAM.CreateUser", method: "IAM/CreateUser", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_user_match(f) }, { res, mode => aws.xml_body<CreateUserResponse>(res, ["CreateUserResult"]) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1318,6 +1342,7 @@ pub fn create_virtual_mfa_device(req: CreateVirtualMFADeviceRequest) -> CreateVi
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "IAM.CreateVirtualMFADevice", method: "IAM/CreateVirtualMFADevice", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], ["Base32StringSeed", "QRCodePNG"], []) }
     match move distilled.execute(op, to, call, { f => create_virtual_mfa_device_match(f) }, { res, mode => aws.xml_body<CreateVirtualMFADeviceResponse>(res, ["CreateVirtualMFADeviceResult"]) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1368,6 +1393,7 @@ pub fn create_workload_identity_provider(req: CreateWorkloadIdentityProviderRequ
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "IAM.CreateWorkloadIdentityProvider", method: "IAM/CreateWorkloadIdentityProvider", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_workload_identity_provider_match(f) }, { res, mode => aws.xml_body<CreateWorkloadIdentityProviderResponse>(res, ["CreateWorkloadIdentityProviderResult"]) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1451,6 +1477,7 @@ pub fn create_workload_identity_provider_outbound_signer(req: CreateWorkloadIden
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "IAM.CreateWorkloadIdentityProviderOutboundSigner", method: "IAM/CreateWorkloadIdentityProviderOutboundSigner", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_workload_identity_provider_outbound_signer_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1529,6 +1556,7 @@ pub fn create_workload_identity_template(req: CreateWorkloadIdentityTemplateRequ
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "IAM.CreateWorkloadIdentityTemplate", method: "IAM/CreateWorkloadIdentityTemplate", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_workload_identity_template_match(f) }, { res, mode => aws.xml_body<CreateWorkloadIdentityTemplateResponse>(res, ["CreateWorkloadIdentityTemplateResult"]) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1576,6 +1604,7 @@ pub fn deactivate_mfa_device(req: DeactivateMFADeviceRequest) -> ()
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "IAM.DeactivateMFADevice", method: "IAM/DeactivateMFADevice", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => deactivate_mfa_device_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1617,6 +1646,7 @@ pub fn delete_access_key(req: DeleteAccessKeyRequest) -> ()
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "IAM.DeleteAccessKey", method: "IAM/DeleteAccessKey", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_access_key_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1657,6 +1687,7 @@ pub fn delete_account_alias(req: DeleteAccountAliasRequest) -> ()
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "IAM.DeleteAccountAlias", method: "IAM/DeleteAccountAlias", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_account_alias_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1691,6 +1722,7 @@ pub fn delete_account_password_policy(req: DeleteAccountPasswordPolicyRequest) -
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "IAM.DeleteAccountPasswordPolicy", method: "IAM/DeleteAccountPasswordPolicy", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_account_password_policy_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1728,6 +1760,7 @@ pub fn delete_group(req: DeleteGroupRequest) -> ()
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "IAM.DeleteGroup", method: "IAM/DeleteGroup", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_group_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1770,6 +1803,7 @@ pub fn delete_group_policy(req: DeleteGroupPolicyRequest) -> ()
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "IAM.DeleteGroupPolicy", method: "IAM/DeleteGroupPolicy", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_group_policy_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1812,6 +1846,7 @@ pub fn delete_instance_profile(req: DeleteInstanceProfileRequest) -> ()
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "IAM.DeleteInstanceProfile", method: "IAM/DeleteInstanceProfile", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_instance_profile_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1862,6 +1897,7 @@ pub fn delete_login_profile(req: DeleteLoginProfileRequest) -> ()
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "IAM.DeleteLoginProfile", method: "IAM/DeleteLoginProfile", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_login_profile_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1903,6 +1939,7 @@ pub fn delete_open_id_connect_provider(req: DeleteOpenIDConnectProviderRequest) 
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "IAM.DeleteOpenIDConnectProvider", method: "IAM/DeleteOpenIDConnectProvider", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_open_id_connect_provider_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1965,6 +2002,7 @@ pub fn delete_policy(req: DeletePolicyRequest) -> ()
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "IAM.DeletePolicy", method: "IAM/DeletePolicy", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_policy_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2014,6 +2052,7 @@ pub fn delete_policy_version(req: DeletePolicyVersionRequest) -> ()
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "IAM.DeletePolicyVersion", method: "IAM/DeletePolicyVersion", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_policy_version_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2072,6 +2111,7 @@ pub fn delete_role(req: DeleteRoleRequest) -> ()
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "IAM.DeleteRole", method: "IAM/DeleteRole", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_role_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2112,6 +2152,7 @@ pub fn delete_role_permissions_boundary(req: DeleteRolePermissionsBoundaryReques
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "IAM.DeleteRolePermissionsBoundary", method: "IAM/DeleteRolePermissionsBoundary", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_role_permissions_boundary_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2154,6 +2195,7 @@ pub fn delete_role_policy(req: DeleteRolePolicyRequest) -> ()
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "IAM.DeleteRolePolicy", method: "IAM/DeleteRolePolicy", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_role_policy_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2198,6 +2240,7 @@ pub fn delete_saml_provider(req: DeleteSAMLProviderRequest) -> ()
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "IAM.DeleteSAMLProvider", method: "IAM/DeleteSAMLProvider", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_saml_provider_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2248,6 +2291,7 @@ pub fn delete_server_certificate(req: DeleteServerCertificateRequest) -> ()
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "IAM.DeleteServerCertificate", method: "IAM/DeleteServerCertificate", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_server_certificate_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2300,6 +2344,7 @@ pub fn delete_service_linked_role(req: DeleteServiceLinkedRoleRequest) -> Delete
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "IAM.DeleteServiceLinkedRole", method: "IAM/DeleteServiceLinkedRole", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_service_linked_role_match(f) }, { res, mode => aws.xml_body<DeleteServiceLinkedRoleResponse>(res, ["DeleteServiceLinkedRoleResult"]) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2331,6 +2376,7 @@ pub fn delete_service_specific_credential(req: DeleteServiceSpecificCredentialRe
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "IAM.DeleteServiceSpecificCredential", method: "IAM/DeleteServiceSpecificCredential", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_service_specific_credential_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2370,6 +2416,7 @@ pub fn delete_signing_certificate(req: DeleteSigningCertificateRequest) -> ()
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "IAM.DeleteSigningCertificate", method: "IAM/DeleteSigningCertificate", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_signing_certificate_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2406,6 +2453,7 @@ pub fn delete_ssh_public_key(req: DeleteSSHPublicKeyRequest) -> ()
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "IAM.DeleteSSHPublicKey", method: "IAM/DeleteSSHPublicKey", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_ssh_public_key_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2467,6 +2515,7 @@ pub fn delete_user(req: DeleteUserRequest) -> ()
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "IAM.DeleteUser", method: "IAM/DeleteUser", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_user_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2503,6 +2552,7 @@ pub fn delete_user_permissions_boundary(req: DeleteUserPermissionsBoundaryReques
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "IAM.DeleteUserPermissionsBoundary", method: "IAM/DeleteUserPermissionsBoundary", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_user_permissions_boundary_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2542,6 +2592,7 @@ pub fn delete_user_policy(req: DeleteUserPolicyRequest) -> ()
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "IAM.DeleteUserPolicy", method: "IAM/DeleteUserPolicy", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_user_policy_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2583,6 +2634,7 @@ pub fn delete_virtual_mfa_device(req: DeleteVirtualMFADeviceRequest) -> ()
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "IAM.DeleteVirtualMFADevice", method: "IAM/DeleteVirtualMFADevice", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_virtual_mfa_device_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2630,6 +2682,7 @@ pub fn delete_workload_identity_provider(req: DeleteWorkloadIdentityProviderRequ
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "IAM.DeleteWorkloadIdentityProvider", method: "IAM/DeleteWorkloadIdentityProvider", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_workload_identity_provider_match(f) }, { res, mode => aws.xml_body<DeleteWorkloadIdentityProviderResponse>(res, ["DeleteWorkloadIdentityProviderResult"]) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2689,6 +2742,7 @@ pub fn delete_workload_identity_provider_outbound_signer(req: DeleteWorkloadIden
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "IAM.DeleteWorkloadIdentityProviderOutboundSigner", method: "IAM/DeleteWorkloadIdentityProviderOutboundSigner", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_workload_identity_provider_outbound_signer_match(f) }, { res, mode => aws.xml_body<DeleteWorkloadIdentityProviderOutboundSignerResponse>(res, ["DeleteWorkloadIdentityProviderOutboundSignerResult"]) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2731,6 +2785,7 @@ pub fn delete_workload_identity_provider_resource_policy(req: DeleteWorkloadIden
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "IAM.DeleteWorkloadIdentityProviderResourcePolicy", method: "IAM/DeleteWorkloadIdentityProviderResourcePolicy", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_workload_identity_provider_resource_policy_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2770,6 +2825,7 @@ pub fn delete_workload_identity_template(req: DeleteWorkloadIdentityTemplateRequ
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "IAM.DeleteWorkloadIdentityTemplate", method: "IAM/DeleteWorkloadIdentityTemplate", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_workload_identity_template_match(f) }, { res, mode => aws.xml_body<DeleteWorkloadIdentityTemplateResponse>(res, ["DeleteWorkloadIdentityTemplateResult"]) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2809,6 +2865,7 @@ pub fn delete_workload_identity_template_attestation_policy(req: DeleteWorkloadI
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "IAM.DeleteWorkloadIdentityTemplateAttestationPolicy", method: "IAM/DeleteWorkloadIdentityTemplateAttestationPolicy", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_workload_identity_template_attestation_policy_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2852,6 +2909,7 @@ pub fn detach_group_policy(req: DetachGroupPolicyRequest) -> ()
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "IAM.DetachGroupPolicy", method: "IAM/DetachGroupPolicy", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => detach_group_policy_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2897,6 +2955,7 @@ pub fn detach_role_policy(req: DetachRolePolicyRequest) -> ()
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "IAM.DetachRolePolicy", method: "IAM/DetachRolePolicy", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => detach_role_policy_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2941,6 +3000,7 @@ pub fn detach_user_policy(req: DetachUserPolicyRequest) -> ()
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "IAM.DetachUserPolicy", method: "IAM/DetachUserPolicy", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => detach_user_policy_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2992,6 +3052,7 @@ pub fn disable_organization_level_resources(req: DisableOrganizationLevelResourc
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "IAM.DisableOrganizationLevelResources", method: "IAM/DisableOrganizationLevelResources", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => disable_organization_level_resources_match(f) }, { res, mode => aws.xml_body<DisableOrganizationLevelResourcesResponse>(res, ["DisableOrganizationLevelResourcesResult"]) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3029,6 +3090,7 @@ pub fn disable_organizations_root_credentials_management(req: DisableOrganizatio
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "IAM.DisableOrganizationsRootCredentialsManagement", method: "IAM/DisableOrganizationsRootCredentialsManagement", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => disable_organizations_root_credentials_management_match(f) }, { res, mode => aws.xml_body<DisableOrganizationsRootCredentialsManagementResponse>(res, ["DisableOrganizationsRootCredentialsManagementResult"]) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3063,6 +3125,7 @@ pub fn disable_organizations_root_sessions(req: DisableOrganizationsRootSessions
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "IAM.DisableOrganizationsRootSessions", method: "IAM/DisableOrganizationsRootSessions", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => disable_organizations_root_sessions_match(f) }, { res, mode => aws.xml_body<DisableOrganizationsRootSessionsResponse>(res, ["DisableOrganizationsRootSessionsResult"]) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3096,6 +3159,7 @@ pub fn disable_outbound_web_identity_federation(req: DisableOutboundWebIdentityF
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "IAM.DisableOutboundWebIdentityFederation", method: "IAM/DisableOutboundWebIdentityFederation", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => disable_outbound_web_identity_federation_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3144,6 +3208,7 @@ pub fn disable_workload_identity_provider_outbound_signer(req: DisableWorkloadId
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "IAM.DisableWorkloadIdentityProviderOutboundSigner", method: "IAM/DisableWorkloadIdentityProviderOutboundSigner", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => disable_workload_identity_provider_outbound_signer_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3192,6 +3257,7 @@ pub fn enable_mfa_device(req: EnableMFADeviceRequest) -> ()
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "IAM.EnableMFADevice", method: "IAM/EnableMFADevice", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => enable_mfa_device_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3251,6 +3317,7 @@ pub fn enable_organization_level_resources(req: EnableOrganizationLevelResources
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "IAM.EnableOrganizationLevelResources", method: "IAM/EnableOrganizationLevelResources", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => enable_organization_level_resources_match(f) }, { res, mode => aws.xml_body<EnableOrganizationLevelResourcesResponse>(res, ["EnableOrganizationLevelResourcesResult"]) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3296,6 +3363,7 @@ pub fn enable_organizations_root_credentials_management(req: EnableOrganizations
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "IAM.EnableOrganizationsRootCredentialsManagement", method: "IAM/EnableOrganizationsRootCredentialsManagement", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => enable_organizations_root_credentials_management_match(f) }, { res, mode => aws.xml_body<EnableOrganizationsRootCredentialsManagementResponse>(res, ["EnableOrganizationsRootCredentialsManagementResult"]) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3340,6 +3408,7 @@ pub fn enable_organizations_root_sessions(req: EnableOrganizationsRootSessionsRe
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "IAM.EnableOrganizationsRootSessions", method: "IAM/EnableOrganizationsRootSessions", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => enable_organizations_root_sessions_match(f) }, { res, mode => aws.xml_body<EnableOrganizationsRootSessionsResponse>(res, ["EnableOrganizationsRootSessionsResult"]) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3374,6 +3443,7 @@ pub fn enable_outbound_web_identity_federation(req: EnableOutboundWebIdentityFed
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "IAM.EnableOutboundWebIdentityFederation", method: "IAM/EnableOutboundWebIdentityFederation", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => enable_outbound_web_identity_federation_match(f) }, { res, mode => aws.xml_body<EnableOutboundWebIdentityFederationResponse>(res, ["EnableOutboundWebIdentityFederationResult"]) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3423,6 +3493,7 @@ pub fn enable_workload_identity_provider_outbound_signer(req: EnableWorkloadIden
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "IAM.EnableWorkloadIdentityProviderOutboundSigner", method: "IAM/EnableWorkloadIdentityProviderOutboundSigner", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => enable_workload_identity_provider_outbound_signer_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3458,6 +3529,7 @@ pub fn generate_credential_report(req: GenerateCredentialReportRequest) -> Gener
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "IAM.GenerateCredentialReport", method: "IAM/GenerateCredentialReport", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => generate_credential_report_match(f) }, { res, mode => aws.xml_body<GenerateCredentialReportResponse>(res, ["GenerateCredentialReportResult"]) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3569,6 +3641,7 @@ pub fn generate_organizations_access_report(req: GenerateOrganizationsAccessRepo
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "IAM.GenerateOrganizationsAccessReport", method: "IAM/GenerateOrganizationsAccessReport", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => generate_organizations_access_report_match(f) }, { res, mode => aws.xml_body<GenerateOrganizationsAccessReportResponse>(res, ["GenerateOrganizationsAccessReportResult"]) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3645,6 +3718,7 @@ pub fn generate_service_last_accessed_details(req: GenerateServiceLastAccessedDe
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "IAM.GenerateServiceLastAccessedDetails", method: "IAM/GenerateServiceLastAccessedDetails", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => generate_service_last_accessed_details_match(f) }, { res, mode => aws.xml_body<GenerateServiceLastAccessedDetailsResponse>(res, ["GenerateServiceLastAccessedDetailsResult"]) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3670,6 +3744,7 @@ pub fn get_access_key_last_used(req: GetAccessKeyLastUsedRequest) -> GetAccessKe
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "IAM.GetAccessKeyLastUsed", method: "IAM/GetAccessKeyLastUsed", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => aws.api_match(f) }, { res, mode => aws.xml_body<GetAccessKeyLastUsedResponse>(res, ["GetAccessKeyLastUsedResult"]) })? {
         .Done(value) => value
         .Failed { failure, found } => fail aws.api_error(found.id, failure)
@@ -3707,6 +3782,7 @@ pub fn get_account_authorization_details(req: GetAccountAuthorizationDetailsRequ
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "IAM.GetAccountAuthorizationDetails", method: "IAM/GetAccountAuthorizationDetails", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_account_authorization_details_match(f) }, { res, mode => aws.xml_body<GetAccountAuthorizationDetailsResponse>(res, ["GetAccountAuthorizationDetailsResult"]) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3757,6 +3833,7 @@ pub fn get_account_password_policy(req: GetAccountPasswordPolicyRequest) -> GetA
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "IAM.GetAccountPasswordPolicy", method: "IAM/GetAccountPasswordPolicy", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_account_password_policy_match(f) }, { res, mode => aws.xml_body<GetAccountPasswordPolicyResponse>(res, ["GetAccountPasswordPolicyResult"]) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3793,6 +3870,7 @@ pub fn get_account_properties(req: GetAccountPropertiesRequest) -> GetAccountPro
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "IAM.GetAccountProperties", method: "IAM/GetAccountProperties", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_account_properties_match(f) }, { res, mode => aws.xml_body<GetAccountPropertiesResponse>(res, ["GetAccountPropertiesResult"]) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3824,6 +3902,7 @@ pub fn get_account_summary(req: GetAccountSummaryRequest) -> GetAccountSummaryRe
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "IAM.GetAccountSummary", method: "IAM/GetAccountSummary", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_account_summary_match(f) }, { res, mode => aws.xml_body<GetAccountSummaryResponse>(res, ["GetAccountSummaryResult"]) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3862,6 +3941,7 @@ pub fn get_context_keys_for_custom_policy(req: GetContextKeysForCustomPolicyRequ
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "IAM.GetContextKeysForCustomPolicy", method: "IAM/GetContextKeysForCustomPolicy", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_context_keys_for_custom_policy_match(f) }, { res, mode => aws.xml_body<GetContextKeysForPolicyResponse>(res, ["GetContextKeysForCustomPolicyResult"]) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3911,6 +3991,7 @@ pub fn get_context_keys_for_principal_policy(req: GetContextKeysForPrincipalPoli
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "IAM.GetContextKeysForPrincipalPolicy", method: "IAM/GetContextKeysForPrincipalPolicy", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_context_keys_for_principal_policy_match(f) }, { res, mode => aws.xml_body<GetContextKeysForPolicyResponse>(res, ["GetContextKeysForPrincipalPolicyResult"]) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3948,6 +4029,7 @@ pub fn get_credential_report(req: GetCredentialReportRequest) -> GetCredentialRe
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "IAM.GetCredentialReport", method: "IAM/GetCredentialReport", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_credential_report_match(f) }, { res, mode => aws.xml_body<GetCredentialReportResponse>(res, ["GetCredentialReportResult"]) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3989,6 +4071,7 @@ pub fn get_delegation_request(req: GetDelegationRequestRequest) -> GetDelegation
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "IAM.GetDelegationRequest", method: "IAM/GetDelegationRequest", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_delegation_request_match(f) }, { res, mode => aws.xml_body<GetDelegationRequestResponse>(res, ["GetDelegationRequestResult"]) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4023,6 +4106,7 @@ pub fn get_group(req: GetGroupRequest) -> GetGroupResponse
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "IAM.GetGroup", method: "IAM/GetGroup", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_group_match(f) }, { res, mode => aws.xml_body<GetGroupResponse>(res, ["GetGroupResult"]) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4104,6 +4188,7 @@ pub fn get_group_policy(req: GetGroupPolicyRequest) -> GetGroupPolicyResponse
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "IAM.GetGroupPolicy", method: "IAM/GetGroupPolicy", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_group_policy_match(f) }, { res, mode => aws.xml_body<GetGroupPolicyResponse>(res, ["GetGroupPolicyResult"]) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4151,6 +4236,7 @@ pub fn get_human_readable_summary(req: GetHumanReadableSummaryRequest) -> GetHum
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "IAM.GetHumanReadableSummary", method: "IAM/GetHumanReadableSummary", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_human_readable_summary_match(f) }, { res, mode => aws.xml_body<GetHumanReadableSummaryResponse>(res, ["GetHumanReadableSummaryResult"]) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4186,6 +4272,7 @@ pub fn get_instance_profile(req: GetInstanceProfileRequest) -> GetInstanceProfil
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "IAM.GetInstanceProfile", method: "IAM/GetInstanceProfile", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_instance_profile_match(f) }, { res, mode => aws.xml_body<GetInstanceProfileResponse>(res, ["GetInstanceProfileResult"]) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4226,6 +4313,7 @@ pub fn get_login_profile(req: GetLoginProfileRequest) -> GetLoginProfileResponse
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "IAM.GetLoginProfile", method: "IAM/GetLoginProfile", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_login_profile_match(f) }, { res, mode => aws.xml_body<GetLoginProfileResponse>(res, ["GetLoginProfileResult"]) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4258,6 +4346,7 @@ pub fn get_mfa_device(req: GetMFADeviceRequest) -> GetMFADeviceResponse
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "IAM.GetMFADevice", method: "IAM/GetMFADevice", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_mfa_device_match(f) }, { res, mode => aws.xml_body<GetMFADeviceResponse>(res, ["GetMFADeviceResult"]) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4292,6 +4381,7 @@ pub fn get_open_id_connect_provider(req: GetOpenIDConnectProviderRequest) -> Get
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "IAM.GetOpenIDConnectProvider", method: "IAM/GetOpenIDConnectProvider", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_open_id_connect_provider_match(f) }, { res, mode => aws.xml_body<GetOpenIDConnectProviderResponse>(res, ["GetOpenIDConnectProviderResult"]) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4341,6 +4431,7 @@ pub fn get_organizations_access_report(req: GetOrganizationsAccessReportRequest)
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "IAM.GetOrganizationsAccessReport", method: "IAM/GetOrganizationsAccessReport", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_organizations_access_report_match(f) }, { res, mode => aws.xml_body<GetOrganizationsAccessReportResponse>(res, ["GetOrganizationsAccessReportResult"]) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4371,6 +4462,7 @@ pub fn get_outbound_web_identity_federation_info(req: GetOutboundWebIdentityFede
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "IAM.GetOutboundWebIdentityFederationInfo", method: "IAM/GetOutboundWebIdentityFederationInfo", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_outbound_web_identity_federation_info_match(f) }, { res, mode => aws.xml_body<GetOutboundWebIdentityFederationInfoResponse>(res, ["GetOutboundWebIdentityFederationInfoResult"]) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4420,6 +4512,7 @@ pub fn get_policy(req: GetPolicyRequest) -> GetPolicyResponse
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "IAM.GetPolicy", method: "IAM/GetPolicy", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_policy_match(f) }, { res, mode => aws.xml_body<GetPolicyResponse>(res, ["GetPolicyResult"]) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4475,6 +4568,7 @@ pub fn get_policy_version(req: GetPolicyVersionRequest) -> GetPolicyVersionRespo
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "IAM.GetPolicyVersion", method: "IAM/GetPolicyVersion", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_policy_version_match(f) }, { res, mode => aws.xml_body<GetPolicyVersionResponse>(res, ["GetPolicyVersionResult"]) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4515,6 +4609,7 @@ pub fn get_role(req: GetRoleRequest) -> GetRoleResponse
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "IAM.GetRole", method: "IAM/GetRole", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_role_match(f) }, { res, mode => aws.xml_body<GetRoleResponse>(res, ["GetRoleResult"]) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4562,6 +4657,7 @@ pub fn get_role_policy(req: GetRolePolicyRequest) -> GetRolePolicyResponse
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "IAM.GetRolePolicy", method: "IAM/GetRolePolicy", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_role_policy_match(f) }, { res, mode => aws.xml_body<GetRolePolicyResponse>(res, ["GetRolePolicyResult"]) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4602,6 +4698,7 @@ pub fn get_role_template_version(req: GetRoleTemplateVersionRequest) -> GetRoleT
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "IAM.GetRoleTemplateVersion", method: "IAM/GetRoleTemplateVersion", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_role_template_version_match(f) }, { res, mode => aws.xml_body<GetRoleTemplateVersionResponse>(res, ["GetRoleTemplateVersionResult"]) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4639,6 +4736,7 @@ pub fn get_saml_provider(req: GetSAMLProviderRequest) -> GetSAMLProviderResponse
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "IAM.GetSAMLProvider", method: "IAM/GetSAMLProvider", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_saml_provider_match(f) }, { res, mode => aws.xml_body<GetSAMLProviderResponse>(res, ["GetSAMLProviderResult"]) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4675,6 +4773,7 @@ pub fn get_server_certificate(req: GetServerCertificateRequest) -> GetServerCert
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "IAM.GetServerCertificate", method: "IAM/GetServerCertificate", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_server_certificate_match(f) }, { res, mode => aws.xml_body<GetServerCertificateResponse>(res, ["GetServerCertificateResult"]) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4738,6 +4837,7 @@ pub fn get_service_last_accessed_details(req: GetServiceLastAccessedDetailsReque
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "IAM.GetServiceLastAccessedDetails", method: "IAM/GetServiceLastAccessedDetails", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_service_last_accessed_details_match(f) }, { res, mode => aws.xml_body<GetServiceLastAccessedDetailsResponse>(res, ["GetServiceLastAccessedDetailsResult"]) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4784,6 +4884,7 @@ pub fn get_service_last_accessed_details_with_entities(req: GetServiceLastAccess
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "IAM.GetServiceLastAccessedDetailsWithEntities", method: "IAM/GetServiceLastAccessedDetailsWithEntities", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_service_last_accessed_details_with_entities_match(f) }, { res, mode => aws.xml_body<GetServiceLastAccessedDetailsWithEntitiesResponse>(res, ["GetServiceLastAccessedDetailsWithEntitiesResult"]) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4822,6 +4923,7 @@ pub fn get_service_linked_role_deletion_status(req: GetServiceLinkedRoleDeletion
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "IAM.GetServiceLinkedRoleDeletionStatus", method: "IAM/GetServiceLinkedRoleDeletionStatus", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_service_linked_role_deletion_status_match(f) }, { res, mode => aws.xml_body<GetServiceLinkedRoleDeletionStatusResponse>(res, ["GetServiceLinkedRoleDeletionStatusResult"]) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4861,6 +4963,7 @@ pub fn get_ssh_public_key(req: GetSSHPublicKeyRequest) -> GetSSHPublicKeyRespons
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "IAM.GetSSHPublicKey", method: "IAM/GetSSHPublicKey", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_ssh_public_key_match(f) }, { res, mode => aws.xml_body<GetSSHPublicKeyResponse>(res, ["GetSSHPublicKeyResult"]) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4895,6 +4998,7 @@ pub fn get_user(req: GetUserRequest) -> GetUserResponse
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "IAM.GetUser", method: "IAM/GetUser", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_user_match(f) }, { res, mode => aws.xml_body<GetUserResponse>(res, ["GetUserResult"]) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4940,6 +5044,7 @@ pub fn get_user_policy(req: GetUserPolicyRequest) -> GetUserPolicyResponse
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "IAM.GetUserPolicy", method: "IAM/GetUserPolicy", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_user_policy_match(f) }, { res, mode => aws.xml_body<GetUserPolicyResponse>(res, ["GetUserPolicyResult"]) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4974,6 +5079,7 @@ pub fn get_workload_identity_provider(req: GetWorkloadIdentityProviderRequest) -
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "IAM.GetWorkloadIdentityProvider", method: "IAM/GetWorkloadIdentityProvider", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_workload_identity_provider_match(f) }, { res, mode => aws.xml_body<GetWorkloadIdentityProviderResponse>(res, ["GetWorkloadIdentityProviderResult"]) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -5011,6 +5117,7 @@ pub fn get_workload_identity_provider_deletion_status(req: GetWorkloadIdentityPr
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "IAM.GetWorkloadIdentityProviderDeletionStatus", method: "IAM/GetWorkloadIdentityProviderDeletionStatus", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_workload_identity_provider_deletion_status_match(f) }, { res, mode => aws.xml_body<GetWorkloadIdentityProviderDeletionStatusResponse>(res, ["GetWorkloadIdentityProviderDeletionStatusResult"]) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -5047,6 +5154,7 @@ pub fn get_workload_identity_provider_resource_policy(req: GetWorkloadIdentityPr
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "IAM.GetWorkloadIdentityProviderResourcePolicy", method: "IAM/GetWorkloadIdentityProviderResourcePolicy", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_workload_identity_provider_resource_policy_match(f) }, { res, mode => aws.xml_body<GetWorkloadIdentityProviderResourcePolicyResponse>(res, ["GetWorkloadIdentityProviderResourcePolicyResult"]) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -5086,6 +5194,7 @@ pub fn get_workload_identity_template(req: GetWorkloadIdentityTemplateRequest) -
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "IAM.GetWorkloadIdentityTemplate", method: "IAM/GetWorkloadIdentityTemplate", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_workload_identity_template_match(f) }, { res, mode => aws.xml_body<GetWorkloadIdentityTemplateResponse>(res, ["GetWorkloadIdentityTemplateResult"]) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -5122,6 +5231,7 @@ pub fn get_workload_identity_template_attestation_policy(req: GetWorkloadIdentit
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "IAM.GetWorkloadIdentityTemplateAttestationPolicy", method: "IAM/GetWorkloadIdentityTemplateAttestationPolicy", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_workload_identity_template_attestation_policy_match(f) }, { res, mode => aws.xml_body<GetWorkloadIdentityTemplateAttestationPolicyResponse>(res, ["GetWorkloadIdentityTemplateAttestationPolicyResult"]) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -5166,6 +5276,7 @@ pub fn list_access_keys(req: ListAccessKeysRequest) -> ListAccessKeysResponse
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "IAM.ListAccessKeys", method: "IAM/ListAccessKeys", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_access_keys_match(f) }, { res, mode => aws.xml_body<ListAccessKeysResponse>(res, ["ListAccessKeysResult"]) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -5235,6 +5346,7 @@ pub fn list_account_aliases(req: ListAccountAliasesRequest) -> ListAccountAliase
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "IAM.ListAccountAliases", method: "IAM/ListAccountAliases", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_account_aliases_match(f) }, { res, mode => aws.xml_body<ListAccountAliasesResponse>(res, ["ListAccountAliasesResult"]) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -5315,6 +5427,7 @@ pub fn list_attached_group_policies(req: ListAttachedGroupPoliciesRequest) -> Li
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "IAM.ListAttachedGroupPolicies", method: "IAM/ListAttachedGroupPolicies", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_attached_group_policies_match(f) }, { res, mode => aws.xml_body<ListAttachedGroupPoliciesResponse>(res, ["ListAttachedGroupPoliciesResult"]) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -5399,6 +5512,7 @@ pub fn list_attached_role_policies(req: ListAttachedRolePoliciesRequest) -> List
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "IAM.ListAttachedRolePolicies", method: "IAM/ListAttachedRolePolicies", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_attached_role_policies_match(f) }, { res, mode => aws.xml_body<ListAttachedRolePoliciesResponse>(res, ["ListAttachedRolePoliciesResult"]) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -5483,6 +5597,7 @@ pub fn list_attached_user_policies(req: ListAttachedUserPoliciesRequest) -> List
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "IAM.ListAttachedUserPolicies", method: "IAM/ListAttachedUserPolicies", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_attached_user_policies_match(f) }, { res, mode => aws.xml_body<ListAttachedUserPoliciesResponse>(res, ["ListAttachedUserPoliciesResult"]) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -5561,6 +5676,7 @@ pub fn list_delegation_requests(req: ListDelegationRequestsRequest) -> ListDeleg
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "IAM.ListDelegationRequests", method: "IAM/ListDelegationRequests", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_delegation_requests_match(f) }, { res, mode => aws.xml_body<ListDelegationRequestsResponse>(res, ["ListDelegationRequestsResult"]) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -5605,6 +5721,7 @@ pub fn list_entities_for_policy(req: ListEntitiesForPolicyRequest) -> ListEntiti
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "IAM.ListEntitiesForPolicy", method: "IAM/ListEntitiesForPolicy", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_entities_for_policy_match(f) }, { res, mode => aws.xml_body<ListEntitiesForPolicyResponse>(res, ["ListEntitiesForPolicyResult"]) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -5664,6 +5781,7 @@ pub fn list_group_policies(req: ListGroupPoliciesRequest) -> ListGroupPoliciesRe
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "IAM.ListGroupPolicies", method: "IAM/ListGroupPolicies", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_group_policies_match(f) }, { res, mode => aws.xml_body<ListGroupPoliciesResponse>(res, ["ListGroupPoliciesResult"]) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -5732,6 +5850,7 @@ pub fn list_groups(req: ListGroupsRequest) -> ListGroupsResponse
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "IAM.ListGroups", method: "IAM/ListGroups", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_groups_match(f) }, { res, mode => aws.xml_body<ListGroupsResponse>(res, ["ListGroupsResult"]) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -5801,6 +5920,7 @@ pub fn list_groups_for_user(req: ListGroupsForUserRequest) -> ListGroupsForUserR
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "IAM.ListGroupsForUser", method: "IAM/ListGroupsForUser", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_groups_for_user_match(f) }, { res, mode => aws.xml_body<ListGroupsForUserResponse>(res, ["ListGroupsForUserResult"]) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -5877,6 +5997,7 @@ pub fn list_instance_profiles(req: ListInstanceProfilesRequest) -> ListInstanceP
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "IAM.ListInstanceProfiles", method: "IAM/ListInstanceProfiles", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_instance_profiles_match(f) }, { res, mode => aws.xml_body<ListInstanceProfilesResponse>(res, ["ListInstanceProfilesResult"]) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -5949,6 +6070,7 @@ pub fn list_instance_profiles_for_role(req: ListInstanceProfilesForRoleRequest) 
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "IAM.ListInstanceProfilesForRole", method: "IAM/ListInstanceProfilesForRole", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_instance_profiles_for_role_match(f) }, { res, mode => aws.xml_body<ListInstanceProfilesForRoleResponse>(res, ["ListInstanceProfilesForRoleResult"]) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -6021,6 +6143,7 @@ pub fn list_instance_profile_tags(req: ListInstanceProfileTagsRequest) -> ListIn
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "IAM.ListInstanceProfileTags", method: "IAM/ListInstanceProfileTags", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_instance_profile_tags_match(f) }, { res, mode => aws.xml_body<ListInstanceProfileTagsResponse>(res, ["ListInstanceProfileTagsResult"]) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -6094,6 +6217,7 @@ pub fn list_mfa_devices(req: ListMFADevicesRequest) -> ListMFADevicesResponse
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "IAM.ListMFADevices", method: "IAM/ListMFADevices", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_mfa_devices_match(f) }, { res, mode => aws.xml_body<ListMFADevicesResponse>(res, ["ListMFADevicesResult"]) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -6168,6 +6292,7 @@ pub fn list_mfa_device_tags(req: ListMFADeviceTagsRequest) -> ListMFADeviceTagsR
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "IAM.ListMFADeviceTags", method: "IAM/ListMFADeviceTags", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_mfa_device_tags_match(f) }, { res, mode => aws.xml_body<ListMFADeviceTagsResponse>(res, ["ListMFADeviceTagsResult"]) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -6239,6 +6364,7 @@ pub fn list_open_id_connect_providers(req: ListOpenIDConnectProvidersRequest) ->
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "IAM.ListOpenIDConnectProviders", method: "IAM/ListOpenIDConnectProviders", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_open_id_connect_providers_match(f) }, { res, mode => aws.xml_body<ListOpenIDConnectProvidersResponse>(res, ["ListOpenIDConnectProvidersResult"]) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -6278,6 +6404,7 @@ pub fn list_open_id_connect_provider_tags(req: ListOpenIDConnectProviderTagsRequ
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "IAM.ListOpenIDConnectProviderTags", method: "IAM/ListOpenIDConnectProviderTags", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_open_id_connect_provider_tags_match(f) }, { res, mode => aws.xml_body<ListOpenIDConnectProviderTagsResponse>(res, ["ListOpenIDConnectProviderTagsResult"]) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -6348,6 +6475,7 @@ pub fn list_organizations_features(req: ListOrganizationsFeaturesRequest) -> Lis
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "IAM.ListOrganizationsFeatures", method: "IAM/ListOrganizationsFeatures", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_organizations_features_match(f) }, { res, mode => aws.xml_body<ListOrganizationsFeaturesResponse>(res, ["ListOrganizationsFeaturesResult"]) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -6399,6 +6527,7 @@ pub fn list_policies(req: ListPoliciesRequest) -> ListPoliciesResponse
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "IAM.ListPolicies", method: "IAM/ListPolicies", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_policies_match(f) }, { res, mode => aws.xml_body<ListPoliciesResponse>(res, ["ListPoliciesResult"]) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -6493,6 +6622,7 @@ pub fn list_policies_granting_service_access(req: ListPoliciesGrantingServiceAcc
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "IAM.ListPoliciesGrantingServiceAccess", method: "IAM/ListPoliciesGrantingServiceAccess", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_policies_granting_service_access_match(f) }, { res, mode => aws.xml_body<ListPoliciesGrantingServiceAccessResponse>(res, ["ListPoliciesGrantingServiceAccessResult"]) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -6531,6 +6661,7 @@ pub fn list_policy_tags(req: ListPolicyTagsRequest) -> ListPolicyTagsResponse
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "IAM.ListPolicyTags", method: "IAM/ListPolicyTags", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_policy_tags_match(f) }, { res, mode => aws.xml_body<ListPolicyTagsResponse>(res, ["ListPolicyTagsResult"]) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -6607,6 +6738,7 @@ pub fn list_policy_versions(req: ListPolicyVersionsRequest) -> ListPolicyVersion
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "IAM.ListPolicyVersions", method: "IAM/ListPolicyVersions", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_policy_versions_match(f) }, { res, mode => aws.xml_body<ListPolicyVersionsResponse>(res, ["ListPolicyVersionsResult"]) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -6687,6 +6819,7 @@ pub fn list_role_policies(req: ListRolePoliciesRequest) -> ListRolePoliciesRespo
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "IAM.ListRolePolicies", method: "IAM/ListRolePolicies", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_role_policies_match(f) }, { res, mode => aws.xml_body<ListRolePoliciesResponse>(res, ["ListRolePoliciesResult"]) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -6764,6 +6897,7 @@ pub fn list_roles(req: ListRolesRequest) -> ListRolesResponse
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "IAM.ListRoles", method: "IAM/ListRoles", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_roles_match(f) }, { res, mode => aws.xml_body<ListRolesResponse>(res, ["ListRolesResult"]) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -6835,6 +6969,7 @@ pub fn list_role_tags(req: ListRoleTagsRequest) -> ListRoleTagsResponse
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "IAM.ListRoleTags", method: "IAM/ListRoleTags", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_role_tags_match(f) }, { res, mode => aws.xml_body<ListRoleTagsResponse>(res, ["ListRoleTagsResult"]) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -6906,6 +7041,7 @@ pub fn list_saml_providers(req: ListSAMLProvidersRequest) -> ListSAMLProvidersRe
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "IAM.ListSAMLProviders", method: "IAM/ListSAMLProviders", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_saml_providers_match(f) }, { res, mode => aws.xml_body<ListSAMLProvidersResponse>(res, ["ListSAMLProvidersResult"]) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -6945,6 +7081,7 @@ pub fn list_saml_provider_tags(req: ListSAMLProviderTagsRequest) -> ListSAMLProv
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "IAM.ListSAMLProviderTags", method: "IAM/ListSAMLProviderTags", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_saml_provider_tags_match(f) }, { res, mode => aws.xml_body<ListSAMLProviderTagsResponse>(res, ["ListSAMLProviderTagsResult"]) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -7024,6 +7161,7 @@ pub fn list_server_certificates(req: ListServerCertificatesRequest) -> ListServe
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "IAM.ListServerCertificates", method: "IAM/ListServerCertificates", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_server_certificates_match(f) }, { res, mode => aws.xml_body<ListServerCertificatesResponse>(res, ["ListServerCertificatesResult"]) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -7100,6 +7238,7 @@ pub fn list_server_certificate_tags(req: ListServerCertificateTagsRequest) -> Li
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "IAM.ListServerCertificateTags", method: "IAM/ListServerCertificateTags", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_server_certificate_tags_match(f) }, { res, mode => aws.xml_body<ListServerCertificateTagsResponse>(res, ["ListServerCertificateTagsResult"]) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -7187,6 +7326,7 @@ pub fn list_service_specific_credentials(req: ListServiceSpecificCredentialsRequ
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "IAM.ListServiceSpecificCredentials", method: "IAM/ListServiceSpecificCredentials", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_service_specific_credentials_match(f) }, { res, mode => aws.xml_body<ListServiceSpecificCredentialsResponse>(res, ["ListServiceSpecificCredentialsResult"]) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -7230,6 +7370,7 @@ pub fn list_signing_certificates(req: ListSigningCertificatesRequest) -> ListSig
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "IAM.ListSigningCertificates", method: "IAM/ListSigningCertificates", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_signing_certificates_match(f) }, { res, mode => aws.xml_body<ListSigningCertificatesResponse>(res, ["ListSigningCertificatesResult"]) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -7304,6 +7445,7 @@ pub fn list_ssh_public_keys(req: ListSSHPublicKeysRequest) -> ListSSHPublicKeysR
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "IAM.ListSSHPublicKeys", method: "IAM/ListSSHPublicKeys", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_ssh_public_keys_match(f) }, { res, mode => aws.xml_body<ListSSHPublicKeysResponse>(res, ["ListSSHPublicKeysResult"]) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -7382,6 +7524,7 @@ pub fn list_user_policies(req: ListUserPoliciesRequest) -> ListUserPoliciesRespo
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "IAM.ListUserPolicies", method: "IAM/ListUserPolicies", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_user_policies_match(f) }, { res, mode => aws.xml_body<ListUserPoliciesResponse>(res, ["ListUserPoliciesResult"]) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -7458,6 +7601,7 @@ pub fn list_users(req: ListUsersRequest) -> ListUsersResponse
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "IAM.ListUsers", method: "IAM/ListUsers", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_users_match(f) }, { res, mode => aws.xml_body<ListUsersResponse>(res, ["ListUsersResult"]) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -7529,6 +7673,7 @@ pub fn list_user_tags(req: ListUserTagsRequest) -> ListUserTagsResponse
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "IAM.ListUserTags", method: "IAM/ListUserTags", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_user_tags_match(f) }, { res, mode => aws.xml_body<ListUserTagsResponse>(res, ["ListUserTagsResult"]) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -7599,6 +7744,7 @@ pub fn list_virtual_mfa_devices(req: ListVirtualMFADevicesRequest) -> ListVirtua
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "IAM.ListVirtualMFADevices", method: "IAM/ListVirtualMFADevices", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], ["Base32StringSeed", "QRCodePNG"], []) }
     match move distilled.execute(op, to, call, { f => aws.api_match(f) }, { res, mode => aws.xml_body<ListVirtualMFADevicesResponse>(res, ["ListVirtualMFADevicesResult"]) })? {
         .Done(value) => value
         .Failed { failure, found } => fail aws.api_error(found.id, failure)
@@ -7684,6 +7830,7 @@ pub fn list_workload_identity_provider_outbound_signers(req: ListWorkloadIdentit
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "IAM.ListWorkloadIdentityProviderOutboundSigners", method: "IAM/ListWorkloadIdentityProviderOutboundSigners", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_workload_identity_provider_outbound_signers_match(f) }, { res, mode => aws.xml_body<ListWorkloadIdentityProviderOutboundSignersResponse>(res, ["ListWorkloadIdentityProviderOutboundSignersResult"]) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -7758,6 +7905,7 @@ pub fn list_workload_identity_providers(req: ListWorkloadIdentityProvidersReques
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "IAM.ListWorkloadIdentityProviders", method: "IAM/ListWorkloadIdentityProviders", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_workload_identity_providers_match(f) }, { res, mode => aws.xml_body<ListWorkloadIdentityProvidersResponse>(res, ["ListWorkloadIdentityProvidersResult"]) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -7836,6 +7984,7 @@ pub fn list_workload_identity_provider_tags(req: ListWorkloadIdentityProviderTag
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "IAM.ListWorkloadIdentityProviderTags", method: "IAM/ListWorkloadIdentityProviderTags", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_workload_identity_provider_tags_match(f) }, { res, mode => aws.xml_body<ListWorkloadIdentityProviderTagsResponse>(res, ["ListWorkloadIdentityProviderTagsResult"]) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -7912,6 +8061,7 @@ pub fn list_workload_identity_templates(req: ListWorkloadIdentityTemplatesReques
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "IAM.ListWorkloadIdentityTemplates", method: "IAM/ListWorkloadIdentityTemplates", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_workload_identity_templates_match(f) }, { res, mode => aws.xml_body<ListWorkloadIdentityTemplatesResponse>(res, ["ListWorkloadIdentityTemplatesResult"]) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -7991,6 +8141,7 @@ pub fn list_workload_identity_template_tags(req: ListWorkloadIdentityTemplateTag
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "IAM.ListWorkloadIdentityTemplateTags", method: "IAM/ListWorkloadIdentityTemplateTags", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_workload_identity_template_tags_match(f) }, { res, mode => aws.xml_body<ListWorkloadIdentityTemplateTagsResponse>(res, ["ListWorkloadIdentityTemplateTagsResult"]) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -8066,6 +8217,7 @@ pub fn put_account_properties(req: PutAccountPropertiesRequest) -> ()
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "IAM.PutAccountProperties", method: "IAM/PutAccountProperties", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => put_account_properties_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -8118,6 +8270,7 @@ pub fn put_group_policy(req: PutGroupPolicyRequest) -> ()
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "IAM.PutGroupPolicy", method: "IAM/PutGroupPolicy", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => put_group_policy_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -8166,6 +8319,7 @@ pub fn put_role_permissions_boundary(req: PutRolePermissionsBoundaryRequest) -> 
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "IAM.PutRolePermissionsBoundary", method: "IAM/PutRolePermissionsBoundary", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => put_role_permissions_boundary_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -8230,6 +8384,7 @@ pub fn put_role_policy(req: PutRolePolicyRequest) -> ()
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "IAM.PutRolePolicy", method: "IAM/PutRolePolicy", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => put_role_policy_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -8277,6 +8432,7 @@ pub fn put_user_permissions_boundary(req: PutUserPermissionsBoundaryRequest) -> 
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "IAM.PutUserPermissionsBoundary", method: "IAM/PutUserPermissionsBoundary", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => put_user_permissions_boundary_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -8331,6 +8487,7 @@ pub fn put_user_policy(req: PutUserPolicyRequest) -> ()
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "IAM.PutUserPolicy", method: "IAM/PutUserPolicy", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => put_user_policy_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -8379,6 +8536,7 @@ pub fn put_workload_identity_provider_resource_policy(req: PutWorkloadIdentityPr
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "IAM.PutWorkloadIdentityProviderResourcePolicy", method: "IAM/PutWorkloadIdentityProviderResourcePolicy", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => put_workload_identity_provider_resource_policy_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -8424,6 +8582,7 @@ pub fn put_workload_identity_template_attestation_policy(req: PutWorkloadIdentit
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "IAM.PutWorkloadIdentityTemplateAttestationPolicy", method: "IAM/PutWorkloadIdentityTemplateAttestationPolicy", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => put_workload_identity_template_attestation_policy_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -8469,6 +8628,7 @@ pub fn reject_delegation_request(req: RejectDelegationRequestRequest) -> ()
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "IAM.RejectDelegationRequest", method: "IAM/RejectDelegationRequest", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => reject_delegation_request_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -8510,6 +8670,7 @@ pub fn remove_client_id_from_open_id_connect_provider(req: RemoveClientIDFromOpe
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "IAM.RemoveClientIDFromOpenIDConnectProvider", method: "IAM/RemoveClientIDFromOpenIDConnectProvider", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => remove_client_id_from_open_id_connect_provider_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -8556,6 +8717,7 @@ pub fn remove_role_from_instance_profile(req: RemoveRoleFromInstanceProfileReque
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "IAM.RemoveRoleFromInstanceProfile", method: "IAM/RemoveRoleFromInstanceProfile", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => remove_role_from_instance_profile_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -8592,6 +8754,7 @@ pub fn remove_user_from_group(req: RemoveUserFromGroupRequest) -> ()
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "IAM.RemoveUserFromGroup", method: "IAM/RemoveUserFromGroup", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => remove_user_from_group_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -8625,6 +8788,7 @@ pub fn reset_service_specific_credential(req: ResetServiceSpecificCredentialRequ
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "IAM.ResetServiceSpecificCredential", method: "IAM/ResetServiceSpecificCredential", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], ["ServiceCredentialSecret", "ServicePassword"], []) }
     match move distilled.execute(op, to, call, { f => reset_service_specific_credential_match(f) }, { res, mode => aws.xml_body<ResetServiceSpecificCredentialResponse>(res, ["ResetServiceSpecificCredentialResult"]) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -8667,6 +8831,7 @@ pub fn resync_mfa_device(req: ResyncMFADeviceRequest) -> ()
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "IAM.ResyncMFADevice", method: "IAM/ResyncMFADevice", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => resync_mfa_device_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -8713,6 +8878,7 @@ pub fn send_delegation_token(req: SendDelegationTokenRequest) -> ()
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "IAM.SendDelegationToken", method: "IAM/SendDelegationToken", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => send_delegation_token_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -8757,6 +8923,7 @@ pub fn set_default_policy_version(req: SetDefaultPolicyVersionRequest) -> ()
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "IAM.SetDefaultPolicyVersion", method: "IAM/SetDefaultPolicyVersion", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => set_default_policy_version_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -8807,6 +8974,7 @@ pub fn set_security_token_service_preferences(req: SetSecurityTokenServicePrefer
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "IAM.SetSecurityTokenServicePreferences", method: "IAM/SetSecurityTokenServicePreferences", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => set_security_token_service_preferences_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -8869,6 +9037,7 @@ pub fn simulate_custom_policy(req: SimulateCustomPolicyRequest) -> SimulatePolic
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "IAM.SimulateCustomPolicy", method: "IAM/SimulateCustomPolicy", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => simulate_custom_policy_match(f) }, { res, mode => aws.xml_body<SimulatePolicyResponse>(res, ["SimulateCustomPolicyResult"]) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -8984,6 +9153,7 @@ pub fn simulate_principal_policy(req: SimulatePrincipalPolicyRequest) -> Simulat
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "IAM.SimulatePrincipalPolicy", method: "IAM/SimulatePrincipalPolicy", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => simulate_principal_policy_match(f) }, { res, mode => aws.xml_body<SimulatePolicyResponse>(res, ["SimulatePrincipalPolicyResult"]) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -9079,6 +9249,7 @@ pub fn tag_instance_profile(req: TagInstanceProfileRequest) -> ()
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "IAM.TagInstanceProfile", method: "IAM/TagInstanceProfile", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => tag_instance_profile_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -9138,6 +9309,7 @@ pub fn tag_mfa_device(req: TagMFADeviceRequest) -> ()
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "IAM.TagMFADevice", method: "IAM/TagMFADevice", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => tag_mfa_device_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -9200,6 +9372,7 @@ pub fn tag_open_id_connect_provider(req: TagOpenIDConnectProviderRequest) -> ()
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "IAM.TagOpenIDConnectProvider", method: "IAM/TagOpenIDConnectProvider", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => tag_open_id_connect_provider_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -9259,6 +9432,7 @@ pub fn tag_policy(req: TagPolicyRequest) -> ()
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "IAM.TagPolicy", method: "IAM/TagPolicy", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => tag_policy_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -9323,6 +9497,7 @@ pub fn tag_role(req: TagRoleRequest) -> ()
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "IAM.TagRole", method: "IAM/TagRole", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => tag_role_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -9385,6 +9560,7 @@ pub fn tag_saml_provider(req: TagSAMLProviderRequest) -> ()
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "IAM.TagSAMLProvider", method: "IAM/TagSAMLProvider", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => tag_saml_provider_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -9451,6 +9627,7 @@ pub fn tag_server_certificate(req: TagServerCertificateRequest) -> ()
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "IAM.TagServerCertificate", method: "IAM/TagServerCertificate", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => tag_server_certificate_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -9515,6 +9692,7 @@ pub fn tag_user(req: TagUserRequest) -> ()
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "IAM.TagUser", method: "IAM/TagUser", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => tag_user_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -9562,6 +9740,7 @@ pub fn tag_workload_identity_provider(req: TagWorkloadIdentityProviderRequest) -
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "IAM.TagWorkloadIdentityProvider", method: "IAM/TagWorkloadIdentityProvider", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => tag_workload_identity_provider_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -9609,6 +9788,7 @@ pub fn tag_workload_identity_template(req: TagWorkloadIdentityTemplateRequest) -
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "IAM.TagWorkloadIdentityTemplate", method: "IAM/TagWorkloadIdentityTemplate", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => tag_workload_identity_template_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -9650,6 +9830,7 @@ pub fn untag_instance_profile(req: UntagInstanceProfileRequest) -> ()
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "IAM.UntagInstanceProfile", method: "IAM/UntagInstanceProfile", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => untag_instance_profile_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -9691,6 +9872,7 @@ pub fn untag_mfa_device(req: UntagMFADeviceRequest) -> ()
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "IAM.UntagMFADevice", method: "IAM/UntagMFADevice", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => untag_mfa_device_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -9734,6 +9916,7 @@ pub fn untag_open_id_connect_provider(req: UntagOpenIDConnectProviderRequest) ->
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "IAM.UntagOpenIDConnectProvider", method: "IAM/UntagOpenIDConnectProvider", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => untag_open_id_connect_provider_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -9774,6 +9957,7 @@ pub fn untag_policy(req: UntagPolicyRequest) -> ()
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "IAM.UntagPolicy", method: "IAM/UntagPolicy", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => untag_policy_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -9812,6 +9996,7 @@ pub fn untag_role(req: UntagRoleRequest) -> ()
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "IAM.UntagRole", method: "IAM/UntagRole", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => untag_role_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -9854,6 +10039,7 @@ pub fn untag_saml_provider(req: UntagSAMLProviderRequest) -> ()
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "IAM.UntagSAMLProvider", method: "IAM/UntagSAMLProvider", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => untag_saml_provider_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -9899,6 +10085,7 @@ pub fn untag_server_certificate(req: UntagServerCertificateRequest) -> ()
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "IAM.UntagServerCertificate", method: "IAM/UntagServerCertificate", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => untag_server_certificate_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -9937,6 +10124,7 @@ pub fn untag_user(req: UntagUserRequest) -> ()
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "IAM.UntagUser", method: "IAM/UntagUser", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => untag_user_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -9977,6 +10165,7 @@ pub fn untag_workload_identity_provider(req: UntagWorkloadIdentityProviderReques
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "IAM.UntagWorkloadIdentityProvider", method: "IAM/UntagWorkloadIdentityProvider", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => untag_workload_identity_provider_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -10018,6 +10207,7 @@ pub fn untag_workload_identity_template(req: UntagWorkloadIdentityTemplateReques
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "IAM.UntagWorkloadIdentityTemplate", method: "IAM/UntagWorkloadIdentityTemplate", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => untag_workload_identity_template_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -10067,6 +10257,7 @@ pub fn update_access_key(req: UpdateAccessKeyRequest) -> ()
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "IAM.UpdateAccessKey", method: "IAM/UpdateAccessKey", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_access_key_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -10120,6 +10311,7 @@ pub fn update_account_password_policy(req: UpdateAccountPasswordPolicyRequest) -
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "IAM.UpdateAccountPasswordPolicy", method: "IAM/UpdateAccountPasswordPolicy", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_account_password_policy_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -10163,6 +10355,7 @@ pub fn update_assume_role_policy(req: UpdateAssumeRolePolicyRequest) -> ()
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "IAM.UpdateAssumeRolePolicy", method: "IAM/UpdateAssumeRolePolicy", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_assume_role_policy_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -10207,6 +10400,7 @@ pub fn update_delegation_request(req: UpdateDelegationRequestRequest) -> ()
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "IAM.UpdateDelegationRequest", method: "IAM/UpdateDelegationRequest", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_delegation_request_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -10256,6 +10450,7 @@ pub fn update_group(req: UpdateGroupRequest) -> ()
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "IAM.UpdateGroup", method: "IAM/UpdateGroup", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_group_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -10308,6 +10503,7 @@ pub fn update_login_profile(req: UpdateLoginProfileRequest) -> ()
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "IAM.UpdateLoginProfile", method: "IAM/UpdateLoginProfile", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], ["Password"], [], []) }
     match move distilled.execute(op, to, call, { f => update_login_profile_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -10377,6 +10573,7 @@ pub fn update_open_id_connect_provider(req: UpdateOpenIDConnectProviderRequest) 
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "IAM.UpdateOpenIDConnectProvider", method: "IAM/UpdateOpenIDConnectProvider", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_open_id_connect_provider_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -10429,6 +10626,7 @@ pub fn update_open_id_connect_provider_thumbprint(req: UpdateOpenIDConnectProvid
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "IAM.UpdateOpenIDConnectProviderThumbprint", method: "IAM/UpdateOpenIDConnectProviderThumbprint", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_open_id_connect_provider_thumbprint_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -10471,6 +10669,7 @@ pub fn update_role(req: UpdateRoleRequest) -> ()
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "IAM.UpdateRole", method: "IAM/UpdateRole", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_role_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -10510,6 +10709,7 @@ pub fn update_role_description(req: UpdateRoleDescriptionRequest) -> UpdateRoleD
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "IAM.UpdateRoleDescription", method: "IAM/UpdateRoleDescription", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_role_description_match(f) }, { res, mode => aws.xml_body<UpdateRoleDescriptionResponse>(res, ["UpdateRoleDescriptionResult"]) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -10581,6 +10781,7 @@ pub fn update_saml_provider(req: UpdateSAMLProviderRequest) -> UpdateSAMLProvide
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "IAM.UpdateSAMLProvider", method: "IAM/UpdateSAMLProvider", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], ["AddPrivateKey"], [], []) }
     match move distilled.execute(op, to, call, { f => update_saml_provider_match(f) }, { res, mode => aws.xml_body<UpdateSAMLProviderResponse>(res, ["UpdateSAMLProviderResult"]) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -10637,6 +10838,7 @@ pub fn update_server_certificate(req: UpdateServerCertificateRequest) -> ()
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "IAM.UpdateServerCertificate", method: "IAM/UpdateServerCertificate", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_server_certificate_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -10673,6 +10875,7 @@ pub fn update_service_specific_credential(req: UpdateServiceSpecificCredentialRe
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "IAM.UpdateServiceSpecificCredential", method: "IAM/UpdateServiceSpecificCredential", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_service_specific_credential_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -10715,6 +10918,7 @@ pub fn update_signing_certificate(req: UpdateSigningCertificateRequest) -> ()
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "IAM.UpdateSigningCertificate", method: "IAM/UpdateSigningCertificate", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_signing_certificate_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -10756,6 +10960,7 @@ pub fn update_ssh_public_key(req: UpdateSSHPublicKeyRequest) -> ()
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "IAM.UpdateSSHPublicKey", method: "IAM/UpdateSSHPublicKey", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_ssh_public_key_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -10807,6 +11012,7 @@ pub fn update_user(req: UpdateUserRequest) -> ()
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "IAM.UpdateUser", method: "IAM/UpdateUser", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_user_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -10878,6 +11084,7 @@ pub fn update_workload_identity_provider_outbound_signer(req: UpdateWorkloadIden
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "IAM.UpdateWorkloadIdentityProviderOutboundSigner", method: "IAM/UpdateWorkloadIdentityProviderOutboundSigner", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_workload_identity_provider_outbound_signer_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -10949,6 +11156,7 @@ pub fn upload_server_certificate(req: UploadServerCertificateRequest) -> UploadS
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "IAM.UploadServerCertificate", method: "IAM/UploadServerCertificate", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], ["PrivateKey"], [], []) }
     match move distilled.execute(op, to, call, { f => upload_server_certificate_match(f) }, { res, mode => aws.xml_body<UploadServerCertificateResponse>(res, ["UploadServerCertificateResult"]) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -11016,6 +11224,7 @@ pub fn upload_signing_certificate(req: UploadSigningCertificateRequest) -> Uploa
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "IAM.UploadSigningCertificate", method: "IAM/UploadSigningCertificate", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => upload_signing_certificate_match(f) }, { res, mode => aws.xml_body<UploadSigningCertificateResponse>(res, ["UploadSigningCertificateResult"]) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -11065,6 +11274,7 @@ pub fn upload_ssh_public_key(req: UploadSSHPublicKeyRequest) -> UploadSSHPublicK
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "IAM.UploadSSHPublicKey", method: "IAM/UploadSSHPublicKey", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => upload_ssh_public_key_match(f) }, { res, mode => aws.xml_body<UploadSSHPublicKeyResponse>(res, ["UploadSSHPublicKeyResult"]) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

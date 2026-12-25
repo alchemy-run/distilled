@@ -37,6 +37,7 @@ pub fn create_webhook(req: CreateWebhookRequest) -> Webhook
     headers.push(("Idempotency-Key", distilled.idempotency_key(req.idempotency_key)?))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "Whop.CreateWebhook", method: "Webhooks/CreateWebhook", system: "whop-api", attributes: [("url.template", .Str("/webhooks"))] })
+    if distilled.Telemetry.verbose() { op.tell([("Idempotency-Key", distilled.told(req.idempotency_key))], [], ["webhook_secret"], []) }
     match move distilled.execute(op, to, call, { f => create_webhook_match(f) }, { res, mode => distilled.json_body<Webhook>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -65,6 +66,7 @@ pub fn delete_webhook(req: DeleteWebhookRequest) -> DeleteWebhookResponse
     distilled.push_label(mut target, "id", req.id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Whop.DeleteWebhook", method: "Webhooks/DeleteWebhook", system: "whop-api", attributes: [("url.template", .Str("/webhooks/{id}")), ("whop.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_webhook_match(f) }, { res, mode => distilled.json_body<DeleteWebhookResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -90,6 +92,7 @@ pub fn get_webhook(req: GetWebhookRequest) -> Webhook
     distilled.push_label(mut target, "id", req.id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Whop.GetWebhook", method: "Webhooks/GetWebhook", system: "whop-api", attributes: [("url.template", .Str("/webhooks/{id}")), ("whop.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], ["webhook_secret"], []) }
     match move distilled.execute(op, to, call, { f => get_webhook_match(f) }, { res, mode => distilled.json_body<Webhook>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -141,6 +144,7 @@ pub fn list_webhook_deliveries(req: ListWebhookDeliveriesRequest) -> ListWebhook
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Whop.ListWebhookDeliveries", method: "Webhooks/ListWebhookDeliveries", system: "whop-api", attributes: [("url.template", .Str("/webhooks/{id}/deliveries")), ("whop.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("first", distilled.told(req.first)), ("after", distilled.told(req.after)), ("sent_after", distilled.told(req.sent_after)), ("sent_before", distilled.told(req.sent_before)), ("events", distilled.told(req.events)), ("status", distilled.told(req.status)), ("resource_id", distilled.told(req.resource_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_webhook_deliveries_match(f) }, { res, mode => distilled.json_body<ListWebhookDeliveriesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -226,6 +230,7 @@ pub fn list_webhooks(req: ListWebhooksRequest) -> ListWebhooksResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Whop.ListWebhooks", method: "Webhooks/ListWebhooks", system: "whop-api", attributes: [("url.template", .Str("/webhooks"))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.told(req.account_id)), ("app_id", distilled.told(req.app_id)), ("include_app_webhooks", distilled.told(req.include_app_webhooks)), ("has_failures", distilled.told(req.has_failures)), ("first", distilled.told(req.first)), ("after", distilled.told(req.after)), ("last", distilled.told(req.last)), ("before", distilled.told(req.before))], [], ["webhook_secret"], []) }
     match move distilled.execute(op, to, call, { f => list_webhooks_match(f) }, { res, mode => distilled.json_body<ListWebhooksResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -306,6 +311,7 @@ pub fn replay_webhook(req: ReplayWebhookRequest) -> ReplayWebhookResponse
     headers.push(("Idempotency-Key", distilled.idempotency_key(req.idempotency_key)?))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "Whop.ReplayWebhook", method: "Webhooks/ReplayWebhook", system: "whop-api", attributes: [("url.template", .Str("/webhooks/{id}/replay")), ("whop.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("Idempotency-Key", distilled.told(req.idempotency_key))], [], [], []) }
     match move distilled.execute(op, to, call, { f => replay_webhook_match(f) }, { res, mode => distilled.json_body<ReplayWebhookResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -348,6 +354,7 @@ pub fn replay_webhook_delivery(req: ReplayWebhookDeliveryRequest) -> ReplayWebho
     headers.push(("Idempotency-Key", distilled.idempotency_key(req.idempotency_key)?))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "Whop.ReplayWebhookDelivery", method: "Webhooks/ReplayWebhookDelivery", system: "whop-api", attributes: [("url.template", .Str("/webhooks/{id}/deliveries/{delivery_id}/replay")), ("whop.id", .Str(req.id.clone())), ("whop.delivery_id", .Str(req.delivery_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("delivery_id", distilled.to_value(req.delivery_id)), ("Idempotency-Key", distilled.told(req.idempotency_key))], [], [], []) }
     match move distilled.execute(op, to, call, { f => replay_webhook_delivery_match(f) }, { res, mode => distilled.json_body<ReplayWebhookDeliveryResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -386,6 +393,7 @@ pub fn test_webhook(req: TestWebhookRequest) -> TestWebhookResponse
     headers.push(("Idempotency-Key", distilled.idempotency_key(req.idempotency_key)?))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "Whop.TestWebhook", method: "Webhooks/TestWebhook", system: "whop-api", attributes: [("url.template", .Str("/webhooks/{id}/test")), ("whop.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("Idempotency-Key", distilled.told(req.idempotency_key))], [], [], []) }
     match move distilled.execute(op, to, call, { f => test_webhook_match(f) }, { res, mode => distilled.json_body<TestWebhookResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -426,6 +434,7 @@ pub fn update_webhook(req: UpdateWebhookRequest) -> Webhook
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Whop.UpdateWebhook", method: "Webhooks/UpdateWebhook", system: "whop-api", attributes: [("url.template", .Str("/webhooks/{id}")), ("whop.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], ["webhook_secret"], []) }
     match move distilled.execute(op, to, call, { f => update_webhook_match(f) }, { res, mode => distilled.json_body<Webhook>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

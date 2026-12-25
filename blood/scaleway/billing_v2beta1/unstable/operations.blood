@@ -20,6 +20,7 @@ pub fn download_invoice(req: DownloadInvoiceRequest) -> ScalewayStdFile
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Scaleway.DownloadInvoice", method: "BillingV2beta1/DownloadInvoice", system: "scaleway-api", attributes: [("url.template", .Str("/billing/v2beta1/invoices/{invoice_id}/download")), ("scaleway.invoice_id", .Str(req.invoice_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("invoice_id", distilled.to_value(req.invoice_id)), ("file_type", distilled.told(req.file_type))], [], [], []) }
     match move distilled.execute(op, to, call, { f => scaleway.api_match(f) }, { res, mode => distilled.json_body<ScalewayStdFile>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail scaleway.api_error(found.id, failure)
@@ -41,6 +42,7 @@ pub fn download_invoice_raw(req: DownloadInvoiceRawRequest, f: ([u8]) -> () fail
     distilled.push_query(mut target, "dl", "1")
     let call = distilled.Call { method: http.Method.Get, target, accept: "*/*" }
     let op = described(distilled.Operation { name: "Scaleway.DownloadInvoiceRaw", method: "BillingV2beta1/DownloadInvoiceRaw", system: "scaleway-api", attributes: [("url.template", .Str("/billing/v2beta1/invoices/{invoice_id}/download")), ("scaleway.invoice_id", .Str(req.invoice_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("invoice_id", distilled.to_value(req.invoice_id)), ("file_type", distilled.told(req.file_type))], [], [], [("Content-Type", "content-type")]) }
     match move distilled.download(op, to, call, { f => scaleway.api_match(f) }, { chunk => f(chunk)? })? {
         .Done(headers) => headers
         .Failed { failure, found } => fail scaleway.api_error(found.id, failure)
@@ -79,6 +81,7 @@ pub fn export_invoices(req: ExportInvoicesRequest) -> ScalewayStdFile
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Scaleway.ExportInvoices", method: "BillingV2beta1/ExportInvoices", system: "scaleway-api", attributes: [("url.template", .Str("/billing/v2beta1/export-invoices"))] })
+    if distilled.Telemetry.verbose() { op.tell([("organization_id", distilled.told(req.organization_id)), ("billing_period_start_after", distilled.told(req.billing_period_start_after)), ("billing_period_start_before", distilled.told(req.billing_period_start_before)), ("invoice_type", distilled.told(req.invoice_type)), ("page", distilled.told(req.page)), ("page_size", distilled.told(req.page_size)), ("order_by", distilled.told(req.order_by)), ("file_type", distilled.told(req.file_type))], [], [], []) }
     match move distilled.execute(op, to, call, { f => scaleway.api_match(f) }, { res, mode => distilled.json_body<ScalewayStdFile>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail scaleway.api_error(found.id, failure)
@@ -119,6 +122,7 @@ pub fn export_invoices_raw(req: ExportInvoicesRawRequest, f: ([u8]) -> () fails 
     distilled.push_query(mut target, "dl", "1")
     let call = distilled.Call { method: http.Method.Get, target, accept: "*/*" }
     let op = described(distilled.Operation { name: "Scaleway.ExportInvoicesRaw", method: "BillingV2beta1/ExportInvoicesRaw", system: "scaleway-api", attributes: [("url.template", .Str("/billing/v2beta1/export-invoices"))] })
+    if distilled.Telemetry.verbose() { op.tell([("organization_id", distilled.told(req.organization_id)), ("billing_period_start_after", distilled.told(req.billing_period_start_after)), ("billing_period_start_before", distilled.told(req.billing_period_start_before)), ("invoice_type", distilled.told(req.invoice_type)), ("page", distilled.told(req.page)), ("page_size", distilled.told(req.page_size)), ("order_by", distilled.told(req.order_by)), ("file_type", distilled.told(req.file_type))], [], [], [("Content-Type", "content-type")]) }
     match move distilled.download(op, to, call, { f => scaleway.api_match(f) }, { chunk => f(chunk)? })? {
         .Done(headers) => headers
         .Failed { failure, found } => fail scaleway.api_error(found.id, failure)
@@ -134,6 +138,7 @@ pub fn get_invoice(req: GetInvoiceRequest) -> Invoice
     distilled.push_label(mut target, "invoice_id", req.invoice_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Scaleway.GetInvoice", method: "BillingV2beta1/GetInvoice", system: "scaleway-api", attributes: [("url.template", .Str("/billing/v2beta1/invoices/{invoice_id}")), ("scaleway.invoice_id", .Str(req.invoice_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("invoice_id", distilled.to_value(req.invoice_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => scaleway.api_match(f) }, { res, mode => distilled.json_body<Invoice>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail scaleway.api_error(found.id, failure)
@@ -170,6 +175,7 @@ pub fn list_consumptions(req: ListConsumptionsRequest) -> ListConsumptionsRespon
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Scaleway.ListConsumptions", method: "BillingV2beta1/ListConsumptions", system: "scaleway-api", attributes: [("url.template", .Str("/billing/v2beta1/consumptions"))] })
+    if distilled.Telemetry.verbose() { op.tell([("order_by", distilled.told(req.order_by)), ("page", distilled.told(req.page)), ("page_size", distilled.told(req.page_size)), ("category_name", distilled.told(req.category_name)), ("billing_period", distilled.told(req.billing_period)), ("organization_id", distilled.told(req.organization_id)), ("project_id", distilled.told(req.project_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => scaleway.api_match(f) }, { res, mode => distilled.json_body<ListConsumptionsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail scaleway.api_error(found.id, failure)
@@ -226,6 +232,7 @@ pub fn list_discount_lines(req: ListDiscountLinesRequest) -> ListDiscountLinesRe
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Scaleway.ListDiscountLines", method: "BillingV2beta1/ListDiscountLines", system: "scaleway-api", attributes: [("url.template", .Str("/billing/v2beta1/invoices/{invoice_id}/discount-lines")), ("scaleway.invoice_id", .Str(req.invoice_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("invoice_id", distilled.to_value(req.invoice_id)), ("page", distilled.told(req.page)), ("page_size", distilled.told(req.page_size))], [], [], []) }
     match move distilled.execute(op, to, call, { f => scaleway.api_match(f) }, { res, mode => distilled.json_body<ListDiscountLinesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail scaleway.api_error(found.id, failure)
@@ -291,6 +298,7 @@ pub fn list_discounts(req: ListDiscountsRequest) -> ListDiscountsResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Scaleway.ListDiscounts", method: "BillingV2beta1/ListDiscounts", system: "scaleway-api", attributes: [("url.template", .Str("/billing/v2beta1/discounts"))] })
+    if distilled.Telemetry.verbose() { op.tell([("order_by", distilled.told(req.order_by)), ("page", distilled.told(req.page)), ("page_size", distilled.told(req.page_size)), ("organization_id", distilled.told(req.organization_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => scaleway.api_match(f) }, { res, mode => distilled.json_body<ListDiscountsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail scaleway.api_error(found.id, failure)
@@ -347,6 +355,7 @@ pub fn list_invoice_lines(req: ListInvoiceLinesRequest) -> ListInvoiceLinesRespo
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Scaleway.ListInvoiceLines", method: "BillingV2beta1/ListInvoiceLines", system: "scaleway-api", attributes: [("url.template", .Str("/billing/v2beta1/invoices/{invoice_id}/lines")), ("scaleway.invoice_id", .Str(req.invoice_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("invoice_id", distilled.to_value(req.invoice_id)), ("page", distilled.told(req.page)), ("page_size", distilled.told(req.page_size))], [], [], []) }
     match move distilled.execute(op, to, call, { f => scaleway.api_match(f) }, { res, mode => distilled.json_body<ListInvoiceLinesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail scaleway.api_error(found.id, failure)
@@ -417,6 +426,7 @@ pub fn list_invoices(req: ListInvoicesRequest) -> ListInvoicesResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Scaleway.ListInvoices", method: "BillingV2beta1/ListInvoices", system: "scaleway-api", attributes: [("url.template", .Str("/billing/v2beta1/invoices"))] })
+    if distilled.Telemetry.verbose() { op.tell([("organization_id", distilled.told(req.organization_id)), ("billing_period_start_after", distilled.told(req.billing_period_start_after)), ("billing_period_start_before", distilled.told(req.billing_period_start_before)), ("invoice_type", distilled.told(req.invoice_type)), ("page", distilled.told(req.page)), ("page_size", distilled.told(req.page_size)), ("order_by", distilled.told(req.order_by))], [], [], []) }
     match move distilled.execute(op, to, call, { f => scaleway.api_match(f) }, { res, mode => distilled.json_body<ListInvoicesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail scaleway.api_error(found.id, failure)
@@ -479,6 +489,7 @@ pub fn list_taxes(req: ListTaxesRequest) -> ListTaxesResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Scaleway.ListTaxes", method: "BillingV2beta1/ListTaxes", system: "scaleway-api", attributes: [("url.template", .Str("/billing/v2beta1/taxes"))] })
+    if distilled.Telemetry.verbose() { op.tell([("order_by", distilled.told(req.order_by)), ("page", distilled.told(req.page)), ("page_size", distilled.told(req.page_size)), ("organization_id", distilled.to_value(req.organization_id)), ("billing_period", distilled.told(req.billing_period))], [], [], []) }
     match move distilled.execute(op, to, call, { f => scaleway.api_match(f) }, { res, mode => distilled.json_body<ListTaxesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail scaleway.api_error(found.id, failure)
@@ -529,6 +540,7 @@ pub fn redeem_coupon(req: RedeemCouponRequest) -> Discount
     distilled.push_query(mut target, "code", req.code)
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Scaleway.RedeemCoupon", method: "BillingV2beta1/RedeemCoupon", system: "scaleway-api", attributes: [("url.template", .Str("/billing/v2beta1/redeem-coupon"))] })
+    if distilled.Telemetry.verbose() { op.tell([("organization_id", distilled.to_value(req.organization_id)), ("code", distilled.to_value(req.code))], [], [], []) }
     match move distilled.execute(op, to, call, { f => scaleway.api_match(f) }, { res, mode => distilled.json_body<Discount>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail scaleway.api_error(found.id, failure)

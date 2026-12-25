@@ -23,6 +23,7 @@ pub fn cancel_run_run(req: CancelRunRunRequest) -> ThreadRun
     let content = http.ClientBody.Json { data: "{}" }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "AiAgents.CancelRunRun", method: "AiAgents/CancelRunRun", system: "azure-api", attributes: [("url.template", .Str("/threads/{threadId}/runs/{runId}/cancel")), ("azure.thread_id", .Str(req.thread_id.clone())), ("azure.run_id", .Str(req.run_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("threadId", distilled.to_value(req.thread_id)), ("runId", distilled.to_value(req.run_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<ThreadRun>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -46,6 +47,7 @@ pub fn cancel_vector_store_file_batch_vector_store_file_batch(req: CancelVectorS
     let content = http.ClientBody.Json { data: "{}" }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "AiAgents.CancelVectorStoreFileBatchVectorStoreFileBatch", method: "AiAgents/CancelVectorStoreFileBatchVectorStoreFileBatch", system: "azure-api", attributes: [("url.template", .Str("/vector_stores/{vectorStoreId}/file_batches/{batchId}/cancel")), ("azure.vector_store_id", .Str(req.vector_store_id.clone())), ("azure.batch_id", .Str(req.batch_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("vectorStoreId", distilled.to_value(req.vector_store_id)), ("batchId", distilled.to_value(req.batch_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<VectorStoreFileBatch>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -78,6 +80,7 @@ pub fn create_agent(req: CreateAgentRequest) -> Agent
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "AiAgents.CreateAgent", method: "AiAgents/CreateAgent", system: "azure-api", attributes: [("url.template", .Str("/assistants"))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<Agent>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -106,6 +109,7 @@ pub fn create_message_message(req: CreateMessageMessageRequest) -> ThreadMessage
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "AiAgents.CreateMessageMessage", method: "AiAgents/CreateMessageMessage", system: "azure-api", attributes: [("url.template", .Str("/threads/{threadId}/messages")), ("azure.thread_id", .Str(req.thread_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("threadId", distilled.to_value(req.thread_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<ThreadMessage>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -152,6 +156,7 @@ pub fn create_run_run(req: CreateRunRunRequest) -> ThreadRun
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "AiAgents.CreateRunRun", method: "AiAgents/CreateRunRun", system: "azure-api", attributes: [("url.template", .Str("/threads/{threadId}/runs")), ("azure.thread_id", .Str(req.thread_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("threadId", distilled.to_value(req.thread_id)), ("include[]", distilled.told(req.include_))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<ThreadRun>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -190,6 +195,7 @@ pub fn create_thread_and_run(req: CreateThreadAndRunRequest) -> ThreadRun
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "AiAgents.CreateThreadAndRun", method: "AiAgents/CreateThreadAndRun", system: "azure-api", attributes: [("url.template", .Str("/threads/runs"))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<ThreadRun>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -215,6 +221,7 @@ pub fn create_thread_thread(req: CreateThreadThreadRequest) -> AgentThread
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "AiAgents.CreateThreadThread", method: "AiAgents/CreateThreadThread", system: "azure-api", attributes: [("url.template", .Str("/threads"))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<AgentThread>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -242,6 +249,7 @@ pub fn create_vector_store_file_batch_vector_store_file_batch(req: CreateVectorS
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "AiAgents.CreateVectorStoreFileBatchVectorStoreFileBatch", method: "AiAgents/CreateVectorStoreFileBatchVectorStoreFileBatch", system: "azure-api", attributes: [("url.template", .Str("/vector_stores/{vectorStoreId}/file_batches")), ("azure.vector_store_id", .Str(req.vector_store_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("vectorStoreId", distilled.to_value(req.vector_store_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<VectorStoreFileBatch>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -269,6 +277,7 @@ pub fn create_vector_store_file_vector_store_file(req: CreateVectorStoreFileVect
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "AiAgents.CreateVectorStoreFileVectorStoreFile", method: "AiAgents/CreateVectorStoreFileVectorStoreFile", system: "azure-api", attributes: [("url.template", .Str("/vector_stores/{vectorStoreId}/files")), ("azure.vector_store_id", .Str(req.vector_store_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("vectorStoreId", distilled.to_value(req.vector_store_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<VectorStoreFile>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -297,6 +306,7 @@ pub fn create_vector_store_vector_store(req: CreateVectorStoreVectorStoreRequest
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "AiAgents.CreateVectorStoreVectorStore", method: "AiAgents/CreateVectorStoreVectorStore", system: "azure-api", attributes: [("url.template", .Str("/vector_stores"))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<VectorStore>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -315,6 +325,7 @@ pub fn delete_agent(req: DeleteAgentRequest) -> AgentDeletionStatus
     distilled.push_query(mut target, "api-version", "2025-05-01")
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "AiAgents.DeleteAgent", method: "AiAgents/DeleteAgent", system: "azure-api", attributes: [("url.template", .Str("/assistants/{assistantId}")), ("azure.assistant_id", .Str(req.assistant_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("assistantId", distilled.to_value(req.assistant_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<AgentDeletionStatus>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -333,6 +344,7 @@ pub fn delete_file_file(req: DeleteFileFileRequest) -> FileDeletionStatus
     distilled.push_query(mut target, "api-version", "2025-05-01")
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "AiAgents.DeleteFileFile", method: "AiAgents/DeleteFileFile", system: "azure-api", attributes: [("url.template", .Str("/files/{fileId}")), ("azure.file_id", .Str(req.file_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("fileId", distilled.to_value(req.file_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<FileDeletionStatus>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -351,6 +363,7 @@ pub fn delete_thread_thread(req: DeleteThreadThreadRequest) -> ThreadDeletionSta
     distilled.push_query(mut target, "api-version", "2025-05-01")
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "AiAgents.DeleteThreadThread", method: "AiAgents/DeleteThreadThread", system: "azure-api", attributes: [("url.template", .Str("/threads/{threadId}")), ("azure.thread_id", .Str(req.thread_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("threadId", distilled.to_value(req.thread_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<ThreadDeletionStatus>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -372,6 +385,7 @@ pub fn delete_vector_store_file_vector_store_file(req: DeleteVectorStoreFileVect
     distilled.push_query(mut target, "api-version", "2025-05-01")
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "AiAgents.DeleteVectorStoreFileVectorStoreFile", method: "AiAgents/DeleteVectorStoreFileVectorStoreFile", system: "azure-api", attributes: [("url.template", .Str("/vector_stores/{vectorStoreId}/files/{fileId}")), ("azure.vector_store_id", .Str(req.vector_store_id.clone())), ("azure.file_id", .Str(req.file_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("vectorStoreId", distilled.to_value(req.vector_store_id)), ("fileId", distilled.to_value(req.file_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<VectorStoreFileDeletionStatus>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -390,6 +404,7 @@ pub fn delete_vector_store_vector_store(req: DeleteVectorStoreVectorStoreRequest
     distilled.push_query(mut target, "api-version", "2025-05-01")
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "AiAgents.DeleteVectorStoreVectorStore", method: "AiAgents/DeleteVectorStoreVectorStore", system: "azure-api", attributes: [("url.template", .Str("/vector_stores/{vectorStoreId}")), ("azure.vector_store_id", .Str(req.vector_store_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("vectorStoreId", distilled.to_value(req.vector_store_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<VectorStoreDeletionStatus>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -408,6 +423,7 @@ pub fn get_agent(req: GetAgentRequest) -> Agent
     distilled.push_query(mut target, "api-version", "2025-05-01")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "AiAgents.GetAgent", method: "AiAgents/GetAgent", system: "azure-api", attributes: [("url.template", .Str("/assistants/{assistantId}")), ("azure.assistant_id", .Str(req.assistant_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("assistantId", distilled.to_value(req.assistant_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<Agent>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -426,6 +442,7 @@ pub fn get_file_file(req: GetFileFileRequest) -> FileInfo
     distilled.push_query(mut target, "api-version", "2025-05-01")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "AiAgents.GetFileFile", method: "AiAgents/GetFileFile", system: "azure-api", attributes: [("url.template", .Str("/files/{fileId}")), ("azure.file_id", .Str(req.file_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("fileId", distilled.to_value(req.file_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<FileInfo>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -445,6 +462,7 @@ pub fn get_file_file_content(req: GetFileFileContentRequest) -> std.json.Value
     distilled.push_query(mut target, "api-version", "2025-05-01")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "AiAgents.GetFileFileContent", method: "AiAgents/GetFileFileContent", system: "azure-api", attributes: [("url.template", .Str("/files/{fileId}/content")), ("azure.file_id", .Str(req.file_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("fileId", distilled.to_value(req.file_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -465,6 +483,7 @@ pub fn get_message_message(req: GetMessageMessageRequest) -> ThreadMessage
     distilled.push_query(mut target, "api-version", "2025-05-01")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "AiAgents.GetMessageMessage", method: "AiAgents/GetMessageMessage", system: "azure-api", attributes: [("url.template", .Str("/threads/{threadId}/messages/{messageId}")), ("azure.thread_id", .Str(req.thread_id.clone())), ("azure.message_id", .Str(req.message_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("threadId", distilled.to_value(req.thread_id)), ("messageId", distilled.to_value(req.message_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<ThreadMessage>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -485,6 +504,7 @@ pub fn get_run_run(req: GetRunRunRequest) -> ThreadRun
     distilled.push_query(mut target, "api-version", "2025-05-01")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "AiAgents.GetRunRun", method: "AiAgents/GetRunRun", system: "azure-api", attributes: [("url.template", .Str("/threads/{threadId}/runs/{runId}")), ("azure.thread_id", .Str(req.thread_id.clone())), ("azure.run_id", .Str(req.run_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("threadId", distilled.to_value(req.thread_id)), ("runId", distilled.to_value(req.run_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<ThreadRun>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -512,6 +532,7 @@ pub fn get_run_step_run_step(req: GetRunStepRunStepRequest) -> RunStep
     distilled.push_query(mut target, "api-version", "2025-05-01")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "AiAgents.GetRunStepRunStep", method: "AiAgents/GetRunStepRunStep", system: "azure-api", attributes: [("url.template", .Str("/threads/{threadId}/runs/{runId}/steps/{stepId}")), ("azure.thread_id", .Str(req.thread_id.clone())), ("azure.run_id", .Str(req.run_id.clone())), ("azure.step_id", .Str(req.step_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("threadId", distilled.to_value(req.thread_id)), ("runId", distilled.to_value(req.run_id)), ("stepId", distilled.to_value(req.step_id)), ("include[]", distilled.told(req.include_))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<RunStep>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -530,6 +551,7 @@ pub fn get_thread_thread(req: GetThreadThreadRequest) -> AgentThread
     distilled.push_query(mut target, "api-version", "2025-05-01")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "AiAgents.GetThreadThread", method: "AiAgents/GetThreadThread", system: "azure-api", attributes: [("url.template", .Str("/threads/{threadId}")), ("azure.thread_id", .Str(req.thread_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("threadId", distilled.to_value(req.thread_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<AgentThread>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -550,6 +572,7 @@ pub fn get_vector_store_file_batch_vector_store_file_batch(req: GetVectorStoreFi
     distilled.push_query(mut target, "api-version", "2025-05-01")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "AiAgents.GetVectorStoreFileBatchVectorStoreFileBatch", method: "AiAgents/GetVectorStoreFileBatchVectorStoreFileBatch", system: "azure-api", attributes: [("url.template", .Str("/vector_stores/{vectorStoreId}/file_batches/{batchId}")), ("azure.vector_store_id", .Str(req.vector_store_id.clone())), ("azure.batch_id", .Str(req.batch_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("vectorStoreId", distilled.to_value(req.vector_store_id)), ("batchId", distilled.to_value(req.batch_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<VectorStoreFileBatch>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -570,6 +593,7 @@ pub fn get_vector_store_file_vector_store_file(req: GetVectorStoreFileVectorStor
     distilled.push_query(mut target, "api-version", "2025-05-01")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "AiAgents.GetVectorStoreFileVectorStoreFile", method: "AiAgents/GetVectorStoreFileVectorStoreFile", system: "azure-api", attributes: [("url.template", .Str("/vector_stores/{vectorStoreId}/files/{fileId}")), ("azure.vector_store_id", .Str(req.vector_store_id.clone())), ("azure.file_id", .Str(req.file_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("vectorStoreId", distilled.to_value(req.vector_store_id)), ("fileId", distilled.to_value(req.file_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<VectorStoreFile>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -588,6 +612,7 @@ pub fn get_vector_store_vector_store(req: GetVectorStoreVectorStoreRequest) -> V
     distilled.push_query(mut target, "api-version", "2025-05-01")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "AiAgents.GetVectorStoreVectorStore", method: "AiAgents/GetVectorStoreVectorStore", system: "azure-api", attributes: [("url.template", .Str("/vector_stores/{vectorStoreId}")), ("azure.vector_store_id", .Str(req.vector_store_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("vectorStoreId", distilled.to_value(req.vector_store_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<VectorStore>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -617,6 +642,7 @@ pub fn list_agents(req: ListAgentsRequest) -> ListAgentsResponse
     distilled.push_query(mut target, "api-version", "2025-05-01")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "AiAgents.ListAgents", method: "AiAgents/ListAgents", system: "azure-api", attributes: [("url.template", .Str("/assistants"))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("limit", distilled.told(req.limit)), ("order", distilled.told(req.order)), ("after", distilled.told(req.after)), ("before", distilled.told(req.before))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<ListAgentsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -637,6 +663,7 @@ pub fn list_file_files(req: ListFileFilesRequest) -> FileListResponse
     distilled.push_query(mut target, "api-version", "2025-05-01")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "AiAgents.ListFileFiles", method: "AiAgents/ListFileFiles", system: "azure-api", attributes: [("url.template", .Str("/files"))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("purpose", distilled.told(req.purpose))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<FileListResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -671,6 +698,7 @@ pub fn list_message_messages(req: ListMessageMessagesRequest) -> ListMessageMess
     distilled.push_query(mut target, "api-version", "2025-05-01")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "AiAgents.ListMessageMessages", method: "AiAgents/ListMessageMessages", system: "azure-api", attributes: [("url.template", .Str("/threads/{threadId}/messages")), ("azure.thread_id", .Str(req.thread_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("threadId", distilled.to_value(req.thread_id)), ("run_id", distilled.told(req.run_id)), ("limit", distilled.told(req.limit)), ("order", distilled.told(req.order)), ("after", distilled.told(req.after)), ("before", distilled.told(req.before))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<ListMessageMessagesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -702,6 +730,7 @@ pub fn list_run_runs(req: ListRunRunsRequest) -> ListRunRunsResponse
     distilled.push_query(mut target, "api-version", "2025-05-01")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "AiAgents.ListRunRuns", method: "AiAgents/ListRunRuns", system: "azure-api", attributes: [("url.template", .Str("/threads/{threadId}/runs")), ("azure.thread_id", .Str(req.thread_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("threadId", distilled.to_value(req.thread_id)), ("limit", distilled.told(req.limit)), ("order", distilled.told(req.order)), ("after", distilled.told(req.after)), ("before", distilled.told(req.before))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<ListRunRunsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -740,6 +769,7 @@ pub fn list_run_step_run_steps(req: ListRunStepRunStepsRequest) -> ListRunStepRu
     distilled.push_query(mut target, "api-version", "2025-05-01")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "AiAgents.ListRunStepRunSteps", method: "AiAgents/ListRunStepRunSteps", system: "azure-api", attributes: [("url.template", .Str("/threads/{threadId}/runs/{runId}/steps")), ("azure.thread_id", .Str(req.thread_id.clone())), ("azure.run_id", .Str(req.run_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("threadId", distilled.to_value(req.thread_id)), ("runId", distilled.to_value(req.run_id)), ("include[]", distilled.told(req.include_)), ("limit", distilled.told(req.limit)), ("order", distilled.told(req.order)), ("after", distilled.told(req.after)), ("before", distilled.told(req.before))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<ListRunStepRunStepsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -769,6 +799,7 @@ pub fn list_thread_threads(req: ListThreadThreadsRequest) -> ListThreadThreadsRe
     distilled.push_query(mut target, "api-version", "2025-05-01")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "AiAgents.ListThreadThreads", method: "AiAgents/ListThreadThreads", system: "azure-api", attributes: [("url.template", .Str("/threads"))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("limit", distilled.told(req.limit)), ("order", distilled.told(req.order)), ("after", distilled.told(req.after)), ("before", distilled.told(req.before))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<ListThreadThreadsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -805,6 +836,7 @@ pub fn list_vector_store_file_batch_vector_store_file_batch_files(req: ListVecto
     distilled.push_query(mut target, "api-version", "2025-05-01")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "AiAgents.ListVectorStoreFileBatchVectorStoreFileBatchFiles", method: "AiAgents/ListVectorStoreFileBatchVectorStoreFileBatchFiles", system: "azure-api", attributes: [("url.template", .Str("/vector_stores/{vectorStoreId}/file_batches/{batchId}/files")), ("azure.vector_store_id", .Str(req.vector_store_id.clone())), ("azure.batch_id", .Str(req.batch_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("vectorStoreId", distilled.to_value(req.vector_store_id)), ("batchId", distilled.to_value(req.batch_id)), ("filter", distilled.told(req.filter)), ("limit", distilled.told(req.limit)), ("order", distilled.told(req.order)), ("after", distilled.told(req.after)), ("before", distilled.told(req.before))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<ListVectorStoreFileBatchVectorStoreFileBatchFilesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -839,6 +871,7 @@ pub fn list_vector_store_file_vector_store_files(req: ListVectorStoreFileVectorS
     distilled.push_query(mut target, "api-version", "2025-05-01")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "AiAgents.ListVectorStoreFileVectorStoreFiles", method: "AiAgents/ListVectorStoreFileVectorStoreFiles", system: "azure-api", attributes: [("url.template", .Str("/vector_stores/{vectorStoreId}/files")), ("azure.vector_store_id", .Str(req.vector_store_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("vectorStoreId", distilled.to_value(req.vector_store_id)), ("filter", distilled.told(req.filter)), ("limit", distilled.told(req.limit)), ("order", distilled.told(req.order)), ("after", distilled.told(req.after)), ("before", distilled.told(req.before))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<ListVectorStoreFileVectorStoreFilesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -868,6 +901,7 @@ pub fn list_vector_store_vector_stores(req: ListVectorStoreVectorStoresRequest) 
     distilled.push_query(mut target, "api-version", "2025-05-01")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "AiAgents.ListVectorStoreVectorStores", method: "AiAgents/ListVectorStoreVectorStores", system: "azure-api", attributes: [("url.template", .Str("/vector_stores"))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("limit", distilled.told(req.limit)), ("order", distilled.told(req.order)), ("after", distilled.told(req.after)), ("before", distilled.told(req.before))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<ListVectorStoreVectorStoresResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -894,6 +928,7 @@ pub fn modify_vector_store_vector_store(req: ModifyVectorStoreVectorStoreRequest
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "AiAgents.ModifyVectorStoreVectorStore", method: "AiAgents/ModifyVectorStoreVectorStore", system: "azure-api", attributes: [("url.template", .Str("/vector_stores/{vectorStoreId}")), ("azure.vector_store_id", .Str(req.vector_store_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("vectorStoreId", distilled.to_value(req.vector_store_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<VectorStore>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -922,6 +957,7 @@ pub fn submit_run_tool_outputs_to_run(req: SubmitRunToolOutputsToRunRequest) -> 
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "AiAgents.SubmitRunToolOutputsToRun", method: "AiAgents/SubmitRunToolOutputsToRun", system: "azure-api", attributes: [("url.template", .Str("/threads/{threadId}/runs/{runId}/submit_tool_outputs")), ("azure.thread_id", .Str(req.thread_id.clone())), ("azure.run_id", .Str(req.run_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("threadId", distilled.to_value(req.thread_id)), ("runId", distilled.to_value(req.run_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<ThreadRun>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -955,6 +991,7 @@ pub fn update_agent(req: UpdateAgentRequest) -> Agent
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "AiAgents.UpdateAgent", method: "AiAgents/UpdateAgent", system: "azure-api", attributes: [("url.template", .Str("/assistants/{assistantId}")), ("azure.assistant_id", .Str(req.assistant_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("assistantId", distilled.to_value(req.assistant_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<Agent>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -981,6 +1018,7 @@ pub fn update_message_message(req: UpdateMessageMessageRequest) -> ThreadMessage
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "AiAgents.UpdateMessageMessage", method: "AiAgents/UpdateMessageMessage", system: "azure-api", attributes: [("url.template", .Str("/threads/{threadId}/messages/{messageId}")), ("azure.thread_id", .Str(req.thread_id.clone())), ("azure.message_id", .Str(req.message_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("threadId", distilled.to_value(req.thread_id)), ("messageId", distilled.to_value(req.message_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<ThreadMessage>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1007,6 +1045,7 @@ pub fn update_run_run(req: UpdateRunRunRequest) -> ThreadRun
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "AiAgents.UpdateRunRun", method: "AiAgents/UpdateRunRun", system: "azure-api", attributes: [("url.template", .Str("/threads/{threadId}/runs/{runId}")), ("azure.thread_id", .Str(req.thread_id.clone())), ("azure.run_id", .Str(req.run_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("threadId", distilled.to_value(req.thread_id)), ("runId", distilled.to_value(req.run_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<ThreadRun>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1032,6 +1071,7 @@ pub fn update_thread_thread(req: UpdateThreadThreadRequest) -> AgentThread
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "AiAgents.UpdateThreadThread", method: "AiAgents/UpdateThreadThread", system: "azure-api", attributes: [("url.template", .Str("/threads/{threadId}")), ("azure.thread_id", .Str(req.thread_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("threadId", distilled.to_value(req.thread_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<AgentThread>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1050,6 +1090,7 @@ pub fn upload_file_file(req: UploadFileFileRequest) -> FileInfo
     let content = http.ClientBody.Json { data: "{}" }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "AiAgents.UploadFileFile", method: "AiAgents/UploadFileFile", system: "azure-api", attributes: [("url.template", .Str("/files"))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<FileInfo>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)

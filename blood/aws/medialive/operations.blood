@@ -42,6 +42,7 @@ pub fn accept_input_device_transfer(req: AcceptInputDeviceTransferRequest) -> ()
     target.push("/accept")
     let call = distilled.Call { method: http.Method.Post, target, accept: "" }
     let op = described(distilled.Operation { name: "MediaLive.AcceptInputDeviceTransfer", method: "MediaLive/AcceptInputDeviceTransfer", system: "aws-api", attributes: [("url.template", .Str("/prod/inputDevices/{InputDeviceId}/accept"))] })
+    if distilled.Telemetry.verbose() { op.tell([("InputDeviceId", distilled.to_value(req.input_device_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => accept_input_device_transfer_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -97,6 +98,7 @@ pub fn batch_delete(req: BatchDeleteRequest) -> BatchDeleteResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "MediaLive.BatchDelete", method: "MediaLive/BatchDelete", system: "aws-api", attributes: [("url.template", .Str("/prod/batch/delete"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => batch_delete_match(f) }, { res, mode => distilled.json_body<BatchDeleteResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -149,6 +151,7 @@ pub fn batch_start(req: BatchStartRequest) -> BatchStartResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "MediaLive.BatchStart", method: "MediaLive/BatchStart", system: "aws-api", attributes: [("url.template", .Str("/prod/batch/start"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => batch_start_match(f) }, { res, mode => distilled.json_body<BatchStartResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -201,6 +204,7 @@ pub fn batch_stop(req: BatchStopRequest) -> BatchStopResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "MediaLive.BatchStop", method: "MediaLive/BatchStop", system: "aws-api", attributes: [("url.template", .Str("/prod/batch/stop"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => batch_stop_match(f) }, { res, mode => distilled.json_body<BatchStopResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -255,6 +259,7 @@ pub fn batch_update_schedule(req: BatchUpdateScheduleRequest) -> BatchUpdateSche
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "MediaLive.BatchUpdateSchedule", method: "MediaLive/BatchUpdateSchedule", system: "aws-api", attributes: [("url.template", .Str("/prod/channels/{ChannelId}/schedule"))] })
+    if distilled.Telemetry.verbose() { op.tell([("ChannelId", distilled.to_value(req.channel_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => batch_update_schedule_match(f) }, { res, mode => distilled.json_body<BatchUpdateScheduleResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -304,6 +309,7 @@ pub fn cancel_input_device_transfer(req: CancelInputDeviceTransferRequest) -> ()
     target.push("/cancel")
     let call = distilled.Call { method: http.Method.Post, target, accept: "" }
     let op = described(distilled.Operation { name: "MediaLive.CancelInputDeviceTransfer", method: "MediaLive/CancelInputDeviceTransfer", system: "aws-api", attributes: [("url.template", .Str("/prod/inputDevices/{InputDeviceId}/cancel"))] })
+    if distilled.Telemetry.verbose() { op.tell([("InputDeviceId", distilled.to_value(req.input_device_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cancel_input_device_transfer_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -357,6 +363,7 @@ pub fn claim_device(req: ClaimDeviceRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "MediaLive.ClaimDevice", method: "MediaLive/ClaimDevice", system: "aws-api", attributes: [("url.template", .Str("/prod/claimDevice"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => claim_device_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -430,6 +437,7 @@ pub fn create_channel(req: CreateChannelRequest) -> CreateChannelResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "MediaLive.CreateChannel", method: "MediaLive/CreateChannel", system: "aws-api", attributes: [("url.template", .Str("/prod/channels"))] })
+    if distilled.Telemetry.verbose() { op.tell([], ["staticKeyValue"], ["staticKeyValue"], []) }
     match move distilled.execute(op, to, call, { f => create_channel_match(f) }, { res, mode => distilled.json_body<CreateChannelResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -491,6 +499,7 @@ pub fn create_channel_placement_group(req: CreateChannelPlacementGroupRequest) -
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "MediaLive.CreateChannelPlacementGroup", method: "MediaLive/CreateChannelPlacementGroup", system: "aws-api", attributes: [("url.template", .Str("/prod/clusters/{ClusterId}/channelplacementgroups"))] })
+    if distilled.Telemetry.verbose() { op.tell([("ClusterId", distilled.to_value(req.cluster_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_channel_placement_group_match(f) }, { res, mode => distilled.json_body<CreateChannelPlacementGroupResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -552,6 +561,7 @@ pub fn create_cloud_watch_alarm_template(req: CreateCloudWatchAlarmTemplateReque
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "MediaLive.CreateCloudWatchAlarmTemplate", method: "MediaLive/CreateCloudWatchAlarmTemplate", system: "aws-api", attributes: [("url.template", .Str("/prod/cloudwatch-alarm-templates"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_cloud_watch_alarm_template_match(f) }, { res, mode => distilled.json_body<CreateCloudWatchAlarmTemplateResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -602,6 +612,7 @@ pub fn create_cloud_watch_alarm_template_group(req: CreateCloudWatchAlarmTemplat
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "MediaLive.CreateCloudWatchAlarmTemplateGroup", method: "MediaLive/CreateCloudWatchAlarmTemplateGroup", system: "aws-api", attributes: [("url.template", .Str("/prod/cloudwatch-alarm-template-groups"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_cloud_watch_alarm_template_group_match(f) }, { res, mode => distilled.json_body<CreateCloudWatchAlarmTemplateGroupResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -655,6 +666,7 @@ pub fn create_cluster(req: CreateClusterRequest) -> CreateClusterResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "MediaLive.CreateCluster", method: "MediaLive/CreateCluster", system: "aws-api", attributes: [("url.template", .Str("/prod/clusters"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_cluster_match(f) }, { res, mode => distilled.json_body<CreateClusterResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -709,6 +721,7 @@ pub fn create_event_bridge_rule_template(req: CreateEventBridgeRuleTemplateReque
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "MediaLive.CreateEventBridgeRuleTemplate", method: "MediaLive/CreateEventBridgeRuleTemplate", system: "aws-api", attributes: [("url.template", .Str("/prod/eventbridge-rule-templates"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_event_bridge_rule_template_match(f) }, { res, mode => distilled.json_body<CreateEventBridgeRuleTemplateResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -759,6 +772,7 @@ pub fn create_event_bridge_rule_template_group(req: CreateEventBridgeRuleTemplat
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "MediaLive.CreateEventBridgeRuleTemplateGroup", method: "MediaLive/CreateEventBridgeRuleTemplateGroup", system: "aws-api", attributes: [("url.template", .Str("/prod/eventbridge-rule-template-groups"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_event_bridge_rule_template_group_match(f) }, { res, mode => distilled.json_body<CreateEventBridgeRuleTemplateGroupResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -821,6 +835,7 @@ pub fn create_input(req: CreateInputRequest) -> CreateInputResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "MediaLive.CreateInput", method: "MediaLive/CreateInput", system: "aws-api", attributes: [("url.template", .Str("/prod/inputs"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_input_match(f) }, { res, mode => distilled.json_body<CreateInputResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -867,6 +882,7 @@ pub fn create_input_security_group(req: CreateInputSecurityGroupRequest) -> Crea
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "MediaLive.CreateInputSecurityGroup", method: "MediaLive/CreateInputSecurityGroup", system: "aws-api", attributes: [("url.template", .Str("/prod/inputSecurityGroups"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_input_security_group_match(f) }, { res, mode => distilled.json_body<CreateInputSecurityGroupResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -920,6 +936,7 @@ pub fn create_multiplex(req: CreateMultiplexRequest) -> CreateMultiplexResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "MediaLive.CreateMultiplex", method: "MediaLive/CreateMultiplex", system: "aws-api", attributes: [("url.template", .Str("/prod/multiplexes"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_multiplex_match(f) }, { res, mode => distilled.json_body<CreateMultiplexResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -975,6 +992,7 @@ pub fn create_multiplex_program(req: CreateMultiplexProgramRequest) -> CreateMul
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "MediaLive.CreateMultiplexProgram", method: "MediaLive/CreateMultiplexProgram", system: "aws-api", attributes: [("url.template", .Str("/prod/multiplexes/{MultiplexId}/programs"))] })
+    if distilled.Telemetry.verbose() { op.tell([("MultiplexId", distilled.to_value(req.multiplex_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_multiplex_program_match(f) }, { res, mode => distilled.json_body<CreateMultiplexProgramResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1031,6 +1049,7 @@ pub fn create_network(req: CreateNetworkRequest) -> CreateNetworkResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "MediaLive.CreateNetwork", method: "MediaLive/CreateNetwork", system: "aws-api", attributes: [("url.template", .Str("/prod/networks"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_network_match(f) }, { res, mode => distilled.json_body<CreateNetworkResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1087,6 +1106,7 @@ pub fn create_node(req: CreateNodeRequest) -> CreateNodeResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "MediaLive.CreateNode", method: "MediaLive/CreateNode", system: "aws-api", attributes: [("url.template", .Str("/prod/clusters/{ClusterId}/nodes"))] })
+    if distilled.Telemetry.verbose() { op.tell([("ClusterId", distilled.to_value(req.cluster_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_node_match(f) }, { res, mode => distilled.json_body<CreateNodeResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1145,6 +1165,7 @@ pub fn create_node_registration_script(req: CreateNodeRegistrationScriptRequest)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "MediaLive.CreateNodeRegistrationScript", method: "MediaLive/CreateNodeRegistrationScript", system: "aws-api", attributes: [("url.template", .Str("/prod/clusters/{ClusterId}/nodeRegistrationScript"))] })
+    if distilled.Telemetry.verbose() { op.tell([("ClusterId", distilled.to_value(req.cluster_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_node_registration_script_match(f) }, { res, mode => distilled.json_body<CreateNodeRegistrationScriptResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1195,6 +1216,7 @@ pub fn create_partner_input(req: CreatePartnerInputRequest) -> CreatePartnerInpu
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "MediaLive.CreatePartnerInput", method: "MediaLive/CreatePartnerInput", system: "aws-api", attributes: [("url.template", .Str("/prod/inputs/{InputId}/partners"))] })
+    if distilled.Telemetry.verbose() { op.tell([("InputId", distilled.to_value(req.input_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_partner_input_match(f) }, { res, mode => distilled.json_body<CreatePartnerInputResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1250,6 +1272,7 @@ pub fn create_sdi_source(req: CreateSdiSourceRequest) -> CreateSdiSourceResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "MediaLive.CreateSdiSource", method: "MediaLive/CreateSdiSource", system: "aws-api", attributes: [("url.template", .Str("/prod/sdiSources"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_sdi_source_match(f) }, { res, mode => distilled.json_body<CreateSdiSourceResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1304,6 +1327,7 @@ pub fn create_signal_map(req: CreateSignalMapRequest) -> CreateSignalMapResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "MediaLive.CreateSignalMap", method: "MediaLive/CreateSignalMap", system: "aws-api", attributes: [("url.template", .Str("/prod/signal-maps"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_signal_map_match(f) }, { res, mode => distilled.json_body<CreateSignalMapResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1346,6 +1370,7 @@ pub fn create_tags(req: CreateTagsRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "MediaLive.CreateTags", method: "MediaLive/CreateTags", system: "aws-api", attributes: [("url.template", .Str("/prod/tags/{ResourceArn}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("ResourceArn", distilled.to_value(req.resource_arn))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_tags_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1388,6 +1413,7 @@ pub fn delete_channel(req: DeleteChannelRequest) -> DeleteChannelResponse
     distilled.push_label(mut target, "ChannelId", req.channel_id)?
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "MediaLive.DeleteChannel", method: "MediaLive/DeleteChannel", system: "aws-api", attributes: [("url.template", .Str("/prod/channels/{ChannelId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("ChannelId", distilled.to_value(req.channel_id))], [], ["staticKeyValue"], []) }
     match move distilled.execute(op, to, call, { f => delete_channel_match(f) }, { res, mode => distilled.json_body<DeleteChannelResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1436,6 +1462,7 @@ pub fn delete_channel_placement_group(req: DeleteChannelPlacementGroupRequest) -
     distilled.push_label(mut target, "ChannelPlacementGroupId", req.channel_placement_group_id)?
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "MediaLive.DeleteChannelPlacementGroup", method: "MediaLive/DeleteChannelPlacementGroup", system: "aws-api", attributes: [("url.template", .Str("/prod/clusters/{ClusterId}/channelplacementgroups/{ChannelPlacementGroupId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("ChannelPlacementGroupId", distilled.to_value(req.channel_placement_group_id)), ("ClusterId", distilled.to_value(req.cluster_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_channel_placement_group_match(f) }, { res, mode => distilled.json_body<DeleteChannelPlacementGroupResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1478,6 +1505,7 @@ pub fn delete_cloud_watch_alarm_template(req: DeleteCloudWatchAlarmTemplateReque
     distilled.push_label(mut target, "Identifier", req.identifier)?
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "MediaLive.DeleteCloudWatchAlarmTemplate", method: "MediaLive/DeleteCloudWatchAlarmTemplate", system: "aws-api", attributes: [("url.template", .Str("/prod/cloudwatch-alarm-templates/{Identifier}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("Identifier", distilled.to_value(req.identifier))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_cloud_watch_alarm_template_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1519,6 +1547,7 @@ pub fn delete_cloud_watch_alarm_template_group(req: DeleteCloudWatchAlarmTemplat
     distilled.push_label(mut target, "Identifier", req.identifier)?
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "MediaLive.DeleteCloudWatchAlarmTemplateGroup", method: "MediaLive/DeleteCloudWatchAlarmTemplateGroup", system: "aws-api", attributes: [("url.template", .Str("/prod/cloudwatch-alarm-template-groups/{Identifier}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("Identifier", distilled.to_value(req.identifier))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_cloud_watch_alarm_template_group_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1563,6 +1592,7 @@ pub fn delete_cluster(req: DeleteClusterRequest) -> DeleteClusterResponse
     distilled.push_label(mut target, "ClusterId", req.cluster_id)?
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "MediaLive.DeleteCluster", method: "MediaLive/DeleteCluster", system: "aws-api", attributes: [("url.template", .Str("/prod/clusters/{ClusterId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("ClusterId", distilled.to_value(req.cluster_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_cluster_match(f) }, { res, mode => distilled.json_body<DeleteClusterResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1605,6 +1635,7 @@ pub fn delete_event_bridge_rule_template(req: DeleteEventBridgeRuleTemplateReque
     distilled.push_label(mut target, "Identifier", req.identifier)?
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "MediaLive.DeleteEventBridgeRuleTemplate", method: "MediaLive/DeleteEventBridgeRuleTemplate", system: "aws-api", attributes: [("url.template", .Str("/prod/eventbridge-rule-templates/{Identifier}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("Identifier", distilled.to_value(req.identifier))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_event_bridge_rule_template_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1646,6 +1677,7 @@ pub fn delete_event_bridge_rule_template_group(req: DeleteEventBridgeRuleTemplat
     distilled.push_label(mut target, "Identifier", req.identifier)?
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "MediaLive.DeleteEventBridgeRuleTemplateGroup", method: "MediaLive/DeleteEventBridgeRuleTemplateGroup", system: "aws-api", attributes: [("url.template", .Str("/prod/eventbridge-rule-template-groups/{Identifier}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("Identifier", distilled.to_value(req.identifier))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_event_bridge_rule_template_group_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1690,6 +1722,7 @@ pub fn delete_input(req: DeleteInputRequest) -> ()
     distilled.push_label(mut target, "InputId", req.input_id)?
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "MediaLive.DeleteInput", method: "MediaLive/DeleteInput", system: "aws-api", attributes: [("url.template", .Str("/prod/inputs/{InputId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("InputId", distilled.to_value(req.input_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_input_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1734,6 +1767,7 @@ pub fn delete_input_security_group(req: DeleteInputSecurityGroupRequest) -> ()
     distilled.push_label(mut target, "InputSecurityGroupId", req.input_security_group_id)?
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "MediaLive.DeleteInputSecurityGroup", method: "MediaLive/DeleteInputSecurityGroup", system: "aws-api", attributes: [("url.template", .Str("/prod/inputSecurityGroups/{InputSecurityGroupId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("InputSecurityGroupId", distilled.to_value(req.input_security_group_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_input_security_group_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1779,6 +1813,7 @@ pub fn delete_multiplex(req: DeleteMultiplexRequest) -> DeleteMultiplexResponse
     distilled.push_label(mut target, "MultiplexId", req.multiplex_id)?
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "MediaLive.DeleteMultiplex", method: "MediaLive/DeleteMultiplex", system: "aws-api", attributes: [("url.template", .Str("/prod/multiplexes/{MultiplexId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("MultiplexId", distilled.to_value(req.multiplex_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_multiplex_match(f) }, { res, mode => distilled.json_body<DeleteMultiplexResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1827,6 +1862,7 @@ pub fn delete_multiplex_program(req: DeleteMultiplexProgramRequest) -> DeleteMul
     distilled.push_label(mut target, "ProgramName", req.program_name)?
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "MediaLive.DeleteMultiplexProgram", method: "MediaLive/DeleteMultiplexProgram", system: "aws-api", attributes: [("url.template", .Str("/prod/multiplexes/{MultiplexId}/programs/{ProgramName}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("MultiplexId", distilled.to_value(req.multiplex_id)), ("ProgramName", distilled.to_value(req.program_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_multiplex_program_match(f) }, { res, mode => distilled.json_body<DeleteMultiplexProgramResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1873,6 +1909,7 @@ pub fn delete_network(req: DeleteNetworkRequest) -> DeleteNetworkResponse
     distilled.push_label(mut target, "NetworkId", req.network_id)?
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "MediaLive.DeleteNetwork", method: "MediaLive/DeleteNetwork", system: "aws-api", attributes: [("url.template", .Str("/prod/networks/{NetworkId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("NetworkId", distilled.to_value(req.network_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_network_match(f) }, { res, mode => distilled.json_body<DeleteNetworkResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1921,6 +1958,7 @@ pub fn delete_node(req: DeleteNodeRequest) -> DeleteNodeResponse
     distilled.push_label(mut target, "NodeId", req.node_id)?
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "MediaLive.DeleteNode", method: "MediaLive/DeleteNode", system: "aws-api", attributes: [("url.template", .Str("/prod/clusters/{ClusterId}/nodes/{NodeId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("ClusterId", distilled.to_value(req.cluster_id)), ("NodeId", distilled.to_value(req.node_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_node_match(f) }, { res, mode => distilled.json_body<DeleteNodeResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1970,6 +2008,7 @@ pub fn delete_reservation(req: DeleteReservationRequest) -> DeleteReservationRes
     distilled.push_label(mut target, "ReservationId", req.reservation_id)?
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "MediaLive.DeleteReservation", method: "MediaLive/DeleteReservation", system: "aws-api", attributes: [("url.template", .Str("/prod/reservations/{ReservationId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("ReservationId", distilled.to_value(req.reservation_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_reservation_match(f) }, { res, mode => distilled.json_body<DeleteReservationResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2015,6 +2054,7 @@ pub fn delete_schedule(req: DeleteScheduleRequest) -> ()
     target.push("/schedule")
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "MediaLive.DeleteSchedule", method: "MediaLive/DeleteSchedule", system: "aws-api", attributes: [("url.template", .Str("/prod/channels/{ChannelId}/schedule"))] })
+    if distilled.Telemetry.verbose() { op.tell([("ChannelId", distilled.to_value(req.channel_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_schedule_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2061,6 +2101,7 @@ pub fn delete_sdi_source(req: DeleteSdiSourceRequest) -> DeleteSdiSourceResponse
     distilled.push_label(mut target, "SdiSourceId", req.sdi_source_id)?
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "MediaLive.DeleteSdiSource", method: "MediaLive/DeleteSdiSource", system: "aws-api", attributes: [("url.template", .Str("/prod/sdiSources/{SdiSourceId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("SdiSourceId", distilled.to_value(req.sdi_source_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_sdi_source_match(f) }, { res, mode => distilled.json_body<DeleteSdiSourceResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2103,6 +2144,7 @@ pub fn delete_signal_map(req: DeleteSignalMapRequest) -> ()
     distilled.push_label(mut target, "Identifier", req.identifier)?
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "MediaLive.DeleteSignalMap", method: "MediaLive/DeleteSignalMap", system: "aws-api", attributes: [("url.template", .Str("/prod/signal-maps/{Identifier}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("Identifier", distilled.to_value(req.identifier))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_signal_map_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2140,6 +2182,7 @@ pub fn delete_tags(req: DeleteTagsRequest) -> ()
     for item in req.tag_keys { distilled.push_query(mut target, "tagKeys", item) }
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "MediaLive.DeleteTags", method: "MediaLive/DeleteTags", system: "aws-api", attributes: [("url.template", .Str("/prod/tags/{ResourceArn}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("ResourceArn", distilled.to_value(req.resource_arn)), ("tagKeys", distilled.to_value(req.tag_keys))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_tags_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2177,6 +2220,7 @@ pub fn describe_account_configuration(req: DescribeAccountConfigurationRequest) 
     let target: str = "/prod/accountConfiguration"
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "MediaLive.DescribeAccountConfiguration", method: "MediaLive/DescribeAccountConfiguration", system: "aws-api", attributes: [("url.template", .Str("/prod/accountConfiguration"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_account_configuration_match(f) }, { res, mode => distilled.json_body<DescribeAccountConfigurationResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2219,6 +2263,7 @@ pub fn describe_channel(req: DescribeChannelRequest) -> DescribeChannelResponse
     distilled.push_label(mut target, "ChannelId", req.channel_id)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "MediaLive.DescribeChannel", method: "MediaLive/DescribeChannel", system: "aws-api", attributes: [("url.template", .Str("/prod/channels/{ChannelId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("ChannelId", distilled.to_value(req.channel_id))], [], ["staticKeyValue"], []) }
     match move distilled.execute(op, to, call, { f => describe_channel_match(f) }, { res, mode => distilled.json_body<DescribeChannelResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2264,6 +2309,7 @@ pub fn describe_channel_placement_group(req: DescribeChannelPlacementGroupReques
     distilled.push_label(mut target, "ChannelPlacementGroupId", req.channel_placement_group_id)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "MediaLive.DescribeChannelPlacementGroup", method: "MediaLive/DescribeChannelPlacementGroup", system: "aws-api", attributes: [("url.template", .Str("/prod/clusters/{ClusterId}/channelplacementgroups/{ChannelPlacementGroupId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("ChannelPlacementGroupId", distilled.to_value(req.channel_placement_group_id)), ("ClusterId", distilled.to_value(req.cluster_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_channel_placement_group_match(f) }, { res, mode => distilled.json_body<DescribeChannelPlacementGroupResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2307,6 +2353,7 @@ pub fn describe_cluster(req: DescribeClusterRequest) -> DescribeClusterResponse
     distilled.push_label(mut target, "ClusterId", req.cluster_id)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "MediaLive.DescribeCluster", method: "MediaLive/DescribeCluster", system: "aws-api", attributes: [("url.template", .Str("/prod/clusters/{ClusterId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("ClusterId", distilled.to_value(req.cluster_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_cluster_match(f) }, { res, mode => distilled.json_body<DescribeClusterResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2350,6 +2397,7 @@ pub fn describe_input(req: DescribeInputRequest) -> DescribeInputResponse
     distilled.push_label(mut target, "InputId", req.input_id)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "MediaLive.DescribeInput", method: "MediaLive/DescribeInput", system: "aws-api", attributes: [("url.template", .Str("/prod/inputs/{InputId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("InputId", distilled.to_value(req.input_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_input_match(f) }, { res, mode => distilled.json_body<DescribeInputResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2393,6 +2441,7 @@ pub fn describe_input_device(req: DescribeInputDeviceRequest) -> DescribeInputDe
     distilled.push_label(mut target, "InputDeviceId", req.input_device_id)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "MediaLive.DescribeInputDevice", method: "MediaLive/DescribeInputDevice", system: "aws-api", attributes: [("url.template", .Str("/prod/inputDevices/{InputDeviceId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("InputDeviceId", distilled.to_value(req.input_device_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_input_device_match(f) }, { res, mode => distilled.json_body<DescribeInputDeviceResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2440,6 +2489,7 @@ pub fn describe_input_device_thumbnail(req: DescribeInputDeviceThumbnailRequest,
     headers.push(("accept", req.accept.to_str()))
     let call = distilled.Call { method: http.Method.Get, target, headers, accept: "" }
     let op = described(distilled.Operation { name: "MediaLive.DescribeInputDeviceThumbnail", method: "MediaLive/DescribeInputDeviceThumbnail", system: "aws-api", attributes: [("url.template", .Str("/prod/inputDevices/{InputDeviceId}/thumbnailData"))] })
+    if distilled.Telemetry.verbose() { op.tell([("InputDeviceId", distilled.to_value(req.input_device_id)), ("accept", distilled.to_value(req.accept))], [], [], [("Content-Type", "content-type"), ("Content-Length", "content-length"), ("ETag", "etag"), ("Last-Modified", "last-modified")]) }
     match move distilled.download(op, to, call, { f => describe_input_device_thumbnail_match(f) }, { chunk => f(chunk)? })? {
         .Done(headers) => headers
         .Failed { failure, found } => match found.id {
@@ -2483,6 +2533,7 @@ pub fn describe_input_security_group(req: DescribeInputSecurityGroupRequest) -> 
     distilled.push_label(mut target, "InputSecurityGroupId", req.input_security_group_id)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "MediaLive.DescribeInputSecurityGroup", method: "MediaLive/DescribeInputSecurityGroup", system: "aws-api", attributes: [("url.template", .Str("/prod/inputSecurityGroups/{InputSecurityGroupId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("InputSecurityGroupId", distilled.to_value(req.input_security_group_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_input_security_group_match(f) }, { res, mode => distilled.json_body<DescribeInputSecurityGroupResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2526,6 +2577,7 @@ pub fn describe_multiplex(req: DescribeMultiplexRequest) -> DescribeMultiplexRes
     distilled.push_label(mut target, "MultiplexId", req.multiplex_id)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "MediaLive.DescribeMultiplex", method: "MediaLive/DescribeMultiplex", system: "aws-api", attributes: [("url.template", .Str("/prod/multiplexes/{MultiplexId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("MultiplexId", distilled.to_value(req.multiplex_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_multiplex_match(f) }, { res, mode => distilled.json_body<DescribeMultiplexResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2571,6 +2623,7 @@ pub fn describe_multiplex_program(req: DescribeMultiplexProgramRequest) -> Descr
     distilled.push_label(mut target, "ProgramName", req.program_name)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "MediaLive.DescribeMultiplexProgram", method: "MediaLive/DescribeMultiplexProgram", system: "aws-api", attributes: [("url.template", .Str("/prod/multiplexes/{MultiplexId}/programs/{ProgramName}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("MultiplexId", distilled.to_value(req.multiplex_id)), ("ProgramName", distilled.to_value(req.program_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_multiplex_program_match(f) }, { res, mode => distilled.json_body<DescribeMultiplexProgramResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2614,6 +2667,7 @@ pub fn describe_network(req: DescribeNetworkRequest) -> DescribeNetworkResponse
     distilled.push_label(mut target, "NetworkId", req.network_id)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "MediaLive.DescribeNetwork", method: "MediaLive/DescribeNetwork", system: "aws-api", attributes: [("url.template", .Str("/prod/networks/{NetworkId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("NetworkId", distilled.to_value(req.network_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_network_match(f) }, { res, mode => distilled.json_body<DescribeNetworkResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2659,6 +2713,7 @@ pub fn describe_node(req: DescribeNodeRequest) -> DescribeNodeResponse
     distilled.push_label(mut target, "NodeId", req.node_id)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "MediaLive.DescribeNode", method: "MediaLive/DescribeNode", system: "aws-api", attributes: [("url.template", .Str("/prod/clusters/{ClusterId}/nodes/{NodeId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("ClusterId", distilled.to_value(req.cluster_id)), ("NodeId", distilled.to_value(req.node_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_node_match(f) }, { res, mode => distilled.json_body<DescribeNodeResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2702,6 +2757,7 @@ pub fn describe_offering(req: DescribeOfferingRequest) -> DescribeOfferingRespon
     distilled.push_label(mut target, "OfferingId", req.offering_id)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "MediaLive.DescribeOffering", method: "MediaLive/DescribeOffering", system: "aws-api", attributes: [("url.template", .Str("/prod/offerings/{OfferingId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("OfferingId", distilled.to_value(req.offering_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_offering_match(f) }, { res, mode => distilled.json_body<DescribeOfferingResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2745,6 +2801,7 @@ pub fn describe_reservation(req: DescribeReservationRequest) -> DescribeReservat
     distilled.push_label(mut target, "ReservationId", req.reservation_id)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "MediaLive.DescribeReservation", method: "MediaLive/DescribeReservation", system: "aws-api", attributes: [("url.template", .Str("/prod/reservations/{ReservationId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("ReservationId", distilled.to_value(req.reservation_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_reservation_match(f) }, { res, mode => distilled.json_body<DescribeReservationResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2795,6 +2852,7 @@ pub fn describe_schedule(req: DescribeScheduleRequest) -> DescribeScheduleRespon
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "MediaLive.DescribeSchedule", method: "MediaLive/DescribeSchedule", system: "aws-api", attributes: [("url.template", .Str("/prod/channels/{ChannelId}/schedule"))] })
+    if distilled.Telemetry.verbose() { op.tell([("ChannelId", distilled.to_value(req.channel_id)), ("maxResults", distilled.told(req.max_results)), ("nextToken", distilled.told(req.next_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_schedule_match(f) }, { res, mode => distilled.json_body<DescribeScheduleResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2872,6 +2930,7 @@ pub fn describe_sdi_source(req: DescribeSdiSourceRequest) -> DescribeSdiSourceRe
     distilled.push_label(mut target, "SdiSourceId", req.sdi_source_id)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "MediaLive.DescribeSdiSource", method: "MediaLive/DescribeSdiSource", system: "aws-api", attributes: [("url.template", .Str("/prod/sdiSources/{SdiSourceId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("SdiSourceId", distilled.to_value(req.sdi_source_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_sdi_source_match(f) }, { res, mode => distilled.json_body<DescribeSdiSourceResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2920,6 +2979,7 @@ pub fn describe_thumbnails(req: DescribeThumbnailsRequest) -> DescribeThumbnails
     distilled.push_query(mut target, "thumbnailType", req.thumbnail_type)
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "MediaLive.DescribeThumbnails", method: "MediaLive/DescribeThumbnails", system: "aws-api", attributes: [("url.template", .Str("/prod/channels/{ChannelId}/thumbnails"))] })
+    if distilled.Telemetry.verbose() { op.tell([("ChannelId", distilled.to_value(req.channel_id)), ("pipelineId", distilled.to_value(req.pipeline_id)), ("thumbnailType", distilled.to_value(req.thumbnail_type))], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_thumbnails_match(f) }, { res, mode => distilled.json_body<DescribeThumbnailsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2960,6 +3020,7 @@ pub fn get_cloud_watch_alarm_template(req: GetCloudWatchAlarmTemplateRequest) ->
     distilled.push_label(mut target, "Identifier", req.identifier)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "MediaLive.GetCloudWatchAlarmTemplate", method: "MediaLive/GetCloudWatchAlarmTemplate", system: "aws-api", attributes: [("url.template", .Str("/prod/cloudwatch-alarm-templates/{Identifier}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("Identifier", distilled.to_value(req.identifier))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_cloud_watch_alarm_template_match(f) }, { res, mode => distilled.json_body<GetCloudWatchAlarmTemplateResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2997,6 +3058,7 @@ pub fn get_cloud_watch_alarm_template_group(req: GetCloudWatchAlarmTemplateGroup
     distilled.push_label(mut target, "Identifier", req.identifier)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "MediaLive.GetCloudWatchAlarmTemplateGroup", method: "MediaLive/GetCloudWatchAlarmTemplateGroup", system: "aws-api", attributes: [("url.template", .Str("/prod/cloudwatch-alarm-template-groups/{Identifier}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("Identifier", distilled.to_value(req.identifier))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_cloud_watch_alarm_template_group_match(f) }, { res, mode => distilled.json_body<GetCloudWatchAlarmTemplateGroupResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3034,6 +3096,7 @@ pub fn get_event_bridge_rule_template(req: GetEventBridgeRuleTemplateRequest) ->
     distilled.push_label(mut target, "Identifier", req.identifier)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "MediaLive.GetEventBridgeRuleTemplate", method: "MediaLive/GetEventBridgeRuleTemplate", system: "aws-api", attributes: [("url.template", .Str("/prod/eventbridge-rule-templates/{Identifier}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("Identifier", distilled.to_value(req.identifier))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_event_bridge_rule_template_match(f) }, { res, mode => distilled.json_body<GetEventBridgeRuleTemplateResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3071,6 +3134,7 @@ pub fn get_event_bridge_rule_template_group(req: GetEventBridgeRuleTemplateGroup
     distilled.push_label(mut target, "Identifier", req.identifier)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "MediaLive.GetEventBridgeRuleTemplateGroup", method: "MediaLive/GetEventBridgeRuleTemplateGroup", system: "aws-api", attributes: [("url.template", .Str("/prod/eventbridge-rule-template-groups/{Identifier}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("Identifier", distilled.to_value(req.identifier))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_event_bridge_rule_template_group_match(f) }, { res, mode => distilled.json_body<GetEventBridgeRuleTemplateGroupResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3108,6 +3172,7 @@ pub fn get_signal_map(req: GetSignalMapRequest) -> GetSignalMapResponse
     distilled.push_label(mut target, "Identifier", req.identifier)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "MediaLive.GetSignalMap", method: "MediaLive/GetSignalMap", system: "aws-api", attributes: [("url.template", .Str("/prod/signal-maps/{Identifier}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("Identifier", distilled.to_value(req.identifier))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_signal_map_match(f) }, { res, mode => distilled.json_body<GetSignalMapResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3159,6 +3224,7 @@ pub fn list_alerts(req: ListAlertsRequest) -> ListAlertsResponse
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "MediaLive.ListAlerts", method: "MediaLive/ListAlerts", system: "aws-api", attributes: [("url.template", .Str("/prod/channels/{ChannelId}/alerts"))] })
+    if distilled.Telemetry.verbose() { op.tell([("ChannelId", distilled.to_value(req.channel_id)), ("maxResults", distilled.told(req.max_results)), ("nextToken", distilled.told(req.next_token)), ("stateFilter", distilled.told(req.state_filter))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_alerts_match(f) }, { res, mode => distilled.json_body<ListAlertsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3241,6 +3307,7 @@ pub fn list_channel_placement_groups(req: ListChannelPlacementGroupsRequest) -> 
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "MediaLive.ListChannelPlacementGroups", method: "MediaLive/ListChannelPlacementGroups", system: "aws-api", attributes: [("url.template", .Str("/prod/clusters/{ClusterId}/channelplacementgroups"))] })
+    if distilled.Telemetry.verbose() { op.tell([("ClusterId", distilled.to_value(req.cluster_id)), ("maxResults", distilled.told(req.max_results)), ("nextToken", distilled.told(req.next_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_channel_placement_groups_match(f) }, { res, mode => distilled.json_body<ListChannelPlacementGroupsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3320,6 +3387,7 @@ pub fn list_channels(req: ListChannelsRequest) -> ListChannelsResponse
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "MediaLive.ListChannels", method: "MediaLive/ListChannels", system: "aws-api", attributes: [("url.template", .Str("/prod/channels"))] })
+    if distilled.Telemetry.verbose() { op.tell([("maxResults", distilled.told(req.max_results)), ("nextToken", distilled.told(req.next_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_channels_match(f) }, { res, mode => distilled.json_body<ListChannelsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3403,6 +3471,7 @@ pub fn list_cloud_watch_alarm_template_groups(req: ListCloudWatchAlarmTemplateGr
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "MediaLive.ListCloudWatchAlarmTemplateGroups", method: "MediaLive/ListCloudWatchAlarmTemplateGroups", system: "aws-api", attributes: [("url.template", .Str("/prod/cloudwatch-alarm-template-groups"))] })
+    if distilled.Telemetry.verbose() { op.tell([("maxResults", distilled.told(req.max_results)), ("nextToken", distilled.told(req.next_token)), ("scope", distilled.told(req.r#scope)), ("signalMapIdentifier", distilled.told(req.signal_map_identifier))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_cloud_watch_alarm_template_groups_match(f) }, { res, mode => distilled.json_body<ListCloudWatchAlarmTemplateGroupsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3488,6 +3557,7 @@ pub fn list_cloud_watch_alarm_templates(req: ListCloudWatchAlarmTemplatesRequest
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "MediaLive.ListCloudWatchAlarmTemplates", method: "MediaLive/ListCloudWatchAlarmTemplates", system: "aws-api", attributes: [("url.template", .Str("/prod/cloudwatch-alarm-templates"))] })
+    if distilled.Telemetry.verbose() { op.tell([("groupIdentifier", distilled.told(req.group_identifier)), ("maxResults", distilled.told(req.max_results)), ("nextToken", distilled.told(req.next_token)), ("scope", distilled.told(req.r#scope)), ("signalMapIdentifier", distilled.told(req.signal_map_identifier))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_cloud_watch_alarm_templates_match(f) }, { res, mode => distilled.json_body<ListCloudWatchAlarmTemplatesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3573,6 +3643,7 @@ pub fn list_cluster_alerts(req: ListClusterAlertsRequest) -> ListClusterAlertsRe
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "MediaLive.ListClusterAlerts", method: "MediaLive/ListClusterAlerts", system: "aws-api", attributes: [("url.template", .Str("/prod/clusters/{ClusterId}/alerts"))] })
+    if distilled.Telemetry.verbose() { op.tell([("ClusterId", distilled.to_value(req.cluster_id)), ("maxResults", distilled.told(req.max_results)), ("nextToken", distilled.told(req.next_token)), ("stateFilter", distilled.told(req.state_filter))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_cluster_alerts_match(f) }, { res, mode => distilled.json_body<ListClusterAlertsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3653,6 +3724,7 @@ pub fn list_clusters(req: ListClustersRequest) -> ListClustersResponse
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "MediaLive.ListClusters", method: "MediaLive/ListClusters", system: "aws-api", attributes: [("url.template", .Str("/prod/clusters"))] })
+    if distilled.Telemetry.verbose() { op.tell([("maxResults", distilled.told(req.max_results)), ("nextToken", distilled.told(req.next_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_clusters_match(f) }, { res, mode => distilled.json_body<ListClustersResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3733,6 +3805,7 @@ pub fn list_event_bridge_rule_template_groups(req: ListEventBridgeRuleTemplateGr
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "MediaLive.ListEventBridgeRuleTemplateGroups", method: "MediaLive/ListEventBridgeRuleTemplateGroups", system: "aws-api", attributes: [("url.template", .Str("/prod/eventbridge-rule-template-groups"))] })
+    if distilled.Telemetry.verbose() { op.tell([("maxResults", distilled.told(req.max_results)), ("nextToken", distilled.told(req.next_token)), ("signalMapIdentifier", distilled.told(req.signal_map_identifier))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_event_bridge_rule_template_groups_match(f) }, { res, mode => distilled.json_body<ListEventBridgeRuleTemplateGroupsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3815,6 +3888,7 @@ pub fn list_event_bridge_rule_templates(req: ListEventBridgeRuleTemplatesRequest
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "MediaLive.ListEventBridgeRuleTemplates", method: "MediaLive/ListEventBridgeRuleTemplates", system: "aws-api", attributes: [("url.template", .Str("/prod/eventbridge-rule-templates"))] })
+    if distilled.Telemetry.verbose() { op.tell([("groupIdentifier", distilled.told(req.group_identifier)), ("maxResults", distilled.told(req.max_results)), ("nextToken", distilled.told(req.next_token)), ("signalMapIdentifier", distilled.told(req.signal_map_identifier))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_event_bridge_rule_templates_match(f) }, { res, mode => distilled.json_body<ListEventBridgeRuleTemplatesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3893,6 +3967,7 @@ pub fn list_input_devices(req: ListInputDevicesRequest) -> ListInputDevicesRespo
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "MediaLive.ListInputDevices", method: "MediaLive/ListInputDevices", system: "aws-api", attributes: [("url.template", .Str("/prod/inputDevices"))] })
+    if distilled.Telemetry.verbose() { op.tell([("maxResults", distilled.told(req.max_results)), ("nextToken", distilled.told(req.next_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_input_devices_match(f) }, { res, mode => distilled.json_body<ListInputDevicesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3977,6 +4052,7 @@ pub fn list_input_device_transfers(req: ListInputDeviceTransfersRequest) -> List
     distilled.push_query(mut target, "transferType", req.transfer_type)
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "MediaLive.ListInputDeviceTransfers", method: "MediaLive/ListInputDeviceTransfers", system: "aws-api", attributes: [("url.template", .Str("/prod/inputDeviceTransfers"))] })
+    if distilled.Telemetry.verbose() { op.tell([("maxResults", distilled.told(req.max_results)), ("nextToken", distilled.told(req.next_token)), ("transferType", distilled.to_value(req.transfer_type))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_input_device_transfers_match(f) }, { res, mode => distilled.json_body<ListInputDeviceTransfersResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4057,6 +4133,7 @@ pub fn list_inputs(req: ListInputsRequest) -> ListInputsResponse
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "MediaLive.ListInputs", method: "MediaLive/ListInputs", system: "aws-api", attributes: [("url.template", .Str("/prod/inputs"))] })
+    if distilled.Telemetry.verbose() { op.tell([("maxResults", distilled.told(req.max_results)), ("nextToken", distilled.told(req.next_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_inputs_match(f) }, { res, mode => distilled.json_body<ListInputsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4136,6 +4213,7 @@ pub fn list_input_security_groups(req: ListInputSecurityGroupsRequest) -> ListIn
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "MediaLive.ListInputSecurityGroups", method: "MediaLive/ListInputSecurityGroups", system: "aws-api", attributes: [("url.template", .Str("/prod/inputSecurityGroups"))] })
+    if distilled.Telemetry.verbose() { op.tell([("maxResults", distilled.told(req.max_results)), ("nextToken", distilled.told(req.next_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_input_security_groups_match(f) }, { res, mode => distilled.json_body<ListInputSecurityGroupsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4222,6 +4300,7 @@ pub fn list_multiplex_alerts(req: ListMultiplexAlertsRequest) -> ListMultiplexAl
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "MediaLive.ListMultiplexAlerts", method: "MediaLive/ListMultiplexAlerts", system: "aws-api", attributes: [("url.template", .Str("/prod/multiplexes/{MultiplexId}/alerts"))] })
+    if distilled.Telemetry.verbose() { op.tell([("maxResults", distilled.told(req.max_results)), ("MultiplexId", distilled.to_value(req.multiplex_id)), ("nextToken", distilled.told(req.next_token)), ("stateFilter", distilled.told(req.state_filter))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_multiplex_alerts_match(f) }, { res, mode => distilled.json_body<ListMultiplexAlertsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4302,6 +4381,7 @@ pub fn list_multiplexes(req: ListMultiplexesRequest) -> ListMultiplexesResponse
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "MediaLive.ListMultiplexes", method: "MediaLive/ListMultiplexes", system: "aws-api", attributes: [("url.template", .Str("/prod/multiplexes"))] })
+    if distilled.Telemetry.verbose() { op.tell([("maxResults", distilled.told(req.max_results)), ("nextToken", distilled.told(req.next_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_multiplexes_match(f) }, { res, mode => distilled.json_body<ListMultiplexesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4385,6 +4465,7 @@ pub fn list_multiplex_programs(req: ListMultiplexProgramsRequest) -> ListMultipl
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "MediaLive.ListMultiplexPrograms", method: "MediaLive/ListMultiplexPrograms", system: "aws-api", attributes: [("url.template", .Str("/prod/multiplexes/{MultiplexId}/programs"))] })
+    if distilled.Telemetry.verbose() { op.tell([("maxResults", distilled.told(req.max_results)), ("MultiplexId", distilled.to_value(req.multiplex_id)), ("nextToken", distilled.told(req.next_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_multiplex_programs_match(f) }, { res, mode => distilled.json_body<ListMultiplexProgramsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4465,6 +4546,7 @@ pub fn list_networks(req: ListNetworksRequest) -> ListNetworksResponse
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "MediaLive.ListNetworks", method: "MediaLive/ListNetworks", system: "aws-api", attributes: [("url.template", .Str("/prod/networks"))] })
+    if distilled.Telemetry.verbose() { op.tell([("maxResults", distilled.told(req.max_results)), ("nextToken", distilled.told(req.next_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_networks_match(f) }, { res, mode => distilled.json_body<ListNetworksResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4546,6 +4628,7 @@ pub fn list_nodes(req: ListNodesRequest) -> ListNodesResponse
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "MediaLive.ListNodes", method: "MediaLive/ListNodes", system: "aws-api", attributes: [("url.template", .Str("/prod/clusters/{ClusterId}/nodes"))] })
+    if distilled.Telemetry.verbose() { op.tell([("ClusterId", distilled.to_value(req.cluster_id)), ("maxResults", distilled.told(req.max_results)), ("nextToken", distilled.told(req.next_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_nodes_match(f) }, { res, mode => distilled.json_body<ListNodesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4655,6 +4738,7 @@ pub fn list_offerings(req: ListOfferingsRequest) -> ListOfferingsResponse
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "MediaLive.ListOfferings", method: "MediaLive/ListOfferings", system: "aws-api", attributes: [("url.template", .Str("/prod/offerings"))] })
+    if distilled.Telemetry.verbose() { op.tell([("channelClass", distilled.told(req.channel_class)), ("channelConfiguration", distilled.told(req.channel_configuration)), ("codec", distilled.told(req.codec)), ("duration", distilled.told(req.duration)), ("maxResults", distilled.told(req.max_results)), ("maximumBitrate", distilled.told(req.maximum_bitrate)), ("maximumFramerate", distilled.told(req.maximum_framerate)), ("nextToken", distilled.told(req.next_token)), ("resolution", distilled.told(req.resolution)), ("resourceType", distilled.told(req.resource_type)), ("specialFeature", distilled.told(req.special_feature)), ("videoQuality", distilled.told(req.video_quality))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_offerings_match(f) }, { res, mode => distilled.json_body<ListOfferingsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4758,6 +4842,7 @@ pub fn list_reservations(req: ListReservationsRequest) -> ListReservationsRespon
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "MediaLive.ListReservations", method: "MediaLive/ListReservations", system: "aws-api", attributes: [("url.template", .Str("/prod/reservations"))] })
+    if distilled.Telemetry.verbose() { op.tell([("channelClass", distilled.told(req.channel_class)), ("codec", distilled.told(req.codec)), ("maxResults", distilled.told(req.max_results)), ("maximumBitrate", distilled.told(req.maximum_bitrate)), ("maximumFramerate", distilled.told(req.maximum_framerate)), ("nextToken", distilled.told(req.next_token)), ("resolution", distilled.told(req.resolution)), ("resourceType", distilled.told(req.resource_type)), ("specialFeature", distilled.told(req.special_feature)), ("videoQuality", distilled.told(req.video_quality))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_reservations_match(f) }, { res, mode => distilled.json_body<ListReservationsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4837,6 +4922,7 @@ pub fn list_sdi_sources(req: ListSdiSourcesRequest) -> ListSdiSourcesResponse
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "MediaLive.ListSdiSources", method: "MediaLive/ListSdiSources", system: "aws-api", attributes: [("url.template", .Str("/prod/sdiSources"))] })
+    if distilled.Telemetry.verbose() { op.tell([("maxResults", distilled.told(req.max_results)), ("nextToken", distilled.told(req.next_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_sdi_sources_match(f) }, { res, mode => distilled.json_body<ListSdiSourcesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4920,6 +5006,7 @@ pub fn list_signal_maps(req: ListSignalMapsRequest) -> ListSignalMapsResponse
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "MediaLive.ListSignalMaps", method: "MediaLive/ListSignalMaps", system: "aws-api", attributes: [("url.template", .Str("/prod/signal-maps"))] })
+    if distilled.Telemetry.verbose() { op.tell([("cloudWatchAlarmTemplateGroupIdentifier", distilled.told(req.cloud_watch_alarm_template_group_identifier)), ("eventBridgeRuleTemplateGroupIdentifier", distilled.told(req.event_bridge_rule_template_group_identifier)), ("maxResults", distilled.told(req.max_results)), ("nextToken", distilled.told(req.next_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_signal_maps_match(f) }, { res, mode => distilled.json_body<ListSignalMapsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4989,6 +5076,7 @@ pub fn list_tags_for_resource(req: ListTagsForResourceRequest) -> ListTagsForRes
     distilled.push_label(mut target, "ResourceArn", req.resource_arn)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "MediaLive.ListTagsForResource", method: "MediaLive/ListTagsForResource", system: "aws-api", attributes: [("url.template", .Str("/prod/tags/{ResourceArn}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("ResourceArn", distilled.to_value(req.resource_arn))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_tags_for_resource_match(f) }, { res, mode => distilled.json_body<ListTagsForResourceResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -5030,6 +5118,7 @@ pub fn list_versions(req: ListVersionsRequest) -> ListVersionsResponse
     let target: str = "/prod/versions"
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "MediaLive.ListVersions", method: "MediaLive/ListVersions", system: "aws-api", attributes: [("url.template", .Str("/prod/versions"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_versions_match(f) }, { res, mode => distilled.json_body<ListVersionsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -5089,6 +5178,7 @@ pub fn purchase_offering(req: PurchaseOfferingRequest) -> PurchaseOfferingRespon
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "MediaLive.PurchaseOffering", method: "MediaLive/PurchaseOffering", system: "aws-api", attributes: [("url.template", .Str("/prod/offerings/{OfferingId}/purchase"))] })
+    if distilled.Telemetry.verbose() { op.tell([("OfferingId", distilled.to_value(req.offering_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => purchase_offering_match(f) }, { res, mode => distilled.json_body<PurchaseOfferingResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -5144,6 +5234,7 @@ pub fn reboot_input_device(req: RebootInputDeviceRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "MediaLive.RebootInputDevice", method: "MediaLive/RebootInputDevice", system: "aws-api", attributes: [("url.template", .Str("/prod/inputDevices/{InputDeviceId}/reboot"))] })
+    if distilled.Telemetry.verbose() { op.tell([("InputDeviceId", distilled.to_value(req.input_device_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => reboot_input_device_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -5193,6 +5284,7 @@ pub fn reject_input_device_transfer(req: RejectInputDeviceTransferRequest) -> ()
     target.push("/reject")
     let call = distilled.Call { method: http.Method.Post, target, accept: "" }
     let op = described(distilled.Operation { name: "MediaLive.RejectInputDeviceTransfer", method: "MediaLive/RejectInputDeviceTransfer", system: "aws-api", attributes: [("url.template", .Str("/prod/inputDevices/{InputDeviceId}/reject"))] })
+    if distilled.Telemetry.verbose() { op.tell([("InputDeviceId", distilled.to_value(req.input_device_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => reject_input_device_transfer_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -5247,6 +5339,7 @@ pub fn restart_channel_pipelines(req: RestartChannelPipelinesRequest) -> Restart
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "MediaLive.RestartChannelPipelines", method: "MediaLive/RestartChannelPipelines", system: "aws-api", attributes: [("url.template", .Str("/prod/channels/{ChannelId}/restartChannelPipelines"))] })
+    if distilled.Telemetry.verbose() { op.tell([("ChannelId", distilled.to_value(req.channel_id))], [], ["staticKeyValue"], []) }
     match move distilled.execute(op, to, call, { f => restart_channel_pipelines_match(f) }, { res, mode => distilled.json_body<RestartChannelPipelinesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -5294,6 +5387,7 @@ pub fn start_channel(req: StartChannelRequest) -> StartChannelResponse
     target.push("/start")
     let call = distilled.Call { method: http.Method.Post, target, accept: "" }
     let op = described(distilled.Operation { name: "MediaLive.StartChannel", method: "MediaLive/StartChannel", system: "aws-api", attributes: [("url.template", .Str("/prod/channels/{ChannelId}/start"))] })
+    if distilled.Telemetry.verbose() { op.tell([("ChannelId", distilled.to_value(req.channel_id))], [], ["staticKeyValue"], []) }
     match move distilled.execute(op, to, call, { f => start_channel_match(f) }, { res, mode => distilled.json_body<StartChannelResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -5337,6 +5431,7 @@ pub fn start_delete_monitor_deployment(req: StartDeleteMonitorDeploymentRequest)
     target.push("/monitor-deployment")
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "MediaLive.StartDeleteMonitorDeployment", method: "MediaLive/StartDeleteMonitorDeployment", system: "aws-api", attributes: [("url.template", .Str("/prod/signal-maps/{Identifier}/monitor-deployment"))] })
+    if distilled.Telemetry.verbose() { op.tell([("Identifier", distilled.to_value(req.identifier))], [], [], []) }
     match move distilled.execute(op, to, call, { f => start_delete_monitor_deployment_match(f) }, { res, mode => distilled.json_body<StartDeleteMonitorDeploymentResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -5384,6 +5479,7 @@ pub fn start_input_device(req: StartInputDeviceRequest) -> ()
     target.push("/start")
     let call = distilled.Call { method: http.Method.Post, target, accept: "" }
     let op = described(distilled.Operation { name: "MediaLive.StartInputDevice", method: "MediaLive/StartInputDevice", system: "aws-api", attributes: [("url.template", .Str("/prod/inputDevices/{InputDeviceId}/start"))] })
+    if distilled.Telemetry.verbose() { op.tell([("InputDeviceId", distilled.to_value(req.input_device_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => start_input_device_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -5437,6 +5533,7 @@ pub fn start_input_device_maintenance_window(req: StartInputDeviceMaintenanceWin
     target.push("/startInputDeviceMaintenanceWindow")
     let call = distilled.Call { method: http.Method.Post, target, accept: "" }
     let op = described(distilled.Operation { name: "MediaLive.StartInputDeviceMaintenanceWindow", method: "MediaLive/StartInputDeviceMaintenanceWindow", system: "aws-api", attributes: [("url.template", .Str("/prod/inputDevices/{InputDeviceId}/startInputDeviceMaintenanceWindow"))] })
+    if distilled.Telemetry.verbose() { op.tell([("InputDeviceId", distilled.to_value(req.input_device_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => start_input_device_maintenance_window_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -5486,6 +5583,7 @@ pub fn start_monitor_deployment(req: StartMonitorDeploymentRequest) -> StartMoni
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "MediaLive.StartMonitorDeployment", method: "MediaLive/StartMonitorDeployment", system: "aws-api", attributes: [("url.template", .Str("/prod/signal-maps/{Identifier}/monitor-deployment"))] })
+    if distilled.Telemetry.verbose() { op.tell([("Identifier", distilled.to_value(req.identifier))], [], [], []) }
     match move distilled.execute(op, to, call, { f => start_monitor_deployment_match(f) }, { res, mode => distilled.json_body<StartMonitorDeploymentResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -5532,6 +5630,7 @@ pub fn start_multiplex(req: StartMultiplexRequest) -> StartMultiplexResponse
     target.push("/start")
     let call = distilled.Call { method: http.Method.Post, target, accept: "" }
     let op = described(distilled.Operation { name: "MediaLive.StartMultiplex", method: "MediaLive/StartMultiplex", system: "aws-api", attributes: [("url.template", .Str("/prod/multiplexes/{MultiplexId}/start"))] })
+    if distilled.Telemetry.verbose() { op.tell([("MultiplexId", distilled.to_value(req.multiplex_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => start_multiplex_match(f) }, { res, mode => distilled.json_body<StartMultiplexResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -5586,6 +5685,7 @@ pub fn start_update_signal_map(req: StartUpdateSignalMapRequest) -> StartUpdateS
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "MediaLive.StartUpdateSignalMap", method: "MediaLive/StartUpdateSignalMap", system: "aws-api", attributes: [("url.template", .Str("/prod/signal-maps/{Identifier}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("Identifier", distilled.to_value(req.identifier))], [], [], []) }
     match move distilled.execute(op, to, call, { f => start_update_signal_map_match(f) }, { res, mode => distilled.json_body<StartUpdateSignalMapResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -5631,6 +5731,7 @@ pub fn stop_channel(req: StopChannelRequest) -> StopChannelResponse
     target.push("/stop")
     let call = distilled.Call { method: http.Method.Post, target, accept: "" }
     let op = described(distilled.Operation { name: "MediaLive.StopChannel", method: "MediaLive/StopChannel", system: "aws-api", attributes: [("url.template", .Str("/prod/channels/{ChannelId}/stop"))] })
+    if distilled.Telemetry.verbose() { op.tell([("ChannelId", distilled.to_value(req.channel_id))], [], ["staticKeyValue"], []) }
     match move distilled.execute(op, to, call, { f => stop_channel_match(f) }, { res, mode => distilled.json_body<StopChannelResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -5680,6 +5781,7 @@ pub fn stop_input_device(req: StopInputDeviceRequest) -> ()
     target.push("/stop")
     let call = distilled.Call { method: http.Method.Post, target, accept: "" }
     let op = described(distilled.Operation { name: "MediaLive.StopInputDevice", method: "MediaLive/StopInputDevice", system: "aws-api", attributes: [("url.template", .Str("/prod/inputDevices/{InputDeviceId}/stop"))] })
+    if distilled.Telemetry.verbose() { op.tell([("InputDeviceId", distilled.to_value(req.input_device_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => stop_input_device_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -5727,6 +5829,7 @@ pub fn stop_multiplex(req: StopMultiplexRequest) -> StopMultiplexResponse
     target.push("/stop")
     let call = distilled.Call { method: http.Method.Post, target, accept: "" }
     let op = described(distilled.Operation { name: "MediaLive.StopMultiplex", method: "MediaLive/StopMultiplex", system: "aws-api", attributes: [("url.template", .Str("/prod/multiplexes/{MultiplexId}/stop"))] })
+    if distilled.Telemetry.verbose() { op.tell([("MultiplexId", distilled.to_value(req.multiplex_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => stop_multiplex_match(f) }, { res, mode => distilled.json_body<StopMultiplexResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -5785,6 +5888,7 @@ pub fn transfer_input_device(req: TransferInputDeviceRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "MediaLive.TransferInputDevice", method: "MediaLive/TransferInputDevice", system: "aws-api", attributes: [("url.template", .Str("/prod/inputDevices/{InputDeviceId}/transfer"))] })
+    if distilled.Telemetry.verbose() { op.tell([("InputDeviceId", distilled.to_value(req.input_device_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => transfer_input_device_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -5835,6 +5939,7 @@ pub fn update_account_configuration(req: UpdateAccountConfigurationRequest) -> U
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "MediaLive.UpdateAccountConfiguration", method: "MediaLive/UpdateAccountConfiguration", system: "aws-api", attributes: [("url.template", .Str("/prod/accountConfiguration"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_account_configuration_match(f) }, { res, mode => distilled.json_body<UpdateAccountConfigurationResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -5900,6 +6005,7 @@ pub fn update_channel(req: UpdateChannelRequest) -> UpdateChannelResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "MediaLive.UpdateChannel", method: "MediaLive/UpdateChannel", system: "aws-api", attributes: [("url.template", .Str("/prod/channels/{ChannelId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("ChannelId", distilled.to_value(req.channel_id))], ["staticKeyValue"], ["staticKeyValue"], []) }
     match move distilled.execute(op, to, call, { f => update_channel_match(f) }, { res, mode => distilled.json_body<UpdateChannelResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -5955,6 +6061,7 @@ pub fn update_channel_class(req: UpdateChannelClassRequest) -> UpdateChannelClas
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "MediaLive.UpdateChannelClass", method: "MediaLive/UpdateChannelClass", system: "aws-api", attributes: [("url.template", .Str("/prod/channels/{ChannelId}/channelClass"))] })
+    if distilled.Telemetry.verbose() { op.tell([("ChannelId", distilled.to_value(req.channel_id))], [], ["staticKeyValue"], []) }
     match move distilled.execute(op, to, call, { f => update_channel_class_match(f) }, { res, mode => distilled.json_body<UpdateChannelClassResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -6011,6 +6118,7 @@ pub fn update_channel_placement_group(req: UpdateChannelPlacementGroupRequest) -
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "MediaLive.UpdateChannelPlacementGroup", method: "MediaLive/UpdateChannelPlacementGroup", system: "aws-api", attributes: [("url.template", .Str("/prod/clusters/{ClusterId}/channelplacementgroups/{ChannelPlacementGroupId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("ChannelPlacementGroupId", distilled.to_value(req.channel_placement_group_id)), ("ClusterId", distilled.to_value(req.cluster_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_channel_placement_group_match(f) }, { res, mode => distilled.json_body<UpdateChannelPlacementGroupResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -6070,6 +6178,7 @@ pub fn update_cloud_watch_alarm_template(req: UpdateCloudWatchAlarmTemplateReque
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "MediaLive.UpdateCloudWatchAlarmTemplate", method: "MediaLive/UpdateCloudWatchAlarmTemplate", system: "aws-api", attributes: [("url.template", .Str("/prod/cloudwatch-alarm-templates/{Identifier}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("Identifier", distilled.to_value(req.identifier))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_cloud_watch_alarm_template_match(f) }, { res, mode => distilled.json_body<UpdateCloudWatchAlarmTemplateResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -6116,6 +6225,7 @@ pub fn update_cloud_watch_alarm_template_group(req: UpdateCloudWatchAlarmTemplat
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "MediaLive.UpdateCloudWatchAlarmTemplateGroup", method: "MediaLive/UpdateCloudWatchAlarmTemplateGroup", system: "aws-api", attributes: [("url.template", .Str("/prod/cloudwatch-alarm-template-groups/{Identifier}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("Identifier", distilled.to_value(req.identifier))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_cloud_watch_alarm_template_group_match(f) }, { res, mode => distilled.json_body<UpdateCloudWatchAlarmTemplateGroupResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -6165,6 +6275,7 @@ pub fn update_cluster(req: UpdateClusterRequest) -> UpdateClusterResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "MediaLive.UpdateCluster", method: "MediaLive/UpdateCluster", system: "aws-api", attributes: [("url.template", .Str("/prod/clusters/{ClusterId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("ClusterId", distilled.to_value(req.cluster_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_cluster_match(f) }, { res, mode => distilled.json_body<UpdateClusterResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -6216,6 +6327,7 @@ pub fn update_event_bridge_rule_template(req: UpdateEventBridgeRuleTemplateReque
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "MediaLive.UpdateEventBridgeRuleTemplate", method: "MediaLive/UpdateEventBridgeRuleTemplate", system: "aws-api", attributes: [("url.template", .Str("/prod/eventbridge-rule-templates/{Identifier}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("Identifier", distilled.to_value(req.identifier))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_event_bridge_rule_template_match(f) }, { res, mode => distilled.json_body<UpdateEventBridgeRuleTemplateResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -6262,6 +6374,7 @@ pub fn update_event_bridge_rule_template_group(req: UpdateEventBridgeRuleTemplat
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "MediaLive.UpdateEventBridgeRuleTemplateGroup", method: "MediaLive/UpdateEventBridgeRuleTemplateGroup", system: "aws-api", attributes: [("url.template", .Str("/prod/eventbridge-rule-template-groups/{Identifier}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("Identifier", distilled.to_value(req.identifier))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_event_bridge_rule_template_group_match(f) }, { res, mode => distilled.json_body<UpdateEventBridgeRuleTemplateGroupResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -6321,6 +6434,7 @@ pub fn update_input(req: UpdateInputRequest) -> UpdateInputResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "MediaLive.UpdateInput", method: "MediaLive/UpdateInput", system: "aws-api", attributes: [("url.template", .Str("/prod/inputs/{InputId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("InputId", distilled.to_value(req.input_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_input_match(f) }, { res, mode => distilled.json_body<UpdateInputResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -6375,6 +6489,7 @@ pub fn update_input_device(req: UpdateInputDeviceRequest) -> UpdateInputDeviceRe
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "MediaLive.UpdateInputDevice", method: "MediaLive/UpdateInputDevice", system: "aws-api", attributes: [("url.template", .Str("/prod/inputDevices/{InputDeviceId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("InputDeviceId", distilled.to_value(req.input_device_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_input_device_match(f) }, { res, mode => distilled.json_body<UpdateInputDeviceResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -6426,6 +6541,7 @@ pub fn update_input_security_group(req: UpdateInputSecurityGroupRequest) -> Upda
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "MediaLive.UpdateInputSecurityGroup", method: "MediaLive/UpdateInputSecurityGroup", system: "aws-api", attributes: [("url.template", .Str("/prod/inputSecurityGroups/{InputSecurityGroupId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("InputSecurityGroupId", distilled.to_value(req.input_security_group_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_input_security_group_match(f) }, { res, mode => distilled.json_body<UpdateInputSecurityGroupResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -6479,6 +6595,7 @@ pub fn update_multiplex(req: UpdateMultiplexRequest) -> UpdateMultiplexResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "MediaLive.UpdateMultiplex", method: "MediaLive/UpdateMultiplex", system: "aws-api", attributes: [("url.template", .Str("/prod/multiplexes/{MultiplexId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("MultiplexId", distilled.to_value(req.multiplex_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_multiplex_match(f) }, { res, mode => distilled.json_body<UpdateMultiplexResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -6533,6 +6650,7 @@ pub fn update_multiplex_program(req: UpdateMultiplexProgramRequest) -> UpdateMul
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "MediaLive.UpdateMultiplexProgram", method: "MediaLive/UpdateMultiplexProgram", system: "aws-api", attributes: [("url.template", .Str("/prod/multiplexes/{MultiplexId}/programs/{ProgramName}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("MultiplexId", distilled.to_value(req.multiplex_id)), ("ProgramName", distilled.to_value(req.program_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_multiplex_program_match(f) }, { res, mode => distilled.json_body<UpdateMultiplexProgramResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -6585,6 +6703,7 @@ pub fn update_network(req: UpdateNetworkRequest) -> UpdateNetworkResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "MediaLive.UpdateNetwork", method: "MediaLive/UpdateNetwork", system: "aws-api", attributes: [("url.template", .Str("/prod/networks/{NetworkId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("NetworkId", distilled.to_value(req.network_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_network_match(f) }, { res, mode => distilled.json_body<UpdateNetworkResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -6638,6 +6757,7 @@ pub fn update_node(req: UpdateNodeRequest) -> UpdateNodeResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "MediaLive.UpdateNode", method: "MediaLive/UpdateNode", system: "aws-api", attributes: [("url.template", .Str("/prod/clusters/{ClusterId}/nodes/{NodeId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("ClusterId", distilled.to_value(req.cluster_id)), ("NodeId", distilled.to_value(req.node_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_node_match(f) }, { res, mode => distilled.json_body<UpdateNodeResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -6692,6 +6812,7 @@ pub fn update_node_state(req: UpdateNodeStateRequest) -> UpdateNodeStateResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "MediaLive.UpdateNodeState", method: "MediaLive/UpdateNodeState", system: "aws-api", attributes: [("url.template", .Str("/prod/clusters/{ClusterId}/nodes/{NodeId}/state"))] })
+    if distilled.Telemetry.verbose() { op.tell([("ClusterId", distilled.to_value(req.cluster_id)), ("NodeId", distilled.to_value(req.node_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_node_state_match(f) }, { res, mode => distilled.json_body<UpdateNodeStateResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -6745,6 +6866,7 @@ pub fn update_reservation(req: UpdateReservationRequest) -> UpdateReservationRes
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "MediaLive.UpdateReservation", method: "MediaLive/UpdateReservation", system: "aws-api", attributes: [("url.template", .Str("/prod/reservations/{ReservationId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("ReservationId", distilled.to_value(req.reservation_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_reservation_match(f) }, { res, mode => distilled.json_body<UpdateReservationResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -6797,6 +6919,7 @@ pub fn update_sdi_source(req: UpdateSdiSourceRequest) -> UpdateSdiSourceResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "MediaLive.UpdateSdiSource", method: "MediaLive/UpdateSdiSource", system: "aws-api", attributes: [("url.template", .Str("/prod/sdiSources/{SdiSourceId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("SdiSourceId", distilled.to_value(req.sdi_source_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_sdi_source_match(f) }, { res, mode => distilled.json_body<UpdateSdiSourceResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

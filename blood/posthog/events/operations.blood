@@ -31,6 +31,7 @@ pub fn get_event(req: GetEventRequest) -> Map<str, std.json.Value>
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "PostHog.GetEvent", method: "Events/GetEvent", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/events/{id}/")), ("posthog.project_id", .Str(req.project_id.clone())), ("posthog.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("id", distilled.to_value(req.id)), ("format", distilled.told(req.format)), ("include_person", distilled.told(req.include_person))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_event_match(f) }, { res, mode => distilled.json_body<Map<str, std.json.Value>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -72,6 +73,7 @@ pub fn get_events_value(req: GetEventsValueRequest) -> EventPropertyValuesRespon
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "PostHog.GetEventsValue", method: "Events/GetEventsValue", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/events/values/")), ("posthog.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("event_name", distilled.told(req.event_name)), ("format", distilled.told(req.format)), ("is_column", distilled.told(req.is_column)), ("key", distilled.to_value(req.key)), ("value", distilled.told(req.value))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_events_value_match(f) }, { res, mode => distilled.json_body<EventPropertyValuesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -139,6 +141,7 @@ pub fn list_events(req: ListEventsRequest) -> PaginatedClickhouseEventList
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "PostHog.ListEvents", method: "Events/ListEvents", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/events/")), ("posthog.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("after", distilled.told(req.after)), ("before", distilled.told(req.before)), ("distinct_id", distilled.told(req.distinct_id)), ("event", distilled.told(req.event)), ("format", distilled.told(req.format)), ("include_person", distilled.told(req.include_person)), ("limit", distilled.told(req.limit)), ("offset", distilled.told(req.offset)), ("person_id", distilled.told(req.person_id)), ("properties", distilled.told(req.properties)), ("select", distilled.told(req.select)), ("where", distilled.told(req.r#where))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_events_match(f) }, { res, mode => distilled.json_body<PaginatedClickhouseEventList>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

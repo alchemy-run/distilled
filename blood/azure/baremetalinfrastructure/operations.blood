@@ -29,6 +29,7 @@ pub fn create_azure_bare_metal_storage_instance(req: CreateAzureBareMetalStorage
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Baremetalinfrastructure.CreateAzureBareMetalStorageInstance", method: "Baremetalinfrastructure/CreateAzureBareMetalStorageInstance", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.BareMetalInfrastructure/bareMetalStorageInstances/{azureBareMetalStorageInstanceName}")), ("azure.resource_provider.namespace", .Str("Microsoft.BareMetalInfrastructure")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.azure_bare_metal_storage_instance_name", .Str(req.azure_bare_metal_storage_instance_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("azureBareMetalStorageInstanceName", distilled.to_value(req.azure_bare_metal_storage_instance_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<CreateAzureBareMetalStorageInstanceResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -49,6 +50,7 @@ pub fn delete_azure_bare_metal_storage_instance(req: DeleteAzureBareMetalStorage
     distilled.push_query(mut target, "api-version", "2023-04-06")
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Baremetalinfrastructure.DeleteAzureBareMetalStorageInstance", method: "Baremetalinfrastructure/DeleteAzureBareMetalStorageInstance", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.BareMetalInfrastructure/bareMetalStorageInstances/{azureBareMetalStorageInstanceName}")), ("azure.resource_provider.namespace", .Str("Microsoft.BareMetalInfrastructure")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.azure_bare_metal_storage_instance_name", .Str(req.azure_bare_metal_storage_instance_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("azureBareMetalStorageInstanceName", distilled.to_value(req.azure_bare_metal_storage_instance_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -70,6 +72,7 @@ pub fn get_azure_bare_metal_instance(req: GetAzureBareMetalInstanceRequest) -> G
     distilled.push_query(mut target, "api-version", "2023-04-06")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Baremetalinfrastructure.GetAzureBareMetalInstance", method: "Baremetalinfrastructure/GetAzureBareMetalInstance", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.BareMetalInfrastructure/bareMetalInstances/{azureBareMetalInstanceName}")), ("azure.resource_provider.namespace", .Str("Microsoft.BareMetalInfrastructure")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.azure_bare_metal_instance_name", .Str(req.azure_bare_metal_instance_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("azureBareMetalInstanceName", distilled.to_value(req.azure_bare_metal_instance_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<GetAzureBareMetalInstanceResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -91,6 +94,7 @@ pub fn get_azure_bare_metal_storage_instance(req: GetAzureBareMetalStorageInstan
     distilled.push_query(mut target, "api-version", "2023-04-06")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Baremetalinfrastructure.GetAzureBareMetalStorageInstance", method: "Baremetalinfrastructure/GetAzureBareMetalStorageInstance", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.BareMetalInfrastructure/bareMetalStorageInstances/{azureBareMetalStorageInstanceName}")), ("azure.resource_provider.namespace", .Str("Microsoft.BareMetalInfrastructure")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.azure_bare_metal_storage_instance_name", .Str(req.azure_bare_metal_storage_instance_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("azureBareMetalStorageInstanceName", distilled.to_value(req.azure_bare_metal_storage_instance_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<GetAzureBareMetalStorageInstanceResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -113,6 +117,7 @@ pub fn list_azure_bare_metal_instance_by_resource_group(req: ListAzureBareMetalI
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2023-04-06")? }
     let op = described(distilled.Operation { name: "Baremetalinfrastructure.ListAzureBareMetalInstanceByResourceGroup", method: "Baremetalinfrastructure/ListAzureBareMetalInstanceByResourceGroup", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.BareMetalInfrastructure/bareMetalInstances")), ("azure.resource_provider.namespace", .Str("Microsoft.BareMetalInfrastructure")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<AzureBareMetalInstancesListResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -167,6 +172,7 @@ pub fn list_azure_bare_metal_instance_by_subscription(req: ListAzureBareMetalIns
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2023-04-06")? }
     let op = described(distilled.Operation { name: "Baremetalinfrastructure.ListAzureBareMetalInstanceBySubscription", method: "Baremetalinfrastructure/ListAzureBareMetalInstanceBySubscription", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/providers/Microsoft.BareMetalInfrastructure/bareMetalInstances")), ("azure.resource_provider.namespace", .Str("Microsoft.BareMetalInfrastructure")), ("azure.subscription_id", .Str(req.subscription_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<AzureBareMetalInstancesListResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -223,6 +229,7 @@ pub fn list_azure_bare_metal_storage_instance_by_resource_group(req: ListAzureBa
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2023-04-06")? }
     let op = described(distilled.Operation { name: "Baremetalinfrastructure.ListAzureBareMetalStorageInstanceByResourceGroup", method: "Baremetalinfrastructure/ListAzureBareMetalStorageInstanceByResourceGroup", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.BareMetalInfrastructure/bareMetalStorageInstances")), ("azure.resource_provider.namespace", .Str("Microsoft.BareMetalInfrastructure")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<AzureBareMetalStorageInstancesListResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -277,6 +284,7 @@ pub fn list_azure_bare_metal_storage_instance_by_subscription(req: ListAzureBare
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2023-04-06")? }
     let op = described(distilled.Operation { name: "Baremetalinfrastructure.ListAzureBareMetalStorageInstanceBySubscription", method: "Baremetalinfrastructure/ListAzureBareMetalStorageInstanceBySubscription", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/providers/Microsoft.BareMetalInfrastructure/bareMetalStorageInstances")), ("azure.resource_provider.namespace", .Str("Microsoft.BareMetalInfrastructure")), ("azure.subscription_id", .Str(req.subscription_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<AzureBareMetalStorageInstancesListResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -326,6 +334,7 @@ pub fn list_operations(req: ListOperationsRequest) -> OperationList
     distilled.push_query(mut target, "api-version", "2023-04-06")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Baremetalinfrastructure.ListOperations", method: "Baremetalinfrastructure/ListOperations", system: "azure-api", attributes: [("url.template", .Str("/providers/Microsoft.BareMetalInfrastructure/operations")), ("azure.resource_provider.namespace", .Str("Microsoft.BareMetalInfrastructure"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<OperationList>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -353,6 +362,7 @@ pub fn update_azure_bare_metal_instance(req: UpdateAzureBareMetalInstanceRequest
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Baremetalinfrastructure.UpdateAzureBareMetalInstance", method: "Baremetalinfrastructure/UpdateAzureBareMetalInstance", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.BareMetalInfrastructure/bareMetalInstances/{azureBareMetalInstanceName}")), ("azure.resource_provider.namespace", .Str("Microsoft.BareMetalInfrastructure")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.azure_bare_metal_instance_name", .Str(req.azure_bare_metal_instance_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("azureBareMetalInstanceName", distilled.to_value(req.azure_bare_metal_instance_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<UpdateAzureBareMetalInstanceResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -380,6 +390,7 @@ pub fn update_azure_bare_metal_storage_instance(req: UpdateAzureBareMetalStorage
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Baremetalinfrastructure.UpdateAzureBareMetalStorageInstance", method: "Baremetalinfrastructure/UpdateAzureBareMetalStorageInstance", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.BareMetalInfrastructure/bareMetalStorageInstances/{azureBareMetalStorageInstanceName}")), ("azure.resource_provider.namespace", .Str("Microsoft.BareMetalInfrastructure")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.azure_bare_metal_storage_instance_name", .Str(req.azure_bare_metal_storage_instance_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("azureBareMetalStorageInstanceName", distilled.to_value(req.azure_bare_metal_storage_instance_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<UpdateAzureBareMetalStorageInstanceResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)

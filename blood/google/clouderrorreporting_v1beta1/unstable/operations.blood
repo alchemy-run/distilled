@@ -28,6 +28,7 @@ pub fn delete_events_projects(req: DeleteEventsProjectsRequest) -> ()
     }
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Clouderrorreporting.DeleteEventsProjects", method: "clouderrorreporting/DeleteEventsProjects", system: "gcp-api", attributes: [("gcp.client.service", .Str("clouderrorreporting")), ("url.template", .Str("v1beta1/{+projectName}/events")), ("gcp.project_name", .Str(req.project_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("projectName", distilled.to_value(req.project_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_events_projects_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -61,6 +62,7 @@ pub fn delete_events_projects_locations(req: DeleteEventsProjectsLocationsReques
     }
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Clouderrorreporting.DeleteEventsProjectsLocations", method: "clouderrorreporting/DeleteEventsProjectsLocations", system: "gcp-api", attributes: [("gcp.client.service", .Str("clouderrorreporting")), ("url.template", .Str("v1beta1/{+projectName}/events")), ("gcp.project_name", .Str(req.project_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("projectName", distilled.to_value(req.project_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_events_projects_locations_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -91,6 +93,7 @@ pub fn get_projects_groups(req: GetProjectsGroupsRequest) -> ErrorGroup
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Clouderrorreporting.GetProjectsGroups", method: "clouderrorreporting/GetProjectsGroups", system: "gcp-api", attributes: [("gcp.client.service", .Str("clouderrorreporting")), ("url.template", .Str("v1beta1/{+groupName}")), ("gcp.group_name", .Str(req.group_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("groupName", distilled.to_value(req.group_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_projects_groups_match(f) }, { res, mode => distilled.json_body<ErrorGroup>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -119,6 +122,7 @@ pub fn get_projects_locations_groups(req: GetProjectsLocationsGroupsRequest) -> 
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Clouderrorreporting.GetProjectsLocationsGroups", method: "clouderrorreporting/GetProjectsLocationsGroups", system: "gcp-api", attributes: [("gcp.client.service", .Str("clouderrorreporting")), ("url.template", .Str("v1beta1/{+groupName}")), ("gcp.group_name", .Str(req.group_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("groupName", distilled.to_value(req.group_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_projects_locations_groups_match(f) }, { res, mode => distilled.json_body<ErrorGroup>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -169,6 +173,7 @@ pub fn list_projects_events(req: ListProjectsEventsRequest) -> ListEventsRespons
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Clouderrorreporting.ListProjectsEvents", method: "clouderrorreporting/ListProjectsEvents", system: "gcp-api", attributes: [("gcp.client.service", .Str("clouderrorreporting")), ("url.template", .Str("v1beta1/{+projectName}/events")), ("gcp.project_name", .Str(req.project_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("pageSize", distilled.told(req.page_size)), ("serviceFilter.resourceType", distilled.told(req.service_filter_resource_type)), ("serviceFilter.service", distilled.told(req.service_filter_service)), ("pageToken", distilled.told(req.page_token)), ("timeRange.period", distilled.told(req.time_range_period)), ("projectName", distilled.to_value(req.project_name)), ("serviceFilter.version", distilled.told(req.service_filter_version)), ("groupId", distilled.told(req.group_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_projects_events_match(f) }, { res, mode => distilled.json_body<ListEventsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -247,6 +252,7 @@ pub fn list_projects_group_stats(req: ListProjectsGroupStatsRequest) -> ListGrou
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Clouderrorreporting.ListProjectsGroupStats", method: "clouderrorreporting/ListProjectsGroupStats", system: "gcp-api", attributes: [("gcp.client.service", .Str("clouderrorreporting")), ("url.template", .Str("v1beta1/{+projectName}/groupStats")), ("gcp.project_name", .Str(req.project_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("timedCountDuration", distilled.told(req.timed_count_duration)), ("order", distilled.told(req.order)), ("alignmentTime", distilled.told(req.alignment_time)), ("projectName", distilled.to_value(req.project_name)), ("serviceFilter.version", distilled.told(req.service_filter_version)), ("serviceFilter.service", distilled.told(req.service_filter_service)), ("pageToken", distilled.told(req.page_token)), ("pageSize", distilled.told(req.page_size)), ("groupId", distilled.told(req.group_id)), ("serviceFilter.resourceType", distilled.told(req.service_filter_resource_type)), ("alignment", distilled.told(req.alignment)), ("timeRange.period", distilled.told(req.time_range_period))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_projects_group_stats_match(f) }, { res, mode => distilled.json_body<ListGroupStatsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -313,6 +319,7 @@ pub fn list_projects_locations_events(req: ListProjectsLocationsEventsRequest) -
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Clouderrorreporting.ListProjectsLocationsEvents", method: "clouderrorreporting/ListProjectsLocationsEvents", system: "gcp-api", attributes: [("gcp.client.service", .Str("clouderrorreporting")), ("url.template", .Str("v1beta1/{+projectName}/events")), ("gcp.project_name", .Str(req.project_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("serviceFilter.service", distilled.told(req.service_filter_service)), ("pageToken", distilled.told(req.page_token)), ("projectName", distilled.to_value(req.project_name)), ("groupId", distilled.told(req.group_id)), ("timeRange.period", distilled.told(req.time_range_period)), ("pageSize", distilled.told(req.page_size)), ("serviceFilter.resourceType", distilled.told(req.service_filter_resource_type)), ("serviceFilter.version", distilled.told(req.service_filter_version))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_projects_locations_events_match(f) }, { res, mode => distilled.json_body<ListEventsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -391,6 +398,7 @@ pub fn list_projects_locations_group_stats(req: ListProjectsLocationsGroupStatsR
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Clouderrorreporting.ListProjectsLocationsGroupStats", method: "clouderrorreporting/ListProjectsLocationsGroupStats", system: "gcp-api", attributes: [("gcp.client.service", .Str("clouderrorreporting")), ("url.template", .Str("v1beta1/{+projectName}/groupStats")), ("gcp.project_name", .Str(req.project_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("groupId", distilled.told(req.group_id)), ("timeRange.period", distilled.told(req.time_range_period)), ("alignment", distilled.told(req.alignment)), ("serviceFilter.resourceType", distilled.told(req.service_filter_resource_type)), ("serviceFilter.version", distilled.told(req.service_filter_version)), ("pageToken", distilled.told(req.page_token)), ("alignmentTime", distilled.told(req.alignment_time)), ("serviceFilter.service", distilled.told(req.service_filter_service)), ("projectName", distilled.to_value(req.project_name)), ("timedCountDuration", distilled.told(req.timed_count_duration)), ("order", distilled.told(req.order)), ("pageSize", distilled.told(req.page_size))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_projects_locations_group_stats_match(f) }, { res, mode => distilled.json_body<ListGroupStatsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -456,6 +464,7 @@ pub fn report_projects_events(req: ReportProjectsEventsRequest) -> ()
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Clouderrorreporting.ReportProjectsEvents", method: "clouderrorreporting/ReportProjectsEvents", system: "gcp-api", attributes: [("gcp.client.service", .Str("clouderrorreporting")), ("url.template", .Str("v1beta1/{+projectName}/events:report")), ("gcp.project_name", .Str(req.project_name.clone()))], retry: distilled.RetryOverride { max_attempts: .Some(1) } })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("projectName", distilled.to_value(req.project_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => report_projects_events_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -496,6 +505,7 @@ pub fn update_projects_groups(req: UpdateProjectsGroupsRequest) -> ErrorGroup
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Clouderrorreporting.UpdateProjectsGroups", method: "clouderrorreporting/UpdateProjectsGroups", system: "gcp-api", attributes: [("gcp.client.service", .Str("clouderrorreporting")), ("url.template", .Str("v1beta1/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_projects_groups_match(f) }, { res, mode => distilled.json_body<ErrorGroup>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -536,6 +546,7 @@ pub fn update_projects_locations_groups(req: UpdateProjectsLocationsGroupsReques
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Clouderrorreporting.UpdateProjectsLocationsGroups", method: "clouderrorreporting/UpdateProjectsLocationsGroups", system: "gcp-api", attributes: [("gcp.client.service", .Str("clouderrorreporting")), ("url.template", .Str("v1beta1/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_projects_locations_groups_match(f) }, { res, mode => distilled.json_body<ErrorGroup>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

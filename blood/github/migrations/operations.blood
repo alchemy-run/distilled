@@ -24,6 +24,7 @@ pub fn delete_archive_for_authenticated_user(req: DeleteArchiveForAuthenticatedU
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/user/migrations/{migration_id}/archive"))]
     distilled.set_fact(mut facts, "github.migration_id", .Int(req.migration_id))
     let op = described(distilled.Operation { name: "GitHub.DeleteArchiveForAuthenticatedUser", method: "Migrations/DeleteArchiveForAuthenticatedUser", system: "github-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("migration_id", distilled.to_value(req.migration_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => github.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail github.api_error(found.id, failure)
@@ -45,6 +46,7 @@ pub fn delete_archive_for_org(req: DeleteArchiveForOrgRequest) -> ()
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/orgs/{org}/migrations/{migration_id}/archive")), ("github.org", .Str(req.org.clone()))]
     distilled.set_fact(mut facts, "github.migration_id", .Int(req.migration_id))
     let op = described(distilled.Operation { name: "GitHub.DeleteArchiveForOrg", method: "Migrations/DeleteArchiveForOrg", system: "github-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("org", distilled.to_value(req.org)), ("migration_id", distilled.to_value(req.migration_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => github.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail github.api_error(found.id, failure)
@@ -65,6 +67,7 @@ pub fn download_archive_for_org(req: DownloadArchiveForOrgRequest) -> ()
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/orgs/{org}/migrations/{migration_id}/archive")), ("github.org", .Str(req.org.clone()))]
     distilled.set_fact(mut facts, "github.migration_id", .Int(req.migration_id))
     let op = described(distilled.Operation { name: "GitHub.DownloadArchiveForOrg", method: "Migrations/DownloadArchiveForOrg", system: "github-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("org", distilled.to_value(req.org)), ("migration_id", distilled.to_value(req.migration_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => github.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail github.api_error(found.id, failure)
@@ -90,6 +93,7 @@ pub fn get_archive_for_authenticated_user(req: GetArchiveForAuthenticatedUserReq
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/user/migrations/{migration_id}/archive"))]
     distilled.set_fact(mut facts, "github.migration_id", .Int(req.migration_id))
     let op = described(distilled.Operation { name: "GitHub.GetArchiveForAuthenticatedUser", method: "Migrations/GetArchiveForAuthenticatedUser", system: "github-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("migration_id", distilled.to_value(req.migration_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => github.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail github.api_error(found.id, failure)
@@ -115,6 +119,7 @@ pub fn get_status_for_authenticated_user(req: GetStatusForAuthenticatedUserReque
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/user/migrations/{migration_id}"))]
     distilled.set_fact(mut facts, "github.migration_id", .Int(req.migration_id))
     let op = described(distilled.Operation { name: "GitHub.GetStatusForAuthenticatedUser", method: "Migrations/GetStatusForAuthenticatedUser", system: "github-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("migration_id", distilled.to_value(req.migration_id)), ("exclude", distilled.told(req.exclude))], [], ["temp_clone_token"], []) }
     match move distilled.execute(op, to, call, { f => github.api_match(f) }, { res, mode => distilled.json_body<Migration>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail github.api_error(found.id, failure)
@@ -140,6 +145,7 @@ pub fn get_status_for_org(req: GetStatusForOrgRequest) -> Migration
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/orgs/{org}/migrations/{migration_id}")), ("github.org", .Str(req.org.clone()))]
     distilled.set_fact(mut facts, "github.migration_id", .Int(req.migration_id))
     let op = described(distilled.Operation { name: "GitHub.GetStatusForOrg", method: "Migrations/GetStatusForOrg", system: "github-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("org", distilled.to_value(req.org)), ("migration_id", distilled.to_value(req.migration_id)), ("exclude", distilled.told(req.exclude))], [], ["temp_clone_token"], []) }
     match move distilled.execute(op, to, call, { f => github.api_match(f) }, { res, mode => distilled.json_body<Migration>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail github.api_error(found.id, failure)
@@ -164,6 +170,7 @@ priv fn list_for_authenticated_user_linked(req: ListForAuthenticatedUserRequest)
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "GitHub.ListForAuthenticatedUser", method: "Migrations/ListForAuthenticatedUser", system: "github-api", attributes: [("url.template", .Str("/user/migrations"))] })
+    if distilled.Telemetry.verbose() { op.tell([("per_page", distilled.told(req.per_page)), ("page", distilled.told(req.page))], [], ["temp_clone_token"], []) }
     match move distilled.execute(op, to, call, { f => github.api_match(f) }, { res, mode => list_for_authenticated_user_link(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail github.api_error(found.id, failure)
@@ -234,6 +241,7 @@ priv fn list_for_org_linked(req: ListForOrgRequest) -> (Vec<Migration>, Option<s
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "GitHub.ListForOrg", method: "Migrations/ListForOrg", system: "github-api", attributes: [("url.template", .Str("/orgs/{org}/migrations")), ("github.org", .Str(req.org.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("org", distilled.to_value(req.org)), ("per_page", distilled.told(req.per_page)), ("page", distilled.told(req.page)), ("exclude", distilled.told(req.exclude))], [], ["temp_clone_token"], []) }
     match move distilled.execute(op, to, call, { f => github.api_match(f) }, { res, mode => list_for_org_link(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail github.api_error(found.id, failure)
@@ -305,6 +313,7 @@ priv fn list_repos_for_authenticated_user_linked(req: ListReposForAuthenticatedU
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/user/migrations/{migration_id}/repositories"))]
     distilled.set_fact(mut facts, "github.migration_id", .Int(req.migration_id))
     let op = described(distilled.Operation { name: "GitHub.ListReposForAuthenticatedUser", method: "Migrations/ListReposForAuthenticatedUser", system: "github-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("migration_id", distilled.to_value(req.migration_id)), ("per_page", distilled.told(req.per_page)), ("page", distilled.told(req.page))], [], ["temp_clone_token"], []) }
     match move distilled.execute(op, to, call, { f => github.api_match(f) }, { res, mode => list_repos_for_authenticated_user_link(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail github.api_error(found.id, failure)
@@ -376,6 +385,7 @@ priv fn list_repos_for_org_linked(req: ListReposForOrgRequest) -> (Vec<MinimalRe
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/orgs/{org}/migrations/{migration_id}/repositories")), ("github.org", .Str(req.org.clone()))]
     distilled.set_fact(mut facts, "github.migration_id", .Int(req.migration_id))
     let op = described(distilled.Operation { name: "GitHub.ListReposForOrg", method: "Migrations/ListReposForOrg", system: "github-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("org", distilled.to_value(req.org)), ("migration_id", distilled.to_value(req.migration_id)), ("per_page", distilled.told(req.per_page)), ("page", distilled.told(req.page))], [], ["temp_clone_token"], []) }
     match move distilled.execute(op, to, call, { f => github.api_match(f) }, { res, mode => list_repos_for_org_link(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail github.api_error(found.id, failure)
@@ -446,6 +456,7 @@ pub fn start_for_authenticated_user(req: StartForAuthenticatedUserRequest) -> Mi
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "GitHub.StartForAuthenticatedUser", method: "Migrations/StartForAuthenticatedUser", system: "github-api", attributes: [("url.template", .Str("/user/migrations"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], ["temp_clone_token"], []) }
     match move distilled.execute(op, to, call, { f => github.api_match(f) }, { res, mode => distilled.json_body<Migration>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail github.api_error(found.id, failure)
@@ -476,6 +487,7 @@ pub fn start_for_org(req: StartForOrgRequest) -> Migration
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "GitHub.StartForOrg", method: "Migrations/StartForOrg", system: "github-api", attributes: [("url.template", .Str("/orgs/{org}/migrations")), ("github.org", .Str(req.org.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("org", distilled.to_value(req.org))], [], ["temp_clone_token"], []) }
     match move distilled.execute(op, to, call, { f => github.api_match(f) }, { res, mode => distilled.json_body<Migration>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail github.api_error(found.id, failure)
@@ -500,6 +512,7 @@ pub fn unlock_repo_for_authenticated_user(req: UnlockRepoForAuthenticatedUserReq
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/user/migrations/{migration_id}/repos/{repo_name}/lock")), ("github.repo_name", .Str(req.repo_name.clone()))]
     distilled.set_fact(mut facts, "github.migration_id", .Int(req.migration_id))
     let op = described(distilled.Operation { name: "GitHub.UnlockRepoForAuthenticatedUser", method: "Migrations/UnlockRepoForAuthenticatedUser", system: "github-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("migration_id", distilled.to_value(req.migration_id)), ("repo_name", distilled.to_value(req.repo_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => github.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail github.api_error(found.id, failure)
@@ -525,6 +538,7 @@ pub fn unlock_repo_for_org(req: UnlockRepoForOrgRequest) -> ()
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/orgs/{org}/migrations/{migration_id}/repos/{repo_name}/lock")), ("github.org", .Str(req.org.clone())), ("github.repo_name", .Str(req.repo_name.clone()))]
     distilled.set_fact(mut facts, "github.migration_id", .Int(req.migration_id))
     let op = described(distilled.Operation { name: "GitHub.UnlockRepoForOrg", method: "Migrations/UnlockRepoForOrg", system: "github-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("org", distilled.to_value(req.org)), ("migration_id", distilled.to_value(req.migration_id)), ("repo_name", distilled.to_value(req.repo_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => github.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail github.api_error(found.id, failure)

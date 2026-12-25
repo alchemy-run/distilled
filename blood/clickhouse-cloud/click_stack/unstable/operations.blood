@@ -33,6 +33,7 @@ pub fn click_stack_create_app(req: ClickStackCreateAppRequest) -> ClickStackApp
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "ClickhouseCloud.ClickStackCreateApp", method: "ClickStack/ClickStackCreateApp", system: "clickhouse-cloud-api", attributes: [("url.template", .Str("/v1/organizations/{organizationId}/services/{serviceId}/clickstack/apps")), ("clickhouse_cloud.organization_id", .Str(req.organization_id.clone())), ("clickhouse_cloud.service_id", .Str(req.service_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("organizationId", distilled.to_value(req.organization_id)), ("serviceId", distilled.to_value(req.service_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => clickhouse_cloud.api_match(f) }, { res, mode => distilled.json_body<ClickStackApp>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail clickhouse_cloud.api_error(found.id, failure)
@@ -54,6 +55,7 @@ pub fn click_stack_delete_app(req: ClickStackDeleteAppRequest) -> ClickStackDele
     distilled.push_label(mut target, "clickStackAppId", req.click_stack_app_id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "ClickhouseCloud.ClickStackDeleteApp", method: "ClickStack/ClickStackDeleteApp", system: "clickhouse-cloud-api", attributes: [("url.template", .Str("/v1/organizations/{organizationId}/services/{serviceId}/clickstack/apps/{clickStackAppId}")), ("clickhouse_cloud.organization_id", .Str(req.organization_id.clone())), ("clickhouse_cloud.service_id", .Str(req.service_id.clone())), ("clickhouse_cloud.click_stack_app_id", .Str(req.click_stack_app_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("organizationId", distilled.to_value(req.organization_id)), ("serviceId", distilled.to_value(req.service_id)), ("clickStackAppId", distilled.to_value(req.click_stack_app_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => clickhouse_cloud.api_match(f) }, { res, mode => distilled.json_body<ClickStackDeleteAppResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail clickhouse_cloud.api_error(found.id, failure)
@@ -76,6 +78,7 @@ pub fn click_stack_get_app(req: ClickStackGetAppRequest) -> ClickStackApp
     distilled.push_label(mut target, "clickStackAppId", req.click_stack_app_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "ClickhouseCloud.ClickStackGetApp", method: "ClickStack/ClickStackGetApp", system: "clickhouse-cloud-api", attributes: [("url.template", .Str("/v1/organizations/{organizationId}/services/{serviceId}/clickstack/apps/{clickStackAppId}")), ("clickhouse_cloud.organization_id", .Str(req.organization_id.clone())), ("clickhouse_cloud.service_id", .Str(req.service_id.clone())), ("clickhouse_cloud.click_stack_app_id", .Str(req.click_stack_app_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("organizationId", distilled.to_value(req.organization_id)), ("serviceId", distilled.to_value(req.service_id)), ("clickStackAppId", distilled.to_value(req.click_stack_app_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => clickhouse_cloud.api_match(f) }, { res, mode => distilled.json_body<ClickStackApp>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail clickhouse_cloud.api_error(found.id, failure)
@@ -108,6 +111,7 @@ pub fn click_stack_list_apps(req: ClickStackListAppsRequest) -> Vec<ClickStackAp
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "ClickhouseCloud.ClickStackListApps", method: "ClickStack/ClickStackListApps", system: "clickhouse-cloud-api", attributes: [("url.template", .Str("/v1/organizations/{organizationId}/services/{serviceId}/clickstack/apps")), ("clickhouse_cloud.organization_id", .Str(req.organization_id.clone())), ("clickhouse_cloud.service_id", .Str(req.service_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("organizationId", distilled.to_value(req.organization_id)), ("serviceId", distilled.to_value(req.service_id)), ("limit", distilled.told(req.limit)), ("offset", distilled.told(req.offset)), ("tags", distilled.told(req.tags))], [], [], []) }
     match move distilled.execute(op, to, call, { f => clickhouse_cloud.api_match(f) }, { res, mode => distilled.json_body<Vec<ClickStackAppListItem>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail clickhouse_cloud.api_error(found.id, failure)
@@ -136,6 +140,7 @@ pub fn click_stack_silence_alert(req: ClickStackSilenceAlertRequest) -> ClickSta
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "ClickhouseCloud.ClickStackSilenceAlert", method: "ClickStack/ClickStackSilenceAlert", system: "clickhouse-cloud-api", attributes: [("url.template", .Str("/v1/organizations/{organizationId}/services/{serviceId}/clickstack/alerts/{clickStackAlertId}/silenced")), ("clickhouse_cloud.organization_id", .Str(req.organization_id.clone())), ("clickhouse_cloud.service_id", .Str(req.service_id.clone())), ("clickhouse_cloud.click_stack_alert_id", .Str(req.click_stack_alert_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("organizationId", distilled.to_value(req.organization_id)), ("serviceId", distilled.to_value(req.service_id)), ("clickStackAlertId", distilled.to_value(req.click_stack_alert_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => clickhouse_cloud.api_match(f) }, { res, mode => distilled.json_body<ClickStackAlertResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail clickhouse_cloud.api_error(found.id, failure)
@@ -158,6 +163,7 @@ pub fn click_stack_unsilence_alert(req: ClickStackUnsilenceAlertRequest) -> Clic
     target.push("/silenced")
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "ClickhouseCloud.ClickStackUnsilenceAlert", method: "ClickStack/ClickStackUnsilenceAlert", system: "clickhouse-cloud-api", attributes: [("url.template", .Str("/v1/organizations/{organizationId}/services/{serviceId}/clickstack/alerts/{clickStackAlertId}/silenced")), ("clickhouse_cloud.organization_id", .Str(req.organization_id.clone())), ("clickhouse_cloud.service_id", .Str(req.service_id.clone())), ("clickhouse_cloud.click_stack_alert_id", .Str(req.click_stack_alert_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("organizationId", distilled.to_value(req.organization_id)), ("serviceId", distilled.to_value(req.service_id)), ("clickStackAlertId", distilled.to_value(req.click_stack_alert_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => clickhouse_cloud.api_match(f) }, { res, mode => distilled.json_body<ClickStackUnsilenceAlertResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail clickhouse_cloud.api_error(found.id, failure)
@@ -192,6 +198,7 @@ pub fn click_stack_update_app(req: ClickStackUpdateAppRequest) -> ClickStackApp
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "ClickhouseCloud.ClickStackUpdateApp", method: "ClickStack/ClickStackUpdateApp", system: "clickhouse-cloud-api", attributes: [("url.template", .Str("/v1/organizations/{organizationId}/services/{serviceId}/clickstack/apps/{clickStackAppId}")), ("clickhouse_cloud.organization_id", .Str(req.organization_id.clone())), ("clickhouse_cloud.service_id", .Str(req.service_id.clone())), ("clickhouse_cloud.click_stack_app_id", .Str(req.click_stack_app_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("organizationId", distilled.to_value(req.organization_id)), ("serviceId", distilled.to_value(req.service_id)), ("clickStackAppId", distilled.to_value(req.click_stack_app_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => clickhouse_cloud.api_match(f) }, { res, mode => distilled.json_body<ClickStackApp>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail clickhouse_cloud.api_error(found.id, failure)
@@ -223,6 +230,7 @@ pub fn click_stack_validate_app(req: ClickStackValidateAppRequest) -> ClickStack
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "ClickhouseCloud.ClickStackValidateApp", method: "ClickStack/ClickStackValidateApp", system: "clickhouse-cloud-api", attributes: [("url.template", .Str("/v1/organizations/{organizationId}/services/{serviceId}/clickstack/apps/validate")), ("clickhouse_cloud.organization_id", .Str(req.organization_id.clone())), ("clickhouse_cloud.service_id", .Str(req.service_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("organizationId", distilled.to_value(req.organization_id)), ("serviceId", distilled.to_value(req.service_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => clickhouse_cloud.api_match(f) }, { res, mode => distilled.json_body<ClickStackAppValidateResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail clickhouse_cloud.api_error(found.id, failure)
@@ -273,6 +281,7 @@ pub fn create_click_stack_alert(req: CreateClickStackAlertRequest) -> ClickStack
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "ClickhouseCloud.CreateClickStackAlert", method: "ClickStack/CreateClickStackAlert", system: "clickhouse-cloud-api", attributes: [("url.template", .Str("/v1/organizations/{organizationId}/services/{serviceId}/clickstack/alerts")), ("clickhouse_cloud.organization_id", .Str(req.organization_id.clone())), ("clickhouse_cloud.service_id", .Str(req.service_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("organizationId", distilled.to_value(req.organization_id)), ("serviceId", distilled.to_value(req.service_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_click_stack_alert_match(f) }, { res, mode => distilled.json_body<ClickStackAlertResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -314,6 +323,7 @@ pub fn create_click_stack_dashboard(req: CreateClickStackDashboardRequest) -> Cl
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "ClickhouseCloud.CreateClickStackDashboard", method: "ClickStack/CreateClickStackDashboard", system: "clickhouse-cloud-api", attributes: [("url.template", .Str("/v1/organizations/{organizationId}/services/{serviceId}/clickstack/dashboards")), ("clickhouse_cloud.organization_id", .Str(req.organization_id.clone())), ("clickhouse_cloud.service_id", .Str(req.service_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("organizationId", distilled.to_value(req.organization_id)), ("serviceId", distilled.to_value(req.service_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_click_stack_dashboard_match(f) }, { res, mode => distilled.json_body<ClickStackDashboardResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -350,6 +360,7 @@ pub fn create_click_stack_role(req: CreateClickStackRoleRequest) -> ClickStackRo
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "ClickhouseCloud.CreateClickStackRole", method: "ClickStack/CreateClickStackRole", system: "clickhouse-cloud-api", attributes: [("url.template", .Str("/v1/organizations/{organizationId}/services/{serviceId}/clickstack/roles")), ("clickhouse_cloud.organization_id", .Str(req.organization_id.clone())), ("clickhouse_cloud.service_id", .Str(req.service_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("organizationId", distilled.to_value(req.organization_id)), ("serviceId", distilled.to_value(req.service_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_click_stack_role_match(f) }, { res, mode => distilled.json_body<ClickStackRole>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -391,6 +402,7 @@ pub fn create_click_stack_saved_search(req: CreateClickStackSavedSearchRequest) 
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "ClickhouseCloud.CreateClickStackSavedSearch", method: "ClickStack/CreateClickStackSavedSearch", system: "clickhouse-cloud-api", attributes: [("url.template", .Str("/v1/organizations/{organizationId}/services/{serviceId}/clickstack/saved-searches")), ("clickhouse_cloud.organization_id", .Str(req.organization_id.clone())), ("clickhouse_cloud.service_id", .Str(req.service_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("organizationId", distilled.to_value(req.organization_id)), ("serviceId", distilled.to_value(req.service_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_click_stack_saved_search_match(f) }, { res, mode => distilled.json_body<ClickStackSavedSearch>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -427,6 +439,7 @@ pub fn create_click_stack_source(req: CreateClickStackSourceRequest) -> ClickSta
     let content = if data.len() == 0 { http.ClientBody.Json { data: "{}" } } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "ClickhouseCloud.CreateClickStackSource", method: "ClickStack/CreateClickStackSource", system: "clickhouse-cloud-api", attributes: [("url.template", .Str("/v1/organizations/{organizationId}/services/{serviceId}/clickstack/sources")), ("clickhouse_cloud.organization_id", .Str(req.organization_id.clone())), ("clickhouse_cloud.service_id", .Str(req.service_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("organizationId", distilled.to_value(req.organization_id)), ("serviceId", distilled.to_value(req.service_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_click_stack_source_match(f) }, { res, mode => distilled.json_body<ClickStackSource>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -468,6 +481,7 @@ pub fn create_click_stack_webhook(req: CreateClickStackWebhookRequest) -> ClickS
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "ClickhouseCloud.CreateClickStackWebhook", method: "ClickStack/CreateClickStackWebhook", system: "clickhouse-cloud-api", attributes: [("url.template", .Str("/v1/organizations/{organizationId}/services/{serviceId}/clickstack/webhooks")), ("clickhouse_cloud.organization_id", .Str(req.organization_id.clone())), ("clickhouse_cloud.service_id", .Str(req.service_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("organizationId", distilled.to_value(req.organization_id)), ("serviceId", distilled.to_value(req.service_id))], ["url"], ["url"], []) }
     match move distilled.execute(op, to, call, { f => create_click_stack_webhook_match(f) }, { res, mode => distilled.json_body<ClickStackWebhook>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -496,6 +510,7 @@ pub fn delete_click_stack_alert(req: DeleteClickStackAlertRequest) -> DeleteClic
     distilled.push_label(mut target, "clickStackAlertId", req.click_stack_alert_id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "ClickhouseCloud.DeleteClickStackAlert", method: "ClickStack/DeleteClickStackAlert", system: "clickhouse-cloud-api", attributes: [("url.template", .Str("/v1/organizations/{organizationId}/services/{serviceId}/clickstack/alerts/{clickStackAlertId}")), ("clickhouse_cloud.organization_id", .Str(req.organization_id.clone())), ("clickhouse_cloud.service_id", .Str(req.service_id.clone())), ("clickhouse_cloud.click_stack_alert_id", .Str(req.click_stack_alert_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("organizationId", distilled.to_value(req.organization_id)), ("serviceId", distilled.to_value(req.service_id)), ("clickStackAlertId", distilled.to_value(req.click_stack_alert_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_click_stack_alert_match(f) }, { res, mode => distilled.json_body<DeleteClickStackAlertResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -524,6 +539,7 @@ pub fn delete_click_stack_dashboard(req: DeleteClickStackDashboardRequest) -> De
     distilled.push_label(mut target, "clickStackDashboardId", req.click_stack_dashboard_id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "ClickhouseCloud.DeleteClickStackDashboard", method: "ClickStack/DeleteClickStackDashboard", system: "clickhouse-cloud-api", attributes: [("url.template", .Str("/v1/organizations/{organizationId}/services/{serviceId}/clickstack/dashboards/{clickStackDashboardId}")), ("clickhouse_cloud.organization_id", .Str(req.organization_id.clone())), ("clickhouse_cloud.service_id", .Str(req.service_id.clone())), ("clickhouse_cloud.click_stack_dashboard_id", .Str(req.click_stack_dashboard_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("organizationId", distilled.to_value(req.organization_id)), ("serviceId", distilled.to_value(req.service_id)), ("clickStackDashboardId", distilled.to_value(req.click_stack_dashboard_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_click_stack_dashboard_match(f) }, { res, mode => distilled.json_body<DeleteClickStackDashboardResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -553,6 +569,7 @@ pub fn delete_click_stack_role(req: DeleteClickStackRoleRequest) -> DeleteClickS
     distilled.push_label(mut target, "clickStackRoleId", req.click_stack_role_id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "ClickhouseCloud.DeleteClickStackRole", method: "ClickStack/DeleteClickStackRole", system: "clickhouse-cloud-api", attributes: [("url.template", .Str("/v1/organizations/{organizationId}/services/{serviceId}/clickstack/roles/{clickStackRoleId}")), ("clickhouse_cloud.organization_id", .Str(req.organization_id.clone())), ("clickhouse_cloud.service_id", .Str(req.service_id.clone())), ("clickhouse_cloud.click_stack_role_id", .Str(req.click_stack_role_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("organizationId", distilled.to_value(req.organization_id)), ("serviceId", distilled.to_value(req.service_id)), ("clickStackRoleId", distilled.to_value(req.click_stack_role_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_click_stack_role_match(f) }, { res, mode => distilled.json_body<DeleteClickStackRoleResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -582,6 +599,7 @@ pub fn delete_click_stack_saved_search(req: DeleteClickStackSavedSearchRequest) 
     distilled.push_label(mut target, "clickStackSavedSearchId", req.click_stack_saved_search_id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "ClickhouseCloud.DeleteClickStackSavedSearch", method: "ClickStack/DeleteClickStackSavedSearch", system: "clickhouse-cloud-api", attributes: [("url.template", .Str("/v1/organizations/{organizationId}/services/{serviceId}/clickstack/saved-searches/{clickStackSavedSearchId}")), ("clickhouse_cloud.organization_id", .Str(req.organization_id.clone())), ("clickhouse_cloud.service_id", .Str(req.service_id.clone())), ("clickhouse_cloud.click_stack_saved_search_id", .Str(req.click_stack_saved_search_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("organizationId", distilled.to_value(req.organization_id)), ("serviceId", distilled.to_value(req.service_id)), ("clickStackSavedSearchId", distilled.to_value(req.click_stack_saved_search_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_click_stack_saved_search_match(f) }, { res, mode => distilled.json_body<DeleteClickStackSavedSearchResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -610,6 +628,7 @@ pub fn delete_click_stack_source(req: DeleteClickStackSourceRequest) -> DeleteCl
     distilled.push_label(mut target, "clickStackSourceId", req.click_stack_source_id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "ClickhouseCloud.DeleteClickStackSource", method: "ClickStack/DeleteClickStackSource", system: "clickhouse-cloud-api", attributes: [("url.template", .Str("/v1/organizations/{organizationId}/services/{serviceId}/clickstack/sources/{clickStackSourceId}")), ("clickhouse_cloud.organization_id", .Str(req.organization_id.clone())), ("clickhouse_cloud.service_id", .Str(req.service_id.clone())), ("clickhouse_cloud.click_stack_source_id", .Str(req.click_stack_source_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("organizationId", distilled.to_value(req.organization_id)), ("serviceId", distilled.to_value(req.service_id)), ("clickStackSourceId", distilled.to_value(req.click_stack_source_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_click_stack_source_match(f) }, { res, mode => distilled.json_body<DeleteClickStackSourceResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -641,6 +660,7 @@ pub fn delete_click_stack_webhook(req: DeleteClickStackWebhookRequest) -> Delete
     distilled.push_label(mut target, "clickStackWebhookId", req.click_stack_webhook_id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "ClickhouseCloud.DeleteClickStackWebhook", method: "ClickStack/DeleteClickStackWebhook", system: "clickhouse-cloud-api", attributes: [("url.template", .Str("/v1/organizations/{organizationId}/services/{serviceId}/clickstack/webhooks/{clickStackWebhookId}")), ("clickhouse_cloud.organization_id", .Str(req.organization_id.clone())), ("clickhouse_cloud.service_id", .Str(req.service_id.clone())), ("clickhouse_cloud.click_stack_webhook_id", .Str(req.click_stack_webhook_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("organizationId", distilled.to_value(req.organization_id)), ("serviceId", distilled.to_value(req.service_id)), ("clickStackWebhookId", distilled.to_value(req.click_stack_webhook_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_click_stack_webhook_match(f) }, { res, mode => distilled.json_body<DeleteClickStackWebhookResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -664,6 +684,7 @@ pub fn get_click_stack_alert(req: GetClickStackAlertRequest) -> ClickStackAlertR
     distilled.push_label(mut target, "clickStackAlertId", req.click_stack_alert_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "ClickhouseCloud.GetClickStackAlert", method: "ClickStack/GetClickStackAlert", system: "clickhouse-cloud-api", attributes: [("url.template", .Str("/v1/organizations/{organizationId}/services/{serviceId}/clickstack/alerts/{clickStackAlertId}")), ("clickhouse_cloud.organization_id", .Str(req.organization_id.clone())), ("clickhouse_cloud.service_id", .Str(req.service_id.clone())), ("clickhouse_cloud.click_stack_alert_id", .Str(req.click_stack_alert_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("organizationId", distilled.to_value(req.organization_id)), ("serviceId", distilled.to_value(req.service_id)), ("clickStackAlertId", distilled.to_value(req.click_stack_alert_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => clickhouse_cloud.api_match(f) }, { res, mode => distilled.json_body<ClickStackAlertResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail clickhouse_cloud.api_error(found.id, failure)
@@ -685,6 +706,7 @@ pub fn get_click_stack_dashboard(req: GetClickStackDashboardRequest) -> ClickSta
     distilled.push_label(mut target, "clickStackDashboardId", req.click_stack_dashboard_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "ClickhouseCloud.GetClickStackDashboard", method: "ClickStack/GetClickStackDashboard", system: "clickhouse-cloud-api", attributes: [("url.template", .Str("/v1/organizations/{organizationId}/services/{serviceId}/clickstack/dashboards/{clickStackDashboardId}")), ("clickhouse_cloud.organization_id", .Str(req.organization_id.clone())), ("clickhouse_cloud.service_id", .Str(req.service_id.clone())), ("clickhouse_cloud.click_stack_dashboard_id", .Str(req.click_stack_dashboard_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("organizationId", distilled.to_value(req.organization_id)), ("serviceId", distilled.to_value(req.service_id)), ("clickStackDashboardId", distilled.to_value(req.click_stack_dashboard_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => clickhouse_cloud.api_match(f) }, { res, mode => distilled.json_body<ClickStackDashboardResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail clickhouse_cloud.api_error(found.id, failure)
@@ -705,6 +727,7 @@ pub fn get_click_stack_role(req: GetClickStackRoleRequest) -> ClickStackRole
     distilled.push_label(mut target, "clickStackRoleId", req.click_stack_role_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "ClickhouseCloud.GetClickStackRole", method: "ClickStack/GetClickStackRole", system: "clickhouse-cloud-api", attributes: [("url.template", .Str("/v1/organizations/{organizationId}/services/{serviceId}/clickstack/roles/{clickStackRoleId}")), ("clickhouse_cloud.organization_id", .Str(req.organization_id.clone())), ("clickhouse_cloud.service_id", .Str(req.service_id.clone())), ("clickhouse_cloud.click_stack_role_id", .Str(req.click_stack_role_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("organizationId", distilled.to_value(req.organization_id)), ("serviceId", distilled.to_value(req.service_id)), ("clickStackRoleId", distilled.to_value(req.click_stack_role_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => clickhouse_cloud.api_match(f) }, { res, mode => distilled.json_body<ClickStackRole>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail clickhouse_cloud.api_error(found.id, failure)
@@ -726,6 +749,7 @@ pub fn get_click_stack_saved_search(req: GetClickStackSavedSearchRequest) -> Cli
     distilled.push_label(mut target, "clickStackSavedSearchId", req.click_stack_saved_search_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "ClickhouseCloud.GetClickStackSavedSearch", method: "ClickStack/GetClickStackSavedSearch", system: "clickhouse-cloud-api", attributes: [("url.template", .Str("/v1/organizations/{organizationId}/services/{serviceId}/clickstack/saved-searches/{clickStackSavedSearchId}")), ("clickhouse_cloud.organization_id", .Str(req.organization_id.clone())), ("clickhouse_cloud.service_id", .Str(req.service_id.clone())), ("clickhouse_cloud.click_stack_saved_search_id", .Str(req.click_stack_saved_search_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("organizationId", distilled.to_value(req.organization_id)), ("serviceId", distilled.to_value(req.service_id)), ("clickStackSavedSearchId", distilled.to_value(req.click_stack_saved_search_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => clickhouse_cloud.api_match(f) }, { res, mode => distilled.json_body<ClickStackSavedSearch>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail clickhouse_cloud.api_error(found.id, failure)
@@ -746,6 +770,7 @@ pub fn get_click_stack_source(req: GetClickStackSourceRequest) -> ClickStackSour
     distilled.push_label(mut target, "clickStackSourceId", req.click_stack_source_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "ClickhouseCloud.GetClickStackSource", method: "ClickStack/GetClickStackSource", system: "clickhouse-cloud-api", attributes: [("url.template", .Str("/v1/organizations/{organizationId}/services/{serviceId}/clickstack/sources/{clickStackSourceId}")), ("clickhouse_cloud.organization_id", .Str(req.organization_id.clone())), ("clickhouse_cloud.service_id", .Str(req.service_id.clone())), ("clickhouse_cloud.click_stack_source_id", .Str(req.click_stack_source_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("organizationId", distilled.to_value(req.organization_id)), ("serviceId", distilled.to_value(req.service_id)), ("clickStackSourceId", distilled.to_value(req.click_stack_source_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => clickhouse_cloud.api_match(f) }, { res, mode => distilled.json_body<ClickStackSource>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail clickhouse_cloud.api_error(found.id, failure)
@@ -791,6 +816,7 @@ pub fn list_click_stack_alerts(req: ListClickStackAlertsRequest) -> Vec<ClickSta
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "ClickhouseCloud.ListClickStackAlerts", method: "ClickStack/ListClickStackAlerts", system: "clickhouse-cloud-api", attributes: [("url.template", .Str("/v1/organizations/{organizationId}/services/{serviceId}/clickstack/alerts")), ("clickhouse_cloud.organization_id", .Str(req.organization_id.clone())), ("clickhouse_cloud.service_id", .Str(req.service_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("organizationId", distilled.to_value(req.organization_id)), ("serviceId", distilled.to_value(req.service_id)), ("limit", distilled.told(req.limit)), ("offset", distilled.told(req.offset)), ("tag", distilled.told(req.tag)), ("search", distilled.told(req.search)), ("source", distilled.told(req.source)), ("state", distilled.told(req.state))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_click_stack_alerts_match(f) }, { res, mode => distilled.json_body<Vec<ClickStackAlertResponse>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -819,6 +845,7 @@ pub fn list_click_stack_dashboards(req: ListClickStackDashboardsRequest) -> Vec<
     target.push("/clickstack/dashboards")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "ClickhouseCloud.ListClickStackDashboards", method: "ClickStack/ListClickStackDashboards", system: "clickhouse-cloud-api", attributes: [("url.template", .Str("/v1/organizations/{organizationId}/services/{serviceId}/clickstack/dashboards")), ("clickhouse_cloud.organization_id", .Str(req.organization_id.clone())), ("clickhouse_cloud.service_id", .Str(req.service_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("organizationId", distilled.to_value(req.organization_id)), ("serviceId", distilled.to_value(req.service_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_click_stack_dashboards_match(f) }, { res, mode => distilled.json_body<Vec<ClickStackDashboardResponse>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -847,6 +874,7 @@ pub fn list_click_stack_roles(req: ListClickStackRolesRequest) -> Vec<ClickStack
     target.push("/clickstack/roles")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "ClickhouseCloud.ListClickStackRoles", method: "ClickStack/ListClickStackRoles", system: "clickhouse-cloud-api", attributes: [("url.template", .Str("/v1/organizations/{organizationId}/services/{serviceId}/clickstack/roles")), ("clickhouse_cloud.organization_id", .Str(req.organization_id.clone())), ("clickhouse_cloud.service_id", .Str(req.service_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("organizationId", distilled.to_value(req.organization_id)), ("serviceId", distilled.to_value(req.service_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_click_stack_roles_match(f) }, { res, mode => distilled.json_body<Vec<ClickStackRole>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -883,6 +911,7 @@ pub fn list_click_stack_saved_searches(req: ListClickStackSavedSearchesRequest) 
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "ClickhouseCloud.ListClickStackSavedSearches", method: "ClickStack/ListClickStackSavedSearches", system: "clickhouse-cloud-api", attributes: [("url.template", .Str("/v1/organizations/{organizationId}/services/{serviceId}/clickstack/saved-searches")), ("clickhouse_cloud.organization_id", .Str(req.organization_id.clone())), ("clickhouse_cloud.service_id", .Str(req.service_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("organizationId", distilled.to_value(req.organization_id)), ("serviceId", distilled.to_value(req.service_id)), ("limit", distilled.told(req.limit)), ("offset", distilled.told(req.offset))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_click_stack_saved_searches_match(f) }, { res, mode => distilled.json_body<Vec<ClickStackSavedSearch>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -911,6 +940,7 @@ pub fn list_click_stack_sources(req: ListClickStackSourcesRequest) -> Vec<ClickS
     target.push("/clickstack/sources")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "ClickhouseCloud.ListClickStackSources", method: "ClickStack/ListClickStackSources", system: "clickhouse-cloud-api", attributes: [("url.template", .Str("/v1/organizations/{organizationId}/services/{serviceId}/clickstack/sources")), ("clickhouse_cloud.organization_id", .Str(req.organization_id.clone())), ("clickhouse_cloud.service_id", .Str(req.service_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("organizationId", distilled.to_value(req.organization_id)), ("serviceId", distilled.to_value(req.service_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_click_stack_sources_match(f) }, { res, mode => distilled.json_body<Vec<ClickStackSource>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -947,6 +977,7 @@ pub fn list_click_stack_webhooks(req: ListClickStackWebhooksRequest) -> Vec<Clic
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "ClickhouseCloud.ListClickStackWebhooks", method: "ClickStack/ListClickStackWebhooks", system: "clickhouse-cloud-api", attributes: [("url.template", .Str("/v1/organizations/{organizationId}/services/{serviceId}/clickstack/webhooks")), ("clickhouse_cloud.organization_id", .Str(req.organization_id.clone())), ("clickhouse_cloud.service_id", .Str(req.service_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("organizationId", distilled.to_value(req.organization_id)), ("serviceId", distilled.to_value(req.service_id)), ("limit", distilled.told(req.limit)), ("offset", distilled.told(req.offset))], [], ["url"], []) }
     match move distilled.execute(op, to, call, { f => list_click_stack_webhooks_match(f) }, { res, mode => distilled.json_body<Vec<ClickStackWebhook>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1001,6 +1032,7 @@ pub fn update_click_stack_alert(req: UpdateClickStackAlertRequest) -> ClickStack
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "ClickhouseCloud.UpdateClickStackAlert", method: "ClickStack/UpdateClickStackAlert", system: "clickhouse-cloud-api", attributes: [("url.template", .Str("/v1/organizations/{organizationId}/services/{serviceId}/clickstack/alerts/{clickStackAlertId}")), ("clickhouse_cloud.organization_id", .Str(req.organization_id.clone())), ("clickhouse_cloud.service_id", .Str(req.service_id.clone())), ("clickhouse_cloud.click_stack_alert_id", .Str(req.click_stack_alert_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("organizationId", distilled.to_value(req.organization_id)), ("serviceId", distilled.to_value(req.service_id)), ("clickStackAlertId", distilled.to_value(req.click_stack_alert_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_click_stack_alert_match(f) }, { res, mode => distilled.json_body<ClickStackAlertResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1047,6 +1079,7 @@ pub fn update_click_stack_dashboard(req: UpdateClickStackDashboardRequest) -> Cl
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "ClickhouseCloud.UpdateClickStackDashboard", method: "ClickStack/UpdateClickStackDashboard", system: "clickhouse-cloud-api", attributes: [("url.template", .Str("/v1/organizations/{organizationId}/services/{serviceId}/clickstack/dashboards/{clickStackDashboardId}")), ("clickhouse_cloud.organization_id", .Str(req.organization_id.clone())), ("clickhouse_cloud.service_id", .Str(req.service_id.clone())), ("clickhouse_cloud.click_stack_dashboard_id", .Str(req.click_stack_dashboard_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("organizationId", distilled.to_value(req.organization_id)), ("serviceId", distilled.to_value(req.service_id)), ("clickStackDashboardId", distilled.to_value(req.click_stack_dashboard_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_click_stack_dashboard_match(f) }, { res, mode => distilled.json_body<ClickStackDashboardResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1084,6 +1117,7 @@ pub fn update_click_stack_role(req: UpdateClickStackRoleRequest) -> ClickStackRo
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "ClickhouseCloud.UpdateClickStackRole", method: "ClickStack/UpdateClickStackRole", system: "clickhouse-cloud-api", attributes: [("url.template", .Str("/v1/organizations/{organizationId}/services/{serviceId}/clickstack/roles/{clickStackRoleId}")), ("clickhouse_cloud.organization_id", .Str(req.organization_id.clone())), ("clickhouse_cloud.service_id", .Str(req.service_id.clone())), ("clickhouse_cloud.click_stack_role_id", .Str(req.click_stack_role_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("organizationId", distilled.to_value(req.organization_id)), ("serviceId", distilled.to_value(req.service_id)), ("clickStackRoleId", distilled.to_value(req.click_stack_role_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_click_stack_role_match(f) }, { res, mode => distilled.json_body<ClickStackRole>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1128,6 +1162,7 @@ pub fn update_click_stack_saved_search(req: UpdateClickStackSavedSearchRequest) 
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "ClickhouseCloud.UpdateClickStackSavedSearch", method: "ClickStack/UpdateClickStackSavedSearch", system: "clickhouse-cloud-api", attributes: [("url.template", .Str("/v1/organizations/{organizationId}/services/{serviceId}/clickstack/saved-searches/{clickStackSavedSearchId}")), ("clickhouse_cloud.organization_id", .Str(req.organization_id.clone())), ("clickhouse_cloud.service_id", .Str(req.service_id.clone())), ("clickhouse_cloud.click_stack_saved_search_id", .Str(req.click_stack_saved_search_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("organizationId", distilled.to_value(req.organization_id)), ("serviceId", distilled.to_value(req.service_id)), ("clickStackSavedSearchId", distilled.to_value(req.click_stack_saved_search_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_click_stack_saved_search_match(f) }, { res, mode => distilled.json_body<ClickStackSavedSearch>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1166,6 +1201,7 @@ pub fn update_click_stack_source(req: UpdateClickStackSourceRequest) -> ClickSta
     let content = if data.len() == 0 { http.ClientBody.Json { data: "{}" } } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "ClickhouseCloud.UpdateClickStackSource", method: "ClickStack/UpdateClickStackSource", system: "clickhouse-cloud-api", attributes: [("url.template", .Str("/v1/organizations/{organizationId}/services/{serviceId}/clickstack/sources/{clickStackSourceId}")), ("clickhouse_cloud.organization_id", .Str(req.organization_id.clone())), ("clickhouse_cloud.service_id", .Str(req.service_id.clone())), ("clickhouse_cloud.click_stack_source_id", .Str(req.click_stack_source_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("organizationId", distilled.to_value(req.organization_id)), ("serviceId", distilled.to_value(req.service_id)), ("clickStackSourceId", distilled.to_value(req.click_stack_source_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_click_stack_source_match(f) }, { res, mode => distilled.json_body<ClickStackSource>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1212,6 +1248,7 @@ pub fn update_click_stack_webhook(req: UpdateClickStackWebhookRequest) -> ClickS
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "ClickhouseCloud.UpdateClickStackWebhook", method: "ClickStack/UpdateClickStackWebhook", system: "clickhouse-cloud-api", attributes: [("url.template", .Str("/v1/organizations/{organizationId}/services/{serviceId}/clickstack/webhooks/{clickStackWebhookId}")), ("clickhouse_cloud.organization_id", .Str(req.organization_id.clone())), ("clickhouse_cloud.service_id", .Str(req.service_id.clone())), ("clickhouse_cloud.click_stack_webhook_id", .Str(req.click_stack_webhook_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("organizationId", distilled.to_value(req.organization_id)), ("serviceId", distilled.to_value(req.service_id)), ("clickStackWebhookId", distilled.to_value(req.click_stack_webhook_id))], ["url"], ["url"], []) }
     match move distilled.execute(op, to, call, { f => update_click_stack_webhook_match(f) }, { res, mode => distilled.json_body<ClickStackWebhook>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1256,6 +1293,7 @@ pub fn validate_click_stack_dashboard(req: ValidateClickStackDashboardRequest) -
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "ClickhouseCloud.ValidateClickStackDashboard", method: "ClickStack/ValidateClickStackDashboard", system: "clickhouse-cloud-api", attributes: [("url.template", .Str("/v1/organizations/{organizationId}/services/{serviceId}/clickstack/dashboards/validate")), ("clickhouse_cloud.organization_id", .Str(req.organization_id.clone())), ("clickhouse_cloud.service_id", .Str(req.service_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("organizationId", distilled.to_value(req.organization_id)), ("serviceId", distilled.to_value(req.service_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => validate_click_stack_dashboard_match(f) }, { res, mode => distilled.json_body<ClickStackValidateDashboardResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1300,6 +1338,7 @@ pub fn validate_click_stack_webhook(req: ValidateClickStackWebhookRequest) -> Cl
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "ClickhouseCloud.ValidateClickStackWebhook", method: "ClickStack/ValidateClickStackWebhook", system: "clickhouse-cloud-api", attributes: [("url.template", .Str("/v1/organizations/{organizationId}/services/{serviceId}/clickstack/webhooks/validate")), ("clickhouse_cloud.organization_id", .Str(req.organization_id.clone())), ("clickhouse_cloud.service_id", .Str(req.service_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("organizationId", distilled.to_value(req.organization_id)), ("serviceId", distilled.to_value(req.service_id))], ["url"], [], []) }
     match move distilled.execute(op, to, call, { f => validate_click_stack_webhook_match(f) }, { res, mode => distilled.json_body<ClickStackValidateWebhookResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

@@ -36,6 +36,7 @@ pub fn search_all(req: SearchAllRequest) -> SearchAllResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Slack.SearchAll", method: "Search/SearchAll", system: "slack-api", attributes: [("url.template", .Str("/search.all"))] })
+    if distilled.Telemetry.verbose() { op.tell([("count", distilled.told(req.count)), ("highlight", distilled.told(req.highlight)), ("page", distilled.told(req.page)), ("query", distilled.to_value(req.query)), ("sort", distilled.told(req.sort)), ("sort_dir", distilled.told(req.sort_dir)), ("team_id", distilled.told(req.team_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => slack.api_match(f) }, { res, mode => distilled.json_body<SearchAllResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail slack.api_error(found.id, failure)
@@ -71,6 +72,7 @@ pub fn search_files(req: SearchFilesRequest) -> SearchFilesResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Slack.SearchFiles", method: "Search/SearchFiles", system: "slack-api", attributes: [("url.template", .Str("/search.files"))] })
+    if distilled.Telemetry.verbose() { op.tell([("count", distilled.told(req.count)), ("highlight", distilled.told(req.highlight)), ("page", distilled.told(req.page)), ("query", distilled.to_value(req.query)), ("sort", distilled.told(req.sort)), ("sort_dir", distilled.told(req.sort_dir)), ("team_id", distilled.told(req.team_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => slack.api_match(f) }, { res, mode => distilled.json_body<SearchFilesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail slack.api_error(found.id, failure)
@@ -109,6 +111,7 @@ pub fn search_messages(req: SearchMessagesRequest) -> SearchMessagesResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Slack.SearchMessages", method: "Search/SearchMessages", system: "slack-api", attributes: [("url.template", .Str("/search.messages"))] })
+    if distilled.Telemetry.verbose() { op.tell([("count", distilled.told(req.count)), ("highlight", distilled.told(req.highlight)), ("page", distilled.told(req.page)), ("cursor", distilled.told(req.cursor)), ("query", distilled.to_value(req.query)), ("sort", distilled.told(req.sort)), ("sort_dir", distilled.told(req.sort_dir)), ("team_id", distilled.told(req.team_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => slack.api_match(f) }, { res, mode => distilled.json_body<SearchMessagesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail slack.api_error(found.id, failure)

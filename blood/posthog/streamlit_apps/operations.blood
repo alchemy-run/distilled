@@ -26,6 +26,7 @@ pub fn create_streamlit_app(req: CreateStreamlitAppRequest) -> AppContract
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "PostHog.CreateStreamlitApp", method: "StreamlitApps/CreateStreamlitApp", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/streamlit_apps/")), ("posthog.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { res, mode => distilled.json_body<AppContract>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -44,6 +45,7 @@ pub fn get_streamlit_app(req: GetStreamlitAppRequest) -> AppContract
     target.push("/")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "PostHog.GetStreamlitApp", method: "StreamlitApps/GetStreamlitApp", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/streamlit_apps/{short_id}/")), ("posthog.project_id", .Str(req.project_id.clone())), ("posthog.short_id", .Str(req.short_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("short_id", distilled.to_value(req.short_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { res, mode => distilled.json_body<AppContract>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -69,6 +71,7 @@ pub fn get_streamlit_apps_source(req: GetStreamlitAppsSourceRequest) -> AppVersi
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "PostHog.GetStreamlitAppsSource", method: "StreamlitApps/GetStreamlitAppsSource", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/streamlit_apps/{short_id}/source/")), ("posthog.project_id", .Str(req.project_id.clone())), ("posthog.short_id", .Str(req.short_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("short_id", distilled.to_value(req.short_id)), ("paths", distilled.told(req.paths)), ("version_number", distilled.told(req.version_number))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { res, mode => distilled.json_body<AppVersionSourceContract>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -87,6 +90,7 @@ pub fn get_streamlit_apps_status(req: GetStreamlitAppsStatusRequest) -> Streamli
     target.push("/status/")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "PostHog.GetStreamlitAppsStatus", method: "StreamlitApps/GetStreamlitAppsStatus", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/streamlit_apps/{short_id}/status/")), ("posthog.project_id", .Str(req.project_id.clone())), ("posthog.short_id", .Str(req.short_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("short_id", distilled.to_value(req.short_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { res, mode => distilled.json_body<StreamlitAppStatus>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -105,6 +109,7 @@ pub fn get_streamlit_apps_version(req: GetStreamlitAppsVersionRequest) -> Stream
     target.push("/versions/")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "PostHog.GetStreamlitAppsVersion", method: "StreamlitApps/GetStreamlitAppsVersion", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/streamlit_apps/{short_id}/versions/")), ("posthog.project_id", .Str(req.project_id.clone())), ("posthog.short_id", .Str(req.short_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("short_id", distilled.to_value(req.short_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { res, mode => distilled.json_body<StreamlitAppVersionList>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -127,6 +132,7 @@ pub fn list_streamlit_apps(req: ListStreamlitAppsRequest) -> PaginatedAppSummary
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "PostHog.ListStreamlitApps", method: "StreamlitApps/ListStreamlitApps", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/streamlit_apps/")), ("posthog.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("limit", distilled.told(req.limit)), ("offset", distilled.told(req.offset))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { res, mode => distilled.json_body<PaginatedAppSummaryContractList>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -151,6 +157,7 @@ pub fn streamlit_apps_activate_version_create(req: StreamlitAppsActivateVersionC
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "PostHog.StreamlitAppsActivateVersionCreate", method: "StreamlitApps/StreamlitAppsActivateVersionCreate", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/streamlit_apps/{short_id}/activate_version/")), ("posthog.project_id", .Str(req.project_id.clone())), ("posthog.short_id", .Str(req.short_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("short_id", distilled.to_value(req.short_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { res, mode => distilled.json_body<ActivateVersionResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -169,6 +176,7 @@ pub fn streamlit_apps_connect_info_retrieve(req: StreamlitAppsConnectInfoRetriev
     target.push("/connect_info/")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "PostHog.StreamlitAppsConnectInfoRetrieve", method: "StreamlitApps/StreamlitAppsConnectInfoRetrieve", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/streamlit_apps/{short_id}/connect_info/")), ("posthog.project_id", .Str(req.project_id.clone())), ("posthog.short_id", .Str(req.short_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("short_id", distilled.to_value(req.short_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { res, mode => distilled.json_body<StreamlitConnectInfo>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -195,6 +203,7 @@ pub fn streamlit_apps_create_version_from_source_create(req: StreamlitAppsCreate
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "PostHog.StreamlitAppsCreateVersionFromSourceCreate", method: "StreamlitApps/StreamlitAppsCreateVersionFromSourceCreate", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/streamlit_apps/{short_id}/create_version_from_source/")), ("posthog.project_id", .Str(req.project_id.clone())), ("posthog.short_id", .Str(req.short_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("short_id", distilled.to_value(req.short_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { res, mode => distilled.json_body<AppVersionContract>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -213,6 +222,7 @@ pub fn streamlit_apps_destroy(req: StreamlitAppsDestroyRequest) -> ()
     target.push("/")
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "PostHog.StreamlitAppsDestroy", method: "StreamlitApps/StreamlitAppsDestroy", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/streamlit_apps/{short_id}/")), ("posthog.project_id", .Str(req.project_id.clone())), ("posthog.short_id", .Str(req.short_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("short_id", distilled.to_value(req.short_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -248,6 +258,7 @@ pub fn streamlit_apps_edit_source_create(req: StreamlitAppsEditSourceCreateReque
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "PostHog.StreamlitAppsEditSourceCreate", method: "StreamlitApps/StreamlitAppsEditSourceCreate", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/streamlit_apps/{short_id}/edit_source/")), ("posthog.project_id", .Str(req.project_id.clone())), ("posthog.short_id", .Str(req.short_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("short_id", distilled.to_value(req.short_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => streamlit_apps_edit_source_create_match(f) }, { res, mode => distilled.json_body<AppVersionContract>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -270,6 +281,7 @@ pub fn streamlit_apps_restart_create(req: StreamlitAppsRestartCreateRequest) -> 
     target.push("/restart/")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "PostHog.StreamlitAppsRestartCreate", method: "StreamlitApps/StreamlitAppsRestartCreate", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/streamlit_apps/{short_id}/restart/")), ("posthog.project_id", .Str(req.project_id.clone())), ("posthog.short_id", .Str(req.short_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("short_id", distilled.to_value(req.short_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -288,6 +300,7 @@ pub fn streamlit_apps_start_create(req: StreamlitAppsStartCreateRequest) -> AppC
     target.push("/start/")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "PostHog.StreamlitAppsStartCreate", method: "StreamlitApps/StreamlitAppsStartCreate", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/streamlit_apps/{short_id}/start/")), ("posthog.project_id", .Str(req.project_id.clone())), ("posthog.short_id", .Str(req.short_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("short_id", distilled.to_value(req.short_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { res, mode => distilled.json_body<AppContract>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -306,6 +319,7 @@ pub fn streamlit_apps_stop_create(req: StreamlitAppsStopCreateRequest) -> AppCon
     target.push("/stop/")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "PostHog.StreamlitAppsStopCreate", method: "StreamlitApps/StreamlitAppsStopCreate", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/streamlit_apps/{short_id}/stop/")), ("posthog.project_id", .Str(req.project_id.clone())), ("posthog.short_id", .Str(req.short_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("short_id", distilled.to_value(req.short_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { res, mode => distilled.json_body<AppContract>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -330,6 +344,7 @@ pub fn streamlit_apps_upload_version_create(req: StreamlitAppsUploadVersionCreat
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "PostHog.StreamlitAppsUploadVersionCreate", method: "StreamlitApps/StreamlitAppsUploadVersionCreate", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/streamlit_apps/{short_id}/upload_version/")), ("posthog.project_id", .Str(req.project_id.clone())), ("posthog.short_id", .Str(req.short_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("short_id", distilled.to_value(req.short_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { res, mode => distilled.json_body<AppVersionContract>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -357,6 +372,7 @@ pub fn update_streamlit_app(req: UpdateStreamlitAppRequest) -> AppContract
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "PostHog.UpdateStreamlitApp", method: "StreamlitApps/UpdateStreamlitApp", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/streamlit_apps/{short_id}/")), ("posthog.project_id", .Str(req.project_id.clone())), ("posthog.short_id", .Str(req.short_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("short_id", distilled.to_value(req.short_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { res, mode => distilled.json_body<AppContract>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -384,6 +400,7 @@ pub fn update_streamlit_apps_partial(req: UpdateStreamlitAppsPartialRequest) -> 
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "PostHog.UpdateStreamlitAppsPartial", method: "StreamlitApps/UpdateStreamlitAppsPartial", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/streamlit_apps/{short_id}/")), ("posthog.project_id", .Str(req.project_id.clone())), ("posthog.short_id", .Str(req.short_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("short_id", distilled.to_value(req.short_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { res, mode => distilled.json_body<AppContract>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)

@@ -37,6 +37,7 @@ pub fn create_sandbox(req: CreateSandboxRequest) -> SandboxEnvironmentDTO
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "PostHog.CreateSandbox", method: "SandboxEnvironments/CreateSandbox", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/sandbox_environments/")), ("posthog.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_sandbox_match(f) }, { res, mode => distilled.json_body<SandboxEnvironmentDTO>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -66,6 +67,7 @@ pub fn get_sandbox(req: GetSandboxRequest) -> SandboxEnvironmentDTO
     target.push("/")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "PostHog.GetSandbox", method: "SandboxEnvironments/GetSandbox", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/sandbox_environments/{id}/")), ("posthog.project_id", .Str(req.project_id.clone())), ("posthog.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_sandbox_match(f) }, { res, mode => distilled.json_body<SandboxEnvironmentDTO>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -99,6 +101,7 @@ pub fn list_sandbox(req: ListSandboxRequest) -> PaginatedSandboxEnvironmentDTOLi
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "PostHog.ListSandbox", method: "SandboxEnvironments/ListSandbox", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/sandbox_environments/")), ("posthog.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("limit", distilled.told(req.limit)), ("offset", distilled.told(req.offset))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_sandbox_match(f) }, { res, mode => distilled.json_body<PaginatedSandboxEnvironmentDTOList>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -128,6 +131,7 @@ pub fn sandbox_destroy(req: SandboxDestroyRequest) -> ()
     target.push("/")
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "PostHog.SandboxDestroy", method: "SandboxEnvironments/SandboxDestroy", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/sandbox_environments/{id}/")), ("posthog.project_id", .Str(req.project_id.clone())), ("posthog.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => sandbox_destroy_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -170,6 +174,7 @@ pub fn update_sandbox_partial(req: UpdateSandboxPartialRequest) -> SandboxEnviro
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "PostHog.UpdateSandboxPartial", method: "SandboxEnvironments/UpdateSandboxPartial", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/sandbox_environments/{id}/")), ("posthog.project_id", .Str(req.project_id.clone())), ("posthog.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_sandbox_partial_match(f) }, { res, mode => distilled.json_body<SandboxEnvironmentDTO>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

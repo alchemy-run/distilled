@@ -38,6 +38,7 @@ pub fn analyze_data(req: PostV0AnalyzeRequest) -> Map<str, std.json.Value>
     headers.push(("Content-Type", content_type))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "Tinybird.AnalyzeData", method: "Analyze/AnalyzeData", system: "tinybird-api", attributes: [("url.template", .Str("/v0/analyze"))] })
+    if distilled.Telemetry.verbose() { op.tell([("url", distilled.told(req.url))], [], [], []) }
     match move distilled.execute(op, to, call, { f => tinybird.api_match(f) }, { res, mode => distilled.json_body<Map<str, std.json.Value>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail tinybird.api_error(found.id, failure)

@@ -32,6 +32,7 @@ pub fn create_stream_line(req: CreateStreamLineRequest) -> CreateStreamLineRespo
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "YandexCloud.CreateStreamLine", method: "StreamLineService/CreateStreamLine", system: "yandex-cloud-api", attributes: [("url.template", .Str("/video/v1/streamLines"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<CreateStreamLineResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)
@@ -54,6 +55,7 @@ pub fn delete_batch(req: DeleteBatchRequest) -> DeleteBatchResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "YandexCloud.DeleteBatch", method: "StreamLineService/DeleteBatch", system: "yandex-cloud-api", attributes: [("url.template", .Str("/video/v1/streamLines:batchDelete"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<DeleteBatchResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)
@@ -69,6 +71,7 @@ pub fn delete_stream_line(req: DeleteStreamLineRequest) -> DeleteStreamLineRespo
     distilled.push_label(mut target, "streamLineId", req.stream_line_id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "YandexCloud.DeleteStreamLine", method: "StreamLineService/DeleteStreamLine", system: "yandex-cloud-api", attributes: [("url.template", .Str("/video/v1/streamLines/{streamLineId}")), ("yandex_cloud.stream_line_id", .Str(req.stream_line_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("streamLineId", distilled.to_value(req.stream_line_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<DeleteStreamLineResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)
@@ -91,6 +94,7 @@ pub fn get_batch(req: GetBatchRequest) -> GetBatchResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "YandexCloud.GetBatch", method: "StreamLineService/GetBatch", system: "yandex-cloud-api", attributes: [("url.template", .Str("/video/v1/streamLines:batchGet"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<GetBatchResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)
@@ -108,6 +112,7 @@ pub fn get_stream_key(req: GetStreamKeyRequest) -> GetStreamKeyResponse
     target.push(":getStreamKey")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "YandexCloud.GetStreamKey", method: "StreamLineService/GetStreamKey", system: "yandex-cloud-api", attributes: [("url.template", .Str("/video/v1/streamLines/{streamLineId}:getStreamKey")), ("yandex_cloud.stream_line_id", .Str(req.stream_line_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("streamLineId", distilled.to_value(req.stream_line_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<GetStreamKeyResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)
@@ -124,6 +129,7 @@ pub fn get_stream_line(req: GetStreamLineRequest) -> GetStreamLineResponse
     distilled.push_label(mut target, "streamLineId", req.stream_line_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "YandexCloud.GetStreamLine", method: "StreamLineService/GetStreamLine", system: "yandex-cloud-api", attributes: [("url.template", .Str("/video/v1/streamLines/{streamLineId}")), ("yandex_cloud.stream_line_id", .Str(req.stream_line_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("streamLineId", distilled.to_value(req.stream_line_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<GetStreamLineResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)
@@ -154,6 +160,7 @@ pub fn list_stream_lines(req: ListStreamLinesRequest) -> ListStreamLinesResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "YandexCloud.ListStreamLines", method: "StreamLineService/ListStreamLines", system: "yandex-cloud-api", attributes: [("url.template", .Str("/video/v1/streamLines"))] })
+    if distilled.Telemetry.verbose() { op.tell([("channelId", distilled.told(req.channel_id)), ("pageSize", distilled.told(req.page_size)), ("pageToken", distilled.told(req.page_token)), ("orderBy", distilled.told(req.order_by)), ("filter", distilled.told(req.filter))], [], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<ListStreamLinesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)
@@ -212,6 +219,7 @@ pub fn perform_action(req: PerformActionRequest) -> PerformActionResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "YandexCloud.PerformAction", method: "StreamLineService/PerformAction", system: "yandex-cloud-api", attributes: [("url.template", .Str("/video/v1/streamLines/{streamLineId}:performAction")), ("yandex_cloud.stream_line_id", .Str(req.stream_line_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("streamLineId", distilled.to_value(req.stream_line_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<PerformActionResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)
@@ -230,6 +238,7 @@ pub fn update_stream_key(req: UpdateStreamKeyRequest) -> UpdateStreamKeyResponse
     target.push(":updateStreamKey")
     let call = distilled.Call { method: http.Method.Patch, target }
     let op = described(distilled.Operation { name: "YandexCloud.UpdateStreamKey", method: "StreamLineService/UpdateStreamKey", system: "yandex-cloud-api", attributes: [("url.template", .Str("/video/v1/streamLines/{streamLineId}:updateStreamKey")), ("yandex_cloud.stream_line_id", .Str(req.stream_line_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("streamLineId", distilled.to_value(req.stream_line_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<UpdateStreamKeyResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)
@@ -260,6 +269,7 @@ pub fn update_stream_line(req: UpdateStreamLineRequest) -> UpdateStreamLineRespo
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "YandexCloud.UpdateStreamLine", method: "StreamLineService/UpdateStreamLine", system: "yandex-cloud-api", attributes: [("url.template", .Str("/video/v1/streamLines/{streamLineId}")), ("yandex_cloud.stream_line_id", .Str(req.stream_line_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("streamLineId", distilled.to_value(req.stream_line_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<UpdateStreamLineResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)

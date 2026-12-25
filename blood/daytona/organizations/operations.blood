@@ -22,6 +22,7 @@ pub fn accept_organization_invitation(req: AcceptOrganizationInvitationRequest) 
     target.push("/accept")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Daytona.AcceptOrganizationInvitation", method: "Organizations/AcceptOrganizationInvitation", system: "daytona-api", attributes: [("url.template", .Str("/organizations/invitations/{invitationId}/accept")), ("daytona.invitation_id", .Str(req.invitation_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("invitationId", distilled.to_value(req.invitation_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => accept_organization_invitation_match(f) }, { res, mode => distilled.json_body<OrganizationInvitation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -48,6 +49,7 @@ pub fn cancel_organization_invitation(req: CancelOrganizationInvitationRequest) 
     target.push("/cancel")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Daytona.CancelOrganizationInvitation", method: "Organizations/CancelOrganizationInvitation", system: "daytona-api", attributes: [("url.template", .Str("/organizations/{organizationId}/invitations/{invitationId}/cancel")), ("daytona.organization_id", .Str(req.organization_id.clone())), ("daytona.invitation_id", .Str(req.invitation_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("organizationId", distilled.to_value(req.organization_id)), ("invitationId", distilled.to_value(req.invitation_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cancel_organization_invitation_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -72,6 +74,7 @@ pub fn create_organization(req: CreateOrganizationRequest) -> Organization
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Daytona.CreateOrganization", method: "Organizations/CreateOrganization", system: "daytona-api", attributes: [("url.template", .Str("/organizations"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => daytona.api_match(f) }, { res, mode => distilled.json_body<Organization>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail daytona.api_error(found.id, failure)
@@ -106,6 +109,7 @@ pub fn create_organization_identity_provider(req: CreateOrganizationIdentityProv
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Daytona.CreateOrganizationIdentityProvider", method: "Organizations/CreateOrganizationIdentityProvider", system: "daytona-api", attributes: [("url.template", .Str("/organizations/{organizationId}/identity-providers")), ("daytona.organization_id", .Str(req.organization_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("organizationId", distilled.to_value(req.organization_id))], ["clientSecret"], [], []) }
     match move distilled.execute(op, to, call, { f => create_organization_identity_provider_match(f) }, { res, mode => distilled.json_body<IdentityProvider>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -140,6 +144,7 @@ pub fn create_organization_invitation(req: CreateOrganizationInvitationRequest) 
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Daytona.CreateOrganizationInvitation", method: "Organizations/CreateOrganizationInvitation", system: "daytona-api", attributes: [("url.template", .Str("/organizations/{organizationId}/invitations")), ("daytona.organization_id", .Str(req.organization_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("organizationId", distilled.to_value(req.organization_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_organization_invitation_match(f) }, { res, mode => distilled.json_body<OrganizationInvitation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -173,6 +178,7 @@ pub fn create_organization_role(req: CreateOrganizationRoleRequest) -> Organizat
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Daytona.CreateOrganizationRole", method: "Organizations/CreateOrganizationRole", system: "daytona-api", attributes: [("url.template", .Str("/organizations/{organizationId}/roles")), ("daytona.organization_id", .Str(req.organization_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("organizationId", distilled.to_value(req.organization_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_organization_role_match(f) }, { res, mode => distilled.json_body<OrganizationRole>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -214,6 +220,7 @@ pub fn create_region(req: CreateRegionRequest) -> CreateRegionResponse
     }
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "Daytona.CreateRegion", method: "Organizations/CreateRegion", system: "daytona-api", attributes: [("url.template", .Str("/regions"))] })
+    if distilled.Telemetry.verbose() { op.tell([("X-Daytona-Organization-ID", distilled.told(req.x_daytona_organization_id))], [], ["proxyApiKey", "snapshotManagerPassword", "sshGatewayApiKey"], []) }
     match move distilled.execute(op, to, call, { f => create_region_match(f) }, { res, mode => distilled.json_body<CreateRegionResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -239,6 +246,7 @@ pub fn decline_organization_invitation(req: DeclineOrganizationInvitationRequest
     target.push("/decline")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Daytona.DeclineOrganizationInvitation", method: "Organizations/DeclineOrganizationInvitation", system: "daytona-api", attributes: [("url.template", .Str("/organizations/invitations/{invitationId}/decline")), ("daytona.invitation_id", .Str(req.invitation_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("invitationId", distilled.to_value(req.invitation_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => decline_organization_invitation_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -262,6 +270,7 @@ pub fn delete_organization(req: DeleteOrganizationRequest) -> ()
     distilled.push_label(mut target, "organizationId", req.organization_id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Daytona.DeleteOrganization", method: "Organizations/DeleteOrganization", system: "daytona-api", attributes: [("url.template", .Str("/organizations/{organizationId}")), ("daytona.organization_id", .Str(req.organization_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("organizationId", distilled.to_value(req.organization_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_organization_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -287,6 +296,7 @@ pub fn delete_organization_identity_provider(req: DeleteOrganizationIdentityProv
     distilled.push_label(mut target, "id", req.id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Daytona.DeleteOrganizationIdentityProvider", method: "Organizations/DeleteOrganizationIdentityProvider", system: "daytona-api", attributes: [("url.template", .Str("/organizations/{organizationId}/identity-providers/{id}")), ("daytona.organization_id", .Str(req.organization_id.clone())), ("daytona.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("organizationId", distilled.to_value(req.organization_id)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_organization_identity_provider_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -312,6 +322,7 @@ pub fn delete_organization_member(req: DeleteOrganizationMemberRequest) -> ()
     distilled.push_label(mut target, "userId", req.user_id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Daytona.DeleteOrganizationMember", method: "Organizations/DeleteOrganizationMember", system: "daytona-api", attributes: [("url.template", .Str("/organizations/{organizationId}/users/{userId}")), ("daytona.organization_id", .Str(req.organization_id.clone())), ("daytona.user_id", .Str(req.user_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("organizationId", distilled.to_value(req.organization_id)), ("userId", distilled.to_value(req.user_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_organization_member_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -336,6 +347,7 @@ pub fn delete_organization_otel_config(req: DeleteOrganizationOtelConfigRequest)
     target.push("/otel-config")
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Daytona.DeleteOrganizationOtelConfig", method: "Organizations/DeleteOrganizationOtelConfig", system: "daytona-api", attributes: [("url.template", .Str("/organizations/{organizationId}/otel-config")), ("daytona.organization_id", .Str(req.organization_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("organizationId", distilled.to_value(req.organization_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_organization_otel_config_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -361,6 +373,7 @@ pub fn delete_organization_role(req: DeleteOrganizationRoleRequest) -> ()
     distilled.push_label(mut target, "roleId", req.role_id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Daytona.DeleteOrganizationRole", method: "Organizations/DeleteOrganizationRole", system: "daytona-api", attributes: [("url.template", .Str("/organizations/{organizationId}/roles/{roleId}")), ("daytona.organization_id", .Str(req.organization_id.clone())), ("daytona.role_id", .Str(req.role_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("organizationId", distilled.to_value(req.organization_id)), ("roleId", distilled.to_value(req.role_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_organization_role_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -388,6 +401,7 @@ pub fn delete_region(req: DeleteRegionRequest) -> ()
     }
     let call = distilled.Call { method: http.Method.Delete, target, headers }
     let op = described(distilled.Operation { name: "Daytona.DeleteRegion", method: "Organizations/DeleteRegion", system: "daytona-api", attributes: [("url.template", .Str("/regions/{id}")), ("daytona.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("X-Daytona-Organization-ID", distilled.told(req.x_daytona_organization_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_region_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -418,6 +432,7 @@ pub fn generate_workos_admin_portal_link(req: GenerateWorkosAdminPortalLinkReque
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Daytona.GenerateWorkosAdminPortalLink", method: "Organizations/GenerateWorkosAdminPortalLink", system: "daytona-api", attributes: [("url.template", .Str("/organizations/{organizationId}/identity-providers/workos-admin-portal-link")), ("daytona.organization_id", .Str(req.organization_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("organizationId", distilled.to_value(req.organization_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => generate_workos_admin_portal_link_match(f) }, { res, mode => distilled.json_body<WorkosAdminPortalLink>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -444,6 +459,7 @@ pub fn get_gpu_capacity(req: GetGpuCapacityRequest) -> GpuCapacityResponse
     target.push("/gpu-capacity")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Daytona.GetGpuCapacity", method: "Organizations/GetGpuCapacity", system: "daytona-api", attributes: [("url.template", .Str("/organizations/{organizationId}/gpu-capacity")), ("daytona.organization_id", .Str(req.organization_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("organizationId", distilled.to_value(req.organization_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_gpu_capacity_match(f) }, { res, mode => distilled.json_body<GpuCapacityResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -467,6 +483,7 @@ pub fn get_organization(req: GetOrganizationRequest) -> Organization
     distilled.push_label(mut target, "organizationId", req.organization_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Daytona.GetOrganization", method: "Organizations/GetOrganization", system: "daytona-api", attributes: [("url.template", .Str("/organizations/{organizationId}")), ("daytona.organization_id", .Str(req.organization_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("organizationId", distilled.to_value(req.organization_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_organization_match(f) }, { res, mode => distilled.json_body<Organization>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -492,6 +509,7 @@ pub fn get_organization_identity_provider(req: GetOrganizationIdentityProviderRe
     distilled.push_label(mut target, "id", req.id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Daytona.GetOrganizationIdentityProvider", method: "Organizations/GetOrganizationIdentityProvider", system: "daytona-api", attributes: [("url.template", .Str("/organizations/{organizationId}/identity-providers/{id}")), ("daytona.organization_id", .Str(req.organization_id.clone())), ("daytona.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("organizationId", distilled.to_value(req.organization_id)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_organization_identity_provider_match(f) }, { res, mode => distilled.json_body<IdentityProvider>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -509,6 +527,7 @@ pub fn get_organization_invitations_count_for_authenticated_user(req: GetOrganiz
     let target: str = "/organizations/invitations/count"
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Daytona.GetOrganizationInvitationsCountForAuthenticatedUser", method: "Organizations/GetOrganizationInvitationsCountForAuthenticatedUser", system: "daytona-api", attributes: [("url.template", .Str("/organizations/invitations/count"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => daytona.api_match(f) }, { res, mode => distilled.json_body<f64>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail daytona.api_error(found.id, failure)
@@ -530,6 +549,7 @@ pub fn get_organization_otel_config(req: GetOrganizationOtelConfigRequest) -> Ot
     target.push("/otel-config")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Daytona.GetOrganizationOtelConfig", method: "Organizations/GetOrganizationOtelConfig", system: "daytona-api", attributes: [("url.template", .Str("/organizations/{organizationId}/otel-config")), ("daytona.organization_id", .Str(req.organization_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("organizationId", distilled.to_value(req.organization_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_organization_otel_config_match(f) }, { res, mode => distilled.json_body<OtelConfig>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -548,6 +568,7 @@ pub fn get_organization_otel_config_by_sandbox_auth_token(req: GetOrganizationOt
     distilled.push_label(mut target, "authToken", req.auth_token)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Daytona.GetOrganizationOtelConfigBySandboxAuthToken", method: "Organizations/GetOrganizationOtelConfigBySandboxAuthToken", system: "daytona-api", attributes: [("url.template", .Str("/organizations/otel-config/by-sandbox-auth-token/{authToken}")), ("daytona.auth_token", .Str(req.auth_token.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("authToken", distilled.to_value(req.auth_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => daytona.api_match(f) }, { res, mode => distilled.json_body<OtelConfig>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail daytona.api_error(found.id, failure)
@@ -569,6 +590,7 @@ pub fn get_organization_usage_overview(req: GetOrganizationUsageOverviewRequest)
     target.push("/usage")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Daytona.GetOrganizationUsageOverview", method: "Organizations/GetOrganizationUsageOverview", system: "daytona-api", attributes: [("url.template", .Str("/organizations/{organizationId}/usage")), ("daytona.organization_id", .Str(req.organization_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("organizationId", distilled.to_value(req.organization_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_organization_usage_overview_match(f) }, { res, mode => distilled.json_body<OrganizationUsageOverview>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -596,6 +618,7 @@ pub fn get_region(req: GetRegionRequest) -> Region
     }
     let call = distilled.Call { method: http.Method.Get, target, headers }
     let op = described(distilled.Operation { name: "Daytona.GetRegion", method: "Organizations/GetRegion", system: "daytona-api", attributes: [("url.template", .Str("/regions/{id}")), ("daytona.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("X-Daytona-Organization-ID", distilled.told(req.x_daytona_organization_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_region_match(f) }, { res, mode => distilled.json_body<Region>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -614,6 +637,7 @@ pub fn get_sandbox_identity_by_sandbox_auth_token(req: GetSandboxIdentityBySandb
     distilled.push_label(mut target, "authToken", req.auth_token)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Daytona.GetSandboxIdentityBySandboxAuthToken", method: "Organizations/GetSandboxIdentityBySandboxAuthToken", system: "daytona-api", attributes: [("url.template", .Str("/organizations/sandbox-identity/by-sandbox-auth-token/{authToken}")), ("daytona.auth_token", .Str(req.auth_token.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("authToken", distilled.to_value(req.auth_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => daytona.api_match(f) }, { res, mode => distilled.json_body<SandboxIdentity>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail daytona.api_error(found.id, failure)
@@ -630,6 +654,7 @@ pub fn get_telemetry_disabled_organization_ids(req: GetTelemetryDisabledOrganiza
     let target: str = "/organizations/sandbox-telemetry/disabled-organization-ids"
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Daytona.GetTelemetryDisabledOrganizationIds", method: "Organizations/GetTelemetryDisabledOrganizationIds", system: "daytona-api", attributes: [("url.template", .Str("/organizations/sandbox-telemetry/disabled-organization-ids"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => daytona.api_match(f) }, { res, mode => distilled.json_body<TelemetryDisabledOrganizations>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail daytona.api_error(found.id, failure)
@@ -651,6 +676,7 @@ pub fn leave_organization(req: LeaveOrganizationRequest) -> ()
     target.push("/leave")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Daytona.LeaveOrganization", method: "Organizations/LeaveOrganization", system: "daytona-api", attributes: [("url.template", .Str("/organizations/{organizationId}/leave")), ("daytona.organization_id", .Str(req.organization_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("organizationId", distilled.to_value(req.organization_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => leave_organization_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -672,6 +698,7 @@ pub fn list_available_regions(req: ListAvailableRegionsRequest) -> Vec<Region>
     }
     let call = distilled.Call { method: http.Method.Get, target, headers }
     let op = described(distilled.Operation { name: "Daytona.ListAvailableRegions", method: "Organizations/ListAvailableRegions", system: "daytona-api", attributes: [("url.template", .Str("/regions"))] })
+    if distilled.Telemetry.verbose() { op.tell([("X-Daytona-Organization-ID", distilled.told(req.x_daytona_organization_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => daytona.api_match(f) }, { res, mode => distilled.json_body<Vec<Region>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail daytona.api_error(found.id, failure)
@@ -693,6 +720,7 @@ pub fn list_available_sandbox_classes(req: ListAvailableSandboxClassesRequest) -
     target.push("/available-sandbox-classes")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Daytona.ListAvailableSandboxClasses", method: "Organizations/ListAvailableSandboxClasses", system: "daytona-api", attributes: [("url.template", .Str("/organizations/{organizationId}/available-sandbox-classes")), ("daytona.organization_id", .Str(req.organization_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("organizationId", distilled.to_value(req.organization_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_available_sandbox_classes_match(f) }, { res, mode => distilled.json_body<Vec<AvailableSandboxClass>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -717,6 +745,7 @@ pub fn list_organization_identity_providers(req: ListOrganizationIdentityProvide
     target.push("/identity-providers")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Daytona.ListOrganizationIdentityProviders", method: "Organizations/ListOrganizationIdentityProviders", system: "daytona-api", attributes: [("url.template", .Str("/organizations/{organizationId}/identity-providers")), ("daytona.organization_id", .Str(req.organization_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("organizationId", distilled.to_value(req.organization_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_organization_identity_providers_match(f) }, { res, mode => distilled.json_body<Vec<IdentityProvider>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -741,6 +770,7 @@ pub fn list_organization_invitations(req: ListOrganizationInvitationsRequest) ->
     target.push("/invitations")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Daytona.ListOrganizationInvitations", method: "Organizations/ListOrganizationInvitations", system: "daytona-api", attributes: [("url.template", .Str("/organizations/{organizationId}/invitations")), ("daytona.organization_id", .Str(req.organization_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("organizationId", distilled.to_value(req.organization_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_organization_invitations_match(f) }, { res, mode => distilled.json_body<Vec<OrganizationInvitation>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -758,6 +788,7 @@ pub fn list_organization_invitations_for_authenticated_user(req: ListOrganizatio
     let target: str = "/organizations/invitations"
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Daytona.ListOrganizationInvitationsForAuthenticatedUser", method: "Organizations/ListOrganizationInvitationsForAuthenticatedUser", system: "daytona-api", attributes: [("url.template", .Str("/organizations/invitations"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => daytona.api_match(f) }, { res, mode => distilled.json_body<Vec<OrganizationInvitation>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail daytona.api_error(found.id, failure)
@@ -779,6 +810,7 @@ pub fn list_organization_members(req: ListOrganizationMembersRequest) -> Vec<Org
     target.push("/users")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Daytona.ListOrganizationMembers", method: "Organizations/ListOrganizationMembers", system: "daytona-api", attributes: [("url.template", .Str("/organizations/{organizationId}/users")), ("daytona.organization_id", .Str(req.organization_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("organizationId", distilled.to_value(req.organization_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_organization_members_match(f) }, { res, mode => distilled.json_body<Vec<OrganizationUser>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -803,6 +835,7 @@ pub fn list_organization_roles(req: ListOrganizationRolesRequest) -> Vec<Organiz
     target.push("/roles")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Daytona.ListOrganizationRoles", method: "Organizations/ListOrganizationRoles", system: "daytona-api", attributes: [("url.template", .Str("/organizations/{organizationId}/roles")), ("daytona.organization_id", .Str(req.organization_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("organizationId", distilled.to_value(req.organization_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_organization_roles_match(f) }, { res, mode => distilled.json_body<Vec<OrganizationRole>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -820,6 +853,7 @@ pub fn list_organizations(req: ListOrganizationsRequest) -> Vec<Organization>
     let target: str = "/organizations"
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Daytona.ListOrganizations", method: "Organizations/ListOrganizations", system: "daytona-api", attributes: [("url.template", .Str("/organizations"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => daytona.api_match(f) }, { res, mode => distilled.json_body<Vec<Organization>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail daytona.api_error(found.id, failure)
@@ -841,6 +875,7 @@ pub fn list_workos_sso_connections(req: ListWorkosSsoConnectionsRequest) -> Vec<
     target.push("/identity-providers/workos-sso-connections")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Daytona.ListWorkosSsoConnections", method: "Organizations/ListWorkosSsoConnections", system: "daytona-api", attributes: [("url.template", .Str("/organizations/{organizationId}/identity-providers/workos-sso-connections")), ("daytona.organization_id", .Str(req.organization_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("organizationId", distilled.to_value(req.organization_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_workos_sso_connections_match(f) }, { res, mode => distilled.json_body<Vec<WorkosSsoConnection>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -869,6 +904,7 @@ pub fn regenerate_proxy_api_key(req: RegenerateProxyApiKeyRequest) -> Regenerate
     }
     let call = distilled.Call { method: http.Method.Post, target, headers }
     let op = described(distilled.Operation { name: "Daytona.RegenerateProxyApiKey", method: "Organizations/RegenerateProxyApiKey", system: "daytona-api", attributes: [("url.template", .Str("/regions/{id}/regenerate-proxy-api-key")), ("daytona.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("X-Daytona-Organization-ID", distilled.told(req.x_daytona_organization_id))], [], ["apiKey"], []) }
     match move distilled.execute(op, to, call, { f => regenerate_proxy_api_key_match(f) }, { res, mode => distilled.json_body<RegenerateApiKeyResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -897,6 +933,7 @@ pub fn regenerate_snapshot_manager_credentials(req: RegenerateSnapshotManagerCre
     }
     let call = distilled.Call { method: http.Method.Post, target, headers }
     let op = described(distilled.Operation { name: "Daytona.RegenerateSnapshotManagerCredentials", method: "Organizations/RegenerateSnapshotManagerCredentials", system: "daytona-api", attributes: [("url.template", .Str("/regions/{id}/regenerate-snapshot-manager-credentials")), ("daytona.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("X-Daytona-Organization-ID", distilled.told(req.x_daytona_organization_id))], [], ["password"], []) }
     match move distilled.execute(op, to, call, { f => regenerate_snapshot_manager_credentials_match(f) }, { res, mode => distilled.json_body<SnapshotManagerCredentials>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -925,6 +962,7 @@ pub fn regenerate_ssh_gateway_api_key(req: RegenerateSshGatewayApiKeyRequest) ->
     }
     let call = distilled.Call { method: http.Method.Post, target, headers }
     let op = described(distilled.Operation { name: "Daytona.RegenerateSshGatewayApiKey", method: "Organizations/RegenerateSshGatewayApiKey", system: "daytona-api", attributes: [("url.template", .Str("/regions/{id}/regenerate-ssh-gateway-api-key")), ("daytona.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("X-Daytona-Organization-ID", distilled.told(req.x_daytona_organization_id))], [], ["apiKey"], []) }
     match move distilled.execute(op, to, call, { f => regenerate_ssh_gateway_api_key_match(f) }, { res, mode => distilled.json_body<RegenerateApiKeyResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -956,6 +994,7 @@ pub fn set_organization_default_region(req: SetOrganizationDefaultRegionRequest)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Daytona.SetOrganizationDefaultRegion", method: "Organizations/SetOrganizationDefaultRegion", system: "daytona-api", attributes: [("url.template", .Str("/organizations/{organizationId}/default-region")), ("daytona.organization_id", .Str(req.organization_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("organizationId", distilled.to_value(req.organization_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => set_organization_default_region_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -988,6 +1027,7 @@ pub fn test_organization_identity_provider_connection(req: TestOrganizationIdent
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Daytona.TestOrganizationIdentityProviderConnection", method: "Organizations/TestOrganizationIdentityProviderConnection", system: "daytona-api", attributes: [("url.template", .Str("/organizations/{organizationId}/identity-providers/test-connection")), ("daytona.organization_id", .Str(req.organization_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("organizationId", distilled.to_value(req.organization_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => test_organization_identity_provider_connection_match(f) }, { res, mode => distilled.json_body<TestIdentityProviderConnectionResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1022,6 +1062,7 @@ pub fn update_access_for_organization_member(req: UpdateAccessForOrganizationMem
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Daytona.UpdateAccessForOrganizationMember", method: "Organizations/UpdateAccessForOrganizationMember", system: "daytona-api", attributes: [("url.template", .Str("/organizations/{organizationId}/users/{userId}/access")), ("daytona.organization_id", .Str(req.organization_id.clone())), ("daytona.user_id", .Str(req.user_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("organizationId", distilled.to_value(req.organization_id)), ("userId", distilled.to_value(req.user_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_access_for_organization_member_match(f) }, { res, mode => distilled.json_body<OrganizationUser>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1051,6 +1092,7 @@ pub fn update_experimental_config(req: UpdateExperimentalConfigRequest) -> ()
     let content = if data.len() == 0 { http.ClientBody.Json { data: "{}" } } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Daytona.UpdateExperimentalConfig", method: "Organizations/UpdateExperimentalConfig", system: "daytona-api", attributes: [("url.template", .Str("/organizations/{organizationId}/experimental-config")), ("daytona.organization_id", .Str(req.organization_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("organizationId", distilled.to_value(req.organization_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_experimental_config_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1082,6 +1124,7 @@ pub fn update_organization_default_queue_timeout(req: UpdateOrganizationDefaultQ
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Daytona.UpdateOrganizationDefaultQueueTimeout", method: "Organizations/UpdateOrganizationDefaultQueueTimeout", system: "daytona-api", attributes: [("url.template", .Str("/organizations/{organizationId}/default-queue-timeout")), ("daytona.organization_id", .Str(req.organization_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("organizationId", distilled.to_value(req.organization_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_organization_default_queue_timeout_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1121,6 +1164,7 @@ pub fn update_organization_identity_provider(req: UpdateOrganizationIdentityProv
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Daytona.UpdateOrganizationIdentityProvider", method: "Organizations/UpdateOrganizationIdentityProvider", system: "daytona-api", attributes: [("url.template", .Str("/organizations/{organizationId}/identity-providers/{id}")), ("daytona.organization_id", .Str(req.organization_id.clone())), ("daytona.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("organizationId", distilled.to_value(req.organization_id)), ("id", distilled.to_value(req.id))], ["clientSecret"], [], []) }
     match move distilled.execute(op, to, call, { f => update_organization_identity_provider_match(f) }, { res, mode => distilled.json_body<IdentityProvider>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1155,6 +1199,7 @@ pub fn update_organization_invitation(req: UpdateOrganizationInvitationRequest) 
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Daytona.UpdateOrganizationInvitation", method: "Organizations/UpdateOrganizationInvitation", system: "daytona-api", attributes: [("url.template", .Str("/organizations/{organizationId}/invitations/{invitationId}")), ("daytona.organization_id", .Str(req.organization_id.clone())), ("daytona.invitation_id", .Str(req.invitation_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("organizationId", distilled.to_value(req.organization_id)), ("invitationId", distilled.to_value(req.invitation_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_organization_invitation_match(f) }, { res, mode => distilled.json_body<OrganizationInvitation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1189,6 +1234,7 @@ pub fn update_organization_otel_config(req: UpdateOrganizationOtelConfigRequest)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Daytona.UpdateOrganizationOtelConfig", method: "Organizations/UpdateOrganizationOtelConfig", system: "daytona-api", attributes: [("url.template", .Str("/organizations/{organizationId}/otel-config")), ("daytona.organization_id", .Str(req.organization_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("organizationId", distilled.to_value(req.organization_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_organization_otel_config_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1222,6 +1268,7 @@ pub fn update_organization_role(req: UpdateOrganizationRoleRequest) -> Organizat
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Daytona.UpdateOrganizationRole", method: "Organizations/UpdateOrganizationRole", system: "daytona-api", attributes: [("url.template", .Str("/organizations/{organizationId}/roles/{roleId}")), ("daytona.organization_id", .Str(req.organization_id.clone())), ("daytona.role_id", .Str(req.role_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("organizationId", distilled.to_value(req.organization_id)), ("roleId", distilled.to_value(req.role_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_organization_role_match(f) }, { res, mode => distilled.json_body<OrganizationRole>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1261,6 +1308,7 @@ pub fn update_region(req: UpdateRegionRequest) -> ()
     }
     let call = distilled.Call { method: http.Method.Patch, target, headers, body: content }
     let op = described(distilled.Operation { name: "Daytona.UpdateRegion", method: "Organizations/UpdateRegion", system: "daytona-api", attributes: [("url.template", .Str("/regions/{id}")), ("daytona.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("X-Daytona-Organization-ID", distilled.told(req.x_daytona_organization_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_region_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

@@ -23,6 +23,7 @@ pub fn add_domain(req: AddDomainRequest) -> AddDomainResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "YandexCloud.AddDomain", method: "FederationService/AddDomain", system: "yandex-cloud-api", attributes: [("url.template", .Str("/organization-manager/v1/saml/federations/{federationId}/domains")), ("yandex_cloud.federation_id", .Str(req.federation_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("federationId", distilled.to_value(req.federation_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<AddDomainResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)
@@ -45,6 +46,7 @@ pub fn add_user_accounts(req: AddUserAccountsRequest) -> AddUserAccountsResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "YandexCloud.AddUserAccounts", method: "FederationService/AddUserAccounts", system: "yandex-cloud-api", attributes: [("url.template", .Str("/organization-manager/v1/saml/federations/{federationId}:addUserAccounts")), ("yandex_cloud.federation_id", .Str(req.federation_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("federationId", distilled.to_value(req.federation_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<AddUserAccountsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)
@@ -75,6 +77,7 @@ pub fn create_federation(req: CreateFederationRequest) -> CreateFederationRespon
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "YandexCloud.CreateFederation", method: "FederationService/CreateFederation", system: "yandex-cloud-api", attributes: [("url.template", .Str("/organization-manager/v1/saml/federations"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<CreateFederationResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)
@@ -92,6 +95,7 @@ pub fn delete_domain(req: DeleteDomainRequest) -> DeleteDomainResponse
     distilled.push_label(mut target, "domain", req.domain)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "YandexCloud.DeleteDomain", method: "FederationService/DeleteDomain", system: "yandex-cloud-api", attributes: [("url.template", .Str("/organization-manager/v1/saml/federations/{federationId}/domains/{domain}")), ("yandex_cloud.federation_id", .Str(req.federation_id.clone())), ("yandex_cloud.domain", .Str(req.domain.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("federationId", distilled.to_value(req.federation_id)), ("domain", distilled.to_value(req.domain))], [], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<DeleteDomainResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)
@@ -107,6 +111,7 @@ pub fn delete_federation(req: DeleteFederationRequest) -> DeleteFederationRespon
     distilled.push_label(mut target, "federationId", req.federation_id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "YandexCloud.DeleteFederation", method: "FederationService/DeleteFederation", system: "yandex-cloud-api", attributes: [("url.template", .Str("/organization-manager/v1/saml/federations/{federationId}")), ("yandex_cloud.federation_id", .Str(req.federation_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("federationId", distilled.to_value(req.federation_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<DeleteFederationResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)
@@ -129,6 +134,7 @@ pub fn delete_user_accounts(req: DeleteUserAccountsRequest) -> DeleteUserAccount
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "YandexCloud.DeleteUserAccounts", method: "FederationService/DeleteUserAccounts", system: "yandex-cloud-api", attributes: [("url.template", .Str("/organization-manager/v1/saml/federations/{federationId}:deleteUserAccounts")), ("yandex_cloud.federation_id", .Str(req.federation_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("federationId", distilled.to_value(req.federation_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<DeleteUserAccountsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)
@@ -147,6 +153,7 @@ pub fn get_domain(req: GetDomainRequest) -> GetDomainResponse
     distilled.push_label(mut target, "domain", req.domain)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "YandexCloud.GetDomain", method: "FederationService/GetDomain", system: "yandex-cloud-api", attributes: [("url.template", .Str("/organization-manager/v1/saml/federations/{federationId}/domains/{domain}")), ("yandex_cloud.federation_id", .Str(req.federation_id.clone())), ("yandex_cloud.domain", .Str(req.domain.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("federationId", distilled.to_value(req.federation_id)), ("domain", distilled.to_value(req.domain))], [], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<GetDomainResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)
@@ -163,6 +170,7 @@ pub fn get_federation(req: GetFederationRequest) -> GetFederationResponse
     distilled.push_label(mut target, "federationId", req.federation_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "YandexCloud.GetFederation", method: "FederationService/GetFederation", system: "yandex-cloud-api", attributes: [("url.template", .Str("/organization-manager/v1/saml/federations/{federationId}")), ("yandex_cloud.federation_id", .Str(req.federation_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("federationId", distilled.to_value(req.federation_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<GetFederationResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)
@@ -188,6 +196,7 @@ pub fn list_domains(req: ListDomainsRequest) -> ListDomainsResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "YandexCloud.ListDomains", method: "FederationService/ListDomains", system: "yandex-cloud-api", attributes: [("url.template", .Str("/organization-manager/v1/saml/federations/{federationId}/domains")), ("yandex_cloud.federation_id", .Str(req.federation_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("federationId", distilled.to_value(req.federation_id)), ("pageSize", distilled.told(req.page_size)), ("pageToken", distilled.told(req.page_token)), ("filter", distilled.told(req.filter))], [], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<ListDomainsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)
@@ -248,6 +257,7 @@ pub fn list_federations(req: ListFederationsRequest) -> ListFederationsResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "YandexCloud.ListFederations", method: "FederationService/ListFederations", system: "yandex-cloud-api", attributes: [("url.template", .Str("/organization-manager/v1/saml/federations"))] })
+    if distilled.Telemetry.verbose() { op.tell([("pageSize", distilled.told(req.page_size)), ("pageToken", distilled.told(req.page_token)), ("filter", distilled.told(req.filter)), ("organizationId", distilled.told(req.organization_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<ListFederationsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)
@@ -304,6 +314,7 @@ pub fn list_operations(req: ListOperationsRequest) -> ListOperationsResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "YandexCloud.ListOperations", method: "FederationService/ListOperations", system: "yandex-cloud-api", attributes: [("url.template", .Str("/organization-manager/v1/saml/federations/{federationId}/operations")), ("yandex_cloud.federation_id", .Str(req.federation_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("federationId", distilled.to_value(req.federation_id)), ("pageSize", distilled.told(req.page_size)), ("pageToken", distilled.told(req.page_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<ListOperationsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)
@@ -363,6 +374,7 @@ pub fn list_user_accounts(req: ListUserAccountsRequest) -> ListUserAccountsRespo
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "YandexCloud.ListUserAccounts", method: "FederationService/ListUserAccounts", system: "yandex-cloud-api", attributes: [("url.template", .Str("/organization-manager/v1/saml/federations/{federationId}:listUserAccounts")), ("yandex_cloud.federation_id", .Str(req.federation_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("federationId", distilled.to_value(req.federation_id)), ("pageSize", distilled.told(req.page_size)), ("pageToken", distilled.told(req.page_token)), ("filter", distilled.told(req.filter))], [], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<ListUserAccountsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)
@@ -420,6 +432,7 @@ pub fn reactivate_user_accounts(req: ReactivateUserAccountsRequest) -> Reactivat
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "YandexCloud.ReactivateUserAccounts", method: "FederationService/ReactivateUserAccounts", system: "yandex-cloud-api", attributes: [("url.template", .Str("/organization-manager/v1/saml/federations/{federationId}:reactivateUserAccounts")), ("yandex_cloud.federation_id", .Str(req.federation_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("federationId", distilled.to_value(req.federation_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<ReactivateUserAccountsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)
@@ -444,6 +457,7 @@ pub fn suspend_user_accounts(req: SuspendUserAccountsRequest) -> SuspendUserAcco
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "YandexCloud.SuspendUserAccounts", method: "FederationService/SuspendUserAccounts", system: "yandex-cloud-api", attributes: [("url.template", .Str("/organization-manager/v1/saml/federations/{federationId}:suspendUserAccounts")), ("yandex_cloud.federation_id", .Str(req.federation_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("federationId", distilled.to_value(req.federation_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<SuspendUserAccountsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)
@@ -475,6 +489,7 @@ pub fn update_federation(req: UpdateFederationRequest) -> UpdateFederationRespon
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "YandexCloud.UpdateFederation", method: "FederationService/UpdateFederation", system: "yandex-cloud-api", attributes: [("url.template", .Str("/organization-manager/v1/saml/federations/{federationId}")), ("yandex_cloud.federation_id", .Str(req.federation_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("federationId", distilled.to_value(req.federation_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<UpdateFederationResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)
@@ -493,6 +508,7 @@ pub fn validate_domain(req: ValidateDomainRequest) -> ValidateDomainResponse
     target.push(":validate")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "YandexCloud.ValidateDomain", method: "FederationService/ValidateDomain", system: "yandex-cloud-api", attributes: [("url.template", .Str("/organization-manager/v1/saml/federations/{federationId}/domains/{domain}:validate")), ("yandex_cloud.federation_id", .Str(req.federation_id.clone())), ("yandex_cloud.domain", .Str(req.domain.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("federationId", distilled.to_value(req.federation_id)), ("domain", distilled.to_value(req.domain))], [], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<ValidateDomainResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)

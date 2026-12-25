@@ -33,6 +33,7 @@ pub fn add_connections_to_groups(req: AddConnectionsToGroupsRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "WebpubsubData.AddConnectionsToGroups", method: "WebpubsubData/AddConnectionsToGroups", system: "azure-api", attributes: [("url.template", .Str("/api/hubs/{hub}/:addToGroups")), ("azure.hub", .Str(req.hub.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("hub", distilled.to_value(req.hub))], [], [], []) }
     match move distilled.execute(op, to, call, { f => add_connections_to_groups_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -65,6 +66,7 @@ pub fn add_connection_to_group(req: AddConnectionToGroupRequest) -> ()
     let content = http.ClientBody.Json { data: "{}" }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "WebpubsubData.AddConnectionToGroup", method: "WebpubsubData/AddConnectionToGroup", system: "azure-api", attributes: [("url.template", .Str("/api/hubs/{hub}/groups/{group}/connections/{connectionId}")), ("azure.hub", .Str(req.hub.clone())), ("azure.group", .Str(req.group.clone())), ("azure.connection_id", .Str(req.connection_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("hub", distilled.to_value(req.hub)), ("group", distilled.to_value(req.group)), ("connectionId", distilled.to_value(req.connection_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => add_connection_to_group_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -97,6 +99,7 @@ pub fn add_user_to_group(req: AddUserToGroupRequest) -> ()
     let content = http.ClientBody.Json { data: "{}" }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "WebpubsubData.AddUserToGroup", method: "WebpubsubData/AddUserToGroup", system: "azure-api", attributes: [("url.template", .Str("/api/hubs/{hub}/users/{userId}/groups/{group}")), ("azure.hub", .Str(req.hub.clone())), ("azure.user_id", .Str(req.user_id.clone())), ("azure.group", .Str(req.group.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("hub", distilled.to_value(req.hub)), ("userId", distilled.to_value(req.user_id)), ("group", distilled.to_value(req.group))], [], [], []) }
     match move distilled.execute(op, to, call, { f => add_user_to_group_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -135,6 +138,7 @@ pub fn check_permission(req: CheckPermissionRequest) -> ()
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/api/hubs/{hub}/permissions/{permission}/connections/{connectionId}")), ("azure.hub", .Str(req.hub.clone())), ("azure.connection_id", .Str(req.connection_id.clone()))]
     distilled.set_fact(mut facts, "azure.permission", .Str(req.permission.to_str()))
     let op = described(distilled.Operation { name: "WebpubsubData.CheckPermission", method: "WebpubsubData/CheckPermission", system: "azure-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("hub", distilled.to_value(req.hub)), ("permission", distilled.to_value(req.permission)), ("connectionId", distilled.to_value(req.connection_id)), ("targetName", distilled.told(req.target_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => check_permission_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -171,6 +175,7 @@ pub fn close_all_connections(req: CloseAllConnectionsRequest) -> ()
     let content = http.ClientBody.Json { data: "{}" }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "WebpubsubData.CloseAllConnections", method: "WebpubsubData/CloseAllConnections", system: "azure-api", attributes: [("url.template", .Str("/api/hubs/{hub}/:closeConnections")), ("azure.hub", .Str(req.hub.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("hub", distilled.to_value(req.hub)), ("excluded", distilled.told(req.excluded)), ("reason", distilled.told(req.reason))], [], [], []) }
     match move distilled.execute(op, to, call, { f => close_all_connections_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -203,6 +208,7 @@ pub fn close_connection(req: CloseConnectionRequest) -> ()
     distilled.push_query(mut target, "api-version", "2024-12-01")
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "WebpubsubData.CloseConnection", method: "WebpubsubData/CloseConnection", system: "azure-api", attributes: [("url.template", .Str("/api/hubs/{hub}/connections/{connectionId}")), ("azure.hub", .Str(req.hub.clone())), ("azure.connection_id", .Str(req.connection_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("hub", distilled.to_value(req.hub)), ("connectionId", distilled.to_value(req.connection_id)), ("reason", distilled.told(req.reason))], [], [], []) }
     match move distilled.execute(op, to, call, { f => close_connection_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -240,6 +246,7 @@ pub fn close_group_connections(req: CloseGroupConnectionsRequest) -> ()
     let content = http.ClientBody.Json { data: "{}" }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "WebpubsubData.CloseGroupConnections", method: "WebpubsubData/CloseGroupConnections", system: "azure-api", attributes: [("url.template", .Str("/api/hubs/{hub}/groups/{group}/:closeConnections")), ("azure.hub", .Str(req.hub.clone())), ("azure.group", .Str(req.group.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("hub", distilled.to_value(req.hub)), ("group", distilled.to_value(req.group)), ("excluded", distilled.told(req.excluded)), ("reason", distilled.told(req.reason))], [], [], []) }
     match move distilled.execute(op, to, call, { f => close_group_connections_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -277,6 +284,7 @@ pub fn close_user_connections(req: CloseUserConnectionsRequest) -> ()
     let content = http.ClientBody.Json { data: "{}" }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "WebpubsubData.CloseUserConnections", method: "WebpubsubData/CloseUserConnections", system: "azure-api", attributes: [("url.template", .Str("/api/hubs/{hub}/users/{userId}/:closeConnections")), ("azure.hub", .Str(req.hub.clone())), ("azure.user_id", .Str(req.user_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("hub", distilled.to_value(req.hub)), ("userId", distilled.to_value(req.user_id)), ("excluded", distilled.told(req.excluded)), ("reason", distilled.told(req.reason))], [], [], []) }
     match move distilled.execute(op, to, call, { f => close_user_connections_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -308,6 +316,7 @@ pub fn connection_exists(req: ConnectionExistsRequest) -> ()
     distilled.push_query(mut target, "api-version", "2024-12-01")
     let call = distilled.Call { method: http.Method.Head, target }
     let op = described(distilled.Operation { name: "WebpubsubData.ConnectionExists", method: "WebpubsubData/ConnectionExists", system: "azure-api", attributes: [("url.template", .Str("/api/hubs/{hub}/connections/{connectionId}")), ("azure.hub", .Str(req.hub.clone())), ("azure.connection_id", .Str(req.connection_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("hub", distilled.to_value(req.hub)), ("connectionId", distilled.to_value(req.connection_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => connection_exists_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -354,6 +363,7 @@ pub fn generate_client_token(req: GenerateClientTokenRequest) -> ClientTokenResp
     let content = http.ClientBody.Json { data: "{}" }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "WebpubsubData.GenerateClientToken", method: "WebpubsubData/GenerateClientToken", system: "azure-api", attributes: [("url.template", .Str("/api/hubs/{hub}/:generateToken")), ("azure.hub", .Str(req.hub.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("hub", distilled.to_value(req.hub)), ("userId", distilled.told(req.user_id)), ("role", distilled.told(req.role)), ("minutesToExpire", distilled.told(req.minutes_to_expire)), ("group", distilled.told(req.group)), ("clientType", distilled.told(req.client_type))], [], ["token"], []) }
     match move distilled.execute(op, to, call, { f => generate_client_token_match(f) }, { res, mode => distilled.json_body<ClientTokenResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -380,6 +390,7 @@ pub fn get_service_status(req: GetServiceStatusRequest) -> ()
     distilled.push_query(mut target, "api-version", "2024-12-01")
     let call = distilled.Call { method: http.Method.Head, target }
     let op = described(distilled.Operation { name: "WebpubsubData.GetServiceStatus", method: "WebpubsubData/GetServiceStatus", system: "azure-api", attributes: [("url.template", .Str("/api/health"))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_service_status_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -417,6 +428,7 @@ pub fn grant_permission(req: GrantPermissionRequest) -> ()
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/api/hubs/{hub}/permissions/{permission}/connections/{connectionId}")), ("azure.hub", .Str(req.hub.clone())), ("azure.connection_id", .Str(req.connection_id.clone()))]
     distilled.set_fact(mut facts, "azure.permission", .Str(req.permission.to_str()))
     let op = described(distilled.Operation { name: "WebpubsubData.GrantPermission", method: "WebpubsubData/GrantPermission", system: "azure-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("hub", distilled.to_value(req.hub)), ("permission", distilled.to_value(req.permission)), ("connectionId", distilled.to_value(req.connection_id)), ("targetName", distilled.told(req.target_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => grant_permission_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -448,6 +460,7 @@ pub fn group_exists(req: GroupExistsRequest) -> ()
     distilled.push_query(mut target, "api-version", "2024-12-01")
     let call = distilled.Call { method: http.Method.Head, target }
     let op = described(distilled.Operation { name: "WebpubsubData.GroupExists", method: "WebpubsubData/GroupExists", system: "azure-api", attributes: [("url.template", .Str("/api/hubs/{hub}/groups/{group}")), ("azure.hub", .Str(req.hub.clone())), ("azure.group", .Str(req.group.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("hub", distilled.to_value(req.hub)), ("group", distilled.to_value(req.group))], [], [], []) }
     match move distilled.execute(op, to, call, { f => group_exists_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -489,6 +502,7 @@ pub fn list_connections_in_group(req: ListConnectionsInGroupRequest) -> GroupMem
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2024-12-01")? }
     let op = described(distilled.Operation { name: "WebpubsubData.ListConnectionsInGroup", method: "WebpubsubData/ListConnectionsInGroup", system: "azure-api", attributes: [("url.template", .Str("/api/hubs/{hub}/groups/{group}/connections")), ("azure.hub", .Str(req.hub.clone())), ("azure.group", .Str(req.group.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("hub", distilled.to_value(req.hub)), ("group", distilled.to_value(req.group)), ("maxpagesize", distilled.told(req.maxpagesize)), ("top", distilled.told(req.top)), ("continuationToken", distilled.told(req.continuation_token)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_connections_in_group_match(f) }, { res, mode => distilled.json_body<GroupMemberPagedValues>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -553,6 +567,7 @@ pub fn remove_connection_from_all_groups(req: RemoveConnectionFromAllGroupsReque
     distilled.push_query(mut target, "api-version", "2024-12-01")
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "WebpubsubData.RemoveConnectionFromAllGroups", method: "WebpubsubData/RemoveConnectionFromAllGroups", system: "azure-api", attributes: [("url.template", .Str("/api/hubs/{hub}/connections/{connectionId}/groups")), ("azure.hub", .Str(req.hub.clone())), ("azure.connection_id", .Str(req.connection_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("hub", distilled.to_value(req.hub)), ("connectionId", distilled.to_value(req.connection_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => remove_connection_from_all_groups_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -584,6 +599,7 @@ pub fn remove_connection_from_group(req: RemoveConnectionFromGroupRequest) -> ()
     distilled.push_query(mut target, "api-version", "2024-12-01")
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "WebpubsubData.RemoveConnectionFromGroup", method: "WebpubsubData/RemoveConnectionFromGroup", system: "azure-api", attributes: [("url.template", .Str("/api/hubs/{hub}/groups/{group}/connections/{connectionId}")), ("azure.hub", .Str(req.hub.clone())), ("azure.group", .Str(req.group.clone())), ("azure.connection_id", .Str(req.connection_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("hub", distilled.to_value(req.hub)), ("group", distilled.to_value(req.group)), ("connectionId", distilled.to_value(req.connection_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => remove_connection_from_group_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -620,6 +636,7 @@ pub fn remove_connections_from_groups(req: RemoveConnectionsFromGroupsRequest) -
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "WebpubsubData.RemoveConnectionsFromGroups", method: "WebpubsubData/RemoveConnectionsFromGroups", system: "azure-api", attributes: [("url.template", .Str("/api/hubs/{hub}/:removeFromGroups")), ("azure.hub", .Str(req.hub.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("hub", distilled.to_value(req.hub))], [], [], []) }
     match move distilled.execute(op, to, call, { f => remove_connections_from_groups_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -650,6 +667,7 @@ pub fn remove_user_from_all_groups(req: RemoveUserFromAllGroupsRequest) -> ()
     distilled.push_query(mut target, "api-version", "2024-12-01")
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "WebpubsubData.RemoveUserFromAllGroups", method: "WebpubsubData/RemoveUserFromAllGroups", system: "azure-api", attributes: [("url.template", .Str("/api/hubs/{hub}/users/{userId}/groups")), ("azure.hub", .Str(req.hub.clone())), ("azure.user_id", .Str(req.user_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("hub", distilled.to_value(req.hub)), ("userId", distilled.to_value(req.user_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => remove_user_from_all_groups_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -681,6 +699,7 @@ pub fn remove_user_from_group(req: RemoveUserFromGroupRequest) -> ()
     distilled.push_query(mut target, "api-version", "2024-12-01")
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "WebpubsubData.RemoveUserFromGroup", method: "WebpubsubData/RemoveUserFromGroup", system: "azure-api", attributes: [("url.template", .Str("/api/hubs/{hub}/users/{userId}/groups/{group}")), ("azure.hub", .Str(req.hub.clone())), ("azure.user_id", .Str(req.user_id.clone())), ("azure.group", .Str(req.group.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("hub", distilled.to_value(req.hub)), ("userId", distilled.to_value(req.user_id)), ("group", distilled.to_value(req.group))], [], [], []) }
     match move distilled.execute(op, to, call, { f => remove_user_from_group_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -717,6 +736,7 @@ pub fn revoke_permission(req: RevokePermissionRequest) -> ()
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/api/hubs/{hub}/permissions/{permission}/connections/{connectionId}")), ("azure.hub", .Str(req.hub.clone())), ("azure.connection_id", .Str(req.connection_id.clone()))]
     distilled.set_fact(mut facts, "azure.permission", .Str(req.permission.to_str()))
     let op = described(distilled.Operation { name: "WebpubsubData.RevokePermission", method: "WebpubsubData/RevokePermission", system: "azure-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("hub", distilled.to_value(req.hub)), ("permission", distilled.to_value(req.permission)), ("connectionId", distilled.to_value(req.connection_id)), ("targetName", distilled.told(req.target_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => revoke_permission_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -762,6 +782,7 @@ pub fn send_to_all(req: SendToAllRequest) -> ()
     }
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "WebpubsubData.SendToAll", method: "WebpubsubData/SendToAll", system: "azure-api", attributes: [("url.template", .Str("/api/hubs/{hub}/:send")), ("azure.hub", .Str(req.hub.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("hub", distilled.to_value(req.hub)), ("excluded", distilled.told(req.excluded)), ("filter", distilled.told(req.filter)), ("messageTtlSeconds", distilled.told(req.message_ttl_seconds)), ("Content-Type", distilled.told(req.content_type))], [], [], []) }
     match move distilled.execute(op, to, call, { f => send_to_all_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -803,6 +824,7 @@ pub fn send_to_connection(req: SendToConnectionRequest) -> ()
     }
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "WebpubsubData.SendToConnection", method: "WebpubsubData/SendToConnection", system: "azure-api", attributes: [("url.template", .Str("/api/hubs/{hub}/connections/{connectionId}/:send")), ("azure.hub", .Str(req.hub.clone())), ("azure.connection_id", .Str(req.connection_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("hub", distilled.to_value(req.hub)), ("connectionId", distilled.to_value(req.connection_id)), ("messageTtlSeconds", distilled.told(req.message_ttl_seconds)), ("Content-Type", distilled.told(req.content_type))], [], [], []) }
     match move distilled.execute(op, to, call, { f => send_to_connection_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -850,6 +872,7 @@ pub fn send_to_group(req: SendToGroupRequest) -> ()
     }
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "WebpubsubData.SendToGroup", method: "WebpubsubData/SendToGroup", system: "azure-api", attributes: [("url.template", .Str("/api/hubs/{hub}/groups/{group}/:send")), ("azure.hub", .Str(req.hub.clone())), ("azure.group", .Str(req.group.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("hub", distilled.to_value(req.hub)), ("group", distilled.to_value(req.group)), ("excluded", distilled.told(req.excluded)), ("filter", distilled.told(req.filter)), ("messageTtlSeconds", distilled.told(req.message_ttl_seconds)), ("Content-Type", distilled.told(req.content_type))], [], [], []) }
     match move distilled.execute(op, to, call, { f => send_to_group_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -894,6 +917,7 @@ pub fn send_to_user(req: SendToUserRequest) -> ()
     }
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "WebpubsubData.SendToUser", method: "WebpubsubData/SendToUser", system: "azure-api", attributes: [("url.template", .Str("/api/hubs/{hub}/users/{userId}/:send")), ("azure.hub", .Str(req.hub.clone())), ("azure.user_id", .Str(req.user_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("hub", distilled.to_value(req.hub)), ("userId", distilled.to_value(req.user_id)), ("filter", distilled.told(req.filter)), ("messageTtlSeconds", distilled.told(req.message_ttl_seconds)), ("Content-Type", distilled.told(req.content_type))], [], [], []) }
     match move distilled.execute(op, to, call, { f => send_to_user_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -925,6 +949,7 @@ pub fn user_exists(req: UserExistsRequest) -> ()
     distilled.push_query(mut target, "api-version", "2024-12-01")
     let call = distilled.Call { method: http.Method.Head, target }
     let op = described(distilled.Operation { name: "WebpubsubData.UserExists", method: "WebpubsubData/UserExists", system: "azure-api", attributes: [("url.template", .Str("/api/hubs/{hub}/users/{userId}")), ("azure.hub", .Str(req.hub.clone())), ("azure.user_id", .Str(req.user_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("hub", distilled.to_value(req.hub)), ("userId", distilled.to_value(req.user_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => user_exists_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

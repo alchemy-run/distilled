@@ -18,6 +18,7 @@ pub fn get_server_type(req: GetServerTypeRequest) -> GetServerTypeResponse
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/server_types/{id}"))]
     distilled.set_fact(mut facts, "hetzner.id", .Int(req.id))
     let op = described(distilled.Operation { name: "Hetzner.GetServerType", method: "ServerTypes/GetServerType", system: "hetzner-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => hetzner.api_match(f) }, { res, mode => distilled.json_body<GetServerTypeResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail hetzner.api_error(found.id, failure)
@@ -44,6 +45,7 @@ pub fn list_server_types(req: ListServerTypesRequest) -> ListServerTypesResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Hetzner.ListServerTypes", method: "ServerTypes/ListServerTypes", system: "hetzner-api", attributes: [("url.template", .Str("/server_types"))] })
+    if distilled.Telemetry.verbose() { op.tell([("name", distilled.told(req.name)), ("page", distilled.told(req.page)), ("per_page", distilled.told(req.per_page)), ("sort", distilled.told(req.sort))], [], [], []) }
     match move distilled.execute(op, to, call, { f => hetzner.api_match(f) }, { res, mode => distilled.json_body<ListServerTypesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail hetzner.api_error(found.id, failure)

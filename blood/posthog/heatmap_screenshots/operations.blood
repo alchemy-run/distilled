@@ -29,6 +29,7 @@ pub fn get_heatmap_screenshots_content(req: GetHeatmapScreenshotsContentRequest)
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "PostHog.GetHeatmapScreenshotsContent", method: "HeatmapScreenshots/GetHeatmapScreenshotsContent", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/heatmap_screenshots/{id}/content/")), ("posthog.project_id", .Str(req.project_id.clone())), ("posthog.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("id", distilled.to_value(req.id)), ("width", distilled.told(req.width))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_heatmap_screenshots_content_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

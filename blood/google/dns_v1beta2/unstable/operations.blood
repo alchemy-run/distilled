@@ -34,6 +34,7 @@ pub fn cancel_operations(req: CancelOperationsRequest) -> ()
     }
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Dns.CancelOperations", method: "dns/CancelOperations", system: "gcp-api", attributes: [("gcp.client.service", .Str("dns")), ("url.template", .Str("dns/v1beta2/{+name}:cancel")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cancel_operations_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -86,6 +87,7 @@ pub fn create_changes(req: CreateChangesRequest) -> Change
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Dns.CreateChanges", method: "dns/CreateChanges", system: "gcp-api", attributes: [("gcp.client.service", .Str("dns")), ("url.template", .Str("dns/v1beta2/projects/{project}/managedZones/{managedZone}/changes")), ("gcp.managed_zone", .Str(req.managed_zone.clone())), ("gcp.project", .Str(req.project.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("managedZone", distilled.to_value(req.managed_zone)), ("clientOperationId", distilled.told(req.client_operation_id)), ("project", distilled.to_value(req.project))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_changes_match(f) }, { res, mode => distilled.json_body<Change>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -146,6 +148,7 @@ pub fn create_managed_zones(req: CreateManagedZonesRequest) -> ManagedZone
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Dns.CreateManagedZones", method: "dns/CreateManagedZones", system: "gcp-api", attributes: [("gcp.client.service", .Str("dns")), ("url.template", .Str("dns/v1beta2/projects/{project}/managedZones")), ("gcp.project", .Str(req.project.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("project", distilled.to_value(req.project)), ("clientOperationId", distilled.told(req.client_operation_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_managed_zones_match(f) }, { res, mode => distilled.json_body<ManagedZone>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -203,6 +206,7 @@ pub fn create_outbound_endpoints(req: CreateOutboundEndpointsRequest) -> GoogleL
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Dns.CreateOutboundEndpoints", method: "dns/CreateOutboundEndpoints", system: "gcp-api", attributes: [("gcp.client.service", .Str("dns")), ("url.template", .Str("dns/v1beta2/{+parent}/outboundEndpoints")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("parent", distilled.to_value(req.parent)), ("clientOperationId", distilled.told(req.client_operation_id)), ("outboundEndpointId", distilled.told(req.outbound_endpoint_id)), ("requestId", distilled.told(req.request_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_outbound_endpoints_match(f) }, { res, mode => distilled.json_body<GoogleLongrunningOperation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -253,6 +257,7 @@ pub fn create_policies(req: CreatePoliciesRequest) -> Policy
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Dns.CreatePolicies", method: "dns/CreatePolicies", system: "gcp-api", attributes: [("gcp.client.service", .Str("dns")), ("url.template", .Str("dns/v1beta2/projects/{project}/policies")), ("gcp.project", .Str(req.project.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("clientOperationId", distilled.told(req.client_operation_id)), ("project", distilled.to_value(req.project))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_policies_match(f) }, { res, mode => distilled.json_body<Policy>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -303,6 +308,7 @@ pub fn create_resource_record_sets(req: CreateResourceRecordSetsRequest) -> Reso
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Dns.CreateResourceRecordSets", method: "dns/CreateResourceRecordSets", system: "gcp-api", attributes: [("gcp.client.service", .Str("dns")), ("url.template", .Str("dns/v1beta2/projects/{project}/managedZones/{managedZone}/rrsets")), ("gcp.managed_zone", .Str(req.managed_zone.clone())), ("gcp.project", .Str(req.project.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("managedZone", distilled.to_value(req.managed_zone)), ("clientOperationId", distilled.told(req.client_operation_id)), ("project", distilled.to_value(req.project))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_resource_record_sets_match(f) }, { res, mode => distilled.json_body<ResourceRecordSet>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -351,6 +357,7 @@ pub fn create_response_policies(req: CreateResponsePoliciesRequest) -> ResponseP
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Dns.CreateResponsePolicies", method: "dns/CreateResponsePolicies", system: "gcp-api", attributes: [("gcp.client.service", .Str("dns")), ("url.template", .Str("dns/v1beta2/projects/{project}/responsePolicies")), ("gcp.project", .Str(req.project.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("clientOperationId", distilled.told(req.client_operation_id)), ("project", distilled.to_value(req.project))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_response_policies_match(f) }, { res, mode => distilled.json_body<ResponsePolicy>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -399,6 +406,7 @@ pub fn create_response_policy_rules(req: CreateResponsePolicyRulesRequest) -> Re
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Dns.CreateResponsePolicyRules", method: "dns/CreateResponsePolicyRules", system: "gcp-api", attributes: [("gcp.client.service", .Str("dns")), ("url.template", .Str("dns/v1beta2/projects/{project}/responsePolicies/{responsePolicy}/rules")), ("gcp.project", .Str(req.project.clone())), ("gcp.response_policy", .Str(req.response_policy.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("clientOperationId", distilled.told(req.client_operation_id)), ("project", distilled.to_value(req.project)), ("responsePolicy", distilled.to_value(req.response_policy))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_response_policy_rules_match(f) }, { res, mode => distilled.json_body<ResponsePolicyRule>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -436,6 +444,7 @@ pub fn delete_managed_zones(req: DeleteManagedZonesRequest) -> ()
     }
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Dns.DeleteManagedZones", method: "dns/DeleteManagedZones", system: "gcp-api", attributes: [("gcp.client.service", .Str("dns")), ("url.template", .Str("dns/v1beta2/projects/{project}/managedZones/{managedZone}")), ("gcp.managed_zone", .Str(req.managed_zone.clone())), ("gcp.project", .Str(req.project.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("clientOperationId", distilled.told(req.client_operation_id)), ("managedZone", distilled.to_value(req.managed_zone)), ("project", distilled.to_value(req.project))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_managed_zones_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -470,6 +479,7 @@ pub fn delete_operations(req: DeleteOperationsRequest) -> ()
     }
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Dns.DeleteOperations", method: "dns/DeleteOperations", system: "gcp-api", attributes: [("gcp.client.service", .Str("dns")), ("url.template", .Str("dns/v1beta2/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_operations_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -508,6 +518,7 @@ pub fn delete_outbound_endpoints(req: DeleteOutboundEndpointsRequest) -> GoogleL
     }
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Dns.DeleteOutboundEndpoints", method: "dns/DeleteOutboundEndpoints", system: "gcp-api", attributes: [("gcp.client.service", .Str("dns")), ("url.template", .Str("dns/v1beta2/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name)), ("clientOperationId", distilled.told(req.client_operation_id)), ("requestId", distilled.told(req.request_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_outbound_endpoints_match(f) }, { res, mode => distilled.json_body<GoogleLongrunningOperation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -545,6 +556,7 @@ pub fn delete_policies(req: DeletePoliciesRequest) -> ()
     }
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Dns.DeletePolicies", method: "dns/DeletePolicies", system: "gcp-api", attributes: [("gcp.client.service", .Str("dns")), ("url.template", .Str("dns/v1beta2/projects/{project}/policies/{policy}")), ("gcp.policy", .Str(req.policy.clone())), ("gcp.project", .Str(req.project.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("policy", distilled.to_value(req.policy)), ("clientOperationId", distilled.told(req.client_operation_id)), ("project", distilled.to_value(req.project))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_policies_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -586,6 +598,7 @@ pub fn delete_resource_record_sets(req: DeleteResourceRecordSetsRequest) -> ()
     }
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Dns.DeleteResourceRecordSets", method: "dns/DeleteResourceRecordSets", system: "gcp-api", attributes: [("gcp.client.service", .Str("dns")), ("url.template", .Str("dns/v1beta2/projects/{project}/managedZones/{managedZone}/rrsets/{name}/{type}")), ("gcp.name", .Str(req.name.clone())), ("gcp.project", .Str(req.project.clone())), ("gcp.managed_zone", .Str(req.managed_zone.clone())), ("gcp.type", .Str(req.r#type.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name)), ("project", distilled.to_value(req.project)), ("clientOperationId", distilled.told(req.client_operation_id)), ("managedZone", distilled.to_value(req.managed_zone)), ("type", distilled.to_value(req.r#type))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_resource_record_sets_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -624,6 +637,7 @@ pub fn delete_response_policies(req: DeleteResponsePoliciesRequest) -> ()
     }
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Dns.DeleteResponsePolicies", method: "dns/DeleteResponsePolicies", system: "gcp-api", attributes: [("gcp.client.service", .Str("dns")), ("url.template", .Str("dns/v1beta2/projects/{project}/responsePolicies/{responsePolicy}")), ("gcp.project", .Str(req.project.clone())), ("gcp.response_policy", .Str(req.response_policy.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("clientOperationId", distilled.told(req.client_operation_id)), ("project", distilled.to_value(req.project)), ("responsePolicy", distilled.to_value(req.response_policy))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_response_policies_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -663,6 +677,7 @@ pub fn delete_response_policy_rules(req: DeleteResponsePolicyRulesRequest) -> ()
     }
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Dns.DeleteResponsePolicyRules", method: "dns/DeleteResponsePolicyRules", system: "gcp-api", attributes: [("gcp.client.service", .Str("dns")), ("url.template", .Str("dns/v1beta2/projects/{project}/responsePolicies/{responsePolicy}/rules/{responsePolicyRule}")), ("gcp.response_policy_rule", .Str(req.response_policy_rule.clone())), ("gcp.project", .Str(req.project.clone())), ("gcp.response_policy", .Str(req.response_policy.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("responsePolicyRule", distilled.to_value(req.response_policy_rule)), ("project", distilled.to_value(req.project)), ("clientOperationId", distilled.told(req.client_operation_id)), ("responsePolicy", distilled.to_value(req.response_policy))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_response_policy_rules_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -700,6 +715,7 @@ pub fn get_changes(req: GetChangesRequest) -> Change
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Dns.GetChanges", method: "dns/GetChanges", system: "gcp-api", attributes: [("gcp.client.service", .Str("dns")), ("url.template", .Str("dns/v1beta2/projects/{project}/managedZones/{managedZone}/changes/{changeId}")), ("gcp.managed_zone", .Str(req.managed_zone.clone())), ("gcp.change_id", .Str(req.change_id.clone())), ("gcp.project", .Str(req.project.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("managedZone", distilled.to_value(req.managed_zone)), ("changeId", distilled.to_value(req.change_id)), ("clientOperationId", distilled.told(req.client_operation_id)), ("project", distilled.to_value(req.project))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_changes_match(f) }, { res, mode => distilled.json_body<Change>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -738,6 +754,7 @@ pub fn get_dns_keys(req: GetDnsKeysRequest) -> DnsKey
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Dns.GetDnsKeys", method: "dns/GetDnsKeys", system: "gcp-api", attributes: [("gcp.client.service", .Str("dns")), ("url.template", .Str("dns/v1beta2/projects/{project}/managedZones/{managedZone}/dnsKeys/{dnsKeyId}")), ("gcp.dns_key_id", .Str(req.dns_key_id.clone())), ("gcp.project", .Str(req.project.clone())), ("gcp.managed_zone", .Str(req.managed_zone.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("dnsKeyId", distilled.to_value(req.dns_key_id)), ("project", distilled.to_value(req.project)), ("clientOperationId", distilled.told(req.client_operation_id)), ("digestType", distilled.told(req.digest_type)), ("managedZone", distilled.to_value(req.managed_zone))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_dns_keys_match(f) }, { res, mode => distilled.json_body<DnsKey>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -776,6 +793,7 @@ pub fn get_iam_policy_managed_zones(req: GetIamPolicyManagedZonesRequest) -> Goo
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Dns.GetIamPolicyManagedZones", method: "dns/GetIamPolicyManagedZones", system: "gcp-api", attributes: [("gcp.client.service", .Str("dns")), ("url.template", .Str("dns/v1beta2/{+resource}:getIamPolicy")), ("gcp.resource", .Str(req.resource.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("resource", distilled.to_value(req.resource))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_iam_policy_managed_zones_match(f) }, { res, mode => distilled.json_body<GoogleIamV1Policy>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -806,6 +824,7 @@ pub fn get_locations(req: GetLocationsRequest) -> Location
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Dns.GetLocations", method: "dns/GetLocations", system: "gcp-api", attributes: [("gcp.client.service", .Str("dns")), ("url.template", .Str("dns/v1beta2/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_locations_match(f) }, { res, mode => distilled.json_body<Location>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -841,6 +860,7 @@ pub fn get_managed_zone_operations(req: GetManagedZoneOperationsRequest) -> Oper
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Dns.GetManagedZoneOperations", method: "dns/GetManagedZoneOperations", system: "gcp-api", attributes: [("gcp.client.service", .Str("dns")), ("url.template", .Str("dns/v1beta2/projects/{project}/managedZones/{managedZone}/operations/{operation}")), ("gcp.managed_zone", .Str(req.managed_zone.clone())), ("gcp.project", .Str(req.project.clone())), ("gcp.operation", .Str(req.operation.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("clientOperationId", distilled.told(req.client_operation_id)), ("managedZone", distilled.to_value(req.managed_zone)), ("project", distilled.to_value(req.project)), ("operation", distilled.to_value(req.operation))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_managed_zone_operations_match(f) }, { res, mode => distilled.json_body<Operation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -874,6 +894,7 @@ pub fn get_managed_zones(req: GetManagedZonesRequest) -> ManagedZone
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Dns.GetManagedZones", method: "dns/GetManagedZones", system: "gcp-api", attributes: [("gcp.client.service", .Str("dns")), ("url.template", .Str("dns/v1beta2/projects/{project}/managedZones/{managedZone}")), ("gcp.project", .Str(req.project.clone())), ("gcp.managed_zone", .Str(req.managed_zone.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("project", distilled.to_value(req.project)), ("clientOperationId", distilled.told(req.client_operation_id)), ("managedZone", distilled.to_value(req.managed_zone))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_managed_zones_match(f) }, { res, mode => distilled.json_body<ManagedZone>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -903,6 +924,7 @@ pub fn get_operations(req: GetOperationsRequest) -> GoogleLongrunningOperation
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Dns.GetOperations", method: "dns/GetOperations", system: "gcp-api", attributes: [("gcp.client.service", .Str("dns")), ("url.template", .Str("dns/v1beta2/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_operations_match(f) }, { res, mode => distilled.json_body<GoogleLongrunningOperation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -934,6 +956,7 @@ pub fn get_outbound_endpoints(req: GetOutboundEndpointsRequest) -> OutboundEndpo
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Dns.GetOutboundEndpoints", method: "dns/GetOutboundEndpoints", system: "gcp-api", attributes: [("gcp.client.service", .Str("dns")), ("url.template", .Str("dns/v1beta2/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name)), ("clientOperationId", distilled.told(req.client_operation_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_outbound_endpoints_match(f) }, { res, mode => distilled.json_body<OutboundEndpoint>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -967,6 +990,7 @@ pub fn get_policies(req: GetPoliciesRequest) -> Policy
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Dns.GetPolicies", method: "dns/GetPolicies", system: "gcp-api", attributes: [("gcp.client.service", .Str("dns")), ("url.template", .Str("dns/v1beta2/projects/{project}/policies/{policy}")), ("gcp.policy", .Str(req.policy.clone())), ("gcp.project", .Str(req.project.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("policy", distilled.to_value(req.policy)), ("clientOperationId", distilled.told(req.client_operation_id)), ("project", distilled.to_value(req.project))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_policies_match(f) }, { res, mode => distilled.json_body<Policy>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -995,6 +1019,7 @@ pub fn get_projects(req: GetProjectsRequest) -> Project
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Dns.GetProjects", method: "dns/GetProjects", system: "gcp-api", attributes: [("gcp.client.service", .Str("dns")), ("url.template", .Str("dns/v1beta2/projects/{project}")), ("gcp.project", .Str(req.project.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("project", distilled.to_value(req.project))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_projects_match(f) }, { res, mode => distilled.json_body<Project>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1032,6 +1057,7 @@ pub fn get_resource_record_sets(req: GetResourceRecordSetsRequest) -> ResourceRe
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Dns.GetResourceRecordSets", method: "dns/GetResourceRecordSets", system: "gcp-api", attributes: [("gcp.client.service", .Str("dns")), ("url.template", .Str("dns/v1beta2/projects/{project}/managedZones/{managedZone}/rrsets/{name}/{type}")), ("gcp.name", .Str(req.name.clone())), ("gcp.managed_zone", .Str(req.managed_zone.clone())), ("gcp.type", .Str(req.r#type.clone())), ("gcp.project", .Str(req.project.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name)), ("managedZone", distilled.to_value(req.managed_zone)), ("type", distilled.to_value(req.r#type)), ("project", distilled.to_value(req.project)), ("clientOperationId", distilled.told(req.client_operation_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_resource_record_sets_match(f) }, { res, mode => distilled.json_body<ResourceRecordSet>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1065,6 +1091,7 @@ pub fn get_response_policies(req: GetResponsePoliciesRequest) -> ResponsePolicy
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Dns.GetResponsePolicies", method: "dns/GetResponsePolicies", system: "gcp-api", attributes: [("gcp.client.service", .Str("dns")), ("url.template", .Str("dns/v1beta2/projects/{project}/responsePolicies/{responsePolicy}")), ("gcp.response_policy", .Str(req.response_policy.clone())), ("gcp.project", .Str(req.project.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("clientOperationId", distilled.told(req.client_operation_id)), ("responsePolicy", distilled.to_value(req.response_policy)), ("project", distilled.to_value(req.project))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_response_policies_match(f) }, { res, mode => distilled.json_body<ResponsePolicy>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1100,6 +1127,7 @@ pub fn get_response_policy_rules(req: GetResponsePolicyRulesRequest) -> Response
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Dns.GetResponsePolicyRules", method: "dns/GetResponsePolicyRules", system: "gcp-api", attributes: [("gcp.client.service", .Str("dns")), ("url.template", .Str("dns/v1beta2/projects/{project}/responsePolicies/{responsePolicy}/rules/{responsePolicyRule}")), ("gcp.response_policy_rule", .Str(req.response_policy_rule.clone())), ("gcp.response_policy", .Str(req.response_policy.clone())), ("gcp.project", .Str(req.project.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("clientOperationId", distilled.told(req.client_operation_id)), ("responsePolicyRule", distilled.to_value(req.response_policy_rule)), ("responsePolicy", distilled.to_value(req.response_policy)), ("project", distilled.to_value(req.project))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_response_policy_rules_match(f) }, { res, mode => distilled.json_body<ResponsePolicyRule>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1143,6 +1171,7 @@ pub fn list_changes(req: ListChangesRequest) -> ChangesListResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Dns.ListChanges", method: "dns/ListChanges", system: "gcp-api", attributes: [("gcp.client.service", .Str("dns")), ("url.template", .Str("dns/v1beta2/projects/{project}/managedZones/{managedZone}/changes")), ("gcp.project", .Str(req.project.clone())), ("gcp.managed_zone", .Str(req.managed_zone.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("project", distilled.to_value(req.project)), ("managedZone", distilled.to_value(req.managed_zone)), ("sortOrder", distilled.told(req.sort_order)), ("sortBy", distilled.told(req.sort_by)), ("pageToken", distilled.told(req.page_token)), ("maxResults", distilled.told(req.max_results))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_changes_match(f) }, { res, mode => distilled.json_body<ChangesListResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1199,6 +1228,7 @@ pub fn list_dns_keys(req: ListDnsKeysRequest) -> DnsKeysListResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Dns.ListDnsKeys", method: "dns/ListDnsKeys", system: "gcp-api", attributes: [("gcp.client.service", .Str("dns")), ("url.template", .Str("dns/v1beta2/projects/{project}/managedZones/{managedZone}/dnsKeys")), ("gcp.managed_zone", .Str(req.managed_zone.clone())), ("gcp.project", .Str(req.project.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("pageToken", distilled.told(req.page_token)), ("digestType", distilled.told(req.digest_type)), ("managedZone", distilled.to_value(req.managed_zone)), ("maxResults", distilled.told(req.max_results)), ("project", distilled.to_value(req.project))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_dns_keys_match(f) }, { res, mode => distilled.json_body<DnsKeysListResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1264,6 +1294,7 @@ pub fn list_locations(req: ListLocationsRequest) -> ListLocationsResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Dns.ListLocations", method: "dns/ListLocations", system: "gcp-api", attributes: [("gcp.client.service", .Str("dns")), ("url.template", .Str("dns/v1beta2/{+name}/locations")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("pageSize", distilled.told(req.page_size)), ("filter", distilled.told(req.filter)), ("extraLocationTypes", distilled.told(req.extra_location_types)), ("pageToken", distilled.told(req.page_token)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_locations_match(f) }, { res, mode => distilled.json_body<ListLocationsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1320,6 +1351,7 @@ pub fn list_managed_zone_operations(req: ListManagedZoneOperationsRequest) -> Ma
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Dns.ListManagedZoneOperations", method: "dns/ListManagedZoneOperations", system: "gcp-api", attributes: [("gcp.client.service", .Str("dns")), ("url.template", .Str("dns/v1beta2/projects/{project}/managedZones/{managedZone}/operations")), ("gcp.managed_zone", .Str(req.managed_zone.clone())), ("gcp.project", .Str(req.project.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("managedZone", distilled.to_value(req.managed_zone)), ("project", distilled.to_value(req.project)), ("pageToken", distilled.told(req.page_token)), ("sortBy", distilled.told(req.sort_by)), ("maxResults", distilled.told(req.max_results))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_managed_zone_operations_match(f) }, { res, mode => distilled.json_body<ManagedZoneOperationsListResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1374,6 +1406,7 @@ pub fn list_managed_zones(req: ListManagedZonesRequest) -> ManagedZonesListRespo
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Dns.ListManagedZones", method: "dns/ListManagedZones", system: "gcp-api", attributes: [("gcp.client.service", .Str("dns")), ("url.template", .Str("dns/v1beta2/projects/{project}/managedZones")), ("gcp.project", .Str(req.project.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("pageToken", distilled.told(req.page_token)), ("maxResults", distilled.told(req.max_results)), ("dnsName", distilled.told(req.dns_name)), ("project", distilled.to_value(req.project))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_managed_zones_match(f) }, { res, mode => distilled.json_body<ManagedZonesListResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1432,6 +1465,7 @@ pub fn list_operations(req: ListOperationsRequest) -> GoogleLongrunningListOpera
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Dns.ListOperations", method: "dns/ListOperations", system: "gcp-api", attributes: [("gcp.client.service", .Str("dns")), ("url.template", .Str("dns/v1beta2/{+name}/operations")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name)), ("returnPartialSuccess", distilled.told(req.return_partial_success)), ("filter", distilled.told(req.filter)), ("pageSize", distilled.told(req.page_size)), ("pageToken", distilled.told(req.page_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_operations_match(f) }, { res, mode => distilled.json_body<GoogleLongrunningListOperationsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1486,6 +1520,7 @@ pub fn list_outbound_endpoints(req: ListOutboundEndpointsRequest) -> ListOutboun
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Dns.ListOutboundEndpoints", method: "dns/ListOutboundEndpoints", system: "gcp-api", attributes: [("gcp.client.service", .Str("dns")), ("url.template", .Str("dns/v1beta2/{+parent}/outboundEndpoints")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("pageToken", distilled.told(req.page_token)), ("parent", distilled.to_value(req.parent)), ("pageSize", distilled.told(req.page_size)), ("clientOperationId", distilled.told(req.client_operation_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_outbound_endpoints_match(f) }, { res, mode => distilled.json_body<ListOutboundEndpointsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1537,6 +1572,7 @@ pub fn list_policies(req: ListPoliciesRequest) -> PoliciesListResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Dns.ListPolicies", method: "dns/ListPolicies", system: "gcp-api", attributes: [("gcp.client.service", .Str("dns")), ("url.template", .Str("dns/v1beta2/projects/{project}/policies")), ("gcp.project", .Str(req.project.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("pageToken", distilled.told(req.page_token)), ("maxResults", distilled.told(req.max_results)), ("project", distilled.to_value(req.project))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_policies_match(f) }, { res, mode => distilled.json_body<PoliciesListResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1599,6 +1635,7 @@ pub fn list_resource_record_sets(req: ListResourceRecordSetsRequest) -> Resource
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Dns.ListResourceRecordSets", method: "dns/ListResourceRecordSets", system: "gcp-api", attributes: [("gcp.client.service", .Str("dns")), ("url.template", .Str("dns/v1beta2/projects/{project}/managedZones/{managedZone}/rrsets")), ("gcp.project", .Str(req.project.clone())), ("gcp.managed_zone", .Str(req.managed_zone.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("project", distilled.to_value(req.project)), ("filter", distilled.told(req.filter)), ("maxResults", distilled.told(req.max_results)), ("name", distilled.told(req.name)), ("pageToken", distilled.told(req.page_token)), ("managedZone", distilled.to_value(req.managed_zone)), ("type", distilled.told(req.r#type))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_resource_record_sets_match(f) }, { res, mode => distilled.json_body<ResourceRecordSetsListResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1650,6 +1687,7 @@ pub fn list_response_policies(req: ListResponsePoliciesRequest) -> ResponsePolic
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Dns.ListResponsePolicies", method: "dns/ListResponsePolicies", system: "gcp-api", attributes: [("gcp.client.service", .Str("dns")), ("url.template", .Str("dns/v1beta2/projects/{project}/responsePolicies")), ("gcp.project", .Str(req.project.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("project", distilled.to_value(req.project)), ("maxResults", distilled.told(req.max_results)), ("pageToken", distilled.told(req.page_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_response_policies_match(f) }, { res, mode => distilled.json_body<ResponsePoliciesListResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1703,6 +1741,7 @@ pub fn list_response_policy_rules(req: ListResponsePolicyRulesRequest) -> Respon
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Dns.ListResponsePolicyRules", method: "dns/ListResponsePolicyRules", system: "gcp-api", attributes: [("gcp.client.service", .Str("dns")), ("url.template", .Str("dns/v1beta2/projects/{project}/responsePolicies/{responsePolicy}/rules")), ("gcp.project", .Str(req.project.clone())), ("gcp.response_policy", .Str(req.response_policy.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("project", distilled.to_value(req.project)), ("responsePolicy", distilled.to_value(req.response_policy)), ("maxResults", distilled.told(req.max_results)), ("pageToken", distilled.told(req.page_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_response_policy_rules_match(f) }, { res, mode => distilled.json_body<ResponsePolicyRulesListResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1776,6 +1815,7 @@ pub fn patch_managed_zones(req: PatchManagedZonesRequest) -> Operation
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Dns.PatchManagedZones", method: "dns/PatchManagedZones", system: "gcp-api", attributes: [("gcp.client.service", .Str("dns")), ("url.template", .Str("dns/v1beta2/projects/{project}/managedZones/{managedZone}")), ("gcp.managed_zone", .Str(req.managed_zone.clone())), ("gcp.project", .Str(req.project.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("managedZone", distilled.to_value(req.managed_zone)), ("project", distilled.to_value(req.project)), ("clientOperationId", distilled.told(req.client_operation_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => patch_managed_zones_match(f) }, { res, mode => distilled.json_body<Operation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1831,6 +1871,7 @@ pub fn patch_outbound_endpoints(req: PatchOutboundEndpointsRequest) -> GoogleLon
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Dns.PatchOutboundEndpoints", method: "dns/PatchOutboundEndpoints", system: "gcp-api", attributes: [("gcp.client.service", .Str("dns")), ("url.template", .Str("dns/v1beta2/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("updateMask", distilled.told(req.update_mask)), ("name", distilled.to_value(req.name)), ("requestId", distilled.told(req.request_id)), ("clientOperationId", distilled.told(req.client_operation_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => patch_outbound_endpoints_match(f) }, { res, mode => distilled.json_body<GoogleLongrunningOperation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1882,6 +1923,7 @@ pub fn patch_policies(req: PatchPoliciesRequest) -> PoliciesPatchResponse
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Dns.PatchPolicies", method: "dns/PatchPolicies", system: "gcp-api", attributes: [("gcp.client.service", .Str("dns")), ("url.template", .Str("dns/v1beta2/projects/{project}/policies/{policy}")), ("gcp.project", .Str(req.project.clone())), ("gcp.policy", .Str(req.policy.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("project", distilled.to_value(req.project)), ("policy", distilled.to_value(req.policy)), ("clientOperationId", distilled.told(req.client_operation_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => patch_policies_match(f) }, { res, mode => distilled.json_body<PoliciesPatchResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1933,6 +1975,7 @@ pub fn patch_resource_record_sets(req: PatchResourceRecordSetsRequest) -> Resour
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Dns.PatchResourceRecordSets", method: "dns/PatchResourceRecordSets", system: "gcp-api", attributes: [("gcp.client.service", .Str("dns")), ("url.template", .Str("dns/v1beta2/projects/{project}/managedZones/{managedZone}/rrsets/{name}/{type}")), ("gcp.project", .Str(req.project.clone())), ("gcp.type", .Str(req.r#type.clone())), ("gcp.managed_zone", .Str(req.managed_zone.clone())), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("project", distilled.to_value(req.project)), ("type", distilled.to_value(req.r#type)), ("clientOperationId", distilled.told(req.client_operation_id)), ("managedZone", distilled.to_value(req.managed_zone)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => patch_resource_record_sets_match(f) }, { res, mode => distilled.json_body<ResourceRecordSet>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1982,6 +2025,7 @@ pub fn patch_response_policies(req: PatchResponsePoliciesRequest) -> ResponsePol
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Dns.PatchResponsePolicies", method: "dns/PatchResponsePolicies", system: "gcp-api", attributes: [("gcp.client.service", .Str("dns")), ("url.template", .Str("dns/v1beta2/projects/{project}/responsePolicies/{responsePolicy}")), ("gcp.response_policy", .Str(req.response_policy.clone())), ("gcp.project", .Str(req.project.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("clientOperationId", distilled.told(req.client_operation_id)), ("responsePolicy", distilled.to_value(req.response_policy)), ("project", distilled.to_value(req.project))], [], [], []) }
     match move distilled.execute(op, to, call, { f => patch_response_policies_match(f) }, { res, mode => distilled.json_body<ResponsePoliciesPatchResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2031,6 +2075,7 @@ pub fn patch_response_policy_rules(req: PatchResponsePolicyRulesRequest) -> Resp
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Dns.PatchResponsePolicyRules", method: "dns/PatchResponsePolicyRules", system: "gcp-api", attributes: [("gcp.client.service", .Str("dns")), ("url.template", .Str("dns/v1beta2/projects/{project}/responsePolicies/{responsePolicy}/rules/{responsePolicyRule}")), ("gcp.response_policy", .Str(req.response_policy.clone())), ("gcp.response_policy_rule", .Str(req.response_policy_rule.clone())), ("gcp.project", .Str(req.project.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("clientOperationId", distilled.told(req.client_operation_id)), ("responsePolicy", distilled.to_value(req.response_policy)), ("responsePolicyRule", distilled.to_value(req.response_policy_rule)), ("project", distilled.to_value(req.project))], [], [], []) }
     match move distilled.execute(op, to, call, { f => patch_response_policy_rules_match(f) }, { res, mode => distilled.json_body<ResponsePolicyRulesPatchResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2072,6 +2117,7 @@ pub fn set_iam_policy_managed_zones(req: SetIamPolicyManagedZonesRequest) -> Goo
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Dns.SetIamPolicyManagedZones", method: "dns/SetIamPolicyManagedZones", system: "gcp-api", attributes: [("gcp.client.service", .Str("dns")), ("url.template", .Str("dns/v1beta2/{+resource}:setIamPolicy")), ("gcp.resource", .Str(req.resource.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("resource", distilled.to_value(req.resource))], [], [], []) }
     match move distilled.execute(op, to, call, { f => set_iam_policy_managed_zones_match(f) }, { res, mode => distilled.json_body<GoogleIamV1Policy>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2114,6 +2160,7 @@ pub fn test_iam_permissions_managed_zones(req: TestIamPermissionsManagedZonesReq
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Dns.TestIamPermissionsManagedZones", method: "dns/TestIamPermissionsManagedZones", system: "gcp-api", attributes: [("gcp.client.service", .Str("dns")), ("url.template", .Str("dns/v1beta2/{+resource}:testIamPermissions")), ("gcp.resource", .Str(req.resource.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("resource", distilled.to_value(req.resource))], [], [], []) }
     match move distilled.execute(op, to, call, { f => test_iam_permissions_managed_zones_match(f) }, { res, mode => distilled.json_body<GoogleIamV1TestIamPermissionsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2173,6 +2220,7 @@ pub fn update_managed_zones(req: UpdateManagedZonesRequest) -> Operation
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Dns.UpdateManagedZones", method: "dns/UpdateManagedZones", system: "gcp-api", attributes: [("gcp.client.service", .Str("dns")), ("url.template", .Str("dns/v1beta2/projects/{project}/managedZones/{managedZone}")), ("gcp.managed_zone", .Str(req.managed_zone.clone())), ("gcp.project", .Str(req.project.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("managedZone", distilled.to_value(req.managed_zone)), ("project", distilled.to_value(req.project)), ("clientOperationId", distilled.told(req.client_operation_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_managed_zones_match(f) }, { res, mode => distilled.json_body<Operation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2224,6 +2272,7 @@ pub fn update_policies(req: UpdatePoliciesRequest) -> PoliciesUpdateResponse
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Dns.UpdatePolicies", method: "dns/UpdatePolicies", system: "gcp-api", attributes: [("gcp.client.service", .Str("dns")), ("url.template", .Str("dns/v1beta2/projects/{project}/policies/{policy}")), ("gcp.project", .Str(req.project.clone())), ("gcp.policy", .Str(req.policy.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("project", distilled.to_value(req.project)), ("policy", distilled.to_value(req.policy)), ("clientOperationId", distilled.told(req.client_operation_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_policies_match(f) }, { res, mode => distilled.json_body<PoliciesUpdateResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2273,6 +2322,7 @@ pub fn update_response_policies(req: UpdateResponsePoliciesRequest) -> ResponseP
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Dns.UpdateResponsePolicies", method: "dns/UpdateResponsePolicies", system: "gcp-api", attributes: [("gcp.client.service", .Str("dns")), ("url.template", .Str("dns/v1beta2/projects/{project}/responsePolicies/{responsePolicy}")), ("gcp.response_policy", .Str(req.response_policy.clone())), ("gcp.project", .Str(req.project.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("responsePolicy", distilled.to_value(req.response_policy)), ("clientOperationId", distilled.told(req.client_operation_id)), ("project", distilled.to_value(req.project))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_response_policies_match(f) }, { res, mode => distilled.json_body<ResponsePoliciesUpdateResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2322,6 +2372,7 @@ pub fn update_response_policy_rules(req: UpdateResponsePolicyRulesRequest) -> Re
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Dns.UpdateResponsePolicyRules", method: "dns/UpdateResponsePolicyRules", system: "gcp-api", attributes: [("gcp.client.service", .Str("dns")), ("url.template", .Str("dns/v1beta2/projects/{project}/responsePolicies/{responsePolicy}/rules/{responsePolicyRule}")), ("gcp.response_policy", .Str(req.response_policy.clone())), ("gcp.response_policy_rule", .Str(req.response_policy_rule.clone())), ("gcp.project", .Str(req.project.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("responsePolicy", distilled.to_value(req.response_policy)), ("clientOperationId", distilled.told(req.client_operation_id)), ("responsePolicyRule", distilled.to_value(req.response_policy_rule)), ("project", distilled.to_value(req.project))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_response_policy_rules_match(f) }, { res, mode => distilled.json_body<ResponsePolicyRulesUpdateResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

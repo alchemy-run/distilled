@@ -32,6 +32,7 @@ priv fn code_linked(req: CodeRequest) -> (CodeResponse, Option<str>)
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "GitHub.Code", method: "Search/Code", system: "github-api", attributes: [("url.template", .Str("/search/code"))] })
+    if distilled.Telemetry.verbose() { op.tell([("q", distilled.to_value(req.q)), ("sort", distilled.told(req.sort)), ("order", distilled.told(req.order)), ("per_page", distilled.told(req.per_page)), ("page", distilled.told(req.page))], [], ["temp_clone_token"], []) }
     match move distilled.execute(op, to, call, { f => github.api_match(f) }, { res, mode => code_link(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail github.api_error(found.id, failure)
@@ -122,6 +123,7 @@ priv fn commits_linked(req: CommitsRequest) -> (CommitsResponse, Option<str>)
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "GitHub.Commits", method: "Search/Commits", system: "github-api", attributes: [("url.template", .Str("/search/commits"))] })
+    if distilled.Telemetry.verbose() { op.tell([("q", distilled.to_value(req.q)), ("sort", distilled.told(req.sort)), ("order", distilled.told(req.order)), ("per_page", distilled.told(req.per_page)), ("page", distilled.told(req.page))], [], ["temp_clone_token"], []) }
     match move distilled.execute(op, to, call, { f => github.api_match(f) }, { res, mode => commits_link(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail github.api_error(found.id, failure)
@@ -221,6 +223,7 @@ pub fn issues_and_pull_requests(req: IssuesAndPullRequestsRequest) -> IssuesAndP
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "GitHub.IssuesAndPullRequests", method: "Search/IssuesAndPullRequests", system: "github-api", attributes: [("url.template", .Str("/search/issues"))] })
+    if distilled.Telemetry.verbose() { op.tell([("q", distilled.to_value(req.q)), ("sort", distilled.told(req.sort)), ("order", distilled.told(req.order)), ("per_page", distilled.told(req.per_page)), ("page", distilled.told(req.page)), ("advanced_search", distilled.told(req.advanced_search)), ("search_type", distilled.told(req.search_type))], [], ["temp_clone_token"], []) }
     match move distilled.execute(op, to, call, { f => github.api_match(f) }, { res, mode => distilled.json_body<IssuesAndPullRequestsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail github.api_error(found.id, failure)
@@ -253,6 +256,7 @@ priv fn labels_linked(req: LabelsRequest) -> (LabelsResponse, Option<str>)
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "GitHub.Labels", method: "Search/Labels", system: "github-api", attributes: [("url.template", .Str("/search/labels"))] })
+    if distilled.Telemetry.verbose() { op.tell([("repository_id", distilled.to_value(req.repository_id)), ("q", distilled.to_value(req.q)), ("sort", distilled.told(req.sort)), ("order", distilled.told(req.order)), ("per_page", distilled.told(req.per_page)), ("page", distilled.told(req.page))], [], [], []) }
     match move distilled.execute(op, to, call, { f => github.api_match(f) }, { res, mode => labels_link(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail github.api_error(found.id, failure)
@@ -334,6 +338,7 @@ priv fn repos_linked(req: ReposRequest) -> (ReposResponse, Option<str>)
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "GitHub.Repos", method: "Search/Repos", system: "github-api", attributes: [("url.template", .Str("/search/repositories"))] })
+    if distilled.Telemetry.verbose() { op.tell([("q", distilled.to_value(req.q)), ("sort", distilled.told(req.sort)), ("order", distilled.told(req.order)), ("per_page", distilled.told(req.per_page)), ("page", distilled.told(req.page))], [], ["temp_clone_token"], []) }
     match move distilled.execute(op, to, call, { f => github.api_match(f) }, { res, mode => repos_link(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail github.api_error(found.id, failure)
@@ -410,6 +415,7 @@ priv fn topics_linked(req: TopicsRequest) -> (TopicsResponse, Option<str>)
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "GitHub.Topics", method: "Search/Topics", system: "github-api", attributes: [("url.template", .Str("/search/topics"))] })
+    if distilled.Telemetry.verbose() { op.tell([("q", distilled.to_value(req.q)), ("per_page", distilled.told(req.per_page)), ("page", distilled.told(req.page))], [], [], []) }
     match move distilled.execute(op, to, call, { f => github.api_match(f) }, { res, mode => topics_link(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail github.api_error(found.id, failure)
@@ -493,6 +499,7 @@ priv fn users_linked(req: UsersRequest) -> (UsersResponse, Option<str>)
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "GitHub.Users", method: "Search/Users", system: "github-api", attributes: [("url.template", .Str("/search/users"))] })
+    if distilled.Telemetry.verbose() { op.tell([("q", distilled.to_value(req.q)), ("sort", distilled.told(req.sort)), ("order", distilled.told(req.order)), ("per_page", distilled.told(req.per_page)), ("page", distilled.told(req.page))], [], [], []) }
     match move distilled.execute(op, to, call, { f => github.api_match(f) }, { res, mode => users_link(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail github.api_error(found.id, failure)

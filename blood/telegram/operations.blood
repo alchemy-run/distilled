@@ -25,6 +25,7 @@ pub fn add_sticker_to_set(req: AddStickerToSetRequest) -> bool
     headers.push(("Content-Type", content_type))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "Telegram.AddStickerToSet", method: "Telegram/AddStickerToSet", system: "telegram-api", attributes: [("url.template", .Str("/addStickerToSet"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => telegram.api_match(f) }, { res, mode => distilled.json_body<bool>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail telegram.api_error(found.id, failure)
@@ -59,6 +60,7 @@ pub fn answer_callback_query(req: AnswerCallbackQueryRequest) -> bool
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Telegram.AnswerCallbackQuery", method: "Telegram/AnswerCallbackQuery", system: "telegram-api", attributes: [("url.template", .Str("/answerCallbackQuery"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => telegram.api_match(f) }, { res, mode => distilled.json_body<bool>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail telegram.api_error(found.id, failure)
@@ -81,6 +83,7 @@ pub fn answer_chat_join_request_query(req: AnswerChatJoinRequestQueryRequest) ->
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Telegram.AnswerChatJoinRequestQuery", method: "Telegram/AnswerChatJoinRequestQuery", system: "telegram-api", attributes: [("url.template", .Str("/answerChatJoinRequestQuery"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => telegram.api_match(f) }, { res, mode => distilled.json_body<bool>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail telegram.api_error(found.id, failure)
@@ -104,6 +107,7 @@ pub fn answer_guest_query(req: AnswerGuestQueryRequest) -> SentGuestMessage
     headers.push(("Content-Type", content_type))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "Telegram.AnswerGuestQuery", method: "Telegram/AnswerGuestQuery", system: "telegram-api", attributes: [("url.template", .Str("/answerGuestQuery"))] })
+    if distilled.Telemetry.verbose() { op.tell([], ["provider_token"], [], []) }
     match move distilled.execute(op, to, call, { f => telegram.api_match(f) }, { res, mode => distilled.json_body<SentGuestMessage>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail telegram.api_error(found.id, failure)
@@ -138,6 +142,7 @@ pub fn answer_inline_query(req: AnswerInlineQueryRequest) -> bool
     headers.push(("Content-Type", content_type))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "Telegram.AnswerInlineQuery", method: "Telegram/AnswerInlineQuery", system: "telegram-api", attributes: [("url.template", .Str("/answerInlineQuery"))] })
+    if distilled.Telemetry.verbose() { op.tell([], ["provider_token"], [], []) }
     match move distilled.execute(op, to, call, { f => telegram.api_match(f) }, { res, mode => distilled.json_body<bool>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail telegram.api_error(found.id, failure)
@@ -166,6 +171,7 @@ pub fn answer_pre_checkout_query(req: AnswerPreCheckoutQueryRequest) -> bool
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Telegram.AnswerPreCheckoutQuery", method: "Telegram/AnswerPreCheckoutQuery", system: "telegram-api", attributes: [("url.template", .Str("/answerPreCheckoutQuery"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => telegram.api_match(f) }, { res, mode => distilled.json_body<bool>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail telegram.api_error(found.id, failure)
@@ -194,6 +200,7 @@ pub fn answer_shipping_query(req: AnswerShippingQueryRequest) -> bool
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Telegram.AnswerShippingQuery", method: "Telegram/AnswerShippingQuery", system: "telegram-api", attributes: [("url.template", .Str("/answerShippingQuery"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => telegram.api_match(f) }, { res, mode => distilled.json_body<bool>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail telegram.api_error(found.id, failure)
@@ -220,6 +227,7 @@ pub fn answer_web_app_query(req: AnswerWebAppQueryRequest) -> SentWebAppMessage
     headers.push(("Content-Type", content_type))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "Telegram.AnswerWebAppQuery", method: "Telegram/AnswerWebAppQuery", system: "telegram-api", attributes: [("url.template", .Str("/answerWebAppQuery"))] })
+    if distilled.Telemetry.verbose() { op.tell([], ["provider_token"], [], []) }
     match move distilled.execute(op, to, call, { f => telegram.api_match(f) }, { res, mode => distilled.json_body<SentWebAppMessage>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail telegram.api_error(found.id, failure)
@@ -246,6 +254,7 @@ pub fn answer_widget_query(req: AnswerWidgetQueryRequest) -> bool
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Telegram.AnswerWidgetQuery", method: "Telegram/AnswerWidgetQuery", system: "telegram-api", attributes: [("url.template", .Str("/answerWidgetQuery"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => telegram.api_match(f) }, { res, mode => distilled.json_body<bool>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail telegram.api_error(found.id, failure)
@@ -269,6 +278,7 @@ pub fn approve_chat_join_request(req: ApproveChatJoinRequestRequest) -> bool
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Telegram.ApproveChatJoinRequest", method: "Telegram/ApproveChatJoinRequest", system: "telegram-api", attributes: [("url.template", .Str("/approveChatJoinRequest"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => telegram.api_match(f) }, { res, mode => distilled.json_body<bool>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail telegram.api_error(found.id, failure)
@@ -293,6 +303,7 @@ pub fn approve_suggested_post(req: ApproveSuggestedPostRequest) -> bool
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Telegram.ApproveSuggestedPost", method: "Telegram/ApproveSuggestedPost", system: "telegram-api", attributes: [("url.template", .Str("/approveSuggestedPost"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => telegram.api_match(f) }, { res, mode => distilled.json_body<bool>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail telegram.api_error(found.id, failure)
@@ -321,6 +332,7 @@ pub fn ban_chat_member(req: BanChatMemberRequest) -> bool
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Telegram.BanChatMember", method: "Telegram/BanChatMember", system: "telegram-api", attributes: [("url.template", .Str("/banChatMember"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => telegram.api_match(f) }, { res, mode => distilled.json_body<bool>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail telegram.api_error(found.id, failure)
@@ -347,6 +359,7 @@ pub fn ban_chat_sender_chat(req: BanChatSenderChatRequest) -> bool
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Telegram.BanChatSenderChat", method: "Telegram/BanChatSenderChat", system: "telegram-api", attributes: [("url.template", .Str("/banChatSenderChat"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => telegram.api_match(f) }, { res, mode => distilled.json_body<bool>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail telegram.api_error(found.id, failure)
@@ -365,6 +378,7 @@ pub fn close(req: CloseRequest) -> bool
     let target: str = "/close"
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Telegram.Close", method: "Telegram/Close", system: "telegram-api", attributes: [("url.template", .Str("/close"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => telegram.api_match(f) }, { res, mode => distilled.json_body<bool>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail telegram.api_error(found.id, failure)
@@ -389,6 +403,7 @@ pub fn close_forum_topic(req: CloseForumTopicRequest) -> bool
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Telegram.CloseForumTopic", method: "Telegram/CloseForumTopic", system: "telegram-api", attributes: [("url.template", .Str("/closeForumTopic"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => telegram.api_match(f) }, { res, mode => distilled.json_body<bool>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail telegram.api_error(found.id, failure)
@@ -412,6 +427,7 @@ pub fn close_general_forum_topic(req: CloseGeneralForumTopicRequest) -> bool
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Telegram.CloseGeneralForumTopic", method: "Telegram/CloseGeneralForumTopic", system: "telegram-api", attributes: [("url.template", .Str("/closeGeneralForumTopic"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => telegram.api_match(f) }, { res, mode => distilled.json_body<bool>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail telegram.api_error(found.id, failure)
@@ -434,6 +450,7 @@ pub fn convert_gift_to_stars(req: ConvertGiftToStarsRequest) -> bool
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Telegram.ConvertGiftToStars", method: "Telegram/ConvertGiftToStars", system: "telegram-api", attributes: [("url.template", .Str("/convertGiftToStars"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => telegram.api_match(f) }, { res, mode => distilled.json_body<bool>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail telegram.api_error(found.id, failure)
@@ -477,6 +494,7 @@ pub fn copy_message(req: CopyMessageRequest) -> MessageId
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Telegram.CopyMessage", method: "Telegram/CopyMessage", system: "telegram-api", attributes: [("url.template", .Str("/copyMessage"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => telegram.api_match(f) }, { res, mode => distilled.json_body<MessageId>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail telegram.api_error(found.id, failure)
@@ -512,6 +530,7 @@ pub fn copy_messages(req: CopyMessagesRequest) -> Vec<MessageId>
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Telegram.CopyMessages", method: "Telegram/CopyMessages", system: "telegram-api", attributes: [("url.template", .Str("/copyMessages"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => telegram.api_match(f) }, { res, mode => distilled.json_body<Vec<MessageId>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail telegram.api_error(found.id, failure)
@@ -540,6 +559,7 @@ pub fn create_chat_invite_link(req: CreateChatInviteLinkRequest) -> ChatInviteLi
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Telegram.CreateChatInviteLink", method: "Telegram/CreateChatInviteLink", system: "telegram-api", attributes: [("url.template", .Str("/createChatInviteLink"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => telegram.api_match(f) }, { res, mode => distilled.json_body<ChatInviteLink>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail telegram.api_error(found.id, failure)
@@ -572,6 +592,7 @@ pub fn create_chat_subscription_invite_link(req: CreateChatSubscriptionInviteLin
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Telegram.CreateChatSubscriptionInviteLink", method: "Telegram/CreateChatSubscriptionInviteLink", system: "telegram-api", attributes: [("url.template", .Str("/createChatSubscriptionInviteLink"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => telegram.api_match(f) }, { res, mode => distilled.json_body<ChatInviteLink>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail telegram.api_error(found.id, failure)
@@ -601,6 +622,7 @@ pub fn create_forum_topic(req: CreateForumTopicRequest) -> ForumTopic
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Telegram.CreateForumTopic", method: "Telegram/CreateForumTopic", system: "telegram-api", attributes: [("url.template", .Str("/createForumTopic"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => telegram.api_match(f) }, { res, mode => distilled.json_body<ForumTopic>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail telegram.api_error(found.id, failure)
@@ -643,6 +665,7 @@ pub fn create_invoice_link(req: CreateInvoiceLinkRequest) -> str
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "*/*" }
     let op = described(distilled.Operation { name: "Telegram.CreateInvoiceLink", method: "Telegram/CreateInvoiceLink", system: "telegram-api", attributes: [("url.template", .Str("/createInvoiceLink"))] })
+    if distilled.Telemetry.verbose() { op.tell([], ["provider_token"], [], []) }
     match move distilled.execute(op, to, call, { f => telegram.api_match(f) }, { res, mode => distilled.text_body(res) })? {
         .Done(value) => value
         .Failed { failure, found } => fail telegram.api_error(found.id, failure)
@@ -674,6 +697,7 @@ pub fn create_new_sticker_set(req: CreateNewStickerSetRequest) -> bool
     headers.push(("Content-Type", content_type))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "Telegram.CreateNewStickerSet", method: "Telegram/CreateNewStickerSet", system: "telegram-api", attributes: [("url.template", .Str("/createNewStickerSet"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => telegram.api_match(f) }, { res, mode => distilled.json_body<bool>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail telegram.api_error(found.id, failure)
@@ -697,6 +721,7 @@ pub fn decline_chat_join_request(req: DeclineChatJoinRequestRequest) -> bool
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Telegram.DeclineChatJoinRequest", method: "Telegram/DeclineChatJoinRequest", system: "telegram-api", attributes: [("url.template", .Str("/declineChatJoinRequest"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => telegram.api_match(f) }, { res, mode => distilled.json_body<bool>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail telegram.api_error(found.id, failure)
@@ -722,6 +747,7 @@ pub fn decline_suggested_post(req: DeclineSuggestedPostRequest) -> bool
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Telegram.DeclineSuggestedPost", method: "Telegram/DeclineSuggestedPost", system: "telegram-api", attributes: [("url.template", .Str("/declineSuggestedPost"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => telegram.api_match(f) }, { res, mode => distilled.json_body<bool>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail telegram.api_error(found.id, failure)
@@ -747,6 +773,7 @@ pub fn delete_all_message_reactions(req: DeleteAllMessageReactionsRequest) -> bo
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Telegram.DeleteAllMessageReactions", method: "Telegram/DeleteAllMessageReactions", system: "telegram-api", attributes: [("url.template", .Str("/deleteAllMessageReactions"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => telegram.api_match(f) }, { res, mode => distilled.json_body<bool>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail telegram.api_error(found.id, failure)
@@ -773,6 +800,7 @@ pub fn delete_business_account_gift(req: DeleteBusinessAccountGiftRequest) -> bo
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Telegram.DeleteBusinessAccountGift", method: "Telegram/DeleteBusinessAccountGift", system: "telegram-api", attributes: [("url.template", .Str("/deleteBusinessAccountGift"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => telegram.api_match(f) }, { res, mode => distilled.json_body<bool>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail telegram.api_error(found.id, failure)
@@ -797,6 +825,7 @@ pub fn delete_business_messages(req: DeleteBusinessMessagesRequest) -> bool
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Telegram.DeleteBusinessMessages", method: "Telegram/DeleteBusinessMessages", system: "telegram-api", attributes: [("url.template", .Str("/deleteBusinessMessages"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => telegram.api_match(f) }, { res, mode => distilled.json_body<bool>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail telegram.api_error(found.id, failure)
@@ -819,6 +848,7 @@ pub fn delete_chat_photo(req: DeleteChatPhotoRequest) -> bool
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Telegram.DeleteChatPhoto", method: "Telegram/DeleteChatPhoto", system: "telegram-api", attributes: [("url.template", .Str("/deleteChatPhoto"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => telegram.api_match(f) }, { res, mode => distilled.json_body<bool>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail telegram.api_error(found.id, failure)
@@ -843,6 +873,7 @@ pub fn delete_chat_sticker_set(req: DeleteChatStickerSetRequest) -> bool
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Telegram.DeleteChatStickerSet", method: "Telegram/DeleteChatStickerSet", system: "telegram-api", attributes: [("url.template", .Str("/deleteChatStickerSet"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => telegram.api_match(f) }, { res, mode => distilled.json_body<bool>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail telegram.api_error(found.id, failure)
@@ -867,6 +898,7 @@ pub fn delete_ephemeral_message(req: DeleteEphemeralMessageRequest) -> bool
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Telegram.DeleteEphemeralMessage", method: "Telegram/DeleteEphemeralMessage", system: "telegram-api", attributes: [("url.template", .Str("/deleteEphemeralMessage"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => telegram.api_match(f) }, { res, mode => distilled.json_body<bool>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail telegram.api_error(found.id, failure)
@@ -892,6 +924,7 @@ pub fn delete_forum_topic(req: DeleteForumTopicRequest) -> bool
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Telegram.DeleteForumTopic", method: "Telegram/DeleteForumTopic", system: "telegram-api", attributes: [("url.template", .Str("/deleteForumTopic"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => telegram.api_match(f) }, { res, mode => distilled.json_body<bool>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail telegram.api_error(found.id, failure)
@@ -925,6 +958,7 @@ pub fn delete_message(req: DeleteMessageRequest) -> bool
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Telegram.DeleteMessage", method: "Telegram/DeleteMessage", system: "telegram-api", attributes: [("url.template", .Str("/deleteMessage"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => telegram.api_match(f) }, { res, mode => distilled.json_body<bool>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail telegram.api_error(found.id, failure)
@@ -950,6 +984,7 @@ pub fn delete_message_reaction(req: DeleteMessageReactionRequest) -> bool
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Telegram.DeleteMessageReaction", method: "Telegram/DeleteMessageReaction", system: "telegram-api", attributes: [("url.template", .Str("/deleteMessageReaction"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => telegram.api_match(f) }, { res, mode => distilled.json_body<bool>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail telegram.api_error(found.id, failure)
@@ -973,6 +1008,7 @@ pub fn delete_messages(req: DeleteMessagesRequest) -> bool
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Telegram.DeleteMessages", method: "Telegram/DeleteMessages", system: "telegram-api", attributes: [("url.template", .Str("/deleteMessages"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => telegram.api_match(f) }, { res, mode => distilled.json_body<bool>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail telegram.api_error(found.id, failure)
@@ -998,6 +1034,7 @@ pub fn delete_my_commands(req: DeleteMyCommandsRequest) -> bool
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Telegram.DeleteMyCommands", method: "Telegram/DeleteMyCommands", system: "telegram-api", attributes: [("url.template", .Str("/deleteMyCommands"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => telegram.api_match(f) }, { res, mode => distilled.json_body<bool>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail telegram.api_error(found.id, failure)
@@ -1019,6 +1056,7 @@ pub fn delete_sticker_from_set(req: DeleteStickerFromSetRequest) -> bool
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Telegram.DeleteStickerFromSet", method: "Telegram/DeleteStickerFromSet", system: "telegram-api", attributes: [("url.template", .Str("/deleteStickerFromSet"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => telegram.api_match(f) }, { res, mode => distilled.json_body<bool>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail telegram.api_error(found.id, failure)
@@ -1040,6 +1078,7 @@ pub fn delete_sticker_set(req: DeleteStickerSetRequest) -> bool
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Telegram.DeleteStickerSet", method: "Telegram/DeleteStickerSet", system: "telegram-api", attributes: [("url.template", .Str("/deleteStickerSet"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => telegram.api_match(f) }, { res, mode => distilled.json_body<bool>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail telegram.api_error(found.id, failure)
@@ -1063,6 +1102,7 @@ pub fn delete_story(req: DeleteStoryRequest) -> bool
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Telegram.DeleteStory", method: "Telegram/DeleteStory", system: "telegram-api", attributes: [("url.template", .Str("/deleteStory"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => telegram.api_match(f) }, { res, mode => distilled.json_body<bool>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail telegram.api_error(found.id, failure)
@@ -1086,6 +1126,7 @@ pub fn delete_webhook(req: DeleteWebhookRequest) -> bool
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Telegram.DeleteWebhook", method: "Telegram/DeleteWebhook", system: "telegram-api", attributes: [("url.template", .Str("/deleteWebhook"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => telegram.api_match(f) }, { res, mode => distilled.json_body<bool>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail telegram.api_error(found.id, failure)
@@ -1114,6 +1155,7 @@ pub fn edit_chat_invite_link(req: EditChatInviteLinkRequest) -> ChatInviteLink
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Telegram.EditChatInviteLink", method: "Telegram/EditChatInviteLink", system: "telegram-api", attributes: [("url.template", .Str("/editChatInviteLink"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => telegram.api_match(f) }, { res, mode => distilled.json_body<ChatInviteLink>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail telegram.api_error(found.id, failure)
@@ -1139,6 +1181,7 @@ pub fn edit_chat_subscription_invite_link(req: EditChatSubscriptionInviteLinkReq
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Telegram.EditChatSubscriptionInviteLink", method: "Telegram/EditChatSubscriptionInviteLink", system: "telegram-api", attributes: [("url.template", .Str("/editChatSubscriptionInviteLink"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => telegram.api_match(f) }, { res, mode => distilled.json_body<ChatInviteLink>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail telegram.api_error(found.id, failure)
@@ -1168,6 +1211,7 @@ pub fn edit_ephemeral_message_caption(req: EditEphemeralMessageCaptionRequest) -
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Telegram.EditEphemeralMessageCaption", method: "Telegram/EditEphemeralMessageCaption", system: "telegram-api", attributes: [("url.template", .Str("/editEphemeralMessageCaption"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => telegram.api_match(f) }, { res, mode => distilled.json_body<bool>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail telegram.api_error(found.id, failure)
@@ -1196,6 +1240,7 @@ pub fn edit_ephemeral_message_media(req: EditEphemeralMessageMediaRequest) -> bo
     headers.push(("Content-Type", content_type))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "Telegram.EditEphemeralMessageMedia", method: "Telegram/EditEphemeralMessageMedia", system: "telegram-api", attributes: [("url.template", .Str("/editEphemeralMessageMedia"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => telegram.api_match(f) }, { res, mode => distilled.json_body<bool>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail telegram.api_error(found.id, failure)
@@ -1221,6 +1266,7 @@ pub fn edit_ephemeral_message_reply_markup(req: EditEphemeralMessageReplyMarkupR
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Telegram.EditEphemeralMessageReplyMarkup", method: "Telegram/EditEphemeralMessageReplyMarkup", system: "telegram-api", attributes: [("url.template", .Str("/editEphemeralMessageReplyMarkup"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => telegram.api_match(f) }, { res, mode => distilled.json_body<bool>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail telegram.api_error(found.id, failure)
@@ -1263,6 +1309,7 @@ pub fn edit_ephemeral_message_text(req: EditEphemeralMessageTextRequest) -> bool
     headers.push(("Content-Type", content_type))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "Telegram.EditEphemeralMessageText", method: "Telegram/EditEphemeralMessageText", system: "telegram-api", attributes: [("url.template", .Str("/editEphemeralMessageText"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => telegram.api_match(f) }, { res, mode => distilled.json_body<bool>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail telegram.api_error(found.id, failure)
@@ -1290,6 +1337,7 @@ pub fn edit_forum_topic(req: EditForumTopicRequest) -> bool
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Telegram.EditForumTopic", method: "Telegram/EditForumTopic", system: "telegram-api", attributes: [("url.template", .Str("/editForumTopic"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => telegram.api_match(f) }, { res, mode => distilled.json_body<bool>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail telegram.api_error(found.id, failure)
@@ -1314,6 +1362,7 @@ pub fn edit_general_forum_topic(req: EditGeneralForumTopicRequest) -> bool
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Telegram.EditGeneralForumTopic", method: "Telegram/EditGeneralForumTopic", system: "telegram-api", attributes: [("url.template", .Str("/editGeneralForumTopic"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => telegram.api_match(f) }, { res, mode => distilled.json_body<bool>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail telegram.api_error(found.id, failure)
@@ -1346,6 +1395,7 @@ pub fn edit_message_caption(req: EditMessageCaptionRequest) -> EditMessageCaptio
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Telegram.EditMessageCaption", method: "Telegram/EditMessageCaption", system: "telegram-api", attributes: [("url.template", .Str("/editMessageCaption"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], ["data", "secret"], []) }
     match move distilled.execute(op, to, call, { f => telegram.api_match(f) }, { res, mode => distilled.json_body<EditMessageCaptionResponseBody>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail telegram.api_error(found.id, failure)
@@ -1372,6 +1422,7 @@ pub fn edit_message_checklist(req: EditMessageChecklistRequest) -> Message
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Telegram.EditMessageChecklist", method: "Telegram/EditMessageChecklist", system: "telegram-api", attributes: [("url.template", .Str("/editMessageChecklist"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], ["data", "secret"], []) }
     match move distilled.execute(op, to, call, { f => telegram.api_match(f) }, { res, mode => distilled.json_body<Message>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail telegram.api_error(found.id, failure)
@@ -1407,6 +1458,7 @@ pub fn edit_message_live_location(req: EditMessageLiveLocationRequest) -> EditMe
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Telegram.EditMessageLiveLocation", method: "Telegram/EditMessageLiveLocation", system: "telegram-api", attributes: [("url.template", .Str("/editMessageLiveLocation"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], ["data", "secret"], []) }
     match move distilled.execute(op, to, call, { f => telegram.api_match(f) }, { res, mode => distilled.json_body<EditMessageLiveLocationResponseBody>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail telegram.api_error(found.id, failure)
@@ -1451,6 +1503,7 @@ pub fn edit_message_media(req: EditMessageMediaRequest) -> EditMessageMediaRespo
     headers.push(("Content-Type", content_type))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "Telegram.EditMessageMedia", method: "Telegram/EditMessageMedia", system: "telegram-api", attributes: [("url.template", .Str("/editMessageMedia"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], ["data", "secret"], []) }
     match move distilled.execute(op, to, call, { f => telegram.api_match(f) }, { res, mode => distilled.json_body<EditMessageMediaResponseBody>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail telegram.api_error(found.id, failure)
@@ -1479,6 +1532,7 @@ pub fn edit_message_reply_markup(req: EditMessageReplyMarkupRequest) -> EditMess
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Telegram.EditMessageReplyMarkup", method: "Telegram/EditMessageReplyMarkup", system: "telegram-api", attributes: [("url.template", .Str("/editMessageReplyMarkup"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], ["data", "secret"], []) }
     match move distilled.execute(op, to, call, { f => telegram.api_match(f) }, { res, mode => distilled.json_body<EditMessageReplyMarkupResponseBody>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail telegram.api_error(found.id, failure)
@@ -1534,6 +1588,7 @@ pub fn edit_message_text(req: EditMessageTextRequest) -> EditMessageTextResponse
     headers.push(("Content-Type", content_type))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "Telegram.EditMessageText", method: "Telegram/EditMessageText", system: "telegram-api", attributes: [("url.template", .Str("/editMessageText"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], ["data", "secret"], []) }
     match move distilled.execute(op, to, call, { f => telegram.api_match(f) }, { res, mode => distilled.json_body<EditMessageTextResponseBody>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail telegram.api_error(found.id, failure)
@@ -1561,6 +1616,7 @@ pub fn edit_message_widget_data(req: EditMessageWidgetDataRequest) -> bool
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Telegram.EditMessageWidgetData", method: "Telegram/EditMessageWidgetData", system: "telegram-api", attributes: [("url.template", .Str("/editMessageWidgetData"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => telegram.api_match(f) }, { res, mode => distilled.json_body<bool>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail telegram.api_error(found.id, failure)
@@ -1585,6 +1641,7 @@ pub fn edit_shared_widget_data(req: EditSharedWidgetDataRequest) -> bool
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Telegram.EditSharedWidgetData", method: "Telegram/EditSharedWidgetData", system: "telegram-api", attributes: [("url.template", .Str("/editSharedWidgetData"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => telegram.api_match(f) }, { res, mode => distilled.json_body<bool>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail telegram.api_error(found.id, failure)
@@ -1622,6 +1679,7 @@ pub fn edit_story(req: EditStoryRequest) -> Story
     headers.push(("Content-Type", content_type))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "Telegram.EditStory", method: "Telegram/EditStory", system: "telegram-api", attributes: [("url.template", .Str("/editStory"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => telegram.api_match(f) }, { res, mode => distilled.json_body<Story>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail telegram.api_error(found.id, failure)
@@ -1646,6 +1704,7 @@ pub fn edit_user_star_subscription(req: EditUserStarSubscriptionRequest) -> bool
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Telegram.EditUserStarSubscription", method: "Telegram/EditUserStarSubscription", system: "telegram-api", attributes: [("url.template", .Str("/editUserStarSubscription"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => telegram.api_match(f) }, { res, mode => distilled.json_body<bool>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail telegram.api_error(found.id, failure)
@@ -1670,6 +1729,7 @@ pub fn export_chat_invite_link(req: ExportChatInviteLinkRequest) -> str
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "*/*" }
     let op = described(distilled.Operation { name: "Telegram.ExportChatInviteLink", method: "Telegram/ExportChatInviteLink", system: "telegram-api", attributes: [("url.template", .Str("/exportChatInviteLink"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => telegram.api_match(f) }, { res, mode => distilled.text_body(res) })? {
         .Done(value) => value
         .Failed { failure, found } => fail telegram.api_error(found.id, failure)
@@ -1701,6 +1761,7 @@ pub fn forward_message(req: ForwardMessageRequest) -> Message
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Telegram.ForwardMessage", method: "Telegram/ForwardMessage", system: "telegram-api", attributes: [("url.template", .Str("/forwardMessage"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], ["data", "secret"], []) }
     match move distilled.execute(op, to, call, { f => telegram.api_match(f) }, { res, mode => distilled.json_body<Message>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail telegram.api_error(found.id, failure)
@@ -1731,6 +1792,7 @@ pub fn forward_messages(req: ForwardMessagesRequest) -> Vec<MessageId>
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Telegram.ForwardMessages", method: "Telegram/ForwardMessages", system: "telegram-api", attributes: [("url.template", .Str("/forwardMessages"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => telegram.api_match(f) }, { res, mode => distilled.json_body<Vec<MessageId>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail telegram.api_error(found.id, failure)
@@ -1747,6 +1809,7 @@ pub fn get_available_gifts(req: GetAvailableGiftsRequest) -> Gifts
     let target: str = "/getAvailableGifts"
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Telegram.GetAvailableGifts", method: "Telegram/GetAvailableGifts", system: "telegram-api", attributes: [("url.template", .Str("/getAvailableGifts"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => telegram.api_match(f) }, { res, mode => distilled.json_body<Gifts>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail telegram.api_error(found.id, failure)
@@ -1779,6 +1842,7 @@ pub fn get_business_account_gifts(req: GetBusinessAccountGiftsRequest) -> OwnedG
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Telegram.GetBusinessAccountGifts", method: "Telegram/GetBusinessAccountGifts", system: "telegram-api", attributes: [("url.template", .Str("/getBusinessAccountGifts"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => telegram.api_match(f) }, { res, mode => distilled.json_body<OwnedGifts>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail telegram.api_error(found.id, failure)
@@ -1802,6 +1866,7 @@ pub fn get_business_account_star_balance(req: GetBusinessAccountStarBalanceReque
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Telegram.GetBusinessAccountStarBalance", method: "Telegram/GetBusinessAccountStarBalance", system: "telegram-api", attributes: [("url.template", .Str("/getBusinessAccountStarBalance"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => telegram.api_match(f) }, { res, mode => distilled.json_body<StarAmount>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail telegram.api_error(found.id, failure)
@@ -1824,6 +1889,7 @@ pub fn get_business_connection(req: GetBusinessConnectionRequest) -> BusinessCon
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Telegram.GetBusinessConnection", method: "Telegram/GetBusinessConnection", system: "telegram-api", attributes: [("url.template", .Str("/getBusinessConnection"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => telegram.api_match(f) }, { res, mode => distilled.json_body<BusinessConnection>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail telegram.api_error(found.id, failure)
@@ -1846,6 +1912,7 @@ pub fn get_chat(req: GetChatRequest) -> ChatFullInfo
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Telegram.GetChat", method: "Telegram/GetChat", system: "telegram-api", attributes: [("url.template", .Str("/getChat"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], ["data", "secret"], []) }
     match move distilled.execute(op, to, call, { f => telegram.api_match(f) }, { res, mode => distilled.json_body<ChatFullInfo>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail telegram.api_error(found.id, failure)
@@ -1869,6 +1936,7 @@ pub fn get_chat_administrators(req: GetChatAdministratorsRequest) -> Vec<ChatMem
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Telegram.GetChatAdministrators", method: "Telegram/GetChatAdministrators", system: "telegram-api", attributes: [("url.template", .Str("/getChatAdministrators"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => telegram.api_match(f) }, { res, mode => distilled.json_body<Vec<ChatMember>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail telegram.api_error(found.id, failure)
@@ -1900,6 +1968,7 @@ pub fn get_chat_gifts(req: GetChatGiftsRequest) -> OwnedGifts
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Telegram.GetChatGifts", method: "Telegram/GetChatGifts", system: "telegram-api", attributes: [("url.template", .Str("/getChatGifts"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => telegram.api_match(f) }, { res, mode => distilled.json_body<OwnedGifts>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail telegram.api_error(found.id, failure)
@@ -1924,6 +1993,7 @@ pub fn get_chat_member(req: GetChatMemberRequest) -> ChatMember
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Telegram.GetChatMember", method: "Telegram/GetChatMember", system: "telegram-api", attributes: [("url.template", .Str("/getChatMember"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => telegram.api_match(f) }, { res, mode => distilled.json_body<ChatMember>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail telegram.api_error(found.id, failure)
@@ -1945,6 +2015,7 @@ pub fn get_chat_member_count(req: GetChatMemberCountRequest) -> i64
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Telegram.GetChatMemberCount", method: "Telegram/GetChatMemberCount", system: "telegram-api", attributes: [("url.template", .Str("/getChatMemberCount"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => telegram.api_match(f) }, { res, mode => distilled.json_body<i64>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail telegram.api_error(found.id, failure)
@@ -1968,6 +2039,7 @@ pub fn get_chat_menu_button(req: GetChatMenuButtonRequest) -> MenuButton
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Telegram.GetChatMenuButton", method: "Telegram/GetChatMenuButton", system: "telegram-api", attributes: [("url.template", .Str("/getChatMenuButton"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => telegram.api_match(f) }, { res, mode => distilled.json_body<MenuButton>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail telegram.api_error(found.id, failure)
@@ -1986,6 +2058,7 @@ pub fn get_chat_share_theme_backdrops(req: GetChatShareThemeBackdropsRequest) ->
     let target: str = "/getChatShareThemeBackdrops"
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Telegram.GetChatShareThemeBackdrops", method: "Telegram/GetChatShareThemeBackdrops", system: "telegram-api", attributes: [("url.template", .Str("/getChatShareThemeBackdrops"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => telegram.api_match(f) }, { res, mode => distilled.json_body<ChatShareThemeBackdrops>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail telegram.api_error(found.id, failure)
@@ -2008,6 +2081,7 @@ pub fn get_custom_emoji_stickers(req: GetCustomEmojiStickersRequest) -> Vec<Stic
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Telegram.GetCustomEmojiStickers", method: "Telegram/GetCustomEmojiStickers", system: "telegram-api", attributes: [("url.template", .Str("/getCustomEmojiStickers"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => telegram.api_match(f) }, { res, mode => distilled.json_body<Vec<Sticker>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail telegram.api_error(found.id, failure)
@@ -2035,6 +2109,7 @@ pub fn get_file(req: GetFileRequest) -> File
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Telegram.GetFile", method: "Telegram/GetFile", system: "telegram-api", attributes: [("url.template", .Str("/getFile"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => telegram.api_match(f) }, { res, mode => distilled.json_body<File>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail telegram.api_error(found.id, failure)
@@ -2052,6 +2127,7 @@ pub fn get_forum_topic_icon_stickers(req: GetForumTopicIconStickersRequest) -> V
     let target: str = "/getForumTopicIconStickers"
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Telegram.GetForumTopicIconStickers", method: "Telegram/GetForumTopicIconStickers", system: "telegram-api", attributes: [("url.template", .Str("/getForumTopicIconStickers"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => telegram.api_match(f) }, { res, mode => distilled.json_body<Vec<Sticker>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail telegram.api_error(found.id, failure)
@@ -2080,6 +2156,7 @@ pub fn get_game_high_scores(req: GetGameHighScoresRequest) -> Vec<GameHighScore>
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Telegram.GetGameHighScores", method: "Telegram/GetGameHighScores", system: "telegram-api", attributes: [("url.template", .Str("/getGameHighScores"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => telegram.api_match(f) }, { res, mode => distilled.json_body<Vec<GameHighScore>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail telegram.api_error(found.id, failure)
@@ -2102,6 +2179,7 @@ pub fn get_managed_bot_access_settings(req: GetManagedBotAccessSettingsRequest) 
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Telegram.GetManagedBotAccessSettings", method: "Telegram/GetManagedBotAccessSettings", system: "telegram-api", attributes: [("url.template", .Str("/getManagedBotAccessSettings"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => telegram.api_match(f) }, { res, mode => distilled.json_body<BotAccessSettings>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail telegram.api_error(found.id, failure)
@@ -2123,6 +2201,7 @@ pub fn get_managed_bot_token(req: GetManagedBotTokenRequest) -> distilled.Secret
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "*/*" }
     let op = described(distilled.Operation { name: "Telegram.GetManagedBotToken", method: "Telegram/GetManagedBotToken", system: "telegram-api", attributes: [("url.template", .Str("/getManagedBotToken"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], ["*"], []) }
     match move distilled.execute(op, to, call, { f => telegram.api_match(f) }, { res, mode => distilled.secret_text_body(res) })? {
         .Done(value) => value
         .Failed { failure, found } => fail telegram.api_error(found.id, failure)
@@ -2139,6 +2218,7 @@ pub fn get_me(req: GetMeRequest) -> BotFullInfo
     let target: str = "/getMe"
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Telegram.GetMe", method: "Telegram/GetMe", system: "telegram-api", attributes: [("url.template", .Str("/getMe"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => telegram.api_match(f) }, { res, mode => distilled.json_body<BotFullInfo>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail telegram.api_error(found.id, failure)
@@ -2163,6 +2243,7 @@ pub fn get_my_commands(req: GetMyCommandsRequest) -> Vec<BotCommand>
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Telegram.GetMyCommands", method: "Telegram/GetMyCommands", system: "telegram-api", attributes: [("url.template", .Str("/getMyCommands"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => telegram.api_match(f) }, { res, mode => distilled.json_body<Vec<BotCommand>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail telegram.api_error(found.id, failure)
@@ -2186,6 +2267,7 @@ pub fn get_my_default_administrator_rights(req: GetMyDefaultAdministratorRightsR
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Telegram.GetMyDefaultAdministratorRights", method: "Telegram/GetMyDefaultAdministratorRights", system: "telegram-api", attributes: [("url.template", .Str("/getMyDefaultAdministratorRights"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => telegram.api_match(f) }, { res, mode => distilled.json_body<ChatAdministratorRights>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail telegram.api_error(found.id, failure)
@@ -2208,6 +2290,7 @@ pub fn get_my_description(req: GetMyDescriptionRequest) -> BotDescription
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Telegram.GetMyDescription", method: "Telegram/GetMyDescription", system: "telegram-api", attributes: [("url.template", .Str("/getMyDescription"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => telegram.api_match(f) }, { res, mode => distilled.json_body<BotDescription>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail telegram.api_error(found.id, failure)
@@ -2230,6 +2313,7 @@ pub fn get_my_name(req: GetMyNameRequest) -> BotName
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Telegram.GetMyName", method: "Telegram/GetMyName", system: "telegram-api", attributes: [("url.template", .Str("/getMyName"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => telegram.api_match(f) }, { res, mode => distilled.json_body<BotName>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail telegram.api_error(found.id, failure)
@@ -2252,6 +2336,7 @@ pub fn get_my_short_description(req: GetMyShortDescriptionRequest) -> BotShortDe
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Telegram.GetMyShortDescription", method: "Telegram/GetMyShortDescription", system: "telegram-api", attributes: [("url.template", .Str("/getMyShortDescription"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => telegram.api_match(f) }, { res, mode => distilled.json_body<BotShortDescription>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail telegram.api_error(found.id, failure)
@@ -2268,6 +2353,7 @@ pub fn get_my_star_balance(req: GetMyStarBalanceRequest) -> StarAmount
     let target: str = "/getMyStarBalance"
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Telegram.GetMyStarBalance", method: "Telegram/GetMyStarBalance", system: "telegram-api", attributes: [("url.template", .Str("/getMyStarBalance"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => telegram.api_match(f) }, { res, mode => distilled.json_body<StarAmount>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail telegram.api_error(found.id, failure)
@@ -2291,6 +2377,7 @@ pub fn get_star_transactions(req: GetStarTransactionsRequest) -> StarTransaction
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Telegram.GetStarTransactions", method: "Telegram/GetStarTransactions", system: "telegram-api", attributes: [("url.template", .Str("/getStarTransactions"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => telegram.api_match(f) }, { res, mode => distilled.json_body<StarTransactions>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail telegram.api_error(found.id, failure)
@@ -2312,6 +2399,7 @@ pub fn get_sticker_set(req: GetStickerSetRequest) -> StickerSet
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Telegram.GetStickerSet", method: "Telegram/GetStickerSet", system: "telegram-api", attributes: [("url.template", .Str("/getStickerSet"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => telegram.api_match(f) }, { res, mode => distilled.json_body<StickerSet>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail telegram.api_error(found.id, failure)
@@ -2334,6 +2422,7 @@ pub fn get_unique_gift(req: GetUniqueGiftRequest) -> UniqueGift
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Telegram.GetUniqueGift", method: "Telegram/GetUniqueGift", system: "telegram-api", attributes: [("url.template", .Str("/getUniqueGift"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => telegram.api_match(f) }, { res, mode => distilled.json_body<UniqueGift>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail telegram.api_error(found.id, failure)
@@ -2361,6 +2450,7 @@ pub fn get_updates(req: GetUpdatesRequest) -> Vec<Update>
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Telegram.GetUpdates", method: "Telegram/GetUpdates", system: "telegram-api", attributes: [("url.template", .Str("/getUpdates"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], ["data", "secret"], []) }
     match move distilled.execute(op, to, call, { f => telegram.api_match(f) }, { res, mode => distilled.json_body<Vec<Update>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail telegram.api_error(found.id, failure)
@@ -2384,6 +2474,7 @@ pub fn get_user_chat_boosts(req: GetUserChatBoostsRequest) -> UserChatBoosts
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Telegram.GetUserChatBoosts", method: "Telegram/GetUserChatBoosts", system: "telegram-api", attributes: [("url.template", .Str("/getUserChatBoosts"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => telegram.api_match(f) }, { res, mode => distilled.json_body<UserChatBoosts>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail telegram.api_error(found.id, failure)
@@ -2413,6 +2504,7 @@ pub fn get_user_gifts(req: GetUserGiftsRequest) -> OwnedGifts
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Telegram.GetUserGifts", method: "Telegram/GetUserGifts", system: "telegram-api", attributes: [("url.template", .Str("/getUserGifts"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => telegram.api_match(f) }, { res, mode => distilled.json_body<OwnedGifts>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail telegram.api_error(found.id, failure)
@@ -2437,6 +2529,7 @@ pub fn get_user_personal_chat_messages(req: GetUserPersonalChatMessagesRequest) 
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Telegram.GetUserPersonalChatMessages", method: "Telegram/GetUserPersonalChatMessages", system: "telegram-api", attributes: [("url.template", .Str("/getUserPersonalChatMessages"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], ["data", "secret"], []) }
     match move distilled.execute(op, to, call, { f => telegram.api_match(f) }, { res, mode => distilled.json_body<Vec<Message>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail telegram.api_error(found.id, failure)
@@ -2461,6 +2554,7 @@ pub fn get_user_profile_audios(req: GetUserProfileAudiosRequest) -> UserProfileA
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Telegram.GetUserProfileAudios", method: "Telegram/GetUserProfileAudios", system: "telegram-api", attributes: [("url.template", .Str("/getUserProfileAudios"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => telegram.api_match(f) }, { res, mode => distilled.json_body<UserProfileAudios>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail telegram.api_error(found.id, failure)
@@ -2485,6 +2579,7 @@ pub fn get_user_profile_photos(req: GetUserProfilePhotosRequest) -> UserProfileP
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Telegram.GetUserProfilePhotos", method: "Telegram/GetUserProfilePhotos", system: "telegram-api", attributes: [("url.template", .Str("/getUserProfilePhotos"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => telegram.api_match(f) }, { res, mode => distilled.json_body<UserProfilePhotos>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail telegram.api_error(found.id, failure)
@@ -2503,6 +2598,7 @@ pub fn get_webhook_info(req: GetWebhookInfoRequest) -> WebhookInfo
     let target: str = "/getWebhookInfo"
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Telegram.GetWebhookInfo", method: "Telegram/GetWebhookInfo", system: "telegram-api", attributes: [("url.template", .Str("/getWebhookInfo"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => telegram.api_match(f) }, { res, mode => distilled.json_body<WebhookInfo>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail telegram.api_error(found.id, failure)
@@ -2529,6 +2625,7 @@ pub fn gift_premium_subscription(req: GiftPremiumSubscriptionRequest) -> bool
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Telegram.GiftPremiumSubscription", method: "Telegram/GiftPremiumSubscription", system: "telegram-api", attributes: [("url.template", .Str("/giftPremiumSubscription"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => telegram.api_match(f) }, { res, mode => distilled.json_body<bool>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail telegram.api_error(found.id, failure)
@@ -2552,6 +2649,7 @@ pub fn hide_general_forum_topic(req: HideGeneralForumTopicRequest) -> bool
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Telegram.HideGeneralForumTopic", method: "Telegram/HideGeneralForumTopic", system: "telegram-api", attributes: [("url.template", .Str("/hideGeneralForumTopic"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => telegram.api_match(f) }, { res, mode => distilled.json_body<bool>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail telegram.api_error(found.id, failure)
@@ -2573,6 +2671,7 @@ pub fn leave_chat(req: LeaveChatRequest) -> bool
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Telegram.LeaveChat", method: "Telegram/LeaveChat", system: "telegram-api", attributes: [("url.template", .Str("/leaveChat"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => telegram.api_match(f) }, { res, mode => distilled.json_body<bool>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail telegram.api_error(found.id, failure)
@@ -2592,6 +2691,7 @@ pub fn log_out(req: LogOutRequest) -> bool
     let target: str = "/logOut"
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Telegram.LogOut", method: "Telegram/LogOut", system: "telegram-api", attributes: [("url.template", .Str("/logOut"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => telegram.api_match(f) }, { res, mode => distilled.json_body<bool>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail telegram.api_error(found.id, failure)
@@ -2619,6 +2719,7 @@ pub fn pin_chat_message(req: PinChatMessageRequest) -> bool
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Telegram.PinChatMessage", method: "Telegram/PinChatMessage", system: "telegram-api", attributes: [("url.template", .Str("/pinChatMessage"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => telegram.api_match(f) }, { res, mode => distilled.json_body<bool>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail telegram.api_error(found.id, failure)
@@ -2661,6 +2762,7 @@ pub fn post_story(req: PostStoryRequest) -> Story
     headers.push(("Content-Type", content_type))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "Telegram.PostStory", method: "Telegram/PostStory", system: "telegram-api", attributes: [("url.template", .Str("/postStory"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => telegram.api_match(f) }, { res, mode => distilled.json_body<Story>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail telegram.api_error(found.id, failure)
@@ -2703,6 +2805,7 @@ pub fn promote_chat_member(req: PromoteChatMemberRequest) -> bool
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Telegram.PromoteChatMember", method: "Telegram/PromoteChatMember", system: "telegram-api", attributes: [("url.template", .Str("/promoteChatMember"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => telegram.api_match(f) }, { res, mode => distilled.json_body<bool>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail telegram.api_error(found.id, failure)
@@ -2727,6 +2830,7 @@ pub fn read_business_message(req: ReadBusinessMessageRequest) -> bool
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Telegram.ReadBusinessMessage", method: "Telegram/ReadBusinessMessage", system: "telegram-api", attributes: [("url.template", .Str("/readBusinessMessage"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => telegram.api_match(f) }, { res, mode => distilled.json_body<bool>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail telegram.api_error(found.id, failure)
@@ -2749,6 +2853,7 @@ pub fn refund_star_payment(req: RefundStarPaymentRequest) -> bool
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Telegram.RefundStarPayment", method: "Telegram/RefundStarPayment", system: "telegram-api", attributes: [("url.template", .Str("/refundStarPayment"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => telegram.api_match(f) }, { res, mode => distilled.json_body<bool>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail telegram.api_error(found.id, failure)
@@ -2772,6 +2877,7 @@ pub fn remove_business_account_profile_photo(req: RemoveBusinessAccountProfilePh
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Telegram.RemoveBusinessAccountProfilePhoto", method: "Telegram/RemoveBusinessAccountProfilePhoto", system: "telegram-api", attributes: [("url.template", .Str("/removeBusinessAccountProfilePhoto"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => telegram.api_match(f) }, { res, mode => distilled.json_body<bool>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail telegram.api_error(found.id, failure)
@@ -2796,6 +2902,7 @@ pub fn remove_chat_verification(req: RemoveChatVerificationRequest) -> bool
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Telegram.RemoveChatVerification", method: "Telegram/RemoveChatVerification", system: "telegram-api", attributes: [("url.template", .Str("/removeChatVerification"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => telegram.api_match(f) }, { res, mode => distilled.json_body<bool>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail telegram.api_error(found.id, failure)
@@ -2811,6 +2918,7 @@ pub fn remove_my_profile_photo(req: RemoveMyProfilePhotoRequest) -> bool
     let target: str = "/removeMyProfilePhoto"
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Telegram.RemoveMyProfilePhoto", method: "Telegram/RemoveMyProfilePhoto", system: "telegram-api", attributes: [("url.template", .Str("/removeMyProfilePhoto"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => telegram.api_match(f) }, { res, mode => distilled.json_body<bool>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail telegram.api_error(found.id, failure)
@@ -2835,6 +2943,7 @@ pub fn remove_user_verification(req: RemoveUserVerificationRequest) -> bool
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Telegram.RemoveUserVerification", method: "Telegram/RemoveUserVerification", system: "telegram-api", attributes: [("url.template", .Str("/removeUserVerification"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => telegram.api_match(f) }, { res, mode => distilled.json_body<bool>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail telegram.api_error(found.id, failure)
@@ -2859,6 +2968,7 @@ pub fn reopen_forum_topic(req: ReopenForumTopicRequest) -> bool
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Telegram.ReopenForumTopic", method: "Telegram/ReopenForumTopic", system: "telegram-api", attributes: [("url.template", .Str("/reopenForumTopic"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => telegram.api_match(f) }, { res, mode => distilled.json_body<bool>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail telegram.api_error(found.id, failure)
@@ -2882,6 +2992,7 @@ pub fn reopen_general_forum_topic(req: ReopenGeneralForumTopicRequest) -> bool
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Telegram.ReopenGeneralForumTopic", method: "Telegram/ReopenGeneralForumTopic", system: "telegram-api", attributes: [("url.template", .Str("/reopenGeneralForumTopic"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => telegram.api_match(f) }, { res, mode => distilled.json_body<bool>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail telegram.api_error(found.id, failure)
@@ -2904,6 +3015,7 @@ pub fn replace_managed_bot_token(req: ReplaceManagedBotTokenRequest) -> distille
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "*/*" }
     let op = described(distilled.Operation { name: "Telegram.ReplaceManagedBotToken", method: "Telegram/ReplaceManagedBotToken", system: "telegram-api", attributes: [("url.template", .Str("/replaceManagedBotToken"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], ["*"], []) }
     match move distilled.execute(op, to, call, { f => telegram.api_match(f) }, { res, mode => distilled.secret_text_body(res) })? {
         .Done(value) => value
         .Failed { failure, found } => fail telegram.api_error(found.id, failure)
@@ -2932,6 +3044,7 @@ pub fn replace_sticker_in_set(req: ReplaceStickerInSetRequest) -> bool
     headers.push(("Content-Type", content_type))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "Telegram.ReplaceStickerInSet", method: "Telegram/ReplaceStickerInSet", system: "telegram-api", attributes: [("url.template", .Str("/replaceStickerInSet"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => telegram.api_match(f) }, { res, mode => distilled.json_body<bool>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail telegram.api_error(found.id, failure)
@@ -2961,6 +3074,7 @@ pub fn repost_story(req: RepostStoryRequest) -> Story
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Telegram.RepostStory", method: "Telegram/RepostStory", system: "telegram-api", attributes: [("url.template", .Str("/repostStory"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => telegram.api_match(f) }, { res, mode => distilled.json_body<Story>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail telegram.api_error(found.id, failure)
@@ -2988,6 +3102,7 @@ pub fn restrict_chat_member(req: RestrictChatMemberRequest) -> bool
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Telegram.RestrictChatMember", method: "Telegram/RestrictChatMember", system: "telegram-api", attributes: [("url.template", .Str("/restrictChatMember"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => telegram.api_match(f) }, { res, mode => distilled.json_body<bool>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail telegram.api_error(found.id, failure)
@@ -3013,6 +3128,7 @@ pub fn revoke_chat_invite_link(req: RevokeChatInviteLinkRequest) -> ChatInviteLi
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Telegram.RevokeChatInviteLink", method: "Telegram/RevokeChatInviteLink", system: "telegram-api", attributes: [("url.template", .Str("/revokeChatInviteLink"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => telegram.api_match(f) }, { res, mode => distilled.json_body<ChatInviteLink>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail telegram.api_error(found.id, failure)
@@ -3048,6 +3164,7 @@ pub fn save_prepared_inline_message(req: SavePreparedInlineMessageRequest) -> Pr
     headers.push(("Content-Type", content_type))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "Telegram.SavePreparedInlineMessage", method: "Telegram/SavePreparedInlineMessage", system: "telegram-api", attributes: [("url.template", .Str("/savePreparedInlineMessage"))] })
+    if distilled.Telemetry.verbose() { op.tell([], ["provider_token"], [], []) }
     match move distilled.execute(op, to, call, { f => telegram.api_match(f) }, { res, mode => distilled.json_body<PreparedInlineMessage>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail telegram.api_error(found.id, failure)
@@ -3071,6 +3188,7 @@ pub fn save_prepared_keyboard_button(req: SavePreparedKeyboardButtonRequest) -> 
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Telegram.SavePreparedKeyboardButton", method: "Telegram/SavePreparedKeyboardButton", system: "telegram-api", attributes: [("url.template", .Str("/savePreparedKeyboardButton"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => telegram.api_match(f) }, { res, mode => distilled.json_body<PreparedKeyboardButton>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail telegram.api_error(found.id, failure)
@@ -3157,6 +3275,7 @@ pub fn send_animation(req: SendAnimationRequest) -> Message
     headers.push(("Content-Type", content_type))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "Telegram.SendAnimation", method: "Telegram/SendAnimation", system: "telegram-api", attributes: [("url.template", .Str("/sendAnimation"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], ["data", "secret"], []) }
     match move distilled.execute(op, to, call, { f => telegram.api_match(f) }, { res, mode => distilled.json_body<Message>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail telegram.api_error(found.id, failure)
@@ -3239,6 +3358,7 @@ pub fn send_audio(req: SendAudioRequest) -> Message
     headers.push(("Content-Type", content_type))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "Telegram.SendAudio", method: "Telegram/SendAudio", system: "telegram-api", attributes: [("url.template", .Str("/sendAudio"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], ["data", "secret"], []) }
     match move distilled.execute(op, to, call, { f => telegram.api_match(f) }, { res, mode => distilled.json_body<Message>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail telegram.api_error(found.id, failure)
@@ -3270,6 +3390,7 @@ pub fn send_chat_action(req: SendChatActionRequest) -> bool
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Telegram.SendChatAction", method: "Telegram/SendChatAction", system: "telegram-api", attributes: [("url.template", .Str("/sendChatAction"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => telegram.api_match(f) }, { res, mode => distilled.json_body<bool>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail telegram.api_error(found.id, failure)
@@ -3296,6 +3417,7 @@ pub fn send_chat_join_request_web_app(req: SendChatJoinRequestWebAppRequest) -> 
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Telegram.SendChatJoinRequestWebApp", method: "Telegram/SendChatJoinRequestWebApp", system: "telegram-api", attributes: [("url.template", .Str("/sendChatJoinRequestWebApp"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => telegram.api_match(f) }, { res, mode => distilled.json_body<bool>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail telegram.api_error(found.id, failure)
@@ -3325,6 +3447,7 @@ pub fn send_checklist(req: SendChecklistRequest) -> Message
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Telegram.SendChecklist", method: "Telegram/SendChecklist", system: "telegram-api", attributes: [("url.template", .Str("/sendChecklist"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], ["data", "secret"], []) }
     match move distilled.execute(op, to, call, { f => telegram.api_match(f) }, { res, mode => distilled.json_body<Message>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail telegram.api_error(found.id, failure)
@@ -3361,6 +3484,7 @@ pub fn send_contact(req: SendContactRequest) -> Message
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Telegram.SendContact", method: "Telegram/SendContact", system: "telegram-api", attributes: [("url.template", .Str("/sendContact"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], ["data", "secret"], []) }
     match move distilled.execute(op, to, call, { f => telegram.api_match(f) }, { res, mode => distilled.json_body<Message>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail telegram.api_error(found.id, failure)
@@ -3394,6 +3518,7 @@ pub fn send_dice(req: SendDiceRequest) -> Message
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Telegram.SendDice", method: "Telegram/SendDice", system: "telegram-api", attributes: [("url.template", .Str("/sendDice"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], ["data", "secret"], []) }
     match move distilled.execute(op, to, call, { f => telegram.api_match(f) }, { res, mode => distilled.json_body<Message>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail telegram.api_error(found.id, failure)
@@ -3467,6 +3592,7 @@ pub fn send_document(req: SendDocumentRequest) -> Message
     headers.push(("Content-Type", content_type))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "Telegram.SendDocument", method: "Telegram/SendDocument", system: "telegram-api", attributes: [("url.template", .Str("/sendDocument"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], ["data", "secret"], []) }
     match move distilled.execute(op, to, call, { f => telegram.api_match(f) }, { res, mode => distilled.json_body<Message>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail telegram.api_error(found.id, failure)
@@ -3497,6 +3623,7 @@ pub fn send_game(req: SendGameRequest) -> Message
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Telegram.SendGame", method: "Telegram/SendGame", system: "telegram-api", attributes: [("url.template", .Str("/sendGame"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], ["data", "secret"], []) }
     match move distilled.execute(op, to, call, { f => telegram.api_match(f) }, { res, mode => distilled.json_body<Message>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail telegram.api_error(found.id, failure)
@@ -3524,6 +3651,7 @@ pub fn send_gift(req: SendGiftRequest) -> bool
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Telegram.SendGift", method: "Telegram/SendGift", system: "telegram-api", attributes: [("url.template", .Str("/sendGift"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => telegram.api_match(f) }, { res, mode => distilled.json_body<bool>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail telegram.api_error(found.id, failure)
@@ -3575,6 +3703,7 @@ pub fn send_invoice(req: SendInvoiceRequest) -> Message
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Telegram.SendInvoice", method: "Telegram/SendInvoice", system: "telegram-api", attributes: [("url.template", .Str("/sendInvoice"))] })
+    if distilled.Telemetry.verbose() { op.tell([], ["provider_token"], ["data", "secret"], []) }
     match move distilled.execute(op, to, call, { f => telegram.api_match(f) }, { res, mode => distilled.json_body<Message>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail telegram.api_error(found.id, failure)
@@ -3648,6 +3777,7 @@ pub fn send_live_photo(req: SendLivePhotoRequest) -> Message
     headers.push(("Content-Type", content_type))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "Telegram.SendLivePhoto", method: "Telegram/SendLivePhoto", system: "telegram-api", attributes: [("url.template", .Str("/sendLivePhoto"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], ["data", "secret"], []) }
     match move distilled.execute(op, to, call, { f => telegram.api_match(f) }, { res, mode => distilled.json_body<Message>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail telegram.api_error(found.id, failure)
@@ -3686,6 +3816,7 @@ pub fn send_location(req: SendLocationRequest) -> Message
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Telegram.SendLocation", method: "Telegram/SendLocation", system: "telegram-api", attributes: [("url.template", .Str("/sendLocation"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], ["data", "secret"], []) }
     match move distilled.execute(op, to, call, { f => telegram.api_match(f) }, { res, mode => distilled.json_body<Message>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail telegram.api_error(found.id, failure)
@@ -3735,6 +3866,7 @@ pub fn send_media_group(req: SendMediaGroupRequest) -> Vec<Message>
     headers.push(("Content-Type", content_type))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "Telegram.SendMediaGroup", method: "Telegram/SendMediaGroup", system: "telegram-api", attributes: [("url.template", .Str("/sendMediaGroup"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], ["data", "secret"], []) }
     match move distilled.execute(op, to, call, { f => telegram.api_match(f) }, { res, mode => distilled.json_body<Vec<Message>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail telegram.api_error(found.id, failure)
@@ -3771,6 +3903,7 @@ pub fn send_message(req: SendMessageRequest) -> Message
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Telegram.SendMessage", method: "Telegram/SendMessage", system: "telegram-api", attributes: [("url.template", .Str("/sendMessage"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], ["data", "secret"], []) }
     match move distilled.execute(op, to, call, { f => telegram.api_match(f) }, { res, mode => distilled.json_body<Message>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail telegram.api_error(found.id, failure)
@@ -3802,6 +3935,7 @@ pub fn send_message_draft(req: SendMessageDraftRequest) -> bool
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Telegram.SendMessageDraft", method: "Telegram/SendMessageDraft", system: "telegram-api", attributes: [("url.template", .Str("/sendMessageDraft"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => telegram.api_match(f) }, { res, mode => distilled.json_body<bool>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail telegram.api_error(found.id, failure)
@@ -3867,6 +4001,7 @@ pub fn send_paid_media(req: SendPaidMediaRequest) -> Message
     headers.push(("Content-Type", content_type))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "Telegram.SendPaidMedia", method: "Telegram/SendPaidMedia", system: "telegram-api", attributes: [("url.template", .Str("/sendPaidMedia"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], ["data", "secret"], []) }
     match move distilled.execute(op, to, call, { f => telegram.api_match(f) }, { res, mode => distilled.json_body<Message>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail telegram.api_error(found.id, failure)
@@ -3939,6 +4074,7 @@ pub fn send_photo(req: SendPhotoRequest) -> Message
     headers.push(("Content-Type", content_type))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "Telegram.SendPhoto", method: "Telegram/SendPhoto", system: "telegram-api", attributes: [("url.template", .Str("/sendPhoto"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], ["data", "secret"], []) }
     match move distilled.execute(op, to, call, { f => telegram.api_match(f) }, { res, mode => distilled.json_body<Message>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail telegram.api_error(found.id, failure)
@@ -4055,6 +4191,7 @@ pub fn send_poll(req: SendPollRequest) -> Message
     headers.push(("Content-Type", content_type))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "Telegram.SendPoll", method: "Telegram/SendPoll", system: "telegram-api", attributes: [("url.template", .Str("/sendPoll"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], ["data", "secret"], []) }
     match move distilled.execute(op, to, call, { f => telegram.api_match(f) }, { res, mode => distilled.json_body<Message>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail telegram.api_error(found.id, failure)
@@ -4113,6 +4250,7 @@ pub fn send_rich_message(req: SendRichMessageRequest) -> Message
     headers.push(("Content-Type", content_type))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "Telegram.SendRichMessage", method: "Telegram/SendRichMessage", system: "telegram-api", attributes: [("url.template", .Str("/sendRichMessage"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], ["data", "secret"], []) }
     match move distilled.execute(op, to, call, { f => telegram.api_match(f) }, { res, mode => distilled.json_body<Message>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail telegram.api_error(found.id, failure)
@@ -4149,6 +4287,7 @@ pub fn send_rich_message_draft(req: SendRichMessageDraftRequest) -> bool
     headers.push(("Content-Type", content_type))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "Telegram.SendRichMessageDraft", method: "Telegram/SendRichMessageDraft", system: "telegram-api", attributes: [("url.template", .Str("/sendRichMessageDraft"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => telegram.api_match(f) }, { res, mode => distilled.json_body<bool>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail telegram.api_error(found.id, failure)
@@ -4186,6 +4325,7 @@ pub fn send_shared_widget(req: SendSharedWidgetRequest) -> Message
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Telegram.SendSharedWidget", method: "Telegram/SendSharedWidget", system: "telegram-api", attributes: [("url.template", .Str("/sendSharedWidget"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], ["data", "secret"], []) }
     match move distilled.execute(op, to, call, { f => telegram.api_match(f) }, { res, mode => distilled.json_body<Message>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail telegram.api_error(found.id, failure)
@@ -4249,6 +4389,7 @@ pub fn send_sticker(req: SendStickerRequest) -> Message
     headers.push(("Content-Type", content_type))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "Telegram.SendSticker", method: "Telegram/SendSticker", system: "telegram-api", attributes: [("url.template", .Str("/sendSticker"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], ["data", "secret"], []) }
     match move distilled.execute(op, to, call, { f => telegram.api_match(f) }, { res, mode => distilled.json_body<Message>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail telegram.api_error(found.id, failure)
@@ -4289,6 +4430,7 @@ pub fn send_venue(req: SendVenueRequest) -> Message
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Telegram.SendVenue", method: "Telegram/SendVenue", system: "telegram-api", attributes: [("url.template", .Str("/sendVenue"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], ["data", "secret"], []) }
     match move distilled.execute(op, to, call, { f => telegram.api_match(f) }, { res, mode => distilled.json_body<Message>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail telegram.api_error(found.id, failure)
@@ -4386,6 +4528,7 @@ pub fn send_video(req: SendVideoRequest) -> Message
     headers.push(("Content-Type", content_type))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "Telegram.SendVideo", method: "Telegram/SendVideo", system: "telegram-api", attributes: [("url.template", .Str("/sendVideo"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], ["data", "secret"], []) }
     match move distilled.execute(op, to, call, { f => telegram.api_match(f) }, { res, mode => distilled.json_body<Message>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail telegram.api_error(found.id, failure)
@@ -4453,6 +4596,7 @@ pub fn send_video_note(req: SendVideoNoteRequest) -> Message
     headers.push(("Content-Type", content_type))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "Telegram.SendVideoNote", method: "Telegram/SendVideoNote", system: "telegram-api", attributes: [("url.template", .Str("/sendVideoNote"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], ["data", "secret"], []) }
     match move distilled.execute(op, to, call, { f => telegram.api_match(f) }, { res, mode => distilled.json_body<Message>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail telegram.api_error(found.id, failure)
@@ -4528,6 +4672,7 @@ pub fn send_voice(req: SendVoiceRequest) -> Message
     headers.push(("Content-Type", content_type))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "Telegram.SendVoice", method: "Telegram/SendVoice", system: "telegram-api", attributes: [("url.template", .Str("/sendVoice"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], ["data", "secret"], []) }
     match move distilled.execute(op, to, call, { f => telegram.api_match(f) }, { res, mode => distilled.json_body<Message>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail telegram.api_error(found.id, failure)
@@ -4570,6 +4715,7 @@ pub fn send_widget(req: SendWidgetRequest) -> Message
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Telegram.SendWidget", method: "Telegram/SendWidget", system: "telegram-api", attributes: [("url.template", .Str("/sendWidget"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], ["data", "secret"], []) }
     match move distilled.execute(op, to, call, { f => telegram.api_match(f) }, { res, mode => distilled.json_body<Message>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail telegram.api_error(found.id, failure)
@@ -4592,6 +4738,7 @@ pub fn set_business_account_bio(req: SetBusinessAccountBioRequest) -> bool
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Telegram.SetBusinessAccountBio", method: "Telegram/SetBusinessAccountBio", system: "telegram-api", attributes: [("url.template", .Str("/setBusinessAccountBio"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => telegram.api_match(f) }, { res, mode => distilled.json_body<bool>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail telegram.api_error(found.id, failure)
@@ -4616,6 +4763,7 @@ pub fn set_business_account_gift_settings(req: SetBusinessAccountGiftSettingsReq
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Telegram.SetBusinessAccountGiftSettings", method: "Telegram/SetBusinessAccountGiftSettings", system: "telegram-api", attributes: [("url.template", .Str("/setBusinessAccountGiftSettings"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => telegram.api_match(f) }, { res, mode => distilled.json_body<bool>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail telegram.api_error(found.id, failure)
@@ -4640,6 +4788,7 @@ pub fn set_business_account_name(req: SetBusinessAccountNameRequest) -> bool
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Telegram.SetBusinessAccountName", method: "Telegram/SetBusinessAccountName", system: "telegram-api", attributes: [("url.template", .Str("/setBusinessAccountName"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => telegram.api_match(f) }, { res, mode => distilled.json_body<bool>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail telegram.api_error(found.id, failure)
@@ -4666,6 +4815,7 @@ pub fn set_business_account_profile_photo(req: SetBusinessAccountProfilePhotoReq
     headers.push(("Content-Type", content_type))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "Telegram.SetBusinessAccountProfilePhoto", method: "Telegram/SetBusinessAccountProfilePhoto", system: "telegram-api", attributes: [("url.template", .Str("/setBusinessAccountProfilePhoto"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => telegram.api_match(f) }, { res, mode => distilled.json_body<bool>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail telegram.api_error(found.id, failure)
@@ -4688,6 +4838,7 @@ pub fn set_business_account_username(req: SetBusinessAccountUsernameRequest) -> 
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Telegram.SetBusinessAccountUsername", method: "Telegram/SetBusinessAccountUsername", system: "telegram-api", attributes: [("url.template", .Str("/setBusinessAccountUsername"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => telegram.api_match(f) }, { res, mode => distilled.json_body<bool>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail telegram.api_error(found.id, failure)
@@ -4712,6 +4863,7 @@ pub fn set_chat_administrator_custom_title(req: SetChatAdministratorCustomTitleR
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Telegram.SetChatAdministratorCustomTitle", method: "Telegram/SetChatAdministratorCustomTitle", system: "telegram-api", attributes: [("url.template", .Str("/setChatAdministratorCustomTitle"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => telegram.api_match(f) }, { res, mode => distilled.json_body<bool>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail telegram.api_error(found.id, failure)
@@ -4736,6 +4888,7 @@ pub fn set_chat_description(req: SetChatDescriptionRequest) -> bool
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Telegram.SetChatDescription", method: "Telegram/SetChatDescription", system: "telegram-api", attributes: [("url.template", .Str("/setChatDescription"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => telegram.api_match(f) }, { res, mode => distilled.json_body<bool>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail telegram.api_error(found.id, failure)
@@ -4761,6 +4914,7 @@ pub fn set_chat_member_tag(req: SetChatMemberTagRequest) -> bool
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Telegram.SetChatMemberTag", method: "Telegram/SetChatMemberTag", system: "telegram-api", attributes: [("url.template", .Str("/setChatMemberTag"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => telegram.api_match(f) }, { res, mode => distilled.json_body<bool>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail telegram.api_error(found.id, failure)
@@ -4784,6 +4938,7 @@ pub fn set_chat_menu_button(req: SetChatMenuButtonRequest) -> bool
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Telegram.SetChatMenuButton", method: "Telegram/SetChatMenuButton", system: "telegram-api", attributes: [("url.template", .Str("/setChatMenuButton"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => telegram.api_match(f) }, { res, mode => distilled.json_body<bool>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail telegram.api_error(found.id, failure)
@@ -4809,6 +4964,7 @@ pub fn set_chat_permissions(req: SetChatPermissionsRequest) -> bool
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Telegram.SetChatPermissions", method: "Telegram/SetChatPermissions", system: "telegram-api", attributes: [("url.template", .Str("/setChatPermissions"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => telegram.api_match(f) }, { res, mode => distilled.json_body<bool>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail telegram.api_error(found.id, failure)
@@ -4833,6 +4989,7 @@ pub fn set_chat_photo(req: SetChatPhotoRequest) -> bool
     headers.push(("Content-Type", content_type))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "Telegram.SetChatPhoto", method: "Telegram/SetChatPhoto", system: "telegram-api", attributes: [("url.template", .Str("/setChatPhoto"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => telegram.api_match(f) }, { res, mode => distilled.json_body<bool>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail telegram.api_error(found.id, failure)
@@ -4858,6 +5015,7 @@ pub fn set_chat_sticker_set(req: SetChatStickerSetRequest) -> bool
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Telegram.SetChatStickerSet", method: "Telegram/SetChatStickerSet", system: "telegram-api", attributes: [("url.template", .Str("/setChatStickerSet"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => telegram.api_match(f) }, { res, mode => distilled.json_body<bool>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail telegram.api_error(found.id, failure)
@@ -4881,6 +5039,7 @@ pub fn set_chat_title(req: SetChatTitleRequest) -> bool
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Telegram.SetChatTitle", method: "Telegram/SetChatTitle", system: "telegram-api", attributes: [("url.template", .Str("/setChatTitle"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => telegram.api_match(f) }, { res, mode => distilled.json_body<bool>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail telegram.api_error(found.id, failure)
@@ -4903,6 +5062,7 @@ pub fn set_custom_emoji_sticker_set_thumbnail(req: SetCustomEmojiStickerSetThumb
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Telegram.SetCustomEmojiStickerSetThumbnail", method: "Telegram/SetCustomEmojiStickerSetThumbnail", system: "telegram-api", attributes: [("url.template", .Str("/setCustomEmojiStickerSetThumbnail"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => telegram.api_match(f) }, { res, mode => distilled.json_body<bool>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail telegram.api_error(found.id, failure)
@@ -4933,6 +5093,7 @@ pub fn set_game_score(req: SetGameScoreRequest) -> SetGameScoreResponseBody
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Telegram.SetGameScore", method: "Telegram/SetGameScore", system: "telegram-api", attributes: [("url.template", .Str("/setGameScore"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], ["data", "secret"], []) }
     match move distilled.execute(op, to, call, { f => telegram.api_match(f) }, { res, mode => distilled.json_body<SetGameScoreResponseBody>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail telegram.api_error(found.id, failure)
@@ -4956,6 +5117,7 @@ pub fn set_managed_bot_access_settings(req: SetManagedBotAccessSettingsRequest) 
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Telegram.SetManagedBotAccessSettings", method: "Telegram/SetManagedBotAccessSettings", system: "telegram-api", attributes: [("url.template", .Str("/setManagedBotAccessSettings"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => telegram.api_match(f) }, { res, mode => distilled.json_body<bool>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail telegram.api_error(found.id, failure)
@@ -4982,6 +5144,7 @@ pub fn set_message_reaction(req: SetMessageReactionRequest) -> bool
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Telegram.SetMessageReaction", method: "Telegram/SetMessageReaction", system: "telegram-api", attributes: [("url.template", .Str("/setMessageReaction"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => telegram.api_match(f) }, { res, mode => distilled.json_body<bool>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail telegram.api_error(found.id, failure)
@@ -5006,6 +5169,7 @@ pub fn set_my_commands(req: SetMyCommandsRequest) -> bool
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Telegram.SetMyCommands", method: "Telegram/SetMyCommands", system: "telegram-api", attributes: [("url.template", .Str("/setMyCommands"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => telegram.api_match(f) }, { res, mode => distilled.json_body<bool>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail telegram.api_error(found.id, failure)
@@ -5031,6 +5195,7 @@ pub fn set_my_default_administrator_rights(req: SetMyDefaultAdministratorRightsR
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Telegram.SetMyDefaultAdministratorRights", method: "Telegram/SetMyDefaultAdministratorRights", system: "telegram-api", attributes: [("url.template", .Str("/setMyDefaultAdministratorRights"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => telegram.api_match(f) }, { res, mode => distilled.json_body<bool>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail telegram.api_error(found.id, failure)
@@ -5054,6 +5219,7 @@ pub fn set_my_description(req: SetMyDescriptionRequest) -> bool
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Telegram.SetMyDescription", method: "Telegram/SetMyDescription", system: "telegram-api", attributes: [("url.template", .Str("/setMyDescription"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => telegram.api_match(f) }, { res, mode => distilled.json_body<bool>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail telegram.api_error(found.id, failure)
@@ -5076,6 +5242,7 @@ pub fn set_my_name(req: SetMyNameRequest) -> bool
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Telegram.SetMyName", method: "Telegram/SetMyName", system: "telegram-api", attributes: [("url.template", .Str("/setMyName"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => telegram.api_match(f) }, { res, mode => distilled.json_body<bool>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail telegram.api_error(found.id, failure)
@@ -5097,6 +5264,7 @@ pub fn set_my_profile_photo(req: SetMyProfilePhotoRequest) -> bool
     headers.push(("Content-Type", content_type))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "Telegram.SetMyProfilePhoto", method: "Telegram/SetMyProfilePhoto", system: "telegram-api", attributes: [("url.template", .Str("/setMyProfilePhoto"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => telegram.api_match(f) }, { res, mode => distilled.json_body<bool>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail telegram.api_error(found.id, failure)
@@ -5132,6 +5300,7 @@ pub fn set_my_settings(req: SetMySettingsRequest) -> bool
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Telegram.SetMySettings", method: "Telegram/SetMySettings", system: "telegram-api", attributes: [("url.template", .Str("/setMySettings"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => telegram.api_match(f) }, { res, mode => distilled.json_body<bool>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail telegram.api_error(found.id, failure)
@@ -5156,6 +5325,7 @@ pub fn set_my_short_description(req: SetMyShortDescriptionRequest) -> bool
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Telegram.SetMyShortDescription", method: "Telegram/SetMyShortDescription", system: "telegram-api", attributes: [("url.template", .Str("/setMyShortDescription"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => telegram.api_match(f) }, { res, mode => distilled.json_body<bool>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail telegram.api_error(found.id, failure)
@@ -5184,6 +5354,7 @@ pub fn set_passport_data_errors(req: SetPassportDataErrorsRequest) -> bool
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Telegram.SetPassportDataErrors", method: "Telegram/SetPassportDataErrors", system: "telegram-api", attributes: [("url.template", .Str("/setPassportDataErrors"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => telegram.api_match(f) }, { res, mode => distilled.json_body<bool>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail telegram.api_error(found.id, failure)
@@ -5207,6 +5378,7 @@ pub fn set_sticker_emoji_list(req: SetStickerEmojiListRequest) -> bool
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Telegram.SetStickerEmojiList", method: "Telegram/SetStickerEmojiList", system: "telegram-api", attributes: [("url.template", .Str("/setStickerEmojiList"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => telegram.api_match(f) }, { res, mode => distilled.json_body<bool>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail telegram.api_error(found.id, failure)
@@ -5230,6 +5402,7 @@ pub fn set_sticker_keywords(req: SetStickerKeywordsRequest) -> bool
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Telegram.SetStickerKeywords", method: "Telegram/SetStickerKeywords", system: "telegram-api", attributes: [("url.template", .Str("/setStickerKeywords"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => telegram.api_match(f) }, { res, mode => distilled.json_body<bool>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail telegram.api_error(found.id, failure)
@@ -5254,6 +5427,7 @@ pub fn set_sticker_mask_position(req: SetStickerMaskPositionRequest) -> bool
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Telegram.SetStickerMaskPosition", method: "Telegram/SetStickerMaskPosition", system: "telegram-api", attributes: [("url.template", .Str("/setStickerMaskPosition"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => telegram.api_match(f) }, { res, mode => distilled.json_body<bool>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail telegram.api_error(found.id, failure)
@@ -5277,6 +5451,7 @@ pub fn set_sticker_position_in_set(req: SetStickerPositionInSetRequest) -> bool
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Telegram.SetStickerPositionInSet", method: "Telegram/SetStickerPositionInSet", system: "telegram-api", attributes: [("url.template", .Str("/setStickerPositionInSet"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => telegram.api_match(f) }, { res, mode => distilled.json_body<bool>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail telegram.api_error(found.id, failure)
@@ -5304,6 +5479,7 @@ pub fn set_sticker_set_thumbnail(req: SetStickerSetThumbnailRequest) -> bool
     headers.push(("Content-Type", content_type))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "Telegram.SetStickerSetThumbnail", method: "Telegram/SetStickerSetThumbnail", system: "telegram-api", attributes: [("url.template", .Str("/setStickerSetThumbnail"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => telegram.api_match(f) }, { res, mode => distilled.json_body<bool>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail telegram.api_error(found.id, failure)
@@ -5326,6 +5502,7 @@ pub fn set_sticker_set_title(req: SetStickerSetTitleRequest) -> bool
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Telegram.SetStickerSetTitle", method: "Telegram/SetStickerSetTitle", system: "telegram-api", attributes: [("url.template", .Str("/setStickerSetTitle"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => telegram.api_match(f) }, { res, mode => distilled.json_body<bool>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail telegram.api_error(found.id, failure)
@@ -5354,6 +5531,7 @@ pub fn set_user_emoji_status(req: SetUserEmojiStatusRequest) -> bool
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Telegram.SetUserEmojiStatus", method: "Telegram/SetUserEmojiStatus", system: "telegram-api", attributes: [("url.template", .Str("/setUserEmojiStatus"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => telegram.api_match(f) }, { res, mode => distilled.json_body<bool>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail telegram.api_error(found.id, failure)
@@ -5401,6 +5579,7 @@ pub fn set_webhook(req: SetWebhookRequest) -> bool
     headers.push(("Content-Type", content_type))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "Telegram.SetWebhook", method: "Telegram/SetWebhook", system: "telegram-api", attributes: [("url.template", .Str("/setWebhook"))] })
+    if distilled.Telemetry.verbose() { op.tell([], ["secret_token"], [], []) }
     match move distilled.execute(op, to, call, { f => telegram.api_match(f) }, { res, mode => distilled.json_body<bool>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail telegram.api_error(found.id, failure)
@@ -5429,6 +5608,7 @@ pub fn stop_message_live_location(req: StopMessageLiveLocationRequest) -> StopMe
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Telegram.StopMessageLiveLocation", method: "Telegram/StopMessageLiveLocation", system: "telegram-api", attributes: [("url.template", .Str("/stopMessageLiveLocation"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], ["data", "secret"], []) }
     match move distilled.execute(op, to, call, { f => telegram.api_match(f) }, { res, mode => distilled.json_body<StopMessageLiveLocationResponseBody>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail telegram.api_error(found.id, failure)
@@ -5454,6 +5634,7 @@ pub fn stop_poll(req: StopPollRequest) -> Poll
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Telegram.StopPoll", method: "Telegram/StopPoll", system: "telegram-api", attributes: [("url.template", .Str("/stopPoll"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => telegram.api_match(f) }, { res, mode => distilled.json_body<Poll>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail telegram.api_error(found.id, failure)
@@ -5477,6 +5658,7 @@ pub fn transfer_business_account_stars(req: TransferBusinessAccountStarsRequest)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Telegram.TransferBusinessAccountStars", method: "Telegram/TransferBusinessAccountStars", system: "telegram-api", attributes: [("url.template", .Str("/transferBusinessAccountStars"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => telegram.api_match(f) }, { res, mode => distilled.json_body<bool>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail telegram.api_error(found.id, failure)
@@ -5502,6 +5684,7 @@ pub fn transfer_gift(req: TransferGiftRequest) -> bool
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Telegram.TransferGift", method: "Telegram/TransferGift", system: "telegram-api", attributes: [("url.template", .Str("/transferGift"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => telegram.api_match(f) }, { res, mode => distilled.json_body<bool>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail telegram.api_error(found.id, failure)
@@ -5530,6 +5713,7 @@ pub fn unban_chat_member(req: UnbanChatMemberRequest) -> bool
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Telegram.UnbanChatMember", method: "Telegram/UnbanChatMember", system: "telegram-api", attributes: [("url.template", .Str("/unbanChatMember"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => telegram.api_match(f) }, { res, mode => distilled.json_body<bool>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail telegram.api_error(found.id, failure)
@@ -5554,6 +5738,7 @@ pub fn unban_chat_sender_chat(req: UnbanChatSenderChatRequest) -> bool
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Telegram.UnbanChatSenderChat", method: "Telegram/UnbanChatSenderChat", system: "telegram-api", attributes: [("url.template", .Str("/unbanChatSenderChat"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => telegram.api_match(f) }, { res, mode => distilled.json_body<bool>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail telegram.api_error(found.id, failure)
@@ -5577,6 +5762,7 @@ pub fn unhide_general_forum_topic(req: UnhideGeneralForumTopicRequest) -> bool
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Telegram.UnhideGeneralForumTopic", method: "Telegram/UnhideGeneralForumTopic", system: "telegram-api", attributes: [("url.template", .Str("/unhideGeneralForumTopic"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => telegram.api_match(f) }, { res, mode => distilled.json_body<bool>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail telegram.api_error(found.id, failure)
@@ -5601,6 +5787,7 @@ pub fn unpin_all_chat_messages(req: UnpinAllChatMessagesRequest) -> bool
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Telegram.UnpinAllChatMessages", method: "Telegram/UnpinAllChatMessages", system: "telegram-api", attributes: [("url.template", .Str("/unpinAllChatMessages"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => telegram.api_match(f) }, { res, mode => distilled.json_body<bool>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail telegram.api_error(found.id, failure)
@@ -5626,6 +5813,7 @@ pub fn unpin_all_forum_topic_messages(req: UnpinAllForumTopicMessagesRequest) ->
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Telegram.UnpinAllForumTopicMessages", method: "Telegram/UnpinAllForumTopicMessages", system: "telegram-api", attributes: [("url.template", .Str("/unpinAllForumTopicMessages"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => telegram.api_match(f) }, { res, mode => distilled.json_body<bool>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail telegram.api_error(found.id, failure)
@@ -5649,6 +5837,7 @@ pub fn unpin_all_general_forum_topic_messages(req: UnpinAllGeneralForumTopicMess
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Telegram.UnpinAllGeneralForumTopicMessages", method: "Telegram/UnpinAllGeneralForumTopicMessages", system: "telegram-api", attributes: [("url.template", .Str("/unpinAllGeneralForumTopicMessages"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => telegram.api_match(f) }, { res, mode => distilled.json_body<bool>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail telegram.api_error(found.id, failure)
@@ -5675,6 +5864,7 @@ pub fn unpin_chat_message(req: UnpinChatMessageRequest) -> bool
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Telegram.UnpinChatMessage", method: "Telegram/UnpinChatMessage", system: "telegram-api", attributes: [("url.template", .Str("/unpinChatMessage"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => telegram.api_match(f) }, { res, mode => distilled.json_body<bool>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail telegram.api_error(found.id, failure)
@@ -5700,6 +5890,7 @@ pub fn upgrade_gift(req: UpgradeGiftRequest) -> bool
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Telegram.UpgradeGift", method: "Telegram/UpgradeGift", system: "telegram-api", attributes: [("url.template", .Str("/upgradeGift"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => telegram.api_match(f) }, { res, mode => distilled.json_body<bool>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail telegram.api_error(found.id, failure)
@@ -5731,6 +5922,7 @@ pub fn upload_sticker_file(req: UploadStickerFileRequest) -> File
     headers.push(("Content-Type", content_type))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "Telegram.UploadStickerFile", method: "Telegram/UploadStickerFile", system: "telegram-api", attributes: [("url.template", .Str("/uploadStickerFile"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => telegram.api_match(f) }, { res, mode => distilled.json_body<File>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail telegram.api_error(found.id, failure)
@@ -5758,6 +5950,7 @@ pub fn verify_chat(req: VerifyChatRequest) -> bool
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Telegram.VerifyChat", method: "Telegram/VerifyChat", system: "telegram-api", attributes: [("url.template", .Str("/verifyChat"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => telegram.api_match(f) }, { res, mode => distilled.json_body<bool>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail telegram.api_error(found.id, failure)
@@ -5785,6 +5978,7 @@ pub fn verify_user(req: VerifyUserRequest) -> bool
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Telegram.VerifyUser", method: "Telegram/VerifyUser", system: "telegram-api", attributes: [("url.template", .Str("/verifyUser"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => telegram.api_match(f) }, { res, mode => distilled.json_body<bool>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail telegram.api_error(found.id, failure)

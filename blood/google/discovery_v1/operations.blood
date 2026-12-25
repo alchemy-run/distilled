@@ -28,6 +28,7 @@ pub fn get_rest_apis(req: GetRestApisRequest) -> RestDescription
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Discovery.GetRestApis", method: "discovery/GetRestApis", system: "gcp-api", attributes: [("gcp.client.service", .Str("www")), ("url.template", .Str("apis/{api}/{version}/rest")), ("gcp.api", .Str(req.api.clone())), ("gcp.version", .Str(req.version.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("api", distilled.to_value(req.api)), ("version", distilled.to_value(req.version))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_rest_apis_match(f) }, { res, mode => distilled.json_body<RestDescription>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -61,6 +62,7 @@ pub fn list_apis(req: ListApisRequest) -> DirectoryList
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Discovery.ListApis", method: "discovery/ListApis", system: "gcp-api", attributes: [("gcp.client.service", .Str("www")), ("url.template", .Str("apis"))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.told(req.name)), ("preferred", distilled.told(req.preferred))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_apis_match(f) }, { res, mode => distilled.json_body<DirectoryList>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

@@ -45,6 +45,7 @@ pub fn create_profile(req: CreateProfileRequest) -> ProfileDetailResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "RolesAnywhere.CreateProfile", method: "RolesAnywhere/CreateProfile", system: "aws-api", attributes: [("url.template", .Str("/profiles"))] })
+    if distilled.Telemetry.verbose() { op.tell([], ["key", "value"], [], []) }
     match move distilled.execute(op, to, call, { f => create_profile_match(f) }, { res, mode => distilled.json_body<ProfileDetailResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -92,6 +93,7 @@ pub fn create_trust_anchor(req: CreateTrustAnchorRequest) -> TrustAnchorDetailRe
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "RolesAnywhere.CreateTrustAnchor", method: "RolesAnywhere/CreateTrustAnchor", system: "aws-api", attributes: [("url.template", .Str("/trustanchors"))] })
+    if distilled.Telemetry.verbose() { op.tell([], ["key", "value"], [], []) }
     match move distilled.execute(op, to, call, { f => create_trust_anchor_match(f) }, { res, mode => distilled.json_body<TrustAnchorDetailResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -130,6 +132,7 @@ pub fn delete_attribute_mapping(req: DeleteAttributeMappingRequest) -> DeleteAtt
     }
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "RolesAnywhere.DeleteAttributeMapping", method: "RolesAnywhere/DeleteAttributeMapping", system: "aws-api", attributes: [("url.template", .Str("/profiles/{profileId}/mappings"))] })
+    if distilled.Telemetry.verbose() { op.tell([("profileId", distilled.to_value(req.profile_id)), ("certificateField", distilled.to_value(req.certificate_field)), ("specifiers", distilled.told(req.specifiers))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_attribute_mapping_match(f) }, { res, mode => distilled.json_body<DeleteAttributeMappingResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -163,6 +166,7 @@ pub fn delete_crl(req: ScalarCrlRequest) -> CrlDetailResponse
     distilled.push_label(mut target, "crlId", req.crl_id)?
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "RolesAnywhere.DeleteCrl", method: "RolesAnywhere/DeleteCrl", system: "aws-api", attributes: [("url.template", .Str("/crl/{crlId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("crlId", distilled.to_value(req.crl_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_crl_match(f) }, { res, mode => distilled.json_body<CrlDetailResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -195,6 +199,7 @@ pub fn delete_profile(req: ScalarProfileRequest) -> ProfileDetailResponse
     distilled.push_label(mut target, "profileId", req.profile_id)?
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "RolesAnywhere.DeleteProfile", method: "RolesAnywhere/DeleteProfile", system: "aws-api", attributes: [("url.template", .Str("/profile/{profileId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("profileId", distilled.to_value(req.profile_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_profile_match(f) }, { res, mode => distilled.json_body<ProfileDetailResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -227,6 +232,7 @@ pub fn delete_trust_anchor(req: ScalarTrustAnchorRequest) -> TrustAnchorDetailRe
     distilled.push_label(mut target, "trustAnchorId", req.trust_anchor_id)?
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "RolesAnywhere.DeleteTrustAnchor", method: "RolesAnywhere/DeleteTrustAnchor", system: "aws-api", attributes: [("url.template", .Str("/trustanchor/{trustAnchorId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("trustAnchorId", distilled.to_value(req.trust_anchor_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_trust_anchor_match(f) }, { res, mode => distilled.json_body<TrustAnchorDetailResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -260,6 +266,7 @@ pub fn disable_crl(req: ScalarCrlRequest) -> CrlDetailResponse
     target.push("/disable")
     let call = distilled.Call { method: http.Method.Post, target, accept: "" }
     let op = described(distilled.Operation { name: "RolesAnywhere.DisableCrl", method: "RolesAnywhere/DisableCrl", system: "aws-api", attributes: [("url.template", .Str("/crl/{crlId}/disable"))] })
+    if distilled.Telemetry.verbose() { op.tell([("crlId", distilled.to_value(req.crl_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => disable_crl_match(f) }, { res, mode => distilled.json_body<CrlDetailResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -293,6 +300,7 @@ pub fn disable_profile(req: ScalarProfileRequest) -> ProfileDetailResponse
     target.push("/disable")
     let call = distilled.Call { method: http.Method.Post, target, accept: "" }
     let op = described(distilled.Operation { name: "RolesAnywhere.DisableProfile", method: "RolesAnywhere/DisableProfile", system: "aws-api", attributes: [("url.template", .Str("/profile/{profileId}/disable"))] })
+    if distilled.Telemetry.verbose() { op.tell([("profileId", distilled.to_value(req.profile_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => disable_profile_match(f) }, { res, mode => distilled.json_body<ProfileDetailResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -327,6 +335,7 @@ pub fn disable_trust_anchor(req: ScalarTrustAnchorRequest) -> TrustAnchorDetailR
     target.push("/disable")
     let call = distilled.Call { method: http.Method.Post, target, accept: "" }
     let op = described(distilled.Operation { name: "RolesAnywhere.DisableTrustAnchor", method: "RolesAnywhere/DisableTrustAnchor", system: "aws-api", attributes: [("url.template", .Str("/trustanchor/{trustAnchorId}/disable"))] })
+    if distilled.Telemetry.verbose() { op.tell([("trustAnchorId", distilled.to_value(req.trust_anchor_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => disable_trust_anchor_match(f) }, { res, mode => distilled.json_body<TrustAnchorDetailResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -361,6 +370,7 @@ pub fn enable_crl(req: ScalarCrlRequest) -> CrlDetailResponse
     target.push("/enable")
     let call = distilled.Call { method: http.Method.Post, target, accept: "" }
     let op = described(distilled.Operation { name: "RolesAnywhere.EnableCrl", method: "RolesAnywhere/EnableCrl", system: "aws-api", attributes: [("url.template", .Str("/crl/{crlId}/enable"))] })
+    if distilled.Telemetry.verbose() { op.tell([("crlId", distilled.to_value(req.crl_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => enable_crl_match(f) }, { res, mode => distilled.json_body<CrlDetailResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -394,6 +404,7 @@ pub fn enable_profile(req: ScalarProfileRequest) -> ProfileDetailResponse
     target.push("/enable")
     let call = distilled.Call { method: http.Method.Post, target, accept: "" }
     let op = described(distilled.Operation { name: "RolesAnywhere.EnableProfile", method: "RolesAnywhere/EnableProfile", system: "aws-api", attributes: [("url.template", .Str("/profile/{profileId}/enable"))] })
+    if distilled.Telemetry.verbose() { op.tell([("profileId", distilled.to_value(req.profile_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => enable_profile_match(f) }, { res, mode => distilled.json_body<ProfileDetailResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -428,6 +439,7 @@ pub fn enable_trust_anchor(req: ScalarTrustAnchorRequest) -> TrustAnchorDetailRe
     target.push("/enable")
     let call = distilled.Call { method: http.Method.Post, target, accept: "" }
     let op = described(distilled.Operation { name: "RolesAnywhere.EnableTrustAnchor", method: "RolesAnywhere/EnableTrustAnchor", system: "aws-api", attributes: [("url.template", .Str("/trustanchor/{trustAnchorId}/enable"))] })
+    if distilled.Telemetry.verbose() { op.tell([("trustAnchorId", distilled.to_value(req.trust_anchor_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => enable_trust_anchor_match(f) }, { res, mode => distilled.json_body<TrustAnchorDetailResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -458,6 +470,7 @@ pub fn get_crl(req: ScalarCrlRequest) -> CrlDetailResponse
     distilled.push_label(mut target, "crlId", req.crl_id)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "RolesAnywhere.GetCrl", method: "RolesAnywhere/GetCrl", system: "aws-api", attributes: [("url.template", .Str("/crl/{crlId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("crlId", distilled.to_value(req.crl_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_crl_match(f) }, { res, mode => distilled.json_body<CrlDetailResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -489,6 +502,7 @@ pub fn get_profile(req: ScalarProfileRequest) -> ProfileDetailResponse
     distilled.push_label(mut target, "profileId", req.profile_id)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "RolesAnywhere.GetProfile", method: "RolesAnywhere/GetProfile", system: "aws-api", attributes: [("url.template", .Str("/profile/{profileId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("profileId", distilled.to_value(req.profile_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_profile_match(f) }, { res, mode => distilled.json_body<ProfileDetailResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -524,6 +538,7 @@ pub fn get_subject(req: ScalarSubjectRequest) -> SubjectDetailResponse
     distilled.push_label(mut target, "subjectId", req.subject_id)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "RolesAnywhere.GetSubject", method: "RolesAnywhere/GetSubject", system: "aws-api", attributes: [("url.template", .Str("/subject/{subjectId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("subjectId", distilled.to_value(req.subject_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_subject_match(f) }, { res, mode => distilled.json_body<SubjectDetailResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -558,6 +573,7 @@ pub fn get_trust_anchor(req: ScalarTrustAnchorRequest) -> TrustAnchorDetailRespo
     distilled.push_label(mut target, "trustAnchorId", req.trust_anchor_id)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "RolesAnywhere.GetTrustAnchor", method: "RolesAnywhere/GetTrustAnchor", system: "aws-api", attributes: [("url.template", .Str("/trustanchor/{trustAnchorId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("trustAnchorId", distilled.to_value(req.trust_anchor_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_trust_anchor_match(f) }, { res, mode => distilled.json_body<TrustAnchorDetailResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -603,6 +619,7 @@ pub fn import_crl(req: ImportCrlRequest) -> CrlDetailResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "RolesAnywhere.ImportCrl", method: "RolesAnywhere/ImportCrl", system: "aws-api", attributes: [("url.template", .Str("/crls"))] })
+    if distilled.Telemetry.verbose() { op.tell([], ["key", "value"], [], []) }
     match move distilled.execute(op, to, call, { f => import_crl_match(f) }, { res, mode => distilled.json_body<CrlDetailResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -640,6 +657,7 @@ pub fn list_crls(req: ListRequest) -> ListCrlsResponse
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "RolesAnywhere.ListCrls", method: "RolesAnywhere/ListCrls", system: "aws-api", attributes: [("url.template", .Str("/crls"))] })
+    if distilled.Telemetry.verbose() { op.tell([("nextToken", distilled.told(req.next_token)), ("pageSize", distilled.told(req.page_size))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_crls_match(f) }, { res, mode => distilled.json_body<ListCrlsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -711,6 +729,7 @@ pub fn list_profiles(req: ListRequest) -> ListProfilesResponse
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "RolesAnywhere.ListProfiles", method: "RolesAnywhere/ListProfiles", system: "aws-api", attributes: [("url.template", .Str("/profiles"))] })
+    if distilled.Telemetry.verbose() { op.tell([("nextToken", distilled.told(req.next_token)), ("pageSize", distilled.told(req.page_size))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_profiles_match(f) }, { res, mode => distilled.json_body<ListProfilesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -782,6 +801,7 @@ pub fn list_subjects(req: ListRequest) -> ListSubjectsResponse
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "RolesAnywhere.ListSubjects", method: "RolesAnywhere/ListSubjects", system: "aws-api", attributes: [("url.template", .Str("/subjects"))] })
+    if distilled.Telemetry.verbose() { op.tell([("nextToken", distilled.told(req.next_token)), ("pageSize", distilled.told(req.page_size))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_subjects_match(f) }, { res, mode => distilled.json_body<ListSubjectsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -850,6 +870,7 @@ pub fn list_tags_for_resource(req: ListTagsForResourceRequest) -> ListTagsForRes
     distilled.push_query(mut target, "resourceArn", req.resource_arn)
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "RolesAnywhere.ListTagsForResource", method: "RolesAnywhere/ListTagsForResource", system: "aws-api", attributes: [("url.template", .Str("/ListTagsForResource"))] })
+    if distilled.Telemetry.verbose() { op.tell([("resourceArn", distilled.to_value(req.resource_arn))], [], ["key", "value"], []) }
     match move distilled.execute(op, to, call, { f => list_tags_for_resource_match(f) }, { res, mode => distilled.json_body<ListTagsForResourceResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -888,6 +909,7 @@ pub fn list_trust_anchors(req: ListRequest) -> ListTrustAnchorsResponse
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "RolesAnywhere.ListTrustAnchors", method: "RolesAnywhere/ListTrustAnchors", system: "aws-api", attributes: [("url.template", .Str("/trustanchors"))] })
+    if distilled.Telemetry.verbose() { op.tell([("nextToken", distilled.told(req.next_token)), ("pageSize", distilled.told(req.page_size))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_trust_anchors_match(f) }, { res, mode => distilled.json_body<ListTrustAnchorsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -965,6 +987,7 @@ pub fn put_attribute_mapping(req: PutAttributeMappingRequest) -> PutAttributeMap
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "RolesAnywhere.PutAttributeMapping", method: "RolesAnywhere/PutAttributeMapping", system: "aws-api", attributes: [("url.template", .Str("/profiles/{profileId}/mappings"))] })
+    if distilled.Telemetry.verbose() { op.tell([("profileId", distilled.to_value(req.profile_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => put_attribute_mapping_match(f) }, { res, mode => distilled.json_body<PutAttributeMappingResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1008,6 +1031,7 @@ pub fn put_notification_settings(req: PutNotificationSettingsRequest) -> PutNoti
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "RolesAnywhere.PutNotificationSettings", method: "RolesAnywhere/PutNotificationSettings", system: "aws-api", attributes: [("url.template", .Str("/put-notifications-settings"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => put_notification_settings_match(f) }, { res, mode => distilled.json_body<PutNotificationSettingsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1049,6 +1073,7 @@ pub fn reset_notification_settings(req: ResetNotificationSettingsRequest) -> Res
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "RolesAnywhere.ResetNotificationSettings", method: "RolesAnywhere/ResetNotificationSettings", system: "aws-api", attributes: [("url.template", .Str("/reset-notifications-settings"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => reset_notification_settings_match(f) }, { res, mode => distilled.json_body<ResetNotificationSettingsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1090,6 +1115,7 @@ pub fn tag_resource(req: TagResourceRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "RolesAnywhere.TagResource", method: "RolesAnywhere/TagResource", system: "aws-api", attributes: [("url.template", .Str("/TagResource"))] })
+    if distilled.Telemetry.verbose() { op.tell([], ["key", "value"], [], []) }
     match move distilled.execute(op, to, call, { f => tag_resource_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1132,6 +1158,7 @@ pub fn untag_resource(req: UntagResourceRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "RolesAnywhere.UntagResource", method: "RolesAnywhere/UntagResource", system: "aws-api", attributes: [("url.template", .Str("/UntagResource"))] })
+    if distilled.Telemetry.verbose() { op.tell([], ["tagKeys"], [], []) }
     match move distilled.execute(op, to, call, { f => untag_resource_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1177,6 +1204,7 @@ pub fn update_crl(req: UpdateCrlRequest) -> CrlDetailResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "RolesAnywhere.UpdateCrl", method: "RolesAnywhere/UpdateCrl", system: "aws-api", attributes: [("url.template", .Str("/crl/{crlId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("crlId", distilled.to_value(req.crl_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_crl_match(f) }, { res, mode => distilled.json_body<CrlDetailResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1226,6 +1254,7 @@ pub fn update_profile(req: UpdateProfileRequest) -> ProfileDetailResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "RolesAnywhere.UpdateProfile", method: "RolesAnywhere/UpdateProfile", system: "aws-api", attributes: [("url.template", .Str("/profile/{profileId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("profileId", distilled.to_value(req.profile_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_profile_match(f) }, { res, mode => distilled.json_body<ProfileDetailResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1274,6 +1303,7 @@ pub fn update_trust_anchor(req: UpdateTrustAnchorRequest) -> TrustAnchorDetailRe
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "RolesAnywhere.UpdateTrustAnchor", method: "RolesAnywhere/UpdateTrustAnchor", system: "aws-api", attributes: [("url.template", .Str("/trustanchor/{trustAnchorId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("trustAnchorId", distilled.to_value(req.trust_anchor_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_trust_anchor_match(f) }, { res, mode => distilled.json_body<TrustAnchorDetailResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

@@ -38,6 +38,7 @@ pub fn create_organization(req: CreateOrganizationRequest) -> APIEntitiesOrganiz
     headers.push(("Content-Type", content_type))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "Gitlab.CreateOrganization", method: "GitLabOrganizations/CreateOrganization", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/organizations"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => distilled.json_body<APIEntitiesOrganizationsOrganization>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -57,6 +58,7 @@ pub fn create_organization_restore(req: CreateOrganizationRestoreRequest) -> API
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/api/v4/organizations/{id}/restore"))]
     distilled.set_fact(mut facts, "gitlab.id", .Int(req.id))
     let op = described(distilled.Operation { name: "Gitlab.CreateOrganizationRestore", method: "GitLabOrganizations/CreateOrganizationRestore", system: "gitlab-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => distilled.json_body<APIEntitiesOrganizationsOrganization>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -86,6 +88,7 @@ pub fn create_organization_transfer_user(req: CreateOrganizationTransferUserRequ
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/api/v4/organizations/{id}/transfer_users"))]
     distilled.set_fact(mut facts, "gitlab.id", .Int(req.id))
     let op = described(distilled.Operation { name: "Gitlab.CreateOrganizationTransferUser", method: "GitLabOrganizations/CreateOrganizationTransferUser", system: "gitlab-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -113,6 +116,7 @@ pub fn create_organization_user(req: CreateOrganizationUserRequest) -> APIEntiti
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/api/v4/organizations/{id}/users"))]
     distilled.set_fact(mut facts, "gitlab.id", .Int(req.id))
     let op = described(distilled.Operation { name: "Gitlab.CreateOrganizationUser", method: "GitLabOrganizations/CreateOrganizationUser", system: "gitlab-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => distilled.json_body<APIEntitiesOrganizationsOrganizationUser>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -130,6 +134,7 @@ pub fn delete_organization(req: DeleteOrganizationRequest) -> ()
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/api/v4/organizations/{id}"))]
     distilled.set_fact(mut facts, "gitlab.id", .Int(req.id))
     let op = described(distilled.Operation { name: "Gitlab.DeleteOrganization", method: "GitLabOrganizations/DeleteOrganization", system: "gitlab-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -153,6 +158,7 @@ pub fn delete_organization_user(req: DeleteOrganizationUserRequest) -> ()
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/api/v4/organizations/{id}/users/{user_id}")), ("gitlab.user_id", .Str(req.user_id.clone()))]
     distilled.set_fact(mut facts, "gitlab.id", .Int(req.id))
     let op = described(distilled.Operation { name: "Gitlab.DeleteOrganizationUser", method: "GitLabOrganizations/DeleteOrganizationUser", system: "gitlab-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("user_id", distilled.to_value(req.user_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -175,6 +181,7 @@ pub fn get_organization_user(req: GetOrganizationUserRequest) -> APIEntitiesOrga
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/api/v4/organizations/{id}/users/{user_id}")), ("gitlab.user_id", .Str(req.user_id.clone()))]
     distilled.set_fact(mut facts, "gitlab.id", .Int(req.id))
     let op = described(distilled.Operation { name: "Gitlab.GetOrganizationUser", method: "GitLabOrganizations/GetOrganizationUser", system: "gitlab-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("user_id", distilled.to_value(req.user_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => distilled.json_body<APIEntitiesOrganizationsOrganizationUser>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -211,6 +218,7 @@ pub fn get_organization_users(req: GetOrganizationUsersRequest) -> Vec<APIEntiti
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/api/v4/organizations/{id}/users"))]
     distilled.set_fact(mut facts, "gitlab.id", .Int(req.id))
     let op = described(distilled.Operation { name: "Gitlab.GetOrganizationUsers", method: "GitLabOrganizations/GetOrganizationUsers", system: "gitlab-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("pagination", distilled.told(req.pagination)), ("cursor", distilled.told(req.cursor)), ("order_by", distilled.told(req.order_by)), ("sort", distilled.told(req.sort)), ("per_page", distilled.told(req.per_page))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => distilled.json_body<Vec<APIEntitiesOrganizationsOrganizationUser>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -238,6 +246,7 @@ pub fn put_organization_user(req: PutOrganizationUserRequest) -> APIEntitiesOrga
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/api/v4/organizations/{id}/users/{user_id}")), ("gitlab.user_id", .Str(req.user_id.clone()))]
     distilled.set_fact(mut facts, "gitlab.id", .Int(req.id))
     let op = described(distilled.Operation { name: "Gitlab.PutOrganizationUser", method: "GitLabOrganizations/PutOrganizationUser", system: "gitlab-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("user_id", distilled.to_value(req.user_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => distilled.json_body<APIEntitiesOrganizationsOrganizationUser>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)

@@ -26,6 +26,7 @@ pub fn activate_license_key(req: ActivateLicenseKeyRequest) -> std.json.Value
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Dokploy.ActivateLicenseKey", method: "LicenseKey/ActivateLicenseKey", system: "dokploy-api", attributes: [("url.template", .Str("/licenseKey.activate"))] })
+    if distilled.Telemetry.verbose() { op.tell([], ["licenseKey"], [], []) }
     match move distilled.execute(op, to, call, { f => activate_license_key_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -49,6 +50,7 @@ pub fn deactivate_license_key(req: DeactivateLicenseKeyRequest) -> std.json.Valu
     let target: str = "/licenseKey.deactivate"
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Dokploy.DeactivateLicenseKey", method: "LicenseKey/DeactivateLicenseKey", system: "dokploy-api", attributes: [("url.template", .Str("/licenseKey.deactivate"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => deactivate_license_key_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -73,6 +75,7 @@ pub fn get_license_key_enterprise_settings(req: GetLicenseKeyEnterpriseSettingsR
     let target: str = "/licenseKey.getEnterpriseSettings"
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Dokploy.GetLicenseKeyEnterpriseSettings", method: "LicenseKey/GetLicenseKeyEnterpriseSettings", system: "dokploy-api", attributes: [("url.template", .Str("/licenseKey.getEnterpriseSettings"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_license_key_enterprise_settings_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -98,6 +101,7 @@ pub fn have_valid_license_key(req: HaveValidLicenseKeyRequest) -> std.json.Value
     let target: str = "/licenseKey.haveValidLicenseKey"
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Dokploy.HaveValidLicenseKey", method: "LicenseKey/HaveValidLicenseKey", system: "dokploy-api", attributes: [("url.template", .Str("/licenseKey.haveValidLicenseKey"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => have_valid_license_key_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -128,6 +132,7 @@ pub fn update_license_key_enterprise_settings(req: UpdateLicenseKeyEnterpriseSet
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Dokploy.UpdateLicenseKeyEnterpriseSettings", method: "LicenseKey/UpdateLicenseKeyEnterpriseSettings", system: "dokploy-api", attributes: [("url.template", .Str("/licenseKey.updateEnterpriseSettings"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_license_key_enterprise_settings_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -151,6 +156,7 @@ pub fn validate_license_key(req: ValidateLicenseKeyRequest) -> std.json.Value
     let target: str = "/licenseKey.validate"
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Dokploy.ValidateLicenseKey", method: "LicenseKey/ValidateLicenseKey", system: "dokploy-api", attributes: [("url.template", .Str("/licenseKey.validate"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => validate_license_key_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

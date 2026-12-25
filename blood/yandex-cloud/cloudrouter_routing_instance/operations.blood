@@ -28,6 +28,7 @@ pub fn create_routing_instance(req: CreateRoutingInstanceRequest) -> CreateRouti
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "YandexCloud.CreateRoutingInstance", method: "RoutingInstanceService/CreateRoutingInstance", system: "yandex-cloud-api", attributes: [("url.template", .Str("/cloudrouter/v1/routingInstances"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<CreateRoutingInstanceResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)
@@ -44,6 +45,7 @@ pub fn delete_routing_instance(req: DeleteRoutingInstanceRequest) -> DeleteRouti
     distilled.push_label(mut target, "routingInstanceId", req.routing_instance_id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "YandexCloud.DeleteRoutingInstance", method: "RoutingInstanceService/DeleteRoutingInstance", system: "yandex-cloud-api", attributes: [("url.template", .Str("/cloudrouter/v1/routingInstances/{routingInstanceId}")), ("yandex_cloud.routing_instance_id", .Str(req.routing_instance_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("routingInstanceId", distilled.to_value(req.routing_instance_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<DeleteRoutingInstanceResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)
@@ -60,6 +62,7 @@ pub fn get_by_cic_private_connection_id(req: GetByCicPrivateConnectionIdRequest)
     distilled.push_label(mut target, "cicPrivateConnectionId", req.cic_private_connection_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "YandexCloud.GetByCicPrivateConnectionId", method: "RoutingInstanceService/GetByCicPrivateConnectionId", system: "yandex-cloud-api", attributes: [("url.template", .Str("/cloudrouter/v1/routingInstances/getByCicPrivateConnectionId/{cicPrivateConnectionId}")), ("yandex_cloud.cic_private_connection_id", .Str(req.cic_private_connection_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("cicPrivateConnectionId", distilled.to_value(req.cic_private_connection_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<GetByCicPrivateConnectionIdResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)
@@ -76,6 +79,7 @@ pub fn get_by_vpc_network_id(req: GetByVpcNetworkIdRequest) -> GetByVpcNetworkId
     distilled.push_label(mut target, "vpcNetworkId", req.vpc_network_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "YandexCloud.GetByVpcNetworkId", method: "RoutingInstanceService/GetByVpcNetworkId", system: "yandex-cloud-api", attributes: [("url.template", .Str("/cloudrouter/v1/routingInstances/getByVpcNetworkId/{vpcNetworkId}")), ("yandex_cloud.vpc_network_id", .Str(req.vpc_network_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("vpcNetworkId", distilled.to_value(req.vpc_network_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<GetByVpcNetworkIdResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)
@@ -92,6 +96,7 @@ pub fn get_routing_instance(req: GetRoutingInstanceRequest) -> GetRoutingInstanc
     distilled.push_label(mut target, "routingInstanceId", req.routing_instance_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "YandexCloud.GetRoutingInstance", method: "RoutingInstanceService/GetRoutingInstance", system: "yandex-cloud-api", attributes: [("url.template", .Str("/cloudrouter/v1/routingInstances/{routingInstanceId}")), ("yandex_cloud.routing_instance_id", .Str(req.routing_instance_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("routingInstanceId", distilled.to_value(req.routing_instance_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<GetRoutingInstanceResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)
@@ -114,6 +119,7 @@ pub fn list_operations(req: ListOperationsRequest) -> ListOperationsResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "YandexCloud.ListOperations", method: "RoutingInstanceService/ListOperations", system: "yandex-cloud-api", attributes: [("url.template", .Str("/cloudrouter/v1/routingInstances/{routingInstanceId}/operations")), ("yandex_cloud.routing_instance_id", .Str(req.routing_instance_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("routingInstanceId", distilled.to_value(req.routing_instance_id)), ("pageSize", distilled.told(req.page_size)), ("pageToken", distilled.told(req.page_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<ListOperationsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)
@@ -174,6 +180,7 @@ pub fn list_routing_instances(req: ListRoutingInstancesRequest) -> ListRoutingIn
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "YandexCloud.ListRoutingInstances", method: "RoutingInstanceService/ListRoutingInstances", system: "yandex-cloud-api", attributes: [("url.template", .Str("/cloudrouter/v1/routingInstances"))] })
+    if distilled.Telemetry.verbose() { op.tell([("folderId", distilled.told(req.folder_id)), ("pageSize", distilled.told(req.page_size)), ("pageToken", distilled.told(req.page_token)), ("filter", distilled.told(req.filter))], [], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<ListRoutingInstancesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)
@@ -230,6 +237,7 @@ pub fn move_routing_instance(req: MoveRoutingInstanceRequest) -> MoveRoutingInst
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "YandexCloud.MoveRoutingInstance", method: "RoutingInstanceService/MoveRoutingInstance", system: "yandex-cloud-api", attributes: [("url.template", .Str("/cloudrouter/v1/routingInstances/{routingInstanceId}:move")), ("yandex_cloud.routing_instance_id", .Str(req.routing_instance_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("routingInstanceId", distilled.to_value(req.routing_instance_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<MoveRoutingInstanceResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)
@@ -254,6 +262,7 @@ pub fn remove_prefixes(req: RemovePrefixesRequest) -> RemovePrefixesResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "YandexCloud.RemovePrefixes", method: "RoutingInstanceService/RemovePrefixes", system: "yandex-cloud-api", attributes: [("url.template", .Str("/cloudrouter/v1/routingInstances/{routingInstanceId}:removePrefixes")), ("yandex_cloud.routing_instance_id", .Str(req.routing_instance_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("routingInstanceId", distilled.to_value(req.routing_instance_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<RemovePrefixesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)
@@ -280,6 +289,7 @@ pub fn update_networks(req: UpdateNetworksRequest) -> UpdateNetworksResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "YandexCloud.UpdateNetworks", method: "RoutingInstanceService/UpdateNetworks", system: "yandex-cloud-api", attributes: [("url.template", .Str("/cloudrouter/v1/routingInstances/{routingInstanceId}:updateNetworks")), ("yandex_cloud.routing_instance_id", .Str(req.routing_instance_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("routingInstanceId", distilled.to_value(req.routing_instance_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<UpdateNetworksResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)
@@ -308,6 +318,7 @@ pub fn update_routing_instance(req: UpdateRoutingInstanceRequest) -> UpdateRouti
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "YandexCloud.UpdateRoutingInstance", method: "RoutingInstanceService/UpdateRoutingInstance", system: "yandex-cloud-api", attributes: [("url.template", .Str("/cloudrouter/v1/routingInstances"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<UpdateRoutingInstanceResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)
@@ -332,6 +343,7 @@ pub fn upsert_prefixes(req: UpsertPrefixesRequest) -> UpsertPrefixesResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "YandexCloud.UpsertPrefixes", method: "RoutingInstanceService/UpsertPrefixes", system: "yandex-cloud-api", attributes: [("url.template", .Str("/cloudrouter/v1/routingInstances/{routingInstanceId}:upsertPrefixes")), ("yandex_cloud.routing_instance_id", .Str(req.routing_instance_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("routingInstanceId", distilled.to_value(req.routing_instance_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<UpsertPrefixesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)

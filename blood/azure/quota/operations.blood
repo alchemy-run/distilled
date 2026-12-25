@@ -28,6 +28,7 @@ pub fn delete_group_quotas(req: DeleteGroupQuotasRequest) -> DeleteGroupQuotasRe
     distilled.push_query(mut target, "api-version", "2025-09-01")
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Quota.DeleteGroupQuotas", method: "Quota/DeleteGroupQuotas", system: "azure-api", attributes: [("url.template", .Str("/providers/Microsoft.Management/managementGroups/{managementGroupId}/providers/Microsoft.Quota/groupQuotas/{groupQuotaName}")), ("azure.resource_provider.namespace", .Str("Microsoft.Quota")), ("azure.management_group_id", .Str(req.management_group_id.clone())), ("azure.group_quota_name", .Str(req.group_quota_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("managementGroupId", distilled.to_value(req.management_group_id)), ("groupQuotaName", distilled.to_value(req.group_quota_name))], [], [], [("Azure-AsyncOperation", "azure-asyncoperation"), ("Location", "location"), ("Retry-After", "retry-after")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => delete_group_quotas_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -57,6 +58,7 @@ pub fn delete_group_quota_subscription(req: DeleteGroupQuotaSubscriptionRequest)
     distilled.push_query(mut target, "api-version", "2025-09-01")
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Quota.DeleteGroupQuotaSubscription", method: "Quota/DeleteGroupQuotaSubscription", system: "azure-api", attributes: [("url.template", .Str("/providers/Microsoft.Management/managementGroups/{managementGroupId}/providers/Microsoft.Quota/groupQuotas/{groupQuotaName}/subscriptions/{subscriptionId}")), ("azure.resource_provider.namespace", .Str("Microsoft.Quota")), ("azure.management_group_id", .Str(req.management_group_id.clone())), ("azure.group_quota_name", .Str(req.group_quota_name.clone())), ("azure.subscription_id", .Str(req.subscription_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("managementGroupId", distilled.to_value(req.management_group_id)), ("groupQuotaName", distilled.to_value(req.group_quota_name)), ("subscriptionId", distilled.to_value(req.subscription_id))], [], [], [("Azure-AsyncOperation", "azure-asyncoperation"), ("Location", "location"), ("Retry-After", "retry-after")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => delete_group_quota_subscription_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -77,6 +79,7 @@ pub fn get_group_quota_limits_request(req: GetGroupQuotaLimitsRequestRequest) ->
     distilled.push_query(mut target, "api-version", "2025-09-01")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Quota.GetGroupQuotaLimitsRequest", method: "Quota/GetGroupQuotaLimitsRequest", system: "azure-api", attributes: [("url.template", .Str("/providers/Microsoft.Management/managementGroups/{managementGroupId}/providers/Microsoft.Quota/groupQuotas/{groupQuotaName}/groupQuotaRequests/{requestId}")), ("azure.resource_provider.namespace", .Str("Microsoft.Quota")), ("azure.management_group_id", .Str(req.management_group_id.clone())), ("azure.group_quota_name", .Str(req.group_quota_name.clone())), ("azure.request_id", .Str(req.request_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("managementGroupId", distilled.to_value(req.management_group_id)), ("groupQuotaName", distilled.to_value(req.group_quota_name)), ("requestId", distilled.to_value(req.request_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<GetGroupQuotaLimitsRequestResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -100,6 +103,7 @@ pub fn get_group_quota_location_settings(req: GetGroupQuotaLocationSettingsReque
     distilled.push_query(mut target, "api-version", "2025-09-01")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Quota.GetGroupQuotaLocationSettings", method: "Quota/GetGroupQuotaLocationSettings", system: "azure-api", attributes: [("url.template", .Str("/providers/Microsoft.Management/managementGroups/{managementGroupId}/providers/Microsoft.Quota/groupQuotas/{groupQuotaName}/resourceProviders/{resourceProviderName}/locationSettings/{location}")), ("azure.resource_provider.namespace", .Str("Microsoft.Quota")), ("azure.management_group_id", .Str(req.management_group_id.clone())), ("azure.group_quota_name", .Str(req.group_quota_name.clone())), ("azure.resource_provider_name", .Str(req.resource_provider_name.clone())), ("azure.location", .Str(req.location.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("managementGroupId", distilled.to_value(req.management_group_id)), ("groupQuotaName", distilled.to_value(req.group_quota_name)), ("resourceProviderName", distilled.to_value(req.resource_provider_name)), ("location", distilled.to_value(req.location))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<GetGroupQuotaLocationSettingsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -119,6 +123,7 @@ pub fn get_group_quotas(req: GetGroupQuotasRequest) -> GetGroupQuotasResponse
     distilled.push_query(mut target, "api-version", "2025-09-01")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Quota.GetGroupQuotas", method: "Quota/GetGroupQuotas", system: "azure-api", attributes: [("url.template", .Str("/providers/Microsoft.Management/managementGroups/{managementGroupId}/providers/Microsoft.Quota/groupQuotas/{groupQuotaName}")), ("azure.resource_provider.namespace", .Str("Microsoft.Quota")), ("azure.management_group_id", .Str(req.management_group_id.clone())), ("azure.group_quota_name", .Str(req.group_quota_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("managementGroupId", distilled.to_value(req.management_group_id)), ("groupQuotaName", distilled.to_value(req.group_quota_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<GetGroupQuotasResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -140,6 +145,7 @@ pub fn get_group_quota_subscription(req: GetGroupQuotaSubscriptionRequest2) -> G
     distilled.push_query(mut target, "api-version", "2025-09-01")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Quota.GetGroupQuotaSubscription", method: "Quota/GetGroupQuotaSubscription", system: "azure-api", attributes: [("url.template", .Str("/providers/Microsoft.Management/managementGroups/{managementGroupId}/providers/Microsoft.Quota/groupQuotas/{groupQuotaName}/subscriptions/{subscriptionId}")), ("azure.resource_provider.namespace", .Str("Microsoft.Quota")), ("azure.management_group_id", .Str(req.management_group_id.clone())), ("azure.group_quota_name", .Str(req.group_quota_name.clone())), ("azure.subscription_id", .Str(req.subscription_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("managementGroupId", distilled.to_value(req.management_group_id)), ("groupQuotaName", distilled.to_value(req.group_quota_name)), ("subscriptionId", distilled.to_value(req.subscription_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<GetGroupQuotaSubscriptionResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -164,6 +170,7 @@ pub fn get_group_quota_subscription_allocation_request(req: GetGroupQuotaSubscri
     distilled.push_query(mut target, "api-version", "2025-09-01")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Quota.GetGroupQuotaSubscriptionAllocationRequest", method: "Quota/GetGroupQuotaSubscriptionAllocationRequest", system: "azure-api", attributes: [("url.template", .Str("/providers/Microsoft.Management/managementGroups/{managementGroupId}/subscriptions/{subscriptionId}/providers/Microsoft.Quota/groupQuotas/{groupQuotaName}/resourceProviders/{resourceProviderName}/quotaAllocationRequests/{allocationId}")), ("azure.resource_provider.namespace", .Str("Microsoft.Quota")), ("azure.management_group_id", .Str(req.management_group_id.clone())), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.group_quota_name", .Str(req.group_quota_name.clone())), ("azure.resource_provider_name", .Str(req.resource_provider_name.clone())), ("azure.allocation_id", .Str(req.allocation_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("managementGroupId", distilled.to_value(req.management_group_id)), ("subscriptionId", distilled.to_value(req.subscription_id)), ("groupQuotaName", distilled.to_value(req.group_quota_name)), ("resourceProviderName", distilled.to_value(req.resource_provider_name)), ("allocationId", distilled.to_value(req.allocation_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<GetGroupQuotaSubscriptionAllocationRequestResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -187,6 +194,7 @@ pub fn get_group_quota_subscription_request(req: GetGroupQuotaSubscriptionReques
     distilled.push_query(mut target, "api-version", "2025-09-01")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Quota.GetGroupQuotaSubscriptionRequest", method: "Quota/GetGroupQuotaSubscriptionRequest", system: "azure-api", attributes: [("url.template", .Str("/providers/Microsoft.Management/managementGroups/{managementGroupId}/providers/Microsoft.Quota/groupQuotas/{groupQuotaName}/subscriptionRequests/{requestId}")), ("azure.resource_provider.namespace", .Str("Microsoft.Quota")), ("azure.management_group_id", .Str(req.management_group_id.clone())), ("azure.group_quota_name", .Str(req.group_quota_name.clone())), ("azure.request_id", .Str(req.request_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("managementGroupId", distilled.to_value(req.management_group_id)), ("groupQuotaName", distilled.to_value(req.group_quota_name)), ("requestId", distilled.to_value(req.request_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<GetGroupQuotaSubscriptionRequestResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -206,6 +214,7 @@ pub fn get_quota(req: GetQuotaRequest) -> GetQuotaResponse
     distilled.push_query(mut target, "api-version", "2025-09-01")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Quota.GetQuota", method: "Quota/GetQuota", system: "azure-api", attributes: [("url.template", .Str("/{scope}/providers/Microsoft.Quota/quotas/{resourceName}")), ("azure.resource_provider.namespace", .Str("Microsoft.Quota")), ("azure.scope", .Str(req.r#scope.clone())), ("azure.resource_name", .Str(req.resource_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("scope", distilled.to_value(req.r#scope)), ("resourceName", distilled.to_value(req.resource_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<GetQuotaResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -226,6 +235,7 @@ pub fn get_quota_request_status(req: GetQuotaRequestStatusRequest) -> GetQuotaRe
     distilled.push_query(mut target, "api-version", "2025-09-01")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Quota.GetQuotaRequestStatus", method: "Quota/GetQuotaRequestStatus", system: "azure-api", attributes: [("url.template", .Str("/{scope}/providers/Microsoft.Quota/quotaRequests/{id}")), ("azure.resource_provider.namespace", .Str("Microsoft.Quota")), ("azure.scope", .Str(req.r#scope.clone())), ("azure.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("scope", distilled.to_value(req.r#scope)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<GetQuotaRequestStatusResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -244,6 +254,7 @@ pub fn get_usage(req: GetUsageRequest) -> GetUsageResponse
     distilled.push_query(mut target, "api-version", "2025-09-01")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Quota.GetUsage", method: "Quota/GetUsage", system: "azure-api", attributes: [("url.template", .Str("/{scope}/providers/Microsoft.Quota/usages/{resourceName}")), ("azure.resource_provider.namespace", .Str("Microsoft.Quota")), ("azure.scope", .Str(req.r#scope.clone())), ("azure.resource_name", .Str(req.resource_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("scope", distilled.to_value(req.r#scope)), ("resourceName", distilled.to_value(req.resource_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<GetUsageResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -290,6 +301,7 @@ pub fn group_quota_location_settings_create_or_update(req: GroupQuotaLocationSet
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Quota.GroupQuotaLocationSettingsCreateOrUpdate", method: "Quota/GroupQuotaLocationSettingsCreateOrUpdate", system: "azure-api", attributes: [("url.template", .Str("/providers/Microsoft.Management/managementGroups/{managementGroupId}/providers/Microsoft.Quota/groupQuotas/{groupQuotaName}/resourceProviders/{resourceProviderName}/locationSettings/{location}")), ("azure.resource_provider.namespace", .Str("Microsoft.Quota")), ("azure.management_group_id", .Str(req.management_group_id.clone())), ("azure.group_quota_name", .Str(req.group_quota_name.clone())), ("azure.resource_provider_name", .Str(req.resource_provider_name.clone())), ("azure.location", .Str(req.location.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("managementGroupId", distilled.to_value(req.management_group_id)), ("groupQuotaName", distilled.to_value(req.group_quota_name)), ("resourceProviderName", distilled.to_value(req.resource_provider_name)), ("location", distilled.to_value(req.location))], [], [], [("Azure-AsyncOperation", "azure-asyncoperation"), ("Location", "location"), ("Retry-After", "retry-after")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => group_quota_location_settings_create_or_update_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -328,6 +340,7 @@ pub fn group_quotas_create_or_update(req: GroupQuotasCreateOrUpdateRequest) -> G
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Quota.GroupQuotasCreateOrUpdate", method: "Quota/GroupQuotasCreateOrUpdate", system: "azure-api", attributes: [("url.template", .Str("/providers/Microsoft.Management/managementGroups/{managementGroupId}/providers/Microsoft.Quota/groupQuotas/{groupQuotaName}")), ("azure.resource_provider.namespace", .Str("Microsoft.Quota")), ("azure.management_group_id", .Str(req.management_group_id.clone())), ("azure.group_quota_name", .Str(req.group_quota_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("managementGroupId", distilled.to_value(req.management_group_id)), ("groupQuotaName", distilled.to_value(req.group_quota_name))], [], [], [("Azure-AsyncOperation", "azure-asyncoperation"), ("Location", "location"), ("Retry-After", "retry-after")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => group_quotas_create_or_update_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -360,6 +373,7 @@ pub fn group_quota_subscriptions_create_or_update(req: GroupQuotaSubscriptionsCr
     distilled.push_query(mut target, "api-version", "2025-09-01")
     let call = distilled.Call { method: http.Method.Put, target }
     let op = described(distilled.Operation { name: "Quota.GroupQuotaSubscriptionsCreateOrUpdate", method: "Quota/GroupQuotaSubscriptionsCreateOrUpdate", system: "azure-api", attributes: [("url.template", .Str("/providers/Microsoft.Management/managementGroups/{managementGroupId}/providers/Microsoft.Quota/groupQuotas/{groupQuotaName}/subscriptions/{subscriptionId}")), ("azure.resource_provider.namespace", .Str("Microsoft.Quota")), ("azure.management_group_id", .Str(req.management_group_id.clone())), ("azure.group_quota_name", .Str(req.group_quota_name.clone())), ("azure.subscription_id", .Str(req.subscription_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("managementGroupId", distilled.to_value(req.management_group_id)), ("groupQuotaName", distilled.to_value(req.group_quota_name)), ("subscriptionId", distilled.to_value(req.subscription_id))], [], [], [("Azure-AsyncOperation", "azure-asyncoperation"), ("Location", "location"), ("Retry-After", "retry-after")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => group_quota_subscriptions_create_or_update_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -383,6 +397,7 @@ pub fn list_group_quota_limits(req: ListGroupQuotaLimitsRequest) -> ListGroupQuo
     distilled.push_query(mut target, "api-version", "2025-09-01")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Quota.ListGroupQuotaLimits", method: "Quota/ListGroupQuotaLimits", system: "azure-api", attributes: [("url.template", .Str("/providers/Microsoft.Management/managementGroups/{managementGroupId}/providers/Microsoft.Quota/groupQuotas/{groupQuotaName}/resourceProviders/{resourceProviderName}/groupQuotaLimits/{location}")), ("azure.resource_provider.namespace", .Str("Microsoft.Quota")), ("azure.management_group_id", .Str(req.management_group_id.clone())), ("azure.group_quota_name", .Str(req.group_quota_name.clone())), ("azure.resource_provider_name", .Str(req.resource_provider_name.clone())), ("azure.location", .Str(req.location.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("managementGroupId", distilled.to_value(req.management_group_id)), ("groupQuotaName", distilled.to_value(req.group_quota_name)), ("resourceProviderName", distilled.to_value(req.resource_provider_name)), ("location", distilled.to_value(req.location))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<ListGroupQuotaLimitsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -406,6 +421,7 @@ pub fn list_group_quota_limits_request2(req: ListGroupQuotaLimitsRequestRequest)
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2025-09-01")? }
     let op = described(distilled.Operation { name: "Quota.ListGroupQuotaLimitsRequest2", method: "Quota/ListGroupQuotaLimitsRequest2", system: "azure-api", attributes: [("url.template", .Str("/providers/Microsoft.Management/managementGroups/{managementGroupId}/providers/Microsoft.Quota/groupQuotas/{groupQuotaName}/resourceProviders/{resourceProviderName}/groupQuotaRequests")), ("azure.resource_provider.namespace", .Str("Microsoft.Quota")), ("azure.management_group_id", .Str(req.management_group_id.clone())), ("azure.group_quota_name", .Str(req.group_quota_name.clone())), ("azure.resource_provider_name", .Str(req.resource_provider_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("managementGroupId", distilled.to_value(req.management_group_id)), ("groupQuotaName", distilled.to_value(req.group_quota_name)), ("resourceProviderName", distilled.to_value(req.resource_provider_name)), ("$$filter", distilled.to_value(req.filter)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<SubmittedResourceRequestStatusList>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -459,6 +475,7 @@ pub fn list_group_quotas(req: ListGroupQuotasRequest) -> GroupQuotaList
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2025-09-01")? }
     let op = described(distilled.Operation { name: "Quota.ListGroupQuotas", method: "Quota/ListGroupQuotas", system: "azure-api", attributes: [("url.template", .Str("/providers/Microsoft.Management/managementGroups/{managementGroupId}/providers/Microsoft.Quota/groupQuotas")), ("azure.resource_provider.namespace", .Str("Microsoft.Quota")), ("azure.management_group_id", .Str(req.management_group_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("managementGroupId", distilled.to_value(req.management_group_id)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<GroupQuotaList>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -520,6 +537,7 @@ pub fn list_group_quota_subscription_allocation(req: ListGroupQuotaSubscriptionA
     distilled.push_query(mut target, "api-version", "2025-09-01")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Quota.ListGroupQuotaSubscriptionAllocation", method: "Quota/ListGroupQuotaSubscriptionAllocation", system: "azure-api", attributes: [("url.template", .Str("/providers/Microsoft.Management/managementGroups/{managementGroupId}/subscriptions/{subscriptionId}/providers/Microsoft.Quota/groupQuotas/{groupQuotaName}/resourceProviders/{resourceProviderName}/quotaAllocations/{location}")), ("azure.resource_provider.namespace", .Str("Microsoft.Quota")), ("azure.management_group_id", .Str(req.management_group_id.clone())), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.group_quota_name", .Str(req.group_quota_name.clone())), ("azure.resource_provider_name", .Str(req.resource_provider_name.clone())), ("azure.location", .Str(req.location.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("managementGroupId", distilled.to_value(req.management_group_id)), ("subscriptionId", distilled.to_value(req.subscription_id)), ("groupQuotaName", distilled.to_value(req.group_quota_name)), ("resourceProviderName", distilled.to_value(req.resource_provider_name)), ("location", distilled.to_value(req.location))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<ListGroupQuotaSubscriptionAllocationResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -546,6 +564,7 @@ pub fn list_group_quota_subscription_allocation_request(req: ListGroupQuotaSubsc
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2025-09-01")? }
     let op = described(distilled.Operation { name: "Quota.ListGroupQuotaSubscriptionAllocationRequest", method: "Quota/ListGroupQuotaSubscriptionAllocationRequest", system: "azure-api", attributes: [("url.template", .Str("/providers/Microsoft.Management/managementGroups/{managementGroupId}/subscriptions/{subscriptionId}/providers/Microsoft.Quota/groupQuotas/{groupQuotaName}/resourceProviders/{resourceProviderName}/quotaAllocationRequests")), ("azure.resource_provider.namespace", .Str("Microsoft.Quota")), ("azure.management_group_id", .Str(req.management_group_id.clone())), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.group_quota_name", .Str(req.group_quota_name.clone())), ("azure.resource_provider_name", .Str(req.resource_provider_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("managementGroupId", distilled.to_value(req.management_group_id)), ("subscriptionId", distilled.to_value(req.subscription_id)), ("groupQuotaName", distilled.to_value(req.group_quota_name)), ("resourceProviderName", distilled.to_value(req.resource_provider_name)), ("$$filter", distilled.to_value(req.filter)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<QuotaAllocationRequestStatusList>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -601,6 +620,7 @@ pub fn list_group_quota_subscription_requests(req: ListGroupQuotaSubscriptionReq
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2025-09-01")? }
     let op = described(distilled.Operation { name: "Quota.ListGroupQuotaSubscriptionRequests", method: "Quota/ListGroupQuotaSubscriptionRequests", system: "azure-api", attributes: [("url.template", .Str("/providers/Microsoft.Management/managementGroups/{managementGroupId}/providers/Microsoft.Quota/groupQuotas/{groupQuotaName}/subscriptionRequests")), ("azure.resource_provider.namespace", .Str("Microsoft.Quota")), ("azure.management_group_id", .Str(req.management_group_id.clone())), ("azure.group_quota_name", .Str(req.group_quota_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("managementGroupId", distilled.to_value(req.management_group_id)), ("groupQuotaName", distilled.to_value(req.group_quota_name)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<GroupQuotaSubscriptionRequestStatusList>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -655,6 +675,7 @@ pub fn list_group_quota_subscriptions(req: ListGroupQuotaSubscriptionsRequest) -
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2025-09-01")? }
     let op = described(distilled.Operation { name: "Quota.ListGroupQuotaSubscriptions", method: "Quota/ListGroupQuotaSubscriptions", system: "azure-api", attributes: [("url.template", .Str("/providers/Microsoft.Management/managementGroups/{managementGroupId}/providers/Microsoft.Quota/groupQuotas/{groupQuotaName}/subscriptions")), ("azure.resource_provider.namespace", .Str("Microsoft.Quota")), ("azure.management_group_id", .Str(req.management_group_id.clone())), ("azure.group_quota_name", .Str(req.group_quota_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("managementGroupId", distilled.to_value(req.management_group_id)), ("groupQuotaName", distilled.to_value(req.group_quota_name)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<GroupQuotaSubscriptionIdList>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -712,6 +733,7 @@ pub fn list_group_quota_usages(req: ListGroupQuotaUsagesRequest) -> ResourceUsag
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2025-09-01")? }
     let op = described(distilled.Operation { name: "Quota.ListGroupQuotaUsages", method: "Quota/ListGroupQuotaUsages", system: "azure-api", attributes: [("url.template", .Str("/providers/Microsoft.Management/managementGroups/{managementGroupId}/providers/Microsoft.Quota/groupQuotas/{groupQuotaName}/resourceProviders/{resourceProviderName}/locationUsages/{location}")), ("azure.resource_provider.namespace", .Str("Microsoft.Quota")), ("azure.management_group_id", .Str(req.management_group_id.clone())), ("azure.group_quota_name", .Str(req.group_quota_name.clone())), ("azure.resource_provider_name", .Str(req.resource_provider_name.clone())), ("azure.location", .Str(req.location.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("managementGroupId", distilled.to_value(req.management_group_id)), ("groupQuotaName", distilled.to_value(req.group_quota_name)), ("resourceProviderName", distilled.to_value(req.resource_provider_name)), ("location", distilled.to_value(req.location)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<ResourceUsageList>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -765,6 +787,7 @@ pub fn list_quota(req: ListQuotaRequest) -> QuotaLimits
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2025-09-01")? }
     let op = described(distilled.Operation { name: "Quota.ListQuota", method: "Quota/ListQuota", system: "azure-api", attributes: [("url.template", .Str("/{scope}/providers/Microsoft.Quota/quotas")), ("azure.resource_provider.namespace", .Str("Microsoft.Quota")), ("azure.scope", .Str(req.r#scope.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("scope", distilled.to_value(req.r#scope)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<QuotaLimits>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -815,6 +838,7 @@ pub fn list_quota_operation(req: ListQuotaOperationRequest) -> OperationList
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2025-09-01")? }
     let op = described(distilled.Operation { name: "Quota.ListQuotaOperation", method: "Quota/ListQuotaOperation", system: "azure-api", attributes: [("url.template", .Str("/providers/Microsoft.Quota/operations")), ("azure.resource_provider.namespace", .Str("Microsoft.Quota"))] })
+    if distilled.Telemetry.verbose() { op.tell([("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<OperationList>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -877,6 +901,7 @@ pub fn list_quota_request_status(req: ListQuotaRequestStatusRequest) -> QuotaReq
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2025-09-01")? }
     let op = described(distilled.Operation { name: "Quota.ListQuotaRequestStatus", method: "Quota/ListQuotaRequestStatus", system: "azure-api", attributes: [("url.template", .Str("/{scope}/providers/Microsoft.Quota/quotaRequests")), ("azure.resource_provider.namespace", .Str("Microsoft.Quota")), ("azure.scope", .Str(req.r#scope.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("scope", distilled.to_value(req.r#scope)), ("$$filter", distilled.told(req.filter)), ("$$top", distilled.told(req.top)), ("$$skiptoken", distilled.told(req.skiptoken)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<QuotaRequestDetailsList>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -929,6 +954,7 @@ pub fn list_usages(req: ListUsagesRequest) -> UsagesLimits
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2025-09-01")? }
     let op = described(distilled.Operation { name: "Quota.ListUsages", method: "Quota/ListUsages", system: "azure-api", attributes: [("url.template", .Str("/{scope}/providers/Microsoft.Quota/usages")), ("azure.resource_provider.namespace", .Str("Microsoft.Quota")), ("azure.scope", .Str(req.r#scope.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("scope", distilled.to_value(req.r#scope)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<UsagesLimits>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1001,6 +1027,7 @@ pub fn quota_create_or_update(req: QuotaCreateOrUpdateRequest) -> QuotaCreateOrU
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Quota.QuotaCreateOrUpdate", method: "Quota/QuotaCreateOrUpdate", system: "azure-api", attributes: [("url.template", .Str("/{scope}/providers/Microsoft.Quota/quotas/{resourceName}")), ("azure.resource_provider.namespace", .Str("Microsoft.Quota")), ("azure.scope", .Str(req.r#scope.clone())), ("azure.resource_name", .Str(req.resource_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("scope", distilled.to_value(req.r#scope)), ("resourceName", distilled.to_value(req.resource_name))], [], [], [("Location", "location"), ("Retry-After", "retry-after")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => quota_create_or_update_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1043,6 +1070,7 @@ pub fn update_group_quota_limits_request(req: UpdateGroupQuotaLimitsRequestReque
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Quota.UpdateGroupQuotaLimitsRequest", method: "Quota/UpdateGroupQuotaLimitsRequest", system: "azure-api", attributes: [("url.template", .Str("/providers/Microsoft.Management/managementGroups/{managementGroupId}/providers/Microsoft.Quota/groupQuotas/{groupQuotaName}/resourceProviders/{resourceProviderName}/groupQuotaLimits/{location}")), ("azure.resource_provider.namespace", .Str("Microsoft.Quota")), ("azure.management_group_id", .Str(req.management_group_id.clone())), ("azure.group_quota_name", .Str(req.group_quota_name.clone())), ("azure.resource_provider_name", .Str(req.resource_provider_name.clone())), ("azure.location", .Str(req.location.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("managementGroupId", distilled.to_value(req.management_group_id)), ("groupQuotaName", distilled.to_value(req.group_quota_name)), ("resourceProviderName", distilled.to_value(req.resource_provider_name)), ("location", distilled.to_value(req.location))], [], [], [("Azure-AsyncOperation", "azure-asyncoperation"), ("Location", "location"), ("Retry-After", "retry-after")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => update_group_quota_limits_request_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1089,6 +1117,7 @@ pub fn update_group_quota_location_settings(req: UpdateGroupQuotaLocationSetting
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Quota.UpdateGroupQuotaLocationSettings", method: "Quota/UpdateGroupQuotaLocationSettings", system: "azure-api", attributes: [("url.template", .Str("/providers/Microsoft.Management/managementGroups/{managementGroupId}/providers/Microsoft.Quota/groupQuotas/{groupQuotaName}/resourceProviders/{resourceProviderName}/locationSettings/{location}")), ("azure.resource_provider.namespace", .Str("Microsoft.Quota")), ("azure.management_group_id", .Str(req.management_group_id.clone())), ("azure.group_quota_name", .Str(req.group_quota_name.clone())), ("azure.resource_provider_name", .Str(req.resource_provider_name.clone())), ("azure.location", .Str(req.location.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("managementGroupId", distilled.to_value(req.management_group_id)), ("groupQuotaName", distilled.to_value(req.group_quota_name)), ("resourceProviderName", distilled.to_value(req.resource_provider_name)), ("location", distilled.to_value(req.location))], [], [], [("Azure-AsyncOperation", "azure-asyncoperation"), ("Location", "location"), ("Retry-After", "retry-after")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => update_group_quota_location_settings_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1130,6 +1159,7 @@ pub fn update_group_quotas(req: UpdateGroupQuotasRequest) -> UpdateGroupQuotasRe
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Quota.UpdateGroupQuotas", method: "Quota/UpdateGroupQuotas", system: "azure-api", attributes: [("url.template", .Str("/providers/Microsoft.Management/managementGroups/{managementGroupId}/providers/Microsoft.Quota/groupQuotas/{groupQuotaName}")), ("azure.resource_provider.namespace", .Str("Microsoft.Quota")), ("azure.management_group_id", .Str(req.management_group_id.clone())), ("azure.group_quota_name", .Str(req.group_quota_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("managementGroupId", distilled.to_value(req.management_group_id)), ("groupQuotaName", distilled.to_value(req.group_quota_name))], [], [], [("Azure-AsyncOperation", "azure-asyncoperation"), ("Location", "location"), ("Retry-After", "retry-after")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => update_group_quotas_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1161,6 +1191,7 @@ pub fn update_group_quota_subscription(req: UpdateGroupQuotaSubscriptionRequest)
     distilled.push_query(mut target, "api-version", "2025-09-01")
     let call = distilled.Call { method: http.Method.Patch, target }
     let op = described(distilled.Operation { name: "Quota.UpdateGroupQuotaSubscription", method: "Quota/UpdateGroupQuotaSubscription", system: "azure-api", attributes: [("url.template", .Str("/providers/Microsoft.Management/managementGroups/{managementGroupId}/providers/Microsoft.Quota/groupQuotas/{groupQuotaName}/subscriptions/{subscriptionId}")), ("azure.resource_provider.namespace", .Str("Microsoft.Quota")), ("azure.management_group_id", .Str(req.management_group_id.clone())), ("azure.group_quota_name", .Str(req.group_quota_name.clone())), ("azure.subscription_id", .Str(req.subscription_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("managementGroupId", distilled.to_value(req.management_group_id)), ("groupQuotaName", distilled.to_value(req.group_quota_name)), ("subscriptionId", distilled.to_value(req.subscription_id))], [], [], [("Azure-AsyncOperation", "azure-asyncoperation"), ("Location", "location"), ("Retry-After", "retry-after")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => update_group_quota_subscription_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1205,6 +1236,7 @@ pub fn update_group_quota_subscription_allocation_request(req: UpdateGroupQuotaS
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Quota.UpdateGroupQuotaSubscriptionAllocationRequest", method: "Quota/UpdateGroupQuotaSubscriptionAllocationRequest", system: "azure-api", attributes: [("url.template", .Str("/providers/Microsoft.Management/managementGroups/{managementGroupId}/subscriptions/{subscriptionId}/providers/Microsoft.Quota/groupQuotas/{groupQuotaName}/resourceProviders/{resourceProviderName}/quotaAllocations/{location}")), ("azure.resource_provider.namespace", .Str("Microsoft.Quota")), ("azure.management_group_id", .Str(req.management_group_id.clone())), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.group_quota_name", .Str(req.group_quota_name.clone())), ("azure.resource_provider_name", .Str(req.resource_provider_name.clone())), ("azure.location", .Str(req.location.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("managementGroupId", distilled.to_value(req.management_group_id)), ("subscriptionId", distilled.to_value(req.subscription_id)), ("groupQuotaName", distilled.to_value(req.group_quota_name)), ("resourceProviderName", distilled.to_value(req.resource_provider_name)), ("location", distilled.to_value(req.location))], [], [], [("Azure-AsyncOperation", "azure-asyncoperation"), ("Location", "location"), ("Retry-After", "retry-after")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => update_group_quota_subscription_allocation_request_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1241,6 +1273,7 @@ pub fn update_quota(req: UpdateQuotaRequest) -> UpdateQuotaResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Quota.UpdateQuota", method: "Quota/UpdateQuota", system: "azure-api", attributes: [("url.template", .Str("/{scope}/providers/Microsoft.Quota/quotas/{resourceName}")), ("azure.resource_provider.namespace", .Str("Microsoft.Quota")), ("azure.scope", .Str(req.r#scope.clone())), ("azure.resource_name", .Str(req.resource_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("scope", distilled.to_value(req.r#scope)), ("resourceName", distilled.to_value(req.resource_name))], [], [], [("Azure-AsyncOperation", "azure-asyncoperation")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => update_quota_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)

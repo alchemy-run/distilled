@@ -30,6 +30,7 @@ pub fn create_ssh_key(req: CreateSshKeyRequest) -> std.json.Value
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Dokploy.CreateSshKey", method: "SshKey/CreateSshKey", system: "dokploy-api", attributes: [("url.template", .Str("/sshKey.create"))] })
+    if distilled.Telemetry.verbose() { op.tell([], ["privateKey"], [], []) }
     match move distilled.execute(op, to, call, { f => create_ssh_key_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -59,6 +60,7 @@ pub fn delete_ssh_key(req: DeleteSshKeyRequest) -> std.json.Value
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Dokploy.DeleteSshKey", method: "SshKey/DeleteSshKey", system: "dokploy-api", attributes: [("url.template", .Str("/sshKey.remove"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_ssh_key_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -88,6 +90,7 @@ pub fn generate_ssh_key(req: GenerateSshKeyRequest) -> std.json.Value
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Dokploy.GenerateSshKey", method: "SshKey/GenerateSshKey", system: "dokploy-api", attributes: [("url.template", .Str("/sshKey.generate"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => generate_ssh_key_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -113,6 +116,7 @@ pub fn get_ssh_key(req: GetSshKeyRequest) -> std.json.Value
     distilled.push_query(mut target, "sshKeyId", req.ssh_key_id)
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Dokploy.GetSshKey", method: "SshKey/GetSshKey", system: "dokploy-api", attributes: [("url.template", .Str("/sshKey.one"))] })
+    if distilled.Telemetry.verbose() { op.tell([("sshKeyId", distilled.to_value(req.ssh_key_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_ssh_key_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -138,6 +142,7 @@ pub fn list_ssh_keys(req: ListSshKeysRequest) -> std.json.Value
     let target: str = "/sshKey.all"
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Dokploy.ListSshKeys", method: "SshKey/ListSshKeys", system: "dokploy-api", attributes: [("url.template", .Str("/sshKey.all"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_ssh_keys_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -163,6 +168,7 @@ pub fn list_ssh_keys_for_apps(req: ListSshKeysForAppsRequest) -> std.json.Value
     let target: str = "/sshKey.allForApps"
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Dokploy.ListSshKeysForApps", method: "SshKey/ListSshKeysForApps", system: "dokploy-api", attributes: [("url.template", .Str("/sshKey.allForApps"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_ssh_keys_for_apps_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -196,6 +202,7 @@ pub fn update_ssh_key(req: UpdateSshKeyRequest) -> std.json.Value
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Dokploy.UpdateSshKey", method: "SshKey/UpdateSshKey", system: "dokploy-api", attributes: [("url.template", .Str("/sshKey.update"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_ssh_key_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

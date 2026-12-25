@@ -18,6 +18,7 @@ pub fn delete_backup(req: DeleteBackupRequest) -> DeleteBackupResponse
     distilled.push_label(mut target, "backupId", req.backup_id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "YandexCloud.DeleteBackup", method: "BackupService/DeleteBackup", system: "yandex-cloud-api", attributes: [("url.template", .Str("/backup/v1/backups/{computeInstanceId}/{backupId}")), ("yandex_cloud.compute_instance_id", .Str(req.compute_instance_id.clone())), ("yandex_cloud.backup_id", .Str(req.backup_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("computeInstanceId", distilled.to_value(req.compute_instance_id)), ("backupId", distilled.to_value(req.backup_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<DeleteBackupResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)
@@ -36,6 +37,7 @@ pub fn get_backup(req: GetBackupRequest) -> GetBackupResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "YandexCloud.GetBackup", method: "BackupService/GetBackup", system: "yandex-cloud-api", attributes: [("url.template", .Str("/backup/v1/backups/{backupId}")), ("yandex_cloud.backup_id", .Str(req.backup_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("backupId", distilled.to_value(req.backup_id)), ("folderId", distilled.told(req.folder_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<GetBackupResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)
@@ -56,6 +58,7 @@ pub fn list_archives(req: ListArchivesRequest) -> ListArchivesResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "YandexCloud.ListArchives", method: "BackupService/ListArchives", system: "yandex-cloud-api", attributes: [("url.template", .Str("/backup/v1/backups/{computeInstanceId}/archives")), ("yandex_cloud.compute_instance_id", .Str(req.compute_instance_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("folderId", distilled.told(req.folder_id)), ("computeInstanceId", distilled.to_value(req.compute_instance_id))], [], ["protectedByPassword"], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<ListArchivesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)
@@ -106,6 +109,7 @@ pub fn list_backups(req: ListBackupsRequest) -> ListBackupsResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "YandexCloud.ListBackups", method: "BackupService/ListBackups", system: "yandex-cloud-api", attributes: [("url.template", .Str("/backup/v1/backups"))] })
+    if distilled.Telemetry.verbose() { op.tell([("computeInstanceId", distilled.told(req.compute_instance_id)), ("archive", distilled.told(req.archive)), ("folderId", distilled.told(req.folder_id)), ("instancePolicy", distilled.told(req.instance_policy)), ("resourceId", distilled.told(req.resource_id)), ("policyId", distilled.told(req.policy_id)), ("backup", distilled.told(req.backup)), ("orderBy", distilled.told(req.order_by)), ("filter", distilled.told(req.filter)), ("type", distilled.told(req.r#type)), ("pageSize", distilled.told(req.page_size)), ("pageToken", distilled.told(req.page_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<ListBackupsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)
@@ -162,6 +166,7 @@ pub fn list_files(req: ListFilesRequest) -> ListFilesResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "YandexCloud.ListFiles", method: "BackupService/ListFiles", system: "yandex-cloud-api", attributes: [("url.template", .Str("/backup/v1/backups/{backupId}/files")), ("yandex_cloud.backup_id", .Str(req.backup_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("folderId", distilled.told(req.folder_id)), ("backupId", distilled.to_value(req.backup_id)), ("sourceId", distilled.told(req.source_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<ListFilesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)
@@ -185,6 +190,7 @@ pub fn start_recovery(req: StartRecoveryRequest) -> StartRecoveryResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "YandexCloud.StartRecovery", method: "BackupService/StartRecovery", system: "yandex-cloud-api", attributes: [("url.template", .Str("/backup/v1/backups/{backupId}:startRecovery")), ("yandex_cloud.backup_id", .Str(req.backup_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("backupId", distilled.to_value(req.backup_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<StartRecoveryResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)

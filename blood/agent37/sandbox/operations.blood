@@ -26,6 +26,7 @@ pub fn connect_instance_integration(req: ConnectInstanceIntegrationRequest) -> C
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Agent37.ConnectInstanceIntegration", method: "Agent37Sandbox/ConnectInstanceIntegration", system: "agent37-api", attributes: [("url.template", .Str("/v1/instances/{id}/integrations/connect")), ("agent37.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => agent37.api_match(f) }, { res, mode => distilled.json_body<ConnectInstanceIntegrationResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail agent37.api_error(found.id, failure)
@@ -47,6 +48,7 @@ pub fn create_billing_top_up(req: CreateBillingTopUpRequest) -> CreateBillingTop
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Agent37.CreateBillingTopUp", method: "Agent37Sandbox/CreateBillingTopUp", system: "agent37-api", attributes: [("url.template", .Str("/v1/billing/top-up"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => agent37.api_match(f) }, { res, mode => distilled.json_body<CreateBillingTopUpResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail agent37.api_error(found.id, failure)
@@ -67,6 +69,7 @@ pub fn create_domain(req: CreateDomainRequest) -> Domain
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Agent37.CreateDomain", method: "Agent37Sandbox/CreateDomain", system: "agent37-api", attributes: [("url.template", .Str("/v1/domains"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => agent37.api_match(f) }, { res, mode => distilled.json_body<Domain>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail agent37.api_error(found.id, failure)
@@ -100,6 +103,7 @@ pub fn create_instance(req: CreateInstanceRequest) -> Instance
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Agent37.CreateInstance", method: "Agent37Sandbox/CreateInstance", system: "agent37-api", attributes: [("url.template", .Str("/v1/instances"))] })
+    if distilled.Telemetry.verbose() { op.tell([], ["env"], ["url"], []) }
     match move distilled.execute(op, to, call, { f => agent37.api_match(f) }, { res, mode => distilled.json_body<Instance>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail agent37.api_error(found.id, failure)
@@ -116,6 +120,7 @@ pub fn create_instance_backup(req: CreateInstanceBackupRequest) -> InstanceBacku
     target.push("/backups")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Agent37.CreateInstanceBackup", method: "Agent37Sandbox/CreateInstanceBackup", system: "agent37-api", attributes: [("url.template", .Str("/v1/instances/{id}/backups")), ("agent37.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => agent37.api_match(f) }, { res, mode => distilled.json_body<InstanceBackup>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail agent37.api_error(found.id, failure)
@@ -144,6 +149,7 @@ pub fn create_instance_cron(req: CreateInstanceCronRequest) -> Cron
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Agent37.CreateInstanceCron", method: "Agent37Sandbox/CreateInstanceCron", system: "agent37-api", attributes: [("url.template", .Str("/v1/instances/{id}/crons")), ("agent37.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => agent37.api_match(f) }, { res, mode => distilled.json_body<Cron>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail agent37.api_error(found.id, failure)
@@ -168,6 +174,7 @@ pub fn create_instance_public_port(req: CreateInstancePublicPortRequest) -> Inst
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Agent37.CreateInstancePublicPort", method: "Agent37Sandbox/CreateInstancePublicPort", system: "agent37-api", attributes: [("url.template", .Str("/v1/instances/{id}/public-ports")), ("agent37.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], ["url"], []) }
     match move distilled.execute(op, to, call, { f => agent37.api_match(f) }, { res, mode => distilled.json_body<InstancePublicPort>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail agent37.api_error(found.id, failure)
@@ -193,6 +200,7 @@ pub fn create_instance_signed_url(req: CreateInstanceSignedUrlRequest) -> Create
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Agent37.CreateInstanceSignedUrl", method: "Agent37Sandbox/CreateInstanceSignedUrl", system: "agent37-api", attributes: [("url.template", .Str("/v1/instances/{id}/signed-url")), ("agent37.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], ["domain_urls", "url"], []) }
     match move distilled.execute(op, to, call, { f => agent37.api_match(f) }, { res, mode => distilled.json_body<CreateInstanceSignedUrlResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail agent37.api_error(found.id, failure)
@@ -214,6 +222,7 @@ pub fn create_ssh_key(req: CreateSshKeyRequest) -> SshKey
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Agent37.CreateSshKey", method: "Agent37Sandbox/CreateSshKey", system: "agent37-api", attributes: [("url.template", .Str("/v1/ssh-keys"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => agent37.api_match(f) }, { res, mode => distilled.json_body<SshKey>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail agent37.api_error(found.id, failure)
@@ -246,6 +255,7 @@ pub fn create_template(req: CreateTemplateRequest) -> Template
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Agent37.CreateTemplate", method: "Agent37Sandbox/CreateTemplate", system: "agent37-api", attributes: [("url.template", .Str("/v1/templates"))] })
+    if distilled.Telemetry.verbose() { op.tell([], ["password"], [], []) }
     match move distilled.execute(op, to, call, { f => agent37.api_match(f) }, { res, mode => distilled.json_body<Template>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail agent37.api_error(found.id, failure)
@@ -270,6 +280,7 @@ pub fn create_template_build(req: CreateTemplateBuildRequest) -> CreateTemplateB
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Agent37.CreateTemplateBuild", method: "Agent37Sandbox/CreateTemplateBuild", system: "agent37-api", attributes: [("url.template", .Str("/v1/template-builds"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], ["upload_url"], []) }
     match move distilled.execute(op, to, call, { f => agent37.api_match(f) }, { res, mode => distilled.json_body<CreateTemplateBuildResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail agent37.api_error(found.id, failure)
@@ -290,6 +301,7 @@ pub fn create_webhook(req: CreateWebhookRequest) -> CreateWebhookResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Agent37.CreateWebhook", method: "Agent37Sandbox/CreateWebhook", system: "agent37-api", attributes: [("url.template", .Str("/v1/webhooks"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], ["secret"], []) }
     match move distilled.execute(op, to, call, { f => agent37.api_match(f) }, { res, mode => distilled.json_body<CreateWebhookResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail agent37.api_error(found.id, failure)
@@ -307,6 +319,7 @@ pub fn delete_domain(req: DeleteDomainRequest) -> DeleteDomainResponse
     distilled.push_label(mut target, "domain", req.domain)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Agent37.DeleteDomain", method: "Agent37Sandbox/DeleteDomain", system: "agent37-api", attributes: [("url.template", .Str("/v1/domains/{domain}")), ("agent37.domain", .Str(req.domain.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("domain", distilled.to_value(req.domain))], [], [], []) }
     match move distilled.execute(op, to, call, { f => agent37.api_match(f) }, { res, mode => distilled.json_body<DeleteDomainResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail agent37.api_error(found.id, failure)
@@ -323,6 +336,7 @@ pub fn delete_instance(req: DeleteInstanceRequest) -> DeleteInstanceResponse
     distilled.push_label(mut target, "id", req.id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Agent37.DeleteInstance", method: "Agent37Sandbox/DeleteInstance", system: "agent37-api", attributes: [("url.template", .Str("/v1/instances/{id}")), ("agent37.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => agent37.api_match(f) }, { res, mode => distilled.json_body<DeleteInstanceResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail agent37.api_error(found.id, failure)
@@ -340,6 +354,7 @@ pub fn delete_instance_cron(req: DeleteInstanceCronRequest) -> DeleteInstanceCro
     distilled.push_label(mut target, "cronId", req.cron_id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Agent37.DeleteInstanceCron", method: "Agent37Sandbox/DeleteInstanceCron", system: "agent37-api", attributes: [("url.template", .Str("/v1/instances/{id}/crons/{cronId}")), ("agent37.id", .Str(req.id.clone())), ("agent37.cron_id", .Str(req.cron_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("cronId", distilled.to_value(req.cron_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => agent37.api_match(f) }, { res, mode => distilled.json_body<DeleteInstanceCronResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail agent37.api_error(found.id, failure)
@@ -360,6 +375,7 @@ pub fn delete_instance_integration_connection(req: DeleteInstanceIntegrationConn
     distilled.push_label(mut target, "connectedAccountId", req.connected_account_id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Agent37.DeleteInstanceIntegrationConnection", method: "Agent37Sandbox/DeleteInstanceIntegrationConnection", system: "agent37-api", attributes: [("url.template", .Str("/v1/instances/{id}/integrations/connections/{connectedAccountId}")), ("agent37.id", .Str(req.id.clone())), ("agent37.connected_account_id", .Str(req.connected_account_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("connectedAccountId", distilled.to_value(req.connected_account_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => agent37.api_match(f) }, { res, mode => distilled.json_body<DeleteInstanceIntegrationConnectionResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail agent37.api_error(found.id, failure)
@@ -382,6 +398,7 @@ pub fn delete_instance_public_port(req: DeleteInstancePublicPortRequest) -> Dele
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/v1/instances/{id}/public-ports/{port}")), ("agent37.id", .Str(req.id.clone()))]
     distilled.set_fact(mut facts, "agent37.port", .Int(req.port))
     let op = described(distilled.Operation { name: "Agent37.DeleteInstancePublicPort", method: "Agent37Sandbox/DeleteInstancePublicPort", system: "agent37-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("port", distilled.to_value(req.port))], [], [], []) }
     match move distilled.execute(op, to, call, { f => agent37.api_match(f) }, { res, mode => distilled.json_body<DeleteInstancePublicPortResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail agent37.api_error(found.id, failure)
@@ -398,6 +415,7 @@ pub fn delete_ssh_key(req: DeleteSshKeyRequest) -> DeleteSshKeyResponse
     distilled.push_label(mut target, "id", req.id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Agent37.DeleteSshKey", method: "Agent37Sandbox/DeleteSshKey", system: "agent37-api", attributes: [("url.template", .Str("/v1/ssh-keys/{id}")), ("agent37.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => agent37.api_match(f) }, { res, mode => distilled.json_body<DeleteSshKeyResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail agent37.api_error(found.id, failure)
@@ -417,6 +435,7 @@ pub fn delete_template(req: DeleteTemplateRequest) -> DeleteTemplateResponse
     distilled.push_label(mut target, "name", req.name)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Agent37.DeleteTemplate", method: "Agent37Sandbox/DeleteTemplate", system: "agent37-api", attributes: [("url.template", .Str("/v1/templates/{name}")), ("agent37.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => agent37.api_match(f) }, { res, mode => distilled.json_body<DeleteTemplateResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail agent37.api_error(found.id, failure)
@@ -432,6 +451,7 @@ pub fn delete_webhook(req: DeleteWebhookRequest) -> DeleteWebhookResponse
     distilled.push_label(mut target, "id", req.id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Agent37.DeleteWebhook", method: "Agent37Sandbox/DeleteWebhook", system: "agent37-api", attributes: [("url.template", .Str("/v1/webhooks/{id}")), ("agent37.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => agent37.api_match(f) }, { res, mode => distilled.json_body<DeleteWebhookResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail agent37.api_error(found.id, failure)
@@ -460,6 +480,7 @@ pub fn edit_instance(req: EditInstanceRequest) -> Instance
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Agent37.EditInstance", method: "Agent37Sandbox/EditInstance", system: "agent37-api", attributes: [("url.template", .Str("/v1/instances/{id}")), ("agent37.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], ["env"], ["url"], []) }
     match move distilled.execute(op, to, call, { f => agent37.api_match(f) }, { res, mode => distilled.json_body<Instance>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail agent37.api_error(found.id, failure)
@@ -494,6 +515,7 @@ pub fn edit_instance_cron(req: EditInstanceCronRequest) -> Cron
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Agent37.EditInstanceCron", method: "Agent37Sandbox/EditInstanceCron", system: "agent37-api", attributes: [("url.template", .Str("/v1/instances/{id}/crons/{cronId}")), ("agent37.id", .Str(req.id.clone())), ("agent37.cron_id", .Str(req.cron_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("cronId", distilled.to_value(req.cron_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => agent37.api_match(f) }, { res, mode => distilled.json_body<Cron>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail agent37.api_error(found.id, failure)
@@ -520,6 +542,7 @@ pub fn exec_instance(req: ExecInstanceRequest) -> ExecInstanceResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Agent37.ExecInstance", method: "Agent37Sandbox/ExecInstance", system: "agent37-api", attributes: [("url.template", .Str("/v1/instances/{id}/exec")), ("agent37.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => agent37.api_match(f) }, { res, mode => distilled.json_body<ExecInstanceResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail agent37.api_error(found.id, failure)
@@ -548,6 +571,7 @@ pub fn fork_instance(req: ForkInstanceRequest) -> Instance
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Agent37.ForkInstance", method: "Agent37Sandbox/ForkInstance", system: "agent37-api", attributes: [("url.template", .Str("/v1/instances/{id}/fork")), ("agent37.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], ["url"], []) }
     match move distilled.execute(op, to, call, { f => agent37.api_match(f) }, { res, mode => distilled.json_body<Instance>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail agent37.api_error(found.id, failure)
@@ -563,6 +587,7 @@ pub fn get_billing(req: GetBillingRequest) -> Billing
     let target: str = "/v1/billing"
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Agent37.GetBilling", method: "Agent37Sandbox/GetBilling", system: "agent37-api", attributes: [("url.template", .Str("/v1/billing"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => agent37.api_match(f) }, { res, mode => distilled.json_body<Billing>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail agent37.api_error(found.id, failure)
@@ -578,6 +603,7 @@ pub fn get_domain(req: GetDomainRequest) -> Domain
     distilled.push_label(mut target, "domain", req.domain)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Agent37.GetDomain", method: "Agent37Sandbox/GetDomain", system: "agent37-api", attributes: [("url.template", .Str("/v1/domains/{domain}")), ("agent37.domain", .Str(req.domain.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("domain", distilled.to_value(req.domain))], [], [], []) }
     match move distilled.execute(op, to, call, { f => agent37.api_match(f) }, { res, mode => distilled.json_body<Domain>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail agent37.api_error(found.id, failure)
@@ -593,6 +619,7 @@ pub fn get_instance(req: GetInstanceRequest) -> Instance
     distilled.push_label(mut target, "id", req.id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Agent37.GetInstance", method: "Agent37Sandbox/GetInstance", system: "agent37-api", attributes: [("url.template", .Str("/v1/instances/{id}")), ("agent37.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], ["url"], []) }
     match move distilled.execute(op, to, call, { f => agent37.api_match(f) }, { res, mode => distilled.json_body<Instance>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail agent37.api_error(found.id, failure)
@@ -608,6 +635,7 @@ pub fn get_instance_budget(req: GetInstanceBudgetRequest) -> InstanceBudget
     target.push("/budget")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Agent37.GetInstanceBudget", method: "Agent37Sandbox/GetInstanceBudget", system: "agent37-api", attributes: [("url.template", .Str("/v1/instances/{id}/budget")), ("agent37.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => agent37.api_match(f) }, { res, mode => distilled.json_body<InstanceBudget>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail agent37.api_error(found.id, failure)
@@ -625,6 +653,7 @@ pub fn get_instance_cron(req: GetInstanceCronRequest) -> Cron
     distilled.push_label(mut target, "cronId", req.cron_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Agent37.GetInstanceCron", method: "Agent37Sandbox/GetInstanceCron", system: "agent37-api", attributes: [("url.template", .Str("/v1/instances/{id}/crons/{cronId}")), ("agent37.id", .Str(req.id.clone())), ("agent37.cron_id", .Str(req.cron_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("cronId", distilled.to_value(req.cron_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => agent37.api_match(f) }, { res, mode => distilled.json_body<Cron>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail agent37.api_error(found.id, failure)
@@ -645,6 +674,7 @@ pub fn get_instance_logs(req: GetInstanceLogsRequest) -> GetInstanceLogsResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Agent37.GetInstanceLogs", method: "Agent37Sandbox/GetInstanceLogs", system: "agent37-api", attributes: [("url.template", .Str("/v1/instances/{id}/logs")), ("agent37.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("tail", distilled.told(req.tail))], [], [], []) }
     match move distilled.execute(op, to, call, { f => agent37.api_match(f) }, { res, mode => distilled.json_body<GetInstanceLogsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail agent37.api_error(found.id, failure)
@@ -665,6 +695,7 @@ pub fn get_instance_metrics(req: GetInstanceMetricsRequest) -> GetInstanceMetric
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Agent37.GetInstanceMetrics", method: "Agent37Sandbox/GetInstanceMetrics", system: "agent37-api", attributes: [("url.template", .Str("/v1/instances/{id}/metrics")), ("agent37.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("hours", distilled.told(req.hours))], [], [], []) }
     match move distilled.execute(op, to, call, { f => agent37.api_match(f) }, { res, mode => distilled.json_body<GetInstanceMetricsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail agent37.api_error(found.id, failure)
@@ -686,6 +717,7 @@ pub fn get_instance_usage(req: GetInstanceUsageRequest) -> GetInstanceUsageRespo
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Agent37.GetInstanceUsage", method: "Agent37Sandbox/GetInstanceUsage", system: "agent37-api", attributes: [("url.template", .Str("/v1/instances/{id}/usage")), ("agent37.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("month", distilled.told(req.month))], [], [], []) }
     match move distilled.execute(op, to, call, { f => agent37.api_match(f) }, { res, mode => distilled.json_body<GetInstanceUsageResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail agent37.api_error(found.id, failure)
@@ -700,6 +732,7 @@ pub fn get_template(req: GetTemplateRequest) -> Template
     distilled.push_label(mut target, "name", req.name)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Agent37.GetTemplate", method: "Agent37Sandbox/GetTemplate", system: "agent37-api", attributes: [("url.template", .Str("/v1/templates/{name}")), ("agent37.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => agent37.api_match(f) }, { res, mode => distilled.json_body<Template>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail agent37.api_error(found.id, failure)
@@ -719,6 +752,7 @@ pub fn get_template_build(req: GetTemplateBuildRequest) -> TemplateBuild
     distilled.push_label(mut target, "id", req.id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Agent37.GetTemplateBuild", method: "Agent37Sandbox/GetTemplateBuild", system: "agent37-api", attributes: [("url.template", .Str("/v1/template-builds/{id}")), ("agent37.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => agent37.api_match(f) }, { res, mode => distilled.json_body<TemplateBuild>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail agent37.api_error(found.id, failure)
@@ -738,6 +772,7 @@ pub fn get_template_build_logs(req: GetTemplateBuildLogsRequest) -> GetTemplateB
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Agent37.GetTemplateBuildLogs", method: "Agent37Sandbox/GetTemplateBuildLogs", system: "agent37-api", attributes: [("url.template", .Str("/v1/template-builds/{id}/logs")), ("agent37.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("offset", distilled.told(req.offset))], [], [], []) }
     match move distilled.execute(op, to, call, { f => agent37.api_match(f) }, { res, mode => distilled.json_body<GetTemplateBuildLogsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail agent37.api_error(found.id, failure)
@@ -766,6 +801,7 @@ pub fn get_usage(req: GetUsageRequest) -> Usage
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Agent37.GetUsage", method: "Agent37Sandbox/GetUsage", system: "agent37-api", attributes: [("url.template", .Str("/v1/usage"))] })
+    if distilled.Telemetry.verbose() { op.tell([("from", distilled.told(req.r#from)), ("to", distilled.told(req.to)), ("instance_id", distilled.told(req.instance_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => agent37.api_match(f) }, { res, mode => distilled.json_body<Usage>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail agent37.api_error(found.id, failure)
@@ -787,6 +823,7 @@ pub fn invite_member(req: InviteMemberRequest) -> InviteMemberResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Agent37.InviteMember", method: "Agent37Sandbox/InviteMember", system: "agent37-api", attributes: [("url.template", .Str("/v1/members"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => agent37.api_match(f) }, { res, mode => distilled.json_body<InviteMemberResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail agent37.api_error(found.id, failure)
@@ -803,6 +840,7 @@ pub fn list_domains(req: ListDomainsRequest) -> ListDomainsResponse
     let target: str = "/v1/domains"
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Agent37.ListDomains", method: "Agent37Sandbox/ListDomains", system: "agent37-api", attributes: [("url.template", .Str("/v1/domains"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => agent37.api_match(f) }, { res, mode => distilled.json_body<ListDomainsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail agent37.api_error(found.id, failure)
@@ -819,6 +857,7 @@ pub fn list_instance_backups(req: ListInstanceBackupsRequest) -> ListInstanceBac
     target.push("/backups")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Agent37.ListInstanceBackups", method: "Agent37Sandbox/ListInstanceBackups", system: "agent37-api", attributes: [("url.template", .Str("/v1/instances/{id}/backups")), ("agent37.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => agent37.api_match(f) }, { res, mode => distilled.json_body<ListInstanceBackupsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail agent37.api_error(found.id, failure)
@@ -838,6 +877,7 @@ pub fn list_instance_cron_runs(req: ListInstanceCronRunsRequest) -> ListInstance
     target.push("/runs")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Agent37.ListInstanceCronRuns", method: "Agent37Sandbox/ListInstanceCronRuns", system: "agent37-api", attributes: [("url.template", .Str("/v1/instances/{id}/crons/{cronId}/runs")), ("agent37.id", .Str(req.id.clone())), ("agent37.cron_id", .Str(req.cron_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("cronId", distilled.to_value(req.cron_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => agent37.api_match(f) }, { res, mode => distilled.json_body<ListInstanceCronRunsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail agent37.api_error(found.id, failure)
@@ -854,6 +894,7 @@ pub fn list_instance_crons(req: ListInstanceCronsRequest) -> ListInstanceCronsRe
     target.push("/crons")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Agent37.ListInstanceCrons", method: "Agent37Sandbox/ListInstanceCrons", system: "agent37-api", attributes: [("url.template", .Str("/v1/instances/{id}/crons")), ("agent37.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => agent37.api_match(f) }, { res, mode => distilled.json_body<ListInstanceCronsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail agent37.api_error(found.id, failure)
@@ -883,6 +924,7 @@ pub fn list_instance_events(req: ListInstanceEventsRequest) -> ListInstanceEvent
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Agent37.ListInstanceEvents", method: "Agent37Sandbox/ListInstanceEvents", system: "agent37-api", attributes: [("url.template", .Str("/v1/instances/{id}/events")), ("agent37.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("from", distilled.told(req.r#from)), ("to", distilled.told(req.to))], [], [], []) }
     match move distilled.execute(op, to, call, { f => agent37.api_match(f) }, { res, mode => distilled.json_body<ListInstanceEventsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail agent37.api_error(found.id, failure)
@@ -903,6 +945,7 @@ pub fn list_instance_integration_connections(req: ListInstanceIntegrationConnect
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Agent37.ListInstanceIntegrationConnections", method: "Agent37Sandbox/ListInstanceIntegrationConnections", system: "agent37-api", attributes: [("url.template", .Str("/v1/instances/{id}/integrations/connections")), ("agent37.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("toolkit", distilled.told(req.toolkit))], [], [], []) }
     match move distilled.execute(op, to, call, { f => agent37.api_match(f) }, { res, mode => distilled.json_body<ListInstanceIntegrationConnectionsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail agent37.api_error(found.id, failure)
@@ -929,6 +972,7 @@ pub fn list_instance_integration_toolkits(req: ListInstanceIntegrationToolkitsRe
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Agent37.ListInstanceIntegrationToolkits", method: "Agent37Sandbox/ListInstanceIntegrationToolkits", system: "agent37-api", attributes: [("url.template", .Str("/v1/instances/{id}/integrations/toolkits")), ("agent37.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("search", distilled.told(req.search)), ("limit", distilled.told(req.limit)), ("cursor", distilled.told(req.cursor))], [], [], []) }
     match move distilled.execute(op, to, call, { f => agent37.api_match(f) }, { res, mode => distilled.json_body<ListInstanceIntegrationToolkitsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail agent37.api_error(found.id, failure)
@@ -980,6 +1024,7 @@ pub fn list_instance_public_ports(req: ListInstancePublicPortsRequest) -> ListIn
     target.push("/public-ports")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Agent37.ListInstancePublicPorts", method: "Agent37Sandbox/ListInstancePublicPorts", system: "agent37-api", attributes: [("url.template", .Str("/v1/instances/{id}/public-ports")), ("agent37.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], ["url"], []) }
     match move distilled.execute(op, to, call, { f => agent37.api_match(f) }, { res, mode => distilled.json_body<ListInstancePublicPortsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail agent37.api_error(found.id, failure)
@@ -994,6 +1039,7 @@ pub fn list_instances(req: ListInstancesRequest) -> ListInstancesResponse
     let target: str = "/v1/instances"
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Agent37.ListInstances", method: "Agent37Sandbox/ListInstances", system: "agent37-api", attributes: [("url.template", .Str("/v1/instances"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], ["url"], []) }
     match move distilled.execute(op, to, call, { f => agent37.api_match(f) }, { res, mode => distilled.json_body<ListInstancesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail agent37.api_error(found.id, failure)
@@ -1009,6 +1055,7 @@ pub fn list_members(req: ListMembersRequest) -> ListMembersResponse
     let target: str = "/v1/members"
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Agent37.ListMembers", method: "Agent37Sandbox/ListMembers", system: "agent37-api", attributes: [("url.template", .Str("/v1/members"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => agent37.api_match(f) }, { res, mode => distilled.json_body<ListMembersResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail agent37.api_error(found.id, failure)
@@ -1024,6 +1071,7 @@ pub fn list_ssh_keys(req: ListSshKeysRequest) -> ListSshKeysResponse
     let target: str = "/v1/ssh-keys"
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Agent37.ListSshKeys", method: "Agent37Sandbox/ListSshKeys", system: "agent37-api", attributes: [("url.template", .Str("/v1/ssh-keys"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => agent37.api_match(f) }, { res, mode => distilled.json_body<ListSshKeysResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail agent37.api_error(found.id, failure)
@@ -1038,6 +1086,7 @@ pub fn list_templates(req: ListTemplatesRequest) -> ListTemplatesResponse
     let target: str = "/v1/templates"
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Agent37.ListTemplates", method: "Agent37Sandbox/ListTemplates", system: "agent37-api", attributes: [("url.template", .Str("/v1/templates"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => agent37.api_match(f) }, { res, mode => distilled.json_body<ListTemplatesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail agent37.api_error(found.id, failure)
@@ -1052,6 +1101,7 @@ pub fn list_webhooks(req: ListWebhooksRequest) -> ListWebhooksResponse
     let target: str = "/v1/webhooks"
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Agent37.ListWebhooks", method: "Agent37Sandbox/ListWebhooks", system: "agent37-api", attributes: [("url.template", .Str("/v1/webhooks"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => agent37.api_match(f) }, { res, mode => distilled.json_body<ListWebhooksResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail agent37.api_error(found.id, failure)
@@ -1069,6 +1119,7 @@ pub fn remove_member(req: RemoveMemberRequest) -> RemoveMemberResponse
     distilled.push_label(mut target, "id", req.id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Agent37.RemoveMember", method: "Agent37Sandbox/RemoveMember", system: "agent37-api", attributes: [("url.template", .Str("/v1/members/{id}")), ("agent37.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => agent37.api_match(f) }, { res, mode => distilled.json_body<RemoveMemberResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail agent37.api_error(found.id, failure)
@@ -1093,6 +1144,7 @@ pub fn resize_instance(req: ResizeInstanceRequest) -> ResizeInstanceResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Agent37.ResizeInstance", method: "Agent37Sandbox/ResizeInstance", system: "agent37-api", attributes: [("url.template", .Str("/v1/instances/{id}/resize")), ("agent37.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => agent37.api_match(f) }, { res, mode => distilled.json_body<ResizeInstanceResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail agent37.api_error(found.id, failure)
@@ -1109,6 +1161,7 @@ pub fn restart_instance(req: RestartInstanceRequest) -> InstanceAck
     target.push("/restart")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Agent37.RestartInstance", method: "Agent37Sandbox/RestartInstance", system: "agent37-api", attributes: [("url.template", .Str("/v1/instances/{id}/restart")), ("agent37.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => agent37.api_match(f) }, { res, mode => distilled.json_body<InstanceAck>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail agent37.api_error(found.id, failure)
@@ -1132,6 +1185,7 @@ pub fn restore_instance(req: RestoreInstanceRequest) -> InstanceAck
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Agent37.RestoreInstance", method: "Agent37Sandbox/RestoreInstance", system: "agent37-api", attributes: [("url.template", .Str("/v1/instances/{id}/restore")), ("agent37.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => agent37.api_match(f) }, { res, mode => distilled.json_body<InstanceAck>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail agent37.api_error(found.id, failure)
@@ -1153,6 +1207,7 @@ pub fn run_instance_cron(req: RunInstanceCronRequest) -> CronRun
     target.push("/run")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Agent37.RunInstanceCron", method: "Agent37Sandbox/RunInstanceCron", system: "agent37-api", attributes: [("url.template", .Str("/v1/instances/{id}/crons/{cronId}/run")), ("agent37.id", .Str(req.id.clone())), ("agent37.cron_id", .Str(req.cron_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("cronId", distilled.to_value(req.cron_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => agent37.api_match(f) }, { res, mode => distilled.json_body<CronRun>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail agent37.api_error(found.id, failure)
@@ -1178,6 +1233,7 @@ pub fn send_feedback(req: SendFeedbackRequest) -> SendFeedbackResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Agent37.SendFeedback", method: "Agent37Sandbox/SendFeedback", system: "agent37-api", attributes: [("url.template", .Str("/v1/feedback"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => agent37.api_match(f) }, { res, mode => distilled.json_body<SendFeedbackResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail agent37.api_error(found.id, failure)
@@ -1201,6 +1257,7 @@ pub fn set_instance_budget(req: SetInstanceBudgetRequest) -> InstanceBudget
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Agent37.SetInstanceBudget", method: "Agent37Sandbox/SetInstanceBudget", system: "agent37-api", attributes: [("url.template", .Str("/v1/instances/{id}/budget")), ("agent37.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => agent37.api_match(f) }, { res, mode => distilled.json_body<InstanceBudget>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail agent37.api_error(found.id, failure)
@@ -1224,6 +1281,7 @@ pub fn signup(req: SignupRequest) -> SignupResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Agent37.Signup", method: "Agent37Sandbox/Signup", system: "agent37-api", attributes: [("url.template", .Str("/v1/signup"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], ["api_key", "claim_url"], []) }
     match move distilled.execute(op, to, call, { f => agent37.api_match(f) }, { res, mode => distilled.json_body<SignupResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail agent37.api_error(found.id, failure)
@@ -1241,6 +1299,7 @@ pub fn sleep_instance(req: SleepInstanceRequest) -> SleepInstanceResponse
     target.push("/sleep")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Agent37.SleepInstance", method: "Agent37Sandbox/SleepInstance", system: "agent37-api", attributes: [("url.template", .Str("/v1/instances/{id}/sleep")), ("agent37.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => agent37.api_match(f) }, { res, mode => distilled.json_body<SleepInstanceResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail agent37.api_error(found.id, failure)
@@ -1265,6 +1324,7 @@ pub fn snapshot_instance(req: SnapshotInstanceRequest) -> Template
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Agent37.SnapshotInstance", method: "Agent37Sandbox/SnapshotInstance", system: "agent37-api", attributes: [("url.template", .Str("/v1/instances/{id}/snapshot")), ("agent37.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => agent37.api_match(f) }, { res, mode => distilled.json_body<Template>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail agent37.api_error(found.id, failure)
@@ -1281,6 +1341,7 @@ pub fn start_instance(req: StartInstanceRequest) -> InstanceAck
     target.push("/start")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Agent37.StartInstance", method: "Agent37Sandbox/StartInstance", system: "agent37-api", attributes: [("url.template", .Str("/v1/instances/{id}/start")), ("agent37.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => agent37.api_match(f) }, { res, mode => distilled.json_body<InstanceAck>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail agent37.api_error(found.id, failure)
@@ -1305,6 +1366,7 @@ pub fn start_template_build(req: StartTemplateBuildRequest) -> StartTemplateBuil
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Agent37.StartTemplateBuild", method: "Agent37Sandbox/StartTemplateBuild", system: "agent37-api", attributes: [("url.template", .Str("/v1/template-builds/{id}/start")), ("agent37.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], ["password", "secrets"], [], []) }
     match move distilled.execute(op, to, call, { f => agent37.api_match(f) }, { res, mode => distilled.json_body<StartTemplateBuildResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail agent37.api_error(found.id, failure)
@@ -1321,6 +1383,7 @@ pub fn stop_instance(req: StopInstanceRequest) -> InstanceAck
     target.push("/stop")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Agent37.StopInstance", method: "Agent37Sandbox/StopInstance", system: "agent37-api", attributes: [("url.template", .Str("/v1/instances/{id}/stop")), ("agent37.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => agent37.api_match(f) }, { res, mode => distilled.json_body<InstanceAck>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail agent37.api_error(found.id, failure)
@@ -1345,6 +1408,7 @@ pub fn top_up_instance_budget(req: TopUpInstanceBudgetRequest) -> InstanceBudget
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Agent37.TopUpInstanceBudget", method: "Agent37Sandbox/TopUpInstanceBudget", system: "agent37-api", attributes: [("url.template", .Str("/v1/instances/{id}/budget/top-up")), ("agent37.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => agent37.api_match(f) }, { res, mode => distilled.json_body<InstanceBudget>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail agent37.api_error(found.id, failure)
@@ -1367,6 +1431,7 @@ pub fn update_instance(req: UpdateInstanceRequest) -> UpdateInstanceResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Agent37.UpdateInstance", method: "Agent37Sandbox/UpdateInstance", system: "agent37-api", attributes: [("url.template", .Str("/v1/instances/{id}/update")), ("agent37.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => agent37.api_match(f) }, { res, mode => distilled.json_body<UpdateInstanceResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail agent37.api_error(found.id, failure)
@@ -1404,6 +1469,7 @@ pub fn update_template(req: UpdateTemplateRequest) -> Template
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Agent37.UpdateTemplate", method: "Agent37Sandbox/UpdateTemplate", system: "agent37-api", attributes: [("url.template", .Str("/v1/templates/{name}")), ("agent37.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("name", distilled.to_value(req.name))], ["password"], [], []) }
     match move distilled.execute(op, to, call, { f => agent37.api_match(f) }, { res, mode => distilled.json_body<Template>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail agent37.api_error(found.id, failure)
@@ -1420,6 +1486,7 @@ pub fn verify_domain(req: VerifyDomainRequest) -> VerifyDomainResponse
     target.push("/verify")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Agent37.VerifyDomain", method: "Agent37Sandbox/VerifyDomain", system: "agent37-api", attributes: [("url.template", .Str("/v1/domains/{domain}/verify")), ("agent37.domain", .Str(req.domain.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("domain", distilled.to_value(req.domain))], [], [], []) }
     match move distilled.execute(op, to, call, { f => agent37.api_match(f) }, { res, mode => distilled.json_body<VerifyDomainResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail agent37.api_error(found.id, failure)

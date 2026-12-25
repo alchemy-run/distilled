@@ -37,6 +37,7 @@ pub fn create_prompt(req: CreatePromptRequest) -> Prompt
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Braintrust.CreatePrompt", method: "Prompts/CreatePrompt", system: "braintrust-api", attributes: [("url.template", .Str("/v1/prompt"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_prompt_match(f) }, { res, mode => distilled.json_body<Prompt>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -63,6 +64,7 @@ pub fn delete_prompt(req: DeletePromptRequest) -> Prompt
     distilled.push_label(mut target, "prompt_id", req.prompt_id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Braintrust.DeletePrompt", method: "Prompts/DeletePrompt", system: "braintrust-api", attributes: [("url.template", .Str("/v1/prompt/{prompt_id}")), ("braintrust.prompt_id", .Str(req.prompt_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("prompt_id", distilled.to_value(req.prompt_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_prompt_match(f) }, { res, mode => distilled.json_body<Prompt>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -122,6 +124,7 @@ pub fn get_prompt(req: GetPromptRequest) -> GetPromptResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Braintrust.GetPrompt", method: "Prompts/GetPrompt", system: "braintrust-api", attributes: [("url.template", .Str("/v1/prompt"))] })
+    if distilled.Telemetry.verbose() { op.tell([("limit", distilled.told(req.limit)), ("starting_after", distilled.told(req.starting_after)), ("ending_before", distilled.told(req.ending_before)), ("ids", distilled.told(req.ids)), ("prompt_name", distilled.told(req.prompt_name)), ("project_name", distilled.told(req.project_name)), ("project_id", distilled.told(req.project_id)), ("slug", distilled.told(req.slug)), ("version", distilled.told(req.version)), ("environment", distilled.told(req.environment)), ("org_name", distilled.told(req.org_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_prompt_match(f) }, { res, mode => distilled.json_body<GetPromptResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -188,6 +191,7 @@ pub fn get_prompt_by_prompt_id(req: GetPromptByPromptIdRequest) -> Prompt
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Braintrust.GetPromptByPromptId", method: "Prompts/GetPromptByPromptId", system: "braintrust-api", attributes: [("url.template", .Str("/v1/prompt/{prompt_id}")), ("braintrust.prompt_id", .Str(req.prompt_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("prompt_id", distilled.to_value(req.prompt_id)), ("version", distilled.told(req.version)), ("environment", distilled.told(req.environment))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_prompt_by_prompt_id_match(f) }, { res, mode => distilled.json_body<Prompt>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -228,6 +232,7 @@ pub fn put_prompt(req: PutPromptRequest) -> Prompt
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Braintrust.PutPrompt", method: "Prompts/PutPrompt", system: "braintrust-api", attributes: [("url.template", .Str("/v1/prompt"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => put_prompt_match(f) }, { res, mode => distilled.json_body<Prompt>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -266,6 +271,7 @@ pub fn update_prompt(req: UpdatePromptRequest) -> Prompt
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Braintrust.UpdatePrompt", method: "Prompts/UpdatePrompt", system: "braintrust-api", attributes: [("url.template", .Str("/v1/prompt/{prompt_id}")), ("braintrust.prompt_id", .Str(req.prompt_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("prompt_id", distilled.to_value(req.prompt_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_prompt_match(f) }, { res, mode => distilled.json_body<Prompt>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

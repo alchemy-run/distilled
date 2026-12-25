@@ -38,6 +38,7 @@ pub fn batch_delete_customers_policies_groups(req: BatchDeleteCustomersPoliciesG
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Chromepolicy.BatchDeleteCustomersPoliciesGroups", method: "chromepolicy/BatchDeleteCustomersPoliciesGroups", system: "gcp-api", attributes: [("gcp.client.service", .Str("chromepolicy")), ("url.template", .Str("v1/{+customer}/policies/groups:batchDelete")), ("gcp.customer", .Str(req.customer.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("customer", distilled.to_value(req.customer))], [], [], []) }
     match move distilled.execute(op, to, call, { f => batch_delete_customers_policies_groups_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -81,6 +82,7 @@ pub fn batch_inherit_customers_policies_orgunits(req: BatchInheritCustomersPolic
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Chromepolicy.BatchInheritCustomersPoliciesOrgunits", method: "chromepolicy/BatchInheritCustomersPoliciesOrgunits", system: "gcp-api", attributes: [("gcp.client.service", .Str("chromepolicy")), ("url.template", .Str("v1/{+customer}/policies/orgunits:batchInherit")), ("gcp.customer", .Str(req.customer.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("customer", distilled.to_value(req.customer))], [], [], []) }
     match move distilled.execute(op, to, call, { f => batch_inherit_customers_policies_orgunits_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -124,6 +126,7 @@ pub fn batch_modify_customers_policies_groups(req: BatchModifyCustomersPoliciesG
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Chromepolicy.BatchModifyCustomersPoliciesGroups", method: "chromepolicy/BatchModifyCustomersPoliciesGroups", system: "gcp-api", attributes: [("gcp.client.service", .Str("chromepolicy")), ("url.template", .Str("v1/{+customer}/policies/groups:batchModify")), ("gcp.customer", .Str(req.customer.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("customer", distilled.to_value(req.customer))], [], [], []) }
     match move distilled.execute(op, to, call, { f => batch_modify_customers_policies_groups_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -167,6 +170,7 @@ pub fn batch_modify_customers_policies_orgunits(req: BatchModifyCustomersPolicie
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Chromepolicy.BatchModifyCustomersPoliciesOrgunits", method: "chromepolicy/BatchModifyCustomersPoliciesOrgunits", system: "gcp-api", attributes: [("gcp.client.service", .Str("chromepolicy")), ("url.template", .Str("v1/{+customer}/policies/orgunits:batchModify")), ("gcp.customer", .Str(req.customer.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("customer", distilled.to_value(req.customer))], [], [], []) }
     match move distilled.execute(op, to, call, { f => batch_modify_customers_policies_orgunits_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -209,6 +213,7 @@ pub fn define_certificate_customers_policies_networks(req: DefineCertificateCust
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Chromepolicy.DefineCertificateCustomersPoliciesNetworks", method: "chromepolicy/DefineCertificateCustomersPoliciesNetworks", system: "gcp-api", attributes: [("gcp.client.service", .Str("chromepolicy")), ("url.template", .Str("v1/{+customer}/policies/networks:defineCertificate")), ("gcp.customer", .Str(req.customer.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("customer", distilled.to_value(req.customer))], [], [], []) }
     match move distilled.execute(op, to, call, { f => define_certificate_customers_policies_networks_match(f) }, { res, mode => distilled.json_body<GoogleChromePolicyVersionsV1DefineCertificateResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -250,6 +255,7 @@ pub fn define_network_customers_policies_networks(req: DefineNetworkCustomersPol
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Chromepolicy.DefineNetworkCustomersPoliciesNetworks", method: "chromepolicy/DefineNetworkCustomersPoliciesNetworks", system: "gcp-api", attributes: [("gcp.client.service", .Str("chromepolicy")), ("url.template", .Str("v1/{+customer}/policies/networks:defineNetwork")), ("gcp.customer", .Str(req.customer.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("customer", distilled.to_value(req.customer))], [], [], []) }
     match move distilled.execute(op, to, call, { f => define_network_customers_policies_networks_match(f) }, { res, mode => distilled.json_body<GoogleChromePolicyVersionsV1DefineNetworkResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -280,6 +286,7 @@ pub fn get_customers_policy_schemas(req: GetCustomersPolicySchemasRequest) -> Go
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Chromepolicy.GetCustomersPolicySchemas", method: "chromepolicy/GetCustomersPolicySchemas", system: "gcp-api", attributes: [("gcp.client.service", .Str("chromepolicy")), ("url.template", .Str("v1/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_customers_policy_schemas_match(f) }, { res, mode => distilled.json_body<GoogleChromePolicyVersionsV1PolicySchema>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -318,6 +325,7 @@ pub fn list_customers_policy_schemas(req: ListCustomersPolicySchemasRequest) -> 
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Chromepolicy.ListCustomersPolicySchemas", method: "chromepolicy/ListCustomersPolicySchemas", system: "gcp-api", attributes: [("gcp.client.service", .Str("chromepolicy")), ("url.template", .Str("v1/{+parent}/policySchemas")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("pageSize", distilled.told(req.page_size)), ("filter", distilled.told(req.filter)), ("pageToken", distilled.told(req.page_token)), ("parent", distilled.to_value(req.parent))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_customers_policy_schemas_match(f) }, { res, mode => distilled.json_body<GoogleChromePolicyVersionsV1ListPolicySchemasResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -375,6 +383,7 @@ pub fn list_group_priority_ordering_customers_policies_groups(req: ListGroupPrio
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Chromepolicy.ListGroupPriorityOrderingCustomersPoliciesGroups", method: "chromepolicy/ListGroupPriorityOrderingCustomersPoliciesGroups", system: "gcp-api", attributes: [("gcp.client.service", .Str("chromepolicy")), ("url.template", .Str("v1/{+customer}/policies/groups:listGroupPriorityOrdering")), ("gcp.customer", .Str(req.customer.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("customer", distilled.to_value(req.customer))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_group_priority_ordering_customers_policies_groups_match(f) }, { res, mode => distilled.json_body<GoogleChromePolicyVersionsV1ListGroupPriorityOrderingResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -415,6 +424,7 @@ pub fn remove_certificate_customers_policies_networks(req: RemoveCertificateCust
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Chromepolicy.RemoveCertificateCustomersPoliciesNetworks", method: "chromepolicy/RemoveCertificateCustomersPoliciesNetworks", system: "gcp-api", attributes: [("gcp.client.service", .Str("chromepolicy")), ("url.template", .Str("v1/{+customer}/policies/networks:removeCertificate")), ("gcp.customer", .Str(req.customer.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("customer", distilled.to_value(req.customer))], [], [], []) }
     match move distilled.execute(op, to, call, { f => remove_certificate_customers_policies_networks_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -455,6 +465,7 @@ pub fn remove_network_customers_policies_networks(req: RemoveNetworkCustomersPol
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Chromepolicy.RemoveNetworkCustomersPoliciesNetworks", method: "chromepolicy/RemoveNetworkCustomersPoliciesNetworks", system: "gcp-api", attributes: [("gcp.client.service", .Str("chromepolicy")), ("url.template", .Str("v1/{+customer}/policies/networks:removeNetwork")), ("gcp.customer", .Str(req.customer.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("customer", distilled.to_value(req.customer))], [], [], []) }
     match move distilled.execute(op, to, call, { f => remove_network_customers_policies_networks_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -497,6 +508,7 @@ pub fn resolve_customers_policies(req: ResolveCustomersPoliciesRequest) -> Googl
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Chromepolicy.ResolveCustomersPolicies", method: "chromepolicy/ResolveCustomersPolicies", system: "gcp-api", attributes: [("gcp.client.service", .Str("chromepolicy")), ("url.template", .Str("v1/{+customer}/policies:resolve")), ("gcp.customer", .Str(req.customer.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("customer", distilled.to_value(req.customer))], [], [], []) }
     match move distilled.execute(op, to, call, { f => resolve_customers_policies_match(f) }, { res, mode => distilled.json_body<GoogleChromePolicyVersionsV1ResolveResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -541,6 +553,7 @@ pub fn update_group_priority_ordering_customers_policies_groups(req: UpdateGroup
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Chromepolicy.UpdateGroupPriorityOrderingCustomersPoliciesGroups", method: "chromepolicy/UpdateGroupPriorityOrderingCustomersPoliciesGroups", system: "gcp-api", attributes: [("gcp.client.service", .Str("chromepolicy")), ("url.template", .Str("v1/{+customer}/policies/groups:updateGroupPriorityOrdering")), ("gcp.customer", .Str(req.customer.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("customer", distilled.to_value(req.customer))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_group_priority_ordering_customers_policies_groups_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -587,6 +600,7 @@ pub fn upload_media(req: UploadMediaRequest) -> GoogleChromePolicyVersionsV1Uplo
         call = distilled.media_call(mut to, call, media_target, distilled.Media { root: "https://chromepolicy.googleapis.com/", resumable: false, data: v.clone(), content_type: req.media_content_type.clone() })?
     }
     let op = described(distilled.Operation { name: "Chromepolicy.UploadMedia", method: "chromepolicy/UploadMedia", system: "gcp-api", attributes: [("gcp.client.service", .Str("chromepolicy")), ("url.template", .Str("v1/{+customer}/policies/files:uploadPolicyFile")), ("gcp.customer", .Str(req.customer.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("customer", distilled.to_value(req.customer))], [], [], []) }
     match move distilled.execute(op, to, call, { f => upload_media_match(f) }, { res, mode => distilled.json_body<GoogleChromePolicyVersionsV1UploadPolicyFileResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

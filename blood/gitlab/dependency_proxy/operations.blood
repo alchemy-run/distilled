@@ -19,6 +19,7 @@ pub fn delete_group_dependency_proxy_cache(req: DeleteGroupDependencyProxyCacheR
     target.push("/dependency_proxy/cache")
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Gitlab.DeleteGroupDependencyProxyCache", method: "GitLabDependencyProxy/DeleteGroupDependencyProxyCache", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/groups/{id}/dependency_proxy/cache")), ("gitlab.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -38,6 +39,7 @@ pub fn get_api_v4_projects_id_dependency_proxy_packages_npm_package_name_dash_fi
     distilled.push_label(mut target, "file_name", req.file_name)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Gitlab.GetApiV4ProjectsIdDependencyProxyPackagesNpmPackageNameDashFileName", method: "GitLabDependencyProxy/GetApiV4ProjectsIdDependencyProxyPackagesNpmPackageNameDashFileName", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/projects/{id}/dependency_proxy/packages/npm/{package_name}/-/{file_name}")), ("gitlab.id", .Str(req.id.clone())), ("gitlab.package_name", .Str(req.package_name.clone())), ("gitlab.file_name", .Str(req.file_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("package_name", distilled.to_value(req.package_name)), ("file_name", distilled.to_value(req.file_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -59,6 +61,7 @@ pub fn get_project_dependency_proxy_packages_maven(req: GetProjectDependencyProx
     distilled.push_label(mut target, "file_name", req.file_name)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "*/*" }
     let op = described(distilled.Operation { name: "Gitlab.GetProjectDependencyProxyPackagesMaven", method: "GitLabDependencyProxy/GetProjectDependencyProxyPackagesMaven", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/projects/{id}/dependency_proxy/packages/maven/{path}/{file_name}")), ("gitlab.id", .Str(req.id.clone())), ("gitlab.path", .Str(req.path.clone())), ("gitlab.file_name", .Str(req.file_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("path", distilled.to_value(req.path)), ("file_name", distilled.to_value(req.file_name))], [], [], [("Content-Type", "content-type")]) }
     match move distilled.download(op, to, call, { f => gitlab.api_match(f) }, { chunk => f(chunk)? })? {
         .Done(headers) => headers
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)

@@ -32,6 +32,7 @@ pub fn send_whisper(req: SendWhisperRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Twitch.SendWhisper", method: "Whispers/SendWhisper", system: "twitch-api", attributes: [("url.template", .Str("/whispers"))] })
+    if distilled.Telemetry.verbose() { op.tell([("from_user_id", distilled.to_value(req.from_user_id)), ("to_user_id", distilled.to_value(req.to_user_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => twitch.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail twitch.api_error(found.id, failure)

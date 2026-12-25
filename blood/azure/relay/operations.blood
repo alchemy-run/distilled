@@ -24,6 +24,7 @@ pub fn check_namespace_name_availability(req: CheckNamespaceNameAvailabilityRequ
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Relay.CheckNamespaceNameAvailability", method: "Relay/CheckNamespaceNameAvailability", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/providers/Microsoft.Relay/checkNameAvailability")), ("azure.resource_provider.namespace", .Str("Microsoft.Relay")), ("azure.subscription_id", .Str(req.subscription_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<CheckNameAvailabilityResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -46,6 +47,7 @@ pub fn delete_hybrid_connection(req: DeleteHybridConnectionRequest) -> ()
     distilled.push_query(mut target, "api-version", "2026-01-01")
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Relay.DeleteHybridConnection", method: "Relay/DeleteHybridConnection", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Relay/namespaces/{namespaceName}/hybridConnections/{hybridConnectionName}")), ("azure.resource_provider.namespace", .Str("Microsoft.Relay")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.namespace_name", .Str(req.namespace_name.clone())), ("azure.hybrid_connection_name", .Str(req.hybrid_connection_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("namespaceName", distilled.to_value(req.namespace_name)), ("hybridConnectionName", distilled.to_value(req.hybrid_connection_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -70,6 +72,7 @@ pub fn delete_hybrid_connection_authorization_rule(req: DeleteHybridConnectionAu
     distilled.push_query(mut target, "api-version", "2026-01-01")
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Relay.DeleteHybridConnectionAuthorizationRule", method: "Relay/DeleteHybridConnectionAuthorizationRule", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Relay/namespaces/{namespaceName}/hybridConnections/{hybridConnectionName}/authorizationRules/{authorizationRuleName}")), ("azure.resource_provider.namespace", .Str("Microsoft.Relay")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.namespace_name", .Str(req.namespace_name.clone())), ("azure.hybrid_connection_name", .Str(req.hybrid_connection_name.clone())), ("azure.authorization_rule_name", .Str(req.authorization_rule_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("namespaceName", distilled.to_value(req.namespace_name)), ("hybridConnectionName", distilled.to_value(req.hybrid_connection_name)), ("authorizationRuleName", distilled.to_value(req.authorization_rule_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -98,6 +101,7 @@ pub fn delete_namespace(req: DeleteNamespaceRequest) -> DeleteNamespaceResponse
     distilled.push_query(mut target, "api-version", "2026-01-01")
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Relay.DeleteNamespace", method: "Relay/DeleteNamespace", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Relay/namespaces/{namespaceName}")), ("azure.resource_provider.namespace", .Str("Microsoft.Relay")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.namespace_name", .Str(req.namespace_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("namespaceName", distilled.to_value(req.namespace_name))], [], [], [("Location", "location"), ("Retry-After", "retry-after")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => delete_namespace_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -120,6 +124,7 @@ pub fn delete_namespace_authorization_rule(req: DeleteNamespaceAuthorizationRule
     distilled.push_query(mut target, "api-version", "2026-01-01")
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Relay.DeleteNamespaceAuthorizationRule", method: "Relay/DeleteNamespaceAuthorizationRule", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Relay/namespaces/{namespaceName}/authorizationRules/{authorizationRuleName}")), ("azure.resource_provider.namespace", .Str("Microsoft.Relay")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.namespace_name", .Str(req.namespace_name.clone())), ("azure.authorization_rule_name", .Str(req.authorization_rule_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("namespaceName", distilled.to_value(req.namespace_name)), ("authorizationRuleName", distilled.to_value(req.authorization_rule_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -150,6 +155,7 @@ pub fn delete_private_endpoint_connection(req: DeletePrivateEndpointConnectionRe
     distilled.push_query(mut target, "api-version", "2026-01-01")
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Relay.DeletePrivateEndpointConnection", method: "Relay/DeletePrivateEndpointConnection", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Relay/namespaces/{namespaceName}/privateEndpointConnections/{privateEndpointConnectionName}")), ("azure.resource_provider.namespace", .Str("Microsoft.Relay")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.namespace_name", .Str(req.namespace_name.clone())), ("azure.private_endpoint_connection_name", .Str(req.private_endpoint_connection_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("namespaceName", distilled.to_value(req.namespace_name)), ("privateEndpointConnectionName", distilled.to_value(req.private_endpoint_connection_name))], [], [], [("Location", "location"), ("Retry-After", "retry-after")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => delete_private_endpoint_connection_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -172,6 +178,7 @@ pub fn delete_wcf_relay(req: DeleteWCFRelayRequest) -> ()
     distilled.push_query(mut target, "api-version", "2026-01-01")
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Relay.DeleteWCFRelay", method: "Relay/DeleteWCFRelay", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Relay/namespaces/{namespaceName}/wcfRelays/{relayName}")), ("azure.resource_provider.namespace", .Str("Microsoft.Relay")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.namespace_name", .Str(req.namespace_name.clone())), ("azure.relay_name", .Str(req.relay_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("namespaceName", distilled.to_value(req.namespace_name)), ("relayName", distilled.to_value(req.relay_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -196,6 +203,7 @@ pub fn delete_wcf_relay_authorization_rule(req: DeleteWCFRelayAuthorizationRuleR
     distilled.push_query(mut target, "api-version", "2026-01-01")
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Relay.DeleteWCFRelayAuthorizationRule", method: "Relay/DeleteWCFRelayAuthorizationRule", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Relay/namespaces/{namespaceName}/wcfRelays/{relayName}/authorizationRules/{authorizationRuleName}")), ("azure.resource_provider.namespace", .Str("Microsoft.Relay")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.namespace_name", .Str(req.namespace_name.clone())), ("azure.relay_name", .Str(req.relay_name.clone())), ("azure.authorization_rule_name", .Str(req.authorization_rule_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("namespaceName", distilled.to_value(req.namespace_name)), ("relayName", distilled.to_value(req.relay_name)), ("authorizationRuleName", distilled.to_value(req.authorization_rule_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -218,6 +226,7 @@ pub fn get_hybrid_connection(req: GetHybridConnectionRequest) -> GetHybridConnec
     distilled.push_query(mut target, "api-version", "2026-01-01")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Relay.GetHybridConnection", method: "Relay/GetHybridConnection", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Relay/namespaces/{namespaceName}/hybridConnections/{hybridConnectionName}")), ("azure.resource_provider.namespace", .Str("Microsoft.Relay")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.namespace_name", .Str(req.namespace_name.clone())), ("azure.hybrid_connection_name", .Str(req.hybrid_connection_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("namespaceName", distilled.to_value(req.namespace_name)), ("hybridConnectionName", distilled.to_value(req.hybrid_connection_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<GetHybridConnectionResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -242,6 +251,7 @@ pub fn get_hybrid_connection_authorization_rule(req: GetHybridConnectionAuthoriz
     distilled.push_query(mut target, "api-version", "2026-01-01")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Relay.GetHybridConnectionAuthorizationRule", method: "Relay/GetHybridConnectionAuthorizationRule", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Relay/namespaces/{namespaceName}/hybridConnections/{hybridConnectionName}/authorizationRules/{authorizationRuleName}")), ("azure.resource_provider.namespace", .Str("Microsoft.Relay")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.namespace_name", .Str(req.namespace_name.clone())), ("azure.hybrid_connection_name", .Str(req.hybrid_connection_name.clone())), ("azure.authorization_rule_name", .Str(req.authorization_rule_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("namespaceName", distilled.to_value(req.namespace_name)), ("hybridConnectionName", distilled.to_value(req.hybrid_connection_name)), ("authorizationRuleName", distilled.to_value(req.authorization_rule_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<GetHybridConnectionAuthorizationRuleResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -262,6 +272,7 @@ pub fn get_namespace(req: GetNamespaceRequest) -> GetNamespaceResponse
     distilled.push_query(mut target, "api-version", "2026-01-01")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Relay.GetNamespace", method: "Relay/GetNamespace", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Relay/namespaces/{namespaceName}")), ("azure.resource_provider.namespace", .Str("Microsoft.Relay")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.namespace_name", .Str(req.namespace_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("namespaceName", distilled.to_value(req.namespace_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<GetNamespaceResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -284,6 +295,7 @@ pub fn get_namespace_authorization_rule(req: GetNamespaceAuthorizationRuleReques
     distilled.push_query(mut target, "api-version", "2026-01-01")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Relay.GetNamespaceAuthorizationRule", method: "Relay/GetNamespaceAuthorizationRule", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Relay/namespaces/{namespaceName}/authorizationRules/{authorizationRuleName}")), ("azure.resource_provider.namespace", .Str("Microsoft.Relay")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.namespace_name", .Str(req.namespace_name.clone())), ("azure.authorization_rule_name", .Str(req.authorization_rule_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("namespaceName", distilled.to_value(req.namespace_name)), ("authorizationRuleName", distilled.to_value(req.authorization_rule_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<GetNamespaceAuthorizationRuleResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -305,6 +317,7 @@ pub fn get_namespace_network_rule_set(req: GetNamespaceNetworkRuleSetRequest) ->
     distilled.push_query(mut target, "api-version", "2026-01-01")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Relay.GetNamespaceNetworkRuleSet", method: "Relay/GetNamespaceNetworkRuleSet", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Relay/namespaces/{namespaceName}/networkRuleSets/default")), ("azure.resource_provider.namespace", .Str("Microsoft.Relay")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.namespace_name", .Str(req.namespace_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("namespaceName", distilled.to_value(req.namespace_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<GetNamespaceNetworkRuleSetResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -327,6 +340,7 @@ pub fn get_private_endpoint_connection(req: GetPrivateEndpointConnectionRequest)
     distilled.push_query(mut target, "api-version", "2026-01-01")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Relay.GetPrivateEndpointConnection", method: "Relay/GetPrivateEndpointConnection", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Relay/namespaces/{namespaceName}/privateEndpointConnections/{privateEndpointConnectionName}")), ("azure.resource_provider.namespace", .Str("Microsoft.Relay")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.namespace_name", .Str(req.namespace_name.clone())), ("azure.private_endpoint_connection_name", .Str(req.private_endpoint_connection_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("namespaceName", distilled.to_value(req.namespace_name)), ("privateEndpointConnectionName", distilled.to_value(req.private_endpoint_connection_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<GetPrivateEndpointConnectionResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -349,6 +363,7 @@ pub fn get_private_link_resource(req: GetPrivateLinkResourceRequest) -> GetPriva
     distilled.push_query(mut target, "api-version", "2026-01-01")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Relay.GetPrivateLinkResource", method: "Relay/GetPrivateLinkResource", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Relay/namespaces/{namespaceName}/privateLinkResources/{privateLinkResourceName}")), ("azure.resource_provider.namespace", .Str("Microsoft.Relay")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.namespace_name", .Str(req.namespace_name.clone())), ("azure.private_link_resource_name", .Str(req.private_link_resource_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("namespaceName", distilled.to_value(req.namespace_name)), ("privateLinkResourceName", distilled.to_value(req.private_link_resource_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<GetPrivateLinkResourceResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -371,6 +386,7 @@ pub fn get_wcf_relay(req: GetWCFRelayRequest) -> GetWCFRelayResponse
     distilled.push_query(mut target, "api-version", "2026-01-01")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Relay.GetWCFRelay", method: "Relay/GetWCFRelay", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Relay/namespaces/{namespaceName}/wcfRelays/{relayName}")), ("azure.resource_provider.namespace", .Str("Microsoft.Relay")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.namespace_name", .Str(req.namespace_name.clone())), ("azure.relay_name", .Str(req.relay_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("namespaceName", distilled.to_value(req.namespace_name)), ("relayName", distilled.to_value(req.relay_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<GetWCFRelayResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -395,6 +411,7 @@ pub fn get_wcf_relay_authorization_rule(req: GetWCFRelayAuthorizationRuleRequest
     distilled.push_query(mut target, "api-version", "2026-01-01")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Relay.GetWCFRelayAuthorizationRule", method: "Relay/GetWCFRelayAuthorizationRule", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Relay/namespaces/{namespaceName}/wcfRelays/{relayName}/authorizationRules/{authorizationRuleName}")), ("azure.resource_provider.namespace", .Str("Microsoft.Relay")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.namespace_name", .Str(req.namespace_name.clone())), ("azure.relay_name", .Str(req.relay_name.clone())), ("azure.authorization_rule_name", .Str(req.authorization_rule_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("namespaceName", distilled.to_value(req.namespace_name)), ("relayName", distilled.to_value(req.relay_name)), ("authorizationRuleName", distilled.to_value(req.authorization_rule_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<GetWCFRelayAuthorizationRuleResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -423,6 +440,7 @@ pub fn hybrid_connections_create_or_update(req: HybridConnectionsCreateOrUpdateR
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Relay.HybridConnectionsCreateOrUpdate", method: "Relay/HybridConnectionsCreateOrUpdate", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Relay/namespaces/{namespaceName}/hybridConnections/{hybridConnectionName}")), ("azure.resource_provider.namespace", .Str("Microsoft.Relay")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.namespace_name", .Str(req.namespace_name.clone())), ("azure.hybrid_connection_name", .Str(req.hybrid_connection_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("namespaceName", distilled.to_value(req.namespace_name)), ("hybridConnectionName", distilled.to_value(req.hybrid_connection_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<HybridConnectionsCreateOrUpdateResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -453,6 +471,7 @@ pub fn hybrid_connections_create_or_update_authorization_rule(req: HybridConnect
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Relay.HybridConnectionsCreateOrUpdateAuthorizationRule", method: "Relay/HybridConnectionsCreateOrUpdateAuthorizationRule", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Relay/namespaces/{namespaceName}/hybridConnections/{hybridConnectionName}/authorizationRules/{authorizationRuleName}")), ("azure.resource_provider.namespace", .Str("Microsoft.Relay")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.namespace_name", .Str(req.namespace_name.clone())), ("azure.hybrid_connection_name", .Str(req.hybrid_connection_name.clone())), ("azure.authorization_rule_name", .Str(req.authorization_rule_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("namespaceName", distilled.to_value(req.namespace_name)), ("hybridConnectionName", distilled.to_value(req.hybrid_connection_name)), ("authorizationRuleName", distilled.to_value(req.authorization_rule_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<HybridConnectionsCreateOrUpdateAuthorizationRuleResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -477,6 +496,7 @@ pub fn list_hybrid_connection_authorization_rules(req: ListHybridConnectionAutho
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2026-01-01")? }
     let op = described(distilled.Operation { name: "Relay.ListHybridConnectionAuthorizationRules", method: "Relay/ListHybridConnectionAuthorizationRules", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Relay/namespaces/{namespaceName}/hybridConnections/{hybridConnectionName}/authorizationRules")), ("azure.resource_provider.namespace", .Str("Microsoft.Relay")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.namespace_name", .Str(req.namespace_name.clone())), ("azure.hybrid_connection_name", .Str(req.hybrid_connection_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("namespaceName", distilled.to_value(req.namespace_name)), ("hybridConnectionName", distilled.to_value(req.hybrid_connection_name)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<AuthorizationRuleListResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -533,6 +553,7 @@ pub fn list_hybrid_connection_by_namespace(req: ListHybridConnectionByNamespaceR
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2026-01-01")? }
     let op = described(distilled.Operation { name: "Relay.ListHybridConnectionByNamespace", method: "Relay/ListHybridConnectionByNamespace", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Relay/namespaces/{namespaceName}/hybridConnections")), ("azure.resource_provider.namespace", .Str("Microsoft.Relay")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.namespace_name", .Str(req.namespace_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("namespaceName", distilled.to_value(req.namespace_name)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<HybridConnectionListResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -592,6 +613,7 @@ pub fn list_hybrid_connection_keys(req: ListHybridConnectionKeysRequest) -> Acce
     distilled.push_query(mut target, "api-version", "2026-01-01")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Relay.ListHybridConnectionKeys", method: "Relay/ListHybridConnectionKeys", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Relay/namespaces/{namespaceName}/hybridConnections/{hybridConnectionName}/authorizationRules/{authorizationRuleName}/listKeys")), ("azure.resource_provider.namespace", .Str("Microsoft.Relay")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.namespace_name", .Str(req.namespace_name.clone())), ("azure.hybrid_connection_name", .Str(req.hybrid_connection_name.clone())), ("azure.authorization_rule_name", .Str(req.authorization_rule_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("namespaceName", distilled.to_value(req.namespace_name)), ("hybridConnectionName", distilled.to_value(req.hybrid_connection_name)), ("authorizationRuleName", distilled.to_value(req.authorization_rule_name))], [], ["primaryConnectionString", "secondaryConnectionString"], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<AccessKeys>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -614,6 +636,7 @@ pub fn list_namespace_authorization_rules(req: ListNamespaceAuthorizationRulesRe
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2026-01-01")? }
     let op = described(distilled.Operation { name: "Relay.ListNamespaceAuthorizationRules", method: "Relay/ListNamespaceAuthorizationRules", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Relay/namespaces/{namespaceName}/authorizationRules")), ("azure.resource_provider.namespace", .Str("Microsoft.Relay")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.namespace_name", .Str(req.namespace_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("namespaceName", distilled.to_value(req.namespace_name)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<AuthorizationRuleListResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -668,6 +691,7 @@ pub fn list_namespace_by_resource_group(req: ListNamespaceByResourceGroupRequest
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2026-01-01")? }
     let op = described(distilled.Operation { name: "Relay.ListNamespaceByResourceGroup", method: "Relay/ListNamespaceByResourceGroup", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Relay/namespaces")), ("azure.resource_provider.namespace", .Str("Microsoft.Relay")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<RelayNamespaceListResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -725,6 +749,7 @@ pub fn list_namespace_keys(req: ListNamespaceKeysRequest) -> AccessKeys
     distilled.push_query(mut target, "api-version", "2026-01-01")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Relay.ListNamespaceKeys", method: "Relay/ListNamespaceKeys", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Relay/namespaces/{namespaceName}/authorizationRules/{authorizationRuleName}/listKeys")), ("azure.resource_provider.namespace", .Str("Microsoft.Relay")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.namespace_name", .Str(req.namespace_name.clone())), ("azure.authorization_rule_name", .Str(req.authorization_rule_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("namespaceName", distilled.to_value(req.namespace_name)), ("authorizationRuleName", distilled.to_value(req.authorization_rule_name))], [], ["primaryConnectionString", "secondaryConnectionString"], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<AccessKeys>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -743,6 +768,7 @@ pub fn list_namespaces(req: ListNamespacesRequest) -> RelayNamespaceListResult
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2026-01-01")? }
     let op = described(distilled.Operation { name: "Relay.ListNamespaces", method: "Relay/ListNamespaces", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/providers/Microsoft.Relay/namespaces")), ("azure.resource_provider.namespace", .Str("Microsoft.Relay")), ("azure.subscription_id", .Str(req.subscription_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<RelayNamespaceListResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -793,6 +819,7 @@ pub fn list_operations(req: ListOperationsRequest) -> ListOperationsResponse
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2026-01-01")? }
     let op = described(distilled.Operation { name: "Relay.ListOperations", method: "Relay/ListOperations", system: "azure-api", attributes: [("url.template", .Str("/providers/Microsoft.Relay/operations")), ("azure.resource_provider.namespace", .Str("Microsoft.Relay"))] })
+    if distilled.Telemetry.verbose() { op.tell([("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<ListOperationsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -849,6 +876,7 @@ pub fn list_private_endpoint_connections(req: ListPrivateEndpointConnectionsRequ
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2026-01-01")? }
     let op = described(distilled.Operation { name: "Relay.ListPrivateEndpointConnections", method: "Relay/ListPrivateEndpointConnections", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Relay/namespaces/{namespaceName}/privateEndpointConnections")), ("azure.resource_provider.namespace", .Str("Microsoft.Relay")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.namespace_name", .Str(req.namespace_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("namespaceName", distilled.to_value(req.namespace_name)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<PrivateEndpointConnectionListResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -904,6 +932,7 @@ pub fn list_private_link_resources(req: ListPrivateLinkResourcesRequest) -> Priv
     distilled.push_query(mut target, "api-version", "2026-01-01")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Relay.ListPrivateLinkResources", method: "Relay/ListPrivateLinkResources", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Relay/namespaces/{namespaceName}/privateLinkResources")), ("azure.resource_provider.namespace", .Str("Microsoft.Relay")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.namespace_name", .Str(req.namespace_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("namespaceName", distilled.to_value(req.namespace_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<PrivateLinkResourcesListResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -928,6 +957,7 @@ pub fn list_wcf_relay_authorization_rules(req: ListWCFRelayAuthorizationRulesReq
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2026-01-01")? }
     let op = described(distilled.Operation { name: "Relay.ListWCFRelayAuthorizationRules", method: "Relay/ListWCFRelayAuthorizationRules", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Relay/namespaces/{namespaceName}/wcfRelays/{relayName}/authorizationRules")), ("azure.resource_provider.namespace", .Str("Microsoft.Relay")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.namespace_name", .Str(req.namespace_name.clone())), ("azure.relay_name", .Str(req.relay_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("namespaceName", distilled.to_value(req.namespace_name)), ("relayName", distilled.to_value(req.relay_name)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<AuthorizationRuleListResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -984,6 +1014,7 @@ pub fn list_wcf_relay_by_namespace(req: ListWCFRelayByNamespaceRequest) -> WcfRe
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2026-01-01")? }
     let op = described(distilled.Operation { name: "Relay.ListWCFRelayByNamespace", method: "Relay/ListWCFRelayByNamespace", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Relay/namespaces/{namespaceName}/wcfRelays")), ("azure.resource_provider.namespace", .Str("Microsoft.Relay")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.namespace_name", .Str(req.namespace_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("namespaceName", distilled.to_value(req.namespace_name)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<WcfRelaysListResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1043,6 +1074,7 @@ pub fn list_wcf_relay_keys(req: ListWCFRelayKeysRequest) -> AccessKeys
     distilled.push_query(mut target, "api-version", "2026-01-01")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Relay.ListWCFRelayKeys", method: "Relay/ListWCFRelayKeys", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Relay/namespaces/{namespaceName}/wcfRelays/{relayName}/authorizationRules/{authorizationRuleName}/listKeys")), ("azure.resource_provider.namespace", .Str("Microsoft.Relay")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.namespace_name", .Str(req.namespace_name.clone())), ("azure.relay_name", .Str(req.relay_name.clone())), ("azure.authorization_rule_name", .Str(req.authorization_rule_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("namespaceName", distilled.to_value(req.namespace_name)), ("relayName", distilled.to_value(req.relay_name)), ("authorizationRuleName", distilled.to_value(req.authorization_rule_name))], [], ["primaryConnectionString", "secondaryConnectionString"], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<AccessKeys>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1080,6 +1112,7 @@ pub fn namespaces_create_or_update(req: NamespacesCreateOrUpdateRequest) -> Name
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Relay.NamespacesCreateOrUpdate", method: "Relay/NamespacesCreateOrUpdate", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Relay/namespaces/{namespaceName}")), ("azure.resource_provider.namespace", .Str("Microsoft.Relay")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.namespace_name", .Str(req.namespace_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("namespaceName", distilled.to_value(req.namespace_name))], [], [], [("Location", "location"), ("Retry-After", "retry-after")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => namespaces_create_or_update_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1108,6 +1141,7 @@ pub fn namespaces_create_or_update_authorization_rule(req: NamespacesCreateOrUpd
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Relay.NamespacesCreateOrUpdateAuthorizationRule", method: "Relay/NamespacesCreateOrUpdateAuthorizationRule", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Relay/namespaces/{namespaceName}/authorizationRules/{authorizationRuleName}")), ("azure.resource_provider.namespace", .Str("Microsoft.Relay")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.namespace_name", .Str(req.namespace_name.clone())), ("azure.authorization_rule_name", .Str(req.authorization_rule_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("namespaceName", distilled.to_value(req.namespace_name)), ("authorizationRuleName", distilled.to_value(req.authorization_rule_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<NamespacesCreateOrUpdateAuthorizationRuleResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1135,6 +1169,7 @@ pub fn namespaces_create_or_update_network_rule_set(req: NamespacesCreateOrUpdat
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Relay.NamespacesCreateOrUpdateNetworkRuleSet", method: "Relay/NamespacesCreateOrUpdateNetworkRuleSet", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Relay/namespaces/{namespaceName}/networkRuleSets/default")), ("azure.resource_provider.namespace", .Str("Microsoft.Relay")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.namespace_name", .Str(req.namespace_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("namespaceName", distilled.to_value(req.namespace_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<NamespacesCreateOrUpdateNetworkRuleSetResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1163,6 +1198,7 @@ pub fn private_endpoint_connections_create_or_update(req: PrivateEndpointConnect
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Relay.PrivateEndpointConnectionsCreateOrUpdate", method: "Relay/PrivateEndpointConnectionsCreateOrUpdate", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Relay/namespaces/{namespaceName}/privateEndpointConnections/{privateEndpointConnectionName}")), ("azure.resource_provider.namespace", .Str("Microsoft.Relay")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.namespace_name", .Str(req.namespace_name.clone())), ("azure.private_endpoint_connection_name", .Str(req.private_endpoint_connection_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("namespaceName", distilled.to_value(req.namespace_name)), ("privateEndpointConnectionName", distilled.to_value(req.private_endpoint_connection_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<PrivateEndpointConnectionsCreateOrUpdateResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1195,6 +1231,7 @@ pub fn regenerate_hybrid_connection_keys(req: RegenerateHybridConnectionKeysRequ
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Relay.RegenerateHybridConnectionKeys", method: "Relay/RegenerateHybridConnectionKeys", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Relay/namespaces/{namespaceName}/hybridConnections/{hybridConnectionName}/authorizationRules/{authorizationRuleName}/regenerateKeys")), ("azure.resource_provider.namespace", .Str("Microsoft.Relay")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.namespace_name", .Str(req.namespace_name.clone())), ("azure.hybrid_connection_name", .Str(req.hybrid_connection_name.clone())), ("azure.authorization_rule_name", .Str(req.authorization_rule_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("namespaceName", distilled.to_value(req.namespace_name)), ("hybridConnectionName", distilled.to_value(req.hybrid_connection_name)), ("authorizationRuleName", distilled.to_value(req.authorization_rule_name))], [], ["primaryConnectionString", "secondaryConnectionString"], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<AccessKeys>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1225,6 +1262,7 @@ pub fn regenerate_namespace_keys(req: RegenerateNamespaceKeysRequest) -> AccessK
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Relay.RegenerateNamespaceKeys", method: "Relay/RegenerateNamespaceKeys", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Relay/namespaces/{namespaceName}/authorizationRules/{authorizationRuleName}/regenerateKeys")), ("azure.resource_provider.namespace", .Str("Microsoft.Relay")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.namespace_name", .Str(req.namespace_name.clone())), ("azure.authorization_rule_name", .Str(req.authorization_rule_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("namespaceName", distilled.to_value(req.namespace_name)), ("authorizationRuleName", distilled.to_value(req.authorization_rule_name))], [], ["primaryConnectionString", "secondaryConnectionString"], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<AccessKeys>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1257,6 +1295,7 @@ pub fn regenerate_wcf_relay_keys(req: RegenerateWCFRelayKeysRequest) -> AccessKe
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Relay.RegenerateWCFRelayKeys", method: "Relay/RegenerateWCFRelayKeys", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Relay/namespaces/{namespaceName}/wcfRelays/{relayName}/authorizationRules/{authorizationRuleName}/regenerateKeys")), ("azure.resource_provider.namespace", .Str("Microsoft.Relay")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.namespace_name", .Str(req.namespace_name.clone())), ("azure.relay_name", .Str(req.relay_name.clone())), ("azure.authorization_rule_name", .Str(req.authorization_rule_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("namespaceName", distilled.to_value(req.namespace_name)), ("relayName", distilled.to_value(req.relay_name)), ("authorizationRuleName", distilled.to_value(req.authorization_rule_name))], [], ["primaryConnectionString", "secondaryConnectionString"], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<AccessKeys>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1286,6 +1325,7 @@ pub fn update_namespace(req: UpdateNamespaceRequest) -> UpdateNamespaceResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Relay.UpdateNamespace", method: "Relay/UpdateNamespace", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Relay/namespaces/{namespaceName}")), ("azure.resource_provider.namespace", .Str("Microsoft.Relay")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.namespace_name", .Str(req.namespace_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("namespaceName", distilled.to_value(req.namespace_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<UpdateNamespaceResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1314,6 +1354,7 @@ pub fn wcf_relays_create_or_update(req: WCFRelaysCreateOrUpdateRequest) -> WCFRe
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Relay.WCFRelaysCreateOrUpdate", method: "Relay/WCFRelaysCreateOrUpdate", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Relay/namespaces/{namespaceName}/wcfRelays/{relayName}")), ("azure.resource_provider.namespace", .Str("Microsoft.Relay")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.namespace_name", .Str(req.namespace_name.clone())), ("azure.relay_name", .Str(req.relay_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("namespaceName", distilled.to_value(req.namespace_name)), ("relayName", distilled.to_value(req.relay_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<WCFRelaysCreateOrUpdateResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1344,6 +1385,7 @@ pub fn wcf_relays_create_or_update_authorization_rule(req: WCFRelaysCreateOrUpda
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Relay.WCFRelaysCreateOrUpdateAuthorizationRule", method: "Relay/WCFRelaysCreateOrUpdateAuthorizationRule", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Relay/namespaces/{namespaceName}/wcfRelays/{relayName}/authorizationRules/{authorizationRuleName}")), ("azure.resource_provider.namespace", .Str("Microsoft.Relay")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.namespace_name", .Str(req.namespace_name.clone())), ("azure.relay_name", .Str(req.relay_name.clone())), ("azure.authorization_rule_name", .Str(req.authorization_rule_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("namespaceName", distilled.to_value(req.namespace_name)), ("relayName", distilled.to_value(req.relay_name)), ("authorizationRuleName", distilled.to_value(req.authorization_rule_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<WCFRelaysCreateOrUpdateAuthorizationRuleResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)

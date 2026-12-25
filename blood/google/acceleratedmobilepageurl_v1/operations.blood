@@ -33,6 +33,7 @@ pub fn batch_get_amp_urls(req: BatchGetAmpUrlsRequest) -> BatchGetAmpUrlsRespons
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Acceleratedmobilepageurl.BatchGetAmpUrls", method: "acceleratedmobilepageurl/BatchGetAmpUrls", system: "gcp-api", attributes: [("gcp.client.service", .Str("acceleratedmobilepageurl")), ("url.template", .Str("v1/ampUrls:batchGet"))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields))], [], [], []) }
     match move distilled.execute(op, to, call, { f => batch_get_amp_urls_match(f) }, { res, mode => distilled.json_body<BatchGetAmpUrlsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

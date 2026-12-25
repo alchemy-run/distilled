@@ -31,6 +31,7 @@ pub fn create_registry(req: CreateRegistryRequest) -> DockerRegistry2
     }
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "Daytona.CreateRegistry", method: "DockerRegistry/CreateRegistry", system: "daytona-api", attributes: [("url.template", .Str("/docker-registry"))] })
+    if distilled.Telemetry.verbose() { op.tell([("X-Daytona-Organization-ID", distilled.told(req.x_daytona_organization_id))], ["password"], [], []) }
     match move distilled.execute(op, to, call, { f => daytona.api_match(f) }, { res, mode => distilled.json_body<DockerRegistry2>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail daytona.api_error(found.id, failure)
@@ -55,6 +56,7 @@ pub fn delete_registry(req: DeleteRegistryRequest) -> ()
     }
     let call = distilled.Call { method: http.Method.Delete, target, headers }
     let op = described(distilled.Operation { name: "Daytona.DeleteRegistry", method: "DockerRegistry/DeleteRegistry", system: "daytona-api", attributes: [("url.template", .Str("/docker-registry/{id}")), ("daytona.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("X-Daytona-Organization-ID", distilled.told(req.x_daytona_organization_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_registry_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -82,6 +84,7 @@ pub fn get_registry(req: GetRegistryRequest) -> DockerRegistry2
     }
     let call = distilled.Call { method: http.Method.Get, target, headers }
     let op = described(distilled.Operation { name: "Daytona.GetRegistry", method: "DockerRegistry/GetRegistry", system: "daytona-api", attributes: [("url.template", .Str("/docker-registry/{id}")), ("daytona.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("X-Daytona-Organization-ID", distilled.told(req.x_daytona_organization_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_registry_match(f) }, { res, mode => distilled.json_body<DockerRegistry2>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -106,6 +109,7 @@ pub fn get_transient_push_access(req: GetTransientPushAccessRequest) -> Registry
     }
     let call = distilled.Call { method: http.Method.Get, target, headers }
     let op = described(distilled.Operation { name: "Daytona.GetTransientPushAccess", method: "DockerRegistry/GetTransientPushAccess", system: "daytona-api", attributes: [("url.template", .Str("/docker-registry/registry-push-access"))] })
+    if distilled.Telemetry.verbose() { op.tell([("regionId", distilled.told(req.region_id)), ("X-Daytona-Organization-ID", distilled.told(req.x_daytona_organization_id))], [], ["secret"], []) }
     match move distilled.execute(op, to, call, { f => daytona.api_match(f) }, { res, mode => distilled.json_body<RegistryPushAccessDto>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail daytona.api_error(found.id, failure)
@@ -124,6 +128,7 @@ pub fn list_registries(req: ListRegistriesRequest) -> Vec<DockerRegistry2>
     }
     let call = distilled.Call { method: http.Method.Get, target, headers }
     let op = described(distilled.Operation { name: "Daytona.ListRegistries", method: "DockerRegistry/ListRegistries", system: "daytona-api", attributes: [("url.template", .Str("/docker-registry"))] })
+    if distilled.Telemetry.verbose() { op.tell([("X-Daytona-Organization-ID", distilled.told(req.x_daytona_organization_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => daytona.api_match(f) }, { res, mode => distilled.json_body<Vec<DockerRegistry2>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail daytona.api_error(found.id, failure)
@@ -160,6 +165,7 @@ pub fn update_registry(req: UpdateRegistryRequest) -> DockerRegistry2
     }
     let call = distilled.Call { method: http.Method.Patch, target, headers, body: content }
     let op = described(distilled.Operation { name: "Daytona.UpdateRegistry", method: "DockerRegistry/UpdateRegistry", system: "daytona-api", attributes: [("url.template", .Str("/docker-registry/{id}")), ("daytona.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("X-Daytona-Organization-ID", distilled.told(req.x_daytona_organization_id))], ["password"], [], []) }
     match move distilled.execute(op, to, call, { f => update_registry_match(f) }, { res, mode => distilled.json_body<DockerRegistry2>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

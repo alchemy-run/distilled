@@ -21,6 +21,7 @@ pub fn create_api_key(req: CreateApiKeyRequest) -> CreatedTeamAPIKey
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "E2b.CreateApiKey", method: "ApiKeys/CreateApiKey", system: "e2b-api", attributes: [("url.template", .Str("/api-keys"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], ["key"], []) }
     match move distilled.execute(op, to, call, { f => e2b.api_match(f) }, { res, mode => distilled.json_body<CreatedTeamAPIKey>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail e2b.api_error(found.id, failure)
@@ -36,6 +37,7 @@ pub fn delete_api_key(req: DeleteApiKeyRequest) -> ()
     distilled.push_label(mut target, "apiKeyID", req.api_key_id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "E2b.DeleteApiKey", method: "ApiKeys/DeleteApiKey", system: "e2b-api", attributes: [("url.template", .Str("/api-keys/{apiKeyID}")), ("e2b.api_key_id", .Str(req.api_key_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("apiKeyID", distilled.to_value(req.api_key_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => e2b.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail e2b.api_error(found.id, failure)
@@ -50,6 +52,7 @@ pub fn list_api_keys(req: ListApiKeysRequest) -> Vec<TeamAPIKey>
     let target: str = "/api-keys"
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "E2b.ListApiKeys", method: "ApiKeys/ListApiKeys", system: "e2b-api", attributes: [("url.template", .Str("/api-keys"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => e2b.api_match(f) }, { res, mode => distilled.json_body<Vec<TeamAPIKey>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail e2b.api_error(found.id, failure)
@@ -71,6 +74,7 @@ pub fn update_api_key(req: UpdateApiKeyRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "E2b.UpdateApiKey", method: "ApiKeys/UpdateApiKey", system: "e2b-api", attributes: [("url.template", .Str("/api-keys/{apiKeyID}")), ("e2b.api_key_id", .Str(req.api_key_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("apiKeyID", distilled.to_value(req.api_key_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => e2b.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail e2b.api_error(found.id, failure)

@@ -42,6 +42,7 @@ pub fn create_hyperdrive(req: CreateHyperdriveRequest) -> CreateHyperdriveRespon
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Cloudflare.CreateHyperdrive", method: "Hyperdrive/CreateHyperdrive", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/hyperdrive/configs")), ("cloudflare.account_id", .Str(req.account_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id))], ["access_client_secret", "password"], [], []) }
     match move distilled.execute(op, to, call, { f => create_hyperdrive_match(f) }, { res, mode => distilled.json_body<CreateHyperdriveResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -76,6 +77,7 @@ pub fn delete_hyperdrive(req: DeleteHyperdriveRequest) -> Option<std.json.Value>
     distilled.push_label(mut target, "hyperdrive_id", req.hyperdrive_id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Cloudflare.DeleteHyperdrive", method: "Hyperdrive/DeleteHyperdrive", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/hyperdrive/configs/{hyperdrive_id}")), ("cloudflare.account_id", .Str(req.account_id.clone())), ("cloudflare.hyperdrive_id", .Str(req.hyperdrive_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("hyperdrive_id", distilled.to_value(req.hyperdrive_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_hyperdrive_match(f) }, { res, mode => distilled.json_body<Option<std.json.Value>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -126,6 +128,7 @@ pub fn edit_hyperdrive(req: EditHyperdriveRequest) -> EditHyperdriveResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Cloudflare.EditHyperdrive", method: "Hyperdrive/EditHyperdrive", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/hyperdrive/configs/{hyperdrive_id}")), ("cloudflare.account_id", .Str(req.account_id.clone())), ("cloudflare.hyperdrive_id", .Str(req.hyperdrive_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("hyperdrive_id", distilled.to_value(req.hyperdrive_id))], ["access_client_secret", "password"], [], []) }
     match move distilled.execute(op, to, call, { f => edit_hyperdrive_match(f) }, { res, mode => distilled.json_body<EditHyperdriveResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -158,6 +161,7 @@ pub fn get_hyperdrive(req: GetHyperdriveRequest) -> GetHyperdriveResponse
     distilled.push_label(mut target, "hyperdrive_id", req.hyperdrive_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudflare.GetHyperdrive", method: "Hyperdrive/GetHyperdrive", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/hyperdrive/configs/{hyperdrive_id}")), ("cloudflare.account_id", .Str(req.account_id.clone())), ("cloudflare.hyperdrive_id", .Str(req.hyperdrive_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("hyperdrive_id", distilled.to_value(req.hyperdrive_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_hyperdrive_match(f) }, { res, mode => distilled.json_body<GetHyperdriveResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -195,6 +199,7 @@ priv fn list_hyperdrive_linked(req: ListHyperdriveRequest) -> (Option<Vec<Hyperd
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudflare.ListHyperdrive", method: "Hyperdrive/ListHyperdrive", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/hyperdrive/configs")), ("cloudflare.account_id", .Str(req.account_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("page", distilled.told(req.page)), ("per_page", distilled.told(req.per_page))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_hyperdrive_match(f) }, { res, mode => list_hyperdrive_link(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -286,6 +291,7 @@ pub fn replace_hyperdrive(req: ReplaceHyperdriveRequest) -> ReplaceHyperdriveRes
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Cloudflare.ReplaceHyperdrive", method: "Hyperdrive/ReplaceHyperdrive", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/hyperdrive/configs/{hyperdrive_id}")), ("cloudflare.account_id", .Str(req.account_id.clone())), ("cloudflare.hyperdrive_id", .Str(req.hyperdrive_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("hyperdrive_id", distilled.to_value(req.hyperdrive_id))], ["access_client_secret", "password"], [], []) }
     match move distilled.execute(op, to, call, { f => replace_hyperdrive_match(f) }, { res, mode => distilled.json_body<ReplaceHyperdriveResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -313,6 +319,7 @@ pub fn restart_hyperdrive(req: RestartHyperdriveRequest) -> RestartHyperdriveRes
     target.push("/restart")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Cloudflare.RestartHyperdrive", method: "Hyperdrive/RestartHyperdrive", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/hyperdrive/configs/{hyperdrive_id}/restart")), ("cloudflare.account_id", .Str(req.account_id.clone())), ("cloudflare.hyperdrive_id", .Str(req.hyperdrive_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("hyperdrive_id", distilled.to_value(req.hyperdrive_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<RestartHyperdriveResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)

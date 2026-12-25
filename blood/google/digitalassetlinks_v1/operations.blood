@@ -38,6 +38,7 @@ pub fn bulk_check_assetlinks(req: BulkCheckAssetlinksRequest) -> BulkCheckRespon
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Digitalassetlinks.BulkCheckAssetlinks", method: "digitalassetlinks/BulkCheckAssetlinks", system: "gcp-api", attributes: [("gcp.client.service", .Str("digitalassetlinks")), ("url.template", .Str("v1/assetlinks:bulkCheck"))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields))], [], [], []) }
     match move distilled.execute(op, to, call, { f => bulk_check_assetlinks_match(f) }, { res, mode => distilled.json_body<BulkCheckResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -104,6 +105,7 @@ pub fn check_assetlinks(req: CheckAssetlinksRequest) -> CheckResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Digitalassetlinks.CheckAssetlinks", method: "digitalassetlinks/CheckAssetlinks", system: "gcp-api", attributes: [("gcp.client.service", .Str("digitalassetlinks")), ("url.template", .Str("v1/assetlinks:check"))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("returnRelationExtensions", distilled.told(req.return_relation_extensions)), ("target.androidApp.certificate.sha256Fingerprint", distilled.told(req.target_android_app_certificate_sha256_fingerprint)), ("source.web.site", distilled.told(req.source_web_site)), ("source.androidApp.certificate.sha256Fingerprint", distilled.told(req.source_android_app_certificate_sha256_fingerprint)), ("target.androidApp.packageName", distilled.told(req.target_android_app_package_name)), ("source.androidApp.packageName", distilled.told(req.source_android_app_package_name)), ("relation", distilled.told(req.relation)), ("target.web.site", distilled.told(req.target_web_site))], [], [], []) }
     match move distilled.execute(op, to, call, { f => check_assetlinks_match(f) }, { res, mode => distilled.json_body<CheckResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -156,6 +158,7 @@ pub fn list_statements(req: ListStatementsRequest) -> ListResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Digitalassetlinks.ListStatements", method: "digitalassetlinks/ListStatements", system: "gcp-api", attributes: [("gcp.client.service", .Str("digitalassetlinks")), ("url.template", .Str("v1/statements:list"))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("source.androidApp.packageName", distilled.told(req.source_android_app_package_name)), ("source.androidApp.certificate.sha256Fingerprint", distilled.told(req.source_android_app_certificate_sha256_fingerprint)), ("returnRelationExtensions", distilled.told(req.return_relation_extensions)), ("source.web.site", distilled.told(req.source_web_site)), ("relation", distilled.told(req.relation))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_statements_match(f) }, { res, mode => distilled.json_body<ListResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

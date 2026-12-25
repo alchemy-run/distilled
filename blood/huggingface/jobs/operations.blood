@@ -19,6 +19,7 @@ pub fn cancel_job(req: CancelJobRequest) -> CancelJobResponse
     target.push("/cancel")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "HuggingFace.CancelJob", method: "Jobs/CancelJob", system: "huggingface-api", attributes: [("url.template", .Str("/api/jobs/{namespace}/{jobId}/cancel")), ("huggingface.namespace", .Str(req.r#namespace.clone())), ("huggingface.job_id", .Str(req.job_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("namespace", distilled.to_value(req.r#namespace)), ("jobId", distilled.to_value(req.job_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => huggingface.api_match(f) }, { res, mode => distilled.json_body<CancelJobResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail huggingface.api_error(found.id, failure)
@@ -40,6 +41,7 @@ pub fn check_job_access(req: CheckJobAccessRequest) -> CheckJobAccessResponse
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/api/jobs/{namespace}/{jobId}/auth-check/{perms}")), ("huggingface.namespace", .Str(req.r#namespace.clone())), ("huggingface.job_id", .Str(req.job_id.clone()))]
     distilled.set_fact(mut facts, "huggingface.perms", .Str(req.perms.to_str()))
     let op = described(distilled.Operation { name: "HuggingFace.CheckJobAccess", method: "Jobs/CheckJobAccess", system: "huggingface-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("namespace", distilled.to_value(req.r#namespace)), ("jobId", distilled.to_value(req.job_id)), ("perms", distilled.to_value(req.perms))], [], [], []) }
     match move distilled.execute(op, to, call, { f => huggingface.api_match(f) }, { res, mode => distilled.json_body<CheckJobAccessResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail huggingface.api_error(found.id, failure)
@@ -59,6 +61,7 @@ pub fn check_namespace_access(req: CheckNamespaceAccessRequest) -> CheckNamespac
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/api/jobs/{namespace}/auth-check/{perms}")), ("huggingface.namespace", .Str(req.r#namespace.clone()))]
     distilled.set_fact(mut facts, "huggingface.perms", .Str(req.perms.to_str()))
     let op = described(distilled.Operation { name: "HuggingFace.CheckNamespaceAccess", method: "Jobs/CheckNamespaceAccess", system: "huggingface-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("namespace", distilled.to_value(req.r#namespace)), ("perms", distilled.to_value(req.perms))], [], [], []) }
     match move distilled.execute(op, to, call, { f => huggingface.api_match(f) }, { res, mode => distilled.json_body<CheckNamespaceAccessResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail huggingface.api_error(found.id, failure)
@@ -78,6 +81,7 @@ pub fn count_jobs(req: CountJobsRequest) -> CountJobsResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "HuggingFace.CountJobs", method: "Jobs/CountJobs", system: "huggingface-api", attributes: [("url.template", .Str("/api/jobs/{namespace}/count")), ("huggingface.namespace", .Str(req.r#namespace.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("namespace", distilled.to_value(req.r#namespace)), ("stage", distilled.told(req.stage))], [], [], []) }
     match move distilled.execute(op, to, call, { f => huggingface.api_match(f) }, { res, mode => distilled.json_body<CountJobsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail huggingface.api_error(found.id, failure)
@@ -102,6 +106,7 @@ pub fn create_scheduled_job(req: CreateScheduledJobRequest) -> CreateScheduledJo
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "HuggingFace.CreateScheduledJob", method: "Jobs/CreateScheduledJob", system: "huggingface-api", attributes: [("url.template", .Str("/api/scheduled-jobs/{namespace}")), ("huggingface.namespace", .Str(req.r#namespace.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("namespace", distilled.to_value(req.r#namespace))], [], [], []) }
     match move distilled.execute(op, to, call, { f => huggingface.api_match(f) }, { res, mode => distilled.json_body<CreateScheduledJobResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail huggingface.api_error(found.id, failure)
@@ -119,6 +124,7 @@ pub fn delete_scheduled_job(req: DeleteScheduledJobRequest) -> ()
     distilled.push_label(mut target, "jobId", req.job_id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "HuggingFace.DeleteScheduledJob", method: "Jobs/DeleteScheduledJob", system: "huggingface-api", attributes: [("url.template", .Str("/api/scheduled-jobs/{namespace}/{jobId}")), ("huggingface.namespace", .Str(req.r#namespace.clone())), ("huggingface.job_id", .Str(req.job_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("namespace", distilled.to_value(req.r#namespace)), ("jobId", distilled.to_value(req.job_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => huggingface.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail huggingface.api_error(found.id, failure)
@@ -137,6 +143,7 @@ pub fn duplicate_job(req: DuplicateJobRequest) -> DuplicateJobResponse
     target.push("/duplicate")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "HuggingFace.DuplicateJob", method: "Jobs/DuplicateJob", system: "huggingface-api", attributes: [("url.template", .Str("/api/jobs/{namespace}/{jobId}/duplicate")), ("huggingface.namespace", .Str(req.r#namespace.clone())), ("huggingface.job_id", .Str(req.job_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("namespace", distilled.to_value(req.r#namespace)), ("jobId", distilled.to_value(req.job_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => huggingface.api_match(f) }, { res, mode => distilled.json_body<DuplicateJobResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail huggingface.api_error(found.id, failure)
@@ -154,6 +161,7 @@ pub fn get_job(req: GetJobRequest) -> GetJobResponse
     distilled.push_label(mut target, "jobId", req.job_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "HuggingFace.GetJob", method: "Jobs/GetJob", system: "huggingface-api", attributes: [("url.template", .Str("/api/jobs/{namespace}/{jobId}")), ("huggingface.namespace", .Str(req.r#namespace.clone())), ("huggingface.job_id", .Str(req.job_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("namespace", distilled.to_value(req.r#namespace)), ("jobId", distilled.to_value(req.job_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => huggingface.api_match(f) }, { res, mode => distilled.json_body<GetJobResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail huggingface.api_error(found.id, failure)
@@ -171,6 +179,7 @@ pub fn get_job_hardware(req: GetJobHardwareRequest) -> Vec<GetJobHardwareRespons
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "HuggingFace.GetJobHardware", method: "Jobs/GetJobHardware", system: "huggingface-api", attributes: [("url.template", .Str("/api/jobs/hardware"))] })
+    if distilled.Telemetry.verbose() { op.tell([("arch", distilled.told(req.arch))], [], [], []) }
     match move distilled.execute(op, to, call, { f => huggingface.api_match(f) }, { res, mode => distilled.json_body<Vec<GetJobHardwareResponseBodyItem>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail huggingface.api_error(found.id, failure)
@@ -188,6 +197,7 @@ pub fn get_scheduled_job(req: GetScheduledJobRequest) -> GetScheduledJobResponse
     distilled.push_label(mut target, "jobId", req.job_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "HuggingFace.GetScheduledJob", method: "Jobs/GetScheduledJob", system: "huggingface-api", attributes: [("url.template", .Str("/api/scheduled-jobs/{namespace}/{jobId}")), ("huggingface.namespace", .Str(req.r#namespace.clone())), ("huggingface.job_id", .Str(req.job_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("namespace", distilled.to_value(req.r#namespace)), ("jobId", distilled.to_value(req.job_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => huggingface.api_match(f) }, { res, mode => distilled.json_body<GetScheduledJobResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail huggingface.api_error(found.id, failure)
@@ -212,6 +222,7 @@ pub fn list_jobs(req: ListJobsRequest) -> Vec<ListJobsResponseBodyItem>
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "HuggingFace.ListJobs", method: "Jobs/ListJobs", system: "huggingface-api", attributes: [("url.template", .Str("/api/jobs/{namespace}")), ("huggingface.namespace", .Str(req.r#namespace.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("namespace", distilled.to_value(req.r#namespace)), ("label", distilled.told(req.label)), ("stage", distilled.told(req.stage)), ("cursor", distilled.told(req.cursor))], [], [], []) }
     match move distilled.execute(op, to, call, { f => huggingface.api_match(f) }, { res, mode => distilled.json_body<Vec<ListJobsResponseBodyItem>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail huggingface.api_error(found.id, failure)
@@ -230,6 +241,7 @@ pub fn list_scheduled_jobs(req: ListScheduledJobsRequest) -> Vec<ListScheduledJo
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "HuggingFace.ListScheduledJobs", method: "Jobs/ListScheduledJobs", system: "huggingface-api", attributes: [("url.template", .Str("/api/scheduled-jobs/{namespace}")), ("huggingface.namespace", .Str(req.r#namespace.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("namespace", distilled.to_value(req.r#namespace)), ("label", distilled.told(req.label))], [], [], []) }
     match move distilled.execute(op, to, call, { f => huggingface.api_match(f) }, { res, mode => distilled.json_body<Vec<ListScheduledJobsResponseBodyItem>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail huggingface.api_error(found.id, failure)
@@ -248,6 +260,7 @@ pub fn resume_scheduled_job(req: ResumeScheduledJobRequest) -> ()
     target.push("/resume")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "HuggingFace.ResumeScheduledJob", method: "Jobs/ResumeScheduledJob", system: "huggingface-api", attributes: [("url.template", .Str("/api/scheduled-jobs/{namespace}/{jobId}/resume")), ("huggingface.namespace", .Str(req.r#namespace.clone())), ("huggingface.job_id", .Str(req.job_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("namespace", distilled.to_value(req.r#namespace)), ("jobId", distilled.to_value(req.job_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => huggingface.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail huggingface.api_error(found.id, failure)
@@ -272,6 +285,7 @@ pub fn run_job(req: RunJobRequest) -> RunJobResponse
     target.push("/run")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "HuggingFace.RunJob", method: "Jobs/RunJob", system: "huggingface-api", attributes: [("url.template", .Str("/api/scheduled-jobs/{namespace}/{jobId}/run")), ("huggingface.namespace", .Str(req.r#namespace.clone())), ("huggingface.job_id", .Str(req.job_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("namespace", distilled.to_value(req.r#namespace)), ("jobId", distilled.to_value(req.job_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => run_job_match(f) }, { res, mode => distilled.json_body<RunJobResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -295,6 +309,7 @@ pub fn start_job(req: StartJobRequest) -> StartJobResponse
     let content = if data.len() == 0 { http.ClientBody.Json { data: "{}" } } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "HuggingFace.StartJob", method: "Jobs/StartJob", system: "huggingface-api", attributes: [("url.template", .Str("/api/jobs/{namespace}")), ("huggingface.namespace", .Str(req.r#namespace.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("namespace", distilled.to_value(req.r#namespace))], [], [], []) }
     match move distilled.execute(op, to, call, { f => huggingface.api_match(f) }, { res, mode => distilled.json_body<StartJobResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail huggingface.api_error(found.id, failure)
@@ -313,6 +328,7 @@ pub fn stream_job_events(req: StreamJobEventsRequest) -> ()
     target.push("/events")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "HuggingFace.StreamJobEvents", method: "Jobs/StreamJobEvents", system: "huggingface-api", attributes: [("url.template", .Str("/api/jobs/{namespace}/{jobId}/events")), ("huggingface.namespace", .Str(req.r#namespace.clone())), ("huggingface.job_id", .Str(req.job_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("namespace", distilled.to_value(req.r#namespace)), ("jobId", distilled.to_value(req.job_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => huggingface.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail huggingface.api_error(found.id, failure)
@@ -334,6 +350,7 @@ pub fn stream_job_logs(req: StreamJobLogsRequest) -> ()
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "HuggingFace.StreamJobLogs", method: "Jobs/StreamJobLogs", system: "huggingface-api", attributes: [("url.template", .Str("/api/jobs/{namespace}/{jobId}/logs")), ("huggingface.namespace", .Str(req.r#namespace.clone())), ("huggingface.job_id", .Str(req.job_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("namespace", distilled.to_value(req.r#namespace)), ("jobId", distilled.to_value(req.job_id)), ("tail", distilled.told(req.tail))], [], [], []) }
     match move distilled.execute(op, to, call, { f => huggingface.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail huggingface.api_error(found.id, failure)
@@ -352,6 +369,7 @@ pub fn stream_job_metrics(req: StreamJobMetricsRequest) -> ()
     target.push("/metrics")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "HuggingFace.StreamJobMetrics", method: "Jobs/StreamJobMetrics", system: "huggingface-api", attributes: [("url.template", .Str("/api/jobs/{namespace}/{jobId}/metrics")), ("huggingface.namespace", .Str(req.r#namespace.clone())), ("huggingface.job_id", .Str(req.job_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("namespace", distilled.to_value(req.r#namespace)), ("jobId", distilled.to_value(req.job_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => huggingface.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail huggingface.api_error(found.id, failure)
@@ -370,6 +388,7 @@ pub fn suspend_scheduled_job(req: SuspendScheduledJobRequest) -> ()
     target.push("/suspend")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "HuggingFace.SuspendScheduledJob", method: "Jobs/SuspendScheduledJob", system: "huggingface-api", attributes: [("url.template", .Str("/api/scheduled-jobs/{namespace}/{jobId}/suspend")), ("huggingface.namespace", .Str(req.r#namespace.clone())), ("huggingface.job_id", .Str(req.job_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("namespace", distilled.to_value(req.r#namespace)), ("jobId", distilled.to_value(req.job_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => huggingface.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail huggingface.api_error(found.id, failure)
@@ -396,6 +415,7 @@ pub fn update_job_exposed_ports(req: UpdateJobExposedPortsRequest) -> UpdateJobE
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "HuggingFace.UpdateJobExposedPorts", method: "Jobs/UpdateJobExposedPorts", system: "huggingface-api", attributes: [("url.template", .Str("/api/jobs/{namespace}/{jobId}/expose")), ("huggingface.namespace", .Str(req.r#namespace.clone())), ("huggingface.job_id", .Str(req.job_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("namespace", distilled.to_value(req.r#namespace)), ("jobId", distilled.to_value(req.job_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => huggingface.api_match(f) }, { res, mode => distilled.json_body<UpdateJobExposedPortsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail huggingface.api_error(found.id, failure)
@@ -420,6 +440,7 @@ pub fn update_job_labels(req: UpdateJobLabelsRequest) -> UpdateJobLabelsResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "HuggingFace.UpdateJobLabels", method: "Jobs/UpdateJobLabels", system: "huggingface-api", attributes: [("url.template", .Str("/api/jobs/{namespace}/{jobId}/labels")), ("huggingface.namespace", .Str(req.r#namespace.clone())), ("huggingface.job_id", .Str(req.job_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("namespace", distilled.to_value(req.r#namespace)), ("jobId", distilled.to_value(req.job_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => huggingface.api_match(f) }, { res, mode => distilled.json_body<UpdateJobLabelsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail huggingface.api_error(found.id, failure)
@@ -444,6 +465,7 @@ pub fn update_job_schedule(req: UpdateJobScheduleRequest) -> UpdateJobScheduleRe
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "HuggingFace.UpdateJobSchedule", method: "Jobs/UpdateJobSchedule", system: "huggingface-api", attributes: [("url.template", .Str("/api/scheduled-jobs/{namespace}/{jobId}/schedule")), ("huggingface.namespace", .Str(req.r#namespace.clone())), ("huggingface.job_id", .Str(req.job_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("namespace", distilled.to_value(req.r#namespace)), ("jobId", distilled.to_value(req.job_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => huggingface.api_match(f) }, { res, mode => distilled.json_body<UpdateJobScheduleResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail huggingface.api_error(found.id, failure)
@@ -468,6 +490,7 @@ pub fn update_scheduled_job_labels(req: UpdateScheduledJobLabelsRequest) -> Upda
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "HuggingFace.UpdateScheduledJobLabels", method: "Jobs/UpdateScheduledJobLabels", system: "huggingface-api", attributes: [("url.template", .Str("/api/scheduled-jobs/{namespace}/{jobId}/labels")), ("huggingface.namespace", .Str(req.r#namespace.clone())), ("huggingface.job_id", .Str(req.job_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("namespace", distilled.to_value(req.r#namespace)), ("jobId", distilled.to_value(req.job_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => huggingface.api_match(f) }, { res, mode => distilled.json_body<UpdateScheduledJobLabelsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail huggingface.api_error(found.id, failure)

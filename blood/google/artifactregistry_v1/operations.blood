@@ -36,6 +36,7 @@ pub fn batch_delete_projects_locations_repositories_packages_versions(req: Batch
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Artifactregistry.BatchDeleteProjectsLocationsRepositoriesPackagesVersions", method: "artifactregistry/BatchDeleteProjectsLocationsRepositoriesPackagesVersions", system: "gcp-api", attributes: [("gcp.client.service", .Str("artifactregistry")), ("url.template", .Str("v1/{+parent}/versions:batchDelete")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("parent", distilled.to_value(req.parent))], [], [], []) }
     match move distilled.execute(op, to, call, { f => batch_delete_projects_locations_repositories_packages_versions_match(f) }, { res, mode => distilled.json_body<Operation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -80,6 +81,7 @@ pub fn cancel_projects_locations_operations(req: CancelProjectsLocationsOperatio
     let content = if data.len() == 0 { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Artifactregistry.CancelProjectsLocationsOperations", method: "artifactregistry/CancelProjectsLocationsOperations", system: "gcp-api", attributes: [("gcp.client.service", .Str("artifactregistry")), ("url.template", .Str("v1/{+name}:cancel")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cancel_projects_locations_operations_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -121,6 +123,7 @@ pub fn check_prewarmed_artifact_projects_locations_repositories(req: CheckPrewar
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Artifactregistry.CheckPrewarmedArtifactProjectsLocationsRepositories", method: "artifactregistry/CheckPrewarmedArtifactProjectsLocationsRepositories", system: "gcp-api", attributes: [("gcp.client.service", .Str("artifactregistry")), ("url.template", .Str("v1/{+repository}:checkPrewarmedArtifact")), ("gcp.repository", .Str(req.repository.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("repository", distilled.to_value(req.repository))], [], [], []) }
     match move distilled.execute(op, to, call, { f => check_prewarmed_artifact_projects_locations_repositories_match(f) }, { res, mode => distilled.json_body<CheckPrewarmedArtifactResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -185,6 +188,7 @@ pub fn create_projects_locations_repositories(req: CreateProjectsLocationsReposi
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Artifactregistry.CreateProjectsLocationsRepositories", method: "artifactregistry/CreateProjectsLocationsRepositories", system: "gcp-api", attributes: [("gcp.client.service", .Str("artifactregistry")), ("url.template", .Str("v1/{+parent}/repositories")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("parent", distilled.to_value(req.parent)), ("repositoryId", distilled.told(req.repository_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_projects_locations_repositories_match(f) }, { res, mode => distilled.json_body<Operation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -236,6 +240,7 @@ pub fn create_projects_locations_repositories_attachments(req: CreateProjectsLoc
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Artifactregistry.CreateProjectsLocationsRepositoriesAttachments", method: "artifactregistry/CreateProjectsLocationsRepositoriesAttachments", system: "gcp-api", attributes: [("gcp.client.service", .Str("artifactregistry")), ("url.template", .Str("v1/{+parent}/attachments")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("parent", distilled.to_value(req.parent)), ("attachmentId", distilled.told(req.attachment_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_projects_locations_repositories_attachments_match(f) }, { res, mode => distilled.json_body<Operation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -279,6 +284,7 @@ pub fn create_projects_locations_repositories_packages_tags(req: CreateProjectsL
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Artifactregistry.CreateProjectsLocationsRepositoriesPackagesTags", method: "artifactregistry/CreateProjectsLocationsRepositoriesPackagesTags", system: "gcp-api", attributes: [("gcp.client.service", .Str("artifactregistry")), ("url.template", .Str("v1/{+parent}/tags")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("parent", distilled.to_value(req.parent)), ("tagId", distilled.told(req.tag_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_projects_locations_repositories_packages_tags_match(f) }, { res, mode => distilled.json_body<Tag>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -325,6 +331,7 @@ pub fn create_projects_locations_repositories_rules(req: CreateProjectsLocations
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Artifactregistry.CreateProjectsLocationsRepositoriesRules", method: "artifactregistry/CreateProjectsLocationsRepositoriesRules", system: "gcp-api", attributes: [("gcp.client.service", .Str("artifactregistry")), ("url.template", .Str("v1/{+parent}/rules")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("ruleId", distilled.told(req.rule_id)), ("parent", distilled.to_value(req.parent))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_projects_locations_repositories_rules_match(f) }, { res, mode => distilled.json_body<GoogleDevtoolsArtifactregistryV1Rule>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -359,6 +366,7 @@ pub fn delete_projects_locations_repositories(req: DeleteProjectsLocationsReposi
     }
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Artifactregistry.DeleteProjectsLocationsRepositories", method: "artifactregistry/DeleteProjectsLocationsRepositories", system: "gcp-api", attributes: [("gcp.client.service", .Str("artifactregistry")), ("url.template", .Str("v1/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_projects_locations_repositories_match(f) }, { res, mode => distilled.json_body<Operation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -392,6 +400,7 @@ pub fn delete_projects_locations_repositories_attachments(req: DeleteProjectsLoc
     }
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Artifactregistry.DeleteProjectsLocationsRepositoriesAttachments", method: "artifactregistry/DeleteProjectsLocationsRepositoriesAttachments", system: "gcp-api", attributes: [("gcp.client.service", .Str("artifactregistry")), ("url.template", .Str("v1/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_projects_locations_repositories_attachments_match(f) }, { res, mode => distilled.json_body<Operation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -425,6 +434,7 @@ pub fn delete_projects_locations_repositories_files(req: DeleteProjectsLocations
     }
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Artifactregistry.DeleteProjectsLocationsRepositoriesFiles", method: "artifactregistry/DeleteProjectsLocationsRepositoriesFiles", system: "gcp-api", attributes: [("gcp.client.service", .Str("artifactregistry")), ("url.template", .Str("v1/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_projects_locations_repositories_files_match(f) }, { res, mode => distilled.json_body<Operation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -458,6 +468,7 @@ pub fn delete_projects_locations_repositories_packages(req: DeleteProjectsLocati
     }
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Artifactregistry.DeleteProjectsLocationsRepositoriesPackages", method: "artifactregistry/DeleteProjectsLocationsRepositoriesPackages", system: "gcp-api", attributes: [("gcp.client.service", .Str("artifactregistry")), ("url.template", .Str("v1/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_projects_locations_repositories_packages_match(f) }, { res, mode => distilled.json_body<Operation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -490,6 +501,7 @@ pub fn delete_projects_locations_repositories_packages_tags(req: DeleteProjectsL
     }
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Artifactregistry.DeleteProjectsLocationsRepositoriesPackagesTags", method: "artifactregistry/DeleteProjectsLocationsRepositoriesPackagesTags", system: "gcp-api", attributes: [("gcp.client.service", .Str("artifactregistry")), ("url.template", .Str("v1/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_projects_locations_repositories_packages_tags_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -526,6 +538,7 @@ pub fn delete_projects_locations_repositories_packages_versions(req: DeleteProje
     }
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Artifactregistry.DeleteProjectsLocationsRepositoriesPackagesVersions", method: "artifactregistry/DeleteProjectsLocationsRepositoriesPackagesVersions", system: "gcp-api", attributes: [("gcp.client.service", .Str("artifactregistry")), ("url.template", .Str("v1/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name)), ("force", distilled.told(req.force))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_projects_locations_repositories_packages_versions_match(f) }, { res, mode => distilled.json_body<Operation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -558,6 +571,7 @@ pub fn delete_projects_locations_repositories_rules(req: DeleteProjectsLocations
     }
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Artifactregistry.DeleteProjectsLocationsRepositoriesRules", method: "artifactregistry/DeleteProjectsLocationsRepositoriesRules", system: "gcp-api", attributes: [("gcp.client.service", .Str("artifactregistry")), ("url.template", .Str("v1/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_projects_locations_repositories_rules_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -589,6 +603,7 @@ pub fn download_projects_locations_repositories_files(req: DownloadProjectsLocat
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Artifactregistry.DownloadProjectsLocationsRepositoriesFiles", method: "artifactregistry/DownloadProjectsLocationsRepositoriesFiles", system: "gcp-api", attributes: [("gcp.client.service", .Str("artifactregistry")), ("url.template", .Str("v1/{+name}:download")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => download_projects_locations_repositories_files_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -628,6 +643,7 @@ pub fn export_artifact_projects_locations_repositories(req: ExportArtifactProjec
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Artifactregistry.ExportArtifactProjectsLocationsRepositories", method: "artifactregistry/ExportArtifactProjectsLocationsRepositories", system: "gcp-api", attributes: [("gcp.client.service", .Str("artifactregistry")), ("url.template", .Str("v1/{+repository}:exportArtifact")), ("gcp.repository", .Str(req.repository.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("repository", distilled.to_value(req.repository))], [], [], []) }
     match move distilled.execute(op, to, call, { f => export_artifact_projects_locations_repositories_match(f) }, { res, mode => distilled.json_body<Operation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -662,6 +678,7 @@ pub fn get_iam_policy_projects_locations_repositories(req: GetIamPolicyProjectsL
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Artifactregistry.GetIamPolicyProjectsLocationsRepositories", method: "artifactregistry/GetIamPolicyProjectsLocationsRepositories", system: "gcp-api", attributes: [("gcp.client.service", .Str("artifactregistry")), ("url.template", .Str("v1/{+resource}:getIamPolicy")), ("gcp.resource", .Str(req.resource.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("options.requestedPolicyVersion", distilled.told(req.options_requested_policy_version)), ("resource", distilled.to_value(req.resource))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_iam_policy_projects_locations_repositories_match(f) }, { res, mode => distilled.json_body<Policy>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -690,6 +707,7 @@ pub fn get_project_config_projects_locations(req: GetProjectConfigProjectsLocati
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Artifactregistry.GetProjectConfigProjectsLocations", method: "artifactregistry/GetProjectConfigProjectsLocations", system: "gcp-api", attributes: [("gcp.client.service", .Str("artifactregistry")), ("url.template", .Str("v1/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_project_config_projects_locations_match(f) }, { res, mode => distilled.json_body<ProjectConfig>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -718,6 +736,7 @@ pub fn get_project_settings_projects(req: GetProjectSettingsProjectsRequest) -> 
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Artifactregistry.GetProjectSettingsProjects", method: "artifactregistry/GetProjectSettingsProjects", system: "gcp-api", attributes: [("gcp.client.service", .Str("artifactregistry")), ("url.template", .Str("v1/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_project_settings_projects_match(f) }, { res, mode => distilled.json_body<ProjectSettings>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -746,6 +765,7 @@ pub fn get_projects_locations(req: GetProjectsLocationsRequest) -> Location
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Artifactregistry.GetProjectsLocations", method: "artifactregistry/GetProjectsLocations", system: "gcp-api", attributes: [("gcp.client.service", .Str("artifactregistry")), ("url.template", .Str("v1/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_projects_locations_match(f) }, { res, mode => distilled.json_body<Location>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -775,6 +795,7 @@ pub fn get_projects_locations_operations(req: GetProjectsLocationsOperationsRequ
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Artifactregistry.GetProjectsLocationsOperations", method: "artifactregistry/GetProjectsLocationsOperations", system: "gcp-api", attributes: [("gcp.client.service", .Str("artifactregistry")), ("url.template", .Str("v1/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_projects_locations_operations_match(f) }, { res, mode => distilled.json_body<Operation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -803,6 +824,7 @@ pub fn get_projects_locations_repositories(req: GetProjectsLocationsRepositories
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Artifactregistry.GetProjectsLocationsRepositories", method: "artifactregistry/GetProjectsLocationsRepositories", system: "gcp-api", attributes: [("gcp.client.service", .Str("artifactregistry")), ("url.template", .Str("v1/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_projects_locations_repositories_match(f) }, { res, mode => distilled.json_body<Repository>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -831,6 +853,7 @@ pub fn get_projects_locations_repositories_attachments(req: GetProjectsLocations
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Artifactregistry.GetProjectsLocationsRepositoriesAttachments", method: "artifactregistry/GetProjectsLocationsRepositoriesAttachments", system: "gcp-api", attributes: [("gcp.client.service", .Str("artifactregistry")), ("url.template", .Str("v1/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_projects_locations_repositories_attachments_match(f) }, { res, mode => distilled.json_body<Attachment>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -859,6 +882,7 @@ pub fn get_projects_locations_repositories_docker_images(req: GetProjectsLocatio
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Artifactregistry.GetProjectsLocationsRepositoriesDockerImages", method: "artifactregistry/GetProjectsLocationsRepositoriesDockerImages", system: "gcp-api", attributes: [("gcp.client.service", .Str("artifactregistry")), ("url.template", .Str("v1/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_projects_locations_repositories_docker_images_match(f) }, { res, mode => distilled.json_body<DockerImage>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -887,6 +911,7 @@ pub fn get_projects_locations_repositories_files(req: GetProjectsLocationsReposi
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Artifactregistry.GetProjectsLocationsRepositoriesFiles", method: "artifactregistry/GetProjectsLocationsRepositoriesFiles", system: "gcp-api", attributes: [("gcp.client.service", .Str("artifactregistry")), ("url.template", .Str("v1/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_projects_locations_repositories_files_match(f) }, { res, mode => distilled.json_body<GoogleDevtoolsArtifactregistryV1File>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -915,6 +940,7 @@ pub fn get_projects_locations_repositories_maven_artifacts(req: GetProjectsLocat
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Artifactregistry.GetProjectsLocationsRepositoriesMavenArtifacts", method: "artifactregistry/GetProjectsLocationsRepositoriesMavenArtifacts", system: "gcp-api", attributes: [("gcp.client.service", .Str("artifactregistry")), ("url.template", .Str("v1/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_projects_locations_repositories_maven_artifacts_match(f) }, { res, mode => distilled.json_body<MavenArtifact>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -943,6 +969,7 @@ pub fn get_projects_locations_repositories_npm_packages(req: GetProjectsLocation
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Artifactregistry.GetProjectsLocationsRepositoriesNpmPackages", method: "artifactregistry/GetProjectsLocationsRepositoriesNpmPackages", system: "gcp-api", attributes: [("gcp.client.service", .Str("artifactregistry")), ("url.template", .Str("v1/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_projects_locations_repositories_npm_packages_match(f) }, { res, mode => distilled.json_body<NpmPackage>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -971,6 +998,7 @@ pub fn get_projects_locations_repositories_packages(req: GetProjectsLocationsRep
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Artifactregistry.GetProjectsLocationsRepositoriesPackages", method: "artifactregistry/GetProjectsLocationsRepositoriesPackages", system: "gcp-api", attributes: [("gcp.client.service", .Str("artifactregistry")), ("url.template", .Str("v1/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_projects_locations_repositories_packages_match(f) }, { res, mode => distilled.json_body<Package>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -999,6 +1027,7 @@ pub fn get_projects_locations_repositories_packages_tags(req: GetProjectsLocatio
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Artifactregistry.GetProjectsLocationsRepositoriesPackagesTags", method: "artifactregistry/GetProjectsLocationsRepositoriesPackagesTags", system: "gcp-api", attributes: [("gcp.client.service", .Str("artifactregistry")), ("url.template", .Str("v1/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_projects_locations_repositories_packages_tags_match(f) }, { res, mode => distilled.json_body<Tag>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1030,6 +1059,7 @@ pub fn get_projects_locations_repositories_packages_versions(req: GetProjectsLoc
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Artifactregistry.GetProjectsLocationsRepositoriesPackagesVersions", method: "artifactregistry/GetProjectsLocationsRepositoriesPackagesVersions", system: "gcp-api", attributes: [("gcp.client.service", .Str("artifactregistry")), ("url.template", .Str("v1/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("view", distilled.told(req.r#view)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_projects_locations_repositories_packages_versions_match(f) }, { res, mode => distilled.json_body<Version>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1058,6 +1088,7 @@ pub fn get_projects_locations_repositories_python_packages(req: GetProjectsLocat
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Artifactregistry.GetProjectsLocationsRepositoriesPythonPackages", method: "artifactregistry/GetProjectsLocationsRepositoriesPythonPackages", system: "gcp-api", attributes: [("gcp.client.service", .Str("artifactregistry")), ("url.template", .Str("v1/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_projects_locations_repositories_python_packages_match(f) }, { res, mode => distilled.json_body<PythonPackage>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1086,6 +1117,7 @@ pub fn get_projects_locations_repositories_rules(req: GetProjectsLocationsReposi
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Artifactregistry.GetProjectsLocationsRepositoriesRules", method: "artifactregistry/GetProjectsLocationsRepositoriesRules", system: "gcp-api", attributes: [("gcp.client.service", .Str("artifactregistry")), ("url.template", .Str("v1/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_projects_locations_repositories_rules_match(f) }, { res, mode => distilled.json_body<GoogleDevtoolsArtifactregistryV1Rule>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1114,6 +1146,7 @@ pub fn get_vpcsc_config_projects_locations(req: GetVpcscConfigProjectsLocationsR
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Artifactregistry.GetVpcscConfigProjectsLocations", method: "artifactregistry/GetVpcscConfigProjectsLocations", system: "gcp-api", attributes: [("gcp.client.service", .Str("artifactregistry")), ("url.template", .Str("v1/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_vpcsc_config_projects_locations_match(f) }, { res, mode => distilled.json_body<VPCSCConfig>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1153,6 +1186,7 @@ pub fn import_projects_locations_repositories_apt_artifacts(req: ImportProjectsL
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Artifactregistry.ImportProjectsLocationsRepositoriesAptArtifacts", method: "artifactregistry/ImportProjectsLocationsRepositoriesAptArtifacts", system: "gcp-api", attributes: [("gcp.client.service", .Str("artifactregistry")), ("url.template", .Str("v1/{+parent}/aptArtifacts:import")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("parent", distilled.to_value(req.parent))], [], [], []) }
     match move distilled.execute(op, to, call, { f => import_projects_locations_repositories_apt_artifacts_match(f) }, { res, mode => distilled.json_body<Operation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1194,6 +1228,7 @@ pub fn import_projects_locations_repositories_googet_artifacts(req: ImportProjec
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Artifactregistry.ImportProjectsLocationsRepositoriesGoogetArtifacts", method: "artifactregistry/ImportProjectsLocationsRepositoriesGoogetArtifacts", system: "gcp-api", attributes: [("gcp.client.service", .Str("artifactregistry")), ("url.template", .Str("v1/{+parent}/googetArtifacts:import")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("parent", distilled.to_value(req.parent))], [], [], []) }
     match move distilled.execute(op, to, call, { f => import_projects_locations_repositories_googet_artifacts_match(f) }, { res, mode => distilled.json_body<Operation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1235,6 +1270,7 @@ pub fn import_projects_locations_repositories_yum_artifacts(req: ImportProjectsL
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Artifactregistry.ImportProjectsLocationsRepositoriesYumArtifacts", method: "artifactregistry/ImportProjectsLocationsRepositoriesYumArtifacts", system: "gcp-api", attributes: [("gcp.client.service", .Str("artifactregistry")), ("url.template", .Str("v1/{+parent}/yumArtifacts:import")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("parent", distilled.to_value(req.parent))], [], [], []) }
     match move distilled.execute(op, to, call, { f => import_projects_locations_repositories_yum_artifacts_match(f) }, { res, mode => distilled.json_body<Operation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1286,6 +1322,7 @@ pub fn list_projects_locations(req: ListProjectsLocationsRequest) -> ListLocatio
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Artifactregistry.ListProjectsLocations", method: "artifactregistry/ListProjectsLocations", system: "gcp-api", attributes: [("gcp.client.service", .Str("artifactregistry")), ("url.template", .Str("v1/{+name}/locations")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("pageToken", distilled.told(req.page_token)), ("pageSize", distilled.told(req.page_size)), ("extraLocationTypes", distilled.told(req.extra_location_types)), ("filter", distilled.told(req.filter)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_projects_locations_match(f) }, { res, mode => distilled.json_body<ListLocationsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1343,6 +1380,7 @@ pub fn list_projects_locations_repositories(req: ListProjectsLocationsRepositori
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Artifactregistry.ListProjectsLocationsRepositories", method: "artifactregistry/ListProjectsLocationsRepositories", system: "gcp-api", attributes: [("gcp.client.service", .Str("artifactregistry")), ("url.template", .Str("v1/{+parent}/repositories")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("pageSize", distilled.told(req.page_size)), ("pageToken", distilled.told(req.page_token)), ("orderBy", distilled.told(req.order_by)), ("parent", distilled.to_value(req.parent)), ("filter", distilled.told(req.filter))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_projects_locations_repositories_match(f) }, { res, mode => distilled.json_body<ListRepositoriesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1397,6 +1435,7 @@ pub fn list_projects_locations_repositories_attachments(req: ListProjectsLocatio
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Artifactregistry.ListProjectsLocationsRepositoriesAttachments", method: "artifactregistry/ListProjectsLocationsRepositoriesAttachments", system: "gcp-api", attributes: [("gcp.client.service", .Str("artifactregistry")), ("url.template", .Str("v1/{+parent}/attachments")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("pageSize", distilled.told(req.page_size)), ("filter", distilled.told(req.filter)), ("pageToken", distilled.told(req.page_token)), ("parent", distilled.to_value(req.parent))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_projects_locations_repositories_attachments_match(f) }, { res, mode => distilled.json_body<ListAttachmentsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1451,6 +1490,7 @@ pub fn list_projects_locations_repositories_docker_images(req: ListProjectsLocat
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Artifactregistry.ListProjectsLocationsRepositoriesDockerImages", method: "artifactregistry/ListProjectsLocationsRepositoriesDockerImages", system: "gcp-api", attributes: [("gcp.client.service", .Str("artifactregistry")), ("url.template", .Str("v1/{+parent}/dockerImages")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("parent", distilled.to_value(req.parent)), ("pageToken", distilled.told(req.page_token)), ("pageSize", distilled.told(req.page_size)), ("orderBy", distilled.told(req.order_by))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_projects_locations_repositories_docker_images_match(f) }, { res, mode => distilled.json_body<ListDockerImagesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1508,6 +1548,7 @@ pub fn list_projects_locations_repositories_files(req: ListProjectsLocationsRepo
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Artifactregistry.ListProjectsLocationsRepositoriesFiles", method: "artifactregistry/ListProjectsLocationsRepositoriesFiles", system: "gcp-api", attributes: [("gcp.client.service", .Str("artifactregistry")), ("url.template", .Str("v1/{+parent}/files")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("pageToken", distilled.told(req.page_token)), ("orderBy", distilled.told(req.order_by)), ("filter", distilled.told(req.filter)), ("parent", distilled.to_value(req.parent)), ("pageSize", distilled.told(req.page_size))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_projects_locations_repositories_files_match(f) }, { res, mode => distilled.json_body<ListFilesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1559,6 +1600,7 @@ pub fn list_projects_locations_repositories_maven_artifacts(req: ListProjectsLoc
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Artifactregistry.ListProjectsLocationsRepositoriesMavenArtifacts", method: "artifactregistry/ListProjectsLocationsRepositoriesMavenArtifacts", system: "gcp-api", attributes: [("gcp.client.service", .Str("artifactregistry")), ("url.template", .Str("v1/{+parent}/mavenArtifacts")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("pageToken", distilled.told(req.page_token)), ("parent", distilled.to_value(req.parent)), ("pageSize", distilled.told(req.page_size))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_projects_locations_repositories_maven_artifacts_match(f) }, { res, mode => distilled.json_body<ListMavenArtifactsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1610,6 +1652,7 @@ pub fn list_projects_locations_repositories_npm_packages(req: ListProjectsLocati
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Artifactregistry.ListProjectsLocationsRepositoriesNpmPackages", method: "artifactregistry/ListProjectsLocationsRepositoriesNpmPackages", system: "gcp-api", attributes: [("gcp.client.service", .Str("artifactregistry")), ("url.template", .Str("v1/{+parent}/npmPackages")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("parent", distilled.to_value(req.parent)), ("pageToken", distilled.told(req.page_token)), ("pageSize", distilled.told(req.page_size))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_projects_locations_repositories_npm_packages_match(f) }, { res, mode => distilled.json_body<ListNpmPackagesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1667,6 +1710,7 @@ pub fn list_projects_locations_repositories_packages(req: ListProjectsLocationsR
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Artifactregistry.ListProjectsLocationsRepositoriesPackages", method: "artifactregistry/ListProjectsLocationsRepositoriesPackages", system: "gcp-api", attributes: [("gcp.client.service", .Str("artifactregistry")), ("url.template", .Str("v1/{+parent}/packages")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("orderBy", distilled.told(req.order_by)), ("pageSize", distilled.told(req.page_size)), ("pageToken", distilled.told(req.page_token)), ("filter", distilled.told(req.filter)), ("parent", distilled.to_value(req.parent))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_projects_locations_repositories_packages_match(f) }, { res, mode => distilled.json_body<ListPackagesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1721,6 +1765,7 @@ pub fn list_projects_locations_repositories_packages_tags(req: ListProjectsLocat
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Artifactregistry.ListProjectsLocationsRepositoriesPackagesTags", method: "artifactregistry/ListProjectsLocationsRepositoriesPackagesTags", system: "gcp-api", attributes: [("gcp.client.service", .Str("artifactregistry")), ("url.template", .Str("v1/{+parent}/tags")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("pageSize", distilled.told(req.page_size)), ("pageToken", distilled.told(req.page_token)), ("parent", distilled.to_value(req.parent)), ("filter", distilled.told(req.filter))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_projects_locations_repositories_packages_tags_match(f) }, { res, mode => distilled.json_body<ListTagsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1781,6 +1826,7 @@ pub fn list_projects_locations_repositories_packages_versions(req: ListProjectsL
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Artifactregistry.ListProjectsLocationsRepositoriesPackagesVersions", method: "artifactregistry/ListProjectsLocationsRepositoriesPackagesVersions", system: "gcp-api", attributes: [("gcp.client.service", .Str("artifactregistry")), ("url.template", .Str("v1/{+parent}/versions")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("view", distilled.told(req.r#view)), ("filter", distilled.told(req.filter)), ("pageToken", distilled.told(req.page_token)), ("parent", distilled.to_value(req.parent)), ("pageSize", distilled.told(req.page_size)), ("orderBy", distilled.told(req.order_by))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_projects_locations_repositories_packages_versions_match(f) }, { res, mode => distilled.json_body<ListVersionsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1835,6 +1881,7 @@ pub fn list_projects_locations_repositories_prewarmed_artifacts(req: ListProject
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Artifactregistry.ListProjectsLocationsRepositoriesPrewarmedArtifacts", method: "artifactregistry/ListProjectsLocationsRepositoriesPrewarmedArtifacts", system: "gcp-api", attributes: [("gcp.client.service", .Str("artifactregistry")), ("url.template", .Str("v1/{+parent}/prewarmedArtifacts")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("filter", distilled.told(req.filter)), ("pageToken", distilled.told(req.page_token)), ("parent", distilled.to_value(req.parent)), ("pageSize", distilled.told(req.page_size))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_projects_locations_repositories_prewarmed_artifacts_match(f) }, { res, mode => distilled.json_body<ListPrewarmedArtifactsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1886,6 +1933,7 @@ pub fn list_projects_locations_repositories_python_packages(req: ListProjectsLoc
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Artifactregistry.ListProjectsLocationsRepositoriesPythonPackages", method: "artifactregistry/ListProjectsLocationsRepositoriesPythonPackages", system: "gcp-api", attributes: [("gcp.client.service", .Str("artifactregistry")), ("url.template", .Str("v1/{+parent}/pythonPackages")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("pageSize", distilled.told(req.page_size)), ("parent", distilled.to_value(req.parent)), ("pageToken", distilled.told(req.page_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_projects_locations_repositories_python_packages_match(f) }, { res, mode => distilled.json_body<ListPythonPackagesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1937,6 +1985,7 @@ pub fn list_projects_locations_repositories_rules(req: ListProjectsLocationsRepo
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Artifactregistry.ListProjectsLocationsRepositoriesRules", method: "artifactregistry/ListProjectsLocationsRepositoriesRules", system: "gcp-api", attributes: [("gcp.client.service", .Str("artifactregistry")), ("url.template", .Str("v1/{+parent}/rules")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("pageSize", distilled.told(req.page_size)), ("pageToken", distilled.told(req.page_token)), ("parent", distilled.to_value(req.parent))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_projects_locations_repositories_rules_match(f) }, { res, mode => distilled.json_body<ListRulesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2012,6 +2061,7 @@ pub fn patch_projects_locations_repositories(req: PatchProjectsLocationsReposito
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Artifactregistry.PatchProjectsLocationsRepositories", method: "artifactregistry/PatchProjectsLocationsRepositories", system: "gcp-api", attributes: [("gcp.client.service", .Str("artifactregistry")), ("url.template", .Str("v1/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name)), ("updateMask", distilled.told(req.update_mask))], [], [], []) }
     match move distilled.execute(op, to, call, { f => patch_projects_locations_repositories_match(f) }, { res, mode => distilled.json_body<Repository>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2059,6 +2109,7 @@ pub fn patch_projects_locations_repositories_files(req: PatchProjectsLocationsRe
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Artifactregistry.PatchProjectsLocationsRepositoriesFiles", method: "artifactregistry/PatchProjectsLocationsRepositoriesFiles", system: "gcp-api", attributes: [("gcp.client.service", .Str("artifactregistry")), ("url.template", .Str("v1/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name)), ("updateMask", distilled.told(req.update_mask))], [], [], []) }
     match move distilled.execute(op, to, call, { f => patch_projects_locations_repositories_files_match(f) }, { res, mode => distilled.json_body<GoogleDevtoolsArtifactregistryV1File>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2103,6 +2154,7 @@ pub fn patch_projects_locations_repositories_packages(req: PatchProjectsLocation
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Artifactregistry.PatchProjectsLocationsRepositoriesPackages", method: "artifactregistry/PatchProjectsLocationsRepositoriesPackages", system: "gcp-api", attributes: [("gcp.client.service", .Str("artifactregistry")), ("url.template", .Str("v1/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("updateMask", distilled.told(req.update_mask)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => patch_projects_locations_repositories_packages_match(f) }, { res, mode => distilled.json_body<Package>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2144,6 +2196,7 @@ pub fn patch_projects_locations_repositories_packages_tags(req: PatchProjectsLoc
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Artifactregistry.PatchProjectsLocationsRepositoriesPackagesTags", method: "artifactregistry/PatchProjectsLocationsRepositoriesPackagesTags", system: "gcp-api", attributes: [("gcp.client.service", .Str("artifactregistry")), ("url.template", .Str("v1/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name)), ("updateMask", distilled.told(req.update_mask))], [], [], []) }
     match move distilled.execute(op, to, call, { f => patch_projects_locations_repositories_packages_tags_match(f) }, { res, mode => distilled.json_body<Tag>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2191,6 +2244,7 @@ pub fn patch_projects_locations_repositories_packages_versions(req: PatchProject
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Artifactregistry.PatchProjectsLocationsRepositoriesPackagesVersions", method: "artifactregistry/PatchProjectsLocationsRepositoriesPackagesVersions", system: "gcp-api", attributes: [("gcp.client.service", .Str("artifactregistry")), ("url.template", .Str("v1/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name)), ("updateMask", distilled.told(req.update_mask))], [], [], []) }
     match move distilled.execute(op, to, call, { f => patch_projects_locations_repositories_packages_versions_match(f) }, { res, mode => distilled.json_body<Version>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2235,6 +2289,7 @@ pub fn patch_projects_locations_repositories_rules(req: PatchProjectsLocationsRe
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Artifactregistry.PatchProjectsLocationsRepositoriesRules", method: "artifactregistry/PatchProjectsLocationsRepositoriesRules", system: "gcp-api", attributes: [("gcp.client.service", .Str("artifactregistry")), ("url.template", .Str("v1/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("updateMask", distilled.told(req.update_mask)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => patch_projects_locations_repositories_rules_match(f) }, { res, mode => distilled.json_body<GoogleDevtoolsArtifactregistryV1Rule>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2279,6 +2334,7 @@ pub fn prewarm_artifact_projects_locations_repositories(req: PrewarmArtifactProj
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Artifactregistry.PrewarmArtifactProjectsLocationsRepositories", method: "artifactregistry/PrewarmArtifactProjectsLocationsRepositories", system: "gcp-api", attributes: [("gcp.client.service", .Str("artifactregistry")), ("url.template", .Str("v1/{+repository}:prewarmArtifact")), ("gcp.repository", .Str(req.repository.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("repository", distilled.to_value(req.repository))], [], [], []) }
     match move distilled.execute(op, to, call, { f => prewarm_artifact_projects_locations_repositories_match(f) }, { res, mode => distilled.json_body<Operation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2320,6 +2376,7 @@ pub fn remove_prewarmed_artifact_projects_locations_repositories(req: RemovePrew
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Artifactregistry.RemovePrewarmedArtifactProjectsLocationsRepositories", method: "artifactregistry/RemovePrewarmedArtifactProjectsLocationsRepositories", system: "gcp-api", attributes: [("gcp.client.service", .Str("artifactregistry")), ("url.template", .Str("v1/{+repository}:removePrewarmedArtifact")), ("gcp.repository", .Str(req.repository.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("repository", distilled.to_value(req.repository))], [], [], []) }
     match move distilled.execute(op, to, call, { f => remove_prewarmed_artifact_projects_locations_repositories_match(f) }, { res, mode => distilled.json_body<RemovePrewarmedArtifactResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2359,6 +2416,7 @@ pub fn set_iam_policy_projects_locations_repositories(req: SetIamPolicyProjectsL
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Artifactregistry.SetIamPolicyProjectsLocationsRepositories", method: "artifactregistry/SetIamPolicyProjectsLocationsRepositories", system: "gcp-api", attributes: [("gcp.client.service", .Str("artifactregistry")), ("url.template", .Str("v1/{+resource}:setIamPolicy")), ("gcp.resource", .Str(req.resource.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("resource", distilled.to_value(req.resource))], [], [], []) }
     match move distilled.execute(op, to, call, { f => set_iam_policy_projects_locations_repositories_match(f) }, { res, mode => distilled.json_body<Policy>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2398,6 +2456,7 @@ pub fn test_iam_permissions_projects_locations_repositories(req: TestIamPermissi
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Artifactregistry.TestIamPermissionsProjectsLocationsRepositories", method: "artifactregistry/TestIamPermissionsProjectsLocationsRepositories", system: "gcp-api", attributes: [("gcp.client.service", .Str("artifactregistry")), ("url.template", .Str("v1/{+resource}:testIamPermissions")), ("gcp.resource", .Str(req.resource.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("resource", distilled.to_value(req.resource))], [], [], []) }
     match move distilled.execute(op, to, call, { f => test_iam_permissions_projects_locations_repositories_match(f) }, { res, mode => distilled.json_body<TestIamPermissionsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2439,6 +2498,7 @@ pub fn update_project_config_projects_locations(req: UpdateProjectConfigProjects
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Artifactregistry.UpdateProjectConfigProjectsLocations", method: "artifactregistry/UpdateProjectConfigProjectsLocations", system: "gcp-api", attributes: [("gcp.client.service", .Str("artifactregistry")), ("url.template", .Str("v1/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("updateMask", distilled.told(req.update_mask)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_project_config_projects_locations_match(f) }, { res, mode => distilled.json_body<ProjectConfig>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2481,6 +2541,7 @@ pub fn update_project_settings_projects(req: UpdateProjectSettingsProjectsReques
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Artifactregistry.UpdateProjectSettingsProjects", method: "artifactregistry/UpdateProjectSettingsProjects", system: "gcp-api", attributes: [("gcp.client.service", .Str("artifactregistry")), ("url.template", .Str("v1/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("updateMask", distilled.told(req.update_mask)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_project_settings_projects_match(f) }, { res, mode => distilled.json_body<ProjectSettings>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2522,6 +2583,7 @@ pub fn update_vpcsc_config_projects_locations(req: UpdateVpcscConfigProjectsLoca
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Artifactregistry.UpdateVpcscConfigProjectsLocations", method: "artifactregistry/UpdateVpcscConfigProjectsLocations", system: "gcp-api", attributes: [("gcp.client.service", .Str("artifactregistry")), ("url.template", .Str("v1/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("updateMask", distilled.told(req.update_mask)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_vpcsc_config_projects_locations_match(f) }, { res, mode => distilled.json_body<VPCSCConfig>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2568,6 +2630,7 @@ pub fn upload_projects_locations_repositories_apt_artifacts(req: UploadProjectsL
         call = distilled.media_call(mut to, call, media_target, distilled.Media { root: "https://artifactregistry.googleapis.com/", resumable: false, data: v.clone(), content_type: req.media_content_type.clone() })?
     }
     let op = described(distilled.Operation { name: "Artifactregistry.UploadProjectsLocationsRepositoriesAptArtifacts", method: "artifactregistry/UploadProjectsLocationsRepositoriesAptArtifacts", system: "gcp-api", attributes: [("gcp.client.service", .Str("artifactregistry")), ("url.template", .Str("v1/{+parent}/aptArtifacts:create")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("parent", distilled.to_value(req.parent))], [], [], []) }
     match move distilled.execute(op, to, call, { f => upload_projects_locations_repositories_apt_artifacts_match(f) }, { res, mode => distilled.json_body<UploadAptArtifactMediaResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2615,6 +2678,7 @@ pub fn upload_projects_locations_repositories_files(req: UploadProjectsLocations
         call = distilled.media_call(mut to, call, media_target, distilled.Media { root: "https://artifactregistry.googleapis.com/", resumable: true, data: v.clone(), content_type: req.media_content_type.clone() })?
     }
     let op = described(distilled.Operation { name: "Artifactregistry.UploadProjectsLocationsRepositoriesFiles", method: "artifactregistry/UploadProjectsLocationsRepositoriesFiles", system: "gcp-api", attributes: [("gcp.client.service", .Str("artifactregistry")), ("url.template", .Str("v1/{+parent}/files:upload")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("parent", distilled.to_value(req.parent))], [], [], []) }
     match move distilled.execute(op, to, call, { f => upload_projects_locations_repositories_files_match(f) }, { res, mode => distilled.json_body<UploadFileMediaResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2652,6 +2716,7 @@ pub fn upload_projects_locations_repositories_files_open(req: UploadProjectsLoca
     media_target.push("/files:upload")
     call = distilled.open_session_call(mut to, call, media_target, "https://artifactregistry.googleapis.com/", file)
     let op = described(distilled.Operation { name: "Artifactregistry.UploadProjectsLocationsRepositoriesFiles", method: "artifactregistry/UploadProjectsLocationsRepositoriesFiles", system: "gcp-api", attributes: [("gcp.client.service", .Str("artifactregistry")), ("url.template", .Str("v1/{+parent}/files:upload")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("parent", distilled.to_value(req.parent))], [], [], []) }
     match move distilled.execute(op, to, call, { f => upload_projects_locations_repositories_files_match(f) }, { res, _ => distilled.opened_session(res) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2719,6 +2784,7 @@ pub fn upload_projects_locations_repositories_generic_artifacts(req: UploadProje
         call = distilled.media_call(mut to, call, media_target, distilled.Media { root: "https://artifactregistry.googleapis.com/", resumable: true, data: v.clone(), content_type: req.media_content_type.clone() })?
     }
     let op = described(distilled.Operation { name: "Artifactregistry.UploadProjectsLocationsRepositoriesGenericArtifacts", method: "artifactregistry/UploadProjectsLocationsRepositoriesGenericArtifacts", system: "gcp-api", attributes: [("gcp.client.service", .Str("artifactregistry")), ("url.template", .Str("v1/{+parent}/genericArtifacts:create")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("parent", distilled.to_value(req.parent))], [], [], []) }
     match move distilled.execute(op, to, call, { f => upload_projects_locations_repositories_generic_artifacts_match(f) }, { res, mode => distilled.json_body<UploadGenericArtifactMediaResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2758,6 +2824,7 @@ pub fn upload_projects_locations_repositories_generic_artifacts_open(req: Upload
     media_target.push("/genericArtifacts:create")
     call = distilled.open_session_call(mut to, call, media_target, "https://artifactregistry.googleapis.com/", file)
     let op = described(distilled.Operation { name: "Artifactregistry.UploadProjectsLocationsRepositoriesGenericArtifacts", method: "artifactregistry/UploadProjectsLocationsRepositoriesGenericArtifacts", system: "gcp-api", attributes: [("gcp.client.service", .Str("artifactregistry")), ("url.template", .Str("v1/{+parent}/genericArtifacts:create")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("parent", distilled.to_value(req.parent))], [], [], []) }
     match move distilled.execute(op, to, call, { f => upload_projects_locations_repositories_generic_artifacts_match(f) }, { res, _ => distilled.opened_session(res) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2820,6 +2887,7 @@ pub fn upload_projects_locations_repositories_go_modules(req: UploadProjectsLoca
         call = distilled.media_call(mut to, call, media_target, distilled.Media { root: "https://artifactregistry.googleapis.com/", resumable: false, data: v.clone(), content_type: req.media_content_type.clone() })?
     }
     let op = described(distilled.Operation { name: "Artifactregistry.UploadProjectsLocationsRepositoriesGoModules", method: "artifactregistry/UploadProjectsLocationsRepositoriesGoModules", system: "gcp-api", attributes: [("gcp.client.service", .Str("artifactregistry")), ("url.template", .Str("v1/{+parent}/goModules:create")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("parent", distilled.to_value(req.parent))], [], [], []) }
     match move distilled.execute(op, to, call, { f => upload_projects_locations_repositories_go_modules_match(f) }, { res, mode => distilled.json_body<UploadGoModuleMediaResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2866,6 +2934,7 @@ pub fn upload_projects_locations_repositories_googet_artifacts(req: UploadProjec
         call = distilled.media_call(mut to, call, media_target, distilled.Media { root: "https://artifactregistry.googleapis.com/", resumable: false, data: v.clone(), content_type: req.media_content_type.clone() })?
     }
     let op = described(distilled.Operation { name: "Artifactregistry.UploadProjectsLocationsRepositoriesGoogetArtifacts", method: "artifactregistry/UploadProjectsLocationsRepositoriesGoogetArtifacts", system: "gcp-api", attributes: [("gcp.client.service", .Str("artifactregistry")), ("url.template", .Str("v1/{+parent}/googetArtifacts:create")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("parent", distilled.to_value(req.parent))], [], [], []) }
     match move distilled.execute(op, to, call, { f => upload_projects_locations_repositories_googet_artifacts_match(f) }, { res, mode => distilled.json_body<UploadGoogetArtifactMediaResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2914,6 +2983,7 @@ pub fn upload_projects_locations_repositories_kfp_artifacts(req: UploadProjectsL
         call = distilled.media_call(mut to, call, media_target, distilled.Media { root: "https://artifactregistry.googleapis.com/", resumable: false, data: v.clone(), content_type: req.media_content_type.clone() })?
     }
     let op = described(distilled.Operation { name: "Artifactregistry.UploadProjectsLocationsRepositoriesKfpArtifacts", method: "artifactregistry/UploadProjectsLocationsRepositoriesKfpArtifacts", system: "gcp-api", attributes: [("gcp.client.service", .Str("artifactregistry")), ("url.template", .Str("v1/{+parent}/kfpArtifacts:create")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("parent", distilled.to_value(req.parent))], [], [], []) }
     match move distilled.execute(op, to, call, { f => upload_projects_locations_repositories_kfp_artifacts_match(f) }, { res, mode => distilled.json_body<UploadKfpArtifactMediaResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2960,6 +3030,7 @@ pub fn upload_projects_locations_repositories_yum_artifacts(req: UploadProjectsL
         call = distilled.media_call(mut to, call, media_target, distilled.Media { root: "https://artifactregistry.googleapis.com/", resumable: false, data: v.clone(), content_type: req.media_content_type.clone() })?
     }
     let op = described(distilled.Operation { name: "Artifactregistry.UploadProjectsLocationsRepositoriesYumArtifacts", method: "artifactregistry/UploadProjectsLocationsRepositoriesYumArtifacts", system: "gcp-api", attributes: [("gcp.client.service", .Str("artifactregistry")), ("url.template", .Str("v1/{+parent}/yumArtifacts:create")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("parent", distilled.to_value(req.parent))], [], [], []) }
     match move distilled.execute(op, to, call, { f => upload_projects_locations_repositories_yum_artifacts_match(f) }, { res, mode => distilled.json_body<UploadYumArtifactMediaResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

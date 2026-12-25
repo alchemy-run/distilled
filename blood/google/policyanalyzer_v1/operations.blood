@@ -35,6 +35,7 @@ pub fn query_folders_locations_activity_types_activities(req: QueryFoldersLocati
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Policyanalyzer.QueryFoldersLocationsActivityTypesActivities", method: "policyanalyzer/QueryFoldersLocationsActivityTypesActivities", system: "gcp-api", attributes: [("gcp.client.service", .Str("policyanalyzer")), ("url.template", .Str("v1/{+parent}/activities:query")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("filter", distilled.told(req.filter)), ("pageSize", distilled.told(req.page_size)), ("pageToken", distilled.told(req.page_token)), ("parent", distilled.to_value(req.parent))], [], [], []) }
     match move distilled.execute(op, to, call, { f => query_folders_locations_activity_types_activities_match(f) }, { res, mode => distilled.json_body<GoogleCloudPolicyanalyzerV1QueryActivityResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -89,6 +90,7 @@ pub fn query_organizations_locations_activity_types_activities(req: QueryOrganiz
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Policyanalyzer.QueryOrganizationsLocationsActivityTypesActivities", method: "policyanalyzer/QueryOrganizationsLocationsActivityTypesActivities", system: "gcp-api", attributes: [("gcp.client.service", .Str("policyanalyzer")), ("url.template", .Str("v1/{+parent}/activities:query")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("parent", distilled.to_value(req.parent)), ("pageSize", distilled.told(req.page_size)), ("pageToken", distilled.told(req.page_token)), ("filter", distilled.told(req.filter))], [], [], []) }
     match move distilled.execute(op, to, call, { f => query_organizations_locations_activity_types_activities_match(f) }, { res, mode => distilled.json_body<GoogleCloudPolicyanalyzerV1QueryActivityResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -143,6 +145,7 @@ pub fn query_projects_locations_activity_types_activities(req: QueryProjectsLoca
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Policyanalyzer.QueryProjectsLocationsActivityTypesActivities", method: "policyanalyzer/QueryProjectsLocationsActivityTypesActivities", system: "gcp-api", attributes: [("gcp.client.service", .Str("policyanalyzer")), ("url.template", .Str("v1/{+parent}/activities:query")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("pageSize", distilled.told(req.page_size)), ("pageToken", distilled.told(req.page_token)), ("parent", distilled.to_value(req.parent)), ("filter", distilled.told(req.filter))], [], [], []) }
     match move distilled.execute(op, to, call, { f => query_projects_locations_activity_types_activities_match(f) }, { res, mode => distilled.json_body<GoogleCloudPolicyanalyzerV1QueryActivityResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

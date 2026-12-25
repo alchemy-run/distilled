@@ -29,6 +29,7 @@ pub fn get_customer_license(req: GetCustomerLicenseRequest) -> CustomerLicense
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Appsmarket.GetCustomerLicense", method: "appsmarket/GetCustomerLicense", system: "gcp-api", attributes: [("gcp.client.service", .Str("appsmarket")), ("url.template", .Str("appsmarket/v2/customerLicense/{applicationId}/{customerId}")), ("gcp.customer_id", .Str(req.customer_id.clone())), ("gcp.application_id", .Str(req.application_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("customerId", distilled.to_value(req.customer_id)), ("applicationId", distilled.to_value(req.application_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_customer_license_match(f) }, { res, mode => distilled.json_body<CustomerLicense>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -61,6 +62,7 @@ pub fn get_user_license(req: GetUserLicenseRequest) -> UserLicense
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Appsmarket.GetUserLicense", method: "appsmarket/GetUserLicense", system: "gcp-api", attributes: [("gcp.client.service", .Str("appsmarket")), ("url.template", .Str("appsmarket/v2/userLicense/{applicationId}/{userId}")), ("gcp.application_id", .Str(req.application_id.clone())), ("gcp.user_id", .Str(req.user_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("applicationId", distilled.to_value(req.application_id)), ("userId", distilled.to_value(req.user_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_user_license_match(f) }, { res, mode => distilled.json_body<UserLicense>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

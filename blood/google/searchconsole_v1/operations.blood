@@ -27,6 +27,7 @@ pub fn add_sites(req: AddSitesRequest) -> ()
     }
     let call = distilled.Call { method: http.Method.Put, target }
     let op = described(distilled.Operation { name: "Searchconsole.AddSites", method: "searchconsole/AddSites", system: "gcp-api", attributes: [("gcp.client.service", .Str("searchconsole")), ("url.template", .Str("webmasters/v3/sites/{siteUrl}")), ("gcp.site_url", .Str(req.site_url.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("siteUrl", distilled.to_value(req.site_url))], [], [], []) }
     match move distilled.execute(op, to, call, { f => add_sites_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -62,6 +63,7 @@ pub fn delete_sitemaps(req: DeleteSitemapsRequest) -> ()
     }
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Searchconsole.DeleteSitemaps", method: "searchconsole/DeleteSitemaps", system: "gcp-api", attributes: [("gcp.client.service", .Str("searchconsole")), ("url.template", .Str("webmasters/v3/sites/{siteUrl}/sitemaps/{feedpath}")), ("gcp.feedpath", .Str(req.feedpath.clone())), ("gcp.site_url", .Str(req.site_url.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("feedpath", distilled.to_value(req.feedpath)), ("siteUrl", distilled.to_value(req.site_url))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_sitemaps_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -94,6 +96,7 @@ pub fn delete_sites(req: DeleteSitesRequest) -> ()
     }
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Searchconsole.DeleteSites", method: "searchconsole/DeleteSites", system: "gcp-api", attributes: [("gcp.client.service", .Str("searchconsole")), ("url.template", .Str("webmasters/v3/sites/{siteUrl}")), ("gcp.site_url", .Str(req.site_url.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("siteUrl", distilled.to_value(req.site_url))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_sites_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -126,6 +129,7 @@ pub fn get_sitemaps(req: GetSitemapsRequest) -> WmxSitemap
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Searchconsole.GetSitemaps", method: "searchconsole/GetSitemaps", system: "gcp-api", attributes: [("gcp.client.service", .Str("searchconsole")), ("url.template", .Str("webmasters/v3/sites/{siteUrl}/sitemaps/{feedpath}")), ("gcp.feedpath", .Str(req.feedpath.clone())), ("gcp.site_url", .Str(req.site_url.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("feedpath", distilled.to_value(req.feedpath)), ("siteUrl", distilled.to_value(req.site_url))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_sitemaps_match(f) }, { res, mode => distilled.json_body<WmxSitemap>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -154,6 +158,7 @@ pub fn get_sites(req: GetSitesRequest) -> WmxSite
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Searchconsole.GetSites", method: "searchconsole/GetSites", system: "gcp-api", attributes: [("gcp.client.service", .Str("searchconsole")), ("url.template", .Str("webmasters/v3/sites/{siteUrl}")), ("gcp.site_url", .Str(req.site_url.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("siteUrl", distilled.to_value(req.site_url))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_sites_match(f) }, { res, mode => distilled.json_body<WmxSite>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -191,6 +196,7 @@ pub fn inspect_url_inspection_index(req: InspectUrlInspectionIndexRequest) -> In
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Searchconsole.InspectUrlInspectionIndex", method: "searchconsole/InspectUrlInspectionIndex", system: "gcp-api", attributes: [("gcp.client.service", .Str("searchconsole")), ("url.template", .Str("v1/urlInspection/index:inspect"))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields))], [], [], []) }
     match move distilled.execute(op, to, call, { f => inspect_url_inspection_index_match(f) }, { res, mode => distilled.json_body<InspectUrlIndexResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -226,6 +232,7 @@ pub fn list_sitemaps(req: ListSitemapsRequest) -> SitemapsListResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Searchconsole.ListSitemaps", method: "searchconsole/ListSitemaps", system: "gcp-api", attributes: [("gcp.client.service", .Str("searchconsole")), ("url.template", .Str("webmasters/v3/sites/{siteUrl}/sitemaps")), ("gcp.site_url", .Str(req.site_url.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("siteUrl", distilled.to_value(req.site_url)), ("sitemapIndex", distilled.told(req.sitemap_index))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_sitemaps_match(f) }, { res, mode => distilled.json_body<SitemapsListResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -253,6 +260,7 @@ pub fn list_sites(req: ListSitesRequest) -> SitesListResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Searchconsole.ListSites", method: "searchconsole/ListSites", system: "gcp-api", attributes: [("gcp.client.service", .Str("searchconsole")), ("url.template", .Str("webmasters/v3/sites"))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_sites_match(f) }, { res, mode => distilled.json_body<SitesListResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -304,6 +312,7 @@ pub fn query_searchanalytics(req: QuerySearchanalyticsRequest) -> SearchAnalytic
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Searchconsole.QuerySearchanalytics", method: "searchconsole/QuerySearchanalytics", system: "gcp-api", attributes: [("gcp.client.service", .Str("searchconsole")), ("url.template", .Str("webmasters/v3/sites/{siteUrl}/searchAnalytics/query")), ("gcp.site_url", .Str(req.site_url.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("siteUrl", distilled.to_value(req.site_url))], [], [], []) }
     match move distilled.execute(op, to, call, { f => query_searchanalytics_match(f) }, { res, mode => distilled.json_body<SearchAnalyticsQueryResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -342,6 +351,7 @@ pub fn run_url_testing_tools_mobile_friendly_test(req: RunUrlTestingToolsMobileF
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Searchconsole.RunUrlTestingToolsMobileFriendlyTest", method: "searchconsole/RunUrlTestingToolsMobileFriendlyTest", system: "gcp-api", attributes: [("gcp.client.service", .Str("searchconsole")), ("url.template", .Str("v1/urlTestingTools/mobileFriendlyTest:run"))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields))], [], [], []) }
     match move distilled.execute(op, to, call, { f => run_url_testing_tools_mobile_friendly_test_match(f) }, { res, mode => distilled.json_body<RunMobileFriendlyTestResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -376,6 +386,7 @@ pub fn submit_sitemaps(req: SubmitSitemapsRequest) -> ()
     }
     let call = distilled.Call { method: http.Method.Put, target }
     let op = described(distilled.Operation { name: "Searchconsole.SubmitSitemaps", method: "searchconsole/SubmitSitemaps", system: "gcp-api", attributes: [("gcp.client.service", .Str("searchconsole")), ("url.template", .Str("webmasters/v3/sites/{siteUrl}/sitemaps/{feedpath}")), ("gcp.feedpath", .Str(req.feedpath.clone())), ("gcp.site_url", .Str(req.site_url.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("feedpath", distilled.to_value(req.feedpath)), ("siteUrl", distilled.to_value(req.site_url))], [], [], []) }
     match move distilled.execute(op, to, call, { f => submit_sitemaps_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

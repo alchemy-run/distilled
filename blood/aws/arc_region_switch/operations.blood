@@ -39,6 +39,7 @@ pub fn approve_plan_execution_step(req: ApprovePlanExecutionStepRequest) -> ()
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ARCRegionswitch.ApprovePlanExecutionStep", method: "ARCRegionswitch/ApprovePlanExecutionStep", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => approve_plan_execution_step_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -77,6 +78,7 @@ pub fn cancel_plan_execution(req: CancelPlanExecutionRequest) -> ()
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ARCRegionswitch.CancelPlanExecution", method: "ARCRegionswitch/CancelPlanExecution", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => cancel_plan_execution_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -122,6 +124,7 @@ pub fn create_plan(req: CreatePlanRequest) -> CreatePlanResponse
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ARCRegionswitch.CreatePlan", method: "ARCRegionswitch/CreatePlan", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], ["payload"], ["payload"], []) }
     match move distilled.execute(op, to, call, { f => aws.api_match(f) }, { res, mode => distilled.json_body<CreatePlanResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail aws.api_error(found.id, failure)
@@ -154,6 +157,7 @@ pub fn delete_plan(req: DeletePlanRequest) -> ()
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ARCRegionswitch.DeletePlan", method: "ARCRegionswitch/DeletePlan", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_plan_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -189,6 +193,7 @@ pub fn get_plan(req: GetPlanRequest) -> GetPlanResponse
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ARCRegionswitch.GetPlan", method: "ARCRegionswitch/GetPlan", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], ["payload"], []) }
     match move distilled.execute(op, to, call, { f => get_plan_match(f) }, { res, mode => distilled.json_body<GetPlanResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -224,6 +229,7 @@ pub fn get_plan_evaluation_status(req: GetPlanEvaluationStatusRequest) -> GetPla
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ARCRegionswitch.GetPlanEvaluationStatus", method: "ARCRegionswitch/GetPlanEvaluationStatus", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_plan_evaluation_status_match(f) }, { res, mode => distilled.json_body<GetPlanEvaluationStatusResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -295,6 +301,7 @@ pub fn get_plan_execution(req: GetPlanExecutionRequest) -> GetPlanExecutionRespo
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ARCRegionswitch.GetPlanExecution", method: "ARCRegionswitch/GetPlanExecution", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], ["payload"], []) }
     match move distilled.execute(op, to, call, { f => get_plan_execution_match(f) }, { res, mode => distilled.json_body<GetPlanExecutionResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -363,6 +370,7 @@ pub fn get_plan_in_region(req: GetPlanInRegionRequest) -> GetPlanInRegionRespons
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ARCRegionswitch.GetPlanInRegion", method: "ARCRegionswitch/GetPlanInRegion", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], ["payload"], []) }
     match move distilled.execute(op, to, call, { f => get_plan_in_region_match(f) }, { res, mode => distilled.json_body<GetPlanInRegionResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -401,6 +409,7 @@ pub fn list_plan_execution_events(req: ListPlanExecutionEventsRequest) -> ListPl
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ARCRegionswitch.ListPlanExecutionEvents", method: "ARCRegionswitch/ListPlanExecutionEvents", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_plan_execution_events_match(f) }, { res, mode => distilled.json_body<ListPlanExecutionEventsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -472,6 +481,7 @@ pub fn list_plan_executions(req: ListPlanExecutionsRequest) -> ListPlanExecution
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ARCRegionswitch.ListPlanExecutions", method: "ARCRegionswitch/ListPlanExecutions", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_plan_executions_match(f) }, { res, mode => distilled.json_body<ListPlanExecutionsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -536,6 +546,7 @@ pub fn list_plans(req: ListPlansRequest) -> ListPlansResponse
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ARCRegionswitch.ListPlans", method: "ARCRegionswitch/ListPlans", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => aws.api_match(f) }, { res, mode => distilled.json_body<ListPlansResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail aws.api_error(found.id, failure)
@@ -600,6 +611,7 @@ pub fn list_plans_in_region(req: ListPlansInRegionRequest) -> ListPlansInRegionR
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ARCRegionswitch.ListPlansInRegion", method: "ARCRegionswitch/ListPlansInRegion", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_plans_in_region_match(f) }, { res, mode => distilled.json_body<ListPlansInRegionResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -674,6 +686,7 @@ pub fn list_route53_health_checks(req: ListRoute53HealthChecksRequest) -> ListRo
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ARCRegionswitch.ListRoute53HealthChecks", method: "ARCRegionswitch/ListRoute53HealthChecks", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_route53_health_checks_match(f) }, { res, mode => distilled.json_body<ListRoute53HealthChecksResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -749,6 +762,7 @@ pub fn list_route53_health_checks_in_region(req: ListRoute53HealthChecksInRegion
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ARCRegionswitch.ListRoute53HealthChecksInRegion", method: "ARCRegionswitch/ListRoute53HealthChecksInRegion", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_route53_health_checks_in_region_match(f) }, { res, mode => distilled.json_body<ListRoute53HealthChecksInRegionResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -826,6 +840,7 @@ pub fn list_service_quota_warnings(req: ListServiceQuotaWarningsRequest) -> List
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ARCRegionswitch.ListServiceQuotaWarnings", method: "ARCRegionswitch/ListServiceQuotaWarnings", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_service_quota_warnings_match(f) }, { res, mode => distilled.json_body<ListServiceQuotaWarningsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -895,6 +910,7 @@ pub fn list_tags_for_resource(req: ListTagsForResourceRequest) -> ListTagsForRes
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ARCRegionswitch.ListTagsForResource", method: "ARCRegionswitch/ListTagsForResource", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_tags_for_resource_match(f) }, { res, mode => distilled.json_body<ListTagsForResourceResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -942,6 +958,7 @@ pub fn start_plan_execution(req: StartPlanExecutionRequest) -> StartPlanExecutio
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ARCRegionswitch.StartPlanExecution", method: "ARCRegionswitch/StartPlanExecution", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => start_plan_execution_match(f) }, { res, mode => distilled.json_body<StartPlanExecutionResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -982,6 +999,7 @@ pub fn tag_resource(req: TagResourceRequest) -> ()
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ARCRegionswitch.TagResource", method: "ARCRegionswitch/TagResource", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => tag_resource_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1018,6 +1036,7 @@ pub fn untag_resource(req: UntagResourceRequest) -> ()
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ARCRegionswitch.UntagResource", method: "ARCRegionswitch/UntagResource", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => untag_resource_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1062,6 +1081,7 @@ pub fn update_plan(req: UpdatePlanRequest) -> UpdatePlanResponse
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ARCRegionswitch.UpdatePlan", method: "ARCRegionswitch/UpdatePlan", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], ["payload"], ["payload"], []) }
     match move distilled.execute(op, to, call, { f => update_plan_match(f) }, { res, mode => distilled.json_body<UpdatePlanResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1100,6 +1120,7 @@ pub fn update_plan_execution(req: UpdatePlanExecutionRequest) -> ()
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ARCRegionswitch.UpdatePlanExecution", method: "ARCRegionswitch/UpdatePlanExecution", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_plan_execution_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1139,6 +1160,7 @@ pub fn update_plan_execution_step(req: UpdatePlanExecutionStepRequest) -> ()
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ARCRegionswitch.UpdatePlanExecutionStep", method: "ARCRegionswitch/UpdatePlanExecutionStep", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_plan_execution_step_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

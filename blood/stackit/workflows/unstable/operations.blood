@@ -33,6 +33,7 @@ pub fn create_dag_bundle(req: CreateDagBundleRequest) -> DagBundleResponseOutput
     let content = if data.len() == 0 { http.ClientBody.Json { data: "{}" } } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "STACKIT.CreateDagBundle", method: "Workflows/CreateDagBundle", system: "stackit-api", attributes: [("url.template", .Str("/v1alpha/projects/{projectId}/regions/{regionId}/instances/{instanceId}/dag-bundles")), ("stackit.project_id", .Str(req.project_id.clone())), ("stackit.region_id", .Str(req.region_id.clone())), ("stackit.instance_id", .Str(req.instance_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("projectId", distilled.to_value(req.project_id)), ("regionId", distilled.to_value(req.region_id)), ("instanceId", distilled.to_value(req.instance_id))], ["accessKeyId", "password", "secretAccessKey"], ["accessKeyId", "secretAccessKey"], []) }
     match move distilled.execute(op, to, call, { f => create_dag_bundle_match(f) }, { res, mode => distilled.json_body<DagBundleResponseOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -78,6 +79,7 @@ pub fn create_instance(req: CreateInstanceRequest) -> Instance
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "STACKIT.CreateInstance", method: "Workflows/CreateInstance", system: "stackit-api", attributes: [("url.template", .Str("/v1alpha/projects/{projectId}/regions/{regionId}/instances")), ("stackit.project_id", .Str(req.project_id.clone())), ("stackit.region_id", .Str(req.region_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("projectId", distilled.to_value(req.project_id)), ("regionId", distilled.to_value(req.region_id))], ["accessKeyId", "clientSecret", "password", "secretAccessKey"], ["accessKeyId", "clientSecret", "password", "secretAccessKey"], []) }
     match move distilled.execute(op, to, call, { f => create_instance_match(f) }, { res, mode => distilled.json_body<Instance>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -112,6 +114,7 @@ pub fn delete_dag_bundle(req: DeleteDagBundleRequest) -> ()
     distilled.push_label(mut target, "bundleName", req.bundle_name)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "STACKIT.DeleteDagBundle", method: "Workflows/DeleteDagBundle", system: "stackit-api", attributes: [("url.template", .Str("/v1alpha/projects/{projectId}/regions/{regionId}/instances/{instanceId}/dag-bundles/{bundleName}")), ("stackit.project_id", .Str(req.project_id.clone())), ("stackit.region_id", .Str(req.region_id.clone())), ("stackit.instance_id", .Str(req.instance_id.clone())), ("stackit.bundle_name", .Str(req.bundle_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("projectId", distilled.to_value(req.project_id)), ("regionId", distilled.to_value(req.region_id)), ("instanceId", distilled.to_value(req.instance_id)), ("bundleName", distilled.to_value(req.bundle_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_dag_bundle_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -145,6 +148,7 @@ pub fn delete_instance(req: DeleteInstanceRequest) -> ()
     distilled.push_label(mut target, "instanceId", req.instance_id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "STACKIT.DeleteInstance", method: "Workflows/DeleteInstance", system: "stackit-api", attributes: [("url.template", .Str("/v1alpha/projects/{projectId}/regions/{regionId}/instances/{instanceId}")), ("stackit.project_id", .Str(req.project_id.clone())), ("stackit.region_id", .Str(req.region_id.clone())), ("stackit.instance_id", .Str(req.instance_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("projectId", distilled.to_value(req.project_id)), ("regionId", distilled.to_value(req.region_id)), ("instanceId", distilled.to_value(req.instance_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_instance_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -178,6 +182,7 @@ pub fn get_dag_bundle(req: GetDagBundleRequest) -> DagBundleResponseOutput
     distilled.push_label(mut target, "bundleName", req.bundle_name)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "STACKIT.GetDagBundle", method: "Workflows/GetDagBundle", system: "stackit-api", attributes: [("url.template", .Str("/v1alpha/projects/{projectId}/regions/{regionId}/instances/{instanceId}/dag-bundles/{bundleName}")), ("stackit.project_id", .Str(req.project_id.clone())), ("stackit.region_id", .Str(req.region_id.clone())), ("stackit.instance_id", .Str(req.instance_id.clone())), ("stackit.bundle_name", .Str(req.bundle_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("projectId", distilled.to_value(req.project_id)), ("regionId", distilled.to_value(req.region_id)), ("instanceId", distilled.to_value(req.instance_id)), ("bundleName", distilled.to_value(req.bundle_name))], [], ["accessKeyId", "secretAccessKey"], []) }
     match move distilled.execute(op, to, call, { f => get_dag_bundle_match(f) }, { res, mode => distilled.json_body<DagBundleResponseOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -208,6 +213,7 @@ pub fn get_instance(req: GetInstanceRequest) -> Instance
     distilled.push_label(mut target, "instanceId", req.instance_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "STACKIT.GetInstance", method: "Workflows/GetInstance", system: "stackit-api", attributes: [("url.template", .Str("/v1alpha/projects/{projectId}/regions/{regionId}/instances/{instanceId}")), ("stackit.project_id", .Str(req.project_id.clone())), ("stackit.region_id", .Str(req.region_id.clone())), ("stackit.instance_id", .Str(req.instance_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("projectId", distilled.to_value(req.project_id)), ("regionId", distilled.to_value(req.region_id)), ("instanceId", distilled.to_value(req.instance_id))], [], ["accessKeyId", "clientSecret", "password", "secretAccessKey"], []) }
     match move distilled.execute(op, to, call, { f => get_instance_match(f) }, { res, mode => distilled.json_body<Instance>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -234,6 +240,7 @@ pub fn get_provider_options(req: GetProviderOptionsRequest) -> ProviderOptions
     target.push("/provider-options")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "STACKIT.GetProviderOptions", method: "Workflows/GetProviderOptions", system: "stackit-api", attributes: [("url.template", .Str("/v1alpha/regions/{regionId}/provider-options")), ("stackit.region_id", .Str(req.region_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("regionId", distilled.to_value(req.region_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_provider_options_match(f) }, { res, mode => distilled.json_body<ProviderOptions>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -264,6 +271,7 @@ pub fn list_dag_bundles(req: ListDagBundlesRequest) -> ListDagBundlesResponseOut
     target.push("/dag-bundles")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "STACKIT.ListDagBundles", method: "Workflows/ListDagBundles", system: "stackit-api", attributes: [("url.template", .Str("/v1alpha/projects/{projectId}/regions/{regionId}/instances/{instanceId}/dag-bundles")), ("stackit.project_id", .Str(req.project_id.clone())), ("stackit.region_id", .Str(req.region_id.clone())), ("stackit.instance_id", .Str(req.instance_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("projectId", distilled.to_value(req.project_id)), ("regionId", distilled.to_value(req.region_id)), ("instanceId", distilled.to_value(req.instance_id))], [], ["accessKeyId", "secretAccessKey"], []) }
     match move distilled.execute(op, to, call, { f => list_dag_bundles_match(f) }, { res, mode => distilled.json_body<ListDagBundlesResponseOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -293,6 +301,7 @@ pub fn list_instances(req: ListInstancesRequest) -> ListInstancesResponse
     target.push("/instances")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "STACKIT.ListInstances", method: "Workflows/ListInstances", system: "stackit-api", attributes: [("url.template", .Str("/v1alpha/projects/{projectId}/regions/{regionId}/instances")), ("stackit.project_id", .Str(req.project_id.clone())), ("stackit.region_id", .Str(req.region_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("projectId", distilled.to_value(req.project_id)), ("regionId", distilled.to_value(req.region_id))], [], ["accessKeyId", "clientSecret", "password", "secretAccessKey"], []) }
     match move distilled.execute(op, to, call, { f => list_instances_match(f) }, { res, mode => distilled.json_body<ListInstancesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -330,6 +339,7 @@ pub fn update_dag_bundle(req: UpdateDagBundleRequest) -> DagBundleResponseOutput
     let content = if data.len() == 0 { http.ClientBody.Json { data: "{}" } } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "STACKIT.UpdateDagBundle", method: "Workflows/UpdateDagBundle", system: "stackit-api", attributes: [("url.template", .Str("/v1alpha/projects/{projectId}/regions/{regionId}/instances/{instanceId}/dag-bundles/{bundleName}")), ("stackit.project_id", .Str(req.project_id.clone())), ("stackit.region_id", .Str(req.region_id.clone())), ("stackit.instance_id", .Str(req.instance_id.clone())), ("stackit.bundle_name", .Str(req.bundle_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("projectId", distilled.to_value(req.project_id)), ("regionId", distilled.to_value(req.region_id)), ("instanceId", distilled.to_value(req.instance_id)), ("bundleName", distilled.to_value(req.bundle_name))], ["accessKeyId", "password", "secretAccessKey"], ["accessKeyId", "secretAccessKey"], []) }
     match move distilled.execute(op, to, call, { f => update_dag_bundle_match(f) }, { res, mode => distilled.json_body<DagBundleResponseOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -370,6 +380,7 @@ pub fn update_dags_repository(req: UpdateDagsRepositoryRequest) -> Instance
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "STACKIT.UpdateDagsRepository", method: "Workflows/UpdateDagsRepository", system: "stackit-api", attributes: [("url.template", .Str("/v1alpha/projects/{projectId}/regions/{regionId}/instances/{instanceId}/dags-repository")), ("stackit.project_id", .Str(req.project_id.clone())), ("stackit.region_id", .Str(req.region_id.clone())), ("stackit.instance_id", .Str(req.instance_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("projectId", distilled.to_value(req.project_id)), ("regionId", distilled.to_value(req.region_id)), ("instanceId", distilled.to_value(req.instance_id))], ["password"], ["accessKeyId", "clientSecret", "password", "secretAccessKey"], []) }
     match move distilled.execute(op, to, call, { f => update_dags_repository_match(f) }, { res, mode => distilled.json_body<Instance>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -405,6 +416,7 @@ pub fn update_identity_provider(req: UpdateIdentityProviderRequest) -> Instance
     let content = if data.len() == 0 { http.ClientBody.Json { data: "{}" } } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "STACKIT.UpdateIdentityProvider", method: "Workflows/UpdateIdentityProvider", system: "stackit-api", attributes: [("url.template", .Str("/v1alpha/projects/{projectId}/regions/{regionId}/instances/{instanceId}/identity-provider")), ("stackit.project_id", .Str(req.project_id.clone())), ("stackit.region_id", .Str(req.region_id.clone())), ("stackit.instance_id", .Str(req.instance_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("projectId", distilled.to_value(req.project_id)), ("regionId", distilled.to_value(req.region_id)), ("instanceId", distilled.to_value(req.instance_id))], ["clientSecret"], ["accessKeyId", "clientSecret", "password", "secretAccessKey"], []) }
     match move distilled.execute(op, to, call, { f => update_identity_provider_match(f) }, { res, mode => distilled.json_body<Instance>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -447,6 +459,7 @@ pub fn update_instance(req: UpdateInstanceRequest) -> Instance
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "STACKIT.UpdateInstance", method: "Workflows/UpdateInstance", system: "stackit-api", attributes: [("url.template", .Str("/v1alpha/projects/{projectId}/regions/{regionId}/instances/{instanceId}")), ("stackit.project_id", .Str(req.project_id.clone())), ("stackit.region_id", .Str(req.region_id.clone())), ("stackit.instance_id", .Str(req.instance_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("projectId", distilled.to_value(req.project_id)), ("regionId", distilled.to_value(req.region_id)), ("instanceId", distilled.to_value(req.instance_id))], [], ["accessKeyId", "clientSecret", "password", "secretAccessKey"], []) }
     match move distilled.execute(op, to, call, { f => update_instance_match(f) }, { res, mode => distilled.json_body<Instance>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -486,6 +499,7 @@ pub fn update_observability(req: UpdateObservabilityRequest) -> Instance
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "STACKIT.UpdateObservability", method: "Workflows/UpdateObservability", system: "stackit-api", attributes: [("url.template", .Str("/v1alpha/projects/{projectId}/regions/{regionId}/instances/{instanceId}/observability")), ("stackit.project_id", .Str(req.project_id.clone())), ("stackit.region_id", .Str(req.region_id.clone())), ("stackit.instance_id", .Str(req.instance_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("projectId", distilled.to_value(req.project_id)), ("regionId", distilled.to_value(req.region_id)), ("instanceId", distilled.to_value(req.instance_id))], [], ["accessKeyId", "clientSecret", "password", "secretAccessKey"], []) }
     match move distilled.execute(op, to, call, { f => update_observability_match(f) }, { res, mode => distilled.json_body<Instance>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

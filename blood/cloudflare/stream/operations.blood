@@ -36,6 +36,7 @@ pub fn clip_videos(req: ClipVideosRequest) -> ClipVideosResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Cloudflare.ClipVideos", method: "Stream/ClipVideos", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/stream/clip")), ("cloudflare.account_id", .Str(req.account_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<ClipVideosResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -72,6 +73,7 @@ pub fn copy_videos(req: CopyVideosRequest) -> CopyVideosResponse
     }
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "Cloudflare.CopyVideos", method: "Stream/CopyVideos", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/stream/copy")), ("cloudflare.account_id", .Str(req.account_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("Upload-Creator", distilled.told(req.upload_creator))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<CopyVideosResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -98,6 +100,7 @@ pub fn copy_videos_audio_track(req: CopyVideosAudioTrackRequest) -> CopyVideosAu
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Cloudflare.CopyVideosAudioTrack", method: "Stream/CopyVideosAudioTrack", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/stream/{identifier}/audio/copy")), ("cloudflare.account_id", .Str(req.account_id.clone())), ("cloudflare.identifier", .Str(req.identifier.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("identifier", distilled.to_value(req.identifier))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<CopyVideosAudioTrackResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -116,6 +119,7 @@ pub fn create_key(req: CreateKeyRequest) -> CreateKeyResponse
     target.push("/stream/keys")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Cloudflare.CreateKey", method: "Stream/CreateKey", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/stream/keys")), ("cloudflare.account_id", .Str(req.account_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id))], [], ["jwk", "pem"], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<CreateKeyResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -146,6 +150,7 @@ pub fn create_live_input(req: CreateLiveInputRequest) -> CreateLiveInputResponse
     headers.push(("Idempotency-Key", distilled.idempotency_key(req.idempotency_key)?))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "Cloudflare.CreateLiveInput", method: "Stream/CreateLiveInput", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/stream/live_inputs")), ("cloudflare.account_id", .Str(req.account_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("Idempotency-Key", distilled.told(req.idempotency_key))], [], ["passphrase", "streamKey", "url"], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<CreateLiveInputResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -180,6 +185,7 @@ pub fn create_live_input_output(req: CreateLiveInputOutputRequest) -> CreateLive
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Cloudflare.CreateLiveInputOutput", method: "Stream/CreateLiveInputOutput", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/stream/live_inputs/{live_input_identifier}/outputs")), ("cloudflare.account_id", .Str(req.account_id.clone())), ("cloudflare.live_input_identifier", .Str(req.live_input_identifier.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("live_input_identifier", distilled.to_value(req.live_input_identifier))], ["streamKey", "url"], ["streamKey", "url"], []) }
     match move distilled.execute(op, to, call, { f => create_live_input_output_match(f) }, { res, mode => distilled.json_body<CreateLiveInputOutputResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -214,6 +220,7 @@ pub fn create_videos(req: CreateVideosRequest) -> ()
     }
     let call = distilled.Call { method: http.Method.Post, target, headers }
     let op = described(distilled.Operation { name: "Cloudflare.CreateVideos", method: "Stream/CreateVideos", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/stream")), ("cloudflare.account_id", .Str(req.account_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("direct_user", distilled.told(req.direct_user)), ("Tus-Resumable", distilled.to_value(req.tus_resumable)), ("Upload-Creator", distilled.told(req.upload_creator)), ("Upload-Length", distilled.to_value(req.upload_length)), ("Upload-Metadata", distilled.told(req.upload_metadata))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -251,6 +258,7 @@ pub fn create_videos_direct_upload(req: CreateVideosDirectUploadRequest) -> Crea
     }
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "Cloudflare.CreateVideosDirectUpload", method: "Stream/CreateVideosDirectUpload", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/stream/direct_upload")), ("cloudflare.account_id", .Str(req.account_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("Upload-Creator", distilled.told(req.upload_creator))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<CreateVideosDirectUploadResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -273,6 +281,7 @@ pub fn create_videos_download(req: CreateVideosDownloadRequest) -> CreateVideosD
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/accounts/{account_id}/stream/{identifier}/downloads/{download_type}")), ("cloudflare.account_id", .Str(req.account_id.clone())), ("cloudflare.identifier", .Str(req.identifier.clone()))]
     distilled.set_fact(mut facts, "cloudflare.download_type", .Str(req.download_type.to_str()))
     let op = described(distilled.Operation { name: "Cloudflare.CreateVideosDownload", method: "Stream/CreateVideosDownload", system: "cloudflare-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("identifier", distilled.to_value(req.identifier)), ("download_type", distilled.to_value(req.download_type))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<CreateVideosDownloadResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -293,6 +302,7 @@ pub fn create_videos_downloads_default(req: CreateVideosDownloadsDefaultRequest)
     target.push("/downloads")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Cloudflare.CreateVideosDownloadsDefault", method: "Stream/CreateVideosDownloadsDefault", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/stream/{identifier}/downloads")), ("cloudflare.account_id", .Str(req.account_id.clone())), ("cloudflare.identifier", .Str(req.identifier.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("identifier", distilled.to_value(req.identifier))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<CreateVideosDownloadsDefaultResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -324,6 +334,7 @@ pub fn create_videos_token(req: CreateVideosTokenRequest) -> CreateVideosTokenRe
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Cloudflare.CreateVideosToken", method: "Stream/CreateVideosToken", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/stream/{identifier}/token")), ("cloudflare.account_id", .Str(req.account_id.clone())), ("cloudflare.identifier", .Str(req.identifier.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("identifier", distilled.to_value(req.identifier))], ["pem"], ["token"], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<CreateVideosTokenResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -358,6 +369,7 @@ pub fn create_watermark(req: CreateWatermarkRequest) -> CreateWatermarkResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Cloudflare.CreateWatermark", method: "Stream/CreateWatermark", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/stream/watermarks")), ("cloudflare.account_id", .Str(req.account_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_watermark_match(f) }, { res, mode => distilled.json_body<CreateWatermarkResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -385,6 +397,7 @@ pub fn delete_key(req: DeleteKeyRequest) -> Option<str>
     distilled.push_label(mut target, "identifier", req.identifier)?
     let call = distilled.Call { method: http.Method.Delete, target, accept: "*/*" }
     let op = described(distilled.Operation { name: "Cloudflare.DeleteKey", method: "Stream/DeleteKey", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/stream/keys/{identifier}")), ("cloudflare.account_id", .Str(req.account_id.clone())), ("cloudflare.identifier", .Str(req.identifier.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("identifier", distilled.to_value(req.identifier))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_key_match(f) }, { res, mode => distilled.optional_text_body(res) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -413,6 +426,7 @@ pub fn delete_live_input(req: DeleteLiveInputRequest) -> ()
     distilled.push_label(mut target, "live_input_identifier", req.live_input_identifier)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Cloudflare.DeleteLiveInput", method: "Stream/DeleteLiveInput", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/stream/live_inputs/{live_input_identifier}")), ("cloudflare.account_id", .Str(req.account_id.clone())), ("cloudflare.live_input_identifier", .Str(req.live_input_identifier.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("live_input_identifier", distilled.to_value(req.live_input_identifier))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_live_input_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -442,6 +456,7 @@ pub fn delete_live_input_output(req: DeleteLiveInputOutputRequest) -> ()
     distilled.push_label(mut target, "output_identifier", req.output_identifier)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Cloudflare.DeleteLiveInputOutput", method: "Stream/DeleteLiveInputOutput", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/stream/live_inputs/{live_input_identifier}/outputs/{output_identifier}")), ("cloudflare.account_id", .Str(req.account_id.clone())), ("cloudflare.live_input_identifier", .Str(req.live_input_identifier.clone())), ("cloudflare.output_identifier", .Str(req.output_identifier.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("live_input_identifier", distilled.to_value(req.live_input_identifier)), ("output_identifier", distilled.to_value(req.output_identifier))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_live_input_output_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -468,6 +483,7 @@ pub fn delete_videos(req: DeleteVideosRequest) -> ()
     distilled.push_label(mut target, "identifier", req.identifier)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Cloudflare.DeleteVideos", method: "Stream/DeleteVideos", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/stream/{identifier}")), ("cloudflare.account_id", .Str(req.account_id.clone())), ("cloudflare.identifier", .Str(req.identifier.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("identifier", distilled.to_value(req.identifier))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_videos_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -492,6 +508,7 @@ pub fn delete_videos_audio_track(req: DeleteVideosAudioTrackRequest) -> Option<s
     distilled.push_label(mut target, "audio_identifier", req.audio_identifier)?
     let call = distilled.Call { method: http.Method.Delete, target, accept: "*/*" }
     let op = described(distilled.Operation { name: "Cloudflare.DeleteVideosAudioTrack", method: "Stream/DeleteVideosAudioTrack", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/stream/{identifier}/audio/{audio_identifier}")), ("cloudflare.account_id", .Str(req.account_id.clone())), ("cloudflare.identifier", .Str(req.identifier.clone())), ("cloudflare.audio_identifier", .Str(req.audio_identifier.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("identifier", distilled.to_value(req.identifier)), ("audio_identifier", distilled.to_value(req.audio_identifier))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.optional_text_body(res) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -511,6 +528,7 @@ pub fn delete_videos_caption_language(req: DeleteVideosCaptionLanguageRequest) -
     distilled.push_label(mut target, "language", req.language)?
     let call = distilled.Call { method: http.Method.Delete, target, accept: "*/*" }
     let op = described(distilled.Operation { name: "Cloudflare.DeleteVideosCaptionLanguage", method: "Stream/DeleteVideosCaptionLanguage", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/stream/{identifier}/captions/{language}")), ("cloudflare.account_id", .Str(req.account_id.clone())), ("cloudflare.identifier", .Str(req.identifier.clone())), ("cloudflare.language", .Str(req.language.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("identifier", distilled.to_value(req.identifier)), ("language", distilled.to_value(req.language))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.optional_text_body(res) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -533,6 +551,7 @@ pub fn delete_videos_download(req: DeleteVideosDownloadRequest) -> Option<str>
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/accounts/{account_id}/stream/{identifier}/downloads/{download_type}")), ("cloudflare.account_id", .Str(req.account_id.clone())), ("cloudflare.identifier", .Str(req.identifier.clone()))]
     distilled.set_fact(mut facts, "cloudflare.download_type", .Str(req.download_type.to_str()))
     let op = described(distilled.Operation { name: "Cloudflare.DeleteVideosDownload", method: "Stream/DeleteVideosDownload", system: "cloudflare-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("identifier", distilled.to_value(req.identifier)), ("download_type", distilled.to_value(req.download_type))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.optional_text_body(res) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -552,6 +571,7 @@ pub fn delete_videos_downloads_default(req: DeleteVideosDownloadsDefaultRequest)
     target.push("/downloads")
     let call = distilled.Call { method: http.Method.Delete, target, accept: "*/*" }
     let op = described(distilled.Operation { name: "Cloudflare.DeleteVideosDownloadsDefault", method: "Stream/DeleteVideosDownloadsDefault", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/stream/{identifier}/downloads")), ("cloudflare.account_id", .Str(req.account_id.clone())), ("cloudflare.identifier", .Str(req.identifier.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("identifier", distilled.to_value(req.identifier))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.optional_text_body(res) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -575,6 +595,7 @@ pub fn delete_watermark(req: DeleteWatermarkRequest) -> Option<str>
     distilled.push_label(mut target, "identifier", req.identifier)?
     let call = distilled.Call { method: http.Method.Delete, target, accept: "*/*" }
     let op = described(distilled.Operation { name: "Cloudflare.DeleteWatermark", method: "Stream/DeleteWatermark", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/stream/watermarks/{identifier}")), ("cloudflare.account_id", .Str(req.account_id.clone())), ("cloudflare.identifier", .Str(req.identifier.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("identifier", distilled.to_value(req.identifier))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_watermark_match(f) }, { res, mode => distilled.optional_text_body(res) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -601,6 +622,7 @@ pub fn delete_webhook(req: DeleteWebhookRequest) -> Option<str>
     target.push("/stream/webhook")
     let call = distilled.Call { method: http.Method.Delete, target, accept: "*/*" }
     let op = described(distilled.Operation { name: "Cloudflare.DeleteWebhook", method: "Stream/DeleteWebhook", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/stream/webhook")), ("cloudflare.account_id", .Str(req.account_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_webhook_match(f) }, { res, mode => distilled.optional_text_body(res) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -624,6 +646,7 @@ pub fn disable_live_input(req: DisableLiveInputRequest) -> DisableLiveInputRespo
     target.push("/disable")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Cloudflare.DisableLiveInput", method: "Stream/DisableLiveInput", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/stream/live_inputs/{live_input_identifier}/disable")), ("cloudflare.account_id", .Str(req.account_id.clone())), ("cloudflare.live_input_identifier", .Str(req.live_input_identifier.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("live_input_identifier", distilled.to_value(req.live_input_identifier))], [], ["passphrase", "streamKey", "url"], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<DisableLiveInputResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -656,6 +679,7 @@ pub fn edit_videos(req: EditVideosRequest) -> EditVideosResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Cloudflare.EditVideos", method: "Stream/EditVideos", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/stream/{identifier}")), ("cloudflare.account_id", .Str(req.account_id.clone())), ("cloudflare.identifier", .Str(req.identifier.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("identifier", distilled.to_value(req.identifier))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<EditVideosResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -684,6 +708,7 @@ pub fn edit_videos_audio_track(req: EditVideosAudioTrackRequest) -> EditVideosAu
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Cloudflare.EditVideosAudioTrack", method: "Stream/EditVideosAudioTrack", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/stream/{identifier}/audio/{audio_identifier}")), ("cloudflare.account_id", .Str(req.account_id.clone())), ("cloudflare.identifier", .Str(req.identifier.clone())), ("cloudflare.audio_identifier", .Str(req.audio_identifier.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("identifier", distilled.to_value(req.identifier)), ("audio_identifier", distilled.to_value(req.audio_identifier))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<EditVideosAudioTrackResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -704,6 +729,7 @@ pub fn embed_videos(req: EmbedVideosRequest) -> ()
     target.push("/embed")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudflare.EmbedVideos", method: "Stream/EmbedVideos", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/stream/{identifier}/embed")), ("cloudflare.account_id", .Str(req.account_id.clone())), ("cloudflare.identifier", .Str(req.identifier.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("identifier", distilled.to_value(req.identifier))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -722,6 +748,7 @@ pub fn enable_live_input(req: EnableLiveInputRequest) -> EnableLiveInputResponse
     target.push("/enable")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Cloudflare.EnableLiveInput", method: "Stream/EnableLiveInput", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/stream/live_inputs/{live_input_identifier}/enable")), ("cloudflare.account_id", .Str(req.account_id.clone())), ("cloudflare.live_input_identifier", .Str(req.live_input_identifier.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("live_input_identifier", distilled.to_value(req.live_input_identifier))], [], ["passphrase", "streamKey", "url"], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<EnableLiveInputResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -743,6 +770,7 @@ pub fn generate_videos_caption_language(req: GenerateVideosCaptionLanguageReques
     target.push("/generate")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Cloudflare.GenerateVideosCaptionLanguage", method: "Stream/GenerateVideosCaptionLanguage", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/stream/{identifier}/captions/{language}/generate")), ("cloudflare.account_id", .Str(req.account_id.clone())), ("cloudflare.identifier", .Str(req.identifier.clone())), ("cloudflare.language", .Str(req.language.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("identifier", distilled.to_value(req.identifier)), ("language", distilled.to_value(req.language))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<GenerateVideosCaptionLanguageResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -766,6 +794,7 @@ pub fn get_live_input(req: GetLiveInputRequest) -> GetLiveInputResponse
     distilled.push_label(mut target, "live_input_identifier", req.live_input_identifier)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudflare.GetLiveInput", method: "Stream/GetLiveInput", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/stream/live_inputs/{live_input_identifier}")), ("cloudflare.account_id", .Str(req.account_id.clone())), ("cloudflare.live_input_identifier", .Str(req.live_input_identifier.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("live_input_identifier", distilled.to_value(req.live_input_identifier))], [], ["passphrase", "streamKey", "url"], []) }
     match move distilled.execute(op, to, call, { f => get_live_input_match(f) }, { res, mode => distilled.json_body<GetLiveInputResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -789,6 +818,7 @@ pub fn get_stream_storage_usage(req: GetStreamStorageUsageRequest) -> GetStreamS
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudflare.GetStreamStorageUsage", method: "Stream/GetStreamStorageUsage", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/stream/storage-usage")), ("cloudflare.account_id", .Str(req.account_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("creator", distilled.told(req.creator))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<GetStreamStorageUsageResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -825,6 +855,7 @@ pub fn get_usage_for_account(req: GetUsageForAccountRequest) -> Option<Vec<Strea
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudflare.GetUsageForAccount", method: "Stream/GetUsageForAccount", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/stream/usage")), ("cloudflare.account_id", .Str(req.account_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("metrics", distilled.told(req.metrics)), ("since", distilled.told(req.since)), ("until", distilled.told(req.until)), ("time_delta", distilled.told(req.time_delta)), ("limit", distilled.told(req.limit)), ("filters", distilled.told(req.filters))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<Option<Vec<StreamUsageDataPoint>>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -861,6 +892,7 @@ pub fn get_usage_for_zone(req: GetUsageForZoneRequest) -> Option<Vec<StreamUsage
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudflare.GetUsageForZone", method: "Stream/GetUsageForZone", system: "cloudflare-api", attributes: [("url.template", .Str("/zones/{zone_id}/stream/usage")), ("cloudflare.zone_id", .Str(req.zone_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("zone_id", distilled.to_value(req.zone_id)), ("metrics", distilled.told(req.metrics)), ("since", distilled.told(req.since)), ("until", distilled.told(req.until)), ("time_delta", distilled.told(req.time_delta)), ("limit", distilled.told(req.limit)), ("filters", distilled.told(req.filters))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<Option<Vec<StreamUsageDataPoint>>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -883,6 +915,7 @@ pub fn get_videos(req: GetVideosRequest) -> GetVideosResponse
     distilled.push_label(mut target, "identifier", req.identifier)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudflare.GetVideos", method: "Stream/GetVideos", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/stream/{identifier}")), ("cloudflare.account_id", .Str(req.account_id.clone())), ("cloudflare.identifier", .Str(req.identifier.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("identifier", distilled.to_value(req.identifier))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_videos_match(f) }, { res, mode => distilled.json_body<GetVideosResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -906,6 +939,7 @@ pub fn get_videos_caption_language(req: GetVideosCaptionLanguageRequest) -> GetV
     distilled.push_label(mut target, "language", req.language)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudflare.GetVideosCaptionLanguage", method: "Stream/GetVideosCaptionLanguage", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/stream/{identifier}/captions/{language}")), ("cloudflare.account_id", .Str(req.account_id.clone())), ("cloudflare.identifier", .Str(req.identifier.clone())), ("cloudflare.language", .Str(req.language.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("identifier", distilled.to_value(req.identifier)), ("language", distilled.to_value(req.language))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<GetVideosCaptionLanguageResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -926,6 +960,7 @@ pub fn get_videos_caption_language_vtt(req: GetVideosCaptionLanguageVttRequest) 
     target.push("/vtt")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudflare.GetVideosCaptionLanguageVtt", method: "Stream/GetVideosCaptionLanguageVtt", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/stream/{identifier}/captions/{language}/vtt")), ("cloudflare.account_id", .Str(req.account_id.clone())), ("cloudflare.identifier", .Str(req.identifier.clone())), ("cloudflare.language", .Str(req.language.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("identifier", distilled.to_value(req.identifier)), ("language", distilled.to_value(req.language))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -949,6 +984,7 @@ pub fn get_watermark(req: GetWatermarkRequest) -> GetWatermarkResponse
     distilled.push_label(mut target, "identifier", req.identifier)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudflare.GetWatermark", method: "Stream/GetWatermark", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/stream/watermarks/{identifier}")), ("cloudflare.account_id", .Str(req.account_id.clone())), ("cloudflare.identifier", .Str(req.identifier.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("identifier", distilled.to_value(req.identifier))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_watermark_match(f) }, { res, mode => distilled.json_body<GetWatermarkResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -975,6 +1011,7 @@ pub fn get_webhook(req: GetWebhookRequest) -> GetWebhookResponse
     target.push("/stream/webhook")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudflare.GetWebhook", method: "Stream/GetWebhook", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/stream/webhook")), ("cloudflare.account_id", .Str(req.account_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id))], [], ["secret"], []) }
     match move distilled.execute(op, to, call, { f => get_webhook_match(f) }, { res, mode => distilled.json_body<GetWebhookResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1000,6 +1037,7 @@ pub fn list_keys(req: ListKeysRequest) -> Option<Vec<ListKeysResponseResultItem>
     target.push("/stream/keys")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudflare.ListKeys", method: "Stream/ListKeys", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/stream/keys")), ("cloudflare.account_id", .Str(req.account_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_keys_match(f) }, { res, mode => distilled.json_body<Option<Vec<ListKeysResponseResultItem>>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1028,6 +1066,7 @@ pub fn list_live_input_outputs(req: ListLiveInputOutputsRequest) -> Option<Vec<S
     target.push("/outputs")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudflare.ListLiveInputOutputs", method: "Stream/ListLiveInputOutputs", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/stream/live_inputs/{live_input_identifier}/outputs")), ("cloudflare.account_id", .Str(req.account_id.clone())), ("cloudflare.live_input_identifier", .Str(req.live_input_identifier.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("live_input_identifier", distilled.to_value(req.live_input_identifier))], [], ["streamKey", "url"], []) }
     match move distilled.execute(op, to, call, { f => list_live_input_outputs_match(f) }, { res, mode => distilled.json_body<Option<Vec<StreamOutput>>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1052,6 +1091,7 @@ pub fn list_live_inputs(req: ListLiveInputsRequest) -> Option<Vec<LiveInputObjec
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudflare.ListLiveInputs", method: "Stream/ListLiveInputs", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/stream/live_inputs")), ("cloudflare.account_id", .Str(req.account_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("include_counts", distilled.told(req.include_counts))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<Option<Vec<LiveInputObjectWithoutUrl>>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -1114,6 +1154,7 @@ pub fn list_videos(req: ListVideosRequest) -> Option<Vec<StreamVideos>>
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudflare.ListVideos", method: "Stream/ListVideos", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/stream")), ("cloudflare.account_id", .Str(req.account_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("status", distilled.told(req.status)), ("creator", distilled.told(req.creator)), ("type", distilled.told(req.r#type)), ("asc", distilled.told(req.asc)), ("video_name", distilled.told(req.video_name)), ("search", distilled.told(req.search)), ("start", distilled.told(req.start)), ("end", distilled.told(req.end)), ("include_counts", distilled.told(req.include_counts)), ("id", distilled.told(req.id)), ("name", distilled.told(req.name)), ("live_input_id", distilled.told(req.live_input_id)), ("before", distilled.told(req.before)), ("after", distilled.told(req.after)), ("limit", distilled.told(req.limit))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<Option<Vec<StreamVideos>>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -1133,6 +1174,7 @@ pub fn list_videos_audio_tracks(req: ListVideosAudioTracksRequest) -> ListVideos
     target.push("/audio")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudflare.ListVideosAudioTracks", method: "Stream/ListVideosAudioTracks", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/stream/{identifier}/audio")), ("cloudflare.account_id", .Str(req.account_id.clone())), ("cloudflare.identifier", .Str(req.identifier.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("identifier", distilled.to_value(req.identifier))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<ListVideosAudioTracksResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -1151,6 +1193,7 @@ pub fn list_videos_captions(req: ListVideosCaptionsRequest) -> Option<Vec<Stream
     target.push("/captions")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudflare.ListVideosCaptions", method: "Stream/ListVideosCaptions", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/stream/{identifier}/captions")), ("cloudflare.account_id", .Str(req.account_id.clone())), ("cloudflare.identifier", .Str(req.identifier.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("identifier", distilled.to_value(req.identifier))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<Option<Vec<StreamCaptions>>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -1169,6 +1212,7 @@ pub fn list_videos_downloads_default(req: ListVideosDownloadsDefaultRequest) -> 
     target.push("/downloads")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudflare.ListVideosDownloadsDefault", method: "Stream/ListVideosDownloadsDefault", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/stream/{identifier}/downloads")), ("cloudflare.account_id", .Str(req.account_id.clone())), ("cloudflare.identifier", .Str(req.identifier.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("identifier", distilled.to_value(req.identifier))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<ListVideosDownloadsDefaultResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -1185,6 +1229,7 @@ pub fn list_watermarks(req: ListWatermarksRequest) -> Option<Vec<StreamWatermark
     target.push("/stream/watermarks")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudflare.ListWatermarks", method: "Stream/ListWatermarks", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/stream/watermarks")), ("cloudflare.account_id", .Str(req.account_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<Option<Vec<StreamWatermarks>>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -1208,6 +1253,7 @@ pub fn replace_webhook(req: ReplaceWebhookRequest) -> ReplaceWebhookResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Cloudflare.ReplaceWebhook", method: "Stream/ReplaceWebhook", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/stream/webhook")), ("cloudflare.account_id", .Str(req.account_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id))], [], ["secret"], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<ReplaceWebhookResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -1228,6 +1274,7 @@ pub fn rotate_live_input_keys(req: RotateLiveInputKeysRequest) -> RotateLiveInpu
     target.push("/rotate_keys")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Cloudflare.RotateLiveInputKeys", method: "Stream/RotateLiveInputKeys", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/stream/live_inputs/{live_input_identifier}/rotate_keys")), ("cloudflare.account_id", .Str(req.account_id.clone())), ("cloudflare.live_input_identifier", .Str(req.live_input_identifier.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("live_input_identifier", distilled.to_value(req.live_input_identifier))], [], ["passphrase", "streamKey", "url"], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<RotateLiveInputKeysResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -1256,6 +1303,7 @@ pub fn update_live_input(req: UpdateLiveInputRequest) -> UpdateLiveInputResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Cloudflare.UpdateLiveInput", method: "Stream/UpdateLiveInput", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/stream/live_inputs/{live_input_identifier}")), ("cloudflare.account_id", .Str(req.account_id.clone())), ("cloudflare.live_input_identifier", .Str(req.live_input_identifier.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("live_input_identifier", distilled.to_value(req.live_input_identifier))], [], ["passphrase", "streamKey", "url"], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<UpdateLiveInputResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -1287,6 +1335,7 @@ pub fn update_live_input_output(req: UpdateLiveInputOutputRequest) -> UpdateLive
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Cloudflare.UpdateLiveInputOutput", method: "Stream/UpdateLiveInputOutput", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/stream/live_inputs/{live_input_identifier}/outputs/{output_identifier}")), ("cloudflare.account_id", .Str(req.account_id.clone())), ("cloudflare.live_input_identifier", .Str(req.live_input_identifier.clone())), ("cloudflare.output_identifier", .Str(req.output_identifier.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("live_input_identifier", distilled.to_value(req.live_input_identifier)), ("output_identifier", distilled.to_value(req.output_identifier))], [], ["streamKey", "url"], []) }
     match move distilled.execute(op, to, call, { f => update_live_input_output_match(f) }, { res, mode => distilled.json_body<UpdateLiveInputOutputResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1317,6 +1366,7 @@ pub fn upload_videos_caption_language(req: UploadVideosCaptionLanguageRequest) -
     headers.push(("Content-Type", content_type))
     let call = distilled.Call { method: http.Method.Put, target, headers, body: content }
     let op = described(distilled.Operation { name: "Cloudflare.UploadVideosCaptionLanguage", method: "Stream/UploadVideosCaptionLanguage", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/stream/{identifier}/captions/{language}")), ("cloudflare.account_id", .Str(req.account_id.clone())), ("cloudflare.identifier", .Str(req.identifier.clone())), ("cloudflare.language", .Str(req.language.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("identifier", distilled.to_value(req.identifier)), ("language", distilled.to_value(req.language))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<UploadVideosCaptionLanguageResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)

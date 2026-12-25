@@ -31,6 +31,7 @@ pub fn create_page_rule(req: CreatePageRuleRequest) -> CreatePageRuleResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Cloudflare.CreatePageRule", method: "PageRules/CreatePageRule", system: "cloudflare-api", attributes: [("url.template", .Str("/zones/{zone_id}/pagerules")), ("cloudflare.zone_id", .Str(req.zone_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("zone_id", distilled.to_value(req.zone_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_page_rule_match(f) }, { res, mode => distilled.json_body<CreatePageRuleResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -57,6 +58,7 @@ pub fn delete_page_rule(req: DeletePageRuleRequest) -> DeletePageRuleResponse
     distilled.push_label(mut target, "pagerule_id", req.pagerule_id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Cloudflare.DeletePageRule", method: "PageRules/DeletePageRule", system: "cloudflare-api", attributes: [("url.template", .Str("/zones/{zone_id}/pagerules/{pagerule_id}")), ("cloudflare.zone_id", .Str(req.zone_id.clone())), ("cloudflare.pagerule_id", .Str(req.pagerule_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("zone_id", distilled.to_value(req.zone_id)), ("pagerule_id", distilled.to_value(req.pagerule_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_page_rule_match(f) }, { res, mode => distilled.json_body<DeletePageRuleResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -93,6 +95,7 @@ pub fn edit_page_rule(req: EditPageRuleRequest) -> EditPageRuleResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Cloudflare.EditPageRule", method: "PageRules/EditPageRule", system: "cloudflare-api", attributes: [("url.template", .Str("/zones/{zone_id}/pagerules/{pagerule_id}")), ("cloudflare.zone_id", .Str(req.zone_id.clone())), ("cloudflare.pagerule_id", .Str(req.pagerule_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("zone_id", distilled.to_value(req.zone_id)), ("pagerule_id", distilled.to_value(req.pagerule_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => edit_page_rule_match(f) }, { res, mode => distilled.json_body<EditPageRuleResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -120,6 +123,7 @@ pub fn get_page_rule(req: GetPageRuleRequest) -> GetPageRuleResponse
     distilled.push_label(mut target, "pagerule_id", req.pagerule_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudflare.GetPageRule", method: "PageRules/GetPageRule", system: "cloudflare-api", attributes: [("url.template", .Str("/zones/{zone_id}/pagerules/{pagerule_id}")), ("cloudflare.zone_id", .Str(req.zone_id.clone())), ("cloudflare.pagerule_id", .Str(req.pagerule_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("zone_id", distilled.to_value(req.zone_id)), ("pagerule_id", distilled.to_value(req.pagerule_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_page_rule_match(f) }, { res, mode => distilled.json_body<GetPageRuleResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -158,6 +162,7 @@ pub fn list_page_rules(req: ListPageRulesRequest) -> Option<Vec<PageRule>>
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudflare.ListPageRules", method: "PageRules/ListPageRules", system: "cloudflare-api", attributes: [("url.template", .Str("/zones/{zone_id}/pagerules")), ("cloudflare.zone_id", .Str(req.zone_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("zone_id", distilled.to_value(req.zone_id)), ("order", distilled.told(req.order)), ("direction", distilled.told(req.direction)), ("match", distilled.told(req.r#match)), ("status", distilled.told(req.status))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_page_rules_match(f) }, { res, mode => distilled.json_body<Option<Vec<PageRule>>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -179,6 +184,7 @@ pub fn list_settings(req: ListSettingsRequest) -> Option<Vec<std.json.Value>>
     target.push("/pagerules/settings")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudflare.ListSettings", method: "PageRules/ListSettings", system: "cloudflare-api", attributes: [("url.template", .Str("/zones/{zone_id}/pagerules/settings")), ("cloudflare.zone_id", .Str(req.zone_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("zone_id", distilled.to_value(req.zone_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<Option<Vec<std.json.Value>>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -212,6 +218,7 @@ pub fn update_page_rule(req: UpdatePageRuleRequest) -> UpdatePageRuleResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Cloudflare.UpdatePageRule", method: "PageRules/UpdatePageRule", system: "cloudflare-api", attributes: [("url.template", .Str("/zones/{zone_id}/pagerules/{pagerule_id}")), ("cloudflare.zone_id", .Str(req.zone_id.clone())), ("cloudflare.pagerule_id", .Str(req.pagerule_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("zone_id", distilled.to_value(req.zone_id)), ("pagerule_id", distilled.to_value(req.pagerule_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_page_rule_match(f) }, { res, mode => distilled.json_body<UpdatePageRuleResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

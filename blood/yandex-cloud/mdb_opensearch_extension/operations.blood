@@ -23,6 +23,7 @@ pub fn create_extension(req: CreateExtensionRequest) -> CreateExtensionResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "YandexCloud.CreateExtension", method: "ExtensionService/CreateExtension", system: "yandex-cloud-api", attributes: [("url.template", .Str("/managed-opensearch/v1/clusters/{clusterId}/extensions")), ("yandex_cloud.cluster_id", .Str(req.cluster_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("clusterId", distilled.to_value(req.cluster_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<CreateExtensionResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)
@@ -40,6 +41,7 @@ pub fn delete_extension(req: DeleteExtensionRequest) -> DeleteExtensionResponse
     distilled.push_label(mut target, "extensionId", req.extension_id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "YandexCloud.DeleteExtension", method: "ExtensionService/DeleteExtension", system: "yandex-cloud-api", attributes: [("url.template", .Str("/managed-opensearch/v1/clusters/{clusterId}/extensions/{extensionId}")), ("yandex_cloud.cluster_id", .Str(req.cluster_id.clone())), ("yandex_cloud.extension_id", .Str(req.extension_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("clusterId", distilled.to_value(req.cluster_id)), ("extensionId", distilled.to_value(req.extension_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<DeleteExtensionResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)
@@ -57,6 +59,7 @@ pub fn get_extension(req: GetExtensionRequest) -> GetExtensionResponse
     distilled.push_label(mut target, "extensionId", req.extension_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "YandexCloud.GetExtension", method: "ExtensionService/GetExtension", system: "yandex-cloud-api", attributes: [("url.template", .Str("/managed-opensearch/v1/clusters/{clusterId}/extensions/{extensionId}")), ("yandex_cloud.cluster_id", .Str(req.cluster_id.clone())), ("yandex_cloud.extension_id", .Str(req.extension_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("clusterId", distilled.to_value(req.cluster_id)), ("extensionId", distilled.to_value(req.extension_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<GetExtensionResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)
@@ -79,6 +82,7 @@ pub fn list_extensions(req: ListExtensionsRequest) -> ListExtensionsResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "YandexCloud.ListExtensions", method: "ExtensionService/ListExtensions", system: "yandex-cloud-api", attributes: [("url.template", .Str("/managed-opensearch/v1/clusters/{clusterId}/extensions")), ("yandex_cloud.cluster_id", .Str(req.cluster_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("clusterId", distilled.to_value(req.cluster_id)), ("pageSize", distilled.told(req.page_size)), ("pageToken", distilled.told(req.page_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<ListExtensionsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)
@@ -136,6 +140,7 @@ pub fn update_extension(req: UpdateExtensionRequest) -> UpdateExtensionResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "YandexCloud.UpdateExtension", method: "ExtensionService/UpdateExtension", system: "yandex-cloud-api", attributes: [("url.template", .Str("/managed-opensearch/v1/clusters/{clusterId}/extensions/{extensionId}")), ("yandex_cloud.cluster_id", .Str(req.cluster_id.clone())), ("yandex_cloud.extension_id", .Str(req.extension_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("clusterId", distilled.to_value(req.cluster_id)), ("extensionId", distilled.to_value(req.extension_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<UpdateExtensionResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)

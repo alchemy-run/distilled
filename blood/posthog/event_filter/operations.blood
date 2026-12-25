@@ -25,6 +25,7 @@ pub fn create_event_filter(req: CreateEventFilterRequest) -> EventFilterConfig
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "PostHog.CreateEventFilter", method: "EventFilter/CreateEventFilter", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/event_filter/")), ("posthog.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { res, mode => distilled.json_body<EventFilterConfig>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -41,6 +42,7 @@ pub fn get_event_filter(req: GetEventFilterRequest) -> EventFilterConfig
     target.push("/event_filter/")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "PostHog.GetEventFilter", method: "EventFilter/GetEventFilter", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/event_filter/")), ("posthog.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { res, mode => distilled.json_body<EventFilterConfig>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -59,6 +61,7 @@ pub fn get_event_filter_metrics(req: GetEventFilterMetricsRequest) -> AppMetrics
     target.push("/event_filter/metrics/")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "PostHog.GetEventFilterMetrics", method: "EventFilter/GetEventFilterMetrics", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/event_filter/metrics/")), ("posthog.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { res, mode => distilled.json_body<AppMetricsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -77,6 +80,7 @@ pub fn get_event_filter_metrics_total(req: GetEventFilterMetricsTotalRequest) ->
     target.push("/event_filter/metrics/totals/")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "PostHog.GetEventFilterMetricsTotal", method: "EventFilter/GetEventFilterMetricsTotal", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/event_filter/metrics/totals/")), ("posthog.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { res, mode => distilled.json_body<AppMetricsTotalsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)

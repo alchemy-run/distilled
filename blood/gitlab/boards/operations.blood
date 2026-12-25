@@ -23,6 +23,7 @@ pub fn create_group_board(req: CreateGroupBoardRequest) -> APIEntitiesBoard
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Gitlab.CreateGroupBoard", method: "GitLabBoards/CreateGroupBoard", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/groups/{id}/boards")), ("gitlab.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => distilled.json_body<APIEntitiesBoard>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -54,6 +55,7 @@ pub fn create_group_board_list(req: CreateGroupBoardListRequest) -> APIEntitiesL
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/api/v4/groups/{id}/boards/{board_id}/lists")), ("gitlab.id", .Str(req.id.clone()))]
     distilled.set_fact(mut facts, "gitlab.board_id", .Int(req.board_id))
     let op = described(distilled.Operation { name: "Gitlab.CreateGroupBoardList", method: "GitLabBoards/CreateGroupBoardList", system: "gitlab-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("board_id", distilled.to_value(req.board_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => distilled.json_body<APIEntitiesList>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -76,6 +78,7 @@ pub fn create_project_board(req: CreateProjectBoardRequest) -> APIEntitiesBoard
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Gitlab.CreateProjectBoard", method: "GitLabBoards/CreateProjectBoard", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/projects/{id}/boards")), ("gitlab.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => distilled.json_body<APIEntitiesBoard>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -107,6 +110,7 @@ pub fn create_project_board_list(req: CreateProjectBoardListRequest) -> APIEntit
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/api/v4/projects/{id}/boards/{board_id}/lists")), ("gitlab.id", .Str(req.id.clone()))]
     distilled.set_fact(mut facts, "gitlab.board_id", .Int(req.board_id))
     let op = described(distilled.Operation { name: "Gitlab.CreateProjectBoardList", method: "GitLabBoards/CreateProjectBoardList", system: "gitlab-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("board_id", distilled.to_value(req.board_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => distilled.json_body<APIEntitiesList>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -126,6 +130,7 @@ pub fn delete_group_board(req: DeleteGroupBoardRequest) -> APIEntitiesBoard
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/api/v4/groups/{id}/boards/{board_id}")), ("gitlab.id", .Str(req.id.clone()))]
     distilled.set_fact(mut facts, "gitlab.board_id", .Int(req.board_id))
     let op = described(distilled.Operation { name: "Gitlab.DeleteGroupBoard", method: "GitLabBoards/DeleteGroupBoard", system: "gitlab-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("board_id", distilled.to_value(req.board_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => distilled.json_body<APIEntitiesBoard>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -149,6 +154,7 @@ pub fn delete_group_board_list(req: DeleteGroupBoardListRequest) -> APIEntitiesL
     distilled.set_fact(mut facts, "gitlab.board_id", .Int(req.board_id))
     distilled.set_fact(mut facts, "gitlab.list_id", .Int(req.list_id))
     let op = described(distilled.Operation { name: "Gitlab.DeleteGroupBoardList", method: "GitLabBoards/DeleteGroupBoardList", system: "gitlab-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("board_id", distilled.to_value(req.board_id)), ("list_id", distilled.to_value(req.list_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => distilled.json_body<APIEntitiesList>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -168,6 +174,7 @@ pub fn delete_project_board(req: DeleteProjectBoardRequest) -> APIEntitiesBoard
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/api/v4/projects/{id}/boards/{board_id}")), ("gitlab.id", .Str(req.id.clone()))]
     distilled.set_fact(mut facts, "gitlab.board_id", .Int(req.board_id))
     let op = described(distilled.Operation { name: "Gitlab.DeleteProjectBoard", method: "GitLabBoards/DeleteProjectBoard", system: "gitlab-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("board_id", distilled.to_value(req.board_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => distilled.json_body<APIEntitiesBoard>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -192,6 +199,7 @@ pub fn delete_project_board_list(req: DeleteProjectBoardListRequest) -> APIEntit
     distilled.set_fact(mut facts, "gitlab.board_id", .Int(req.board_id))
     distilled.set_fact(mut facts, "gitlab.list_id", .Int(req.list_id))
     let op = described(distilled.Operation { name: "Gitlab.DeleteProjectBoardList", method: "GitLabBoards/DeleteProjectBoardList", system: "gitlab-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("board_id", distilled.to_value(req.board_id)), ("list_id", distilled.to_value(req.list_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => distilled.json_body<APIEntitiesList>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -211,6 +219,7 @@ pub fn get_group_board(req: GetGroupBoardRequest) -> APIEntitiesBoard
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/api/v4/groups/{id}/boards/{board_id}")), ("gitlab.id", .Str(req.id.clone()))]
     distilled.set_fact(mut facts, "gitlab.board_id", .Int(req.board_id))
     let op = described(distilled.Operation { name: "Gitlab.GetGroupBoard", method: "GitLabBoards/GetGroupBoard", system: "gitlab-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("board_id", distilled.to_value(req.board_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => distilled.json_body<APIEntitiesBoard>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -233,6 +242,7 @@ pub fn get_group_board_list(req: GetGroupBoardListRequest) -> APIEntitiesList
     distilled.set_fact(mut facts, "gitlab.board_id", .Int(req.board_id))
     distilled.set_fact(mut facts, "gitlab.list_id", .Int(req.list_id))
     let op = described(distilled.Operation { name: "Gitlab.GetGroupBoardList", method: "GitLabBoards/GetGroupBoardList", system: "gitlab-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("board_id", distilled.to_value(req.board_id)), ("list_id", distilled.to_value(req.list_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => distilled.json_body<APIEntitiesList>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -263,6 +273,7 @@ priv fn get_group_board_lists_linked(req: GetGroupBoardListsRequest) -> (Vec<API
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/api/v4/groups/{id}/boards/{board_id}/lists")), ("gitlab.id", .Str(req.id.clone()))]
     distilled.set_fact(mut facts, "gitlab.board_id", .Int(req.board_id))
     let op = described(distilled.Operation { name: "Gitlab.GetGroupBoardLists", method: "GitLabBoards/GetGroupBoardLists", system: "gitlab-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("board_id", distilled.to_value(req.board_id)), ("page", distilled.told(req.page)), ("per_page", distilled.told(req.per_page))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => get_group_board_lists_link(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -331,6 +342,7 @@ priv fn get_group_boards_linked(req: GetGroupBoardsRequest) -> (Vec<APIEntitiesB
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Gitlab.GetGroupBoards", method: "GitLabBoards/GetGroupBoards", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/groups/{id}/boards")), ("gitlab.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("page", distilled.told(req.page)), ("per_page", distilled.told(req.per_page))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => get_group_boards_link(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -391,6 +403,7 @@ pub fn get_project_board(req: GetProjectBoardRequest) -> APIEntitiesBoard
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/api/v4/projects/{id}/boards/{board_id}")), ("gitlab.id", .Str(req.id.clone()))]
     distilled.set_fact(mut facts, "gitlab.board_id", .Int(req.board_id))
     let op = described(distilled.Operation { name: "Gitlab.GetProjectBoard", method: "GitLabBoards/GetProjectBoard", system: "gitlab-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("board_id", distilled.to_value(req.board_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => distilled.json_body<APIEntitiesBoard>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -413,6 +426,7 @@ pub fn get_project_board_list(req: GetProjectBoardListRequest) -> APIEntitiesLis
     distilled.set_fact(mut facts, "gitlab.board_id", .Int(req.board_id))
     distilled.set_fact(mut facts, "gitlab.list_id", .Int(req.list_id))
     let op = described(distilled.Operation { name: "Gitlab.GetProjectBoardList", method: "GitLabBoards/GetProjectBoardList", system: "gitlab-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("board_id", distilled.to_value(req.board_id)), ("list_id", distilled.to_value(req.list_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => distilled.json_body<APIEntitiesList>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -443,6 +457,7 @@ priv fn get_project_board_lists_linked(req: GetProjectBoardListsRequest) -> (Vec
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/api/v4/projects/{id}/boards/{board_id}/lists")), ("gitlab.id", .Str(req.id.clone()))]
     distilled.set_fact(mut facts, "gitlab.board_id", .Int(req.board_id))
     let op = described(distilled.Operation { name: "Gitlab.GetProjectBoardLists", method: "GitLabBoards/GetProjectBoardLists", system: "gitlab-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("board_id", distilled.to_value(req.board_id)), ("page", distilled.told(req.page)), ("per_page", distilled.told(req.per_page))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => get_project_board_lists_link(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -511,6 +526,7 @@ priv fn get_project_boards_linked(req: GetProjectBoardsRequest) -> (Vec<APIEntit
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Gitlab.GetProjectBoards", method: "GitLabBoards/GetProjectBoards", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/projects/{id}/boards")), ("gitlab.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("page", distilled.told(req.page)), ("per_page", distilled.told(req.per_page))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => get_project_boards_link(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -583,6 +599,7 @@ pub fn put_group_board(req: PutGroupBoardRequest) -> APIEntitiesBoard
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/api/v4/groups/{id}/boards/{board_id}")), ("gitlab.id", .Str(req.id.clone()))]
     distilled.set_fact(mut facts, "gitlab.board_id", .Int(req.board_id))
     let op = described(distilled.Operation { name: "Gitlab.PutGroupBoard", method: "GitLabBoards/PutGroupBoard", system: "gitlab-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("board_id", distilled.to_value(req.board_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => distilled.json_body<APIEntitiesBoard>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -612,6 +629,7 @@ pub fn put_group_board_list(req: PutGroupBoardListRequest) -> APIEntitiesList
     distilled.set_fact(mut facts, "gitlab.board_id", .Int(req.board_id))
     distilled.set_fact(mut facts, "gitlab.list_id", .Int(req.list_id))
     let op = described(distilled.Operation { name: "Gitlab.PutGroupBoardList", method: "GitLabBoards/PutGroupBoardList", system: "gitlab-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("board_id", distilled.to_value(req.board_id)), ("list_id", distilled.to_value(req.list_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => distilled.json_body<APIEntitiesList>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -643,6 +661,7 @@ pub fn put_project_board(req: PutProjectBoardRequest) -> APIEntitiesBoard
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/api/v4/projects/{id}/boards/{board_id}")), ("gitlab.id", .Str(req.id.clone()))]
     distilled.set_fact(mut facts, "gitlab.board_id", .Int(req.board_id))
     let op = described(distilled.Operation { name: "Gitlab.PutProjectBoard", method: "GitLabBoards/PutProjectBoard", system: "gitlab-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("board_id", distilled.to_value(req.board_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => distilled.json_body<APIEntitiesBoard>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -671,6 +690,7 @@ pub fn put_project_board_list(req: PutProjectBoardListRequest) -> APIEntitiesLis
     distilled.set_fact(mut facts, "gitlab.board_id", .Int(req.board_id))
     distilled.set_fact(mut facts, "gitlab.list_id", .Int(req.list_id))
     let op = described(distilled.Operation { name: "Gitlab.PutProjectBoardList", method: "GitLabBoards/PutProjectBoardList", system: "gitlab-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("board_id", distilled.to_value(req.board_id)), ("list_id", distilled.to_value(req.list_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => distilled.json_body<APIEntitiesList>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)

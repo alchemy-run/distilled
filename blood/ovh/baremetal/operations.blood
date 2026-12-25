@@ -23,6 +23,7 @@ pub fn activate_dedicated_server_anti_d_dos_game(req: ActivateDedicatedServerAnt
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "OVH.ActivateDedicatedServerAntiDDosGame", method: "Baremetal/ActivateDedicatedServerAntiDDosGame", system: "ovh-api", attributes: [("url.template", .Str("/dedicated/server/{serviceName}/antiDDosGame/activate")), ("ovh.service_name", .Str(req.service_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<DedicatedServerTask>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -43,6 +44,7 @@ pub fn cancel_dedicated_server_task(req: CancelDedicatedServerTaskRequest) -> ()
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/dedicated/server/{serviceName}/task/{taskId}/cancel")), ("ovh.service_name", .Str(req.service_name.clone()))]
     distilled.set_fact(mut facts, "ovh.task_id", .Int(req.task_id))
     let op = described(distilled.Operation { name: "OVH.CancelDedicatedServerTask", method: "Baremetal/CancelDedicatedServerTask", system: "ovh-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name)), ("taskId", distilled.to_value(req.task_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -68,6 +70,7 @@ pub fn confirm_dedicated_server_termination(req: ConfirmDedicatedServerTerminati
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "*/*" }
     let op = described(distilled.Operation { name: "OVH.ConfirmDedicatedServerTermination", method: "Baremetal/ConfirmDedicatedServerTermination", system: "ovh-api", attributes: [("url.template", .Str("/dedicated/server/{serviceName}/confirmTermination")), ("ovh.service_name", .Str(req.service_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name))], ["token"], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.text_body(res) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -84,6 +87,7 @@ pub fn create_dedicated_server_authentication_secret(req: CreateDedicatedServerA
     target.push("/authenticationSecret")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "OVH.CreateDedicatedServerAuthenticationSecret", method: "Baremetal/CreateDedicatedServerAuthenticationSecret", system: "ovh-api", attributes: [("url.template", .Str("/dedicated/server/{serviceName}/authenticationSecret")), ("ovh.service_name", .Str(req.service_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name))], [], ["password"], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<Vec<DedicatedServerAccess>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -108,6 +112,7 @@ pub fn create_dedicated_server_bios_settings_sgx_configure(req: CreateDedicatedS
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "OVH.CreateDedicatedServerBiosSettingsSgxConfigure", method: "Baremetal/CreateDedicatedServerBiosSettingsSgxConfigure", system: "ovh-api", attributes: [("url.template", .Str("/dedicated/server/{serviceName}/biosSettings/sgx/configure")), ("ovh.service_name", .Str(req.service_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<DedicatedServerTask>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -132,6 +137,7 @@ pub fn create_dedicated_server_change_contact(req: CreateDedicatedServerChangeCo
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "OVH.CreateDedicatedServerChangeContact", method: "Baremetal/CreateDedicatedServerChangeContact", system: "ovh-api", attributes: [("url.template", .Str("/dedicated/server/{serviceName}/changeContact")), ("ovh.service_name", .Str(req.service_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<Vec<i64>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -155,6 +161,7 @@ pub fn create_dedicated_server_feature_backup_cloud(req: CreateDedicatedServerFe
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "OVH.CreateDedicatedServerFeatureBackupCloud", method: "Baremetal/CreateDedicatedServerFeatureBackupCloud", system: "ovh-api", attributes: [("url.template", .Str("/dedicated/server/{serviceName}/features/backupCloud")), ("ovh.service_name", .Str(req.service_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name))], [], ["password"], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<DedicatedServerBackupCloud>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -171,6 +178,7 @@ pub fn create_dedicated_server_feature_backup_cloud_password(req: CreateDedicate
     target.push("/features/backupCloud/password")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "OVH.CreateDedicatedServerFeatureBackupCloudPassword", method: "Baremetal/CreateDedicatedServerFeatureBackupCloudPassword", system: "ovh-api", attributes: [("url.template", .Str("/dedicated/server/{serviceName}/features/backupCloud/password")), ("ovh.service_name", .Str(req.service_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name))], [], ["sftpArchive", "sftpStorage", "swiftArchive", "swiftStorage"], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<DedicatedServerBackupBackupPassword>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -187,6 +195,7 @@ pub fn create_dedicated_server_feature_backup_ftp(req: CreateDedicatedServerFeat
     target.push("/features/backupFTP")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "OVH.CreateDedicatedServerFeatureBackupFTP", method: "Baremetal/CreateDedicatedServerFeatureBackupFTP", system: "ovh-api", attributes: [("url.template", .Str("/dedicated/server/{serviceName}/features/backupFTP")), ("ovh.service_name", .Str(req.service_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<DedicatedServerTask>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -212,6 +221,7 @@ pub fn create_dedicated_server_feature_backup_ftp_access(req: CreateDedicatedSer
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "OVH.CreateDedicatedServerFeatureBackupFTPAccess", method: "Baremetal/CreateDedicatedServerFeatureBackupFTPAccess", system: "ovh-api", attributes: [("url.template", .Str("/dedicated/server/{serviceName}/features/backupFTP/access")), ("ovh.service_name", .Str(req.service_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<DedicatedServerTask>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -228,6 +238,7 @@ pub fn create_dedicated_server_feature_backup_ftp_password(req: CreateDedicatedS
     target.push("/features/backupFTP/password")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "OVH.CreateDedicatedServerFeatureBackupFTPPassword", method: "Baremetal/CreateDedicatedServerFeatureBackupFTPPassword", system: "ovh-api", attributes: [("url.template", .Str("/dedicated/server/{serviceName}/features/backupFTP/password")), ("ovh.service_name", .Str(req.service_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<DedicatedServerTask>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -251,6 +262,7 @@ pub fn create_dedicated_server_feature_bmc_java_kvm(req: CreateDedicatedServerFe
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "OVH.CreateDedicatedServerFeatureBmcJavaKvm", method: "Baremetal/CreateDedicatedServerFeatureBmcJavaKvm", system: "ovh-api", attributes: [("url.template", .Str("/dedicated/server/{serviceName}/features/bmc/javaKvm")), ("ovh.service_name", .Str(req.service_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<DedicatedServerOperation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -274,6 +286,7 @@ pub fn create_dedicated_server_feature_bmc_ssh_sol(req: CreateDedicatedServerFea
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "OVH.CreateDedicatedServerFeatureBmcSshSol", method: "Baremetal/CreateDedicatedServerFeatureBmcSshSol", system: "ovh-api", attributes: [("url.template", .Str("/dedicated/server/{serviceName}/features/bmc/sshSol")), ("ovh.service_name", .Str(req.service_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<DedicatedServerOperation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -297,6 +310,7 @@ pub fn create_dedicated_server_feature_bmc_web_kvm(req: CreateDedicatedServerFea
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "OVH.CreateDedicatedServerFeatureBmcWebKvm", method: "Baremetal/CreateDedicatedServerFeatureBmcWebKvm", system: "ovh-api", attributes: [("url.template", .Str("/dedicated/server/{serviceName}/features/bmc/webKvm")), ("ovh.service_name", .Str(req.service_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<DedicatedServerOperation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -320,6 +334,7 @@ pub fn create_dedicated_server_feature_bmc_web_sol(req: CreateDedicatedServerFea
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "OVH.CreateDedicatedServerFeatureBmcWebSol", method: "Baremetal/CreateDedicatedServerFeatureBmcWebSol", system: "ovh-api", attributes: [("url.template", .Str("/dedicated/server/{serviceName}/features/bmc/webSol")), ("ovh.service_name", .Str(req.service_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<DedicatedServerOperation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -345,6 +360,7 @@ pub fn create_dedicated_server_feature_ipmi_access(req: CreateDedicatedServerFea
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "OVH.CreateDedicatedServerFeatureIpmiAccess", method: "Baremetal/CreateDedicatedServerFeatureIpmiAccess", system: "ovh-api", attributes: [("url.template", .Str("/dedicated/server/{serviceName}/features/ipmi/access")), ("ovh.service_name", .Str(req.service_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<DedicatedServerTask>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -367,6 +383,7 @@ pub fn create_dedicated_server_ip_block_merge(req: CreateDedicatedServerIpBlockM
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "OVH.CreateDedicatedServerIpBlockMerge", method: "Baremetal/CreateDedicatedServerIpBlockMerge", system: "ovh-api", attributes: [("url.template", .Str("/dedicated/server/{serviceName}/ipBlockMerge")), ("ovh.service_name", .Str(req.service_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<DedicatedServerTask>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -389,6 +406,7 @@ pub fn create_dedicated_server_ip_move(req: CreateDedicatedServerIpMoveRequest) 
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "OVH.CreateDedicatedServerIpMove", method: "Baremetal/CreateDedicatedServerIpMove", system: "ovh-api", attributes: [("url.template", .Str("/dedicated/server/{serviceName}/ipMove")), ("ovh.service_name", .Str(req.service_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<DedicatedServerTask>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -413,6 +431,7 @@ pub fn create_dedicated_server_license_windows(req: CreateDedicatedServerLicense
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "OVH.CreateDedicatedServerLicenseWindows", method: "Baremetal/CreateDedicatedServerLicenseWindows", system: "ovh-api", attributes: [("url.template", .Str("/dedicated/server/{serviceName}/license/windows")), ("ovh.service_name", .Str(req.service_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<DedicatedServerTask>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -435,6 +454,7 @@ pub fn create_dedicated_server_networking(req: CreateDedicatedServerNetworkingRe
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "OVH.CreateDedicatedServerNetworking", method: "Baremetal/CreateDedicatedServerNetworking", system: "ovh-api", attributes: [("url.template", .Str("/dedicated/server/{serviceName}/networking")), ("ovh.service_name", .Str(req.service_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<DedicatedServerNetworking>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -458,6 +478,7 @@ pub fn create_dedicated_server_ola_aggregation(req: CreateDedicatedServerOlaAggr
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "OVH.CreateDedicatedServerOlaAggregation", method: "Baremetal/CreateDedicatedServerOlaAggregation", system: "ovh-api", attributes: [("url.template", .Str("/dedicated/server/{serviceName}/ola/aggregation")), ("ovh.service_name", .Str(req.service_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<DedicatedServerTask>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -491,6 +512,7 @@ pub fn create_dedicated_server_reinstall(req: CreateDedicatedServerReinstallRequ
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "OVH.CreateDedicatedServerReinstall", method: "Baremetal/CreateDedicatedServerReinstall", system: "ovh-api", attributes: [("url.template", .Str("/dedicated/server/{serviceName}/reinstall")), ("ovh.service_name", .Str(req.service_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_dedicated_server_reinstall_match(f) }, { res, mode => distilled.json_body<DedicatedServerTaskResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -520,6 +542,7 @@ pub fn create_dedicated_server_secondary_dns_domain(req: CreateDedicatedServerSe
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "OVH.CreateDedicatedServerSecondaryDnsDomain", method: "Baremetal/CreateDedicatedServerSecondaryDnsDomain", system: "ovh-api", attributes: [("url.template", .Str("/dedicated/server/{serviceName}/secondaryDnsDomains")), ("ovh.service_name", .Str(req.service_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -543,6 +566,7 @@ pub fn create_dedicated_server_spla(req: CreateDedicatedServerSplaRequest) -> i6
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "OVH.CreateDedicatedServerSpla", method: "Baremetal/CreateDedicatedServerSpla", system: "ovh-api", attributes: [("url.template", .Str("/dedicated/server/{serviceName}/spla")), ("ovh.service_name", .Str(req.service_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<i64>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -566,6 +590,7 @@ pub fn create_dedicated_server_support_replace_cooling(req: CreateDedicatedServe
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "OVH.CreateDedicatedServerSupportReplaceCooling", method: "Baremetal/CreateDedicatedServerSupportReplaceCooling", system: "ovh-api", attributes: [("url.template", .Str("/dedicated/server/{serviceName}/support/replace/cooling")), ("ovh.service_name", .Str(req.service_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<SupportNewMessageInfo>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -590,6 +615,7 @@ pub fn create_dedicated_server_support_replace_hard_disk_drive(req: CreateDedica
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "OVH.CreateDedicatedServerSupportReplaceHardDiskDrive", method: "Baremetal/CreateDedicatedServerSupportReplaceHardDiskDrive", system: "ovh-api", attributes: [("url.template", .Str("/dedicated/server/{serviceName}/support/replace/hardDiskDrive")), ("ovh.service_name", .Str(req.service_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<SupportNewMessageInfo>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -614,6 +640,7 @@ pub fn create_dedicated_server_support_replace_memory(req: CreateDedicatedServer
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "OVH.CreateDedicatedServerSupportReplaceMemory", method: "Baremetal/CreateDedicatedServerSupportReplaceMemory", system: "ovh-api", attributes: [("url.template", .Str("/dedicated/server/{serviceName}/support/replace/memory")), ("ovh.service_name", .Str(req.service_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<SupportNewMessageInfo>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -641,6 +668,7 @@ pub fn create_dedicated_server_task_schedule(req: CreateDedicatedServerTaskSched
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/dedicated/server/{serviceName}/task/{taskId}/schedule")), ("ovh.service_name", .Str(req.service_name.clone()))]
     distilled.set_fact(mut facts, "ovh.task_id", .Int(req.task_id))
     let op = described(distilled.Operation { name: "OVH.CreateDedicatedServerTaskSchedule", method: "Baremetal/CreateDedicatedServerTaskSchedule", system: "ovh-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name)), ("taskId", distilled.to_value(req.task_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -665,6 +693,7 @@ pub fn create_dedicated_server_virtual_mac(req: CreateDedicatedServerVirtualMacR
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "OVH.CreateDedicatedServerVirtualMac", method: "Baremetal/CreateDedicatedServerVirtualMac", system: "ovh-api", attributes: [("url.template", .Str("/dedicated/server/{serviceName}/virtualMac")), ("ovh.service_name", .Str(req.service_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<DedicatedServerTask>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -690,6 +719,7 @@ pub fn create_dedicated_server_virtual_mac_virtual_address(req: CreateDedicatedS
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "OVH.CreateDedicatedServerVirtualMacVirtualAddress", method: "Baremetal/CreateDedicatedServerVirtualMacVirtualAddress", system: "ovh-api", attributes: [("url.template", .Str("/dedicated/server/{serviceName}/virtualMac/{macAddress}/virtualAddress")), ("ovh.service_name", .Str(req.service_name.clone())), ("ovh.mac_address", .Str(req.mac_address.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name)), ("macAddress", distilled.to_value(req.mac_address))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<DedicatedServerTask>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -706,6 +736,7 @@ pub fn delete_dedicated_server_feature_backup_cloud(req: DeleteDedicatedServerFe
     target.push("/features/backupCloud")
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "OVH.DeleteDedicatedServerFeatureBackupCloud", method: "Baremetal/DeleteDedicatedServerFeatureBackupCloud", system: "ovh-api", attributes: [("url.template", .Str("/dedicated/server/{serviceName}/features/backupCloud")), ("ovh.service_name", .Str(req.service_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -722,6 +753,7 @@ pub fn delete_dedicated_server_feature_backup_ftp(req: DeleteDedicatedServerFeat
     target.push("/features/backupFTP")
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "OVH.DeleteDedicatedServerFeatureBackupFTP", method: "Baremetal/DeleteDedicatedServerFeatureBackupFTP", system: "ovh-api", attributes: [("url.template", .Str("/dedicated/server/{serviceName}/features/backupFTP")), ("ovh.service_name", .Str(req.service_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<DedicatedServerTask>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -739,6 +771,7 @@ pub fn delete_dedicated_server_feature_backup_ftp_access(req: DeleteDedicatedSer
     distilled.push_label(mut target, "ipBlock", req.ip_block)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "OVH.DeleteDedicatedServerFeatureBackupFTPAccess", method: "Baremetal/DeleteDedicatedServerFeatureBackupFTPAccess", system: "ovh-api", attributes: [("url.template", .Str("/dedicated/server/{serviceName}/features/backupFTP/access/{ipBlock}")), ("ovh.service_name", .Str(req.service_name.clone())), ("ovh.ip_block", .Str(req.ip_block.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name)), ("ipBlock", distilled.to_value(req.ip_block))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<DedicatedServerTask>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -755,6 +788,7 @@ pub fn delete_dedicated_server_networking(req: DeleteDedicatedServerNetworkingRe
     target.push("/networking")
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "OVH.DeleteDedicatedServerNetworking", method: "Baremetal/DeleteDedicatedServerNetworking", system: "ovh-api", attributes: [("url.template", .Str("/dedicated/server/{serviceName}/networking")), ("ovh.service_name", .Str(req.service_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<DedicatedServerNetworking>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -774,6 +808,7 @@ pub fn delete_dedicated_server_option(req: DeleteDedicatedServerOptionRequest) -
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/dedicated/server/{serviceName}/option/{option}")), ("ovh.service_name", .Str(req.service_name.clone()))]
     distilled.set_fact(mut facts, "ovh.option", .Str(req.option.to_str()))
     let op = described(distilled.Operation { name: "OVH.DeleteDedicatedServerOption", method: "Baremetal/DeleteDedicatedServerOption", system: "ovh-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name)), ("option", distilled.to_value(req.option))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -791,6 +826,7 @@ pub fn delete_dedicated_server_secondary_dns_domain(req: DeleteDedicatedServerSe
     distilled.push_label(mut target, "domain", req.domain)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "OVH.DeleteDedicatedServerSecondaryDnsDomain", method: "Baremetal/DeleteDedicatedServerSecondaryDnsDomain", system: "ovh-api", attributes: [("url.template", .Str("/dedicated/server/{serviceName}/secondaryDnsDomains/{domain}")), ("ovh.service_name", .Str(req.service_name.clone())), ("ovh.domain", .Str(req.domain.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name)), ("domain", distilled.to_value(req.domain))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -810,6 +846,7 @@ pub fn delete_dedicated_server_virtual_mac_virtual_address(req: DeleteDedicatedS
     distilled.push_label(mut target, "ipAddress", req.ip_address)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "OVH.DeleteDedicatedServerVirtualMacVirtualAddress", method: "Baremetal/DeleteDedicatedServerVirtualMacVirtualAddress", system: "ovh-api", attributes: [("url.template", .Str("/dedicated/server/{serviceName}/virtualMac/{macAddress}/virtualAddress/{ipAddress}")), ("ovh.service_name", .Str(req.service_name.clone())), ("ovh.mac_address", .Str(req.mac_address.clone())), ("ovh.ip_address", .Str(req.ip_address.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name)), ("macAddress", distilled.to_value(req.mac_address)), ("ipAddress", distilled.to_value(req.ip_address))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<DedicatedServerTask>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -827,6 +864,7 @@ pub fn delete_dedicated_server_vrack(req: DeleteDedicatedServerVrackRequest) -> 
     distilled.push_label(mut target, "vrack", req.vrack)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "OVH.DeleteDedicatedServerVrack", method: "Baremetal/DeleteDedicatedServerVrack", system: "ovh-api", attributes: [("url.template", .Str("/dedicated/server/{serviceName}/vrack/{vrack}")), ("ovh.service_name", .Str(req.service_name.clone())), ("ovh.vrack", .Str(req.vrack.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name)), ("vrack", distilled.to_value(req.vrack))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<VrackTask>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -842,6 +880,7 @@ pub fn get_dedicated_server(req: GetDedicatedServerRequest) -> DedicatedServerDe
     distilled.push_label(mut target, "serviceName", req.service_name)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "OVH.GetDedicatedServer", method: "Baremetal/GetDedicatedServer", system: "ovh-api", attributes: [("url.template", .Str("/dedicated/server/{serviceName}")), ("ovh.service_name", .Str(req.service_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<DedicatedServerDedicatedWithIAM>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -858,6 +897,7 @@ pub fn get_dedicated_server_anti_d_dos_game_status(req: GetDedicatedServerAntiDD
     target.push("/antiDDosGame/status")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "OVH.GetDedicatedServerAntiDDosGameStatus", method: "Baremetal/GetDedicatedServerAntiDDosGameStatus", system: "ovh-api", attributes: [("url.template", .Str("/dedicated/server/{serviceName}/antiDDosGame/status")), ("ovh.service_name", .Str(req.service_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<DedicatedStatusEnum>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -874,6 +914,7 @@ pub fn get_dedicated_server_backup_cloud_offer_details(req: GetDedicatedServerBa
     target.push("/backupCloudOfferDetails")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "OVH.GetDedicatedServerBackupCloudOfferDetails", method: "Baremetal/GetDedicatedServerBackupCloudOfferDetails", system: "ovh-api", attributes: [("url.template", .Str("/dedicated/server/{serviceName}/backupCloudOfferDetails")), ("ovh.service_name", .Str(req.service_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<DedicatedServerBackupBackupOffer>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -890,6 +931,7 @@ pub fn get_dedicated_server_bios_settings(req: GetDedicatedServerBiosSettingsReq
     target.push("/biosSettings")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "OVH.GetDedicatedServerBiosSettings", method: "Baremetal/GetDedicatedServerBiosSettings", system: "ovh-api", attributes: [("url.template", .Str("/dedicated/server/{serviceName}/biosSettings")), ("ovh.service_name", .Str(req.service_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<DedicatedBiosSettingsBiosSettings>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -906,6 +948,7 @@ pub fn get_dedicated_server_bios_settings_sgx(req: GetDedicatedServerBiosSetting
     target.push("/biosSettings/sgx")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "OVH.GetDedicatedServerBiosSettingsSgx", method: "Baremetal/GetDedicatedServerBiosSettingsSgx", system: "ovh-api", attributes: [("url.template", .Str("/dedicated/server/{serviceName}/biosSettings/sgx")), ("ovh.service_name", .Str(req.service_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<DedicatedBiosSettingsSgxBiosSettingsSgx>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -925,6 +968,7 @@ pub fn get_dedicated_server_boot(req: GetDedicatedServerBootRequest) -> Dedicate
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/dedicated/server/{serviceName}/boot/{bootId}")), ("ovh.service_name", .Str(req.service_name.clone()))]
     distilled.set_fact(mut facts, "ovh.boot_id", .Int(req.boot_id))
     let op = described(distilled.Operation { name: "OVH.GetDedicatedServerBoot", method: "Baremetal/GetDedicatedServerBoot", system: "ovh-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name)), ("bootId", distilled.to_value(req.boot_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<DedicatedServerNetboot>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -947,6 +991,7 @@ pub fn get_dedicated_server_boot_option(req: GetDedicatedServerBootOptionRequest
     distilled.set_fact(mut facts, "ovh.boot_id", .Int(req.boot_id))
     distilled.set_fact(mut facts, "ovh.option", .Str(req.option.to_str()))
     let op = described(distilled.Operation { name: "OVH.GetDedicatedServerBootOption", method: "Baremetal/GetDedicatedServerBootOption", system: "ovh-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name)), ("bootId", distilled.to_value(req.boot_id)), ("option", distilled.to_value(req.option))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<DedicatedServerNetbootOption>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -963,6 +1008,7 @@ pub fn get_dedicated_server_burst(req: GetDedicatedServerBurstRequest) -> Dedica
     target.push("/burst")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "OVH.GetDedicatedServerBurst", method: "Baremetal/GetDedicatedServerBurst", system: "ovh-api", attributes: [("url.template", .Str("/dedicated/server/{serviceName}/burst")), ("ovh.service_name", .Str(req.service_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<DedicatedServerServerBurst>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -979,6 +1025,7 @@ pub fn get_dedicated_server_feature_backup_ftp(req: GetDedicatedServerFeatureBac
     target.push("/features/backupFTP")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "OVH.GetDedicatedServerFeatureBackupFTP", method: "Baremetal/GetDedicatedServerFeatureBackupFTP", system: "ovh-api", attributes: [("url.template", .Str("/dedicated/server/{serviceName}/features/backupFTP")), ("ovh.service_name", .Str(req.service_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<DedicatedServerBackupFtp>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -996,6 +1043,7 @@ pub fn get_dedicated_server_feature_backup_ftp_access(req: GetDedicatedServerFea
     distilled.push_label(mut target, "ipBlock", req.ip_block)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "OVH.GetDedicatedServerFeatureBackupFTPAccess", method: "Baremetal/GetDedicatedServerFeatureBackupFTPAccess", system: "ovh-api", attributes: [("url.template", .Str("/dedicated/server/{serviceName}/features/backupFTP/access/{ipBlock}")), ("ovh.service_name", .Str(req.service_name.clone())), ("ovh.ip_block", .Str(req.ip_block.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name)), ("ipBlock", distilled.to_value(req.ip_block))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<DedicatedServerBackupFtpAcl>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -1012,6 +1060,7 @@ pub fn get_dedicated_server_feature_bmc(req: GetDedicatedServerFeatureBmcRequest
     target.push("/features/bmc")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "OVH.GetDedicatedServerFeatureBmc", method: "Baremetal/GetDedicatedServerFeatureBmc", system: "ovh-api", attributes: [("url.template", .Str("/dedicated/server/{serviceName}/features/bmc")), ("ovh.service_name", .Str(req.service_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<DedicatedServerBMC>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -1029,6 +1078,7 @@ pub fn get_dedicated_server_feature_bmc_java_kvm(req: GetDedicatedServerFeatureB
     distilled.push_query(mut target, "operationId", req.operation_id)
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "OVH.GetDedicatedServerFeatureBmcJavaKvm", method: "Baremetal/GetDedicatedServerFeatureBmcJavaKvm", system: "ovh-api", attributes: [("url.template", .Str("/dedicated/server/{serviceName}/features/bmc/javaKvm")), ("ovh.service_name", .Str(req.service_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name)), ("operationId", distilled.to_value(req.operation_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<DedicatedServerBmcJavaKvmValue>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -1046,6 +1096,7 @@ pub fn get_dedicated_server_feature_bmc_ssh_sol(req: GetDedicatedServerFeatureBm
     distilled.push_query(mut target, "operationId", req.operation_id)
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "OVH.GetDedicatedServerFeatureBmcSshSol", method: "Baremetal/GetDedicatedServerFeatureBmcSshSol", system: "ovh-api", attributes: [("url.template", .Str("/dedicated/server/{serviceName}/features/bmc/sshSol")), ("ovh.service_name", .Str(req.service_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name)), ("operationId", distilled.to_value(req.operation_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<DedicatedServerBmcSshSolValue>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -1064,6 +1115,7 @@ pub fn get_dedicated_server_feature_bmc_test(req: GetDedicatedServerFeatureBmcTe
     distilled.push_query(mut target, "type", req.r#type.to_str())
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "OVH.GetDedicatedServerFeatureBmcTest", method: "Baremetal/GetDedicatedServerFeatureBmcTest", system: "ovh-api", attributes: [("url.template", .Str("/dedicated/server/{serviceName}/features/bmc/test")), ("ovh.service_name", .Str(req.service_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name)), ("operationId", distilled.to_value(req.operation_id)), ("type", distilled.to_value(req.r#type))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<DedicatedServerBmcTestResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -1081,6 +1133,7 @@ pub fn get_dedicated_server_feature_bmc_web_kvm(req: GetDedicatedServerFeatureBm
     distilled.push_query(mut target, "operationId", req.operation_id)
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "OVH.GetDedicatedServerFeatureBmcWebKvm", method: "Baremetal/GetDedicatedServerFeatureBmcWebKvm", system: "ovh-api", attributes: [("url.template", .Str("/dedicated/server/{serviceName}/features/bmc/webKvm")), ("ovh.service_name", .Str(req.service_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name)), ("operationId", distilled.to_value(req.operation_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<DedicatedServerBmcWebKvmValue>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -1098,6 +1151,7 @@ pub fn get_dedicated_server_feature_bmc_web_sol(req: GetDedicatedServerFeatureBm
     distilled.push_query(mut target, "operationId", req.operation_id)
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "OVH.GetDedicatedServerFeatureBmcWebSol", method: "Baremetal/GetDedicatedServerFeatureBmcWebSol", system: "ovh-api", attributes: [("url.template", .Str("/dedicated/server/{serviceName}/features/bmc/webSol")), ("ovh.service_name", .Str(req.service_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name)), ("operationId", distilled.to_value(req.operation_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<DedicatedServerBmcWebSolValue>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -1114,6 +1168,7 @@ pub fn get_dedicated_server_feature_firewall(req: GetDedicatedServerFeatureFirew
     target.push("/features/firewall")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "OVH.GetDedicatedServerFeatureFirewall", method: "Baremetal/GetDedicatedServerFeatureFirewall", system: "ovh-api", attributes: [("url.template", .Str("/dedicated/server/{serviceName}/features/firewall")), ("ovh.service_name", .Str(req.service_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<DedicatedServerFirewall>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -1130,6 +1185,7 @@ pub fn get_dedicated_server_feature_ipmi(req: GetDedicatedServerFeatureIpmiReque
     target.push("/features/ipmi")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "OVH.GetDedicatedServerFeatureIpmi", method: "Baremetal/GetDedicatedServerFeatureIpmi", system: "ovh-api", attributes: [("url.template", .Str("/dedicated/server/{serviceName}/features/ipmi")), ("ovh.service_name", .Str(req.service_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<DedicatedServerIpmi>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -1147,6 +1203,7 @@ pub fn get_dedicated_server_feature_ipmi_access(req: GetDedicatedServerFeatureIp
     distilled.push_query(mut target, "type", req.r#type.to_str())
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "OVH.GetDedicatedServerFeatureIpmiAccess", method: "Baremetal/GetDedicatedServerFeatureIpmiAccess", system: "ovh-api", attributes: [("url.template", .Str("/dedicated/server/{serviceName}/features/ipmi/access")), ("ovh.service_name", .Str(req.service_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name)), ("type", distilled.to_value(req.r#type))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<DedicatedServerIpmiAccessValue>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -1164,6 +1221,7 @@ pub fn get_dedicated_server_feature_ipmi_test(req: GetDedicatedServerFeatureIpmi
     distilled.push_query(mut target, "type", req.r#type.to_str())
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "OVH.GetDedicatedServerFeatureIpmiTest", method: "Baremetal/GetDedicatedServerFeatureIpmiTest", system: "ovh-api", attributes: [("url.template", .Str("/dedicated/server/{serviceName}/features/ipmi/test")), ("ovh.service_name", .Str(req.service_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name)), ("type", distilled.to_value(req.r#type))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<DedicatedServerIpmiTestResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -1180,6 +1238,7 @@ pub fn get_dedicated_server_feature_kvm(req: GetDedicatedServerFeatureKvmRequest
     target.push("/features/kvm")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "OVH.GetDedicatedServerFeatureKvm", method: "Baremetal/GetDedicatedServerFeatureKvm", system: "ovh-api", attributes: [("url.template", .Str("/dedicated/server/{serviceName}/features/kvm")), ("ovh.service_name", .Str(req.service_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<DedicatedServerKvm>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -1199,6 +1258,7 @@ pub fn get_dedicated_server_intervention(req: GetDedicatedServerInterventionRequ
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/dedicated/server/{serviceName}/intervention/{interventionId}")), ("ovh.service_name", .Str(req.service_name.clone()))]
     distilled.set_fact(mut facts, "ovh.intervention_id", .Int(req.intervention_id))
     let op = described(distilled.Operation { name: "OVH.GetDedicatedServerIntervention", method: "Baremetal/GetDedicatedServerIntervention", system: "ovh-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name)), ("interventionId", distilled.to_value(req.intervention_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<DedicatedServerIntervention>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -1216,6 +1276,7 @@ pub fn get_dedicated_server_ip_can_be_moved_to(req: GetDedicatedServerIpCanBeMov
     distilled.push_query(mut target, "ip", req.ip)
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "OVH.GetDedicatedServerIpCanBeMovedTo", method: "Baremetal/GetDedicatedServerIpCanBeMovedTo", system: "ovh-api", attributes: [("url.template", .Str("/dedicated/server/{serviceName}/ipCanBeMovedTo")), ("ovh.service_name", .Str(req.service_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name)), ("ip", distilled.to_value(req.ip))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -1233,6 +1294,7 @@ pub fn get_dedicated_server_network_interface_controller(req: GetDedicatedServer
     distilled.push_label(mut target, "mac", req.mac)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "OVH.GetDedicatedServerNetworkInterfaceController", method: "Baremetal/GetDedicatedServerNetworkInterfaceController", system: "ovh-api", attributes: [("url.template", .Str("/dedicated/server/{serviceName}/networkInterfaceController/{mac}")), ("ovh.service_name", .Str(req.service_name.clone())), ("ovh.mac", .Str(req.mac.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name)), ("mac", distilled.to_value(req.mac))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<DedicatedNetworkInterfaceControllerNetworkInterfaceController>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -1250,6 +1312,7 @@ pub fn get_dedicated_server_operation(req: GetDedicatedServerOperationRequest) -
     distilled.push_label(mut target, "operationId", req.operation_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "OVH.GetDedicatedServerOperation", method: "Baremetal/GetDedicatedServerOperation", system: "ovh-api", attributes: [("url.template", .Str("/dedicated/server/{serviceName}/operation/{operationId}")), ("ovh.service_name", .Str(req.service_name.clone())), ("ovh.operation_id", .Str(req.operation_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name)), ("operationId", distilled.to_value(req.operation_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<DedicatedServerOperation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -1269,6 +1332,7 @@ pub fn get_dedicated_server_option(req: GetDedicatedServerOptionRequest) -> Dedi
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/dedicated/server/{serviceName}/option/{option}")), ("ovh.service_name", .Str(req.service_name.clone()))]
     distilled.set_fact(mut facts, "ovh.option", .Str(req.option.to_str()))
     let op = described(distilled.Operation { name: "OVH.GetDedicatedServerOption", method: "Baremetal/GetDedicatedServerOption", system: "ovh-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name)), ("option", distilled.to_value(req.option))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<DedicatedServerOption>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -1286,6 +1350,7 @@ pub fn get_dedicated_server_orderable_feature(req: GetDedicatedServerOrderableFe
     distilled.push_query(mut target, "feature", req.feature.to_str())
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "OVH.GetDedicatedServerOrderableFeature", method: "Baremetal/GetDedicatedServerOrderableFeature", system: "ovh-api", attributes: [("url.template", .Str("/dedicated/server/{serviceName}/orderable/feature")), ("ovh.service_name", .Str(req.service_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name)), ("feature", distilled.to_value(req.feature))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<bool>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -1302,6 +1367,7 @@ pub fn get_dedicated_server_orderable_kvm(req: GetDedicatedServerOrderableKvmReq
     target.push("/orderable/kvm")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "OVH.GetDedicatedServerOrderableKvm", method: "Baremetal/GetDedicatedServerOrderableKvm", system: "ovh-api", attributes: [("url.template", .Str("/dedicated/server/{serviceName}/orderable/kvm")), ("ovh.service_name", .Str(req.service_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<bool>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -1318,6 +1384,7 @@ pub fn get_dedicated_server_orderable_kvm_express(req: GetDedicatedServerOrderab
     target.push("/orderable/kvmExpress")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "OVH.GetDedicatedServerOrderableKvmExpress", method: "Baremetal/GetDedicatedServerOrderableKvmExpress", system: "ovh-api", attributes: [("url.template", .Str("/dedicated/server/{serviceName}/orderable/kvmExpress")), ("ovh.service_name", .Str(req.service_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<bool>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -1334,6 +1401,7 @@ pub fn get_dedicated_server_orderable_professional_use(req: GetDedicatedServerOr
     target.push("/orderable/professionalUse")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "OVH.GetDedicatedServerOrderableProfessionalUse", method: "Baremetal/GetDedicatedServerOrderableProfessionalUse", system: "ovh-api", attributes: [("url.template", .Str("/dedicated/server/{serviceName}/orderable/professionalUse")), ("ovh.service_name", .Str(req.service_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<bool>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -1353,6 +1421,7 @@ pub fn get_dedicated_server_planned_intervention(req: GetDedicatedServerPlannedI
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/dedicated/server/{serviceName}/plannedIntervention/{interventionId}")), ("ovh.service_name", .Str(req.service_name.clone()))]
     distilled.set_fact(mut facts, "ovh.intervention_id", .Int(req.intervention_id))
     let op = described(distilled.Operation { name: "OVH.GetDedicatedServerPlannedIntervention", method: "Baremetal/GetDedicatedServerPlannedIntervention", system: "ovh-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name)), ("interventionId", distilled.to_value(req.intervention_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<DedicatedServerPlannedIntervention>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -1370,6 +1439,7 @@ pub fn get_dedicated_server_secondary_dns_domain(req: GetDedicatedServerSecondar
     distilled.push_label(mut target, "domain", req.domain)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "OVH.GetDedicatedServerSecondaryDnsDomain", method: "Baremetal/GetDedicatedServerSecondaryDnsDomain", system: "ovh-api", attributes: [("url.template", .Str("/dedicated/server/{serviceName}/secondaryDnsDomains/{domain}")), ("ovh.service_name", .Str(req.service_name.clone())), ("ovh.domain", .Str(req.domain.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name)), ("domain", distilled.to_value(req.domain))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<SecondaryDnsSecondaryDNS>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -1388,6 +1458,7 @@ pub fn get_dedicated_server_secondary_dns_domain_dns_server(req: GetDedicatedSer
     target.push("/dnsServer")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "OVH.GetDedicatedServerSecondaryDnsDomainDnsServer", method: "Baremetal/GetDedicatedServerSecondaryDnsDomainDnsServer", system: "ovh-api", attributes: [("url.template", .Str("/dedicated/server/{serviceName}/secondaryDnsDomains/{domain}/dnsServer")), ("ovh.service_name", .Str(req.service_name.clone())), ("ovh.domain", .Str(req.domain.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name)), ("domain", distilled.to_value(req.domain))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<SecondaryDnsSecondaryDNSNameServer>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -1405,6 +1476,7 @@ pub fn get_dedicated_server_secondary_dns_name_domain_token(req: GetDedicatedSer
     distilled.push_query(mut target, "domain", req.domain)
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "OVH.GetDedicatedServerSecondaryDnsNameDomainToken", method: "Baremetal/GetDedicatedServerSecondaryDnsNameDomainToken", system: "ovh-api", attributes: [("url.template", .Str("/dedicated/server/{serviceName}/secondaryDnsNameDomainToken")), ("ovh.service_name", .Str(req.service_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name)), ("domain", distilled.to_value(req.domain))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<SecondaryDnsSecondaryDNSCheckField>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -1421,6 +1493,7 @@ pub fn get_dedicated_server_secondary_dns_name_server_available(req: GetDedicate
     target.push("/secondaryDnsNameServerAvailable")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "OVH.GetDedicatedServerSecondaryDnsNameServerAvailable", method: "Baremetal/GetDedicatedServerSecondaryDnsNameServerAvailable", system: "ovh-api", attributes: [("url.template", .Str("/dedicated/server/{serviceName}/secondaryDnsNameServerAvailable")), ("ovh.service_name", .Str(req.service_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<SecondaryDnsSecondaryDNSNameServer>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -1437,6 +1510,7 @@ pub fn get_dedicated_server_service_infos(req: GetDedicatedServerServiceInfosReq
     target.push("/serviceInfos")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "OVH.GetDedicatedServerServiceInfos", method: "Baremetal/GetDedicatedServerServiceInfos", system: "ovh-api", attributes: [("url.template", .Str("/dedicated/server/{serviceName}/serviceInfos")), ("ovh.service_name", .Str(req.service_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<ServicesService>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -1453,6 +1527,7 @@ pub fn get_dedicated_server_specification_hardware(req: GetDedicatedServerSpecif
     target.push("/specifications/hardware")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "OVH.GetDedicatedServerSpecificationHardware", method: "Baremetal/GetDedicatedServerSpecificationHardware", system: "ovh-api", attributes: [("url.template", .Str("/dedicated/server/{serviceName}/specifications/hardware")), ("ovh.service_name", .Str(req.service_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<DedicatedServerHardwareSpecifications>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -1469,6 +1544,7 @@ pub fn get_dedicated_server_specification_network(req: GetDedicatedServerSpecifi
     target.push("/specifications/network")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "OVH.GetDedicatedServerSpecificationNetwork", method: "Baremetal/GetDedicatedServerSpecificationNetwork", system: "ovh-api", attributes: [("url.template", .Str("/dedicated/server/{serviceName}/specifications/network")), ("ovh.service_name", .Str(req.service_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<DedicatedServerNetworkSpecifications>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -1488,6 +1564,7 @@ pub fn get_dedicated_server_spla(req: GetDedicatedServerSplaRequest) -> Dedicate
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/dedicated/server/{serviceName}/spla/{id}")), ("ovh.service_name", .Str(req.service_name.clone()))]
     distilled.set_fact(mut facts, "ovh.id", .Int(req.id))
     let op = described(distilled.Operation { name: "OVH.GetDedicatedServerSpla", method: "Baremetal/GetDedicatedServerSpla", system: "ovh-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<DedicatedServerSpla>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -1507,6 +1584,7 @@ pub fn get_dedicated_server_task(req: GetDedicatedServerTaskRequest) -> Dedicate
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/dedicated/server/{serviceName}/task/{taskId}")), ("ovh.service_name", .Str(req.service_name.clone()))]
     distilled.set_fact(mut facts, "ovh.task_id", .Int(req.task_id))
     let op = described(distilled.Operation { name: "OVH.GetDedicatedServerTask", method: "Baremetal/GetDedicatedServerTask", system: "ovh-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name)), ("taskId", distilled.to_value(req.task_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<DedicatedServerTask>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -1524,6 +1602,7 @@ pub fn get_dedicated_server_virtual_mac(req: GetDedicatedServerVirtualMacRequest
     distilled.push_label(mut target, "macAddress", req.mac_address)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "OVH.GetDedicatedServerVirtualMac", method: "Baremetal/GetDedicatedServerVirtualMac", system: "ovh-api", attributes: [("url.template", .Str("/dedicated/server/{serviceName}/virtualMac/{macAddress}")), ("ovh.service_name", .Str(req.service_name.clone())), ("ovh.mac_address", .Str(req.mac_address.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name)), ("macAddress", distilled.to_value(req.mac_address))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<DedicatedServerVirtualMac>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -1543,6 +1622,7 @@ pub fn get_dedicated_server_virtual_mac_virtual_address(req: GetDedicatedServerV
     distilled.push_label(mut target, "ipAddress", req.ip_address)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "OVH.GetDedicatedServerVirtualMacVirtualAddress", method: "Baremetal/GetDedicatedServerVirtualMacVirtualAddress", system: "ovh-api", attributes: [("url.template", .Str("/dedicated/server/{serviceName}/virtualMac/{macAddress}/virtualAddress/{ipAddress}")), ("ovh.service_name", .Str(req.service_name.clone())), ("ovh.mac_address", .Str(req.mac_address.clone())), ("ovh.ip_address", .Str(req.ip_address.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name)), ("macAddress", distilled.to_value(req.mac_address)), ("ipAddress", distilled.to_value(req.ip_address))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<DedicatedServerVirtualMacManagement>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -1558,6 +1638,7 @@ pub fn get_dedicated_server_virtual_network_interface(req: GetDedicatedServerVir
     distilled.push_label(mut target, "uuid", req.uuid)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "OVH.GetDedicatedServerVirtualNetworkInterface", method: "Baremetal/GetDedicatedServerVirtualNetworkInterface", system: "ovh-api", attributes: [("url.template", .Str("/dedicated/server/virtualNetworkInterface/{uuid}")), ("ovh.uuid", .Str(req.uuid.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("uuid", distilled.to_value(req.uuid))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<DedicatedServerVirtualNetworkInterface>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -1575,6 +1656,7 @@ pub fn get_dedicated_server_virtual_network_interface_by_uuid(req: GetDedicatedS
     distilled.push_label(mut target, "uuid", req.uuid)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "OVH.GetDedicatedServerVirtualNetworkInterfaceByUuid", method: "Baremetal/GetDedicatedServerVirtualNetworkInterfaceByUuid", system: "ovh-api", attributes: [("url.template", .Str("/dedicated/server/{serviceName}/virtualNetworkInterface/{uuid}")), ("ovh.service_name", .Str(req.service_name.clone())), ("ovh.uuid", .Str(req.uuid.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name)), ("uuid", distilled.to_value(req.uuid))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<DedicatedVirtualNetworkInterfaceVirtualNetworkInterface>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -1592,6 +1674,7 @@ pub fn get_dedicated_server_vrack(req: GetDedicatedServerVrackRequest) -> VrackD
     distilled.push_label(mut target, "vrack", req.vrack)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "OVH.GetDedicatedServerVrack", method: "Baremetal/GetDedicatedServerVrack", system: "ovh-api", attributes: [("url.template", .Str("/dedicated/server/{serviceName}/vrack/{vrack}")), ("ovh.service_name", .Str(req.service_name.clone())), ("ovh.vrack", .Str(req.vrack.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name)), ("vrack", distilled.to_value(req.vrack))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<VrackDedicatedServer>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -1609,6 +1692,7 @@ pub fn list_dedicated_server(req: ListDedicatedServerRequest) -> Vec<str>
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "OVH.ListDedicatedServer", method: "Baremetal/ListDedicatedServer", system: "ovh-api", attributes: [("url.template", .Str("/dedicated/server"))] })
+    if distilled.Telemetry.verbose() { op.tell([("iamTags", distilled.told(req.iam_tags))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<Vec<str>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -1623,6 +1707,7 @@ pub fn list_dedicated_server_availability_raw(req: ListDedicatedServerAvailabili
     let target: str = "/dedicated/server/availabilities/raw"
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "OVH.ListDedicatedServerAvailabilityRaw", method: "Baremetal/ListDedicatedServerAvailabilityRaw", system: "ovh-api", attributes: [("url.template", .Str("/dedicated/server/availabilities/raw"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<Vec<DedicatedAvailabilitiesRaw>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -1642,6 +1727,7 @@ pub fn list_dedicated_server_boot(req: ListDedicatedServerBootRequest) -> Vec<i6
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "OVH.ListDedicatedServerBoot", method: "Baremetal/ListDedicatedServerBoot", system: "ovh-api", attributes: [("url.template", .Str("/dedicated/server/{serviceName}/boot")), ("ovh.service_name", .Str(req.service_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name)), ("bootType", distilled.told(req.boot_type))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<Vec<i64>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -1662,6 +1748,7 @@ pub fn list_dedicated_server_boot_option(req: ListDedicatedServerBootOptionReque
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/dedicated/server/{serviceName}/boot/{bootId}/option")), ("ovh.service_name", .Str(req.service_name.clone()))]
     distilled.set_fact(mut facts, "ovh.boot_id", .Int(req.boot_id))
     let op = described(distilled.Operation { name: "OVH.ListDedicatedServerBootOption", method: "Baremetal/ListDedicatedServerBootOption", system: "ovh-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name)), ("bootId", distilled.to_value(req.boot_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<Vec<DedicatedServerBootOptionEnum>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -1700,6 +1787,7 @@ pub fn list_dedicated_server_datacenter_availabilities(req: ListDedicatedServerD
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "OVH.ListDedicatedServerDatacenterAvailabilities", method: "Baremetal/ListDedicatedServerDatacenterAvailabilities", system: "ovh-api", attributes: [("url.template", .Str("/dedicated/server/datacenter/availabilities"))] })
+    if distilled.Telemetry.verbose() { op.tell([("datacenters", distilled.told(req.datacenters)), ("excludeDatacenters", distilled.told(req.exclude_datacenters)), ("gpu", distilled.told(req.gpu)), ("memory", distilled.told(req.memory)), ("planCode", distilled.told(req.plan_code)), ("server", distilled.told(req.server)), ("storage", distilled.told(req.storage)), ("systemStorage", distilled.told(req.system_storage))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<Vec<DedicatedDatacenterAvailability>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -1738,6 +1826,7 @@ pub fn list_dedicated_server_datacenter_availability_raw(req: ListDedicatedServe
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "OVH.ListDedicatedServerDatacenterAvailabilityRaw", method: "Baremetal/ListDedicatedServerDatacenterAvailabilityRaw", system: "ovh-api", attributes: [("url.template", .Str("/dedicated/server/datacenter/availabilities/raw"))] })
+    if distilled.Telemetry.verbose() { op.tell([("datacenters", distilled.told(req.datacenters)), ("excludeDatacenters", distilled.told(req.exclude_datacenters)), ("gpu", distilled.told(req.gpu)), ("memory", distilled.told(req.memory)), ("planCode", distilled.told(req.plan_code)), ("server", distilled.told(req.server)), ("storage", distilled.told(req.storage)), ("systemStorage", distilled.told(req.system_storage))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<Vec<DedicatedDatacenterRawAvailability>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -1754,6 +1843,7 @@ pub fn list_dedicated_server_feature_backup_cloud(req: ListDedicatedServerFeatur
     target.push("/features/backupCloud")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "OVH.ListDedicatedServerFeatureBackupCloud", method: "Baremetal/ListDedicatedServerFeatureBackupCloud", system: "ovh-api", attributes: [("url.template", .Str("/dedicated/server/{serviceName}/features/backupCloud")), ("ovh.service_name", .Str(req.service_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name))], [], ["password"], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<DedicatedServerBackupCloud>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -1770,6 +1860,7 @@ pub fn list_dedicated_server_feature_backup_ftp_access(req: ListDedicatedServerF
     target.push("/features/backupFTP/access")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "OVH.ListDedicatedServerFeatureBackupFTPAccess", method: "Baremetal/ListDedicatedServerFeatureBackupFTPAccess", system: "ovh-api", attributes: [("url.template", .Str("/dedicated/server/{serviceName}/features/backupFTP/access")), ("ovh.service_name", .Str(req.service_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<Vec<str>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -1786,6 +1877,7 @@ pub fn list_dedicated_server_feature_backup_ftp_authorizable_blocks(req: ListDed
     target.push("/features/backupFTP/authorizableBlocks")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "OVH.ListDedicatedServerFeatureBackupFTPAuthorizableBlocks", method: "Baremetal/ListDedicatedServerFeatureBackupFTPAuthorizableBlocks", system: "ovh-api", attributes: [("url.template", .Str("/dedicated/server/{serviceName}/features/backupFTP/authorizableBlocks")), ("ovh.service_name", .Str(req.service_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<Vec<str>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -1803,6 +1895,7 @@ pub fn list_dedicated_server_install_compatible_template_partition_schemes(req: 
     distilled.push_query(mut target, "templateName", req.template_name)
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "OVH.ListDedicatedServerInstallCompatibleTemplatePartitionSchemes", method: "Baremetal/ListDedicatedServerInstallCompatibleTemplatePartitionSchemes", system: "ovh-api", attributes: [("url.template", .Str("/dedicated/server/{serviceName}/install/compatibleTemplatePartitionSchemes")), ("ovh.service_name", .Str(req.service_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name)), ("templateName", distilled.to_value(req.template_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<Vec<str>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -1819,6 +1912,7 @@ pub fn list_dedicated_server_install_compatible_templates(req: ListDedicatedServ
     target.push("/install/compatibleTemplates")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "OVH.ListDedicatedServerInstallCompatibleTemplates", method: "Baremetal/ListDedicatedServerInstallCompatibleTemplates", system: "ovh-api", attributes: [("url.template", .Str("/dedicated/server/{serviceName}/install/compatibleTemplates")), ("ovh.service_name", .Str(req.service_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<DedicatedServerInstallTemplate>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -1835,6 +1929,7 @@ pub fn list_dedicated_server_install_hardware_raid_profile(req: ListDedicatedSer
     target.push("/install/hardwareRaidProfile")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "OVH.ListDedicatedServerInstallHardwareRaidProfile", method: "Baremetal/ListDedicatedServerInstallHardwareRaidProfile", system: "ovh-api", attributes: [("url.template", .Str("/dedicated/server/{serviceName}/install/hardwareRaidProfile")), ("ovh.service_name", .Str(req.service_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<DedicatedServerHardwareRaidProfile>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -1853,6 +1948,7 @@ pub fn list_dedicated_server_install_hardware_raid_size(req: ListDedicatedServer
     distilled.push_query(mut target, "templateName", req.template_name)
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "OVH.ListDedicatedServerInstallHardwareRaidSize", method: "Baremetal/ListDedicatedServerInstallHardwareRaidSize", system: "ovh-api", attributes: [("url.template", .Str("/dedicated/server/{serviceName}/install/hardwareRaidSize")), ("ovh.service_name", .Str(req.service_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name)), ("partitionSchemeName", distilled.to_value(req.partition_scheme_name)), ("templateName", distilled.to_value(req.template_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<DedicatedServerHardwareRaidSize>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -1869,6 +1965,7 @@ pub fn list_dedicated_server_install_status(req: ListDedicatedServerInstallStatu
     target.push("/install/status")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "OVH.ListDedicatedServerInstallStatus", method: "Baremetal/ListDedicatedServerInstallStatus", system: "ovh-api", attributes: [("url.template", .Str("/dedicated/server/{serviceName}/install/status")), ("ovh.service_name", .Str(req.service_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<DedicatedServerInstallationProgressStatus>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -1885,6 +1982,7 @@ pub fn list_dedicated_server_intervention(req: ListDedicatedServerInterventionRe
     target.push("/intervention")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "OVH.ListDedicatedServerIntervention", method: "Baremetal/ListDedicatedServerIntervention", system: "ovh-api", attributes: [("url.template", .Str("/dedicated/server/{serviceName}/intervention")), ("ovh.service_name", .Str(req.service_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<Vec<i64>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -1901,6 +1999,7 @@ pub fn list_dedicated_server_ip_country_available(req: ListDedicatedServerIpCoun
     target.push("/ipCountryAvailable")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "OVH.ListDedicatedServerIpCountryAvailable", method: "Baremetal/ListDedicatedServerIpCountryAvailable", system: "ovh-api", attributes: [("url.template", .Str("/dedicated/server/{serviceName}/ipCountryAvailable")), ("ovh.service_name", .Str(req.service_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<Vec<DedicatedServerIpCountryEnum>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -1917,6 +2016,7 @@ pub fn list_dedicated_server_ips(req: ListDedicatedServerIpsRequest) -> Vec<str>
     target.push("/ips")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "OVH.ListDedicatedServerIps", method: "Baremetal/ListDedicatedServerIps", system: "ovh-api", attributes: [("url.template", .Str("/dedicated/server/{serviceName}/ips")), ("ovh.service_name", .Str(req.service_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<Vec<str>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -1933,6 +2033,7 @@ pub fn list_dedicated_server_license_compliant_windows(req: ListDedicatedServerL
     target.push("/license/compliantWindows")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "OVH.ListDedicatedServerLicenseCompliantWindows", method: "Baremetal/ListDedicatedServerLicenseCompliantWindows", system: "ovh-api", attributes: [("url.template", .Str("/dedicated/server/{serviceName}/license/compliantWindows")), ("ovh.service_name", .Str(req.service_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<Vec<LicenseWindowsOsVersionEnum>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -1949,6 +2050,7 @@ pub fn list_dedicated_server_license_compliant_windows_sql_server(req: ListDedic
     target.push("/license/compliantWindowsSqlServer")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "OVH.ListDedicatedServerLicenseCompliantWindowsSqlServer", method: "Baremetal/ListDedicatedServerLicenseCompliantWindowsSqlServer", system: "ovh-api", attributes: [("url.template", .Str("/dedicated/server/{serviceName}/license/compliantWindowsSqlServer")), ("ovh.service_name", .Str(req.service_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<Vec<LicenseWindowsSqlVersionEnum>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -1965,6 +2067,7 @@ pub fn list_dedicated_server_networking(req: ListDedicatedServerNetworkingReques
     target.push("/networking")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "OVH.ListDedicatedServerNetworking", method: "Baremetal/ListDedicatedServerNetworking", system: "ovh-api", attributes: [("url.template", .Str("/dedicated/server/{serviceName}/networking")), ("ovh.service_name", .Str(req.service_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<DedicatedServerNetworking>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -1984,6 +2087,7 @@ pub fn list_dedicated_server_network_interface_controller(req: ListDedicatedServ
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "OVH.ListDedicatedServerNetworkInterfaceController", method: "Baremetal/ListDedicatedServerNetworkInterfaceController", system: "ovh-api", attributes: [("url.template", .Str("/dedicated/server/{serviceName}/networkInterfaceController")), ("ovh.service_name", .Str(req.service_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name)), ("linkType", distilled.told(req.link_type))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<Vec<str>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -2004,6 +2108,7 @@ pub fn list_dedicated_server_network_interface_controller_mrtg(req: ListDedicate
     distilled.push_query(mut target, "type", req.r#type.to_str())
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "OVH.ListDedicatedServerNetworkInterfaceControllerMrtg", method: "Baremetal/ListDedicatedServerNetworkInterfaceControllerMrtg", system: "ovh-api", attributes: [("url.template", .Str("/dedicated/server/{serviceName}/networkInterfaceController/{mac}/mrtg")), ("ovh.service_name", .Str(req.service_name.clone())), ("ovh.mac", .Str(req.mac.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name)), ("mac", distilled.to_value(req.mac)), ("period", distilled.to_value(req.period)), ("type", distilled.to_value(req.r#type))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<Vec<DedicatedServerMrtgTimestampValue>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -2020,6 +2125,7 @@ pub fn list_dedicated_server_ongoing(req: ListDedicatedServerOngoingRequest) -> 
     target.push("/ongoing")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "OVH.ListDedicatedServerOngoing", method: "Baremetal/ListDedicatedServerOngoing", system: "ovh-api", attributes: [("url.template", .Str("/dedicated/server/{serviceName}/ongoing")), ("ovh.service_name", .Str(req.service_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<Vec<DedicatedExposedTask>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -2042,6 +2148,7 @@ pub fn list_dedicated_server_operation(req: ListDedicatedServerOperationRequest)
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "OVH.ListDedicatedServerOperation", method: "Baremetal/ListDedicatedServerOperation", system: "ovh-api", attributes: [("url.template", .Str("/dedicated/server/{serviceName}/operation")), ("ovh.service_name", .Str(req.service_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name)), ("function", distilled.told(req.function)), ("status", distilled.told(req.status))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<Vec<str>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -2058,6 +2165,7 @@ pub fn list_dedicated_server_option(req: ListDedicatedServerOptionRequest) -> Ve
     target.push("/option")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "OVH.ListDedicatedServerOption", method: "Baremetal/ListDedicatedServerOption", system: "ovh-api", attributes: [("url.template", .Str("/dedicated/server/{serviceName}/option")), ("ovh.service_name", .Str(req.service_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<Vec<DedicatedServerOptionEnum>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -2074,6 +2182,7 @@ pub fn list_dedicated_server_orderable_backup_storage(req: ListDedicatedServerOr
     target.push("/orderable/backupStorage")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "OVH.ListDedicatedServerOrderableBackupStorage", method: "Baremetal/ListDedicatedServerOrderableBackupStorage", system: "ovh-api", attributes: [("url.template", .Str("/dedicated/server/{serviceName}/orderable/backupStorage")), ("ovh.service_name", .Str(req.service_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<DedicatedServerBackupStorageOrderable>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -2090,6 +2199,7 @@ pub fn list_dedicated_server_orderable_bandwidth(req: ListDedicatedServerOrderab
     target.push("/orderable/bandwidth")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "OVH.ListDedicatedServerOrderableBandwidth", method: "Baremetal/ListDedicatedServerOrderableBandwidth", system: "ovh-api", attributes: [("url.template", .Str("/dedicated/server/{serviceName}/orderable/bandwidth")), ("ovh.service_name", .Str(req.service_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<DedicatedServerBandwidthOrderable>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -2106,6 +2216,7 @@ pub fn list_dedicated_server_orderable_bandwidthv_rack(req: ListDedicatedServerO
     target.push("/orderable/bandwidthvRack")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "OVH.ListDedicatedServerOrderableBandwidthvRack", method: "Baremetal/ListDedicatedServerOrderableBandwidthvRack", system: "ovh-api", attributes: [("url.template", .Str("/dedicated/server/{serviceName}/orderable/bandwidthvRack")), ("ovh.service_name", .Str(req.service_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<DedicatedServerBandwidthvRackOrderable>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -2122,6 +2233,7 @@ pub fn list_dedicated_server_orderable_ip(req: ListDedicatedServerOrderableIpReq
     target.push("/orderable/ip")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "OVH.ListDedicatedServerOrderableIp", method: "Baremetal/ListDedicatedServerOrderableIp", system: "ovh-api", attributes: [("url.template", .Str("/dedicated/server/{serviceName}/orderable/ip")), ("ovh.service_name", .Str(req.service_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<DedicatedServerIpOrderable>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -2138,6 +2250,7 @@ pub fn list_dedicated_server_orderable_support_level(req: ListDedicatedServerOrd
     target.push("/orderable/supportLevel")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "OVH.ListDedicatedServerOrderableSupportLevel", method: "Baremetal/ListDedicatedServerOrderableSupportLevel", system: "ovh-api", attributes: [("url.template", .Str("/dedicated/server/{serviceName}/orderable/supportLevel")), ("ovh.service_name", .Str(req.service_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<DedicatedServerSupportLevelOrderable>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -2154,6 +2267,7 @@ pub fn list_dedicated_server_orderable_traffic(req: ListDedicatedServerOrderable
     target.push("/orderable/traffic")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "OVH.ListDedicatedServerOrderableTraffic", method: "Baremetal/ListDedicatedServerOrderableTraffic", system: "ovh-api", attributes: [("url.template", .Str("/dedicated/server/{serviceName}/orderable/traffic")), ("ovh.service_name", .Str(req.service_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<DedicatedServerTrafficOrderable>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -2170,6 +2284,7 @@ pub fn list_dedicated_server_orderable_usb_key(req: ListDedicatedServerOrderable
     target.push("/orderable/usbKey")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "OVH.ListDedicatedServerOrderableUsbKey", method: "Baremetal/ListDedicatedServerOrderableUsbKey", system: "ovh-api", attributes: [("url.template", .Str("/dedicated/server/{serviceName}/orderable/usbKey")), ("ovh.service_name", .Str(req.service_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<DedicatedServerUsbKeyOrderableDetails>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -2185,6 +2300,7 @@ pub fn list_dedicated_server_os_availabilities(req: ListDedicatedServerOsAvailab
     distilled.push_query(mut target, "hardware", req.hardware)
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "OVH.ListDedicatedServerOsAvailabilities", method: "Baremetal/ListDedicatedServerOsAvailabilities", system: "ovh-api", attributes: [("url.template", .Str("/dedicated/server/osAvailabilities"))] })
+    if distilled.Telemetry.verbose() { op.tell([("hardware", distilled.to_value(req.hardware))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<Vec<str>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -2201,6 +2317,7 @@ pub fn list_dedicated_server_planned_intervention(req: ListDedicatedServerPlanne
     target.push("/plannedIntervention")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "OVH.ListDedicatedServerPlannedIntervention", method: "Baremetal/ListDedicatedServerPlannedIntervention", system: "ovh-api", attributes: [("url.template", .Str("/dedicated/server/{serviceName}/plannedIntervention")), ("ovh.service_name", .Str(req.service_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<Vec<i64>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -2239,6 +2356,7 @@ pub fn list_dedicated_server_region_availabilities(req: ListDedicatedServerRegio
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "OVH.ListDedicatedServerRegionAvailabilities", method: "Baremetal/ListDedicatedServerRegionAvailabilities", system: "ovh-api", attributes: [("url.template", .Str("/dedicated/server/region/availabilities"))] })
+    if distilled.Telemetry.verbose() { op.tell([("excludeRegions", distilled.told(req.exclude_regions)), ("gpu", distilled.told(req.gpu)), ("memory", distilled.told(req.memory)), ("planCode", distilled.told(req.plan_code)), ("regions", distilled.told(req.regions)), ("server", distilled.told(req.server)), ("storage", distilled.told(req.storage)), ("systemStorage", distilled.told(req.system_storage))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<Vec<DedicatedServerRegionAvailability>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -2255,6 +2373,7 @@ pub fn list_dedicated_server_secondary_dns_domains(req: ListDedicatedServerSecon
     target.push("/secondaryDnsDomains")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "OVH.ListDedicatedServerSecondaryDnsDomains", method: "Baremetal/ListDedicatedServerSecondaryDnsDomains", system: "ovh-api", attributes: [("url.template", .Str("/dedicated/server/{serviceName}/secondaryDnsDomains")), ("ovh.service_name", .Str(req.service_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<Vec<str>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -2271,6 +2390,7 @@ pub fn list_dedicated_server_specification_ip(req: ListDedicatedServerSpecificat
     target.push("/specifications/ip")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "OVH.ListDedicatedServerSpecificationIp", method: "Baremetal/ListDedicatedServerSpecificationIp", system: "ovh-api", attributes: [("url.template", .Str("/dedicated/server/{serviceName}/specifications/ip")), ("ovh.service_name", .Str(req.service_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<DedicatedServerIpOrderable>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -2293,6 +2413,7 @@ pub fn list_dedicated_server_spla(req: ListDedicatedServerSplaRequest) -> Vec<i6
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "OVH.ListDedicatedServerSpla", method: "Baremetal/ListDedicatedServerSpla", system: "ovh-api", attributes: [("url.template", .Str("/dedicated/server/{serviceName}/spla")), ("ovh.service_name", .Str(req.service_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name)), ("status", distilled.told(req.status)), ("type", distilled.told(req.r#type))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<Vec<i64>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -2315,6 +2436,7 @@ pub fn list_dedicated_server_task(req: ListDedicatedServerTaskRequest) -> Vec<i6
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "OVH.ListDedicatedServerTask", method: "Baremetal/ListDedicatedServerTask", system: "ovh-api", attributes: [("url.template", .Str("/dedicated/server/{serviceName}/task")), ("ovh.service_name", .Str(req.service_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name)), ("function", distilled.told(req.function)), ("status", distilled.told(req.status))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<Vec<i64>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -2337,6 +2459,7 @@ pub fn list_dedicated_server_task_available_timeslots(req: ListDedicatedServerTa
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/dedicated/server/{serviceName}/task/{taskId}/availableTimeslots")), ("ovh.service_name", .Str(req.service_name.clone()))]
     distilled.set_fact(mut facts, "ovh.task_id", .Int(req.task_id))
     let op = described(distilled.Operation { name: "OVH.ListDedicatedServerTaskAvailableTimeslots", method: "Baremetal/ListDedicatedServerTaskAvailableTimeslots", system: "ovh-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name)), ("taskId", distilled.to_value(req.task_id)), ("periodEnd", distilled.to_value(req.period_end)), ("periodStart", distilled.to_value(req.period_start))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<Vec<DedicatedPlannedInterventionTimeSlot>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -2354,6 +2477,7 @@ pub fn list_dedicated_server_update_allowed(req: ListDedicatedServerUpdateAllowe
     distilled.push_query(mut target, "family", req.family.to_str())
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "OVH.ListDedicatedServerUpdateAllowed", method: "Baremetal/ListDedicatedServerUpdateAllowed", system: "ovh-api", attributes: [("url.template", .Str("/dedicated/server/{serviceName}/updates/allowed")), ("ovh.service_name", .Str(req.service_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name)), ("family", distilled.to_value(req.family))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<Vec<DedicatedServerBillingAddon>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -2372,6 +2496,7 @@ pub fn list_dedicated_server_upgrade_available_timeslots(req: ListDedicatedServe
     distilled.push_query(mut target, "periodStart", req.period_start)
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "OVH.ListDedicatedServerUpgradeAvailableTimeslots", method: "Baremetal/ListDedicatedServerUpgradeAvailableTimeslots", system: "ovh-api", attributes: [("url.template", .Str("/dedicated/server/{serviceName}/upgrade/availableTimeslots")), ("ovh.service_name", .Str(req.service_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name)), ("periodEnd", distilled.to_value(req.period_end)), ("periodStart", distilled.to_value(req.period_start))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<Vec<DedicatedServerHardwareUpgradeTimeslot>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -2388,6 +2513,7 @@ pub fn list_dedicated_server_virtual_mac(req: ListDedicatedServerVirtualMacReque
     target.push("/virtualMac")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "OVH.ListDedicatedServerVirtualMac", method: "Baremetal/ListDedicatedServerVirtualMac", system: "ovh-api", attributes: [("url.template", .Str("/dedicated/server/{serviceName}/virtualMac")), ("ovh.service_name", .Str(req.service_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<Vec<str>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -2406,6 +2532,7 @@ pub fn list_dedicated_server_virtual_mac_virtual_address(req: ListDedicatedServe
     target.push("/virtualAddress")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "OVH.ListDedicatedServerVirtualMacVirtualAddress", method: "Baremetal/ListDedicatedServerVirtualMacVirtualAddress", system: "ovh-api", attributes: [("url.template", .Str("/dedicated/server/{serviceName}/virtualMac/{macAddress}/virtualAddress")), ("ovh.service_name", .Str(req.service_name.clone())), ("ovh.mac_address", .Str(req.mac_address.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name)), ("macAddress", distilled.to_value(req.mac_address))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<Vec<str>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -2434,6 +2561,7 @@ pub fn list_dedicated_server_virtual_network_interface(req: ListDedicatedServerV
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "OVH.ListDedicatedServerVirtualNetworkInterface", method: "Baremetal/ListDedicatedServerVirtualNetworkInterface", system: "ovh-api", attributes: [("url.template", .Str("/dedicated/server/{serviceName}/virtualNetworkInterface")), ("ovh.service_name", .Str(req.service_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name)), ("enabled", distilled.told(req.enabled)), ("mode", distilled.told(req.mode)), ("name", distilled.told(req.name)), ("vrack", distilled.told(req.vrack))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<Vec<str>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -2450,6 +2578,7 @@ pub fn list_dedicated_server_vrack(req: ListDedicatedServerVrackRequest) -> Vec<
     target.push("/vrack")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "OVH.ListDedicatedServerVrack", method: "Baremetal/ListDedicatedServerVrack", system: "ovh-api", attributes: [("url.template", .Str("/dedicated/server/{serviceName}/vrack")), ("ovh.service_name", .Str(req.service_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<Vec<str>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -2479,6 +2608,7 @@ pub fn put_dedicated_server(req: PutDedicatedServerRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "OVH.PutDedicatedServer", method: "Baremetal/PutDedicatedServer", system: "ovh-api", attributes: [("url.template", .Str("/dedicated/server/{serviceName}")), ("ovh.service_name", .Str(req.service_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -2501,6 +2631,7 @@ pub fn put_dedicated_server_burst(req: PutDedicatedServerBurstRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "OVH.PutDedicatedServerBurst", method: "Baremetal/PutDedicatedServerBurst", system: "ovh-api", attributes: [("url.template", .Str("/dedicated/server/{serviceName}/burst")), ("ovh.service_name", .Str(req.service_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -2526,6 +2657,7 @@ pub fn put_dedicated_server_feature_backup_ftp_access(req: PutDedicatedServerFea
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "OVH.PutDedicatedServerFeatureBackupFTPAccess", method: "Baremetal/PutDedicatedServerFeatureBackupFTPAccess", system: "ovh-api", attributes: [("url.template", .Str("/dedicated/server/{serviceName}/features/backupFTP/access/{ipBlock}")), ("ovh.service_name", .Str(req.service_name.clone())), ("ovh.ip_block", .Str(req.ip_block.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name)), ("ipBlock", distilled.to_value(req.ip_block))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -2548,6 +2680,7 @@ pub fn put_dedicated_server_feature_firewall(req: PutDedicatedServerFeatureFirew
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "OVH.PutDedicatedServerFeatureFirewall", method: "Baremetal/PutDedicatedServerFeatureFirewall", system: "ovh-api", attributes: [("url.template", .Str("/dedicated/server/{serviceName}/features/firewall")), ("ovh.service_name", .Str(req.service_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -2571,6 +2704,7 @@ pub fn put_dedicated_server_secondary_dns_domain(req: PutDedicatedServerSecondar
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "OVH.PutDedicatedServerSecondaryDnsDomain", method: "Baremetal/PutDedicatedServerSecondaryDnsDomain", system: "ovh-api", attributes: [("url.template", .Str("/dedicated/server/{serviceName}/secondaryDnsDomains/{domain}")), ("ovh.service_name", .Str(req.service_name.clone())), ("ovh.domain", .Str(req.domain.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name)), ("domain", distilled.to_value(req.domain))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -2593,6 +2727,7 @@ pub fn put_dedicated_server_service_infos(req: PutDedicatedServerServiceInfosReq
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "OVH.PutDedicatedServerServiceInfos", method: "Baremetal/PutDedicatedServerServiceInfos", system: "ovh-api", attributes: [("url.template", .Str("/dedicated/server/{serviceName}/serviceInfos")), ("ovh.service_name", .Str(req.service_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -2618,6 +2753,7 @@ pub fn put_dedicated_server_spla(req: PutDedicatedServerSplaRequest) -> ()
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/dedicated/server/{serviceName}/spla/{id}")), ("ovh.service_name", .Str(req.service_name.clone()))]
     distilled.set_fact(mut facts, "ovh.id", .Int(req.id))
     let op = described(distilled.Operation { name: "OVH.PutDedicatedServerSpla", method: "Baremetal/PutDedicatedServerSpla", system: "ovh-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -2641,6 +2777,7 @@ pub fn put_dedicated_server_upgrade_schedule(req: PutDedicatedServerUpgradeSched
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "OVH.PutDedicatedServerUpgradeSchedule", method: "Baremetal/PutDedicatedServerUpgradeSchedule", system: "ovh-api", attributes: [("url.template", .Str("/dedicated/server/{serviceName}/upgrade/schedule")), ("ovh.service_name", .Str(req.service_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -2657,6 +2794,7 @@ pub fn reboot_dedicated_server(req: RebootDedicatedServerRequest) -> DedicatedSe
     target.push("/reboot")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "OVH.RebootDedicatedServer", method: "Baremetal/RebootDedicatedServer", system: "ovh-api", attributes: [("url.template", .Str("/dedicated/server/{serviceName}/reboot")), ("ovh.service_name", .Str(req.service_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<DedicatedServerTask>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -2673,6 +2811,7 @@ pub fn reset_dedicated_server_features_ipmi_interface(req: ResetDedicatedServerF
     target.push("/features/ipmi/resetInterface")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "OVH.ResetDedicatedServerFeaturesIpmiInterface", method: "Baremetal/ResetDedicatedServerFeaturesIpmiInterface", system: "ovh-api", attributes: [("url.template", .Str("/dedicated/server/{serviceName}/features/ipmi/resetInterface")), ("ovh.service_name", .Str(req.service_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<DedicatedServerTask>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -2689,6 +2828,7 @@ pub fn reset_dedicated_server_features_ipmi_sessions(req: ResetDedicatedServerFe
     target.push("/features/ipmi/resetSessions")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "OVH.ResetDedicatedServerFeaturesIpmiSessions", method: "Baremetal/ResetDedicatedServerFeaturesIpmiSessions", system: "ovh-api", attributes: [("url.template", .Str("/dedicated/server/{serviceName}/features/ipmi/resetSessions")), ("ovh.service_name", .Str(req.service_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<DedicatedServerTask>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -2711,6 +2851,7 @@ pub fn reset_dedicated_server_ola(req: ResetDedicatedServerOlaRequest) -> Dedica
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "OVH.ResetDedicatedServerOla", method: "Baremetal/ResetDedicatedServerOla", system: "ovh-api", attributes: [("url.template", .Str("/dedicated/server/{serviceName}/ola/reset")), ("ovh.service_name", .Str(req.service_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<DedicatedServerTask>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -2727,6 +2868,7 @@ pub fn restart_dedicated_server_features_bmc(req: RestartDedicatedServerFeatures
     target.push("/features/bmc/restart")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "OVH.RestartDedicatedServerFeaturesBmc", method: "Baremetal/RestartDedicatedServerFeaturesBmc", system: "ovh-api", attributes: [("url.template", .Str("/dedicated/server/{serviceName}/features/bmc/restart")), ("ovh.service_name", .Str(req.service_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<DedicatedServerOperation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -2743,6 +2885,7 @@ pub fn revoke_dedicated_server_features_bmc_sessions(req: RevokeDedicatedServerF
     target.push("/features/bmc/revokeSessions")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "OVH.RevokeDedicatedServerFeaturesBmcSessions", method: "Baremetal/RevokeDedicatedServerFeaturesBmcSessions", system: "ovh-api", attributes: [("url.template", .Str("/dedicated/server/{serviceName}/features/bmc/revokeSessions")), ("ovh.service_name", .Str(req.service_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<DedicatedServerOperation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -2763,6 +2906,7 @@ pub fn revoke_dedicated_server_spla(req: RevokeDedicatedServerSplaRequest) -> ()
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/dedicated/server/{serviceName}/spla/{id}/revoke")), ("ovh.service_name", .Str(req.service_name.clone()))]
     distilled.set_fact(mut facts, "ovh.id", .Int(req.id))
     let op = described(distilled.Operation { name: "OVH.RevokeDedicatedServerSpla", method: "Baremetal/RevokeDedicatedServerSpla", system: "ovh-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -2789,6 +2933,7 @@ pub fn start_dedicated_server_install(req: StartDedicatedServerInstallRequest) -
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "OVH.StartDedicatedServerInstall", method: "Baremetal/StartDedicatedServerInstall", system: "ovh-api", attributes: [("url.template", .Str("/dedicated/server/{serviceName}/install/start")), ("ovh.service_name", .Str(req.service_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<DedicatedServerTask>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -2807,6 +2952,7 @@ pub fn terminate_dedicated_server(req: TerminateDedicatedServerRequest) -> str
     target.push("/terminate")
     let call = distilled.Call { method: http.Method.Post, target, accept: "*/*" }
     let op = described(distilled.Operation { name: "OVH.TerminateDedicatedServer", method: "Baremetal/TerminateDedicatedServer", system: "ovh-api", attributes: [("url.template", .Str("/dedicated/server/{serviceName}/terminate")), ("ovh.service_name", .Str(req.service_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.text_body(res) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -2830,6 +2976,7 @@ pub fn test_dedicated_server_features_bmc(req: TestDedicatedServerFeaturesBmcReq
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "OVH.TestDedicatedServerFeaturesBmc", method: "Baremetal/TestDedicatedServerFeaturesBmc", system: "ovh-api", attributes: [("url.template", .Str("/dedicated/server/{serviceName}/features/bmc/test")), ("ovh.service_name", .Str(req.service_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<DedicatedServerOperation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -2853,6 +3000,7 @@ pub fn test_dedicated_server_features_ipmi(req: TestDedicatedServerFeaturesIpmiR
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "OVH.TestDedicatedServerFeaturesIpmi", method: "Baremetal/TestDedicatedServerFeaturesIpmi", system: "ovh-api", attributes: [("url.template", .Str("/dedicated/server/{serviceName}/features/ipmi/test")), ("ovh.service_name", .Str(req.service_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<DedicatedServerTask>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)

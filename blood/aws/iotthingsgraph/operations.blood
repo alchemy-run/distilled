@@ -37,6 +37,7 @@ pub fn associate_entity_to_thing(req: AssociateEntityToThingRequest) -> ()
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "IoTThingsGraph.AssociateEntityToThing", method: "IoTThingsGraph/AssociateEntityToThing", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => associate_entity_to_thing_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -79,6 +80,7 @@ pub fn create_flow_template(req: CreateFlowTemplateRequest) -> CreateFlowTemplat
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "IoTThingsGraph.CreateFlowTemplate", method: "IoTThingsGraph/CreateFlowTemplate", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_flow_template_match(f) }, { res, mode => distilled.json_body<CreateFlowTemplateResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -135,6 +137,7 @@ pub fn create_system_instance(req: CreateSystemInstanceRequest) -> CreateSystemI
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "IoTThingsGraph.CreateSystemInstance", method: "IoTThingsGraph/CreateSystemInstance", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_system_instance_match(f) }, { res, mode => distilled.json_body<CreateSystemInstanceResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -175,6 +178,7 @@ pub fn create_system_template(req: CreateSystemTemplateRequest) -> CreateSystemT
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "IoTThingsGraph.CreateSystemTemplate", method: "IoTThingsGraph/CreateSystemTemplate", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_system_template_match(f) }, { res, mode => distilled.json_body<CreateSystemTemplateResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -214,6 +218,7 @@ pub fn delete_flow_template(req: DeleteFlowTemplateRequest) -> ()
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "IoTThingsGraph.DeleteFlowTemplate", method: "IoTThingsGraph/DeleteFlowTemplate", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_flow_template_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -246,6 +251,7 @@ pub fn delete_namespace(req: DeleteNamespaceRequest) -> DeleteNamespaceResponse
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "IoTThingsGraph.DeleteNamespace", method: "IoTThingsGraph/DeleteNamespace", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_namespace_match(f) }, { res, mode => distilled.json_body<DeleteNamespaceResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -283,6 +289,7 @@ pub fn delete_system_instance(req: DeleteSystemInstanceRequest) -> ()
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "IoTThingsGraph.DeleteSystemInstance", method: "IoTThingsGraph/DeleteSystemInstance", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_system_instance_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -322,6 +329,7 @@ pub fn delete_system_template(req: DeleteSystemTemplateRequest) -> ()
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "IoTThingsGraph.DeleteSystemTemplate", method: "IoTThingsGraph/DeleteSystemTemplate", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_system_template_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -369,6 +377,7 @@ pub fn deploy_system_instance(req: DeploySystemInstanceRequest) -> DeploySystemI
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "IoTThingsGraph.DeploySystemInstance", method: "IoTThingsGraph/DeploySystemInstance", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => deploy_system_instance_match(f) }, { res, mode => distilled.json_body<DeploySystemInstanceResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -408,6 +417,7 @@ pub fn deprecate_flow_template(req: DeprecateFlowTemplateRequest) -> ()
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "IoTThingsGraph.DeprecateFlowTemplate", method: "IoTThingsGraph/DeprecateFlowTemplate", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => deprecate_flow_template_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -445,6 +455,7 @@ pub fn deprecate_system_template(req: DeprecateSystemTemplateRequest) -> ()
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "IoTThingsGraph.DeprecateSystemTemplate", method: "IoTThingsGraph/DeprecateSystemTemplate", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => deprecate_system_template_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -483,6 +494,7 @@ pub fn describe_namespace(req: DescribeNamespaceRequest) -> DescribeNamespaceRes
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "IoTThingsGraph.DescribeNamespace", method: "IoTThingsGraph/DescribeNamespace", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_namespace_match(f) }, { res, mode => distilled.json_body<DescribeNamespaceResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -523,6 +535,7 @@ pub fn dissociate_entity_from_thing(req: DissociateEntityFromThingRequest) -> ()
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "IoTThingsGraph.DissociateEntityFromThing", method: "IoTThingsGraph/DissociateEntityFromThing", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => dissociate_entity_from_thing_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -566,6 +579,7 @@ pub fn get_entities(req: GetEntitiesRequest) -> GetEntitiesResponse
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "IoTThingsGraph.GetEntities", method: "IoTThingsGraph/GetEntities", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_entities_match(f) }, { res, mode => distilled.json_body<GetEntitiesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -605,6 +619,7 @@ pub fn get_flow_template(req: GetFlowTemplateRequest) -> GetFlowTemplateResponse
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "IoTThingsGraph.GetFlowTemplate", method: "IoTThingsGraph/GetFlowTemplate", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_flow_template_match(f) }, { res, mode => distilled.json_body<GetFlowTemplateResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -646,6 +661,7 @@ pub fn get_flow_template_revisions(req: GetFlowTemplateRevisionsRequest) -> GetF
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "IoTThingsGraph.GetFlowTemplateRevisions", method: "IoTThingsGraph/GetFlowTemplateRevisions", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_flow_template_revisions_match(f) }, { res, mode => distilled.json_body<GetFlowTemplateRevisionsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -711,6 +727,7 @@ pub fn get_namespace_deletion_status(req: GetNamespaceDeletionStatusRequest) -> 
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "IoTThingsGraph.GetNamespaceDeletionStatus", method: "IoTThingsGraph/GetNamespaceDeletionStatus", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_namespace_deletion_status_match(f) }, { res, mode => distilled.json_body<GetNamespaceDeletionStatusResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -747,6 +764,7 @@ pub fn get_system_instance(req: GetSystemInstanceRequest) -> GetSystemInstanceRe
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "IoTThingsGraph.GetSystemInstance", method: "IoTThingsGraph/GetSystemInstance", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_system_instance_match(f) }, { res, mode => distilled.json_body<GetSystemInstanceResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -785,6 +803,7 @@ pub fn get_system_template(req: GetSystemTemplateRequest) -> GetSystemTemplateRe
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "IoTThingsGraph.GetSystemTemplate", method: "IoTThingsGraph/GetSystemTemplate", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_system_template_match(f) }, { res, mode => distilled.json_body<GetSystemTemplateResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -826,6 +845,7 @@ pub fn get_system_template_revisions(req: GetSystemTemplateRevisionsRequest) -> 
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "IoTThingsGraph.GetSystemTemplateRevisions", method: "IoTThingsGraph/GetSystemTemplateRevisions", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_system_template_revisions_match(f) }, { res, mode => distilled.json_body<GetSystemTemplateRevisionsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -897,6 +917,7 @@ pub fn get_upload_status(req: GetUploadStatusRequest) -> GetUploadStatusResponse
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "IoTThingsGraph.GetUploadStatus", method: "IoTThingsGraph/GetUploadStatus", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_upload_status_match(f) }, { res, mode => distilled.json_body<GetUploadStatusResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -936,6 +957,7 @@ pub fn list_flow_execution_messages(req: ListFlowExecutionMessagesRequest) -> Li
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "IoTThingsGraph.ListFlowExecutionMessages", method: "IoTThingsGraph/ListFlowExecutionMessages", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_flow_execution_messages_match(f) }, { res, mode => distilled.json_body<ListFlowExecutionMessagesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1009,6 +1031,7 @@ pub fn list_tags_for_resource(req: ListTagsForResourceRequest) -> ListTagsForRes
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "IoTThingsGraph.ListTagsForResource", method: "IoTThingsGraph/ListTagsForResource", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_tags_for_resource_match(f) }, { res, mode => distilled.json_body<ListTagsForResourceResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1084,6 +1107,7 @@ pub fn search_entities(req: SearchEntitiesRequest) -> SearchEntitiesResponse
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "IoTThingsGraph.SearchEntities", method: "IoTThingsGraph/SearchEntities", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => search_entities_match(f) }, { res, mode => distilled.json_body<SearchEntitiesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1159,6 +1183,7 @@ pub fn search_flow_executions(req: SearchFlowExecutionsRequest) -> SearchFlowExe
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "IoTThingsGraph.SearchFlowExecutions", method: "IoTThingsGraph/SearchFlowExecutions", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => search_flow_executions_match(f) }, { res, mode => distilled.json_body<SearchFlowExecutionsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1231,6 +1256,7 @@ pub fn search_flow_templates(req: SearchFlowTemplatesRequest) -> SearchFlowTempl
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "IoTThingsGraph.SearchFlowTemplates", method: "IoTThingsGraph/SearchFlowTemplates", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => search_flow_templates_match(f) }, { res, mode => distilled.json_body<SearchFlowTemplatesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1302,6 +1328,7 @@ pub fn search_system_instances(req: SearchSystemInstancesRequest) -> SearchSyste
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "IoTThingsGraph.SearchSystemInstances", method: "IoTThingsGraph/SearchSystemInstances", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => search_system_instances_match(f) }, { res, mode => distilled.json_body<SearchSystemInstancesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1374,6 +1401,7 @@ pub fn search_system_templates(req: SearchSystemTemplatesRequest) -> SearchSyste
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "IoTThingsGraph.SearchSystemTemplates", method: "IoTThingsGraph/SearchSystemTemplates", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => search_system_templates_match(f) }, { res, mode => distilled.json_body<SearchSystemTemplatesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1452,6 +1480,7 @@ pub fn search_things(req: SearchThingsRequest) -> SearchThingsResponse
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "IoTThingsGraph.SearchThings", method: "IoTThingsGraph/SearchThings", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => search_things_match(f) }, { res, mode => distilled.json_body<SearchThingsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1524,6 +1553,7 @@ pub fn tag_resource(req: TagResourceRequest) -> ()
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "IoTThingsGraph.TagResource", method: "IoTThingsGraph/TagResource", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => tag_resource_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1562,6 +1592,7 @@ pub fn undeploy_system_instance(req: UndeploySystemInstanceRequest) -> UndeployS
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "IoTThingsGraph.UndeploySystemInstance", method: "IoTThingsGraph/UndeploySystemInstance", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => undeploy_system_instance_match(f) }, { res, mode => distilled.json_body<UndeploySystemInstanceResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1601,6 +1632,7 @@ pub fn untag_resource(req: UntagResourceRequest) -> ()
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "IoTThingsGraph.UntagResource", method: "IoTThingsGraph/UntagResource", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => untag_resource_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1643,6 +1675,7 @@ pub fn update_flow_template(req: UpdateFlowTemplateRequest) -> UpdateFlowTemplat
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "IoTThingsGraph.UpdateFlowTemplate", method: "IoTThingsGraph/UpdateFlowTemplate", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_flow_template_match(f) }, { res, mode => distilled.json_body<UpdateFlowTemplateResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1684,6 +1717,7 @@ pub fn update_system_template(req: UpdateSystemTemplateRequest) -> UpdateSystemT
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "IoTThingsGraph.UpdateSystemTemplate", method: "IoTThingsGraph/UpdateSystemTemplate", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_system_template_match(f) }, { res, mode => distilled.json_body<UpdateSystemTemplateResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1738,6 +1772,7 @@ pub fn upload_entity_definitions(req: UploadEntityDefinitionsRequest) -> UploadE
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "IoTThingsGraph.UploadEntityDefinitions", method: "IoTThingsGraph/UploadEntityDefinitions", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => upload_entity_definitions_match(f) }, { res, mode => distilled.json_body<UploadEntityDefinitionsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

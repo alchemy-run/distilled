@@ -36,6 +36,7 @@ pub fn create_financing_application(req: CreateFinancingApplicationRequest) -> F
     headers.push(("Idempotency-Key", distilled.idempotency_key(req.idempotency_key)?))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "Whop.CreateFinancingApplication", method: "FinancingApplications/CreateFinancingApplication", system: "whop-api", attributes: [("url.template", .Str("/financing_applications"))] })
+    if distilled.Telemetry.verbose() { op.tell([("Idempotency-Key", distilled.told(req.idempotency_key))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_financing_application_match(f) }, { res, mode => distilled.json_body<FinancingApplication>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -65,6 +66,7 @@ pub fn get_financing_application(req: GetFinancingApplicationRequest) -> Financi
     distilled.push_label(mut target, "id", req.id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Whop.GetFinancingApplication", method: "FinancingApplications/GetFinancingApplication", system: "whop-api", attributes: [("url.template", .Str("/financing_applications/{id}")), ("whop.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_financing_application_match(f) }, { res, mode => distilled.json_body<FinancingApplication>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -121,6 +123,7 @@ pub fn list_financing_applications(req: ListFinancingApplicationsRequest) -> Lis
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Whop.ListFinancingApplications", method: "FinancingApplications/ListFinancingApplications", system: "whop-api", attributes: [("url.template", .Str("/financing_applications"))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.told(req.account_id)), ("status", distilled.told(req.status)), ("created_before", distilled.told(req.created_before)), ("created_after", distilled.told(req.created_after)), ("order", distilled.told(req.order)), ("direction", distilled.told(req.direction)), ("first", distilled.told(req.first)), ("after", distilled.told(req.after)), ("last", distilled.told(req.last)), ("before", distilled.told(req.before))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_financing_applications_match(f) }, { res, mode => distilled.json_body<ListFinancingApplicationsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -197,6 +200,7 @@ pub fn submit_financing_application(req: SubmitFinancingApplicationRequest) -> F
     headers.push(("Idempotency-Key", distilled.idempotency_key(req.idempotency_key)?))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "Whop.SubmitFinancingApplication", method: "FinancingApplications/SubmitFinancingApplication", system: "whop-api", attributes: [("url.template", .Str("/financing_applications/{id}/submit")), ("whop.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("Idempotency-Key", distilled.told(req.idempotency_key))], [], [], []) }
     match move distilled.execute(op, to, call, { f => submit_financing_application_match(f) }, { res, mode => distilled.json_body<FinancingApplication>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -234,6 +238,7 @@ pub fn update_financing_application(req: UpdateFinancingApplicationRequest) -> F
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Whop.UpdateFinancingApplication", method: "FinancingApplications/UpdateFinancingApplication", system: "whop-api", attributes: [("url.template", .Str("/financing_applications/{id}")), ("whop.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_financing_application_match(f) }, { res, mode => distilled.json_body<FinancingApplication>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

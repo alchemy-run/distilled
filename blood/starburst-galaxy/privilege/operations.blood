@@ -38,6 +38,7 @@ pub fn grant_role_privilege(req: GrantRolePrivilegeRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "StarburstGalaxy.GrantRolePrivilege", method: "PrivilegeService/GrantRolePrivilege", system: "starburst-galaxy-api", attributes: [("url.template", .Str("/public/api/v1/role/{roleId}/privilege:grant")), ("starburst_galaxy.role_id", .Str(req.role_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("roleId", distilled.to_value(req.role_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => grant_role_privilege_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -78,6 +79,7 @@ pub fn list_role_privileges(req: ListRolePrivilegesRequest) -> PaginatedGrantedP
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "StarburstGalaxy.ListRolePrivileges", method: "PrivilegeService/ListRolePrivileges", system: "starburst-galaxy-api", attributes: [("url.template", .Str("/public/api/v1/role/{roleId}/privilege")), ("starburst_galaxy.role_id", .Str(req.role_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("roleId", distilled.to_value(req.role_id)), ("pageToken", distilled.told(req.page_token)), ("pageSize", distilled.told(req.page_size)), ("listAllPrivileges", distilled.told(req.list_all_privileges))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_role_privileges_match(f) }, { res, mode => distilled.json_body<PaginatedGrantedPrivilege>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -153,6 +155,7 @@ pub fn revoke_role_privilege(req: RevokeRolePrivilegeRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "StarburstGalaxy.RevokeRolePrivilege", method: "PrivilegeService/RevokeRolePrivilege", system: "starburst-galaxy-api", attributes: [("url.template", .Str("/public/api/v1/role/{roleId}/privilege:revoke")), ("starburst_galaxy.role_id", .Str(req.role_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("roleId", distilled.to_value(req.role_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => revoke_role_privilege_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

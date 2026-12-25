@@ -39,6 +39,7 @@ pub fn cancel_folders_locations_operations(req: CancelFoldersLocationsOperations
     let content = if data.len() == 0 { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Osconfig.CancelFoldersLocationsOperations", method: "osconfig/CancelFoldersLocationsOperations", system: "gcp-api", attributes: [("gcp.client.service", .Str("osconfig")), ("url.template", .Str("v2beta/{+name}:cancel")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cancel_folders_locations_operations_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -83,6 +84,7 @@ pub fn cancel_organizations_locations_operations(req: CancelOrganizationsLocatio
     let content = if data.len() == 0 { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Osconfig.CancelOrganizationsLocationsOperations", method: "osconfig/CancelOrganizationsLocationsOperations", system: "gcp-api", attributes: [("gcp.client.service", .Str("osconfig")), ("url.template", .Str("v2beta/{+name}:cancel")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cancel_organizations_locations_operations_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -127,6 +129,7 @@ pub fn cancel_projects_locations_operations(req: CancelProjectsLocationsOperatio
     let content = if data.len() == 0 { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Osconfig.CancelProjectsLocationsOperations", method: "osconfig/CancelProjectsLocationsOperations", system: "gcp-api", attributes: [("gcp.client.service", .Str("osconfig")), ("url.template", .Str("v2beta/{+name}:cancel")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cancel_projects_locations_operations_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -186,6 +189,7 @@ pub fn create_folders_locations_global_policy_orchestrators(req: CreateFoldersLo
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Osconfig.CreateFoldersLocationsGlobalPolicyOrchestrators", method: "osconfig/CreateFoldersLocationsGlobalPolicyOrchestrators", system: "gcp-api", attributes: [("gcp.client.service", .Str("osconfig")), ("url.template", .Str("v2beta/{+parent}/policyOrchestrators")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("policyOrchestratorId", distilled.told(req.policy_orchestrator_id)), ("requestId", distilled.told(req.request_id)), ("parent", distilled.to_value(req.parent))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_folders_locations_global_policy_orchestrators_match(f) }, { res, mode => distilled.json_body<Operation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -245,6 +249,7 @@ pub fn create_organizations_locations_global_policy_orchestrators(req: CreateOrg
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Osconfig.CreateOrganizationsLocationsGlobalPolicyOrchestrators", method: "osconfig/CreateOrganizationsLocationsGlobalPolicyOrchestrators", system: "gcp-api", attributes: [("gcp.client.service", .Str("osconfig")), ("url.template", .Str("v2beta/{+parent}/policyOrchestrators")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("policyOrchestratorId", distilled.told(req.policy_orchestrator_id)), ("parent", distilled.to_value(req.parent)), ("requestId", distilled.told(req.request_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_organizations_locations_global_policy_orchestrators_match(f) }, { res, mode => distilled.json_body<Operation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -304,6 +309,7 @@ pub fn create_projects_locations_global_policy_orchestrators(req: CreateProjects
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Osconfig.CreateProjectsLocationsGlobalPolicyOrchestrators", method: "osconfig/CreateProjectsLocationsGlobalPolicyOrchestrators", system: "gcp-api", attributes: [("gcp.client.service", .Str("osconfig")), ("url.template", .Str("v2beta/{+parent}/policyOrchestrators")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("parent", distilled.to_value(req.parent)), ("requestId", distilled.told(req.request_id)), ("policyOrchestratorId", distilled.told(req.policy_orchestrator_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_projects_locations_global_policy_orchestrators_match(f) }, { res, mode => distilled.json_body<Operation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -342,6 +348,7 @@ pub fn delete_folders_locations_global_policy_orchestrators(req: DeleteFoldersLo
     }
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Osconfig.DeleteFoldersLocationsGlobalPolicyOrchestrators", method: "osconfig/DeleteFoldersLocationsGlobalPolicyOrchestrators", system: "gcp-api", attributes: [("gcp.client.service", .Str("osconfig")), ("url.template", .Str("v2beta/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("requestId", distilled.told(req.request_id)), ("etag", distilled.told(req.etag)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_folders_locations_global_policy_orchestrators_match(f) }, { res, mode => distilled.json_body<Operation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -376,6 +383,7 @@ pub fn delete_folders_locations_operations(req: DeleteFoldersLocationsOperations
     }
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Osconfig.DeleteFoldersLocationsOperations", method: "osconfig/DeleteFoldersLocationsOperations", system: "gcp-api", attributes: [("gcp.client.service", .Str("osconfig")), ("url.template", .Str("v2beta/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_folders_locations_operations_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -414,6 +422,7 @@ pub fn delete_organizations_locations_global_policy_orchestrators(req: DeleteOrg
     }
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Osconfig.DeleteOrganizationsLocationsGlobalPolicyOrchestrators", method: "osconfig/DeleteOrganizationsLocationsGlobalPolicyOrchestrators", system: "gcp-api", attributes: [("gcp.client.service", .Str("osconfig")), ("url.template", .Str("v2beta/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("etag", distilled.told(req.etag)), ("requestId", distilled.told(req.request_id)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_organizations_locations_global_policy_orchestrators_match(f) }, { res, mode => distilled.json_body<Operation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -448,6 +457,7 @@ pub fn delete_organizations_locations_operations(req: DeleteOrganizationsLocatio
     }
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Osconfig.DeleteOrganizationsLocationsOperations", method: "osconfig/DeleteOrganizationsLocationsOperations", system: "gcp-api", attributes: [("gcp.client.service", .Str("osconfig")), ("url.template", .Str("v2beta/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_organizations_locations_operations_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -486,6 +496,7 @@ pub fn delete_projects_locations_global_policy_orchestrators(req: DeleteProjects
     }
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Osconfig.DeleteProjectsLocationsGlobalPolicyOrchestrators", method: "osconfig/DeleteProjectsLocationsGlobalPolicyOrchestrators", system: "gcp-api", attributes: [("gcp.client.service", .Str("osconfig")), ("url.template", .Str("v2beta/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name)), ("etag", distilled.told(req.etag)), ("requestId", distilled.told(req.request_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_projects_locations_global_policy_orchestrators_match(f) }, { res, mode => distilled.json_body<Operation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -520,6 +531,7 @@ pub fn delete_projects_locations_operations(req: DeleteProjectsLocationsOperatio
     }
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Osconfig.DeleteProjectsLocationsOperations", method: "osconfig/DeleteProjectsLocationsOperations", system: "gcp-api", attributes: [("gcp.client.service", .Str("osconfig")), ("url.template", .Str("v2beta/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_projects_locations_operations_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -550,6 +562,7 @@ pub fn get_folders_locations_global_policy_orchestrators(req: GetFoldersLocation
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Osconfig.GetFoldersLocationsGlobalPolicyOrchestrators", method: "osconfig/GetFoldersLocationsGlobalPolicyOrchestrators", system: "gcp-api", attributes: [("gcp.client.service", .Str("osconfig")), ("url.template", .Str("v2beta/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_folders_locations_global_policy_orchestrators_match(f) }, { res, mode => distilled.json_body<GoogleCloudOsconfigV2betaPolicyOrchestrator>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -579,6 +592,7 @@ pub fn get_folders_locations_operations(req: GetFoldersLocationsOperationsReques
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Osconfig.GetFoldersLocationsOperations", method: "osconfig/GetFoldersLocationsOperations", system: "gcp-api", attributes: [("gcp.client.service", .Str("osconfig")), ("url.template", .Str("v2beta/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_folders_locations_operations_match(f) }, { res, mode => distilled.json_body<Operation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -607,6 +621,7 @@ pub fn get_organizations_locations_global_policy_orchestrators(req: GetOrganizat
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Osconfig.GetOrganizationsLocationsGlobalPolicyOrchestrators", method: "osconfig/GetOrganizationsLocationsGlobalPolicyOrchestrators", system: "gcp-api", attributes: [("gcp.client.service", .Str("osconfig")), ("url.template", .Str("v2beta/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_organizations_locations_global_policy_orchestrators_match(f) }, { res, mode => distilled.json_body<GoogleCloudOsconfigV2betaPolicyOrchestrator>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -636,6 +651,7 @@ pub fn get_organizations_locations_operations(req: GetOrganizationsLocationsOper
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Osconfig.GetOrganizationsLocationsOperations", method: "osconfig/GetOrganizationsLocationsOperations", system: "gcp-api", attributes: [("gcp.client.service", .Str("osconfig")), ("url.template", .Str("v2beta/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_organizations_locations_operations_match(f) }, { res, mode => distilled.json_body<Operation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -664,6 +680,7 @@ pub fn get_projects_locations_global_policy_orchestrators(req: GetProjectsLocati
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Osconfig.GetProjectsLocationsGlobalPolicyOrchestrators", method: "osconfig/GetProjectsLocationsGlobalPolicyOrchestrators", system: "gcp-api", attributes: [("gcp.client.service", .Str("osconfig")), ("url.template", .Str("v2beta/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_projects_locations_global_policy_orchestrators_match(f) }, { res, mode => distilled.json_body<GoogleCloudOsconfigV2betaPolicyOrchestrator>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -693,6 +710,7 @@ pub fn get_projects_locations_operations(req: GetProjectsLocationsOperationsRequ
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Osconfig.GetProjectsLocationsOperations", method: "osconfig/GetProjectsLocationsOperations", system: "gcp-api", attributes: [("gcp.client.service", .Str("osconfig")), ("url.template", .Str("v2beta/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_projects_locations_operations_match(f) }, { res, mode => distilled.json_body<Operation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -734,6 +752,7 @@ pub fn list_folders_locations_global_policy_orchestrators(req: ListFoldersLocati
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Osconfig.ListFoldersLocationsGlobalPolicyOrchestrators", method: "osconfig/ListFoldersLocationsGlobalPolicyOrchestrators", system: "gcp-api", attributes: [("gcp.client.service", .Str("osconfig")), ("url.template", .Str("v2beta/{+parent}/policyOrchestrators")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("parent", distilled.to_value(req.parent)), ("filter", distilled.told(req.filter)), ("pageToken", distilled.told(req.page_token)), ("orderBy", distilled.told(req.order_by)), ("pageSize", distilled.told(req.page_size))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_folders_locations_global_policy_orchestrators_match(f) }, { res, mode => distilled.json_body<GoogleCloudOsconfigV2betaListPolicyOrchestratorsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -792,6 +811,7 @@ pub fn list_folders_locations_operations(req: ListFoldersLocationsOperationsRequ
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Osconfig.ListFoldersLocationsOperations", method: "osconfig/ListFoldersLocationsOperations", system: "gcp-api", attributes: [("gcp.client.service", .Str("osconfig")), ("url.template", .Str("v2beta/{+name}/operations")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("filter", distilled.told(req.filter)), ("pageToken", distilled.told(req.page_token)), ("pageSize", distilled.told(req.page_size)), ("returnPartialSuccess", distilled.told(req.return_partial_success)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_folders_locations_operations_match(f) }, { res, mode => distilled.json_body<ListOperationsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -849,6 +869,7 @@ pub fn list_organizations_locations_global_policy_orchestrators(req: ListOrganiz
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Osconfig.ListOrganizationsLocationsGlobalPolicyOrchestrators", method: "osconfig/ListOrganizationsLocationsGlobalPolicyOrchestrators", system: "gcp-api", attributes: [("gcp.client.service", .Str("osconfig")), ("url.template", .Str("v2beta/{+parent}/policyOrchestrators")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("orderBy", distilled.told(req.order_by)), ("filter", distilled.told(req.filter)), ("pageToken", distilled.told(req.page_token)), ("parent", distilled.to_value(req.parent)), ("pageSize", distilled.told(req.page_size))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_organizations_locations_global_policy_orchestrators_match(f) }, { res, mode => distilled.json_body<GoogleCloudOsconfigV2betaListPolicyOrchestratorsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -907,6 +928,7 @@ pub fn list_organizations_locations_operations(req: ListOrganizationsLocationsOp
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Osconfig.ListOrganizationsLocationsOperations", method: "osconfig/ListOrganizationsLocationsOperations", system: "gcp-api", attributes: [("gcp.client.service", .Str("osconfig")), ("url.template", .Str("v2beta/{+name}/operations")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("filter", distilled.told(req.filter)), ("pageToken", distilled.told(req.page_token)), ("returnPartialSuccess", distilled.told(req.return_partial_success)), ("pageSize", distilled.told(req.page_size)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_organizations_locations_operations_match(f) }, { res, mode => distilled.json_body<ListOperationsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -964,6 +986,7 @@ pub fn list_projects_locations_global_policy_orchestrators(req: ListProjectsLoca
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Osconfig.ListProjectsLocationsGlobalPolicyOrchestrators", method: "osconfig/ListProjectsLocationsGlobalPolicyOrchestrators", system: "gcp-api", attributes: [("gcp.client.service", .Str("osconfig")), ("url.template", .Str("v2beta/{+parent}/policyOrchestrators")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("orderBy", distilled.told(req.order_by)), ("pageToken", distilled.told(req.page_token)), ("pageSize", distilled.told(req.page_size)), ("parent", distilled.to_value(req.parent)), ("filter", distilled.told(req.filter))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_projects_locations_global_policy_orchestrators_match(f) }, { res, mode => distilled.json_body<GoogleCloudOsconfigV2betaListPolicyOrchestratorsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1022,6 +1045,7 @@ pub fn list_projects_locations_operations(req: ListProjectsLocationsOperationsRe
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Osconfig.ListProjectsLocationsOperations", method: "osconfig/ListProjectsLocationsOperations", system: "gcp-api", attributes: [("gcp.client.service", .Str("osconfig")), ("url.template", .Str("v2beta/{+name}/operations")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("filter", distilled.told(req.filter)), ("pageSize", distilled.told(req.page_size)), ("name", distilled.to_value(req.name)), ("returnPartialSuccess", distilled.told(req.return_partial_success)), ("pageToken", distilled.told(req.page_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_projects_locations_operations_match(f) }, { res, mode => distilled.json_body<ListOperationsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1087,6 +1111,7 @@ pub fn patch_folders_locations_global_policy_orchestrators(req: PatchFoldersLoca
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Osconfig.PatchFoldersLocationsGlobalPolicyOrchestrators", method: "osconfig/PatchFoldersLocationsGlobalPolicyOrchestrators", system: "gcp-api", attributes: [("gcp.client.service", .Str("osconfig")), ("url.template", .Str("v2beta/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("updateMask", distilled.told(req.update_mask)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => patch_folders_locations_global_policy_orchestrators_match(f) }, { res, mode => distilled.json_body<Operation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1138,6 +1163,7 @@ pub fn patch_organizations_locations_global_policy_orchestrators(req: PatchOrgan
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Osconfig.PatchOrganizationsLocationsGlobalPolicyOrchestrators", method: "osconfig/PatchOrganizationsLocationsGlobalPolicyOrchestrators", system: "gcp-api", attributes: [("gcp.client.service", .Str("osconfig")), ("url.template", .Str("v2beta/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("updateMask", distilled.told(req.update_mask)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => patch_organizations_locations_global_policy_orchestrators_match(f) }, { res, mode => distilled.json_body<Operation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1189,6 +1215,7 @@ pub fn patch_projects_locations_global_policy_orchestrators(req: PatchProjectsLo
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Osconfig.PatchProjectsLocationsGlobalPolicyOrchestrators", method: "osconfig/PatchProjectsLocationsGlobalPolicyOrchestrators", system: "gcp-api", attributes: [("gcp.client.service", .Str("osconfig")), ("url.template", .Str("v2beta/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("updateMask", distilled.told(req.update_mask)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => patch_projects_locations_global_policy_orchestrators_match(f) }, { res, mode => distilled.json_body<Operation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

@@ -27,6 +27,7 @@ pub fn create_regional_service_prefix_binding(req: CreateRegionalServicePrefixBi
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Cloudflare.CreateRegionalServicePrefixBinding", method: "Dls/CreateRegionalServicePrefixBinding", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/dls/regional_services/prefix_bindings")), ("cloudflare.account_id", .Str(req.account_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<CreateRegionalServicePrefixBindingResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -45,6 +46,7 @@ pub fn delete_regional_service_prefix_binding(req: DeleteRegionalServicePrefixBi
     distilled.push_label(mut target, "binding_id", req.binding_id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Cloudflare.DeleteRegionalServicePrefixBinding", method: "Dls/DeleteRegionalServicePrefixBinding", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/dls/regional_services/prefix_bindings/{binding_id}")), ("cloudflare.account_id", .Str(req.account_id.clone())), ("cloudflare.binding_id", .Str(req.binding_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("binding_id", distilled.to_value(req.binding_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<DeleteRegionalServicePrefixBindingResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -69,6 +71,7 @@ pub fn edit_regional_service_prefix_binding(req: EditRegionalServicePrefixBindin
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Cloudflare.EditRegionalServicePrefixBinding", method: "Dls/EditRegionalServicePrefixBinding", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/dls/regional_services/prefix_bindings/{binding_id}")), ("cloudflare.account_id", .Str(req.account_id.clone())), ("cloudflare.binding_id", .Str(req.binding_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("binding_id", distilled.to_value(req.binding_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<EditRegionalServicePrefixBindingResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -86,6 +89,7 @@ pub fn get_region(req: GetRegionRequest) -> GetRegionResponse
     distilled.push_label(mut target, "region_id", req.region_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudflare.GetRegion", method: "Dls/GetRegion", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/dls/regions/{region_id}")), ("cloudflare.account_id", .Str(req.account_id.clone())), ("cloudflare.region_id", .Str(req.region_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("region_id", distilled.to_value(req.region_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<GetRegionResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -103,6 +107,7 @@ pub fn get_regional_service_prefix_binding(req: GetRegionalServicePrefixBindingR
     distilled.push_label(mut target, "binding_id", req.binding_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudflare.GetRegionalServicePrefixBinding", method: "Dls/GetRegionalServicePrefixBinding", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/dls/regional_services/prefix_bindings/{binding_id}")), ("cloudflare.account_id", .Str(req.account_id.clone())), ("cloudflare.binding_id", .Str(req.binding_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("binding_id", distilled.to_value(req.binding_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<GetRegionalServicePrefixBindingResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -129,6 +134,7 @@ priv fn list_regional_service_prefix_bindings_linked(req: ListRegionalServicePre
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudflare.ListRegionalServicePrefixBindings", method: "Dls/ListRegionalServicePrefixBindings", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/dls/regional_services/prefix_bindings")), ("cloudflare.account_id", .Str(req.account_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("cursor", distilled.told(req.cursor)), ("per_page", distilled.told(req.per_page))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => list_regional_service_prefix_bindings_link(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -200,6 +206,7 @@ priv fn list_regions_linked(req: ListRegionsRequest) -> (Option<Vec<RegionPublic
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudflare.ListRegions", method: "Dls/ListRegions", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/dls/regions")), ("cloudflare.account_id", .Str(req.account_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("cursor", distilled.told(req.cursor)), ("per_page", distilled.told(req.per_page)), ("type", distilled.told(req.r#type))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => list_regions_link(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)

@@ -29,6 +29,7 @@ pub fn assign_guest_star_slot(req: AssignGuestStarSlotRequest) -> ()
     distilled.push_query(mut target, "slot_id", req.slot_id)
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Twitch.AssignGuestStarSlot", method: "GuestStar/AssignGuestStarSlot", system: "twitch-api", attributes: [("url.template", .Str("/guest_star/slot"))] })
+    if distilled.Telemetry.verbose() { op.tell([("broadcaster_id", distilled.to_value(req.broadcaster_id)), ("moderator_id", distilled.to_value(req.moderator_id)), ("session_id", distilled.to_value(req.session_id)), ("guest_id", distilled.to_value(req.guest_id)), ("slot_id", distilled.to_value(req.slot_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => twitch.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail twitch.api_error(found.id, failure)
@@ -54,6 +55,7 @@ pub fn create_guest_star_session(req: CreateGuestStarSessionRequest) -> CreateGu
     distilled.push_query(mut target, "broadcaster_id", req.broadcaster_id)
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Twitch.CreateGuestStarSession", method: "GuestStar/CreateGuestStarSession", system: "twitch-api", attributes: [("url.template", .Str("/guest_star/session"))] })
+    if distilled.Telemetry.verbose() { op.tell([("broadcaster_id", distilled.to_value(req.broadcaster_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => twitch.api_match(f) }, { res, mode => distilled.json_body<CreateGuestStarSessionResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail twitch.api_error(found.id, failure)
@@ -80,6 +82,7 @@ pub fn delete_guest_star_invite(req: DeleteGuestStarInviteRequest) -> ()
     distilled.push_query(mut target, "guest_id", req.guest_id)
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Twitch.DeleteGuestStarInvite", method: "GuestStar/DeleteGuestStarInvite", system: "twitch-api", attributes: [("url.template", .Str("/guest_star/invites"))] })
+    if distilled.Telemetry.verbose() { op.tell([("broadcaster_id", distilled.to_value(req.broadcaster_id)), ("moderator_id", distilled.to_value(req.moderator_id)), ("session_id", distilled.to_value(req.session_id)), ("guest_id", distilled.to_value(req.guest_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => twitch.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail twitch.api_error(found.id, failure)
@@ -112,6 +115,7 @@ pub fn delete_guest_star_slot(req: DeleteGuestStarSlotRequest) -> ()
     }
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Twitch.DeleteGuestStarSlot", method: "GuestStar/DeleteGuestStarSlot", system: "twitch-api", attributes: [("url.template", .Str("/guest_star/slot"))] })
+    if distilled.Telemetry.verbose() { op.tell([("broadcaster_id", distilled.to_value(req.broadcaster_id)), ("moderator_id", distilled.to_value(req.moderator_id)), ("session_id", distilled.to_value(req.session_id)), ("guest_id", distilled.to_value(req.guest_id)), ("slot_id", distilled.to_value(req.slot_id)), ("should_reinvite_guest", distilled.told(req.should_reinvite_guest))], [], [], []) }
     match move distilled.execute(op, to, call, { f => twitch.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail twitch.api_error(found.id, failure)
@@ -135,6 +139,7 @@ pub fn end_guest_star_session(req: EndGuestStarSessionRequest) -> EndGuestStarSe
     distilled.push_query(mut target, "session_id", req.session_id)
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Twitch.EndGuestStarSession", method: "GuestStar/EndGuestStarSession", system: "twitch-api", attributes: [("url.template", .Str("/guest_star/session"))] })
+    if distilled.Telemetry.verbose() { op.tell([("broadcaster_id", distilled.to_value(req.broadcaster_id)), ("session_id", distilled.to_value(req.session_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => twitch.api_match(f) }, { res, mode => distilled.json_body<EndGuestStarSessionResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail twitch.api_error(found.id, failure)
@@ -159,6 +164,7 @@ pub fn get_channel_guest_star_settings(req: GetChannelGuestStarSettingsRequest) 
     distilled.push_query(mut target, "moderator_id", req.moderator_id)
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Twitch.GetChannelGuestStarSettings", method: "GuestStar/GetChannelGuestStarSettings", system: "twitch-api", attributes: [("url.template", .Str("/guest_star/channel_settings"))] })
+    if distilled.Telemetry.verbose() { op.tell([("broadcaster_id", distilled.to_value(req.broadcaster_id)), ("moderator_id", distilled.to_value(req.moderator_id))], [], ["browser_source_token"], []) }
     match move distilled.execute(op, to, call, { f => twitch.api_match(f) }, { res, mode => distilled.json_body<GetChannelGuestStarSettingsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail twitch.api_error(found.id, failure)
@@ -186,6 +192,7 @@ pub fn get_guest_star_invites(req: GetGuestStarInvitesRequest) -> GetGuestStarIn
     distilled.push_query(mut target, "session_id", req.session_id)
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Twitch.GetGuestStarInvites", method: "GuestStar/GetGuestStarInvites", system: "twitch-api", attributes: [("url.template", .Str("/guest_star/invites"))] })
+    if distilled.Telemetry.verbose() { op.tell([("broadcaster_id", distilled.to_value(req.broadcaster_id)), ("moderator_id", distilled.to_value(req.moderator_id)), ("session_id", distilled.to_value(req.session_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => twitch.api_match(f) }, { res, mode => distilled.json_body<GetGuestStarInvitesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail twitch.api_error(found.id, failure)
@@ -211,6 +218,7 @@ pub fn get_guest_star_session(req: GetGuestStarSessionRequest) -> GetGuestStarSe
     distilled.push_query(mut target, "moderator_id", req.moderator_id)
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Twitch.GetGuestStarSession", method: "GuestStar/GetGuestStarSession", system: "twitch-api", attributes: [("url.template", .Str("/guest_star/session"))] })
+    if distilled.Telemetry.verbose() { op.tell([("broadcaster_id", distilled.to_value(req.broadcaster_id)), ("moderator_id", distilled.to_value(req.moderator_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => twitch.api_match(f) }, { res, mode => distilled.json_body<GetGuestStarSessionResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail twitch.api_error(found.id, failure)
@@ -237,6 +245,7 @@ pub fn send_guest_star_invite(req: SendGuestStarInviteRequest) -> ()
     distilled.push_query(mut target, "guest_id", req.guest_id)
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Twitch.SendGuestStarInvite", method: "GuestStar/SendGuestStarInvite", system: "twitch-api", attributes: [("url.template", .Str("/guest_star/invites"))] })
+    if distilled.Telemetry.verbose() { op.tell([("broadcaster_id", distilled.to_value(req.broadcaster_id)), ("moderator_id", distilled.to_value(req.moderator_id)), ("session_id", distilled.to_value(req.session_id)), ("guest_id", distilled.to_value(req.guest_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => twitch.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail twitch.api_error(found.id, failure)
@@ -269,6 +278,7 @@ pub fn update_channel_guest_star_settings(req: UpdateChannelGuestStarSettingsReq
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Twitch.UpdateChannelGuestStarSettings", method: "GuestStar/UpdateChannelGuestStarSettings", system: "twitch-api", attributes: [("url.template", .Str("/guest_star/channel_settings"))] })
+    if distilled.Telemetry.verbose() { op.tell([("broadcaster_id", distilled.to_value(req.broadcaster_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => twitch.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail twitch.api_error(found.id, failure)
@@ -296,6 +306,7 @@ pub fn update_guest_star_slot(req: UpdateGuestStarSlotRequest) -> ()
     distilled.push_query(mut target, "destination_slot_id", req.destination_slot_id)
     let call = distilled.Call { method: http.Method.Patch, target }
     let op = described(distilled.Operation { name: "Twitch.UpdateGuestStarSlot", method: "GuestStar/UpdateGuestStarSlot", system: "twitch-api", attributes: [("url.template", .Str("/guest_star/slot"))] })
+    if distilled.Telemetry.verbose() { op.tell([("broadcaster_id", distilled.to_value(req.broadcaster_id)), ("moderator_id", distilled.to_value(req.moderator_id)), ("session_id", distilled.to_value(req.session_id)), ("source_slot_id", distilled.to_value(req.source_slot_id)), ("destination_slot_id", distilled.to_value(req.destination_slot_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => twitch.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail twitch.api_error(found.id, failure)
@@ -334,6 +345,7 @@ pub fn update_guest_star_slot_settings(req: UpdateGuestStarSlotSettingsRequest) 
     }
     let call = distilled.Call { method: http.Method.Patch, target }
     let op = described(distilled.Operation { name: "Twitch.UpdateGuestStarSlotSettings", method: "GuestStar/UpdateGuestStarSlotSettings", system: "twitch-api", attributes: [("url.template", .Str("/guest_star/slot_settings"))] })
+    if distilled.Telemetry.verbose() { op.tell([("broadcaster_id", distilled.to_value(req.broadcaster_id)), ("moderator_id", distilled.to_value(req.moderator_id)), ("session_id", distilled.to_value(req.session_id)), ("slot_id", distilled.to_value(req.slot_id)), ("is_audio_enabled", distilled.told(req.is_audio_enabled)), ("is_video_enabled", distilled.told(req.is_video_enabled)), ("is_live", distilled.told(req.is_live))], [], [], []) }
     match move distilled.execute(op, to, call, { f => twitch.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail twitch.api_error(found.id, failure)

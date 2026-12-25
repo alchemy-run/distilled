@@ -36,6 +36,7 @@ pub fn begin(req: BeginRequest) -> State
     }
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "Bluesky.Begin", method: "BskyAgeassurance/Begin", system: "bluesky-api", attributes: [("url.template", .Str("/xrpc/app.bsky.ageassurance.begin"))] })
+    if distilled.Telemetry.verbose() { op.tell([("atproto-proxy", distilled.told(req.atproto_proxy))], [], [], []) }
     match move distilled.execute(op, to, call, { f => begin_match(f) }, { res, mode => distilled.json_body<State>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -60,6 +61,7 @@ pub fn get_config(req: GetConfigRequest) -> ConfigShape
     }
     let call = distilled.Call { method: http.Method.Get, target, headers }
     let op = described(distilled.Operation { name: "Bluesky.GetConfig", method: "BskyAgeassurance/GetConfig", system: "bluesky-api", attributes: [("url.template", .Str("/xrpc/app.bsky.ageassurance.getConfig"))] })
+    if distilled.Telemetry.verbose() { op.tell([("atproto-proxy", distilled.told(req.atproto_proxy))], [], [], []) }
     match move distilled.execute(op, to, call, { f => bluesky.api_match(f) }, { res, mode => distilled.json_body<ConfigShape>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail bluesky.api_error(found.id, failure)
@@ -83,6 +85,7 @@ pub fn get_state(req: GetStateRequest) -> GetStateResponse
     }
     let call = distilled.Call { method: http.Method.Get, target, headers }
     let op = described(distilled.Operation { name: "Bluesky.GetState", method: "BskyAgeassurance/GetState", system: "bluesky-api", attributes: [("url.template", .Str("/xrpc/app.bsky.ageassurance.getState"))] })
+    if distilled.Telemetry.verbose() { op.tell([("countryCode", distilled.to_value(req.country_code)), ("regionCode", distilled.told(req.region_code)), ("atproto-proxy", distilled.told(req.atproto_proxy))], [], [], []) }
     match move distilled.execute(op, to, call, { f => bluesky.api_match(f) }, { res, mode => distilled.json_body<GetStateResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail bluesky.api_error(found.id, failure)

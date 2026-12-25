@@ -34,6 +34,7 @@ pub fn cancel_practice_run(req: CancelPracticeRunRequest) -> CancelPracticeRunRe
     distilled.push_label(mut target, "zonalShiftId", req.zonal_shift_id)?
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "ARCZonalShift.CancelPracticeRun", method: "ARCZonalShift/CancelPracticeRun", system: "aws-api", attributes: [("url.template", .Str("/practiceruns/{zonalShiftId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("zonalShiftId", distilled.to_value(req.zonal_shift_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cancel_practice_run_match(f) }, { res, mode => distilled.json_body<CancelPracticeRunResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -77,6 +78,7 @@ pub fn cancel_zonal_shift(req: CancelZonalShiftRequest) -> ZonalShift
     distilled.push_label(mut target, "zonalShiftId", req.zonal_shift_id)?
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "ARCZonalShift.CancelZonalShift", method: "ARCZonalShift/CancelZonalShift", system: "aws-api", attributes: [("url.template", .Str("/zonalshifts/{zonalShiftId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("zonalShiftId", distilled.to_value(req.zonal_shift_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cancel_zonal_shift_match(f) }, { res, mode => distilled.json_body<ZonalShift>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -138,6 +140,7 @@ pub fn create_practice_run_configuration(req: CreatePracticeRunConfigurationRequ
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ARCZonalShift.CreatePracticeRunConfiguration", method: "ARCZonalShift/CreatePracticeRunConfiguration", system: "aws-api", attributes: [("url.template", .Str("/configuration"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_practice_run_configuration_match(f) }, { res, mode => distilled.json_body<CreatePracticeRunConfigurationResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -180,6 +183,7 @@ pub fn delete_practice_run_configuration(req: DeletePracticeRunConfigurationRequ
     distilled.push_label(mut target, "resourceIdentifier", req.resource_identifier)?
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "ARCZonalShift.DeletePracticeRunConfiguration", method: "ARCZonalShift/DeletePracticeRunConfiguration", system: "aws-api", attributes: [("url.template", .Str("/configuration/{resourceIdentifier}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("resourceIdentifier", distilled.to_value(req.resource_identifier))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_practice_run_configuration_match(f) }, { res, mode => distilled.json_body<DeletePracticeRunConfigurationResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -217,6 +221,7 @@ pub fn get_autoshift_observer_notification_status(req: GetAutoshiftObserverNotif
     let target: str = "/autoshift-observer-notification"
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "ARCZonalShift.GetAutoshiftObserverNotificationStatus", method: "ARCZonalShift/GetAutoshiftObserverNotificationStatus", system: "aws-api", attributes: [("url.template", .Str("/autoshift-observer-notification"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_autoshift_observer_notification_status_match(f) }, { res, mode => distilled.json_body<GetAutoshiftObserverNotificationStatusResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -255,6 +260,7 @@ pub fn get_managed_resource(req: GetManagedResourceRequest) -> GetManagedResourc
     distilled.push_label(mut target, "resourceIdentifier", req.resource_identifier)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "ARCZonalShift.GetManagedResource", method: "ARCZonalShift/GetManagedResource", system: "aws-api", attributes: [("url.template", .Str("/managedresources/{resourceIdentifier}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("resourceIdentifier", distilled.to_value(req.resource_identifier))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_managed_resource_match(f) }, { res, mode => distilled.json_body<GetManagedResourceResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -300,6 +306,7 @@ pub fn list_autoshifts(req: ListAutoshiftsRequest) -> ListAutoshiftsResponse
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "ARCZonalShift.ListAutoshifts", method: "ARCZonalShift/ListAutoshifts", system: "aws-api", attributes: [("url.template", .Str("/autoshifts"))] })
+    if distilled.Telemetry.verbose() { op.tell([("nextToken", distilled.told(req.next_token)), ("status", distilled.told(req.status)), ("maxResults", distilled.told(req.max_results))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_autoshifts_match(f) }, { res, mode => distilled.json_body<ListAutoshiftsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -377,6 +384,7 @@ pub fn list_managed_resources(req: ListManagedResourcesRequest) -> ListManagedRe
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "ARCZonalShift.ListManagedResources", method: "ARCZonalShift/ListManagedResources", system: "aws-api", attributes: [("url.template", .Str("/managedresources"))] })
+    if distilled.Telemetry.verbose() { op.tell([("nextToken", distilled.told(req.next_token)), ("maxResults", distilled.told(req.max_results))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_managed_resources_match(f) }, { res, mode => distilled.json_body<ListManagedResourcesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -460,6 +468,7 @@ pub fn list_zonal_shifts(req: ListZonalShiftsRequest) -> ListZonalShiftsResponse
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "ARCZonalShift.ListZonalShifts", method: "ARCZonalShift/ListZonalShifts", system: "aws-api", attributes: [("url.template", .Str("/zonalshifts"))] })
+    if distilled.Telemetry.verbose() { op.tell([("nextToken", distilled.told(req.next_token)), ("status", distilled.told(req.status)), ("maxResults", distilled.told(req.max_results)), ("resourceIdentifier", distilled.told(req.resource_identifier))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_zonal_shifts_match(f) }, { res, mode => distilled.json_body<ListZonalShiftsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -545,6 +554,7 @@ pub fn start_practice_run(req: StartPracticeRunRequest) -> StartPracticeRunRespo
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ARCZonalShift.StartPracticeRun", method: "ARCZonalShift/StartPracticeRun", system: "aws-api", attributes: [("url.template", .Str("/practiceruns"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => start_practice_run_match(f) }, { res, mode => distilled.json_body<StartPracticeRunResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -613,6 +623,7 @@ pub fn start_zonal_shift(req: StartZonalShiftRequest) -> ZonalShift
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ARCZonalShift.StartZonalShift", method: "ARCZonalShift/StartZonalShift", system: "aws-api", attributes: [("url.template", .Str("/zonalshifts"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => start_zonal_shift_match(f) }, { res, mode => distilled.json_body<ZonalShift>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -662,6 +673,7 @@ pub fn update_autoshift_observer_notification_status(req: UpdateAutoshiftObserve
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ARCZonalShift.UpdateAutoshiftObserverNotificationStatus", method: "ARCZonalShift/UpdateAutoshiftObserverNotificationStatus", system: "aws-api", attributes: [("url.template", .Str("/autoshift-observer-notification"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_autoshift_observer_notification_status_match(f) }, { res, mode => distilled.json_body<UpdateAutoshiftObserverNotificationStatusResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -712,6 +724,7 @@ pub fn update_practice_run_configuration(req: UpdatePracticeRunConfigurationRequ
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ARCZonalShift.UpdatePracticeRunConfiguration", method: "ARCZonalShift/UpdatePracticeRunConfiguration", system: "aws-api", attributes: [("url.template", .Str("/configuration/{resourceIdentifier}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("resourceIdentifier", distilled.to_value(req.resource_identifier))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_practice_run_configuration_match(f) }, { res, mode => distilled.json_body<UpdatePracticeRunConfigurationResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -766,6 +779,7 @@ pub fn update_zonal_autoshift_configuration(req: UpdateZonalAutoshiftConfigurati
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ARCZonalShift.UpdateZonalAutoshiftConfiguration", method: "ARCZonalShift/UpdateZonalAutoshiftConfiguration", system: "aws-api", attributes: [("url.template", .Str("/managedresources/{resourceIdentifier}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("resourceIdentifier", distilled.to_value(req.resource_identifier))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_zonal_autoshift_configuration_match(f) }, { res, mode => distilled.json_body<UpdateZonalAutoshiftConfigurationResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -815,6 +829,7 @@ pub fn update_zonal_shift(req: UpdateZonalShiftRequest) -> ZonalShift
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ARCZonalShift.UpdateZonalShift", method: "ARCZonalShift/UpdateZonalShift", system: "aws-api", attributes: [("url.template", .Str("/zonalshifts/{zonalShiftId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("zonalShiftId", distilled.to_value(req.zonal_shift_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_zonal_shift_match(f) }, { res, mode => distilled.json_body<ZonalShift>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

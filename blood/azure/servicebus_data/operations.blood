@@ -19,6 +19,7 @@ pub fn delete_entity(req: DeleteEntityRequest) -> std.json.Value
     distilled.push_query(mut target, "api-version", "2021-05")
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "ServicebusData.DeleteEntity", method: "ServicebusData/DeleteEntity", system: "azure-api", attributes: [("url.template", .Str("/{entityName}")), ("azure.entity_name", .Str(req.entity_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("entityName", distilled.to_value(req.entity_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -41,6 +42,7 @@ pub fn delete_rule(req: DeleteRuleRequest) -> std.json.Value
     distilled.push_query(mut target, "api-version", "2021-05")
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "ServicebusData.DeleteRule", method: "ServicebusData/DeleteRule", system: "azure-api", attributes: [("url.template", .Str("/{topicName}/subscriptions/{subscriptionName}/rules/{ruleName}")), ("azure.topic_name", .Str(req.topic_name.clone())), ("azure.subscription_name", .Str(req.subscription_name.clone())), ("azure.rule_name", .Str(req.rule_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("topicName", distilled.to_value(req.topic_name)), ("subscriptionName", distilled.to_value(req.subscription_name)), ("ruleName", distilled.to_value(req.rule_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -61,6 +63,7 @@ pub fn delete_subscription(req: DeleteSubscriptionRequest) -> std.json.Value
     distilled.push_query(mut target, "api-version", "2021-05")
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "ServicebusData.DeleteSubscription", method: "ServicebusData/DeleteSubscription", system: "azure-api", attributes: [("url.template", .Str("/{topicName}/subscriptions/{subscriptionName}")), ("azure.topic_name", .Str(req.topic_name.clone())), ("azure.subscription_name", .Str(req.subscription_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("topicName", distilled.to_value(req.topic_name)), ("subscriptionName", distilled.to_value(req.subscription_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -82,6 +85,7 @@ pub fn get_entity(req: GetEntityRequest) -> std.json.Value
     distilled.push_query(mut target, "api-version", "2021-05")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "ServicebusData.GetEntity", method: "ServicebusData/GetEntity", system: "azure-api", attributes: [("url.template", .Str("/{entityName}")), ("azure.entity_name", .Str(req.entity_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("entityName", distilled.to_value(req.entity_name)), ("enrich", distilled.told(req.enrich))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -99,6 +103,7 @@ pub fn get_namespace(req: GetNamespaceRequest) -> NamespacePropertiesEntry
     distilled.push_query(mut target, "api-version", "2021-05")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "ServicebusData.GetNamespace", method: "ServicebusData/GetNamespace", system: "azure-api", attributes: [("url.template", .Str("/$$namespaceinfo"))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<NamespacePropertiesEntry>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -124,6 +129,7 @@ pub fn get_rule(req: GetRuleRequest) -> std.json.Value
     distilled.push_query(mut target, "api-version", "2021-05")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "ServicebusData.GetRule", method: "ServicebusData/GetRule", system: "azure-api", attributes: [("url.template", .Str("/{topicName}/subscriptions/{subscriptionName}/rules/{ruleName}")), ("azure.topic_name", .Str(req.topic_name.clone())), ("azure.subscription_name", .Str(req.subscription_name.clone())), ("azure.rule_name", .Str(req.rule_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("topicName", distilled.to_value(req.topic_name)), ("subscriptionName", distilled.to_value(req.subscription_name)), ("ruleName", distilled.to_value(req.rule_name)), ("enrich", distilled.told(req.enrich))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -147,6 +153,7 @@ pub fn get_subscription(req: GetSubscriptionRequest) -> std.json.Value
     distilled.push_query(mut target, "api-version", "2021-05")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "ServicebusData.GetSubscription", method: "ServicebusData/GetSubscription", system: "azure-api", attributes: [("url.template", .Str("/{topicName}/subscriptions/{subscriptionName}")), ("azure.topic_name", .Str(req.topic_name.clone())), ("azure.subscription_name", .Str(req.subscription_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("topicName", distilled.to_value(req.topic_name)), ("subscriptionName", distilled.to_value(req.subscription_name)), ("enrich", distilled.told(req.enrich))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -171,6 +178,7 @@ pub fn list_entities(req: ListEntitiesRequest) -> std.json.Value
     distilled.push_query(mut target, "api-version", "2021-05")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "ServicebusData.ListEntities", method: "ServicebusData/ListEntities", system: "azure-api", attributes: [("url.template", .Str("/$$Resources/{entityType}")), ("azure.entity_type", .Str(req.entity_type.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("entityType", distilled.to_value(req.entity_type)), ("$$skip", distilled.told(req.skip)), ("$$top", distilled.told(req.top))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -199,6 +207,7 @@ pub fn list_rules(req: ListRulesRequest) -> std.json.Value
     distilled.push_query(mut target, "api-version", "2021-05")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "ServicebusData.ListRules", method: "ServicebusData/ListRules", system: "azure-api", attributes: [("url.template", .Str("/{topicName}/subscriptions/{subscriptionName}/rules")), ("azure.topic_name", .Str(req.topic_name.clone())), ("azure.subscription_name", .Str(req.subscription_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("topicName", distilled.to_value(req.topic_name)), ("subscriptionName", distilled.to_value(req.subscription_name)), ("$$skip", distilled.told(req.skip)), ("$$top", distilled.told(req.top))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -224,6 +233,7 @@ pub fn list_subscriptions(req: ListSubscriptionsRequest) -> std.json.Value
     distilled.push_query(mut target, "api-version", "2021-05")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "ServicebusData.ListSubscriptions", method: "ServicebusData/ListSubscriptions", system: "azure-api", attributes: [("url.template", .Str("/{topicName}/subscriptions")), ("azure.topic_name", .Str(req.topic_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("topicName", distilled.to_value(req.topic_name)), ("$$skip", distilled.told(req.skip)), ("$$top", distilled.told(req.top))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -247,6 +257,7 @@ pub fn put_entity(req: PutEntityRequest) -> std.json.Value
     }
     let call = distilled.Call { method: http.Method.Put, target, headers, body: content }
     let op = described(distilled.Operation { name: "ServicebusData.PutEntity", method: "ServicebusData/PutEntity", system: "azure-api", attributes: [("url.template", .Str("/{entityName}")), ("azure.entity_name", .Str(req.entity_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("entityName", distilled.to_value(req.entity_name)), ("If-Match", distilled.told(req.if_match))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -274,6 +285,7 @@ pub fn put_rule(req: PutRuleRequest) -> std.json.Value
     }
     let call = distilled.Call { method: http.Method.Put, target, headers, body: content }
     let op = described(distilled.Operation { name: "ServicebusData.PutRule", method: "ServicebusData/PutRule", system: "azure-api", attributes: [("url.template", .Str("/{topicName}/subscriptions/{subscriptionName}/rules/{ruleName}")), ("azure.topic_name", .Str(req.topic_name.clone())), ("azure.subscription_name", .Str(req.subscription_name.clone())), ("azure.rule_name", .Str(req.rule_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("topicName", distilled.to_value(req.topic_name)), ("subscriptionName", distilled.to_value(req.subscription_name)), ("ruleName", distilled.to_value(req.rule_name)), ("If-Match", distilled.told(req.if_match))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -299,6 +311,7 @@ pub fn put_subscription(req: PutSubscriptionRequest) -> std.json.Value
     }
     let call = distilled.Call { method: http.Method.Put, target, headers, body: content }
     let op = described(distilled.Operation { name: "ServicebusData.PutSubscription", method: "ServicebusData/PutSubscription", system: "azure-api", attributes: [("url.template", .Str("/{topicName}/subscriptions/{subscriptionName}")), ("azure.topic_name", .Str(req.topic_name.clone())), ("azure.subscription_name", .Str(req.subscription_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("topicName", distilled.to_value(req.topic_name)), ("subscriptionName", distilled.to_value(req.subscription_name)), ("If-Match", distilled.told(req.if_match))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)

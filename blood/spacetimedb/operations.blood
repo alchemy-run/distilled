@@ -23,6 +23,7 @@ pub fn add_database_name(req: AddDatabaseNameRequest) -> AddDatabaseNameResponse
     headers.push(("Content-Type", "text/plain"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "SpacetimeDB.AddDatabaseName", method: "SpacetimeDB/AddDatabaseName", system: "spacetimedb-api", attributes: [("url.template", .Str("/v1/database/{name_or_identity}/names")), ("spacetimedb.name_or_identity", .Str(req.name_or_identity.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("name_or_identity", distilled.to_value(req.name_or_identity))], [], [], []) }
     match move distilled.execute(op, to, call, { f => spacetimedb.api_match(f) }, { res, mode => distilled.json_body<AddDatabaseNameResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail spacetimedb.api_error(found.id, failure)
@@ -49,6 +50,7 @@ pub fn call_reducer(req: CallReducerRequest) -> std.json.Value
     let content = if data.len() == 0 { http.ClientBody.Json { data: "{}" } } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "SpacetimeDB.CallReducer", method: "SpacetimeDB/CallReducer", system: "spacetimedb-api", attributes: [("url.template", .Str("/v1/database/{name_or_identity}/call/{reducer}")), ("spacetimedb.name_or_identity", .Str(req.name_or_identity.clone())), ("spacetimedb.reducer", .Str(req.reducer.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("name_or_identity", distilled.to_value(req.name_or_identity)), ("reducer", distilled.to_value(req.reducer))], [], [], []) }
     match move distilled.execute(op, to, call, { f => call_reducer_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -67,6 +69,7 @@ pub fn create_identity(req: CreateIdentityRequest) -> CreateIdentityResponse
     let target: str = "/v1/identity"
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "SpacetimeDB.CreateIdentity", method: "SpacetimeDB/CreateIdentity", system: "spacetimedb-api", attributes: [("url.template", .Str("/v1/identity"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], ["token"], []) }
     match move distilled.execute(op, to, call, { f => spacetimedb.api_match(f) }, { res, mode => distilled.json_body<CreateIdentityResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail spacetimedb.api_error(found.id, failure)
@@ -82,6 +85,7 @@ pub fn create_websocket_token(req: CreateWebsocketTokenRequest) -> CreateWebsock
     let target: str = "/v1/identity/websocket-token"
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "SpacetimeDB.CreateWebsocketToken", method: "SpacetimeDB/CreateWebsocketToken", system: "spacetimedb-api", attributes: [("url.template", .Str("/v1/identity/websocket-token"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], ["token"], []) }
     match move distilled.execute(op, to, call, { f => spacetimedb.api_match(f) }, { res, mode => distilled.json_body<CreateWebsocketTokenResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail spacetimedb.api_error(found.id, failure)
@@ -103,6 +107,7 @@ pub fn delete_database(req: DeleteDatabaseRequest) -> ()
     distilled.push_label(mut target, "name_or_identity", req.name_or_identity)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "SpacetimeDB.DeleteDatabase", method: "SpacetimeDB/DeleteDatabase", system: "spacetimedb-api", attributes: [("url.template", .Str("/v1/database/{name_or_identity}")), ("spacetimedb.name_or_identity", .Str(req.name_or_identity.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("name_or_identity", distilled.to_value(req.name_or_identity))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_database_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -133,6 +138,7 @@ pub fn execute_sql(req: ExecuteSqlRequest) -> Vec<ExecuteSqlResponseBodyItem>
     headers.push(("Content-Type", "text/plain"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "SpacetimeDB.ExecuteSql", method: "SpacetimeDB/ExecuteSql", system: "spacetimedb-api", attributes: [("url.template", .Str("/v1/database/{name_or_identity}/sql")), ("spacetimedb.name_or_identity", .Str(req.name_or_identity.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("name_or_identity", distilled.to_value(req.name_or_identity))], [], [], []) }
     match move distilled.execute(op, to, call, { f => execute_sql_match(f) }, { res, mode => distilled.json_body<Vec<ExecuteSqlResponseBodyItem>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -157,6 +163,7 @@ pub fn get_database(req: GetDatabaseRequest) -> GetDatabaseResponse
     distilled.push_label(mut target, "name_or_identity", req.name_or_identity)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "SpacetimeDB.GetDatabase", method: "SpacetimeDB/GetDatabase", system: "spacetimedb-api", attributes: [("url.template", .Str("/v1/database/{name_or_identity}")), ("spacetimedb.name_or_identity", .Str(req.name_or_identity.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("name_or_identity", distilled.to_value(req.name_or_identity))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_database_match(f) }, { res, mode => distilled.json_body<GetDatabaseResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -178,6 +185,7 @@ pub fn get_database_environment(req: GetDatabaseEnvironmentRequest) -> GetDataba
     target.push("/environment")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "SpacetimeDB.GetDatabaseEnvironment", method: "SpacetimeDB/GetDatabaseEnvironment", system: "spacetimedb-api", attributes: [("url.template", .Str("/v1/database/{name_or_identity}/environment")), ("spacetimedb.name_or_identity", .Str(req.name_or_identity.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("name_or_identity", distilled.to_value(req.name_or_identity))], [], [], []) }
     match move distilled.execute(op, to, call, { f => spacetimedb.api_match(f) }, { res, mode => distilled.json_body<GetDatabaseEnvironmentResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail spacetimedb.api_error(found.id, failure)
@@ -199,6 +207,7 @@ pub fn get_database_identity(req: GetDatabaseIdentityRequest) -> str
     target.push("/identity")
     let call = distilled.Call { method: http.Method.Get, target, accept: "*/*" }
     let op = described(distilled.Operation { name: "SpacetimeDB.GetDatabaseIdentity", method: "SpacetimeDB/GetDatabaseIdentity", system: "spacetimedb-api", attributes: [("url.template", .Str("/v1/database/{name_or_identity}/identity")), ("spacetimedb.name_or_identity", .Str(req.name_or_identity.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("name_or_identity", distilled.to_value(req.name_or_identity))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_database_identity_match(f) }, { res, mode => distilled.text_body(res) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -230,6 +239,7 @@ pub fn get_database_logs(req: GetDatabaseLogsRequest) -> str
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "*/*" }
     let op = described(distilled.Operation { name: "SpacetimeDB.GetDatabaseLogs", method: "SpacetimeDB/GetDatabaseLogs", system: "spacetimedb-api", attributes: [("url.template", .Str("/v1/database/{name_or_identity}/logs")), ("spacetimedb.name_or_identity", .Str(req.name_or_identity.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("name_or_identity", distilled.to_value(req.name_or_identity)), ("num_lines", distilled.told(req.num_lines)), ("follow", distilled.told(req.follow))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_database_logs_match(f) }, { res, mode => distilled.text_body(res) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -254,6 +264,7 @@ pub fn get_database_names(req: GetDatabaseNamesRequest) -> GetDatabaseNamesRespo
     target.push("/names")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "SpacetimeDB.GetDatabaseNames", method: "SpacetimeDB/GetDatabaseNames", system: "spacetimedb-api", attributes: [("url.template", .Str("/v1/database/{name_or_identity}/names")), ("spacetimedb.name_or_identity", .Str(req.name_or_identity.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("name_or_identity", distilled.to_value(req.name_or_identity))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_database_names_match(f) }, { res, mode => distilled.json_body<GetDatabaseNamesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -282,6 +293,7 @@ pub fn get_database_schema(req: GetDatabaseSchemaRequest) -> Map<str, std.json.V
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "SpacetimeDB.GetDatabaseSchema", method: "SpacetimeDB/GetDatabaseSchema", system: "spacetimedb-api", attributes: [("url.template", .Str("/v1/database/{name_or_identity}/schema")), ("spacetimedb.name_or_identity", .Str(req.name_or_identity.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("name_or_identity", distilled.to_value(req.name_or_identity)), ("version", distilled.told(req.version))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_database_schema_match(f) }, { res, mode => distilled.json_body<Map<str, std.json.Value>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -300,6 +312,7 @@ pub fn get_public_key(req: GetPublicKeyRequest) -> str
     let target: str = "/v1/identity/public-key"
     let call = distilled.Call { method: http.Method.Get, target, accept: "*/*" }
     let op = described(distilled.Operation { name: "SpacetimeDB.GetPublicKey", method: "SpacetimeDB/GetPublicKey", system: "spacetimedb-api", attributes: [("url.template", .Str("/v1/identity/public-key"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => spacetimedb.api_match(f) }, { res, mode => distilled.text_body(res) })? {
         .Done(value) => value
         .Failed { failure, found } => fail spacetimedb.api_error(found.id, failure)
@@ -316,6 +329,7 @@ pub fn list_identity_databases(req: ListIdentityDatabasesRequest) -> ListIdentit
     target.push("/databases")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "SpacetimeDB.ListIdentityDatabases", method: "SpacetimeDB/ListIdentityDatabases", system: "spacetimedb-api", attributes: [("url.template", .Str("/v1/identity/{identity}/databases")), ("spacetimedb.identity", .Str(req.identity.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("identity", distilled.to_value(req.identity))], [], [], []) }
     match move distilled.execute(op, to, call, { f => spacetimedb.api_match(f) }, { res, mode => distilled.json_body<ListIdentityDatabasesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail spacetimedb.api_error(found.id, failure)
@@ -331,6 +345,7 @@ pub fn ping(req: PingRequest) -> ()
     let target: str = "/v1/ping"
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "SpacetimeDB.Ping", method: "SpacetimeDB/Ping", system: "spacetimedb-api", attributes: [("url.template", .Str("/v1/ping"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => spacetimedb.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail spacetimedb.api_error(found.id, failure)
@@ -352,6 +367,7 @@ pub fn publish_database(req: PublishDatabaseRequest) -> PublishDatabaseResponse
     headers.push(("Content-Type", "application/octet-stream"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "SpacetimeDB.PublishDatabase", method: "SpacetimeDB/PublishDatabase", system: "spacetimedb-api", attributes: [("url.template", .Str("/v1/database"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => spacetimedb.api_match(f) }, { res, mode => distilled.json_body<PublishDatabaseResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail spacetimedb.api_error(found.id, failure)
@@ -381,6 +397,7 @@ pub fn replace_database_environment(req: ReplaceDatabaseEnvironmentRequest) -> R
     let content = if data.len() == 0 { http.ClientBody.Json { data: "{}" } } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "SpacetimeDB.ReplaceDatabaseEnvironment", method: "SpacetimeDB/ReplaceDatabaseEnvironment", system: "spacetimedb-api", attributes: [("url.template", .Str("/v1/database/{name_or_identity}/environment")), ("spacetimedb.name_or_identity", .Str(req.name_or_identity.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("name_or_identity", distilled.to_value(req.name_or_identity)), ("expected_module_hash", distilled.told(req.expected_module_hash))], [], [], []) }
     match move distilled.execute(op, to, call, { f => replace_database_environment_match(f) }, { res, mode => distilled.json_body<ReplaceDatabaseEnvironmentResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -404,6 +421,7 @@ pub fn set_database_names(req: SetDatabaseNamesRequest) -> SetDatabaseNamesRespo
     let content = if data.len() == 0 { http.ClientBody.Json { data: "{}" } } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "SpacetimeDB.SetDatabaseNames", method: "SpacetimeDB/SetDatabaseNames", system: "spacetimedb-api", attributes: [("url.template", .Str("/v1/database/{name_or_identity}/names")), ("spacetimedb.name_or_identity", .Str(req.name_or_identity.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("name_or_identity", distilled.to_value(req.name_or_identity))], [], [], []) }
     match move distilled.execute(op, to, call, { f => spacetimedb.api_match(f) }, { res, mode => distilled.json_body<SetDatabaseNamesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail spacetimedb.api_error(found.id, failure)
@@ -429,6 +447,7 @@ pub fn update_database(req: UpdateDatabaseRequest) -> UpdateDatabaseResponse
     headers.push(("Content-Type", "application/octet-stream"))
     let call = distilled.Call { method: http.Method.Put, target, headers, body: content }
     let op = described(distilled.Operation { name: "SpacetimeDB.UpdateDatabase", method: "SpacetimeDB/UpdateDatabase", system: "spacetimedb-api", attributes: [("url.template", .Str("/v1/database/{name_or_identity}")), ("spacetimedb.name_or_identity", .Str(req.name_or_identity.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("name_or_identity", distilled.to_value(req.name_or_identity)), ("clear", distilled.told(req.clear))], [], [], []) }
     match move distilled.execute(op, to, call, { f => spacetimedb.api_match(f) }, { res, mode => distilled.json_body<UpdateDatabaseResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail spacetimedb.api_error(found.id, failure)
@@ -458,6 +477,7 @@ pub fn update_database_environment(req: UpdateDatabaseEnvironmentRequest) -> Upd
     let content = if data.len() == 0 { http.ClientBody.Json { data: "{}" } } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "SpacetimeDB.UpdateDatabaseEnvironment", method: "SpacetimeDB/UpdateDatabaseEnvironment", system: "spacetimedb-api", attributes: [("url.template", .Str("/v1/database/{name_or_identity}/environment")), ("spacetimedb.name_or_identity", .Str(req.name_or_identity.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("name_or_identity", distilled.to_value(req.name_or_identity)), ("expected_module_hash", distilled.told(req.expected_module_hash))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_database_environment_match(f) }, { res, mode => distilled.json_body<UpdateDatabaseEnvironmentResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -485,6 +505,7 @@ pub fn verify_identity(req: VerifyIdentityRequest) -> ()
     target.push("/verify")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "SpacetimeDB.VerifyIdentity", method: "SpacetimeDB/VerifyIdentity", system: "spacetimedb-api", attributes: [("url.template", .Str("/v1/identity/{identity}/verify")), ("spacetimedb.identity", .Str(req.identity.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("identity", distilled.to_value(req.identity))], [], [], []) }
     match move distilled.execute(op, to, call, { f => verify_identity_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

@@ -43,6 +43,7 @@ pub fn create_apiregistration_v1_api_service(req: CreateApiregistrationV1APIServ
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Kubernetes.CreateApiregistrationV1APIService", method: "Apiregistration/CreateApiregistrationV1APIService", system: "kubernetes-api", attributes: [("url.template", .Str("/apis/apiregistration.k8s.io/v1/apiservices"))] })
+    if distilled.Telemetry.verbose() { op.tell([("pretty", distilled.told(req.pretty)), ("dryRun", distilled.told(req.dry_run)), ("fieldManager", distilled.told(req.field_manager)), ("fieldValidation", distilled.told(req.field_validation))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_apiregistration_v1_api_service_match(f) }, { res, mode => distilled.json_body<IoK8sKubeAggregatorPkgApisApiregistrationV1APIService>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -94,6 +95,7 @@ pub fn delete_apiregistration_v1_api_service(req: DeleteApiregistrationV1APIServ
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Delete, target, body: content }
     let op = described(distilled.Operation { name: "Kubernetes.DeleteApiregistrationV1APIService", method: "Apiregistration/DeleteApiregistrationV1APIService", system: "kubernetes-api", attributes: [("url.template", .Str("/apis/apiregistration.k8s.io/v1/apiservices/{name}")), ("kubernetes.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("name", distilled.to_value(req.name)), ("pretty", distilled.told(req.pretty)), ("dryRun", distilled.told(req.dry_run)), ("gracePeriodSeconds", distilled.told(req.grace_period_seconds)), ("ignoreStoreReadErrorWithClusterBreakingPotential", distilled.told(req.ignore_store_read_error_with_cluster_breaking_potential)), ("orphanDependents", distilled.told(req.orphan_dependents)), ("propagationPolicy", distilled.told(req.propagation_policy))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_apiregistration_v1_api_service_match(f) }, { res, mode => distilled.json_body<IoK8sApimachineryPkgApisMetaV1Status>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -165,6 +167,7 @@ pub fn delete_apiregistration_v1_collection_api_service(req: DeleteApiregistrati
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Delete, target, body: content }
     let op = described(distilled.Operation { name: "Kubernetes.DeleteApiregistrationV1CollectionAPIService", method: "Apiregistration/DeleteApiregistrationV1CollectionAPIService", system: "kubernetes-api", attributes: [("url.template", .Str("/apis/apiregistration.k8s.io/v1/apiservices"))] })
+    if distilled.Telemetry.verbose() { op.tell([("pretty", distilled.told(req.pretty)), ("continue", distilled.told(req.r#continue)), ("dryRun", distilled.told(req.dry_run)), ("fieldSelector", distilled.told(req.field_selector)), ("gracePeriodSeconds", distilled.told(req.grace_period_seconds)), ("ignoreStoreReadErrorWithClusterBreakingPotential", distilled.told(req.ignore_store_read_error_with_cluster_breaking_potential)), ("labelSelector", distilled.told(req.label_selector)), ("limit", distilled.told(req.limit)), ("orphanDependents", distilled.told(req.orphan_dependents)), ("propagationPolicy", distilled.told(req.propagation_policy)), ("resourceVersion", distilled.told(req.resource_version)), ("resourceVersionMatch", distilled.told(req.resource_version_match)), ("sendInitialEvents", distilled.told(req.send_initial_events)), ("shardSelector", distilled.told(req.shard_selector)), ("timeoutSeconds", distilled.told(req.timeout_seconds))], [], [], []) }
     match move distilled.execute(op, to, call, { f => kubernetes.api_match(f) }, { res, mode => distilled.json_body<IoK8sApimachineryPkgApisMetaV1Status>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail kubernetes.api_error(found.id, failure)
@@ -179,6 +182,7 @@ pub fn get_apiregistration_api_group(req: GetApiregistrationAPIGroupRequest) -> 
     let target: str = "/apis/apiregistration.k8s.io/"
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Kubernetes.GetApiregistrationAPIGroup", method: "Apiregistration/GetApiregistrationAPIGroup", system: "kubernetes-api", attributes: [("url.template", .Str("/apis/apiregistration.k8s.io/"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => kubernetes.api_match(f) }, { res, mode => distilled.json_body<IoK8sApimachineryPkgApisMetaV1APIGroup>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail kubernetes.api_error(found.id, failure)
@@ -193,6 +197,7 @@ pub fn get_apiregistration_v1_api_resources(req: GetApiregistrationV1APIResource
     let target: str = "/apis/apiregistration.k8s.io/v1/"
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Kubernetes.GetApiregistrationV1APIResources", method: "Apiregistration/GetApiregistrationV1APIResources", system: "kubernetes-api", attributes: [("url.template", .Str("/apis/apiregistration.k8s.io/v1/"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => kubernetes.api_match(f) }, { res, mode => distilled.json_body<IoK8sApimachineryPkgApisMetaV1APIResourceList>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail kubernetes.api_error(found.id, failure)
@@ -243,6 +248,7 @@ pub fn list_apiregistration_v1_api_service(req: ListApiregistrationV1APIServiceR
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Kubernetes.ListApiregistrationV1APIService", method: "Apiregistration/ListApiregistrationV1APIService", system: "kubernetes-api", attributes: [("url.template", .Str("/apis/apiregistration.k8s.io/v1/apiservices"))] })
+    if distilled.Telemetry.verbose() { op.tell([("pretty", distilled.told(req.pretty)), ("allowWatchBookmarks", distilled.told(req.allow_watch_bookmarks)), ("continue", distilled.told(req.r#continue)), ("fieldSelector", distilled.told(req.field_selector)), ("labelSelector", distilled.told(req.label_selector)), ("limit", distilled.told(req.limit)), ("resourceVersion", distilled.told(req.resource_version)), ("resourceVersionMatch", distilled.told(req.resource_version_match)), ("sendInitialEvents", distilled.told(req.send_initial_events)), ("shardSelector", distilled.told(req.shard_selector)), ("timeoutSeconds", distilled.told(req.timeout_seconds)), ("watch", distilled.told(req.watch))], [], [], []) }
     match move distilled.execute(op, to, call, { f => kubernetes.api_match(f) }, { res, mode => distilled.json_body<IoK8sKubeAggregatorPkgApisApiregistrationV1APIServiceList>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail kubernetes.api_error(found.id, failure)
@@ -295,6 +301,7 @@ pub fn patch_apiregistration_v1_api_service(req: PatchApiregistrationV1APIServic
     headers.push(("Content-Type", req.content_type.to_str()))
     let call = distilled.Call { method: http.Method.Patch, target, headers, body: content }
     let op = described(distilled.Operation { name: "Kubernetes.PatchApiregistrationV1APIService", method: "Apiregistration/PatchApiregistrationV1APIService", system: "kubernetes-api", attributes: [("url.template", .Str("/apis/apiregistration.k8s.io/v1/apiservices/{name}")), ("kubernetes.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("name", distilled.to_value(req.name)), ("pretty", distilled.told(req.pretty)), ("dryRun", distilled.told(req.dry_run)), ("fieldManager", distilled.told(req.field_manager)), ("fieldValidation", distilled.told(req.field_validation)), ("force", distilled.told(req.force)), ("Content-Type", distilled.to_value(req.content_type))], [], [], []) }
     match move distilled.execute(op, to, call, { f => patch_apiregistration_v1_api_service_match(f) }, { res, mode => distilled.json_body<IoK8sKubeAggregatorPkgApisApiregistrationV1APIService>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -353,6 +360,7 @@ pub fn patch_apiregistration_v1_api_service_status(req: PatchApiregistrationV1AP
     headers.push(("Content-Type", req.content_type.to_str()))
     let call = distilled.Call { method: http.Method.Patch, target, headers, body: content }
     let op = described(distilled.Operation { name: "Kubernetes.PatchApiregistrationV1APIServiceStatus", method: "Apiregistration/PatchApiregistrationV1APIServiceStatus", system: "kubernetes-api", attributes: [("url.template", .Str("/apis/apiregistration.k8s.io/v1/apiservices/{name}/status")), ("kubernetes.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("name", distilled.to_value(req.name)), ("pretty", distilled.told(req.pretty)), ("dryRun", distilled.told(req.dry_run)), ("fieldManager", distilled.told(req.field_manager)), ("fieldValidation", distilled.told(req.field_validation)), ("force", distilled.told(req.force)), ("Content-Type", distilled.to_value(req.content_type))], [], [], []) }
     match move distilled.execute(op, to, call, { f => patch_apiregistration_v1_api_service_status_match(f) }, { res, mode => distilled.json_body<IoK8sKubeAggregatorPkgApisApiregistrationV1APIService>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -381,6 +389,7 @@ pub fn read_apiregistration_v1_api_service(req: ReadApiregistrationV1APIServiceR
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Kubernetes.ReadApiregistrationV1APIService", method: "Apiregistration/ReadApiregistrationV1APIService", system: "kubernetes-api", attributes: [("url.template", .Str("/apis/apiregistration.k8s.io/v1/apiservices/{name}")), ("kubernetes.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("name", distilled.to_value(req.name)), ("pretty", distilled.told(req.pretty))], [], [], []) }
     match move distilled.execute(op, to, call, { f => read_apiregistration_v1_api_service_match(f) }, { res, mode => distilled.json_body<IoK8sKubeAggregatorPkgApisApiregistrationV1APIService>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -408,6 +417,7 @@ pub fn read_apiregistration_v1_api_service_status(req: ReadApiregistrationV1APIS
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Kubernetes.ReadApiregistrationV1APIServiceStatus", method: "Apiregistration/ReadApiregistrationV1APIServiceStatus", system: "kubernetes-api", attributes: [("url.template", .Str("/apis/apiregistration.k8s.io/v1/apiservices/{name}/status")), ("kubernetes.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("name", distilled.to_value(req.name)), ("pretty", distilled.told(req.pretty))], [], [], []) }
     match move distilled.execute(op, to, call, { f => read_apiregistration_v1_api_service_status_match(f) }, { res, mode => distilled.json_body<IoK8sKubeAggregatorPkgApisApiregistrationV1APIService>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -455,6 +465,7 @@ pub fn replace_apiregistration_v1_api_service(req: ReplaceApiregistrationV1APISe
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Kubernetes.ReplaceApiregistrationV1APIService", method: "Apiregistration/ReplaceApiregistrationV1APIService", system: "kubernetes-api", attributes: [("url.template", .Str("/apis/apiregistration.k8s.io/v1/apiservices/{name}")), ("kubernetes.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("name", distilled.to_value(req.name)), ("pretty", distilled.told(req.pretty)), ("dryRun", distilled.told(req.dry_run)), ("fieldManager", distilled.told(req.field_manager)), ("fieldValidation", distilled.told(req.field_validation))], [], [], []) }
     match move distilled.execute(op, to, call, { f => replace_apiregistration_v1_api_service_match(f) }, { res, mode => distilled.json_body<IoK8sKubeAggregatorPkgApisApiregistrationV1APIService>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -505,6 +516,7 @@ pub fn replace_apiregistration_v1_api_service_status(req: ReplaceApiregistration
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Kubernetes.ReplaceApiregistrationV1APIServiceStatus", method: "Apiregistration/ReplaceApiregistrationV1APIServiceStatus", system: "kubernetes-api", attributes: [("url.template", .Str("/apis/apiregistration.k8s.io/v1/apiservices/{name}/status")), ("kubernetes.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("name", distilled.to_value(req.name)), ("pretty", distilled.told(req.pretty)), ("dryRun", distilled.told(req.dry_run)), ("fieldManager", distilled.told(req.field_manager)), ("fieldValidation", distilled.told(req.field_validation))], [], [], []) }
     match move distilled.execute(op, to, call, { f => replace_apiregistration_v1_api_service_status_match(f) }, { res, mode => distilled.json_body<IoK8sKubeAggregatorPkgApisApiregistrationV1APIService>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -562,6 +574,7 @@ pub fn watch_apiregistration_v1_api_service(req: WatchApiregistrationV1APIServic
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Kubernetes.WatchApiregistrationV1APIService", method: "Apiregistration/WatchApiregistrationV1APIService", system: "kubernetes-api", attributes: [("url.template", .Str("/apis/apiregistration.k8s.io/v1/watch/apiservices/{name}")), ("kubernetes.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("name", distilled.to_value(req.name)), ("allowWatchBookmarks", distilled.told(req.allow_watch_bookmarks)), ("continue", distilled.told(req.r#continue)), ("fieldSelector", distilled.told(req.field_selector)), ("labelSelector", distilled.told(req.label_selector)), ("limit", distilled.told(req.limit)), ("pretty", distilled.told(req.pretty)), ("resourceVersion", distilled.told(req.resource_version)), ("resourceVersionMatch", distilled.told(req.resource_version_match)), ("sendInitialEvents", distilled.told(req.send_initial_events)), ("shardSelector", distilled.told(req.shard_selector)), ("timeoutSeconds", distilled.told(req.timeout_seconds)), ("watch", distilled.told(req.watch))], [], [], []) }
     match move distilled.execute(op, to, call, { f => kubernetes.api_match(f) }, { res, mode => distilled.json_body<IoK8sApimachineryPkgApisMetaV1WatchEvent>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail kubernetes.api_error(found.id, failure)
@@ -613,6 +626,7 @@ pub fn watch_apiregistration_v1_api_service_list(req: WatchApiregistrationV1APIS
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Kubernetes.WatchApiregistrationV1APIServiceList", method: "Apiregistration/WatchApiregistrationV1APIServiceList", system: "kubernetes-api", attributes: [("url.template", .Str("/apis/apiregistration.k8s.io/v1/watch/apiservices"))] })
+    if distilled.Telemetry.verbose() { op.tell([("allowWatchBookmarks", distilled.told(req.allow_watch_bookmarks)), ("continue", distilled.told(req.r#continue)), ("fieldSelector", distilled.told(req.field_selector)), ("labelSelector", distilled.told(req.label_selector)), ("limit", distilled.told(req.limit)), ("pretty", distilled.told(req.pretty)), ("resourceVersion", distilled.told(req.resource_version)), ("resourceVersionMatch", distilled.told(req.resource_version_match)), ("sendInitialEvents", distilled.told(req.send_initial_events)), ("shardSelector", distilled.told(req.shard_selector)), ("timeoutSeconds", distilled.told(req.timeout_seconds)), ("watch", distilled.told(req.watch))], [], [], []) }
     match move distilled.execute(op, to, call, { f => kubernetes.api_match(f) }, { res, mode => distilled.json_body<IoK8sApimachineryPkgApisMetaV1WatchEvent>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail kubernetes.api_error(found.id, failure)

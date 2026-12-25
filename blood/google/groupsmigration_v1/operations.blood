@@ -34,6 +34,7 @@ pub fn insert_archive(req: InsertArchiveRequest) -> Groups
         call = distilled.media_call(mut to, call, media_target, distilled.Media { root: "https://groupsmigration.googleapis.com/", resumable: false, data: v.clone(), content_type: req.media_content_type.clone() })?
     }
     let op = described(distilled.Operation { name: "Groupsmigration.InsertArchive", method: "groupsmigration/InsertArchive", system: "gcp-api", attributes: [("gcp.client.service", .Str("groupsmigration")), ("url.template", .Str("groups/v1/groups/{groupId}/archive")), ("gcp.group_id", .Str(req.group_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("groupId", distilled.to_value(req.group_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => insert_archive_match(f) }, { res, mode => distilled.json_body<Groups>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

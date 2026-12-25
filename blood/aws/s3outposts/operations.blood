@@ -49,6 +49,7 @@ pub fn create_endpoint(req: CreateEndpointRequest) -> CreateEndpointResult
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "S3Outposts.CreateEndpoint", method: "S3Outposts/CreateEndpoint", system: "aws-api", attributes: [("url.template", .Str("/S3Outposts/CreateEndpoint"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_endpoint_match(f) }, { res, mode => distilled.json_body<CreateEndpointResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -94,6 +95,7 @@ pub fn delete_endpoint(req: DeleteEndpointRequest) -> ()
     distilled.push_query(mut target, "outpostId", req.outpost_id)
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "S3Outposts.DeleteEndpoint", method: "S3Outposts/DeleteEndpoint", system: "aws-api", attributes: [("url.template", .Str("/S3Outposts/DeleteEndpoint"))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpointId", distilled.to_value(req.endpoint_id)), ("outpostId", distilled.to_value(req.outpost_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_endpoint_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -142,6 +144,7 @@ pub fn list_endpoints(req: ListEndpointsRequest) -> ListEndpointsResult
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "S3Outposts.ListEndpoints", method: "S3Outposts/ListEndpoints", system: "aws-api", attributes: [("url.template", .Str("/S3Outposts/ListEndpoints"))] })
+    if distilled.Telemetry.verbose() { op.tell([("nextToken", distilled.told(req.next_token)), ("maxResults", distilled.told(req.max_results))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_endpoints_match(f) }, { res, mode => distilled.json_body<ListEndpointsResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -218,6 +221,7 @@ pub fn list_outposts_with_s3(req: ListOutpostsWithS3Request) -> ListOutpostsWith
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "S3Outposts.ListOutpostsWithS3", method: "S3Outposts/ListOutpostsWithS3", system: "aws-api", attributes: [("url.template", .Str("/S3Outposts/ListOutpostsWithS3"))] })
+    if distilled.Telemetry.verbose() { op.tell([("nextToken", distilled.told(req.next_token)), ("maxResults", distilled.told(req.max_results))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_outposts_with_s3_match(f) }, { res, mode => distilled.json_body<ListOutpostsWithS3Result>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -299,6 +303,7 @@ pub fn list_shared_endpoints(req: ListSharedEndpointsRequest) -> ListSharedEndpo
     distilled.push_query(mut target, "outpostId", req.outpost_id)
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "S3Outposts.ListSharedEndpoints", method: "S3Outposts/ListSharedEndpoints", system: "aws-api", attributes: [("url.template", .Str("/S3Outposts/ListSharedEndpoints"))] })
+    if distilled.Telemetry.verbose() { op.tell([("nextToken", distilled.told(req.next_token)), ("maxResults", distilled.told(req.max_results)), ("outpostId", distilled.to_value(req.outpost_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_shared_endpoints_match(f) }, { res, mode => distilled.json_body<ListSharedEndpointsResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

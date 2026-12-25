@@ -39,6 +39,7 @@ pub fn cancel_projects_locations_operations(req: CancelProjectsLocationsOperatio
     let content = if data.len() == 0 { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Gkeonprem.CancelProjectsLocationsOperations", method: "gkeonprem/CancelProjectsLocationsOperations", system: "gcp-api", attributes: [("gcp.client.service", .Str("gkeonprem")), ("url.template", .Str("v1/{+name}:cancel")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cancel_projects_locations_operations_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -117,6 +118,7 @@ pub fn create_projects_locations_bare_metal_admin_clusters(req: CreateProjectsLo
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Gkeonprem.CreateProjectsLocationsBareMetalAdminClusters", method: "gkeonprem/CreateProjectsLocationsBareMetalAdminClusters", system: "gcp-api", attributes: [("gcp.client.service", .Str("gkeonprem")), ("url.template", .Str("v1/{+parent}/bareMetalAdminClusters")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("parent", distilled.to_value(req.parent)), ("validateOnly", distilled.told(req.validate_only)), ("allowPreflightFailure", distilled.told(req.allow_preflight_failure)), ("bareMetalAdminClusterId", distilled.told(req.bare_metal_admin_cluster_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_projects_locations_bare_metal_admin_clusters_match(f) }, { res, mode => distilled.json_body<Operation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -199,6 +201,7 @@ pub fn create_projects_locations_bare_metal_clusters(req: CreateProjectsLocation
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Gkeonprem.CreateProjectsLocationsBareMetalClusters", method: "gkeonprem/CreateProjectsLocationsBareMetalClusters", system: "gcp-api", attributes: [("gcp.client.service", .Str("gkeonprem")), ("url.template", .Str("v1/{+parent}/bareMetalClusters")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("allowPreflightFailure", distilled.told(req.allow_preflight_failure)), ("bareMetalClusterId", distilled.told(req.bare_metal_cluster_id)), ("parent", distilled.to_value(req.parent)), ("validateOnly", distilled.told(req.validate_only))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_projects_locations_bare_metal_clusters_match(f) }, { res, mode => distilled.json_body<Operation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -258,6 +261,7 @@ pub fn create_projects_locations_bare_metal_clusters_bare_metal_node_pools(req: 
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Gkeonprem.CreateProjectsLocationsBareMetalClustersBareMetalNodePools", method: "gkeonprem/CreateProjectsLocationsBareMetalClustersBareMetalNodePools", system: "gcp-api", attributes: [("gcp.client.service", .Str("gkeonprem")), ("url.template", .Str("v1/{+parent}/bareMetalNodePools")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("bareMetalNodePoolId", distilled.told(req.bare_metal_node_pool_id)), ("parent", distilled.to_value(req.parent)), ("validateOnly", distilled.told(req.validate_only))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_projects_locations_bare_metal_clusters_bare_metal_node_pools_match(f) }, { res, mode => distilled.json_body<Operation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -339,6 +343,7 @@ pub fn create_projects_locations_vmware_admin_clusters(req: CreateProjectsLocati
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Gkeonprem.CreateProjectsLocationsVmwareAdminClusters", method: "gkeonprem/CreateProjectsLocationsVmwareAdminClusters", system: "gcp-api", attributes: [("gcp.client.service", .Str("gkeonprem")), ("url.template", .Str("v1/{+parent}/vmwareAdminClusters")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("skipValidations", distilled.told(req.skip_validations)), ("allowPreflightFailure", distilled.told(req.allow_preflight_failure)), ("validateOnly", distilled.told(req.validate_only)), ("parent", distilled.to_value(req.parent)), ("vmwareAdminClusterId", distilled.told(req.vmware_admin_cluster_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_projects_locations_vmware_admin_clusters_match(f) }, { res, mode => distilled.json_body<Operation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -424,6 +429,7 @@ pub fn create_projects_locations_vmware_clusters(req: CreateProjectsLocationsVmw
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Gkeonprem.CreateProjectsLocationsVmwareClusters", method: "gkeonprem/CreateProjectsLocationsVmwareClusters", system: "gcp-api", attributes: [("gcp.client.service", .Str("gkeonprem")), ("url.template", .Str("v1/{+parent}/vmwareClusters")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("vmwareClusterId", distilled.told(req.vmware_cluster_id)), ("skipValidations", distilled.told(req.skip_validations)), ("allowPreflightFailure", distilled.told(req.allow_preflight_failure)), ("validateOnly", distilled.told(req.validate_only)), ("parent", distilled.to_value(req.parent))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_projects_locations_vmware_clusters_match(f) }, { res, mode => distilled.json_body<Operation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -484,6 +490,7 @@ pub fn create_projects_locations_vmware_clusters_vmware_node_pools(req: CreatePr
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Gkeonprem.CreateProjectsLocationsVmwareClustersVmwareNodePools", method: "gkeonprem/CreateProjectsLocationsVmwareClustersVmwareNodePools", system: "gcp-api", attributes: [("gcp.client.service", .Str("gkeonprem")), ("url.template", .Str("v1/{+parent}/vmwareNodePools")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("validateOnly", distilled.told(req.validate_only)), ("vmwareNodePoolId", distilled.told(req.vmware_node_pool_id)), ("parent", distilled.to_value(req.parent))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_projects_locations_vmware_clusters_vmware_node_pools_match(f) }, { res, mode => distilled.json_body<Operation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -531,6 +538,7 @@ pub fn delete_projects_locations_bare_metal_clusters(req: DeleteProjectsLocation
     }
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Gkeonprem.DeleteProjectsLocationsBareMetalClusters", method: "gkeonprem/DeleteProjectsLocationsBareMetalClusters", system: "gcp-api", attributes: [("gcp.client.service", .Str("gkeonprem")), ("url.template", .Str("v1/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("etag", distilled.told(req.etag)), ("allowMissing", distilled.told(req.allow_missing)), ("name", distilled.to_value(req.name)), ("validateOnly", distilled.told(req.validate_only)), ("ignoreErrors", distilled.told(req.ignore_errors)), ("force", distilled.told(req.force))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_projects_locations_bare_metal_clusters_match(f) }, { res, mode => distilled.json_body<Operation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -575,6 +583,7 @@ pub fn delete_projects_locations_bare_metal_clusters_bare_metal_node_pools(req: 
     }
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Gkeonprem.DeleteProjectsLocationsBareMetalClustersBareMetalNodePools", method: "gkeonprem/DeleteProjectsLocationsBareMetalClustersBareMetalNodePools", system: "gcp-api", attributes: [("gcp.client.service", .Str("gkeonprem")), ("url.template", .Str("v1/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("etag", distilled.told(req.etag)), ("ignoreErrors", distilled.told(req.ignore_errors)), ("name", distilled.to_value(req.name)), ("validateOnly", distilled.told(req.validate_only)), ("allowMissing", distilled.told(req.allow_missing))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_projects_locations_bare_metal_clusters_bare_metal_node_pools_match(f) }, { res, mode => distilled.json_body<Operation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -609,6 +618,7 @@ pub fn delete_projects_locations_operations(req: DeleteProjectsLocationsOperatio
     }
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Gkeonprem.DeleteProjectsLocationsOperations", method: "gkeonprem/DeleteProjectsLocationsOperations", system: "gcp-api", attributes: [("gcp.client.service", .Str("gkeonprem")), ("url.template", .Str("v1/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_projects_locations_operations_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -656,6 +666,7 @@ pub fn delete_projects_locations_vmware_clusters(req: DeleteProjectsLocationsVmw
     }
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Gkeonprem.DeleteProjectsLocationsVmwareClusters", method: "gkeonprem/DeleteProjectsLocationsVmwareClusters", system: "gcp-api", attributes: [("gcp.client.service", .Str("gkeonprem")), ("url.template", .Str("v1/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("etag", distilled.told(req.etag)), ("force", distilled.told(req.force)), ("ignoreErrors", distilled.told(req.ignore_errors)), ("name", distilled.to_value(req.name)), ("allowMissing", distilled.told(req.allow_missing)), ("validateOnly", distilled.told(req.validate_only))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_projects_locations_vmware_clusters_match(f) }, { res, mode => distilled.json_body<Operation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -700,6 +711,7 @@ pub fn delete_projects_locations_vmware_clusters_vmware_node_pools(req: DeletePr
     }
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Gkeonprem.DeleteProjectsLocationsVmwareClustersVmwareNodePools", method: "gkeonprem/DeleteProjectsLocationsVmwareClustersVmwareNodePools", system: "gcp-api", attributes: [("gcp.client.service", .Str("gkeonprem")), ("url.template", .Str("v1/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("allowMissing", distilled.told(req.allow_missing)), ("validateOnly", distilled.told(req.validate_only)), ("ignoreErrors", distilled.told(req.ignore_errors)), ("etag", distilled.told(req.etag)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_projects_locations_vmware_clusters_vmware_node_pools_match(f) }, { res, mode => distilled.json_body<Operation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -743,6 +755,7 @@ pub fn enroll_projects_locations_bare_metal_admin_clusters(req: EnrollProjectsLo
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Gkeonprem.EnrollProjectsLocationsBareMetalAdminClusters", method: "gkeonprem/EnrollProjectsLocationsBareMetalAdminClusters", system: "gcp-api", attributes: [("gcp.client.service", .Str("gkeonprem")), ("url.template", .Str("v1/{+parent}/bareMetalAdminClusters:enroll")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("parent", distilled.to_value(req.parent))], [], [], []) }
     match move distilled.execute(op, to, call, { f => enroll_projects_locations_bare_metal_admin_clusters_match(f) }, { res, mode => distilled.json_body<Operation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -788,6 +801,7 @@ pub fn enroll_projects_locations_bare_metal_clusters(req: EnrollProjectsLocation
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Gkeonprem.EnrollProjectsLocationsBareMetalClusters", method: "gkeonprem/EnrollProjectsLocationsBareMetalClusters", system: "gcp-api", attributes: [("gcp.client.service", .Str("gkeonprem")), ("url.template", .Str("v1/{+parent}/bareMetalClusters:enroll")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("parent", distilled.to_value(req.parent))], [], [], []) }
     match move distilled.execute(op, to, call, { f => enroll_projects_locations_bare_metal_clusters_match(f) }, { res, mode => distilled.json_body<Operation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -830,6 +844,7 @@ pub fn enroll_projects_locations_bare_metal_clusters_bare_metal_node_pools(req: 
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Gkeonprem.EnrollProjectsLocationsBareMetalClustersBareMetalNodePools", method: "gkeonprem/EnrollProjectsLocationsBareMetalClustersBareMetalNodePools", system: "gcp-api", attributes: [("gcp.client.service", .Str("gkeonprem")), ("url.template", .Str("v1/{+parent}/bareMetalNodePools:enroll")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("parent", distilled.to_value(req.parent))], [], [], []) }
     match move distilled.execute(op, to, call, { f => enroll_projects_locations_bare_metal_clusters_bare_metal_node_pools_match(f) }, { res, mode => distilled.json_body<Operation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -873,6 +888,7 @@ pub fn enroll_projects_locations_vmware_admin_clusters(req: EnrollProjectsLocati
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Gkeonprem.EnrollProjectsLocationsVmwareAdminClusters", method: "gkeonprem/EnrollProjectsLocationsVmwareAdminClusters", system: "gcp-api", attributes: [("gcp.client.service", .Str("gkeonprem")), ("url.template", .Str("v1/{+parent}/vmwareAdminClusters:enroll")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("parent", distilled.to_value(req.parent))], [], [], []) }
     match move distilled.execute(op, to, call, { f => enroll_projects_locations_vmware_admin_clusters_match(f) }, { res, mode => distilled.json_body<Operation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -918,6 +934,7 @@ pub fn enroll_projects_locations_vmware_clusters(req: EnrollProjectsLocationsVmw
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Gkeonprem.EnrollProjectsLocationsVmwareClusters", method: "gkeonprem/EnrollProjectsLocationsVmwareClusters", system: "gcp-api", attributes: [("gcp.client.service", .Str("gkeonprem")), ("url.template", .Str("v1/{+parent}/vmwareClusters:enroll")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("parent", distilled.to_value(req.parent))], [], [], []) }
     match move distilled.execute(op, to, call, { f => enroll_projects_locations_vmware_clusters_match(f) }, { res, mode => distilled.json_body<Operation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -957,6 +974,7 @@ pub fn enroll_projects_locations_vmware_clusters_vmware_node_pools(req: EnrollPr
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Gkeonprem.EnrollProjectsLocationsVmwareClustersVmwareNodePools", method: "gkeonprem/EnrollProjectsLocationsVmwareClustersVmwareNodePools", system: "gcp-api", attributes: [("gcp.client.service", .Str("gkeonprem")), ("url.template", .Str("v1/{+parent}/vmwareNodePools:enroll")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("parent", distilled.to_value(req.parent))], [], [], []) }
     match move distilled.execute(op, to, call, { f => enroll_projects_locations_vmware_clusters_vmware_node_pools_match(f) }, { res, mode => distilled.json_body<Operation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -992,6 +1010,7 @@ pub fn get_iam_policy_projects_locations_bare_metal_admin_clusters(req: GetIamPo
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Gkeonprem.GetIamPolicyProjectsLocationsBareMetalAdminClusters", method: "gkeonprem/GetIamPolicyProjectsLocationsBareMetalAdminClusters", system: "gcp-api", attributes: [("gcp.client.service", .Str("gkeonprem")), ("url.template", .Str("v1/{+resource}:getIamPolicy")), ("gcp.resource", .Str(req.resource.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("resource", distilled.to_value(req.resource)), ("options.requestedPolicyVersion", distilled.told(req.options_requested_policy_version))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_iam_policy_projects_locations_bare_metal_admin_clusters_match(f) }, { res, mode => distilled.json_body<Policy>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1025,6 +1044,7 @@ pub fn get_iam_policy_projects_locations_bare_metal_clusters(req: GetIamPolicyPr
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Gkeonprem.GetIamPolicyProjectsLocationsBareMetalClusters", method: "gkeonprem/GetIamPolicyProjectsLocationsBareMetalClusters", system: "gcp-api", attributes: [("gcp.client.service", .Str("gkeonprem")), ("url.template", .Str("v1/{+resource}:getIamPolicy")), ("gcp.resource", .Str(req.resource.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("resource", distilled.to_value(req.resource)), ("options.requestedPolicyVersion", distilled.told(req.options_requested_policy_version))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_iam_policy_projects_locations_bare_metal_clusters_match(f) }, { res, mode => distilled.json_body<Policy>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1058,6 +1078,7 @@ pub fn get_iam_policy_projects_locations_bare_metal_clusters_bare_metal_node_poo
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Gkeonprem.GetIamPolicyProjectsLocationsBareMetalClustersBareMetalNodePools", method: "gkeonprem/GetIamPolicyProjectsLocationsBareMetalClustersBareMetalNodePools", system: "gcp-api", attributes: [("gcp.client.service", .Str("gkeonprem")), ("url.template", .Str("v1/{+resource}:getIamPolicy")), ("gcp.resource", .Str(req.resource.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("options.requestedPolicyVersion", distilled.told(req.options_requested_policy_version)), ("resource", distilled.to_value(req.resource))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_iam_policy_projects_locations_bare_metal_clusters_bare_metal_node_pools_match(f) }, { res, mode => distilled.json_body<Policy>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1091,6 +1112,7 @@ pub fn get_iam_policy_projects_locations_vmware_admin_clusters(req: GetIamPolicy
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Gkeonprem.GetIamPolicyProjectsLocationsVmwareAdminClusters", method: "gkeonprem/GetIamPolicyProjectsLocationsVmwareAdminClusters", system: "gcp-api", attributes: [("gcp.client.service", .Str("gkeonprem")), ("url.template", .Str("v1/{+resource}:getIamPolicy")), ("gcp.resource", .Str(req.resource.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("resource", distilled.to_value(req.resource)), ("options.requestedPolicyVersion", distilled.told(req.options_requested_policy_version))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_iam_policy_projects_locations_vmware_admin_clusters_match(f) }, { res, mode => distilled.json_body<Policy>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1124,6 +1146,7 @@ pub fn get_iam_policy_projects_locations_vmware_clusters(req: GetIamPolicyProjec
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Gkeonprem.GetIamPolicyProjectsLocationsVmwareClusters", method: "gkeonprem/GetIamPolicyProjectsLocationsVmwareClusters", system: "gcp-api", attributes: [("gcp.client.service", .Str("gkeonprem")), ("url.template", .Str("v1/{+resource}:getIamPolicy")), ("gcp.resource", .Str(req.resource.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("options.requestedPolicyVersion", distilled.told(req.options_requested_policy_version)), ("resource", distilled.to_value(req.resource))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_iam_policy_projects_locations_vmware_clusters_match(f) }, { res, mode => distilled.json_body<Policy>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1157,6 +1180,7 @@ pub fn get_iam_policy_projects_locations_vmware_clusters_vmware_node_pools(req: 
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Gkeonprem.GetIamPolicyProjectsLocationsVmwareClustersVmwareNodePools", method: "gkeonprem/GetIamPolicyProjectsLocationsVmwareClustersVmwareNodePools", system: "gcp-api", attributes: [("gcp.client.service", .Str("gkeonprem")), ("url.template", .Str("v1/{+resource}:getIamPolicy")), ("gcp.resource", .Str(req.resource.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("options.requestedPolicyVersion", distilled.told(req.options_requested_policy_version)), ("resource", distilled.to_value(req.resource))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_iam_policy_projects_locations_vmware_clusters_vmware_node_pools_match(f) }, { res, mode => distilled.json_body<Policy>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1185,6 +1209,7 @@ pub fn get_projects_locations(req: GetProjectsLocationsRequest) -> Location
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Gkeonprem.GetProjectsLocations", method: "gkeonprem/GetProjectsLocations", system: "gcp-api", attributes: [("gcp.client.service", .Str("gkeonprem")), ("url.template", .Str("v1/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_projects_locations_match(f) }, { res, mode => distilled.json_body<Location>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1219,6 +1244,7 @@ pub fn get_projects_locations_bare_metal_admin_clusters(req: GetProjectsLocation
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Gkeonprem.GetProjectsLocationsBareMetalAdminClusters", method: "gkeonprem/GetProjectsLocationsBareMetalAdminClusters", system: "gcp-api", attributes: [("gcp.client.service", .Str("gkeonprem")), ("url.template", .Str("v1/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name)), ("allowMissing", distilled.told(req.allow_missing)), ("view", distilled.told(req.r#view))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_projects_locations_bare_metal_admin_clusters_match(f) }, { res, mode => distilled.json_body<BareMetalAdminCluster>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1248,6 +1274,7 @@ pub fn get_projects_locations_bare_metal_admin_clusters_operations(req: GetProje
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Gkeonprem.GetProjectsLocationsBareMetalAdminClustersOperations", method: "gkeonprem/GetProjectsLocationsBareMetalAdminClustersOperations", system: "gcp-api", attributes: [("gcp.client.service", .Str("gkeonprem")), ("url.template", .Str("v1/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_projects_locations_bare_metal_admin_clusters_operations_match(f) }, { res, mode => distilled.json_body<Operation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1282,6 +1309,7 @@ pub fn get_projects_locations_bare_metal_clusters(req: GetProjectsLocationsBareM
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Gkeonprem.GetProjectsLocationsBareMetalClusters", method: "gkeonprem/GetProjectsLocationsBareMetalClusters", system: "gcp-api", attributes: [("gcp.client.service", .Str("gkeonprem")), ("url.template", .Str("v1/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("allowMissing", distilled.told(req.allow_missing)), ("view", distilled.told(req.r#view)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_projects_locations_bare_metal_clusters_match(f) }, { res, mode => distilled.json_body<BareMetalCluster>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1313,6 +1341,7 @@ pub fn get_projects_locations_bare_metal_clusters_bare_metal_node_pools(req: Get
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Gkeonprem.GetProjectsLocationsBareMetalClustersBareMetalNodePools", method: "gkeonprem/GetProjectsLocationsBareMetalClustersBareMetalNodePools", system: "gcp-api", attributes: [("gcp.client.service", .Str("gkeonprem")), ("url.template", .Str("v1/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("view", distilled.told(req.r#view)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_projects_locations_bare_metal_clusters_bare_metal_node_pools_match(f) }, { res, mode => distilled.json_body<BareMetalNodePool>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1342,6 +1371,7 @@ pub fn get_projects_locations_bare_metal_clusters_bare_metal_node_pools_operatio
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Gkeonprem.GetProjectsLocationsBareMetalClustersBareMetalNodePoolsOperations", method: "gkeonprem/GetProjectsLocationsBareMetalClustersBareMetalNodePoolsOperations", system: "gcp-api", attributes: [("gcp.client.service", .Str("gkeonprem")), ("url.template", .Str("v1/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_projects_locations_bare_metal_clusters_bare_metal_node_pools_operations_match(f) }, { res, mode => distilled.json_body<Operation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1371,6 +1401,7 @@ pub fn get_projects_locations_bare_metal_clusters_operations(req: GetProjectsLoc
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Gkeonprem.GetProjectsLocationsBareMetalClustersOperations", method: "gkeonprem/GetProjectsLocationsBareMetalClustersOperations", system: "gcp-api", attributes: [("gcp.client.service", .Str("gkeonprem")), ("url.template", .Str("v1/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_projects_locations_bare_metal_clusters_operations_match(f) }, { res, mode => distilled.json_body<Operation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1400,6 +1431,7 @@ pub fn get_projects_locations_operations(req: GetProjectsLocationsOperationsRequ
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Gkeonprem.GetProjectsLocationsOperations", method: "gkeonprem/GetProjectsLocationsOperations", system: "gcp-api", attributes: [("gcp.client.service", .Str("gkeonprem")), ("url.template", .Str("v1/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_projects_locations_operations_match(f) }, { res, mode => distilled.json_body<Operation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1434,6 +1466,7 @@ pub fn get_projects_locations_vmware_admin_clusters(req: GetProjectsLocationsVmw
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Gkeonprem.GetProjectsLocationsVmwareAdminClusters", method: "gkeonprem/GetProjectsLocationsVmwareAdminClusters", system: "gcp-api", attributes: [("gcp.client.service", .Str("gkeonprem")), ("url.template", .Str("v1/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("allowMissing", distilled.told(req.allow_missing)), ("view", distilled.told(req.r#view)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_projects_locations_vmware_admin_clusters_match(f) }, { res, mode => distilled.json_body<VmwareAdminCluster>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1463,6 +1496,7 @@ pub fn get_projects_locations_vmware_admin_clusters_operations(req: GetProjectsL
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Gkeonprem.GetProjectsLocationsVmwareAdminClustersOperations", method: "gkeonprem/GetProjectsLocationsVmwareAdminClustersOperations", system: "gcp-api", attributes: [("gcp.client.service", .Str("gkeonprem")), ("url.template", .Str("v1/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_projects_locations_vmware_admin_clusters_operations_match(f) }, { res, mode => distilled.json_body<Operation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1497,6 +1531,7 @@ pub fn get_projects_locations_vmware_clusters(req: GetProjectsLocationsVmwareClu
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Gkeonprem.GetProjectsLocationsVmwareClusters", method: "gkeonprem/GetProjectsLocationsVmwareClusters", system: "gcp-api", attributes: [("gcp.client.service", .Str("gkeonprem")), ("url.template", .Str("v1/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("allowMissing", distilled.told(req.allow_missing)), ("view", distilled.told(req.r#view)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_projects_locations_vmware_clusters_match(f) }, { res, mode => distilled.json_body<VmwareCluster>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1526,6 +1561,7 @@ pub fn get_projects_locations_vmware_clusters_operations(req: GetProjectsLocatio
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Gkeonprem.GetProjectsLocationsVmwareClustersOperations", method: "gkeonprem/GetProjectsLocationsVmwareClustersOperations", system: "gcp-api", attributes: [("gcp.client.service", .Str("gkeonprem")), ("url.template", .Str("v1/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_projects_locations_vmware_clusters_operations_match(f) }, { res, mode => distilled.json_body<Operation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1557,6 +1593,7 @@ pub fn get_projects_locations_vmware_clusters_vmware_node_pools(req: GetProjects
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Gkeonprem.GetProjectsLocationsVmwareClustersVmwareNodePools", method: "gkeonprem/GetProjectsLocationsVmwareClustersVmwareNodePools", system: "gcp-api", attributes: [("gcp.client.service", .Str("gkeonprem")), ("url.template", .Str("v1/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name)), ("view", distilled.told(req.r#view))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_projects_locations_vmware_clusters_vmware_node_pools_match(f) }, { res, mode => distilled.json_body<VmwareNodePool>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1586,6 +1623,7 @@ pub fn get_projects_locations_vmware_clusters_vmware_node_pools_operations(req: 
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Gkeonprem.GetProjectsLocationsVmwareClustersVmwareNodePoolsOperations", method: "gkeonprem/GetProjectsLocationsVmwareClustersVmwareNodePoolsOperations", system: "gcp-api", attributes: [("gcp.client.service", .Str("gkeonprem")), ("url.template", .Str("v1/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_projects_locations_vmware_clusters_vmware_node_pools_operations_match(f) }, { res, mode => distilled.json_body<Operation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1635,6 +1673,7 @@ pub fn list_projects_locations(req: ListProjectsLocationsRequest) -> ListLocatio
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Gkeonprem.ListProjectsLocations", method: "gkeonprem/ListProjectsLocations", system: "gcp-api", attributes: [("gcp.client.service", .Str("gkeonprem")), ("url.template", .Str("v1/{+name}/locations")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("filter", distilled.told(req.filter)), ("pageSize", distilled.told(req.page_size)), ("name", distilled.to_value(req.name)), ("extraLocationTypes", distilled.told(req.extra_location_types)), ("pageToken", distilled.told(req.page_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_projects_locations_match(f) }, { res, mode => distilled.json_body<ListLocationsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1692,6 +1731,7 @@ pub fn list_projects_locations_bare_metal_admin_clusters(req: ListProjectsLocati
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Gkeonprem.ListProjectsLocationsBareMetalAdminClusters", method: "gkeonprem/ListProjectsLocationsBareMetalAdminClusters", system: "gcp-api", attributes: [("gcp.client.service", .Str("gkeonprem")), ("url.template", .Str("v1/{+parent}/bareMetalAdminClusters")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("allowMissing", distilled.told(req.allow_missing)), ("view", distilled.told(req.r#view)), ("parent", distilled.to_value(req.parent)), ("pageToken", distilled.told(req.page_token)), ("pageSize", distilled.told(req.page_size))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_projects_locations_bare_metal_admin_clusters_match(f) }, { res, mode => distilled.json_body<ListBareMetalAdminClustersResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1750,6 +1790,7 @@ pub fn list_projects_locations_bare_metal_admin_clusters_operations(req: ListPro
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Gkeonprem.ListProjectsLocationsBareMetalAdminClustersOperations", method: "gkeonprem/ListProjectsLocationsBareMetalAdminClustersOperations", system: "gcp-api", attributes: [("gcp.client.service", .Str("gkeonprem")), ("url.template", .Str("v1/{+name}/operations")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("pageSize", distilled.told(req.page_size)), ("returnPartialSuccess", distilled.told(req.return_partial_success)), ("pageToken", distilled.told(req.page_token)), ("name", distilled.to_value(req.name)), ("filter", distilled.told(req.filter))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_projects_locations_bare_metal_admin_clusters_operations_match(f) }, { res, mode => distilled.json_body<ListOperationsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1810,6 +1851,7 @@ pub fn list_projects_locations_bare_metal_clusters(req: ListProjectsLocationsBar
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Gkeonprem.ListProjectsLocationsBareMetalClusters", method: "gkeonprem/ListProjectsLocationsBareMetalClusters", system: "gcp-api", attributes: [("gcp.client.service", .Str("gkeonprem")), ("url.template", .Str("v1/{+parent}/bareMetalClusters")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("pageSize", distilled.told(req.page_size)), ("filter", distilled.told(req.filter)), ("pageToken", distilled.told(req.page_token)), ("view", distilled.told(req.r#view)), ("parent", distilled.to_value(req.parent)), ("allowMissing", distilled.told(req.allow_missing))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_projects_locations_bare_metal_clusters_match(f) }, { res, mode => distilled.json_body<ListBareMetalClustersResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1864,6 +1906,7 @@ pub fn list_projects_locations_bare_metal_clusters_bare_metal_node_pools(req: Li
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Gkeonprem.ListProjectsLocationsBareMetalClustersBareMetalNodePools", method: "gkeonprem/ListProjectsLocationsBareMetalClustersBareMetalNodePools", system: "gcp-api", attributes: [("gcp.client.service", .Str("gkeonprem")), ("url.template", .Str("v1/{+parent}/bareMetalNodePools")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("pageToken", distilled.told(req.page_token)), ("parent", distilled.to_value(req.parent)), ("view", distilled.told(req.r#view)), ("pageSize", distilled.told(req.page_size))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_projects_locations_bare_metal_clusters_bare_metal_node_pools_match(f) }, { res, mode => distilled.json_body<ListBareMetalNodePoolsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1922,6 +1965,7 @@ pub fn list_projects_locations_bare_metal_clusters_bare_metal_node_pools_operati
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Gkeonprem.ListProjectsLocationsBareMetalClustersBareMetalNodePoolsOperations", method: "gkeonprem/ListProjectsLocationsBareMetalClustersBareMetalNodePoolsOperations", system: "gcp-api", attributes: [("gcp.client.service", .Str("gkeonprem")), ("url.template", .Str("v1/{+name}/operations")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name)), ("pageSize", distilled.told(req.page_size)), ("returnPartialSuccess", distilled.told(req.return_partial_success)), ("filter", distilled.told(req.filter)), ("pageToken", distilled.told(req.page_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_projects_locations_bare_metal_clusters_bare_metal_node_pools_operations_match(f) }, { res, mode => distilled.json_body<ListOperationsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1980,6 +2024,7 @@ pub fn list_projects_locations_bare_metal_clusters_operations(req: ListProjectsL
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Gkeonprem.ListProjectsLocationsBareMetalClustersOperations", method: "gkeonprem/ListProjectsLocationsBareMetalClustersOperations", system: "gcp-api", attributes: [("gcp.client.service", .Str("gkeonprem")), ("url.template", .Str("v1/{+name}/operations")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("pageToken", distilled.told(req.page_token)), ("name", distilled.to_value(req.name)), ("filter", distilled.told(req.filter)), ("returnPartialSuccess", distilled.told(req.return_partial_success)), ("pageSize", distilled.told(req.page_size))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_projects_locations_bare_metal_clusters_operations_match(f) }, { res, mode => distilled.json_body<ListOperationsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2038,6 +2083,7 @@ pub fn list_projects_locations_operations(req: ListProjectsLocationsOperationsRe
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Gkeonprem.ListProjectsLocationsOperations", method: "gkeonprem/ListProjectsLocationsOperations", system: "gcp-api", attributes: [("gcp.client.service", .Str("gkeonprem")), ("url.template", .Str("v1/{+name}/operations")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("filter", distilled.told(req.filter)), ("name", distilled.to_value(req.name)), ("returnPartialSuccess", distilled.told(req.return_partial_success)), ("pageToken", distilled.told(req.page_token)), ("pageSize", distilled.told(req.page_size))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_projects_locations_operations_match(f) }, { res, mode => distilled.json_body<ListOperationsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2095,6 +2141,7 @@ pub fn list_projects_locations_vmware_admin_clusters(req: ListProjectsLocationsV
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Gkeonprem.ListProjectsLocationsVmwareAdminClusters", method: "gkeonprem/ListProjectsLocationsVmwareAdminClusters", system: "gcp-api", attributes: [("gcp.client.service", .Str("gkeonprem")), ("url.template", .Str("v1/{+parent}/vmwareAdminClusters")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("parent", distilled.to_value(req.parent)), ("pageSize", distilled.told(req.page_size)), ("pageToken", distilled.told(req.page_token)), ("allowMissing", distilled.told(req.allow_missing)), ("view", distilled.told(req.r#view))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_projects_locations_vmware_admin_clusters_match(f) }, { res, mode => distilled.json_body<ListVmwareAdminClustersResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2153,6 +2200,7 @@ pub fn list_projects_locations_vmware_admin_clusters_operations(req: ListProject
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Gkeonprem.ListProjectsLocationsVmwareAdminClustersOperations", method: "gkeonprem/ListProjectsLocationsVmwareAdminClustersOperations", system: "gcp-api", attributes: [("gcp.client.service", .Str("gkeonprem")), ("url.template", .Str("v1/{+name}/operations")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("filter", distilled.told(req.filter)), ("returnPartialSuccess", distilled.told(req.return_partial_success)), ("pageToken", distilled.told(req.page_token)), ("pageSize", distilled.told(req.page_size)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_projects_locations_vmware_admin_clusters_operations_match(f) }, { res, mode => distilled.json_body<ListOperationsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2213,6 +2261,7 @@ pub fn list_projects_locations_vmware_clusters(req: ListProjectsLocationsVmwareC
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Gkeonprem.ListProjectsLocationsVmwareClusters", method: "gkeonprem/ListProjectsLocationsVmwareClusters", system: "gcp-api", attributes: [("gcp.client.service", .Str("gkeonprem")), ("url.template", .Str("v1/{+parent}/vmwareClusters")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("pageSize", distilled.told(req.page_size)), ("filter", distilled.told(req.filter)), ("allowMissing", distilled.told(req.allow_missing)), ("view", distilled.told(req.r#view)), ("pageToken", distilled.told(req.page_token)), ("parent", distilled.to_value(req.parent))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_projects_locations_vmware_clusters_match(f) }, { res, mode => distilled.json_body<ListVmwareClustersResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2271,6 +2320,7 @@ pub fn list_projects_locations_vmware_clusters_operations(req: ListProjectsLocat
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Gkeonprem.ListProjectsLocationsVmwareClustersOperations", method: "gkeonprem/ListProjectsLocationsVmwareClustersOperations", system: "gcp-api", attributes: [("gcp.client.service", .Str("gkeonprem")), ("url.template", .Str("v1/{+name}/operations")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("pageToken", distilled.told(req.page_token)), ("name", distilled.to_value(req.name)), ("filter", distilled.told(req.filter)), ("pageSize", distilled.told(req.page_size)), ("returnPartialSuccess", distilled.told(req.return_partial_success))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_projects_locations_vmware_clusters_operations_match(f) }, { res, mode => distilled.json_body<ListOperationsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2325,6 +2375,7 @@ pub fn list_projects_locations_vmware_clusters_vmware_node_pools(req: ListProjec
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Gkeonprem.ListProjectsLocationsVmwareClustersVmwareNodePools", method: "gkeonprem/ListProjectsLocationsVmwareClustersVmwareNodePools", system: "gcp-api", attributes: [("gcp.client.service", .Str("gkeonprem")), ("url.template", .Str("v1/{+parent}/vmwareNodePools")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("pageSize", distilled.told(req.page_size)), ("pageToken", distilled.told(req.page_token)), ("parent", distilled.to_value(req.parent)), ("view", distilled.told(req.r#view))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_projects_locations_vmware_clusters_vmware_node_pools_match(f) }, { res, mode => distilled.json_body<ListVmwareNodePoolsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2383,6 +2434,7 @@ pub fn list_projects_locations_vmware_clusters_vmware_node_pools_operations(req:
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Gkeonprem.ListProjectsLocationsVmwareClustersVmwareNodePoolsOperations", method: "gkeonprem/ListProjectsLocationsVmwareClustersVmwareNodePoolsOperations", system: "gcp-api", attributes: [("gcp.client.service", .Str("gkeonprem")), ("url.template", .Str("v1/{+name}/operations")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("pageSize", distilled.told(req.page_size)), ("filter", distilled.told(req.filter)), ("returnPartialSuccess", distilled.told(req.return_partial_success)), ("pageToken", distilled.told(req.page_token)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_projects_locations_vmware_clusters_vmware_node_pools_operations_match(f) }, { res, mode => distilled.json_body<ListOperationsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2468,6 +2520,7 @@ pub fn patch_projects_locations_bare_metal_admin_clusters(req: PatchProjectsLoca
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Gkeonprem.PatchProjectsLocationsBareMetalAdminClusters", method: "gkeonprem/PatchProjectsLocationsBareMetalAdminClusters", system: "gcp-api", attributes: [("gcp.client.service", .Str("gkeonprem")), ("url.template", .Str("v1/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name)), ("updateMask", distilled.told(req.update_mask)), ("validateOnly", distilled.told(req.validate_only))], [], [], []) }
     match move distilled.execute(op, to, call, { f => patch_projects_locations_bare_metal_admin_clusters_match(f) }, { res, mode => distilled.json_body<Operation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2546,6 +2599,7 @@ pub fn patch_projects_locations_bare_metal_clusters(req: PatchProjectsLocationsB
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Gkeonprem.PatchProjectsLocationsBareMetalClusters", method: "gkeonprem/PatchProjectsLocationsBareMetalClusters", system: "gcp-api", attributes: [("gcp.client.service", .Str("gkeonprem")), ("url.template", .Str("v1/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("updateMask", distilled.told(req.update_mask)), ("name", distilled.to_value(req.name)), ("allowMissing", distilled.told(req.allow_missing)), ("validateOnly", distilled.told(req.validate_only))], [], [], []) }
     match move distilled.execute(op, to, call, { f => patch_projects_locations_bare_metal_clusters_match(f) }, { res, mode => distilled.json_body<Operation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2605,6 +2659,7 @@ pub fn patch_projects_locations_bare_metal_clusters_bare_metal_node_pools(req: P
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Gkeonprem.PatchProjectsLocationsBareMetalClustersBareMetalNodePools", method: "gkeonprem/PatchProjectsLocationsBareMetalClustersBareMetalNodePools", system: "gcp-api", attributes: [("gcp.client.service", .Str("gkeonprem")), ("url.template", .Str("v1/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("validateOnly", distilled.told(req.validate_only)), ("allowMissing", distilled.told(req.allow_missing)), ("name", distilled.to_value(req.name)), ("updateMask", distilled.told(req.update_mask))], [], [], []) }
     match move distilled.execute(op, to, call, { f => patch_projects_locations_bare_metal_clusters_bare_metal_node_pools_match(f) }, { res, mode => distilled.json_body<Operation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2680,6 +2735,7 @@ pub fn patch_projects_locations_vmware_admin_clusters(req: PatchProjectsLocation
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Gkeonprem.PatchProjectsLocationsVmwareAdminClusters", method: "gkeonprem/PatchProjectsLocationsVmwareAdminClusters", system: "gcp-api", attributes: [("gcp.client.service", .Str("gkeonprem")), ("url.template", .Str("v1/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("updateMask", distilled.told(req.update_mask)), ("name", distilled.to_value(req.name)), ("skipValidations", distilled.told(req.skip_validations)), ("validateOnly", distilled.told(req.validate_only))], [], [], []) }
     match move distilled.execute(op, to, call, { f => patch_projects_locations_vmware_admin_clusters_match(f) }, { res, mode => distilled.json_body<Operation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2758,6 +2814,7 @@ pub fn patch_projects_locations_vmware_clusters(req: PatchProjectsLocationsVmwar
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Gkeonprem.PatchProjectsLocationsVmwareClusters", method: "gkeonprem/PatchProjectsLocationsVmwareClusters", system: "gcp-api", attributes: [("gcp.client.service", .Str("gkeonprem")), ("url.template", .Str("v1/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("skipValidations", distilled.told(req.skip_validations)), ("updateMask", distilled.told(req.update_mask)), ("name", distilled.to_value(req.name)), ("validateOnly", distilled.told(req.validate_only))], [], [], []) }
     match move distilled.execute(op, to, call, { f => patch_projects_locations_vmware_clusters_match(f) }, { res, mode => distilled.json_body<Operation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2815,6 +2872,7 @@ pub fn patch_projects_locations_vmware_clusters_vmware_node_pools(req: PatchProj
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Gkeonprem.PatchProjectsLocationsVmwareClustersVmwareNodePools", method: "gkeonprem/PatchProjectsLocationsVmwareClustersVmwareNodePools", system: "gcp-api", attributes: [("gcp.client.service", .Str("gkeonprem")), ("url.template", .Str("v1/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("validateOnly", distilled.told(req.validate_only)), ("updateMask", distilled.told(req.update_mask)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => patch_projects_locations_vmware_clusters_vmware_node_pools_match(f) }, { res, mode => distilled.json_body<Operation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2851,6 +2909,7 @@ pub fn query_version_config_projects_locations_bare_metal_admin_clusters(req: Qu
     }
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Gkeonprem.QueryVersionConfigProjectsLocationsBareMetalAdminClusters", method: "gkeonprem/QueryVersionConfigProjectsLocationsBareMetalAdminClusters", system: "gcp-api", attributes: [("gcp.client.service", .Str("gkeonprem")), ("url.template", .Str("v1/{+parent}/bareMetalAdminClusters:queryVersionConfig")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("parent", distilled.to_value(req.parent)), ("upgradeConfig.clusterName", distilled.told(req.upgrade_config_cluster_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => query_version_config_projects_locations_bare_metal_admin_clusters_match(f) }, { res, mode => distilled.json_body<QueryBareMetalAdminVersionConfigResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2893,6 +2952,7 @@ pub fn query_version_config_projects_locations_bare_metal_clusters(req: QueryVer
     }
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Gkeonprem.QueryVersionConfigProjectsLocationsBareMetalClusters", method: "gkeonprem/QueryVersionConfigProjectsLocationsBareMetalClusters", system: "gcp-api", attributes: [("gcp.client.service", .Str("gkeonprem")), ("url.template", .Str("v1/{+parent}/bareMetalClusters:queryVersionConfig")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("upgradeConfig.clusterName", distilled.told(req.upgrade_config_cluster_name)), ("createConfig.adminClusterMembership", distilled.told(req.create_config_admin_cluster_membership)), ("createConfig.adminClusterName", distilled.told(req.create_config_admin_cluster_name)), ("parent", distilled.to_value(req.parent))], [], [], []) }
     match move distilled.execute(op, to, call, { f => query_version_config_projects_locations_bare_metal_clusters_match(f) }, { res, mode => distilled.json_body<QueryBareMetalVersionConfigResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2935,6 +2995,7 @@ pub fn query_version_config_projects_locations_vmware_clusters(req: QueryVersion
     }
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Gkeonprem.QueryVersionConfigProjectsLocationsVmwareClusters", method: "gkeonprem/QueryVersionConfigProjectsLocationsVmwareClusters", system: "gcp-api", attributes: [("gcp.client.service", .Str("gkeonprem")), ("url.template", .Str("v1/{+parent}/vmwareClusters:queryVersionConfig")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("createConfig.adminClusterName", distilled.told(req.create_config_admin_cluster_name)), ("parent", distilled.to_value(req.parent)), ("upgradeConfig.clusterName", distilled.told(req.upgrade_config_cluster_name)), ("createConfig.adminClusterMembership", distilled.told(req.create_config_admin_cluster_membership))], [], [], []) }
     match move distilled.execute(op, to, call, { f => query_version_config_projects_locations_vmware_clusters_match(f) }, { res, mode => distilled.json_body<QueryVmwareVersionConfigResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2975,6 +3036,7 @@ pub fn set_iam_policy_projects_locations_bare_metal_admin_clusters(req: SetIamPo
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Gkeonprem.SetIamPolicyProjectsLocationsBareMetalAdminClusters", method: "gkeonprem/SetIamPolicyProjectsLocationsBareMetalAdminClusters", system: "gcp-api", attributes: [("gcp.client.service", .Str("gkeonprem")), ("url.template", .Str("v1/{+resource}:setIamPolicy")), ("gcp.resource", .Str(req.resource.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("resource", distilled.to_value(req.resource))], [], [], []) }
     match move distilled.execute(op, to, call, { f => set_iam_policy_projects_locations_bare_metal_admin_clusters_match(f) }, { res, mode => distilled.json_body<Policy>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3015,6 +3077,7 @@ pub fn set_iam_policy_projects_locations_bare_metal_clusters(req: SetIamPolicyPr
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Gkeonprem.SetIamPolicyProjectsLocationsBareMetalClusters", method: "gkeonprem/SetIamPolicyProjectsLocationsBareMetalClusters", system: "gcp-api", attributes: [("gcp.client.service", .Str("gkeonprem")), ("url.template", .Str("v1/{+resource}:setIamPolicy")), ("gcp.resource", .Str(req.resource.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("resource", distilled.to_value(req.resource))], [], [], []) }
     match move distilled.execute(op, to, call, { f => set_iam_policy_projects_locations_bare_metal_clusters_match(f) }, { res, mode => distilled.json_body<Policy>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3055,6 +3118,7 @@ pub fn set_iam_policy_projects_locations_bare_metal_clusters_bare_metal_node_poo
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Gkeonprem.SetIamPolicyProjectsLocationsBareMetalClustersBareMetalNodePools", method: "gkeonprem/SetIamPolicyProjectsLocationsBareMetalClustersBareMetalNodePools", system: "gcp-api", attributes: [("gcp.client.service", .Str("gkeonprem")), ("url.template", .Str("v1/{+resource}:setIamPolicy")), ("gcp.resource", .Str(req.resource.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("resource", distilled.to_value(req.resource))], [], [], []) }
     match move distilled.execute(op, to, call, { f => set_iam_policy_projects_locations_bare_metal_clusters_bare_metal_node_pools_match(f) }, { res, mode => distilled.json_body<Policy>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3095,6 +3159,7 @@ pub fn set_iam_policy_projects_locations_vmware_admin_clusters(req: SetIamPolicy
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Gkeonprem.SetIamPolicyProjectsLocationsVmwareAdminClusters", method: "gkeonprem/SetIamPolicyProjectsLocationsVmwareAdminClusters", system: "gcp-api", attributes: [("gcp.client.service", .Str("gkeonprem")), ("url.template", .Str("v1/{+resource}:setIamPolicy")), ("gcp.resource", .Str(req.resource.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("resource", distilled.to_value(req.resource))], [], [], []) }
     match move distilled.execute(op, to, call, { f => set_iam_policy_projects_locations_vmware_admin_clusters_match(f) }, { res, mode => distilled.json_body<Policy>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3135,6 +3200,7 @@ pub fn set_iam_policy_projects_locations_vmware_clusters(req: SetIamPolicyProjec
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Gkeonprem.SetIamPolicyProjectsLocationsVmwareClusters", method: "gkeonprem/SetIamPolicyProjectsLocationsVmwareClusters", system: "gcp-api", attributes: [("gcp.client.service", .Str("gkeonprem")), ("url.template", .Str("v1/{+resource}:setIamPolicy")), ("gcp.resource", .Str(req.resource.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("resource", distilled.to_value(req.resource))], [], [], []) }
     match move distilled.execute(op, to, call, { f => set_iam_policy_projects_locations_vmware_clusters_match(f) }, { res, mode => distilled.json_body<Policy>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3175,6 +3241,7 @@ pub fn set_iam_policy_projects_locations_vmware_clusters_vmware_node_pools(req: 
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Gkeonprem.SetIamPolicyProjectsLocationsVmwareClustersVmwareNodePools", method: "gkeonprem/SetIamPolicyProjectsLocationsVmwareClustersVmwareNodePools", system: "gcp-api", attributes: [("gcp.client.service", .Str("gkeonprem")), ("url.template", .Str("v1/{+resource}:setIamPolicy")), ("gcp.resource", .Str(req.resource.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("resource", distilled.to_value(req.resource))], [], [], []) }
     match move distilled.execute(op, to, call, { f => set_iam_policy_projects_locations_vmware_clusters_vmware_node_pools_match(f) }, { res, mode => distilled.json_body<Policy>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3217,6 +3284,7 @@ pub fn test_iam_permissions_projects_locations_bare_metal_admin_clusters(req: Te
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Gkeonprem.TestIamPermissionsProjectsLocationsBareMetalAdminClusters", method: "gkeonprem/TestIamPermissionsProjectsLocationsBareMetalAdminClusters", system: "gcp-api", attributes: [("gcp.client.service", .Str("gkeonprem")), ("url.template", .Str("v1/{+resource}:testIamPermissions")), ("gcp.resource", .Str(req.resource.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("resource", distilled.to_value(req.resource))], [], [], []) }
     match move distilled.execute(op, to, call, { f => test_iam_permissions_projects_locations_bare_metal_admin_clusters_match(f) }, { res, mode => distilled.json_body<TestIamPermissionsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3259,6 +3327,7 @@ pub fn test_iam_permissions_projects_locations_bare_metal_clusters(req: TestIamP
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Gkeonprem.TestIamPermissionsProjectsLocationsBareMetalClusters", method: "gkeonprem/TestIamPermissionsProjectsLocationsBareMetalClusters", system: "gcp-api", attributes: [("gcp.client.service", .Str("gkeonprem")), ("url.template", .Str("v1/{+resource}:testIamPermissions")), ("gcp.resource", .Str(req.resource.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("resource", distilled.to_value(req.resource))], [], [], []) }
     match move distilled.execute(op, to, call, { f => test_iam_permissions_projects_locations_bare_metal_clusters_match(f) }, { res, mode => distilled.json_body<TestIamPermissionsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3301,6 +3370,7 @@ pub fn test_iam_permissions_projects_locations_bare_metal_clusters_bare_metal_no
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Gkeonprem.TestIamPermissionsProjectsLocationsBareMetalClustersBareMetalNodePools", method: "gkeonprem/TestIamPermissionsProjectsLocationsBareMetalClustersBareMetalNodePools", system: "gcp-api", attributes: [("gcp.client.service", .Str("gkeonprem")), ("url.template", .Str("v1/{+resource}:testIamPermissions")), ("gcp.resource", .Str(req.resource.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("resource", distilled.to_value(req.resource))], [], [], []) }
     match move distilled.execute(op, to, call, { f => test_iam_permissions_projects_locations_bare_metal_clusters_bare_metal_node_pools_match(f) }, { res, mode => distilled.json_body<TestIamPermissionsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3343,6 +3413,7 @@ pub fn test_iam_permissions_projects_locations_vmware_admin_clusters(req: TestIa
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Gkeonprem.TestIamPermissionsProjectsLocationsVmwareAdminClusters", method: "gkeonprem/TestIamPermissionsProjectsLocationsVmwareAdminClusters", system: "gcp-api", attributes: [("gcp.client.service", .Str("gkeonprem")), ("url.template", .Str("v1/{+resource}:testIamPermissions")), ("gcp.resource", .Str(req.resource.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("resource", distilled.to_value(req.resource))], [], [], []) }
     match move distilled.execute(op, to, call, { f => test_iam_permissions_projects_locations_vmware_admin_clusters_match(f) }, { res, mode => distilled.json_body<TestIamPermissionsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3385,6 +3456,7 @@ pub fn test_iam_permissions_projects_locations_vmware_clusters(req: TestIamPermi
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Gkeonprem.TestIamPermissionsProjectsLocationsVmwareClusters", method: "gkeonprem/TestIamPermissionsProjectsLocationsVmwareClusters", system: "gcp-api", attributes: [("gcp.client.service", .Str("gkeonprem")), ("url.template", .Str("v1/{+resource}:testIamPermissions")), ("gcp.resource", .Str(req.resource.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("resource", distilled.to_value(req.resource))], [], [], []) }
     match move distilled.execute(op, to, call, { f => test_iam_permissions_projects_locations_vmware_clusters_match(f) }, { res, mode => distilled.json_body<TestIamPermissionsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3427,6 +3499,7 @@ pub fn test_iam_permissions_projects_locations_vmware_clusters_vmware_node_pools
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Gkeonprem.TestIamPermissionsProjectsLocationsVmwareClustersVmwareNodePools", method: "gkeonprem/TestIamPermissionsProjectsLocationsVmwareClustersVmwareNodePools", system: "gcp-api", attributes: [("gcp.client.service", .Str("gkeonprem")), ("url.template", .Str("v1/{+resource}:testIamPermissions")), ("gcp.resource", .Str(req.resource.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("resource", distilled.to_value(req.resource))], [], [], []) }
     match move distilled.execute(op, to, call, { f => test_iam_permissions_projects_locations_vmware_clusters_vmware_node_pools_match(f) }, { res, mode => distilled.json_body<TestIamPermissionsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3475,6 +3548,7 @@ pub fn unenroll_projects_locations_bare_metal_admin_clusters(req: UnenrollProjec
     }
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Gkeonprem.UnenrollProjectsLocationsBareMetalAdminClusters", method: "gkeonprem/UnenrollProjectsLocationsBareMetalAdminClusters", system: "gcp-api", attributes: [("gcp.client.service", .Str("gkeonprem")), ("url.template", .Str("v1/{+name}:unenroll")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name)), ("etag", distilled.told(req.etag)), ("allowMissing", distilled.told(req.allow_missing)), ("validateOnly", distilled.told(req.validate_only)), ("ignoreErrors", distilled.told(req.ignore_errors))], [], [], []) }
     match move distilled.execute(op, to, call, { f => unenroll_projects_locations_bare_metal_admin_clusters_match(f) }, { res, mode => distilled.json_body<Operation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3523,6 +3597,7 @@ pub fn unenroll_projects_locations_bare_metal_clusters(req: UnenrollProjectsLoca
     }
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Gkeonprem.UnenrollProjectsLocationsBareMetalClusters", method: "gkeonprem/UnenrollProjectsLocationsBareMetalClusters", system: "gcp-api", attributes: [("gcp.client.service", .Str("gkeonprem")), ("url.template", .Str("v1/{+name}:unenroll")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("etag", distilled.told(req.etag)), ("allowMissing", distilled.told(req.allow_missing)), ("force", distilled.told(req.force)), ("validateOnly", distilled.told(req.validate_only)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => unenroll_projects_locations_bare_metal_clusters_match(f) }, { res, mode => distilled.json_body<Operation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3565,6 +3640,7 @@ pub fn unenroll_projects_locations_bare_metal_clusters_bare_metal_node_pools(req
     }
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Gkeonprem.UnenrollProjectsLocationsBareMetalClustersBareMetalNodePools", method: "gkeonprem/UnenrollProjectsLocationsBareMetalClustersBareMetalNodePools", system: "gcp-api", attributes: [("gcp.client.service", .Str("gkeonprem")), ("url.template", .Str("v1/{+name}:unenroll")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("validateOnly", distilled.told(req.validate_only)), ("name", distilled.to_value(req.name)), ("allowMissing", distilled.told(req.allow_missing)), ("etag", distilled.told(req.etag))], [], [], []) }
     match move distilled.execute(op, to, call, { f => unenroll_projects_locations_bare_metal_clusters_bare_metal_node_pools_match(f) }, { res, mode => distilled.json_body<Operation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3613,6 +3689,7 @@ pub fn unenroll_projects_locations_vmware_admin_clusters(req: UnenrollProjectsLo
     }
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Gkeonprem.UnenrollProjectsLocationsVmwareAdminClusters", method: "gkeonprem/UnenrollProjectsLocationsVmwareAdminClusters", system: "gcp-api", attributes: [("gcp.client.service", .Str("gkeonprem")), ("url.template", .Str("v1/{+name}:unenroll")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("validateOnly", distilled.told(req.validate_only)), ("allowMissing", distilled.told(req.allow_missing)), ("etag", distilled.told(req.etag)), ("ignoreErrors", distilled.told(req.ignore_errors)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => unenroll_projects_locations_vmware_admin_clusters_match(f) }, { res, mode => distilled.json_body<Operation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3661,6 +3738,7 @@ pub fn unenroll_projects_locations_vmware_clusters(req: UnenrollProjectsLocation
     }
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Gkeonprem.UnenrollProjectsLocationsVmwareClusters", method: "gkeonprem/UnenrollProjectsLocationsVmwareClusters", system: "gcp-api", attributes: [("gcp.client.service", .Str("gkeonprem")), ("url.template", .Str("v1/{+name}:unenroll")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("force", distilled.told(req.force)), ("name", distilled.to_value(req.name)), ("validateOnly", distilled.told(req.validate_only)), ("etag", distilled.told(req.etag)), ("allowMissing", distilled.told(req.allow_missing))], [], [], []) }
     match move distilled.execute(op, to, call, { f => unenroll_projects_locations_vmware_clusters_match(f) }, { res, mode => distilled.json_body<Operation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3703,6 +3781,7 @@ pub fn unenroll_projects_locations_vmware_clusters_vmware_node_pools(req: Unenro
     }
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Gkeonprem.UnenrollProjectsLocationsVmwareClustersVmwareNodePools", method: "gkeonprem/UnenrollProjectsLocationsVmwareClustersVmwareNodePools", system: "gcp-api", attributes: [("gcp.client.service", .Str("gkeonprem")), ("url.template", .Str("v1/{+name}:unenroll")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("etag", distilled.told(req.etag)), ("validateOnly", distilled.told(req.validate_only)), ("allowMissing", distilled.told(req.allow_missing)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => unenroll_projects_locations_vmware_clusters_vmware_node_pools_match(f) }, { res, mode => distilled.json_body<Operation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

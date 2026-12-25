@@ -24,6 +24,7 @@ pub fn create_mcp_server_installation(req: CreateMcpServerInstallationRequest) -
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "PostHog.CreateMcpServerInstallation", method: "McpServerInstallations/CreateMcpServerInstallation", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/mcp_server_installations/")), ("posthog.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { res, mode => distilled.json_body<MCPServerInstallation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -57,6 +58,7 @@ pub fn create_mcp_server_installations_call_tool(req: CreateMcpServerInstallatio
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "PostHog.CreateMcpServerInstallationsCallTool", method: "McpServerInstallations/CreateMcpServerInstallationsCallTool", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/mcp_server_installations/{id}/call_tool/")), ("posthog.project_id", .Str(req.project_id.clone())), ("posthog.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_mcp_server_installations_call_tool_match(f) }, { res, mode => distilled.json_body<CallToolResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -86,6 +88,7 @@ pub fn create_mcp_server_installations_proxy(req: CreateMcpServerInstallationsPr
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "PostHog.CreateMcpServerInstallationsProxy", method: "McpServerInstallations/CreateMcpServerInstallationsProxy", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/mcp_server_installations/{id}/proxy/")), ("posthog.project_id", .Str(req.project_id.clone())), ("posthog.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -106,6 +109,7 @@ pub fn create_mcp_server_installations_share(req: CreateMcpServerInstallationsSh
     target.push("/share/")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "PostHog.CreateMcpServerInstallationsShare", method: "McpServerInstallations/CreateMcpServerInstallationsShare", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/mcp_server_installations/{id}/share/")), ("posthog.project_id", .Str(req.project_id.clone())), ("posthog.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { res, mode => distilled.json_body<MCPServerInstallation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -123,6 +127,7 @@ pub fn get_mcp_server_installation(req: GetMcpServerInstallationRequest) -> MCPS
     target.push("/")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "PostHog.GetMcpServerInstallation", method: "McpServerInstallations/GetMcpServerInstallation", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/mcp_server_installations/{id}/")), ("posthog.project_id", .Str(req.project_id.clone())), ("posthog.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { res, mode => distilled.json_body<MCPServerInstallation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -143,6 +148,7 @@ pub fn get_mcp_server_installations_available_tool(req: GetMcpServerInstallation
     target.push("/mcp_server_installations/available_tools/")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "PostHog.GetMcpServerInstallationsAvailableTool", method: "McpServerInstallations/GetMcpServerInstallationsAvailableTool", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/mcp_server_installations/available_tools/")), ("posthog.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { res, mode => distilled.json_body<AvailableToolsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -160,6 +166,7 @@ pub fn get_mcp_server_installations_tool(req: GetMcpServerInstallationsToolReque
     target.push("/tools/")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "PostHog.GetMcpServerInstallationsTool", method: "McpServerInstallations/GetMcpServerInstallationsTool", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/mcp_server_installations/{id}/tools/")), ("posthog.project_id", .Str(req.project_id.clone())), ("posthog.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { res, mode => distilled.json_body<PaginatedMCPServerInstallationToolList>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -181,6 +188,7 @@ pub fn list_mcp_server_installations(req: ListMcpServerInstallationsRequest) -> 
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "PostHog.ListMcpServerInstallations", method: "McpServerInstallations/ListMcpServerInstallations", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/mcp_server_installations/")), ("posthog.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("limit", distilled.told(req.limit)), ("offset", distilled.told(req.offset))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { res, mode => distilled.json_body<PaginatedMCPServerInstallationList>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -214,6 +222,7 @@ pub fn mcp_server_installations_authorize_retrieve(req: McpServerInstallationsAu
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "PostHog.McpServerInstallationsAuthorizeRetrieve", method: "McpServerInstallations/McpServerInstallationsAuthorizeRetrieve", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/mcp_server_installations/authorize/")), ("posthog.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("install_source", distilled.told(req.install_source)), ("installation_id", distilled.told(req.installation_id)), ("posthog_code_callback_url", distilled.told(req.posthog_code_callback_url)), ("return_path", distilled.told(req.return_path)), ("template_id", distilled.told(req.template_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -231,6 +240,7 @@ pub fn mcp_server_installations_destroy(req: McpServerInstallationsDestroyReques
     target.push("/")
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "PostHog.McpServerInstallationsDestroy", method: "McpServerInstallations/McpServerInstallationsDestroy", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/mcp_server_installations/{id}/")), ("posthog.project_id", .Str(req.project_id.clone())), ("posthog.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -265,6 +275,7 @@ pub fn mcp_server_installations_install_custom_create(req: McpServerInstallation
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "PostHog.McpServerInstallationsInstallCustomCreate", method: "McpServerInstallations/McpServerInstallationsInstallCustomCreate", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/mcp_server_installations/install_custom/")), ("posthog.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id))], ["api_key", "client_secret"], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { res, mode => distilled.json_body<OAuthRedirectResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -293,6 +304,7 @@ pub fn mcp_server_installations_install_template_create(req: McpServerInstallati
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "PostHog.McpServerInstallationsInstallTemplateCreate", method: "McpServerInstallations/McpServerInstallationsInstallTemplateCreate", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/mcp_server_installations/install_template/")), ("posthog.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id))], ["api_key"], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { res, mode => distilled.json_body<OAuthRedirectResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -318,6 +330,7 @@ pub fn mcp_server_installations_tools_refresh_create(req: McpServerInstallations
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "PostHog.McpServerInstallationsToolsRefreshCreate", method: "McpServerInstallations/McpServerInstallationsToolsRefreshCreate", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/mcp_server_installations/{id}/tools/refresh/")), ("posthog.project_id", .Str(req.project_id.clone())), ("posthog.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { res, mode => distilled.json_body<PaginatedMCPServerInstallationToolList>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -338,6 +351,7 @@ pub fn mcp_server_installations_unshare_create(req: McpServerInstallationsUnshar
     target.push("/unshare/")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "PostHog.McpServerInstallationsUnshareCreate", method: "McpServerInstallations/McpServerInstallationsUnshareCreate", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/mcp_server_installations/{id}/unshare/")), ("posthog.project_id", .Str(req.project_id.clone())), ("posthog.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { res, mode => distilled.json_body<MCPServerInstallation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -363,6 +377,7 @@ pub fn update_mcp_server_installation(req: UpdateMcpServerInstallationRequest) -
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "PostHog.UpdateMcpServerInstallation", method: "McpServerInstallations/UpdateMcpServerInstallation", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/mcp_server_installations/{id}/")), ("posthog.project_id", .Str(req.project_id.clone())), ("posthog.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { res, mode => distilled.json_body<MCPServerInstallation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -388,6 +403,7 @@ pub fn update_mcp_server_installations_partial(req: UpdateMcpServerInstallations
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "PostHog.UpdateMcpServerInstallationsPartial", method: "McpServerInstallations/UpdateMcpServerInstallationsPartial", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/mcp_server_installations/{id}/")), ("posthog.project_id", .Str(req.project_id.clone())), ("posthog.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { res, mode => distilled.json_body<MCPServerInstallation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -413,6 +429,7 @@ pub fn update_mcp_server_installations_tools_partial(req: UpdateMcpServerInstall
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "PostHog.UpdateMcpServerInstallationsToolsPartial", method: "McpServerInstallations/UpdateMcpServerInstallationsToolsPartial", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/mcp_server_installations/{id}/tools/{tool_name}/")), ("posthog.project_id", .Str(req.project_id.clone())), ("posthog.id", .Str(req.id.clone())), ("posthog.tool_name", .Str(req.tool_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("id", distilled.to_value(req.id)), ("tool_name", distilled.to_value(req.tool_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { res, mode => distilled.json_body<MCPServerInstallationTool>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)

@@ -31,6 +31,7 @@ pub fn book_plan(req: BookPlanRequest) -> ChangedPlan
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "STACKIT.BookPlan", method: "SupportBooking/BookPlan", system: "stackit-api", attributes: [("url.template", .Str("/v1alpha2/projects/{projectId}/bookings")), ("stackit.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("projectId", distilled.to_value(req.project_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => book_plan_match(f) }, { res, mode => distilled.json_body<ChangedPlan>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -62,6 +63,7 @@ pub fn cancel_plan(req: CancelPlanRequest) -> ChangedPlan
     distilled.push_label(mut target, "resourceId", req.resource_id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "STACKIT.CancelPlan", method: "SupportBooking/CancelPlan", system: "stackit-api", attributes: [("url.template", .Str("/v1alpha2/projects/{projectId}/bookings/{resourceId}")), ("stackit.project_id", .Str(req.project_id.clone())), ("stackit.resource_id", .Str(req.resource_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("projectId", distilled.to_value(req.project_id)), ("resourceId", distilled.to_value(req.resource_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cancel_plan_match(f) }, { res, mode => distilled.json_body<ChangedPlan>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -90,6 +92,7 @@ pub fn get_available_plans(req: GetAvailablePlansRequest) -> Vec<Offering>
     target.push("/offerings")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "STACKIT.GetAvailablePlans", method: "SupportBooking/GetAvailablePlans", system: "stackit-api", attributes: [("url.template", .Str("/v1alpha2/projects/{projectId}/offerings")), ("stackit.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("projectId", distilled.to_value(req.project_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_available_plans_match(f) }, { res, mode => distilled.json_body<Vec<Offering>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -117,6 +120,7 @@ pub fn get_booking_details(req: GetBookingDetailsRequest) -> BookedPlanDetails
     distilled.push_label(mut target, "resourceId", req.resource_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "STACKIT.GetBookingDetails", method: "SupportBooking/GetBookingDetails", system: "stackit-api", attributes: [("url.template", .Str("/v1alpha2/projects/{projectId}/bookings/{resourceId}")), ("stackit.project_id", .Str(req.project_id.clone())), ("stackit.resource_id", .Str(req.resource_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("projectId", distilled.to_value(req.project_id)), ("resourceId", distilled.to_value(req.resource_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_booking_details_match(f) }, { res, mode => distilled.json_body<BookedPlanDetails>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -149,6 +153,7 @@ pub fn get_bookings(req: GetBookingsRequest) -> ProjectBookingList
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "STACKIT.GetBookings", method: "SupportBooking/GetBookings", system: "stackit-api", attributes: [("url.template", .Str("/v1alpha2/projects/{projectId}/bookings")), ("stackit.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("projectId", distilled.to_value(req.project_id)), ("pageSize", distilled.told(req.page_size)), ("pageToken", distilled.told(req.page_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_bookings_match(f) }, { res, mode => distilled.json_body<ProjectBookingList>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

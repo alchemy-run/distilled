@@ -38,6 +38,7 @@ pub fn create_resource_pool(req: CreateResourcePoolRequest) -> CreateResourcePoo
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "STACKIT.CreateResourcePool", method: "Sfs/CreateResourcePool", system: "stackit-api", attributes: [("url.template", .Str("/v1/projects/{projectId}/regions/{region}/resourcePools")), ("stackit.project_id", .Str(req.project_id.clone())), ("stackit.region", .Str(req.r#region.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("projectId", distilled.to_value(req.project_id)), ("region", distilled.to_value(req.r#region))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_resource_pool_match(f) }, { res, mode => distilled.json_body<CreateResourcePoolResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -76,6 +77,7 @@ pub fn create_resource_pool_snapshot(req: CreateResourcePoolSnapshotRequest) -> 
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "STACKIT.CreateResourcePoolSnapshot", method: "Sfs/CreateResourcePoolSnapshot", system: "stackit-api", attributes: [("url.template", .Str("/v1/projects/{projectId}/regions/{region}/resourcePools/{resourcePoolId}/snapshots")), ("stackit.project_id", .Str(req.project_id.clone())), ("stackit.region", .Str(req.r#region.clone())), ("stackit.resource_pool_id", .Str(req.resource_pool_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("projectId", distilled.to_value(req.project_id)), ("region", distilled.to_value(req.r#region)), ("resourcePoolId", distilled.to_value(req.resource_pool_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_resource_pool_snapshot_match(f) }, { res, mode => distilled.json_body<CreateResourcePoolSnapshotResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -115,6 +117,7 @@ pub fn create_share(req: CreateShareRequest) -> CreateShareResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "STACKIT.CreateShare", method: "Sfs/CreateShare", system: "stackit-api", attributes: [("url.template", .Str("/v1/projects/{projectId}/regions/{region}/resourcePools/{resourcePoolId}/shares")), ("stackit.project_id", .Str(req.project_id.clone())), ("stackit.region", .Str(req.r#region.clone())), ("stackit.resource_pool_id", .Str(req.resource_pool_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("projectId", distilled.to_value(req.project_id)), ("region", distilled.to_value(req.r#region)), ("resourcePoolId", distilled.to_value(req.resource_pool_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_share_match(f) }, { res, mode => distilled.json_body<CreateShareResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -151,6 +154,7 @@ pub fn create_share_export_policy(req: CreateShareExportPolicyRequest) -> Create
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "STACKIT.CreateShareExportPolicy", method: "Sfs/CreateShareExportPolicy", system: "stackit-api", attributes: [("url.template", .Str("/v1/projects/{projectId}/regions/{region}/shareExportPolicies")), ("stackit.project_id", .Str(req.project_id.clone())), ("stackit.region", .Str(req.r#region.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("projectId", distilled.to_value(req.project_id)), ("region", distilled.to_value(req.r#region))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_share_export_policy_match(f) }, { res, mode => distilled.json_body<CreateShareExportPolicyResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -180,6 +184,7 @@ pub fn delete_resource_pool(req: DeleteResourcePoolRequest) -> std.json.Value
     distilled.push_label(mut target, "resourcePoolId", req.resource_pool_id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "STACKIT.DeleteResourcePool", method: "Sfs/DeleteResourcePool", system: "stackit-api", attributes: [("url.template", .Str("/v1/projects/{projectId}/regions/{region}/resourcePools/{resourcePoolId}")), ("stackit.project_id", .Str(req.project_id.clone())), ("stackit.region", .Str(req.r#region.clone())), ("stackit.resource_pool_id", .Str(req.resource_pool_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("projectId", distilled.to_value(req.project_id)), ("region", distilled.to_value(req.r#region)), ("resourcePoolId", distilled.to_value(req.resource_pool_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_resource_pool_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -211,6 +216,7 @@ pub fn delete_resource_pool_snapshot(req: DeleteResourcePoolSnapshotRequest) -> 
     distilled.push_label(mut target, "snapshotName", req.snapshot_name)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "STACKIT.DeleteResourcePoolSnapshot", method: "Sfs/DeleteResourcePoolSnapshot", system: "stackit-api", attributes: [("url.template", .Str("/v1/projects/{projectId}/regions/{region}/resourcePools/{resourcePoolId}/snapshots/{snapshotName}")), ("stackit.project_id", .Str(req.project_id.clone())), ("stackit.region", .Str(req.r#region.clone())), ("stackit.resource_pool_id", .Str(req.resource_pool_id.clone())), ("stackit.snapshot_name", .Str(req.snapshot_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("projectId", distilled.to_value(req.project_id)), ("region", distilled.to_value(req.r#region)), ("resourcePoolId", distilled.to_value(req.resource_pool_id)), ("snapshotName", distilled.to_value(req.snapshot_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_resource_pool_snapshot_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -241,6 +247,7 @@ pub fn delete_share(req: DeleteShareRequest) -> std.json.Value
     distilled.push_label(mut target, "shareId", req.share_id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "STACKIT.DeleteShare", method: "Sfs/DeleteShare", system: "stackit-api", attributes: [("url.template", .Str("/v1/projects/{projectId}/regions/{region}/resourcePools/{resourcePoolId}/shares/{shareId}")), ("stackit.project_id", .Str(req.project_id.clone())), ("stackit.region", .Str(req.r#region.clone())), ("stackit.resource_pool_id", .Str(req.resource_pool_id.clone())), ("stackit.share_id", .Str(req.share_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("projectId", distilled.to_value(req.project_id)), ("region", distilled.to_value(req.r#region)), ("resourcePoolId", distilled.to_value(req.resource_pool_id)), ("shareId", distilled.to_value(req.share_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_share_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -268,6 +275,7 @@ pub fn delete_share_export_policy(req: DeleteShareExportPolicyRequest) -> std.js
     distilled.push_label(mut target, "policyId", req.policy_id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "STACKIT.DeleteShareExportPolicy", method: "Sfs/DeleteShareExportPolicy", system: "stackit-api", attributes: [("url.template", .Str("/v1/projects/{projectId}/regions/{region}/shareExportPolicies/{policyId}")), ("stackit.project_id", .Str(req.project_id.clone())), ("stackit.region", .Str(req.r#region.clone())), ("stackit.policy_id", .Str(req.policy_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("projectId", distilled.to_value(req.project_id)), ("region", distilled.to_value(req.r#region)), ("policyId", distilled.to_value(req.policy_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_share_export_policy_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -294,6 +302,7 @@ pub fn disable_lock(req: DisableLockRequest) -> std.json.Value
     target.push("/locks")
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "STACKIT.DisableLock", method: "Sfs/DisableLock", system: "stackit-api", attributes: [("url.template", .Str("/v1/regions/{region}/project/{projectId}/locks")), ("stackit.region", .Str(req.r#region.clone())), ("stackit.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("region", distilled.to_value(req.r#region)), ("projectId", distilled.to_value(req.project_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => disable_lock_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -321,6 +330,7 @@ pub fn enable_lock(req: EnableLockRequest) -> EnableLockResponse
     target.push("/locks")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "STACKIT.EnableLock", method: "Sfs/EnableLock", system: "stackit-api", attributes: [("url.template", .Str("/v1/regions/{region}/project/{projectId}/locks")), ("stackit.region", .Str(req.r#region.clone())), ("stackit.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("region", distilled.to_value(req.r#region)), ("projectId", distilled.to_value(req.project_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => enable_lock_match(f) }, { res, mode => distilled.json_body<EnableLockResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -342,6 +352,7 @@ pub fn get_lock(req: GetLockRequest) -> GetLockResponse
     target.push("/locks")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "STACKIT.GetLock", method: "Sfs/GetLock", system: "stackit-api", attributes: [("url.template", .Str("/v1/regions/{region}/project/{projectId}/locks")), ("stackit.region", .Str(req.r#region.clone())), ("stackit.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("region", distilled.to_value(req.r#region)), ("projectId", distilled.to_value(req.project_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => stackit.api_match(f) }, { res, mode => distilled.json_body<GetLockResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail stackit.api_error(found.id, failure)
@@ -366,6 +377,7 @@ pub fn get_resource_pool(req: GetResourcePoolRequest) -> GetResourcePoolResponse
     distilled.push_label(mut target, "resourcePoolId", req.resource_pool_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "STACKIT.GetResourcePool", method: "Sfs/GetResourcePool", system: "stackit-api", attributes: [("url.template", .Str("/v1/projects/{projectId}/regions/{region}/resourcePools/{resourcePoolId}")), ("stackit.project_id", .Str(req.project_id.clone())), ("stackit.region", .Str(req.r#region.clone())), ("stackit.resource_pool_id", .Str(req.resource_pool_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("projectId", distilled.to_value(req.project_id)), ("region", distilled.to_value(req.r#region)), ("resourcePoolId", distilled.to_value(req.resource_pool_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_resource_pool_match(f) }, { res, mode => distilled.json_body<GetResourcePoolResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -395,6 +407,7 @@ pub fn get_resource_pool_snapshot(req: GetResourcePoolSnapshotRequest) -> GetRes
     distilled.push_label(mut target, "snapshotName", req.snapshot_name)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "STACKIT.GetResourcePoolSnapshot", method: "Sfs/GetResourcePoolSnapshot", system: "stackit-api", attributes: [("url.template", .Str("/v1/projects/{projectId}/regions/{region}/resourcePools/{resourcePoolId}/snapshots/{snapshotName}")), ("stackit.project_id", .Str(req.project_id.clone())), ("stackit.region", .Str(req.r#region.clone())), ("stackit.resource_pool_id", .Str(req.resource_pool_id.clone())), ("stackit.snapshot_name", .Str(req.snapshot_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("projectId", distilled.to_value(req.project_id)), ("region", distilled.to_value(req.r#region)), ("resourcePoolId", distilled.to_value(req.resource_pool_id)), ("snapshotName", distilled.to_value(req.snapshot_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_resource_pool_snapshot_match(f) }, { res, mode => distilled.json_body<GetResourcePoolSnapshotResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -424,6 +437,7 @@ pub fn get_share(req: GetShareRequest) -> GetShareResponse
     distilled.push_label(mut target, "shareId", req.share_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "STACKIT.GetShare", method: "Sfs/GetShare", system: "stackit-api", attributes: [("url.template", .Str("/v1/projects/{projectId}/regions/{region}/resourcePools/{resourcePoolId}/shares/{shareId}")), ("stackit.project_id", .Str(req.project_id.clone())), ("stackit.region", .Str(req.r#region.clone())), ("stackit.resource_pool_id", .Str(req.resource_pool_id.clone())), ("stackit.share_id", .Str(req.share_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("projectId", distilled.to_value(req.project_id)), ("region", distilled.to_value(req.r#region)), ("resourcePoolId", distilled.to_value(req.resource_pool_id)), ("shareId", distilled.to_value(req.share_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_share_match(f) }, { res, mode => distilled.json_body<GetShareResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -451,6 +465,7 @@ pub fn get_share_export_policy(req: GetShareExportPolicyRequest) -> GetShareExpo
     distilled.push_label(mut target, "policyId", req.policy_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "STACKIT.GetShareExportPolicy", method: "Sfs/GetShareExportPolicy", system: "stackit-api", attributes: [("url.template", .Str("/v1/projects/{projectId}/regions/{region}/shareExportPolicies/{policyId}")), ("stackit.project_id", .Str(req.project_id.clone())), ("stackit.region", .Str(req.r#region.clone())), ("stackit.policy_id", .Str(req.policy_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("projectId", distilled.to_value(req.project_id)), ("region", distilled.to_value(req.r#region)), ("policyId", distilled.to_value(req.policy_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_share_export_policy_match(f) }, { res, mode => distilled.json_body<GetShareExportPolicyResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -471,6 +486,7 @@ pub fn get_snapshot_policy(req: GetSnapshotPolicyRequest) -> GetSnapshotPolicyRe
     distilled.push_label(mut target, "id", req.id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "STACKIT.GetSnapshotPolicy", method: "Sfs/GetSnapshotPolicy", system: "stackit-api", attributes: [("url.template", .Str("/v1/projects/{projectId}/snapshotPolicies/{id}")), ("stackit.project_id", .Str(req.project_id.clone())), ("stackit.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("projectId", distilled.to_value(req.project_id)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => stackit.api_match(f) }, { res, mode => distilled.json_body<GetSnapshotPolicyResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail stackit.api_error(found.id, failure)
@@ -490,6 +506,7 @@ pub fn list_performance_classes(req: ListPerformanceClassesRequest) -> ListPerfo
     let target: str = "/v1/resourcePoolPerformanceClasses"
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "STACKIT.ListPerformanceClasses", method: "Sfs/ListPerformanceClasses", system: "stackit-api", attributes: [("url.template", .Str("/v1/resourcePoolPerformanceClasses"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_performance_classes_match(f) }, { res, mode => distilled.json_body<ListPerformanceClassesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -516,6 +533,7 @@ pub fn list_resource_pools(req: ListResourcePoolsRequest) -> ListResourcePoolsRe
     target.push("/resourcePools")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "STACKIT.ListResourcePools", method: "Sfs/ListResourcePools", system: "stackit-api", attributes: [("url.template", .Str("/v1/projects/{projectId}/regions/{region}/resourcePools")), ("stackit.project_id", .Str(req.project_id.clone())), ("stackit.region", .Str(req.r#region.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("projectId", distilled.to_value(req.project_id)), ("region", distilled.to_value(req.r#region))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_resource_pools_match(f) }, { res, mode => distilled.json_body<ListResourcePoolsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -544,6 +562,7 @@ pub fn list_resource_pool_snapshots(req: ListResourcePoolSnapshotsRequest) -> Li
     target.push("/snapshots")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "STACKIT.ListResourcePoolSnapshots", method: "Sfs/ListResourcePoolSnapshots", system: "stackit-api", attributes: [("url.template", .Str("/v1/projects/{projectId}/regions/{region}/resourcePools/{resourcePoolId}/snapshots")), ("stackit.project_id", .Str(req.project_id.clone())), ("stackit.region", .Str(req.r#region.clone())), ("stackit.resource_pool_id", .Str(req.resource_pool_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("projectId", distilled.to_value(req.project_id)), ("region", distilled.to_value(req.r#region)), ("resourcePoolId", distilled.to_value(req.resource_pool_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_resource_pool_snapshots_match(f) }, { res, mode => distilled.json_body<ListResourcePoolSnapshotsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -570,6 +589,7 @@ pub fn list_share_export_policies(req: ListShareExportPoliciesRequest) -> ListSh
     target.push("/shareExportPolicies")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "STACKIT.ListShareExportPolicies", method: "Sfs/ListShareExportPolicies", system: "stackit-api", attributes: [("url.template", .Str("/v1/projects/{projectId}/regions/{region}/shareExportPolicies")), ("stackit.project_id", .Str(req.project_id.clone())), ("stackit.region", .Str(req.r#region.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("projectId", distilled.to_value(req.project_id)), ("region", distilled.to_value(req.r#region))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_share_export_policies_match(f) }, { res, mode => distilled.json_body<ListShareExportPoliciesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -598,6 +618,7 @@ pub fn list_shares(req: ListSharesRequest) -> ListSharesResponse
     target.push("/shares")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "STACKIT.ListShares", method: "Sfs/ListShares", system: "stackit-api", attributes: [("url.template", .Str("/v1/projects/{projectId}/regions/{region}/resourcePools/{resourcePoolId}/shares")), ("stackit.project_id", .Str(req.project_id.clone())), ("stackit.region", .Str(req.r#region.clone())), ("stackit.resource_pool_id", .Str(req.resource_pool_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("projectId", distilled.to_value(req.project_id)), ("region", distilled.to_value(req.r#region)), ("resourcePoolId", distilled.to_value(req.resource_pool_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_shares_match(f) }, { res, mode => distilled.json_body<ListSharesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -620,6 +641,7 @@ pub fn list_snapshot_policies(req: ListSnapshotPoliciesRequest) -> ListSnapshotP
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "STACKIT.ListSnapshotPolicies", method: "Sfs/ListSnapshotPolicies", system: "stackit-api", attributes: [("url.template", .Str("/v1/projects/{projectId}/snapshotPolicies")), ("stackit.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("projectId", distilled.to_value(req.project_id)), ("immutable", distilled.told(req.immutable))], [], [], []) }
     match move distilled.execute(op, to, call, { f => stackit.api_match(f) }, { res, mode => distilled.json_body<ListSnapshotPoliciesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail stackit.api_error(found.id, failure)
@@ -656,6 +678,7 @@ pub fn update_resource_pool(req: UpdateResourcePoolRequest) -> UpdateResourcePoo
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "STACKIT.UpdateResourcePool", method: "Sfs/UpdateResourcePool", system: "stackit-api", attributes: [("url.template", .Str("/v1/projects/{projectId}/regions/{region}/resourcePools/{resourcePoolId}")), ("stackit.project_id", .Str(req.project_id.clone())), ("stackit.region", .Str(req.r#region.clone())), ("stackit.resource_pool_id", .Str(req.resource_pool_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("projectId", distilled.to_value(req.project_id)), ("region", distilled.to_value(req.r#region)), ("resourcePoolId", distilled.to_value(req.resource_pool_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_resource_pool_match(f) }, { res, mode => distilled.json_body<UpdateResourcePoolResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -693,6 +716,7 @@ pub fn update_resource_pool_snapshot(req: UpdateResourcePoolSnapshotRequest) -> 
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "STACKIT.UpdateResourcePoolSnapshot", method: "Sfs/UpdateResourcePoolSnapshot", system: "stackit-api", attributes: [("url.template", .Str("/v1/projects/{projectId}/regions/{region}/resourcePools/{resourcePoolId}/snapshots/{snapshotName}")), ("stackit.project_id", .Str(req.project_id.clone())), ("stackit.region", .Str(req.r#region.clone())), ("stackit.resource_pool_id", .Str(req.resource_pool_id.clone())), ("stackit.snapshot_name", .Str(req.snapshot_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("projectId", distilled.to_value(req.project_id)), ("region", distilled.to_value(req.r#region)), ("resourcePoolId", distilled.to_value(req.resource_pool_id)), ("snapshotName", distilled.to_value(req.snapshot_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_resource_pool_snapshot_match(f) }, { res, mode => distilled.json_body<UpdateResourcePoolSnapshotResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -730,6 +754,7 @@ pub fn update_share(req: UpdateShareRequest) -> UpdateShareResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "STACKIT.UpdateShare", method: "Sfs/UpdateShare", system: "stackit-api", attributes: [("url.template", .Str("/v1/projects/{projectId}/regions/{region}/resourcePools/{resourcePoolId}/shares/{shareId}")), ("stackit.project_id", .Str(req.project_id.clone())), ("stackit.region", .Str(req.r#region.clone())), ("stackit.resource_pool_id", .Str(req.resource_pool_id.clone())), ("stackit.share_id", .Str(req.share_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("projectId", distilled.to_value(req.project_id)), ("region", distilled.to_value(req.r#region)), ("resourcePoolId", distilled.to_value(req.resource_pool_id)), ("shareId", distilled.to_value(req.share_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_share_match(f) }, { res, mode => distilled.json_body<UpdateShareResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -764,6 +789,7 @@ pub fn update_share_export_policy(req: UpdateShareExportPolicyRequest) -> Update
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "STACKIT.UpdateShareExportPolicy", method: "Sfs/UpdateShareExportPolicy", system: "stackit-api", attributes: [("url.template", .Str("/v1/projects/{projectId}/regions/{region}/shareExportPolicies/{policyId}")), ("stackit.project_id", .Str(req.project_id.clone())), ("stackit.region", .Str(req.r#region.clone())), ("stackit.policy_id", .Str(req.policy_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("projectId", distilled.to_value(req.project_id)), ("region", distilled.to_value(req.r#region)), ("policyId", distilled.to_value(req.policy_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_share_export_policy_match(f) }, { res, mode => distilled.json_body<UpdateShareExportPolicyResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

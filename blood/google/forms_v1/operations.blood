@@ -36,6 +36,7 @@ pub fn batch_update_forms(req: BatchUpdateFormsRequest) -> BatchUpdateFormRespon
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Forms.BatchUpdateForms", method: "forms/BatchUpdateForms", system: "gcp-api", attributes: [("gcp.client.service", .Str("forms")), ("url.template", .Str("v1/forms/{formId}:batchUpdate")), ("gcp.form_id", .Str(req.form_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("formId", distilled.to_value(req.form_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => batch_update_forms_match(f) }, { res, mode => distilled.json_body<BatchUpdateFormResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -87,6 +88,7 @@ pub fn create_forms(req: CreateFormsRequest) -> Form
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Forms.CreateForms", method: "forms/CreateForms", system: "gcp-api", attributes: [("gcp.client.service", .Str("forms")), ("url.template", .Str("v1/forms"))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("unpublished", distilled.told(req.unpublished))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_forms_match(f) }, { res, mode => distilled.json_body<Form>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -129,6 +131,7 @@ pub fn create_forms_watches(req: CreateFormsWatchesRequest) -> Watch
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Forms.CreateFormsWatches", method: "forms/CreateFormsWatches", system: "gcp-api", attributes: [("gcp.client.service", .Str("forms")), ("url.template", .Str("v1/forms/{formId}/watches")), ("gcp.form_id", .Str(req.form_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("formId", distilled.to_value(req.form_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_forms_watches_match(f) }, { res, mode => distilled.json_body<Watch>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -163,6 +166,7 @@ pub fn delete_forms_watches(req: DeleteFormsWatchesRequest) -> ()
     }
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Forms.DeleteFormsWatches", method: "forms/DeleteFormsWatches", system: "gcp-api", attributes: [("gcp.client.service", .Str("forms")), ("url.template", .Str("v1/forms/{formId}/watches/{watchId}")), ("gcp.watch_id", .Str(req.watch_id.clone())), ("gcp.form_id", .Str(req.form_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("watchId", distilled.to_value(req.watch_id)), ("formId", distilled.to_value(req.form_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_forms_watches_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -193,6 +197,7 @@ pub fn get_forms(req: GetFormsRequest) -> Form
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Forms.GetForms", method: "forms/GetForms", system: "gcp-api", attributes: [("gcp.client.service", .Str("forms")), ("url.template", .Str("v1/forms/{formId}")), ("gcp.form_id", .Str(req.form_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("formId", distilled.to_value(req.form_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_forms_match(f) }, { res, mode => distilled.json_body<Form>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -223,6 +228,7 @@ pub fn get_forms_responses(req: GetFormsResponsesRequest) -> FormResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Forms.GetFormsResponses", method: "forms/GetFormsResponses", system: "gcp-api", attributes: [("gcp.client.service", .Str("forms")), ("url.template", .Str("v1/forms/{formId}/responses/{responseId}")), ("gcp.response_id", .Str(req.response_id.clone())), ("gcp.form_id", .Str(req.form_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("responseId", distilled.to_value(req.response_id)), ("formId", distilled.to_value(req.form_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_forms_responses_match(f) }, { res, mode => distilled.json_body<FormResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -261,6 +267,7 @@ pub fn list_forms_responses(req: ListFormsResponsesRequest) -> ListFormResponses
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Forms.ListFormsResponses", method: "forms/ListFormsResponses", system: "gcp-api", attributes: [("gcp.client.service", .Str("forms")), ("url.template", .Str("v1/forms/{formId}/responses")), ("gcp.form_id", .Str(req.form_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("filter", distilled.told(req.filter)), ("pageToken", distilled.told(req.page_token)), ("formId", distilled.to_value(req.form_id)), ("pageSize", distilled.told(req.page_size))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_forms_responses_match(f) }, { res, mode => distilled.json_body<ListFormResponsesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -307,6 +314,7 @@ pub fn list_forms_watches(req: ListFormsWatchesRequest) -> ListWatchesResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Forms.ListFormsWatches", method: "forms/ListFormsWatches", system: "gcp-api", attributes: [("gcp.client.service", .Str("forms")), ("url.template", .Str("v1/forms/{formId}/watches")), ("gcp.form_id", .Str(req.form_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("formId", distilled.to_value(req.form_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_forms_watches_match(f) }, { res, mode => distilled.json_body<ListWatchesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -348,6 +356,7 @@ pub fn renew_forms_watches(req: RenewFormsWatchesRequest) -> Watch
     let content = if data.len() == 0 { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Forms.RenewFormsWatches", method: "forms/RenewFormsWatches", system: "gcp-api", attributes: [("gcp.client.service", .Str("forms")), ("url.template", .Str("v1/forms/{formId}/watches/{watchId}:renew")), ("gcp.watch_id", .Str(req.watch_id.clone())), ("gcp.form_id", .Str(req.form_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("watchId", distilled.to_value(req.watch_id)), ("formId", distilled.to_value(req.form_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => renew_forms_watches_match(f) }, { res, mode => distilled.json_body<Watch>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -389,6 +398,7 @@ pub fn set_publish_settings_forms(req: SetPublishSettingsFormsRequest) -> SetPub
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Forms.SetPublishSettingsForms", method: "forms/SetPublishSettingsForms", system: "gcp-api", attributes: [("gcp.client.service", .Str("forms")), ("url.template", .Str("v1/forms/{formId}:setPublishSettings")), ("gcp.form_id", .Str(req.form_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("formId", distilled.to_value(req.form_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => set_publish_settings_forms_match(f) }, { res, mode => distilled.json_body<SetPublishSettingsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

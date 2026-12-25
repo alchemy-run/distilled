@@ -26,6 +26,7 @@ pub fn assign_resource_group(req: AssignResourceGroupRequest) -> AssignResourceG
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "HuggingFace.AssignResourceGroup", method: "Buckets/AssignResourceGroup", system: "huggingface-api", attributes: [("url.template", .Str("/api/buckets/{namespace}/{repo}/resource-group")), ("huggingface.namespace", .Str(req.r#namespace.clone())), ("huggingface.repo", .Str(req.repo.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("namespace", distilled.to_value(req.r#namespace)), ("repo", distilled.to_value(req.repo))], [], [], []) }
     match move distilled.execute(op, to, call, { f => huggingface.api_match(f) }, { res, mode => distilled.json_body<AssignResourceGroupResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail huggingface.api_error(found.id, failure)
@@ -61,6 +62,7 @@ pub fn batch_file_operations(req: BatchFileOperationsRequest) -> BatchFileOperat
     target.push("/batch")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "HuggingFace.BatchFileOperations", method: "Buckets/BatchFileOperations", system: "huggingface-api", attributes: [("url.template", .Str("/api/buckets/{namespace}/{repo}/batch")), ("huggingface.namespace", .Str(req.r#namespace.clone())), ("huggingface.repo", .Str(req.repo.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("namespace", distilled.to_value(req.r#namespace)), ("repo", distilled.to_value(req.repo))], [], [], []) }
     match move distilled.execute(op, to, call, { f => batch_file_operations_match(f) }, { res, mode => distilled.json_body<BatchFileOperationsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -97,6 +99,7 @@ pub fn create_bucket(req: CreateBucketRequest) -> CreateBucketResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "HuggingFace.CreateBucket", method: "Buckets/CreateBucket", system: "huggingface-api", attributes: [("url.template", .Str("/api/buckets/{namespace}/{repo}")), ("huggingface.namespace", .Str(req.r#namespace.clone())), ("huggingface.repo", .Str(req.repo.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("namespace", distilled.to_value(req.r#namespace)), ("repo", distilled.to_value(req.repo))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_bucket_match(f) }, { res, mode => distilled.json_body<CreateBucketResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -117,6 +120,7 @@ pub fn delete_bucket(req: DeleteBucketRequest) -> ()
     distilled.push_label(mut target, "repo", req.repo)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "HuggingFace.DeleteBucket", method: "Buckets/DeleteBucket", system: "huggingface-api", attributes: [("url.template", .Str("/api/buckets/{namespace}/{repo}")), ("huggingface.namespace", .Str(req.r#namespace.clone())), ("huggingface.repo", .Str(req.repo.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("namespace", distilled.to_value(req.r#namespace)), ("repo", distilled.to_value(req.repo))], [], [], []) }
     match move distilled.execute(op, to, call, { f => huggingface.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail huggingface.api_error(found.id, failure)
@@ -144,6 +148,7 @@ pub fn duplicate_xet_files(req: DuplicateXetFilesRequest) -> DuplicateXetFilesRe
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "HuggingFace.DuplicateXetFiles", method: "Buckets/DuplicateXetFiles", system: "huggingface-api", attributes: [("url.template", .Str("/api/buckets/{namespace}/{repo}/lfs-files/duplicate")), ("huggingface.namespace", .Str(req.r#namespace.clone())), ("huggingface.repo", .Str(req.repo.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("namespace", distilled.to_value(req.r#namespace)), ("repo", distilled.to_value(req.repo))], [], [], []) }
     match move distilled.execute(op, to, call, { f => huggingface.api_match(f) }, { res, mode => distilled.json_body<DuplicateXetFilesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail huggingface.api_error(found.id, failure)
@@ -183,6 +188,7 @@ pub fn follow_changes(req: FollowChangesRequest) -> ()
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "HuggingFace.FollowChanges", method: "Buckets/FollowChanges", system: "huggingface-api", attributes: [("url.template", .Str("/api/buckets/{namespace}/{repo}/events")), ("huggingface.namespace", .Str(req.r#namespace.clone())), ("huggingface.repo", .Str(req.repo.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("namespace", distilled.to_value(req.r#namespace)), ("repo", distilled.to_value(req.repo)), ("cursor", distilled.told(req.cursor)), ("since", distilled.told(req.since))], [], [], []) }
     match move distilled.execute(op, to, call, { f => huggingface.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail huggingface.api_error(found.id, failure)
@@ -200,6 +206,7 @@ pub fn get_bucket_details(req: GetBucketDetailsRequest) -> GetBucketDetailsRespo
     distilled.push_label(mut target, "repo", req.repo)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "HuggingFace.GetBucketDetails", method: "Buckets/GetBucketDetails", system: "huggingface-api", attributes: [("url.template", .Str("/api/buckets/{namespace}/{repo}")), ("huggingface.namespace", .Str(req.r#namespace.clone())), ("huggingface.repo", .Str(req.repo.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("namespace", distilled.to_value(req.r#namespace)), ("repo", distilled.to_value(req.repo))], [], [], []) }
     match move distilled.execute(op, to, call, { f => huggingface.api_match(f) }, { res, mode => distilled.json_body<GetBucketDetailsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail huggingface.api_error(found.id, failure)
@@ -235,6 +242,7 @@ pub fn get_file_metadata(req: GetFileMetadataRequest) -> GetFileMetadataResponse
     }
     let call = distilled.Call { method: http.Method.Get, target, headers }
     let op = described(distilled.Operation { name: "HuggingFace.GetFileMetadata", method: "Buckets/GetFileMetadata", system: "huggingface-api", attributes: [("url.template", .Str("/buckets/{namespace}/{repo}/resolve/{path}")), ("huggingface.namespace", .Str(req.r#namespace.clone())), ("huggingface.repo", .Str(req.repo.clone())), ("huggingface.path", .Str(req.path.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("namespace", distilled.to_value(req.r#namespace)), ("repo", distilled.to_value(req.repo)), ("path", distilled.to_value(req.path)), ("noContentDisposition", distilled.told(req.no_content_disposition)), ("download", distilled.told(req.download)), ("Accept", distilled.told(req.accept))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_file_metadata_match(f) }, { res, mode => distilled.json_body<GetFileMetadataResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -257,6 +265,7 @@ pub fn get_resource_group(req: GetResourceGroupRequest) -> GetResourceGroupRespo
     target.push("/resource-group")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "HuggingFace.GetResourceGroup", method: "Buckets/GetResourceGroup", system: "huggingface-api", attributes: [("url.template", .Str("/api/buckets/{namespace}/{repo}/resource-group")), ("huggingface.namespace", .Str(req.r#namespace.clone())), ("huggingface.repo", .Str(req.repo.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("namespace", distilled.to_value(req.r#namespace)), ("repo", distilled.to_value(req.repo))], [], [], []) }
     match move distilled.execute(op, to, call, { f => huggingface.api_match(f) }, { res, mode => distilled.json_body<GetResourceGroupResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail huggingface.api_error(found.id, failure)
@@ -294,6 +303,7 @@ pub fn list_files(req: ListFilesRequest) -> Vec<ListFilesResponseBodyItem>
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "HuggingFace.ListFiles", method: "Buckets/ListFiles", system: "huggingface-api", attributes: [("url.template", .Str("/api/buckets/{namespace}/{repo}/tree/{path}")), ("huggingface.namespace", .Str(req.r#namespace.clone())), ("huggingface.repo", .Str(req.repo.clone())), ("huggingface.path", .Str(req.path.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("namespace", distilled.to_value(req.r#namespace)), ("repo", distilled.to_value(req.repo)), ("path", distilled.to_value(req.path)), ("limit", distilled.told(req.limit)), ("cursor", distilled.told(req.cursor)), ("startAfter", distilled.told(req.start_after)), ("recursive", distilled.told(req.recursive)), ("sort", distilled.told(req.sort)), ("direction", distilled.told(req.direction))], [], [], []) }
     match move distilled.execute(op, to, call, { f => huggingface.api_match(f) }, { res, mode => distilled.json_body<Vec<ListFilesResponseBodyItem>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail huggingface.api_error(found.id, failure)
@@ -312,6 +322,7 @@ pub fn list_namespace_buckets(req: ListNamespaceBucketsRequest) -> Vec<ListNames
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "HuggingFace.ListNamespaceBuckets", method: "Buckets/ListNamespaceBuckets", system: "huggingface-api", attributes: [("url.template", .Str("/api/buckets/{namespace}")), ("huggingface.namespace", .Str(req.r#namespace.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("namespace", distilled.to_value(req.r#namespace)), ("search", distilled.told(req.search))], [], [], []) }
     match move distilled.execute(op, to, call, { f => huggingface.api_match(f) }, { res, mode => distilled.json_body<Vec<ListNamespaceBucketsResponseBodyItem>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail huggingface.api_error(found.id, failure)
@@ -336,6 +347,7 @@ pub fn list_paths_info(req: ListPathsInfoRequest) -> Vec<ListPathsInfoResponseBo
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "HuggingFace.ListPathsInfo", method: "Buckets/ListPathsInfo", system: "huggingface-api", attributes: [("url.template", .Str("/api/buckets/{namespace}/{repo}/paths-info")), ("huggingface.namespace", .Str(req.r#namespace.clone())), ("huggingface.repo", .Str(req.repo.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("namespace", distilled.to_value(req.r#namespace)), ("repo", distilled.to_value(req.repo))], [], [], []) }
     match move distilled.execute(op, to, call, { f => huggingface.api_match(f) }, { res, mode => distilled.json_body<Vec<ListPathsInfoResponseBodyItem>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail huggingface.api_error(found.id, failure)
@@ -362,6 +374,7 @@ pub fn update_bucket_settings(req: UpdateBucketSettingsRequest) -> UpdateBucketS
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "HuggingFace.UpdateBucketSettings", method: "Buckets/UpdateBucketSettings", system: "huggingface-api", attributes: [("url.template", .Str("/api/buckets/{namespace}/{repo}/settings")), ("huggingface.namespace", .Str(req.r#namespace.clone())), ("huggingface.repo", .Str(req.repo.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("namespace", distilled.to_value(req.r#namespace)), ("repo", distilled.to_value(req.repo))], [], [], []) }
     match move distilled.execute(op, to, call, { f => huggingface.api_match(f) }, { res, mode => distilled.json_body<UpdateBucketSettingsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail huggingface.api_error(found.id, failure)
@@ -380,6 +393,7 @@ pub fn xet_read_token(req: XetReadTokenRequest) -> XetReadTokenResponse
     target.push("/xet-read-token")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "HuggingFace.XetReadToken", method: "Buckets/XetReadToken", system: "huggingface-api", attributes: [("url.template", .Str("/api/buckets/{namespace}/{repo}/xet-read-token")), ("huggingface.namespace", .Str(req.r#namespace.clone())), ("huggingface.repo", .Str(req.repo.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("namespace", distilled.to_value(req.r#namespace)), ("repo", distilled.to_value(req.repo))], [], ["accessToken"], []) }
     match move distilled.execute(op, to, call, { f => huggingface.api_match(f) }, { res, mode => distilled.json_body<XetReadTokenResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail huggingface.api_error(found.id, failure)
@@ -398,6 +412,7 @@ pub fn xet_write_token(req: XetWriteTokenRequest) -> XetWriteTokenResponse
     target.push("/xet-write-token")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "HuggingFace.XetWriteToken", method: "Buckets/XetWriteToken", system: "huggingface-api", attributes: [("url.template", .Str("/api/buckets/{namespace}/{repo}/xet-write-token")), ("huggingface.namespace", .Str(req.r#namespace.clone())), ("huggingface.repo", .Str(req.repo.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("namespace", distilled.to_value(req.r#namespace)), ("repo", distilled.to_value(req.repo))], [], ["accessToken"], []) }
     match move distilled.execute(op, to, call, { f => huggingface.api_match(f) }, { res, mode => distilled.json_body<XetWriteTokenResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail huggingface.api_error(found.id, failure)

@@ -42,6 +42,7 @@ pub fn cancel_tag_sync_task(req: CancelTagSyncTaskInput) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ResourceGroups.CancelTagSyncTask", method: "ResourceGroups/CancelTagSyncTask", system: "aws-api", attributes: [("url.template", .Str("/cancel-tag-sync-task"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => cancel_tag_sync_task_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -102,6 +103,7 @@ pub fn create_group(req: CreateGroupInput) -> CreateGroupOutput
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ResourceGroups.CreateGroup", method: "ResourceGroups/CreateGroup", system: "aws-api", attributes: [("url.template", .Str("/groups"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_group_match(f) }, { res, mode => distilled.json_body<CreateGroupOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -151,6 +153,7 @@ pub fn delete_group(req: DeleteGroupInput) -> DeleteGroupOutput
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ResourceGroups.DeleteGroup", method: "ResourceGroups/DeleteGroup", system: "aws-api", attributes: [("url.template", .Str("/delete-group"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_group_match(f) }, { res, mode => distilled.json_body<DeleteGroupOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -188,6 +191,7 @@ pub fn get_account_settings(req: GetAccountSettingsRequest) -> GetAccountSetting
     let target: str = "/get-account-settings"
     let call = distilled.Call { method: http.Method.Post, target, accept: "" }
     let op = described(distilled.Operation { name: "ResourceGroups.GetAccountSettings", method: "ResourceGroups/GetAccountSettings", system: "aws-api", attributes: [("url.template", .Str("/get-account-settings"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_account_settings_match(f) }, { res, mode => distilled.json_body<GetAccountSettingsOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -235,6 +239,7 @@ pub fn get_group(req: GetGroupInput) -> GetGroupOutput
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ResourceGroups.GetGroup", method: "ResourceGroups/GetGroup", system: "aws-api", attributes: [("url.template", .Str("/get-group"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_group_match(f) }, { res, mode => distilled.json_body<GetGroupOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -285,6 +290,7 @@ pub fn get_group_configuration(req: GetGroupConfigurationInput) -> GetGroupConfi
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ResourceGroups.GetGroupConfiguration", method: "ResourceGroups/GetGroupConfiguration", system: "aws-api", attributes: [("url.template", .Str("/get-group-configuration"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_group_configuration_match(f) }, { res, mode => distilled.json_body<GetGroupConfigurationOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -336,6 +342,7 @@ pub fn get_group_query(req: GetGroupQueryInput) -> GetGroupQueryOutput
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ResourceGroups.GetGroupQuery", method: "ResourceGroups/GetGroupQuery", system: "aws-api", attributes: [("url.template", .Str("/get-group-query"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_group_query_match(f) }, { res, mode => distilled.json_body<GetGroupQueryOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -380,6 +387,7 @@ pub fn get_tags(req: GetTagsInput) -> GetTagsOutput
     target.push("/tags")
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "ResourceGroups.GetTags", method: "ResourceGroups/GetTags", system: "aws-api", attributes: [("url.template", .Str("/resources/{Arn}/tags"))] })
+    if distilled.Telemetry.verbose() { op.tell([("Arn", distilled.to_value(req.arn))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_tags_match(f) }, { res, mode => distilled.json_body<GetTagsOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -429,6 +437,7 @@ pub fn get_tag_sync_task(req: GetTagSyncTaskInput) -> GetTagSyncTaskOutput
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ResourceGroups.GetTagSyncTask", method: "ResourceGroups/GetTagSyncTask", system: "aws-api", attributes: [("url.template", .Str("/get-tag-sync-task"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_tag_sync_task_match(f) }, { res, mode => distilled.json_body<GetTagSyncTaskOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -482,6 +491,7 @@ pub fn group_resources(req: GroupResourcesInput) -> GroupResourcesOutput
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ResourceGroups.GroupResources", method: "ResourceGroups/GroupResources", system: "aws-api", attributes: [("url.template", .Str("/group-resources"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => group_resources_match(f) }, { res, mode => distilled.json_body<GroupResourcesOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -531,6 +541,7 @@ pub fn list_grouping_statuses(req: ListGroupingStatusesInput) -> ListGroupingSta
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ResourceGroups.ListGroupingStatuses", method: "ResourceGroups/ListGroupingStatuses", system: "aws-api", attributes: [("url.template", .Str("/list-grouping-statuses"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_grouping_statuses_match(f) }, { res, mode => distilled.json_body<ListGroupingStatusesOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -622,6 +633,7 @@ pub fn list_group_resources(req: ListGroupResourcesInput) -> ListGroupResourcesO
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ResourceGroups.ListGroupResources", method: "ResourceGroups/ListGroupResources", system: "aws-api", attributes: [("url.template", .Str("/list-group-resources"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_group_resources_match(f) }, { res, mode => distilled.json_body<ListGroupResourcesOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -708,6 +720,7 @@ pub fn list_groups(req: ListGroupsInput) -> ListGroupsOutput
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ResourceGroups.ListGroups", method: "ResourceGroups/ListGroups", system: "aws-api", attributes: [("url.template", .Str("/groups-list"))] })
+    if distilled.Telemetry.verbose() { op.tell([("maxResults", distilled.told(req.max_results)), ("nextToken", distilled.told(req.next_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_groups_match(f) }, { res, mode => distilled.json_body<ListGroupsOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -791,6 +804,7 @@ pub fn list_tag_sync_tasks(req: ListTagSyncTasksInput) -> ListTagSyncTasksOutput
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ResourceGroups.ListTagSyncTasks", method: "ResourceGroups/ListTagSyncTasks", system: "aws-api", attributes: [("url.template", .Str("/list-tag-sync-tasks"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_tag_sync_tasks_match(f) }, { res, mode => distilled.json_body<ListTagSyncTasksOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -875,6 +889,7 @@ pub fn put_group_configuration(req: PutGroupConfigurationInput) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ResourceGroups.PutGroupConfiguration", method: "ResourceGroups/PutGroupConfiguration", system: "aws-api", attributes: [("url.template", .Str("/put-group-configuration"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => put_group_configuration_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -929,6 +944,7 @@ pub fn search_resources(req: SearchResourcesInput) -> SearchResourcesOutput
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ResourceGroups.SearchResources", method: "ResourceGroups/SearchResources", system: "aws-api", attributes: [("url.template", .Str("/resources/search"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => search_resources_match(f) }, { res, mode => distilled.json_body<SearchResourcesOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1027,6 +1043,7 @@ pub fn start_tag_sync_task(req: StartTagSyncTaskInput) -> StartTagSyncTaskOutput
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ResourceGroups.StartTagSyncTask", method: "ResourceGroups/StartTagSyncTask", system: "aws-api", attributes: [("url.template", .Str("/start-tag-sync-task"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => start_tag_sync_task_match(f) }, { res, mode => distilled.json_body<StartTagSyncTaskOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1081,6 +1098,7 @@ pub fn tag(req: TagInput) -> TagOutput
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ResourceGroups.Tag", method: "ResourceGroups/Tag", system: "aws-api", attributes: [("url.template", .Str("/resources/{Arn}/tags"))] })
+    if distilled.Telemetry.verbose() { op.tell([("Arn", distilled.to_value(req.arn))], [], [], []) }
     match move distilled.execute(op, to, call, { f => tag_match(f) }, { res, mode => distilled.json_body<TagOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1132,6 +1150,7 @@ pub fn ungroup_resources(req: UngroupResourcesInput) -> UngroupResourcesOutput
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ResourceGroups.UngroupResources", method: "ResourceGroups/UngroupResources", system: "aws-api", attributes: [("url.template", .Str("/ungroup-resources"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => ungroup_resources_match(f) }, { res, mode => distilled.json_body<UngroupResourcesOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1181,6 +1200,7 @@ pub fn untag(req: UntagInput) -> UntagOutput
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ResourceGroups.Untag", method: "ResourceGroups/Untag", system: "aws-api", attributes: [("url.template", .Str("/resources/{Arn}/tags"))] })
+    if distilled.Telemetry.verbose() { op.tell([("Arn", distilled.to_value(req.arn))], [], [], []) }
     match move distilled.execute(op, to, call, { f => untag_match(f) }, { res, mode => distilled.json_body<UntagOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1227,6 +1247,7 @@ pub fn update_account_settings(req: UpdateAccountSettingsInput) -> UpdateAccount
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ResourceGroups.UpdateAccountSettings", method: "ResourceGroups/UpdateAccountSettings", system: "aws-api", attributes: [("url.template", .Str("/update-account-settings"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_account_settings_match(f) }, { res, mode => distilled.json_body<UpdateAccountSettingsOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1279,6 +1300,7 @@ pub fn update_group(req: UpdateGroupInput) -> UpdateGroupOutput
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ResourceGroups.UpdateGroup", method: "ResourceGroups/UpdateGroup", system: "aws-api", attributes: [("url.template", .Str("/update-group"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_group_match(f) }, { res, mode => distilled.json_body<UpdateGroupOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1330,6 +1352,7 @@ pub fn update_group_query(req: UpdateGroupQueryInput) -> UpdateGroupQueryOutput
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ResourceGroups.UpdateGroupQuery", method: "ResourceGroups/UpdateGroupQuery", system: "aws-api", attributes: [("url.template", .Str("/update-group-query"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_group_query_match(f) }, { res, mode => distilled.json_body<UpdateGroupQueryOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

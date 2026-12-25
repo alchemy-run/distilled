@@ -33,6 +33,7 @@ pub fn create_data_product_usage_example(req: CreateDataProductUsageExampleReque
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "StarburstGalaxy.CreateDataProductUsageExample", method: "DataProductUsageExampleService/CreateDataProductUsageExample", system: "starburst-galaxy-api", attributes: [("url.template", .Str("/public/api/v1/dataProduct/{dataProductId}/usageExample")), ("starburst_galaxy.data_product_id", .Str(req.data_product_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("dataProductId", distilled.to_value(req.data_product_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_data_product_usage_example_match(f) }, { res, mode => distilled.json_body<UsageExample>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -62,6 +63,7 @@ pub fn delete_data_product_usage_example(req: DeleteDataProductUsageExampleReque
     distilled.push_label(mut target, "usageExampleId", req.usage_example_id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "StarburstGalaxy.DeleteDataProductUsageExample", method: "DataProductUsageExampleService/DeleteDataProductUsageExample", system: "starburst-galaxy-api", attributes: [("url.template", .Str("/public/api/v1/dataProduct/{dataProductId}/usageExample/{usageExampleId}")), ("starburst_galaxy.data_product_id", .Str(req.data_product_id.clone())), ("starburst_galaxy.usage_example_id", .Str(req.usage_example_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("dataProductId", distilled.to_value(req.data_product_id)), ("usageExampleId", distilled.to_value(req.usage_example_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_data_product_usage_example_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -96,6 +98,7 @@ pub fn list_data_product_usage_examples(req: ListDataProductUsageExamplesRequest
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "StarburstGalaxy.ListDataProductUsageExamples", method: "DataProductUsageExampleService/ListDataProductUsageExamples", system: "starburst-galaxy-api", attributes: [("url.template", .Str("/public/api/v1/dataProduct/{dataProductId}/usageExample")), ("starburst_galaxy.data_product_id", .Str(req.data_product_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("dataProductId", distilled.to_value(req.data_product_id)), ("pageToken", distilled.told(req.page_token)), ("pageSize", distilled.told(req.page_size))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_data_product_usage_examples_match(f) }, { res, mode => distilled.json_body<PaginatedUsageExample>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -170,6 +173,7 @@ pub fn update_data_product_usage_example(req: UpdateDataProductUsageExampleReque
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "StarburstGalaxy.UpdateDataProductUsageExample", method: "DataProductUsageExampleService/UpdateDataProductUsageExample", system: "starburst-galaxy-api", attributes: [("url.template", .Str("/public/api/v1/dataProduct/{dataProductId}/usageExample/{usageExampleId}")), ("starburst_galaxy.data_product_id", .Str(req.data_product_id.clone())), ("starburst_galaxy.usage_example_id", .Str(req.usage_example_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("dataProductId", distilled.to_value(req.data_product_id)), ("usageExampleId", distilled.to_value(req.usage_example_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_data_product_usage_example_match(f) }, { res, mode => distilled.json_body<UsageExample>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

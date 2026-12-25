@@ -28,6 +28,7 @@ pub fn create_admin_clusters_add(req: CreateAdminClustersAddRequest) -> APIEntit
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Gitlab.CreateAdminClustersAdd", method: "GitLabClusters/CreateAdminClustersAdd", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/admin/clusters/add"))] })
+    if distilled.Telemetry.verbose() { op.tell([], ["token"], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => distilled.json_body<APIEntitiesCluster>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -58,6 +59,7 @@ pub fn create_group_clusters_user(req: CreateGroupClustersUserRequest) -> APIEnt
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Gitlab.CreateGroupClustersUser", method: "GitLabClusters/CreateGroupClustersUser", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/groups/{id}/clusters/user")), ("gitlab.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], ["token"], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => distilled.json_body<APIEntitiesClusterGroup>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -87,6 +89,7 @@ pub fn create_project_clusters_user(req: CreateProjectClustersUserRequest) -> AP
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Gitlab.CreateProjectClustersUser", method: "GitLabClusters/CreateProjectClustersUser", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/projects/{id}/clusters/user")), ("gitlab.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], ["token"], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => distilled.json_body<APIEntitiesClusterProject>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -105,6 +108,7 @@ pub fn delete_admin_cluster(req: DeleteAdminClusterRequest) -> APIEntitiesCluste
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/api/v4/admin/clusters/{cluster_id}"))]
     distilled.set_fact(mut facts, "gitlab.cluster_id", .Int(req.cluster_id))
     let op = described(distilled.Operation { name: "Gitlab.DeleteAdminCluster", method: "GitLabClusters/DeleteAdminCluster", system: "gitlab-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("cluster_id", distilled.to_value(req.cluster_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => distilled.json_body<APIEntitiesCluster>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -125,6 +129,7 @@ pub fn delete_group_cluster(req: DeleteGroupClusterRequest) -> APIEntitiesCluste
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/api/v4/groups/{id}/clusters/{cluster_id}")), ("gitlab.id", .Str(req.id.clone()))]
     distilled.set_fact(mut facts, "gitlab.cluster_id", .Int(req.cluster_id))
     let op = described(distilled.Operation { name: "Gitlab.DeleteGroupCluster", method: "GitLabClusters/DeleteGroupCluster", system: "gitlab-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("cluster_id", distilled.to_value(req.cluster_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => distilled.json_body<APIEntitiesClusterGroup>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -145,6 +150,7 @@ pub fn delete_project_cluster(req: DeleteProjectClusterRequest) -> APIEntitiesCl
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/api/v4/projects/{id}/clusters/{cluster_id}")), ("gitlab.id", .Str(req.id.clone()))]
     distilled.set_fact(mut facts, "gitlab.cluster_id", .Int(req.cluster_id))
     let op = described(distilled.Operation { name: "Gitlab.DeleteProjectCluster", method: "GitLabClusters/DeleteProjectCluster", system: "gitlab-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("cluster_id", distilled.to_value(req.cluster_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => distilled.json_body<APIEntitiesClusterProject>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -162,6 +168,7 @@ pub fn get_admin_cluster(req: GetAdminClusterRequest) -> APIEntitiesCluster
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/api/v4/admin/clusters/{cluster_id}"))]
     distilled.set_fact(mut facts, "gitlab.cluster_id", .Int(req.cluster_id))
     let op = described(distilled.Operation { name: "Gitlab.GetAdminCluster", method: "GitLabClusters/GetAdminCluster", system: "gitlab-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("cluster_id", distilled.to_value(req.cluster_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => distilled.json_body<APIEntitiesCluster>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -176,6 +183,7 @@ pub fn get_admin_clusters(req: GetAdminClustersRequest) -> Vec<APIEntitiesCluste
     let target: str = "/api/v4/admin/clusters"
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Gitlab.GetAdminClusters", method: "GitLabClusters/GetAdminClusters", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/admin/clusters"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => distilled.json_body<Vec<APIEntitiesCluster>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -194,6 +202,7 @@ pub fn get_discover_cert_based_clusters(req: GetDiscoverCertBasedClustersRequest
     distilled.push_query(mut target, "group_id", "${req.group_id}")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Gitlab.GetDiscoverCertBasedClusters", method: "GitLabClusters/GetDiscoverCertBasedClusters", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/discover-cert-based-clusters"))] })
+    if distilled.Telemetry.verbose() { op.tell([("group_id", distilled.to_value(req.group_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => distilled.json_body<APIEntitiesDiscoveredClusters>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -213,6 +222,7 @@ pub fn get_group_cluster(req: GetGroupClusterRequest) -> APIEntitiesClusterGroup
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/api/v4/groups/{id}/clusters/{cluster_id}")), ("gitlab.id", .Str(req.id.clone()))]
     distilled.set_fact(mut facts, "gitlab.cluster_id", .Int(req.cluster_id))
     let op = described(distilled.Operation { name: "Gitlab.GetGroupCluster", method: "GitLabClusters/GetGroupCluster", system: "gitlab-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("cluster_id", distilled.to_value(req.cluster_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => distilled.json_body<APIEntitiesClusterGroup>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -239,6 +249,7 @@ priv fn get_group_clusters_linked(req: GetGroupClustersRequest) -> (Vec<APIEntit
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Gitlab.GetGroupClusters", method: "GitLabClusters/GetGroupClusters", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/groups/{id}/clusters")), ("gitlab.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("page", distilled.told(req.page)), ("per_page", distilled.told(req.per_page))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => get_group_clusters_link(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -299,6 +310,7 @@ pub fn get_project_cluster(req: GetProjectClusterRequest) -> APIEntitiesClusterP
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/api/v4/projects/{id}/clusters/{cluster_id}")), ("gitlab.id", .Str(req.id.clone()))]
     distilled.set_fact(mut facts, "gitlab.cluster_id", .Int(req.cluster_id))
     let op = described(distilled.Operation { name: "Gitlab.GetProjectCluster", method: "GitLabClusters/GetProjectCluster", system: "gitlab-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("cluster_id", distilled.to_value(req.cluster_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => distilled.json_body<APIEntitiesClusterProject>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -325,6 +337,7 @@ priv fn get_project_clusters_linked(req: GetProjectClustersRequest) -> (Vec<APIE
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Gitlab.GetProjectClusters", method: "GitLabClusters/GetProjectClusters", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/projects/{id}/clusters")), ("gitlab.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("page", distilled.told(req.page)), ("per_page", distilled.told(req.per_page))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => get_project_clusters_link(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -398,6 +411,7 @@ pub fn put_admin_cluster(req: PutAdminClusterRequest) -> APIEntitiesClusterProje
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/api/v4/admin/clusters/{cluster_id}"))]
     distilled.set_fact(mut facts, "gitlab.cluster_id", .Int(req.cluster_id))
     let op = described(distilled.Operation { name: "Gitlab.PutAdminCluster", method: "GitLabClusters/PutAdminCluster", system: "gitlab-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("cluster_id", distilled.to_value(req.cluster_id))], ["token"], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => distilled.json_body<APIEntitiesClusterProject>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -432,6 +446,7 @@ pub fn put_group_cluster(req: PutGroupClusterRequest) -> APIEntitiesClusterGroup
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/api/v4/groups/{id}/clusters/{cluster_id}")), ("gitlab.id", .Str(req.id.clone()))]
     distilled.set_fact(mut facts, "gitlab.cluster_id", .Int(req.cluster_id))
     let op = described(distilled.Operation { name: "Gitlab.PutGroupCluster", method: "GitLabClusters/PutGroupCluster", system: "gitlab-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("cluster_id", distilled.to_value(req.cluster_id))], ["token"], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => distilled.json_body<APIEntitiesClusterGroup>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -466,6 +481,7 @@ pub fn put_project_cluster(req: PutProjectClusterRequest) -> APIEntitiesClusterP
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/api/v4/projects/{id}/clusters/{cluster_id}")), ("gitlab.id", .Str(req.id.clone()))]
     distilled.set_fact(mut facts, "gitlab.cluster_id", .Int(req.cluster_id))
     let op = described(distilled.Operation { name: "Gitlab.PutProjectCluster", method: "GitLabClusters/PutProjectCluster", system: "gitlab-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("cluster_id", distilled.to_value(req.cluster_id))], ["token"], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => distilled.json_body<APIEntitiesClusterProject>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)

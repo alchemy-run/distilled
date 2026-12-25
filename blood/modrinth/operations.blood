@@ -30,6 +30,7 @@ pub fn add_files_to_version(req: AddFilesToVersionRequest) -> ()
     headers.push(("Content-Type", content_type))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "Modrinth.AddFilesToVersion", method: "Modrinth/AddFilesToVersion", system: "modrinth-api", attributes: [("url.template", .Str("/version/{id}/file")), ("modrinth.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => add_files_to_version_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -66,6 +67,7 @@ pub fn add_gallery_image(req: AddGalleryImageRequest) -> ()
     }
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Modrinth.AddGalleryImage", method: "Modrinth/AddGalleryImage", system: "modrinth-api", attributes: [("url.template", .Str("/project/{id_slug}/gallery")), ("modrinth.id_slug", .Str(req.id_slug.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id_slug", distilled.to_value(req.id_slug)), ("ext", distilled.to_value(req.ext)), ("featured", distilled.to_value(req.featured)), ("title", distilled.told(req.title)), ("description", distilled.told(req.description)), ("ordering", distilled.told(req.ordering))], [], [], []) }
     match move distilled.execute(op, to, call, { f => add_gallery_image_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -97,6 +99,7 @@ pub fn add_team_member(req: AddTeamMemberRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Modrinth.AddTeamMember", method: "Modrinth/AddTeamMember", system: "modrinth-api", attributes: [("url.template", .Str("/team/{id}/members")), ("modrinth.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => add_team_member_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -122,6 +125,7 @@ pub fn change_project_icon(req: ChangeProjectIconRequest) -> ()
     distilled.push_query(mut target, "ext", req.ext.to_str())
     let call = distilled.Call { method: http.Method.Patch, target }
     let op = described(distilled.Operation { name: "Modrinth.ChangeProjectIcon", method: "Modrinth/ChangeProjectIcon", system: "modrinth-api", attributes: [("url.template", .Str("/project/{id_slug}/icon")), ("modrinth.id_slug", .Str(req.id_slug.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id_slug", distilled.to_value(req.id_slug)), ("ext", distilled.to_value(req.ext))], [], [], []) }
     match move distilled.execute(op, to, call, { f => change_project_icon_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -147,6 +151,7 @@ pub fn change_user_icon(req: ChangeUserIconRequest) -> ()
     target.push("/icon")
     let call = distilled.Call { method: http.Method.Patch, target }
     let op = described(distilled.Operation { name: "Modrinth.ChangeUserIcon", method: "Modrinth/ChangeUserIcon", system: "modrinth-api", attributes: [("url.template", .Str("/user/{id_username}/icon")), ("modrinth.id_username", .Str(req.id_username.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id_username", distilled.to_value(req.id_username))], [], [], []) }
     match move distilled.execute(op, to, call, { f => change_user_icon_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -172,6 +177,7 @@ pub fn check_project_validity(req: CheckProjectValidityRequest) -> ProjectIdenti
     target.push("/check")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Modrinth.CheckProjectValidity", method: "Modrinth/CheckProjectValidity", system: "modrinth-api", attributes: [("url.template", .Str("/project/{id_slug}/check")), ("modrinth.id_slug", .Str(req.id_slug.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id_slug", distilled.to_value(req.id_slug))], [], [], []) }
     match move distilled.execute(op, to, call, { f => check_project_validity_match(f) }, { res, mode => distilled.json_body<ProjectIdentifier>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -203,6 +209,7 @@ pub fn create_project(req: CreateProjectRequest) -> Project
     headers.push(("Content-Type", content_type))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "Modrinth.CreateProject", method: "Modrinth/CreateProject", system: "modrinth-api", attributes: [("url.template", .Str("/project"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_project_match(f) }, { res, mode => distilled.json_body<Project>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -238,6 +245,7 @@ pub fn create_version(req: CreateVersionRequest) -> CreateVersionResponse
     headers.push(("Content-Type", content_type))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "Modrinth.CreateVersion", method: "Modrinth/CreateVersion", system: "modrinth-api", attributes: [("url.template", .Str("/version"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_version_match(f) }, { res, mode => distilled.json_body<CreateVersionResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -265,6 +273,7 @@ pub fn delete_file_from_hash(req: DeleteFileFromHashRequest) -> ()
     }
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Modrinth.DeleteFileFromHash", method: "Modrinth/DeleteFileFromHash", system: "modrinth-api", attributes: [("url.template", .Str("/version_file/{hash}")), ("modrinth.hash", .Str(req.hash.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("hash", distilled.to_value(req.hash)), ("algorithm", distilled.to_value(req.algorithm)), ("version_id", distilled.told(req.version_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_file_from_hash_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -290,6 +299,7 @@ pub fn delete_gallery_image(req: DeleteGalleryImageRequest) -> ()
     distilled.push_query(mut target, "url", req.url)
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Modrinth.DeleteGalleryImage", method: "Modrinth/DeleteGalleryImage", system: "modrinth-api", attributes: [("url.template", .Str("/project/{id_slug}/gallery")), ("modrinth.id_slug", .Str(req.id_slug.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id_slug", distilled.to_value(req.id_slug)), ("url", distilled.to_value(req.url))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_gallery_image_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -313,6 +323,7 @@ pub fn delete_notification(req: DeleteNotificationRequest) -> ()
     distilled.push_label(mut target, "id", req.id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Modrinth.DeleteNotification", method: "Modrinth/DeleteNotification", system: "modrinth-api", attributes: [("url.template", .Str("/notification/{id}")), ("modrinth.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_notification_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -336,6 +347,7 @@ pub fn delete_notifications(req: DeleteNotificationsRequest) -> ()
     distilled.push_query(mut target, "ids", req.ids)
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Modrinth.DeleteNotifications", method: "Modrinth/DeleteNotifications", system: "modrinth-api", attributes: [("url.template", .Str("/notifications"))] })
+    if distilled.Telemetry.verbose() { op.tell([("ids", distilled.to_value(req.ids))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_notifications_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -359,6 +371,7 @@ pub fn delete_project(req: DeleteProjectRequest) -> ()
     distilled.push_label(mut target, "id_slug", req.id_slug)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Modrinth.DeleteProject", method: "Modrinth/DeleteProject", system: "modrinth-api", attributes: [("url.template", .Str("/project/{id_slug}")), ("modrinth.id_slug", .Str(req.id_slug.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id_slug", distilled.to_value(req.id_slug))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_project_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -383,6 +396,7 @@ pub fn delete_project_icon(req: DeleteProjectIconRequest) -> ()
     target.push("/icon")
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Modrinth.DeleteProjectIcon", method: "Modrinth/DeleteProjectIcon", system: "modrinth-api", attributes: [("url.template", .Str("/project/{id_slug}/icon")), ("modrinth.id_slug", .Str(req.id_slug.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id_slug", distilled.to_value(req.id_slug))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_project_icon_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -408,6 +422,7 @@ pub fn delete_team_member(req: DeleteTeamMemberRequest) -> ()
     distilled.push_label(mut target, "id_username", req.id_username)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Modrinth.DeleteTeamMember", method: "Modrinth/DeleteTeamMember", system: "modrinth-api", attributes: [("url.template", .Str("/team/{id}/members/{id_username}")), ("modrinth.id", .Str(req.id.clone())), ("modrinth.id_username", .Str(req.id_username.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("id_username", distilled.to_value(req.id_username))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_team_member_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -431,6 +446,7 @@ pub fn delete_thread_message(req: DeleteThreadMessageRequest) -> ()
     distilled.push_label(mut target, "id", req.id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Modrinth.DeleteThreadMessage", method: "Modrinth/DeleteThreadMessage", system: "modrinth-api", attributes: [("url.template", .Str("/message/{id}")), ("modrinth.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_thread_message_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -456,6 +472,7 @@ pub fn delete_user_icon(req: DeleteUserIconRequest) -> ()
     target.push("/icon")
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Modrinth.DeleteUserIcon", method: "Modrinth/DeleteUserIcon", system: "modrinth-api", attributes: [("url.template", .Str("/user/{id_username}/icon")), ("modrinth.id_username", .Str(req.id_username.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id_username", distilled.to_value(req.id_username))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_user_icon_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -480,6 +497,7 @@ pub fn delete_version(req: DeleteVersionRequest) -> ()
     distilled.push_label(mut target, "id", req.id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Modrinth.DeleteVersion", method: "Modrinth/DeleteVersion", system: "modrinth-api", attributes: [("url.template", .Str("/version/{id}")), ("modrinth.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_version_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -504,6 +522,7 @@ pub fn follow_project(req: FollowProjectRequest) -> ()
     target.push("/follow")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Modrinth.FollowProject", method: "Modrinth/FollowProject", system: "modrinth-api", attributes: [("url.template", .Str("/project/{id_slug}/follow")), ("modrinth.id_slug", .Str(req.id_slug.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id_slug", distilled.to_value(req.id_slug))], [], [], []) }
     match move distilled.execute(op, to, call, { f => follow_project_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -546,6 +565,7 @@ pub fn forge_updates2(req: ForgeUpdatesRequest) -> ForgeUpdates
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Modrinth.ForgeUpdates2", method: "Modrinth/ForgeUpdates2", system: "modrinth-api", attributes: [("url.template", .Str("/updates/{id_slug}/forge_updates.json")), ("modrinth.id_slug", .Str(req.id_slug.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id_slug", distilled.to_value(req.id_slug)), ("neoforge", distilled.told(req.neoforge))], [], [], []) }
     match move distilled.execute(op, to, call, { f => forge_updates2_match(f) }, { res, mode => distilled.json_body<ForgeUpdates>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -570,6 +590,7 @@ pub fn get_dependencies(req: GetDependenciesRequest) -> ProjectDependencyList
     target.push("/dependencies")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Modrinth.GetDependencies", method: "Modrinth/GetDependencies", system: "modrinth-api", attributes: [("url.template", .Str("/project/{id_slug}/dependencies")), ("modrinth.id_slug", .Str(req.id_slug.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id_slug", distilled.to_value(req.id_slug))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_dependencies_match(f) }, { res, mode => distilled.json_body<ProjectDependencyList>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -594,6 +615,7 @@ pub fn get_followed_projects(req: GetFollowedProjectsRequest) -> Vec<Project>
     target.push("/follows")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Modrinth.GetFollowedProjects", method: "Modrinth/GetFollowedProjects", system: "modrinth-api", attributes: [("url.template", .Str("/user/{id_username}/follows")), ("modrinth.id_username", .Str(req.id_username.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id_username", distilled.to_value(req.id_username))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_followed_projects_match(f) }, { res, mode => distilled.json_body<Vec<Project>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -628,6 +650,7 @@ pub fn get_latest_version_from_hash(req: GetLatestVersionFromHashRequest) -> Get
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Modrinth.GetLatestVersionFromHash", method: "Modrinth/GetLatestVersionFromHash", system: "modrinth-api", attributes: [("url.template", .Str("/version_file/{hash}/update")), ("modrinth.hash", .Str(req.hash.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("hash", distilled.to_value(req.hash)), ("algorithm", distilled.to_value(req.algorithm))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_latest_version_from_hash_match(f) }, { res, mode => distilled.json_body<GetLatestVersionFromHashResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -663,6 +686,7 @@ pub fn get_latest_versions_from_hashes(req: GetLatestVersionsFromHashesRequest) 
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Modrinth.GetLatestVersionsFromHashes", method: "Modrinth/GetLatestVersionsFromHashes", system: "modrinth-api", attributes: [("url.template", .Str("/version_files/update"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_latest_versions_from_hashes_match(f) }, { res, mode => distilled.json_body<Map<str, Version>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -686,6 +710,7 @@ pub fn get_notification(req: GetNotificationRequest) -> Notification
     distilled.push_label(mut target, "id", req.id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Modrinth.GetNotification", method: "Modrinth/GetNotification", system: "modrinth-api", attributes: [("url.template", .Str("/notification/{id}")), ("modrinth.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_notification_match(f) }, { res, mode => distilled.json_body<Notification>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -709,6 +734,7 @@ pub fn get_notifications(req: GetNotificationsRequest) -> Vec<Notification>
     distilled.push_query(mut target, "ids", req.ids)
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Modrinth.GetNotifications", method: "Modrinth/GetNotifications", system: "modrinth-api", attributes: [("url.template", .Str("/notifications"))] })
+    if distilled.Telemetry.verbose() { op.tell([("ids", distilled.to_value(req.ids))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_notifications_match(f) }, { res, mode => distilled.json_body<Vec<Notification>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -734,6 +760,7 @@ pub fn get_open_reports(req: GetOpenReportsRequest) -> Vec<Report>
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Modrinth.GetOpenReports", method: "Modrinth/GetOpenReports", system: "modrinth-api", attributes: [("url.template", .Str("/report"))] })
+    if distilled.Telemetry.verbose() { op.tell([("count", distilled.told(req.count))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_open_reports_match(f) }, { res, mode => distilled.json_body<Vec<Report>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -758,6 +785,7 @@ pub fn get_payout_history(req: GetPayoutHistoryRequest) -> UserPayoutHistory
     target.push("/payouts")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Modrinth.GetPayoutHistory", method: "Modrinth/GetPayoutHistory", system: "modrinth-api", attributes: [("url.template", .Str("/user/{id_username}/payouts")), ("modrinth.id_username", .Str(req.id_username.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id_username", distilled.to_value(req.id_username))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_payout_history_match(f) }, { res, mode => distilled.json_body<UserPayoutHistory>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -781,6 +809,7 @@ pub fn get_project(req: GetProjectRequest) -> Project
     distilled.push_label(mut target, "id_slug", req.id_slug)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Modrinth.GetProject", method: "Modrinth/GetProject", system: "modrinth-api", attributes: [("url.template", .Str("/project/{id_slug}")), ("modrinth.id_slug", .Str(req.id_slug.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id_slug", distilled.to_value(req.id_slug))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_project_match(f) }, { res, mode => distilled.json_body<Project>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -799,6 +828,7 @@ pub fn get_projects(req: GetProjectsRequest) -> Vec<Project>
     distilled.push_query(mut target, "ids", req.ids)
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Modrinth.GetProjects", method: "Modrinth/GetProjects", system: "modrinth-api", attributes: [("url.template", .Str("/projects"))] })
+    if distilled.Telemetry.verbose() { op.tell([("ids", distilled.to_value(req.ids))], [], [], []) }
     match move distilled.execute(op, to, call, { f => modrinth.api_match(f) }, { res, mode => distilled.json_body<Vec<Project>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail modrinth.api_error(found.id, failure)
@@ -820,6 +850,7 @@ pub fn get_project_team_members(req: GetProjectTeamMembersRequest) -> Vec<TeamMe
     target.push("/members")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Modrinth.GetProjectTeamMembers", method: "Modrinth/GetProjectTeamMembers", system: "modrinth-api", attributes: [("url.template", .Str("/project/{id_slug}/members")), ("modrinth.id_slug", .Str(req.id_slug.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id_slug", distilled.to_value(req.id_slug))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_project_team_members_match(f) }, { res, mode => distilled.json_body<Vec<TeamMember>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -856,6 +887,7 @@ pub fn get_project_versions(req: GetProjectVersionsRequest) -> Vec<Version>
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Modrinth.GetProjectVersions", method: "Modrinth/GetProjectVersions", system: "modrinth-api", attributes: [("url.template", .Str("/project/{id_slug}/version")), ("modrinth.id_slug", .Str(req.id_slug.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id_slug", distilled.to_value(req.id_slug)), ("loaders", distilled.told(req.loaders)), ("game_versions", distilled.told(req.game_versions)), ("featured", distilled.told(req.featured)), ("include_changelog", distilled.told(req.include_changelog))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_project_versions_match(f) }, { res, mode => distilled.json_body<Vec<Version>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -879,6 +911,7 @@ pub fn get_report(req: GetReportRequest) -> GetReportResponse
     distilled.push_label(mut target, "id", req.id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Modrinth.GetReport", method: "Modrinth/GetReport", system: "modrinth-api", attributes: [("url.template", .Str("/report/{id}")), ("modrinth.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_report_match(f) }, { res, mode => distilled.json_body<GetReportResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -902,6 +935,7 @@ pub fn get_reports(req: GetReportsRequest) -> Vec<Report>
     distilled.push_query(mut target, "ids", req.ids)
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Modrinth.GetReports", method: "Modrinth/GetReports", system: "modrinth-api", attributes: [("url.template", .Str("/reports"))] })
+    if distilled.Telemetry.verbose() { op.tell([("ids", distilled.to_value(req.ids))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_reports_match(f) }, { res, mode => distilled.json_body<Vec<Report>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -921,6 +955,7 @@ pub fn get_team_members(req: GetTeamMembersRequest) -> Vec<TeamMember>
     target.push("/members")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Modrinth.GetTeamMembers", method: "Modrinth/GetTeamMembers", system: "modrinth-api", attributes: [("url.template", .Str("/team/{id}/members")), ("modrinth.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => modrinth.api_match(f) }, { res, mode => distilled.json_body<Vec<TeamMember>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail modrinth.api_error(found.id, failure)
@@ -936,6 +971,7 @@ pub fn get_teams(req: GetTeamsRequest) -> Vec<Vec<TeamMember>>
     distilled.push_query(mut target, "ids", req.ids)
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Modrinth.GetTeams", method: "Modrinth/GetTeams", system: "modrinth-api", attributes: [("url.template", .Str("/teams"))] })
+    if distilled.Telemetry.verbose() { op.tell([("ids", distilled.to_value(req.ids))], [], [], []) }
     match move distilled.execute(op, to, call, { f => modrinth.api_match(f) }, { res, mode => distilled.json_body<Vec<Vec<TeamMember>>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail modrinth.api_error(found.id, failure)
@@ -956,6 +992,7 @@ pub fn get_thread(req: GetThreadRequest) -> Thread
     distilled.push_label(mut target, "id", req.id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Modrinth.GetThread", method: "Modrinth/GetThread", system: "modrinth-api", attributes: [("url.template", .Str("/thread/{id}")), ("modrinth.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_thread_match(f) }, { res, mode => distilled.json_body<Thread>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -979,6 +1016,7 @@ pub fn get_threads(req: GetThreadsRequest) -> Vec<Thread>
     distilled.push_query(mut target, "ids", req.ids)
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Modrinth.GetThreads", method: "Modrinth/GetThreads", system: "modrinth-api", attributes: [("url.template", .Str("/threads"))] })
+    if distilled.Telemetry.verbose() { op.tell([("ids", distilled.to_value(req.ids))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_threads_match(f) }, { res, mode => distilled.json_body<Vec<Thread>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1002,6 +1040,7 @@ pub fn get_user(req: GetUserRequest) -> GetUserResponse
     distilled.push_label(mut target, "id_username", req.id_username)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Modrinth.GetUser", method: "Modrinth/GetUser", system: "modrinth-api", attributes: [("url.template", .Str("/user/{id_username}")), ("modrinth.id_username", .Str(req.id_username.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id_username", distilled.to_value(req.id_username))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_user_match(f) }, { res, mode => distilled.json_body<GetUserResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1019,6 +1058,7 @@ pub fn get_user_from_auth(req: GetUserFromAuthRequest) -> GetUserFromAuthRespons
     let target: str = "/user"
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Modrinth.GetUserFromAuth", method: "Modrinth/GetUserFromAuth", system: "modrinth-api", attributes: [("url.template", .Str("/user"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => modrinth.api_match(f) }, { res, mode => distilled.json_body<GetUserFromAuthResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail modrinth.api_error(found.id, failure)
@@ -1040,6 +1080,7 @@ pub fn get_user_notifications(req: GetUserNotificationsRequest) -> Vec<Notificat
     target.push("/notifications")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Modrinth.GetUserNotifications", method: "Modrinth/GetUserNotifications", system: "modrinth-api", attributes: [("url.template", .Str("/user/{id_username}/notifications")), ("modrinth.id_username", .Str(req.id_username.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id_username", distilled.to_value(req.id_username))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_user_notifications_match(f) }, { res, mode => distilled.json_body<Vec<Notification>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1064,6 +1105,7 @@ pub fn get_user_projects(req: GetUserProjectsRequest) -> Vec<Project>
     target.push("/projects")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Modrinth.GetUserProjects", method: "Modrinth/GetUserProjects", system: "modrinth-api", attributes: [("url.template", .Str("/user/{id_username}/projects")), ("modrinth.id_username", .Str(req.id_username.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id_username", distilled.to_value(req.id_username))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_user_projects_match(f) }, { res, mode => distilled.json_body<Vec<Project>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1082,6 +1124,7 @@ pub fn get_users(req: GetUsersRequest) -> Vec<User>
     distilled.push_query(mut target, "ids", req.ids)
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Modrinth.GetUsers", method: "Modrinth/GetUsers", system: "modrinth-api", attributes: [("url.template", .Str("/users"))] })
+    if distilled.Telemetry.verbose() { op.tell([("ids", distilled.to_value(req.ids))], [], [], []) }
     match move distilled.execute(op, to, call, { f => modrinth.api_match(f) }, { res, mode => distilled.json_body<Vec<User>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail modrinth.api_error(found.id, failure)
@@ -1102,6 +1145,7 @@ pub fn get_version(req: GetVersionRequest) -> GetVersionResponse
     distilled.push_label(mut target, "id", req.id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Modrinth.GetVersion", method: "Modrinth/GetVersion", system: "modrinth-api", attributes: [("url.template", .Str("/version/{id}")), ("modrinth.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_version_match(f) }, { res, mode => distilled.json_body<GetVersionResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1128,6 +1172,7 @@ pub fn get_version_from_id_or_number(req: GetVersionFromIdOrNumberRequest) -> Ge
     distilled.push_label(mut target, "id_number", req.id_number)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Modrinth.GetVersionFromIdOrNumber", method: "Modrinth/GetVersionFromIdOrNumber", system: "modrinth-api", attributes: [("url.template", .Str("/project/{id_slug}/version/{id_number}")), ("modrinth.id_slug", .Str(req.id_slug.clone())), ("modrinth.id_number", .Str(req.id_number.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id_slug", distilled.to_value(req.id_slug)), ("id_number", distilled.to_value(req.id_number))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_version_from_id_or_number_match(f) }, { res, mode => distilled.json_body<GetVersionFromIdOrNumberResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1146,6 +1191,7 @@ pub fn get_versions(req: GetVersionsRequest) -> Vec<Version>
     distilled.push_query(mut target, "ids", req.ids)
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Modrinth.GetVersions", method: "Modrinth/GetVersions", system: "modrinth-api", attributes: [("url.template", .Str("/versions"))] })
+    if distilled.Telemetry.verbose() { op.tell([("ids", distilled.to_value(req.ids))], [], [], []) }
     match move distilled.execute(op, to, call, { f => modrinth.api_match(f) }, { res, mode => distilled.json_body<Vec<Version>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail modrinth.api_error(found.id, failure)
@@ -1167,6 +1213,7 @@ pub fn join_team(req: JoinTeamRequest) -> ()
     target.push("/join")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Modrinth.JoinTeam", method: "Modrinth/JoinTeam", system: "modrinth-api", attributes: [("url.template", .Str("/team/{id}/join")), ("modrinth.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => join_team_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1190,6 +1237,7 @@ pub fn license_text(req: LicenseTextRequest) -> License
     distilled.push_label(mut target, "id", req.id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Modrinth.LicenseText", method: "Modrinth/LicenseText", system: "modrinth-api", attributes: [("url.template", .Str("/tag/license/{id}")), ("modrinth.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => license_text_match(f) }, { res, mode => distilled.json_body<License>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1207,6 +1255,7 @@ pub fn list_category(req: ListCategoryRequest) -> Vec<CategoryTag>
     let target: str = "/tag/category"
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Modrinth.ListCategory", method: "Modrinth/ListCategory", system: "modrinth-api", attributes: [("url.template", .Str("/tag/category"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => modrinth.api_match(f) }, { res, mode => distilled.json_body<Vec<CategoryTag>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail modrinth.api_error(found.id, failure)
@@ -1221,6 +1270,7 @@ pub fn list_donation_platform(req: ListDonationPlatformRequest) -> Vec<DonationP
     let target: str = "/tag/donation_platform"
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Modrinth.ListDonationPlatform", method: "Modrinth/ListDonationPlatform", system: "modrinth-api", attributes: [("url.template", .Str("/tag/donation_platform"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => modrinth.api_match(f) }, { res, mode => distilled.json_body<Vec<DonationPlatformTag>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail modrinth.api_error(found.id, failure)
@@ -1235,6 +1285,7 @@ pub fn list_loader(req: ListLoaderRequest) -> Vec<LoaderTag>
     let target: str = "/tag/loader"
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Modrinth.ListLoader", method: "Modrinth/ListLoader", system: "modrinth-api", attributes: [("url.template", .Str("/tag/loader"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => modrinth.api_match(f) }, { res, mode => distilled.json_body<Vec<LoaderTag>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail modrinth.api_error(found.id, failure)
@@ -1249,6 +1300,7 @@ pub fn list_project_type(req: ListProjectTypeRequest) -> Vec<str>
     let target: str = "/tag/project_type"
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Modrinth.ListProjectType", method: "Modrinth/ListProjectType", system: "modrinth-api", attributes: [("url.template", .Str("/tag/project_type"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => modrinth.api_match(f) }, { res, mode => distilled.json_body<Vec<str>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail modrinth.api_error(found.id, failure)
@@ -1263,6 +1315,7 @@ pub fn list_report_type(req: ListReportTypeRequest) -> Vec<str>
     let target: str = "/tag/report_type"
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Modrinth.ListReportType", method: "Modrinth/ListReportType", system: "modrinth-api", attributes: [("url.template", .Str("/tag/report_type"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => modrinth.api_match(f) }, { res, mode => distilled.json_body<Vec<str>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail modrinth.api_error(found.id, failure)
@@ -1277,6 +1330,7 @@ pub fn list_side_type(req: ListSideTypeRequest) -> Vec<str>
     let target: str = "/tag/side_type"
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Modrinth.ListSideType", method: "Modrinth/ListSideType", system: "modrinth-api", attributes: [("url.template", .Str("/tag/side_type"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => modrinth.api_match(f) }, { res, mode => distilled.json_body<Vec<str>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail modrinth.api_error(found.id, failure)
@@ -1291,6 +1345,7 @@ pub fn list_version(req: ListVersionRequest) -> Vec<GameVersionTag>
     let target: str = "/tag/game_version"
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Modrinth.ListVersion", method: "Modrinth/ListVersion", system: "modrinth-api", attributes: [("url.template", .Str("/tag/game_version"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => modrinth.api_match(f) }, { res, mode => distilled.json_body<Vec<GameVersionTag>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail modrinth.api_error(found.id, failure)
@@ -1325,6 +1380,7 @@ pub fn modify_gallery_image(req: ModifyGalleryImageRequest) -> ()
     }
     let call = distilled.Call { method: http.Method.Patch, target }
     let op = described(distilled.Operation { name: "Modrinth.ModifyGalleryImage", method: "Modrinth/ModifyGalleryImage", system: "modrinth-api", attributes: [("url.template", .Str("/project/{id_slug}/gallery")), ("modrinth.id_slug", .Str(req.id_slug.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id_slug", distilled.to_value(req.id_slug)), ("url", distilled.to_value(req.url)), ("featured", distilled.told(req.featured)), ("title", distilled.told(req.title)), ("description", distilled.told(req.description)), ("ordering", distilled.told(req.ordering))], [], [], []) }
     match move distilled.execute(op, to, call, { f => modify_gallery_image_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1372,6 +1428,7 @@ pub fn modify_project(req: ModifyProjectRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Modrinth.ModifyProject", method: "Modrinth/ModifyProject", system: "modrinth-api", attributes: [("url.template", .Str("/project/{id_slug}")), ("modrinth.id_slug", .Str(req.id_slug.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id_slug", distilled.to_value(req.id_slug))], [], [], []) }
     match move distilled.execute(op, to, call, { f => modify_project_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1403,6 +1460,7 @@ pub fn modify_report(req: ModifyReportRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Modrinth.ModifyReport", method: "Modrinth/ModifyReport", system: "modrinth-api", attributes: [("url.template", .Str("/report/{id}")), ("modrinth.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => modify_report_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1438,6 +1496,7 @@ pub fn modify_team_member(req: ModifyTeamMemberRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Modrinth.ModifyTeamMember", method: "Modrinth/ModifyTeamMember", system: "modrinth-api", attributes: [("url.template", .Str("/team/{id}/members/{id_username}")), ("modrinth.id", .Str(req.id.clone())), ("modrinth.id_username", .Str(req.id_username.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("id_username", distilled.to_value(req.id_username))], [], [], []) }
     match move distilled.execute(op, to, call, { f => modify_team_member_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1471,6 +1530,7 @@ pub fn modify_user(req: ModifyUserRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Modrinth.ModifyUser", method: "Modrinth/ModifyUser", system: "modrinth-api", attributes: [("url.template", .Str("/user/{id_username}")), ("modrinth.id_username", .Str(req.id_username.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id_username", distilled.to_value(req.id_username))], [], [], []) }
     match move distilled.execute(op, to, call, { f => modify_user_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1511,6 +1571,7 @@ pub fn modify_version(req: ModifyVersionRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Modrinth.ModifyVersion", method: "Modrinth/ModifyVersion", system: "modrinth-api", attributes: [("url.template", .Str("/version/{id}")), ("modrinth.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => modify_version_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1534,6 +1595,7 @@ pub fn random_projects(req: RandomProjectsRequest) -> Vec<Project>
     distilled.push_query(mut target, "count", "${req.count}")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Modrinth.RandomProjects", method: "Modrinth/RandomProjects", system: "modrinth-api", attributes: [("url.template", .Str("/projects_random"))] })
+    if distilled.Telemetry.verbose() { op.tell([("count", distilled.to_value(req.count))], [], [], []) }
     match move distilled.execute(op, to, call, { f => random_projects_match(f) }, { res, mode => distilled.json_body<Vec<Project>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1557,6 +1619,7 @@ pub fn read_notification(req: ReadNotificationRequest) -> ()
     distilled.push_label(mut target, "id", req.id)?
     let call = distilled.Call { method: http.Method.Patch, target }
     let op = described(distilled.Operation { name: "Modrinth.ReadNotification", method: "Modrinth/ReadNotification", system: "modrinth-api", attributes: [("url.template", .Str("/notification/{id}")), ("modrinth.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => read_notification_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1580,6 +1643,7 @@ pub fn read_notifications(req: ReadNotificationsRequest) -> ()
     distilled.push_query(mut target, "ids", req.ids)
     let call = distilled.Call { method: http.Method.Patch, target }
     let op = described(distilled.Operation { name: "Modrinth.ReadNotifications", method: "Modrinth/ReadNotifications", system: "modrinth-api", attributes: [("url.template", .Str("/notifications"))] })
+    if distilled.Telemetry.verbose() { op.tell([("ids", distilled.to_value(req.ids))], [], [], []) }
     match move distilled.execute(op, to, call, { f => read_notifications_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1611,6 +1675,7 @@ pub fn schedule_project(req: ScheduleProjectRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Modrinth.ScheduleProject", method: "Modrinth/ScheduleProject", system: "modrinth-api", attributes: [("url.template", .Str("/project/{id_slug}/schedule")), ("modrinth.id_slug", .Str(req.id_slug.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id_slug", distilled.to_value(req.id_slug))], [], [], []) }
     match move distilled.execute(op, to, call, { f => schedule_project_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1642,6 +1707,7 @@ pub fn schedule_version(req: ScheduleVersionRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Modrinth.ScheduleVersion", method: "Modrinth/ScheduleVersion", system: "modrinth-api", attributes: [("url.template", .Str("/version/{id}/schedule")), ("modrinth.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => schedule_version_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1679,6 +1745,7 @@ pub fn search_projects(req: SearchProjectsRequest) -> SearchResults
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Modrinth.SearchProjects", method: "Modrinth/SearchProjects", system: "modrinth-api", attributes: [("url.template", .Str("/search"))] })
+    if distilled.Telemetry.verbose() { op.tell([("query", distilled.told(req.query)), ("facets", distilled.told(req.facets)), ("index", distilled.told(req.index)), ("offset", distilled.told(req.offset)), ("limit", distilled.told(req.limit))], [], [], []) }
     match move distilled.execute(op, to, call, { f => search_projects_match(f) }, { res, mode => distilled.json_body<SearchResults>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1714,6 +1781,7 @@ pub fn send_thread_message(req: SendThreadMessageRequest) -> Thread
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Modrinth.SendThreadMessage", method: "Modrinth/SendThreadMessage", system: "modrinth-api", attributes: [("url.template", .Str("/thread/{id}")), ("modrinth.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => send_thread_message_match(f) }, { res, mode => distilled.json_body<Thread>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1732,6 +1800,7 @@ pub fn statistics2(req: Statistics2Request) -> Statistics
     let target: str = "/statistics"
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Modrinth.Statistics2", method: "Modrinth/Statistics2", system: "modrinth-api", attributes: [("url.template", .Str("/statistics"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => modrinth.api_match(f) }, { res, mode => distilled.json_body<Statistics>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail modrinth.api_error(found.id, failure)
@@ -1761,6 +1830,7 @@ pub fn submit_report(req: SubmitReportRequest) -> SubmitReportResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Modrinth.SubmitReport", method: "Modrinth/SubmitReport", system: "modrinth-api", attributes: [("url.template", .Str("/report"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => submit_report_match(f) }, { res, mode => distilled.json_body<SubmitReportResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1791,6 +1861,7 @@ pub fn transfer_team_ownership(req: TransferTeamOwnershipRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Modrinth.TransferTeamOwnership", method: "Modrinth/TransferTeamOwnership", system: "modrinth-api", attributes: [("url.template", .Str("/team/{id}/owner")), ("modrinth.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => transfer_team_ownership_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1815,6 +1886,7 @@ pub fn unfollow_project(req: UnfollowProjectRequest) -> ()
     target.push("/follow")
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Modrinth.UnfollowProject", method: "Modrinth/UnfollowProject", system: "modrinth-api", attributes: [("url.template", .Str("/project/{id_slug}/follow")), ("modrinth.id_slug", .Str(req.id_slug.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id_slug", distilled.to_value(req.id_slug))], [], [], []) }
     match move distilled.execute(op, to, call, { f => unfollow_project_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1856,6 +1928,7 @@ pub fn update_projects(req: UpdateProjectsRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Modrinth.UpdateProjects", method: "Modrinth/UpdateProjects", system: "modrinth-api", attributes: [("url.template", .Str("/projects"))] })
+    if distilled.Telemetry.verbose() { op.tell([("ids", distilled.to_value(req.ids))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_projects_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1883,6 +1956,7 @@ pub fn version_from_hash(req: VersionFromHashRequest) -> VersionFromHashResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Modrinth.VersionFromHash", method: "Modrinth/VersionFromHash", system: "modrinth-api", attributes: [("url.template", .Str("/version_file/{hash}")), ("modrinth.hash", .Str(req.hash.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("hash", distilled.to_value(req.hash)), ("algorithm", distilled.to_value(req.algorithm)), ("multiple", distilled.told(req.multiple))], [], [], []) }
     match move distilled.execute(op, to, call, { f => version_from_hash_match(f) }, { res, mode => distilled.json_body<VersionFromHashResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1913,6 +1987,7 @@ pub fn versions_from_hashes(req: VersionsFromHashesRequest) -> Map<str, Version>
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Modrinth.VersionsFromHashes", method: "Modrinth/VersionsFromHashes", system: "modrinth-api", attributes: [("url.template", .Str("/version_files"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => versions_from_hashes_match(f) }, { res, mode => distilled.json_body<Map<str, Version>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1940,6 +2015,7 @@ pub fn withdraw_payout(req: WithdrawPayoutRequest) -> ()
     distilled.push_query(mut target, "amount", "${req.amount}")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Modrinth.WithdrawPayout", method: "Modrinth/WithdrawPayout", system: "modrinth-api", attributes: [("url.template", .Str("/user/{id_username}/payouts")), ("modrinth.id_username", .Str(req.id_username.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id_username", distilled.to_value(req.id_username)), ("amount", distilled.to_value(req.amount))], [], [], []) }
     match move distilled.execute(op, to, call, { f => withdraw_payout_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

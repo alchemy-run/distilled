@@ -21,6 +21,7 @@ pub fn get_nodes_by_node_query_url_metadata(req: GetNodesByNodeQueryUrlMetadataR
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Proxmox.GetNodesByNodeQueryUrlMetadata", method: "NodesQueryUrlMetadata/GetNodesByNodeQueryUrlMetadata", system: "proxmox-api", attributes: [("url.template", .Str("/nodes/{node}/query-url-metadata")), ("proxmox.node", .Str(req.node.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("node", distilled.to_value(req.node)), ("url", distilled.to_value(req.url)), ("verify-certificates", distilled.told(req.verify_certificates))], [], [], []) }
     match move distilled.execute(op, to, call, { f => proxmox.api_match(f) }, { res, mode => distilled.json_body<GetNodesByNodeQueryUrlMetadataResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail proxmox.api_error(found.id, failure)

@@ -54,6 +54,7 @@ pub fn search_context(req: SearchContextRequest) -> SearchContextResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Slack.SearchContext", method: "Assistant/SearchContext", system: "slack-api", attributes: [("url.template", .Str("/assistant.search.context"))] })
+    if distilled.Telemetry.verbose() { op.tell([], ["action_token"], [], []) }
     match move distilled.execute(op, to, call, { f => slack.api_match(f) }, { res, mode => distilled.json_body<SearchContextResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail slack.api_error(found.id, failure)
@@ -104,6 +105,7 @@ pub fn search_info(req: SearchInfoRequest) -> SearchInfoResponse
     let target: str = "/assistant.search.info"
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Slack.SearchInfo", method: "Assistant/SearchInfo", system: "slack-api", attributes: [("url.template", .Str("/assistant.search.info"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => slack.api_match(f) }, { res, mode => distilled.json_body<SearchInfoResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail slack.api_error(found.id, failure)
@@ -136,6 +138,7 @@ pub fn set_status(req: SetStatusRequest) -> SetStatusResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Slack.SetStatus", method: "Assistant/SetStatus", system: "slack-api", attributes: [("url.template", .Str("/assistant.threads.setStatus"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => slack.api_match(f) }, { res, mode => distilled.json_body<SetStatusResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail slack.api_error(found.id, failure)
@@ -168,6 +171,7 @@ pub fn set_suggested_prompts(req: SetSuggestedPromptsRequest) -> SetSuggestedPro
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Slack.SetSuggestedPrompts", method: "Assistant/SetSuggestedPrompts", system: "slack-api", attributes: [("url.template", .Str("/assistant.threads.setSuggestedPrompts"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => slack.api_match(f) }, { res, mode => distilled.json_body<SetSuggestedPromptsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail slack.api_error(found.id, failure)
@@ -193,6 +197,7 @@ pub fn set_title(req: SetTitleRequest) -> SetTitleResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Slack.SetTitle", method: "Assistant/SetTitle", system: "slack-api", attributes: [("url.template", .Str("/assistant.threads.setTitle"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => slack.api_match(f) }, { res, mode => distilled.json_body<SetTitleResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail slack.api_error(found.id, failure)

@@ -35,6 +35,7 @@ pub fn delete_manual_contacts(req: DeleteManualContactsRequest) -> ()
     }
     let call = distilled.Call { method: http.Method.Post, target, headers }
     let op = described(distilled.Operation { name: "Dropbox.DeleteManualContacts", method: "Contacts/DeleteManualContacts", system: "dropbox-api", attributes: [("url.template", .Str("/2/contacts/delete_manual_contacts"))] })
+    if distilled.Telemetry.verbose() { op.tell([("Dropbox-API-Select-User", distilled.told(req.dropbox_api_select_user)), ("Dropbox-API-Path-Root", distilled.told(req.dropbox_api_path_root))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_manual_contacts_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -80,6 +81,7 @@ pub fn delete_manual_contacts_batch(req: DeleteManualContactsBatchRequest) -> ()
     }
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "Dropbox.DeleteManualContactsBatch", method: "Contacts/DeleteManualContactsBatch", system: "dropbox-api", attributes: [("url.template", .Str("/2/contacts/delete_manual_contacts_batch"))] })
+    if distilled.Telemetry.verbose() { op.tell([("Dropbox-API-Select-User", distilled.told(req.dropbox_api_select_user)), ("Dropbox-API-Path-Root", distilled.told(req.dropbox_api_path_root))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_manual_contacts_batch_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

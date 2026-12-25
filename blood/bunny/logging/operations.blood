@@ -51,6 +51,7 @@ pub fn get_pull_zone_log(req: GetPullZoneLogRequest, f: ([u8]) -> () fails E) ->
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/{date}/{pullZoneId}.log")), ("bunny.date", .Str(req.date.clone()))]
     distilled.set_fact(mut facts, "bunny.pull_zone_id", .Int(req.pull_zone_id))
     let op = described(distilled.Operation { name: "Bunny.GetPullZoneLog", method: "Logging/GetPullZoneLog", system: "bunny-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("date", distilled.to_value(req.date)), ("pullZoneId", distilled.to_value(req.pull_zone_id)), ("start", distilled.told(req.start)), ("end", distilled.told(req.end)), ("sort", distilled.told(req.sort)), ("status", distilled.told(req.status)), ("search", distilled.told(req.search)), ("download", distilled.told(req.download)), ("timezone", distilled.told(req.timezone))], [], [], [("Content-Type", "content-type")]) }
     match move distilled.download(op, to, call, { f => get_pull_zone_log_match(f) }, { chunk => f(chunk)? })? {
         .Done(headers) => headers
         .Failed { failure, found } => match found.id {
@@ -132,6 +133,7 @@ pub fn list_pull_zone_logs(req: ListPullZoneLogsRequest) -> LogQueryResponse
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/v2/pullzones/{pullZoneId}/logs"))]
     distilled.set_fact(mut facts, "bunny.pull_zone_id", .Int(req.pull_zone_id))
     let op = described(distilled.Operation { name: "Bunny.ListPullZoneLogs", method: "Logging/ListPullZoneLogs", system: "bunny-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("pullZoneId", distilled.to_value(req.pull_zone_id)), ("from", distilled.told(req.r#from)), ("to", distilled.told(req.to)), ("status", distilled.told(req.status)), ("cacheStatus", distilled.told(req.cache_status)), ("country", distilled.told(req.country)), ("edgeLocation", distilled.told(req.edge_location)), ("remoteIp", distilled.told(req.remote_ip)), ("urlContains", distilled.told(req.url_contains)), ("userAgentContains", distilled.told(req.user_agent_contains)), ("refererContains", distilled.told(req.referer_contains)), ("search", distilled.told(req.search)), ("requestId", distilled.told(req.request_id)), ("includeOriginShield", distilled.told(req.include_origin_shield)), ("limit", distilled.told(req.limit)), ("offset", distilled.told(req.offset)), ("order", distilled.told(req.order))], [], ["authorizationHeader"], []) }
     match move distilled.execute(op, to, call, { f => list_pull_zone_logs_match(f) }, { res, mode => distilled.json_body<LogQueryResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

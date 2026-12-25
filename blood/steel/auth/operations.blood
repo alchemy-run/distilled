@@ -16,6 +16,7 @@ pub fn get_well_known_jwks(req: GetWellKnownJwksRequest) -> Jwks
     let target: str = "/.well-known/jwks.json"
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Steel.GetWellKnownJwks", method: "Auth/GetWellKnownJwks", system: "steel-api", attributes: [("url.template", .Str("/.well-known/jwks.json"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => steel.api_match(f) }, { res, mode => distilled.json_body<Jwks>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail steel.api_error(found.id, failure)

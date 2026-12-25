@@ -39,6 +39,7 @@ pub fn create_storage_stores_blob(req: CreateStorageStoresBlobRequest) -> Create
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Vercel.CreateStorageStoresBlob", method: "Storage/CreateStorageStoresBlob", system: "vercel-api", attributes: [("url.template", .Str("/storage/stores/blob"))] })
+    if distilled.Telemetry.verbose() { op.tell([("teamId", distilled.told(req.team_id)), ("slug", distilled.told(req.slug))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_storage_stores_blob_match(f) }, { res, mode => distilled.json_body<CreateStorageStoresBlobResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -75,6 +76,7 @@ pub fn delete_storage_stores_blob(req: DeleteStorageStoresBlobRequest) -> Delete
     }
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Vercel.DeleteStorageStoresBlob", method: "Storage/DeleteStorageStoresBlob", system: "vercel-api", attributes: [("url.template", .Str("/storage/stores/blob/{id}")), ("vercel.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("teamId", distilled.told(req.team_id)), ("slug", distilled.told(req.slug))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_storage_stores_blob_match(f) }, { res, mode => distilled.json_body<DeleteStorageStoresBlobResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -115,6 +117,7 @@ pub fn get_storage_store(req: GetStorageStoreRequest) -> GetStorageStoreResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Vercel.GetStorageStore", method: "Storage/GetStorageStore", system: "vercel-api", attributes: [("url.template", .Str("/storage/stores/{id}")), ("vercel.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("skip-metadata", distilled.told(req.skip_metadata)), ("include-guides", distilled.told(req.include_guides)), ("teamId", distilled.told(req.team_id)), ("slug", distilled.told(req.slug))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_storage_store_match(f) }, { res, mode => distilled.json_body<GetStorageStoreResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

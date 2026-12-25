@@ -43,6 +43,7 @@ pub fn create_event(req: CreateEventRequest) -> CreateEventResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Cloudflare.CreateEvent", method: "WaitingRooms/CreateEvent", system: "cloudflare-api", attributes: [("url.template", .Str("/zones/{zone_id}/waiting_rooms/{waiting_room_id}/events")), ("cloudflare.zone_id", .Str(req.zone_id.clone())), ("cloudflare.waiting_room_id", .Str(req.waiting_room_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("zone_id", distilled.to_value(req.zone_id)), ("waiting_room_id", distilled.to_value(req.waiting_room_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<CreateEventResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -71,6 +72,7 @@ pub fn create_rule(req: CreateRuleRequest) -> Option<Vec<RuleResult>>
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Cloudflare.CreateRule", method: "WaitingRooms/CreateRule", system: "cloudflare-api", attributes: [("url.template", .Str("/zones/{zone_id}/waiting_rooms/{waiting_room_id}/rules")), ("cloudflare.zone_id", .Str(req.zone_id.clone())), ("cloudflare.waiting_room_id", .Str(req.waiting_room_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("zone_id", distilled.to_value(req.zone_id)), ("waiting_room_id", distilled.to_value(req.waiting_room_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<Option<Vec<RuleResult>>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -119,6 +121,7 @@ pub fn create_waiting_room(req: CreateWaitingRoomRequest) -> CreateWaitingRoomRe
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Cloudflare.CreateWaitingRoom", method: "WaitingRooms/CreateWaitingRoom", system: "cloudflare-api", attributes: [("url.template", .Str("/zones/{zone_id}/waiting_rooms")), ("cloudflare.zone_id", .Str(req.zone_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("zone_id", distilled.to_value(req.zone_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_waiting_room_match(f) }, { res, mode => distilled.json_body<CreateWaitingRoomResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -142,6 +145,7 @@ pub fn delete_event(req: DeleteEventRequest) -> DeleteEventResponse
     distilled.push_label(mut target, "event_id", req.event_id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Cloudflare.DeleteEvent", method: "WaitingRooms/DeleteEvent", system: "cloudflare-api", attributes: [("url.template", .Str("/zones/{zone_id}/waiting_rooms/{waiting_room_id}/events/{event_id}")), ("cloudflare.zone_id", .Str(req.zone_id.clone())), ("cloudflare.waiting_room_id", .Str(req.waiting_room_id.clone())), ("cloudflare.event_id", .Str(req.event_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("zone_id", distilled.to_value(req.zone_id)), ("waiting_room_id", distilled.to_value(req.waiting_room_id)), ("event_id", distilled.to_value(req.event_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<DeleteEventResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -161,6 +165,7 @@ pub fn delete_rule(req: DeleteRuleRequest) -> Option<Vec<RuleResult>>
     distilled.push_label(mut target, "rule_id", req.rule_id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Cloudflare.DeleteRule", method: "WaitingRooms/DeleteRule", system: "cloudflare-api", attributes: [("url.template", .Str("/zones/{zone_id}/waiting_rooms/{waiting_room_id}/rules/{rule_id}")), ("cloudflare.zone_id", .Str(req.zone_id.clone())), ("cloudflare.waiting_room_id", .Str(req.waiting_room_id.clone())), ("cloudflare.rule_id", .Str(req.rule_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("zone_id", distilled.to_value(req.zone_id)), ("waiting_room_id", distilled.to_value(req.waiting_room_id)), ("rule_id", distilled.to_value(req.rule_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<Option<Vec<RuleResult>>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -184,6 +189,7 @@ pub fn delete_waiting_room(req: DeleteWaitingRoomRequest) -> DeleteWaitingRoomRe
     distilled.push_label(mut target, "waiting_room_id", req.waiting_room_id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Cloudflare.DeleteWaitingRoom", method: "WaitingRooms/DeleteWaitingRoom", system: "cloudflare-api", attributes: [("url.template", .Str("/zones/{zone_id}/waiting_rooms/{waiting_room_id}")), ("cloudflare.zone_id", .Str(req.zone_id.clone())), ("cloudflare.waiting_room_id", .Str(req.waiting_room_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("zone_id", distilled.to_value(req.zone_id)), ("waiting_room_id", distilled.to_value(req.waiting_room_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_waiting_room_match(f) }, { res, mode => distilled.json_body<DeleteWaitingRoomResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -227,6 +233,7 @@ pub fn edit_event(req: EditEventRequest) -> EditEventResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Cloudflare.EditEvent", method: "WaitingRooms/EditEvent", system: "cloudflare-api", attributes: [("url.template", .Str("/zones/{zone_id}/waiting_rooms/{waiting_room_id}/events/{event_id}")), ("cloudflare.zone_id", .Str(req.zone_id.clone())), ("cloudflare.waiting_room_id", .Str(req.waiting_room_id.clone())), ("cloudflare.event_id", .Str(req.event_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("zone_id", distilled.to_value(req.zone_id)), ("waiting_room_id", distilled.to_value(req.waiting_room_id)), ("event_id", distilled.to_value(req.event_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<EditEventResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -256,6 +263,7 @@ pub fn edit_rule(req: EditRuleRequest) -> Option<Vec<RuleResult>>
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Cloudflare.EditRule", method: "WaitingRooms/EditRule", system: "cloudflare-api", attributes: [("url.template", .Str("/zones/{zone_id}/waiting_rooms/{waiting_room_id}/rules/{rule_id}")), ("cloudflare.zone_id", .Str(req.zone_id.clone())), ("cloudflare.waiting_room_id", .Str(req.waiting_room_id.clone())), ("cloudflare.rule_id", .Str(req.rule_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("zone_id", distilled.to_value(req.zone_id)), ("waiting_room_id", distilled.to_value(req.waiting_room_id)), ("rule_id", distilled.to_value(req.rule_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<Option<Vec<RuleResult>>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -278,6 +286,7 @@ pub fn edit_settings(req: EditSettingsRequest) -> EditSettingsResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Cloudflare.EditSettings", method: "WaitingRooms/EditSettings", system: "cloudflare-api", attributes: [("url.template", .Str("/zones/{zone_id}/waiting_rooms/settings")), ("cloudflare.zone_id", .Str(req.zone_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("zone_id", distilled.to_value(req.zone_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<EditSettingsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -321,6 +330,7 @@ pub fn edit_waiting_room(req: EditWaitingRoomRequest) -> EditWaitingRoomResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Cloudflare.EditWaitingRoom", method: "WaitingRooms/EditWaitingRoom", system: "cloudflare-api", attributes: [("url.template", .Str("/zones/{zone_id}/waiting_rooms/{waiting_room_id}")), ("cloudflare.zone_id", .Str(req.zone_id.clone())), ("cloudflare.waiting_room_id", .Str(req.waiting_room_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("zone_id", distilled.to_value(req.zone_id)), ("waiting_room_id", distilled.to_value(req.waiting_room_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<EditWaitingRoomResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -340,6 +350,7 @@ pub fn get_event(req: GetEventRequest) -> GetEventResponse
     distilled.push_label(mut target, "event_id", req.event_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudflare.GetEvent", method: "WaitingRooms/GetEvent", system: "cloudflare-api", attributes: [("url.template", .Str("/zones/{zone_id}/waiting_rooms/{waiting_room_id}/events/{event_id}")), ("cloudflare.zone_id", .Str(req.zone_id.clone())), ("cloudflare.waiting_room_id", .Str(req.waiting_room_id.clone())), ("cloudflare.event_id", .Str(req.event_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("zone_id", distilled.to_value(req.zone_id)), ("waiting_room_id", distilled.to_value(req.waiting_room_id)), ("event_id", distilled.to_value(req.event_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<GetEventResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -361,6 +372,7 @@ pub fn get_event_detail(req: GetEventDetailRequest) -> GetEventDetailResponse
     target.push("/details")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudflare.GetEventDetail", method: "WaitingRooms/GetEventDetail", system: "cloudflare-api", attributes: [("url.template", .Str("/zones/{zone_id}/waiting_rooms/{waiting_room_id}/events/{event_id}/details")), ("cloudflare.zone_id", .Str(req.zone_id.clone())), ("cloudflare.waiting_room_id", .Str(req.waiting_room_id.clone())), ("cloudflare.event_id", .Str(req.event_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("zone_id", distilled.to_value(req.zone_id)), ("waiting_room_id", distilled.to_value(req.waiting_room_id)), ("event_id", distilled.to_value(req.event_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<GetEventDetailResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -382,6 +394,7 @@ pub fn get_settings(req: GetSettingsRequest) -> GetSettingsResponse
     target.push("/waiting_rooms/settings")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudflare.GetSettings", method: "WaitingRooms/GetSettings", system: "cloudflare-api", attributes: [("url.template", .Str("/zones/{zone_id}/waiting_rooms/settings")), ("cloudflare.zone_id", .Str(req.zone_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("zone_id", distilled.to_value(req.zone_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_settings_match(f) }, { res, mode => distilled.json_body<GetSettingsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -413,6 +426,7 @@ pub fn get_status(req: GetStatusRequest) -> GetStatusResponse
     target.push("/status")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudflare.GetStatus", method: "WaitingRooms/GetStatus", system: "cloudflare-api", attributes: [("url.template", .Str("/zones/{zone_id}/waiting_rooms/{waiting_room_id}/status")), ("cloudflare.zone_id", .Str(req.zone_id.clone())), ("cloudflare.waiting_room_id", .Str(req.waiting_room_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("zone_id", distilled.to_value(req.zone_id)), ("waiting_room_id", distilled.to_value(req.waiting_room_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<GetStatusResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -436,6 +450,7 @@ pub fn get_waiting_room(req: GetWaitingRoomRequest) -> GetWaitingRoomResponse
     distilled.push_label(mut target, "waiting_room_id", req.waiting_room_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudflare.GetWaitingRoom", method: "WaitingRooms/GetWaitingRoom", system: "cloudflare-api", attributes: [("url.template", .Str("/zones/{zone_id}/waiting_rooms/{waiting_room_id}")), ("cloudflare.zone_id", .Str(req.zone_id.clone())), ("cloudflare.waiting_room_id", .Str(req.waiting_room_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("zone_id", distilled.to_value(req.zone_id)), ("waiting_room_id", distilled.to_value(req.waiting_room_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_waiting_room_match(f) }, { res, mode => distilled.json_body<GetWaitingRoomResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -468,6 +483,7 @@ priv fn list_events_linked(req: ListEventsRequest) -> (Option<Vec<EventResult>>,
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudflare.ListEvents", method: "WaitingRooms/ListEvents", system: "cloudflare-api", attributes: [("url.template", .Str("/zones/{zone_id}/waiting_rooms/{waiting_room_id}/events")), ("cloudflare.zone_id", .Str(req.zone_id.clone())), ("cloudflare.waiting_room_id", .Str(req.waiting_room_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("zone_id", distilled.to_value(req.zone_id)), ("waiting_room_id", distilled.to_value(req.waiting_room_id)), ("page", distilled.told(req.page)), ("per_page", distilled.told(req.per_page))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => list_events_link(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -527,6 +543,7 @@ pub fn list_rules(req: ListRulesRequest) -> Option<Vec<RuleResult>>
     target.push("/rules")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudflare.ListRules", method: "WaitingRooms/ListRules", system: "cloudflare-api", attributes: [("url.template", .Str("/zones/{zone_id}/waiting_rooms/{waiting_room_id}/rules")), ("cloudflare.zone_id", .Str(req.zone_id.clone())), ("cloudflare.waiting_room_id", .Str(req.waiting_room_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("zone_id", distilled.to_value(req.zone_id)), ("waiting_room_id", distilled.to_value(req.waiting_room_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<Option<Vec<RuleResult>>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -558,6 +575,7 @@ priv fn list_waiting_rooms_for_account_linked(req: ListWaitingRoomsForAccountReq
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudflare.ListWaitingRoomsForAccount", method: "WaitingRooms/ListWaitingRoomsForAccount", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/waiting_rooms")), ("cloudflare.account_id", .Str(req.account_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("page", distilled.told(req.page)), ("per_page", distilled.told(req.per_page))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_waiting_rooms_for_account_match(f) }, { res, mode => list_waiting_rooms_for_account_link(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -633,6 +651,7 @@ priv fn list_waiting_rooms_for_zone_linked(req: ListWaitingRoomsForZoneRequest) 
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudflare.ListWaitingRoomsForZone", method: "WaitingRooms/ListWaitingRoomsForZone", system: "cloudflare-api", attributes: [("url.template", .Str("/zones/{zone_id}/waiting_rooms")), ("cloudflare.zone_id", .Str(req.zone_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("zone_id", distilled.to_value(req.zone_id)), ("page", distilled.told(req.page)), ("per_page", distilled.told(req.per_page))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_waiting_rooms_for_zone_match(f) }, { res, mode => list_waiting_rooms_for_zone_link(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -721,6 +740,7 @@ pub fn preview_page(req: PreviewPageRequest) -> PreviewPageResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Cloudflare.PreviewPage", method: "WaitingRooms/PreviewPage", system: "cloudflare-api", attributes: [("url.template", .Str("/zones/{zone_id}/waiting_rooms/preview")), ("cloudflare.zone_id", .Str(req.zone_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("zone_id", distilled.to_value(req.zone_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<PreviewPageResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -760,6 +780,7 @@ pub fn update_event(req: UpdateEventRequest) -> UpdateEventResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Cloudflare.UpdateEvent", method: "WaitingRooms/UpdateEvent", system: "cloudflare-api", attributes: [("url.template", .Str("/zones/{zone_id}/waiting_rooms/{waiting_room_id}/events/{event_id}")), ("cloudflare.zone_id", .Str(req.zone_id.clone())), ("cloudflare.waiting_room_id", .Str(req.waiting_room_id.clone())), ("cloudflare.event_id", .Str(req.event_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("zone_id", distilled.to_value(req.zone_id)), ("waiting_room_id", distilled.to_value(req.waiting_room_id)), ("event_id", distilled.to_value(req.event_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<UpdateEventResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -782,6 +803,7 @@ pub fn update_rule(req: UpdateRuleRequest) -> Option<Vec<RuleResult>>
     let content = if data.len() == 0 { http.ClientBody.Json { data: "{}" } } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Cloudflare.UpdateRule", method: "WaitingRooms/UpdateRule", system: "cloudflare-api", attributes: [("url.template", .Str("/zones/{zone_id}/waiting_rooms/{waiting_room_id}/rules")), ("cloudflare.zone_id", .Str(req.zone_id.clone())), ("cloudflare.waiting_room_id", .Str(req.waiting_room_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("zone_id", distilled.to_value(req.zone_id)), ("waiting_room_id", distilled.to_value(req.waiting_room_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<Option<Vec<RuleResult>>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -810,6 +832,7 @@ pub fn update_settings(req: UpdateSettingsRequest) -> UpdateSettingsResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Cloudflare.UpdateSettings", method: "WaitingRooms/UpdateSettings", system: "cloudflare-api", attributes: [("url.template", .Str("/zones/{zone_id}/waiting_rooms/settings")), ("cloudflare.zone_id", .Str(req.zone_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("zone_id", distilled.to_value(req.zone_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_settings_match(f) }, { res, mode => distilled.json_body<UpdateSettingsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -864,6 +887,7 @@ pub fn update_waiting_room(req: UpdateWaitingRoomRequest) -> UpdateWaitingRoomRe
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Cloudflare.UpdateWaitingRoom", method: "WaitingRooms/UpdateWaitingRoom", system: "cloudflare-api", attributes: [("url.template", .Str("/zones/{zone_id}/waiting_rooms/{waiting_room_id}")), ("cloudflare.zone_id", .Str(req.zone_id.clone())), ("cloudflare.waiting_room_id", .Str(req.waiting_room_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("zone_id", distilled.to_value(req.zone_id)), ("waiting_room_id", distilled.to_value(req.waiting_room_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_waiting_room_match(f) }, { res, mode => distilled.json_body<UpdateWaitingRoomResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

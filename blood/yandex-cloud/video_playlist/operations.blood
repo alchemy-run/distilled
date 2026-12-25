@@ -26,6 +26,7 @@ pub fn create_playlist(req: CreatePlaylistRequest) -> CreatePlaylistResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "YandexCloud.CreatePlaylist", method: "PlaylistService/CreatePlaylist", system: "yandex-cloud-api", attributes: [("url.template", .Str("/video/v1/playlists"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<CreatePlaylistResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)
@@ -48,6 +49,7 @@ pub fn delete_batch(req: DeleteBatchRequest) -> DeleteBatchResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "YandexCloud.DeleteBatch", method: "PlaylistService/DeleteBatch", system: "yandex-cloud-api", attributes: [("url.template", .Str("/video/v1/playlists:batchDelete"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<DeleteBatchResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)
@@ -64,6 +66,7 @@ pub fn delete_playlist(req: DeletePlaylistRequest) -> DeletePlaylistResponse
     distilled.push_label(mut target, "playlistId", req.playlist_id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "YandexCloud.DeletePlaylist", method: "PlaylistService/DeletePlaylist", system: "yandex-cloud-api", attributes: [("url.template", .Str("/video/v1/playlists/{playlistId}")), ("yandex_cloud.playlist_id", .Str(req.playlist_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("playlistId", distilled.to_value(req.playlist_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<DeletePlaylistResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)
@@ -84,6 +87,7 @@ pub fn get_player_url(req: GetPlayerURLRequest) -> GetPlayerURLResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "YandexCloud.GetPlayerURL", method: "PlaylistService/GetPlayerURL", system: "yandex-cloud-api", attributes: [("url.template", .Str("/video/v1/playlists/{playlistId}:getPlayerURL")), ("yandex_cloud.playlist_id", .Str(req.playlist_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("playlistId", distilled.to_value(req.playlist_id)), ("params", distilled.told(req.params))], [], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<GetPlayerURLResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)
@@ -100,6 +104,7 @@ pub fn get_playlist(req: GetPlaylistRequest) -> GetPlaylistResponse
     distilled.push_label(mut target, "playlistId", req.playlist_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "YandexCloud.GetPlaylist", method: "PlaylistService/GetPlaylist", system: "yandex-cloud-api", attributes: [("url.template", .Str("/video/v1/playlists/{playlistId}")), ("yandex_cloud.playlist_id", .Str(req.playlist_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("playlistId", distilled.to_value(req.playlist_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<GetPlaylistResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)
@@ -130,6 +135,7 @@ pub fn list_playlists(req: ListPlaylistsRequest) -> ListPlaylistsResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "YandexCloud.ListPlaylists", method: "PlaylistService/ListPlaylists", system: "yandex-cloud-api", attributes: [("url.template", .Str("/video/v1/playlists"))] })
+    if distilled.Telemetry.verbose() { op.tell([("channelId", distilled.told(req.channel_id)), ("pageSize", distilled.told(req.page_size)), ("pageToken", distilled.told(req.page_token)), ("orderBy", distilled.told(req.order_by)), ("filter", distilled.told(req.filter))], [], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<ListPlaylistsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)
@@ -190,6 +196,7 @@ pub fn update_playlist(req: UpdatePlaylistRequest) -> UpdatePlaylistResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "YandexCloud.UpdatePlaylist", method: "PlaylistService/UpdatePlaylist", system: "yandex-cloud-api", attributes: [("url.template", .Str("/video/v1/playlists/{playlistId}")), ("yandex_cloud.playlist_id", .Str(req.playlist_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("playlistId", distilled.to_value(req.playlist_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<UpdatePlaylistResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)

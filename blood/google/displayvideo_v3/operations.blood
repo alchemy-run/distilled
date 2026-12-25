@@ -31,6 +31,7 @@ pub fn audit_advertisers(req: AuditAdvertisersRequest) -> AuditAdvertiserRespons
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Displayvideo.AuditAdvertisers", method: "displayvideo/AuditAdvertisers", system: "gcp-api", attributes: [("gcp.client.service", .Str("displayvideo")), ("url.template", .Str("v3/advertisers/{+advertiserId}:audit")), ("gcp.advertiser_id", .Str(req.advertiser_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("readMask", distilled.told(req.read_mask)), ("advertiserId", distilled.to_value(req.advertiser_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => audit_advertisers_match(f) }, { res, mode => distilled.json_body<AuditAdvertiserResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -74,6 +75,7 @@ pub fn bulk_edit_advertisers_channels_sites(req: BulkEditAdvertisersChannelsSite
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Displayvideo.BulkEditAdvertisersChannelsSites", method: "displayvideo/BulkEditAdvertisersChannelsSites", system: "gcp-api", attributes: [("gcp.client.service", .Str("displayvideo")), ("url.template", .Str("v3/advertisers/{advertiserId}/channels/{+channelId}/sites:bulkEdit")), ("gcp.advertiser_id", .Str(req.advertiser_id.clone())), ("gcp.channel_id", .Str(req.channel_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("advertiserId", distilled.to_value(req.advertiser_id)), ("channelId", distilled.to_value(req.channel_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => bulk_edit_advertisers_channels_sites_match(f) }, { res, mode => distilled.json_body<BulkEditSitesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -118,6 +120,7 @@ pub fn bulk_edit_advertisers_location_lists_assigned_locations(req: BulkEditAdve
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Displayvideo.BulkEditAdvertisersLocationListsAssignedLocations", method: "displayvideo/BulkEditAdvertisersLocationListsAssignedLocations", system: "gcp-api", attributes: [("gcp.client.service", .Str("displayvideo")), ("url.template", .Str("v3/advertisers/{advertiserId}/locationLists/{+locationListId}/assignedLocations:bulkEdit")), ("gcp.advertiser_id", .Str(req.advertiser_id.clone())), ("gcp.location_list_id", .Str(req.location_list_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("advertiserId", distilled.to_value(req.advertiser_id)), ("locationListId", distilled.to_value(req.location_list_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => bulk_edit_advertisers_location_lists_assigned_locations_match(f) }, { res, mode => distilled.json_body<BulkEditAssignedLocationsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -164,6 +167,7 @@ pub fn bulk_edit_advertisers_negative_keyword_lists_negative_keywords(req: BulkE
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Displayvideo.BulkEditAdvertisersNegativeKeywordListsNegativeKeywords", method: "displayvideo/BulkEditAdvertisersNegativeKeywordListsNegativeKeywords", system: "gcp-api", attributes: [("gcp.client.service", .Str("displayvideo")), ("url.template", .Str("v3/advertisers/{advertiserId}/negativeKeywordLists/{+negativeKeywordListId}/negativeKeywords:bulkEdit")), ("gcp.advertiser_id", .Str(req.advertiser_id.clone())), ("gcp.negative_keyword_list_id", .Str(req.negative_keyword_list_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("advertiserId", distilled.to_value(req.advertiser_id)), ("negativeKeywordListId", distilled.to_value(req.negative_keyword_list_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => bulk_edit_advertisers_negative_keyword_lists_negative_keywords_match(f) }, { res, mode => distilled.json_body<BulkEditNegativeKeywordsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -210,6 +214,7 @@ pub fn bulk_edit_assigned_targeting_options_advertisers_ad_groups(req: BulkEditA
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Displayvideo.BulkEditAssignedTargetingOptionsAdvertisersAdGroups", method: "displayvideo/BulkEditAssignedTargetingOptionsAdvertisersAdGroups", system: "gcp-api", attributes: [("gcp.client.service", .Str("displayvideo")), ("url.template", .Str("v3/advertisers/{+advertiserId}/adGroups:bulkEditAssignedTargetingOptions")), ("gcp.advertiser_id", .Str(req.advertiser_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("advertiserId", distilled.to_value(req.advertiser_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => bulk_edit_assigned_targeting_options_advertisers_ad_groups_match(f) }, { res, mode => distilled.json_body<BulkEditAdGroupAssignedTargetingOptionsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -258,6 +263,7 @@ pub fn bulk_edit_assigned_targeting_options_advertisers_line_items(req: BulkEdit
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Displayvideo.BulkEditAssignedTargetingOptionsAdvertisersLineItems", method: "displayvideo/BulkEditAssignedTargetingOptionsAdvertisersLineItems", system: "gcp-api", attributes: [("gcp.client.service", .Str("displayvideo")), ("url.template", .Str("v3/advertisers/{+advertiserId}/lineItems:bulkEditAssignedTargetingOptions")), ("gcp.advertiser_id", .Str(req.advertiser_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("advertiserId", distilled.to_value(req.advertiser_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => bulk_edit_assigned_targeting_options_advertisers_line_items_match(f) }, { res, mode => distilled.json_body<BulkEditAssignedTargetingOptionsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -303,6 +309,7 @@ pub fn bulk_edit_assigned_user_roles_users(req: BulkEditAssignedUserRolesUsersRe
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Displayvideo.BulkEditAssignedUserRolesUsers", method: "displayvideo/BulkEditAssignedUserRolesUsers", system: "gcp-api", attributes: [("gcp.client.service", .Str("displayvideo")), ("url.template", .Str("v3/users/{+userId}:bulkEditAssignedUserRoles")), ("gcp.user_id", .Str(req.user_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("userId", distilled.to_value(req.user_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => bulk_edit_assigned_user_roles_users_match(f) }, { res, mode => distilled.json_body<BulkEditAssignedUserRolesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -349,6 +356,7 @@ pub fn bulk_edit_inventory_source_groups_assigned_inventory_sources(req: BulkEdi
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Displayvideo.BulkEditInventorySourceGroupsAssignedInventorySources", method: "displayvideo/BulkEditInventorySourceGroupsAssignedInventorySources", system: "gcp-api", attributes: [("gcp.client.service", .Str("displayvideo")), ("url.template", .Str("v3/inventorySourceGroups/{+inventorySourceGroupId}/assignedInventorySources:bulkEdit")), ("gcp.inventory_source_group_id", .Str(req.inventory_source_group_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("inventorySourceGroupId", distilled.to_value(req.inventory_source_group_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => bulk_edit_inventory_source_groups_assigned_inventory_sources_match(f) }, { res, mode => distilled.json_body<BulkEditAssignedInventorySourcesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -394,6 +402,7 @@ pub fn bulk_edit_partners_channels_sites(req: BulkEditPartnersChannelsSitesReque
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Displayvideo.BulkEditPartnersChannelsSites", method: "displayvideo/BulkEditPartnersChannelsSites", system: "gcp-api", attributes: [("gcp.client.service", .Str("displayvideo")), ("url.template", .Str("v3/partners/{partnerId}/channels/{+channelId}/sites:bulkEdit")), ("gcp.partner_id", .Str(req.partner_id.clone())), ("gcp.channel_id", .Str(req.channel_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("partnerId", distilled.to_value(req.partner_id)), ("channelId", distilled.to_value(req.channel_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => bulk_edit_partners_channels_sites_match(f) }, { res, mode => distilled.json_body<BulkEditSitesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -441,6 +450,7 @@ pub fn bulk_list_ad_group_assigned_targeting_options_advertisers_ad_groups(req: 
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Displayvideo.BulkListAdGroupAssignedTargetingOptionsAdvertisersAdGroups", method: "displayvideo/BulkListAdGroupAssignedTargetingOptionsAdvertisersAdGroups", system: "gcp-api", attributes: [("gcp.client.service", .Str("displayvideo")), ("url.template", .Str("v3/advertisers/{+advertiserId}/adGroups:bulkListAdGroupAssignedTargetingOptions")), ("gcp.advertiser_id", .Str(req.advertiser_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("adGroupIds", distilled.told(req.ad_group_ids)), ("advertiserId", distilled.to_value(req.advertiser_id)), ("orderBy", distilled.told(req.order_by)), ("pageToken", distilled.told(req.page_token)), ("filter", distilled.told(req.filter)), ("pageSize", distilled.told(req.page_size))], [], [], []) }
     match move distilled.execute(op, to, call, { f => bulk_list_ad_group_assigned_targeting_options_advertisers_ad_groups_match(f) }, { res, mode => distilled.json_body<BulkListAdGroupAssignedTargetingOptionsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -501,6 +511,7 @@ pub fn bulk_list_assigned_targeting_options_advertisers_line_items(req: BulkList
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Displayvideo.BulkListAssignedTargetingOptionsAdvertisersLineItems", method: "displayvideo/BulkListAssignedTargetingOptionsAdvertisersLineItems", system: "gcp-api", attributes: [("gcp.client.service", .Str("displayvideo")), ("url.template", .Str("v3/advertisers/{+advertiserId}/lineItems:bulkListAssignedTargetingOptions")), ("gcp.advertiser_id", .Str(req.advertiser_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("filter", distilled.told(req.filter)), ("pageToken", distilled.told(req.page_token)), ("lineItemIds", distilled.told(req.line_item_ids)), ("orderBy", distilled.told(req.order_by)), ("advertiserId", distilled.to_value(req.advertiser_id)), ("pageSize", distilled.told(req.page_size))], [], [], []) }
     match move distilled.execute(op, to, call, { f => bulk_list_assigned_targeting_options_advertisers_line_items_match(f) }, { res, mode => distilled.json_body<BulkListAssignedTargetingOptionsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -559,6 +570,7 @@ pub fn bulk_update_advertisers_line_items(req: BulkUpdateAdvertisersLineItemsReq
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Displayvideo.BulkUpdateAdvertisersLineItems", method: "displayvideo/BulkUpdateAdvertisersLineItems", system: "gcp-api", attributes: [("gcp.client.service", .Str("displayvideo")), ("url.template", .Str("v3/advertisers/{+advertiserId}/lineItems:bulkUpdate")), ("gcp.advertiser_id", .Str(req.advertiser_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("advertiserId", distilled.to_value(req.advertiser_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => bulk_update_advertisers_line_items_match(f) }, { res, mode => distilled.json_body<BulkUpdateLineItemsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -615,6 +627,7 @@ pub fn create_advertisers(req: CreateAdvertisersRequest) -> Advertiser
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Displayvideo.CreateAdvertisers", method: "displayvideo/CreateAdvertisers", system: "gcp-api", attributes: [("gcp.client.service", .Str("displayvideo")), ("url.template", .Str("v3/advertisers"))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_advertisers_match(f) }, { res, mode => distilled.json_body<Advertiser>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -673,6 +686,7 @@ pub fn create_advertisers_ad_group_ads(req: CreateAdvertisersAdGroupAdsRequest) 
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Displayvideo.CreateAdvertisersAdGroupAds", method: "displayvideo/CreateAdvertisersAdGroupAds", system: "gcp-api", attributes: [("gcp.client.service", .Str("displayvideo")), ("url.template", .Str("v3/advertisers/{+advertiserId}/adGroupAds")), ("gcp.advertiser_id", .Str(req.advertiser_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("advertiserId", distilled.to_value(req.advertiser_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_advertisers_ad_group_ads_match(f) }, { res, mode => distilled.json_body<AdGroupAd>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -722,6 +736,7 @@ pub fn create_advertisers_ad_groups(req: CreateAdvertisersAdGroupsRequest) -> Ad
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Displayvideo.CreateAdvertisersAdGroups", method: "displayvideo/CreateAdvertisersAdGroups", system: "gcp-api", attributes: [("gcp.client.service", .Str("displayvideo")), ("url.template", .Str("v3/advertisers/{+advertiserId}/adGroups")), ("gcp.advertiser_id", .Str(req.advertiser_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("advertiserId", distilled.to_value(req.advertiser_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_advertisers_ad_groups_match(f) }, { res, mode => distilled.json_body<AdGroup>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -821,6 +836,7 @@ pub fn create_advertisers_ad_groups_targeting_types_assigned_targeting_options(r
     let facts: Vec<(str, distilled.Attr)> = [("gcp.client.service", .Str("displayvideo")), ("url.template", .Str("v3/advertisers/{+advertiserId}/adGroups/{+adGroupId}/targetingTypes/{+targetingType}/assignedTargetingOptions")), ("gcp.advertiser_id", .Str(req.advertiser_id.clone())), ("gcp.ad_group_id", .Str(req.ad_group_id.clone()))]
     distilled.set_fact(mut facts, "gcp.targeting_type", .Str(req.targeting_type.to_str()))
     let op = described(distilled.Operation { name: "Displayvideo.CreateAdvertisersAdGroupsTargetingTypesAssignedTargetingOptions", method: "displayvideo/CreateAdvertisersAdGroupsTargetingTypesAssignedTargetingOptions", system: "gcp-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("targetingType", distilled.to_value(req.targeting_type)), ("advertiserId", distilled.to_value(req.advertiser_id)), ("adGroupId", distilled.to_value(req.ad_group_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_advertisers_ad_groups_targeting_types_assigned_targeting_options_match(f) }, { res, mode => distilled.json_body<AssignedTargetingOption>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -868,6 +884,7 @@ pub fn create_advertisers_campaigns(req: CreateAdvertisersCampaignsRequest) -> C
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Displayvideo.CreateAdvertisersCampaigns", method: "displayvideo/CreateAdvertisersCampaigns", system: "gcp-api", attributes: [("gcp.client.service", .Str("displayvideo")), ("url.template", .Str("v3/advertisers/{+advertiserId}/campaigns")), ("gcp.advertiser_id", .Str(req.advertiser_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("advertiserId", distilled.to_value(req.advertiser_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_advertisers_campaigns_match(f) }, { res, mode => distilled.json_body<Campaign>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -914,6 +931,7 @@ pub fn create_advertisers_channels(req: CreateAdvertisersChannelsRequest) -> Cha
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Displayvideo.CreateAdvertisersChannels", method: "displayvideo/CreateAdvertisersChannels", system: "gcp-api", attributes: [("gcp.client.service", .Str("displayvideo")), ("url.template", .Str("v3/advertisers/{+advertiserId}/channels")), ("gcp.advertiser_id", .Str(req.advertiser_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("advertiserId", distilled.to_value(req.advertiser_id)), ("partnerId", distilled.told(req.partner_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_advertisers_channels_match(f) }, { res, mode => distilled.json_body<Channel>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -959,6 +977,7 @@ pub fn create_advertisers_channels_sites(req: CreateAdvertisersChannelsSitesRequ
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Displayvideo.CreateAdvertisersChannelsSites", method: "displayvideo/CreateAdvertisersChannelsSites", system: "gcp-api", attributes: [("gcp.client.service", .Str("displayvideo")), ("url.template", .Str("v3/advertisers/{advertiserId}/channels/{+channelId}/sites")), ("gcp.channel_id", .Str(req.channel_id.clone())), ("gcp.advertiser_id", .Str(req.advertiser_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("channelId", distilled.to_value(req.channel_id)), ("advertiserId", distilled.to_value(req.advertiser_id)), ("partnerId", distilled.told(req.partner_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_advertisers_channels_sites_match(f) }, { res, mode => distilled.json_body<Site>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1046,6 +1065,7 @@ pub fn create_advertisers_creatives(req: CreateAdvertisersCreativesRequest) -> C
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Displayvideo.CreateAdvertisersCreatives", method: "displayvideo/CreateAdvertisersCreatives", system: "gcp-api", attributes: [("gcp.client.service", .Str("displayvideo")), ("url.template", .Str("v3/advertisers/{+advertiserId}/creatives")), ("gcp.advertiser_id", .Str(req.advertiser_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("advertiserId", distilled.to_value(req.advertiser_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_advertisers_creatives_match(f) }, { res, mode => distilled.json_body<Creative>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1100,6 +1120,7 @@ pub fn create_advertisers_insertion_orders(req: CreateAdvertisersInsertionOrders
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Displayvideo.CreateAdvertisersInsertionOrders", method: "displayvideo/CreateAdvertisersInsertionOrders", system: "gcp-api", attributes: [("gcp.client.service", .Str("displayvideo")), ("url.template", .Str("v3/advertisers/{+advertiserId}/insertionOrders")), ("gcp.advertiser_id", .Str(req.advertiser_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("advertiserId", distilled.to_value(req.advertiser_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_advertisers_insertion_orders_match(f) }, { res, mode => distilled.json_body<InsertionOrder>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1166,6 +1187,7 @@ pub fn create_advertisers_line_items(req: CreateAdvertisersLineItemsRequest) -> 
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Displayvideo.CreateAdvertisersLineItems", method: "displayvideo/CreateAdvertisersLineItems", system: "gcp-api", attributes: [("gcp.client.service", .Str("displayvideo")), ("url.template", .Str("v3/advertisers/{+advertiserId}/lineItems")), ("gcp.advertiser_id", .Str(req.advertiser_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("advertiserId", distilled.to_value(req.advertiser_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_advertisers_line_items_match(f) }, { res, mode => distilled.json_body<LineItem>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1268,6 +1290,7 @@ pub fn create_advertisers_line_items_targeting_types_assigned_targeting_options(
     let facts: Vec<(str, distilled.Attr)> = [("gcp.client.service", .Str("displayvideo")), ("url.template", .Str("v3/advertisers/{+advertiserId}/lineItems/{+lineItemId}/targetingTypes/{+targetingType}/assignedTargetingOptions")), ("gcp.advertiser_id", .Str(req.advertiser_id.clone())), ("gcp.line_item_id", .Str(req.line_item_id.clone()))]
     distilled.set_fact(mut facts, "gcp.targeting_type", .Str(req.targeting_type.to_str()))
     let op = described(distilled.Operation { name: "Displayvideo.CreateAdvertisersLineItemsTargetingTypesAssignedTargetingOptions", method: "displayvideo/CreateAdvertisersLineItemsTargetingTypesAssignedTargetingOptions", system: "gcp-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("targetingType", distilled.to_value(req.targeting_type)), ("advertiserId", distilled.to_value(req.advertiser_id)), ("lineItemId", distilled.to_value(req.line_item_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_advertisers_line_items_targeting_types_assigned_targeting_options_match(f) }, { res, mode => distilled.json_body<AssignedTargetingOption>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1310,6 +1333,7 @@ pub fn create_advertisers_location_lists(req: CreateAdvertisersLocationListsRequ
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Displayvideo.CreateAdvertisersLocationLists", method: "displayvideo/CreateAdvertisersLocationLists", system: "gcp-api", attributes: [("gcp.client.service", .Str("displayvideo")), ("url.template", .Str("v3/advertisers/{+advertiserId}/locationLists")), ("gcp.advertiser_id", .Str(req.advertiser_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("advertiserId", distilled.to_value(req.advertiser_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_advertisers_location_lists_match(f) }, { res, mode => distilled.json_body<LocationList>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1353,6 +1377,7 @@ pub fn create_advertisers_location_lists_assigned_locations(req: CreateAdvertise
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Displayvideo.CreateAdvertisersLocationListsAssignedLocations", method: "displayvideo/CreateAdvertisersLocationListsAssignedLocations", system: "gcp-api", attributes: [("gcp.client.service", .Str("displayvideo")), ("url.template", .Str("v3/advertisers/{advertiserId}/locationLists/{locationListId}/assignedLocations")), ("gcp.advertiser_id", .Str(req.advertiser_id.clone())), ("gcp.location_list_id", .Str(req.location_list_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("advertiserId", distilled.to_value(req.advertiser_id)), ("locationListId", distilled.to_value(req.location_list_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_advertisers_location_lists_assigned_locations_match(f) }, { res, mode => distilled.json_body<AssignedLocation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1396,6 +1421,7 @@ pub fn create_advertisers_negative_keyword_lists(req: CreateAdvertisersNegativeK
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Displayvideo.CreateAdvertisersNegativeKeywordLists", method: "displayvideo/CreateAdvertisersNegativeKeywordLists", system: "gcp-api", attributes: [("gcp.client.service", .Str("displayvideo")), ("url.template", .Str("v3/advertisers/{+advertiserId}/negativeKeywordLists")), ("gcp.advertiser_id", .Str(req.advertiser_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("advertiserId", distilled.to_value(req.advertiser_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_advertisers_negative_keyword_lists_match(f) }, { res, mode => distilled.json_body<NegativeKeywordList>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1438,6 +1464,7 @@ pub fn create_advertisers_negative_keyword_lists_negative_keywords(req: CreateAd
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Displayvideo.CreateAdvertisersNegativeKeywordListsNegativeKeywords", method: "displayvideo/CreateAdvertisersNegativeKeywordListsNegativeKeywords", system: "gcp-api", attributes: [("gcp.client.service", .Str("displayvideo")), ("url.template", .Str("v3/advertisers/{advertiserId}/negativeKeywordLists/{+negativeKeywordListId}/negativeKeywords")), ("gcp.negative_keyword_list_id", .Str(req.negative_keyword_list_id.clone())), ("gcp.advertiser_id", .Str(req.advertiser_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("negativeKeywordListId", distilled.to_value(req.negative_keyword_list_id)), ("advertiserId", distilled.to_value(req.advertiser_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_advertisers_negative_keyword_lists_negative_keywords_match(f) }, { res, mode => distilled.json_body<NegativeKeyword>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1535,6 +1562,7 @@ pub fn create_advertisers_targeting_types_assigned_targeting_options(req: Create
     let facts: Vec<(str, distilled.Attr)> = [("gcp.client.service", .Str("displayvideo")), ("url.template", .Str("v3/advertisers/{+advertiserId}/targetingTypes/{+targetingType}/assignedTargetingOptions")), ("gcp.advertiser_id", .Str(req.advertiser_id.clone()))]
     distilled.set_fact(mut facts, "gcp.targeting_type", .Str(req.targeting_type.to_str()))
     let op = described(distilled.Operation { name: "Displayvideo.CreateAdvertisersTargetingTypesAssignedTargetingOptions", method: "displayvideo/CreateAdvertisersTargetingTypesAssignedTargetingOptions", system: "gcp-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("advertiserId", distilled.to_value(req.advertiser_id)), ("targetingType", distilled.to_value(req.targeting_type))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_advertisers_targeting_types_assigned_targeting_options_match(f) }, { res, mode => distilled.json_body<AssignedTargetingOption>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1581,6 +1609,7 @@ pub fn create_custom_bidding_algorithms(req: CreateCustomBiddingAlgorithmsReques
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Displayvideo.CreateCustomBiddingAlgorithms", method: "displayvideo/CreateCustomBiddingAlgorithms", system: "gcp-api", attributes: [("gcp.client.service", .Str("displayvideo")), ("url.template", .Str("v3/customBiddingAlgorithms"))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_custom_bidding_algorithms_match(f) }, { res, mode => distilled.json_body<CustomBiddingAlgorithm>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1634,6 +1663,7 @@ pub fn create_custom_bidding_algorithms_rules(req: CreateCustomBiddingAlgorithms
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Displayvideo.CreateCustomBiddingAlgorithmsRules", method: "displayvideo/CreateCustomBiddingAlgorithmsRules", system: "gcp-api", attributes: [("gcp.client.service", .Str("displayvideo")), ("url.template", .Str("v3/customBiddingAlgorithms/{+customBiddingAlgorithmId}/rules")), ("gcp.custom_bidding_algorithm_id", .Str(req.custom_bidding_algorithm_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("partnerId", distilled.told(req.partner_id)), ("customBiddingAlgorithmId", distilled.to_value(req.custom_bidding_algorithm_id)), ("advertiserId", distilled.told(req.advertiser_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_custom_bidding_algorithms_rules_match(f) }, { res, mode => distilled.json_body<CustomBiddingAlgorithmRules>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1687,6 +1717,7 @@ pub fn create_custom_bidding_algorithms_scripts(req: CreateCustomBiddingAlgorith
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Displayvideo.CreateCustomBiddingAlgorithmsScripts", method: "displayvideo/CreateCustomBiddingAlgorithmsScripts", system: "gcp-api", attributes: [("gcp.client.service", .Str("displayvideo")), ("url.template", .Str("v3/customBiddingAlgorithms/{+customBiddingAlgorithmId}/scripts")), ("gcp.custom_bidding_algorithm_id", .Str(req.custom_bidding_algorithm_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("partnerId", distilled.told(req.partner_id)), ("advertiserId", distilled.told(req.advertiser_id)), ("customBiddingAlgorithmId", distilled.to_value(req.custom_bidding_algorithm_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_custom_bidding_algorithms_scripts_match(f) }, { res, mode => distilled.json_body<CustomBiddingScript>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1743,6 +1774,7 @@ pub fn create_guaranteed_orders(req: CreateGuaranteedOrdersRequest) -> Guarantee
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Displayvideo.CreateGuaranteedOrders", method: "displayvideo/CreateGuaranteedOrders", system: "gcp-api", attributes: [("gcp.client.service", .Str("displayvideo")), ("url.template", .Str("v3/guaranteedOrders"))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("partnerId", distilled.told(req.partner_id)), ("advertiserId", distilled.told(req.advertiser_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_guaranteed_orders_match(f) }, { res, mode => distilled.json_body<GuaranteedOrder>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1789,6 +1821,7 @@ pub fn create_inventory_source_groups(req: CreateInventorySourceGroupsRequest) -
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Displayvideo.CreateInventorySourceGroups", method: "displayvideo/CreateInventorySourceGroups", system: "gcp-api", attributes: [("gcp.client.service", .Str("displayvideo")), ("url.template", .Str("v3/inventorySourceGroups"))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("advertiserId", distilled.told(req.advertiser_id)), ("partnerId", distilled.told(req.partner_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_inventory_source_groups_match(f) }, { res, mode => distilled.json_body<InventorySourceGroup>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1836,6 +1869,7 @@ pub fn create_inventory_source_groups_assigned_inventory_sources(req: CreateInve
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Displayvideo.CreateInventorySourceGroupsAssignedInventorySources", method: "displayvideo/CreateInventorySourceGroupsAssignedInventorySources", system: "gcp-api", attributes: [("gcp.client.service", .Str("displayvideo")), ("url.template", .Str("v3/inventorySourceGroups/{+inventorySourceGroupId}/assignedInventorySources")), ("gcp.inventory_source_group_id", .Str(req.inventory_source_group_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("partnerId", distilled.told(req.partner_id)), ("inventorySourceGroupId", distilled.to_value(req.inventory_source_group_id)), ("advertiserId", distilled.told(req.advertiser_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_inventory_source_groups_assigned_inventory_sources_match(f) }, { res, mode => distilled.json_body<AssignedInventorySource>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1882,6 +1916,7 @@ pub fn create_partners_channels(req: CreatePartnersChannelsRequest) -> Channel
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Displayvideo.CreatePartnersChannels", method: "displayvideo/CreatePartnersChannels", system: "gcp-api", attributes: [("gcp.client.service", .Str("displayvideo")), ("url.template", .Str("v3/partners/{+partnerId}/channels")), ("gcp.partner_id", .Str(req.partner_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("advertiserId", distilled.told(req.advertiser_id)), ("partnerId", distilled.to_value(req.partner_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_partners_channels_match(f) }, { res, mode => distilled.json_body<Channel>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1927,6 +1962,7 @@ pub fn create_partners_channels_sites(req: CreatePartnersChannelsSitesRequest) -
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Displayvideo.CreatePartnersChannelsSites", method: "displayvideo/CreatePartnersChannelsSites", system: "gcp-api", attributes: [("gcp.client.service", .Str("displayvideo")), ("url.template", .Str("v3/partners/{partnerId}/channels/{+channelId}/sites")), ("gcp.channel_id", .Str(req.channel_id.clone())), ("gcp.partner_id", .Str(req.partner_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("advertiserId", distilled.told(req.advertiser_id)), ("channelId", distilled.to_value(req.channel_id)), ("partnerId", distilled.to_value(req.partner_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_partners_channels_sites_match(f) }, { res, mode => distilled.json_body<Site>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2023,6 +2059,7 @@ pub fn create_partners_targeting_types_assigned_targeting_options(req: CreatePar
     let facts: Vec<(str, distilled.Attr)> = [("gcp.client.service", .Str("displayvideo")), ("url.template", .Str("v3/partners/{+partnerId}/targetingTypes/{+targetingType}/assignedTargetingOptions")), ("gcp.partner_id", .Str(req.partner_id.clone()))]
     distilled.set_fact(mut facts, "gcp.targeting_type", .Str(req.targeting_type.to_str()))
     let op = described(distilled.Operation { name: "Displayvideo.CreatePartnersTargetingTypesAssignedTargetingOptions", method: "displayvideo/CreatePartnersTargetingTypesAssignedTargetingOptions", system: "gcp-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("partnerId", distilled.to_value(req.partner_id)), ("targetingType", distilled.to_value(req.targeting_type))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_partners_targeting_types_assigned_targeting_options_match(f) }, { res, mode => distilled.json_body<AssignedTargetingOption>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2070,6 +2107,7 @@ pub fn create_sdfdownloadtasks(req: CreateSdfdownloadtasksRequest) -> Operation
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Displayvideo.CreateSdfdownloadtasks", method: "displayvideo/CreateSdfdownloadtasks", system: "gcp-api", attributes: [("gcp.client.service", .Str("displayvideo")), ("url.template", .Str("v3/sdfdownloadtasks"))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_sdfdownloadtasks_match(f) }, { res, mode => distilled.json_body<Operation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2115,6 +2153,7 @@ pub fn create_users(req: CreateUsersRequest) -> User
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Displayvideo.CreateUsers", method: "displayvideo/CreateUsers", system: "gcp-api", attributes: [("gcp.client.service", .Str("displayvideo")), ("url.template", .Str("v3/users"))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_users_match(f) }, { res, mode => distilled.json_body<User>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2148,6 +2187,7 @@ pub fn delete_advertisers(req: DeleteAdvertisersRequest) -> ()
     }
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Displayvideo.DeleteAdvertisers", method: "displayvideo/DeleteAdvertisers", system: "gcp-api", attributes: [("gcp.client.service", .Str("displayvideo")), ("url.template", .Str("v3/advertisers/{+advertiserId}")), ("gcp.advertiser_id", .Str(req.advertiser_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("advertiserId", distilled.to_value(req.advertiser_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_advertisers_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2182,6 +2222,7 @@ pub fn delete_advertisers_ad_group_ads(req: DeleteAdvertisersAdGroupAdsRequest) 
     }
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Displayvideo.DeleteAdvertisersAdGroupAds", method: "displayvideo/DeleteAdvertisersAdGroupAds", system: "gcp-api", attributes: [("gcp.client.service", .Str("displayvideo")), ("url.template", .Str("v3/advertisers/{+advertiserId}/adGroupAds/{+adGroupAdId}")), ("gcp.ad_group_ad_id", .Str(req.ad_group_ad_id.clone())), ("gcp.advertiser_id", .Str(req.advertiser_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("adGroupAdId", distilled.to_value(req.ad_group_ad_id)), ("advertiserId", distilled.to_value(req.advertiser_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_advertisers_ad_group_ads_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2217,6 +2258,7 @@ pub fn delete_advertisers_ad_groups(req: DeleteAdvertisersAdGroupsRequest) -> ()
     }
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Displayvideo.DeleteAdvertisersAdGroups", method: "displayvideo/DeleteAdvertisersAdGroups", system: "gcp-api", attributes: [("gcp.client.service", .Str("displayvideo")), ("url.template", .Str("v3/advertisers/{+advertiserId}/adGroups/{+adGroupId}")), ("gcp.ad_group_id", .Str(req.ad_group_id.clone())), ("gcp.advertiser_id", .Str(req.advertiser_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("adGroupId", distilled.to_value(req.ad_group_id)), ("advertiserId", distilled.to_value(req.advertiser_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_advertisers_ad_groups_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2258,6 +2300,7 @@ pub fn delete_advertisers_ad_groups_targeting_types_assigned_targeting_options(r
     let facts: Vec<(str, distilled.Attr)> = [("gcp.client.service", .Str("displayvideo")), ("url.template", .Str("v3/advertisers/{+advertiserId}/adGroups/{+adGroupId}/targetingTypes/{+targetingType}/assignedTargetingOptions/{+assignedTargetingOptionId}")), ("gcp.advertiser_id", .Str(req.advertiser_id.clone())), ("gcp.ad_group_id", .Str(req.ad_group_id.clone())), ("gcp.assigned_targeting_option_id", .Str(req.assigned_targeting_option_id.clone()))]
     distilled.set_fact(mut facts, "gcp.targeting_type", .Str(req.targeting_type.to_str()))
     let op = described(distilled.Operation { name: "Displayvideo.DeleteAdvertisersAdGroupsTargetingTypesAssignedTargetingOptions", method: "displayvideo/DeleteAdvertisersAdGroupsTargetingTypesAssignedTargetingOptions", system: "gcp-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("advertiserId", distilled.to_value(req.advertiser_id)), ("targetingType", distilled.to_value(req.targeting_type)), ("adGroupId", distilled.to_value(req.ad_group_id)), ("assignedTargetingOptionId", distilled.to_value(req.assigned_targeting_option_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_advertisers_ad_groups_targeting_types_assigned_targeting_options_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2296,6 +2339,7 @@ pub fn delete_advertisers_campaigns(req: DeleteAdvertisersCampaignsRequest) -> (
     }
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Displayvideo.DeleteAdvertisersCampaigns", method: "displayvideo/DeleteAdvertisersCampaigns", system: "gcp-api", attributes: [("gcp.client.service", .Str("displayvideo")), ("url.template", .Str("v3/advertisers/{+advertiserId}/campaigns/{+campaignId}")), ("gcp.campaign_id", .Str(req.campaign_id.clone())), ("gcp.advertiser_id", .Str(req.advertiser_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("campaignId", distilled.to_value(req.campaign_id)), ("advertiserId", distilled.to_value(req.advertiser_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_advertisers_campaigns_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2335,6 +2379,7 @@ pub fn delete_advertisers_channels_sites(req: DeleteAdvertisersChannelsSitesRequ
     }
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Displayvideo.DeleteAdvertisersChannelsSites", method: "displayvideo/DeleteAdvertisersChannelsSites", system: "gcp-api", attributes: [("gcp.client.service", .Str("displayvideo")), ("url.template", .Str("v3/advertisers/{advertiserId}/channels/{+channelId}/sites/{+urlOrAppId}")), ("gcp.channel_id", .Str(req.channel_id.clone())), ("gcp.url_or_app_id", .Str(req.url_or_app_id.clone())), ("gcp.advertiser_id", .Str(req.advertiser_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("channelId", distilled.to_value(req.channel_id)), ("urlOrAppId", distilled.to_value(req.url_or_app_id)), ("partnerId", distilled.told(req.partner_id)), ("advertiserId", distilled.to_value(req.advertiser_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_advertisers_channels_sites_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2372,6 +2417,7 @@ pub fn delete_advertisers_creatives(req: DeleteAdvertisersCreativesRequest) -> (
     }
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Displayvideo.DeleteAdvertisersCreatives", method: "displayvideo/DeleteAdvertisersCreatives", system: "gcp-api", attributes: [("gcp.client.service", .Str("displayvideo")), ("url.template", .Str("v3/advertisers/{+advertiserId}/creatives/{+creativeId}")), ("gcp.creative_id", .Str(req.creative_id.clone())), ("gcp.advertiser_id", .Str(req.advertiser_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("creativeId", distilled.to_value(req.creative_id)), ("advertiserId", distilled.to_value(req.advertiser_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_advertisers_creatives_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2408,6 +2454,7 @@ pub fn delete_advertisers_insertion_orders(req: DeleteAdvertisersInsertionOrders
     }
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Displayvideo.DeleteAdvertisersInsertionOrders", method: "displayvideo/DeleteAdvertisersInsertionOrders", system: "gcp-api", attributes: [("gcp.client.service", .Str("displayvideo")), ("url.template", .Str("v3/advertisers/{+advertiserId}/insertionOrders/{+insertionOrderId}")), ("gcp.insertion_order_id", .Str(req.insertion_order_id.clone())), ("gcp.advertiser_id", .Str(req.advertiser_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("insertionOrderId", distilled.to_value(req.insertion_order_id)), ("advertiserId", distilled.to_value(req.advertiser_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_advertisers_insertion_orders_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2444,6 +2491,7 @@ pub fn delete_advertisers_line_items(req: DeleteAdvertisersLineItemsRequest) -> 
     }
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Displayvideo.DeleteAdvertisersLineItems", method: "displayvideo/DeleteAdvertisersLineItems", system: "gcp-api", attributes: [("gcp.client.service", .Str("displayvideo")), ("url.template", .Str("v3/advertisers/{+advertiserId}/lineItems/{+lineItemId}")), ("gcp.line_item_id", .Str(req.line_item_id.clone())), ("gcp.advertiser_id", .Str(req.advertiser_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("lineItemId", distilled.to_value(req.line_item_id)), ("advertiserId", distilled.to_value(req.advertiser_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_advertisers_line_items_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2488,6 +2536,7 @@ pub fn delete_advertisers_line_items_targeting_types_assigned_targeting_options(
     let facts: Vec<(str, distilled.Attr)> = [("gcp.client.service", .Str("displayvideo")), ("url.template", .Str("v3/advertisers/{+advertiserId}/lineItems/{+lineItemId}/targetingTypes/{+targetingType}/assignedTargetingOptions/{+assignedTargetingOptionId}")), ("gcp.advertiser_id", .Str(req.advertiser_id.clone())), ("gcp.assigned_targeting_option_id", .Str(req.assigned_targeting_option_id.clone())), ("gcp.line_item_id", .Str(req.line_item_id.clone()))]
     distilled.set_fact(mut facts, "gcp.targeting_type", .Str(req.targeting_type.to_str()))
     let op = described(distilled.Operation { name: "Displayvideo.DeleteAdvertisersLineItemsTargetingTypesAssignedTargetingOptions", method: "displayvideo/DeleteAdvertisersLineItemsTargetingTypesAssignedTargetingOptions", system: "gcp-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("advertiserId", distilled.to_value(req.advertiser_id)), ("targetingType", distilled.to_value(req.targeting_type)), ("assignedTargetingOptionId", distilled.to_value(req.assigned_targeting_option_id)), ("lineItemId", distilled.to_value(req.line_item_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_advertisers_line_items_targeting_types_assigned_targeting_options_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2524,6 +2573,7 @@ pub fn delete_advertisers_location_lists_assigned_locations(req: DeleteAdvertise
     }
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Displayvideo.DeleteAdvertisersLocationListsAssignedLocations", method: "displayvideo/DeleteAdvertisersLocationListsAssignedLocations", system: "gcp-api", attributes: [("gcp.client.service", .Str("displayvideo")), ("url.template", .Str("v3/advertisers/{advertiserId}/locationLists/{locationListId}/assignedLocations/{+assignedLocationId}")), ("gcp.assigned_location_id", .Str(req.assigned_location_id.clone())), ("gcp.advertiser_id", .Str(req.advertiser_id.clone())), ("gcp.location_list_id", .Str(req.location_list_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("assignedLocationId", distilled.to_value(req.assigned_location_id)), ("advertiserId", distilled.to_value(req.advertiser_id)), ("locationListId", distilled.to_value(req.location_list_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_advertisers_location_lists_assigned_locations_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2558,6 +2608,7 @@ pub fn delete_advertisers_negative_keyword_lists(req: DeleteAdvertisersNegativeK
     }
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Displayvideo.DeleteAdvertisersNegativeKeywordLists", method: "displayvideo/DeleteAdvertisersNegativeKeywordLists", system: "gcp-api", attributes: [("gcp.client.service", .Str("displayvideo")), ("url.template", .Str("v3/advertisers/{+advertiserId}/negativeKeywordLists/{+negativeKeywordListId}")), ("gcp.negative_keyword_list_id", .Str(req.negative_keyword_list_id.clone())), ("gcp.advertiser_id", .Str(req.advertiser_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("negativeKeywordListId", distilled.to_value(req.negative_keyword_list_id)), ("advertiserId", distilled.to_value(req.advertiser_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_advertisers_negative_keyword_lists_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2594,6 +2645,7 @@ pub fn delete_advertisers_negative_keyword_lists_negative_keywords(req: DeleteAd
     }
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Displayvideo.DeleteAdvertisersNegativeKeywordListsNegativeKeywords", method: "displayvideo/DeleteAdvertisersNegativeKeywordListsNegativeKeywords", system: "gcp-api", attributes: [("gcp.client.service", .Str("displayvideo")), ("url.template", .Str("v3/advertisers/{advertiserId}/negativeKeywordLists/{+negativeKeywordListId}/negativeKeywords/{+keywordValue}")), ("gcp.advertiser_id", .Str(req.advertiser_id.clone())), ("gcp.negative_keyword_list_id", .Str(req.negative_keyword_list_id.clone())), ("gcp.keyword_value", .Str(req.keyword_value.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("advertiserId", distilled.to_value(req.advertiser_id)), ("negativeKeywordListId", distilled.to_value(req.negative_keyword_list_id)), ("keywordValue", distilled.to_value(req.keyword_value))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_advertisers_negative_keyword_lists_negative_keywords_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2632,6 +2684,7 @@ pub fn delete_advertisers_targeting_types_assigned_targeting_options(req: Delete
     let facts: Vec<(str, distilled.Attr)> = [("gcp.client.service", .Str("displayvideo")), ("url.template", .Str("v3/advertisers/{+advertiserId}/targetingTypes/{+targetingType}/assignedTargetingOptions/{+assignedTargetingOptionId}")), ("gcp.advertiser_id", .Str(req.advertiser_id.clone())), ("gcp.assigned_targeting_option_id", .Str(req.assigned_targeting_option_id.clone()))]
     distilled.set_fact(mut facts, "gcp.targeting_type", .Str(req.targeting_type.to_str()))
     let op = described(distilled.Operation { name: "Displayvideo.DeleteAdvertisersTargetingTypesAssignedTargetingOptions", method: "displayvideo/DeleteAdvertisersTargetingTypesAssignedTargetingOptions", system: "gcp-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("targetingType", distilled.to_value(req.targeting_type)), ("advertiserId", distilled.to_value(req.advertiser_id)), ("assignedTargetingOptionId", distilled.to_value(req.assigned_targeting_option_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_advertisers_targeting_types_assigned_targeting_options_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2670,6 +2723,7 @@ pub fn delete_inventory_source_groups(req: DeleteInventorySourceGroupsRequest) -
     }
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Displayvideo.DeleteInventorySourceGroups", method: "displayvideo/DeleteInventorySourceGroups", system: "gcp-api", attributes: [("gcp.client.service", .Str("displayvideo")), ("url.template", .Str("v3/inventorySourceGroups/{+inventorySourceGroupId}")), ("gcp.inventory_source_group_id", .Str(req.inventory_source_group_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("inventorySourceGroupId", distilled.to_value(req.inventory_source_group_id)), ("advertiserId", distilled.told(req.advertiser_id)), ("partnerId", distilled.told(req.partner_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_inventory_source_groups_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2710,6 +2764,7 @@ pub fn delete_inventory_source_groups_assigned_inventory_sources(req: DeleteInve
     }
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Displayvideo.DeleteInventorySourceGroupsAssignedInventorySources", method: "displayvideo/DeleteInventorySourceGroupsAssignedInventorySources", system: "gcp-api", attributes: [("gcp.client.service", .Str("displayvideo")), ("url.template", .Str("v3/inventorySourceGroups/{+inventorySourceGroupId}/assignedInventorySources/{+assignedInventorySourceId}")), ("gcp.assigned_inventory_source_id", .Str(req.assigned_inventory_source_id.clone())), ("gcp.inventory_source_group_id", .Str(req.inventory_source_group_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("partnerId", distilled.told(req.partner_id)), ("assignedInventorySourceId", distilled.to_value(req.assigned_inventory_source_id)), ("advertiserId", distilled.told(req.advertiser_id)), ("inventorySourceGroupId", distilled.to_value(req.inventory_source_group_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_inventory_source_groups_assigned_inventory_sources_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2749,6 +2804,7 @@ pub fn delete_partners_channels_sites(req: DeletePartnersChannelsSitesRequest) -
     }
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Displayvideo.DeletePartnersChannelsSites", method: "displayvideo/DeletePartnersChannelsSites", system: "gcp-api", attributes: [("gcp.client.service", .Str("displayvideo")), ("url.template", .Str("v3/partners/{partnerId}/channels/{+channelId}/sites/{+urlOrAppId}")), ("gcp.channel_id", .Str(req.channel_id.clone())), ("gcp.url_or_app_id", .Str(req.url_or_app_id.clone())), ("gcp.partner_id", .Str(req.partner_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("channelId", distilled.to_value(req.channel_id)), ("urlOrAppId", distilled.to_value(req.url_or_app_id)), ("advertiserId", distilled.told(req.advertiser_id)), ("partnerId", distilled.to_value(req.partner_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_partners_channels_sites_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2787,6 +2843,7 @@ pub fn delete_partners_targeting_types_assigned_targeting_options(req: DeletePar
     let facts: Vec<(str, distilled.Attr)> = [("gcp.client.service", .Str("displayvideo")), ("url.template", .Str("v3/partners/{+partnerId}/targetingTypes/{+targetingType}/assignedTargetingOptions/{+assignedTargetingOptionId}")), ("gcp.assigned_targeting_option_id", .Str(req.assigned_targeting_option_id.clone())), ("gcp.partner_id", .Str(req.partner_id.clone()))]
     distilled.set_fact(mut facts, "gcp.targeting_type", .Str(req.targeting_type.to_str()))
     let op = described(distilled.Operation { name: "Displayvideo.DeletePartnersTargetingTypesAssignedTargetingOptions", method: "displayvideo/DeletePartnersTargetingTypesAssignedTargetingOptions", system: "gcp-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("assignedTargetingOptionId", distilled.to_value(req.assigned_targeting_option_id)), ("partnerId", distilled.to_value(req.partner_id)), ("targetingType", distilled.to_value(req.targeting_type))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_partners_targeting_types_assigned_targeting_options_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2821,6 +2878,7 @@ pub fn delete_users(req: DeleteUsersRequest) -> ()
     }
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Displayvideo.DeleteUsers", method: "displayvideo/DeleteUsers", system: "gcp-api", attributes: [("gcp.client.service", .Str("displayvideo")), ("url.template", .Str("v3/users/{+userId}")), ("gcp.user_id", .Str(req.user_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("userId", distilled.to_value(req.user_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_users_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2852,6 +2910,7 @@ pub fn download_media(req: DownloadMediaRequest) -> GoogleBytestreamMedia
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Displayvideo.DownloadMedia", method: "displayvideo/DownloadMedia", system: "gcp-api", attributes: [("gcp.client.service", .Str("displayvideo")), ("url.template", .Str("download/{+resourceName}")), ("gcp.resource_name", .Str(req.resource_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("resourceName", distilled.to_value(req.resource_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => download_media_match(f) }, { res, mode => distilled.json_body<GoogleBytestreamMedia>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2896,6 +2955,7 @@ pub fn duplicate_advertisers_line_items(req: DuplicateAdvertisersLineItemsReques
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Displayvideo.DuplicateAdvertisersLineItems", method: "displayvideo/DuplicateAdvertisersLineItems", system: "gcp-api", attributes: [("gcp.client.service", .Str("displayvideo")), ("url.template", .Str("v3/advertisers/{+advertiserId}/lineItems/{+lineItemId}:duplicate")), ("gcp.advertiser_id", .Str(req.advertiser_id.clone())), ("gcp.line_item_id", .Str(req.line_item_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("advertiserId", distilled.to_value(req.advertiser_id)), ("lineItemId", distilled.to_value(req.line_item_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => duplicate_advertisers_line_items_match(f) }, { res, mode => distilled.json_body<DuplicateLineItemResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2939,6 +2999,7 @@ pub fn edit_assigned_targeting_options_advertisers(req: EditAssignedTargetingOpt
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Displayvideo.EditAssignedTargetingOptionsAdvertisers", method: "displayvideo/EditAssignedTargetingOptionsAdvertisers", system: "gcp-api", attributes: [("gcp.client.service", .Str("displayvideo")), ("url.template", .Str("v3/advertisers/{+advertiserId}:editAssignedTargetingOptions")), ("gcp.advertiser_id", .Str(req.advertiser_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("advertiserId", distilled.to_value(req.advertiser_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => edit_assigned_targeting_options_advertisers_match(f) }, { res, mode => distilled.json_body<BulkEditAdvertiserAssignedTargetingOptionsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2982,6 +3043,7 @@ pub fn edit_assigned_targeting_options_partners(req: EditAssignedTargetingOption
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Displayvideo.EditAssignedTargetingOptionsPartners", method: "displayvideo/EditAssignedTargetingOptionsPartners", system: "gcp-api", attributes: [("gcp.client.service", .Str("displayvideo")), ("url.template", .Str("v3/partners/{+partnerId}:editAssignedTargetingOptions")), ("gcp.partner_id", .Str(req.partner_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("partnerId", distilled.to_value(req.partner_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => edit_assigned_targeting_options_partners_match(f) }, { res, mode => distilled.json_body<BulkEditPartnerAssignedTargetingOptionsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3024,6 +3086,7 @@ pub fn edit_guaranteed_order_read_accessors_guaranteed_orders(req: EditGuarantee
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Displayvideo.EditGuaranteedOrderReadAccessorsGuaranteedOrders", method: "displayvideo/EditGuaranteedOrderReadAccessorsGuaranteedOrders", system: "gcp-api", attributes: [("gcp.client.service", .Str("displayvideo")), ("url.template", .Str("v3/guaranteedOrders/{+guaranteedOrderId}:editGuaranteedOrderReadAccessors")), ("gcp.guaranteed_order_id", .Str(req.guaranteed_order_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("guaranteedOrderId", distilled.to_value(req.guaranteed_order_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => edit_guaranteed_order_read_accessors_guaranteed_orders_match(f) }, { res, mode => distilled.json_body<EditGuaranteedOrderReadAccessorsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3054,6 +3117,7 @@ pub fn get_advertisers(req: GetAdvertisersRequest) -> Advertiser
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Displayvideo.GetAdvertisers", method: "displayvideo/GetAdvertisers", system: "gcp-api", attributes: [("gcp.client.service", .Str("displayvideo")), ("url.template", .Str("v3/advertisers/{+advertiserId}")), ("gcp.advertiser_id", .Str(req.advertiser_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("advertiserId", distilled.to_value(req.advertiser_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_advertisers_match(f) }, { res, mode => distilled.json_body<Advertiser>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3084,6 +3148,7 @@ pub fn get_advertisers_ad_group_ads(req: GetAdvertisersAdGroupAdsRequest) -> AdG
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Displayvideo.GetAdvertisersAdGroupAds", method: "displayvideo/GetAdvertisersAdGroupAds", system: "gcp-api", attributes: [("gcp.client.service", .Str("displayvideo")), ("url.template", .Str("v3/advertisers/{+advertiserId}/adGroupAds/{+adGroupAdId}")), ("gcp.ad_group_ad_id", .Str(req.ad_group_ad_id.clone())), ("gcp.advertiser_id", .Str(req.advertiser_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("adGroupAdId", distilled.to_value(req.ad_group_ad_id)), ("advertiserId", distilled.to_value(req.advertiser_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_advertisers_ad_group_ads_match(f) }, { res, mode => distilled.json_body<AdGroupAd>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3114,6 +3179,7 @@ pub fn get_advertisers_ad_groups(req: GetAdvertisersAdGroupsRequest) -> AdGroup
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Displayvideo.GetAdvertisersAdGroups", method: "displayvideo/GetAdvertisersAdGroups", system: "gcp-api", attributes: [("gcp.client.service", .Str("displayvideo")), ("url.template", .Str("v3/advertisers/{+advertiserId}/adGroups/{+adGroupId}")), ("gcp.ad_group_id", .Str(req.ad_group_id.clone())), ("gcp.advertiser_id", .Str(req.advertiser_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("adGroupId", distilled.to_value(req.ad_group_id)), ("advertiserId", distilled.to_value(req.advertiser_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_advertisers_ad_groups_match(f) }, { res, mode => distilled.json_body<AdGroup>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3151,6 +3217,7 @@ pub fn get_advertisers_ad_groups_targeting_types_assigned_targeting_options(req:
     let facts: Vec<(str, distilled.Attr)> = [("gcp.client.service", .Str("displayvideo")), ("url.template", .Str("v3/advertisers/{+advertiserId}/adGroups/{+adGroupId}/targetingTypes/{+targetingType}/assignedTargetingOptions/{+assignedTargetingOptionId}")), ("gcp.advertiser_id", .Str(req.advertiser_id.clone())), ("gcp.assigned_targeting_option_id", .Str(req.assigned_targeting_option_id.clone())), ("gcp.ad_group_id", .Str(req.ad_group_id.clone()))]
     distilled.set_fact(mut facts, "gcp.targeting_type", .Str(req.targeting_type.to_str()))
     let op = described(distilled.Operation { name: "Displayvideo.GetAdvertisersAdGroupsTargetingTypesAssignedTargetingOptions", method: "displayvideo/GetAdvertisersAdGroupsTargetingTypesAssignedTargetingOptions", system: "gcp-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("advertiserId", distilled.to_value(req.advertiser_id)), ("assignedTargetingOptionId", distilled.to_value(req.assigned_targeting_option_id)), ("targetingType", distilled.to_value(req.targeting_type)), ("adGroupId", distilled.to_value(req.ad_group_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_advertisers_ad_groups_targeting_types_assigned_targeting_options_match(f) }, { res, mode => distilled.json_body<AssignedTargetingOption>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3181,6 +3248,7 @@ pub fn get_advertisers_campaigns(req: GetAdvertisersCampaignsRequest) -> Campaig
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Displayvideo.GetAdvertisersCampaigns", method: "displayvideo/GetAdvertisersCampaigns", system: "gcp-api", attributes: [("gcp.client.service", .Str("displayvideo")), ("url.template", .Str("v3/advertisers/{+advertiserId}/campaigns/{+campaignId}")), ("gcp.campaign_id", .Str(req.campaign_id.clone())), ("gcp.advertiser_id", .Str(req.advertiser_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("campaignId", distilled.to_value(req.campaign_id)), ("advertiserId", distilled.to_value(req.advertiser_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_advertisers_campaigns_match(f) }, { res, mode => distilled.json_body<Campaign>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3214,6 +3282,7 @@ pub fn get_advertisers_channels(req: GetAdvertisersChannelsRequest) -> Channel
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Displayvideo.GetAdvertisersChannels", method: "displayvideo/GetAdvertisersChannels", system: "gcp-api", attributes: [("gcp.client.service", .Str("displayvideo")), ("url.template", .Str("v3/advertisers/{+advertiserId}/channels/{+channelId}")), ("gcp.channel_id", .Str(req.channel_id.clone())), ("gcp.advertiser_id", .Str(req.advertiser_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("channelId", distilled.to_value(req.channel_id)), ("advertiserId", distilled.to_value(req.advertiser_id)), ("partnerId", distilled.told(req.partner_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_advertisers_channels_match(f) }, { res, mode => distilled.json_body<Channel>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3244,6 +3313,7 @@ pub fn get_advertisers_creatives(req: GetAdvertisersCreativesRequest) -> Creativ
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Displayvideo.GetAdvertisersCreatives", method: "displayvideo/GetAdvertisersCreatives", system: "gcp-api", attributes: [("gcp.client.service", .Str("displayvideo")), ("url.template", .Str("v3/advertisers/{+advertiserId}/creatives/{+creativeId}")), ("gcp.advertiser_id", .Str(req.advertiser_id.clone())), ("gcp.creative_id", .Str(req.creative_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("advertiserId", distilled.to_value(req.advertiser_id)), ("creativeId", distilled.to_value(req.creative_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_advertisers_creatives_match(f) }, { res, mode => distilled.json_body<Creative>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3274,6 +3344,7 @@ pub fn get_advertisers_insertion_orders(req: GetAdvertisersInsertionOrdersReques
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Displayvideo.GetAdvertisersInsertionOrders", method: "displayvideo/GetAdvertisersInsertionOrders", system: "gcp-api", attributes: [("gcp.client.service", .Str("displayvideo")), ("url.template", .Str("v3/advertisers/{+advertiserId}/insertionOrders/{+insertionOrderId}")), ("gcp.advertiser_id", .Str(req.advertiser_id.clone())), ("gcp.insertion_order_id", .Str(req.insertion_order_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("advertiserId", distilled.to_value(req.advertiser_id)), ("insertionOrderId", distilled.to_value(req.insertion_order_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_advertisers_insertion_orders_match(f) }, { res, mode => distilled.json_body<InsertionOrder>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3304,6 +3375,7 @@ pub fn get_advertisers_line_items(req: GetAdvertisersLineItemsRequest) -> LineIt
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Displayvideo.GetAdvertisersLineItems", method: "displayvideo/GetAdvertisersLineItems", system: "gcp-api", attributes: [("gcp.client.service", .Str("displayvideo")), ("url.template", .Str("v3/advertisers/{+advertiserId}/lineItems/{+lineItemId}")), ("gcp.line_item_id", .Str(req.line_item_id.clone())), ("gcp.advertiser_id", .Str(req.advertiser_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("lineItemId", distilled.to_value(req.line_item_id)), ("advertiserId", distilled.to_value(req.advertiser_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_advertisers_line_items_match(f) }, { res, mode => distilled.json_body<LineItem>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3340,6 +3412,7 @@ pub fn get_advertisers_line_items_targeting_types_assigned_targeting_options(req
     let facts: Vec<(str, distilled.Attr)> = [("gcp.client.service", .Str("displayvideo")), ("url.template", .Str("v3/advertisers/{+advertiserId}/lineItems/{+lineItemId}/targetingTypes/{+targetingType}/assignedTargetingOptions/{+assignedTargetingOptionId}")), ("gcp.line_item_id", .Str(req.line_item_id.clone())), ("gcp.assigned_targeting_option_id", .Str(req.assigned_targeting_option_id.clone())), ("gcp.advertiser_id", .Str(req.advertiser_id.clone()))]
     distilled.set_fact(mut facts, "gcp.targeting_type", .Str(req.targeting_type.to_str()))
     let op = described(distilled.Operation { name: "Displayvideo.GetAdvertisersLineItemsTargetingTypesAssignedTargetingOptions", method: "displayvideo/GetAdvertisersLineItemsTargetingTypesAssignedTargetingOptions", system: "gcp-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("targetingType", distilled.to_value(req.targeting_type)), ("lineItemId", distilled.to_value(req.line_item_id)), ("assignedTargetingOptionId", distilled.to_value(req.assigned_targeting_option_id)), ("advertiserId", distilled.to_value(req.advertiser_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_advertisers_line_items_targeting_types_assigned_targeting_options_match(f) }, { res, mode => distilled.json_body<AssignedTargetingOption>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3370,6 +3443,7 @@ pub fn get_advertisers_location_lists(req: GetAdvertisersLocationListsRequest) -
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Displayvideo.GetAdvertisersLocationLists", method: "displayvideo/GetAdvertisersLocationLists", system: "gcp-api", attributes: [("gcp.client.service", .Str("displayvideo")), ("url.template", .Str("v3/advertisers/{+advertiserId}/locationLists/{+locationListId}")), ("gcp.advertiser_id", .Str(req.advertiser_id.clone())), ("gcp.location_list_id", .Str(req.location_list_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("advertiserId", distilled.to_value(req.advertiser_id)), ("locationListId", distilled.to_value(req.location_list_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_advertisers_location_lists_match(f) }, { res, mode => distilled.json_body<LocationList>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3400,6 +3474,7 @@ pub fn get_advertisers_negative_keyword_lists(req: GetAdvertisersNegativeKeyword
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Displayvideo.GetAdvertisersNegativeKeywordLists", method: "displayvideo/GetAdvertisersNegativeKeywordLists", system: "gcp-api", attributes: [("gcp.client.service", .Str("displayvideo")), ("url.template", .Str("v3/advertisers/{+advertiserId}/negativeKeywordLists/{+negativeKeywordListId}")), ("gcp.advertiser_id", .Str(req.advertiser_id.clone())), ("gcp.negative_keyword_list_id", .Str(req.negative_keyword_list_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("advertiserId", distilled.to_value(req.advertiser_id)), ("negativeKeywordListId", distilled.to_value(req.negative_keyword_list_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_advertisers_negative_keyword_lists_match(f) }, { res, mode => distilled.json_body<NegativeKeywordList>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3434,6 +3509,7 @@ pub fn get_advertisers_targeting_types_assigned_targeting_options(req: GetAdvert
     let facts: Vec<(str, distilled.Attr)> = [("gcp.client.service", .Str("displayvideo")), ("url.template", .Str("v3/advertisers/{+advertiserId}/targetingTypes/{+targetingType}/assignedTargetingOptions/{+assignedTargetingOptionId}")), ("gcp.advertiser_id", .Str(req.advertiser_id.clone())), ("gcp.assigned_targeting_option_id", .Str(req.assigned_targeting_option_id.clone()))]
     distilled.set_fact(mut facts, "gcp.targeting_type", .Str(req.targeting_type.to_str()))
     let op = described(distilled.Operation { name: "Displayvideo.GetAdvertisersTargetingTypesAssignedTargetingOptions", method: "displayvideo/GetAdvertisersTargetingTypesAssignedTargetingOptions", system: "gcp-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("targetingType", distilled.to_value(req.targeting_type)), ("advertiserId", distilled.to_value(req.advertiser_id)), ("assignedTargetingOptionId", distilled.to_value(req.assigned_targeting_option_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_advertisers_targeting_types_assigned_targeting_options_match(f) }, { res, mode => distilled.json_body<AssignedTargetingOption>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3468,6 +3544,7 @@ pub fn get_combined_audiences(req: GetCombinedAudiencesRequest) -> CombinedAudie
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Displayvideo.GetCombinedAudiences", method: "displayvideo/GetCombinedAudiences", system: "gcp-api", attributes: [("gcp.client.service", .Str("displayvideo")), ("url.template", .Str("v3/combinedAudiences/{+combinedAudienceId}")), ("gcp.combined_audience_id", .Str(req.combined_audience_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("combinedAudienceId", distilled.to_value(req.combined_audience_id)), ("advertiserId", distilled.told(req.advertiser_id)), ("partnerId", distilled.told(req.partner_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_combined_audiences_match(f) }, { res, mode => distilled.json_body<CombinedAudience>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3502,6 +3579,7 @@ pub fn get_custom_bidding_algorithms(req: GetCustomBiddingAlgorithmsRequest) -> 
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Displayvideo.GetCustomBiddingAlgorithms", method: "displayvideo/GetCustomBiddingAlgorithms", system: "gcp-api", attributes: [("gcp.client.service", .Str("displayvideo")), ("url.template", .Str("v3/customBiddingAlgorithms/{+customBiddingAlgorithmId}")), ("gcp.custom_bidding_algorithm_id", .Str(req.custom_bidding_algorithm_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("customBiddingAlgorithmId", distilled.to_value(req.custom_bidding_algorithm_id)), ("advertiserId", distilled.told(req.advertiser_id)), ("partnerId", distilled.told(req.partner_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_custom_bidding_algorithms_match(f) }, { res, mode => distilled.json_body<CustomBiddingAlgorithm>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3538,6 +3616,7 @@ pub fn get_custom_bidding_algorithms_rules(req: GetCustomBiddingAlgorithmsRulesR
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Displayvideo.GetCustomBiddingAlgorithmsRules", method: "displayvideo/GetCustomBiddingAlgorithmsRules", system: "gcp-api", attributes: [("gcp.client.service", .Str("displayvideo")), ("url.template", .Str("v3/customBiddingAlgorithms/{+customBiddingAlgorithmId}/rules/{+customBiddingAlgorithmRulesId}")), ("gcp.custom_bidding_algorithm_id", .Str(req.custom_bidding_algorithm_id.clone())), ("gcp.custom_bidding_algorithm_rules_id", .Str(req.custom_bidding_algorithm_rules_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("advertiserId", distilled.told(req.advertiser_id)), ("customBiddingAlgorithmId", distilled.to_value(req.custom_bidding_algorithm_id)), ("customBiddingAlgorithmRulesId", distilled.to_value(req.custom_bidding_algorithm_rules_id)), ("partnerId", distilled.told(req.partner_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_custom_bidding_algorithms_rules_match(f) }, { res, mode => distilled.json_body<CustomBiddingAlgorithmRules>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3574,6 +3653,7 @@ pub fn get_custom_bidding_algorithms_scripts(req: GetCustomBiddingAlgorithmsScri
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Displayvideo.GetCustomBiddingAlgorithmsScripts", method: "displayvideo/GetCustomBiddingAlgorithmsScripts", system: "gcp-api", attributes: [("gcp.client.service", .Str("displayvideo")), ("url.template", .Str("v3/customBiddingAlgorithms/{+customBiddingAlgorithmId}/scripts/{+customBiddingScriptId}")), ("gcp.custom_bidding_algorithm_id", .Str(req.custom_bidding_algorithm_id.clone())), ("gcp.custom_bidding_script_id", .Str(req.custom_bidding_script_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("partnerId", distilled.told(req.partner_id)), ("customBiddingAlgorithmId", distilled.to_value(req.custom_bidding_algorithm_id)), ("customBiddingScriptId", distilled.to_value(req.custom_bidding_script_id)), ("advertiserId", distilled.told(req.advertiser_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_custom_bidding_algorithms_scripts_match(f) }, { res, mode => distilled.json_body<CustomBiddingScript>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3605,6 +3685,7 @@ pub fn get_custom_lists(req: GetCustomListsRequest) -> CustomList
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Displayvideo.GetCustomLists", method: "displayvideo/GetCustomLists", system: "gcp-api", attributes: [("gcp.client.service", .Str("displayvideo")), ("url.template", .Str("v3/customLists/{+customListId}")), ("gcp.custom_list_id", .Str(req.custom_list_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("advertiserId", distilled.told(req.advertiser_id)), ("customListId", distilled.to_value(req.custom_list_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_custom_lists_match(f) }, { res, mode => distilled.json_body<CustomList>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3636,6 +3717,7 @@ pub fn get_floodlight_groups(req: GetFloodlightGroupsRequest) -> FloodlightGroup
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Displayvideo.GetFloodlightGroups", method: "displayvideo/GetFloodlightGroups", system: "gcp-api", attributes: [("gcp.client.service", .Str("displayvideo")), ("url.template", .Str("v3/floodlightGroups/{+floodlightGroupId}")), ("gcp.floodlight_group_id", .Str(req.floodlight_group_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("floodlightGroupId", distilled.to_value(req.floodlight_group_id)), ("partnerId", distilled.told(req.partner_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_floodlight_groups_match(f) }, { res, mode => distilled.json_body<FloodlightGroup>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3669,6 +3751,7 @@ pub fn get_floodlight_groups_floodlight_activities(req: GetFloodlightGroupsFlood
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Displayvideo.GetFloodlightGroupsFloodlightActivities", method: "displayvideo/GetFloodlightGroupsFloodlightActivities", system: "gcp-api", attributes: [("gcp.client.service", .Str("displayvideo")), ("url.template", .Str("v3/floodlightGroups/{+floodlightGroupId}/floodlightActivities/{+floodlightActivityId}")), ("gcp.floodlight_group_id", .Str(req.floodlight_group_id.clone())), ("gcp.floodlight_activity_id", .Str(req.floodlight_activity_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("floodlightGroupId", distilled.to_value(req.floodlight_group_id)), ("partnerId", distilled.told(req.partner_id)), ("floodlightActivityId", distilled.to_value(req.floodlight_activity_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_floodlight_groups_floodlight_activities_match(f) }, { res, mode => distilled.json_body<FloodlightActivity>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3703,6 +3786,7 @@ pub fn get_google_audiences(req: GetGoogleAudiencesRequest) -> GoogleAudience
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Displayvideo.GetGoogleAudiences", method: "displayvideo/GetGoogleAudiences", system: "gcp-api", attributes: [("gcp.client.service", .Str("displayvideo")), ("url.template", .Str("v3/googleAudiences/{+googleAudienceId}")), ("gcp.google_audience_id", .Str(req.google_audience_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("partnerId", distilled.told(req.partner_id)), ("advertiserId", distilled.told(req.advertiser_id)), ("googleAudienceId", distilled.to_value(req.google_audience_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_google_audiences_match(f) }, { res, mode => distilled.json_body<GoogleAudience>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3737,6 +3821,7 @@ pub fn get_guaranteed_orders(req: GetGuaranteedOrdersRequest) -> GuaranteedOrder
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Displayvideo.GetGuaranteedOrders", method: "displayvideo/GetGuaranteedOrders", system: "gcp-api", attributes: [("gcp.client.service", .Str("displayvideo")), ("url.template", .Str("v3/guaranteedOrders/{+guaranteedOrderId}")), ("gcp.guaranteed_order_id", .Str(req.guaranteed_order_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("partnerId", distilled.told(req.partner_id)), ("guaranteedOrderId", distilled.to_value(req.guaranteed_order_id)), ("advertiserId", distilled.told(req.advertiser_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_guaranteed_orders_match(f) }, { res, mode => distilled.json_body<GuaranteedOrder>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3771,6 +3856,7 @@ pub fn get_inventory_source_groups(req: GetInventorySourceGroupsRequest) -> Inve
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Displayvideo.GetInventorySourceGroups", method: "displayvideo/GetInventorySourceGroups", system: "gcp-api", attributes: [("gcp.client.service", .Str("displayvideo")), ("url.template", .Str("v3/inventorySourceGroups/{+inventorySourceGroupId}")), ("gcp.inventory_source_group_id", .Str(req.inventory_source_group_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("advertiserId", distilled.told(req.advertiser_id)), ("inventorySourceGroupId", distilled.to_value(req.inventory_source_group_id)), ("partnerId", distilled.told(req.partner_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_inventory_source_groups_match(f) }, { res, mode => distilled.json_body<InventorySourceGroup>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3799,6 +3885,7 @@ pub fn get_partners(req: GetPartnersRequest) -> Partner
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Displayvideo.GetPartners", method: "displayvideo/GetPartners", system: "gcp-api", attributes: [("gcp.client.service", .Str("displayvideo")), ("url.template", .Str("v3/partners/{+partnerId}")), ("gcp.partner_id", .Str(req.partner_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("partnerId", distilled.to_value(req.partner_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_partners_match(f) }, { res, mode => distilled.json_body<Partner>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3832,6 +3919,7 @@ pub fn get_partners_channels(req: GetPartnersChannelsRequest) -> Channel
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Displayvideo.GetPartnersChannels", method: "displayvideo/GetPartnersChannels", system: "gcp-api", attributes: [("gcp.client.service", .Str("displayvideo")), ("url.template", .Str("v3/partners/{+partnerId}/channels/{+channelId}")), ("gcp.partner_id", .Str(req.partner_id.clone())), ("gcp.channel_id", .Str(req.channel_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("advertiserId", distilled.told(req.advertiser_id)), ("partnerId", distilled.to_value(req.partner_id)), ("channelId", distilled.to_value(req.channel_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_partners_channels_match(f) }, { res, mode => distilled.json_body<Channel>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3866,6 +3954,7 @@ pub fn get_partners_targeting_types_assigned_targeting_options(req: GetPartnersT
     let facts: Vec<(str, distilled.Attr)> = [("gcp.client.service", .Str("displayvideo")), ("url.template", .Str("v3/partners/{+partnerId}/targetingTypes/{+targetingType}/assignedTargetingOptions/{+assignedTargetingOptionId}")), ("gcp.partner_id", .Str(req.partner_id.clone())), ("gcp.assigned_targeting_option_id", .Str(req.assigned_targeting_option_id.clone()))]
     distilled.set_fact(mut facts, "gcp.targeting_type", .Str(req.targeting_type.to_str()))
     let op = described(distilled.Operation { name: "Displayvideo.GetPartnersTargetingTypesAssignedTargetingOptions", method: "displayvideo/GetPartnersTargetingTypesAssignedTargetingOptions", system: "gcp-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("targetingType", distilled.to_value(req.targeting_type)), ("partnerId", distilled.to_value(req.partner_id)), ("assignedTargetingOptionId", distilled.to_value(req.assigned_targeting_option_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_partners_targeting_types_assigned_targeting_options_match(f) }, { res, mode => distilled.json_body<AssignedTargetingOption>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3895,6 +3984,7 @@ pub fn get_sdfdownloadtasks_operations(req: GetSdfdownloadtasksOperationsRequest
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Displayvideo.GetSdfdownloadtasksOperations", method: "displayvideo/GetSdfdownloadtasksOperations", system: "gcp-api", attributes: [("gcp.client.service", .Str("displayvideo")), ("url.template", .Str("v3/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_sdfdownloadtasks_operations_match(f) }, { res, mode => distilled.json_body<Operation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3930,6 +4020,7 @@ pub fn get_targeting_types_targeting_options(req: GetTargetingTypesTargetingOpti
     let facts: Vec<(str, distilled.Attr)> = [("gcp.client.service", .Str("displayvideo")), ("url.template", .Str("v3/targetingTypes/{+targetingType}/targetingOptions/{+targetingOptionId}")), ("gcp.targeting_option_id", .Str(req.targeting_option_id.clone()))]
     distilled.set_fact(mut facts, "gcp.targeting_type", .Str(req.targeting_type.to_str()))
     let op = described(distilled.Operation { name: "Displayvideo.GetTargetingTypesTargetingOptions", method: "displayvideo/GetTargetingTypesTargetingOptions", system: "gcp-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("advertiserId", distilled.told(req.advertiser_id)), ("targetingOptionId", distilled.to_value(req.targeting_option_id)), ("targetingType", distilled.to_value(req.targeting_type))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_targeting_types_targeting_options_match(f) }, { res, mode => distilled.json_body<TargetingOption>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3960,6 +4051,7 @@ pub fn get_users(req: GetUsersRequest) -> User
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Displayvideo.GetUsers", method: "displayvideo/GetUsers", system: "gcp-api", attributes: [("gcp.client.service", .Str("displayvideo")), ("url.template", .Str("v3/users/{+userId}")), ("gcp.user_id", .Str(req.user_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("userId", distilled.to_value(req.user_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_users_match(f) }, { res, mode => distilled.json_body<User>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4003,6 +4095,7 @@ pub fn list_advertisers(req: ListAdvertisersRequest) -> ListAdvertisersResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Displayvideo.ListAdvertisers", method: "displayvideo/ListAdvertisers", system: "gcp-api", attributes: [("gcp.client.service", .Str("displayvideo")), ("url.template", .Str("v3/advertisers"))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("filter", distilled.told(req.filter)), ("partnerId", distilled.told(req.partner_id)), ("pageSize", distilled.told(req.page_size)), ("orderBy", distilled.told(req.order_by)), ("pageToken", distilled.told(req.page_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_advertisers_match(f) }, { res, mode => distilled.json_body<ListAdvertisersResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4060,6 +4153,7 @@ pub fn list_advertisers_ad_group_ads(req: ListAdvertisersAdGroupAdsRequest) -> L
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Displayvideo.ListAdvertisersAdGroupAds", method: "displayvideo/ListAdvertisersAdGroupAds", system: "gcp-api", attributes: [("gcp.client.service", .Str("displayvideo")), ("url.template", .Str("v3/advertisers/{+advertiserId}/adGroupAds")), ("gcp.advertiser_id", .Str(req.advertiser_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("advertiserId", distilled.to_value(req.advertiser_id)), ("pageSize", distilled.told(req.page_size)), ("pageToken", distilled.told(req.page_token)), ("orderBy", distilled.told(req.order_by)), ("filter", distilled.told(req.filter))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_advertisers_ad_group_ads_match(f) }, { res, mode => distilled.json_body<ListAdGroupAdsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4117,6 +4211,7 @@ pub fn list_advertisers_ad_groups(req: ListAdvertisersAdGroupsRequest) -> ListAd
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Displayvideo.ListAdvertisersAdGroups", method: "displayvideo/ListAdvertisersAdGroups", system: "gcp-api", attributes: [("gcp.client.service", .Str("displayvideo")), ("url.template", .Str("v3/advertisers/{+advertiserId}/adGroups")), ("gcp.advertiser_id", .Str(req.advertiser_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("filter", distilled.told(req.filter)), ("orderBy", distilled.told(req.order_by)), ("pageToken", distilled.told(req.page_token)), ("pageSize", distilled.told(req.page_size)), ("advertiserId", distilled.to_value(req.advertiser_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_advertisers_ad_groups_match(f) }, { res, mode => distilled.json_body<ListAdGroupsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4181,6 +4276,7 @@ pub fn list_advertisers_ad_groups_targeting_types_assigned_targeting_options(req
     let facts: Vec<(str, distilled.Attr)> = [("gcp.client.service", .Str("displayvideo")), ("url.template", .Str("v3/advertisers/{+advertiserId}/adGroups/{+adGroupId}/targetingTypes/{+targetingType}/assignedTargetingOptions")), ("gcp.advertiser_id", .Str(req.advertiser_id.clone())), ("gcp.ad_group_id", .Str(req.ad_group_id.clone()))]
     distilled.set_fact(mut facts, "gcp.targeting_type", .Str(req.targeting_type.to_str()))
     let op = described(distilled.Operation { name: "Displayvideo.ListAdvertisersAdGroupsTargetingTypesAssignedTargetingOptions", method: "displayvideo/ListAdvertisersAdGroupsTargetingTypesAssignedTargetingOptions", system: "gcp-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("pageToken", distilled.told(req.page_token)), ("filter", distilled.told(req.filter)), ("advertiserId", distilled.to_value(req.advertiser_id)), ("targetingType", distilled.to_value(req.targeting_type)), ("adGroupId", distilled.to_value(req.ad_group_id)), ("pageSize", distilled.told(req.page_size)), ("orderBy", distilled.told(req.order_by))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_advertisers_ad_groups_targeting_types_assigned_targeting_options_match(f) }, { res, mode => distilled.json_body<ListAdGroupAssignedTargetingOptionsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4240,6 +4336,7 @@ pub fn list_advertisers_campaigns(req: ListAdvertisersCampaignsRequest) -> ListC
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Displayvideo.ListAdvertisersCampaigns", method: "displayvideo/ListAdvertisersCampaigns", system: "gcp-api", attributes: [("gcp.client.service", .Str("displayvideo")), ("url.template", .Str("v3/advertisers/{+advertiserId}/campaigns")), ("gcp.advertiser_id", .Str(req.advertiser_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("filter", distilled.told(req.filter)), ("orderBy", distilled.told(req.order_by)), ("advertiserId", distilled.to_value(req.advertiser_id)), ("pageToken", distilled.told(req.page_token)), ("pageSize", distilled.told(req.page_size))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_advertisers_campaigns_match(f) }, { res, mode => distilled.json_body<ListCampaignsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4300,6 +4397,7 @@ pub fn list_advertisers_channels(req: ListAdvertisersChannelsRequest) -> ListCha
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Displayvideo.ListAdvertisersChannels", method: "displayvideo/ListAdvertisersChannels", system: "gcp-api", attributes: [("gcp.client.service", .Str("displayvideo")), ("url.template", .Str("v3/advertisers/{+advertiserId}/channels")), ("gcp.advertiser_id", .Str(req.advertiser_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("partnerId", distilled.told(req.partner_id)), ("filter", distilled.told(req.filter)), ("pageSize", distilled.told(req.page_size)), ("orderBy", distilled.told(req.order_by)), ("pageToken", distilled.told(req.page_token)), ("advertiserId", distilled.to_value(req.advertiser_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_advertisers_channels_match(f) }, { res, mode => distilled.json_body<ListChannelsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4362,6 +4460,7 @@ pub fn list_advertisers_channels_sites(req: ListAdvertisersChannelsSitesRequest)
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Displayvideo.ListAdvertisersChannelsSites", method: "displayvideo/ListAdvertisersChannelsSites", system: "gcp-api", attributes: [("gcp.client.service", .Str("displayvideo")), ("url.template", .Str("v3/advertisers/{+advertiserId}/channels/{+channelId}/sites")), ("gcp.channel_id", .Str(req.channel_id.clone())), ("gcp.advertiser_id", .Str(req.advertiser_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("partnerId", distilled.told(req.partner_id)), ("channelId", distilled.to_value(req.channel_id)), ("advertiserId", distilled.to_value(req.advertiser_id)), ("filter", distilled.told(req.filter)), ("pageSize", distilled.told(req.page_size)), ("pageToken", distilled.told(req.page_token)), ("orderBy", distilled.told(req.order_by))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_advertisers_channels_sites_match(f) }, { res, mode => distilled.json_body<ListSitesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4421,6 +4520,7 @@ pub fn list_advertisers_creatives(req: ListAdvertisersCreativesRequest) -> ListC
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Displayvideo.ListAdvertisersCreatives", method: "displayvideo/ListAdvertisersCreatives", system: "gcp-api", attributes: [("gcp.client.service", .Str("displayvideo")), ("url.template", .Str("v3/advertisers/{+advertiserId}/creatives")), ("gcp.advertiser_id", .Str(req.advertiser_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("orderBy", distilled.told(req.order_by)), ("pageSize", distilled.told(req.page_size)), ("filter", distilled.told(req.filter)), ("advertiserId", distilled.to_value(req.advertiser_id)), ("pageToken", distilled.told(req.page_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_advertisers_creatives_match(f) }, { res, mode => distilled.json_body<ListCreativesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4480,6 +4580,7 @@ pub fn list_advertisers_insertion_orders(req: ListAdvertisersInsertionOrdersRequ
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Displayvideo.ListAdvertisersInsertionOrders", method: "displayvideo/ListAdvertisersInsertionOrders", system: "gcp-api", attributes: [("gcp.client.service", .Str("displayvideo")), ("url.template", .Str("v3/advertisers/{+advertiserId}/insertionOrders")), ("gcp.advertiser_id", .Str(req.advertiser_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("filter", distilled.told(req.filter)), ("orderBy", distilled.told(req.order_by)), ("pageSize", distilled.told(req.page_size)), ("pageToken", distilled.told(req.page_token)), ("advertiserId", distilled.to_value(req.advertiser_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_advertisers_insertion_orders_match(f) }, { res, mode => distilled.json_body<ListInsertionOrdersResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4538,6 +4639,7 @@ pub fn list_advertisers_invoices(req: ListAdvertisersInvoicesRequest) -> ListInv
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Displayvideo.ListAdvertisersInvoices", method: "displayvideo/ListAdvertisersInvoices", system: "gcp-api", attributes: [("gcp.client.service", .Str("displayvideo")), ("url.template", .Str("v3/advertisers/{+advertiserId}/invoices")), ("gcp.advertiser_id", .Str(req.advertiser_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("issueMonth", distilled.told(req.issue_month)), ("pageToken", distilled.told(req.page_token)), ("loiSapinInvoiceType", distilled.told(req.loi_sapin_invoice_type)), ("pageSize", distilled.told(req.page_size)), ("advertiserId", distilled.to_value(req.advertiser_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_advertisers_invoices_match(f) }, { res, mode => distilled.json_body<ListInvoicesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4597,6 +4699,7 @@ pub fn list_advertisers_line_items(req: ListAdvertisersLineItemsRequest) -> List
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Displayvideo.ListAdvertisersLineItems", method: "displayvideo/ListAdvertisersLineItems", system: "gcp-api", attributes: [("gcp.client.service", .Str("displayvideo")), ("url.template", .Str("v3/advertisers/{+advertiserId}/lineItems")), ("gcp.advertiser_id", .Str(req.advertiser_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("orderBy", distilled.told(req.order_by)), ("pageToken", distilled.told(req.page_token)), ("pageSize", distilled.told(req.page_size)), ("filter", distilled.told(req.filter)), ("advertiserId", distilled.to_value(req.advertiser_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_advertisers_line_items_match(f) }, { res, mode => distilled.json_body<ListLineItemsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4660,6 +4763,7 @@ pub fn list_advertisers_line_items_targeting_types_assigned_targeting_options(re
     let facts: Vec<(str, distilled.Attr)> = [("gcp.client.service", .Str("displayvideo")), ("url.template", .Str("v3/advertisers/{+advertiserId}/lineItems/{+lineItemId}/targetingTypes/{+targetingType}/assignedTargetingOptions")), ("gcp.line_item_id", .Str(req.line_item_id.clone())), ("gcp.advertiser_id", .Str(req.advertiser_id.clone()))]
     distilled.set_fact(mut facts, "gcp.targeting_type", .Str(req.targeting_type.to_str()))
     let op = described(distilled.Operation { name: "Displayvideo.ListAdvertisersLineItemsTargetingTypesAssignedTargetingOptions", method: "displayvideo/ListAdvertisersLineItemsTargetingTypesAssignedTargetingOptions", system: "gcp-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("lineItemId", distilled.to_value(req.line_item_id)), ("advertiserId", distilled.to_value(req.advertiser_id)), ("targetingType", distilled.to_value(req.targeting_type)), ("filter", distilled.told(req.filter)), ("pageToken", distilled.told(req.page_token)), ("pageSize", distilled.told(req.page_size)), ("orderBy", distilled.told(req.order_by))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_advertisers_line_items_targeting_types_assigned_targeting_options_match(f) }, { res, mode => distilled.json_body<ListLineItemAssignedTargetingOptionsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4717,6 +4821,7 @@ pub fn list_advertisers_location_lists(req: ListAdvertisersLocationListsRequest)
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Displayvideo.ListAdvertisersLocationLists", method: "displayvideo/ListAdvertisersLocationLists", system: "gcp-api", attributes: [("gcp.client.service", .Str("displayvideo")), ("url.template", .Str("v3/advertisers/{+advertiserId}/locationLists")), ("gcp.advertiser_id", .Str(req.advertiser_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("pageSize", distilled.told(req.page_size)), ("advertiserId", distilled.to_value(req.advertiser_id)), ("pageToken", distilled.told(req.page_token)), ("orderBy", distilled.told(req.order_by)), ("filter", distilled.told(req.filter))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_advertisers_location_lists_match(f) }, { res, mode => distilled.json_body<ListLocationListsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4776,6 +4881,7 @@ pub fn list_advertisers_location_lists_assigned_locations(req: ListAdvertisersLo
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Displayvideo.ListAdvertisersLocationListsAssignedLocations", method: "displayvideo/ListAdvertisersLocationListsAssignedLocations", system: "gcp-api", attributes: [("gcp.client.service", .Str("displayvideo")), ("url.template", .Str("v3/advertisers/{advertiserId}/locationLists/{locationListId}/assignedLocations")), ("gcp.location_list_id", .Str(req.location_list_id.clone())), ("gcp.advertiser_id", .Str(req.advertiser_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("pageToken", distilled.told(req.page_token)), ("pageSize", distilled.told(req.page_size)), ("locationListId", distilled.to_value(req.location_list_id)), ("orderBy", distilled.told(req.order_by)), ("advertiserId", distilled.to_value(req.advertiser_id)), ("filter", distilled.told(req.filter))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_advertisers_location_lists_assigned_locations_match(f) }, { res, mode => distilled.json_body<ListAssignedLocationsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4827,6 +4933,7 @@ pub fn list_advertisers_negative_keyword_lists(req: ListAdvertisersNegativeKeywo
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Displayvideo.ListAdvertisersNegativeKeywordLists", method: "displayvideo/ListAdvertisersNegativeKeywordLists", system: "gcp-api", attributes: [("gcp.client.service", .Str("displayvideo")), ("url.template", .Str("v3/advertisers/{+advertiserId}/negativeKeywordLists")), ("gcp.advertiser_id", .Str(req.advertiser_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("pageToken", distilled.told(req.page_token)), ("pageSize", distilled.told(req.page_size)), ("advertiserId", distilled.to_value(req.advertiser_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_advertisers_negative_keyword_lists_match(f) }, { res, mode => distilled.json_body<ListNegativeKeywordListsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4886,6 +4993,7 @@ pub fn list_advertisers_negative_keyword_lists_negative_keywords(req: ListAdvert
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Displayvideo.ListAdvertisersNegativeKeywordListsNegativeKeywords", method: "displayvideo/ListAdvertisersNegativeKeywordListsNegativeKeywords", system: "gcp-api", attributes: [("gcp.client.service", .Str("displayvideo")), ("url.template", .Str("v3/advertisers/{+advertiserId}/negativeKeywordLists/{+negativeKeywordListId}/negativeKeywords")), ("gcp.negative_keyword_list_id", .Str(req.negative_keyword_list_id.clone())), ("gcp.advertiser_id", .Str(req.advertiser_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("pageToken", distilled.told(req.page_token)), ("pageSize", distilled.told(req.page_size)), ("negativeKeywordListId", distilled.to_value(req.negative_keyword_list_id)), ("advertiserId", distilled.to_value(req.advertiser_id)), ("filter", distilled.told(req.filter)), ("orderBy", distilled.told(req.order_by))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_advertisers_negative_keyword_lists_negative_keywords_match(f) }, { res, mode => distilled.json_body<ListNegativeKeywordsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4947,6 +5055,7 @@ pub fn list_advertisers_targeting_types_assigned_targeting_options(req: ListAdve
     let facts: Vec<(str, distilled.Attr)> = [("gcp.client.service", .Str("displayvideo")), ("url.template", .Str("v3/advertisers/{+advertiserId}/targetingTypes/{+targetingType}/assignedTargetingOptions")), ("gcp.advertiser_id", .Str(req.advertiser_id.clone()))]
     distilled.set_fact(mut facts, "gcp.targeting_type", .Str(req.targeting_type.to_str()))
     let op = described(distilled.Operation { name: "Displayvideo.ListAdvertisersTargetingTypesAssignedTargetingOptions", method: "displayvideo/ListAdvertisersTargetingTypesAssignedTargetingOptions", system: "gcp-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("advertiserId", distilled.to_value(req.advertiser_id)), ("targetingType", distilled.to_value(req.targeting_type)), ("orderBy", distilled.told(req.order_by)), ("pageSize", distilled.told(req.page_size)), ("filter", distilled.told(req.filter)), ("pageToken", distilled.told(req.page_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_advertisers_targeting_types_assigned_targeting_options_match(f) }, { res, mode => distilled.json_body<ListAdvertiserAssignedTargetingOptionsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -5004,6 +5113,7 @@ pub fn list_assigned_targeting_options_advertisers(req: ListAssignedTargetingOpt
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Displayvideo.ListAssignedTargetingOptionsAdvertisers", method: "displayvideo/ListAssignedTargetingOptionsAdvertisers", system: "gcp-api", attributes: [("gcp.client.service", .Str("displayvideo")), ("url.template", .Str("v3/advertisers/{+advertiserId}:listAssignedTargetingOptions")), ("gcp.advertiser_id", .Str(req.advertiser_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("filter", distilled.told(req.filter)), ("advertiserId", distilled.to_value(req.advertiser_id)), ("orderBy", distilled.told(req.order_by)), ("pageSize", distilled.told(req.page_size)), ("pageToken", distilled.told(req.page_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_assigned_targeting_options_advertisers_match(f) }, { res, mode => distilled.json_body<BulkListAdvertiserAssignedTargetingOptionsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -5065,6 +5175,7 @@ pub fn list_combined_audiences(req: ListCombinedAudiencesRequest) -> ListCombine
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Displayvideo.ListCombinedAudiences", method: "displayvideo/ListCombinedAudiences", system: "gcp-api", attributes: [("gcp.client.service", .Str("displayvideo")), ("url.template", .Str("v3/combinedAudiences"))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("pageToken", distilled.told(req.page_token)), ("partnerId", distilled.told(req.partner_id)), ("filter", distilled.told(req.filter)), ("pageSize", distilled.told(req.page_size)), ("advertiserId", distilled.told(req.advertiser_id)), ("orderBy", distilled.told(req.order_by))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_combined_audiences_match(f) }, { res, mode => distilled.json_body<ListCombinedAudiencesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -5127,6 +5238,7 @@ pub fn list_custom_bidding_algorithms(req: ListCustomBiddingAlgorithmsRequest) -
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Displayvideo.ListCustomBiddingAlgorithms", method: "displayvideo/ListCustomBiddingAlgorithms", system: "gcp-api", attributes: [("gcp.client.service", .Str("displayvideo")), ("url.template", .Str("v3/customBiddingAlgorithms"))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("partnerId", distilled.told(req.partner_id)), ("filter", distilled.told(req.filter)), ("pageToken", distilled.told(req.page_token)), ("pageSize", distilled.told(req.page_size)), ("advertiserId", distilled.told(req.advertiser_id)), ("orderBy", distilled.told(req.order_by))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_custom_bidding_algorithms_match(f) }, { res, mode => distilled.json_body<ListCustomBiddingAlgorithmsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -5188,6 +5300,7 @@ pub fn list_custom_bidding_algorithms_rules(req: ListCustomBiddingAlgorithmsRule
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Displayvideo.ListCustomBiddingAlgorithmsRules", method: "displayvideo/ListCustomBiddingAlgorithmsRules", system: "gcp-api", attributes: [("gcp.client.service", .Str("displayvideo")), ("url.template", .Str("v3/customBiddingAlgorithms/{+customBiddingAlgorithmId}/rules")), ("gcp.custom_bidding_algorithm_id", .Str(req.custom_bidding_algorithm_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("pageToken", distilled.told(req.page_token)), ("advertiserId", distilled.told(req.advertiser_id)), ("customBiddingAlgorithmId", distilled.to_value(req.custom_bidding_algorithm_id)), ("pageSize", distilled.told(req.page_size)), ("orderBy", distilled.told(req.order_by)), ("partnerId", distilled.told(req.partner_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_custom_bidding_algorithms_rules_match(f) }, { res, mode => distilled.json_body<ListCustomBiddingAlgorithmRulesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -5249,6 +5362,7 @@ pub fn list_custom_bidding_algorithms_scripts(req: ListCustomBiddingAlgorithmsSc
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Displayvideo.ListCustomBiddingAlgorithmsScripts", method: "displayvideo/ListCustomBiddingAlgorithmsScripts", system: "gcp-api", attributes: [("gcp.client.service", .Str("displayvideo")), ("url.template", .Str("v3/customBiddingAlgorithms/{+customBiddingAlgorithmId}/scripts")), ("gcp.custom_bidding_algorithm_id", .Str(req.custom_bidding_algorithm_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("pageSize", distilled.told(req.page_size)), ("pageToken", distilled.told(req.page_token)), ("advertiserId", distilled.told(req.advertiser_id)), ("customBiddingAlgorithmId", distilled.to_value(req.custom_bidding_algorithm_id)), ("orderBy", distilled.told(req.order_by)), ("partnerId", distilled.told(req.partner_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_custom_bidding_algorithms_scripts_match(f) }, { res, mode => distilled.json_body<ListCustomBiddingScriptsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -5307,6 +5421,7 @@ pub fn list_custom_lists(req: ListCustomListsRequest) -> ListCustomListsResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Displayvideo.ListCustomLists", method: "displayvideo/ListCustomLists", system: "gcp-api", attributes: [("gcp.client.service", .Str("displayvideo")), ("url.template", .Str("v3/customLists"))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("orderBy", distilled.told(req.order_by)), ("advertiserId", distilled.told(req.advertiser_id)), ("pageSize", distilled.told(req.page_size)), ("pageToken", distilled.told(req.page_token)), ("filter", distilled.told(req.filter))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_custom_lists_match(f) }, { res, mode => distilled.json_body<ListCustomListsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -5364,6 +5479,7 @@ pub fn list_floodlight_groups_floodlight_activities(req: ListFloodlightGroupsFlo
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Displayvideo.ListFloodlightGroupsFloodlightActivities", method: "displayvideo/ListFloodlightGroupsFloodlightActivities", system: "gcp-api", attributes: [("gcp.client.service", .Str("displayvideo")), ("url.template", .Str("v3/floodlightGroups/{+floodlightGroupId}/floodlightActivities")), ("gcp.floodlight_group_id", .Str(req.floodlight_group_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("orderBy", distilled.told(req.order_by)), ("floodlightGroupId", distilled.to_value(req.floodlight_group_id)), ("pageToken", distilled.told(req.page_token)), ("pageSize", distilled.told(req.page_size)), ("partnerId", distilled.told(req.partner_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_floodlight_groups_floodlight_activities_match(f) }, { res, mode => distilled.json_body<ListFloodlightActivitiesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -5425,6 +5541,7 @@ pub fn list_google_audiences(req: ListGoogleAudiencesRequest) -> ListGoogleAudie
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Displayvideo.ListGoogleAudiences", method: "displayvideo/ListGoogleAudiences", system: "gcp-api", attributes: [("gcp.client.service", .Str("displayvideo")), ("url.template", .Str("v3/googleAudiences"))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("pageSize", distilled.told(req.page_size)), ("partnerId", distilled.told(req.partner_id)), ("pageToken", distilled.told(req.page_token)), ("advertiserId", distilled.told(req.advertiser_id)), ("filter", distilled.told(req.filter)), ("orderBy", distilled.told(req.order_by))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_google_audiences_match(f) }, { res, mode => distilled.json_body<ListGoogleAudiencesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -5488,6 +5605,7 @@ pub fn list_guaranteed_orders(req: ListGuaranteedOrdersRequest) -> ListGuarantee
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Displayvideo.ListGuaranteedOrders", method: "displayvideo/ListGuaranteedOrders", system: "gcp-api", attributes: [("gcp.client.service", .Str("displayvideo")), ("url.template", .Str("v3/guaranteedOrders"))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("partnerId", distilled.told(req.partner_id)), ("advertiserId", distilled.told(req.advertiser_id)), ("filter", distilled.told(req.filter)), ("orderBy", distilled.told(req.order_by)), ("pageToken", distilled.told(req.page_token)), ("pageSize", distilled.told(req.page_size))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_guaranteed_orders_match(f) }, { res, mode => distilled.json_body<ListGuaranteedOrdersResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -5550,6 +5668,7 @@ pub fn list_inventory_source_groups(req: ListInventorySourceGroupsRequest) -> Li
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Displayvideo.ListInventorySourceGroups", method: "displayvideo/ListInventorySourceGroups", system: "gcp-api", attributes: [("gcp.client.service", .Str("displayvideo")), ("url.template", .Str("v3/inventorySourceGroups"))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("partnerId", distilled.told(req.partner_id)), ("filter", distilled.told(req.filter)), ("orderBy", distilled.told(req.order_by)), ("pageSize", distilled.told(req.page_size)), ("pageToken", distilled.told(req.page_token)), ("advertiserId", distilled.told(req.advertiser_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_inventory_source_groups_match(f) }, { res, mode => distilled.json_body<ListInventorySourceGroupsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -5613,6 +5732,7 @@ pub fn list_inventory_source_groups_assigned_inventory_sources(req: ListInventor
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Displayvideo.ListInventorySourceGroupsAssignedInventorySources", method: "displayvideo/ListInventorySourceGroupsAssignedInventorySources", system: "gcp-api", attributes: [("gcp.client.service", .Str("displayvideo")), ("url.template", .Str("v3/inventorySourceGroups/{+inventorySourceGroupId}/assignedInventorySources")), ("gcp.inventory_source_group_id", .Str(req.inventory_source_group_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("pageSize", distilled.told(req.page_size)), ("orderBy", distilled.told(req.order_by)), ("partnerId", distilled.told(req.partner_id)), ("advertiserId", distilled.told(req.advertiser_id)), ("inventorySourceGroupId", distilled.to_value(req.inventory_source_group_id)), ("pageToken", distilled.told(req.page_token)), ("filter", distilled.told(req.filter))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_inventory_source_groups_assigned_inventory_sources_match(f) }, { res, mode => distilled.json_body<ListAssignedInventorySourcesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -5669,6 +5789,7 @@ pub fn list_partners(req: ListPartnersRequest) -> ListPartnersResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Displayvideo.ListPartners", method: "displayvideo/ListPartners", system: "gcp-api", attributes: [("gcp.client.service", .Str("displayvideo")), ("url.template", .Str("v3/partners"))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("filter", distilled.told(req.filter)), ("pageSize", distilled.told(req.page_size)), ("pageToken", distilled.told(req.page_token)), ("orderBy", distilled.told(req.order_by))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_partners_match(f) }, { res, mode => distilled.json_body<ListPartnersResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -5729,6 +5850,7 @@ pub fn list_partners_channels(req: ListPartnersChannelsRequest) -> ListChannelsR
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Displayvideo.ListPartnersChannels", method: "displayvideo/ListPartnersChannels", system: "gcp-api", attributes: [("gcp.client.service", .Str("displayvideo")), ("url.template", .Str("v3/partners/{+partnerId}/channels")), ("gcp.partner_id", .Str(req.partner_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("pageToken", distilled.told(req.page_token)), ("filter", distilled.told(req.filter)), ("pageSize", distilled.told(req.page_size)), ("orderBy", distilled.told(req.order_by)), ("advertiserId", distilled.told(req.advertiser_id)), ("partnerId", distilled.to_value(req.partner_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_partners_channels_match(f) }, { res, mode => distilled.json_body<ListChannelsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -5791,6 +5913,7 @@ pub fn list_partners_channels_sites(req: ListPartnersChannelsSitesRequest) -> Li
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Displayvideo.ListPartnersChannelsSites", method: "displayvideo/ListPartnersChannelsSites", system: "gcp-api", attributes: [("gcp.client.service", .Str("displayvideo")), ("url.template", .Str("v3/partners/{+partnerId}/channels/{+channelId}/sites")), ("gcp.partner_id", .Str(req.partner_id.clone())), ("gcp.channel_id", .Str(req.channel_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("partnerId", distilled.to_value(req.partner_id)), ("filter", distilled.told(req.filter)), ("channelId", distilled.to_value(req.channel_id)), ("orderBy", distilled.told(req.order_by)), ("pageToken", distilled.told(req.page_token)), ("advertiserId", distilled.told(req.advertiser_id)), ("pageSize", distilled.told(req.page_size))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_partners_channels_sites_match(f) }, { res, mode => distilled.json_body<ListSitesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -5852,6 +5975,7 @@ pub fn list_partners_targeting_types_assigned_targeting_options(req: ListPartner
     let facts: Vec<(str, distilled.Attr)> = [("gcp.client.service", .Str("displayvideo")), ("url.template", .Str("v3/partners/{+partnerId}/targetingTypes/{+targetingType}/assignedTargetingOptions")), ("gcp.partner_id", .Str(req.partner_id.clone()))]
     distilled.set_fact(mut facts, "gcp.targeting_type", .Str(req.targeting_type.to_str()))
     let op = described(distilled.Operation { name: "Displayvideo.ListPartnersTargetingTypesAssignedTargetingOptions", method: "displayvideo/ListPartnersTargetingTypesAssignedTargetingOptions", system: "gcp-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("orderBy", distilled.told(req.order_by)), ("pageSize", distilled.told(req.page_size)), ("pageToken", distilled.told(req.page_token)), ("filter", distilled.told(req.filter)), ("targetingType", distilled.to_value(req.targeting_type)), ("partnerId", distilled.to_value(req.partner_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_partners_targeting_types_assigned_targeting_options_match(f) }, { res, mode => distilled.json_body<ListPartnerAssignedTargetingOptionsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -5914,6 +6038,7 @@ pub fn list_targeting_types_targeting_options(req: ListTargetingTypesTargetingOp
     let facts: Vec<(str, distilled.Attr)> = [("gcp.client.service", .Str("displayvideo")), ("url.template", .Str("v3/targetingTypes/{+targetingType}/targetingOptions"))]
     distilled.set_fact(mut facts, "gcp.targeting_type", .Str(req.targeting_type.to_str()))
     let op = described(distilled.Operation { name: "Displayvideo.ListTargetingTypesTargetingOptions", method: "displayvideo/ListTargetingTypesTargetingOptions", system: "gcp-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("filter", distilled.told(req.filter)), ("orderBy", distilled.told(req.order_by)), ("pageToken", distilled.told(req.page_token)), ("advertiserId", distilled.told(req.advertiser_id)), ("targetingType", distilled.to_value(req.targeting_type)), ("pageSize", distilled.told(req.page_size))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_targeting_types_targeting_options_match(f) }, { res, mode => distilled.json_body<ListTargetingOptionsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -5973,6 +6098,7 @@ pub fn list_users(req: ListUsersRequest) -> ListUsersResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Displayvideo.ListUsers", method: "displayvideo/ListUsers", system: "gcp-api", attributes: [("gcp.client.service", .Str("displayvideo")), ("url.template", .Str("v3/users"))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("pageToken", distilled.told(req.page_token)), ("filter", distilled.told(req.filter)), ("orderBy", distilled.told(req.order_by)), ("pageSize", distilled.told(req.page_size))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_users_match(f) }, { res, mode => distilled.json_body<ListUsersResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -6021,6 +6147,7 @@ pub fn lookup_invoice_currency_advertisers_invoices(req: LookupInvoiceCurrencyAd
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Displayvideo.LookupInvoiceCurrencyAdvertisersInvoices", method: "displayvideo/LookupInvoiceCurrencyAdvertisersInvoices", system: "gcp-api", attributes: [("gcp.client.service", .Str("displayvideo")), ("url.template", .Str("v3/advertisers/{+advertiserId}/invoices:lookupInvoiceCurrency")), ("gcp.advertiser_id", .Str(req.advertiser_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("advertiserId", distilled.to_value(req.advertiser_id)), ("invoiceMonth", distilled.told(req.invoice_month))], [], [], []) }
     match move distilled.execute(op, to, call, { f => lookup_invoice_currency_advertisers_invoices_match(f) }, { res, mode => distilled.json_body<LookupInvoiceCurrencyResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -6075,6 +6202,7 @@ pub fn patch_advertisers(req: PatchAdvertisersRequest) -> Advertiser
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Displayvideo.PatchAdvertisers", method: "displayvideo/PatchAdvertisers", system: "gcp-api", attributes: [("gcp.client.service", .Str("displayvideo")), ("url.template", .Str("v3/advertisers/{+advertiserId}")), ("gcp.advertiser_id", .Str(req.advertiser_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("updateMask", distilled.told(req.update_mask)), ("advertiserId", distilled.to_value(req.advertiser_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => patch_advertisers_match(f) }, { res, mode => distilled.json_body<Advertiser>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -6136,6 +6264,7 @@ pub fn patch_advertisers_ad_group_ads(req: PatchAdvertisersAdGroupAdsRequest) ->
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Displayvideo.PatchAdvertisersAdGroupAds", method: "displayvideo/PatchAdvertisersAdGroupAds", system: "gcp-api", attributes: [("gcp.client.service", .Str("displayvideo")), ("url.template", .Str("v3/advertisers/{+advertiserId}/adGroupAds/{+adGroupAdId}")), ("gcp.advertiser_id", .Str(req.advertiser_id.clone())), ("gcp.ad_group_ad_id", .Str(req.ad_group_ad_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("updateMask", distilled.told(req.update_mask)), ("advertiserId", distilled.to_value(req.advertiser_id)), ("adGroupAdId", distilled.to_value(req.ad_group_ad_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => patch_advertisers_ad_group_ads_match(f) }, { res, mode => distilled.json_body<AdGroupAd>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -6188,6 +6317,7 @@ pub fn patch_advertisers_ad_groups(req: PatchAdvertisersAdGroupsRequest) -> AdGr
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Displayvideo.PatchAdvertisersAdGroups", method: "displayvideo/PatchAdvertisersAdGroups", system: "gcp-api", attributes: [("gcp.client.service", .Str("displayvideo")), ("url.template", .Str("v3/advertisers/{+advertiserId}/adGroups/{+adGroupId}")), ("gcp.ad_group_id", .Str(req.ad_group_id.clone())), ("gcp.advertiser_id", .Str(req.advertiser_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("adGroupId", distilled.to_value(req.ad_group_id)), ("advertiserId", distilled.to_value(req.advertiser_id)), ("updateMask", distilled.told(req.update_mask))], [], [], []) }
     match move distilled.execute(op, to, call, { f => patch_advertisers_ad_groups_match(f) }, { res, mode => distilled.json_body<AdGroup>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -6238,6 +6368,7 @@ pub fn patch_advertisers_campaigns(req: PatchAdvertisersCampaignsRequest) -> Cam
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Displayvideo.PatchAdvertisersCampaigns", method: "displayvideo/PatchAdvertisersCampaigns", system: "gcp-api", attributes: [("gcp.client.service", .Str("displayvideo")), ("url.template", .Str("v3/advertisers/{+advertiserId}/campaigns/{+campaignId}")), ("gcp.advertiser_id", .Str(req.advertiser_id.clone())), ("gcp.campaign_id", .Str(req.campaign_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("advertiserId", distilled.to_value(req.advertiser_id)), ("campaignId", distilled.to_value(req.campaign_id)), ("updateMask", distilled.told(req.update_mask))], [], [], []) }
     match move distilled.execute(op, to, call, { f => patch_advertisers_campaigns_match(f) }, { res, mode => distilled.json_body<Campaign>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -6287,6 +6418,7 @@ pub fn patch_advertisers_channels(req: PatchAdvertisersChannelsRequest) -> Chann
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Displayvideo.PatchAdvertisersChannels", method: "displayvideo/PatchAdvertisersChannels", system: "gcp-api", attributes: [("gcp.client.service", .Str("displayvideo")), ("url.template", .Str("v3/advertisers/{+advertiserId}/channels/{channelId}")), ("gcp.advertiser_id", .Str(req.advertiser_id.clone())), ("gcp.channel_id", .Str(req.channel_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("updateMask", distilled.told(req.update_mask)), ("advertiserId", distilled.to_value(req.advertiser_id)), ("channelId", distilled.to_value(req.channel_id)), ("partnerId", distilled.told(req.partner_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => patch_advertisers_channels_match(f) }, { res, mode => distilled.json_body<Channel>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -6377,6 +6509,7 @@ pub fn patch_advertisers_creatives(req: PatchAdvertisersCreativesRequest) -> Cre
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Displayvideo.PatchAdvertisersCreatives", method: "displayvideo/PatchAdvertisersCreatives", system: "gcp-api", attributes: [("gcp.client.service", .Str("displayvideo")), ("url.template", .Str("v3/advertisers/{+advertiserId}/creatives/{+creativeId}")), ("gcp.advertiser_id", .Str(req.advertiser_id.clone())), ("gcp.creative_id", .Str(req.creative_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("advertiserId", distilled.to_value(req.advertiser_id)), ("creativeId", distilled.to_value(req.creative_id)), ("updateMask", distilled.told(req.update_mask))], [], [], []) }
     match move distilled.execute(op, to, call, { f => patch_advertisers_creatives_match(f) }, { res, mode => distilled.json_body<Creative>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -6434,6 +6567,7 @@ pub fn patch_advertisers_insertion_orders(req: PatchAdvertisersInsertionOrdersRe
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Displayvideo.PatchAdvertisersInsertionOrders", method: "displayvideo/PatchAdvertisersInsertionOrders", system: "gcp-api", attributes: [("gcp.client.service", .Str("displayvideo")), ("url.template", .Str("v3/advertisers/{+advertiserId}/insertionOrders/{+insertionOrderId}")), ("gcp.insertion_order_id", .Str(req.insertion_order_id.clone())), ("gcp.advertiser_id", .Str(req.advertiser_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("updateMask", distilled.told(req.update_mask)), ("insertionOrderId", distilled.to_value(req.insertion_order_id)), ("advertiserId", distilled.to_value(req.advertiser_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => patch_advertisers_insertion_orders_match(f) }, { res, mode => distilled.json_body<InsertionOrder>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -6508,6 +6642,7 @@ pub fn patch_advertisers_line_items(req: PatchAdvertisersLineItemsRequest) -> Li
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Displayvideo.PatchAdvertisersLineItems", method: "displayvideo/PatchAdvertisersLineItems", system: "gcp-api", attributes: [("gcp.client.service", .Str("displayvideo")), ("url.template", .Str("v3/advertisers/{+advertiserId}/lineItems/{+lineItemId}")), ("gcp.line_item_id", .Str(req.line_item_id.clone())), ("gcp.advertiser_id", .Str(req.advertiser_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("lineItemId", distilled.to_value(req.line_item_id)), ("advertiserId", distilled.to_value(req.advertiser_id)), ("updateMask", distilled.told(req.update_mask))], [], [], []) }
     match move distilled.execute(op, to, call, { f => patch_advertisers_line_items_match(f) }, { res, mode => distilled.json_body<LineItem>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -6553,6 +6688,7 @@ pub fn patch_advertisers_location_lists(req: PatchAdvertisersLocationListsReques
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Displayvideo.PatchAdvertisersLocationLists", method: "displayvideo/PatchAdvertisersLocationLists", system: "gcp-api", attributes: [("gcp.client.service", .Str("displayvideo")), ("url.template", .Str("v3/advertisers/{+advertiserId}/locationLists/{locationListId}")), ("gcp.location_list_id", .Str(req.location_list_id.clone())), ("gcp.advertiser_id", .Str(req.advertiser_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("locationListId", distilled.to_value(req.location_list_id)), ("advertiserId", distilled.to_value(req.advertiser_id)), ("updateMask", distilled.told(req.update_mask))], [], [], []) }
     match move distilled.execute(op, to, call, { f => patch_advertisers_location_lists_match(f) }, { res, mode => distilled.json_body<LocationList>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -6598,6 +6734,7 @@ pub fn patch_advertisers_negative_keyword_lists(req: PatchAdvertisersNegativeKey
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Displayvideo.PatchAdvertisersNegativeKeywordLists", method: "displayvideo/PatchAdvertisersNegativeKeywordLists", system: "gcp-api", attributes: [("gcp.client.service", .Str("displayvideo")), ("url.template", .Str("v3/advertisers/{+advertiserId}/negativeKeywordLists/{negativeKeywordListId}")), ("gcp.advertiser_id", .Str(req.advertiser_id.clone())), ("gcp.negative_keyword_list_id", .Str(req.negative_keyword_list_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("updateMask", distilled.told(req.update_mask)), ("advertiserId", distilled.to_value(req.advertiser_id)), ("negativeKeywordListId", distilled.to_value(req.negative_keyword_list_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => patch_advertisers_negative_keyword_lists_match(f) }, { res, mode => distilled.json_body<NegativeKeywordList>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -6648,6 +6785,7 @@ pub fn patch_custom_bidding_algorithms(req: PatchCustomBiddingAlgorithmsRequest)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Displayvideo.PatchCustomBiddingAlgorithms", method: "displayvideo/PatchCustomBiddingAlgorithms", system: "gcp-api", attributes: [("gcp.client.service", .Str("displayvideo")), ("url.template", .Str("v3/customBiddingAlgorithms/{+customBiddingAlgorithmId}")), ("gcp.custom_bidding_algorithm_id", .Str(req.custom_bidding_algorithm_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("customBiddingAlgorithmId", distilled.to_value(req.custom_bidding_algorithm_id)), ("updateMask", distilled.told(req.update_mask))], [], [], []) }
     match move distilled.execute(op, to, call, { f => patch_custom_bidding_algorithms_match(f) }, { res, mode => distilled.json_body<CustomBiddingAlgorithm>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -6697,6 +6835,7 @@ pub fn patch_floodlight_groups(req: PatchFloodlightGroupsRequest) -> FloodlightG
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Displayvideo.PatchFloodlightGroups", method: "displayvideo/PatchFloodlightGroups", system: "gcp-api", attributes: [("gcp.client.service", .Str("displayvideo")), ("url.template", .Str("v3/floodlightGroups/{floodlightGroupId}")), ("gcp.floodlight_group_id", .Str(req.floodlight_group_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("floodlightGroupId", distilled.to_value(req.floodlight_group_id)), ("updateMask", distilled.told(req.update_mask)), ("partnerId", distilled.told(req.partner_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => patch_floodlight_groups_match(f) }, { res, mode => distilled.json_body<FloodlightGroup>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -6756,6 +6895,7 @@ pub fn patch_guaranteed_orders(req: PatchGuaranteedOrdersRequest) -> GuaranteedO
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Displayvideo.PatchGuaranteedOrders", method: "displayvideo/PatchGuaranteedOrders", system: "gcp-api", attributes: [("gcp.client.service", .Str("displayvideo")), ("url.template", .Str("v3/guaranteedOrders/{+guaranteedOrderId}")), ("gcp.guaranteed_order_id", .Str(req.guaranteed_order_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("partnerId", distilled.told(req.partner_id)), ("guaranteedOrderId", distilled.to_value(req.guaranteed_order_id)), ("updateMask", distilled.told(req.update_mask)), ("advertiserId", distilled.told(req.advertiser_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => patch_guaranteed_orders_match(f) }, { res, mode => distilled.json_body<GuaranteedOrder>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -6804,6 +6944,7 @@ pub fn patch_inventory_source_groups(req: PatchInventorySourceGroupsRequest) -> 
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Displayvideo.PatchInventorySourceGroups", method: "displayvideo/PatchInventorySourceGroups", system: "gcp-api", attributes: [("gcp.client.service", .Str("displayvideo")), ("url.template", .Str("v3/inventorySourceGroups/{inventorySourceGroupId}")), ("gcp.inventory_source_group_id", .Str(req.inventory_source_group_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("inventorySourceGroupId", distilled.to_value(req.inventory_source_group_id)), ("advertiserId", distilled.told(req.advertiser_id)), ("updateMask", distilled.told(req.update_mask)), ("partnerId", distilled.told(req.partner_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => patch_inventory_source_groups_match(f) }, { res, mode => distilled.json_body<InventorySourceGroup>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -6853,6 +6994,7 @@ pub fn patch_partners_channels(req: PatchPartnersChannelsRequest) -> Channel
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Displayvideo.PatchPartnersChannels", method: "displayvideo/PatchPartnersChannels", system: "gcp-api", attributes: [("gcp.client.service", .Str("displayvideo")), ("url.template", .Str("v3/partners/{+partnerId}/channels/{channelId}")), ("gcp.channel_id", .Str(req.channel_id.clone())), ("gcp.partner_id", .Str(req.partner_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("updateMask", distilled.told(req.update_mask)), ("channelId", distilled.to_value(req.channel_id)), ("advertiserId", distilled.told(req.advertiser_id)), ("partnerId", distilled.to_value(req.partner_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => patch_partners_channels_match(f) }, { res, mode => distilled.json_body<Channel>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -6901,6 +7043,7 @@ pub fn patch_users(req: PatchUsersRequest) -> User
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Displayvideo.PatchUsers", method: "displayvideo/PatchUsers", system: "gcp-api", attributes: [("gcp.client.service", .Str("displayvideo")), ("url.template", .Str("v3/users/{+userId}")), ("gcp.user_id", .Str(req.user_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("updateMask", distilled.told(req.update_mask)), ("userId", distilled.to_value(req.user_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => patch_users_match(f) }, { res, mode => distilled.json_body<User>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -6947,6 +7090,7 @@ pub fn replace_advertisers_channels_sites(req: ReplaceAdvertisersChannelsSitesRe
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Displayvideo.ReplaceAdvertisersChannelsSites", method: "displayvideo/ReplaceAdvertisersChannelsSites", system: "gcp-api", attributes: [("gcp.client.service", .Str("displayvideo")), ("url.template", .Str("v3/advertisers/{advertiserId}/channels/{+channelId}/sites:replace")), ("gcp.advertiser_id", .Str(req.advertiser_id.clone())), ("gcp.channel_id", .Str(req.channel_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("advertiserId", distilled.to_value(req.advertiser_id)), ("channelId", distilled.to_value(req.channel_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => replace_advertisers_channels_sites_match(f) }, { res, mode => distilled.json_body<ReplaceSitesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -6990,6 +7134,7 @@ pub fn replace_advertisers_negative_keyword_lists_negative_keywords(req: Replace
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Displayvideo.ReplaceAdvertisersNegativeKeywordListsNegativeKeywords", method: "displayvideo/ReplaceAdvertisersNegativeKeywordListsNegativeKeywords", system: "gcp-api", attributes: [("gcp.client.service", .Str("displayvideo")), ("url.template", .Str("v3/advertisers/{advertiserId}/negativeKeywordLists/{+negativeKeywordListId}/negativeKeywords:replace")), ("gcp.negative_keyword_list_id", .Str(req.negative_keyword_list_id.clone())), ("gcp.advertiser_id", .Str(req.advertiser_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("negativeKeywordListId", distilled.to_value(req.negative_keyword_list_id)), ("advertiserId", distilled.to_value(req.advertiser_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => replace_advertisers_negative_keyword_lists_negative_keywords_match(f) }, { res, mode => distilled.json_body<ReplaceNegativeKeywordsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -7036,6 +7181,7 @@ pub fn replace_partners_channels_sites(req: ReplacePartnersChannelsSitesRequest)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Displayvideo.ReplacePartnersChannelsSites", method: "displayvideo/ReplacePartnersChannelsSites", system: "gcp-api", attributes: [("gcp.client.service", .Str("displayvideo")), ("url.template", .Str("v3/partners/{partnerId}/channels/{+channelId}/sites:replace")), ("gcp.channel_id", .Str(req.channel_id.clone())), ("gcp.partner_id", .Str(req.partner_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("channelId", distilled.to_value(req.channel_id)), ("partnerId", distilled.to_value(req.partner_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => replace_partners_channels_sites_match(f) }, { res, mode => distilled.json_body<ReplaceSitesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -7082,6 +7228,7 @@ pub fn search_targeting_types_targeting_options(req: SearchTargetingTypesTargeti
     let facts: Vec<(str, distilled.Attr)> = [("gcp.client.service", .Str("displayvideo")), ("url.template", .Str("v3/targetingTypes/{+targetingType}/targetingOptions:search"))]
     distilled.set_fact(mut facts, "gcp.targeting_type", .Str(req.targeting_type.to_str()))
     let op = described(distilled.Operation { name: "Displayvideo.SearchTargetingTypesTargetingOptions", method: "displayvideo/SearchTargetingTypesTargetingOptions", system: "gcp-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("targetingType", distilled.to_value(req.targeting_type))], [], [], []) }
     match move distilled.execute(op, to, call, { f => search_targeting_types_targeting_options_match(f) }, { res, mode => distilled.json_body<SearchTargetingOptionsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -7131,6 +7278,7 @@ pub fn upload_advertisers_assets(req: UploadAdvertisersAssetsRequest) -> CreateA
         call = distilled.media_call(mut to, call, media_target, distilled.Media { root: "https://displayvideo.googleapis.com/", resumable: false, data: v.clone(), content_type: req.media_content_type.clone() })?
     }
     let op = described(distilled.Operation { name: "Displayvideo.UploadAdvertisersAssets", method: "displayvideo/UploadAdvertisersAssets", system: "gcp-api", attributes: [("gcp.client.service", .Str("displayvideo")), ("url.template", .Str("v3/advertisers/{+advertiserId}/assets")), ("gcp.advertiser_id", .Str(req.advertiser_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("advertiserId", distilled.to_value(req.advertiser_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => upload_advertisers_assets_match(f) }, { res, mode => distilled.json_body<CreateAssetResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -7170,6 +7318,7 @@ pub fn upload_media(req: UploadMediaRequest) -> GoogleBytestreamMedia
         call = distilled.media_call(mut to, call, media_target, distilled.Media { root: "https://displayvideo.googleapis.com/", resumable: false, data: v.clone(), content_type: req.media_content_type.clone() })?
     }
     let op = described(distilled.Operation { name: "Displayvideo.UploadMedia", method: "displayvideo/UploadMedia", system: "gcp-api", attributes: [("gcp.client.service", .Str("displayvideo")), ("url.template", .Str("media/{+resourceName}")), ("gcp.resource_name", .Str(req.resource_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("resourceName", distilled.to_value(req.resource_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => upload_media_match(f) }, { res, mode => distilled.json_body<GoogleBytestreamMedia>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -7209,6 +7358,7 @@ pub fn upload_rules_custom_bidding_algorithms(req: UploadRulesCustomBiddingAlgor
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Displayvideo.UploadRulesCustomBiddingAlgorithms", method: "displayvideo/UploadRulesCustomBiddingAlgorithms", system: "gcp-api", attributes: [("gcp.client.service", .Str("displayvideo")), ("url.template", .Str("v3/customBiddingAlgorithms/{+customBiddingAlgorithmId}:uploadRules")), ("gcp.custom_bidding_algorithm_id", .Str(req.custom_bidding_algorithm_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("advertiserId", distilled.told(req.advertiser_id)), ("customBiddingAlgorithmId", distilled.to_value(req.custom_bidding_algorithm_id)), ("partnerId", distilled.told(req.partner_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => upload_rules_custom_bidding_algorithms_match(f) }, { res, mode => distilled.json_body<CustomBiddingAlgorithmRulesRef>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -7246,6 +7396,7 @@ pub fn upload_script_custom_bidding_algorithms(req: UploadScriptCustomBiddingAlg
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Displayvideo.UploadScriptCustomBiddingAlgorithms", method: "displayvideo/UploadScriptCustomBiddingAlgorithms", system: "gcp-api", attributes: [("gcp.client.service", .Str("displayvideo")), ("url.template", .Str("v3/customBiddingAlgorithms/{+customBiddingAlgorithmId}:uploadScript")), ("gcp.custom_bidding_algorithm_id", .Str(req.custom_bidding_algorithm_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("partnerId", distilled.told(req.partner_id)), ("customBiddingAlgorithmId", distilled.to_value(req.custom_bidding_algorithm_id)), ("advertiserId", distilled.told(req.advertiser_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => upload_script_custom_bidding_algorithms_match(f) }, { res, mode => distilled.json_body<CustomBiddingScriptRef>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

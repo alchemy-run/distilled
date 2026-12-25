@@ -31,6 +31,7 @@ pub fn create_application(req: CreateApplicationRequest) -> APIEntitiesApplicati
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Gitlab.CreateApplication", method: "GitLabApplications/CreateApplication", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/applications"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], ["secret"], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => distilled.json_body<APIEntitiesApplicationWithSecret>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -49,6 +50,7 @@ pub fn create_application_renew_secret(req: CreateApplicationRenewSecretRequest)
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/api/v4/applications/{id}/renew-secret"))]
     distilled.set_fact(mut facts, "gitlab.id", .Int(req.id))
     let op = described(distilled.Operation { name: "Gitlab.CreateApplicationRenewSecret", method: "GitLabApplications/CreateApplicationRenewSecret", system: "gitlab-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], ["secret"], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => distilled.json_body<APIEntitiesApplicationWithSecret>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -77,6 +79,7 @@ pub fn create_user_application(req: CreateUserApplicationRequest) -> APIEntities
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Gitlab.CreateUserApplication", method: "GitLabApplications/CreateUserApplication", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/user/applications"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], ["secret"], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => distilled.json_body<APIEntitiesApplicationWithSecret>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -94,6 +97,7 @@ pub fn delete_application(req: DeleteApplicationRequest) -> ()
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/api/v4/applications/{id}"))]
     distilled.set_fact(mut facts, "gitlab.id", .Int(req.id))
     let op = described(distilled.Operation { name: "Gitlab.DeleteApplication", method: "GitLabApplications/DeleteApplication", system: "gitlab-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -111,6 +115,7 @@ pub fn delete_user_application(req: DeleteUserApplicationRequest) -> ()
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/api/v4/user/applications/{id}"))]
     distilled.set_fact(mut facts, "gitlab.id", .Int(req.id))
     let op = described(distilled.Operation { name: "Gitlab.DeleteUserApplication", method: "GitLabApplications/DeleteUserApplication", system: "gitlab-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -125,6 +130,7 @@ pub fn get_applications(req: GetApplicationsRequest) -> Vec<APIEntitiesApplicati
     let target: str = "/api/v4/applications"
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Gitlab.GetApplications", method: "GitLabApplications/GetApplications", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/applications"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => distilled.json_body<Vec<APIEntitiesApplication>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -143,6 +149,7 @@ pub fn get_user_application(req: GetUserApplicationRequest) -> APIEntitiesApplic
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/api/v4/user/applications/{id}"))]
     distilled.set_fact(mut facts, "gitlab.id", .Int(req.id))
     let op = described(distilled.Operation { name: "Gitlab.GetUserApplication", method: "GitLabApplications/GetUserApplication", system: "gitlab-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => distilled.json_body<APIEntitiesApplication>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -157,6 +164,7 @@ pub fn get_user_applications(req: GetUserApplicationsRequest) -> Vec<APIEntities
     let target: str = "/api/v4/user/applications"
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Gitlab.GetUserApplications", method: "GitLabApplications/GetUserApplications", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/user/applications"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => distilled.json_body<Vec<APIEntitiesApplication>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -189,6 +197,7 @@ pub fn put_user_application(req: PutUserApplicationRequest) -> APIEntitiesApplic
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/api/v4/user/applications/{id}"))]
     distilled.set_fact(mut facts, "gitlab.id", .Int(req.id))
     let op = described(distilled.Operation { name: "Gitlab.PutUserApplication", method: "GitLabApplications/PutUserApplication", system: "gitlab-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => distilled.json_body<APIEntitiesApplication>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)

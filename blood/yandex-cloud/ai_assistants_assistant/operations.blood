@@ -31,6 +31,7 @@ pub fn create_assistant(req: CreateAssistantRequest) -> CreateAssistantResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "YandexCloud.CreateAssistant", method: "AssistantService/CreateAssistant", system: "yandex-cloud-api", attributes: [("url.template", .Str("/assistants/v1/assistants"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<CreateAssistantResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)
@@ -46,6 +47,7 @@ pub fn delete_assistant(req: DeleteAssistantRequest) -> ()
     distilled.push_label(mut target, "assistantId", req.assistant_id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "YandexCloud.DeleteAssistant", method: "AssistantService/DeleteAssistant", system: "yandex-cloud-api", attributes: [("url.template", .Str("/assistants/v1/assistants/{assistantId}")), ("yandex_cloud.assistant_id", .Str(req.assistant_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("assistantId", distilled.to_value(req.assistant_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)
@@ -61,6 +63,7 @@ pub fn get_assistant(req: GetAssistantRequest) -> GetAssistantResponse
     distilled.push_label(mut target, "assistantId", req.assistant_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "YandexCloud.GetAssistant", method: "AssistantService/GetAssistant", system: "yandex-cloud-api", attributes: [("url.template", .Str("/assistants/v1/assistants/{assistantId}")), ("yandex_cloud.assistant_id", .Str(req.assistant_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("assistantId", distilled.to_value(req.assistant_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<GetAssistantResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)
@@ -84,6 +87,7 @@ pub fn list_assistants(req: ListAssistantsRequest) -> ListAssistantsResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "YandexCloud.ListAssistants", method: "AssistantService/ListAssistants", system: "yandex-cloud-api", attributes: [("url.template", .Str("/assistants/v1/assistants"))] })
+    if distilled.Telemetry.verbose() { op.tell([("folderId", distilled.told(req.folder_id)), ("pageSize", distilled.told(req.page_size)), ("pageToken", distilled.told(req.page_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<ListAssistantsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)
@@ -141,6 +145,7 @@ pub fn list_versions(req: ListVersionsRequest) -> ListVersionsResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "YandexCloud.ListVersions", method: "AssistantService/ListVersions", system: "yandex-cloud-api", attributes: [("url.template", .Str("/assistants/v1/assistants:listVersions"))] })
+    if distilled.Telemetry.verbose() { op.tell([("assistantId", distilled.told(req.assistant_id)), ("pageSize", distilled.told(req.page_size)), ("pageToken", distilled.told(req.page_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<ListVersionsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)
@@ -206,6 +211,7 @@ pub fn update_assistant(req: UpdateAssistantRequest) -> UpdateAssistantResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "YandexCloud.UpdateAssistant", method: "AssistantService/UpdateAssistant", system: "yandex-cloud-api", attributes: [("url.template", .Str("/assistants/v1/assistants/{assistantId}")), ("yandex_cloud.assistant_id", .Str(req.assistant_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("assistantId", distilled.to_value(req.assistant_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<UpdateAssistantResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)

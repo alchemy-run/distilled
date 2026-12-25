@@ -43,6 +43,7 @@ pub fn get_evm_credits_auth_msg(req: GetEvmCreditsAuthMsgRequest) -> GetCreditsA
     headers.push(("x-coinflow-auth-session-key", "${req.auth_session_key.expose()}".clone()))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "Coinflow.GetEvmCreditsAuthMsg", method: "Redeem/GetEvmCreditsAuthMsg", system: "coinflow-api", attributes: [("url.template", .Str("/redeem/evm/creditsAuthMsg"))] })
+    if distilled.Telemetry.verbose() { op.tell([("x-coinflow-auth-session-key", distilled.told_secret(true))], ["x-coinflow-auth-session-key"], [], []) }
     match move distilled.execute(op, to, call, { f => get_evm_credits_auth_msg_match(f) }, { res, mode => distilled.json_body<GetCreditsAuthMessageResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -85,6 +86,7 @@ pub fn get_merchant_wallet_redeem_transaction(req: GetMerchantWalletRedeemTransa
     headers.push(("x-coinflow-auth-session-key", "${req.auth_session_key.expose()}".clone()))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "Coinflow.GetMerchantWalletRedeemTransaction", method: "Redeem/GetMerchantWalletRedeemTransaction", system: "coinflow-api", attributes: [("url.template", .Str("/redeem/merchant"))] })
+    if distilled.Telemetry.verbose() { op.tell([("x-device-id", distilled.told(req.x_device_id)), ("x-coinflow-auth-session-key", distilled.told_secret(true))], ["jwtToken", "paymentToken", "x-coinflow-auth-session-key"], [], []) }
     match move distilled.execute(op, to, call, { f => get_merchant_wallet_redeem_transaction_match(f) }, { res, mode => distilled.json_body<RedeemResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -128,6 +130,7 @@ pub fn get_redeem_transaction(req: GetRedeemTransactionRequest) -> RedeemRespons
     headers.push(("x-coinflow-auth-session-key", "${req.auth_session_key.expose()}".clone()))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "Coinflow.GetRedeemTransaction", method: "Redeem/GetRedeemTransaction", system: "coinflow-api", attributes: [("url.template", .Str("/redeem"))] })
+    if distilled.Telemetry.verbose() { op.tell([("x-device-id", distilled.told(req.x_device_id)), ("x-coinflow-auth-session-key", distilled.told_secret(true))], ["paymentToken", "x-coinflow-auth-session-key"], [], []) }
     match move distilled.execute(op, to, call, { f => get_redeem_transaction_match(f) }, { res, mode => distilled.json_body<RedeemResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -182,6 +185,7 @@ pub fn send_evm_credits_gasless_tx(req: SendEvmCreditsGaslessTxRequest) -> Redee
     headers.push(("x-coinflow-auth-session-key", "${req.auth_session_key.expose()}".clone()))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "Coinflow.SendEvmCreditsGaslessTx", method: "Redeem/SendEvmCreditsGaslessTx", system: "coinflow-api", attributes: [("url.template", .Str("/redeem/evm/sendGaslessTx"))] })
+    if distilled.Telemetry.verbose() { op.tell([("x-device-id", distilled.told(req.x_device_id)), ("x-coinflow-auth-session-key", distilled.told_secret(true))], ["paymentToken", "x-coinflow-auth-session-key"], [], []) }
     match move distilled.execute(op, to, call, { f => send_evm_credits_gasless_tx_match(f) }, { res, mode => distilled.json_body<RedeemSendEvmCreditsGaslessTxResponse200>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

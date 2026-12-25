@@ -26,6 +26,7 @@ pub fn invalidate_all_sessions(req: InvalidateAllSessionsRequest) -> InvalidateA
     let content = http.ClientBody.Json { data: "{}" }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Namespacelabs.InvalidateAllSessions", method: "UserSessionsService/InvalidateAllSessions", system: "namespacelabs-api", attributes: [("url.template", .Str("/namespace.private.sessions.v1beta.UserSessionsService/InvalidateAllSessions"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => invalidate_all_sessions_match(f) }, { res, mode => distilled.json_body<InvalidateAllSessionsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -65,6 +66,7 @@ pub fn invalidate_session(req: InvalidateSessionRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Namespacelabs.InvalidateSession", method: "UserSessionsService/InvalidateSession", system: "namespacelabs-api", attributes: [("url.template", .Str("/namespace.private.sessions.v1beta.UserSessionsService/InvalidateSession"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => invalidate_session_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -104,6 +106,7 @@ pub fn issue_tenant_token_from_session(req: IssueTenantTokenFromSessionRequest) 
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Namespacelabs.IssueTenantTokenFromSession", method: "UserSessionsService/IssueTenantTokenFromSession", system: "namespacelabs-api", attributes: [("url.template", .Str("/namespace.private.sessions.v1beta.UserSessionsService/IssueTenantTokenFromSession"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], ["tenantToken"], []) }
     match move distilled.execute(op, to, call, { f => issue_tenant_token_from_session_match(f) }, { res, mode => distilled.json_body<IssueTenantTokenFromSessionResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -138,6 +141,7 @@ pub fn list_sessions(req: ListSessionsRequest) -> ListSessionsResponse
     let content = http.ClientBody.Json { data: "{}" }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Namespacelabs.ListSessions", method: "UserSessionsService/ListSessions", system: "namespacelabs-api", attributes: [("url.template", .Str("/namespace.private.sessions.v1beta.UserSessionsService/ListSessions"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_sessions_match(f) }, { res, mode => distilled.json_body<ListSessionsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

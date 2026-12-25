@@ -32,6 +32,7 @@ pub fn create_destination(req: CreateDestinationRequest) -> CreateDestinationRes
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Cloudflare.CreateDestination", method: "Observability/CreateDestination", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/workers/observability/destinations")), ("cloudflare.account_id", .Str(req.account_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id))], [], ["destinationConf"], []) }
     match move distilled.execute(op, to, call, { f => create_destination_match(f) }, { res, mode => distilled.json_body<CreateDestinationResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -60,6 +61,7 @@ pub fn create_query(req: CreateQueryRequest) -> CreateQueryResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Cloudflare.CreateQuery", method: "Observability/CreateQuery", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/workers/observability/queries")), ("cloudflare.account_id", .Str(req.account_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<CreateQueryResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -97,6 +99,7 @@ pub fn create_shared_query(req: CreateSharedQueryRequest) -> CreateSharedQueryRe
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Cloudflare.CreateSharedQuery", method: "Observability/CreateSharedQuery", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/workers/observability/shared/query")), ("cloudflare.account_id", .Str(req.account_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<CreateSharedQueryResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -119,6 +122,7 @@ pub fn create_telemetry_heartbeat(req: CreateTelemetryHeartbeatRequest) -> Optio
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Cloudflare.CreateTelemetryHeartbeat", method: "Observability/CreateTelemetryHeartbeat", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/workers/observability/telemetry/live-tail/heartbeat")), ("cloudflare.account_id", .Str(req.account_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<Option<std.json.Value>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -153,6 +157,7 @@ pub fn create_telemetry_keys(req: CreateTelemetryKeysRequest) -> Option<Vec<Crea
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Cloudflare.CreateTelemetryKeys", method: "Observability/CreateTelemetryKeys", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/workers/observability/telemetry/keys")), ("cloudflare.account_id", .Str(req.account_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_telemetry_keys_match(f) }, { res, mode => distilled.json_body<Option<Vec<CreateTelemetryKeysResponseResultItem>>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -180,6 +185,7 @@ pub fn create_telemetry_live_tail(req: CreateTelemetryLiveTailRequest) -> Create
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Cloudflare.CreateTelemetryLiveTail", method: "Observability/CreateTelemetryLiveTail", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/workers/observability/telemetry/live-tail")), ("cloudflare.account_id", .Str(req.account_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<CreateTelemetryLiveTailResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -214,6 +220,7 @@ pub fn create_telemetry_values(req: CreateTelemetryValuesRequest) -> Option<Vec<
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Cloudflare.CreateTelemetryValues", method: "Observability/CreateTelemetryValues", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/workers/observability/telemetry/values")), ("cloudflare.account_id", .Str(req.account_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_telemetry_values_match(f) }, { res, mode => distilled.json_body<Option<Vec<CreateTelemetryValuesResponseResultItem>>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -240,6 +247,7 @@ pub fn delete_destination(req: DeleteDestinationRequest) -> DeleteDestinationRes
     distilled.push_label(mut target, "slug", req.slug)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Cloudflare.DeleteDestination", method: "Observability/DeleteDestination", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/workers/observability/destinations/{slug}")), ("cloudflare.account_id", .Str(req.account_id.clone())), ("cloudflare.slug", .Str(req.slug.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("slug", distilled.to_value(req.slug))], [], ["destinationConf"], []) }
     match move distilled.execute(op, to, call, { f => delete_destination_match(f) }, { res, mode => distilled.json_body<DeleteDestinationResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -261,6 +269,7 @@ pub fn delete_query(req: DeleteQueryRequest) -> DeleteQueryResponse
     distilled.push_label(mut target, "queryId", req.query_id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Cloudflare.DeleteQuery", method: "Observability/DeleteQuery", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/workers/observability/queries/{queryId}")), ("cloudflare.account_id", .Str(req.account_id.clone())), ("cloudflare.query_id", .Str(req.query_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("queryId", distilled.to_value(req.query_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<DeleteQueryResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -286,6 +295,7 @@ pub fn edit_query(req: EditQueryRequest) -> EditQueryResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Cloudflare.EditQuery", method: "Observability/EditQuery", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/workers/observability/queries/{queryId}")), ("cloudflare.account_id", .Str(req.account_id.clone())), ("cloudflare.query_id", .Str(req.query_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("queryId", distilled.to_value(req.query_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<EditQueryResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -303,6 +313,7 @@ pub fn get_destination(req: GetDestinationRequest) -> GetDestinationResponse
     distilled.push_label(mut target, "slug", req.slug)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudflare.GetDestination", method: "Observability/GetDestination", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/workers/observability/destinations/{slug}")), ("cloudflare.account_id", .Str(req.account_id.clone())), ("cloudflare.slug", .Str(req.slug.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("slug", distilled.to_value(req.slug))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<GetDestinationResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -328,6 +339,7 @@ pub fn get_observability_usage(req: GetObservabilityUsageRequest) -> GetObservab
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudflare.GetObservabilityUsage", method: "Observability/GetObservabilityUsage", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/workers/observability/usage")), ("cloudflare.account_id", .Str(req.account_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("from", distilled.to_value(req.r#from)), ("to", distilled.to_value(req.to)), ("tz", distilled.told(req.tz)), ("includeZoneNames", distilled.told(req.include_zone_names))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<GetObservabilityUsageResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -345,6 +357,7 @@ pub fn get_query(req: GetQueryRequest) -> GetQueryResponse
     distilled.push_label(mut target, "queryId", req.query_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudflare.GetQuery", method: "Observability/GetQuery", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/workers/observability/queries/{queryId}")), ("cloudflare.account_id", .Str(req.account_id.clone())), ("cloudflare.query_id", .Str(req.query_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("queryId", distilled.to_value(req.query_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<GetQueryResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -366,6 +379,7 @@ pub fn get_shared_query(req: GetSharedQueryRequest) -> GetSharedQueryResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudflare.GetSharedQuery", method: "Observability/GetSharedQuery", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/workers/observability/shared/query/{id}")), ("cloudflare.account_id", .Str(req.account_id.clone())), ("cloudflare.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("id", distilled.to_value(req.id)), ("view", distilled.told(req.r#view))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<GetSharedQueryResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -403,6 +417,7 @@ priv fn list_destinations_linked(req: ListDestinationsRequest) -> (Option<Vec<Ob
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudflare.ListDestinations", method: "Observability/ListDestinations", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/workers/observability/destinations")), ("cloudflare.account_id", .Str(req.account_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("page", distilled.told(req.page)), ("perPage", distilled.told(req.per_page)), ("order", distilled.told(req.order)), ("orderBy", distilled.told(req.order_by))], [], ["destinationConf"], []) }
     match move distilled.execute(op, to, call, { f => list_destinations_match(f) }, { res, mode => list_destinations_link(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -463,6 +478,7 @@ pub fn list_metrics_export(req: ListMetricsExportRequest) -> Option<Vec<ListMetr
     target.push("/workers/observability/metricsexport")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudflare.ListMetricsExport", method: "Observability/ListMetricsExport", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/workers/observability/metricsexport")), ("cloudflare.account_id", .Str(req.account_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<Option<Vec<ListMetricsExportResponseResultItem>>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -491,6 +507,7 @@ pub fn list_queries(req: ListQueriesRequest) -> Option<Vec<WorkersObservabilityQ
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudflare.ListQueries", method: "Observability/ListQueries", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/workers/observability/queries")), ("cloudflare.account_id", .Str(req.account_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("page", distilled.told(req.page)), ("perPage", distilled.told(req.per_page)), ("order", distilled.told(req.order)), ("orderBy", distilled.told(req.order_by))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<Option<Vec<WorkersObservabilityQuery>>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -533,6 +550,7 @@ pub fn query_telemetry(req: QueryTelemetryRequest) -> QueryTelemetryResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Cloudflare.QueryTelemetry", method: "Observability/QueryTelemetry", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/workers/observability/telemetry/query")), ("cloudflare.account_id", .Str(req.account_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => query_telemetry_match(f) }, { res, mode => distilled.json_body<QueryTelemetryResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -567,6 +585,7 @@ pub fn update_destination(req: UpdateDestinationRequest) -> UpdateDestinationRes
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Cloudflare.UpdateDestination", method: "Observability/UpdateDestination", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/workers/observability/destinations/{slug}")), ("cloudflare.account_id", .Str(req.account_id.clone())), ("cloudflare.slug", .Str(req.slug.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("slug", distilled.to_value(req.slug))], [], ["destinationConf"], []) }
     match move distilled.execute(op, to, call, { f => update_destination_match(f) }, { res, mode => distilled.json_body<UpdateDestinationResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -596,6 +615,7 @@ pub fn upsert_metrics_export(req: UpsertMetricsExportRequest) -> Option<Vec<Upse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Cloudflare.UpsertMetricsExport", method: "Observability/UpsertMetricsExport", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/workers/observability/metricsexport")), ("cloudflare.account_id", .Str(req.account_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<Option<Vec<UpsertMetricsExportResponseResultItem>>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)

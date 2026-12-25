@@ -27,6 +27,7 @@ pub fn access_secret_version(req: AccessSecretVersionRequest) -> AccessSecretVer
         distilled.set_fact(mut facts, "scaleway.region", .Str(v.to_str()))
     }
     let op = described(distilled.Operation { name: "Scaleway.AccessSecretVersion", method: "SecretManagerV1beta1/AccessSecretVersion", system: "scaleway-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("region", distilled.told(req.r#region)), ("secret_id", distilled.to_value(req.secret_id)), ("revision", distilled.to_value(req.revision))], [], ["data"], []) }
     match move distilled.execute(op, to, call, { f => scaleway.api_match(f) }, { res, mode => distilled.json_body<AccessSecretVersionResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail scaleway.api_error(found.id, failure)
@@ -54,6 +55,7 @@ pub fn access_secret_version_by_path(req: AccessSecretVersionByPathRequest) -> A
         distilled.set_fact(mut facts, "scaleway.region", .Str(v.to_str()))
     }
     let op = described(distilled.Operation { name: "Scaleway.AccessSecretVersionByPath", method: "SecretManagerV1beta1/AccessSecretVersionByPath", system: "scaleway-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("region", distilled.told(req.r#region)), ("revision", distilled.to_value(req.revision)), ("secret_path", distilled.to_value(req.secret_path)), ("secret_name", distilled.to_value(req.secret_name)), ("project_id", distilled.to_value(req.project_id))], [], ["data"], []) }
     match move distilled.execute(op, to, call, { f => scaleway.api_match(f) }, { res, mode => distilled.json_body<AccessSecretVersionResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail scaleway.api_error(found.id, failure)
@@ -83,6 +85,7 @@ pub fn add_secret_owner(req: AddSecretOwnerRequest) -> ()
         distilled.set_fact(mut facts, "scaleway.region", .Str(v.to_str()))
     }
     let op = described(distilled.Operation { name: "Scaleway.AddSecretOwner", method: "SecretManagerV1beta1/AddSecretOwner", system: "scaleway-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("region", distilled.told(req.r#region)), ("secret_id", distilled.to_value(req.secret_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => scaleway.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail scaleway.api_error(found.id, failure)
@@ -118,6 +121,7 @@ pub fn create_secret(req: CreateSecretRequest) -> Secret
         distilled.set_fact(mut facts, "scaleway.region", .Str(v.to_str()))
     }
     let op = described(distilled.Operation { name: "Scaleway.CreateSecret", method: "SecretManagerV1beta1/CreateSecret", system: "scaleway-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("region", distilled.told(req.r#region))], [], [], []) }
     match move distilled.execute(op, to, call, { f => scaleway.api_match(f) }, { res, mode => distilled.json_body<Secret>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail scaleway.api_error(found.id, failure)
@@ -151,6 +155,7 @@ pub fn create_secret_version(req: CreateSecretVersionRequest) -> SecretVersion
         distilled.set_fact(mut facts, "scaleway.region", .Str(v.to_str()))
     }
     let op = described(distilled.Operation { name: "Scaleway.CreateSecretVersion", method: "SecretManagerV1beta1/CreateSecretVersion", system: "scaleway-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("region", distilled.told(req.r#region)), ("secret_id", distilled.to_value(req.secret_id))], ["data"], [], []) }
     match move distilled.execute(op, to, call, { f => scaleway.api_match(f) }, { res, mode => distilled.json_body<SecretVersion>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail scaleway.api_error(found.id, failure)
@@ -173,6 +178,7 @@ pub fn delete_secret(req: DeleteSecretRequest) -> ()
         distilled.set_fact(mut facts, "scaleway.region", .Str(v.to_str()))
     }
     let op = described(distilled.Operation { name: "Scaleway.DeleteSecret", method: "SecretManagerV1beta1/DeleteSecret", system: "scaleway-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("region", distilled.told(req.r#region)), ("secret_id", distilled.to_value(req.secret_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => scaleway.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail scaleway.api_error(found.id, failure)
@@ -198,6 +204,7 @@ pub fn delete_secret_version(req: DeleteSecretVersionRequest) -> ()
         distilled.set_fact(mut facts, "scaleway.region", .Str(v.to_str()))
     }
     let op = described(distilled.Operation { name: "Scaleway.DeleteSecretVersion", method: "SecretManagerV1beta1/DeleteSecretVersion", system: "scaleway-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("region", distilled.told(req.r#region)), ("secret_id", distilled.to_value(req.secret_id)), ("revision", distilled.to_value(req.revision))], [], [], []) }
     match move distilled.execute(op, to, call, { f => scaleway.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail scaleway.api_error(found.id, failure)
@@ -224,6 +231,7 @@ pub fn disable_secret_version(req: DisableSecretVersionRequest) -> SecretVersion
         distilled.set_fact(mut facts, "scaleway.region", .Str(v.to_str()))
     }
     let op = described(distilled.Operation { name: "Scaleway.DisableSecretVersion", method: "SecretManagerV1beta1/DisableSecretVersion", system: "scaleway-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("region", distilled.told(req.r#region)), ("secret_id", distilled.to_value(req.secret_id)), ("revision", distilled.to_value(req.revision))], [], [], []) }
     match move distilled.execute(op, to, call, { f => scaleway.api_match(f) }, { res, mode => distilled.json_body<SecretVersion>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail scaleway.api_error(found.id, failure)
@@ -250,6 +258,7 @@ pub fn enable_secret_version(req: EnableSecretVersionRequest) -> SecretVersion
         distilled.set_fact(mut facts, "scaleway.region", .Str(v.to_str()))
     }
     let op = described(distilled.Operation { name: "Scaleway.EnableSecretVersion", method: "SecretManagerV1beta1/EnableSecretVersion", system: "scaleway-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("region", distilled.told(req.r#region)), ("secret_id", distilled.to_value(req.secret_id)), ("revision", distilled.to_value(req.revision))], [], [], []) }
     match move distilled.execute(op, to, call, { f => scaleway.api_match(f) }, { res, mode => distilled.json_body<SecretVersion>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail scaleway.api_error(found.id, failure)
@@ -273,6 +282,7 @@ pub fn get_secret(req: GetSecretRequest) -> Secret
         distilled.set_fact(mut facts, "scaleway.region", .Str(v.to_str()))
     }
     let op = described(distilled.Operation { name: "Scaleway.GetSecret", method: "SecretManagerV1beta1/GetSecret", system: "scaleway-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("region", distilled.told(req.r#region)), ("secret_id", distilled.to_value(req.secret_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => scaleway.api_match(f) }, { res, mode => distilled.json_body<Secret>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail scaleway.api_error(found.id, failure)
@@ -298,6 +308,7 @@ pub fn get_secret_version(req: GetSecretVersionRequest) -> SecretVersion
         distilled.set_fact(mut facts, "scaleway.region", .Str(v.to_str()))
     }
     let op = described(distilled.Operation { name: "Scaleway.GetSecretVersion", method: "SecretManagerV1beta1/GetSecretVersion", system: "scaleway-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("region", distilled.told(req.r#region)), ("secret_id", distilled.to_value(req.secret_id)), ("revision", distilled.to_value(req.revision))], [], [], []) }
     match move distilled.execute(op, to, call, { f => scaleway.api_match(f) }, { res, mode => distilled.json_body<SecretVersion>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail scaleway.api_error(found.id, failure)
@@ -353,6 +364,7 @@ pub fn list_secrets(req: ListSecretsRequest) -> ListSecretsResponse
         distilled.set_fact(mut facts, "scaleway.region", .Str(v.to_str()))
     }
     let op = described(distilled.Operation { name: "Scaleway.ListSecrets", method: "SecretManagerV1beta1/ListSecrets", system: "scaleway-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("region", distilled.told(req.r#region)), ("organization_id", distilled.told(req.organization_id)), ("project_id", distilled.told(req.project_id)), ("order_by", distilled.told(req.order_by)), ("page", distilled.told(req.page)), ("page_size", distilled.told(req.page_size)), ("tags", distilled.told(req.tags)), ("name", distilled.told(req.name)), ("path", distilled.told(req.path)), ("ephemeral", distilled.told(req.ephemeral)), ("type", distilled.told(req.r#type)), ("scheduled_for_deletion", distilled.to_value(req.scheduled_for_deletion))], [], [], []) }
     match move distilled.execute(op, to, call, { f => scaleway.api_match(f) }, { res, mode => distilled.json_body<ListSecretsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail scaleway.api_error(found.id, failure)
@@ -420,6 +432,7 @@ pub fn list_secret_versions(req: ListSecretVersionsRequest) -> ListSecretVersion
         distilled.set_fact(mut facts, "scaleway.region", .Str(v.to_str()))
     }
     let op = described(distilled.Operation { name: "Scaleway.ListSecretVersions", method: "SecretManagerV1beta1/ListSecretVersions", system: "scaleway-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("region", distilled.told(req.r#region)), ("secret_id", distilled.to_value(req.secret_id)), ("page", distilled.told(req.page)), ("page_size", distilled.told(req.page_size)), ("status", distilled.told(req.status))], [], [], []) }
     match move distilled.execute(op, to, call, { f => scaleway.api_match(f) }, { res, mode => distilled.json_body<ListSecretVersionsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail scaleway.api_error(found.id, failure)
@@ -479,6 +492,7 @@ pub fn protect_secret(req: ProtectSecretRequest) -> Secret
         distilled.set_fact(mut facts, "scaleway.region", .Str(v.to_str()))
     }
     let op = described(distilled.Operation { name: "Scaleway.ProtectSecret", method: "SecretManagerV1beta1/ProtectSecret", system: "scaleway-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("region", distilled.told(req.r#region)), ("secret_id", distilled.to_value(req.secret_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => scaleway.api_match(f) }, { res, mode => distilled.json_body<Secret>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail scaleway.api_error(found.id, failure)
@@ -503,6 +517,7 @@ pub fn restore_secret(req: RestoreSecretRequest) -> Secret
         distilled.set_fact(mut facts, "scaleway.region", .Str(v.to_str()))
     }
     let op = described(distilled.Operation { name: "Scaleway.RestoreSecret", method: "SecretManagerV1beta1/RestoreSecret", system: "scaleway-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("region", distilled.told(req.r#region)), ("secret_id", distilled.to_value(req.secret_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => scaleway.api_match(f) }, { res, mode => distilled.json_body<Secret>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail scaleway.api_error(found.id, failure)
@@ -529,6 +544,7 @@ pub fn restore_secret_version(req: RestoreSecretVersionRequest) -> SecretVersion
         distilled.set_fact(mut facts, "scaleway.region", .Str(v.to_str()))
     }
     let op = described(distilled.Operation { name: "Scaleway.RestoreSecretVersion", method: "SecretManagerV1beta1/RestoreSecretVersion", system: "scaleway-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("region", distilled.told(req.r#region)), ("secret_id", distilled.to_value(req.secret_id)), ("revision", distilled.to_value(req.revision))], [], [], []) }
     match move distilled.execute(op, to, call, { f => scaleway.api_match(f) }, { res, mode => distilled.json_body<SecretVersion>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail scaleway.api_error(found.id, failure)
@@ -554,6 +570,7 @@ pub fn unprotect_secret(req: UnprotectSecretRequest) -> Secret
         distilled.set_fact(mut facts, "scaleway.region", .Str(v.to_str()))
     }
     let op = described(distilled.Operation { name: "Scaleway.UnprotectSecret", method: "SecretManagerV1beta1/UnprotectSecret", system: "scaleway-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("region", distilled.told(req.r#region)), ("secret_id", distilled.to_value(req.secret_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => scaleway.api_match(f) }, { res, mode => distilled.json_body<Secret>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail scaleway.api_error(found.id, failure)
@@ -587,6 +604,7 @@ pub fn update_secret(req: UpdateSecretRequest) -> Secret
         distilled.set_fact(mut facts, "scaleway.region", .Str(v.to_str()))
     }
     let op = described(distilled.Operation { name: "Scaleway.UpdateSecret", method: "SecretManagerV1beta1/UpdateSecret", system: "scaleway-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("region", distilled.told(req.r#region)), ("secret_id", distilled.to_value(req.secret_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => scaleway.api_match(f) }, { res, mode => distilled.json_body<Secret>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail scaleway.api_error(found.id, failure)
@@ -619,6 +637,7 @@ pub fn update_secret_version(req: UpdateSecretVersionRequest) -> SecretVersion
         distilled.set_fact(mut facts, "scaleway.region", .Str(v.to_str()))
     }
     let op = described(distilled.Operation { name: "Scaleway.UpdateSecretVersion", method: "SecretManagerV1beta1/UpdateSecretVersion", system: "scaleway-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("region", distilled.told(req.r#region)), ("secret_id", distilled.to_value(req.secret_id)), ("revision", distilled.to_value(req.revision))], [], [], []) }
     match move distilled.execute(op, to, call, { f => scaleway.api_match(f) }, { res, mode => distilled.json_body<SecretVersion>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail scaleway.api_error(found.id, failure)

@@ -23,6 +23,7 @@ pub fn get_push_notification_receipts(req: GetPushNotificationReceiptsRequest) -
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Expo.GetPushNotificationReceipts", method: "ExpoPush/GetPushNotificationReceipts", system: "expo-api", attributes: [("url.template", .Str("/--/api/v2/push/getReceipts"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => expo.api_match(f) }, { res, mode => distilled.json_body<GetPushNotificationReceiptsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail expo.api_error(found.id, failure)
@@ -50,6 +51,7 @@ pub fn send_push_notifications(req: SendPushNotificationsRequest) -> SendPushNot
     let content = if data.len() == 0 { http.ClientBody.Json { data: "{}" } } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Expo.SendPushNotifications", method: "ExpoPush/SendPushNotifications", system: "expo-api", attributes: [("url.template", .Str("/--/api/v2/push/send"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => send_push_notifications_match(f) }, { res, mode => distilled.json_body<SendPushNotificationsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

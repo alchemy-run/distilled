@@ -36,6 +36,7 @@ pub fn create_vision_alert(req: CreateVisionAlertRequest) -> VisionAlertConfigur
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "PostHog.CreateVisionAlert", method: "Vision/CreateVisionAlert", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/vision/alerts/")), ("posthog.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { res, mode => distilled.json_body<VisionAlertConfiguration>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -65,6 +66,7 @@ pub fn create_vision_alerts_destination(req: CreateVisionAlertsDestinationReques
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "PostHog.CreateVisionAlertsDestination", method: "Vision/CreateVisionAlertsDestination", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/vision/alerts/{id}/destinations/")), ("posthog.project_id", .Str(req.project_id.clone())), ("posthog.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { res, mode => distilled.json_body<VisionAlertDestinationResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -90,6 +92,7 @@ pub fn create_vision_observations_feed_dismissal(req: CreateVisionObservationsFe
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "PostHog.CreateVisionObservationsFeedDismissal", method: "Vision/CreateVisionObservationsFeedDismissal", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/vision/observations/{id}/feed_dismissal/")), ("posthog.project_id", .Str(req.project_id.clone())), ("posthog.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -117,6 +120,7 @@ pub fn create_vision_observations_label(req: CreateVisionObservationsLabelReques
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "PostHog.CreateVisionObservationsLabel", method: "Vision/CreateVisionObservationsLabel", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/vision/observations/{id}/label/")), ("posthog.project_id", .Str(req.project_id.clone())), ("posthog.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { res, mode => distilled.json_body<ReplayObservationLabel>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -135,6 +139,7 @@ pub fn create_vision_observations_viewed(req: CreateVisionObservationsViewedRequ
     target.push("/viewed/")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "PostHog.CreateVisionObservationsViewed", method: "Vision/CreateVisionObservationsViewed", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/vision/observations/{id}/viewed/")), ("posthog.project_id", .Str(req.project_id.clone())), ("posthog.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -167,6 +172,7 @@ pub fn create_vision_request(req: CreateVisionRequestRequest) -> ObservationRequ
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "PostHog.CreateVisionRequest", method: "Vision/CreateVisionRequest", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/vision/requests/")), ("posthog.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_vision_request_match(f) }, { res, mode => distilled.json_body<ObservationRequest>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -209,6 +215,7 @@ pub fn create_vision_scanner(req: CreateVisionScannerRequest) -> ReplayScannerOu
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "PostHog.CreateVisionScanner", method: "Vision/CreateVisionScanner", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/vision/scanners/")), ("posthog.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { res, mode => distilled.json_body<ReplayScannerOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -238,6 +245,7 @@ pub fn create_vision_scanners_affected_cohort(req: CreateVisionScannersAffectedC
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "PostHog.CreateVisionScannersAffectedCohort", method: "Vision/CreateVisionScannersAffectedCohort", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/vision/scanners/{id}/affected_cohort/")), ("posthog.project_id", .Str(req.project_id.clone())), ("posthog.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { res, mode => distilled.json_body<AffectedCohortResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -267,6 +275,7 @@ pub fn create_vision_scanners_backfill(req: CreateVisionScannersBackfillRequest)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "PostHog.CreateVisionScannersBackfill", method: "Vision/CreateVisionScannersBackfill", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/vision/scanners/{scanner_id}/backfills/")), ("posthog.project_id", .Str(req.project_id.clone())), ("posthog.scanner_id", .Str(req.scanner_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("scanner_id", distilled.to_value(req.scanner_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { res, mode => distilled.json_body<ReplayScannerBackfill>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -292,6 +301,7 @@ pub fn create_vision_scanners_backfills_estimate(req: CreateVisionScannersBackfi
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "PostHog.CreateVisionScannersBackfillsEstimate", method: "Vision/CreateVisionScannersBackfillsEstimate", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/vision/scanners/{scanner_id}/backfills/estimate/")), ("posthog.project_id", .Str(req.project_id.clone())), ("posthog.scanner_id", .Str(req.scanner_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("scanner_id", distilled.to_value(req.scanner_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { res, mode => distilled.json_body<BackfillEstimateResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -324,6 +334,7 @@ pub fn create_vision_scanners_draft(req: CreateVisionScannersDraftRequest) -> Dr
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "PostHog.CreateVisionScannersDraft", method: "Vision/CreateVisionScannersDraft", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/vision/scanners/draft/")), ("posthog.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_vision_scanners_draft_match(f) }, { res, mode => distilled.json_body<DraftScannerResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -355,6 +366,7 @@ pub fn create_vision_scanners_estimate(req: CreateVisionScannersEstimateRequest)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "PostHog.CreateVisionScannersEstimate", method: "Vision/CreateVisionScannersEstimate", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/vision/scanners/estimate/")), ("posthog.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { res, mode => distilled.json_body<EstimateResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -379,6 +391,7 @@ pub fn create_vision_scanners_highlight_feed_impression(req: CreateVisionScanner
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "PostHog.CreateVisionScannersHighlightFeedImpression", method: "Vision/CreateVisionScannersHighlightFeedImpression", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/vision/scanners/highlight_feed_impressions/")), ("posthog.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -411,6 +424,7 @@ pub fn create_vision_scanners_inline_scan(req: CreateVisionScannersInlineScanReq
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "PostHog.CreateVisionScannersInlineScan", method: "Vision/CreateVisionScannersInlineScan", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/vision/scanners/inline_scan/")), ("posthog.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -438,6 +452,7 @@ pub fn create_vision_scanners_observations_feed_dismissal(req: CreateVisionScann
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "PostHog.CreateVisionScannersObservationsFeedDismissal", method: "Vision/CreateVisionScannersObservationsFeedDismissal", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/vision/scanners/{scanner_id}/observations/{id}/feed_dismissal/")), ("posthog.project_id", .Str(req.project_id.clone())), ("posthog.scanner_id", .Str(req.scanner_id.clone())), ("posthog.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("scanner_id", distilled.to_value(req.scanner_id)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -467,6 +482,7 @@ pub fn create_vision_scanners_observations_label(req: CreateVisionScannersObserv
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "PostHog.CreateVisionScannersObservationsLabel", method: "Vision/CreateVisionScannersObservationsLabel", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/vision/scanners/{scanner_id}/observations/{id}/label/")), ("posthog.project_id", .Str(req.project_id.clone())), ("posthog.scanner_id", .Str(req.scanner_id.clone())), ("posthog.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("scanner_id", distilled.to_value(req.scanner_id)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { res, mode => distilled.json_body<ReplayObservationLabel>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -487,6 +503,7 @@ pub fn create_vision_scanners_observations_viewed(req: CreateVisionScannersObser
     target.push("/viewed/")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "PostHog.CreateVisionScannersObservationsViewed", method: "Vision/CreateVisionScannersObservationsViewed", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/vision/scanners/{scanner_id}/observations/{id}/viewed/")), ("posthog.project_id", .Str(req.project_id.clone())), ("posthog.scanner_id", .Str(req.scanner_id.clone())), ("posthog.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("scanner_id", distilled.to_value(req.scanner_id)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -511,6 +528,7 @@ pub fn create_vision_scanners_observe(req: CreateVisionScannersObserveRequest) -
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "PostHog.CreateVisionScannersObserve", method: "Vision/CreateVisionScannersObserve", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/vision/scanners/{id}/observe/")), ("posthog.project_id", .Str(req.project_id.clone())), ("posthog.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { res, mode => distilled.json_body<ObserveAlreadyScanned>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -547,6 +565,7 @@ pub fn create_vision_scanners_scout(req: CreateVisionScannersScoutRequest) -> Sc
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "PostHog.CreateVisionScannersScout", method: "Vision/CreateVisionScannersScout", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/vision/scanners/{scanner_id}/scouts/")), ("posthog.project_id", .Str(req.project_id.clone())), ("posthog.scanner_id", .Str(req.scanner_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("scanner_id", distilled.to_value(req.scanner_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_vision_scanners_scout_match(f) }, { res, mode => distilled.json_body<ScannerScoutCreateResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -568,6 +587,7 @@ pub fn get_vision_alert(req: GetVisionAlertRequest) -> VisionAlertConfigurationD
     target.push("/")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "PostHog.GetVisionAlert", method: "Vision/GetVisionAlert", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/vision/alerts/{id}/")), ("posthog.project_id", .Str(req.project_id.clone())), ("posthog.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { res, mode => distilled.json_body<VisionAlertConfigurationDetail>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -604,6 +624,7 @@ pub fn get_vision_group(req: GetVisionGroupRequest) -> Cluster
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "PostHog.GetVisionGroup", method: "Vision/GetVisionGroup", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/vision/groups/{id}/")), ("posthog.project_id", .Str(req.project_id.clone())), ("posthog.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("id", distilled.to_value(req.id)), ("by_variant", distilled.told(req.by_variant)), ("date_from", distilled.told(req.date_from)), ("date_to", distilled.told(req.date_to)), ("include_routine", distilled.told(req.include_routine)), ("scanner_id", distilled.told(req.scanner_id)), ("variant", distilled.told(req.variant))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { res, mode => distilled.json_body<Cluster>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -681,6 +702,7 @@ pub fn get_vision_observation(req: GetVisionObservationRequest) -> ReplayObserva
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "PostHog.GetVisionObservation", method: "Vision/GetVisionObservation", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/vision/observations/{id}/")), ("posthog.project_id", .Str(req.project_id.clone())), ("posthog.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("id", distilled.to_value(req.id)), ("backfill_id", distilled.told(req.backfill_id)), ("date_from", distilled.told(req.date_from)), ("date_to", distilled.told(req.date_to)), ("group", distilled.told(req.group)), ("highlight_category", distilled.told(req.highlight_category)), ("highlight_group", distilled.told(req.highlight_group)), ("include_routine", distilled.told(req.include_routine)), ("labeled", distilled.told(req.labeled)), ("max_score", distilled.told(req.max_score)), ("min_score", distilled.told(req.min_score)), ("order_by", distilled.told(req.order_by)), ("recording_subject", distilled.told(req.recording_subject)), ("session_id", distilled.told(req.session_id)), ("status", distilled.told(req.status)), ("tags", distilled.told(req.tags)), ("theme", distilled.told(req.theme)), ("triggered_by", distilled.told(req.triggered_by)), ("variant", distilled.told(req.variant)), ("verdict", distilled.told(req.verdict))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { res, mode => distilled.json_body<ReplayObservation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -711,6 +733,7 @@ pub fn get_vision_observations_thumbnail(req: GetVisionObservationsThumbnailRequ
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "PostHog.GetVisionObservationsThumbnail", method: "Vision/GetVisionObservationsThumbnail", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/vision/observations/{id}/thumbnail/")), ("posthog.project_id", .Str(req.project_id.clone())), ("posthog.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("id", distilled.to_value(req.id)), ("chapter", distilled.told(req.chapter)), ("size", distilled.told(req.size))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_vision_observations_thumbnail_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -729,6 +752,7 @@ pub fn get_vision_quota(req: GetVisionQuotaRequest) -> VisionQuota
     target.push("/vision/quota/")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "PostHog.GetVisionQuota", method: "Vision/GetVisionQuota", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/vision/quota/")), ("posthog.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { res, mode => distilled.json_body<VisionQuota>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -744,6 +768,7 @@ pub fn get_vision_quota_spend_series(req: GetVisionQuotaSpendSeriesRequest) -> V
     target.push("/vision/quota/spend_series/")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "PostHog.GetVisionQuotaSpendSeries", method: "Vision/GetVisionQuotaSpendSeries", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/vision/quota/spend_series/")), ("posthog.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { res, mode => distilled.json_body<VisionSpendSeries>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -762,6 +787,7 @@ pub fn get_vision_request(req: GetVisionRequestRequest) -> ObservationRequest
     target.push("/")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "PostHog.GetVisionRequest", method: "Vision/GetVisionRequest", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/vision/requests/{id}/")), ("posthog.project_id", .Str(req.project_id.clone())), ("posthog.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { res, mode => distilled.json_body<ObservationRequest>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -780,6 +806,7 @@ pub fn get_vision_scanner(req: GetVisionScannerRequest) -> ReplayScannerOutput
     target.push("/")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "PostHog.GetVisionScanner", method: "Vision/GetVisionScanner", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/vision/scanners/{id}/")), ("posthog.project_id", .Str(req.project_id.clone())), ("posthog.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { res, mode => distilled.json_body<ReplayScannerOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -800,6 +827,7 @@ pub fn get_vision_scanners_backfill(req: GetVisionScannersBackfillRequest) -> Re
     target.push("/")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "PostHog.GetVisionScannersBackfill", method: "Vision/GetVisionScannersBackfill", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/vision/scanners/{scanner_id}/backfills/{id}/")), ("posthog.project_id", .Str(req.project_id.clone())), ("posthog.scanner_id", .Str(req.scanner_id.clone())), ("posthog.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("scanner_id", distilled.to_value(req.scanner_id)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { res, mode => distilled.json_body<ReplayScannerBackfill>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -816,6 +844,7 @@ pub fn get_vision_scanners_creator(req: GetVisionScannersCreatorRequest) -> Scan
     target.push("/vision/scanners/creators/")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "PostHog.GetVisionScannersCreator", method: "Vision/GetVisionScannersCreator", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/vision/scanners/creators/")), ("posthog.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { res, mode => distilled.json_body<ScannerCreatorsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -862,6 +891,7 @@ pub fn get_vision_scanners_highlight_feed(req: GetVisionScannersHighlightFeedReq
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "PostHog.GetVisionScannersHighlightFeed", method: "Vision/GetVisionScannersHighlightFeed", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/vision/scanners/highlight_feed/")), ("posthog.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("as_of", distilled.told(req.as_of)), ("categories", distilled.told(req.categories)), ("created_by", distilled.told(req.created_by)), ("date_from", distilled.told(req.date_from)), ("date_to", distilled.told(req.date_to)), ("limit", distilled.told(req.limit)), ("offset", distilled.told(req.offset)), ("scanner_ids", distilled.told(req.scanner_ids)), ("scanner_type", distilled.told(req.scanner_type)), ("tags", distilled.told(req.tags))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { res, mode => distilled.json_body<HighlightFeedResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -895,6 +925,7 @@ pub fn get_vision_scanners_impact(req: GetVisionScannersImpactRequest) -> Scanne
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "PostHog.GetVisionScannersImpact", method: "Vision/GetVisionScannersImpact", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/vision/scanners/{id}/impact/")), ("posthog.project_id", .Str(req.project_id.clone())), ("posthog.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("id", distilled.to_value(req.id)), ("max_score", distilled.told(req.max_score)), ("min_score", distilled.told(req.min_score)), ("tag", distilled.told(req.tag)), ("verdict", distilled.told(req.verdict)), ("window_days", distilled.told(req.window_days))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { res, mode => distilled.json_body<ScannerImpact>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -974,6 +1005,7 @@ pub fn get_vision_scanners_observation(req: GetVisionScannersObservationRequest)
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "PostHog.GetVisionScannersObservation", method: "Vision/GetVisionScannersObservation", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/vision/scanners/{scanner_id}/observations/{id}/")), ("posthog.project_id", .Str(req.project_id.clone())), ("posthog.scanner_id", .Str(req.scanner_id.clone())), ("posthog.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("scanner_id", distilled.to_value(req.scanner_id)), ("id", distilled.to_value(req.id)), ("backfill_id", distilled.told(req.backfill_id)), ("date_from", distilled.told(req.date_from)), ("date_to", distilled.told(req.date_to)), ("group", distilled.told(req.group)), ("highlight_category", distilled.told(req.highlight_category)), ("highlight_group", distilled.told(req.highlight_group)), ("include_routine", distilled.told(req.include_routine)), ("labeled", distilled.told(req.labeled)), ("max_score", distilled.told(req.max_score)), ("min_score", distilled.told(req.min_score)), ("order_by", distilled.told(req.order_by)), ("recording_subject", distilled.told(req.recording_subject)), ("session_id", distilled.told(req.session_id)), ("status", distilled.told(req.status)), ("tags", distilled.told(req.tags)), ("theme", distilled.told(req.theme)), ("triggered_by", distilled.told(req.triggered_by)), ("variant", distilled.told(req.variant)), ("verdict", distilled.told(req.verdict))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { res, mode => distilled.json_body<ReplayObservation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -1050,6 +1082,7 @@ pub fn get_vision_scanners_observations_stat(req: GetVisionScannersObservationsS
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "PostHog.GetVisionScannersObservationsStat", method: "Vision/GetVisionScannersObservationsStat", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/vision/scanners/{scanner_id}/observations/stats/")), ("posthog.project_id", .Str(req.project_id.clone())), ("posthog.scanner_id", .Str(req.scanner_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("scanner_id", distilled.to_value(req.scanner_id)), ("backfill_id", distilled.told(req.backfill_id)), ("date_from", distilled.told(req.date_from)), ("date_to", distilled.told(req.date_to)), ("group", distilled.told(req.group)), ("highlight_category", distilled.told(req.highlight_category)), ("highlight_group", distilled.told(req.highlight_group)), ("include_routine", distilled.told(req.include_routine)), ("labeled", distilled.told(req.labeled)), ("max_score", distilled.told(req.max_score)), ("min_score", distilled.told(req.min_score)), ("recent_days", distilled.told(req.recent_days)), ("recording_subject", distilled.told(req.recording_subject)), ("session_id", distilled.told(req.session_id)), ("status", distilled.told(req.status)), ("tags", distilled.told(req.tags)), ("theme", distilled.told(req.theme)), ("triggered_by", distilled.told(req.triggered_by)), ("variant", distilled.told(req.variant)), ("verdict", distilled.told(req.verdict))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { res, mode => distilled.json_body<ObservationStats>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -1082,6 +1115,7 @@ pub fn get_vision_scanners_observations_thumbnail(req: GetVisionScannersObservat
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "PostHog.GetVisionScannersObservationsThumbnail", method: "Vision/GetVisionScannersObservationsThumbnail", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/vision/scanners/{scanner_id}/observations/{id}/thumbnail/")), ("posthog.project_id", .Str(req.project_id.clone())), ("posthog.scanner_id", .Str(req.scanner_id.clone())), ("posthog.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("scanner_id", distilled.to_value(req.scanner_id)), ("id", distilled.to_value(req.id)), ("chapter", distilled.told(req.chapter)), ("size", distilled.told(req.size))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_vision_scanners_observations_thumbnail_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1105,6 +1139,7 @@ pub fn get_vision_scanners_scout_report(req: GetVisionScannersScoutReportRequest
     target.push("/")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "PostHog.GetVisionScannersScoutReport", method: "Vision/GetVisionScannersScoutReport", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/vision/scanners/{scanner_id}/scout_reports/{id}/")), ("posthog.project_id", .Str(req.project_id.clone())), ("posthog.scanner_id", .Str(req.scanner_id.clone())), ("posthog.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("scanner_id", distilled.to_value(req.scanner_id)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { res, mode => distilled.json_body<ScoutReport>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -1123,6 +1158,7 @@ pub fn get_vision_scanners_self_driving_stat(req: GetVisionScannersSelfDrivingSt
     target.push("/self_driving_stats/")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "PostHog.GetVisionScannersSelfDrivingStat", method: "Vision/GetVisionScannersSelfDrivingStat", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/vision/scanners/{id}/self_driving_stats/")), ("posthog.project_id", .Str(req.project_id.clone())), ("posthog.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { res, mode => distilled.json_body<ScannerSelfDrivingStats>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -1139,6 +1175,7 @@ pub fn get_vision_scanners_stat(req: GetVisionScannersStatRequest) -> ScannerSta
     target.push("/vision/scanners/stats/")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "PostHog.GetVisionScannersStat", method: "Vision/GetVisionScannersStat", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/vision/scanners/stats/")), ("posthog.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { res, mode => distilled.json_body<ScannerStatsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -1166,6 +1203,7 @@ pub fn get_vision_theme(req: GetVisionThemeRequest) -> Cluster
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "PostHog.GetVisionTheme", method: "Vision/GetVisionTheme", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/vision/themes/{id}/")), ("posthog.project_id", .Str(req.project_id.clone())), ("posthog.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("id", distilled.to_value(req.id)), ("date_from", distilled.told(req.date_from)), ("date_to", distilled.told(req.date_to)), ("scanner_id", distilled.told(req.scanner_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { res, mode => distilled.json_body<Cluster>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -1190,6 +1228,7 @@ pub fn list_vision_alerts(req: ListVisionAlertsRequest) -> PaginatedVisionAlertC
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "PostHog.ListVisionAlerts", method: "Vision/ListVisionAlerts", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/vision/alerts/")), ("posthog.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("limit", distilled.told(req.limit)), ("offset", distilled.told(req.offset)), ("scanner_id", distilled.told(req.scanner_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { res, mode => distilled.json_body<PaginatedVisionAlertConfigurationList>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -1218,6 +1257,7 @@ pub fn list_vision_alerts_events(req: ListVisionAlertsEventsRequest) -> Paginate
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "PostHog.ListVisionAlertsEvents", method: "Vision/ListVisionAlertsEvents", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/vision/alerts/{id}/events/")), ("posthog.project_id", .Str(req.project_id.clone())), ("posthog.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("id", distilled.to_value(req.id)), ("kind", distilled.told(req.kind)), ("limit", distilled.told(req.limit)), ("offset", distilled.told(req.offset))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { res, mode => distilled.json_body<PaginatedVisionAlertEventList>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -1263,6 +1303,7 @@ pub fn list_vision_groups(req: ListVisionGroupsRequest) -> ClusterList
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "PostHog.ListVisionGroups", method: "Vision/ListVisionGroups", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/vision/groups/")), ("posthog.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("by_variant", distilled.told(req.by_variant)), ("date_from", distilled.told(req.date_from)), ("date_to", distilled.told(req.date_to)), ("include_routine", distilled.told(req.include_routine)), ("limit", distilled.told(req.limit)), ("offset", distilled.told(req.offset)), ("order", distilled.told(req.order)), ("scanner_id", distilled.told(req.scanner_id)), ("variant", distilled.told(req.variant))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { res, mode => distilled.json_body<ClusterList>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -1290,6 +1331,7 @@ pub fn list_vision_observations(req: ListVisionObservationsRequest) -> Paginated
     distilled.push_query(mut target, "session_id", req.session_id)
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "PostHog.ListVisionObservations", method: "Vision/ListVisionObservations", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/vision/observations/")), ("posthog.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("limit", distilled.told(req.limit)), ("offset", distilled.told(req.offset)), ("order_by", distilled.told(req.order_by)), ("session_id", distilled.to_value(req.session_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { res, mode => distilled.json_body<PaginatedReplayObservationList>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -1308,6 +1350,7 @@ pub fn list_vision_observations_signal_reports(req: ListVisionObservationsSignal
     target.push("/signal_reports/")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "PostHog.ListVisionObservationsSignalReports", method: "Vision/ListVisionObservationsSignalReports", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/vision/observations/{id}/signal_reports/")), ("posthog.project_id", .Str(req.project_id.clone())), ("posthog.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { res, mode => distilled.json_body<Vec<ObservationSignalReport>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -1326,6 +1369,7 @@ pub fn list_vision_requests(req: ListVisionRequestsRequest) -> Vec<ObservationRe
     distilled.push_query(mut target, "reference", req.reference)
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "PostHog.ListVisionRequests", method: "Vision/ListVisionRequests", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/vision/requests/")), ("posthog.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("reference", distilled.to_value(req.reference))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { res, mode => distilled.json_body<Vec<ObservationRequest>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -1375,6 +1419,7 @@ pub fn list_vision_scanners(req: ListVisionScannersRequest) -> PaginatedReplaySc
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "PostHog.ListVisionScanners", method: "Vision/ListVisionScanners", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/vision/scanners/")), ("posthog.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("created_by", distilled.told(req.created_by)), ("emits_signals", distilled.told(req.emits_signals)), ("enabled", distilled.told(req.enabled)), ("experiment_id", distilled.told(req.experiment_id)), ("limit", distilled.told(req.limit)), ("offset", distilled.told(req.offset)), ("order_by", distilled.told(req.order_by)), ("scanner_type", distilled.told(req.scanner_type)), ("scope_kind", distilled.told(req.scope_kind)), ("search", distilled.told(req.search)), ("tags", distilled.told(req.tags))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { res, mode => distilled.json_body<PaginatedReplayScannerListOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -1399,6 +1444,7 @@ pub fn list_vision_scanners_backfills(req: ListVisionScannersBackfillsRequest) -
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "PostHog.ListVisionScannersBackfills", method: "Vision/ListVisionScannersBackfills", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/vision/scanners/{scanner_id}/backfills/")), ("posthog.project_id", .Str(req.project_id.clone())), ("posthog.scanner_id", .Str(req.scanner_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("scanner_id", distilled.to_value(req.scanner_id)), ("limit", distilled.told(req.limit)), ("offset", distilled.told(req.offset))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { res, mode => distilled.json_body<PaginatedReplayScannerBackfillList>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -1425,6 +1471,7 @@ pub fn list_vision_scanners_breakdown(req: ListVisionScannersBreakdownRequest) -
     target.push("/breakdown/")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "PostHog.ListVisionScannersBreakdown", method: "Vision/ListVisionScannersBreakdown", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/vision/scanners/{scanner_id}/breakdown/")), ("posthog.project_id", .Str(req.project_id.clone())), ("posthog.scanner_id", .Str(req.scanner_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("scanner_id", distilled.to_value(req.scanner_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_vision_scanners_breakdown_match(f) }, { res, mode => distilled.json_body<ScannerBreakdownReadout>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1509,6 +1556,7 @@ pub fn list_vision_scanners_observations(req: ListVisionScannersObservationsRequ
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "PostHog.ListVisionScannersObservations", method: "Vision/ListVisionScannersObservations", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/vision/scanners/{scanner_id}/observations/")), ("posthog.project_id", .Str(req.project_id.clone())), ("posthog.scanner_id", .Str(req.scanner_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("scanner_id", distilled.to_value(req.scanner_id)), ("backfill_id", distilled.told(req.backfill_id)), ("date_from", distilled.told(req.date_from)), ("date_to", distilled.told(req.date_to)), ("group", distilled.told(req.group)), ("highlight_category", distilled.told(req.highlight_category)), ("highlight_group", distilled.told(req.highlight_group)), ("include_routine", distilled.told(req.include_routine)), ("labeled", distilled.told(req.labeled)), ("limit", distilled.told(req.limit)), ("max_score", distilled.told(req.max_score)), ("min_score", distilled.told(req.min_score)), ("offset", distilled.told(req.offset)), ("order_by", distilled.told(req.order_by)), ("recording_subject", distilled.told(req.recording_subject)), ("session_id", distilled.told(req.session_id)), ("status", distilled.told(req.status)), ("tags", distilled.told(req.tags)), ("theme", distilled.told(req.theme)), ("triggered_by", distilled.told(req.triggered_by)), ("variant", distilled.told(req.variant)), ("verdict", distilled.told(req.verdict))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { res, mode => distilled.json_body<PaginatedReplayObservationList>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -1586,6 +1634,7 @@ pub fn list_vision_scanners_observations_signal_reports(req: ListVisionScannersO
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "PostHog.ListVisionScannersObservationsSignalReports", method: "Vision/ListVisionScannersObservationsSignalReports", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/vision/scanners/{scanner_id}/observations/{id}/signal_reports/")), ("posthog.project_id", .Str(req.project_id.clone())), ("posthog.scanner_id", .Str(req.scanner_id.clone())), ("posthog.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("scanner_id", distilled.to_value(req.scanner_id)), ("id", distilled.to_value(req.id)), ("backfill_id", distilled.told(req.backfill_id)), ("date_from", distilled.told(req.date_from)), ("date_to", distilled.told(req.date_to)), ("group", distilled.told(req.group)), ("highlight_category", distilled.told(req.highlight_category)), ("highlight_group", distilled.told(req.highlight_group)), ("include_routine", distilled.told(req.include_routine)), ("labeled", distilled.told(req.labeled)), ("max_score", distilled.told(req.max_score)), ("min_score", distilled.told(req.min_score)), ("order_by", distilled.told(req.order_by)), ("recording_subject", distilled.told(req.recording_subject)), ("session_id", distilled.told(req.session_id)), ("status", distilled.told(req.status)), ("tags", distilled.told(req.tags)), ("theme", distilled.told(req.theme)), ("triggered_by", distilled.told(req.triggered_by)), ("variant", distilled.told(req.variant)), ("verdict", distilled.told(req.verdict))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { res, mode => distilled.json_body<Vec<ObservationSignalReport>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -1604,6 +1653,7 @@ pub fn list_vision_scanners_scout_reports(req: ListVisionScannersScoutReportsReq
     target.push("/scout_reports/")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "PostHog.ListVisionScannersScoutReports", method: "Vision/ListVisionScannersScoutReports", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/vision/scanners/{scanner_id}/scout_reports/")), ("posthog.project_id", .Str(req.project_id.clone())), ("posthog.scanner_id", .Str(req.scanner_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("scanner_id", distilled.to_value(req.scanner_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { res, mode => distilled.json_body<Vec<ScoutReport>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -1627,6 +1677,7 @@ pub fn list_vision_scanners_scouts_templates(req: ListVisionScannersScoutsTempla
     target.push("/scouts/templates/")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "PostHog.ListVisionScannersScoutsTemplates", method: "Vision/ListVisionScannersScoutsTemplates", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/vision/scanners/{scanner_id}/scouts/templates/")), ("posthog.project_id", .Str(req.project_id.clone())), ("posthog.scanner_id", .Str(req.scanner_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("scanner_id", distilled.to_value(req.scanner_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_vision_scanners_scouts_templates_match(f) }, { res, mode => distilled.json_body<Vec<ScannerScoutTemplate>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1655,6 +1706,7 @@ pub fn list_vision_scanners_variants(req: ListVisionScannersVariantsRequest) -> 
     target.push("/variants/")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "PostHog.ListVisionScannersVariants", method: "Vision/ListVisionScannersVariants", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/vision/scanners/{scanner_id}/variants/")), ("posthog.project_id", .Str(req.project_id.clone())), ("posthog.scanner_id", .Str(req.scanner_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("scanner_id", distilled.to_value(req.scanner_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_vision_scanners_variants_match(f) }, { res, mode => distilled.json_body<ExperimentVariantsReadout>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1694,6 +1746,7 @@ pub fn list_vision_themes(req: ListVisionThemesRequest) -> ClusterList
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "PostHog.ListVisionThemes", method: "Vision/ListVisionThemes", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/vision/themes/")), ("posthog.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("date_from", distilled.told(req.date_from)), ("date_to", distilled.told(req.date_to)), ("limit", distilled.told(req.limit)), ("offset", distilled.told(req.offset)), ("order", distilled.told(req.order)), ("scanner_id", distilled.told(req.scanner_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { res, mode => distilled.json_body<ClusterList>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -1731,6 +1784,7 @@ pub fn update_vision_alert(req: UpdateVisionAlertRequest) -> VisionAlertConfigur
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "PostHog.UpdateVisionAlert", method: "Vision/UpdateVisionAlert", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/vision/alerts/{id}/")), ("posthog.project_id", .Str(req.project_id.clone())), ("posthog.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { res, mode => distilled.json_body<VisionAlertConfiguration>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -1768,6 +1822,7 @@ pub fn update_vision_alerts_partial(req: UpdateVisionAlertsPartialRequest) -> Vi
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "PostHog.UpdateVisionAlertsPartial", method: "Vision/UpdateVisionAlertsPartial", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/vision/alerts/{id}/")), ("posthog.project_id", .Str(req.project_id.clone())), ("posthog.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { res, mode => distilled.json_body<VisionAlertConfiguration>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -1809,6 +1864,7 @@ pub fn update_vision_scanners_partial(req: UpdateVisionScannersPartialRequest) -
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "PostHog.UpdateVisionScannersPartial", method: "Vision/UpdateVisionScannersPartial", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/vision/scanners/{id}/")), ("posthog.project_id", .Str(req.project_id.clone())), ("posthog.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { res, mode => distilled.json_body<ReplayScannerOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -1833,6 +1889,7 @@ pub fn vision_alerts_destinations_delete_create(req: VisionAlertsDestinationsDel
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "PostHog.VisionAlertsDestinationsDeleteCreate", method: "Vision/VisionAlertsDestinationsDeleteCreate", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/vision/alerts/{id}/destinations/delete/")), ("posthog.project_id", .Str(req.project_id.clone())), ("posthog.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -1850,6 +1907,7 @@ pub fn vision_alerts_destroy(req: VisionAlertsDestroyRequest) -> ()
     target.push("/")
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "PostHog.VisionAlertsDestroy", method: "Vision/VisionAlertsDestroy", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/vision/alerts/{id}/")), ("posthog.project_id", .Str(req.project_id.clone())), ("posthog.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -1868,6 +1926,7 @@ pub fn vision_alerts_reset_create(req: VisionAlertsResetCreateRequest) -> Vision
     target.push("/reset/")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "PostHog.VisionAlertsResetCreate", method: "Vision/VisionAlertsResetCreate", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/vision/alerts/{id}/reset/")), ("posthog.project_id", .Str(req.project_id.clone())), ("posthog.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { res, mode => distilled.json_body<VisionAlertConfiguration>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -1889,6 +1948,7 @@ pub fn vision_observations_create_task_create(req: VisionObservationsCreateTaskC
     target.push("/create_task/")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "PostHog.VisionObservationsCreateTaskCreate", method: "Vision/VisionObservationsCreateTaskCreate", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/vision/observations/{id}/create_task/")), ("posthog.project_id", .Str(req.project_id.clone())), ("posthog.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { res, mode => distilled.json_body<CreateTaskFromObservationResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -1907,6 +1967,7 @@ pub fn vision_observations_feed_dismissal_destroy(req: VisionObservationsFeedDis
     target.push("/feed_dismissal/")
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "PostHog.VisionObservationsFeedDismissalDestroy", method: "Vision/VisionObservationsFeedDismissalDestroy", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/vision/observations/{id}/feed_dismissal/")), ("posthog.project_id", .Str(req.project_id.clone())), ("posthog.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -1925,6 +1986,7 @@ pub fn vision_observations_label_destroy(req: VisionObservationsLabelDestroyRequ
     target.push("/label/")
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "PostHog.VisionObservationsLabelDestroy", method: "Vision/VisionObservationsLabelDestroy", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/vision/observations/{id}/label/")), ("posthog.project_id", .Str(req.project_id.clone())), ("posthog.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -1949,6 +2011,7 @@ pub fn vision_observations_retry_create(req: VisionObservationsRetryCreateReques
     target.push("/retry/")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "PostHog.VisionObservationsRetryCreate", method: "Vision/VisionObservationsRetryCreate", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/vision/observations/{id}/retry/")), ("posthog.project_id", .Str(req.project_id.clone())), ("posthog.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => vision_observations_retry_create_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1994,6 +2057,7 @@ pub fn vision_observations_search_retrieve(req: VisionObservationsSearchRetrieve
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "PostHog.VisionObservationsSearchRetrieve", method: "Vision/VisionObservationsSearchRetrieve", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/vision/observations/search/")), ("posthog.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("date_from", distilled.told(req.date_from)), ("date_to", distilled.told(req.date_to)), ("limit", distilled.told(req.limit)), ("max_score", distilled.told(req.max_score)), ("min_score", distilled.told(req.min_score)), ("q", distilled.to_value(req.q)), ("scanner_id", distilled.told(req.scanner_id)), ("tags", distilled.told(req.tags)), ("verdict", distilled.told(req.verdict))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { res, mode => distilled.json_body<ObservationSearchResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -2014,6 +2078,7 @@ pub fn vision_observations_search_suggestions_retrieve(req: VisionObservationsSe
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "PostHog.VisionObservationsSearchSuggestionsRetrieve", method: "Vision/VisionObservationsSearchSuggestionsRetrieve", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/vision/observations/search_suggestions/")), ("posthog.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("scanner_id", distilled.told(req.scanner_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { res, mode => distilled.json_body<SearchSuggestionsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -2037,6 +2102,7 @@ pub fn vision_observations_search_viewed_create(req: VisionObservationsSearchVie
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "PostHog.VisionObservationsSearchViewedCreate", method: "Vision/VisionObservationsSearchViewedCreate", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/vision/observations/search_viewed/")), ("posthog.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -2057,6 +2123,7 @@ pub fn vision_scanners_backfills_cancel_create(req: VisionScannersBackfillsCance
     target.push("/cancel/")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "PostHog.VisionScannersBackfillsCancelCreate", method: "Vision/VisionScannersBackfillsCancelCreate", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/vision/scanners/{scanner_id}/backfills/{id}/cancel/")), ("posthog.project_id", .Str(req.project_id.clone())), ("posthog.scanner_id", .Str(req.scanner_id.clone())), ("posthog.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("scanner_id", distilled.to_value(req.scanner_id)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { res, mode => distilled.json_body<ReplayScannerBackfill>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -2077,6 +2144,7 @@ pub fn vision_scanners_backfills_resume_create(req: VisionScannersBackfillsResum
     target.push("/resume/")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "PostHog.VisionScannersBackfillsResumeCreate", method: "Vision/VisionScannersBackfillsResumeCreate", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/vision/scanners/{scanner_id}/backfills/{id}/resume/")), ("posthog.project_id", .Str(req.project_id.clone())), ("posthog.scanner_id", .Str(req.scanner_id.clone())), ("posthog.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("scanner_id", distilled.to_value(req.scanner_id)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { res, mode => distilled.json_body<ReplayScannerBackfill>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -2102,6 +2170,7 @@ pub fn vision_scanners_bulk_observe_create(req: VisionScannersBulkObserveCreateR
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "PostHog.VisionScannersBulkObserveCreate", method: "Vision/VisionScannersBulkObserveCreate", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/vision/scanners/{id}/bulk_observe/")), ("posthog.project_id", .Str(req.project_id.clone())), ("posthog.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -2123,6 +2192,7 @@ pub fn vision_scanners_create_dashboard_create(req: VisionScannersCreateDashboar
     target.push("/create_dashboard/")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "PostHog.VisionScannersCreateDashboardCreate", method: "Vision/VisionScannersCreateDashboardCreate", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/vision/scanners/{id}/create_dashboard/")), ("posthog.project_id", .Str(req.project_id.clone())), ("posthog.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { res, mode => distilled.json_body<ScannerDashboardResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -2141,6 +2211,7 @@ pub fn vision_scanners_destroy(req: VisionScannersDestroyRequest) -> ()
     target.push("/")
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "PostHog.VisionScannersDestroy", method: "Vision/VisionScannersDestroy", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/vision/scanners/{id}/")), ("posthog.project_id", .Str(req.project_id.clone())), ("posthog.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -2165,6 +2236,7 @@ pub fn vision_scanners_duplicate_create(req: VisionScannersDuplicateCreateReques
     target.push("/duplicate/")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "PostHog.VisionScannersDuplicateCreate", method: "Vision/VisionScannersDuplicateCreate", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/vision/scanners/{id}/duplicate/")), ("posthog.project_id", .Str(req.project_id.clone())), ("posthog.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { res, mode => distilled.json_body<ReplayScannerOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -2188,6 +2260,7 @@ pub fn vision_scanners_observations_create_task_create(req: VisionScannersObserv
     target.push("/create_task/")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "PostHog.VisionScannersObservationsCreateTaskCreate", method: "Vision/VisionScannersObservationsCreateTaskCreate", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/vision/scanners/{scanner_id}/observations/{id}/create_task/")), ("posthog.project_id", .Str(req.project_id.clone())), ("posthog.scanner_id", .Str(req.scanner_id.clone())), ("posthog.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("scanner_id", distilled.to_value(req.scanner_id)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { res, mode => distilled.json_body<CreateTaskFromObservationResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -2208,6 +2281,7 @@ pub fn vision_scanners_observations_feed_dismissal_destroy(req: VisionScannersOb
     target.push("/feed_dismissal/")
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "PostHog.VisionScannersObservationsFeedDismissalDestroy", method: "Vision/VisionScannersObservationsFeedDismissalDestroy", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/vision/scanners/{scanner_id}/observations/{id}/feed_dismissal/")), ("posthog.project_id", .Str(req.project_id.clone())), ("posthog.scanner_id", .Str(req.scanner_id.clone())), ("posthog.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("scanner_id", distilled.to_value(req.scanner_id)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -2228,6 +2302,7 @@ pub fn vision_scanners_observations_label_destroy(req: VisionScannersObservation
     target.push("/label/")
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "PostHog.VisionScannersObservationsLabelDestroy", method: "Vision/VisionScannersObservationsLabelDestroy", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/vision/scanners/{scanner_id}/observations/{id}/label/")), ("posthog.project_id", .Str(req.project_id.clone())), ("posthog.scanner_id", .Str(req.scanner_id.clone())), ("posthog.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("scanner_id", distilled.to_value(req.scanner_id)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -2254,6 +2329,7 @@ pub fn vision_scanners_observations_retry_create(req: VisionScannersObservations
     target.push("/retry/")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "PostHog.VisionScannersObservationsRetryCreate", method: "Vision/VisionScannersObservationsRetryCreate", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/vision/scanners/{scanner_id}/observations/{id}/retry/")), ("posthog.project_id", .Str(req.project_id.clone())), ("posthog.scanner_id", .Str(req.scanner_id.clone())), ("posthog.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("scanner_id", distilled.to_value(req.scanner_id)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => vision_scanners_observations_retry_create_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

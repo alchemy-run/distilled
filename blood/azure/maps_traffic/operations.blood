@@ -37,6 +37,7 @@ pub fn get_traffic_traffic_incident(req: GetTrafficTrafficIncidentRequest) -> Tr
     }
     let call = distilled.Call { method: http.Method.Get, target, headers }
     let op = described(distilled.Operation { name: "MapsTraffic.GetTrafficTrafficIncident", method: "MapsTraffic/GetTrafficTrafficIncident", system: "azure-api", attributes: [("url.template", .Str("/traffic/incident"))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.told(req.endpoint)), ("incidentType", distilled.told(req.incident_type)), ("bbox", distilled.to_value(req.bbox)), ("x-ms-client-id", distilled.told(req.x_ms_client_id)), ("Accept-Language", distilled.told(req.accept_language))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<TrafficIncidentResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)

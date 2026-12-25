@@ -43,6 +43,7 @@ pub fn associate_license(req: AssociateLicenseRequest) -> AssociateLicenseRespon
     }
     let call = distilled.Call { method: http.Method.Post, target, headers, accept: "" }
     let op = described(distilled.Operation { name: "grafana.AssociateLicense", method: "grafana/AssociateLicense", system: "aws-api", attributes: [("url.template", .Str("/workspaces/{workspaceId}/licenses/{licenseType}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("workspaceId", distilled.to_value(req.workspace_id)), ("licenseType", distilled.to_value(req.license_type)), ("Grafana-Token", distilled.told(req.grafana_token))], [], ["description", "name", "organizationRoleName", "organizationalUnits", "workspaceRoleArn"], []) }
     match move distilled.execute(op, to, call, { f => associate_license_match(f) }, { res, mode => distilled.json_body<AssociateLicenseResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -110,6 +111,7 @@ pub fn create_workspace(req: CreateWorkspaceRequest) -> CreateWorkspaceResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "grafana.CreateWorkspace", method: "grafana/CreateWorkspace", system: "aws-api", attributes: [("url.template", .Str("/workspaces"))] })
+    if distilled.Telemetry.verbose() { op.tell([], ["organizationRoleName", "workspaceDescription", "workspaceName", "workspaceOrganizationalUnits", "workspaceRoleArn"], ["description", "name", "organizationRoleName", "organizationalUnits", "workspaceRoleArn"], []) }
     match move distilled.execute(op, to, call, { f => create_workspace_match(f) }, { res, mode => distilled.json_body<CreateWorkspaceResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -166,6 +168,7 @@ pub fn create_workspace_api_key(req: CreateWorkspaceApiKeyRequest) -> CreateWork
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "grafana.CreateWorkspaceApiKey", method: "grafana/CreateWorkspaceApiKey", system: "aws-api", attributes: [("url.template", .Str("/workspaces/{workspaceId}/apikeys"))] })
+    if distilled.Telemetry.verbose() { op.tell([("workspaceId", distilled.to_value(req.workspace_id))], [], ["key"], []) }
     match move distilled.execute(op, to, call, { f => create_workspace_api_key_match(f) }, { res, mode => distilled.json_body<CreateWorkspaceApiKeyResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -227,6 +230,7 @@ pub fn create_workspace_service_account(req: CreateWorkspaceServiceAccountReques
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "grafana.CreateWorkspaceServiceAccount", method: "grafana/CreateWorkspaceServiceAccount", system: "aws-api", attributes: [("url.template", .Str("/workspaces/{workspaceId}/serviceaccounts"))] })
+    if distilled.Telemetry.verbose() { op.tell([("workspaceId", distilled.to_value(req.workspace_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_workspace_service_account_match(f) }, { res, mode => distilled.json_body<CreateWorkspaceServiceAccountResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -289,6 +293,7 @@ pub fn create_workspace_service_account_token(req: CreateWorkspaceServiceAccount
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "grafana.CreateWorkspaceServiceAccountToken", method: "grafana/CreateWorkspaceServiceAccountToken", system: "aws-api", attributes: [("url.template", .Str("/workspaces/{workspaceId}/serviceaccounts/{serviceAccountId}/tokens"))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceAccountId", distilled.to_value(req.service_account_id)), ("workspaceId", distilled.to_value(req.workspace_id))], [], ["key"], []) }
     match move distilled.execute(op, to, call, { f => create_workspace_service_account_token_match(f) }, { res, mode => distilled.json_body<CreateWorkspaceServiceAccountTokenResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -330,6 +335,7 @@ pub fn delete_workspace(req: DeleteWorkspaceRequest) -> DeleteWorkspaceResponse
     distilled.push_label(mut target, "workspaceId", req.workspace_id)?
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "grafana.DeleteWorkspace", method: "grafana/DeleteWorkspace", system: "aws-api", attributes: [("url.template", .Str("/workspaces/{workspaceId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("workspaceId", distilled.to_value(req.workspace_id))], [], ["description", "name", "organizationRoleName", "organizationalUnits", "workspaceRoleArn"], []) }
     match move distilled.execute(op, to, call, { f => delete_workspace_match(f) }, { res, mode => distilled.json_body<DeleteWorkspaceResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -374,6 +380,7 @@ pub fn delete_workspace_api_key(req: DeleteWorkspaceApiKeyRequest) -> DeleteWork
     distilled.push_label(mut target, "keyName", req.key_name)?
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "grafana.DeleteWorkspaceApiKey", method: "grafana/DeleteWorkspaceApiKey", system: "aws-api", attributes: [("url.template", .Str("/workspaces/{workspaceId}/apikeys/{keyName}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("keyName", distilled.to_value(req.key_name)), ("workspaceId", distilled.to_value(req.workspace_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_workspace_api_key_match(f) }, { res, mode => distilled.json_body<DeleteWorkspaceApiKeyResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -419,6 +426,7 @@ pub fn delete_workspace_service_account(req: DeleteWorkspaceServiceAccountReques
     distilled.push_label(mut target, "serviceAccountId", req.service_account_id)?
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "grafana.DeleteWorkspaceServiceAccount", method: "grafana/DeleteWorkspaceServiceAccount", system: "aws-api", attributes: [("url.template", .Str("/workspaces/{workspaceId}/serviceaccounts/{serviceAccountId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceAccountId", distilled.to_value(req.service_account_id)), ("workspaceId", distilled.to_value(req.workspace_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_workspace_service_account_match(f) }, { res, mode => distilled.json_body<DeleteWorkspaceServiceAccountResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -467,6 +475,7 @@ pub fn delete_workspace_service_account_token(req: DeleteWorkspaceServiceAccount
     distilled.push_label(mut target, "tokenId", req.token_id)?
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "grafana.DeleteWorkspaceServiceAccountToken", method: "grafana/DeleteWorkspaceServiceAccountToken", system: "aws-api", attributes: [("url.template", .Str("/workspaces/{workspaceId}/serviceaccounts/{serviceAccountId}/tokens/{tokenId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("tokenId", distilled.to_value(req.token_id)), ("serviceAccountId", distilled.to_value(req.service_account_id)), ("workspaceId", distilled.to_value(req.workspace_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_workspace_service_account_token_match(f) }, { res, mode => distilled.json_body<DeleteWorkspaceServiceAccountTokenResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -505,6 +514,7 @@ pub fn describe_workspace(req: DescribeWorkspaceRequest) -> DescribeWorkspaceRes
     distilled.push_label(mut target, "workspaceId", req.workspace_id)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "grafana.DescribeWorkspace", method: "grafana/DescribeWorkspace", system: "aws-api", attributes: [("url.template", .Str("/workspaces/{workspaceId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("workspaceId", distilled.to_value(req.workspace_id))], [], ["description", "name", "organizationRoleName", "organizationalUnits", "workspaceRoleArn"], []) }
     match move distilled.execute(op, to, call, { f => describe_workspace_match(f) }, { res, mode => distilled.json_body<DescribeWorkspaceResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -546,6 +556,7 @@ pub fn describe_workspace_authentication(req: DescribeWorkspaceAuthenticationReq
     target.push("/authentication")
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "grafana.DescribeWorkspaceAuthentication", method: "grafana/DescribeWorkspaceAuthentication", system: "aws-api", attributes: [("url.template", .Str("/workspaces/{workspaceId}/authentication"))] })
+    if distilled.Telemetry.verbose() { op.tell([("workspaceId", distilled.to_value(req.workspace_id))], [], ["admin", "editor"], []) }
     match move distilled.execute(op, to, call, { f => describe_workspace_authentication_match(f) }, { res, mode => distilled.json_body<DescribeWorkspaceAuthenticationResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -583,6 +594,7 @@ pub fn describe_workspace_configuration(req: DescribeWorkspaceConfigurationReque
     target.push("/configuration")
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "grafana.DescribeWorkspaceConfiguration", method: "grafana/DescribeWorkspaceConfiguration", system: "aws-api", attributes: [("url.template", .Str("/workspaces/{workspaceId}/configuration"))] })
+    if distilled.Telemetry.verbose() { op.tell([("workspaceId", distilled.to_value(req.workspace_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_workspace_configuration_match(f) }, { res, mode => distilled.json_body<DescribeWorkspaceConfigurationResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -621,6 +633,7 @@ pub fn disassociate_license(req: DisassociateLicenseRequest) -> DisassociateLice
     distilled.push_label(mut target, "licenseType", req.license_type)?
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "grafana.DisassociateLicense", method: "grafana/DisassociateLicense", system: "aws-api", attributes: [("url.template", .Str("/workspaces/{workspaceId}/licenses/{licenseType}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("workspaceId", distilled.to_value(req.workspace_id)), ("licenseType", distilled.to_value(req.license_type))], [], ["description", "name", "organizationRoleName", "organizationalUnits", "workspaceRoleArn"], []) }
     match move distilled.execute(op, to, call, { f => disassociate_license_match(f) }, { res, mode => distilled.json_body<DisassociateLicenseResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -679,6 +692,7 @@ pub fn list_permissions(req: ListPermissionsRequest) -> ListPermissionsResponse
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "grafana.ListPermissions", method: "grafana/ListPermissions", system: "aws-api", attributes: [("url.template", .Str("/workspaces/{workspaceId}/permissions"))] })
+    if distilled.Telemetry.verbose() { op.tell([("maxResults", distilled.told(req.max_results)), ("nextToken", distilled.told(req.next_token)), ("userType", distilled.told(req.user_type)), ("userId", distilled.told(req.user_id)), ("groupId", distilled.told(req.group_id)), ("workspaceId", distilled.to_value(req.workspace_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_permissions_match(f) }, { res, mode => distilled.json_body<ListPermissionsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -752,6 +766,7 @@ pub fn list_tags_for_resource(req: ListTagsForResourceRequest) -> ListTagsForRes
     distilled.push_label(mut target, "resourceArn", req.resource_arn)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "grafana.ListTagsForResource", method: "grafana/ListTagsForResource", system: "aws-api", attributes: [("url.template", .Str("/tags/{resourceArn}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("resourceArn", distilled.to_value(req.resource_arn))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_tags_for_resource_match(f) }, { res, mode => distilled.json_body<ListTagsForResourceResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -799,6 +814,7 @@ pub fn list_versions(req: ListVersionsRequest) -> ListVersionsResponse
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "grafana.ListVersions", method: "grafana/ListVersions", system: "aws-api", attributes: [("url.template", .Str("/versions"))] })
+    if distilled.Telemetry.verbose() { op.tell([("maxResults", distilled.told(req.max_results)), ("nextToken", distilled.told(req.next_token)), ("workspace-id", distilled.told(req.workspace_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_versions_match(f) }, { res, mode => distilled.json_body<ListVersionsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -873,6 +889,7 @@ pub fn list_workspaces(req: ListWorkspacesRequest) -> ListWorkspacesResponse
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "grafana.ListWorkspaces", method: "grafana/ListWorkspaces", system: "aws-api", attributes: [("url.template", .Str("/workspaces"))] })
+    if distilled.Telemetry.verbose() { op.tell([("maxResults", distilled.told(req.max_results)), ("nextToken", distilled.told(req.next_token))], [], ["description", "name"], []) }
     match move distilled.execute(op, to, call, { f => list_workspaces_match(f) }, { res, mode => distilled.json_body<ListWorkspacesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -952,6 +969,7 @@ pub fn list_workspace_service_accounts(req: ListWorkspaceServiceAccountsRequest)
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "grafana.ListWorkspaceServiceAccounts", method: "grafana/ListWorkspaceServiceAccounts", system: "aws-api", attributes: [("url.template", .Str("/workspaces/{workspaceId}/serviceaccounts"))] })
+    if distilled.Telemetry.verbose() { op.tell([("maxResults", distilled.told(req.max_results)), ("nextToken", distilled.told(req.next_token)), ("workspaceId", distilled.to_value(req.workspace_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_workspace_service_accounts_match(f) }, { res, mode => distilled.json_body<ListWorkspaceServiceAccountsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1038,6 +1056,7 @@ pub fn list_workspace_service_account_tokens(req: ListWorkspaceServiceAccountTok
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "grafana.ListWorkspaceServiceAccountTokens", method: "grafana/ListWorkspaceServiceAccountTokens", system: "aws-api", attributes: [("url.template", .Str("/workspaces/{workspaceId}/serviceaccounts/{serviceAccountId}/tokens"))] })
+    if distilled.Telemetry.verbose() { op.tell([("maxResults", distilled.told(req.max_results)), ("nextToken", distilled.told(req.next_token)), ("serviceAccountId", distilled.to_value(req.service_account_id)), ("workspaceId", distilled.to_value(req.workspace_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_workspace_service_account_tokens_match(f) }, { res, mode => distilled.json_body<ListWorkspaceServiceAccountTokensResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1120,6 +1139,7 @@ pub fn tag_resource(req: TagResourceRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "grafana.TagResource", method: "grafana/TagResource", system: "aws-api", attributes: [("url.template", .Str("/tags/{resourceArn}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("resourceArn", distilled.to_value(req.resource_arn))], [], [], []) }
     match move distilled.execute(op, to, call, { f => tag_resource_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1159,6 +1179,7 @@ pub fn untag_resource(req: UntagResourceRequest) -> ()
     for item in req.tag_keys { distilled.push_query(mut target, "tagKeys", item) }
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "grafana.UntagResource", method: "grafana/UntagResource", system: "aws-api", attributes: [("url.template", .Str("/tags/{resourceArn}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("resourceArn", distilled.to_value(req.resource_arn)), ("tagKeys", distilled.to_value(req.tag_keys))], [], [], []) }
     match move distilled.execute(op, to, call, { f => untag_resource_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1204,6 +1225,7 @@ pub fn update_permissions(req: UpdatePermissionsRequest) -> UpdatePermissionsRes
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "grafana.UpdatePermissions", method: "grafana/UpdatePermissions", system: "aws-api", attributes: [("url.template", .Str("/workspaces/{workspaceId}/permissions"))] })
+    if distilled.Telemetry.verbose() { op.tell([("workspaceId", distilled.to_value(req.workspace_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_permissions_match(f) }, { res, mode => distilled.json_body<UpdatePermissionsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1270,6 +1292,7 @@ pub fn update_workspace(req: UpdateWorkspaceRequest) -> UpdateWorkspaceResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "grafana.UpdateWorkspace", method: "grafana/UpdateWorkspace", system: "aws-api", attributes: [("url.template", .Str("/workspaces/{workspaceId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("workspaceId", distilled.to_value(req.workspace_id))], ["organizationRoleName", "workspaceDescription", "workspaceName", "workspaceOrganizationalUnits", "workspaceRoleArn"], ["description", "name", "organizationRoleName", "organizationalUnits", "workspaceRoleArn"], []) }
     match move distilled.execute(op, to, call, { f => update_workspace_match(f) }, { res, mode => distilled.json_body<UpdateWorkspaceResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1322,6 +1345,7 @@ pub fn update_workspace_authentication(req: UpdateWorkspaceAuthenticationRequest
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "grafana.UpdateWorkspaceAuthentication", method: "grafana/UpdateWorkspaceAuthentication", system: "aws-api", attributes: [("url.template", .Str("/workspaces/{workspaceId}/authentication"))] })
+    if distilled.Telemetry.verbose() { op.tell([("workspaceId", distilled.to_value(req.workspace_id))], ["admin", "editor"], ["admin", "editor"], []) }
     match move distilled.execute(op, to, call, { f => update_workspace_authentication_match(f) }, { res, mode => distilled.json_body<UpdateWorkspaceAuthenticationResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1370,6 +1394,7 @@ pub fn update_workspace_configuration(req: UpdateWorkspaceConfigurationRequest) 
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "grafana.UpdateWorkspaceConfiguration", method: "grafana/UpdateWorkspaceConfiguration", system: "aws-api", attributes: [("url.template", .Str("/workspaces/{workspaceId}/configuration"))] })
+    if distilled.Telemetry.verbose() { op.tell([("workspaceId", distilled.to_value(req.workspace_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_workspace_configuration_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

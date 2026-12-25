@@ -40,6 +40,7 @@ pub fn cancel_query(req: CancelQueryRequest) -> CancelQueryResponse
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "TimestreamQuery.CancelQuery", method: "TimestreamQuery/CancelQuery", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => cancel_query_match(f) }, { res, mode => distilled.json_body<CancelQueryResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -95,6 +96,7 @@ pub fn create_scheduled_query(req: CreateScheduledQueryRequest) -> CreateSchedul
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "TimestreamQuery.CreateScheduledQuery", method: "TimestreamQuery/CreateScheduledQuery", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], ["ClientToken", "QueryString"], [], []) }
     match move distilled.execute(op, to, call, { f => create_scheduled_query_match(f) }, { res, mode => distilled.json_body<CreateScheduledQueryResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -138,6 +140,7 @@ pub fn delete_scheduled_query(req: DeleteScheduledQueryRequest) -> ()
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "TimestreamQuery.DeleteScheduledQuery", method: "TimestreamQuery/DeleteScheduledQuery", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_scheduled_query_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -175,6 +178,7 @@ pub fn describe_account_settings(req: DescribeAccountSettingsRequest) -> Describ
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "TimestreamQuery.DescribeAccountSettings", method: "TimestreamQuery/DescribeAccountSettings", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_account_settings_match(f) }, { res, mode => distilled.json_body<DescribeAccountSettingsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -218,6 +222,7 @@ pub fn describe_endpoints(req: DescribeEndpointsRequest) -> DescribeEndpointsRes
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "TimestreamQuery.DescribeEndpoints", method: "TimestreamQuery/DescribeEndpoints", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_endpoints_match(f) }, { res, mode => distilled.json_body<DescribeEndpointsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -258,6 +263,7 @@ pub fn describe_scheduled_query(req: DescribeScheduledQueryRequest) -> DescribeS
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "TimestreamQuery.DescribeScheduledQuery", method: "TimestreamQuery/DescribeScheduledQuery", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], ["QueryString"], []) }
     match move distilled.execute(op, to, call, { f => describe_scheduled_query_match(f) }, { res, mode => distilled.json_body<DescribeScheduledQueryResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -308,6 +314,7 @@ pub fn execute_scheduled_query(req: ExecuteScheduledQueryRequest) -> ()
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "TimestreamQuery.ExecuteScheduledQuery", method: "TimestreamQuery/ExecuteScheduledQuery", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], ["ClientToken"], [], []) }
     match move distilled.execute(op, to, call, { f => execute_scheduled_query_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -351,6 +358,7 @@ pub fn list_scheduled_queries(req: ListScheduledQueriesRequest) -> ListScheduled
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "TimestreamQuery.ListScheduledQueries", method: "TimestreamQuery/ListScheduledQueries", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_scheduled_queries_match(f) }, { res, mode => distilled.json_body<ListScheduledQueriesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -425,6 +433,7 @@ pub fn list_tags_for_resource(req: ListTagsForResourceRequest) -> ListTagsForRes
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "TimestreamQuery.ListTagsForResource", method: "TimestreamQuery/ListTagsForResource", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_tags_for_resource_match(f) }, { res, mode => distilled.json_body<ListTagsForResourceResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -501,6 +510,7 @@ pub fn prepare_query(req: PrepareQueryRequest) -> PrepareQueryResponse
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "TimestreamQuery.PrepareQuery", method: "TimestreamQuery/PrepareQuery", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], ["QueryString"], ["QueryString"], []) }
     match move distilled.execute(op, to, call, { f => prepare_query_match(f) }, { res, mode => distilled.json_body<PrepareQueryResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -569,6 +579,7 @@ pub fn query(req: QueryRequest) -> QueryResponse
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "TimestreamQuery.Query", method: "TimestreamQuery/Query", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], ["ClientToken", "QueryString"], [], []) }
     match move distilled.execute(op, to, call, { f => query_match(f) }, { res, mode => distilled.json_body<QueryResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -648,6 +659,7 @@ pub fn tag_resource(req: TagResourceRequest) -> ()
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "TimestreamQuery.TagResource", method: "TimestreamQuery/TagResource", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => tag_resource_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -687,6 +699,7 @@ pub fn untag_resource(req: UntagResourceRequest) -> ()
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "TimestreamQuery.UntagResource", method: "TimestreamQuery/UntagResource", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => untag_resource_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -732,6 +745,7 @@ pub fn update_account_settings(req: UpdateAccountSettingsRequest) -> UpdateAccou
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "TimestreamQuery.UpdateAccountSettings", method: "TimestreamQuery/UpdateAccountSettings", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_account_settings_match(f) }, { res, mode => distilled.json_body<UpdateAccountSettingsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -774,6 +788,7 @@ pub fn update_scheduled_query(req: UpdateScheduledQueryRequest) -> ()
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "TimestreamQuery.UpdateScheduledQuery", method: "TimestreamQuery/UpdateScheduledQuery", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_scheduled_query_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

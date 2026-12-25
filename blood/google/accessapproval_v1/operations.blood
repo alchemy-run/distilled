@@ -36,6 +36,7 @@ pub fn approve_folders_approval_requests(req: ApproveFoldersApprovalRequestsRequ
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Accessapproval.ApproveFoldersApprovalRequests", method: "accessapproval/ApproveFoldersApprovalRequests", system: "gcp-api", attributes: [("gcp.client.service", .Str("accessapproval")), ("url.template", .Str("v1/{+name}:approve")), ("gcp.name", .Str(req.name.clone()))], retry: distilled.RetryOverride { max_attempts: .Some(1) } })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => approve_folders_approval_requests_match(f) }, { res, mode => distilled.json_body<ApprovalRequest>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -77,6 +78,7 @@ pub fn approve_organizations_approval_requests(req: ApproveOrganizationsApproval
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Accessapproval.ApproveOrganizationsApprovalRequests", method: "accessapproval/ApproveOrganizationsApprovalRequests", system: "gcp-api", attributes: [("gcp.client.service", .Str("accessapproval")), ("url.template", .Str("v1/{+name}:approve")), ("gcp.name", .Str(req.name.clone()))], retry: distilled.RetryOverride { max_attempts: .Some(1) } })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => approve_organizations_approval_requests_match(f) }, { res, mode => distilled.json_body<ApprovalRequest>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -118,6 +120,7 @@ pub fn approve_projects_approval_requests(req: ApproveProjectsApprovalRequestsRe
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Accessapproval.ApproveProjectsApprovalRequests", method: "accessapproval/ApproveProjectsApprovalRequests", system: "gcp-api", attributes: [("gcp.client.service", .Str("accessapproval")), ("url.template", .Str("v1/{+name}:approve")), ("gcp.name", .Str(req.name.clone()))], retry: distilled.RetryOverride { max_attempts: .Some(1) } })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => approve_projects_approval_requests_match(f) }, { res, mode => distilled.json_body<ApprovalRequest>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -153,6 +156,7 @@ pub fn delete_access_approval_settings_folders(req: DeleteAccessApprovalSettings
     }
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Accessapproval.DeleteAccessApprovalSettingsFolders", method: "accessapproval/DeleteAccessApprovalSettingsFolders", system: "gcp-api", attributes: [("gcp.client.service", .Str("accessapproval")), ("url.template", .Str("v1/{+name}")), ("gcp.name", .Str(req.name.clone()))], retry: distilled.RetryOverride { max_attempts: .Some(1) } })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_access_approval_settings_folders_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -188,6 +192,7 @@ pub fn delete_access_approval_settings_organizations(req: DeleteAccessApprovalSe
     }
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Accessapproval.DeleteAccessApprovalSettingsOrganizations", method: "accessapproval/DeleteAccessApprovalSettingsOrganizations", system: "gcp-api", attributes: [("gcp.client.service", .Str("accessapproval")), ("url.template", .Str("v1/{+name}")), ("gcp.name", .Str(req.name.clone()))], retry: distilled.RetryOverride { max_attempts: .Some(1) } })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_access_approval_settings_organizations_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -223,6 +228,7 @@ pub fn delete_access_approval_settings_projects(req: DeleteAccessApprovalSetting
     }
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Accessapproval.DeleteAccessApprovalSettingsProjects", method: "accessapproval/DeleteAccessApprovalSettingsProjects", system: "gcp-api", attributes: [("gcp.client.service", .Str("accessapproval")), ("url.template", .Str("v1/{+name}")), ("gcp.name", .Str(req.name.clone()))], retry: distilled.RetryOverride { max_attempts: .Some(1) } })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_access_approval_settings_projects_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -264,6 +270,7 @@ pub fn dismiss_folders_approval_requests(req: DismissFoldersApprovalRequestsRequ
     let content = if data.len() == 0 { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Accessapproval.DismissFoldersApprovalRequests", method: "accessapproval/DismissFoldersApprovalRequests", system: "gcp-api", attributes: [("gcp.client.service", .Str("accessapproval")), ("url.template", .Str("v1/{+name}:dismiss")), ("gcp.name", .Str(req.name.clone()))], retry: distilled.RetryOverride { max_attempts: .Some(1) } })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => dismiss_folders_approval_requests_match(f) }, { res, mode => distilled.json_body<ApprovalRequest>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -305,6 +312,7 @@ pub fn dismiss_organizations_approval_requests(req: DismissOrganizationsApproval
     let content = if data.len() == 0 { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Accessapproval.DismissOrganizationsApprovalRequests", method: "accessapproval/DismissOrganizationsApprovalRequests", system: "gcp-api", attributes: [("gcp.client.service", .Str("accessapproval")), ("url.template", .Str("v1/{+name}:dismiss")), ("gcp.name", .Str(req.name.clone()))], retry: distilled.RetryOverride { max_attempts: .Some(1) } })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => dismiss_organizations_approval_requests_match(f) }, { res, mode => distilled.json_body<ApprovalRequest>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -346,6 +354,7 @@ pub fn dismiss_projects_approval_requests(req: DismissProjectsApprovalRequestsRe
     let content = if data.len() == 0 { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Accessapproval.DismissProjectsApprovalRequests", method: "accessapproval/DismissProjectsApprovalRequests", system: "gcp-api", attributes: [("gcp.client.service", .Str("accessapproval")), ("url.template", .Str("v1/{+name}:dismiss")), ("gcp.name", .Str(req.name.clone()))], retry: distilled.RetryOverride { max_attempts: .Some(1) } })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => dismiss_projects_approval_requests_match(f) }, { res, mode => distilled.json_body<ApprovalRequest>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -376,6 +385,7 @@ pub fn get_access_approval_settings_folders(req: GetAccessApprovalSettingsFolder
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Accessapproval.GetAccessApprovalSettingsFolders", method: "accessapproval/GetAccessApprovalSettingsFolders", system: "gcp-api", attributes: [("gcp.client.service", .Str("accessapproval")), ("url.template", .Str("v1/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_access_approval_settings_folders_match(f) }, { res, mode => distilled.json_body<AccessApprovalSettings>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -404,6 +414,7 @@ pub fn get_access_approval_settings_organizations(req: GetAccessApprovalSettings
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Accessapproval.GetAccessApprovalSettingsOrganizations", method: "accessapproval/GetAccessApprovalSettingsOrganizations", system: "gcp-api", attributes: [("gcp.client.service", .Str("accessapproval")), ("url.template", .Str("v1/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_access_approval_settings_organizations_match(f) }, { res, mode => distilled.json_body<AccessApprovalSettings>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -432,6 +443,7 @@ pub fn get_access_approval_settings_projects(req: GetAccessApprovalSettingsProje
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Accessapproval.GetAccessApprovalSettingsProjects", method: "accessapproval/GetAccessApprovalSettingsProjects", system: "gcp-api", attributes: [("gcp.client.service", .Str("accessapproval")), ("url.template", .Str("v1/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_access_approval_settings_projects_match(f) }, { res, mode => distilled.json_body<AccessApprovalSettings>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -460,6 +472,7 @@ pub fn get_folders_approval_requests(req: GetFoldersApprovalRequestsRequest) -> 
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Accessapproval.GetFoldersApprovalRequests", method: "accessapproval/GetFoldersApprovalRequests", system: "gcp-api", attributes: [("gcp.client.service", .Str("accessapproval")), ("url.template", .Str("v1/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_folders_approval_requests_match(f) }, { res, mode => distilled.json_body<ApprovalRequest>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -488,6 +501,7 @@ pub fn get_organizations_approval_requests(req: GetOrganizationsApprovalRequests
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Accessapproval.GetOrganizationsApprovalRequests", method: "accessapproval/GetOrganizationsApprovalRequests", system: "gcp-api", attributes: [("gcp.client.service", .Str("accessapproval")), ("url.template", .Str("v1/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_organizations_approval_requests_match(f) }, { res, mode => distilled.json_body<ApprovalRequest>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -516,6 +530,7 @@ pub fn get_projects_approval_requests(req: GetProjectsApprovalRequestsRequest) -
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Accessapproval.GetProjectsApprovalRequests", method: "accessapproval/GetProjectsApprovalRequests", system: "gcp-api", attributes: [("gcp.client.service", .Str("accessapproval")), ("url.template", .Str("v1/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_projects_approval_requests_match(f) }, { res, mode => distilled.json_body<ApprovalRequest>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -545,6 +560,7 @@ pub fn get_service_account_folders(req: GetServiceAccountFoldersRequest) -> Acce
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Accessapproval.GetServiceAccountFolders", method: "accessapproval/GetServiceAccountFolders", system: "gcp-api", attributes: [("gcp.client.service", .Str("accessapproval")), ("url.template", .Str("v1/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_service_account_folders_match(f) }, { res, mode => distilled.json_body<AccessApprovalServiceAccount>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -574,6 +590,7 @@ pub fn get_service_account_organizations(req: GetServiceAccountOrganizationsRequ
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Accessapproval.GetServiceAccountOrganizations", method: "accessapproval/GetServiceAccountOrganizations", system: "gcp-api", attributes: [("gcp.client.service", .Str("accessapproval")), ("url.template", .Str("v1/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_service_account_organizations_match(f) }, { res, mode => distilled.json_body<AccessApprovalServiceAccount>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -603,6 +620,7 @@ pub fn get_service_account_projects(req: GetServiceAccountProjectsRequest) -> Ac
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Accessapproval.GetServiceAccountProjects", method: "accessapproval/GetServiceAccountProjects", system: "gcp-api", attributes: [("gcp.client.service", .Str("accessapproval")), ("url.template", .Str("v1/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_service_account_projects_match(f) }, { res, mode => distilled.json_body<AccessApprovalServiceAccount>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -642,6 +660,7 @@ pub fn invalidate_folders_approval_requests(req: InvalidateFoldersApprovalReques
     let content = if data.len() == 0 { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Accessapproval.InvalidateFoldersApprovalRequests", method: "accessapproval/InvalidateFoldersApprovalRequests", system: "gcp-api", attributes: [("gcp.client.service", .Str("accessapproval")), ("url.template", .Str("v1/{+name}:invalidate")), ("gcp.name", .Str(req.name.clone()))], retry: distilled.RetryOverride { max_attempts: .Some(1) } })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => invalidate_folders_approval_requests_match(f) }, { res, mode => distilled.json_body<ApprovalRequest>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -683,6 +702,7 @@ pub fn invalidate_organizations_approval_requests(req: InvalidateOrganizationsAp
     let content = if data.len() == 0 { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Accessapproval.InvalidateOrganizationsApprovalRequests", method: "accessapproval/InvalidateOrganizationsApprovalRequests", system: "gcp-api", attributes: [("gcp.client.service", .Str("accessapproval")), ("url.template", .Str("v1/{+name}:invalidate")), ("gcp.name", .Str(req.name.clone()))], retry: distilled.RetryOverride { max_attempts: .Some(1) } })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => invalidate_organizations_approval_requests_match(f) }, { res, mode => distilled.json_body<ApprovalRequest>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -724,6 +744,7 @@ pub fn invalidate_projects_approval_requests(req: InvalidateProjectsApprovalRequ
     let content = if data.len() == 0 { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Accessapproval.InvalidateProjectsApprovalRequests", method: "accessapproval/InvalidateProjectsApprovalRequests", system: "gcp-api", attributes: [("gcp.client.service", .Str("accessapproval")), ("url.template", .Str("v1/{+name}:invalidate")), ("gcp.name", .Str(req.name.clone()))], retry: distilled.RetryOverride { max_attempts: .Some(1) } })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => invalidate_projects_approval_requests_match(f) }, { res, mode => distilled.json_body<ApprovalRequest>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -765,6 +786,7 @@ pub fn list_folders_approval_requests(req: ListFoldersApprovalRequestsRequest) -
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Accessapproval.ListFoldersApprovalRequests", method: "accessapproval/ListFoldersApprovalRequests", system: "gcp-api", attributes: [("gcp.client.service", .Str("accessapproval")), ("url.template", .Str("v1/{+parent}/approvalRequests")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("filter", distilled.told(req.filter)), ("pageToken", distilled.told(req.page_token)), ("parent", distilled.to_value(req.parent)), ("pageSize", distilled.told(req.page_size))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_folders_approval_requests_match(f) }, { res, mode => distilled.json_body<ListApprovalRequestsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -820,6 +842,7 @@ pub fn list_organizations_approval_requests(req: ListOrganizationsApprovalReques
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Accessapproval.ListOrganizationsApprovalRequests", method: "accessapproval/ListOrganizationsApprovalRequests", system: "gcp-api", attributes: [("gcp.client.service", .Str("accessapproval")), ("url.template", .Str("v1/{+parent}/approvalRequests")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("pageSize", distilled.told(req.page_size)), ("pageToken", distilled.told(req.page_token)), ("parent", distilled.to_value(req.parent)), ("filter", distilled.told(req.filter))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_organizations_approval_requests_match(f) }, { res, mode => distilled.json_body<ListApprovalRequestsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -875,6 +898,7 @@ pub fn list_projects_approval_requests(req: ListProjectsApprovalRequestsRequest)
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Accessapproval.ListProjectsApprovalRequests", method: "accessapproval/ListProjectsApprovalRequests", system: "gcp-api", attributes: [("gcp.client.service", .Str("accessapproval")), ("url.template", .Str("v1/{+parent}/approvalRequests")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("pageSize", distilled.told(req.page_size)), ("filter", distilled.told(req.filter)), ("pageToken", distilled.told(req.page_token)), ("parent", distilled.to_value(req.parent))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_projects_approval_requests_match(f) }, { res, mode => distilled.json_body<ListApprovalRequestsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -946,6 +970,7 @@ pub fn update_access_approval_settings_folders(req: UpdateAccessApprovalSettings
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Accessapproval.UpdateAccessApprovalSettingsFolders", method: "accessapproval/UpdateAccessApprovalSettingsFolders", system: "gcp-api", attributes: [("gcp.client.service", .Str("accessapproval")), ("url.template", .Str("v1/{+name}")), ("gcp.name", .Str(req.name.clone()))], retry: distilled.RetryOverride { max_attempts: .Some(1) } })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("updateMask", distilled.told(req.update_mask)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_access_approval_settings_folders_match(f) }, { res, mode => distilled.json_body<AccessApprovalSettings>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1003,6 +1028,7 @@ pub fn update_access_approval_settings_organizations(req: UpdateAccessApprovalSe
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Accessapproval.UpdateAccessApprovalSettingsOrganizations", method: "accessapproval/UpdateAccessApprovalSettingsOrganizations", system: "gcp-api", attributes: [("gcp.client.service", .Str("accessapproval")), ("url.template", .Str("v1/{+name}")), ("gcp.name", .Str(req.name.clone()))], retry: distilled.RetryOverride { max_attempts: .Some(1) } })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("updateMask", distilled.told(req.update_mask)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_access_approval_settings_organizations_match(f) }, { res, mode => distilled.json_body<AccessApprovalSettings>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1060,6 +1086,7 @@ pub fn update_access_approval_settings_projects(req: UpdateAccessApprovalSetting
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Accessapproval.UpdateAccessApprovalSettingsProjects", method: "accessapproval/UpdateAccessApprovalSettingsProjects", system: "gcp-api", attributes: [("gcp.client.service", .Str("accessapproval")), ("url.template", .Str("v1/{+name}")), ("gcp.name", .Str(req.name.clone()))], retry: distilled.RetryOverride { max_attempts: .Some(1) } })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("updateMask", distilled.told(req.update_mask)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_access_approval_settings_projects_match(f) }, { res, mode => distilled.json_body<AccessApprovalSettings>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

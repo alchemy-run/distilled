@@ -22,6 +22,7 @@ pub fn get_online_distribution_sms_configuration(req: GetOnlineDistributionSmsCo
     target.push("/online_distribution_sms")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Ticketco.GetOnlineDistributionSmsConfiguration", method: "ConfigurationsV1/GetOnlineDistributionSmsConfiguration", system: "ticketco-api", attributes: [("url.template", .Str("/configurations/v1/{account_uuid}/online_distribution_sms")), ("ticketco.account_uuid", .Str(req.account_uuid.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_uuid", distilled.to_value(req.account_uuid))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_online_distribution_sms_configuration_match(f) }, { res, mode => distilled.json_body<OnlineDistributionSmsSetup>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -53,6 +54,7 @@ pub fn get_organizer(req: GetOrganizerRequest) -> Organizer
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Ticketco.GetOrganizer", method: "ConfigurationsV1/GetOrganizer", system: "ticketco-api", attributes: [("url.template", .Str("/configurations/v1/{account_uuid}")), ("ticketco.account_uuid", .Str(req.account_uuid.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_uuid", distilled.to_value(req.account_uuid)), ("include", distilled.told(req.include)), ("fields", distilled.told(req.fields))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_organizer_match(f) }, { res, mode => distilled.json_body<Organizer>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -85,6 +87,7 @@ pub fn update_online_distribution_sms_configuration(req: UpdateOnlineDistributio
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Ticketco.UpdateOnlineDistributionSmsConfiguration", method: "ConfigurationsV1/UpdateOnlineDistributionSmsConfiguration", system: "ticketco-api", attributes: [("url.template", .Str("/configurations/v1/{account_uuid}/online_distribution_sms")), ("ticketco.account_uuid", .Str(req.account_uuid.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_uuid", distilled.to_value(req.account_uuid))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_online_distribution_sms_configuration_match(f) }, { res, mode => distilled.json_body<OnlineDistributionSmsSetup>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

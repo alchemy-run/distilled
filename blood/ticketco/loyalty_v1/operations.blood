@@ -32,6 +32,7 @@ pub fn adjust_points(req: AdjustPointsRequest) -> LoyaltyJournal
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Ticketco.AdjustPoints", method: "LoyaltyV1/AdjustPoints", system: "ticketco-api", attributes: [("url.template", .Str("/loyalty/v1/{account_id}/{profile_id}/manual-adjustments")), ("ticketco.account_id", .Str(req.account_id.clone())), ("ticketco.profile_id", .Str(req.profile_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("profile_id", distilled.to_value(req.profile_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => adjust_points_match(f) }, { res, mode => distilled.json_body<LoyaltyJournal>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -65,6 +66,7 @@ pub fn create_configuration(req: CreateConfigurationRequest) -> LoyaltyConfigura
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Ticketco.CreateConfiguration", method: "LoyaltyV1/CreateConfiguration", system: "ticketco-api", attributes: [("url.template", .Str("/loyalty/v1/{account_id}/configurations")), ("ticketco.account_id", .Str(req.account_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_configuration_match(f) }, { res, mode => distilled.json_body<LoyaltyConfiguration>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -92,6 +94,7 @@ pub fn delete_configuration(req: DeleteConfigurationRequest) -> ()
     distilled.push_label(mut target, "configuration_id", req.configuration_id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Ticketco.DeleteConfiguration", method: "LoyaltyV1/DeleteConfiguration", system: "ticketco-api", attributes: [("url.template", .Str("/loyalty/v1/{account_id}/configurations/{configuration_id}")), ("ticketco.account_id", .Str(req.account_id.clone())), ("ticketco.configuration_id", .Str(req.configuration_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("configuration_id", distilled.to_value(req.configuration_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_configuration_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -119,6 +122,7 @@ pub fn get_configuration(req: GetConfigurationRequest) -> LoyaltyConfiguration
     distilled.push_label(mut target, "configuration_id", req.configuration_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Ticketco.GetConfiguration", method: "LoyaltyV1/GetConfiguration", system: "ticketco-api", attributes: [("url.template", .Str("/loyalty/v1/{account_id}/configurations/{configuration_id}")), ("ticketco.account_id", .Str(req.account_id.clone())), ("ticketco.configuration_id", .Str(req.configuration_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("configuration_id", distilled.to_value(req.configuration_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_configuration_match(f) }, { res, mode => distilled.json_body<LoyaltyConfiguration>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -153,6 +157,7 @@ pub fn list_configurations(req: ListConfigurationsRequest) -> LoyaltyConfigurati
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Ticketco.ListConfigurations", method: "LoyaltyV1/ListConfigurations", system: "ticketco-api", attributes: [("url.template", .Str("/loyalty/v1/{account_id}/configurations")), ("ticketco.account_id", .Str(req.account_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("page", distilled.told(req.page)), ("per_page", distilled.told(req.per_page)), ("expiration_type", distilled.told(req.expiration_type))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_configurations_match(f) }, { res, mode => distilled.json_body<LoyaltyConfigurations>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -185,6 +190,7 @@ pub fn update_configuration(req: UpdateConfigurationRequest) -> LoyaltyConfigura
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Ticketco.UpdateConfiguration", method: "LoyaltyV1/UpdateConfiguration", system: "ticketco-api", attributes: [("url.template", .Str("/loyalty/v1/{account_id}/configurations/{configuration_id}")), ("ticketco.account_id", .Str(req.account_id.clone())), ("ticketco.configuration_id", .Str(req.configuration_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("configuration_id", distilled.to_value(req.configuration_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_configuration_match(f) }, { res, mode => distilled.json_body<LoyaltyConfiguration>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

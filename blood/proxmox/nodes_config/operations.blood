@@ -20,6 +20,7 @@ pub fn get_nodes_by_node_config(req: GetNodesByNodeConfigRequest) -> GetNodesByN
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Proxmox.GetNodesByNodeConfig", method: "NodesConfig/GetNodesByNodeConfig", system: "proxmox-api", attributes: [("url.template", .Str("/nodes/{node}/config")), ("proxmox.node", .Str(req.node.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("node", distilled.to_value(req.node)), ("property", distilled.told(req.property))], [], [], []) }
     match move distilled.execute(op, to, call, { f => proxmox.api_match(f) }, { res, mode => distilled.json_body<GetNodesByNodeConfigResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail proxmox.api_error(found.id, failure)
@@ -52,6 +53,7 @@ pub fn put_nodes_by_node_config(req: PutNodesByNodeConfigRequest) -> std.json.Va
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Proxmox.PutNodesByNodeConfig", method: "NodesConfig/PutNodesByNodeConfig", system: "proxmox-api", attributes: [("url.template", .Str("/nodes/{node}/config")), ("proxmox.node", .Str(req.node.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("node", distilled.to_value(req.node))], [], [], []) }
     match move distilled.execute(op, to, call, { f => proxmox.api_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail proxmox.api_error(found.id, failure)

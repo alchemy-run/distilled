@@ -30,6 +30,7 @@ pub fn get_balance(req: GetBalanceRequest) -> BalancesResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "PayPal.GetBalance", method: "ReportingTransactionsV1/GetBalance", system: "paypal-api", attributes: [("url.template", .Str("/v1/reporting/balances"))] })
+    if distilled.Telemetry.verbose() { op.tell([("as_of_time", distilled.told(req.as_of_time)), ("currency_code", distilled.told(req.currency_code))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_balance_match(f) }, { res, mode => distilled.json_body<BalancesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -91,6 +92,7 @@ pub fn search_get(req: SearchGetRequest) -> SearchResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "PayPal.SearchGet", method: "ReportingTransactionsV1/SearchGet", system: "paypal-api", attributes: [("url.template", .Str("/v1/reporting/transactions"))] })
+    if distilled.Telemetry.verbose() { op.tell([("transaction_id", distilled.told(req.transaction_id)), ("transaction_type", distilled.told(req.transaction_type)), ("transaction_status", distilled.told(req.transaction_status)), ("transaction_amount", distilled.told(req.transaction_amount)), ("transaction_currency", distilled.told(req.transaction_currency)), ("start_date", distilled.to_value(req.start_date)), ("end_date", distilled.to_value(req.end_date)), ("payment_instrument_type", distilled.told(req.payment_instrument_type)), ("store_id", distilled.told(req.store_id)), ("terminal_id", distilled.told(req.terminal_id)), ("fields", distilled.told(req.fields)), ("balance_affecting_records_only", distilled.told(req.balance_affecting_records_only)), ("page_size", distilled.told(req.page_size)), ("page", distilled.told(req.page))], [], [], []) }
     match move distilled.execute(op, to, call, { f => paypal.api_match(f) }, { res, mode => distilled.json_body<SearchResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail paypal.api_error(found.id, failure)

@@ -17,6 +17,7 @@ pub fn get_last(req: GetLastRequest) -> GetLastResponse
     target.push(":lastScanResult")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "YandexCloud.GetLast", method: "ScannerService/GetLast", system: "yandex-cloud-api", attributes: [("url.template", .Str("/container-registry/v1/images/{imageId}:lastScanResult")), ("yandex_cloud.image_id", .Str(req.image_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("imageId", distilled.to_value(req.image_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<GetLastResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)
@@ -33,6 +34,7 @@ pub fn get_scan_result(req: GetScanResultRequest) -> GetScanResultResponse
     distilled.push_label(mut target, "scanResultId", req.scan_result_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "YandexCloud.GetScanResult", method: "ScannerService/GetScanResult", system: "yandex-cloud-api", attributes: [("url.template", .Str("/container-registry/v1/scans/{scanResultId}")), ("yandex_cloud.scan_result_id", .Str(req.scan_result_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("scanResultId", distilled.to_value(req.scan_result_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<GetScanResultResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)
@@ -65,6 +67,7 @@ pub fn list_scan_results(req: ListScanResultsRequest) -> ListScanResultsResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "YandexCloud.ListScanResults", method: "ScannerService/ListScanResults", system: "yandex-cloud-api", attributes: [("url.template", .Str("/container-registry/v1/scans"))] })
+    if distilled.Telemetry.verbose() { op.tell([("imageId", distilled.told(req.image_id)), ("repositoryId", distilled.told(req.repository_id)), ("pageSize", distilled.told(req.page_size)), ("pageToken", distilled.told(req.page_token)), ("filter", distilled.told(req.filter)), ("orderBy", distilled.told(req.order_by))], [], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<ListScanResultsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)
@@ -127,6 +130,7 @@ pub fn list_vulnerabilities(req: ListVulnerabilitiesRequest) -> ListVulnerabilit
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "YandexCloud.ListVulnerabilities", method: "ScannerService/ListVulnerabilities", system: "yandex-cloud-api", attributes: [("url.template", .Str("/container-registry/v1/scans/{scanResultId}:listVulnerabilities")), ("yandex_cloud.scan_result_id", .Str(req.scan_result_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("scanResultId", distilled.to_value(req.scan_result_id)), ("pageSize", distilled.told(req.page_size)), ("pageToken", distilled.told(req.page_token)), ("filter", distilled.told(req.filter)), ("orderBy", distilled.told(req.order_by))], [], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<ListVulnerabilitiesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)
@@ -181,6 +185,7 @@ pub fn scan_scanner(req: ScanScannerRequest) -> ScanScannerResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "YandexCloud.ScanScanner", method: "ScannerService/ScanScanner", system: "yandex-cloud-api", attributes: [("url.template", .Str("/container-registry/v1/scans"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<ScanScannerResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)

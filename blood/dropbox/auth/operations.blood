@@ -37,6 +37,7 @@ pub fn oauth2_token(req: Oauth2TokenRequest) -> Oauth2TokenResponse
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "Dropbox.Oauth2Token", method: "Auth/Oauth2Token", system: "dropbox-api", attributes: [("url.template", .Str("/oauth2/token"))] })
+    if distilled.Telemetry.verbose() { op.tell([], ["client_secret", "code", "code_verifier", "refresh_token"], ["access_token", "id_token", "refresh_token"], []) }
     match move distilled.execute(op, to, call, { f => oauth2_token_match(f) }, { res, mode => distilled.json_body<Oauth2TokenResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -73,6 +74,7 @@ pub fn token_revoke(req: TokenRevokeRequest) -> ()
     }
     let call = distilled.Call { method: http.Method.Post, target, headers }
     let op = described(distilled.Operation { name: "Dropbox.TokenRevoke", method: "Auth/TokenRevoke", system: "dropbox-api", attributes: [("url.template", .Str("/2/auth/token/revoke"))] })
+    if distilled.Telemetry.verbose() { op.tell([("Dropbox-API-Select-User", distilled.told(req.dropbox_api_select_user)), ("Dropbox-API-Path-Root", distilled.told(req.dropbox_api_path_root))], [], [], []) }
     match move distilled.execute(op, to, call, { f => token_revoke_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

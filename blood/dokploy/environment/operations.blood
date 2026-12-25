@@ -28,6 +28,7 @@ pub fn create_environment(req: CreateEnvironmentRequest) -> std.json.Value
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Dokploy.CreateEnvironment", method: "Environment/CreateEnvironment", system: "dokploy-api", attributes: [("url.template", .Str("/environment.create"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_environment_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -57,6 +58,7 @@ pub fn delete_environment(req: DeleteEnvironmentRequest) -> std.json.Value
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Dokploy.DeleteEnvironment", method: "Environment/DeleteEnvironment", system: "dokploy-api", attributes: [("url.template", .Str("/environment.remove"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_environment_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -88,6 +90,7 @@ pub fn duplicate_environment(req: DuplicateEnvironmentRequest) -> std.json.Value
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Dokploy.DuplicateEnvironment", method: "Environment/DuplicateEnvironment", system: "dokploy-api", attributes: [("url.template", .Str("/environment.duplicate"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => duplicate_environment_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -113,6 +116,7 @@ pub fn get_environment(req: GetEnvironmentRequest) -> std.json.Value
     distilled.push_query(mut target, "environmentId", req.environment_id)
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Dokploy.GetEnvironment", method: "Environment/GetEnvironment", system: "dokploy-api", attributes: [("url.template", .Str("/environment.one"))] })
+    if distilled.Telemetry.verbose() { op.tell([("environmentId", distilled.to_value(req.environment_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_environment_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -139,6 +143,7 @@ pub fn list_environments_by_project_id(req: ListEnvironmentsByProjectIdRequest) 
     distilled.push_query(mut target, "projectId", req.project_id)
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Dokploy.ListEnvironmentsByProjectId", method: "Environment/ListEnvironmentsByProjectId", system: "dokploy-api", attributes: [("url.template", .Str("/environment.byProjectId"))] })
+    if distilled.Telemetry.verbose() { op.tell([("projectId", distilled.to_value(req.project_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_environments_by_project_id_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -182,6 +187,7 @@ pub fn search_environment(req: SearchEnvironmentRequest) -> std.json.Value
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Dokploy.SearchEnvironment", method: "Environment/SearchEnvironment", system: "dokploy-api", attributes: [("url.template", .Str("/environment.search"))] })
+    if distilled.Telemetry.verbose() { op.tell([("q", distilled.told(req.q)), ("name", distilled.told(req.name)), ("description", distilled.told(req.description)), ("projectId", distilled.told(req.project_id)), ("limit", distilled.told(req.limit)), ("offset", distilled.told(req.offset))], [], [], []) }
     match move distilled.execute(op, to, call, { f => search_environment_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -215,6 +221,7 @@ pub fn update_environment(req: UpdateEnvironmentRequest) -> std.json.Value
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Dokploy.UpdateEnvironment", method: "Environment/UpdateEnvironment", system: "dokploy-api", attributes: [("url.template", .Str("/environment.update"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_environment_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

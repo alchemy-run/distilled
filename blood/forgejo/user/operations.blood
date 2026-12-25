@@ -29,6 +29,7 @@ pub fn create_user_variable(req: CreateUserVariableRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Forgejo.CreateUserVariable", method: "ForgejoUser/CreateUserVariable", system: "forgejo-api", attributes: [("url.template", .Str("/user/actions/variables/{variablename}")), ("forgejo.variablename", .Str(req.variablename.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("variablename", distilled.to_value(req.variablename))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_user_variable_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -55,6 +56,7 @@ pub fn delete_user_runner(req: DeleteUserRunnerRequest) -> ()
     distilled.push_label(mut target, "runner_id", req.runner_id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Forgejo.DeleteUserRunner", method: "ForgejoUser/DeleteUserRunner", system: "forgejo-api", attributes: [("url.template", .Str("/user/actions/runners/{runner_id}")), ("forgejo.runner_id", .Str(req.runner_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("runner_id", distilled.to_value(req.runner_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_user_runner_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -81,6 +83,7 @@ pub fn delete_user_secret(req: DeleteUserSecretRequest) -> ()
     distilled.push_label(mut target, "secretname", req.secretname)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Forgejo.DeleteUserSecret", method: "ForgejoUser/DeleteUserSecret", system: "forgejo-api", attributes: [("url.template", .Str("/user/actions/secrets/{secretname}")), ("forgejo.secretname", .Str(req.secretname.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("secretname", distilled.to_value(req.secretname))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_user_secret_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -108,6 +111,7 @@ pub fn delete_user_variable(req: DeleteUserVariableRequest) -> ()
     distilled.push_label(mut target, "variablename", req.variablename)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Forgejo.DeleteUserVariable", method: "ForgejoUser/DeleteUserVariable", system: "forgejo-api", attributes: [("url.template", .Str("/user/actions/variables/{variablename}")), ("forgejo.variablename", .Str(req.variablename.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("variablename", distilled.to_value(req.variablename))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_user_variable_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -139,6 +143,7 @@ pub fn follow_user_current_activity_pub(req: FollowUserCurrentActivityPubRequest
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Forgejo.FollowUserCurrentActivityPub", method: "ForgejoUser/FollowUserCurrentActivityPub", system: "forgejo-api", attributes: [("url.template", .Str("/user/activitypub/follow"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => follow_user_current_activity_pub_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -163,6 +168,7 @@ pub fn get_user(req: GetUserRequest) -> User
     distilled.push_label(mut target, "username", req.username)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Forgejo.GetUser", method: "ForgejoUser/GetUser", system: "forgejo-api", attributes: [("url.template", .Str("/users/{username}")), ("forgejo.username", .Str(req.username.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("username", distilled.to_value(req.username))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_user_match(f) }, { res, mode => distilled.json_body<User>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -187,6 +193,7 @@ pub fn get_user_runner(req: GetUserRunnerRequest) -> ActionRunner
     distilled.push_label(mut target, "runner_id", req.runner_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Forgejo.GetUserRunner", method: "ForgejoUser/GetUserRunner", system: "forgejo-api", attributes: [("url.template", .Str("/user/actions/runners/{runner_id}")), ("forgejo.runner_id", .Str(req.runner_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("runner_id", distilled.to_value(req.runner_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_user_runner_match(f) }, { res, mode => distilled.json_body<ActionRunner>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -220,6 +227,7 @@ pub fn get_user_runners(req: GetUserRunnersRequest) -> Vec<ActionRunner>
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Forgejo.GetUserRunners", method: "ForgejoUser/GetUserRunners", system: "forgejo-api", attributes: [("url.template", .Str("/user/actions/runners"))] })
+    if distilled.Telemetry.verbose() { op.tell([("visible", distilled.told(req.visible)), ("page", distilled.told(req.page)), ("limit", distilled.told(req.limit))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_user_runners_match(f) }, { res, mode => distilled.json_body<Vec<ActionRunner>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -243,6 +251,7 @@ pub fn get_user_settings(req: GetUserSettingsRequest) -> UserSettings
     let target: str = "/user/settings"
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Forgejo.GetUserSettings", method: "ForgejoUser/GetUserSettings", system: "forgejo-api", attributes: [("url.template", .Str("/user/settings"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_user_settings_match(f) }, { res, mode => distilled.json_body<UserSettings>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -268,6 +277,7 @@ pub fn get_user_variable(req: GetUserVariableRequest) -> ActionVariable
     distilled.push_label(mut target, "variablename", req.variablename)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Forgejo.GetUserVariable", method: "ForgejoUser/GetUserVariable", system: "forgejo-api", attributes: [("url.template", .Str("/user/actions/variables/{variablename}")), ("forgejo.variablename", .Str(req.variablename.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("variablename", distilled.to_value(req.variablename))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_user_variable_match(f) }, { res, mode => distilled.json_body<ActionVariable>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -300,6 +310,7 @@ pub fn get_user_variables_list(req: GetUserVariablesListRequest) -> Vec<ActionVa
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Forgejo.GetUserVariablesList", method: "ForgejoUser/GetUserVariablesList", system: "forgejo-api", attributes: [("url.template", .Str("/user/actions/variables"))] })
+    if distilled.Telemetry.verbose() { op.tell([("page", distilled.told(req.page)), ("limit", distilled.told(req.limit))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_user_variables_list_match(f) }, { res, mode => distilled.json_body<Vec<ActionVariable>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -325,6 +336,7 @@ pub fn get_verification_token(req: GetVerificationTokenRequest) -> str
     let target: str = "/user/gpg_key_token"
     let call = distilled.Call { method: http.Method.Get, target, accept: "*/*" }
     let op = described(distilled.Operation { name: "Forgejo.GetVerificationToken", method: "ForgejoUser/GetVerificationToken", system: "forgejo-api", attributes: [("url.template", .Str("/user/gpg_key_token"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_verification_token_match(f) }, { res, mode => distilled.text_body(res) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -357,6 +369,7 @@ pub fn register_user_runner(req: RegisterUserRunnerRequest) -> RegisterRunnerRes
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Forgejo.RegisterUserRunner", method: "ForgejoUser/RegisterUserRunner", system: "forgejo-api", attributes: [("url.template", .Str("/user/actions/runners"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], ["token"], []) }
     match move distilled.execute(op, to, call, { f => register_user_runner_match(f) }, { res, mode => distilled.json_body<RegisterRunnerResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -390,6 +403,7 @@ pub fn search_user(req: SearchUserRequest) -> SearchUserResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Forgejo.SearchUser", method: "ForgejoUser/SearchUser", system: "forgejo-api", attributes: [("url.template", .Str("/users/search"))] })
+    if distilled.Telemetry.verbose() { op.tell([("q", distilled.told(req.q)), ("uid", distilled.told(req.uid)), ("sort", distilled.told(req.sort)), ("page", distilled.told(req.page)), ("limit", distilled.told(req.limit))], [], [], []) }
     match move distilled.execute(op, to, call, { f => forgejo.api_match(f) }, { res, mode => distilled.json_body<SearchUserResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail forgejo.api_error(found.id, failure)
@@ -412,6 +426,7 @@ pub fn unblock_user(req: UnblockUserRequest) -> ()
     distilled.push_label(mut target, "username", req.username)?
     let call = distilled.Call { method: http.Method.Put, target }
     let op = described(distilled.Operation { name: "Forgejo.UnblockUser", method: "ForgejoUser/UnblockUser", system: "forgejo-api", attributes: [("url.template", .Str("/user/unblock/{username}")), ("forgejo.username", .Str(req.username.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("username", distilled.to_value(req.username))], [], [], []) }
     match move distilled.execute(op, to, call, { f => unblock_user_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -445,6 +460,7 @@ pub fn update_user_secret(req: UpdateUserSecretRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Forgejo.UpdateUserSecret", method: "ForgejoUser/UpdateUserSecret", system: "forgejo-api", attributes: [("url.template", .Str("/user/actions/secrets/{secretname}")), ("forgejo.secretname", .Str(req.secretname.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("secretname", distilled.to_value(req.secretname))], ["data"], [], []) }
     match move distilled.execute(op, to, call, { f => update_user_secret_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -486,6 +502,7 @@ pub fn update_user_settings(req: UpdateUserSettingsRequest) -> UserSettings
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Forgejo.UpdateUserSettings", method: "ForgejoUser/UpdateUserSettings", system: "forgejo-api", attributes: [("url.template", .Str("/user/settings"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_user_settings_match(f) }, { res, mode => distilled.json_body<UserSettings>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -518,6 +535,7 @@ pub fn update_user_variable(req: UpdateUserVariableRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Forgejo.UpdateUserVariable", method: "ForgejoUser/UpdateUserVariable", system: "forgejo-api", attributes: [("url.template", .Str("/user/actions/variables/{variablename}")), ("forgejo.variablename", .Str(req.variablename.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("variablename", distilled.to_value(req.variablename))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_user_variable_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -549,6 +567,7 @@ pub fn user_add_email(req: UserAddEmailRequest) -> Vec<Email>
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Forgejo.UserAddEmail", method: "ForgejoUser/UserAddEmail", system: "forgejo-api", attributes: [("url.template", .Str("/user/emails"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => user_add_email_match(f) }, { res, mode => distilled.json_body<Vec<Email>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -575,6 +594,7 @@ pub fn user_block_user(req: UserBlockUserRequest) -> ()
     distilled.push_label(mut target, "username", req.username)?
     let call = distilled.Call { method: http.Method.Put, target }
     let op = described(distilled.Operation { name: "Forgejo.UserBlockUser", method: "ForgejoUser/UserBlockUser", system: "forgejo-api", attributes: [("url.template", .Str("/user/block/{username}")), ("forgejo.username", .Str(req.username.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("username", distilled.to_value(req.username))], [], [], []) }
     match move distilled.execute(op, to, call, { f => user_block_user_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -602,6 +622,7 @@ pub fn user_check_following(req: UserCheckFollowingRequest) -> ()
     distilled.push_label(mut target, "target", req.target)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Forgejo.UserCheckFollowing", method: "ForgejoUser/UserCheckFollowing", system: "forgejo-api", attributes: [("url.template", .Str("/users/{username}/following/{target}")), ("forgejo.username", .Str(req.username.clone())), ("forgejo.target", .Str(req.target.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("username", distilled.to_value(req.username)), ("target", distilled.to_value(req.target))], [], [], []) }
     match move distilled.execute(op, to, call, { f => user_check_following_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -626,6 +647,7 @@ pub fn user_check_quota(req: UserCheckQuotaRequest) -> bool
     distilled.push_query(mut target, "subject", req.subject)
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Forgejo.UserCheckQuota", method: "ForgejoUser/UserCheckQuota", system: "forgejo-api", attributes: [("url.template", .Str("/user/quota/check"))] })
+    if distilled.Telemetry.verbose() { op.tell([("subject", distilled.to_value(req.subject))], [], [], []) }
     match move distilled.execute(op, to, call, { f => user_check_quota_match(f) }, { res, mode => distilled.json_body<bool>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -660,6 +682,7 @@ pub fn user_create_hook(req: UserCreateHookRequest) -> Hook
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Forgejo.UserCreateHook", method: "ForgejoUser/UserCreateHook", system: "forgejo-api", attributes: [("url.template", .Str("/user/hooks"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => user_create_hook_match(f) }, { res, mode => distilled.json_body<Hook>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -691,6 +714,7 @@ pub fn user_create_o_auth2_application(req: UserCreateOAuth2ApplicationRequest) 
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Forgejo.UserCreateOAuth2Application", method: "ForgejoUser/UserCreateOAuth2Application", system: "forgejo-api", attributes: [("url.template", .Str("/user/applications/oauth2"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], ["client_secret"], []) }
     match move distilled.execute(op, to, call, { f => user_create_o_auth2_application_match(f) }, { res, mode => distilled.json_body<OAuth2Application>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -726,6 +750,7 @@ pub fn user_create_token(req: UserCreateTokenRequest) -> AccessToken
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Forgejo.UserCreateToken", method: "ForgejoUser/UserCreateToken", system: "forgejo-api", attributes: [("url.template", .Str("/users/{username}/tokens")), ("forgejo.username", .Str(req.username.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("username", distilled.to_value(req.username))], [], ["sha1"], []) }
     match move distilled.execute(op, to, call, { f => user_create_token_match(f) }, { res, mode => distilled.json_body<AccessToken>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -752,6 +777,7 @@ pub fn user_current_check_following(req: UserCurrentCheckFollowingRequest) -> ()
     distilled.push_label(mut target, "username", req.username)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Forgejo.UserCurrentCheckFollowing", method: "ForgejoUser/UserCurrentCheckFollowing", system: "forgejo-api", attributes: [("url.template", .Str("/user/following/{username}")), ("forgejo.username", .Str(req.username.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("username", distilled.to_value(req.username))], [], [], []) }
     match move distilled.execute(op, to, call, { f => user_current_check_following_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -779,6 +805,7 @@ pub fn user_current_check_starring(req: UserCurrentCheckStarringRequest) -> ()
     distilled.push_label(mut target, "repo", req.repo)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Forgejo.UserCurrentCheckStarring", method: "ForgejoUser/UserCurrentCheckStarring", system: "forgejo-api", attributes: [("url.template", .Str("/user/starred/{owner}/{repo}")), ("forgejo.owner", .Str(req.owner.clone())), ("forgejo.repo", .Str(req.repo.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("owner", distilled.to_value(req.owner)), ("repo", distilled.to_value(req.repo))], [], [], []) }
     match move distilled.execute(op, to, call, { f => user_current_check_starring_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -804,6 +831,7 @@ pub fn user_current_delete_follow(req: UserCurrentDeleteFollowRequest) -> ()
     distilled.push_label(mut target, "username", req.username)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Forgejo.UserCurrentDeleteFollow", method: "ForgejoUser/UserCurrentDeleteFollow", system: "forgejo-api", attributes: [("url.template", .Str("/user/following/{username}")), ("forgejo.username", .Str(req.username.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("username", distilled.to_value(req.username))], [], [], []) }
     match move distilled.execute(op, to, call, { f => user_current_delete_follow_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -831,6 +859,7 @@ pub fn user_current_delete_gpg_key(req: UserCurrentDeleteGPGKeyRequest) -> ()
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/user/gpg_keys/{id}"))]
     distilled.set_fact(mut facts, "forgejo.id", .Int(req.id))
     let op = described(distilled.Operation { name: "Forgejo.UserCurrentDeleteGPGKey", method: "ForgejoUser/UserCurrentDeleteGPGKey", system: "forgejo-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => user_current_delete_gpg_key_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -858,6 +887,7 @@ pub fn user_current_delete_key(req: UserCurrentDeleteKeyRequest) -> ()
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/user/keys/{id}"))]
     distilled.set_fact(mut facts, "forgejo.id", .Int(req.id))
     let op = described(distilled.Operation { name: "Forgejo.UserCurrentDeleteKey", method: "ForgejoUser/UserCurrentDeleteKey", system: "forgejo-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => user_current_delete_key_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -885,6 +915,7 @@ pub fn user_current_delete_star(req: UserCurrentDeleteStarRequest) -> ()
     distilled.push_label(mut target, "repo", req.repo)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Forgejo.UserCurrentDeleteStar", method: "ForgejoUser/UserCurrentDeleteStar", system: "forgejo-api", attributes: [("url.template", .Str("/user/starred/{owner}/{repo}")), ("forgejo.owner", .Str(req.owner.clone())), ("forgejo.repo", .Str(req.repo.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("owner", distilled.to_value(req.owner)), ("repo", distilled.to_value(req.repo))], [], [], []) }
     match move distilled.execute(op, to, call, { f => user_current_delete_star_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -912,6 +943,7 @@ pub fn user_current_get_gpg_key(req: UserCurrentGetGPGKeyRequest) -> GPGKey
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/user/gpg_keys/{id}"))]
     distilled.set_fact(mut facts, "forgejo.id", .Int(req.id))
     let op = described(distilled.Operation { name: "Forgejo.UserCurrentGetGPGKey", method: "ForgejoUser/UserCurrentGetGPGKey", system: "forgejo-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => user_current_get_gpg_key_match(f) }, { res, mode => distilled.json_body<GPGKey>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -939,6 +971,7 @@ pub fn user_current_get_key(req: UserCurrentGetKeyRequest) -> PublicKey
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/user/keys/{id}"))]
     distilled.set_fact(mut facts, "forgejo.id", .Int(req.id))
     let op = described(distilled.Operation { name: "Forgejo.UserCurrentGetKey", method: "ForgejoUser/UserCurrentGetKey", system: "forgejo-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => user_current_get_key_match(f) }, { res, mode => distilled.json_body<PublicKey>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -968,6 +1001,7 @@ pub fn user_current_list_followers(req: UserCurrentListFollowersRequest) -> Vec<
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Forgejo.UserCurrentListFollowers", method: "ForgejoUser/UserCurrentListFollowers", system: "forgejo-api", attributes: [("url.template", .Str("/user/followers"))] })
+    if distilled.Telemetry.verbose() { op.tell([("page", distilled.told(req.page)), ("limit", distilled.told(req.limit))], [], [], []) }
     match move distilled.execute(op, to, call, { f => user_current_list_followers_match(f) }, { res, mode => distilled.json_body<Vec<User>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -996,6 +1030,7 @@ pub fn user_current_list_following(req: UserCurrentListFollowingRequest) -> Vec<
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Forgejo.UserCurrentListFollowing", method: "ForgejoUser/UserCurrentListFollowing", system: "forgejo-api", attributes: [("url.template", .Str("/user/following"))] })
+    if distilled.Telemetry.verbose() { op.tell([("page", distilled.told(req.page)), ("limit", distilled.told(req.limit))], [], [], []) }
     match move distilled.execute(op, to, call, { f => user_current_list_following_match(f) }, { res, mode => distilled.json_body<Vec<User>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1024,6 +1059,7 @@ pub fn user_current_list_gpg_keys(req: UserCurrentListGPGKeysRequest) -> Vec<GPG
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Forgejo.UserCurrentListGPGKeys", method: "ForgejoUser/UserCurrentListGPGKeys", system: "forgejo-api", attributes: [("url.template", .Str("/user/gpg_keys"))] })
+    if distilled.Telemetry.verbose() { op.tell([("page", distilled.told(req.page)), ("limit", distilled.told(req.limit))], [], [], []) }
     match move distilled.execute(op, to, call, { f => user_current_list_gpg_keys_match(f) }, { res, mode => distilled.json_body<Vec<GPGKey>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1055,6 +1091,7 @@ pub fn user_current_list_keys(req: UserCurrentListKeysRequest) -> Vec<PublicKey>
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Forgejo.UserCurrentListKeys", method: "ForgejoUser/UserCurrentListKeys", system: "forgejo-api", attributes: [("url.template", .Str("/user/keys"))] })
+    if distilled.Telemetry.verbose() { op.tell([("fingerprint", distilled.told(req.fingerprint)), ("page", distilled.told(req.page)), ("limit", distilled.told(req.limit))], [], [], []) }
     match move distilled.execute(op, to, call, { f => user_current_list_keys_match(f) }, { res, mode => distilled.json_body<Vec<PublicKey>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1087,6 +1124,7 @@ pub fn user_current_list_repos(req: UserCurrentListReposRequest) -> Vec<Reposito
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Forgejo.UserCurrentListRepos", method: "ForgejoUser/UserCurrentListRepos", system: "forgejo-api", attributes: [("url.template", .Str("/user/repos"))] })
+    if distilled.Telemetry.verbose() { op.tell([("page", distilled.told(req.page)), ("limit", distilled.told(req.limit)), ("order_by", distilled.told(req.order_by))], [], [], []) }
     match move distilled.execute(op, to, call, { f => user_current_list_repos_match(f) }, { res, mode => distilled.json_body<Vec<Repository>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1116,6 +1154,7 @@ pub fn user_current_list_starred(req: UserCurrentListStarredRequest) -> Vec<Repo
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Forgejo.UserCurrentListStarred", method: "ForgejoUser/UserCurrentListStarred", system: "forgejo-api", attributes: [("url.template", .Str("/user/starred"))] })
+    if distilled.Telemetry.verbose() { op.tell([("page", distilled.told(req.page)), ("limit", distilled.told(req.limit))], [], [], []) }
     match move distilled.execute(op, to, call, { f => user_current_list_starred_match(f) }, { res, mode => distilled.json_body<Vec<Repository>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1144,6 +1183,7 @@ pub fn user_current_list_subscriptions(req: UserCurrentListSubscriptionsRequest)
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Forgejo.UserCurrentListSubscriptions", method: "ForgejoUser/UserCurrentListSubscriptions", system: "forgejo-api", attributes: [("url.template", .Str("/user/subscriptions"))] })
+    if distilled.Telemetry.verbose() { op.tell([("page", distilled.told(req.page)), ("limit", distilled.told(req.limit))], [], [], []) }
     match move distilled.execute(op, to, call, { f => user_current_list_subscriptions_match(f) }, { res, mode => distilled.json_body<Vec<Repository>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1175,6 +1215,7 @@ pub fn user_current_post_gpg_key(req: UserCurrentPostGPGKeyRequest) -> GPGKey
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Forgejo.UserCurrentPostGPGKey", method: "ForgejoUser/UserCurrentPostGPGKey", system: "forgejo-api", attributes: [("url.template", .Str("/user/gpg_keys"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => user_current_post_gpg_key_match(f) }, { res, mode => distilled.json_body<GPGKey>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1208,6 +1249,7 @@ pub fn user_current_post_key(req: UserCurrentPostKeyRequest) -> PublicKey
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Forgejo.UserCurrentPostKey", method: "ForgejoUser/UserCurrentPostKey", system: "forgejo-api", attributes: [("url.template", .Str("/user/keys"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => user_current_post_key_match(f) }, { res, mode => distilled.json_body<PublicKey>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1233,6 +1275,7 @@ pub fn user_current_put_follow(req: UserCurrentPutFollowRequest) -> ()
     distilled.push_label(mut target, "username", req.username)?
     let call = distilled.Call { method: http.Method.Put, target }
     let op = described(distilled.Operation { name: "Forgejo.UserCurrentPutFollow", method: "ForgejoUser/UserCurrentPutFollow", system: "forgejo-api", attributes: [("url.template", .Str("/user/following/{username}")), ("forgejo.username", .Str(req.username.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("username", distilled.to_value(req.username))], [], [], []) }
     match move distilled.execute(op, to, call, { f => user_current_put_follow_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1260,6 +1303,7 @@ pub fn user_current_put_star(req: UserCurrentPutStarRequest) -> ()
     distilled.push_label(mut target, "repo", req.repo)?
     let call = distilled.Call { method: http.Method.Put, target }
     let op = described(distilled.Operation { name: "Forgejo.UserCurrentPutStar", method: "ForgejoUser/UserCurrentPutStar", system: "forgejo-api", attributes: [("url.template", .Str("/user/starred/{owner}/{repo}")), ("forgejo.owner", .Str(req.owner.clone())), ("forgejo.repo", .Str(req.repo.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("owner", distilled.to_value(req.owner)), ("repo", distilled.to_value(req.repo))], [], [], []) }
     match move distilled.execute(op, to, call, { f => user_current_put_star_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1295,6 +1339,7 @@ pub fn user_current_tracked_times(req: UserCurrentTrackedTimesRequest) -> Vec<Tr
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Forgejo.UserCurrentTrackedTimes", method: "ForgejoUser/UserCurrentTrackedTimes", system: "forgejo-api", attributes: [("url.template", .Str("/user/times"))] })
+    if distilled.Telemetry.verbose() { op.tell([("page", distilled.told(req.page)), ("limit", distilled.told(req.limit)), ("since", distilled.told(req.since)), ("before", distilled.told(req.before))], [], [], []) }
     match move distilled.execute(op, to, call, { f => user_current_tracked_times_match(f) }, { res, mode => distilled.json_body<Vec<TrackedTime>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1322,6 +1367,7 @@ pub fn user_delete_access_token(req: UserDeleteAccessTokenRequest) -> ()
     distilled.push_label(mut target, "token", req.token)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Forgejo.UserDeleteAccessToken", method: "ForgejoUser/UserDeleteAccessToken", system: "forgejo-api", attributes: [("url.template", .Str("/users/{username}/tokens/{token}")), ("forgejo.username", .Str(req.username.clone())), ("forgejo.token", .Str(req.token.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("username", distilled.to_value(req.username)), ("token", distilled.to_value(req.token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => user_delete_access_token_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1346,6 +1392,7 @@ pub fn user_delete_avatar(req: UserDeleteAvatarRequest) -> ()
     let target: str = "/user/avatar"
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Forgejo.UserDeleteAvatar", method: "ForgejoUser/UserDeleteAvatar", system: "forgejo-api", attributes: [("url.template", .Str("/user/avatar"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => user_delete_avatar_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1375,6 +1422,7 @@ pub fn user_delete_email(req: UserDeleteEmailRequest) -> ()
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Delete, target, body: content }
     let op = described(distilled.Operation { name: "Forgejo.UserDeleteEmail", method: "ForgejoUser/UserDeleteEmail", system: "forgejo-api", attributes: [("url.template", .Str("/user/emails"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => user_delete_email_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1401,6 +1449,7 @@ pub fn user_delete_hook(req: UserDeleteHookRequest) -> ()
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/user/hooks/{id}"))]
     distilled.set_fact(mut facts, "forgejo.id", .Int(req.id))
     let op = described(distilled.Operation { name: "Forgejo.UserDeleteHook", method: "ForgejoUser/UserDeleteHook", system: "forgejo-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => user_delete_hook_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1427,6 +1476,7 @@ pub fn user_delete_o_auth2_application(req: UserDeleteOAuth2ApplicationRequest) 
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/user/applications/oauth2/{id}"))]
     distilled.set_fact(mut facts, "forgejo.id", .Int(req.id))
     let op = described(distilled.Operation { name: "Forgejo.UserDeleteOAuth2Application", method: "ForgejoUser/UserDeleteOAuth2Application", system: "forgejo-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => user_delete_o_auth2_application_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1463,6 +1513,7 @@ pub fn user_edit_hook(req: UserEditHookRequest) -> Hook
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/user/hooks/{id}"))]
     distilled.set_fact(mut facts, "forgejo.id", .Int(req.id))
     let op = described(distilled.Operation { name: "Forgejo.UserEditHook", method: "ForgejoUser/UserEditHook", system: "forgejo-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => user_edit_hook_match(f) }, { res, mode => distilled.json_body<Hook>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1485,6 +1536,7 @@ pub fn user_get_current(req: UserGetCurrentRequest) -> User
     let target: str = "/user"
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Forgejo.UserGetCurrent", method: "ForgejoUser/UserGetCurrent", system: "forgejo-api", attributes: [("url.template", .Str("/user"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => user_get_current_match(f) }, { res, mode => distilled.json_body<User>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1509,6 +1561,7 @@ pub fn user_get_heatmap_data(req: UserGetHeatmapDataRequest) -> Vec<UserHeatmapD
     target.push("/heatmap")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Forgejo.UserGetHeatmapData", method: "ForgejoUser/UserGetHeatmapData", system: "forgejo-api", attributes: [("url.template", .Str("/users/{username}/heatmap")), ("forgejo.username", .Str(req.username.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("username", distilled.to_value(req.username))], [], [], []) }
     match move distilled.execute(op, to, call, { f => user_get_heatmap_data_match(f) }, { res, mode => distilled.json_body<Vec<UserHeatmapData>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1534,6 +1587,7 @@ pub fn user_get_hook(req: UserGetHookRequest) -> Hook
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/user/hooks/{id}"))]
     distilled.set_fact(mut facts, "forgejo.id", .Int(req.id))
     let op = described(distilled.Operation { name: "Forgejo.UserGetHook", method: "ForgejoUser/UserGetHook", system: "forgejo-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => user_get_hook_match(f) }, { res, mode => distilled.json_body<Hook>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1560,6 +1614,7 @@ pub fn user_get_o_auth2_application(req: UserGetOAuth2ApplicationRequest) -> OAu
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/user/applications/oauth2/{id}"))]
     distilled.set_fact(mut facts, "forgejo.id", .Int(req.id))
     let op = described(distilled.Operation { name: "Forgejo.UserGetOAuth2Application", method: "ForgejoUser/UserGetOAuth2Application", system: "forgejo-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], ["client_secret"], []) }
     match move distilled.execute(op, to, call, { f => user_get_o_auth2_application_match(f) }, { res, mode => distilled.json_body<OAuth2Application>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1589,6 +1644,7 @@ pub fn user_get_o_auth2_applications(req: UserGetOAuth2ApplicationsRequest) -> V
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Forgejo.UserGetOAuth2Applications", method: "ForgejoUser/UserGetOAuth2Applications", system: "forgejo-api", attributes: [("url.template", .Str("/user/applications/oauth2"))] })
+    if distilled.Telemetry.verbose() { op.tell([("page", distilled.told(req.page)), ("limit", distilled.told(req.limit))], [], ["client_secret"], []) }
     match move distilled.execute(op, to, call, { f => user_get_o_auth2_applications_match(f) }, { res, mode => distilled.json_body<Vec<OAuth2Application>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1611,6 +1667,7 @@ pub fn user_get_quota(req: UserGetQuotaRequest) -> QuotaInfo
     let target: str = "/user/quota"
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Forgejo.UserGetQuota", method: "ForgejoUser/UserGetQuota", system: "forgejo-api", attributes: [("url.template", .Str("/user/quota"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => user_get_quota_match(f) }, { res, mode => distilled.json_body<QuotaInfo>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1639,6 +1696,7 @@ pub fn user_get_stop_watches(req: UserGetStopWatchesRequest) -> Vec<StopWatch>
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Forgejo.UserGetStopWatches", method: "ForgejoUser/UserGetStopWatches", system: "forgejo-api", attributes: [("url.template", .Str("/user/stopwatches"))] })
+    if distilled.Telemetry.verbose() { op.tell([("page", distilled.told(req.page)), ("limit", distilled.told(req.limit))], [], [], []) }
     match move distilled.execute(op, to, call, { f => user_get_stop_watches_match(f) }, { res, mode => distilled.json_body<Vec<StopWatch>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1670,6 +1728,7 @@ pub fn user_get_tokens(req: UserGetTokensRequest) -> Vec<AccessToken>
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Forgejo.UserGetTokens", method: "ForgejoUser/UserGetTokens", system: "forgejo-api", attributes: [("url.template", .Str("/users/{username}/tokens")), ("forgejo.username", .Str(req.username.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("username", distilled.to_value(req.username)), ("page", distilled.told(req.page)), ("limit", distilled.told(req.limit))], [], ["sha1"], []) }
     match move distilled.execute(op, to, call, { f => user_get_tokens_match(f) }, { res, mode => distilled.json_body<Vec<AccessToken>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1707,6 +1766,7 @@ pub fn user_list_activity_feeds(req: UserListActivityFeedsRequest) -> Vec<Activi
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Forgejo.UserListActivityFeeds", method: "ForgejoUser/UserListActivityFeeds", system: "forgejo-api", attributes: [("url.template", .Str("/users/{username}/activities/feeds")), ("forgejo.username", .Str(req.username.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("username", distilled.to_value(req.username)), ("only-performed-by", distilled.told(req.only_performed_by)), ("date", distilled.told(req.date)), ("page", distilled.told(req.page)), ("limit", distilled.told(req.limit))], [], [], []) }
     match move distilled.execute(op, to, call, { f => user_list_activity_feeds_match(f) }, { res, mode => distilled.json_body<Vec<Activity>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1735,6 +1795,7 @@ pub fn user_list_blocked_users(req: UserListBlockedUsersRequest) -> Vec<BlockedU
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Forgejo.UserListBlockedUsers", method: "ForgejoUser/UserListBlockedUsers", system: "forgejo-api", attributes: [("url.template", .Str("/user/list_blocked"))] })
+    if distilled.Telemetry.verbose() { op.tell([("page", distilled.told(req.page)), ("limit", distilled.told(req.limit))], [], [], []) }
     match move distilled.execute(op, to, call, { f => user_list_blocked_users_match(f) }, { res, mode => distilled.json_body<Vec<BlockedUser>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1757,6 +1818,7 @@ pub fn user_list_emails(req: UserListEmailsRequest) -> Vec<Email>
     let target: str = "/user/emails"
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Forgejo.UserListEmails", method: "ForgejoUser/UserListEmails", system: "forgejo-api", attributes: [("url.template", .Str("/user/emails"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => user_list_emails_match(f) }, { res, mode => distilled.json_body<Vec<Email>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1787,6 +1849,7 @@ pub fn user_list_followers(req: UserListFollowersRequest) -> Vec<User>
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Forgejo.UserListFollowers", method: "ForgejoUser/UserListFollowers", system: "forgejo-api", attributes: [("url.template", .Str("/users/{username}/followers")), ("forgejo.username", .Str(req.username.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("username", distilled.to_value(req.username)), ("page", distilled.told(req.page)), ("limit", distilled.told(req.limit))], [], [], []) }
     match move distilled.execute(op, to, call, { f => user_list_followers_match(f) }, { res, mode => distilled.json_body<Vec<User>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1817,6 +1880,7 @@ pub fn user_list_following(req: UserListFollowingRequest) -> Vec<User>
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Forgejo.UserListFollowing", method: "ForgejoUser/UserListFollowing", system: "forgejo-api", attributes: [("url.template", .Str("/users/{username}/following")), ("forgejo.username", .Str(req.username.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("username", distilled.to_value(req.username)), ("page", distilled.told(req.page)), ("limit", distilled.told(req.limit))], [], [], []) }
     match move distilled.execute(op, to, call, { f => user_list_following_match(f) }, { res, mode => distilled.json_body<Vec<User>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1847,6 +1911,7 @@ pub fn user_list_gpg_keys(req: UserListGPGKeysRequest) -> Vec<GPGKey>
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Forgejo.UserListGPGKeys", method: "ForgejoUser/UserListGPGKeys", system: "forgejo-api", attributes: [("url.template", .Str("/users/{username}/gpg_keys")), ("forgejo.username", .Str(req.username.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("username", distilled.to_value(req.username)), ("page", distilled.told(req.page)), ("limit", distilled.told(req.limit))], [], [], []) }
     match move distilled.execute(op, to, call, { f => user_list_gpg_keys_match(f) }, { res, mode => distilled.json_body<Vec<GPGKey>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1875,6 +1940,7 @@ pub fn user_list_hooks(req: UserListHooksRequest) -> Vec<Hook>
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Forgejo.UserListHooks", method: "ForgejoUser/UserListHooks", system: "forgejo-api", attributes: [("url.template", .Str("/user/hooks"))] })
+    if distilled.Telemetry.verbose() { op.tell([("page", distilled.told(req.page)), ("limit", distilled.told(req.limit))], [], [], []) }
     match move distilled.execute(op, to, call, { f => user_list_hooks_match(f) }, { res, mode => distilled.json_body<Vec<Hook>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1908,6 +1974,7 @@ pub fn user_list_keys(req: UserListKeysRequest) -> Vec<PublicKey>
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Forgejo.UserListKeys", method: "ForgejoUser/UserListKeys", system: "forgejo-api", attributes: [("url.template", .Str("/users/{username}/keys")), ("forgejo.username", .Str(req.username.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("username", distilled.to_value(req.username)), ("fingerprint", distilled.told(req.fingerprint)), ("page", distilled.told(req.page)), ("limit", distilled.told(req.limit))], [], [], []) }
     match move distilled.execute(op, to, call, { f => user_list_keys_match(f) }, { res, mode => distilled.json_body<Vec<PublicKey>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1936,6 +2003,7 @@ pub fn user_list_quota_artifacts(req: UserListQuotaArtifactsRequest) -> Vec<Quot
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Forgejo.UserListQuotaArtifacts", method: "ForgejoUser/UserListQuotaArtifacts", system: "forgejo-api", attributes: [("url.template", .Str("/user/quota/artifacts"))] })
+    if distilled.Telemetry.verbose() { op.tell([("page", distilled.told(req.page)), ("limit", distilled.told(req.limit))], [], [], []) }
     match move distilled.execute(op, to, call, { f => user_list_quota_artifacts_match(f) }, { res, mode => distilled.json_body<Vec<QuotaUsedArtifact>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1964,6 +2032,7 @@ pub fn user_list_quota_attachments(req: UserListQuotaAttachmentsRequest) -> Vec<
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Forgejo.UserListQuotaAttachments", method: "ForgejoUser/UserListQuotaAttachments", system: "forgejo-api", attributes: [("url.template", .Str("/user/quota/attachments"))] })
+    if distilled.Telemetry.verbose() { op.tell([("page", distilled.told(req.page)), ("limit", distilled.told(req.limit))], [], [], []) }
     match move distilled.execute(op, to, call, { f => user_list_quota_attachments_match(f) }, { res, mode => distilled.json_body<Vec<QuotaUsedAttachment>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1992,6 +2061,7 @@ pub fn user_list_quota_packages(req: UserListQuotaPackagesRequest) -> Vec<QuotaU
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Forgejo.UserListQuotaPackages", method: "ForgejoUser/UserListQuotaPackages", system: "forgejo-api", attributes: [("url.template", .Str("/user/quota/packages"))] })
+    if distilled.Telemetry.verbose() { op.tell([("page", distilled.told(req.page)), ("limit", distilled.told(req.limit))], [], [], []) }
     match move distilled.execute(op, to, call, { f => user_list_quota_packages_match(f) }, { res, mode => distilled.json_body<Vec<QuotaUsedPackage>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2022,6 +2092,7 @@ pub fn user_list_repos(req: UserListReposRequest) -> Vec<Repository>
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Forgejo.UserListRepos", method: "ForgejoUser/UserListRepos", system: "forgejo-api", attributes: [("url.template", .Str("/users/{username}/repos")), ("forgejo.username", .Str(req.username.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("username", distilled.to_value(req.username)), ("page", distilled.told(req.page)), ("limit", distilled.told(req.limit))], [], [], []) }
     match move distilled.execute(op, to, call, { f => user_list_repos_match(f) }, { res, mode => distilled.json_body<Vec<Repository>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2052,6 +2123,7 @@ pub fn user_list_starred(req: UserListStarredRequest) -> Vec<Repository>
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Forgejo.UserListStarred", method: "ForgejoUser/UserListStarred", system: "forgejo-api", attributes: [("url.template", .Str("/users/{username}/starred")), ("forgejo.username", .Str(req.username.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("username", distilled.to_value(req.username)), ("page", distilled.told(req.page)), ("limit", distilled.told(req.limit))], [], [], []) }
     match move distilled.execute(op, to, call, { f => user_list_starred_match(f) }, { res, mode => distilled.json_body<Vec<Repository>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2082,6 +2154,7 @@ pub fn user_list_subscriptions(req: UserListSubscriptionsRequest) -> Vec<Reposit
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Forgejo.UserListSubscriptions", method: "ForgejoUser/UserListSubscriptions", system: "forgejo-api", attributes: [("url.template", .Str("/users/{username}/subscriptions")), ("forgejo.username", .Str(req.username.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("username", distilled.to_value(req.username)), ("page", distilled.told(req.page)), ("limit", distilled.told(req.limit))], [], [], []) }
     match move distilled.execute(op, to, call, { f => user_list_subscriptions_match(f) }, { res, mode => distilled.json_body<Vec<Repository>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2110,6 +2183,7 @@ pub fn user_list_teams(req: UserListTeamsRequest) -> Vec<Team>
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Forgejo.UserListTeams", method: "ForgejoUser/UserListTeams", system: "forgejo-api", attributes: [("url.template", .Str("/user/teams"))] })
+    if distilled.Telemetry.verbose() { op.tell([("page", distilled.told(req.page)), ("limit", distilled.told(req.limit))], [], [], []) }
     match move distilled.execute(op, to, call, { f => user_list_teams_match(f) }, { res, mode => distilled.json_body<Vec<Team>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2135,6 +2209,7 @@ pub fn user_search_run_jobs(req: UserSearchRunJobsRequest) -> Vec<ActionRunJob>
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Forgejo.UserSearchRunJobs", method: "ForgejoUser/UserSearchRunJobs", system: "forgejo-api", attributes: [("url.template", .Str("/user/actions/runners/jobs"))] })
+    if distilled.Telemetry.verbose() { op.tell([("labels", distilled.told(req.labels))], [], [], []) }
     match move distilled.execute(op, to, call, { f => user_search_run_jobs_match(f) }, { res, mode => distilled.json_body<Vec<ActionRunJob>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2163,6 +2238,7 @@ pub fn user_update_avatar(req: UserUpdateAvatarRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Forgejo.UserUpdateAvatar", method: "ForgejoUser/UserUpdateAvatar", system: "forgejo-api", attributes: [("url.template", .Str("/user/avatar"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => user_update_avatar_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2197,6 +2273,7 @@ pub fn user_update_o_auth2_application(req: UserUpdateOAuth2ApplicationRequest) 
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/user/applications/oauth2/{id}"))]
     distilled.set_fact(mut facts, "forgejo.id", .Int(req.id))
     let op = described(distilled.Operation { name: "Forgejo.UserUpdateOAuth2Application", method: "ForgejoUser/UserUpdateOAuth2Application", system: "forgejo-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], ["client_secret"], []) }
     match move distilled.execute(op, to, call, { f => user_update_o_auth2_application_match(f) }, { res, mode => distilled.json_body<OAuth2Application>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2229,6 +2306,7 @@ pub fn user_verify_gpg_key(req: UserVerifyGPGKeyRequest) -> GPGKey
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Forgejo.UserVerifyGPGKey", method: "ForgejoUser/UserVerifyGPGKey", system: "forgejo-api", attributes: [("url.template", .Str("/user/gpg_key_verify"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => user_verify_gpg_key_match(f) }, { res, mode => distilled.json_body<GPGKey>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

@@ -39,6 +39,7 @@ pub fn create_dns_firewall(req: CreateDnsFirewallRequest) -> CreateDnsFirewallRe
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Cloudflare.CreateDnsFirewall", method: "DnsFirewall/CreateDnsFirewall", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/dns_firewall")), ("cloudflare.account_id", .Str(req.account_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_dns_firewall_match(f) }, { res, mode => distilled.json_body<CreateDnsFirewallResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -66,6 +67,7 @@ pub fn delete_dns_firewall(req: DeleteDnsFirewallRequest) -> DeleteDnsFirewallRe
     distilled.push_label(mut target, "dns_firewall_id", req.dns_firewall_id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Cloudflare.DeleteDnsFirewall", method: "DnsFirewall/DeleteDnsFirewall", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/dns_firewall/{dns_firewall_id}")), ("cloudflare.account_id", .Str(req.account_id.clone())), ("cloudflare.dns_firewall_id", .Str(req.dns_firewall_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("dns_firewall_id", distilled.to_value(req.dns_firewall_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_dns_firewall_match(f) }, { res, mode => distilled.json_body<DeleteDnsFirewallResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -108,6 +110,7 @@ pub fn edit_dns_firewall(req: EditDnsFirewallRequest) -> EditDnsFirewallResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Cloudflare.EditDnsFirewall", method: "DnsFirewall/EditDnsFirewall", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/dns_firewall/{dns_firewall_id}")), ("cloudflare.account_id", .Str(req.account_id.clone())), ("cloudflare.dns_firewall_id", .Str(req.dns_firewall_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("dns_firewall_id", distilled.to_value(req.dns_firewall_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => edit_dns_firewall_match(f) }, { res, mode => distilled.json_body<EditDnsFirewallResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -143,6 +146,7 @@ pub fn edit_reverse_dns(req: EditReverseDnsRequest) -> EditReverseDnsResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Cloudflare.EditReverseDns", method: "DnsFirewall/EditReverseDns", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/dns_firewall/{dns_firewall_id}/reverse_dns")), ("cloudflare.account_id", .Str(req.account_id.clone())), ("cloudflare.dns_firewall_id", .Str(req.dns_firewall_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("dns_firewall_id", distilled.to_value(req.dns_firewall_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => edit_reverse_dns_match(f) }, { res, mode => distilled.json_body<EditReverseDnsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -188,6 +192,7 @@ pub fn get_analytics_report(req: GetAnalyticsReportRequest) -> GetAnalyticsRepor
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudflare.GetAnalyticsReport", method: "DnsFirewall/GetAnalyticsReport", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/dns_firewall/{dns_firewall_id}/dns_analytics/report")), ("cloudflare.account_id", .Str(req.account_id.clone())), ("cloudflare.dns_firewall_id", .Str(req.dns_firewall_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("dns_firewall_id", distilled.to_value(req.dns_firewall_id)), ("metrics", distilled.told(req.metrics)), ("dimensions", distilled.told(req.dimensions)), ("since", distilled.told(req.since)), ("until", distilled.told(req.until)), ("limit", distilled.told(req.limit)), ("sort", distilled.told(req.sort)), ("filters", distilled.told(req.filters))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<GetAnalyticsReportResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -232,6 +237,7 @@ pub fn get_analytics_report_bytime(req: GetAnalyticsReportBytimeRequest) -> GetA
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudflare.GetAnalyticsReportBytime", method: "DnsFirewall/GetAnalyticsReportBytime", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/dns_firewall/{dns_firewall_id}/dns_analytics/report/bytime")), ("cloudflare.account_id", .Str(req.account_id.clone())), ("cloudflare.dns_firewall_id", .Str(req.dns_firewall_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("dns_firewall_id", distilled.to_value(req.dns_firewall_id)), ("metrics", distilled.told(req.metrics)), ("dimensions", distilled.told(req.dimensions)), ("since", distilled.told(req.since)), ("until", distilled.told(req.until)), ("limit", distilled.told(req.limit)), ("sort", distilled.told(req.sort)), ("filters", distilled.told(req.filters)), ("time_delta", distilled.told(req.time_delta))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<GetAnalyticsReportBytimeResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -255,6 +261,7 @@ pub fn get_dns_firewall(req: GetDnsFirewallRequest) -> GetDnsFirewallResponse
     distilled.push_label(mut target, "dns_firewall_id", req.dns_firewall_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudflare.GetDnsFirewall", method: "DnsFirewall/GetDnsFirewall", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/dns_firewall/{dns_firewall_id}")), ("cloudflare.account_id", .Str(req.account_id.clone())), ("cloudflare.dns_firewall_id", .Str(req.dns_firewall_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("dns_firewall_id", distilled.to_value(req.dns_firewall_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_dns_firewall_match(f) }, { res, mode => distilled.json_body<GetDnsFirewallResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -284,6 +291,7 @@ pub fn get_reverse_dns(req: GetReverseDnsRequest) -> GetReverseDnsResponse
     target.push("/reverse_dns")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudflare.GetReverseDns", method: "DnsFirewall/GetReverseDns", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/dns_firewall/{dns_firewall_id}/reverse_dns")), ("cloudflare.account_id", .Str(req.account_id.clone())), ("cloudflare.dns_firewall_id", .Str(req.dns_firewall_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("dns_firewall_id", distilled.to_value(req.dns_firewall_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_reverse_dns_match(f) }, { res, mode => distilled.json_body<GetReverseDnsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -319,6 +327,7 @@ priv fn list_dns_firewall_linked(req: ListDnsFirewallRequest) -> (Option<Vec<Dns
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudflare.ListDnsFirewall", method: "DnsFirewall/ListDnsFirewall", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/dns_firewall")), ("cloudflare.account_id", .Str(req.account_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("page", distilled.told(req.page)), ("per_page", distilled.told(req.per_page))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_dns_firewall_match(f) }, { res, mode => list_dns_firewall_link(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

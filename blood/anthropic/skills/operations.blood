@@ -30,6 +30,7 @@ pub fn create_skill(req: CreateSkillRequest) -> Skill
     headers.push(("Content-Type", content_type))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "Anthropic.CreateSkill", method: "Skills/CreateSkill", system: "anthropic-api", attributes: [("url.template", .Str("/v1/skills"))] })
+    if distilled.Telemetry.verbose() { op.tell([("anthropic-version", distilled.told(req.anthropic_version)), ("anthropic-workspace-id", distilled.told(req.anthropic_workspace_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => anthropic.api_match(f) }, { res, mode => distilled.json_body<Skill>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail anthropic.api_error(found.id, failure)
@@ -58,6 +59,7 @@ pub fn create_skill_version(req: CreateSkillVersionRequest) -> SkillVersion
     headers.push(("Content-Type", content_type))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "Anthropic.CreateSkillVersion", method: "Skills/CreateSkillVersion", system: "anthropic-api", attributes: [("url.template", .Str("/v1/skills/{skill_id}/versions")), ("anthropic.skill_id", .Str(req.skill_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("skill_id", distilled.to_value(req.skill_id)), ("anthropic-version", distilled.told(req.anthropic_version)), ("anthropic-workspace-id", distilled.told(req.anthropic_workspace_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => anthropic.api_match(f) }, { res, mode => distilled.json_body<SkillVersion>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail anthropic.api_error(found.id, failure)
@@ -80,6 +82,7 @@ pub fn delete_skill(req: DeleteSkillRequest) -> DeletedSkill
     }
     let call = distilled.Call { method: http.Method.Delete, target, headers }
     let op = described(distilled.Operation { name: "Anthropic.DeleteSkill", method: "Skills/DeleteSkill", system: "anthropic-api", attributes: [("url.template", .Str("/v1/skills/{skill_id}")), ("anthropic.skill_id", .Str(req.skill_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("skill_id", distilled.to_value(req.skill_id)), ("anthropic-version", distilled.told(req.anthropic_version)), ("anthropic-workspace-id", distilled.told(req.anthropic_workspace_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => anthropic.api_match(f) }, { res, mode => distilled.json_body<DeletedSkill>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail anthropic.api_error(found.id, failure)
@@ -104,6 +107,7 @@ pub fn delete_skill_version(req: DeleteSkillVersionRequest) -> DeletedSkillVersi
     }
     let call = distilled.Call { method: http.Method.Delete, target, headers }
     let op = described(distilled.Operation { name: "Anthropic.DeleteSkillVersion", method: "Skills/DeleteSkillVersion", system: "anthropic-api", attributes: [("url.template", .Str("/v1/skills/{skill_id}/versions/{version}")), ("anthropic.skill_id", .Str(req.skill_id.clone())), ("anthropic.version", .Str(req.version.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("skill_id", distilled.to_value(req.skill_id)), ("version", distilled.to_value(req.version)), ("anthropic-version", distilled.told(req.anthropic_version)), ("anthropic-workspace-id", distilled.told(req.anthropic_workspace_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => anthropic.api_match(f) }, { res, mode => distilled.json_body<DeletedSkillVersion>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail anthropic.api_error(found.id, failure)
@@ -130,6 +134,7 @@ pub fn download_skill_version_content(req: DownloadSkillVersionContentRequest, f
     }
     let call = distilled.Call { method: http.Method.Get, target, headers, accept: "*/*" }
     let op = described(distilled.Operation { name: "Anthropic.DownloadSkillVersionContent", method: "Skills/DownloadSkillVersionContent", system: "anthropic-api", attributes: [("url.template", .Str("/v1/skills/{skill_id}/versions/{version}/content")), ("anthropic.skill_id", .Str(req.skill_id.clone())), ("anthropic.version", .Str(req.version.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("skill_id", distilled.to_value(req.skill_id)), ("version", distilled.to_value(req.version)), ("anthropic-version", distilled.told(req.anthropic_version)), ("anthropic-workspace-id", distilled.told(req.anthropic_workspace_id))], [], [], [("Content-Type", "content-type")]) }
     match move distilled.download(op, to, call, { f => anthropic.api_match(f) }, { chunk => f(chunk)? })? {
         .Done(headers) => headers
         .Failed { failure, found } => fail anthropic.api_error(found.id, failure)
@@ -152,6 +157,7 @@ pub fn get_skill(req: GetSkillRequest) -> Skill
     }
     let call = distilled.Call { method: http.Method.Get, target, headers }
     let op = described(distilled.Operation { name: "Anthropic.GetSkill", method: "Skills/GetSkill", system: "anthropic-api", attributes: [("url.template", .Str("/v1/skills/{skill_id}")), ("anthropic.skill_id", .Str(req.skill_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("skill_id", distilled.to_value(req.skill_id)), ("anthropic-version", distilled.told(req.anthropic_version)), ("anthropic-workspace-id", distilled.told(req.anthropic_workspace_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => anthropic.api_match(f) }, { res, mode => distilled.json_body<Skill>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail anthropic.api_error(found.id, failure)
@@ -176,6 +182,7 @@ pub fn get_skill_version(req: GetSkillVersionRequest) -> SkillVersion
     }
     let call = distilled.Call { method: http.Method.Get, target, headers }
     let op = described(distilled.Operation { name: "Anthropic.GetSkillVersion", method: "Skills/GetSkillVersion", system: "anthropic-api", attributes: [("url.template", .Str("/v1/skills/{skill_id}/versions/{version}")), ("anthropic.skill_id", .Str(req.skill_id.clone())), ("anthropic.version", .Str(req.version.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("skill_id", distilled.to_value(req.skill_id)), ("version", distilled.to_value(req.version)), ("anthropic-version", distilled.told(req.anthropic_version)), ("anthropic-workspace-id", distilled.told(req.anthropic_workspace_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => anthropic.api_match(f) }, { res, mode => distilled.json_body<SkillVersion>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail anthropic.api_error(found.id, failure)
@@ -206,6 +213,7 @@ pub fn list_skills(req: ListSkillsRequest) -> ListSkillsResponse
     }
     let call = distilled.Call { method: http.Method.Get, target, headers }
     let op = described(distilled.Operation { name: "Anthropic.ListSkills", method: "Skills/ListSkills", system: "anthropic-api", attributes: [("url.template", .Str("/v1/skills"))] })
+    if distilled.Telemetry.verbose() { op.tell([("page", distilled.told(req.page)), ("limit", distilled.told(req.limit)), ("source", distilled.told(req.source)), ("anthropic-version", distilled.told(req.anthropic_version)), ("anthropic-workspace-id", distilled.told(req.anthropic_workspace_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => anthropic.api_match(f) }, { res, mode => distilled.json_body<ListSkillsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail anthropic.api_error(found.id, failure)
@@ -269,6 +277,7 @@ pub fn list_skill_versions(req: ListSkillVersionsRequest) -> ListSkillVersionsRe
     }
     let call = distilled.Call { method: http.Method.Get, target, headers }
     let op = described(distilled.Operation { name: "Anthropic.ListSkillVersions", method: "Skills/ListSkillVersions", system: "anthropic-api", attributes: [("url.template", .Str("/v1/skills/{skill_id}/versions")), ("anthropic.skill_id", .Str(req.skill_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("skill_id", distilled.to_value(req.skill_id)), ("page", distilled.told(req.page)), ("limit", distilled.told(req.limit)), ("anthropic-version", distilled.told(req.anthropic_version)), ("anthropic-workspace-id", distilled.told(req.anthropic_workspace_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => anthropic.api_match(f) }, { res, mode => distilled.json_body<ListSkillVersionsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail anthropic.api_error(found.id, failure)

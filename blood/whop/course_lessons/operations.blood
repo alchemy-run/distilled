@@ -37,6 +37,7 @@ pub fn create_course_lesson(req: CreateCourseLessonRequest) -> CourseLesson
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Whop.CreateCourseLesson", method: "CourseLessons/CreateCourseLesson", system: "whop-api", attributes: [("url.template", .Str("/course_lessons"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], ["signed_storyboard_playback_token", "signed_thumbnail_playback_token", "signed_video_playback_token"], []) }
     match move distilled.execute(op, to, call, { f => create_course_lesson_match(f) }, { res, mode => distilled.json_body<CourseLesson>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -67,6 +68,7 @@ pub fn delete_course_lesson(req: DeleteCourseLessonRequest) -> bool
     distilled.push_label(mut target, "id", req.id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Whop.DeleteCourseLesson", method: "CourseLessons/DeleteCourseLesson", system: "whop-api", attributes: [("url.template", .Str("/course_lessons/{id}")), ("whop.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_course_lesson_match(f) }, { res, mode => distilled.json_body<bool>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -97,6 +99,7 @@ pub fn get_course_lesson(req: GetCourseLessonRequest) -> CourseLesson
     distilled.push_label(mut target, "id", req.id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Whop.GetCourseLesson", method: "CourseLessons/GetCourseLesson", system: "whop-api", attributes: [("url.template", .Str("/course_lessons/{id}")), ("whop.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], ["signed_storyboard_playback_token", "signed_thumbnail_playback_token", "signed_video_playback_token"], []) }
     match move distilled.execute(op, to, call, { f => get_course_lesson_match(f) }, { res, mode => distilled.json_body<CourseLesson>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -144,6 +147,7 @@ pub fn list_course_lesson(req: ListCourseLessonRequest) -> ListCourseLessonRespo
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Whop.ListCourseLesson", method: "CourseLessons/ListCourseLesson", system: "whop-api", attributes: [("url.template", .Str("/course_lessons"))] })
+    if distilled.Telemetry.verbose() { op.tell([("after", distilled.told(req.after)), ("before", distilled.told(req.before)), ("first", distilled.told(req.first)), ("last", distilled.told(req.last)), ("course_id", distilled.told(req.course_id)), ("chapter_id", distilled.told(req.chapter_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_course_lesson_match(f) }, { res, mode => distilled.json_body<ListCourseLessonResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -209,6 +213,7 @@ pub fn mark_as_completed_course_lesson(req: MarkAsCompletedCourseLessonRequest) 
     target.push("/mark_as_completed")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Whop.MarkAsCompletedCourseLesson", method: "CourseLessons/MarkAsCompletedCourseLesson", system: "whop-api", attributes: [("url.template", .Str("/course_lessons/{lesson_id}/mark_as_completed")), ("whop.lesson_id", .Str(req.lesson_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("lesson_id", distilled.to_value(req.lesson_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => mark_as_completed_course_lesson_match(f) }, { res, mode => distilled.json_body<bool>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -240,6 +245,7 @@ pub fn start_course_lesson(req: StartCourseLessonRequest) -> bool
     target.push("/start")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Whop.StartCourseLesson", method: "CourseLessons/StartCourseLesson", system: "whop-api", attributes: [("url.template", .Str("/course_lessons/{lesson_id}/start")), ("whop.lesson_id", .Str(req.lesson_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("lesson_id", distilled.to_value(req.lesson_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => start_course_lesson_match(f) }, { res, mode => distilled.json_body<bool>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -277,6 +283,7 @@ pub fn submit_assessment_course_lesson(req: SubmitAssessmentCourseLessonRequest)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Whop.SubmitAssessmentCourseLesson", method: "CourseLessons/SubmitAssessmentCourseLesson", system: "whop-api", attributes: [("url.template", .Str("/course_lessons/{lesson_id}/submit_assessment")), ("whop.lesson_id", .Str(req.lesson_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("lesson_id", distilled.to_value(req.lesson_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => submit_assessment_course_lesson_match(f) }, { res, mode => distilled.json_body<SubmitAssessmentCourseLessonResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -326,6 +333,7 @@ pub fn update_course_lesson(req: UpdateCourseLessonRequest) -> CourseLesson
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Whop.UpdateCourseLesson", method: "CourseLessons/UpdateCourseLesson", system: "whop-api", attributes: [("url.template", .Str("/course_lessons/{id}")), ("whop.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], ["signed_storyboard_playback_token", "signed_thumbnail_playback_token", "signed_video_playback_token"], []) }
     match move distilled.execute(op, to, call, { f => update_course_lesson_match(f) }, { res, mode => distilled.json_body<CourseLesson>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

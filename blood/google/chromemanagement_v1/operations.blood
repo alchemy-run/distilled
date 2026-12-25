@@ -40,6 +40,7 @@ pub fn cancel_operations(req: CancelOperationsRequest) -> ()
     let content = if data.len() == 0 { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Chromemanagement.CancelOperations", method: "chromemanagement/CancelOperations", system: "gcp-api", attributes: [("gcp.client.service", .Str("chromemanagement")), ("url.template", .Str("v1/{+name}:cancel")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cancel_operations_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -73,6 +74,7 @@ pub fn check_enablement_status_customers_enterprise_security_insights(req: Check
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Chromemanagement.CheckEnablementStatusCustomersEnterpriseSecurityInsights", method: "chromemanagement/CheckEnablementStatusCustomersEnterpriseSecurityInsights", system: "gcp-api", attributes: [("gcp.client.service", .Str("chromemanagement")), ("url.template", .Str("v1/{+customer}/enterprise/securityInsights:checkEnablementStatus")), ("gcp.customer", .Str(req.customer.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("customer", distilled.to_value(req.customer))], [], [], []) }
     match move distilled.execute(op, to, call, { f => check_enablement_status_customers_enterprise_security_insights_match(f) }, { res, mode => distilled.json_body<GoogleChromeManagementVersionsV1CheckEnablementStatusResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -113,6 +115,7 @@ pub fn claim_customers_certificate_provisioning_processes(req: ClaimCustomersCer
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Chromemanagement.ClaimCustomersCertificateProvisioningProcesses", method: "chromemanagement/ClaimCustomersCertificateProvisioningProcesses", system: "gcp-api", attributes: [("gcp.client.service", .Str("chromemanagement")), ("url.template", .Str("v1/{+name}:claim")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => claim_customers_certificate_provisioning_processes_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -155,6 +158,7 @@ pub fn count_active_devices_customers_reports(req: CountActiveDevicesCustomersRe
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Chromemanagement.CountActiveDevicesCustomersReports", method: "chromemanagement/CountActiveDevicesCustomersReports", system: "gcp-api", attributes: [("gcp.client.service", .Str("chromemanagement")), ("url.template", .Str("v1/{+customer}/reports:countActiveDevices")), ("gcp.customer", .Str(req.customer.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("date.day", distilled.told(req.date_day)), ("date.month", distilled.told(req.date_month)), ("date.year", distilled.told(req.date_year)), ("customer", distilled.to_value(req.customer))], [], [], []) }
     match move distilled.execute(op, to, call, { f => count_active_devices_customers_reports_match(f) }, { res, mode => distilled.json_body<GoogleChromeManagementV1CountActiveDevicesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -198,6 +202,7 @@ pub fn count_chrome_app_requests_customers_apps(req: CountChromeAppRequestsCusto
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Chromemanagement.CountChromeAppRequestsCustomersApps", method: "chromemanagement/CountChromeAppRequestsCustomersApps", system: "gcp-api", attributes: [("gcp.client.service", .Str("chromemanagement")), ("url.template", .Str("v1/{+customer}/apps:countChromeAppRequests")), ("gcp.customer", .Str(req.customer.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("orderBy", distilled.told(req.order_by)), ("customer", distilled.to_value(req.customer)), ("pageToken", distilled.told(req.page_token)), ("pageSize", distilled.told(req.page_size)), ("orgUnitId", distilled.told(req.org_unit_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => count_chrome_app_requests_customers_apps_match(f) }, { res, mode => distilled.json_body<GoogleChromeManagementV1CountChromeAppRequestsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -249,6 +254,7 @@ pub fn count_chrome_browsers_needing_attention_customers_reports(req: CountChrom
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Chromemanagement.CountChromeBrowsersNeedingAttentionCustomersReports", method: "chromemanagement/CountChromeBrowsersNeedingAttentionCustomersReports", system: "gcp-api", attributes: [("gcp.client.service", .Str("chromemanagement")), ("url.template", .Str("v1/{+customer}/reports:countChromeBrowsersNeedingAttention")), ("gcp.customer", .Str(req.customer.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("customer", distilled.to_value(req.customer)), ("orgUnitId", distilled.told(req.org_unit_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => count_chrome_browsers_needing_attention_customers_reports_match(f) }, { res, mode => distilled.json_body<GoogleChromeManagementV1CountChromeBrowsersNeedingAttentionResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -289,6 +295,7 @@ pub fn count_chrome_crash_events_customers_reports(req: CountChromeCrashEventsCu
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Chromemanagement.CountChromeCrashEventsCustomersReports", method: "chromemanagement/CountChromeCrashEventsCustomersReports", system: "gcp-api", attributes: [("gcp.client.service", .Str("chromemanagement")), ("url.template", .Str("v1/{+customer}/reports:countChromeCrashEvents")), ("gcp.customer", .Str(req.customer.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("filter", distilled.told(req.filter)), ("orderBy", distilled.told(req.order_by)), ("orgUnitId", distilled.told(req.org_unit_id)), ("customer", distilled.to_value(req.customer))], [], [], []) }
     match move distilled.execute(op, to, call, { f => count_chrome_crash_events_customers_reports_match(f) }, { res, mode => distilled.json_body<GoogleChromeManagementV1CountChromeCrashEventsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -331,6 +338,7 @@ pub fn count_chrome_devices_reaching_auto_expiration_date_customers_reports(req:
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Chromemanagement.CountChromeDevicesReachingAutoExpirationDateCustomersReports", method: "chromemanagement/CountChromeDevicesReachingAutoExpirationDateCustomersReports", system: "gcp-api", attributes: [("gcp.client.service", .Str("chromemanagement")), ("url.template", .Str("v1/{+customer}/reports:countChromeDevicesReachingAutoExpirationDate")), ("gcp.customer", .Str(req.customer.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("customer", distilled.to_value(req.customer)), ("minAueDate", distilled.told(req.min_aue_date)), ("orgUnitId", distilled.told(req.org_unit_id)), ("maxAueDate", distilled.told(req.max_aue_date))], [], [], []) }
     match move distilled.execute(op, to, call, { f => count_chrome_devices_reaching_auto_expiration_date_customers_reports_match(f) }, { res, mode => distilled.json_body<GoogleChromeManagementV1CountChromeDevicesReachingAutoExpirationDateResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -370,6 +378,7 @@ pub fn count_chrome_devices_that_need_attention_customers_reports(req: CountChro
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Chromemanagement.CountChromeDevicesThatNeedAttentionCustomersReports", method: "chromemanagement/CountChromeDevicesThatNeedAttentionCustomersReports", system: "gcp-api", attributes: [("gcp.client.service", .Str("chromemanagement")), ("url.template", .Str("v1/{+customer}/reports:countChromeDevicesThatNeedAttention")), ("gcp.customer", .Str(req.customer.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("orgUnitId", distilled.told(req.org_unit_id)), ("readMask", distilled.told(req.read_mask)), ("customer", distilled.to_value(req.customer))], [], [], []) }
     match move distilled.execute(op, to, call, { f => count_chrome_devices_that_need_attention_customers_reports_match(f) }, { res, mode => distilled.json_body<GoogleChromeManagementV1CountChromeDevicesThatNeedAttentionResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -409,6 +418,7 @@ pub fn count_chrome_hardware_fleet_devices_customers_reports(req: CountChromeHar
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Chromemanagement.CountChromeHardwareFleetDevicesCustomersReports", method: "chromemanagement/CountChromeHardwareFleetDevicesCustomersReports", system: "gcp-api", attributes: [("gcp.client.service", .Str("chromemanagement")), ("url.template", .Str("v1/{+customer}/reports:countChromeHardwareFleetDevices")), ("gcp.customer", .Str(req.customer.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("readMask", distilled.told(req.read_mask)), ("customer", distilled.to_value(req.customer)), ("orgUnitId", distilled.told(req.org_unit_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => count_chrome_hardware_fleet_devices_customers_reports_match(f) }, { res, mode => distilled.json_body<GoogleChromeManagementV1CountChromeHardwareFleetDevicesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -452,6 +462,7 @@ pub fn count_chrome_profile_versions_customers_reports(req: CountChromeProfileVe
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Chromemanagement.CountChromeProfileVersionsCustomersReports", method: "chromemanagement/CountChromeProfileVersionsCustomersReports", system: "gcp-api", attributes: [("gcp.client.service", .Str("chromemanagement")), ("url.template", .Str("v1/{+customer}/reports:countChromeProfileVersions")), ("gcp.customer", .Str(req.customer.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("pageToken", distilled.told(req.page_token)), ("orgUnitId", distilled.told(req.org_unit_id)), ("customer", distilled.to_value(req.customer)), ("pageSize", distilled.told(req.page_size)), ("filter", distilled.told(req.filter))], [], [], []) }
     match move distilled.execute(op, to, call, { f => count_chrome_profile_versions_customers_reports_match(f) }, { res, mode => distilled.json_body<GoogleChromeManagementV1CountChromeProfileVersionsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -511,6 +522,7 @@ pub fn count_chrome_versions_customers_reports(req: CountChromeVersionsCustomers
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Chromemanagement.CountChromeVersionsCustomersReports", method: "chromemanagement/CountChromeVersionsCustomersReports", system: "gcp-api", attributes: [("gcp.client.service", .Str("chromemanagement")), ("url.template", .Str("v1/{+customer}/reports:countChromeVersions")), ("gcp.customer", .Str(req.customer.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("filter", distilled.told(req.filter)), ("orgUnitId", distilled.told(req.org_unit_id)), ("pageToken", distilled.told(req.page_token)), ("pageSize", distilled.told(req.page_size)), ("customer", distilled.to_value(req.customer))], [], [], []) }
     match move distilled.execute(op, to, call, { f => count_chrome_versions_customers_reports_match(f) }, { res, mode => distilled.json_body<GoogleChromeManagementV1CountChromeVersionsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -567,6 +579,7 @@ pub fn count_devices_per_boot_type_customers_reports(req: CountDevicesPerBootTyp
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Chromemanagement.CountDevicesPerBootTypeCustomersReports", method: "chromemanagement/CountDevicesPerBootTypeCustomersReports", system: "gcp-api", attributes: [("gcp.client.service", .Str("chromemanagement")), ("url.template", .Str("v1/{+customer}/reports:countDevicesPerBootType")), ("gcp.customer", .Str(req.customer.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("customer", distilled.to_value(req.customer)), ("date.month", distilled.told(req.date_month)), ("date.year", distilled.told(req.date_year)), ("date.day", distilled.told(req.date_day))], [], [], []) }
     match move distilled.execute(op, to, call, { f => count_devices_per_boot_type_customers_reports_match(f) }, { res, mode => distilled.json_body<GoogleChromeManagementV1CountDevicesPerBootTypeResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -607,6 +620,7 @@ pub fn count_devices_per_release_channel_customers_reports(req: CountDevicesPerR
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Chromemanagement.CountDevicesPerReleaseChannelCustomersReports", method: "chromemanagement/CountDevicesPerReleaseChannelCustomersReports", system: "gcp-api", attributes: [("gcp.client.service", .Str("chromemanagement")), ("url.template", .Str("v1/{+customer}/reports:countDevicesPerReleaseChannel")), ("gcp.customer", .Str(req.customer.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("date.year", distilled.told(req.date_year)), ("date.month", distilled.told(req.date_month)), ("date.day", distilled.told(req.date_day)), ("customer", distilled.to_value(req.customer))], [], [], []) }
     match move distilled.execute(op, to, call, { f => count_devices_per_release_channel_customers_reports_match(f) }, { res, mode => distilled.json_body<GoogleChromeManagementV1CountDevicesPerReleaseChannelResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -653,6 +667,7 @@ pub fn count_installed_apps_customers_reports(req: CountInstalledAppsCustomersRe
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Chromemanagement.CountInstalledAppsCustomersReports", method: "chromemanagement/CountInstalledAppsCustomersReports", system: "gcp-api", attributes: [("gcp.client.service", .Str("chromemanagement")), ("url.template", .Str("v1/{+customer}/reports:countInstalledApps")), ("gcp.customer", .Str(req.customer.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("customer", distilled.to_value(req.customer)), ("pageSize", distilled.told(req.page_size)), ("filter", distilled.told(req.filter)), ("orgUnitId", distilled.told(req.org_unit_id)), ("pageToken", distilled.told(req.page_token)), ("orderBy", distilled.told(req.order_by))], [], [], []) }
     match move distilled.execute(op, to, call, { f => count_installed_apps_customers_reports_match(f) }, { res, mode => distilled.json_body<GoogleChromeManagementV1CountInstalledAppsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -715,6 +730,7 @@ pub fn count_print_jobs_by_printer_customers_reports(req: CountPrintJobsByPrinte
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Chromemanagement.CountPrintJobsByPrinterCustomersReports", method: "chromemanagement/CountPrintJobsByPrinterCustomersReports", system: "gcp-api", attributes: [("gcp.client.service", .Str("chromemanagement")), ("url.template", .Str("v1/{+customer}/reports:countPrintJobsByPrinter")), ("gcp.customer", .Str(req.customer.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("pageSize", distilled.told(req.page_size)), ("printerOrgUnitId", distilled.told(req.printer_org_unit_id)), ("customer", distilled.to_value(req.customer)), ("orderBy", distilled.told(req.order_by)), ("filter", distilled.told(req.filter)), ("pageToken", distilled.told(req.page_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => count_print_jobs_by_printer_customers_reports_match(f) }, { res, mode => distilled.json_body<GoogleChromeManagementV1CountPrintJobsByPrinterResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -777,6 +793,7 @@ pub fn count_print_jobs_by_user_customers_reports(req: CountPrintJobsByUserCusto
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Chromemanagement.CountPrintJobsByUserCustomersReports", method: "chromemanagement/CountPrintJobsByUserCustomersReports", system: "gcp-api", attributes: [("gcp.client.service", .Str("chromemanagement")), ("url.template", .Str("v1/{+customer}/reports:countPrintJobsByUser")), ("gcp.customer", .Str(req.customer.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("customer", distilled.to_value(req.customer)), ("printerOrgUnitId", distilled.told(req.printer_org_unit_id)), ("orderBy", distilled.told(req.order_by)), ("pageSize", distilled.told(req.page_size)), ("filter", distilled.told(req.filter)), ("pageToken", distilled.told(req.page_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => count_print_jobs_by_user_customers_reports_match(f) }, { res, mode => distilled.json_body<GoogleChromeManagementV1CountPrintJobsByUserResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -839,6 +856,7 @@ pub fn create_customers_connector_configs(req: CreateCustomersConnectorConfigsRe
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Chromemanagement.CreateCustomersConnectorConfigs", method: "chromemanagement/CreateCustomersConnectorConfigs", system: "gcp-api", attributes: [("gcp.client.service", .Str("chromemanagement")), ("url.template", .Str("v1/{+parent}/connectorConfigs")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("connectorConfigId", distilled.told(req.connector_config_id)), ("parent", distilled.to_value(req.parent))], ["apiKey", "hecToken"], ["apiKey", "hecToken"], []) }
     match move distilled.execute(op, to, call, { f => create_customers_connector_configs_match(f) }, { res, mode => distilled.json_body<GoogleChromeManagementVersionsV1ConnectorConfig>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -893,6 +911,7 @@ pub fn create_customers_enrollment_tokens(req: CreateCustomersEnrollmentTokensRe
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Chromemanagement.CreateCustomersEnrollmentTokens", method: "chromemanagement/CreateCustomersEnrollmentTokens", system: "gcp-api", attributes: [("gcp.client.service", .Str("chromemanagement")), ("url.template", .Str("v1/{+parent}/enrollmentTokens")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("enrollmentTokenId", distilled.told(req.enrollment_token_id)), ("parent", distilled.to_value(req.parent))], ["token"], ["token"], []) }
     match move distilled.execute(op, to, call, { f => create_customers_enrollment_tokens_match(f) }, { res, mode => distilled.json_body<GoogleChromeManagementVersionsV1EnrollmentToken>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -939,6 +958,7 @@ pub fn create_customers_profiles_commands(req: CreateCustomersProfilesCommandsRe
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Chromemanagement.CreateCustomersProfilesCommands", method: "chromemanagement/CreateCustomersProfilesCommands", system: "gcp-api", attributes: [("gcp.client.service", .Str("chromemanagement")), ("url.template", .Str("v1/{+parent}/commands")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("parent", distilled.to_value(req.parent))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_customers_profiles_commands_match(f) }, { res, mode => distilled.json_body<GoogleChromeManagementVersionsV1ChromeBrowserProfileCommand>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -983,6 +1003,7 @@ pub fn create_customers_telemetry_notification_configs(req: CreateCustomersTelem
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Chromemanagement.CreateCustomersTelemetryNotificationConfigs", method: "chromemanagement/CreateCustomersTelemetryNotificationConfigs", system: "gcp-api", attributes: [("gcp.client.service", .Str("chromemanagement")), ("url.template", .Str("v1/{+parent}/telemetry/notificationConfigs")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("parent", distilled.to_value(req.parent))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_customers_telemetry_notification_configs_match(f) }, { res, mode => distilled.json_body<GoogleChromeManagementV1TelemetryNotificationConfig>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1016,6 +1037,7 @@ pub fn delete_customers_chrome_browsers(req: DeleteCustomersChromeBrowsersReques
     }
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Chromemanagement.DeleteCustomersChromeBrowsers", method: "chromemanagement/DeleteCustomersChromeBrowsers", system: "gcp-api", attributes: [("gcp.client.service", .Str("chromemanagement")), ("url.template", .Str("v1/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_customers_chrome_browsers_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1049,6 +1071,7 @@ pub fn delete_customers_connector_configs(req: DeleteCustomersConnectorConfigsRe
     }
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Chromemanagement.DeleteCustomersConnectorConfigs", method: "chromemanagement/DeleteCustomersConnectorConfigs", system: "gcp-api", attributes: [("gcp.client.service", .Str("chromemanagement")), ("url.template", .Str("v1/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_customers_connector_configs_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1083,6 +1106,7 @@ pub fn delete_customers_profiles(req: DeleteCustomersProfilesRequest) -> ()
     }
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Chromemanagement.DeleteCustomersProfiles", method: "chromemanagement/DeleteCustomersProfiles", system: "gcp-api", attributes: [("gcp.client.service", .Str("chromemanagement")), ("url.template", .Str("v1/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_customers_profiles_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1117,6 +1141,7 @@ pub fn delete_customers_telemetry_notification_configs(req: DeleteCustomersTelem
     }
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Chromemanagement.DeleteCustomersTelemetryNotificationConfigs", method: "chromemanagement/DeleteCustomersTelemetryNotificationConfigs", system: "gcp-api", attributes: [("gcp.client.service", .Str("chromemanagement")), ("url.template", .Str("v1/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_customers_telemetry_notification_configs_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1153,6 +1178,7 @@ pub fn delete_operations(req: DeleteOperationsRequest) -> ()
     }
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Chromemanagement.DeleteOperations", method: "chromemanagement/DeleteOperations", system: "gcp-api", attributes: [("gcp.client.service", .Str("chromemanagement")), ("url.template", .Str("v1/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_operations_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1193,6 +1219,7 @@ pub fn disable_customers_enterprise_security_insights(req: DisableCustomersEnter
     let content = if data.len() == 0 { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Chromemanagement.DisableCustomersEnterpriseSecurityInsights", method: "chromemanagement/DisableCustomersEnterpriseSecurityInsights", system: "gcp-api", attributes: [("gcp.client.service", .Str("chromemanagement")), ("url.template", .Str("v1/{+customer}/enterprise/securityInsights:disable")), ("gcp.customer", .Str(req.customer.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("customer", distilled.to_value(req.customer))], [], [], []) }
     match move distilled.execute(op, to, call, { f => disable_customers_enterprise_security_insights_match(f) }, { res, mode => distilled.json_body<GoogleChromeManagementVersionsV1DisableInsightsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1234,6 +1261,7 @@ pub fn enable_customers_enterprise_security_insights(req: EnableCustomersEnterpr
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Chromemanagement.EnableCustomersEnterpriseSecurityInsights", method: "chromemanagement/EnableCustomersEnterpriseSecurityInsights", system: "gcp-api", attributes: [("gcp.client.service", .Str("chromemanagement")), ("url.template", .Str("v1/{+customer}/enterprise/securityInsights:enable")), ("gcp.customer", .Str(req.customer.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("customer", distilled.to_value(req.customer))], [], [], []) }
     match move distilled.execute(op, to, call, { f => enable_customers_enterprise_security_insights_match(f) }, { res, mode => distilled.json_body<GoogleChromeManagementVersionsV1EnableInsightsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1282,6 +1310,7 @@ pub fn enumerate_print_jobs_customers_reports(req: EnumeratePrintJobsCustomersRe
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Chromemanagement.EnumeratePrintJobsCustomersReports", method: "chromemanagement/EnumeratePrintJobsCustomersReports", system: "gcp-api", attributes: [("gcp.client.service", .Str("chromemanagement")), ("url.template", .Str("v1/{+customer}/reports:enumeratePrintJobs")), ("gcp.customer", .Str(req.customer.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("orderBy", distilled.told(req.order_by)), ("customer", distilled.to_value(req.customer)), ("pageToken", distilled.told(req.page_token)), ("printerOrgUnitId", distilled.told(req.printer_org_unit_id)), ("pageSize", distilled.told(req.page_size)), ("filter", distilled.told(req.filter))], [], [], []) }
     match move distilled.execute(op, to, call, { f => enumerate_print_jobs_customers_reports_match(f) }, { res, mode => distilled.json_body<GoogleChromeManagementV1EnumeratePrintJobsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1341,6 +1370,7 @@ pub fn fetch_devices_requesting_extension_customers_apps(req: FetchDevicesReques
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Chromemanagement.FetchDevicesRequestingExtensionCustomersApps", method: "chromemanagement/FetchDevicesRequestingExtensionCustomersApps", system: "gcp-api", attributes: [("gcp.client.service", .Str("chromemanagement")), ("url.template", .Str("v1/{+customer}/apps:fetchDevicesRequestingExtension")), ("gcp.customer", .Str(req.customer.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("orgUnitId", distilled.told(req.org_unit_id)), ("customer", distilled.to_value(req.customer)), ("pageSize", distilled.told(req.page_size)), ("extensionId", distilled.told(req.extension_id)), ("pageToken", distilled.told(req.page_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => fetch_devices_requesting_extension_customers_apps_match(f) }, { res, mode => distilled.json_body<GoogleChromeManagementV1FetchDevicesRequestingExtensionResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1400,6 +1430,7 @@ pub fn fetch_users_requesting_extension_customers_apps(req: FetchUsersRequesting
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Chromemanagement.FetchUsersRequestingExtensionCustomersApps", method: "chromemanagement/FetchUsersRequestingExtensionCustomersApps", system: "gcp-api", attributes: [("gcp.client.service", .Str("chromemanagement")), ("url.template", .Str("v1/{+customer}/apps:fetchUsersRequestingExtension")), ("gcp.customer", .Str(req.customer.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("pageToken", distilled.told(req.page_token)), ("orgUnitId", distilled.told(req.org_unit_id)), ("extensionId", distilled.told(req.extension_id)), ("customer", distilled.to_value(req.customer)), ("pageSize", distilled.told(req.page_size))], [], [], []) }
     match move distilled.execute(op, to, call, { f => fetch_users_requesting_extension_customers_apps_match(f) }, { res, mode => distilled.json_body<GoogleChromeManagementV1FetchUsersRequestingExtensionResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1468,6 +1499,7 @@ pub fn find_installed_app_devices_customers_reports(req: FindInstalledAppDevices
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Chromemanagement.FindInstalledAppDevicesCustomersReports", method: "chromemanagement/FindInstalledAppDevicesCustomersReports", system: "gcp-api", attributes: [("gcp.client.service", .Str("chromemanagement")), ("url.template", .Str("v1/{+customer}/reports:findInstalledAppDevices")), ("gcp.customer", .Str(req.customer.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("orderBy", distilled.told(req.order_by)), ("pageToken", distilled.told(req.page_token)), ("appType", distilled.told(req.app_type)), ("orgUnitId", distilled.told(req.org_unit_id)), ("appId", distilled.told(req.app_id)), ("customer", distilled.to_value(req.customer)), ("filter", distilled.told(req.filter)), ("pageSize", distilled.told(req.page_size))], [], [], []) }
     match move distilled.execute(op, to, call, { f => find_installed_app_devices_customers_reports_match(f) }, { res, mode => distilled.json_body<GoogleChromeManagementV1FindInstalledAppDevicesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1536,6 +1568,7 @@ pub fn find_installed_app_profiles_customers_reports(req: FindInstalledAppProfil
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Chromemanagement.FindInstalledAppProfilesCustomersReports", method: "chromemanagement/FindInstalledAppProfilesCustomersReports", system: "gcp-api", attributes: [("gcp.client.service", .Str("chromemanagement")), ("url.template", .Str("v1/{+customer}/reports:findInstalledAppProfiles")), ("gcp.customer", .Str(req.customer.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("pageToken", distilled.told(req.page_token)), ("orgUnitId", distilled.told(req.org_unit_id)), ("filter", distilled.told(req.filter)), ("appId", distilled.told(req.app_id)), ("appType", distilled.told(req.app_type)), ("pageSize", distilled.told(req.page_size)), ("customer", distilled.to_value(req.customer)), ("orderBy", distilled.told(req.order_by))], [], [], []) }
     match move distilled.execute(op, to, call, { f => find_installed_app_profiles_customers_reports_match(f) }, { res, mode => distilled.json_body<GoogleChromeManagementV1FindInstalledAppProfilesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1598,6 +1631,7 @@ pub fn find_saas_usage_browsers_customers_reports(req: FindSaasUsageBrowsersCust
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Chromemanagement.FindSaasUsageBrowsersCustomersReports", method: "chromemanagement/FindSaasUsageBrowsersCustomersReports", system: "gcp-api", attributes: [("gcp.client.service", .Str("chromemanagement")), ("url.template", .Str("v1/{+customer}/reports:findSaasUsageBrowsers")), ("gcp.customer", .Str(req.customer.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("filter", distilled.told(req.filter)), ("orderBy", distilled.told(req.order_by)), ("app", distilled.told(req.app)), ("pageSize", distilled.told(req.page_size)), ("customer", distilled.to_value(req.customer)), ("pageToken", distilled.told(req.page_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => find_saas_usage_browsers_customers_reports_match(f) }, { res, mode => distilled.json_body<GoogleChromeManagementV1FindSaasUsageBrowsersResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1655,6 +1689,7 @@ pub fn find_saas_usage_customers_reports(req: FindSaasUsageCustomersReportsReque
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Chromemanagement.FindSaasUsageCustomersReports", method: "chromemanagement/FindSaasUsageCustomersReports", system: "gcp-api", attributes: [("gcp.client.service", .Str("chromemanagement")), ("url.template", .Str("v1/{+customer}/reports:findSaasUsage")), ("gcp.customer", .Str(req.customer.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("customer", distilled.to_value(req.customer)), ("pageSize", distilled.told(req.page_size)), ("filter", distilled.told(req.filter)), ("pageToken", distilled.told(req.page_token)), ("orderBy", distilled.told(req.order_by))], [], [], []) }
     match move distilled.execute(op, to, call, { f => find_saas_usage_customers_reports_match(f) }, { res, mode => distilled.json_body<GoogleChromeManagementV1FindSaasUsageReportsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1716,6 +1751,7 @@ pub fn find_saas_usage_profiles_customers_reports(req: FindSaasUsageProfilesCust
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Chromemanagement.FindSaasUsageProfilesCustomersReports", method: "chromemanagement/FindSaasUsageProfilesCustomersReports", system: "gcp-api", attributes: [("gcp.client.service", .Str("chromemanagement")), ("url.template", .Str("v1/{+customer}/reports:findSaasUsageProfiles")), ("gcp.customer", .Str(req.customer.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("orderBy", distilled.told(req.order_by)), ("pageSize", distilled.told(req.page_size)), ("customer", distilled.to_value(req.customer)), ("pageToken", distilled.told(req.page_token)), ("filter", distilled.told(req.filter)), ("app", distilled.told(req.app))], [], [], []) }
     match move distilled.execute(op, to, call, { f => find_saas_usage_profiles_customers_reports_match(f) }, { res, mode => distilled.json_body<GoogleChromeManagementV1FindSaasUsageProfilesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1761,6 +1797,7 @@ pub fn get_customers_apps_android(req: GetCustomersAppsAndroidRequest) -> Google
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Chromemanagement.GetCustomersAppsAndroid", method: "chromemanagement/GetCustomersAppsAndroid", system: "gcp-api", attributes: [("gcp.client.service", .Str("chromemanagement")), ("url.template", .Str("v1/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_customers_apps_android_match(f) }, { res, mode => distilled.json_body<GoogleChromeManagementV1AppDetails>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1791,6 +1828,7 @@ pub fn get_customers_apps_chrome(req: GetCustomersAppsChromeRequest) -> GoogleCh
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Chromemanagement.GetCustomersAppsChrome", method: "chromemanagement/GetCustomersAppsChrome", system: "gcp-api", attributes: [("gcp.client.service", .Str("chromemanagement")), ("url.template", .Str("v1/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_customers_apps_chrome_match(f) }, { res, mode => distilled.json_body<GoogleChromeManagementV1AppDetails>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1821,6 +1859,7 @@ pub fn get_customers_apps_web(req: GetCustomersAppsWebRequest) -> GoogleChromeMa
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Chromemanagement.GetCustomersAppsWeb", method: "chromemanagement/GetCustomersAppsWeb", system: "gcp-api", attributes: [("gcp.client.service", .Str("chromemanagement")), ("url.template", .Str("v1/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_customers_apps_web_match(f) }, { res, mode => distilled.json_body<GoogleChromeManagementV1AppDetails>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1851,6 +1890,7 @@ pub fn get_customers_certificate_provisioning_processes(req: GetCustomersCertifi
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Chromemanagement.GetCustomersCertificateProvisioningProcesses", method: "chromemanagement/GetCustomersCertificateProvisioningProcesses", system: "gcp-api", attributes: [("gcp.client.service", .Str("chromemanagement")), ("url.template", .Str("v1/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_customers_certificate_provisioning_processes_match(f) }, { res, mode => distilled.json_body<GoogleChromeManagementVersionsV1CertificateProvisioningProcess>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1882,6 +1922,7 @@ pub fn get_customers_certificate_provisioning_processes_operations(req: GetCusto
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Chromemanagement.GetCustomersCertificateProvisioningProcessesOperations", method: "chromemanagement/GetCustomersCertificateProvisioningProcessesOperations", system: "gcp-api", attributes: [("gcp.client.service", .Str("chromemanagement")), ("url.template", .Str("v1/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_customers_certificate_provisioning_processes_operations_match(f) }, { res, mode => distilled.json_body<GoogleLongrunningOperation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1911,6 +1952,7 @@ pub fn get_customers_chrome_browsers(req: GetCustomersChromeBrowsersRequest) -> 
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Chromemanagement.GetCustomersChromeBrowsers", method: "chromemanagement/GetCustomersChromeBrowsers", system: "gcp-api", attributes: [("gcp.client.service", .Str("chromemanagement")), ("url.template", .Str("v1/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_customers_chrome_browsers_match(f) }, { res, mode => distilled.json_body<GoogleChromeManagementVersionsV1ChromeBrowser>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1940,6 +1982,7 @@ pub fn get_customers_connector_configs(req: GetCustomersConnectorConfigsRequest)
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Chromemanagement.GetCustomersConnectorConfigs", method: "chromemanagement/GetCustomersConnectorConfigs", system: "gcp-api", attributes: [("gcp.client.service", .Str("chromemanagement")), ("url.template", .Str("v1/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], ["apiKey", "hecToken"], []) }
     match move distilled.execute(op, to, call, { f => get_customers_connector_configs_match(f) }, { res, mode => distilled.json_body<GoogleChromeManagementVersionsV1ConnectorConfig>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1969,6 +2012,7 @@ pub fn get_customers_enrollment_tokens(req: GetCustomersEnrollmentTokensRequest)
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Chromemanagement.GetCustomersEnrollmentTokens", method: "chromemanagement/GetCustomersEnrollmentTokens", system: "gcp-api", attributes: [("gcp.client.service", .Str("chromemanagement")), ("url.template", .Str("v1/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], ["token"], []) }
     match move distilled.execute(op, to, call, { f => get_customers_enrollment_tokens_match(f) }, { res, mode => distilled.json_body<GoogleChromeManagementVersionsV1EnrollmentToken>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1998,6 +2042,7 @@ pub fn get_customers_profiles(req: GetCustomersProfilesRequest) -> GoogleChromeM
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Chromemanagement.GetCustomersProfiles", method: "chromemanagement/GetCustomersProfiles", system: "gcp-api", attributes: [("gcp.client.service", .Str("chromemanagement")), ("url.template", .Str("v1/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_customers_profiles_match(f) }, { res, mode => distilled.json_body<GoogleChromeManagementVersionsV1ChromeBrowserProfile>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2028,6 +2073,7 @@ pub fn get_customers_profiles_commands(req: GetCustomersProfilesCommandsRequest)
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Chromemanagement.GetCustomersProfilesCommands", method: "chromemanagement/GetCustomersProfilesCommands", system: "gcp-api", attributes: [("gcp.client.service", .Str("chromemanagement")), ("url.template", .Str("v1/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_customers_profiles_commands_match(f) }, { res, mode => distilled.json_body<GoogleChromeManagementVersionsV1ChromeBrowserProfileCommand>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2061,6 +2107,7 @@ pub fn get_customers_telemetry_devices(req: GetCustomersTelemetryDevicesRequest)
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Chromemanagement.GetCustomersTelemetryDevices", method: "chromemanagement/GetCustomersTelemetryDevices", system: "gcp-api", attributes: [("gcp.client.service", .Str("chromemanagement")), ("url.template", .Str("v1/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name)), ("readMask", distilled.told(req.read_mask))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_customers_telemetry_devices_match(f) }, { res, mode => distilled.json_body<GoogleChromeManagementV1TelemetryDevice>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2094,6 +2141,7 @@ pub fn get_customers_telemetry_users(req: GetCustomersTelemetryUsersRequest) -> 
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Chromemanagement.GetCustomersTelemetryUsers", method: "chromemanagement/GetCustomersTelemetryUsers", system: "gcp-api", attributes: [("gcp.client.service", .Str("chromemanagement")), ("url.template", .Str("v1/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name)), ("readMask", distilled.told(req.read_mask))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_customers_telemetry_users_match(f) }, { res, mode => distilled.json_body<GoogleChromeManagementV1TelemetryUser>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2125,6 +2173,7 @@ pub fn get_subscription_info_customers(req: GetSubscriptionInfoCustomersRequest)
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Chromemanagement.GetSubscriptionInfoCustomers", method: "chromemanagement/GetSubscriptionInfoCustomers", system: "gcp-api", attributes: [("gcp.client.service", .Str("chromemanagement")), ("url.template", .Str("v1/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_subscription_info_customers_match(f) }, { res, mode => distilled.json_body<GoogleChromeManagementVersionsV1SubscriptionInfo>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2166,6 +2215,7 @@ pub fn list_customers_chrome_browsers(req: ListCustomersChromeBrowsersRequest) -
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Chromemanagement.ListCustomersChromeBrowsers", method: "chromemanagement/ListCustomersChromeBrowsers", system: "gcp-api", attributes: [("gcp.client.service", .Str("chromemanagement")), ("url.template", .Str("v1/{+parent}/chromeBrowsers")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("filter", distilled.told(req.filter)), ("pageSize", distilled.told(req.page_size)), ("parent", distilled.to_value(req.parent)), ("pageToken", distilled.told(req.page_token)), ("orderBy", distilled.told(req.order_by))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_customers_chrome_browsers_match(f) }, { res, mode => distilled.json_body<GoogleChromeManagementVersionsV1ListChromeBrowsersResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2218,6 +2268,7 @@ pub fn list_customers_connector_configs(req: ListCustomersConnectorConfigsReques
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Chromemanagement.ListCustomersConnectorConfigs", method: "chromemanagement/ListCustomersConnectorConfigs", system: "gcp-api", attributes: [("gcp.client.service", .Str("chromemanagement")), ("url.template", .Str("v1/{+parent}/connectorConfigs")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("pageToken", distilled.told(req.page_token)), ("pageSize", distilled.told(req.page_size)), ("parent", distilled.to_value(req.parent))], [], ["apiKey", "hecToken"], []) }
     match move distilled.execute(op, to, call, { f => list_customers_connector_configs_match(f) }, { res, mode => distilled.json_body<GoogleChromeManagementVersionsV1ListConnectorConfigsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2273,6 +2324,7 @@ pub fn list_customers_enrollment_tokens(req: ListCustomersEnrollmentTokensReques
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Chromemanagement.ListCustomersEnrollmentTokens", method: "chromemanagement/ListCustomersEnrollmentTokens", system: "gcp-api", attributes: [("gcp.client.service", .Str("chromemanagement")), ("url.template", .Str("v1/{+parent}/enrollmentTokens")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("pageSize", distilled.told(req.page_size)), ("filter", distilled.told(req.filter)), ("pageToken", distilled.told(req.page_token)), ("parent", distilled.to_value(req.parent))], [], ["token"], []) }
     match move distilled.execute(op, to, call, { f => list_customers_enrollment_tokens_match(f) }, { res, mode => distilled.json_body<GoogleChromeManagementVersionsV1ListEnrollmentTokensResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2331,6 +2383,7 @@ pub fn list_customers_profiles(req: ListCustomersProfilesRequest) -> GoogleChrom
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Chromemanagement.ListCustomersProfiles", method: "chromemanagement/ListCustomersProfiles", system: "gcp-api", attributes: [("gcp.client.service", .Str("chromemanagement")), ("url.template", .Str("v1/{+parent}/profiles")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("pageSize", distilled.told(req.page_size)), ("orderBy", distilled.told(req.order_by)), ("parent", distilled.to_value(req.parent)), ("pageToken", distilled.told(req.page_token)), ("filter", distilled.told(req.filter))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_customers_profiles_match(f) }, { res, mode => distilled.json_body<GoogleChromeManagementVersionsV1ListChromeBrowserProfilesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2384,6 +2437,7 @@ pub fn list_customers_profiles_commands(req: ListCustomersProfilesCommandsReques
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Chromemanagement.ListCustomersProfilesCommands", method: "chromemanagement/ListCustomersProfilesCommands", system: "gcp-api", attributes: [("gcp.client.service", .Str("chromemanagement")), ("url.template", .Str("v1/{+parent}/commands")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("pageToken", distilled.told(req.page_token)), ("pageSize", distilled.told(req.page_size)), ("parent", distilled.to_value(req.parent))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_customers_profiles_commands_match(f) }, { res, mode => distilled.json_body<GoogleChromeManagementVersionsV1ListChromeBrowserProfileCommandsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2443,6 +2497,7 @@ pub fn list_customers_telemetry_devices(req: ListCustomersTelemetryDevicesReques
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Chromemanagement.ListCustomersTelemetryDevices", method: "chromemanagement/ListCustomersTelemetryDevices", system: "gcp-api", attributes: [("gcp.client.service", .Str("chromemanagement")), ("url.template", .Str("v1/{+parent}/telemetry/devices")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("readMask", distilled.told(req.read_mask)), ("pageSize", distilled.told(req.page_size)), ("parent", distilled.to_value(req.parent)), ("pageToken", distilled.told(req.page_token)), ("filter", distilled.told(req.filter))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_customers_telemetry_devices_match(f) }, { res, mode => distilled.json_body<GoogleChromeManagementV1ListTelemetryDevicesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2502,6 +2557,7 @@ pub fn list_customers_telemetry_events(req: ListCustomersTelemetryEventsRequest)
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Chromemanagement.ListCustomersTelemetryEvents", method: "chromemanagement/ListCustomersTelemetryEvents", system: "gcp-api", attributes: [("gcp.client.service", .Str("chromemanagement")), ("url.template", .Str("v1/{+parent}/telemetry/events")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("filter", distilled.told(req.filter)), ("pageToken", distilled.told(req.page_token)), ("parent", distilled.to_value(req.parent)), ("readMask", distilled.told(req.read_mask)), ("pageSize", distilled.told(req.page_size))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_customers_telemetry_events_match(f) }, { res, mode => distilled.json_body<GoogleChromeManagementV1ListTelemetryEventsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2555,6 +2611,7 @@ pub fn list_customers_telemetry_notification_configs(req: ListCustomersTelemetry
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Chromemanagement.ListCustomersTelemetryNotificationConfigs", method: "chromemanagement/ListCustomersTelemetryNotificationConfigs", system: "gcp-api", attributes: [("gcp.client.service", .Str("chromemanagement")), ("url.template", .Str("v1/{+parent}/telemetry/notificationConfigs")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("parent", distilled.to_value(req.parent)), ("pageSize", distilled.told(req.page_size)), ("pageToken", distilled.told(req.page_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_customers_telemetry_notification_configs_match(f) }, { res, mode => distilled.json_body<GoogleChromeManagementV1ListTelemetryNotificationConfigsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2614,6 +2671,7 @@ pub fn list_customers_telemetry_users(req: ListCustomersTelemetryUsersRequest) -
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Chromemanagement.ListCustomersTelemetryUsers", method: "chromemanagement/ListCustomersTelemetryUsers", system: "gcp-api", attributes: [("gcp.client.service", .Str("chromemanagement")), ("url.template", .Str("v1/{+parent}/telemetry/users")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("parent", distilled.to_value(req.parent)), ("filter", distilled.told(req.filter)), ("pageToken", distilled.told(req.page_token)), ("readMask", distilled.told(req.read_mask)), ("pageSize", distilled.told(req.page_size))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_customers_telemetry_users_match(f) }, { res, mode => distilled.json_body<GoogleChromeManagementV1ListTelemetryUsersResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2673,6 +2731,7 @@ pub fn list_operations(req: ListOperationsRequest) -> GoogleLongrunningListOpera
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Chromemanagement.ListOperations", method: "chromemanagement/ListOperations", system: "gcp-api", attributes: [("gcp.client.service", .Str("chromemanagement")), ("url.template", .Str("v1/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("pageToken", distilled.told(req.page_token)), ("name", distilled.to_value(req.name)), ("filter", distilled.told(req.filter)), ("pageSize", distilled.told(req.page_size)), ("returnPartialSuccess", distilled.told(req.return_partial_success))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_operations_match(f) }, { res, mode => distilled.json_body<GoogleLongrunningListOperationsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2729,6 +2788,7 @@ pub fn move_customers_chrome_browsers(req: MoveCustomersChromeBrowsersRequest) -
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Chromemanagement.MoveCustomersChromeBrowsers", method: "chromemanagement/MoveCustomersChromeBrowsers", system: "gcp-api", attributes: [("gcp.client.service", .Str("chromemanagement")), ("url.template", .Str("v1/{+parent}/chromeBrowsers:move")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("parent", distilled.to_value(req.parent))], [], [], []) }
     match move distilled.execute(op, to, call, { f => move_customers_chrome_browsers_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2770,6 +2830,7 @@ pub fn move_customers_third_party_profile_users(req: MoveCustomersThirdPartyProf
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Chromemanagement.MoveCustomersThirdPartyProfileUsers", method: "chromemanagement/MoveCustomersThirdPartyProfileUsers", system: "gcp-api", attributes: [("gcp.client.service", .Str("chromemanagement")), ("url.template", .Str("v1/{+name}:move")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => move_customers_third_party_profile_users_match(f) }, { res, mode => distilled.json_body<GoogleChromeManagementVersionsV1MoveThirdPartyProfileUserResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2839,6 +2900,7 @@ pub fn patch_customers_chrome_browsers(req: PatchCustomersChromeBrowsersRequest)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Chromemanagement.PatchCustomersChromeBrowsers", method: "chromemanagement/PatchCustomersChromeBrowsers", system: "gcp-api", attributes: [("gcp.client.service", .Str("chromemanagement")), ("url.template", .Str("v1/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("updateMask", distilled.told(req.update_mask)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => patch_customers_chrome_browsers_match(f) }, { res, mode => distilled.json_body<GoogleChromeManagementVersionsV1ChromeBrowser>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2884,6 +2946,7 @@ pub fn patch_customers_connector_configs(req: PatchCustomersConnectorConfigsRequ
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Chromemanagement.PatchCustomersConnectorConfigs", method: "chromemanagement/PatchCustomersConnectorConfigs", system: "gcp-api", attributes: [("gcp.client.service", .Str("chromemanagement")), ("url.template", .Str("v1/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("updateMask", distilled.told(req.update_mask)), ("name", distilled.to_value(req.name))], ["apiKey", "hecToken"], ["apiKey", "hecToken"], []) }
     match move distilled.execute(op, to, call, { f => patch_customers_connector_configs_match(f) }, { res, mode => distilled.json_body<GoogleChromeManagementVersionsV1ConnectorConfig>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2935,6 +2998,7 @@ pub fn query_content_transfers_breakdowns_customers_enterprise_security_insights
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Chromemanagement.QueryContentTransfersBreakdownsCustomersEnterpriseSecurityInsights", method: "chromemanagement/QueryContentTransfersBreakdownsCustomersEnterpriseSecurityInsights", system: "gcp-api", attributes: [("gcp.client.service", .Str("chromemanagement")), ("url.template", .Str("v1/{+customer}/enterprise/securityInsights:queryContentTransfersBreakdowns")), ("gcp.customer", .Str(req.customer.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("breakdown", distilled.told(req.breakdown)), ("pageToken", distilled.told(req.page_token)), ("fixedTimeRange", distilled.told(req.fixed_time_range)), ("metric", distilled.told(req.metric)), ("customer", distilled.to_value(req.customer)), ("filter", distilled.told(req.filter)), ("pageSize", distilled.told(req.page_size))], [], [], []) }
     match move distilled.execute(op, to, call, { f => query_content_transfers_breakdowns_customers_enterprise_security_insights_match(f) }, { res, mode => distilled.json_body<GoogleChromeManagementVersionsV1QueryContentTransfersBreakdownsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2985,6 +3049,7 @@ pub fn query_content_transfers_customers_enterprise_security_insights(req: Query
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Chromemanagement.QueryContentTransfersCustomersEnterpriseSecurityInsights", method: "chromemanagement/QueryContentTransfersCustomersEnterpriseSecurityInsights", system: "gcp-api", attributes: [("gcp.client.service", .Str("chromemanagement")), ("url.template", .Str("v1/{+customer}/enterprise/securityInsights:queryContentTransfers")), ("gcp.customer", .Str(req.customer.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("filter", distilled.told(req.filter)), ("customer", distilled.to_value(req.customer))], [], [], []) }
     match move distilled.execute(op, to, call, { f => query_content_transfers_customers_enterprise_security_insights_match(f) }, { res, mode => distilled.json_body<GoogleChromeManagementVersionsV1QueryContentTransfersResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3036,6 +3101,7 @@ pub fn query_url_visits_breakdowns_customers_enterprise_security_insights(req: Q
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Chromemanagement.QueryUrlVisitsBreakdownsCustomersEnterpriseSecurityInsights", method: "chromemanagement/QueryUrlVisitsBreakdownsCustomersEnterpriseSecurityInsights", system: "gcp-api", attributes: [("gcp.client.service", .Str("chromemanagement")), ("url.template", .Str("v1/{+customer}/enterprise/securityInsights:queryUrlVisitsBreakdowns")), ("gcp.customer", .Str(req.customer.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("pageSize", distilled.told(req.page_size)), ("customer", distilled.to_value(req.customer)), ("metric", distilled.told(req.metric)), ("breakdown", distilled.told(req.breakdown)), ("fixedTimeRange", distilled.told(req.fixed_time_range)), ("pageToken", distilled.told(req.page_token)), ("filter", distilled.told(req.filter))], [], [], []) }
     match move distilled.execute(op, to, call, { f => query_url_visits_breakdowns_customers_enterprise_security_insights_match(f) }, { res, mode => distilled.json_body<GoogleChromeManagementVersionsV1QueryUrlVisitsBreakdownsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3088,6 +3154,7 @@ pub fn query_url_visits_customers_enterprise_security_insights(req: QueryUrlVisi
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Chromemanagement.QueryUrlVisitsCustomersEnterpriseSecurityInsights", method: "chromemanagement/QueryUrlVisitsCustomersEnterpriseSecurityInsights", system: "gcp-api", attributes: [("gcp.client.service", .Str("chromemanagement")), ("url.template", .Str("v1/{+customer}/enterprise/securityInsights:queryUrlVisits")), ("gcp.customer", .Str(req.customer.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("customer", distilled.to_value(req.customer)), ("filter", distilled.told(req.filter))], [], [], []) }
     match move distilled.execute(op, to, call, { f => query_url_visits_customers_enterprise_security_insights_match(f) }, { res, mode => distilled.json_body<GoogleChromeManagementVersionsV1QueryUrlVisitsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3125,6 +3192,7 @@ pub fn revoke_customers_enrollment_tokens(req: RevokeCustomersEnrollmentTokensRe
     let content = if data.len() == 0 { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Chromemanagement.RevokeCustomersEnrollmentTokens", method: "chromemanagement/RevokeCustomersEnrollmentTokens", system: "gcp-api", attributes: [("gcp.client.service", .Str("chromemanagement")), ("url.template", .Str("v1/{+name}:revoke")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], ["token"], []) }
     match move distilled.execute(op, to, call, { f => revoke_customers_enrollment_tokens_match(f) }, { res, mode => distilled.json_body<GoogleChromeManagementVersionsV1EnrollmentToken>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3165,6 +3233,7 @@ pub fn set_failure_customers_certificate_provisioning_processes(req: SetFailureC
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Chromemanagement.SetFailureCustomersCertificateProvisioningProcesses", method: "chromemanagement/SetFailureCustomersCertificateProvisioningProcesses", system: "gcp-api", attributes: [("gcp.client.service", .Str("chromemanagement")), ("url.template", .Str("v1/{+name}:setFailure")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => set_failure_customers_certificate_provisioning_processes_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3208,6 +3277,7 @@ pub fn sign_data_customers_certificate_provisioning_processes(req: SignDataCusto
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Chromemanagement.SignDataCustomersCertificateProvisioningProcesses", method: "chromemanagement/SignDataCustomersCertificateProvisioningProcesses", system: "gcp-api", attributes: [("gcp.client.service", .Str("chromemanagement")), ("url.template", .Str("v1/{+name}:signData")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => sign_data_customers_certificate_provisioning_processes_match(f) }, { res, mode => distilled.json_body<GoogleLongrunningOperation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3249,6 +3319,7 @@ pub fn upload_certificate_customers_certificate_provisioning_processes(req: Uplo
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Chromemanagement.UploadCertificateCustomersCertificateProvisioningProcesses", method: "chromemanagement/UploadCertificateCustomersCertificateProvisioningProcesses", system: "gcp-api", attributes: [("gcp.client.service", .Str("chromemanagement")), ("url.template", .Str("v1/{+name}:uploadCertificate")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => upload_certificate_customers_certificate_provisioning_processes_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

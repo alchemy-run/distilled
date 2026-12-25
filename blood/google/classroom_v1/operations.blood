@@ -34,6 +34,7 @@ pub fn accept_invitations(req: AcceptInvitationsRequest) -> ()
     }
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Classroom.AcceptInvitations", method: "classroom/AcceptInvitations", system: "gcp-api", attributes: [("gcp.client.service", .Str("classroom")), ("url.template", .Str("v1/invitations/{id}:accept")), ("gcp.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => accept_invitations_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -98,6 +99,7 @@ pub fn create_courses(req: CreateCoursesRequest) -> Course
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Classroom.CreateCourses", method: "classroom/CreateCourses", system: "gcp-api", attributes: [("gcp.client.service", .Str("classroom")), ("url.template", .Str("v1/courses"))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_courses_match(f) }, { res, mode => distilled.json_body<Course>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -142,6 +144,7 @@ pub fn create_courses_aliases(req: CreateCoursesAliasesRequest) -> CourseAlias
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Classroom.CreateCoursesAliases", method: "classroom/CreateCoursesAliases", system: "gcp-api", attributes: [("gcp.client.service", .Str("classroom")), ("url.template", .Str("v1/courses/{courseId}/aliases")), ("gcp.course_id", .Str(req.course_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("courseId", distilled.to_value(req.course_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_courses_aliases_match(f) }, { res, mode => distilled.json_body<CourseAlias>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -195,6 +198,7 @@ pub fn create_courses_announcements(req: CreateCoursesAnnouncementsRequest) -> A
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Classroom.CreateCoursesAnnouncements", method: "classroom/CreateCoursesAnnouncements", system: "gcp-api", attributes: [("gcp.client.service", .Str("classroom")), ("url.template", .Str("v1/courses/{courseId}/announcements")), ("gcp.course_id", .Str(req.course_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("courseId", distilled.to_value(req.course_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_courses_announcements_match(f) }, { res, mode => distilled.json_body<Announcement>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -254,6 +258,7 @@ pub fn create_courses_announcements_add_on_attachments(req: CreateCoursesAnnounc
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Classroom.CreateCoursesAnnouncementsAddOnAttachments", method: "classroom/CreateCoursesAnnouncementsAddOnAttachments", system: "gcp-api", attributes: [("gcp.client.service", .Str("classroom")), ("url.template", .Str("v1/courses/{courseId}/announcements/{itemId}/addOnAttachments")), ("gcp.item_id", .Str(req.item_id.clone())), ("gcp.course_id", .Str(req.course_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("itemId", distilled.to_value(req.item_id)), ("courseId", distilled.to_value(req.course_id)), ("postId", distilled.told(req.post_id)), ("addOnToken", distilled.told_secret(req.add_on_token is .Some(_)))], ["addOnToken"], [], []) }
     match move distilled.execute(op, to, call, { f => create_courses_announcements_add_on_attachments_match(f) }, { res, mode => distilled.json_body<AddOnAttachment>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -323,6 +328,7 @@ pub fn create_courses_course_work(req: CreateCoursesCourseWorkRequest) -> Course
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Classroom.CreateCoursesCourseWork", method: "classroom/CreateCoursesCourseWork", system: "gcp-api", attributes: [("gcp.client.service", .Str("classroom")), ("url.template", .Str("v1/courses/{courseId}/courseWork")), ("gcp.course_id", .Str(req.course_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("courseId", distilled.to_value(req.course_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_courses_course_work_match(f) }, { res, mode => distilled.json_body<CourseWork>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -382,6 +388,7 @@ pub fn create_courses_course_work_add_on_attachments(req: CreateCoursesCourseWor
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Classroom.CreateCoursesCourseWorkAddOnAttachments", method: "classroom/CreateCoursesCourseWorkAddOnAttachments", system: "gcp-api", attributes: [("gcp.client.service", .Str("classroom")), ("url.template", .Str("v1/courses/{courseId}/courseWork/{itemId}/addOnAttachments")), ("gcp.item_id", .Str(req.item_id.clone())), ("gcp.course_id", .Str(req.course_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("itemId", distilled.to_value(req.item_id)), ("addOnToken", distilled.told_secret(req.add_on_token is .Some(_))), ("postId", distilled.told(req.post_id)), ("courseId", distilled.to_value(req.course_id))], ["addOnToken"], [], []) }
     match move distilled.execute(op, to, call, { f => create_courses_course_work_add_on_attachments_match(f) }, { res, mode => distilled.json_body<AddOnAttachment>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -438,6 +445,7 @@ pub fn create_courses_course_work_materials(req: CreateCoursesCourseWorkMaterial
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Classroom.CreateCoursesCourseWorkMaterials", method: "classroom/CreateCoursesCourseWorkMaterials", system: "gcp-api", attributes: [("gcp.client.service", .Str("classroom")), ("url.template", .Str("v1/courses/{courseId}/courseWorkMaterials")), ("gcp.course_id", .Str(req.course_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("courseId", distilled.to_value(req.course_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_courses_course_work_materials_match(f) }, { res, mode => distilled.json_body<CourseWorkMaterial>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -497,6 +505,7 @@ pub fn create_courses_course_work_materials_add_on_attachments(req: CreateCourse
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Classroom.CreateCoursesCourseWorkMaterialsAddOnAttachments", method: "classroom/CreateCoursesCourseWorkMaterialsAddOnAttachments", system: "gcp-api", attributes: [("gcp.client.service", .Str("classroom")), ("url.template", .Str("v1/courses/{courseId}/courseWorkMaterials/{itemId}/addOnAttachments")), ("gcp.item_id", .Str(req.item_id.clone())), ("gcp.course_id", .Str(req.course_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("itemId", distilled.to_value(req.item_id)), ("addOnToken", distilled.told_secret(req.add_on_token is .Some(_))), ("courseId", distilled.to_value(req.course_id)), ("postId", distilled.told(req.post_id))], ["addOnToken"], [], []) }
     match move distilled.execute(op, to, call, { f => create_courses_course_work_materials_add_on_attachments_match(f) }, { res, mode => distilled.json_body<AddOnAttachment>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -554,6 +563,7 @@ pub fn create_courses_course_work_rubrics(req: CreateCoursesCourseWorkRubricsReq
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Classroom.CreateCoursesCourseWorkRubrics", method: "classroom/CreateCoursesCourseWorkRubrics", system: "gcp-api", attributes: [("gcp.client.service", .Str("classroom")), ("url.template", .Str("v1/courses/{courseId}/courseWork/{courseWorkId}/rubrics")), ("gcp.course_work_id", .Str(req.course_work_id.clone())), ("gcp.course_id", .Str(req.course_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("courseWorkId", distilled.to_value(req.course_work_id)), ("courseId", distilled.to_value(req.course_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_courses_course_work_rubrics_match(f) }, { res, mode => distilled.json_body<Rubric>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -613,6 +623,7 @@ pub fn create_courses_posts_add_on_attachments(req: CreateCoursesPostsAddOnAttac
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Classroom.CreateCoursesPostsAddOnAttachments", method: "classroom/CreateCoursesPostsAddOnAttachments", system: "gcp-api", attributes: [("gcp.client.service", .Str("classroom")), ("url.template", .Str("v1/courses/{courseId}/posts/{postId}/addOnAttachments")), ("gcp.post_id", .Str(req.post_id.clone())), ("gcp.course_id", .Str(req.course_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("itemId", distilled.told(req.item_id)), ("postId", distilled.to_value(req.post_id)), ("addOnToken", distilled.told_secret(req.add_on_token is .Some(_))), ("courseId", distilled.to_value(req.course_id))], ["addOnToken"], [], []) }
     match move distilled.execute(op, to, call, { f => create_courses_posts_add_on_attachments_match(f) }, { res, mode => distilled.json_body<AddOnAttachment>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -657,6 +668,7 @@ pub fn create_courses_student_groups(req: CreateCoursesStudentGroupsRequest) -> 
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Classroom.CreateCoursesStudentGroups", method: "classroom/CreateCoursesStudentGroups", system: "gcp-api", attributes: [("gcp.client.service", .Str("classroom")), ("url.template", .Str("v1/courses/{courseId}/studentGroups")), ("gcp.course_id", .Str(req.course_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("courseId", distilled.to_value(req.course_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_courses_student_groups_match(f) }, { res, mode => distilled.json_body<StudentGroup>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -703,6 +715,7 @@ pub fn create_courses_student_groups_student_group_members(req: CreateCoursesStu
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Classroom.CreateCoursesStudentGroupsStudentGroupMembers", method: "classroom/CreateCoursesStudentGroupsStudentGroupMembers", system: "gcp-api", attributes: [("gcp.client.service", .Str("classroom")), ("url.template", .Str("v1/courses/{courseId}/studentGroups/{studentGroupId}/studentGroupMembers")), ("gcp.course_id", .Str(req.course_id.clone())), ("gcp.student_group_id", .Str(req.student_group_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("courseId", distilled.to_value(req.course_id)), ("studentGroupId", distilled.to_value(req.student_group_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_courses_student_groups_student_group_members_match(f) }, { res, mode => distilled.json_body<StudentGroupMember>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -756,6 +769,7 @@ pub fn create_courses_students(req: CreateCoursesStudentsRequest) -> Student
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Classroom.CreateCoursesStudents", method: "classroom/CreateCoursesStudents", system: "gcp-api", attributes: [("gcp.client.service", .Str("classroom")), ("url.template", .Str("v1/courses/{courseId}/students")), ("gcp.course_id", .Str(req.course_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("courseId", distilled.to_value(req.course_id)), ("enrollmentCode", distilled.told(req.enrollment_code))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_courses_students_match(f) }, { res, mode => distilled.json_body<Student>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -804,6 +818,7 @@ pub fn create_courses_teachers(req: CreateCoursesTeachersRequest) -> Teacher
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Classroom.CreateCoursesTeachers", method: "classroom/CreateCoursesTeachers", system: "gcp-api", attributes: [("gcp.client.service", .Str("classroom")), ("url.template", .Str("v1/courses/{courseId}/teachers")), ("gcp.course_id", .Str(req.course_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("courseId", distilled.to_value(req.course_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_courses_teachers_match(f) }, { res, mode => distilled.json_body<Teacher>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -850,6 +865,7 @@ pub fn create_courses_topics(req: CreateCoursesTopicsRequest) -> Topic
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Classroom.CreateCoursesTopics", method: "classroom/CreateCoursesTopics", system: "gcp-api", attributes: [("gcp.client.service", .Str("classroom")), ("url.template", .Str("v1/courses/{courseId}/topics")), ("gcp.course_id", .Str(req.course_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("courseId", distilled.to_value(req.course_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_courses_topics_match(f) }, { res, mode => distilled.json_body<Topic>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -897,6 +913,7 @@ pub fn create_invitations(req: CreateInvitationsRequest) -> Invitation
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Classroom.CreateInvitations", method: "classroom/CreateInvitations", system: "gcp-api", attributes: [("gcp.client.service", .Str("classroom")), ("url.template", .Str("v1/invitations"))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_invitations_match(f) }, { res, mode => distilled.json_body<Invitation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -953,6 +970,7 @@ pub fn create_registrations(req: CreateRegistrationsRequest) -> Registration
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Classroom.CreateRegistrations", method: "classroom/CreateRegistrations", system: "gcp-api", attributes: [("gcp.client.service", .Str("classroom")), ("url.template", .Str("v1/registrations"))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_registrations_match(f) }, { res, mode => distilled.json_body<Registration>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1012,6 +1030,7 @@ pub fn create_user_profiles_guardian_invitations(req: CreateUserProfilesGuardian
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Classroom.CreateUserProfilesGuardianInvitations", method: "classroom/CreateUserProfilesGuardianInvitations", system: "gcp-api", attributes: [("gcp.client.service", .Str("classroom")), ("url.template", .Str("v1/userProfiles/{studentId}/guardianInvitations")), ("gcp.student_id", .Str(req.student_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("studentId", distilled.to_value(req.student_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_user_profiles_guardian_invitations_match(f) }, { res, mode => distilled.json_body<GuardianInvitation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1046,6 +1065,7 @@ pub fn delete_courses(req: DeleteCoursesRequest) -> ()
     }
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Classroom.DeleteCourses", method: "classroom/DeleteCourses", system: "gcp-api", attributes: [("gcp.client.service", .Str("classroom")), ("url.template", .Str("v1/courses/{id}")), ("gcp.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_courses_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1084,6 +1104,7 @@ pub fn delete_courses_aliases(req: DeleteCoursesAliasesRequest) -> ()
     }
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Classroom.DeleteCoursesAliases", method: "classroom/DeleteCoursesAliases", system: "gcp-api", attributes: [("gcp.client.service", .Str("classroom")), ("url.template", .Str("v1/courses/{courseId}/aliases/{alias}")), ("gcp.course_id", .Str(req.course_id.clone())), ("gcp.alias", .Str(req.alias.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("courseId", distilled.to_value(req.course_id)), ("alias", distilled.to_value(req.alias))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_courses_aliases_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1124,6 +1145,7 @@ pub fn delete_courses_announcements(req: DeleteCoursesAnnouncementsRequest) -> (
     }
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Classroom.DeleteCoursesAnnouncements", method: "classroom/DeleteCoursesAnnouncements", system: "gcp-api", attributes: [("gcp.client.service", .Str("classroom")), ("url.template", .Str("v1/courses/{courseId}/announcements/{id}")), ("gcp.course_id", .Str(req.course_id.clone())), ("gcp.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("courseId", distilled.to_value(req.course_id)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_courses_announcements_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1166,6 +1188,7 @@ pub fn delete_courses_announcements_add_on_attachments(req: DeleteCoursesAnnounc
     }
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Classroom.DeleteCoursesAnnouncementsAddOnAttachments", method: "classroom/DeleteCoursesAnnouncementsAddOnAttachments", system: "gcp-api", attributes: [("gcp.client.service", .Str("classroom")), ("url.template", .Str("v1/courses/{courseId}/announcements/{itemId}/addOnAttachments/{attachmentId}")), ("gcp.attachment_id", .Str(req.attachment_id.clone())), ("gcp.item_id", .Str(req.item_id.clone())), ("gcp.course_id", .Str(req.course_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("postId", distilled.told(req.post_id)), ("attachmentId", distilled.to_value(req.attachment_id)), ("itemId", distilled.to_value(req.item_id)), ("courseId", distilled.to_value(req.course_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_courses_announcements_add_on_attachments_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1206,6 +1229,7 @@ pub fn delete_courses_course_work(req: DeleteCoursesCourseWorkRequest) -> ()
     }
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Classroom.DeleteCoursesCourseWork", method: "classroom/DeleteCoursesCourseWork", system: "gcp-api", attributes: [("gcp.client.service", .Str("classroom")), ("url.template", .Str("v1/courses/{courseId}/courseWork/{id}")), ("gcp.id", .Str(req.id.clone())), ("gcp.course_id", .Str(req.course_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("id", distilled.to_value(req.id)), ("courseId", distilled.to_value(req.course_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_courses_course_work_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1248,6 +1272,7 @@ pub fn delete_courses_course_work_add_on_attachments(req: DeleteCoursesCourseWor
     }
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Classroom.DeleteCoursesCourseWorkAddOnAttachments", method: "classroom/DeleteCoursesCourseWorkAddOnAttachments", system: "gcp-api", attributes: [("gcp.client.service", .Str("classroom")), ("url.template", .Str("v1/courses/{courseId}/courseWork/{itemId}/addOnAttachments/{attachmentId}")), ("gcp.course_id", .Str(req.course_id.clone())), ("gcp.item_id", .Str(req.item_id.clone())), ("gcp.attachment_id", .Str(req.attachment_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("postId", distilled.told(req.post_id)), ("courseId", distilled.to_value(req.course_id)), ("itemId", distilled.to_value(req.item_id)), ("attachmentId", distilled.to_value(req.attachment_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_courses_course_work_add_on_attachments_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1288,6 +1313,7 @@ pub fn delete_courses_course_work_materials(req: DeleteCoursesCourseWorkMaterial
     }
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Classroom.DeleteCoursesCourseWorkMaterials", method: "classroom/DeleteCoursesCourseWorkMaterials", system: "gcp-api", attributes: [("gcp.client.service", .Str("classroom")), ("url.template", .Str("v1/courses/{courseId}/courseWorkMaterials/{id}")), ("gcp.course_id", .Str(req.course_id.clone())), ("gcp.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("courseId", distilled.to_value(req.course_id)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_courses_course_work_materials_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1330,6 +1356,7 @@ pub fn delete_courses_course_work_materials_add_on_attachments(req: DeleteCourse
     }
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Classroom.DeleteCoursesCourseWorkMaterialsAddOnAttachments", method: "classroom/DeleteCoursesCourseWorkMaterialsAddOnAttachments", system: "gcp-api", attributes: [("gcp.client.service", .Str("classroom")), ("url.template", .Str("v1/courses/{courseId}/courseWorkMaterials/{itemId}/addOnAttachments/{attachmentId}")), ("gcp.course_id", .Str(req.course_id.clone())), ("gcp.item_id", .Str(req.item_id.clone())), ("gcp.attachment_id", .Str(req.attachment_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("postId", distilled.told(req.post_id)), ("courseId", distilled.to_value(req.course_id)), ("itemId", distilled.to_value(req.item_id)), ("attachmentId", distilled.to_value(req.attachment_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_courses_course_work_materials_add_on_attachments_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1375,6 +1402,7 @@ pub fn delete_courses_course_work_rubrics(req: DeleteCoursesCourseWorkRubricsReq
     }
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Classroom.DeleteCoursesCourseWorkRubrics", method: "classroom/DeleteCoursesCourseWorkRubrics", system: "gcp-api", attributes: [("gcp.client.service", .Str("classroom")), ("url.template", .Str("v1/courses/{courseId}/courseWork/{courseWorkId}/rubrics/{id}")), ("gcp.course_id", .Str(req.course_id.clone())), ("gcp.course_work_id", .Str(req.course_work_id.clone())), ("gcp.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("courseId", distilled.to_value(req.course_id)), ("courseWorkId", distilled.to_value(req.course_work_id)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_courses_course_work_rubrics_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1417,6 +1445,7 @@ pub fn delete_courses_posts_add_on_attachments(req: DeleteCoursesPostsAddOnAttac
     }
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Classroom.DeleteCoursesPostsAddOnAttachments", method: "classroom/DeleteCoursesPostsAddOnAttachments", system: "gcp-api", attributes: [("gcp.client.service", .Str("classroom")), ("url.template", .Str("v1/courses/{courseId}/posts/{postId}/addOnAttachments/{attachmentId}")), ("gcp.post_id", .Str(req.post_id.clone())), ("gcp.course_id", .Str(req.course_id.clone())), ("gcp.attachment_id", .Str(req.attachment_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("itemId", distilled.told(req.item_id)), ("postId", distilled.to_value(req.post_id)), ("courseId", distilled.to_value(req.course_id)), ("attachmentId", distilled.to_value(req.attachment_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_courses_posts_add_on_attachments_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1454,6 +1483,7 @@ pub fn delete_courses_student_groups(req: DeleteCoursesStudentGroupsRequest) -> 
     }
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Classroom.DeleteCoursesStudentGroups", method: "classroom/DeleteCoursesStudentGroups", system: "gcp-api", attributes: [("gcp.client.service", .Str("classroom")), ("url.template", .Str("v1/courses/{courseId}/studentGroups/{id}")), ("gcp.id", .Str(req.id.clone())), ("gcp.course_id", .Str(req.course_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("id", distilled.to_value(req.id)), ("courseId", distilled.to_value(req.course_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_courses_student_groups_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1493,6 +1523,7 @@ pub fn delete_courses_student_groups_student_group_members(req: DeleteCoursesStu
     }
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Classroom.DeleteCoursesStudentGroupsStudentGroupMembers", method: "classroom/DeleteCoursesStudentGroupsStudentGroupMembers", system: "gcp-api", attributes: [("gcp.client.service", .Str("classroom")), ("url.template", .Str("v1/courses/{courseId}/studentGroups/{studentGroupId}/studentGroupMembers/{userId}")), ("gcp.student_group_id", .Str(req.student_group_id.clone())), ("gcp.course_id", .Str(req.course_id.clone())), ("gcp.user_id", .Str(req.user_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("studentGroupId", distilled.to_value(req.student_group_id)), ("courseId", distilled.to_value(req.course_id)), ("userId", distilled.to_value(req.user_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_courses_student_groups_student_group_members_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1530,6 +1561,7 @@ pub fn delete_courses_students(req: DeleteCoursesStudentsRequest) -> ()
     }
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Classroom.DeleteCoursesStudents", method: "classroom/DeleteCoursesStudents", system: "gcp-api", attributes: [("gcp.client.service", .Str("classroom")), ("url.template", .Str("v1/courses/{courseId}/students/{userId}")), ("gcp.user_id", .Str(req.user_id.clone())), ("gcp.course_id", .Str(req.course_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("userId", distilled.to_value(req.user_id)), ("courseId", distilled.to_value(req.course_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_courses_students_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1569,6 +1601,7 @@ pub fn delete_courses_teachers(req: DeleteCoursesTeachersRequest) -> ()
     }
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Classroom.DeleteCoursesTeachers", method: "classroom/DeleteCoursesTeachers", system: "gcp-api", attributes: [("gcp.client.service", .Str("classroom")), ("url.template", .Str("v1/courses/{courseId}/teachers/{userId}")), ("gcp.course_id", .Str(req.course_id.clone())), ("gcp.user_id", .Str(req.user_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("courseId", distilled.to_value(req.course_id)), ("userId", distilled.to_value(req.user_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_courses_teachers_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1606,6 +1639,7 @@ pub fn delete_courses_topics(req: DeleteCoursesTopicsRequest) -> ()
     }
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Classroom.DeleteCoursesTopics", method: "classroom/DeleteCoursesTopics", system: "gcp-api", attributes: [("gcp.client.service", .Str("classroom")), ("url.template", .Str("v1/courses/{courseId}/topics/{id}")), ("gcp.id", .Str(req.id.clone())), ("gcp.course_id", .Str(req.course_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("id", distilled.to_value(req.id)), ("courseId", distilled.to_value(req.course_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_courses_topics_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1640,6 +1674,7 @@ pub fn delete_invitations(req: DeleteInvitationsRequest) -> ()
     }
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Classroom.DeleteInvitations", method: "classroom/DeleteInvitations", system: "gcp-api", attributes: [("gcp.client.service", .Str("classroom")), ("url.template", .Str("v1/invitations/{id}")), ("gcp.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_invitations_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1673,6 +1708,7 @@ pub fn delete_registrations(req: DeleteRegistrationsRequest) -> ()
     }
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Classroom.DeleteRegistrations", method: "classroom/DeleteRegistrations", system: "gcp-api", attributes: [("gcp.client.service", .Str("classroom")), ("url.template", .Str("v1/registrations/{registrationId}")), ("gcp.registration_id", .Str(req.registration_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("registrationId", distilled.to_value(req.registration_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_registrations_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1715,6 +1751,7 @@ pub fn delete_user_profiles_guardians(req: DeleteUserProfilesGuardiansRequest) -
     }
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Classroom.DeleteUserProfilesGuardians", method: "classroom/DeleteUserProfilesGuardians", system: "gcp-api", attributes: [("gcp.client.service", .Str("classroom")), ("url.template", .Str("v1/userProfiles/{studentId}/guardians/{guardianId}")), ("gcp.guardian_id", .Str(req.guardian_id.clone())), ("gcp.student_id", .Str(req.student_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("guardianId", distilled.to_value(req.guardian_id)), ("studentId", distilled.to_value(req.student_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_user_profiles_guardians_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1763,6 +1800,7 @@ pub fn get_add_on_context_courses_announcements(req: GetAddOnContextCoursesAnnou
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Classroom.GetAddOnContextCoursesAnnouncements", method: "classroom/GetAddOnContextCoursesAnnouncements", system: "gcp-api", attributes: [("gcp.client.service", .Str("classroom")), ("url.template", .Str("v1/courses/{courseId}/announcements/{itemId}/addOnContext")), ("gcp.course_id", .Str(req.course_id.clone())), ("gcp.item_id", .Str(req.item_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("courseId", distilled.to_value(req.course_id)), ("addOnToken", distilled.told_secret(req.add_on_token is .Some(_))), ("itemId", distilled.to_value(req.item_id)), ("postId", distilled.told(req.post_id)), ("attachmentId", distilled.told(req.attachment_id))], ["addOnToken"], [], []) }
     match move distilled.execute(op, to, call, { f => get_add_on_context_courses_announcements_match(f) }, { res, mode => distilled.json_body<AddOnContext>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1809,6 +1847,7 @@ pub fn get_add_on_context_courses_course_work(req: GetAddOnContextCoursesCourseW
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Classroom.GetAddOnContextCoursesCourseWork", method: "classroom/GetAddOnContextCoursesCourseWork", system: "gcp-api", attributes: [("gcp.client.service", .Str("classroom")), ("url.template", .Str("v1/courses/{courseId}/courseWork/{itemId}/addOnContext")), ("gcp.course_id", .Str(req.course_id.clone())), ("gcp.item_id", .Str(req.item_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("postId", distilled.told(req.post_id)), ("courseId", distilled.to_value(req.course_id)), ("addOnToken", distilled.told_secret(req.add_on_token is .Some(_))), ("itemId", distilled.to_value(req.item_id)), ("attachmentId", distilled.told(req.attachment_id))], ["addOnToken"], [], []) }
     match move distilled.execute(op, to, call, { f => get_add_on_context_courses_course_work_match(f) }, { res, mode => distilled.json_body<AddOnContext>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1855,6 +1894,7 @@ pub fn get_add_on_context_courses_course_work_materials(req: GetAddOnContextCour
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Classroom.GetAddOnContextCoursesCourseWorkMaterials", method: "classroom/GetAddOnContextCoursesCourseWorkMaterials", system: "gcp-api", attributes: [("gcp.client.service", .Str("classroom")), ("url.template", .Str("v1/courses/{courseId}/courseWorkMaterials/{itemId}/addOnContext")), ("gcp.item_id", .Str(req.item_id.clone())), ("gcp.course_id", .Str(req.course_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("postId", distilled.told(req.post_id)), ("itemId", distilled.to_value(req.item_id)), ("courseId", distilled.to_value(req.course_id)), ("attachmentId", distilled.told(req.attachment_id)), ("addOnToken", distilled.told_secret(req.add_on_token is .Some(_)))], ["addOnToken"], [], []) }
     match move distilled.execute(op, to, call, { f => get_add_on_context_courses_course_work_materials_match(f) }, { res, mode => distilled.json_body<AddOnContext>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1901,6 +1941,7 @@ pub fn get_add_on_context_courses_posts(req: GetAddOnContextCoursesPostsRequest)
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Classroom.GetAddOnContextCoursesPosts", method: "classroom/GetAddOnContextCoursesPosts", system: "gcp-api", attributes: [("gcp.client.service", .Str("classroom")), ("url.template", .Str("v1/courses/{courseId}/posts/{postId}/addOnContext")), ("gcp.course_id", .Str(req.course_id.clone())), ("gcp.post_id", .Str(req.post_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("itemId", distilled.told(req.item_id)), ("courseId", distilled.to_value(req.course_id)), ("postId", distilled.to_value(req.post_id)), ("attachmentId", distilled.told(req.attachment_id)), ("addOnToken", distilled.told_secret(req.add_on_token is .Some(_)))], ["addOnToken"], [], []) }
     match move distilled.execute(op, to, call, { f => get_add_on_context_courses_posts_match(f) }, { res, mode => distilled.json_body<AddOnContext>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1931,6 +1972,7 @@ pub fn get_courses(req: GetCoursesRequest) -> Course
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Classroom.GetCourses", method: "classroom/GetCourses", system: "gcp-api", attributes: [("gcp.client.service", .Str("classroom")), ("url.template", .Str("v1/courses/{id}")), ("gcp.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_courses_match(f) }, { res, mode => distilled.json_body<Course>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1964,6 +2006,7 @@ pub fn get_courses_announcements(req: GetCoursesAnnouncementsRequest) -> Announc
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Classroom.GetCoursesAnnouncements", method: "classroom/GetCoursesAnnouncements", system: "gcp-api", attributes: [("gcp.client.service", .Str("classroom")), ("url.template", .Str("v1/courses/{courseId}/announcements/{id}")), ("gcp.id", .Str(req.id.clone())), ("gcp.course_id", .Str(req.course_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("id", distilled.to_value(req.id)), ("courseId", distilled.to_value(req.course_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_courses_announcements_match(f) }, { res, mode => distilled.json_body<Announcement>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2002,6 +2045,7 @@ pub fn get_courses_announcements_add_on_attachments(req: GetCoursesAnnouncements
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Classroom.GetCoursesAnnouncementsAddOnAttachments", method: "classroom/GetCoursesAnnouncementsAddOnAttachments", system: "gcp-api", attributes: [("gcp.client.service", .Str("classroom")), ("url.template", .Str("v1/courses/{courseId}/announcements/{itemId}/addOnAttachments/{attachmentId}")), ("gcp.item_id", .Str(req.item_id.clone())), ("gcp.course_id", .Str(req.course_id.clone())), ("gcp.attachment_id", .Str(req.attachment_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("itemId", distilled.to_value(req.item_id)), ("courseId", distilled.to_value(req.course_id)), ("attachmentId", distilled.to_value(req.attachment_id)), ("postId", distilled.told(req.post_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_courses_announcements_add_on_attachments_match(f) }, { res, mode => distilled.json_body<AddOnAttachment>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2035,6 +2079,7 @@ pub fn get_courses_course_work(req: GetCoursesCourseWorkRequest) -> CourseWork
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Classroom.GetCoursesCourseWork", method: "classroom/GetCoursesCourseWork", system: "gcp-api", attributes: [("gcp.client.service", .Str("classroom")), ("url.template", .Str("v1/courses/{courseId}/courseWork/{id}")), ("gcp.course_id", .Str(req.course_id.clone())), ("gcp.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("courseId", distilled.to_value(req.course_id)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_courses_course_work_match(f) }, { res, mode => distilled.json_body<CourseWork>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2073,6 +2118,7 @@ pub fn get_courses_course_work_add_on_attachments(req: GetCoursesCourseWorkAddOn
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Classroom.GetCoursesCourseWorkAddOnAttachments", method: "classroom/GetCoursesCourseWorkAddOnAttachments", system: "gcp-api", attributes: [("gcp.client.service", .Str("classroom")), ("url.template", .Str("v1/courses/{courseId}/courseWork/{itemId}/addOnAttachments/{attachmentId}")), ("gcp.course_id", .Str(req.course_id.clone())), ("gcp.item_id", .Str(req.item_id.clone())), ("gcp.attachment_id", .Str(req.attachment_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("courseId", distilled.to_value(req.course_id)), ("itemId", distilled.to_value(req.item_id)), ("attachmentId", distilled.to_value(req.attachment_id)), ("postId", distilled.told(req.post_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_courses_course_work_add_on_attachments_match(f) }, { res, mode => distilled.json_body<AddOnAttachment>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2112,6 +2158,7 @@ pub fn get_courses_course_work_add_on_attachments_student_submissions(req: GetCo
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Classroom.GetCoursesCourseWorkAddOnAttachmentsStudentSubmissions", method: "classroom/GetCoursesCourseWorkAddOnAttachmentsStudentSubmissions", system: "gcp-api", attributes: [("gcp.client.service", .Str("classroom")), ("url.template", .Str("v1/courses/{courseId}/courseWork/{itemId}/addOnAttachments/{attachmentId}/studentSubmissions/{submissionId}")), ("gcp.submission_id", .Str(req.submission_id.clone())), ("gcp.attachment_id", .Str(req.attachment_id.clone())), ("gcp.item_id", .Str(req.item_id.clone())), ("gcp.course_id", .Str(req.course_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("submissionId", distilled.to_value(req.submission_id)), ("postId", distilled.told(req.post_id)), ("attachmentId", distilled.to_value(req.attachment_id)), ("itemId", distilled.to_value(req.item_id)), ("courseId", distilled.to_value(req.course_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_courses_course_work_add_on_attachments_student_submissions_match(f) }, { res, mode => distilled.json_body<AddOnAttachmentStudentSubmission>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2145,6 +2192,7 @@ pub fn get_courses_course_work_materials(req: GetCoursesCourseWorkMaterialsReque
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Classroom.GetCoursesCourseWorkMaterials", method: "classroom/GetCoursesCourseWorkMaterials", system: "gcp-api", attributes: [("gcp.client.service", .Str("classroom")), ("url.template", .Str("v1/courses/{courseId}/courseWorkMaterials/{id}")), ("gcp.course_id", .Str(req.course_id.clone())), ("gcp.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("courseId", distilled.to_value(req.course_id)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_courses_course_work_materials_match(f) }, { res, mode => distilled.json_body<CourseWorkMaterial>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2183,6 +2231,7 @@ pub fn get_courses_course_work_materials_add_on_attachments(req: GetCoursesCours
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Classroom.GetCoursesCourseWorkMaterialsAddOnAttachments", method: "classroom/GetCoursesCourseWorkMaterialsAddOnAttachments", system: "gcp-api", attributes: [("gcp.client.service", .Str("classroom")), ("url.template", .Str("v1/courses/{courseId}/courseWorkMaterials/{itemId}/addOnAttachments/{attachmentId}")), ("gcp.attachment_id", .Str(req.attachment_id.clone())), ("gcp.course_id", .Str(req.course_id.clone())), ("gcp.item_id", .Str(req.item_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("attachmentId", distilled.to_value(req.attachment_id)), ("postId", distilled.told(req.post_id)), ("courseId", distilled.to_value(req.course_id)), ("itemId", distilled.to_value(req.item_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_courses_course_work_materials_add_on_attachments_match(f) }, { res, mode => distilled.json_body<AddOnAttachment>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2218,6 +2267,7 @@ pub fn get_courses_course_work_rubrics(req: GetCoursesCourseWorkRubricsRequest) 
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Classroom.GetCoursesCourseWorkRubrics", method: "classroom/GetCoursesCourseWorkRubrics", system: "gcp-api", attributes: [("gcp.client.service", .Str("classroom")), ("url.template", .Str("v1/courses/{courseId}/courseWork/{courseWorkId}/rubrics/{id}")), ("gcp.course_id", .Str(req.course_id.clone())), ("gcp.course_work_id", .Str(req.course_work_id.clone())), ("gcp.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("courseId", distilled.to_value(req.course_id)), ("courseWorkId", distilled.to_value(req.course_work_id)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_courses_course_work_rubrics_match(f) }, { res, mode => distilled.json_body<Rubric>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2253,6 +2303,7 @@ pub fn get_courses_course_work_student_submissions(req: GetCoursesCourseWorkStud
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Classroom.GetCoursesCourseWorkStudentSubmissions", method: "classroom/GetCoursesCourseWorkStudentSubmissions", system: "gcp-api", attributes: [("gcp.client.service", .Str("classroom")), ("url.template", .Str("v1/courses/{courseId}/courseWork/{courseWorkId}/studentSubmissions/{id}")), ("gcp.id", .Str(req.id.clone())), ("gcp.course_id", .Str(req.course_id.clone())), ("gcp.course_work_id", .Str(req.course_work_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("id", distilled.to_value(req.id)), ("courseId", distilled.to_value(req.course_id)), ("courseWorkId", distilled.to_value(req.course_work_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_courses_course_work_student_submissions_match(f) }, { res, mode => distilled.json_body<StudentSubmission>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2291,6 +2342,7 @@ pub fn get_courses_posts_add_on_attachments(req: GetCoursesPostsAddOnAttachments
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Classroom.GetCoursesPostsAddOnAttachments", method: "classroom/GetCoursesPostsAddOnAttachments", system: "gcp-api", attributes: [("gcp.client.service", .Str("classroom")), ("url.template", .Str("v1/courses/{courseId}/posts/{postId}/addOnAttachments/{attachmentId}")), ("gcp.attachment_id", .Str(req.attachment_id.clone())), ("gcp.post_id", .Str(req.post_id.clone())), ("gcp.course_id", .Str(req.course_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("attachmentId", distilled.to_value(req.attachment_id)), ("itemId", distilled.told(req.item_id)), ("postId", distilled.to_value(req.post_id)), ("courseId", distilled.to_value(req.course_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_courses_posts_add_on_attachments_match(f) }, { res, mode => distilled.json_body<AddOnAttachment>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2330,6 +2382,7 @@ pub fn get_courses_posts_add_on_attachments_student_submissions(req: GetCoursesP
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Classroom.GetCoursesPostsAddOnAttachmentsStudentSubmissions", method: "classroom/GetCoursesPostsAddOnAttachmentsStudentSubmissions", system: "gcp-api", attributes: [("gcp.client.service", .Str("classroom")), ("url.template", .Str("v1/courses/{courseId}/posts/{postId}/addOnAttachments/{attachmentId}/studentSubmissions/{submissionId}")), ("gcp.attachment_id", .Str(req.attachment_id.clone())), ("gcp.submission_id", .Str(req.submission_id.clone())), ("gcp.post_id", .Str(req.post_id.clone())), ("gcp.course_id", .Str(req.course_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("attachmentId", distilled.to_value(req.attachment_id)), ("submissionId", distilled.to_value(req.submission_id)), ("postId", distilled.to_value(req.post_id)), ("courseId", distilled.to_value(req.course_id)), ("itemId", distilled.told(req.item_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_courses_posts_add_on_attachments_student_submissions_match(f) }, { res, mode => distilled.json_body<AddOnAttachmentStudentSubmission>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2363,6 +2416,7 @@ pub fn get_courses_students(req: GetCoursesStudentsRequest) -> Student
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Classroom.GetCoursesStudents", method: "classroom/GetCoursesStudents", system: "gcp-api", attributes: [("gcp.client.service", .Str("classroom")), ("url.template", .Str("v1/courses/{courseId}/students/{userId}")), ("gcp.user_id", .Str(req.user_id.clone())), ("gcp.course_id", .Str(req.course_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("userId", distilled.to_value(req.user_id)), ("courseId", distilled.to_value(req.course_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_courses_students_match(f) }, { res, mode => distilled.json_body<Student>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2396,6 +2450,7 @@ pub fn get_courses_teachers(req: GetCoursesTeachersRequest) -> Teacher
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Classroom.GetCoursesTeachers", method: "classroom/GetCoursesTeachers", system: "gcp-api", attributes: [("gcp.client.service", .Str("classroom")), ("url.template", .Str("v1/courses/{courseId}/teachers/{userId}")), ("gcp.course_id", .Str(req.course_id.clone())), ("gcp.user_id", .Str(req.user_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("courseId", distilled.to_value(req.course_id)), ("userId", distilled.to_value(req.user_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_courses_teachers_match(f) }, { res, mode => distilled.json_body<Teacher>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2429,6 +2484,7 @@ pub fn get_courses_topics(req: GetCoursesTopicsRequest) -> Topic
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Classroom.GetCoursesTopics", method: "classroom/GetCoursesTopics", system: "gcp-api", attributes: [("gcp.client.service", .Str("classroom")), ("url.template", .Str("v1/courses/{courseId}/topics/{id}")), ("gcp.id", .Str(req.id.clone())), ("gcp.course_id", .Str(req.course_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("id", distilled.to_value(req.id)), ("courseId", distilled.to_value(req.course_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_courses_topics_match(f) }, { res, mode => distilled.json_body<Topic>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2461,6 +2517,7 @@ pub fn get_grading_period_settings_courses(req: GetGradingPeriodSettingsCoursesR
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Classroom.GetGradingPeriodSettingsCourses", method: "classroom/GetGradingPeriodSettingsCourses", system: "gcp-api", attributes: [("gcp.client.service", .Str("classroom")), ("url.template", .Str("v1/courses/{courseId}/gradingPeriodSettings")), ("gcp.course_id", .Str(req.course_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("courseId", distilled.to_value(req.course_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_grading_period_settings_courses_match(f) }, { res, mode => distilled.json_body<GradingPeriodSettings>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2491,6 +2548,7 @@ pub fn get_invitations(req: GetInvitationsRequest) -> Invitation
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Classroom.GetInvitations", method: "classroom/GetInvitations", system: "gcp-api", attributes: [("gcp.client.service", .Str("classroom")), ("url.template", .Str("v1/invitations/{id}")), ("gcp.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_invitations_match(f) }, { res, mode => distilled.json_body<Invitation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2521,6 +2579,7 @@ pub fn get_user_profiles(req: GetUserProfilesRequest) -> UserProfile
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Classroom.GetUserProfiles", method: "classroom/GetUserProfiles", system: "gcp-api", attributes: [("gcp.client.service", .Str("classroom")), ("url.template", .Str("v1/userProfiles/{userId}")), ("gcp.user_id", .Str(req.user_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("userId", distilled.to_value(req.user_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_user_profiles_match(f) }, { res, mode => distilled.json_body<UserProfile>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2558,6 +2617,7 @@ pub fn get_user_profiles_guardian_invitations(req: GetUserProfilesGuardianInvita
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Classroom.GetUserProfilesGuardianInvitations", method: "classroom/GetUserProfilesGuardianInvitations", system: "gcp-api", attributes: [("gcp.client.service", .Str("classroom")), ("url.template", .Str("v1/userProfiles/{studentId}/guardianInvitations/{invitationId}")), ("gcp.invitation_id", .Str(req.invitation_id.clone())), ("gcp.student_id", .Str(req.student_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("invitationId", distilled.to_value(req.invitation_id)), ("studentId", distilled.to_value(req.student_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_user_profiles_guardian_invitations_match(f) }, { res, mode => distilled.json_body<GuardianInvitation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2596,6 +2656,7 @@ pub fn get_user_profiles_guardians(req: GetUserProfilesGuardiansRequest) -> Guar
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Classroom.GetUserProfilesGuardians", method: "classroom/GetUserProfilesGuardians", system: "gcp-api", attributes: [("gcp.client.service", .Str("classroom")), ("url.template", .Str("v1/userProfiles/{studentId}/guardians/{guardianId}")), ("gcp.guardian_id", .Str(req.guardian_id.clone())), ("gcp.student_id", .Str(req.student_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("guardianId", distilled.to_value(req.guardian_id)), ("studentId", distilled.to_value(req.student_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_user_profiles_guardians_match(f) }, { res, mode => distilled.json_body<Guardian>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2642,6 +2703,7 @@ pub fn list_courses(req: ListCoursesRequest) -> ListCoursesResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Classroom.ListCourses", method: "classroom/ListCourses", system: "gcp-api", attributes: [("gcp.client.service", .Str("classroom")), ("url.template", .Str("v1/courses"))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("studentId", distilled.told(req.student_id)), ("courseStates", distilled.told(req.course_states)), ("pageSize", distilled.told(req.page_size)), ("teacherId", distilled.told(req.teacher_id)), ("pageToken", distilled.told(req.page_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_courses_match(f) }, { res, mode => distilled.json_body<ListCoursesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2695,6 +2757,7 @@ pub fn list_courses_aliases(req: ListCoursesAliasesRequest) -> ListCourseAliases
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Classroom.ListCoursesAliases", method: "classroom/ListCoursesAliases", system: "gcp-api", attributes: [("gcp.client.service", .Str("classroom")), ("url.template", .Str("v1/courses/{courseId}/aliases")), ("gcp.course_id", .Str(req.course_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("pageSize", distilled.told(req.page_size)), ("courseId", distilled.to_value(req.course_id)), ("pageToken", distilled.told(req.page_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_courses_aliases_match(f) }, { res, mode => distilled.json_body<ListCourseAliasesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2757,6 +2820,7 @@ pub fn list_courses_announcements(req: ListCoursesAnnouncementsRequest) -> ListA
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Classroom.ListCoursesAnnouncements", method: "classroom/ListCoursesAnnouncements", system: "gcp-api", attributes: [("gcp.client.service", .Str("classroom")), ("url.template", .Str("v1/courses/{courseId}/announcements")), ("gcp.course_id", .Str(req.course_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("announcementStates", distilled.told(req.announcement_states)), ("pageToken", distilled.told(req.page_token)), ("courseId", distilled.to_value(req.course_id)), ("pageSize", distilled.told(req.page_size)), ("orderBy", distilled.told(req.order_by))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_courses_announcements_match(f) }, { res, mode => distilled.json_body<ListAnnouncementsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2816,6 +2880,7 @@ pub fn list_courses_announcements_add_on_attachments(req: ListCoursesAnnouncemen
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Classroom.ListCoursesAnnouncementsAddOnAttachments", method: "classroom/ListCoursesAnnouncementsAddOnAttachments", system: "gcp-api", attributes: [("gcp.client.service", .Str("classroom")), ("url.template", .Str("v1/courses/{courseId}/announcements/{itemId}/addOnAttachments")), ("gcp.course_id", .Str(req.course_id.clone())), ("gcp.item_id", .Str(req.item_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("pageSize", distilled.told(req.page_size)), ("pageToken", distilled.told(req.page_token)), ("postId", distilled.told(req.post_id)), ("courseId", distilled.to_value(req.course_id)), ("itemId", distilled.to_value(req.item_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_courses_announcements_add_on_attachments_match(f) }, { res, mode => distilled.json_body<ListAddOnAttachmentsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2877,6 +2942,7 @@ pub fn list_courses_course_work(req: ListCoursesCourseWorkRequest) -> ListCourse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Classroom.ListCoursesCourseWork", method: "classroom/ListCoursesCourseWork", system: "gcp-api", attributes: [("gcp.client.service", .Str("classroom")), ("url.template", .Str("v1/courses/{courseId}/courseWork")), ("gcp.course_id", .Str(req.course_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("pageToken", distilled.told(req.page_token)), ("orderBy", distilled.told(req.order_by)), ("courseId", distilled.to_value(req.course_id)), ("courseWorkStates", distilled.told(req.course_work_states)), ("pageSize", distilled.told(req.page_size))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_courses_course_work_match(f) }, { res, mode => distilled.json_body<ListCourseWorkResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2936,6 +3002,7 @@ pub fn list_courses_course_work_add_on_attachments(req: ListCoursesCourseWorkAdd
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Classroom.ListCoursesCourseWorkAddOnAttachments", method: "classroom/ListCoursesCourseWorkAddOnAttachments", system: "gcp-api", attributes: [("gcp.client.service", .Str("classroom")), ("url.template", .Str("v1/courses/{courseId}/courseWork/{itemId}/addOnAttachments")), ("gcp.course_id", .Str(req.course_id.clone())), ("gcp.item_id", .Str(req.item_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("courseId", distilled.to_value(req.course_id)), ("itemId", distilled.to_value(req.item_id)), ("postId", distilled.told(req.post_id)), ("pageSize", distilled.told(req.page_size)), ("pageToken", distilled.told(req.page_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_courses_course_work_add_on_attachments_match(f) }, { res, mode => distilled.json_body<ListAddOnAttachmentsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2993,6 +3060,7 @@ pub fn list_courses_course_work_add_on_attachments_student_submissions(req: List
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Classroom.ListCoursesCourseWorkAddOnAttachmentsStudentSubmissions", method: "classroom/ListCoursesCourseWorkAddOnAttachmentsStudentSubmissions", system: "gcp-api", attributes: [("gcp.client.service", .Str("classroom")), ("url.template", .Str("v1/courses/{courseId}/courseWork/{itemId}/addOnAttachments/{attachmentId}/studentSubmissions")), ("gcp.course_id", .Str(req.course_id.clone())), ("gcp.attachment_id", .Str(req.attachment_id.clone())), ("gcp.item_id", .Str(req.item_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("courseId", distilled.to_value(req.course_id)), ("pageSize", distilled.told(req.page_size)), ("pageToken", distilled.told(req.page_token)), ("attachmentId", distilled.to_value(req.attachment_id)), ("itemId", distilled.to_value(req.item_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_courses_course_work_add_on_attachments_student_submissions_match(f) }, { res, mode => distilled.json_body<ListAddOnAttachmentStudentSubmissionsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3061,6 +3129,7 @@ pub fn list_courses_course_work_materials(req: ListCoursesCourseWorkMaterialsReq
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Classroom.ListCoursesCourseWorkMaterials", method: "classroom/ListCoursesCourseWorkMaterials", system: "gcp-api", attributes: [("gcp.client.service", .Str("classroom")), ("url.template", .Str("v1/courses/{courseId}/courseWorkMaterials")), ("gcp.course_id", .Str(req.course_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("materialDriveId", distilled.told(req.material_drive_id)), ("orderBy", distilled.told(req.order_by)), ("pageSize", distilled.told(req.page_size)), ("courseWorkMaterialStates", distilled.told(req.course_work_material_states)), ("courseId", distilled.to_value(req.course_id)), ("materialLink", distilled.told(req.material_link)), ("pageToken", distilled.told(req.page_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_courses_course_work_materials_match(f) }, { res, mode => distilled.json_body<ListCourseWorkMaterialResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3120,6 +3189,7 @@ pub fn list_courses_course_work_materials_add_on_attachments(req: ListCoursesCou
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Classroom.ListCoursesCourseWorkMaterialsAddOnAttachments", method: "classroom/ListCoursesCourseWorkMaterialsAddOnAttachments", system: "gcp-api", attributes: [("gcp.client.service", .Str("classroom")), ("url.template", .Str("v1/courses/{courseId}/courseWorkMaterials/{itemId}/addOnAttachments")), ("gcp.item_id", .Str(req.item_id.clone())), ("gcp.course_id", .Str(req.course_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("pageToken", distilled.told(req.page_token)), ("postId", distilled.told(req.post_id)), ("pageSize", distilled.told(req.page_size)), ("itemId", distilled.to_value(req.item_id)), ("courseId", distilled.to_value(req.course_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_courses_course_work_materials_add_on_attachments_match(f) }, { res, mode => distilled.json_body<ListAddOnAttachmentsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3176,6 +3246,7 @@ pub fn list_courses_course_work_rubrics(req: ListCoursesCourseWorkRubricsRequest
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Classroom.ListCoursesCourseWorkRubrics", method: "classroom/ListCoursesCourseWorkRubrics", system: "gcp-api", attributes: [("gcp.client.service", .Str("classroom")), ("url.template", .Str("v1/courses/{courseId}/courseWork/{courseWorkId}/rubrics")), ("gcp.course_id", .Str(req.course_id.clone())), ("gcp.course_work_id", .Str(req.course_work_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("courseId", distilled.to_value(req.course_id)), ("pageToken", distilled.told(req.page_token)), ("pageSize", distilled.told(req.page_size)), ("courseWorkId", distilled.to_value(req.course_work_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_courses_course_work_rubrics_match(f) }, { res, mode => distilled.json_body<ListRubricsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3244,6 +3315,7 @@ pub fn list_courses_course_work_student_submissions(req: ListCoursesCourseWorkSt
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Classroom.ListCoursesCourseWorkStudentSubmissions", method: "classroom/ListCoursesCourseWorkStudentSubmissions", system: "gcp-api", attributes: [("gcp.client.service", .Str("classroom")), ("url.template", .Str("v1/courses/{courseId}/courseWork/{courseWorkId}/studentSubmissions")), ("gcp.course_work_id", .Str(req.course_work_id.clone())), ("gcp.course_id", .Str(req.course_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("pageSize", distilled.told(req.page_size)), ("states", distilled.told(req.states)), ("courseWorkId", distilled.to_value(req.course_work_id)), ("courseId", distilled.to_value(req.course_id)), ("userId", distilled.told(req.user_id)), ("late", distilled.told(req.late)), ("pageToken", distilled.told(req.page_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_courses_course_work_student_submissions_match(f) }, { res, mode => distilled.json_body<ListStudentSubmissionsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3303,6 +3375,7 @@ pub fn list_courses_posts_add_on_attachments(req: ListCoursesPostsAddOnAttachmen
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Classroom.ListCoursesPostsAddOnAttachments", method: "classroom/ListCoursesPostsAddOnAttachments", system: "gcp-api", attributes: [("gcp.client.service", .Str("classroom")), ("url.template", .Str("v1/courses/{courseId}/posts/{postId}/addOnAttachments")), ("gcp.post_id", .Str(req.post_id.clone())), ("gcp.course_id", .Str(req.course_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("itemId", distilled.told(req.item_id)), ("pageToken", distilled.told(req.page_token)), ("pageSize", distilled.told(req.page_size)), ("postId", distilled.to_value(req.post_id)), ("courseId", distilled.to_value(req.course_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_courses_posts_add_on_attachments_match(f) }, { res, mode => distilled.json_body<ListAddOnAttachmentsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3355,6 +3428,7 @@ pub fn list_courses_student_groups(req: ListCoursesStudentGroupsRequest) -> List
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Classroom.ListCoursesStudentGroups", method: "classroom/ListCoursesStudentGroups", system: "gcp-api", attributes: [("gcp.client.service", .Str("classroom")), ("url.template", .Str("v1/courses/{courseId}/studentGroups")), ("gcp.course_id", .Str(req.course_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("pageToken", distilled.told(req.page_token)), ("pageSize", distilled.told(req.page_size)), ("courseId", distilled.to_value(req.course_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_courses_student_groups_match(f) }, { res, mode => distilled.json_body<ListStudentGroupsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3409,6 +3483,7 @@ pub fn list_courses_student_groups_student_group_members(req: ListCoursesStudent
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Classroom.ListCoursesStudentGroupsStudentGroupMembers", method: "classroom/ListCoursesStudentGroupsStudentGroupMembers", system: "gcp-api", attributes: [("gcp.client.service", .Str("classroom")), ("url.template", .Str("v1/courses/{courseId}/studentGroups/{studentGroupId}/studentGroupMembers")), ("gcp.student_group_id", .Str(req.student_group_id.clone())), ("gcp.course_id", .Str(req.course_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("pageToken", distilled.told(req.page_token)), ("pageSize", distilled.told(req.page_size)), ("studentGroupId", distilled.to_value(req.student_group_id)), ("courseId", distilled.to_value(req.course_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_courses_student_groups_student_group_members_match(f) }, { res, mode => distilled.json_body<ListStudentGroupMembersResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3462,6 +3537,7 @@ pub fn list_courses_students(req: ListCoursesStudentsRequest) -> ListStudentsRes
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Classroom.ListCoursesStudents", method: "classroom/ListCoursesStudents", system: "gcp-api", attributes: [("gcp.client.service", .Str("classroom")), ("url.template", .Str("v1/courses/{courseId}/students")), ("gcp.course_id", .Str(req.course_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("courseId", distilled.to_value(req.course_id)), ("pageSize", distilled.told(req.page_size)), ("pageToken", distilled.told(req.page_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_courses_students_match(f) }, { res, mode => distilled.json_body<ListStudentsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3515,6 +3591,7 @@ pub fn list_courses_teachers(req: ListCoursesTeachersRequest) -> ListTeachersRes
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Classroom.ListCoursesTeachers", method: "classroom/ListCoursesTeachers", system: "gcp-api", attributes: [("gcp.client.service", .Str("classroom")), ("url.template", .Str("v1/courses/{courseId}/teachers")), ("gcp.course_id", .Str(req.course_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("courseId", distilled.to_value(req.course_id)), ("pageSize", distilled.told(req.page_size)), ("pageToken", distilled.told(req.page_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_courses_teachers_match(f) }, { res, mode => distilled.json_body<ListTeachersResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3569,6 +3646,7 @@ pub fn list_courses_topics(req: ListCoursesTopicsRequest) -> ListTopicResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Classroom.ListCoursesTopics", method: "classroom/ListCoursesTopics", system: "gcp-api", attributes: [("gcp.client.service", .Str("classroom")), ("url.template", .Str("v1/courses/{courseId}/topics")), ("gcp.course_id", .Str(req.course_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("courseId", distilled.to_value(req.course_id)), ("pageToken", distilled.told(req.page_token)), ("pageSize", distilled.told(req.page_size))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_courses_topics_match(f) }, { res, mode => distilled.json_body<ListTopicResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3627,6 +3705,7 @@ pub fn list_invitations(req: ListInvitationsRequest) -> ListInvitationsResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Classroom.ListInvitations", method: "classroom/ListInvitations", system: "gcp-api", attributes: [("gcp.client.service", .Str("classroom")), ("url.template", .Str("v1/invitations"))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("pageToken", distilled.told(req.page_token)), ("userId", distilled.told(req.user_id)), ("courseId", distilled.told(req.course_id)), ("pageSize", distilled.told(req.page_size))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_invitations_match(f) }, { res, mode => distilled.json_body<ListInvitationsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3693,6 +3772,7 @@ pub fn list_user_profiles_guardian_invitations(req: ListUserProfilesGuardianInvi
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Classroom.ListUserProfilesGuardianInvitations", method: "classroom/ListUserProfilesGuardianInvitations", system: "gcp-api", attributes: [("gcp.client.service", .Str("classroom")), ("url.template", .Str("v1/userProfiles/{studentId}/guardianInvitations")), ("gcp.student_id", .Str(req.student_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("states", distilled.told(req.states)), ("pageSize", distilled.told(req.page_size)), ("pageToken", distilled.told(req.page_token)), ("invitedEmailAddress", distilled.told(req.invited_email_address)), ("studentId", distilled.to_value(req.student_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_user_profiles_guardian_invitations_match(f) }, { res, mode => distilled.json_body<ListGuardianInvitationsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3758,6 +3838,7 @@ pub fn list_user_profiles_guardians(req: ListUserProfilesGuardiansRequest) -> Li
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Classroom.ListUserProfilesGuardians", method: "classroom/ListUserProfilesGuardians", system: "gcp-api", attributes: [("gcp.client.service", .Str("classroom")), ("url.template", .Str("v1/userProfiles/{studentId}/guardians")), ("gcp.student_id", .Str(req.student_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("invitedEmailAddress", distilled.told(req.invited_email_address)), ("pageSize", distilled.told(req.page_size)), ("pageToken", distilled.told(req.page_token)), ("studentId", distilled.to_value(req.student_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_user_profiles_guardians_match(f) }, { res, mode => distilled.json_body<ListGuardiansResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3819,6 +3900,7 @@ pub fn modify_assignees_courses_announcements(req: ModifyAssigneesCoursesAnnounc
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Classroom.ModifyAssigneesCoursesAnnouncements", method: "classroom/ModifyAssigneesCoursesAnnouncements", system: "gcp-api", attributes: [("gcp.client.service", .Str("classroom")), ("url.template", .Str("v1/courses/{courseId}/announcements/{id}:modifyAssignees")), ("gcp.course_id", .Str(req.course_id.clone())), ("gcp.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("courseId", distilled.to_value(req.course_id)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => modify_assignees_courses_announcements_match(f) }, { res, mode => distilled.json_body<Announcement>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3866,6 +3948,7 @@ pub fn modify_assignees_courses_course_work(req: ModifyAssigneesCoursesCourseWor
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Classroom.ModifyAssigneesCoursesCourseWork", method: "classroom/ModifyAssigneesCoursesCourseWork", system: "gcp-api", attributes: [("gcp.client.service", .Str("classroom")), ("url.template", .Str("v1/courses/{courseId}/courseWork/{id}:modifyAssignees")), ("gcp.course_id", .Str(req.course_id.clone())), ("gcp.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("courseId", distilled.to_value(req.course_id)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => modify_assignees_courses_course_work_match(f) }, { res, mode => distilled.json_body<CourseWork>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3918,6 +4001,7 @@ pub fn modify_attachments_courses_course_work_student_submissions(req: ModifyAtt
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Classroom.ModifyAttachmentsCoursesCourseWorkStudentSubmissions", method: "classroom/ModifyAttachmentsCoursesCourseWorkStudentSubmissions", system: "gcp-api", attributes: [("gcp.client.service", .Str("classroom")), ("url.template", .Str("v1/courses/{courseId}/courseWork/{courseWorkId}/studentSubmissions/{id}:modifyAttachments")), ("gcp.id", .Str(req.id.clone())), ("gcp.course_work_id", .Str(req.course_work_id.clone())), ("gcp.course_id", .Str(req.course_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("id", distilled.to_value(req.id)), ("courseWorkId", distilled.to_value(req.course_work_id)), ("courseId", distilled.to_value(req.course_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => modify_attachments_courses_course_work_student_submissions_match(f) }, { res, mode => distilled.json_body<StudentSubmission>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3983,6 +4067,7 @@ pub fn patch_courses(req: PatchCoursesRequest) -> Course
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Classroom.PatchCourses", method: "classroom/PatchCourses", system: "gcp-api", attributes: [("gcp.client.service", .Str("classroom")), ("url.template", .Str("v1/courses/{id}")), ("gcp.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("id", distilled.to_value(req.id)), ("updateMask", distilled.told(req.update_mask))], [], [], []) }
     match move distilled.execute(op, to, call, { f => patch_courses_match(f) }, { res, mode => distilled.json_body<Course>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4039,6 +4124,7 @@ pub fn patch_courses_announcements(req: PatchCoursesAnnouncementsRequest) -> Ann
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Classroom.PatchCoursesAnnouncements", method: "classroom/PatchCoursesAnnouncements", system: "gcp-api", attributes: [("gcp.client.service", .Str("classroom")), ("url.template", .Str("v1/courses/{courseId}/announcements/{id}")), ("gcp.course_id", .Str(req.course_id.clone())), ("gcp.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("courseId", distilled.to_value(req.course_id)), ("updateMask", distilled.told(req.update_mask)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => patch_courses_announcements_match(f) }, { res, mode => distilled.json_body<Announcement>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4099,6 +4185,7 @@ pub fn patch_courses_announcements_add_on_attachments(req: PatchCoursesAnnouncem
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Classroom.PatchCoursesAnnouncementsAddOnAttachments", method: "classroom/PatchCoursesAnnouncementsAddOnAttachments", system: "gcp-api", attributes: [("gcp.client.service", .Str("classroom")), ("url.template", .Str("v1/courses/{courseId}/announcements/{itemId}/addOnAttachments/{attachmentId}")), ("gcp.item_id", .Str(req.item_id.clone())), ("gcp.attachment_id", .Str(req.attachment_id.clone())), ("gcp.course_id", .Str(req.course_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("postId", distilled.told(req.post_id)), ("itemId", distilled.to_value(req.item_id)), ("attachmentId", distilled.to_value(req.attachment_id)), ("courseId", distilled.to_value(req.course_id)), ("updateMask", distilled.told(req.update_mask))], [], [], []) }
     match move distilled.execute(op, to, call, { f => patch_courses_announcements_add_on_attachments_match(f) }, { res, mode => distilled.json_body<AddOnAttachment>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4172,6 +4259,7 @@ pub fn patch_courses_course_work(req: PatchCoursesCourseWorkRequest) -> CourseWo
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Classroom.PatchCoursesCourseWork", method: "classroom/PatchCoursesCourseWork", system: "gcp-api", attributes: [("gcp.client.service", .Str("classroom")), ("url.template", .Str("v1/courses/{courseId}/courseWork/{id}")), ("gcp.course_id", .Str(req.course_id.clone())), ("gcp.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("courseId", distilled.to_value(req.course_id)), ("id", distilled.to_value(req.id)), ("updateMask", distilled.told(req.update_mask))], [], [], []) }
     match move distilled.execute(op, to, call, { f => patch_courses_course_work_match(f) }, { res, mode => distilled.json_body<CourseWork>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4232,6 +4320,7 @@ pub fn patch_courses_course_work_add_on_attachments(req: PatchCoursesCourseWorkA
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Classroom.PatchCoursesCourseWorkAddOnAttachments", method: "classroom/PatchCoursesCourseWorkAddOnAttachments", system: "gcp-api", attributes: [("gcp.client.service", .Str("classroom")), ("url.template", .Str("v1/courses/{courseId}/courseWork/{itemId}/addOnAttachments/{attachmentId}")), ("gcp.attachment_id", .Str(req.attachment_id.clone())), ("gcp.course_id", .Str(req.course_id.clone())), ("gcp.item_id", .Str(req.item_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("updateMask", distilled.told(req.update_mask)), ("attachmentId", distilled.to_value(req.attachment_id)), ("postId", distilled.told(req.post_id)), ("courseId", distilled.to_value(req.course_id)), ("itemId", distilled.to_value(req.item_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => patch_courses_course_work_add_on_attachments_match(f) }, { res, mode => distilled.json_body<AddOnAttachment>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4290,6 +4379,7 @@ pub fn patch_courses_course_work_add_on_attachments_student_submissions(req: Pat
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Classroom.PatchCoursesCourseWorkAddOnAttachmentsStudentSubmissions", method: "classroom/PatchCoursesCourseWorkAddOnAttachmentsStudentSubmissions", system: "gcp-api", attributes: [("gcp.client.service", .Str("classroom")), ("url.template", .Str("v1/courses/{courseId}/courseWork/{itemId}/addOnAttachments/{attachmentId}/studentSubmissions/{submissionId}")), ("gcp.course_id", .Str(req.course_id.clone())), ("gcp.attachment_id", .Str(req.attachment_id.clone())), ("gcp.submission_id", .Str(req.submission_id.clone())), ("gcp.item_id", .Str(req.item_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("courseId", distilled.to_value(req.course_id)), ("postId", distilled.told(req.post_id)), ("attachmentId", distilled.to_value(req.attachment_id)), ("updateMask", distilled.told(req.update_mask)), ("submissionId", distilled.to_value(req.submission_id)), ("itemId", distilled.to_value(req.item_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => patch_courses_course_work_add_on_attachments_student_submissions_match(f) }, { res, mode => distilled.json_body<AddOnAttachmentStudentSubmission>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4348,6 +4438,7 @@ pub fn patch_courses_course_work_materials(req: PatchCoursesCourseWorkMaterialsR
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Classroom.PatchCoursesCourseWorkMaterials", method: "classroom/PatchCoursesCourseWorkMaterials", system: "gcp-api", attributes: [("gcp.client.service", .Str("classroom")), ("url.template", .Str("v1/courses/{courseId}/courseWorkMaterials/{id}")), ("gcp.course_id", .Str(req.course_id.clone())), ("gcp.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("courseId", distilled.to_value(req.course_id)), ("updateMask", distilled.told(req.update_mask)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => patch_courses_course_work_materials_match(f) }, { res, mode => distilled.json_body<CourseWorkMaterial>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4408,6 +4499,7 @@ pub fn patch_courses_course_work_materials_add_on_attachments(req: PatchCoursesC
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Classroom.PatchCoursesCourseWorkMaterialsAddOnAttachments", method: "classroom/PatchCoursesCourseWorkMaterialsAddOnAttachments", system: "gcp-api", attributes: [("gcp.client.service", .Str("classroom")), ("url.template", .Str("v1/courses/{courseId}/courseWorkMaterials/{itemId}/addOnAttachments/{attachmentId}")), ("gcp.course_id", .Str(req.course_id.clone())), ("gcp.item_id", .Str(req.item_id.clone())), ("gcp.attachment_id", .Str(req.attachment_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("courseId", distilled.to_value(req.course_id)), ("itemId", distilled.to_value(req.item_id)), ("postId", distilled.told(req.post_id)), ("updateMask", distilled.told(req.update_mask)), ("attachmentId", distilled.to_value(req.attachment_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => patch_courses_course_work_materials_add_on_attachments_match(f) }, { res, mode => distilled.json_body<AddOnAttachment>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4469,6 +4561,7 @@ pub fn patch_courses_course_work_rubrics(req: PatchCoursesCourseWorkRubricsReque
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Classroom.PatchCoursesCourseWorkRubrics", method: "classroom/PatchCoursesCourseWorkRubrics", system: "gcp-api", attributes: [("gcp.client.service", .Str("classroom")), ("url.template", .Str("v1/courses/{courseId}/courseWork/{courseWorkId}/rubrics/{id}")), ("gcp.id", .Str(req.id.clone())), ("gcp.course_work_id", .Str(req.course_work_id.clone())), ("gcp.course_id", .Str(req.course_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("id", distilled.to_value(req.id)), ("updateMask", distilled.told(req.update_mask)), ("courseWorkId", distilled.to_value(req.course_work_id)), ("courseId", distilled.to_value(req.course_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => patch_courses_course_work_rubrics_match(f) }, { res, mode => distilled.json_body<Rubric>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4539,6 +4632,7 @@ pub fn patch_courses_course_work_student_submissions(req: PatchCoursesCourseWork
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Classroom.PatchCoursesCourseWorkStudentSubmissions", method: "classroom/PatchCoursesCourseWorkStudentSubmissions", system: "gcp-api", attributes: [("gcp.client.service", .Str("classroom")), ("url.template", .Str("v1/courses/{courseId}/courseWork/{courseWorkId}/studentSubmissions/{id}")), ("gcp.course_work_id", .Str(req.course_work_id.clone())), ("gcp.course_id", .Str(req.course_id.clone())), ("gcp.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("courseWorkId", distilled.to_value(req.course_work_id)), ("courseId", distilled.to_value(req.course_id)), ("id", distilled.to_value(req.id)), ("updateMask", distilled.told(req.update_mask))], [], [], []) }
     match move distilled.execute(op, to, call, { f => patch_courses_course_work_student_submissions_match(f) }, { res, mode => distilled.json_body<StudentSubmission>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4599,6 +4693,7 @@ pub fn patch_courses_posts_add_on_attachments(req: PatchCoursesPostsAddOnAttachm
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Classroom.PatchCoursesPostsAddOnAttachments", method: "classroom/PatchCoursesPostsAddOnAttachments", system: "gcp-api", attributes: [("gcp.client.service", .Str("classroom")), ("url.template", .Str("v1/courses/{courseId}/posts/{postId}/addOnAttachments/{attachmentId}")), ("gcp.attachment_id", .Str(req.attachment_id.clone())), ("gcp.course_id", .Str(req.course_id.clone())), ("gcp.post_id", .Str(req.post_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("attachmentId", distilled.to_value(req.attachment_id)), ("updateMask", distilled.told(req.update_mask)), ("courseId", distilled.to_value(req.course_id)), ("postId", distilled.to_value(req.post_id)), ("itemId", distilled.told(req.item_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => patch_courses_posts_add_on_attachments_match(f) }, { res, mode => distilled.json_body<AddOnAttachment>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4657,6 +4752,7 @@ pub fn patch_courses_posts_add_on_attachments_student_submissions(req: PatchCour
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Classroom.PatchCoursesPostsAddOnAttachmentsStudentSubmissions", method: "classroom/PatchCoursesPostsAddOnAttachmentsStudentSubmissions", system: "gcp-api", attributes: [("gcp.client.service", .Str("classroom")), ("url.template", .Str("v1/courses/{courseId}/posts/{postId}/addOnAttachments/{attachmentId}/studentSubmissions/{submissionId}")), ("gcp.post_id", .Str(req.post_id.clone())), ("gcp.submission_id", .Str(req.submission_id.clone())), ("gcp.course_id", .Str(req.course_id.clone())), ("gcp.attachment_id", .Str(req.attachment_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("postId", distilled.to_value(req.post_id)), ("itemId", distilled.told(req.item_id)), ("submissionId", distilled.to_value(req.submission_id)), ("courseId", distilled.to_value(req.course_id)), ("attachmentId", distilled.to_value(req.attachment_id)), ("updateMask", distilled.told(req.update_mask))], [], [], []) }
     match move distilled.execute(op, to, call, { f => patch_courses_posts_add_on_attachments_student_submissions_match(f) }, { res, mode => distilled.json_body<AddOnAttachmentStudentSubmission>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4704,6 +4800,7 @@ pub fn patch_courses_student_groups(req: PatchCoursesStudentGroupsRequest) -> St
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Classroom.PatchCoursesStudentGroups", method: "classroom/PatchCoursesStudentGroups", system: "gcp-api", attributes: [("gcp.client.service", .Str("classroom")), ("url.template", .Str("v1/courses/{courseId}/studentGroups/{id}")), ("gcp.course_id", .Str(req.course_id.clone())), ("gcp.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("updateMask", distilled.told(req.update_mask)), ("courseId", distilled.to_value(req.course_id)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => patch_courses_student_groups_match(f) }, { res, mode => distilled.json_body<StudentGroup>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4753,6 +4850,7 @@ pub fn patch_courses_topics(req: PatchCoursesTopicsRequest) -> Topic
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Classroom.PatchCoursesTopics", method: "classroom/PatchCoursesTopics", system: "gcp-api", attributes: [("gcp.client.service", .Str("classroom")), ("url.template", .Str("v1/courses/{courseId}/topics/{id}")), ("gcp.id", .Str(req.id.clone())), ("gcp.course_id", .Str(req.course_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("id", distilled.to_value(req.id)), ("updateMask", distilled.told(req.update_mask)), ("courseId", distilled.to_value(req.course_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => patch_courses_topics_match(f) }, { res, mode => distilled.json_body<Topic>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4807,6 +4905,7 @@ pub fn patch_user_profiles_guardian_invitations(req: PatchUserProfilesGuardianIn
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Classroom.PatchUserProfilesGuardianInvitations", method: "classroom/PatchUserProfilesGuardianInvitations", system: "gcp-api", attributes: [("gcp.client.service", .Str("classroom")), ("url.template", .Str("v1/userProfiles/{studentId}/guardianInvitations/{invitationId}")), ("gcp.student_id", .Str(req.student_id.clone())), ("gcp.invitation_id", .Str(req.invitation_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("updateMask", distilled.told(req.update_mask)), ("studentId", distilled.to_value(req.student_id)), ("invitationId", distilled.to_value(req.invitation_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => patch_user_profiles_guardian_invitations_match(f) }, { res, mode => distilled.json_body<GuardianInvitation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4860,6 +4959,7 @@ pub fn reclaim_courses_course_work_student_submissions(req: ReclaimCoursesCourse
     let content = if data.len() == 0 { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Classroom.ReclaimCoursesCourseWorkStudentSubmissions", method: "classroom/ReclaimCoursesCourseWorkStudentSubmissions", system: "gcp-api", attributes: [("gcp.client.service", .Str("classroom")), ("url.template", .Str("v1/courses/{courseId}/courseWork/{courseWorkId}/studentSubmissions/{id}:reclaim")), ("gcp.course_id", .Str(req.course_id.clone())), ("gcp.course_work_id", .Str(req.course_work_id.clone())), ("gcp.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("courseId", distilled.to_value(req.course_id)), ("courseWorkId", distilled.to_value(req.course_work_id)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => reclaim_courses_course_work_student_submissions_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4912,6 +5012,7 @@ pub fn return_courses_course_work_student_submissions(req: ReturnCoursesCourseWo
     let content = if data.len() == 0 { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Classroom.ReturnCoursesCourseWorkStudentSubmissions", method: "classroom/ReturnCoursesCourseWorkStudentSubmissions", system: "gcp-api", attributes: [("gcp.client.service", .Str("classroom")), ("url.template", .Str("v1/courses/{courseId}/courseWork/{courseWorkId}/studentSubmissions/{id}:return")), ("gcp.id", .Str(req.id.clone())), ("gcp.course_id", .Str(req.course_id.clone())), ("gcp.course_work_id", .Str(req.course_work_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("id", distilled.to_value(req.id)), ("courseId", distilled.to_value(req.course_id)), ("courseWorkId", distilled.to_value(req.course_work_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => return_courses_course_work_student_submissions_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4963,6 +5064,7 @@ pub fn turn_in_courses_course_work_student_submissions(req: TurnInCoursesCourseW
     let content = if data.len() == 0 { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Classroom.TurnInCoursesCourseWorkStudentSubmissions", method: "classroom/TurnInCoursesCourseWorkStudentSubmissions", system: "gcp-api", attributes: [("gcp.client.service", .Str("classroom")), ("url.template", .Str("v1/courses/{courseId}/courseWork/{courseWorkId}/studentSubmissions/{id}:turnIn")), ("gcp.id", .Str(req.id.clone())), ("gcp.course_id", .Str(req.course_id.clone())), ("gcp.course_work_id", .Str(req.course_work_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("id", distilled.to_value(req.id)), ("courseId", distilled.to_value(req.course_id)), ("courseWorkId", distilled.to_value(req.course_work_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => turn_in_courses_course_work_student_submissions_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -5026,6 +5128,7 @@ pub fn update_courses(req: UpdateCoursesRequest) -> Course
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Classroom.UpdateCourses", method: "classroom/UpdateCourses", system: "gcp-api", attributes: [("gcp.client.service", .Str("classroom")), ("url.template", .Str("v1/courses/{id}")), ("gcp.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_courses_match(f) }, { res, mode => distilled.json_body<Course>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -5076,6 +5179,7 @@ pub fn update_grading_period_settings_courses(req: UpdateGradingPeriodSettingsCo
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Classroom.UpdateGradingPeriodSettingsCourses", method: "classroom/UpdateGradingPeriodSettingsCourses", system: "gcp-api", attributes: [("gcp.client.service", .Str("classroom")), ("url.template", .Str("v1/courses/{courseId}/gradingPeriodSettings")), ("gcp.course_id", .Str(req.course_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("updateMask", distilled.told(req.update_mask)), ("courseId", distilled.to_value(req.course_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_grading_period_settings_courses_match(f) }, { res, mode => distilled.json_body<GradingPeriodSettings>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -5139,6 +5243,7 @@ pub fn update_rubric_courses_course_work(req: UpdateRubricCoursesCourseWorkReque
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Classroom.UpdateRubricCoursesCourseWork", method: "classroom/UpdateRubricCoursesCourseWork", system: "gcp-api", attributes: [("gcp.client.service", .Str("classroom")), ("url.template", .Str("v1/courses/{courseId}/courseWork/{courseWorkId}/rubric")), ("gcp.course_work_id", .Str(req.course_work_id.clone())), ("gcp.course_id", .Str(req.course_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("courseWorkId", distilled.to_value(req.course_work_id)), ("updateMask", distilled.told(req.update_mask)), ("id", distilled.told(req.id)), ("courseId", distilled.to_value(req.course_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_rubric_courses_course_work_match(f) }, { res, mode => distilled.json_body<Rubric>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

@@ -57,6 +57,7 @@ pub fn create_projects_locations_releases(req: CreateProjectsLocationsReleasesRe
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Saasservicemgmt.CreateProjectsLocationsReleases", method: "saasservicemgmt/CreateProjectsLocationsReleases", system: "gcp-api", attributes: [("gcp.client.service", .Str("saasservicemgmt")), ("url.template", .Str("v1/{+parent}/releases")), ("gcp.parent", .Str(req.parent.clone()))], retry: distilled.RetryOverride { max_attempts: .Some(1) } })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("requestId", distilled.told(req.request_id)), ("validateOnly", distilled.told(req.validate_only)), ("releaseId", distilled.told(req.release_id)), ("parent", distilled.to_value(req.parent))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_projects_locations_releases_match(f) }, { res, mode => distilled.json_body<Release>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -118,6 +119,7 @@ pub fn create_projects_locations_rollout_kinds(req: CreateProjectsLocationsRollo
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Saasservicemgmt.CreateProjectsLocationsRolloutKinds", method: "saasservicemgmt/CreateProjectsLocationsRolloutKinds", system: "gcp-api", attributes: [("gcp.client.service", .Str("saasservicemgmt")), ("url.template", .Str("v1/{+parent}/rolloutKinds")), ("gcp.parent", .Str(req.parent.clone()))], retry: distilled.RetryOverride { max_attempts: .Some(1) } })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("rolloutKindId", distilled.told(req.rollout_kind_id)), ("parent", distilled.to_value(req.parent)), ("validateOnly", distilled.told(req.validate_only)), ("requestId", distilled.told(req.request_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_projects_locations_rollout_kinds_match(f) }, { res, mode => distilled.json_body<RolloutKind>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -187,6 +189,7 @@ pub fn create_projects_locations_rollouts(req: CreateProjectsLocationsRolloutsRe
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Saasservicemgmt.CreateProjectsLocationsRollouts", method: "saasservicemgmt/CreateProjectsLocationsRollouts", system: "gcp-api", attributes: [("gcp.client.service", .Str("saasservicemgmt")), ("url.template", .Str("v1/{+parent}/rollouts")), ("gcp.parent", .Str(req.parent.clone()))], retry: distilled.RetryOverride { max_attempts: .Some(1) } })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("rolloutId", distilled.told(req.rollout_id)), ("requestId", distilled.told(req.request_id)), ("validateOnly", distilled.told(req.validate_only)), ("parent", distilled.to_value(req.parent))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_projects_locations_rollouts_match(f) }, { res, mode => distilled.json_body<Rollout>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -247,6 +250,7 @@ pub fn create_projects_locations_saas(req: CreateProjectsLocationsSaasRequest) -
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Saasservicemgmt.CreateProjectsLocationsSaas", method: "saasservicemgmt/CreateProjectsLocationsSaas", system: "gcp-api", attributes: [("gcp.client.service", .Str("saasservicemgmt")), ("url.template", .Str("v1/{+parent}/saas")), ("gcp.parent", .Str(req.parent.clone()))], retry: distilled.RetryOverride { max_attempts: .Some(1) } })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("requestId", distilled.told(req.request_id)), ("validateOnly", distilled.told(req.validate_only)), ("parent", distilled.to_value(req.parent)), ("saasId", distilled.told(req.saas_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_projects_locations_saas_match(f) }, { res, mode => distilled.json_body<Saas>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -304,6 +308,7 @@ pub fn create_projects_locations_tenants(req: CreateProjectsLocationsTenantsRequ
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Saasservicemgmt.CreateProjectsLocationsTenants", method: "saasservicemgmt/CreateProjectsLocationsTenants", system: "gcp-api", attributes: [("gcp.client.service", .Str("saasservicemgmt")), ("url.template", .Str("v1/{+parent}/tenants")), ("gcp.parent", .Str(req.parent.clone()))], retry: distilled.RetryOverride { max_attempts: .Some(1) } })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("parent", distilled.to_value(req.parent)), ("requestId", distilled.told(req.request_id)), ("tenantId", distilled.told(req.tenant_id)), ("validateOnly", distilled.told(req.validate_only))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_projects_locations_tenants_match(f) }, { res, mode => distilled.json_body<Tenant>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -370,6 +375,7 @@ pub fn create_projects_locations_unit_kinds(req: CreateProjectsLocationsUnitKind
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Saasservicemgmt.CreateProjectsLocationsUnitKinds", method: "saasservicemgmt/CreateProjectsLocationsUnitKinds", system: "gcp-api", attributes: [("gcp.client.service", .Str("saasservicemgmt")), ("url.template", .Str("v1/{+parent}/unitKinds")), ("gcp.parent", .Str(req.parent.clone()))], retry: distilled.RetryOverride { max_attempts: .Some(1) } })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("parent", distilled.to_value(req.parent)), ("validateOnly", distilled.told(req.validate_only)), ("unitKindId", distilled.told(req.unit_kind_id)), ("requestId", distilled.told(req.request_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_projects_locations_unit_kinds_match(f) }, { res, mode => distilled.json_body<UnitKind>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -439,6 +445,7 @@ pub fn create_projects_locations_unit_operations(req: CreateProjectsLocationsUni
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Saasservicemgmt.CreateProjectsLocationsUnitOperations", method: "saasservicemgmt/CreateProjectsLocationsUnitOperations", system: "gcp-api", attributes: [("gcp.client.service", .Str("saasservicemgmt")), ("url.template", .Str("v1/{+parent}/unitOperations")), ("gcp.parent", .Str(req.parent.clone()))], retry: distilled.RetryOverride { max_attempts: .Some(1) } })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("unitOperationId", distilled.told(req.unit_operation_id)), ("validateOnly", distilled.told(req.validate_only)), ("requestId", distilled.told(req.request_id)), ("parent", distilled.to_value(req.parent))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_projects_locations_unit_operations_match(f) }, { res, mode => distilled.json_body<UnitOperation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -512,6 +519,7 @@ pub fn create_projects_locations_units(req: CreateProjectsLocationsUnitsRequest)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Saasservicemgmt.CreateProjectsLocationsUnits", method: "saasservicemgmt/CreateProjectsLocationsUnits", system: "gcp-api", attributes: [("gcp.client.service", .Str("saasservicemgmt")), ("url.template", .Str("v1/{+parent}/units")), ("gcp.parent", .Str(req.parent.clone()))], retry: distilled.RetryOverride { max_attempts: .Some(1) } })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("requestId", distilled.told(req.request_id)), ("validateOnly", distilled.told(req.validate_only)), ("unitId", distilled.told(req.unit_id)), ("parent", distilled.to_value(req.parent))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_projects_locations_units_match(f) }, { res, mode => distilled.json_body<Unit>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -553,6 +561,7 @@ pub fn delete_projects_locations_releases(req: DeleteProjectsLocationsReleasesRe
     }
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Saasservicemgmt.DeleteProjectsLocationsReleases", method: "saasservicemgmt/DeleteProjectsLocationsReleases", system: "gcp-api", attributes: [("gcp.client.service", .Str("saasservicemgmt")), ("url.template", .Str("v1/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("validateOnly", distilled.told(req.validate_only)), ("requestId", distilled.told(req.request_id)), ("name", distilled.to_value(req.name)), ("etag", distilled.told(req.etag))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_projects_locations_releases_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -594,6 +603,7 @@ pub fn delete_projects_locations_rollout_kinds(req: DeleteProjectsLocationsRollo
     }
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Saasservicemgmt.DeleteProjectsLocationsRolloutKinds", method: "saasservicemgmt/DeleteProjectsLocationsRolloutKinds", system: "gcp-api", attributes: [("gcp.client.service", .Str("saasservicemgmt")), ("url.template", .Str("v1/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name)), ("etag", distilled.told(req.etag)), ("validateOnly", distilled.told(req.validate_only)), ("requestId", distilled.told(req.request_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_projects_locations_rollout_kinds_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -635,6 +645,7 @@ pub fn delete_projects_locations_rollouts(req: DeleteProjectsLocationsRolloutsRe
     }
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Saasservicemgmt.DeleteProjectsLocationsRollouts", method: "saasservicemgmt/DeleteProjectsLocationsRollouts", system: "gcp-api", attributes: [("gcp.client.service", .Str("saasservicemgmt")), ("url.template", .Str("v1/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("validateOnly", distilled.told(req.validate_only)), ("name", distilled.to_value(req.name)), ("etag", distilled.told(req.etag)), ("requestId", distilled.told(req.request_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_projects_locations_rollouts_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -676,6 +687,7 @@ pub fn delete_projects_locations_saas(req: DeleteProjectsLocationsSaasRequest) -
     }
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Saasservicemgmt.DeleteProjectsLocationsSaas", method: "saasservicemgmt/DeleteProjectsLocationsSaas", system: "gcp-api", attributes: [("gcp.client.service", .Str("saasservicemgmt")), ("url.template", .Str("v1/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name)), ("etag", distilled.told(req.etag)), ("requestId", distilled.told(req.request_id)), ("validateOnly", distilled.told(req.validate_only))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_projects_locations_saas_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -717,6 +729,7 @@ pub fn delete_projects_locations_tenants(req: DeleteProjectsLocationsTenantsRequ
     }
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Saasservicemgmt.DeleteProjectsLocationsTenants", method: "saasservicemgmt/DeleteProjectsLocationsTenants", system: "gcp-api", attributes: [("gcp.client.service", .Str("saasservicemgmt")), ("url.template", .Str("v1/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("validateOnly", distilled.told(req.validate_only)), ("requestId", distilled.told(req.request_id)), ("name", distilled.to_value(req.name)), ("etag", distilled.told(req.etag))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_projects_locations_tenants_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -758,6 +771,7 @@ pub fn delete_projects_locations_unit_kinds(req: DeleteProjectsLocationsUnitKind
     }
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Saasservicemgmt.DeleteProjectsLocationsUnitKinds", method: "saasservicemgmt/DeleteProjectsLocationsUnitKinds", system: "gcp-api", attributes: [("gcp.client.service", .Str("saasservicemgmt")), ("url.template", .Str("v1/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("requestId", distilled.told(req.request_id)), ("name", distilled.to_value(req.name)), ("etag", distilled.told(req.etag)), ("validateOnly", distilled.told(req.validate_only))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_projects_locations_unit_kinds_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -799,6 +813,7 @@ pub fn delete_projects_locations_unit_operations(req: DeleteProjectsLocationsUni
     }
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Saasservicemgmt.DeleteProjectsLocationsUnitOperations", method: "saasservicemgmt/DeleteProjectsLocationsUnitOperations", system: "gcp-api", attributes: [("gcp.client.service", .Str("saasservicemgmt")), ("url.template", .Str("v1/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("validateOnly", distilled.told(req.validate_only)), ("requestId", distilled.told(req.request_id)), ("name", distilled.to_value(req.name)), ("etag", distilled.told(req.etag))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_projects_locations_unit_operations_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -840,6 +855,7 @@ pub fn delete_projects_locations_units(req: DeleteProjectsLocationsUnitsRequest)
     }
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Saasservicemgmt.DeleteProjectsLocationsUnits", method: "saasservicemgmt/DeleteProjectsLocationsUnits", system: "gcp-api", attributes: [("gcp.client.service", .Str("saasservicemgmt")), ("url.template", .Str("v1/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name)), ("etag", distilled.told(req.etag)), ("validateOnly", distilled.told(req.validate_only)), ("requestId", distilled.told(req.request_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_projects_locations_units_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -870,6 +886,7 @@ pub fn get_projects_locations(req: GetProjectsLocationsRequest) -> GoogleCloudLo
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Saasservicemgmt.GetProjectsLocations", method: "saasservicemgmt/GetProjectsLocations", system: "gcp-api", attributes: [("gcp.client.service", .Str("saasservicemgmt")), ("url.template", .Str("v1/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_projects_locations_match(f) }, { res, mode => distilled.json_body<GoogleCloudLocationLocation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -898,6 +915,7 @@ pub fn get_projects_locations_releases(req: GetProjectsLocationsReleasesRequest)
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Saasservicemgmt.GetProjectsLocationsReleases", method: "saasservicemgmt/GetProjectsLocationsReleases", system: "gcp-api", attributes: [("gcp.client.service", .Str("saasservicemgmt")), ("url.template", .Str("v1/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_projects_locations_releases_match(f) }, { res, mode => distilled.json_body<Release>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -926,6 +944,7 @@ pub fn get_projects_locations_rollout_kinds(req: GetProjectsLocationsRolloutKind
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Saasservicemgmt.GetProjectsLocationsRolloutKinds", method: "saasservicemgmt/GetProjectsLocationsRolloutKinds", system: "gcp-api", attributes: [("gcp.client.service", .Str("saasservicemgmt")), ("url.template", .Str("v1/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_projects_locations_rollout_kinds_match(f) }, { res, mode => distilled.json_body<RolloutKind>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -954,6 +973,7 @@ pub fn get_projects_locations_rollouts(req: GetProjectsLocationsRolloutsRequest)
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Saasservicemgmt.GetProjectsLocationsRollouts", method: "saasservicemgmt/GetProjectsLocationsRollouts", system: "gcp-api", attributes: [("gcp.client.service", .Str("saasservicemgmt")), ("url.template", .Str("v1/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_projects_locations_rollouts_match(f) }, { res, mode => distilled.json_body<Rollout>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -982,6 +1002,7 @@ pub fn get_projects_locations_saas(req: GetProjectsLocationsSaasRequest) -> Saas
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Saasservicemgmt.GetProjectsLocationsSaas", method: "saasservicemgmt/GetProjectsLocationsSaas", system: "gcp-api", attributes: [("gcp.client.service", .Str("saasservicemgmt")), ("url.template", .Str("v1/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_projects_locations_saas_match(f) }, { res, mode => distilled.json_body<Saas>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1010,6 +1031,7 @@ pub fn get_projects_locations_tenants(req: GetProjectsLocationsTenantsRequest) -
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Saasservicemgmt.GetProjectsLocationsTenants", method: "saasservicemgmt/GetProjectsLocationsTenants", system: "gcp-api", attributes: [("gcp.client.service", .Str("saasservicemgmt")), ("url.template", .Str("v1/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_projects_locations_tenants_match(f) }, { res, mode => distilled.json_body<Tenant>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1038,6 +1060,7 @@ pub fn get_projects_locations_unit_kinds(req: GetProjectsLocationsUnitKindsReque
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Saasservicemgmt.GetProjectsLocationsUnitKinds", method: "saasservicemgmt/GetProjectsLocationsUnitKinds", system: "gcp-api", attributes: [("gcp.client.service", .Str("saasservicemgmt")), ("url.template", .Str("v1/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_projects_locations_unit_kinds_match(f) }, { res, mode => distilled.json_body<UnitKind>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1066,6 +1089,7 @@ pub fn get_projects_locations_unit_operations(req: GetProjectsLocationsUnitOpera
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Saasservicemgmt.GetProjectsLocationsUnitOperations", method: "saasservicemgmt/GetProjectsLocationsUnitOperations", system: "gcp-api", attributes: [("gcp.client.service", .Str("saasservicemgmt")), ("url.template", .Str("v1/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_projects_locations_unit_operations_match(f) }, { res, mode => distilled.json_body<UnitOperation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1094,6 +1118,7 @@ pub fn get_projects_locations_units(req: GetProjectsLocationsUnitsRequest) -> Un
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Saasservicemgmt.GetProjectsLocationsUnits", method: "saasservicemgmt/GetProjectsLocationsUnits", system: "gcp-api", attributes: [("gcp.client.service", .Str("saasservicemgmt")), ("url.template", .Str("v1/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_projects_locations_units_match(f) }, { res, mode => distilled.json_body<Unit>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1143,6 +1168,7 @@ pub fn list_projects_locations(req: ListProjectsLocationsRequest) -> ListLocatio
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Saasservicemgmt.ListProjectsLocations", method: "saasservicemgmt/ListProjectsLocations", system: "gcp-api", attributes: [("gcp.client.service", .Str("saasservicemgmt")), ("url.template", .Str("v1/{+name}/locations")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("extraLocationTypes", distilled.told(req.extra_location_types)), ("name", distilled.to_value(req.name)), ("filter", distilled.told(req.filter)), ("pageSize", distilled.told(req.page_size)), ("pageToken", distilled.told(req.page_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_projects_locations_match(f) }, { res, mode => distilled.json_body<ListLocationsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1200,6 +1226,7 @@ pub fn list_projects_locations_releases(req: ListProjectsLocationsReleasesReques
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Saasservicemgmt.ListProjectsLocationsReleases", method: "saasservicemgmt/ListProjectsLocationsReleases", system: "gcp-api", attributes: [("gcp.client.service", .Str("saasservicemgmt")), ("url.template", .Str("v1/{+parent}/releases")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("orderBy", distilled.told(req.order_by)), ("filter", distilled.told(req.filter)), ("parent", distilled.to_value(req.parent)), ("pageToken", distilled.told(req.page_token)), ("pageSize", distilled.told(req.page_size))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_projects_locations_releases_match(f) }, { res, mode => distilled.json_body<ListReleasesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1257,6 +1284,7 @@ pub fn list_projects_locations_rollout_kinds(req: ListProjectsLocationsRolloutKi
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Saasservicemgmt.ListProjectsLocationsRolloutKinds", method: "saasservicemgmt/ListProjectsLocationsRolloutKinds", system: "gcp-api", attributes: [("gcp.client.service", .Str("saasservicemgmt")), ("url.template", .Str("v1/{+parent}/rolloutKinds")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("filter", distilled.told(req.filter)), ("pageSize", distilled.told(req.page_size)), ("orderBy", distilled.told(req.order_by)), ("parent", distilled.to_value(req.parent)), ("pageToken", distilled.told(req.page_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_projects_locations_rollout_kinds_match(f) }, { res, mode => distilled.json_body<ListRolloutKindsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1314,6 +1342,7 @@ pub fn list_projects_locations_rollouts(req: ListProjectsLocationsRolloutsReques
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Saasservicemgmt.ListProjectsLocationsRollouts", method: "saasservicemgmt/ListProjectsLocationsRollouts", system: "gcp-api", attributes: [("gcp.client.service", .Str("saasservicemgmt")), ("url.template", .Str("v1/{+parent}/rollouts")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("filter", distilled.told(req.filter)), ("pageToken", distilled.told(req.page_token)), ("parent", distilled.to_value(req.parent)), ("pageSize", distilled.told(req.page_size)), ("orderBy", distilled.told(req.order_by))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_projects_locations_rollouts_match(f) }, { res, mode => distilled.json_body<ListRolloutsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1371,6 +1400,7 @@ pub fn list_projects_locations_saas(req: ListProjectsLocationsSaasRequest) -> Li
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Saasservicemgmt.ListProjectsLocationsSaas", method: "saasservicemgmt/ListProjectsLocationsSaas", system: "gcp-api", attributes: [("gcp.client.service", .Str("saasservicemgmt")), ("url.template", .Str("v1/{+parent}/saas")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("pageToken", distilled.told(req.page_token)), ("filter", distilled.told(req.filter)), ("parent", distilled.to_value(req.parent)), ("orderBy", distilled.told(req.order_by)), ("pageSize", distilled.told(req.page_size))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_projects_locations_saas_match(f) }, { res, mode => distilled.json_body<ListSaasResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1428,6 +1458,7 @@ pub fn list_projects_locations_tenants(req: ListProjectsLocationsTenantsRequest)
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Saasservicemgmt.ListProjectsLocationsTenants", method: "saasservicemgmt/ListProjectsLocationsTenants", system: "gcp-api", attributes: [("gcp.client.service", .Str("saasservicemgmt")), ("url.template", .Str("v1/{+parent}/tenants")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("parent", distilled.to_value(req.parent)), ("pageToken", distilled.told(req.page_token)), ("filter", distilled.told(req.filter)), ("pageSize", distilled.told(req.page_size)), ("orderBy", distilled.told(req.order_by))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_projects_locations_tenants_match(f) }, { res, mode => distilled.json_body<ListTenantsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1485,6 +1516,7 @@ pub fn list_projects_locations_unit_kinds(req: ListProjectsLocationsUnitKindsReq
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Saasservicemgmt.ListProjectsLocationsUnitKinds", method: "saasservicemgmt/ListProjectsLocationsUnitKinds", system: "gcp-api", attributes: [("gcp.client.service", .Str("saasservicemgmt")), ("url.template", .Str("v1/{+parent}/unitKinds")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("filter", distilled.told(req.filter)), ("pageSize", distilled.told(req.page_size)), ("pageToken", distilled.told(req.page_token)), ("parent", distilled.to_value(req.parent)), ("orderBy", distilled.told(req.order_by))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_projects_locations_unit_kinds_match(f) }, { res, mode => distilled.json_body<ListUnitKindsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1542,6 +1574,7 @@ pub fn list_projects_locations_unit_operations(req: ListProjectsLocationsUnitOpe
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Saasservicemgmt.ListProjectsLocationsUnitOperations", method: "saasservicemgmt/ListProjectsLocationsUnitOperations", system: "gcp-api", attributes: [("gcp.client.service", .Str("saasservicemgmt")), ("url.template", .Str("v1/{+parent}/unitOperations")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("pageToken", distilled.told(req.page_token)), ("parent", distilled.to_value(req.parent)), ("filter", distilled.told(req.filter)), ("orderBy", distilled.told(req.order_by)), ("pageSize", distilled.told(req.page_size))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_projects_locations_unit_operations_match(f) }, { res, mode => distilled.json_body<ListUnitOperationsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1599,6 +1632,7 @@ pub fn list_projects_locations_units(req: ListProjectsLocationsUnitsRequest) -> 
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Saasservicemgmt.ListProjectsLocationsUnits", method: "saasservicemgmt/ListProjectsLocationsUnits", system: "gcp-api", attributes: [("gcp.client.service", .Str("saasservicemgmt")), ("url.template", .Str("v1/{+parent}/units")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("orderBy", distilled.told(req.order_by)), ("filter", distilled.told(req.filter)), ("parent", distilled.to_value(req.parent)), ("pageSize", distilled.told(req.page_size)), ("pageToken", distilled.told(req.page_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_projects_locations_units_match(f) }, { res, mode => distilled.json_body<ListUnitsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1673,6 +1707,7 @@ pub fn patch_projects_locations_releases(req: PatchProjectsLocationsReleasesRequ
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Saasservicemgmt.PatchProjectsLocationsReleases", method: "saasservicemgmt/PatchProjectsLocationsReleases", system: "gcp-api", attributes: [("gcp.client.service", .Str("saasservicemgmt")), ("url.template", .Str("v1/{+name}")), ("gcp.name", .Str(req.name.clone()))], retry: distilled.RetryOverride { max_attempts: .Some(1) } })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name)), ("updateMask", distilled.told(req.update_mask)), ("requestId", distilled.told(req.request_id)), ("validateOnly", distilled.told(req.validate_only))], [], [], []) }
     match move distilled.execute(op, to, call, { f => patch_projects_locations_releases_match(f) }, { res, mode => distilled.json_body<Release>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1732,6 +1767,7 @@ pub fn patch_projects_locations_rollout_kinds(req: PatchProjectsLocationsRollout
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Saasservicemgmt.PatchProjectsLocationsRolloutKinds", method: "saasservicemgmt/PatchProjectsLocationsRolloutKinds", system: "gcp-api", attributes: [("gcp.client.service", .Str("saasservicemgmt")), ("url.template", .Str("v1/{+name}")), ("gcp.name", .Str(req.name.clone()))], retry: distilled.RetryOverride { max_attempts: .Some(1) } })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("requestId", distilled.told(req.request_id)), ("name", distilled.to_value(req.name)), ("validateOnly", distilled.told(req.validate_only)), ("updateMask", distilled.told(req.update_mask))], [], [], []) }
     match move distilled.execute(op, to, call, { f => patch_projects_locations_rollout_kinds_match(f) }, { res, mode => distilled.json_body<RolloutKind>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1799,6 +1835,7 @@ pub fn patch_projects_locations_rollouts(req: PatchProjectsLocationsRolloutsRequ
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Saasservicemgmt.PatchProjectsLocationsRollouts", method: "saasservicemgmt/PatchProjectsLocationsRollouts", system: "gcp-api", attributes: [("gcp.client.service", .Str("saasservicemgmt")), ("url.template", .Str("v1/{+name}")), ("gcp.name", .Str(req.name.clone()))], retry: distilled.RetryOverride { max_attempts: .Some(1) } })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("validateOnly", distilled.told(req.validate_only)), ("requestId", distilled.told(req.request_id)), ("updateMask", distilled.told(req.update_mask)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => patch_projects_locations_rollouts_match(f) }, { res, mode => distilled.json_body<Rollout>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1857,6 +1894,7 @@ pub fn patch_projects_locations_saas(req: PatchProjectsLocationsSaasRequest) -> 
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Saasservicemgmt.PatchProjectsLocationsSaas", method: "saasservicemgmt/PatchProjectsLocationsSaas", system: "gcp-api", attributes: [("gcp.client.service", .Str("saasservicemgmt")), ("url.template", .Str("v1/{+name}")), ("gcp.name", .Str(req.name.clone()))], retry: distilled.RetryOverride { max_attempts: .Some(1) } })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("validateOnly", distilled.told(req.validate_only)), ("updateMask", distilled.told(req.update_mask)), ("name", distilled.to_value(req.name)), ("requestId", distilled.told(req.request_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => patch_projects_locations_saas_match(f) }, { res, mode => distilled.json_body<Saas>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1912,6 +1950,7 @@ pub fn patch_projects_locations_tenants(req: PatchProjectsLocationsTenantsReques
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Saasservicemgmt.PatchProjectsLocationsTenants", method: "saasservicemgmt/PatchProjectsLocationsTenants", system: "gcp-api", attributes: [("gcp.client.service", .Str("saasservicemgmt")), ("url.template", .Str("v1/{+name}")), ("gcp.name", .Str(req.name.clone()))], retry: distilled.RetryOverride { max_attempts: .Some(1) } })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("updateMask", distilled.told(req.update_mask)), ("requestId", distilled.told(req.request_id)), ("validateOnly", distilled.told(req.validate_only)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => patch_projects_locations_tenants_match(f) }, { res, mode => distilled.json_body<Tenant>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1976,6 +2015,7 @@ pub fn patch_projects_locations_unit_kinds(req: PatchProjectsLocationsUnitKindsR
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Saasservicemgmt.PatchProjectsLocationsUnitKinds", method: "saasservicemgmt/PatchProjectsLocationsUnitKinds", system: "gcp-api", attributes: [("gcp.client.service", .Str("saasservicemgmt")), ("url.template", .Str("v1/{+name}")), ("gcp.name", .Str(req.name.clone()))], retry: distilled.RetryOverride { max_attempts: .Some(1) } })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("requestId", distilled.told(req.request_id)), ("name", distilled.to_value(req.name)), ("updateMask", distilled.told(req.update_mask)), ("validateOnly", distilled.told(req.validate_only))], [], [], []) }
     match move distilled.execute(op, to, call, { f => patch_projects_locations_unit_kinds_match(f) }, { res, mode => distilled.json_body<UnitKind>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2043,6 +2083,7 @@ pub fn patch_projects_locations_unit_operations(req: PatchProjectsLocationsUnitO
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Saasservicemgmt.PatchProjectsLocationsUnitOperations", method: "saasservicemgmt/PatchProjectsLocationsUnitOperations", system: "gcp-api", attributes: [("gcp.client.service", .Str("saasservicemgmt")), ("url.template", .Str("v1/{+name}")), ("gcp.name", .Str(req.name.clone()))], retry: distilled.RetryOverride { max_attempts: .Some(1) } })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("updateMask", distilled.told(req.update_mask)), ("requestId", distilled.told(req.request_id)), ("validateOnly", distilled.told(req.validate_only)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => patch_projects_locations_unit_operations_match(f) }, { res, mode => distilled.json_body<UnitOperation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2114,6 +2155,7 @@ pub fn patch_projects_locations_units(req: PatchProjectsLocationsUnitsRequest) -
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Saasservicemgmt.PatchProjectsLocationsUnits", method: "saasservicemgmt/PatchProjectsLocationsUnits", system: "gcp-api", attributes: [("gcp.client.service", .Str("saasservicemgmt")), ("url.template", .Str("v1/{+name}")), ("gcp.name", .Str(req.name.clone()))], retry: distilled.RetryOverride { max_attempts: .Some(1) } })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name)), ("requestId", distilled.told(req.request_id)), ("validateOnly", distilled.told(req.validate_only)), ("updateMask", distilled.told(req.update_mask))], [], [], []) }
     match move distilled.execute(op, to, call, { f => patch_projects_locations_units_match(f) }, { res, mode => distilled.json_body<Unit>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

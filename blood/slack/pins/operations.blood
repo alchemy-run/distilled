@@ -33,6 +33,7 @@ pub fn add_pin(req: AddPinRequest) -> AddPinResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Slack.AddPin", method: "Pins/AddPin", system: "slack-api", attributes: [("url.template", .Str("/pins.add"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => slack.api_match(f) }, { res, mode => distilled.json_body<AddPinResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail slack.api_error(found.id, failure)
@@ -51,6 +52,7 @@ pub fn list_pins(req: ListPinsRequest) -> ListPinsResponse
     distilled.push_query(mut target, "channel", req.channel)
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Slack.ListPins", method: "Pins/ListPins", system: "slack-api", attributes: [("url.template", .Str("/pins.list"))] })
+    if distilled.Telemetry.verbose() { op.tell([("channel", distilled.to_value(req.channel))], [], [], []) }
     match move distilled.execute(op, to, call, { f => slack.api_match(f) }, { res, mode => distilled.json_body<ListPinsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail slack.api_error(found.id, failure)
@@ -82,6 +84,7 @@ pub fn remove_pin(req: RemovePinRequest) -> RemovePinResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Slack.RemovePin", method: "Pins/RemovePin", system: "slack-api", attributes: [("url.template", .Str("/pins.remove"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => slack.api_match(f) }, { res, mode => distilled.json_body<RemovePinResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail slack.api_error(found.id, failure)

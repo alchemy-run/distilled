@@ -21,6 +21,7 @@ pub fn get_whoami(req: GetWhoamiRequest) -> Whoami
     let target: str = "/v1/whoami"
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "ClickhouseCloud.GetWhoami", method: "UserManagement/GetWhoami", system: "clickhouse-cloud-api", attributes: [("url.template", .Str("/v1/whoami"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => clickhouse_cloud.api_match(f) }, { res, mode => distilled.json_body<Whoami>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail clickhouse_cloud.api_error(found.id, failure)

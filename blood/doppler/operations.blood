@@ -21,6 +21,7 @@ pub fn activity_logs_list(req: ActivityLogsListRequest) -> ActivityLogsListRespo
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Doppler.ActivityLogsList", method: "Doppler/ActivityLogsList", system: "doppler-api", attributes: [("url.template", .Str("/v3/logs"))] })
+    if distilled.Telemetry.verbose() { op.tell([("page", distilled.told(req.page)), ("per_page", distilled.told(req.per_page))], [], [], []) }
     match move distilled.execute(op, to, call, { f => doppler.api_match(f) }, { res, mode => distilled.json_body<ActivityLogsListResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail doppler.api_error(found.id, failure)
@@ -36,6 +37,7 @@ pub fn activity_logs_retrieve(req: ActivityLogsRetrieveRequest) -> ActivityLogsR
     distilled.push_query(mut target, "log", req.log)
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Doppler.ActivityLogsRetrieve", method: "Doppler/ActivityLogsRetrieve", system: "doppler-api", attributes: [("url.template", .Str("/v3/logs/log"))] })
+    if distilled.Telemetry.verbose() { op.tell([("log", distilled.to_value(req.log))], [], [], []) }
     match move distilled.execute(op, to, call, { f => doppler.api_match(f) }, { res, mode => distilled.json_body<ActivityLogsRetrieveResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail doppler.api_error(found.id, failure)
@@ -69,6 +71,7 @@ pub fn add_webhook(req: AddWebhookRequest) -> std.json.Value
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Doppler.AddWebhook", method: "Doppler/AddWebhook", system: "doppler-api", attributes: [("url.template", .Str("/v3/webhooks"))] })
+    if distilled.Telemetry.verbose() { op.tell([("project", distilled.told(req.project))], ["password", "secret", "token"], [], []) }
     match move distilled.execute(op, to, call, { f => add_webhook_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -90,6 +93,7 @@ pub fn audit_get_user(req: AuditGetUserRequest) -> AuditGetUserResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Doppler.AuditGetUser", method: "Doppler/AuditGetUser", system: "doppler-api", attributes: [("url.template", .Str("/v3/workplace/users/{workplace_user_id}")), ("doppler.workplace_user_id", .Str(req.workplace_user_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("workplace_user_id", distilled.to_value(req.workplace_user_id)), ("settings", distilled.told(req.settings))], [], [], []) }
     match move distilled.execute(op, to, call, { f => doppler.api_match(f) }, { res, mode => distilled.json_body<AuditGetUserResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail doppler.api_error(found.id, failure)
@@ -109,6 +113,7 @@ pub fn auth_me(req: AuthMeRequest) -> AuthMeResponse
     let target: str = "/v3/me"
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Doppler.AuthMe", method: "Doppler/AuthMe", system: "doppler-api", attributes: [("url.template", .Str("/v3/me"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => auth_me_match(f) }, { res, mode => distilled.json_body<AuthMeResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -134,6 +139,7 @@ pub fn auth_oidc(req: AuthOidcRequest) -> AuthOidcResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Doppler.AuthOidc", method: "Doppler/AuthOidc", system: "doppler-api", attributes: [("url.template", .Str("/v3/auth/oidc"))] })
+    if distilled.Telemetry.verbose() { op.tell([], ["token"], ["token"], []) }
     match move distilled.execute(op, to, call, { f => doppler.api_match(f) }, { res, mode => distilled.json_body<AuthOidcResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail doppler.api_error(found.id, failure)
@@ -160,6 +166,7 @@ pub fn authorize_cli_auth(req: AuthorizeCliAuthRequest) -> AuthorizeCliAuthRespo
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Doppler.AuthorizeCliAuth", method: "Doppler/AuthorizeCliAuth", system: "doppler-api", attributes: [("url.template", .Str("/v3/auth/cli/authorize"))] })
+    if distilled.Telemetry.verbose() { op.tell([], ["code"], ["token"], []) }
     match move distilled.execute(op, to, call, { f => authorize_cli_auth_match(f) }, { res, mode => distilled.json_body<AuthorizeCliAuthResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -186,6 +193,7 @@ pub fn clone_config(req: CloneConfigRequest) -> CloneConfigResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Doppler.CloneConfig", method: "Doppler/CloneConfig", system: "doppler-api", attributes: [("url.template", .Str("/v3/configs/config/clone"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => doppler.api_match(f) }, { res, mode => distilled.json_body<CloneConfigResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail doppler.api_error(found.id, failure)
@@ -203,6 +211,7 @@ pub fn config_logs_get(req: ConfigLogsGetRequest) -> ConfigLogsGetResponse
     distilled.push_query(mut target, "log", req.log)
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Doppler.ConfigLogsGet", method: "Doppler/ConfigLogsGet", system: "doppler-api", attributes: [("url.template", .Str("/v3/configs/config/logs/log"))] })
+    if distilled.Telemetry.verbose() { op.tell([("project", distilled.to_value(req.project)), ("config", distilled.to_value(req.config)), ("log", distilled.to_value(req.log))], [], [], []) }
     match move distilled.execute(op, to, call, { f => doppler.api_match(f) }, { res, mode => distilled.json_body<ConfigLogsGetResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail doppler.api_error(found.id, failure)
@@ -225,6 +234,7 @@ pub fn config_logs_list(req: ConfigLogsListRequest) -> ConfigLogsListResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Doppler.ConfigLogsList", method: "Doppler/ConfigLogsList", system: "doppler-api", attributes: [("url.template", .Str("/v3/configs/config/logs"))] })
+    if distilled.Telemetry.verbose() { op.tell([("project", distilled.to_value(req.project)), ("config", distilled.to_value(req.config)), ("page", distilled.told(req.page)), ("per_page", distilled.told(req.per_page))], [], [], []) }
     match move distilled.execute(op, to, call, { f => doppler.api_match(f) }, { res, mode => distilled.json_body<ConfigLogsListResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail doppler.api_error(found.id, failure)
@@ -242,6 +252,7 @@ pub fn config_logs_rollback(req: ConfigLogsRollbackRequest) -> ConfigLogsRollbac
     distilled.push_query(mut target, "log", req.log)
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Doppler.ConfigLogsRollback", method: "Doppler/ConfigLogsRollback", system: "doppler-api", attributes: [("url.template", .Str("/v3/configs/config/logs/log/rollback"))] })
+    if distilled.Telemetry.verbose() { op.tell([("project", distilled.to_value(req.project)), ("config", distilled.to_value(req.config)), ("log", distilled.to_value(req.log))], [], [], []) }
     match move distilled.execute(op, to, call, { f => doppler.api_match(f) }, { res, mode => distilled.json_body<ConfigLogsRollbackResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail doppler.api_error(found.id, failure)
@@ -264,6 +275,7 @@ pub fn configs_add_trusted_ip(req: ConfigsAddTrustedIpRequest) -> ConfigsAddTrus
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Doppler.ConfigsAddTrustedIp", method: "Doppler/ConfigsAddTrustedIp", system: "doppler-api", attributes: [("url.template", .Str("/v3/configs/config/trusted_ips"))] })
+    if distilled.Telemetry.verbose() { op.tell([("project", distilled.to_value(req.project)), ("config", distilled.to_value(req.config))], [], [], []) }
     match move distilled.execute(op, to, call, { f => doppler.api_match(f) }, { res, mode => distilled.json_body<ConfigsAddTrustedIpResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail doppler.api_error(found.id, failure)
@@ -291,6 +303,7 @@ pub fn configs_delete_trusted_ip(req: ConfigsDeleteTrustedIpRequest) -> ()
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Delete, target, body: content }
     let op = described(distilled.Operation { name: "Doppler.ConfigsDeleteTrustedIp", method: "Doppler/ConfigsDeleteTrustedIp", system: "doppler-api", attributes: [("url.template", .Str("/v3/configs/config/trusted_ips"))] })
+    if distilled.Telemetry.verbose() { op.tell([("project", distilled.to_value(req.project)), ("config", distilled.to_value(req.config))], [], [], []) }
     match move distilled.execute(op, to, call, { f => configs_delete_trusted_ip_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -316,6 +329,7 @@ pub fn configs_inheritable(req: ConfigsInheritableRequest) -> ConfigsInheritable
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Doppler.ConfigsInheritable", method: "Doppler/ConfigsInheritable", system: "doppler-api", attributes: [("url.template", .Str("/v3/configs/config/inheritable"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => doppler.api_match(f) }, { res, mode => distilled.json_body<ConfigsInheritableResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail doppler.api_error(found.id, failure)
@@ -338,6 +352,7 @@ pub fn configs_inherits(req: ConfigsInheritsRequest) -> ConfigsInheritsResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Doppler.ConfigsInherits", method: "Doppler/ConfigsInherits", system: "doppler-api", attributes: [("url.template", .Str("/v3/configs/config/inherits"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => doppler.api_match(f) }, { res, mode => distilled.json_body<ConfigsInheritsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail doppler.api_error(found.id, failure)
@@ -354,6 +369,7 @@ pub fn configs_list_trusted_ips(req: ConfigsListTrustedIpsRequest) -> ConfigsLis
     distilled.push_query(mut target, "config", req.config)
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Doppler.ConfigsListTrustedIps", method: "Doppler/ConfigsListTrustedIps", system: "doppler-api", attributes: [("url.template", .Str("/v3/configs/config/trusted_ips"))] })
+    if distilled.Telemetry.verbose() { op.tell([("project", distilled.to_value(req.project)), ("config", distilled.to_value(req.config))], [], [], []) }
     match move distilled.execute(op, to, call, { f => doppler.api_match(f) }, { res, mode => distilled.json_body<ConfigsListTrustedIpsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail doppler.api_error(found.id, failure)
@@ -377,6 +393,7 @@ pub fn create_change_request_policy(req: CreateChangeRequestPolicyRequest) -> Cr
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Doppler.CreateChangeRequestPolicy", method: "Doppler/CreateChangeRequestPolicy", system: "doppler-api", attributes: [("url.template", .Str("/v3/workplace/change_request_policies"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => doppler.api_match(f) }, { res, mode => distilled.json_body<CreateChangeRequestPolicyResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail doppler.api_error(found.id, failure)
@@ -399,6 +416,7 @@ pub fn create_config(req: CreateConfigRequest) -> CreateConfigResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Doppler.CreateConfig", method: "Doppler/CreateConfig", system: "doppler-api", attributes: [("url.template", .Str("/v3/configs"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => doppler.api_match(f) }, { res, mode => distilled.json_body<CreateConfigResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail doppler.api_error(found.id, failure)
@@ -423,6 +441,7 @@ pub fn create_environment(req: CreateEnvironmentRequest) -> CreateEnvironmentRes
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Doppler.CreateEnvironment", method: "Doppler/CreateEnvironment", system: "doppler-api", attributes: [("url.template", .Str("/v3/environments"))] })
+    if distilled.Telemetry.verbose() { op.tell([("project", distilled.to_value(req.project))], [], [], []) }
     match move distilled.execute(op, to, call, { f => doppler.api_match(f) }, { res, mode => distilled.json_body<CreateEnvironmentResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail doppler.api_error(found.id, failure)
@@ -449,6 +468,7 @@ pub fn create_group(req: CreateGroupRequest) -> CreateGroupResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Doppler.CreateGroup", method: "Doppler/CreateGroup", system: "doppler-api", attributes: [("url.template", .Str("/v3/workplace/groups"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_group_match(f) }, { res, mode => distilled.json_body<CreateGroupResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -479,6 +499,7 @@ pub fn create_integration(req: CreateIntegrationRequest) -> CreateIntegrationRes
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Doppler.CreateIntegration", method: "Doppler/CreateIntegration", system: "doppler-api", attributes: [("url.template", .Str("/v3/integrations"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_integration_match(f) }, { res, mode => distilled.json_body<CreateIntegrationResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -505,6 +526,7 @@ pub fn create_integrations_integration_member(req: CreateIntegrationsIntegration
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Doppler.CreateIntegrationsIntegrationMember", method: "Doppler/CreateIntegrationsIntegrationMember", system: "doppler-api", attributes: [("url.template", .Str("/v3/integrations/integration/members"))] })
+    if distilled.Telemetry.verbose() { op.tell([("integration", distilled.to_value(req.integration))], [], [], []) }
     match move distilled.execute(op, to, call, { f => doppler.api_match(f) }, { res, mode => distilled.json_body<CreateIntegrationsIntegrationMemberResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail doppler.api_error(found.id, failure)
@@ -526,6 +548,7 @@ pub fn create_project(req: CreateProjectRequest) -> CreateProjectResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Doppler.CreateProject", method: "Doppler/CreateProject", system: "doppler-api", attributes: [("url.template", .Str("/v3/projects"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => doppler.api_match(f) }, { res, mode => distilled.json_body<CreateProjectResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail doppler.api_error(found.id, failure)
@@ -556,6 +579,7 @@ pub fn create_sync(req: CreateSyncRequest) -> CreateSyncResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Doppler.CreateSync", method: "Doppler/CreateSync", system: "doppler-api", attributes: [("url.template", .Str("/v3/configs/config/syncs"))] })
+    if distilled.Telemetry.verbose() { op.tell([("project", distilled.to_value(req.project)), ("config", distilled.to_value(req.config))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_sync_match(f) }, { res, mode => distilled.json_body<CreateSyncResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -587,6 +611,7 @@ pub fn create_tag(req: CreateTagRequest) -> CreateTagResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Doppler.CreateTag", method: "Doppler/CreateTag", system: "doppler-api", attributes: [("url.template", .Str("/v3/workplace/tags"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_tag_match(f) }, { res, mode => distilled.json_body<CreateTagResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -605,6 +630,7 @@ pub fn delete_change_request_policy(req: DeleteChangeRequestPolicyRequest) -> De
     distilled.push_label(mut target, "slug", req.slug)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Doppler.DeleteChangeRequestPolicy", method: "Doppler/DeleteChangeRequestPolicy", system: "doppler-api", attributes: [("url.template", .Str("/v3/workplace/change_request_policies/change_request_policy/{slug}")), ("doppler.slug", .Str(req.slug.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("slug", distilled.to_value(req.slug))], [], [], []) }
     match move distilled.execute(op, to, call, { f => doppler.api_match(f) }, { res, mode => distilled.json_body<DeleteChangeRequestPolicyResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail doppler.api_error(found.id, failure)
@@ -621,6 +647,7 @@ pub fn delete_config(req: DeleteConfigRequest) -> DeleteConfigResponse
     distilled.push_query(mut target, "config", req.config)
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Doppler.DeleteConfig", method: "Doppler/DeleteConfig", system: "doppler-api", attributes: [("url.template", .Str("/v3/configs/config"))] })
+    if distilled.Telemetry.verbose() { op.tell([("project", distilled.to_value(req.project)), ("config", distilled.to_value(req.config))], [], [], []) }
     match move distilled.execute(op, to, call, { f => doppler.api_match(f) }, { res, mode => distilled.json_body<DeleteConfigResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail doppler.api_error(found.id, failure)
@@ -637,6 +664,7 @@ pub fn delete_environment(req: DeleteEnvironmentRequest) -> ()
     distilled.push_query(mut target, "environment", req.environment)
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Doppler.DeleteEnvironment", method: "Doppler/DeleteEnvironment", system: "doppler-api", attributes: [("url.template", .Str("/v3/environments/environment"))] })
+    if distilled.Telemetry.verbose() { op.tell([("project", distilled.to_value(req.project)), ("environment", distilled.to_value(req.environment))], [], [], []) }
     match move distilled.execute(op, to, call, { f => doppler.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail doppler.api_error(found.id, failure)
@@ -652,6 +680,7 @@ pub fn delete_group(req: DeleteGroupRequest) -> ()
     distilled.push_label(mut target, "slug", req.slug)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Doppler.DeleteGroup", method: "Doppler/DeleteGroup", system: "doppler-api", attributes: [("url.template", .Str("/v3/workplace/groups/group/{slug}")), ("doppler.slug", .Str(req.slug.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("slug", distilled.to_value(req.slug))], [], [], []) }
     match move distilled.execute(op, to, call, { f => doppler.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail doppler.api_error(found.id, failure)
@@ -672,6 +701,7 @@ pub fn delete_integration(req: DeleteIntegrationRequest) -> std.json.Value
     distilled.push_query(mut target, "integration", req.integration)
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Doppler.DeleteIntegration", method: "Doppler/DeleteIntegration", system: "doppler-api", attributes: [("url.template", .Str("/v3/integrations/integration"))] })
+    if distilled.Telemetry.verbose() { op.tell([("integration", distilled.to_value(req.integration))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_integration_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -695,6 +725,7 @@ pub fn delete_project(req: DeleteProjectRequest) -> ()
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Delete, target, body: content }
     let op = described(distilled.Operation { name: "Doppler.DeleteProject", method: "Doppler/DeleteProject", system: "doppler-api", attributes: [("url.template", .Str("/v3/projects/project"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => doppler.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail doppler.api_error(found.id, failure)
@@ -712,6 +743,7 @@ pub fn delete_secret(req: DeleteSecretRequest) -> ()
     distilled.push_query(mut target, "name", req.name)
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Doppler.DeleteSecret", method: "Doppler/DeleteSecret", system: "doppler-api", attributes: [("url.template", .Str("/v3/configs/config/secret"))] })
+    if distilled.Telemetry.verbose() { op.tell([("project", distilled.to_value(req.project)), ("config", distilled.to_value(req.config)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => doppler.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail doppler.api_error(found.id, failure)
@@ -735,6 +767,7 @@ pub fn delete_sync(req: DeleteSyncRequest) -> std.json.Value
     distilled.push_query(mut target, "delete_from_target", "${req.delete_from_target}")
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Doppler.DeleteSync", method: "Doppler/DeleteSync", system: "doppler-api", attributes: [("url.template", .Str("/v3/configs/config/syncs/sync"))] })
+    if distilled.Telemetry.verbose() { op.tell([("project", distilled.to_value(req.project)), ("config", distilled.to_value(req.config)), ("sync", distilled.to_value(req.sync)), ("delete_from_target", distilled.to_value(req.delete_from_target))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_sync_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -760,6 +793,7 @@ pub fn delete_tag(req: DeleteTagRequest) -> ()
     distilled.push_label(mut target, "tag", req.tag)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Doppler.DeleteTag", method: "Doppler/DeleteTag", system: "doppler-api", attributes: [("url.template", .Str("/v3/workplace/tags/tag/{tag}")), ("doppler.tag", .Str(req.tag.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("tag", distilled.to_value(req.tag))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_tag_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -781,6 +815,7 @@ pub fn delete_v3workplacechange_requestschange_request_change_request_id_unitsun
     target.push("/review")
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Doppler.DeleteV3workplacechangeRequestschangeRequestChangeRequestIdUnitsunitUnitIdReview", method: "Doppler/DeleteV3workplacechangeRequestschangeRequestChangeRequestIdUnitsunitUnitIdReview", system: "doppler-api", attributes: [("url.template", .Str("/v3/workplace/change_requests/change_request/{change_request_id}/units/unit/{unit_id}/review")), ("doppler.change_request_id", .Str(req.change_request_id.clone())), ("doppler.unit_id", .Str(req.unit_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("change_request_id", distilled.to_value(req.change_request_id)), ("unit_id", distilled.to_value(req.unit_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => doppler.api_match(f) }, { res, mode => distilled.json_body<DeleteV3workplacechangeRequestschangeRequestChangeRequestIdUnitsunitUnitIdReviewResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail doppler.api_error(found.id, failure)
@@ -797,6 +832,7 @@ pub fn delete_v3workplaceservice_accountsservice_account_service_account_identit
     distilled.push_label(mut target, "identity", req.identity)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Doppler.DeleteV3workplaceserviceAccountsserviceAccountServiceAccountIdentitiesidentityIdentity", method: "Doppler/DeleteV3workplaceserviceAccountsserviceAccountServiceAccountIdentitiesidentityIdentity", system: "doppler-api", attributes: [("url.template", .Str("/v3/workplace/service_accounts/service_account/{service_account}/identities/identity/{identity}")), ("doppler.service_account", .Str(req.service_account.clone())), ("doppler.identity", .Str(req.identity.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("service_account", distilled.to_value(req.service_account)), ("identity", distilled.to_value(req.identity))], [], [], []) }
     match move distilled.execute(op, to, call, { f => doppler.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail doppler.api_error(found.id, failure)
@@ -820,6 +856,7 @@ pub fn delete_webhook(req: DeleteWebhookRequest) -> std.json.Value
     }
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Doppler.DeleteWebhook", method: "Doppler/DeleteWebhook", system: "doppler-api", attributes: [("url.template", .Str("/v3/webhooks/webhook/{slug}")), ("doppler.slug", .Str(req.slug.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("slug", distilled.to_value(req.slug)), ("project", distilled.told(req.project))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_webhook_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -843,6 +880,7 @@ pub fn delete_workplace_integrations_integration_member(req: DeleteWorkplaceInte
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/v3/workplace/integrations/integration/members/{type}/{slug}")), ("doppler.slug", .Str(req.slug.clone()))]
     distilled.set_fact(mut facts, "doppler.type", .Str(req.r#type.to_str()))
     let op = described(distilled.Operation { name: "Doppler.DeleteWorkplaceIntegrationsIntegrationMember", method: "Doppler/DeleteWorkplaceIntegrationsIntegrationMember", system: "doppler-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("type", distilled.to_value(req.r#type)), ("slug", distilled.to_value(req.slug)), ("integration", distilled.to_value(req.integration))], [], [], []) }
     match move distilled.execute(op, to, call, { f => doppler.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail doppler.api_error(found.id, failure)
@@ -867,6 +905,7 @@ pub fn disable_webhook(req: DisableWebhookRequest) -> std.json.Value
     }
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Doppler.DisableWebhook", method: "Doppler/DisableWebhook", system: "doppler-api", attributes: [("url.template", .Str("/v3/webhooks/webhook/{slug}/disable")), ("doppler.slug", .Str(req.slug.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("slug", distilled.to_value(req.slug)), ("project", distilled.told(req.project))], [], [], []) }
     match move distilled.execute(op, to, call, { f => disable_webhook_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -905,6 +944,7 @@ pub fn download_secret(req: DownloadSecretRequest) -> Map<str, str>
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Doppler.DownloadSecret", method: "Doppler/DownloadSecret", system: "doppler-api", attributes: [("url.template", .Str("/v3/configs/config/secrets/download"))] })
+    if distilled.Telemetry.verbose() { op.tell([("project", distilled.told(req.project)), ("config", distilled.told(req.config)), ("format", distilled.told(req.format)), ("name_transformer", distilled.told(req.name_transformer)), ("include_dynamic_secrets", distilled.told(req.include_dynamic_secrets)), ("dynamic_secrets_ttl_sec", distilled.told(req.dynamic_secrets_ttl_sec)), ("secrets", distilled.told(req.secrets))], [], [], []) }
     match move distilled.execute(op, to, call, { f => doppler.api_match(f) }, { res, mode => distilled.json_body<Map<str, str>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail doppler.api_error(found.id, failure)
@@ -928,6 +968,7 @@ pub fn dynamic_secrets_issue_lease(req: DynamicSecretsIssueLeaseRequest) -> Dyna
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Doppler.DynamicSecretsIssueLease", method: "Doppler/DynamicSecretsIssueLease", system: "doppler-api", attributes: [("url.template", .Str("/v3/configs/config/dynamic_secrets/dynamic_secret/leases"))] })
+    if distilled.Telemetry.verbose() { op.tell([], ["dynamic_secret"], [], []) }
     match move distilled.execute(op, to, call, { f => doppler.api_match(f) }, { res, mode => distilled.json_body<DynamicSecretsIssueLeaseResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail doppler.api_error(found.id, failure)
@@ -951,6 +992,7 @@ pub fn dynamic_secrets_revoke_lease(req: DynamicSecretsRevokeLeaseRequest) -> Dy
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Delete, target, body: content }
     let op = described(distilled.Operation { name: "Doppler.DynamicSecretsRevokeLease", method: "Doppler/DynamicSecretsRevokeLease", system: "doppler-api", attributes: [("url.template", .Str("/v3/configs/config/dynamic_secrets/dynamic_secret/leases/lease"))] })
+    if distilled.Telemetry.verbose() { op.tell([], ["dynamic_secret"], [], []) }
     match move distilled.execute(op, to, call, { f => doppler.api_match(f) }, { res, mode => distilled.json_body<DynamicSecretsRevokeLeaseResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail doppler.api_error(found.id, failure)
@@ -975,6 +1017,7 @@ pub fn enable_webhook(req: EnableWebhookRequest) -> std.json.Value
     }
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Doppler.EnableWebhook", method: "Doppler/EnableWebhook", system: "doppler-api", attributes: [("url.template", .Str("/v3/webhooks/webhook/{slug}/enable")), ("doppler.slug", .Str(req.slug.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("slug", distilled.to_value(req.slug)), ("project", distilled.told(req.project))], [], [], []) }
     match move distilled.execute(op, to, call, { f => enable_webhook_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -997,6 +1040,7 @@ pub fn generate_cli_auth(req: GenerateCliAuthRequest) -> GenerateCliAuthResponse
     distilled.push_query(mut target, "arch", req.arch)
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Doppler.GenerateCliAuth", method: "Doppler/GenerateCliAuth", system: "doppler-api", attributes: [("url.template", .Str("/v3/auth/cli/generate/2"))] })
+    if distilled.Telemetry.verbose() { op.tell([("hostname", distilled.to_value(req.hostname)), ("version", distilled.to_value(req.version)), ("os", distilled.to_value(req.os)), ("arch", distilled.to_value(req.arch))], [], ["polling_code"], []) }
     match move distilled.execute(op, to, call, { f => doppler.api_match(f) }, { res, mode => distilled.json_body<GenerateCliAuthResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail doppler.api_error(found.id, failure)
@@ -1012,6 +1056,7 @@ pub fn get_change_request_policy(req: GetChangeRequestPolicyRequest) -> GetChang
     distilled.push_label(mut target, "slug", req.slug)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Doppler.GetChangeRequestPolicy", method: "Doppler/GetChangeRequestPolicy", system: "doppler-api", attributes: [("url.template", .Str("/v3/workplace/change_request_policies/change_request_policy/{slug}")), ("doppler.slug", .Str(req.slug.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("slug", distilled.to_value(req.slug))], [], [], []) }
     match move distilled.execute(op, to, call, { f => doppler.api_match(f) }, { res, mode => distilled.json_body<GetChangeRequestPolicyResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail doppler.api_error(found.id, failure)
@@ -1028,6 +1073,7 @@ pub fn get_config(req: GetConfigRequest) -> GetConfigResponse
     distilled.push_query(mut target, "config", req.config)
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Doppler.GetConfig", method: "Doppler/GetConfig", system: "doppler-api", attributes: [("url.template", .Str("/v3/configs/config"))] })
+    if distilled.Telemetry.verbose() { op.tell([("project", distilled.to_value(req.project)), ("config", distilled.to_value(req.config))], [], [], []) }
     match move distilled.execute(op, to, call, { f => doppler.api_match(f) }, { res, mode => distilled.json_body<GetConfigResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail doppler.api_error(found.id, failure)
@@ -1044,6 +1090,7 @@ pub fn get_environment(req: GetEnvironmentRequest) -> GetEnvironmentResponse
     distilled.push_query(mut target, "environment", req.environment)
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Doppler.GetEnvironment", method: "Doppler/GetEnvironment", system: "doppler-api", attributes: [("url.template", .Str("/v3/environments/environment"))] })
+    if distilled.Telemetry.verbose() { op.tell([("project", distilled.to_value(req.project)), ("environment", distilled.to_value(req.environment))], [], [], []) }
     match move distilled.execute(op, to, call, { f => doppler.api_match(f) }, { res, mode => distilled.json_body<GetEnvironmentResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail doppler.api_error(found.id, failure)
@@ -1064,6 +1111,7 @@ pub fn get_group(req: GetGroupRequest) -> GetGroupResponse
     distilled.push_label(mut target, "slug", req.slug)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Doppler.GetGroup", method: "Doppler/GetGroup", system: "doppler-api", attributes: [("url.template", .Str("/v3/workplace/groups/group/{slug}")), ("doppler.slug", .Str(req.slug.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("slug", distilled.to_value(req.slug))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_group_match(f) }, { res, mode => distilled.json_body<GetGroupResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1087,6 +1135,7 @@ pub fn get_integration(req: GetIntegrationRequest) -> GetIntegrationResponse
     distilled.push_query(mut target, "integration", req.integration)
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Doppler.GetIntegration", method: "Doppler/GetIntegration", system: "doppler-api", attributes: [("url.template", .Str("/v3/integrations/integration"))] })
+    if distilled.Telemetry.verbose() { op.tell([("integration", distilled.to_value(req.integration))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_integration_match(f) }, { res, mode => distilled.json_body<GetIntegrationResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1112,6 +1161,7 @@ pub fn get_integration_log(req: GetIntegrationLogRequest) -> GetIntegrationLogRe
     distilled.push_query(mut target, "integration", req.integration)
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Doppler.GetIntegrationLog", method: "Doppler/GetIntegrationLog", system: "doppler-api", attributes: [("url.template", .Str("/v3/integrations/integration/logs/log/{log}")), ("doppler.log", .Str(req.log.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("log", distilled.to_value(req.log)), ("integration", distilled.to_value(req.integration))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_integration_log_match(f) }, { res, mode => distilled.json_body<GetIntegrationLogResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1136,6 +1186,7 @@ pub fn get_integrations_integration_members(req: GetIntegrationsIntegrationMembe
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Doppler.GetIntegrationsIntegrationMembers", method: "Doppler/GetIntegrationsIntegrationMembers", system: "doppler-api", attributes: [("url.template", .Str("/v3/integrations/integration/members"))] })
+    if distilled.Telemetry.verbose() { op.tell([("integration", distilled.to_value(req.integration)), ("page", distilled.told(req.page)), ("per_page", distilled.told(req.per_page))], [], [], []) }
     match move distilled.execute(op, to, call, { f => doppler.api_match(f) }, { res, mode => distilled.json_body<GetIntegrationsIntegrationMembersResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail doppler.api_error(found.id, failure)
@@ -1162,6 +1213,7 @@ pub fn get_member(req: GetMemberRequest) -> GetMemberResponse
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/v3/workplace/groups/group/{group_slug}/members/{member_type}/{member_slug}")), ("doppler.group_slug", .Str(req.group_slug.clone())), ("doppler.member_slug", .Str(req.member_slug.clone()))]
     distilled.set_fact(mut facts, "doppler.member_type", .Str(req.member_type.to_str()))
     let op = described(distilled.Operation { name: "Doppler.GetMember", method: "Doppler/GetMember", system: "doppler-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("group_slug", distilled.to_value(req.group_slug)), ("member_type", distilled.to_value(req.member_type)), ("member_slug", distilled.to_value(req.member_slug))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_member_match(f) }, { res, mode => distilled.json_body<GetMemberResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1185,6 +1237,7 @@ pub fn get_options(req: GetOptionsRequest) -> std.json.Value
     distilled.push_query(mut target, "integration", req.integration)
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Doppler.GetOptions", method: "Doppler/GetOptions", system: "doppler-api", attributes: [("url.template", .Str("/v3/integrations/integration/options"))] })
+    if distilled.Telemetry.verbose() { op.tell([("integration", distilled.to_value(req.integration))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_options_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1203,6 +1256,7 @@ pub fn get_project(req: GetProjectRequest) -> GetProjectResponse
     distilled.push_query(mut target, "project", req.project)
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Doppler.GetProject", method: "Doppler/GetProject", system: "doppler-api", attributes: [("url.template", .Str("/v3/projects/project"))] })
+    if distilled.Telemetry.verbose() { op.tell([("project", distilled.to_value(req.project))], [], [], []) }
     match move distilled.execute(op, to, call, { f => doppler.api_match(f) }, { res, mode => distilled.json_body<GetProjectResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail doppler.api_error(found.id, failure)
@@ -1220,6 +1274,7 @@ pub fn get_secret(req: GetSecretRequest) -> GetSecretResponse
     distilled.push_query(mut target, "name", req.name)
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Doppler.GetSecret", method: "Doppler/GetSecret", system: "doppler-api", attributes: [("url.template", .Str("/v3/configs/config/secret"))] })
+    if distilled.Telemetry.verbose() { op.tell([("project", distilled.to_value(req.project)), ("config", distilled.to_value(req.config)), ("name", distilled.to_value(req.name))], [], ["computed", "raw"], []) }
     match move distilled.execute(op, to, call, { f => doppler.api_match(f) }, { res, mode => distilled.json_body<GetSecretResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail doppler.api_error(found.id, failure)
@@ -1242,6 +1297,7 @@ pub fn get_sync(req: GetSyncRequest) -> GetSyncResponse
     distilled.push_query(mut target, "sync", req.sync)
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Doppler.GetSync", method: "Doppler/GetSync", system: "doppler-api", attributes: [("url.template", .Str("/v3/configs/config/syncs/sync"))] })
+    if distilled.Telemetry.verbose() { op.tell([("project", distilled.to_value(req.project)), ("config", distilled.to_value(req.config)), ("sync", distilled.to_value(req.sync))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_sync_match(f) }, { res, mode => distilled.json_body<GetSyncResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1265,6 +1321,7 @@ pub fn get_tag(req: GetTagRequest) -> GetTagResponse
     distilled.push_label(mut target, "tag", req.tag)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Doppler.GetTag", method: "Doppler/GetTag", system: "doppler-api", attributes: [("url.template", .Str("/v3/workplace/tags/tag/{tag}")), ("doppler.tag", .Str(req.tag.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("tag", distilled.to_value(req.tag))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_tag_match(f) }, { res, mode => distilled.json_body<GetTagResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1283,6 +1340,7 @@ pub fn get_user(req: GetUserRequest) -> GetUserResponse
     distilled.push_label(mut target, "slug", req.slug)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Doppler.GetUser", method: "Doppler/GetUser", system: "doppler-api", attributes: [("url.template", .Str("/v3/workplace/users/{slug}")), ("doppler.slug", .Str(req.slug.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("slug", distilled.to_value(req.slug))], [], [], []) }
     match move distilled.execute(op, to, call, { f => doppler.api_match(f) }, { res, mode => distilled.json_body<GetUserResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail doppler.api_error(found.id, failure)
@@ -1308,6 +1366,7 @@ pub fn get_v3workplacechange_requests(req: GetV3workplacechangeRequestsRequest) 
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Doppler.GetV3workplacechangeRequests", method: "Doppler/GetV3workplacechangeRequests", system: "doppler-api", attributes: [("url.template", .Str("/v3/workplace/change_requests"))] })
+    if distilled.Telemetry.verbose() { op.tell([("page", distilled.told(req.page)), ("per_page", distilled.told(req.per_page)), ("status", distilled.told(req.status)), ("title", distilled.told(req.title))], [], [], []) }
     match move distilled.execute(op, to, call, { f => doppler.api_match(f) }, { res, mode => distilled.json_body<Vec<GetV3workplacechangeRequestsResponseBodyItem>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail doppler.api_error(found.id, failure)
@@ -1325,6 +1384,7 @@ pub fn get_v3workplacechange_requestschange_request_change_request_id(req: GetV3
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Doppler.GetV3workplacechangeRequestschangeRequestChangeRequestId", method: "Doppler/GetV3workplacechangeRequestschangeRequestChangeRequestId", system: "doppler-api", attributes: [("url.template", .Str("/v3/workplace/change_requests/change_request/{change_request_id}")), ("doppler.change_request_id", .Str(req.change_request_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("change_request_id", distilled.to_value(req.change_request_id)), ("reveal", distilled.told(req.reveal))], [], [], []) }
     match move distilled.execute(op, to, call, { f => doppler.api_match(f) }, { res, mode => distilled.json_body<GetV3workplacechangeRequestschangeRequestChangeRequestIdResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail doppler.api_error(found.id, failure)
@@ -1344,6 +1404,7 @@ pub fn get_v3workplacechange_requestschange_request_change_request_id_unitsunit_
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Doppler.GetV3workplacechangeRequestschangeRequestChangeRequestIdUnitsunitUnitId", method: "Doppler/GetV3workplacechangeRequestschangeRequestChangeRequestIdUnitsunitUnitId", system: "doppler-api", attributes: [("url.template", .Str("/v3/workplace/change_requests/change_request/{change_request_id}/units/unit/{unit_id}")), ("doppler.change_request_id", .Str(req.change_request_id.clone())), ("doppler.unit_id", .Str(req.unit_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("change_request_id", distilled.to_value(req.change_request_id)), ("unit_id", distilled.to_value(req.unit_id)), ("reveal", distilled.told(req.reveal))], [], [], []) }
     match move distilled.execute(op, to, call, { f => doppler.api_match(f) }, { res, mode => distilled.json_body<GetV3workplacechangeRequestschangeRequestChangeRequestIdUnitsunitUnitIdResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail doppler.api_error(found.id, failure)
@@ -1365,6 +1426,7 @@ pub fn get_v3workplaceservice_accountsservice_account_service_account_identities
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Doppler.GetV3workplaceserviceAccountsserviceAccountServiceAccountIdentities", method: "Doppler/GetV3workplaceserviceAccountsserviceAccountServiceAccountIdentities", system: "doppler-api", attributes: [("url.template", .Str("/v3/workplace/service_accounts/service_account/{service_account}/identities")), ("doppler.service_account", .Str(req.service_account.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("service_account", distilled.to_value(req.service_account)), ("page", distilled.told(req.page)), ("per_page", distilled.told(req.per_page))], [], [], []) }
     match move distilled.execute(op, to, call, { f => doppler.api_match(f) }, { res, mode => distilled.json_body<GetV3workplaceserviceAccountsserviceAccountServiceAccountIdentitiesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail doppler.api_error(found.id, failure)
@@ -1381,6 +1443,7 @@ pub fn get_v3workplaceservice_accountsservice_account_service_account_identities
     distilled.push_label(mut target, "identity", req.identity)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Doppler.GetV3workplaceserviceAccountsserviceAccountServiceAccountIdentitiesidentityIdentity", method: "Doppler/GetV3workplaceserviceAccountsserviceAccountServiceAccountIdentitiesidentityIdentity", system: "doppler-api", attributes: [("url.template", .Str("/v3/workplace/service_accounts/service_account/{service_account}/identities/identity/{identity}")), ("doppler.service_account", .Str(req.service_account.clone())), ("doppler.identity", .Str(req.identity.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("service_account", distilled.to_value(req.service_account)), ("identity", distilled.to_value(req.identity))], [], [], []) }
     match move distilled.execute(op, to, call, { f => doppler.api_match(f) }, { res, mode => distilled.json_body<GetV3workplaceserviceAccountsserviceAccountServiceAccountIdentitiesidentityIdentityResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail doppler.api_error(found.id, failure)
@@ -1404,6 +1467,7 @@ pub fn get_webhook(req: GetWebhookRequest) -> GetWebhookResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Doppler.GetWebhook", method: "Doppler/GetWebhook", system: "doppler-api", attributes: [("url.template", .Str("/v3/webhooks/webhook/{slug}")), ("doppler.slug", .Str(req.slug.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("slug", distilled.to_value(req.slug)), ("project", distilled.told(req.project))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_webhook_match(f) }, { res, mode => distilled.json_body<GetWebhookResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1421,6 +1485,7 @@ pub fn get_workplace(req: GetWorkplaceRequest) -> GetWorkplaceResponse
     let target: str = "/v3/workplace"
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Doppler.GetWorkplace", method: "Doppler/GetWorkplace", system: "doppler-api", attributes: [("url.template", .Str("/v3/workplace"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => doppler.api_match(f) }, { res, mode => distilled.json_body<GetWorkplaceResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail doppler.api_error(found.id, failure)
@@ -1441,6 +1506,7 @@ pub fn get_workplace_integrations_integration_member(req: GetWorkplaceIntegratio
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/v3/workplace/integrations/integration/members/{type}/{slug}")), ("doppler.slug", .Str(req.slug.clone()))]
     distilled.set_fact(mut facts, "doppler.type", .Str(req.r#type.to_str()))
     let op = described(distilled.Operation { name: "Doppler.GetWorkplaceIntegrationsIntegrationMember", method: "Doppler/GetWorkplaceIntegrationsIntegrationMember", system: "doppler-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("type", distilled.to_value(req.r#type)), ("slug", distilled.to_value(req.slug)), ("integration", distilled.to_value(req.integration))], [], [], []) }
     match move distilled.execute(op, to, call, { f => doppler.api_match(f) }, { res, mode => distilled.json_body<GetWorkplaceIntegrationsIntegrationMemberResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail doppler.api_error(found.id, failure)
@@ -1468,6 +1534,7 @@ pub fn groups_add_member(req: GroupsAddMemberRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Doppler.GroupsAddMember", method: "Doppler/GroupsAddMember", system: "doppler-api", attributes: [("url.template", .Str("/v3/workplace/groups/group/{slug}/members")), ("doppler.slug", .Str(req.slug.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("slug", distilled.to_value(req.slug))], [], [], []) }
     match move distilled.execute(op, to, call, { f => groups_add_member_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1492,6 +1559,7 @@ pub fn groups_delete_member(req: GroupsDeleteMemberRequest) -> ()
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/v3/workplace/groups/group/{slug}/members/{type}/{member_slug}")), ("doppler.slug", .Str(req.slug.clone())), ("doppler.member_slug", .Str(req.member_slug.clone()))]
     distilled.set_fact(mut facts, "doppler.type", .Str(req.r#type.to_str()))
     let op = described(distilled.Operation { name: "Doppler.GroupsDeleteMember", method: "Doppler/GroupsDeleteMember", system: "doppler-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("slug", distilled.to_value(req.slug)), ("type", distilled.to_value(req.r#type)), ("member_slug", distilled.to_value(req.member_slug))], [], [], []) }
     match move distilled.execute(op, to, call, { f => doppler.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail doppler.api_error(found.id, failure)
@@ -1511,6 +1579,7 @@ pub fn list_change_request_policies(req: ListChangeRequestPoliciesRequest) -> Li
     let target: str = "/v3/workplace/change_request_policies"
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Doppler.ListChangeRequestPolicies", method: "Doppler/ListChangeRequestPolicies", system: "doppler-api", attributes: [("url.template", .Str("/v3/workplace/change_request_policies"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_change_request_policies_match(f) }, { res, mode => distilled.json_body<ListChangeRequestPoliciesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1538,6 +1607,7 @@ pub fn list_configs(req: ListConfigsRequest) -> ListConfigsResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Doppler.ListConfigs", method: "Doppler/ListConfigs", system: "doppler-api", attributes: [("url.template", .Str("/v3/configs"))] })
+    if distilled.Telemetry.verbose() { op.tell([("project", distilled.to_value(req.project)), ("environment", distilled.told(req.environment)), ("page", distilled.told(req.page)), ("per_page", distilled.told(req.per_page))], [], [], []) }
     match move distilled.execute(op, to, call, { f => doppler.api_match(f) }, { res, mode => distilled.json_body<ListConfigsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail doppler.api_error(found.id, failure)
@@ -1553,6 +1623,7 @@ pub fn list_environments(req: ListEnvironmentsRequest) -> ListEnvironmentsRespon
     distilled.push_query(mut target, "project", req.project)
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Doppler.ListEnvironments", method: "Doppler/ListEnvironments", system: "doppler-api", attributes: [("url.template", .Str("/v3/environments"))] })
+    if distilled.Telemetry.verbose() { op.tell([("project", distilled.to_value(req.project))], [], [], []) }
     match move distilled.execute(op, to, call, { f => doppler.api_match(f) }, { res, mode => distilled.json_body<ListEnvironmentsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail doppler.api_error(found.id, failure)
@@ -1573,6 +1644,7 @@ pub fn list_groups(req: ListGroupsRequest) -> ListGroupsResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Doppler.ListGroups", method: "Doppler/ListGroups", system: "doppler-api", attributes: [("url.template", .Str("/v3/workplace/groups"))] })
+    if distilled.Telemetry.verbose() { op.tell([("page", distilled.told(req.page)), ("per_page", distilled.told(req.per_page))], [], [], []) }
     match move distilled.execute(op, to, call, { f => doppler.api_match(f) }, { res, mode => distilled.json_body<ListGroupsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail doppler.api_error(found.id, failure)
@@ -1601,6 +1673,7 @@ pub fn list_integration_logs(req: ListIntegrationLogsRequest) -> ListIntegration
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Doppler.ListIntegrationLogs", method: "Doppler/ListIntegrationLogs", system: "doppler-api", attributes: [("url.template", .Str("/v3/integrations/integration/logs"))] })
+    if distilled.Telemetry.verbose() { op.tell([("integration", distilled.to_value(req.integration)), ("page", distilled.told(req.page)), ("per_page", distilled.told(req.per_page))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_integration_logs_match(f) }, { res, mode => distilled.json_body<ListIntegrationLogsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1618,6 +1691,7 @@ pub fn list_integrations(req: ListIntegrationsRequest) -> ListIntegrationsRespon
     let target: str = "/v3/integrations"
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Doppler.ListIntegrations", method: "Doppler/ListIntegrations", system: "doppler-api", attributes: [("url.template", .Str("/v3/integrations"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => doppler.api_match(f) }, { res, mode => distilled.json_body<ListIntegrationsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail doppler.api_error(found.id, failure)
@@ -1638,6 +1712,7 @@ pub fn list_invites(req: ListInvitesRequest) -> ListInvitesResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Doppler.ListInvites", method: "Doppler/ListInvites", system: "doppler-api", attributes: [("url.template", .Str("/v3/workplace/invites"))] })
+    if distilled.Telemetry.verbose() { op.tell([("page", distilled.told(req.page)), ("per_page", distilled.told(req.per_page))], [], [], []) }
     match move distilled.execute(op, to, call, { f => doppler.api_match(f) }, { res, mode => distilled.json_body<ListInvitesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail doppler.api_error(found.id, failure)
@@ -1661,6 +1736,7 @@ pub fn list_projects(req: ListProjectsRequest) -> ListProjectsResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Doppler.ListProjects", method: "Doppler/ListProjects", system: "doppler-api", attributes: [("url.template", .Str("/v3/projects"))] })
+    if distilled.Telemetry.verbose() { op.tell([("page", distilled.told(req.page)), ("per_page", distilled.told(req.per_page)), ("tags", distilled.told(req.tags))], [], [], []) }
     match move distilled.execute(op, to, call, { f => doppler.api_match(f) }, { res, mode => distilled.json_body<ListProjectsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail doppler.api_error(found.id, failure)
@@ -1689,6 +1765,7 @@ pub fn list_secrets(req: ListSecretsRequest) -> ListSecretsResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Doppler.ListSecrets", method: "Doppler/ListSecrets", system: "doppler-api", attributes: [("url.template", .Str("/v3/configs/config/secrets"))] })
+    if distilled.Telemetry.verbose() { op.tell([("project", distilled.to_value(req.project)), ("config", distilled.to_value(req.config)), ("include_dynamic_secrets", distilled.told(req.include_dynamic_secrets)), ("dynamic_secrets_ttl_sec", distilled.told(req.dynamic_secrets_ttl_sec)), ("secrets", distilled.told(req.secrets)), ("include_managed_secrets", distilled.told(req.include_managed_secrets))], [], ["computed", "raw"], []) }
     match move distilled.execute(op, to, call, { f => doppler.api_match(f) }, { res, mode => distilled.json_body<ListSecretsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail doppler.api_error(found.id, failure)
@@ -1703,6 +1780,7 @@ pub fn list_tags(req: ListTagsRequest) -> ListTagsResponse
     let target: str = "/v3/workplace/tags"
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Doppler.ListTags", method: "Doppler/ListTags", system: "doppler-api", attributes: [("url.template", .Str("/v3/workplace/tags"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => doppler.api_match(f) }, { res, mode => distilled.json_body<ListTagsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail doppler.api_error(found.id, failure)
@@ -1723,6 +1801,7 @@ pub fn list_users(req: ListUsersRequest) -> ListUsersResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Doppler.ListUsers", method: "Doppler/ListUsers", system: "doppler-api", attributes: [("url.template", .Str("/v3/workplace/users"))] })
+    if distilled.Telemetry.verbose() { op.tell([("page", distilled.told(req.page)), ("email", distilled.told(req.email))], [], [], []) }
     match move distilled.execute(op, to, call, { f => doppler.api_match(f) }, { res, mode => distilled.json_body<ListUsersResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail doppler.api_error(found.id, failure)
@@ -1745,6 +1824,7 @@ pub fn list_webhooks(req: ListWebhooksRequest) -> ListWebhooksResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Doppler.ListWebhooks", method: "Doppler/ListWebhooks", system: "doppler-api", attributes: [("url.template", .Str("/v3/webhooks"))] })
+    if distilled.Telemetry.verbose() { op.tell([("project", distilled.told(req.project))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_webhooks_match(f) }, { res, mode => distilled.json_body<ListWebhooksResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1769,6 +1849,7 @@ pub fn lock_config(req: LockConfigRequest) -> LockConfigResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Doppler.LockConfig", method: "Doppler/LockConfig", system: "doppler-api", attributes: [("url.template", .Str("/v3/configs/config/lock"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => doppler.api_match(f) }, { res, mode => distilled.json_body<LockConfigResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail doppler.api_error(found.id, failure)
@@ -1791,6 +1872,7 @@ pub fn post_v3workplacechange_requests(req: PostV3workplacechangeRequestsRequest
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Doppler.PostV3workplacechangeRequests", method: "Doppler/PostV3workplacechangeRequests", system: "doppler-api", attributes: [("url.template", .Str("/v3/workplace/change_requests"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => doppler.api_match(f) }, { res, mode => distilled.json_body<PostV3workplacechangeRequestsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail doppler.api_error(found.id, failure)
@@ -1812,6 +1894,7 @@ pub fn post_v3workplacechange_requestschange_request_change_request_id(req: Post
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Doppler.PostV3workplacechangeRequestschangeRequestChangeRequestId", method: "Doppler/PostV3workplacechangeRequestschangeRequestChangeRequestId", system: "doppler-api", attributes: [("url.template", .Str("/v3/workplace/change_requests/change_request/{change_request_id}/assignees")), ("doppler.change_request_id", .Str(req.change_request_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("change_request_id", distilled.to_value(req.change_request_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => doppler.api_match(f) }, { res, mode => distilled.json_body<PostV3workplacechangeRequestschangeRequestChangeRequestIdResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail doppler.api_error(found.id, failure)
@@ -1827,6 +1910,7 @@ pub fn post_v3workplacechange_requestschange_request_change_request_id_close(req
     target.push("/close")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Doppler.PostV3workplacechangeRequestschangeRequestChangeRequestIdClose", method: "Doppler/PostV3workplacechangeRequestschangeRequestChangeRequestIdClose", system: "doppler-api", attributes: [("url.template", .Str("/v3/workplace/change_requests/change_request/{change_request_id}/close")), ("doppler.change_request_id", .Str(req.change_request_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("change_request_id", distilled.to_value(req.change_request_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => doppler.api_match(f) }, { res, mode => distilled.json_body<PostV3workplacechangeRequestschangeRequestChangeRequestIdCloseResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail doppler.api_error(found.id, failure)
@@ -1844,6 +1928,7 @@ pub fn post_v3workplacechange_requestschange_request_change_request_id_unitsunit
     target.push("/apply")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Doppler.PostV3workplacechangeRequestschangeRequestChangeRequestIdUnitsunitUnitIdApply", method: "Doppler/PostV3workplacechangeRequestschangeRequestChangeRequestIdUnitsunitUnitIdApply", system: "doppler-api", attributes: [("url.template", .Str("/v3/workplace/change_requests/change_request/{change_request_id}/units/unit/{unit_id}/apply")), ("doppler.change_request_id", .Str(req.change_request_id.clone())), ("doppler.unit_id", .Str(req.unit_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("change_request_id", distilled.to_value(req.change_request_id)), ("unit_id", distilled.to_value(req.unit_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => doppler.api_match(f) }, { res, mode => distilled.json_body<PostV3workplacechangeRequestschangeRequestChangeRequestIdUnitsunitUnitIdApplyResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail doppler.api_error(found.id, failure)
@@ -1861,6 +1946,7 @@ pub fn post_v3workplacechange_requestschange_request_change_request_id_unitsunit
     target.push("/review")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Doppler.PostV3workplacechangeRequestschangeRequestChangeRequestIdUnitsunitUnitIdReview", method: "Doppler/PostV3workplacechangeRequestschangeRequestChangeRequestIdUnitsunitUnitIdReview", system: "doppler-api", attributes: [("url.template", .Str("/v3/workplace/change_requests/change_request/{change_request_id}/units/unit/{unit_id}/review")), ("doppler.change_request_id", .Str(req.change_request_id.clone())), ("doppler.unit_id", .Str(req.unit_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("change_request_id", distilled.to_value(req.change_request_id)), ("unit_id", distilled.to_value(req.unit_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => doppler.api_match(f) }, { res, mode => distilled.json_body<PostV3workplacechangeRequestschangeRequestChangeRequestIdUnitsunitUnitIdReviewResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail doppler.api_error(found.id, failure)
@@ -1884,6 +1970,7 @@ pub fn post_v3workplacechange_requestschange_request_change_request_id_unitsunit
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Doppler.PostV3workplacechangeRequestschangeRequestChangeRequestIdUnitsunitUnitIdStatus", method: "Doppler/PostV3workplacechangeRequestschangeRequestChangeRequestIdUnitsunitUnitIdStatus", system: "doppler-api", attributes: [("url.template", .Str("/v3/workplace/change_requests/change_request/{change_request_id}/units/unit/{unit_id}/status")), ("doppler.change_request_id", .Str(req.change_request_id.clone())), ("doppler.unit_id", .Str(req.unit_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("change_request_id", distilled.to_value(req.change_request_id)), ("unit_id", distilled.to_value(req.unit_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => doppler.api_match(f) }, { res, mode => distilled.json_body<PostV3workplacechangeRequestschangeRequestChangeRequestIdUnitsunitUnitIdStatusResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail doppler.api_error(found.id, failure)
@@ -1908,6 +1995,7 @@ pub fn post_v3workplaceservice_accountsservice_account_service_account_identitie
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Doppler.PostV3workplaceserviceAccountsserviceAccountServiceAccountIdentities", method: "Doppler/PostV3workplaceserviceAccountsserviceAccountServiceAccountIdentities", system: "doppler-api", attributes: [("url.template", .Str("/v3/workplace/service_accounts/service_account/{service_account}/identities")), ("doppler.service_account", .Str(req.service_account.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("service_account", distilled.to_value(req.service_account))], [], [], []) }
     match move distilled.execute(op, to, call, { f => doppler.api_match(f) }, { res, mode => distilled.json_body<PostV3workplaceserviceAccountsserviceAccountServiceAccountIdentitiesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail doppler.api_error(found.id, failure)
@@ -1932,6 +2020,7 @@ pub fn project_members_add(req: ProjectMembersAddRequest) -> ProjectMembersAddRe
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Doppler.ProjectMembersAdd", method: "Doppler/ProjectMembersAdd", system: "doppler-api", attributes: [("url.template", .Str("/v3/projects/project/members"))] })
+    if distilled.Telemetry.verbose() { op.tell([("project", distilled.to_value(req.project))], [], [], []) }
     match move distilled.execute(op, to, call, { f => doppler.api_match(f) }, { res, mode => distilled.json_body<ProjectMembersAddResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail doppler.api_error(found.id, failure)
@@ -1952,6 +2041,7 @@ pub fn project_members_delete(req: ProjectMembersDeleteRequest) -> ()
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/v3/projects/project/members/member/{type}/{slug}")), ("doppler.slug", .Str(req.slug.clone()))]
     distilled.set_fact(mut facts, "doppler.type", .Str(req.r#type.to_str()))
     let op = described(distilled.Operation { name: "Doppler.ProjectMembersDelete", method: "Doppler/ProjectMembersDelete", system: "doppler-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("type", distilled.to_value(req.r#type)), ("slug", distilled.to_value(req.slug)), ("project", distilled.to_value(req.project))], [], [], []) }
     match move distilled.execute(op, to, call, { f => doppler.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail doppler.api_error(found.id, failure)
@@ -1972,6 +2062,7 @@ pub fn project_members_get(req: ProjectMembersGetRequest) -> ProjectMembersGetRe
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/v3/projects/project/members/member/{type}/{slug}")), ("doppler.slug", .Str(req.slug.clone()))]
     distilled.set_fact(mut facts, "doppler.type", .Str(req.r#type.to_str()))
     let op = described(distilled.Operation { name: "Doppler.ProjectMembersGet", method: "Doppler/ProjectMembersGet", system: "doppler-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("type", distilled.to_value(req.r#type)), ("slug", distilled.to_value(req.slug)), ("project", distilled.to_value(req.project))], [], [], []) }
     match move distilled.execute(op, to, call, { f => doppler.api_match(f) }, { res, mode => distilled.json_body<ProjectMembersGetResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail doppler.api_error(found.id, failure)
@@ -1993,6 +2084,7 @@ pub fn project_members_list(req: ProjectMembersListRequest) -> ProjectMembersLis
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Doppler.ProjectMembersList", method: "Doppler/ProjectMembersList", system: "doppler-api", attributes: [("url.template", .Str("/v3/projects/project/members"))] })
+    if distilled.Telemetry.verbose() { op.tell([("project", distilled.to_value(req.project)), ("page", distilled.told(req.page)), ("per_page", distilled.told(req.per_page))], [], [], []) }
     match move distilled.execute(op, to, call, { f => doppler.api_match(f) }, { res, mode => distilled.json_body<ProjectMembersListResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail doppler.api_error(found.id, failure)
@@ -2022,6 +2114,7 @@ pub fn project_members_roles_add(req: ProjectMembersRolesAddRequest) -> ProjectM
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/v3/projects/project/members/member/{type}/{slug}/roles")), ("doppler.slug", .Str(req.slug.clone()))]
     distilled.set_fact(mut facts, "doppler.type", .Str(req.r#type.to_str()))
     let op = described(distilled.Operation { name: "Doppler.ProjectMembersRolesAdd", method: "Doppler/ProjectMembersRolesAdd", system: "doppler-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("type", distilled.to_value(req.r#type)), ("slug", distilled.to_value(req.slug)), ("project", distilled.to_value(req.project))], [], [], []) }
     match move distilled.execute(op, to, call, { f => doppler.api_match(f) }, { res, mode => distilled.json_body<ProjectMembersRolesAddResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail doppler.api_error(found.id, failure)
@@ -2044,6 +2137,7 @@ pub fn project_members_roles_delete(req: ProjectMembersRolesDeleteRequest) -> ()
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/v3/projects/project/members/member/{type}/{slug}/roles/role/{role}")), ("doppler.slug", .Str(req.slug.clone())), ("doppler.role", .Str(req.role.clone()))]
     distilled.set_fact(mut facts, "doppler.type", .Str(req.r#type.to_str()))
     let op = described(distilled.Operation { name: "Doppler.ProjectMembersRolesDelete", method: "Doppler/ProjectMembersRolesDelete", system: "doppler-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("type", distilled.to_value(req.r#type)), ("slug", distilled.to_value(req.slug)), ("role", distilled.to_value(req.role)), ("project", distilled.to_value(req.project))], [], [], []) }
     match move distilled.execute(op, to, call, { f => doppler.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail doppler.api_error(found.id, failure)
@@ -2066,6 +2160,7 @@ pub fn project_members_roles_get(req: ProjectMembersRolesGetRequest) -> ProjectM
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/v3/projects/project/members/member/{type}/{slug}/roles/role/{role}")), ("doppler.slug", .Str(req.slug.clone())), ("doppler.role", .Str(req.role.clone()))]
     distilled.set_fact(mut facts, "doppler.type", .Str(req.r#type.to_str()))
     let op = described(distilled.Operation { name: "Doppler.ProjectMembersRolesGet", method: "Doppler/ProjectMembersRolesGet", system: "doppler-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("type", distilled.to_value(req.r#type)), ("slug", distilled.to_value(req.slug)), ("role", distilled.to_value(req.role)), ("project", distilled.to_value(req.project))], [], [], []) }
     match move distilled.execute(op, to, call, { f => doppler.api_match(f) }, { res, mode => distilled.json_body<ProjectMembersRolesGetResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail doppler.api_error(found.id, failure)
@@ -2087,6 +2182,7 @@ pub fn project_members_roles_list(req: ProjectMembersRolesListRequest) -> Projec
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/v3/projects/project/members/member/{type}/{slug}/roles")), ("doppler.slug", .Str(req.slug.clone()))]
     distilled.set_fact(mut facts, "doppler.type", .Str(req.r#type.to_str()))
     let op = described(distilled.Operation { name: "Doppler.ProjectMembersRolesList", method: "Doppler/ProjectMembersRolesList", system: "doppler-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("type", distilled.to_value(req.r#type)), ("slug", distilled.to_value(req.slug)), ("project", distilled.to_value(req.project))], [], [], []) }
     match move distilled.execute(op, to, call, { f => doppler.api_match(f) }, { res, mode => distilled.json_body<ProjectMembersRolesListResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail doppler.api_error(found.id, failure)
@@ -2116,6 +2212,7 @@ pub fn project_members_roles_update(req: ProjectMembersRolesUpdateRequest) -> Pr
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/v3/projects/project/members/member/{type}/{slug}/roles/role/{role}")), ("doppler.slug", .Str(req.slug.clone())), ("doppler.role", .Str(req.role.clone()))]
     distilled.set_fact(mut facts, "doppler.type", .Str(req.r#type.to_str()))
     let op = described(distilled.Operation { name: "Doppler.ProjectMembersRolesUpdate", method: "Doppler/ProjectMembersRolesUpdate", system: "doppler-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("type", distilled.to_value(req.r#type)), ("slug", distilled.to_value(req.slug)), ("role", distilled.to_value(req.role)), ("project", distilled.to_value(req.project))], [], [], []) }
     match move distilled.execute(op, to, call, { f => doppler.api_match(f) }, { res, mode => distilled.json_body<ProjectMembersRolesUpdateResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail doppler.api_error(found.id, failure)
@@ -2144,6 +2241,7 @@ pub fn project_members_update(req: ProjectMembersUpdateRequest) -> ProjectMember
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/v3/projects/project/members/member/{type}/{slug}")), ("doppler.slug", .Str(req.slug.clone()))]
     distilled.set_fact(mut facts, "doppler.type", .Str(req.r#type.to_str()))
     let op = described(distilled.Operation { name: "Doppler.ProjectMembersUpdate", method: "Doppler/ProjectMembersUpdate", system: "doppler-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("type", distilled.to_value(req.r#type)), ("slug", distilled.to_value(req.slug)), ("project", distilled.to_value(req.project))], [], [], []) }
     match move distilled.execute(op, to, call, { f => doppler.api_match(f) }, { res, mode => distilled.json_body<ProjectMembersUpdateResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail doppler.api_error(found.id, failure)
@@ -2165,6 +2263,7 @@ pub fn project_roles_create(req: ProjectRolesCreateRequest) -> ProjectRolesCreat
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Doppler.ProjectRolesCreate", method: "Doppler/ProjectRolesCreate", system: "doppler-api", attributes: [("url.template", .Str("/v3/projects/roles"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => doppler.api_match(f) }, { res, mode => distilled.json_body<ProjectRolesCreateResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail doppler.api_error(found.id, failure)
@@ -2185,6 +2284,7 @@ pub fn project_roles_delete(req: ProjectRolesDeleteRequest) -> ()
     distilled.push_label(mut target, "role", req.role)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Doppler.ProjectRolesDelete", method: "Doppler/ProjectRolesDelete", system: "doppler-api", attributes: [("url.template", .Str("/v3/projects/roles/role/{role}")), ("doppler.role", .Str(req.role.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("role", distilled.to_value(req.role))], [], [], []) }
     match move distilled.execute(op, to, call, { f => project_roles_delete_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2208,6 +2308,7 @@ pub fn project_roles_get(req: ProjectRolesGetRequest) -> ProjectRolesGetResponse
     distilled.push_label(mut target, "role", req.role)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Doppler.ProjectRolesGet", method: "Doppler/ProjectRolesGet", system: "doppler-api", attributes: [("url.template", .Str("/v3/projects/roles/role/{role}")), ("doppler.role", .Str(req.role.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("role", distilled.to_value(req.role))], [], [], []) }
     match move distilled.execute(op, to, call, { f => project_roles_get_match(f) }, { res, mode => distilled.json_body<ProjectRolesGetResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2225,6 +2326,7 @@ pub fn project_roles_list(req: ProjectRolesListRequest) -> ProjectRolesListRespo
     let target: str = "/v3/projects/roles"
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Doppler.ProjectRolesList", method: "Doppler/ProjectRolesList", system: "doppler-api", attributes: [("url.template", .Str("/v3/projects/roles"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => doppler.api_match(f) }, { res, mode => distilled.json_body<ProjectRolesListResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail doppler.api_error(found.id, failure)
@@ -2239,6 +2341,7 @@ pub fn project_roles_list_permissions(req: ProjectRolesListPermissionsRequest) -
     let target: str = "/v3/projects/permissions"
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Doppler.ProjectRolesListPermissions", method: "Doppler/ProjectRolesListPermissions", system: "doppler-api", attributes: [("url.template", .Str("/v3/projects/permissions"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => doppler.api_match(f) }, { res, mode => distilled.json_body<ProjectRolesListPermissionsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail doppler.api_error(found.id, failure)
@@ -2266,6 +2369,7 @@ pub fn project_roles_update(req: ProjectRolesUpdateRequest) -> ProjectRolesUpdat
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Doppler.ProjectRolesUpdate", method: "Doppler/ProjectRolesUpdate", system: "doppler-api", attributes: [("url.template", .Str("/v3/projects/roles/role/{role}")), ("doppler.role", .Str(req.role.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("role", distilled.to_value(req.role))], [], [], []) }
     match move distilled.execute(op, to, call, { f => project_roles_update_match(f) }, { res, mode => distilled.json_body<ProjectRolesUpdateResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2298,6 +2402,7 @@ pub fn project_tags_assign(req: ProjectTagsAssignRequest) -> ProjectTagsAssignRe
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Doppler.ProjectTagsAssign", method: "Doppler/ProjectTagsAssign", system: "doppler-api", attributes: [("url.template", .Str("/v3/projects/project/tags"))] })
+    if distilled.Telemetry.verbose() { op.tell([("project", distilled.to_value(req.project))], [], [], []) }
     match move distilled.execute(op, to, call, { f => project_tags_assign_match(f) }, { res, mode => distilled.json_body<ProjectTagsAssignResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2319,6 +2424,7 @@ pub fn project_tags_list(req: ProjectTagsListRequest) -> ProjectTagsListResponse
     distilled.push_query(mut target, "project", req.project)
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Doppler.ProjectTagsList", method: "Doppler/ProjectTagsList", system: "doppler-api", attributes: [("url.template", .Str("/v3/projects/project/tags"))] })
+    if distilled.Telemetry.verbose() { op.tell([("project", distilled.to_value(req.project))], [], [], []) }
     match move distilled.execute(op, to, call, { f => doppler.api_match(f) }, { res, mode => distilled.json_body<ProjectTagsListResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail doppler.api_error(found.id, failure)
@@ -2342,6 +2448,7 @@ pub fn project_tags_unassign(req: ProjectTagsUnassignRequest) -> ()
     distilled.push_query(mut target, "project", req.project)
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Doppler.ProjectTagsUnassign", method: "Doppler/ProjectTagsUnassign", system: "doppler-api", attributes: [("url.template", .Str("/v3/projects/project/tags/tag/{tag}")), ("doppler.tag", .Str(req.tag.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("tag", distilled.to_value(req.tag)), ("project", distilled.to_value(req.project))], [], [], []) }
     match move distilled.execute(op, to, call, { f => project_tags_unassign_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2369,6 +2476,7 @@ pub fn put_v3workplacechange_requestschange_request_change_request_id(req: PutV3
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Doppler.PutV3workplacechangeRequestschangeRequestChangeRequestId", method: "Doppler/PutV3workplacechangeRequestschangeRequestChangeRequestId", system: "doppler-api", attributes: [("url.template", .Str("/v3/workplace/change_requests/change_request/{change_request_id}")), ("doppler.change_request_id", .Str(req.change_request_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("change_request_id", distilled.to_value(req.change_request_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => doppler.api_match(f) }, { res, mode => distilled.json_body<PutV3workplacechangeRequestschangeRequestChangeRequestIdResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail doppler.api_error(found.id, failure)
@@ -2394,6 +2502,7 @@ pub fn put_v3workplaceservice_accountsservice_account_service_account_identities
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Doppler.PutV3workplaceserviceAccountsserviceAccountServiceAccountIdentitiesidentityIdentity", method: "Doppler/PutV3workplaceserviceAccountsserviceAccountServiceAccountIdentitiesidentityIdentity", system: "doppler-api", attributes: [("url.template", .Str("/v3/workplace/service_accounts/service_account/{service_account}/identities/identity/{identity}")), ("doppler.service_account", .Str(req.service_account.clone())), ("doppler.identity", .Str(req.identity.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("service_account", distilled.to_value(req.service_account)), ("identity", distilled.to_value(req.identity))], [], [], []) }
     match move distilled.execute(op, to, call, { f => doppler.api_match(f) }, { res, mode => distilled.json_body<PutV3workplaceserviceAccountsserviceAccountServiceAccountIdentitiesidentityIdentityResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail doppler.api_error(found.id, failure)
@@ -2419,6 +2528,7 @@ pub fn rename_environment(req: RenameEnvironmentRequest) -> RenameEnvironmentRes
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Doppler.RenameEnvironment", method: "Doppler/RenameEnvironment", system: "doppler-api", attributes: [("url.template", .Str("/v3/environments/environment"))] })
+    if distilled.Telemetry.verbose() { op.tell([("project", distilled.to_value(req.project)), ("environment", distilled.to_value(req.environment))], [], [], []) }
     match move distilled.execute(op, to, call, { f => doppler.api_match(f) }, { res, mode => distilled.json_body<RenameEnvironmentResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail doppler.api_error(found.id, failure)
@@ -2439,6 +2549,7 @@ pub fn revoke_auth(req: RevokeAuthRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Doppler.RevokeAuth", method: "Doppler/RevokeAuth", system: "doppler-api", attributes: [("url.template", .Str("/v3/auth/revoke"))] })
+    if distilled.Telemetry.verbose() { op.tell([], ["token"], [], []) }
     match move distilled.execute(op, to, call, { f => doppler.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail doppler.api_error(found.id, failure)
@@ -2460,6 +2571,7 @@ pub fn revoke_cli_auth(req: RevokeCliAuthRequest) -> std.json.Value
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Doppler.RevokeCliAuth", method: "Doppler/RevokeCliAuth", system: "doppler-api", attributes: [("url.template", .Str("/v3/auth/cli/revoke"))] })
+    if distilled.Telemetry.verbose() { op.tell([], ["token"], [], []) }
     match move distilled.execute(op, to, call, { f => doppler.api_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail doppler.api_error(found.id, failure)
@@ -2482,6 +2594,7 @@ pub fn secrets_names(req: SecretsNamesRequest) -> SecretsNamesResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Doppler.SecretsNames", method: "Doppler/SecretsNames", system: "doppler-api", attributes: [("url.template", .Str("/v3/configs/config/secrets/names"))] })
+    if distilled.Telemetry.verbose() { op.tell([("project", distilled.to_value(req.project)), ("config", distilled.to_value(req.config)), ("include_dynamic_secrets", distilled.told(req.include_dynamic_secrets)), ("include_managed_secrets", distilled.told(req.include_managed_secrets))], [], [], []) }
     match move distilled.execute(op, to, call, { f => doppler.api_match(f) }, { res, mode => distilled.json_body<SecretsNamesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail doppler.api_error(found.id, failure)
@@ -2506,6 +2619,7 @@ pub fn secrets_update_note(req: SecretsUpdateNoteRequest) -> SecretsUpdateNoteRe
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Doppler.SecretsUpdateNote", method: "Doppler/SecretsUpdateNote", system: "doppler-api", attributes: [("url.template", .Str("/v3/projects/project/note"))] })
+    if distilled.Telemetry.verbose() { op.tell([("project", distilled.told(req.project))], ["secret"], ["secret"], []) }
     match move distilled.execute(op, to, call, { f => doppler.api_match(f) }, { res, mode => distilled.json_body<SecretsUpdateNoteResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail doppler.api_error(found.id, failure)
@@ -2527,6 +2641,7 @@ pub fn service_accounts_create(req: ServiceAccountsCreateRequest) -> ServiceAcco
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Doppler.ServiceAccountsCreate", method: "Doppler/ServiceAccountsCreate", system: "doppler-api", attributes: [("url.template", .Str("/v3/workplace/service_accounts"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => doppler.api_match(f) }, { res, mode => distilled.json_body<ServiceAccountsCreateResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail doppler.api_error(found.id, failure)
@@ -2547,6 +2662,7 @@ pub fn service_accounts_delete(req: ServiceAccountsDeleteRequest) -> ()
     distilled.push_label(mut target, "slug", req.slug)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Doppler.ServiceAccountsDelete", method: "Doppler/ServiceAccountsDelete", system: "doppler-api", attributes: [("url.template", .Str("/v3/workplace/service_accounts/service_account/{slug}")), ("doppler.slug", .Str(req.slug.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("slug", distilled.to_value(req.slug))], [], [], []) }
     match move distilled.execute(op, to, call, { f => service_accounts_delete_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2570,6 +2686,7 @@ pub fn service_accounts_get(req: ServiceAccountsGetRequest) -> ServiceAccountsGe
     distilled.push_label(mut target, "slug", req.slug)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Doppler.ServiceAccountsGet", method: "Doppler/ServiceAccountsGet", system: "doppler-api", attributes: [("url.template", .Str("/v3/workplace/service_accounts/service_account/{slug}")), ("doppler.slug", .Str(req.slug.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("slug", distilled.to_value(req.slug))], [], [], []) }
     match move distilled.execute(op, to, call, { f => service_accounts_get_match(f) }, { res, mode => distilled.json_body<ServiceAccountsGetResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2593,6 +2710,7 @@ pub fn service_accounts_list(req: ServiceAccountsListRequest) -> ServiceAccounts
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Doppler.ServiceAccountsList", method: "Doppler/ServiceAccountsList", system: "doppler-api", attributes: [("url.template", .Str("/v3/workplace/service_accounts"))] })
+    if distilled.Telemetry.verbose() { op.tell([("page", distilled.told(req.page)), ("per_page", distilled.told(req.per_page))], [], [], []) }
     match move distilled.execute(op, to, call, { f => doppler.api_match(f) }, { res, mode => distilled.json_body<ServiceAccountsListResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail doppler.api_error(found.id, failure)
@@ -2620,6 +2738,7 @@ pub fn service_accounts_update(req: ServiceAccountsUpdateRequest) -> ServiceAcco
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Doppler.ServiceAccountsUpdate", method: "Doppler/ServiceAccountsUpdate", system: "doppler-api", attributes: [("url.template", .Str("/v3/workplace/service_accounts/service_account/{slug}")), ("doppler.slug", .Str(req.slug.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("slug", distilled.to_value(req.slug))], [], [], []) }
     match move distilled.execute(op, to, call, { f => service_accounts_update_match(f) }, { res, mode => distilled.json_body<ServiceAccountsUpdateResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2646,6 +2765,7 @@ pub fn service_account_tokens_create(req: ServiceAccountTokensCreateRequest) -> 
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Doppler.ServiceAccountTokensCreate", method: "Doppler/ServiceAccountTokensCreate", system: "doppler-api", attributes: [("url.template", .Str("/v3/workplace/service_accounts/service_account/{service_account}/tokens")), ("doppler.service_account", .Str(req.service_account.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("service_account", distilled.to_value(req.service_account))], [], ["api_key"], []) }
     match move distilled.execute(op, to, call, { f => doppler.api_match(f) }, { res, mode => distilled.json_body<ServiceAccountTokensCreateResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail doppler.api_error(found.id, failure)
@@ -2668,6 +2788,7 @@ pub fn service_account_tokens_delete(req: ServiceAccountTokensDeleteRequest) -> 
     distilled.push_label(mut target, "api_token", req.api_token)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Doppler.ServiceAccountTokensDelete", method: "Doppler/ServiceAccountTokensDelete", system: "doppler-api", attributes: [("url.template", .Str("/v3/workplace/service_accounts/service_account/{service_account}/tokens/token/{api_token}")), ("doppler.service_account", .Str(req.service_account.clone())), ("doppler.api_token", .Str(req.api_token.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("service_account", distilled.to_value(req.service_account)), ("api_token", distilled.to_value(req.api_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => service_account_tokens_delete_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2693,6 +2814,7 @@ pub fn service_account_tokens_get(req: ServiceAccountTokensGetRequest) -> Servic
     distilled.push_label(mut target, "api_token", req.api_token)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Doppler.ServiceAccountTokensGet", method: "Doppler/ServiceAccountTokensGet", system: "doppler-api", attributes: [("url.template", .Str("/v3/workplace/service_accounts/service_account/{service_account}/tokens/token/{api_token}")), ("doppler.service_account", .Str(req.service_account.clone())), ("doppler.api_token", .Str(req.api_token.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("service_account", distilled.to_value(req.service_account)), ("api_token", distilled.to_value(req.api_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => service_account_tokens_get_match(f) }, { res, mode => distilled.json_body<ServiceAccountTokensGetResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2718,6 +2840,7 @@ pub fn service_account_tokens_list(req: ServiceAccountTokensListRequest) -> Serv
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Doppler.ServiceAccountTokensList", method: "Doppler/ServiceAccountTokensList", system: "doppler-api", attributes: [("url.template", .Str("/v3/workplace/service_accounts/service_account/{service_account}/tokens")), ("doppler.service_account", .Str(req.service_account.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("service_account", distilled.to_value(req.service_account)), ("page", distilled.told(req.page)), ("per_page", distilled.told(req.per_page))], [], [], []) }
     match move distilled.execute(op, to, call, { f => doppler.api_match(f) }, { res, mode => distilled.json_body<ServiceAccountTokensListResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail doppler.api_error(found.id, failure)
@@ -2742,6 +2865,7 @@ pub fn service_tokens_create(req: ServiceTokensCreateRequest) -> ServiceTokensCr
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Doppler.ServiceTokensCreate", method: "Doppler/ServiceTokensCreate", system: "doppler-api", attributes: [("url.template", .Str("/v3/configs/config/tokens"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], ["key"], []) }
     match move distilled.execute(op, to, call, { f => doppler.api_match(f) }, { res, mode => distilled.json_body<ServiceTokensCreateResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail doppler.api_error(found.id, failure)
@@ -2765,6 +2889,7 @@ pub fn service_tokens_delete(req: ServiceTokensDeleteRequest) -> ServiceTokensDe
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Delete, target, body: content }
     let op = described(distilled.Operation { name: "Doppler.ServiceTokensDelete", method: "Doppler/ServiceTokensDelete", system: "doppler-api", attributes: [("url.template", .Str("/v3/configs/config/tokens/token"))] })
+    if distilled.Telemetry.verbose() { op.tell([], ["token"], [], []) }
     match move distilled.execute(op, to, call, { f => doppler.api_match(f) }, { res, mode => distilled.json_body<ServiceTokensDeleteResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail doppler.api_error(found.id, failure)
@@ -2781,6 +2906,7 @@ pub fn service_tokens_list(req: ServiceTokensListRequest) -> ServiceTokensListRe
     distilled.push_query(mut target, "config", req.config)
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Doppler.ServiceTokensList", method: "Doppler/ServiceTokensList", system: "doppler-api", attributes: [("url.template", .Str("/v3/configs/config/tokens"))] })
+    if distilled.Telemetry.verbose() { op.tell([("project", distilled.to_value(req.project)), ("config", distilled.to_value(req.config))], [], [], []) }
     match move distilled.execute(op, to, call, { f => doppler.api_match(f) }, { res, mode => distilled.json_body<ServiceTokensListResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail doppler.api_error(found.id, failure)
@@ -2806,6 +2932,7 @@ pub fn share_secret(req: ShareSecretRequest) -> ShareSecretResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Doppler.ShareSecret", method: "Doppler/ShareSecret", system: "doppler-api", attributes: [("url.template", .Str("/v1/share/secrets/plain"))] })
+    if distilled.Telemetry.verbose() { op.tell([], ["secret"], ["password"], []) }
     match move distilled.execute(op, to, call, { f => doppler.api_match(f) }, { res, mode => distilled.json_body<ShareSecretResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail doppler.api_error(found.id, failure)
@@ -2833,6 +2960,7 @@ pub fn share_secret_encrypted(req: ShareSecretEncryptedRequest) -> ShareSecretEn
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Doppler.ShareSecretEncrypted", method: "Doppler/ShareSecretEncrypted", system: "doppler-api", attributes: [("url.template", .Str("/v1/share/secrets/encrypted"))] })
+    if distilled.Telemetry.verbose() { op.tell([], ["encrypted_secret", "hashed_password"], [], []) }
     match move distilled.execute(op, to, call, { f => doppler.api_match(f) }, { res, mode => distilled.json_body<ShareSecretEncryptedResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail doppler.api_error(found.id, failure)
@@ -2854,6 +2982,7 @@ pub fn unlock_config(req: UnlockConfigRequest) -> UnlockConfigResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Doppler.UnlockConfig", method: "Doppler/UnlockConfig", system: "doppler-api", attributes: [("url.template", .Str("/v3/configs/config/unlock"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => doppler.api_match(f) }, { res, mode => distilled.json_body<UnlockConfigResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail doppler.api_error(found.id, failure)
@@ -2878,6 +3007,7 @@ pub fn update_change_request_policy(req: UpdateChangeRequestPolicyRequest) -> Up
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Doppler.UpdateChangeRequestPolicy", method: "Doppler/UpdateChangeRequestPolicy", system: "doppler-api", attributes: [("url.template", .Str("/v3/workplace/change_request_policies/change_request_policy/{slug}")), ("doppler.slug", .Str(req.slug.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("slug", distilled.to_value(req.slug))], [], [], []) }
     match move distilled.execute(op, to, call, { f => doppler.api_match(f) }, { res, mode => distilled.json_body<UpdateChangeRequestPolicyResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail doppler.api_error(found.id, failure)
@@ -2900,6 +3030,7 @@ pub fn update_config(req: UpdateConfigRequest) -> UpdateConfigResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Doppler.UpdateConfig", method: "Doppler/UpdateConfig", system: "doppler-api", attributes: [("url.template", .Str("/v3/configs/config"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => doppler.api_match(f) }, { res, mode => distilled.json_body<UpdateConfigResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail doppler.api_error(found.id, failure)
@@ -2927,6 +3058,7 @@ pub fn update_group(req: UpdateGroupRequest) -> UpdateGroupResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Doppler.UpdateGroup", method: "Doppler/UpdateGroup", system: "doppler-api", attributes: [("url.template", .Str("/v3/workplace/groups/group/{slug}")), ("doppler.slug", .Str(req.slug.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("slug", distilled.to_value(req.slug))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_group_match(f) }, { res, mode => distilled.json_body<UpdateGroupResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2957,6 +3089,7 @@ pub fn update_integration(req: UpdateIntegrationRequest) -> std.json.Value
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Doppler.UpdateIntegration", method: "Doppler/UpdateIntegration", system: "doppler-api", attributes: [("url.template", .Str("/v3/integrations/integration"))] })
+    if distilled.Telemetry.verbose() { op.tell([("integration", distilled.to_value(req.integration))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_integration_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2986,6 +3119,7 @@ pub fn update_integrations_integration_member(req: UpdateIntegrationsIntegration
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/v3/integrations/integration/members/{type}/{slug}")), ("doppler.slug", .Str(req.slug.clone()))]
     distilled.set_fact(mut facts, "doppler.type", .Str(req.r#type.to_str()))
     let op = described(distilled.Operation { name: "Doppler.UpdateIntegrationsIntegrationMember", method: "Doppler/UpdateIntegrationsIntegrationMember", system: "doppler-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("type", distilled.to_value(req.r#type)), ("slug", distilled.to_value(req.slug)), ("integration", distilled.to_value(req.integration))], [], [], []) }
     match move distilled.execute(op, to, call, { f => doppler.api_match(f) }, { res, mode => distilled.json_body<UpdateIntegrationsIntegrationMemberResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail doppler.api_error(found.id, failure)
@@ -3008,6 +3142,7 @@ pub fn update_project(req: UpdateProjectRequest) -> UpdateProjectResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Doppler.UpdateProject", method: "Doppler/UpdateProject", system: "doppler-api", attributes: [("url.template", .Str("/v3/projects/project"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => doppler.api_match(f) }, { res, mode => distilled.json_body<UpdateProjectResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail doppler.api_error(found.id, failure)
@@ -3031,6 +3166,7 @@ pub fn update_secret(req: UpdateSecretRequest) -> UpdateSecretResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Doppler.UpdateSecret", method: "Doppler/UpdateSecret", system: "doppler-api", attributes: [("url.template", .Str("/v3/configs/config/secrets"))] })
+    if distilled.Telemetry.verbose() { op.tell([], ["originalValue", "value"], ["computed", "raw"], []) }
     match move distilled.execute(op, to, call, { f => doppler.api_match(f) }, { res, mode => distilled.json_body<UpdateSecretResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail doppler.api_error(found.id, failure)
@@ -3060,6 +3196,7 @@ pub fn update_tag(req: UpdateTagRequest) -> UpdateTagResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Doppler.UpdateTag", method: "Doppler/UpdateTag", system: "doppler-api", attributes: [("url.template", .Str("/v3/workplace/tags/tag/{tag}")), ("doppler.tag", .Str(req.tag.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("tag", distilled.to_value(req.tag))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_tag_match(f) }, { res, mode => distilled.json_body<UpdateTagResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3085,6 +3222,7 @@ pub fn update_user(req: UpdateUserRequest) -> UpdateUserResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Doppler.UpdateUser", method: "Doppler/UpdateUser", system: "doppler-api", attributes: [("url.template", .Str("/v3/workplace/users/{slug}")), ("doppler.slug", .Str(req.slug.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("slug", distilled.to_value(req.slug))], [], [], []) }
     match move distilled.execute(op, to, call, { f => doppler.api_match(f) }, { res, mode => distilled.json_body<UpdateUserResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail doppler.api_error(found.id, failure)
@@ -3120,6 +3258,7 @@ pub fn update_webhook(req: UpdateWebhookRequest) -> std.json.Value
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Doppler.UpdateWebhook", method: "Doppler/UpdateWebhook", system: "doppler-api", attributes: [("url.template", .Str("/v3/webhooks/webhook/{slug}")), ("doppler.slug", .Str(req.slug.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("slug", distilled.to_value(req.slug)), ("project", distilled.told(req.project))], ["password", "secret", "token"], [], []) }
     match move distilled.execute(op, to, call, { f => update_webhook_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3145,6 +3284,7 @@ pub fn update_workplace(req: UpdateWorkplaceRequest) -> UpdateWorkplaceResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Doppler.UpdateWorkplace", method: "Doppler/UpdateWorkplace", system: "doppler-api", attributes: [("url.template", .Str("/v3/workplace"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => doppler.api_match(f) }, { res, mode => distilled.json_body<UpdateWorkplaceResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail doppler.api_error(found.id, failure)
@@ -3166,6 +3306,7 @@ pub fn workplace_roles_create(req: WorkplaceRolesCreateRequest) -> WorkplaceRole
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Doppler.WorkplaceRolesCreate", method: "Doppler/WorkplaceRolesCreate", system: "doppler-api", attributes: [("url.template", .Str("/v3/workplace/roles"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => doppler.api_match(f) }, { res, mode => distilled.json_body<WorkplaceRolesCreateResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail doppler.api_error(found.id, failure)
@@ -3186,6 +3327,7 @@ pub fn workplace_roles_delete(req: WorkplaceRolesDeleteRequest) -> ()
     distilled.push_label(mut target, "role", req.role)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Doppler.WorkplaceRolesDelete", method: "Doppler/WorkplaceRolesDelete", system: "doppler-api", attributes: [("url.template", .Str("/v3/workplace/roles/role/{role}")), ("doppler.role", .Str(req.role.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("role", distilled.to_value(req.role))], [], [], []) }
     match move distilled.execute(op, to, call, { f => workplace_roles_delete_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3209,6 +3351,7 @@ pub fn workplace_roles_get(req: WorkplaceRolesGetRequest) -> WorkplaceRolesGetRe
     distilled.push_label(mut target, "role", req.role)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Doppler.WorkplaceRolesGet", method: "Doppler/WorkplaceRolesGet", system: "doppler-api", attributes: [("url.template", .Str("/v3/workplace/roles/role/{role}")), ("doppler.role", .Str(req.role.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("role", distilled.to_value(req.role))], [], [], []) }
     match move distilled.execute(op, to, call, { f => workplace_roles_get_match(f) }, { res, mode => distilled.json_body<WorkplaceRolesGetResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3226,6 +3369,7 @@ pub fn workplace_roles_list(req: WorkplaceRolesListRequest) -> WorkplaceRolesLis
     let target: str = "/v3/workplace/roles"
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Doppler.WorkplaceRolesList", method: "Doppler/WorkplaceRolesList", system: "doppler-api", attributes: [("url.template", .Str("/v3/workplace/roles"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => doppler.api_match(f) }, { res, mode => distilled.json_body<WorkplaceRolesListResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail doppler.api_error(found.id, failure)
@@ -3240,6 +3384,7 @@ pub fn workplace_roles_list_permissions(req: WorkplaceRolesListPermissionsReques
     let target: str = "/v3/workplace/permissions"
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Doppler.WorkplaceRolesListPermissions", method: "Doppler/WorkplaceRolesListPermissions", system: "doppler-api", attributes: [("url.template", .Str("/v3/workplace/permissions"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => doppler.api_match(f) }, { res, mode => distilled.json_body<WorkplaceRolesListPermissionsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail doppler.api_error(found.id, failure)
@@ -3267,6 +3412,7 @@ pub fn workplace_roles_update(req: WorkplaceRolesUpdateRequest) -> WorkplaceRole
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Doppler.WorkplaceRolesUpdate", method: "Doppler/WorkplaceRolesUpdate", system: "doppler-api", attributes: [("url.template", .Str("/v3/workplace/roles/role/{role}")), ("doppler.role", .Str(req.role.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("role", distilled.to_value(req.role))], [], [], []) }
     match move distilled.execute(op, to, call, { f => workplace_roles_update_match(f) }, { res, mode => distilled.json_body<WorkplaceRolesUpdateResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

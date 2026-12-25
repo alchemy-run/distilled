@@ -22,6 +22,7 @@ pub fn full_text_search_docs(req: FullTextSearchDocsRequest) -> FullTextSearchDo
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "HuggingFace.FullTextSearchDocs", method: "Docs/FullTextSearchDocs", system: "huggingface-api", attributes: [("url.template", .Str("/api/docs/search/full-text"))] })
+    if distilled.Telemetry.verbose() { op.tell([("q", distilled.to_value(req.q)), ("limit", distilled.told(req.limit)), ("domain", distilled.told(req.domain))], [], [], []) }
     match move distilled.execute(op, to, call, { f => huggingface.api_match(f) }, { res, mode => distilled.json_body<FullTextSearchDocsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail huggingface.api_error(found.id, failure)
@@ -36,6 +37,7 @@ pub fn list_docs(req: ListDocsRequest) -> Vec<ListDocsResponseBodyItem>
     let target: str = "/api/docs"
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "HuggingFace.ListDocs", method: "Docs/ListDocs", system: "huggingface-api", attributes: [("url.template", .Str("/api/docs"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => huggingface.api_match(f) }, { res, mode => distilled.json_body<Vec<ListDocsResponseBodyItem>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail huggingface.api_error(found.id, failure)
@@ -57,6 +59,7 @@ pub fn search_docs(req: SearchDocsRequest) -> Vec<SearchDocsResponseBodyItem>
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "HuggingFace.SearchDocs", method: "Docs/SearchDocs", system: "huggingface-api", attributes: [("url.template", .Str("/api/docs/search"))] })
+    if distilled.Telemetry.verbose() { op.tell([("q", distilled.to_value(req.q)), ("product", distilled.told(req.product)), ("limit", distilled.told(req.limit))], [], [], []) }
     match move distilled.execute(op, to, call, { f => huggingface.api_match(f) }, { res, mode => distilled.json_body<Vec<SearchDocsResponseBodyItem>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail huggingface.api_error(found.id, failure)

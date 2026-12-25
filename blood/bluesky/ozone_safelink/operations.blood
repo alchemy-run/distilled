@@ -38,6 +38,7 @@ pub fn add_rule(req: AddRuleRequest) -> Event
     }
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "Bluesky.AddRule", method: "OzoneSafelink/AddRule", system: "bluesky-api", attributes: [("url.template", .Str("/xrpc/tools.ozone.safelink.addRule"))] })
+    if distilled.Telemetry.verbose() { op.tell([("atproto-proxy", distilled.told(req.atproto_proxy))], [], [], []) }
     match move distilled.execute(op, to, call, { f => add_rule_match(f) }, { res, mode => distilled.json_body<Event>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -71,6 +72,7 @@ pub fn query_events(req: QueryEventsRequest) -> QueryEventsResponse
     }
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "Bluesky.QueryEvents", method: "OzoneSafelink/QueryEvents", system: "bluesky-api", attributes: [("url.template", .Str("/xrpc/tools.ozone.safelink.queryEvents"))] })
+    if distilled.Telemetry.verbose() { op.tell([("atproto-proxy", distilled.told(req.atproto_proxy))], [], [], []) }
     match move distilled.execute(op, to, call, { f => bluesky.api_match(f) }, { res, mode => distilled.json_body<QueryEventsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail bluesky.api_error(found.id, failure)
@@ -137,6 +139,7 @@ pub fn query_rules(req: QueryRulesRequest) -> QueryRulesResponse
     }
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "Bluesky.QueryRules", method: "OzoneSafelink/QueryRules", system: "bluesky-api", attributes: [("url.template", .Str("/xrpc/tools.ozone.safelink.queryRules"))] })
+    if distilled.Telemetry.verbose() { op.tell([("atproto-proxy", distilled.told(req.atproto_proxy))], [], [], []) }
     match move distilled.execute(op, to, call, { f => bluesky.api_match(f) }, { res, mode => distilled.json_body<QueryRulesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail bluesky.api_error(found.id, failure)
@@ -204,6 +207,7 @@ pub fn remove_rule(req: RemoveRuleRequest) -> Event
     }
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "Bluesky.RemoveRule", method: "OzoneSafelink/RemoveRule", system: "bluesky-api", attributes: [("url.template", .Str("/xrpc/tools.ozone.safelink.removeRule"))] })
+    if distilled.Telemetry.verbose() { op.tell([("atproto-proxy", distilled.told(req.atproto_proxy))], [], [], []) }
     match move distilled.execute(op, to, call, { f => remove_rule_match(f) }, { res, mode => distilled.json_body<Event>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -233,6 +237,7 @@ pub fn sync_source(req: SyncSourceRequest) -> SyncSourceResponse
     }
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "Bluesky.SyncSource", method: "OzoneSafelink/SyncSource", system: "bluesky-api", attributes: [("url.template", .Str("/xrpc/tools.ozone.safelink.syncSource"))] })
+    if distilled.Telemetry.verbose() { op.tell([("atproto-proxy", distilled.told(req.atproto_proxy))], [], [], []) }
     match move distilled.execute(op, to, call, { f => bluesky.api_match(f) }, { res, mode => distilled.json_body<SyncSourceResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail bluesky.api_error(found.id, failure)
@@ -269,6 +274,7 @@ pub fn update_rule(req: UpdateRuleRequest) -> Event
     }
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "Bluesky.UpdateRule", method: "OzoneSafelink/UpdateRule", system: "bluesky-api", attributes: [("url.template", .Str("/xrpc/tools.ozone.safelink.updateRule"))] })
+    if distilled.Telemetry.verbose() { op.tell([("atproto-proxy", distilled.told(req.atproto_proxy))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_rule_match(f) }, { res, mode => distilled.json_body<Event>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

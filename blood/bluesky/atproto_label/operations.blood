@@ -30,6 +30,7 @@ pub fn query_labels(req: QueryLabelsRequest) -> QueryLabelsResponse
     }
     let call = distilled.Call { method: http.Method.Get, target, headers }
     let op = described(distilled.Operation { name: "Bluesky.QueryLabels", method: "AtprotoLabel/QueryLabels", system: "bluesky-api", attributes: [("url.template", .Str("/xrpc/com.atproto.label.queryLabels"))] })
+    if distilled.Telemetry.verbose() { op.tell([("uriPatterns", distilled.to_value(req.uri_patterns)), ("sources", distilled.told(req.sources)), ("limit", distilled.told(req.limit)), ("cursor", distilled.told(req.cursor)), ("atproto-proxy", distilled.told(req.atproto_proxy))], [], [], []) }
     match move distilled.execute(op, to, call, { f => bluesky.api_match(f) }, { res, mode => distilled.json_body<QueryLabelsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail bluesky.api_error(found.id, failure)

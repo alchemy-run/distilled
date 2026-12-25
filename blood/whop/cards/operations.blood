@@ -43,6 +43,7 @@ pub fn create_card(req: CreateCardRequest) -> CreateCardResponse
     headers.push(("Idempotency-Key", distilled.idempotency_key(req.idempotency_key)?))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "Whop.CreateCard", method: "Cards/CreateCard", system: "whop-api", attributes: [("url.template", .Str("/cards"))] })
+    if distilled.Telemetry.verbose() { op.tell([("Idempotency-Key", distilled.told(req.idempotency_key))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_card_match(f) }, { res, mode => distilled.json_body<CreateCardResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -76,6 +77,7 @@ pub fn get_card(req: GetCardRequest) -> GetCardResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Whop.GetCard", method: "Cards/GetCard", system: "whop-api", attributes: [("url.template", .Str("/cards/{id}")), ("whop.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("account_id", distilled.told(req.account_id)), ("user_id", distilled.told(req.user_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_card_match(f) }, { res, mode => distilled.json_body<GetCardResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -108,6 +110,7 @@ pub fn get_card_transaction(req: GetCardTransactionRequest) -> CardTransaction
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Whop.GetCardTransaction", method: "Cards/GetCardTransaction", system: "whop-api", attributes: [("url.template", .Str("/card_transactions/{id}")), ("whop.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("account_id", distilled.told(req.account_id)), ("user_id", distilled.told(req.user_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_card_transaction_match(f) }, { res, mode => distilled.json_body<CardTransaction>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -140,6 +143,7 @@ pub fn list_cards(req: ListCardsRequest) -> ListCardsResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Whop.ListCards", method: "Cards/ListCards", system: "whop-api", attributes: [("url.template", .Str("/cards"))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.told(req.account_id)), ("user_id", distilled.told(req.user_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_cards_match(f) }, { res, mode => distilled.json_body<ListCardsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -210,6 +214,7 @@ pub fn list_card_transactions(req: ListCardTransactionsRequest) -> ListCardTrans
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Whop.ListCardTransactions", method: "Cards/ListCardTransactions", system: "whop-api", attributes: [("url.template", .Str("/card_transactions"))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.told(req.account_id)), ("user_id", distilled.told(req.user_id)), ("transaction_ids", distilled.told(req.transaction_ids)), ("card_id", distilled.told(req.card_id)), ("cardholder_id", distilled.told(req.cardholder_id)), ("status", distilled.told(req.status)), ("created_after", distilled.told(req.created_after)), ("created_before", distilled.told(req.created_before)), ("order", distilled.told(req.order)), ("direction", distilled.told(req.direction)), ("first", distilled.told(req.first)), ("after", distilled.told(req.after)), ("last", distilled.told(req.last)), ("before", distilled.told(req.before))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_card_transactions_match(f) }, { res, mode => distilled.json_body<ListCardTransactionsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -291,6 +296,7 @@ pub fn update_card(req: UpdateCardRequest) -> UpdateCardResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Whop.UpdateCard", method: "Cards/UpdateCard", system: "whop-api", attributes: [("url.template", .Str("/cards/{id}")), ("whop.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], ["pin_token"], [], []) }
     match move distilled.execute(op, to, call, { f => update_card_match(f) }, { res, mode => distilled.json_body<UpdateCardResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

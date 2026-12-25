@@ -26,6 +26,7 @@ pub fn complete_project_trail_attachment(req: CompleteProjectTrailAttachmentRequ
     }
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Entire.CompleteProjectTrailAttachment", method: "TrailAttachments/CompleteProjectTrailAttachment", system: "entire-api", attributes: [("url.template", .Str("/api/v1/{host}/{project}/trails/{trail_id}/attachments/{attachment_id}/complete")), ("entire.host", .Str(req.host.clone())), ("entire.project", .Str(req.project.clone())), ("entire.trail_id", .Str(req.trail_id.clone())), ("entire.attachment_id", .Str(req.attachment_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("host", distilled.to_value(req.host)), ("project", distilled.to_value(req.project)), ("trail_id", distilled.to_value(req.trail_id)), ("attachment_id", distilled.to_value(req.attachment_id)), ("project_id", distilled.told(req.project_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => entire.api_match(f) }, { res, mode => distilled.json_body<ProjectAttachmentCompleteOutputBody>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail entire.api_error(found.id, failure)
@@ -60,6 +61,7 @@ pub fn create_project_trail_attachment(req: CreateProjectTrailAttachmentRequest)
     headers.push(("Idempotency-Key", distilled.idempotency_key(req.idempotency_key)?))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "Entire.CreateProjectTrailAttachment", method: "TrailAttachments/CreateProjectTrailAttachment", system: "entire-api", attributes: [("url.template", .Str("/api/v1/{host}/{project}/trails/{trail_id}/attachments")), ("entire.host", .Str(req.host.clone())), ("entire.project", .Str(req.project.clone())), ("entire.trail_id", .Str(req.trail_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("host", distilled.to_value(req.host)), ("project", distilled.to_value(req.project)), ("trail_id", distilled.to_value(req.trail_id)), ("project_id", distilled.told(req.project_id)), ("Idempotency-Key", distilled.told(req.idempotency_key))], [], [], []) }
     match move distilled.execute(op, to, call, { f => entire.api_match(f) }, { res, mode => distilled.json_body<ProjectAttachmentIntentOutputBody>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail entire.api_error(found.id, failure)
@@ -84,6 +86,7 @@ pub fn delete_project_trail_attachment(req: DeleteProjectTrailAttachmentRequest)
     }
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Entire.DeleteProjectTrailAttachment", method: "TrailAttachments/DeleteProjectTrailAttachment", system: "entire-api", attributes: [("url.template", .Str("/api/v1/{host}/{project}/trails/{trail_id}/attachments/{attachment_id}")), ("entire.host", .Str(req.host.clone())), ("entire.project", .Str(req.project.clone())), ("entire.trail_id", .Str(req.trail_id.clone())), ("entire.attachment_id", .Str(req.attachment_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("host", distilled.to_value(req.host)), ("project", distilled.to_value(req.project)), ("trail_id", distilled.to_value(req.trail_id)), ("attachment_id", distilled.to_value(req.attachment_id)), ("project_id", distilled.told(req.project_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => entire.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail entire.api_error(found.id, failure)
@@ -104,6 +107,7 @@ pub fn get_change_attachment(req: GetChangeAttachmentRequest) -> ()
     distilled.push_label(mut target, "attachmentId", req.attachment_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Entire.GetChangeAttachment", method: "TrailAttachments/GetChangeAttachment", system: "entire-api", attributes: [("url.template", .Str("/api/v1/repos/{repo_id}/changes/{number}/attachments/{attachmentId}")), ("entire.repo_id", .Str(req.repo_id.clone())), ("entire.number", .Str(req.number.clone())), ("entire.attachment_id", .Str(req.attachment_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("repo_id", distilled.to_value(req.repo_id)), ("number", distilled.to_value(req.number)), ("attachmentId", distilled.to_value(req.attachment_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => entire.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail entire.api_error(found.id, failure)
@@ -130,6 +134,7 @@ pub fn get_project_trail_attachment(req: GetProjectTrailAttachmentRequest) -> ()
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Entire.GetProjectTrailAttachment", method: "TrailAttachments/GetProjectTrailAttachment", system: "entire-api", attributes: [("url.template", .Str("/api/v1/{host}/{project}/trails/{trail_id}/attachments/{attachment_id}")), ("entire.host", .Str(req.host.clone())), ("entire.project", .Str(req.project.clone())), ("entire.trail_id", .Str(req.trail_id.clone())), ("entire.attachment_id", .Str(req.attachment_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("host", distilled.to_value(req.host)), ("project", distilled.to_value(req.project)), ("trail_id", distilled.to_value(req.trail_id)), ("attachment_id", distilled.to_value(req.attachment_id)), ("project_id", distilled.told(req.project_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => entire.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail entire.api_error(found.id, failure)
@@ -150,6 +155,7 @@ pub fn get_repo_attachment(req: GetRepoAttachmentRequest) -> ()
     distilled.push_label(mut target, "attachmentId", req.attachment_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Entire.GetRepoAttachment", method: "TrailAttachments/GetRepoAttachment", system: "entire-api", attributes: [("url.template", .Str("/api/v1/repos/{repo_id}/attachments/{attachmentId}")), ("entire.repo_id", .Str(req.repo_id.clone())), ("entire.attachment_id", .Str(req.attachment_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("repo_id", distilled.to_value(req.repo_id)), ("attachmentId", distilled.to_value(req.attachment_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => entire.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail entire.api_error(found.id, failure)
@@ -168,6 +174,7 @@ pub fn list_change_attachments(req: ListChangeAttachmentsRequest) -> AttachmentL
     target.push("/attachments")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Entire.ListChangeAttachments", method: "TrailAttachments/ListChangeAttachments", system: "entire-api", attributes: [("url.template", .Str("/api/v1/repos/{repo_id}/changes/{number}/attachments")), ("entire.repo_id", .Str(req.repo_id.clone())), ("entire.number", .Str(req.number.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("repo_id", distilled.to_value(req.repo_id)), ("number", distilled.to_value(req.number))], [], [], []) }
     match move distilled.execute(op, to, call, { f => entire.api_match(f) }, { res, mode => distilled.json_body<AttachmentListResponseBody>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail entire.api_error(found.id, failure)
@@ -193,6 +200,7 @@ pub fn list_project_trail_attachments(req: ListProjectTrailAttachmentsRequest) -
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Entire.ListProjectTrailAttachments", method: "TrailAttachments/ListProjectTrailAttachments", system: "entire-api", attributes: [("url.template", .Str("/api/v1/{host}/{project}/trails/{trail_id}/attachments")), ("entire.host", .Str(req.host.clone())), ("entire.project", .Str(req.project.clone())), ("entire.trail_id", .Str(req.trail_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("host", distilled.to_value(req.host)), ("project", distilled.to_value(req.project)), ("trail_id", distilled.to_value(req.trail_id)), ("project_id", distilled.told(req.project_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => entire.api_match(f) }, { res, mode => distilled.json_body<ProjectAttachmentListOutputBody>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail entire.api_error(found.id, failure)

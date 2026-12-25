@@ -27,6 +27,7 @@ pub fn list_refresh_tokens(req: ListRefreshTokensRequest) -> ListRefreshTokensRe
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "YandexCloud.ListRefreshTokens", method: "RefreshTokenService/ListRefreshTokens", system: "yandex-cloud-api", attributes: [("url.template", .Str("/iam/v1/refreshTokens"))] })
+    if distilled.Telemetry.verbose() { op.tell([("subjectId", distilled.told(req.subject_id)), ("pageSize", distilled.told(req.page_size)), ("pageToken", distilled.told(req.page_token)), ("filter", distilled.told(req.filter))], [], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<ListRefreshTokensResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)
@@ -83,6 +84,7 @@ pub fn revoke_refresh_token(req: RevokeRefreshTokenRequest) -> RevokeRefreshToke
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "YandexCloud.RevokeRefreshToken", method: "RefreshTokenService/RevokeRefreshToken", system: "yandex-cloud-api", attributes: [("url.template", .Str("/iam/v1/refreshTokens:revoke"))] })
+    if distilled.Telemetry.verbose() { op.tell([], ["refreshToken"], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<RevokeRefreshTokenResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)

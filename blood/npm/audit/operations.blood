@@ -23,6 +23,7 @@ pub fn bulk_audit(req: BulkAuditRequest) -> Map<str, Vec<BulkAuditResponseBodyVa
     let content = if data.len() == 0 { http.ClientBody.Json { data: "{}" } } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Npm.BulkAudit", method: "Audit/BulkAudit", system: "npm-api", attributes: [("url.template", .Str("/-/npm/v1/security/advisories/bulk"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => bulk_audit_match(f) }, { res, mode => distilled.json_body<Map<str, Vec<BulkAuditResponseBodyValueItem>>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

@@ -29,6 +29,7 @@ pub fn configuration_profile_assignments_create_or_update(req: ConfigurationProf
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Automanage.ConfigurationProfileAssignmentsCreateOrUpdate", method: "Automanage/ConfigurationProfileAssignmentsCreateOrUpdate", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Compute/virtualMachines/{vmName}/providers/Microsoft.Automanage/configurationProfileAssignments/{configurationProfileAssignmentName}")), ("azure.resource_provider.namespace", .Str("Microsoft.Automanage")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.vm_name", .Str(req.vm_name.clone())), ("azure.configuration_profile_assignment_name", .Str(req.configuration_profile_assignment_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("vmName", distilled.to_value(req.vm_name)), ("configurationProfileAssignmentName", distilled.to_value(req.configuration_profile_assignment_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<ConfigurationProfileAssignmentsCreateOrUpdateResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -57,6 +58,7 @@ pub fn configuration_profile_hci_assignments_create_or_update(req: Configuration
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Automanage.ConfigurationProfileHCIAssignmentsCreateOrUpdate", method: "Automanage/ConfigurationProfileHCIAssignmentsCreateOrUpdate", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.AzureStackHci/clusters/{clusterName}/providers/Microsoft.Automanage/configurationProfileAssignments/{configurationProfileAssignmentName}")), ("azure.resource_provider.namespace", .Str("Microsoft.Automanage")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.cluster_name", .Str(req.cluster_name.clone())), ("azure.configuration_profile_assignment_name", .Str(req.configuration_profile_assignment_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("clusterName", distilled.to_value(req.cluster_name)), ("configurationProfileAssignmentName", distilled.to_value(req.configuration_profile_assignment_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<ConfigurationProfileHCIAssignmentsCreateOrUpdateResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -85,6 +87,7 @@ pub fn configuration_profile_hcrp_assignments_create_or_update(req: Configuratio
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Automanage.ConfigurationProfileHCRPAssignmentsCreateOrUpdate", method: "Automanage/ConfigurationProfileHCRPAssignmentsCreateOrUpdate", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.HybridCompute/machines/{machineName}/providers/Microsoft.Automanage/configurationProfileAssignments/{configurationProfileAssignmentName}")), ("azure.resource_provider.namespace", .Str("Microsoft.Automanage")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.machine_name", .Str(req.machine_name.clone())), ("azure.configuration_profile_assignment_name", .Str(req.configuration_profile_assignment_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("machineName", distilled.to_value(req.machine_name)), ("configurationProfileAssignmentName", distilled.to_value(req.configuration_profile_assignment_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<ConfigurationProfileHCRPAssignmentsCreateOrUpdateResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -113,6 +116,7 @@ pub fn configuration_profiles_create_or_update(req: ConfigurationProfilesCreateO
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Automanage.ConfigurationProfilesCreateOrUpdate", method: "Automanage/ConfigurationProfilesCreateOrUpdate", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Automanage/configurationProfiles/{configurationProfileName}")), ("azure.resource_provider.namespace", .Str("Microsoft.Automanage")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.configuration_profile_name", .Str(req.configuration_profile_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("configurationProfileName", distilled.to_value(req.configuration_profile_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<ConfigurationProfilesCreateOrUpdateResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -143,6 +147,7 @@ pub fn configuration_profiles_versions_create_or_update(req: ConfigurationProfil
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Automanage.ConfigurationProfilesVersionsCreateOrUpdate", method: "Automanage/ConfigurationProfilesVersionsCreateOrUpdate", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Automanage/configurationProfiles/{configurationProfileName}/versions/{versionName}")), ("azure.resource_provider.namespace", .Str("Microsoft.Automanage")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.configuration_profile_name", .Str(req.configuration_profile_name.clone())), ("azure.version_name", .Str(req.version_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("configurationProfileName", distilled.to_value(req.configuration_profile_name)), ("versionName", distilled.to_value(req.version_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<ConfigurationProfilesVersionsCreateOrUpdateResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -163,6 +168,7 @@ pub fn delete_configuration_profile(req: DeleteConfigurationProfileRequest) -> (
     distilled.push_query(mut target, "api-version", "2022-05-04")
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Automanage.DeleteConfigurationProfile", method: "Automanage/DeleteConfigurationProfile", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Automanage/configurationProfiles/{configurationProfileName}")), ("azure.resource_provider.namespace", .Str("Microsoft.Automanage")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.configuration_profile_name", .Str(req.configuration_profile_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("configurationProfileName", distilled.to_value(req.configuration_profile_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -185,6 +191,7 @@ pub fn delete_configuration_profile_assignment(req: DeleteConfigurationProfileAs
     distilled.push_query(mut target, "api-version", "2022-05-04")
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Automanage.DeleteConfigurationProfileAssignment", method: "Automanage/DeleteConfigurationProfileAssignment", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Compute/virtualMachines/{vmName}/providers/Microsoft.Automanage/configurationProfileAssignments/{configurationProfileAssignmentName}")), ("azure.resource_provider.namespace", .Str("Microsoft.Automanage")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.vm_name", .Str(req.vm_name.clone())), ("azure.configuration_profile_assignment_name", .Str(req.configuration_profile_assignment_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("vmName", distilled.to_value(req.vm_name)), ("configurationProfileAssignmentName", distilled.to_value(req.configuration_profile_assignment_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -207,6 +214,7 @@ pub fn delete_configuration_profile_hci_assignment(req: DeleteConfigurationProfi
     distilled.push_query(mut target, "api-version", "2022-05-04")
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Automanage.DeleteConfigurationProfileHCIAssignment", method: "Automanage/DeleteConfigurationProfileHCIAssignment", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.AzureStackHci/clusters/{clusterName}/providers/Microsoft.Automanage/configurationProfileAssignments/{configurationProfileAssignmentName}")), ("azure.resource_provider.namespace", .Str("Microsoft.Automanage")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.cluster_name", .Str(req.cluster_name.clone())), ("azure.configuration_profile_assignment_name", .Str(req.configuration_profile_assignment_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("clusterName", distilled.to_value(req.cluster_name)), ("configurationProfileAssignmentName", distilled.to_value(req.configuration_profile_assignment_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -229,6 +237,7 @@ pub fn delete_configuration_profile_hcrp_assignment(req: DeleteConfigurationProf
     distilled.push_query(mut target, "api-version", "2022-05-04")
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Automanage.DeleteConfigurationProfileHCRPAssignment", method: "Automanage/DeleteConfigurationProfileHCRPAssignment", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.HybridCompute/machines/{machineName}/providers/Microsoft.Automanage/configurationProfileAssignments/{configurationProfileAssignmentName}")), ("azure.resource_provider.namespace", .Str("Microsoft.Automanage")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.machine_name", .Str(req.machine_name.clone())), ("azure.configuration_profile_assignment_name", .Str(req.configuration_profile_assignment_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("machineName", distilled.to_value(req.machine_name)), ("configurationProfileAssignmentName", distilled.to_value(req.configuration_profile_assignment_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -251,6 +260,7 @@ pub fn delete_configuration_profiles_version(req: DeleteConfigurationProfilesVer
     distilled.push_query(mut target, "api-version", "2022-05-04")
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Automanage.DeleteConfigurationProfilesVersion", method: "Automanage/DeleteConfigurationProfilesVersion", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Automanage/configurationProfiles/{configurationProfileName}/versions/{versionName}")), ("azure.resource_provider.namespace", .Str("Microsoft.Automanage")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.configuration_profile_name", .Str(req.configuration_profile_name.clone())), ("azure.version_name", .Str(req.version_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("configurationProfileName", distilled.to_value(req.configuration_profile_name)), ("versionName", distilled.to_value(req.version_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -267,6 +277,7 @@ pub fn get_best_practice(req: GetBestPracticeRequest) -> BestPractice
     distilled.push_query(mut target, "api-version", "2022-05-04")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Automanage.GetBestPractice", method: "Automanage/GetBestPractice", system: "azure-api", attributes: [("url.template", .Str("/providers/Microsoft.Automanage/bestPractices/{bestPracticeName}")), ("azure.resource_provider.namespace", .Str("Microsoft.Automanage")), ("azure.best_practice_name", .Str(req.best_practice_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("bestPracticeName", distilled.to_value(req.best_practice_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<BestPractice>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -285,6 +296,7 @@ pub fn get_best_practices_version(req: GetBestPracticesVersionRequest) -> BestPr
     distilled.push_query(mut target, "api-version", "2022-05-04")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Automanage.GetBestPracticesVersion", method: "Automanage/GetBestPracticesVersion", system: "azure-api", attributes: [("url.template", .Str("/providers/Microsoft.Automanage/bestPractices/{bestPracticeName}/versions/{versionName}")), ("azure.resource_provider.namespace", .Str("Microsoft.Automanage")), ("azure.best_practice_name", .Str(req.best_practice_name.clone())), ("azure.version_name", .Str(req.version_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("bestPracticeName", distilled.to_value(req.best_practice_name)), ("versionName", distilled.to_value(req.version_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<BestPractice>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -305,6 +317,7 @@ pub fn get_configuration_profile(req: GetConfigurationProfileRequest) -> GetConf
     distilled.push_query(mut target, "api-version", "2022-05-04")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Automanage.GetConfigurationProfile", method: "Automanage/GetConfigurationProfile", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Automanage/configurationProfiles/{configurationProfileName}")), ("azure.resource_provider.namespace", .Str("Microsoft.Automanage")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.configuration_profile_name", .Str(req.configuration_profile_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("configurationProfileName", distilled.to_value(req.configuration_profile_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<GetConfigurationProfileResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -327,6 +340,7 @@ pub fn get_configuration_profile_assignment(req: GetConfigurationProfileAssignme
     distilled.push_query(mut target, "api-version", "2022-05-04")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Automanage.GetConfigurationProfileAssignment", method: "Automanage/GetConfigurationProfileAssignment", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Compute/virtualMachines/{vmName}/providers/Microsoft.Automanage/configurationProfileAssignments/{configurationProfileAssignmentName}")), ("azure.resource_provider.namespace", .Str("Microsoft.Automanage")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.vm_name", .Str(req.vm_name.clone())), ("azure.configuration_profile_assignment_name", .Str(req.configuration_profile_assignment_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("vmName", distilled.to_value(req.vm_name)), ("configurationProfileAssignmentName", distilled.to_value(req.configuration_profile_assignment_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<GetConfigurationProfileAssignmentResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -349,6 +363,7 @@ pub fn get_configuration_profile_hci_assignment(req: GetConfigurationProfileHCIA
     distilled.push_query(mut target, "api-version", "2022-05-04")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Automanage.GetConfigurationProfileHCIAssignment", method: "Automanage/GetConfigurationProfileHCIAssignment", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.AzureStackHci/clusters/{clusterName}/providers/Microsoft.Automanage/configurationProfileAssignments/{configurationProfileAssignmentName}")), ("azure.resource_provider.namespace", .Str("Microsoft.Automanage")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.cluster_name", .Str(req.cluster_name.clone())), ("azure.configuration_profile_assignment_name", .Str(req.configuration_profile_assignment_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("clusterName", distilled.to_value(req.cluster_name)), ("configurationProfileAssignmentName", distilled.to_value(req.configuration_profile_assignment_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<GetConfigurationProfileHCIAssignmentResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -371,6 +386,7 @@ pub fn get_configuration_profile_hcrp_assignment(req: GetConfigurationProfileHCR
     distilled.push_query(mut target, "api-version", "2022-05-04")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Automanage.GetConfigurationProfileHCRPAssignment", method: "Automanage/GetConfigurationProfileHCRPAssignment", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.HybridCompute/machines/{machineName}/providers/Microsoft.Automanage/configurationProfileAssignments/{configurationProfileAssignmentName}")), ("azure.resource_provider.namespace", .Str("Microsoft.Automanage")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.machine_name", .Str(req.machine_name.clone())), ("azure.configuration_profile_assignment_name", .Str(req.configuration_profile_assignment_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("machineName", distilled.to_value(req.machine_name)), ("configurationProfileAssignmentName", distilled.to_value(req.configuration_profile_assignment_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<GetConfigurationProfileHCRPAssignmentResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -393,6 +409,7 @@ pub fn get_configuration_profiles_version(req: GetConfigurationProfilesVersionRe
     distilled.push_query(mut target, "api-version", "2022-05-04")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Automanage.GetConfigurationProfilesVersion", method: "Automanage/GetConfigurationProfilesVersion", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Automanage/configurationProfiles/{configurationProfileName}/versions/{versionName}")), ("azure.resource_provider.namespace", .Str("Microsoft.Automanage")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.configuration_profile_name", .Str(req.configuration_profile_name.clone())), ("azure.version_name", .Str(req.version_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("configurationProfileName", distilled.to_value(req.configuration_profile_name)), ("versionName", distilled.to_value(req.version_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<GetConfigurationProfilesVersionResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -417,6 +434,7 @@ pub fn get_hci_report(req: GetHCIReportRequest) -> GetHCIReportResponse
     distilled.push_query(mut target, "api-version", "2022-05-04")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Automanage.GetHCIReport", method: "Automanage/GetHCIReport", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.AzureStackHci/clusters/{clusterName}/providers/Microsoft.Automanage/configurationProfileAssignments/{configurationProfileAssignmentName}/reports/{reportName}")), ("azure.resource_provider.namespace", .Str("Microsoft.Automanage")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.cluster_name", .Str(req.cluster_name.clone())), ("azure.configuration_profile_assignment_name", .Str(req.configuration_profile_assignment_name.clone())), ("azure.report_name", .Str(req.report_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("clusterName", distilled.to_value(req.cluster_name)), ("configurationProfileAssignmentName", distilled.to_value(req.configuration_profile_assignment_name)), ("reportName", distilled.to_value(req.report_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<GetHCIReportResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -441,6 +459,7 @@ pub fn get_hcrp_report(req: GetHCRPReportRequest) -> GetHCRPReportResponse
     distilled.push_query(mut target, "api-version", "2022-05-04")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Automanage.GetHCRPReport", method: "Automanage/GetHCRPReport", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.HybridCompute/machines/{machineName}/providers/Microsoft.Automanage/configurationProfileAssignments/{configurationProfileAssignmentName}/reports/{reportName}")), ("azure.resource_provider.namespace", .Str("Microsoft.Automanage")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.machine_name", .Str(req.machine_name.clone())), ("azure.configuration_profile_assignment_name", .Str(req.configuration_profile_assignment_name.clone())), ("azure.report_name", .Str(req.report_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("machineName", distilled.to_value(req.machine_name)), ("configurationProfileAssignmentName", distilled.to_value(req.configuration_profile_assignment_name)), ("reportName", distilled.to_value(req.report_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<GetHCRPReportResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -465,6 +484,7 @@ pub fn get_report(req: GetReportRequest) -> GetReportResponse
     distilled.push_query(mut target, "api-version", "2022-05-04")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Automanage.GetReport", method: "Automanage/GetReport", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Compute/virtualMachines/{vmName}/providers/Microsoft.Automanage/configurationProfileAssignments/{configurationProfileAssignmentName}/reports/{reportName}")), ("azure.resource_provider.namespace", .Str("Microsoft.Automanage")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.vm_name", .Str(req.vm_name.clone())), ("azure.configuration_profile_assignment_name", .Str(req.configuration_profile_assignment_name.clone())), ("azure.report_name", .Str(req.report_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("vmName", distilled.to_value(req.vm_name)), ("configurationProfileAssignmentName", distilled.to_value(req.configuration_profile_assignment_name)), ("reportName", distilled.to_value(req.report_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<GetReportResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -483,6 +503,7 @@ pub fn get_service_principal(req: GetServicePrincipalRequest) -> GetServicePrinc
     distilled.push_query(mut target, "api-version", "2022-05-04")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Automanage.GetServicePrincipal", method: "Automanage/GetServicePrincipal", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/providers/Microsoft.Automanage/servicePrincipals/default")), ("azure.resource_provider.namespace", .Str("Microsoft.Automanage")), ("azure.subscription_id", .Str(req.subscription_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<GetServicePrincipalResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -498,6 +519,7 @@ pub fn list_best_practice_by_tenant(req: ListBestPracticeByTenantRequest) -> Bes
     distilled.push_query(mut target, "api-version", "2022-05-04")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Automanage.ListBestPracticeByTenant", method: "Automanage/ListBestPracticeByTenant", system: "azure-api", attributes: [("url.template", .Str("/providers/Microsoft.Automanage/bestPractices")), ("azure.resource_provider.namespace", .Str("Microsoft.Automanage"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<BestPracticeList>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -515,6 +537,7 @@ pub fn list_best_practices_version_by_tenant(req: ListBestPracticesVersionByTena
     distilled.push_query(mut target, "api-version", "2022-05-04")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Automanage.ListBestPracticesVersionByTenant", method: "Automanage/ListBestPracticesVersionByTenant", system: "azure-api", attributes: [("url.template", .Str("/providers/Microsoft.Automanage/bestPractices/{bestPracticeName}/versions")), ("azure.resource_provider.namespace", .Str("Microsoft.Automanage")), ("azure.best_practice_name", .Str(req.best_practice_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("bestPracticeName", distilled.to_value(req.best_practice_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<BestPracticeList>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -536,6 +559,7 @@ pub fn list_configuration_profile_assignment_by_cluster_name(req: ListConfigurat
     distilled.push_query(mut target, "api-version", "2022-05-04")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Automanage.ListConfigurationProfileAssignmentByClusterName", method: "Automanage/ListConfigurationProfileAssignmentByClusterName", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.AzureStackHci/clusters/{clusterName}/providers/Microsoft.Automanage/configurationProfileAssignments")), ("azure.resource_provider.namespace", .Str("Microsoft.Automanage")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.cluster_name", .Str(req.cluster_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("clusterName", distilled.to_value(req.cluster_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<ConfigurationProfileAssignmentList>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -557,6 +581,7 @@ pub fn list_configuration_profile_assignment_by_machine_name(req: ListConfigurat
     distilled.push_query(mut target, "api-version", "2022-05-04")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Automanage.ListConfigurationProfileAssignmentByMachineName", method: "Automanage/ListConfigurationProfileAssignmentByMachineName", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.HybridCompute/machines/{machineName}/providers/Microsoft.Automanage/configurationProfileAssignments")), ("azure.resource_provider.namespace", .Str("Microsoft.Automanage")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.machine_name", .Str(req.machine_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("machineName", distilled.to_value(req.machine_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<ConfigurationProfileAssignmentList>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -574,6 +599,7 @@ pub fn list_configuration_profile_assignment_by_subscription(req: ListConfigurat
     distilled.push_query(mut target, "api-version", "2022-05-04")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Automanage.ListConfigurationProfileAssignmentBySubscription", method: "Automanage/ListConfigurationProfileAssignmentBySubscription", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/providers/Microsoft.Automanage/configurationProfileAssignments")), ("azure.resource_provider.namespace", .Str("Microsoft.Automanage")), ("azure.subscription_id", .Str(req.subscription_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<ConfigurationProfileAssignmentList>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -595,6 +621,7 @@ pub fn list_configuration_profile_assignment_by_virtual_machines(req: ListConfig
     distilled.push_query(mut target, "api-version", "2022-05-04")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Automanage.ListConfigurationProfileAssignmentByVirtualMachines", method: "Automanage/ListConfigurationProfileAssignmentByVirtualMachines", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Compute/virtualMachines/{vmName}/providers/Microsoft.Automanage/configurationProfileAssignments")), ("azure.resource_provider.namespace", .Str("Microsoft.Automanage")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.vm_name", .Str(req.vm_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("vmName", distilled.to_value(req.vm_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<ConfigurationProfileAssignmentList>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -614,6 +641,7 @@ pub fn list_configuration_profile_assignments(req: ListConfigurationProfileAssig
     distilled.push_query(mut target, "api-version", "2022-05-04")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Automanage.ListConfigurationProfileAssignments", method: "Automanage/ListConfigurationProfileAssignments", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Automanage/configurationProfileAssignments")), ("azure.resource_provider.namespace", .Str("Microsoft.Automanage")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<ConfigurationProfileAssignmentList>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -633,6 +661,7 @@ pub fn list_configuration_profile_by_resource_group(req: ListConfigurationProfil
     distilled.push_query(mut target, "api-version", "2022-05-04")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Automanage.ListConfigurationProfileByResourceGroup", method: "Automanage/ListConfigurationProfileByResourceGroup", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Automanage/configurationProfiles")), ("azure.resource_provider.namespace", .Str("Microsoft.Automanage")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<ConfigurationProfileList>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -650,6 +679,7 @@ pub fn list_configuration_profile_by_subscription(req: ListConfigurationProfileB
     distilled.push_query(mut target, "api-version", "2022-05-04")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Automanage.ListConfigurationProfileBySubscription", method: "Automanage/ListConfigurationProfileBySubscription", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/providers/Microsoft.Automanage/configurationProfiles")), ("azure.resource_provider.namespace", .Str("Microsoft.Automanage")), ("azure.subscription_id", .Str(req.subscription_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<ConfigurationProfileList>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -671,6 +701,7 @@ pub fn list_configuration_profiles_version_child_resources(req: ListConfiguratio
     distilled.push_query(mut target, "api-version", "2022-05-04")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Automanage.ListConfigurationProfilesVersionChildResources", method: "Automanage/ListConfigurationProfilesVersionChildResources", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Automanage/configurationProfiles/{configurationProfileName}/versions")), ("azure.resource_provider.namespace", .Str("Microsoft.Automanage")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.configuration_profile_name", .Str(req.configuration_profile_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("configurationProfileName", distilled.to_value(req.configuration_profile_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<ConfigurationProfileList>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -694,6 +725,7 @@ pub fn list_hci_report_by_configuration_profile_assignments(req: ListHCIReportBy
     distilled.push_query(mut target, "api-version", "2022-05-04")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Automanage.ListHCIReportByConfigurationProfileAssignments", method: "Automanage/ListHCIReportByConfigurationProfileAssignments", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.AzureStackHci/clusters/{clusterName}/providers/Microsoft.Automanage/configurationProfileAssignments/{configurationProfileAssignmentName}/reports")), ("azure.resource_provider.namespace", .Str("Microsoft.Automanage")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.cluster_name", .Str(req.cluster_name.clone())), ("azure.configuration_profile_assignment_name", .Str(req.configuration_profile_assignment_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("clusterName", distilled.to_value(req.cluster_name)), ("configurationProfileAssignmentName", distilled.to_value(req.configuration_profile_assignment_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<ReportList>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -717,6 +749,7 @@ pub fn list_hcrp_report_by_configuration_profile_assignments(req: ListHCRPReport
     distilled.push_query(mut target, "api-version", "2022-05-04")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Automanage.ListHCRPReportByConfigurationProfileAssignments", method: "Automanage/ListHCRPReportByConfigurationProfileAssignments", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.HybridCompute/machines/{machineName}/providers/Microsoft.Automanage/configurationProfileAssignments/{configurationProfileAssignmentName}/reports")), ("azure.resource_provider.namespace", .Str("Microsoft.Automanage")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.machine_name", .Str(req.machine_name.clone())), ("azure.configuration_profile_assignment_name", .Str(req.configuration_profile_assignment_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("machineName", distilled.to_value(req.machine_name)), ("configurationProfileAssignmentName", distilled.to_value(req.configuration_profile_assignment_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<ReportList>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -732,6 +765,7 @@ pub fn list_operations(req: ListOperationsRequest) -> ListOperationsResponse
     distilled.push_query(mut target, "api-version", "2022-05-04")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Automanage.ListOperations", method: "Automanage/ListOperations", system: "azure-api", attributes: [("url.template", .Str("/providers/Microsoft.Automanage/operations")), ("azure.resource_provider.namespace", .Str("Microsoft.Automanage"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<ListOperationsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -755,6 +789,7 @@ pub fn list_report_by_configuration_profile_assignments(req: ListReportByConfigu
     distilled.push_query(mut target, "api-version", "2022-05-04")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Automanage.ListReportByConfigurationProfileAssignments", method: "Automanage/ListReportByConfigurationProfileAssignments", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Compute/virtualMachines/{vmName}/providers/Microsoft.Automanage/configurationProfileAssignments/{configurationProfileAssignmentName}/reports")), ("azure.resource_provider.namespace", .Str("Microsoft.Automanage")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.vm_name", .Str(req.vm_name.clone())), ("azure.configuration_profile_assignment_name", .Str(req.configuration_profile_assignment_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("vmName", distilled.to_value(req.vm_name)), ("configurationProfileAssignmentName", distilled.to_value(req.configuration_profile_assignment_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<ReportList>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -773,6 +808,7 @@ pub fn list_service_principal_by_subscription(req: ListServicePrincipalBySubscri
     distilled.push_query(mut target, "api-version", "2022-05-04")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Automanage.ListServicePrincipalBySubscription", method: "Automanage/ListServicePrincipalBySubscription", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/providers/Microsoft.Automanage/servicePrincipals")), ("azure.resource_provider.namespace", .Str("Microsoft.Automanage")), ("azure.subscription_id", .Str(req.subscription_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<ServicePrincipalListResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -800,6 +836,7 @@ pub fn update_configuration_profile(req: UpdateConfigurationProfileRequest) -> U
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Automanage.UpdateConfigurationProfile", method: "Automanage/UpdateConfigurationProfile", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Automanage/configurationProfiles/{configurationProfileName}")), ("azure.resource_provider.namespace", .Str("Microsoft.Automanage")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.configuration_profile_name", .Str(req.configuration_profile_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("configurationProfileName", distilled.to_value(req.configuration_profile_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<UpdateConfigurationProfileResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)

@@ -40,6 +40,7 @@ pub fn akri_connector_create_or_update(req: AkriConnectorCreateOrUpdateRequest) 
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Iotoperations.AkriConnectorCreateOrUpdate", method: "Iotoperations/AkriConnectorCreateOrUpdate", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.IoTOperations/instances/{instanceName}/akriConnectorTemplates/{akriConnectorTemplateName}/connectors/{connectorName}")), ("azure.resource_provider.namespace", .Str("Microsoft.IoTOperations")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.instance_name", .Str(req.instance_name.clone())), ("azure.akri_connector_template_name", .Str(req.akri_connector_template_name.clone())), ("azure.connector_name", .Str(req.connector_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("instanceName", distilled.to_value(req.instance_name)), ("akriConnectorTemplateName", distilled.to_value(req.akri_connector_template_name)), ("connectorName", distilled.to_value(req.connector_name))], [], [], [("Azure-AsyncOperation", "azure-asyncoperation"), ("Retry-After", "retry-after")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => akri_connector_create_or_update_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -77,6 +78,7 @@ pub fn akri_connector_template_create_or_update(req: AkriConnectorTemplateCreate
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Iotoperations.AkriConnectorTemplateCreateOrUpdate", method: "Iotoperations/AkriConnectorTemplateCreateOrUpdate", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.IoTOperations/instances/{instanceName}/akriConnectorTemplates/{akriConnectorTemplateName}")), ("azure.resource_provider.namespace", .Str("Microsoft.IoTOperations")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.instance_name", .Str(req.instance_name.clone())), ("azure.akri_connector_template_name", .Str(req.akri_connector_template_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("instanceName", distilled.to_value(req.instance_name)), ("akriConnectorTemplateName", distilled.to_value(req.akri_connector_template_name))], ["secretKey"], ["secretKey"], [("Azure-AsyncOperation", "azure-asyncoperation"), ("Retry-After", "retry-after")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => akri_connector_template_create_or_update_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -114,6 +116,7 @@ pub fn akri_service_create_or_update(req: AkriServiceCreateOrUpdateRequest) -> A
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Iotoperations.AkriServiceCreateOrUpdate", method: "Iotoperations/AkriServiceCreateOrUpdate", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.IoTOperations/instances/{instanceName}/akriServices/{akriServiceName}")), ("azure.resource_provider.namespace", .Str("Microsoft.IoTOperations")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.instance_name", .Str(req.instance_name.clone())), ("azure.akri_service_name", .Str(req.akri_service_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("instanceName", distilled.to_value(req.instance_name)), ("akriServiceName", distilled.to_value(req.akri_service_name))], [], [], [("Azure-AsyncOperation", "azure-asyncoperation"), ("Retry-After", "retry-after")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => akri_service_create_or_update_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -153,6 +156,7 @@ pub fn broker_authentication_create_or_update(req: BrokerAuthenticationCreateOrU
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Iotoperations.BrokerAuthenticationCreateOrUpdate", method: "Iotoperations/BrokerAuthenticationCreateOrUpdate", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.IoTOperations/instances/{instanceName}/brokers/{brokerName}/authentications/{authenticationName}")), ("azure.resource_provider.namespace", .Str("Microsoft.IoTOperations")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.instance_name", .Str(req.instance_name.clone())), ("azure.broker_name", .Str(req.broker_name.clone())), ("azure.authentication_name", .Str(req.authentication_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("instanceName", distilled.to_value(req.instance_name)), ("brokerName", distilled.to_value(req.broker_name)), ("authenticationName", distilled.to_value(req.authentication_name))], [], [], [("Azure-AsyncOperation", "azure-asyncoperation"), ("Retry-After", "retry-after")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => broker_authentication_create_or_update_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -192,6 +196,7 @@ pub fn broker_authorization_create_or_update(req: BrokerAuthorizationCreateOrUpd
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Iotoperations.BrokerAuthorizationCreateOrUpdate", method: "Iotoperations/BrokerAuthorizationCreateOrUpdate", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.IoTOperations/instances/{instanceName}/brokers/{brokerName}/authorizations/{authorizationName}")), ("azure.resource_provider.namespace", .Str("Microsoft.IoTOperations")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.instance_name", .Str(req.instance_name.clone())), ("azure.broker_name", .Str(req.broker_name.clone())), ("azure.authorization_name", .Str(req.authorization_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("instanceName", distilled.to_value(req.instance_name)), ("brokerName", distilled.to_value(req.broker_name)), ("authorizationName", distilled.to_value(req.authorization_name))], [], [], [("Azure-AsyncOperation", "azure-asyncoperation"), ("Retry-After", "retry-after")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => broker_authorization_create_or_update_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -229,6 +234,7 @@ pub fn broker_create_or_update(req: BrokerCreateOrUpdateRequest) -> BrokerCreate
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Iotoperations.BrokerCreateOrUpdate", method: "Iotoperations/BrokerCreateOrUpdate", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.IoTOperations/instances/{instanceName}/brokers/{brokerName}")), ("azure.resource_provider.namespace", .Str("Microsoft.IoTOperations")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.instance_name", .Str(req.instance_name.clone())), ("azure.broker_name", .Str(req.broker_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("instanceName", distilled.to_value(req.instance_name)), ("brokerName", distilled.to_value(req.broker_name))], [], [], [("Azure-AsyncOperation", "azure-asyncoperation"), ("Retry-After", "retry-after")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => broker_create_or_update_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -268,6 +274,7 @@ pub fn broker_listener_create_or_update(req: BrokerListenerCreateOrUpdateRequest
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Iotoperations.BrokerListenerCreateOrUpdate", method: "Iotoperations/BrokerListenerCreateOrUpdate", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.IoTOperations/instances/{instanceName}/brokers/{brokerName}/listeners/{listenerName}")), ("azure.resource_provider.namespace", .Str("Microsoft.IoTOperations")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.instance_name", .Str(req.instance_name.clone())), ("azure.broker_name", .Str(req.broker_name.clone())), ("azure.listener_name", .Str(req.listener_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("instanceName", distilled.to_value(req.instance_name)), ("brokerName", distilled.to_value(req.broker_name)), ("listenerName", distilled.to_value(req.listener_name))], [], [], [("Azure-AsyncOperation", "azure-asyncoperation"), ("Retry-After", "retry-after")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => broker_listener_create_or_update_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -307,6 +314,7 @@ pub fn dataflow_create_or_update(req: DataflowCreateOrUpdateRequest) -> Dataflow
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Iotoperations.DataflowCreateOrUpdate", method: "Iotoperations/DataflowCreateOrUpdate", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.IoTOperations/instances/{instanceName}/dataflowProfiles/{dataflowProfileName}/dataflows/{dataflowName}")), ("azure.resource_provider.namespace", .Str("Microsoft.IoTOperations")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.instance_name", .Str(req.instance_name.clone())), ("azure.dataflow_profile_name", .Str(req.dataflow_profile_name.clone())), ("azure.dataflow_name", .Str(req.dataflow_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("instanceName", distilled.to_value(req.instance_name)), ("dataflowProfileName", distilled.to_value(req.dataflow_profile_name)), ("dataflowName", distilled.to_value(req.dataflow_name))], [], [], [("Azure-AsyncOperation", "azure-asyncoperation"), ("Retry-After", "retry-after")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => dataflow_create_or_update_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -344,6 +352,7 @@ pub fn dataflow_endpoint_create_or_update(req: DataflowEndpointCreateOrUpdateReq
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Iotoperations.DataflowEndpointCreateOrUpdate", method: "Iotoperations/DataflowEndpointCreateOrUpdate", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.IoTOperations/instances/{instanceName}/dataflowEndpoints/{dataflowEndpointName}")), ("azure.resource_provider.namespace", .Str("Microsoft.IoTOperations")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.instance_name", .Str(req.instance_name.clone())), ("azure.dataflow_endpoint_name", .Str(req.dataflow_endpoint_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("instanceName", distilled.to_value(req.instance_name)), ("dataflowEndpointName", distilled.to_value(req.dataflow_endpoint_name))], [], [], [("Azure-AsyncOperation", "azure-asyncoperation"), ("Retry-After", "retry-after")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => dataflow_endpoint_create_or_update_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -383,6 +392,7 @@ pub fn dataflow_graph_create_or_update(req: DataflowGraphCreateOrUpdateRequest) 
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Iotoperations.DataflowGraphCreateOrUpdate", method: "Iotoperations/DataflowGraphCreateOrUpdate", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.IoTOperations/instances/{instanceName}/dataflowProfiles/{dataflowProfileName}/dataflowGraphs/{dataflowGraphName}")), ("azure.resource_provider.namespace", .Str("Microsoft.IoTOperations")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.instance_name", .Str(req.instance_name.clone())), ("azure.dataflow_profile_name", .Str(req.dataflow_profile_name.clone())), ("azure.dataflow_graph_name", .Str(req.dataflow_graph_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("instanceName", distilled.to_value(req.instance_name)), ("dataflowProfileName", distilled.to_value(req.dataflow_profile_name)), ("dataflowGraphName", distilled.to_value(req.dataflow_graph_name))], [], [], [("Azure-AsyncOperation", "azure-asyncoperation"), ("Retry-After", "retry-after")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => dataflow_graph_create_or_update_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -420,6 +430,7 @@ pub fn dataflow_profile_create_or_update(req: DataflowProfileCreateOrUpdateReque
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Iotoperations.DataflowProfileCreateOrUpdate", method: "Iotoperations/DataflowProfileCreateOrUpdate", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.IoTOperations/instances/{instanceName}/dataflowProfiles/{dataflowProfileName}")), ("azure.resource_provider.namespace", .Str("Microsoft.IoTOperations")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.instance_name", .Str(req.instance_name.clone())), ("azure.dataflow_profile_name", .Str(req.dataflow_profile_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("instanceName", distilled.to_value(req.instance_name)), ("dataflowProfileName", distilled.to_value(req.dataflow_profile_name))], [], [], [("Azure-AsyncOperation", "azure-asyncoperation"), ("Retry-After", "retry-after")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => dataflow_profile_create_or_update_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -451,6 +462,7 @@ pub fn delete_akri_connector(req: DeleteAkriConnectorRequest) -> DeleteAkriConne
     distilled.push_query(mut target, "api-version", "2026-10-01")
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Iotoperations.DeleteAkriConnector", method: "Iotoperations/DeleteAkriConnector", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.IoTOperations/instances/{instanceName}/akriConnectorTemplates/{akriConnectorTemplateName}/connectors/{connectorName}")), ("azure.resource_provider.namespace", .Str("Microsoft.IoTOperations")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.instance_name", .Str(req.instance_name.clone())), ("azure.akri_connector_template_name", .Str(req.akri_connector_template_name.clone())), ("azure.connector_name", .Str(req.connector_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("instanceName", distilled.to_value(req.instance_name)), ("akriConnectorTemplateName", distilled.to_value(req.akri_connector_template_name)), ("connectorName", distilled.to_value(req.connector_name))], [], [], [("Location", "location"), ("Retry-After", "retry-after")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => delete_akri_connector_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -480,6 +492,7 @@ pub fn delete_akri_connector_template(req: DeleteAkriConnectorTemplateRequest) -
     distilled.push_query(mut target, "api-version", "2026-10-01")
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Iotoperations.DeleteAkriConnectorTemplate", method: "Iotoperations/DeleteAkriConnectorTemplate", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.IoTOperations/instances/{instanceName}/akriConnectorTemplates/{akriConnectorTemplateName}")), ("azure.resource_provider.namespace", .Str("Microsoft.IoTOperations")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.instance_name", .Str(req.instance_name.clone())), ("azure.akri_connector_template_name", .Str(req.akri_connector_template_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("instanceName", distilled.to_value(req.instance_name)), ("akriConnectorTemplateName", distilled.to_value(req.akri_connector_template_name))], [], [], [("Location", "location"), ("Retry-After", "retry-after")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => delete_akri_connector_template_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -509,6 +522,7 @@ pub fn delete_akri_service(req: DeleteAkriServiceRequest) -> DeleteAkriServiceRe
     distilled.push_query(mut target, "api-version", "2026-10-01")
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Iotoperations.DeleteAkriService", method: "Iotoperations/DeleteAkriService", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.IoTOperations/instances/{instanceName}/akriServices/{akriServiceName}")), ("azure.resource_provider.namespace", .Str("Microsoft.IoTOperations")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.instance_name", .Str(req.instance_name.clone())), ("azure.akri_service_name", .Str(req.akri_service_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("instanceName", distilled.to_value(req.instance_name)), ("akriServiceName", distilled.to_value(req.akri_service_name))], [], [], [("Location", "location"), ("Retry-After", "retry-after")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => delete_akri_service_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -538,6 +552,7 @@ pub fn delete_broker(req: DeleteBrokerRequest) -> DeleteBrokerResponse
     distilled.push_query(mut target, "api-version", "2026-10-01")
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Iotoperations.DeleteBroker", method: "Iotoperations/DeleteBroker", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.IoTOperations/instances/{instanceName}/brokers/{brokerName}")), ("azure.resource_provider.namespace", .Str("Microsoft.IoTOperations")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.instance_name", .Str(req.instance_name.clone())), ("azure.broker_name", .Str(req.broker_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("instanceName", distilled.to_value(req.instance_name)), ("brokerName", distilled.to_value(req.broker_name))], [], [], [("Location", "location"), ("Retry-After", "retry-after")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => delete_broker_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -569,6 +584,7 @@ pub fn delete_broker_authentication(req: DeleteBrokerAuthenticationRequest) -> D
     distilled.push_query(mut target, "api-version", "2026-10-01")
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Iotoperations.DeleteBrokerAuthentication", method: "Iotoperations/DeleteBrokerAuthentication", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.IoTOperations/instances/{instanceName}/brokers/{brokerName}/authentications/{authenticationName}")), ("azure.resource_provider.namespace", .Str("Microsoft.IoTOperations")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.instance_name", .Str(req.instance_name.clone())), ("azure.broker_name", .Str(req.broker_name.clone())), ("azure.authentication_name", .Str(req.authentication_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("instanceName", distilled.to_value(req.instance_name)), ("brokerName", distilled.to_value(req.broker_name)), ("authenticationName", distilled.to_value(req.authentication_name))], [], [], [("Location", "location"), ("Retry-After", "retry-after")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => delete_broker_authentication_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -600,6 +616,7 @@ pub fn delete_broker_authorization(req: DeleteBrokerAuthorizationRequest) -> Del
     distilled.push_query(mut target, "api-version", "2026-10-01")
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Iotoperations.DeleteBrokerAuthorization", method: "Iotoperations/DeleteBrokerAuthorization", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.IoTOperations/instances/{instanceName}/brokers/{brokerName}/authorizations/{authorizationName}")), ("azure.resource_provider.namespace", .Str("Microsoft.IoTOperations")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.instance_name", .Str(req.instance_name.clone())), ("azure.broker_name", .Str(req.broker_name.clone())), ("azure.authorization_name", .Str(req.authorization_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("instanceName", distilled.to_value(req.instance_name)), ("brokerName", distilled.to_value(req.broker_name)), ("authorizationName", distilled.to_value(req.authorization_name))], [], [], [("Location", "location"), ("Retry-After", "retry-after")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => delete_broker_authorization_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -631,6 +648,7 @@ pub fn delete_broker_listener(req: DeleteBrokerListenerRequest) -> DeleteBrokerL
     distilled.push_query(mut target, "api-version", "2026-10-01")
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Iotoperations.DeleteBrokerListener", method: "Iotoperations/DeleteBrokerListener", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.IoTOperations/instances/{instanceName}/brokers/{brokerName}/listeners/{listenerName}")), ("azure.resource_provider.namespace", .Str("Microsoft.IoTOperations")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.instance_name", .Str(req.instance_name.clone())), ("azure.broker_name", .Str(req.broker_name.clone())), ("azure.listener_name", .Str(req.listener_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("instanceName", distilled.to_value(req.instance_name)), ("brokerName", distilled.to_value(req.broker_name)), ("listenerName", distilled.to_value(req.listener_name))], [], [], [("Location", "location"), ("Retry-After", "retry-after")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => delete_broker_listener_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -662,6 +680,7 @@ pub fn delete_dataflow(req: DeleteDataflowRequest) -> DeleteDataflowResponse
     distilled.push_query(mut target, "api-version", "2026-10-01")
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Iotoperations.DeleteDataflow", method: "Iotoperations/DeleteDataflow", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.IoTOperations/instances/{instanceName}/dataflowProfiles/{dataflowProfileName}/dataflows/{dataflowName}")), ("azure.resource_provider.namespace", .Str("Microsoft.IoTOperations")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.instance_name", .Str(req.instance_name.clone())), ("azure.dataflow_profile_name", .Str(req.dataflow_profile_name.clone())), ("azure.dataflow_name", .Str(req.dataflow_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("instanceName", distilled.to_value(req.instance_name)), ("dataflowProfileName", distilled.to_value(req.dataflow_profile_name)), ("dataflowName", distilled.to_value(req.dataflow_name))], [], [], [("Location", "location"), ("Retry-After", "retry-after")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => delete_dataflow_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -691,6 +710,7 @@ pub fn delete_dataflow_endpoint(req: DeleteDataflowEndpointRequest) -> DeleteDat
     distilled.push_query(mut target, "api-version", "2026-10-01")
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Iotoperations.DeleteDataflowEndpoint", method: "Iotoperations/DeleteDataflowEndpoint", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.IoTOperations/instances/{instanceName}/dataflowEndpoints/{dataflowEndpointName}")), ("azure.resource_provider.namespace", .Str("Microsoft.IoTOperations")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.instance_name", .Str(req.instance_name.clone())), ("azure.dataflow_endpoint_name", .Str(req.dataflow_endpoint_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("instanceName", distilled.to_value(req.instance_name)), ("dataflowEndpointName", distilled.to_value(req.dataflow_endpoint_name))], [], [], [("Location", "location"), ("Retry-After", "retry-after")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => delete_dataflow_endpoint_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -722,6 +742,7 @@ pub fn delete_dataflow_graph(req: DeleteDataflowGraphRequest) -> DeleteDataflowG
     distilled.push_query(mut target, "api-version", "2026-10-01")
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Iotoperations.DeleteDataflowGraph", method: "Iotoperations/DeleteDataflowGraph", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.IoTOperations/instances/{instanceName}/dataflowProfiles/{dataflowProfileName}/dataflowGraphs/{dataflowGraphName}")), ("azure.resource_provider.namespace", .Str("Microsoft.IoTOperations")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.instance_name", .Str(req.instance_name.clone())), ("azure.dataflow_profile_name", .Str(req.dataflow_profile_name.clone())), ("azure.dataflow_graph_name", .Str(req.dataflow_graph_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("instanceName", distilled.to_value(req.instance_name)), ("dataflowProfileName", distilled.to_value(req.dataflow_profile_name)), ("dataflowGraphName", distilled.to_value(req.dataflow_graph_name))], [], [], [("Location", "location"), ("Retry-After", "retry-after")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => delete_dataflow_graph_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -751,6 +772,7 @@ pub fn delete_dataflow_profile(req: DeleteDataflowProfileRequest) -> DeleteDataf
     distilled.push_query(mut target, "api-version", "2026-10-01")
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Iotoperations.DeleteDataflowProfile", method: "Iotoperations/DeleteDataflowProfile", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.IoTOperations/instances/{instanceName}/dataflowProfiles/{dataflowProfileName}")), ("azure.resource_provider.namespace", .Str("Microsoft.IoTOperations")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.instance_name", .Str(req.instance_name.clone())), ("azure.dataflow_profile_name", .Str(req.dataflow_profile_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("instanceName", distilled.to_value(req.instance_name)), ("dataflowProfileName", distilled.to_value(req.dataflow_profile_name))], [], [], [("Location", "location"), ("Retry-After", "retry-after")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => delete_dataflow_profile_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -778,6 +800,7 @@ pub fn delete_instance(req: DeleteInstanceRequest) -> DeleteInstanceResponse
     distilled.push_query(mut target, "api-version", "2026-10-01")
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Iotoperations.DeleteInstance", method: "Iotoperations/DeleteInstance", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.IoTOperations/instances/{instanceName}")), ("azure.resource_provider.namespace", .Str("Microsoft.IoTOperations")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.instance_name", .Str(req.instance_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("instanceName", distilled.to_value(req.instance_name))], [], [], [("Location", "location"), ("Retry-After", "retry-after")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => delete_instance_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -807,6 +830,7 @@ pub fn delete_registry_endpoint(req: DeleteRegistryEndpointRequest) -> DeleteReg
     distilled.push_query(mut target, "api-version", "2026-10-01")
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Iotoperations.DeleteRegistryEndpoint", method: "Iotoperations/DeleteRegistryEndpoint", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.IoTOperations/instances/{instanceName}/registryEndpoints/{registryEndpointName}")), ("azure.resource_provider.namespace", .Str("Microsoft.IoTOperations")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.instance_name", .Str(req.instance_name.clone())), ("azure.registry_endpoint_name", .Str(req.registry_endpoint_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("instanceName", distilled.to_value(req.instance_name)), ("registryEndpointName", distilled.to_value(req.registry_endpoint_name))], [], [], [("Location", "location"), ("Retry-After", "retry-after")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => delete_registry_endpoint_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -831,6 +855,7 @@ pub fn get_akri_connector(req: GetAkriConnectorRequest) -> GetAkriConnectorRespo
     distilled.push_query(mut target, "api-version", "2026-10-01")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Iotoperations.GetAkriConnector", method: "Iotoperations/GetAkriConnector", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.IoTOperations/instances/{instanceName}/akriConnectorTemplates/{akriConnectorTemplateName}/connectors/{connectorName}")), ("azure.resource_provider.namespace", .Str("Microsoft.IoTOperations")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.instance_name", .Str(req.instance_name.clone())), ("azure.akri_connector_template_name", .Str(req.akri_connector_template_name.clone())), ("azure.connector_name", .Str(req.connector_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("instanceName", distilled.to_value(req.instance_name)), ("akriConnectorTemplateName", distilled.to_value(req.akri_connector_template_name)), ("connectorName", distilled.to_value(req.connector_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<GetAkriConnectorResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -853,6 +878,7 @@ pub fn get_akri_connector_template(req: GetAkriConnectorTemplateRequest) -> GetA
     distilled.push_query(mut target, "api-version", "2026-10-01")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Iotoperations.GetAkriConnectorTemplate", method: "Iotoperations/GetAkriConnectorTemplate", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.IoTOperations/instances/{instanceName}/akriConnectorTemplates/{akriConnectorTemplateName}")), ("azure.resource_provider.namespace", .Str("Microsoft.IoTOperations")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.instance_name", .Str(req.instance_name.clone())), ("azure.akri_connector_template_name", .Str(req.akri_connector_template_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("instanceName", distilled.to_value(req.instance_name)), ("akriConnectorTemplateName", distilled.to_value(req.akri_connector_template_name))], [], ["secretKey"], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<GetAkriConnectorTemplateResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -875,6 +901,7 @@ pub fn get_akri_service(req: GetAkriServiceRequest) -> GetAkriServiceResponse
     distilled.push_query(mut target, "api-version", "2026-10-01")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Iotoperations.GetAkriService", method: "Iotoperations/GetAkriService", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.IoTOperations/instances/{instanceName}/akriServices/{akriServiceName}")), ("azure.resource_provider.namespace", .Str("Microsoft.IoTOperations")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.instance_name", .Str(req.instance_name.clone())), ("azure.akri_service_name", .Str(req.akri_service_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("instanceName", distilled.to_value(req.instance_name)), ("akriServiceName", distilled.to_value(req.akri_service_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<GetAkriServiceResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -897,6 +924,7 @@ pub fn get_broker(req: GetBrokerRequest) -> GetBrokerResponse
     distilled.push_query(mut target, "api-version", "2026-10-01")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Iotoperations.GetBroker", method: "Iotoperations/GetBroker", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.IoTOperations/instances/{instanceName}/brokers/{brokerName}")), ("azure.resource_provider.namespace", .Str("Microsoft.IoTOperations")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.instance_name", .Str(req.instance_name.clone())), ("azure.broker_name", .Str(req.broker_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("instanceName", distilled.to_value(req.instance_name)), ("brokerName", distilled.to_value(req.broker_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<GetBrokerResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -921,6 +949,7 @@ pub fn get_broker_authentication(req: GetBrokerAuthenticationRequest) -> GetBrok
     distilled.push_query(mut target, "api-version", "2026-10-01")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Iotoperations.GetBrokerAuthentication", method: "Iotoperations/GetBrokerAuthentication", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.IoTOperations/instances/{instanceName}/brokers/{brokerName}/authentications/{authenticationName}")), ("azure.resource_provider.namespace", .Str("Microsoft.IoTOperations")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.instance_name", .Str(req.instance_name.clone())), ("azure.broker_name", .Str(req.broker_name.clone())), ("azure.authentication_name", .Str(req.authentication_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("instanceName", distilled.to_value(req.instance_name)), ("brokerName", distilled.to_value(req.broker_name)), ("authenticationName", distilled.to_value(req.authentication_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<GetBrokerAuthenticationResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -945,6 +974,7 @@ pub fn get_broker_authorization(req: GetBrokerAuthorizationRequest) -> GetBroker
     distilled.push_query(mut target, "api-version", "2026-10-01")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Iotoperations.GetBrokerAuthorization", method: "Iotoperations/GetBrokerAuthorization", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.IoTOperations/instances/{instanceName}/brokers/{brokerName}/authorizations/{authorizationName}")), ("azure.resource_provider.namespace", .Str("Microsoft.IoTOperations")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.instance_name", .Str(req.instance_name.clone())), ("azure.broker_name", .Str(req.broker_name.clone())), ("azure.authorization_name", .Str(req.authorization_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("instanceName", distilled.to_value(req.instance_name)), ("brokerName", distilled.to_value(req.broker_name)), ("authorizationName", distilled.to_value(req.authorization_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<GetBrokerAuthorizationResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -969,6 +999,7 @@ pub fn get_broker_listener(req: GetBrokerListenerRequest) -> GetBrokerListenerRe
     distilled.push_query(mut target, "api-version", "2026-10-01")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Iotoperations.GetBrokerListener", method: "Iotoperations/GetBrokerListener", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.IoTOperations/instances/{instanceName}/brokers/{brokerName}/listeners/{listenerName}")), ("azure.resource_provider.namespace", .Str("Microsoft.IoTOperations")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.instance_name", .Str(req.instance_name.clone())), ("azure.broker_name", .Str(req.broker_name.clone())), ("azure.listener_name", .Str(req.listener_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("instanceName", distilled.to_value(req.instance_name)), ("brokerName", distilled.to_value(req.broker_name)), ("listenerName", distilled.to_value(req.listener_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<GetBrokerListenerResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -993,6 +1024,7 @@ pub fn get_dataflow(req: GetDataflowRequest) -> GetDataflowResponse
     distilled.push_query(mut target, "api-version", "2026-10-01")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Iotoperations.GetDataflow", method: "Iotoperations/GetDataflow", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.IoTOperations/instances/{instanceName}/dataflowProfiles/{dataflowProfileName}/dataflows/{dataflowName}")), ("azure.resource_provider.namespace", .Str("Microsoft.IoTOperations")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.instance_name", .Str(req.instance_name.clone())), ("azure.dataflow_profile_name", .Str(req.dataflow_profile_name.clone())), ("azure.dataflow_name", .Str(req.dataflow_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("instanceName", distilled.to_value(req.instance_name)), ("dataflowProfileName", distilled.to_value(req.dataflow_profile_name)), ("dataflowName", distilled.to_value(req.dataflow_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<GetDataflowResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1015,6 +1047,7 @@ pub fn get_dataflow_endpoint(req: GetDataflowEndpointRequest) -> GetDataflowEndp
     distilled.push_query(mut target, "api-version", "2026-10-01")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Iotoperations.GetDataflowEndpoint", method: "Iotoperations/GetDataflowEndpoint", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.IoTOperations/instances/{instanceName}/dataflowEndpoints/{dataflowEndpointName}")), ("azure.resource_provider.namespace", .Str("Microsoft.IoTOperations")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.instance_name", .Str(req.instance_name.clone())), ("azure.dataflow_endpoint_name", .Str(req.dataflow_endpoint_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("instanceName", distilled.to_value(req.instance_name)), ("dataflowEndpointName", distilled.to_value(req.dataflow_endpoint_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<GetDataflowEndpointResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1039,6 +1072,7 @@ pub fn get_dataflow_graph(req: GetDataflowGraphRequest) -> GetDataflowGraphRespo
     distilled.push_query(mut target, "api-version", "2026-10-01")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Iotoperations.GetDataflowGraph", method: "Iotoperations/GetDataflowGraph", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.IoTOperations/instances/{instanceName}/dataflowProfiles/{dataflowProfileName}/dataflowGraphs/{dataflowGraphName}")), ("azure.resource_provider.namespace", .Str("Microsoft.IoTOperations")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.instance_name", .Str(req.instance_name.clone())), ("azure.dataflow_profile_name", .Str(req.dataflow_profile_name.clone())), ("azure.dataflow_graph_name", .Str(req.dataflow_graph_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("instanceName", distilled.to_value(req.instance_name)), ("dataflowProfileName", distilled.to_value(req.dataflow_profile_name)), ("dataflowGraphName", distilled.to_value(req.dataflow_graph_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<GetDataflowGraphResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1061,6 +1095,7 @@ pub fn get_dataflow_profile(req: GetDataflowProfileRequest) -> GetDataflowProfil
     distilled.push_query(mut target, "api-version", "2026-10-01")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Iotoperations.GetDataflowProfile", method: "Iotoperations/GetDataflowProfile", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.IoTOperations/instances/{instanceName}/dataflowProfiles/{dataflowProfileName}")), ("azure.resource_provider.namespace", .Str("Microsoft.IoTOperations")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.instance_name", .Str(req.instance_name.clone())), ("azure.dataflow_profile_name", .Str(req.dataflow_profile_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("instanceName", distilled.to_value(req.instance_name)), ("dataflowProfileName", distilled.to_value(req.dataflow_profile_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<GetDataflowProfileResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1081,6 +1116,7 @@ pub fn get_instance(req: GetInstanceRequest) -> GetInstanceResponse
     distilled.push_query(mut target, "api-version", "2026-10-01")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Iotoperations.GetInstance", method: "Iotoperations/GetInstance", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.IoTOperations/instances/{instanceName}")), ("azure.resource_provider.namespace", .Str("Microsoft.IoTOperations")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.instance_name", .Str(req.instance_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("instanceName", distilled.to_value(req.instance_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<GetInstanceResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1103,6 +1139,7 @@ pub fn get_registry_endpoint(req: GetRegistryEndpointRequest) -> GetRegistryEndp
     distilled.push_query(mut target, "api-version", "2026-10-01")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Iotoperations.GetRegistryEndpoint", method: "Iotoperations/GetRegistryEndpoint", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.IoTOperations/instances/{instanceName}/registryEndpoints/{registryEndpointName}")), ("azure.resource_provider.namespace", .Str("Microsoft.IoTOperations")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.instance_name", .Str(req.instance_name.clone())), ("azure.registry_endpoint_name", .Str(req.registry_endpoint_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("instanceName", distilled.to_value(req.instance_name)), ("registryEndpointName", distilled.to_value(req.registry_endpoint_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<GetRegistryEndpointResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1142,6 +1179,7 @@ pub fn instance_create_or_update(req: InstanceCreateOrUpdateRequest) -> Instance
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Iotoperations.InstanceCreateOrUpdate", method: "Iotoperations/InstanceCreateOrUpdate", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.IoTOperations/instances/{instanceName}")), ("azure.resource_provider.namespace", .Str("Microsoft.IoTOperations")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.instance_name", .Str(req.instance_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("instanceName", distilled.to_value(req.instance_name))], [], [], [("Azure-AsyncOperation", "azure-asyncoperation"), ("Retry-After", "retry-after")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => instance_create_or_update_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1166,6 +1204,7 @@ pub fn list_akri_connector_by_template(req: ListAkriConnectorByTemplateRequest) 
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2026-10-01")? }
     let op = described(distilled.Operation { name: "Iotoperations.ListAkriConnectorByTemplate", method: "Iotoperations/ListAkriConnectorByTemplate", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.IoTOperations/instances/{instanceName}/akriConnectorTemplates/{akriConnectorTemplateName}/connectors")), ("azure.resource_provider.namespace", .Str("Microsoft.IoTOperations")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.instance_name", .Str(req.instance_name.clone())), ("azure.akri_connector_template_name", .Str(req.akri_connector_template_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("instanceName", distilled.to_value(req.instance_name)), ("akriConnectorTemplateName", distilled.to_value(req.akri_connector_template_name)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<AkriConnectorResourceListResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1222,6 +1261,7 @@ pub fn list_akri_connector_template_by_instance_resource(req: ListAkriConnectorT
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2026-10-01")? }
     let op = described(distilled.Operation { name: "Iotoperations.ListAkriConnectorTemplateByInstanceResource", method: "Iotoperations/ListAkriConnectorTemplateByInstanceResource", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.IoTOperations/instances/{instanceName}/akriConnectorTemplates")), ("azure.resource_provider.namespace", .Str("Microsoft.IoTOperations")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.instance_name", .Str(req.instance_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("instanceName", distilled.to_value(req.instance_name)), ("nextLink", distilled.told(req.next_link))], [], ["secretKey"], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<AkriConnectorTemplateResourceListResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1278,6 +1318,7 @@ pub fn list_akri_service_by_instance_resource(req: ListAkriServiceByInstanceReso
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2026-10-01")? }
     let op = described(distilled.Operation { name: "Iotoperations.ListAkriServiceByInstanceResource", method: "Iotoperations/ListAkriServiceByInstanceResource", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.IoTOperations/instances/{instanceName}/akriServices")), ("azure.resource_provider.namespace", .Str("Microsoft.IoTOperations")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.instance_name", .Str(req.instance_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("instanceName", distilled.to_value(req.instance_name)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<AkriServiceResourceListResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1336,6 +1377,7 @@ pub fn list_broker_authentication_by_resource_group(req: ListBrokerAuthenticatio
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2026-10-01")? }
     let op = described(distilled.Operation { name: "Iotoperations.ListBrokerAuthenticationByResourceGroup", method: "Iotoperations/ListBrokerAuthenticationByResourceGroup", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.IoTOperations/instances/{instanceName}/brokers/{brokerName}/authentications")), ("azure.resource_provider.namespace", .Str("Microsoft.IoTOperations")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.instance_name", .Str(req.instance_name.clone())), ("azure.broker_name", .Str(req.broker_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("instanceName", distilled.to_value(req.instance_name)), ("brokerName", distilled.to_value(req.broker_name)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<BrokerAuthenticationResourceListResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1394,6 +1436,7 @@ pub fn list_broker_authorization_by_resource_group(req: ListBrokerAuthorizationB
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2026-10-01")? }
     let op = described(distilled.Operation { name: "Iotoperations.ListBrokerAuthorizationByResourceGroup", method: "Iotoperations/ListBrokerAuthorizationByResourceGroup", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.IoTOperations/instances/{instanceName}/brokers/{brokerName}/authorizations")), ("azure.resource_provider.namespace", .Str("Microsoft.IoTOperations")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.instance_name", .Str(req.instance_name.clone())), ("azure.broker_name", .Str(req.broker_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("instanceName", distilled.to_value(req.instance_name)), ("brokerName", distilled.to_value(req.broker_name)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<BrokerAuthorizationResourceListResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1450,6 +1493,7 @@ pub fn list_broker_by_resource_group(req: ListBrokerByResourceGroupRequest) -> B
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2026-10-01")? }
     let op = described(distilled.Operation { name: "Iotoperations.ListBrokerByResourceGroup", method: "Iotoperations/ListBrokerByResourceGroup", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.IoTOperations/instances/{instanceName}/brokers")), ("azure.resource_provider.namespace", .Str("Microsoft.IoTOperations")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.instance_name", .Str(req.instance_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("instanceName", distilled.to_value(req.instance_name)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<BrokerResourceListResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1508,6 +1552,7 @@ pub fn list_broker_listener_by_resource_group(req: ListBrokerListenerByResourceG
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2026-10-01")? }
     let op = described(distilled.Operation { name: "Iotoperations.ListBrokerListenerByResourceGroup", method: "Iotoperations/ListBrokerListenerByResourceGroup", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.IoTOperations/instances/{instanceName}/brokers/{brokerName}/listeners")), ("azure.resource_provider.namespace", .Str("Microsoft.IoTOperations")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.instance_name", .Str(req.instance_name.clone())), ("azure.broker_name", .Str(req.broker_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("instanceName", distilled.to_value(req.instance_name)), ("brokerName", distilled.to_value(req.broker_name)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<BrokerListenerResourceListResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1566,6 +1611,7 @@ pub fn list_dataflow_by_profile_resource(req: ListDataflowByProfileResourceReque
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2026-10-01")? }
     let op = described(distilled.Operation { name: "Iotoperations.ListDataflowByProfileResource", method: "Iotoperations/ListDataflowByProfileResource", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.IoTOperations/instances/{instanceName}/dataflowProfiles/{dataflowProfileName}/dataflows")), ("azure.resource_provider.namespace", .Str("Microsoft.IoTOperations")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.instance_name", .Str(req.instance_name.clone())), ("azure.dataflow_profile_name", .Str(req.dataflow_profile_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("instanceName", distilled.to_value(req.instance_name)), ("dataflowProfileName", distilled.to_value(req.dataflow_profile_name)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<DataflowResourceListResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1622,6 +1668,7 @@ pub fn list_dataflow_endpoint_by_resource_group(req: ListDataflowEndpointByResou
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2026-10-01")? }
     let op = described(distilled.Operation { name: "Iotoperations.ListDataflowEndpointByResourceGroup", method: "Iotoperations/ListDataflowEndpointByResourceGroup", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.IoTOperations/instances/{instanceName}/dataflowEndpoints")), ("azure.resource_provider.namespace", .Str("Microsoft.IoTOperations")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.instance_name", .Str(req.instance_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("instanceName", distilled.to_value(req.instance_name)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<DataflowEndpointResourceListResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1680,6 +1727,7 @@ pub fn list_dataflow_graph_by_dataflow_profile(req: ListDataflowGraphByDataflowP
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2026-10-01")? }
     let op = described(distilled.Operation { name: "Iotoperations.ListDataflowGraphByDataflowProfile", method: "Iotoperations/ListDataflowGraphByDataflowProfile", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.IoTOperations/instances/{instanceName}/dataflowProfiles/{dataflowProfileName}/dataflowGraphs")), ("azure.resource_provider.namespace", .Str("Microsoft.IoTOperations")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.instance_name", .Str(req.instance_name.clone())), ("azure.dataflow_profile_name", .Str(req.dataflow_profile_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("instanceName", distilled.to_value(req.instance_name)), ("dataflowProfileName", distilled.to_value(req.dataflow_profile_name)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<DataflowGraphResourceListResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1736,6 +1784,7 @@ pub fn list_dataflow_profile_by_resource_group(req: ListDataflowProfileByResourc
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2026-10-01")? }
     let op = described(distilled.Operation { name: "Iotoperations.ListDataflowProfileByResourceGroup", method: "Iotoperations/ListDataflowProfileByResourceGroup", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.IoTOperations/instances/{instanceName}/dataflowProfiles")), ("azure.resource_provider.namespace", .Str("Microsoft.IoTOperations")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.instance_name", .Str(req.instance_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("instanceName", distilled.to_value(req.instance_name)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<DataflowProfileResourceListResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1790,6 +1839,7 @@ pub fn list_instance_by_resource_group(req: ListInstanceByResourceGroupRequest) 
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2026-10-01")? }
     let op = described(distilled.Operation { name: "Iotoperations.ListInstanceByResourceGroup", method: "Iotoperations/ListInstanceByResourceGroup", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.IoTOperations/instances")), ("azure.resource_provider.namespace", .Str("Microsoft.IoTOperations")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<InstanceResourceListResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1842,6 +1892,7 @@ pub fn list_instance_by_subscription(req: ListInstanceBySubscriptionRequest) -> 
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2026-10-01")? }
     let op = described(distilled.Operation { name: "Iotoperations.ListInstanceBySubscription", method: "Iotoperations/ListInstanceBySubscription", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/providers/Microsoft.IoTOperations/instances")), ("azure.resource_provider.namespace", .Str("Microsoft.IoTOperations")), ("azure.subscription_id", .Str(req.subscription_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<InstanceResourceListResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1892,6 +1943,7 @@ pub fn list_operations(req: ListOperationsRequest) -> ListOperationsResponse
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2026-10-01")? }
     let op = described(distilled.Operation { name: "Iotoperations.ListOperations", method: "Iotoperations/ListOperations", system: "azure-api", attributes: [("url.template", .Str("/providers/Microsoft.IoTOperations/operations")), ("azure.resource_provider.namespace", .Str("Microsoft.IoTOperations"))] })
+    if distilled.Telemetry.verbose() { op.tell([("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<ListOperationsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1948,6 +2000,7 @@ pub fn list_registry_endpoint_by_instance_resource(req: ListRegistryEndpointByIn
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2026-10-01")? }
     let op = described(distilled.Operation { name: "Iotoperations.ListRegistryEndpointByInstanceResource", method: "Iotoperations/ListRegistryEndpointByInstanceResource", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.IoTOperations/instances/{instanceName}/registryEndpoints")), ("azure.resource_provider.namespace", .Str("Microsoft.IoTOperations")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.instance_name", .Str(req.instance_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("instanceName", distilled.to_value(req.instance_name)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<RegistryEndpointResourceListResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -2019,6 +2072,7 @@ pub fn registry_endpoint_create_or_update(req: RegistryEndpointCreateOrUpdateReq
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Iotoperations.RegistryEndpointCreateOrUpdate", method: "Iotoperations/RegistryEndpointCreateOrUpdate", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.IoTOperations/instances/{instanceName}/registryEndpoints/{registryEndpointName}")), ("azure.resource_provider.namespace", .Str("Microsoft.IoTOperations")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.instance_name", .Str(req.instance_name.clone())), ("azure.registry_endpoint_name", .Str(req.registry_endpoint_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("instanceName", distilled.to_value(req.instance_name)), ("registryEndpointName", distilled.to_value(req.registry_endpoint_name))], [], [], [("Azure-AsyncOperation", "azure-asyncoperation"), ("Retry-After", "retry-after")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => registry_endpoint_create_or_update_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -2046,6 +2100,7 @@ pub fn update_instance(req: UpdateInstanceRequest) -> UpdateInstanceResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Iotoperations.UpdateInstance", method: "Iotoperations/UpdateInstance", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.IoTOperations/instances/{instanceName}")), ("azure.resource_provider.namespace", .Str("Microsoft.IoTOperations")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.instance_name", .Str(req.instance_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("instanceName", distilled.to_value(req.instance_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<UpdateInstanceResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)

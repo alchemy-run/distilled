@@ -37,6 +37,7 @@ pub fn create_element(req: CreateElementRequest) -> Element
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "PostHog.CreateElement", method: "Elements/CreateElement", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/elements/")), ("posthog.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_element_match(f) }, { res, mode => distilled.json_body<Element>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -67,6 +68,7 @@ pub fn elements_destroy(req: ElementsDestroyRequest) -> ()
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/api/projects/{project_id}/elements/{id}/")), ("posthog.project_id", .Str(req.project_id.clone()))]
     distilled.set_fact(mut facts, "posthog.id", .Int(req.id))
     let op = described(distilled.Operation { name: "PostHog.ElementsDestroy", method: "Elements/ElementsDestroy", system: "posthog-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => elements_destroy_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -96,6 +98,7 @@ pub fn get_element(req: GetElementRequest) -> Element
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/api/projects/{project_id}/elements/{id}/")), ("posthog.project_id", .Str(req.project_id.clone()))]
     distilled.set_fact(mut facts, "posthog.id", .Int(req.id))
     let op = described(distilled.Operation { name: "PostHog.GetElement", method: "Elements/GetElement", system: "posthog-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_element_match(f) }, { res, mode => distilled.json_body<Element>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -151,6 +154,7 @@ pub fn get_elements_stat(req: GetElementsStatRequest) -> ElementStatsResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "PostHog.GetElementsStat", method: "Elements/GetElementsStat", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/elements/stats/")), ("posthog.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("data_attributes", distilled.told(req.data_attributes)), ("date_from", distilled.told(req.date_from)), ("date_to", distilled.told(req.date_to)), ("filter_test_accounts", distilled.told(req.filter_test_accounts)), ("include", distilled.told(req.include)), ("limit", distilled.told(req.limit)), ("offset", distilled.told(req.offset)), ("properties", distilled.told(req.properties)), ("sampling_factor", distilled.told(req.sampling_factor))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_elements_stat_match(f) }, { res, mode => distilled.json_body<ElementStatsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -183,6 +187,7 @@ pub fn list_elements(req: ListElementsRequest) -> PaginatedElementList
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "PostHog.ListElements", method: "Elements/ListElements", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/elements/")), ("posthog.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("limit", distilled.told(req.limit)), ("offset", distilled.told(req.offset))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_elements_match(f) }, { res, mode => distilled.json_body<PaginatedElementList>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -213,6 +218,7 @@ pub fn list_elements_values(req: ListElementsValuesRequest) -> Vec<ElementValue>
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "PostHog.ListElementsValues", method: "Elements/ListElementsValues", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/elements/values/")), ("posthog.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("key", distilled.to_value(req.key)), ("value", distilled.told(req.value))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_elements_values_match(f) }, { res, mode => distilled.json_body<Vec<ElementValue>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -257,6 +263,7 @@ pub fn update_element(req: UpdateElementRequest) -> Element
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/api/projects/{project_id}/elements/{id}/")), ("posthog.project_id", .Str(req.project_id.clone()))]
     distilled.set_fact(mut facts, "posthog.id", .Int(req.id))
     let op = described(distilled.Operation { name: "PostHog.UpdateElement", method: "Elements/UpdateElement", system: "posthog-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_element_match(f) }, { res, mode => distilled.json_body<Element>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -302,6 +309,7 @@ pub fn update_elements_partial(req: UpdateElementsPartialRequest) -> Element
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/api/projects/{project_id}/elements/{id}/")), ("posthog.project_id", .Str(req.project_id.clone()))]
     distilled.set_fact(mut facts, "posthog.id", .Int(req.id))
     let op = described(distilled.Operation { name: "PostHog.UpdateElementsPartial", method: "Elements/UpdateElementsPartial", system: "posthog-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_elements_partial_match(f) }, { res, mode => distilled.json_body<Element>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

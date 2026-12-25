@@ -18,6 +18,7 @@ pub fn delete_admin_sidekiq_concurrency_limit(req: DeleteAdminSidekiqConcurrency
     distilled.push_label(mut target, "worker_class", req.worker_class)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Gitlab.DeleteAdminSidekiqConcurrencyLimit", method: "GitLabSidekiq/DeleteAdminSidekiqConcurrencyLimit", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/admin/sidekiq/concurrency_limits/{worker_class}")), ("gitlab.worker_class", .Str(req.worker_class.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("worker_class", distilled.to_value(req.worker_class))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => distilled.json_body<APIEntitiesSidekiqConcurrencyLimit>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -134,6 +135,7 @@ pub fn delete_admin_sidekiq_queue(req: DeleteAdminSidekiqQueueRequest) -> ()
     }
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Gitlab.DeleteAdminSidekiqQueue", method: "GitLabSidekiq/DeleteAdminSidekiqQueue", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/admin/sidekiq/queues/{queue_name}")), ("gitlab.queue_name", .Str(req.queue_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("queue_name", distilled.to_value(req.queue_name)), ("organization_id", distilled.told(req.organization_id)), ("user", distilled.told(req.user)), ("user_id", distilled.told(req.user_id)), ("gl_user_id", distilled.told(req.gl_user_id)), ("scoped_user", distilled.told(req.scoped_user)), ("scoped_user_id", distilled.told(req.scoped_user_id)), ("project", distilled.told(req.project)), ("root_namespace", distilled.told(req.root_namespace)), ("gl_root_namespace_id", distilled.told(req.gl_root_namespace_id)), ("client_id", distilled.told(req.client_id)), ("caller_id", distilled.told(req.caller_id)), ("remote_ip", distilled.told(req.remote_ip)), ("job_id", distilled.told(req.job_id)), ("pipeline_id", distilled.told(req.pipeline_id)), ("related_class", distilled.told(req.related_class)), ("feature_category", distilled.told(req.feature_category)), ("artifact_size", distilled.told(req.artifact_size)), ("artifact_used_cdn", distilled.told(req.artifact_used_cdn)), ("artifacts_dependencies_size", distilled.told(req.artifacts_dependencies_size)), ("artifacts_dependencies_count", distilled.told(req.artifacts_dependencies_count)), ("root_caller_id", distilled.told(req.root_caller_id)), ("merge_action_status", distilled.told(req.merge_action_status)), ("bulk_import_entity_id", distilled.told(req.bulk_import_entity_id)), ("sidekiq_destination_shard_redis", distilled.told(req.sidekiq_destination_shard_redis)), ("kubernetes_agent_id", distilled.told(req.kubernetes_agent_id)), ("mvcc_manifest", distilled.told(req.mvcc_manifest)), ("client_type", distilled.told(req.client_type)), ("client_name", distilled.told(req.client_name)), ("client_version", distilled.told(req.client_version)), ("subscription_plan", distilled.told(req.subscription_plan)), ("ai_resource", distilled.told(req.ai_resource)), ("worker_class", distilled.told(req.worker_class))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -151,6 +153,7 @@ pub fn get_admin_sidekiq_concurrency_limit(req: GetAdminSidekiqConcurrencyLimitR
     distilled.push_label(mut target, "worker_class", req.worker_class)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Gitlab.GetAdminSidekiqConcurrencyLimit", method: "GitLabSidekiq/GetAdminSidekiqConcurrencyLimit", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/admin/sidekiq/concurrency_limits/{worker_class}")), ("gitlab.worker_class", .Str(req.worker_class.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("worker_class", distilled.to_value(req.worker_class))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => distilled.json_body<APIEntitiesSidekiqConcurrencyLimit>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -166,6 +169,7 @@ pub fn get_sidekiq_compound_metrics(req: GetSidekiqCompoundMetricsRequest) -> ()
     let target: str = "/api/v4/sidekiq/compound_metrics"
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Gitlab.GetSidekiqCompoundMetrics", method: "GitLabSidekiq/GetSidekiqCompoundMetrics", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/sidekiq/compound_metrics"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -181,6 +185,7 @@ pub fn get_sidekiq_job_stats(req: GetSidekiqJobStatsRequest) -> ()
     let target: str = "/api/v4/sidekiq/job_stats"
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Gitlab.GetSidekiqJobStats", method: "GitLabSidekiq/GetSidekiqJobStats", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/sidekiq/job_stats"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -196,6 +201,7 @@ pub fn get_sidekiq_process_metrics(req: GetSidekiqProcessMetricsRequest) -> ()
     let target: str = "/api/v4/sidekiq/process_metrics"
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Gitlab.GetSidekiqProcessMetrics", method: "GitLabSidekiq/GetSidekiqProcessMetrics", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/sidekiq/process_metrics"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -211,6 +217,7 @@ pub fn get_sidekiq_queue_metrics(req: GetSidekiqQueueMetricsRequest) -> ()
     let target: str = "/api/v4/sidekiq/queue_metrics"
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Gitlab.GetSidekiqQueueMetrics", method: "GitLabSidekiq/GetSidekiqQueueMetrics", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/sidekiq/queue_metrics"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -243,6 +250,7 @@ pub fn put_admin_sidekiq_concurrency_limit(req: PutAdminSidekiqConcurrencyLimitR
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Gitlab.PutAdminSidekiqConcurrencyLimit", method: "GitLabSidekiq/PutAdminSidekiqConcurrencyLimit", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/admin/sidekiq/concurrency_limits/{worker_class}")), ("gitlab.worker_class", .Str(req.worker_class.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("worker_class", distilled.to_value(req.worker_class))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => distilled.json_body<APIEntitiesSidekiqConcurrencyLimit>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)

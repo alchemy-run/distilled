@@ -36,6 +36,7 @@ pub fn create_ai_chat(req: CreateAiChatRequest) -> AiChat
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Whop.CreateAiChat", method: "AiChats/CreateAiChat", system: "whop-api", attributes: [("url.template", .Str("/ai_chats"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_ai_chat_match(f) }, { res, mode => distilled.json_body<AiChat>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -66,6 +67,7 @@ pub fn delete_ai_chat(req: DeleteAiChatRequest) -> bool
     distilled.push_label(mut target, "id", req.id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Whop.DeleteAiChat", method: "AiChats/DeleteAiChat", system: "whop-api", attributes: [("url.template", .Str("/ai_chats/{id}")), ("whop.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_ai_chat_match(f) }, { res, mode => distilled.json_body<bool>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -96,6 +98,7 @@ pub fn get_ai_chat(req: GetAiChatRequest) -> AiChat
     distilled.push_label(mut target, "id", req.id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Whop.GetAiChat", method: "AiChats/GetAiChat", system: "whop-api", attributes: [("url.template", .Str("/ai_chats/{id}")), ("whop.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_ai_chat_match(f) }, { res, mode => distilled.json_body<AiChat>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -143,6 +146,7 @@ pub fn list_ai_chat(req: ListAiChatRequest) -> ListAiChatResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Whop.ListAiChat", method: "AiChats/ListAiChat", system: "whop-api", attributes: [("url.template", .Str("/ai_chats"))] })
+    if distilled.Telemetry.verbose() { op.tell([("first", distilled.told(req.first)), ("after", distilled.told(req.after)), ("last", distilled.told(req.last)), ("before", distilled.told(req.before)), ("agent_identifier", distilled.told(req.agent_identifier)), ("account_id", distilled.told(req.account_id)), ("only_active_crons", distilled.told(req.only_active_crons))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_ai_chat_match(f) }, { res, mode => distilled.json_body<ListAiChatResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -213,6 +217,7 @@ pub fn update_ai_chat(req: UpdateAiChatRequest) -> AiChat
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Whop.UpdateAiChat", method: "AiChats/UpdateAiChat", system: "whop-api", attributes: [("url.template", .Str("/ai_chats/{id}")), ("whop.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_ai_chat_match(f) }, { res, mode => distilled.json_body<AiChat>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

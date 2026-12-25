@@ -45,6 +45,7 @@ pub fn associate_user(req: AssociateUserRequest) -> AssociateUserResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "LicenseManagerUserSubscriptions.AssociateUser", method: "LicenseManagerUserSubscriptions/AssociateUser", system: "aws-api", attributes: [("url.template", .Str("/user/AssociateUser"))] })
+    if distilled.Telemetry.verbose() { op.tell([], ["Tags"], [], []) }
     match move distilled.execute(op, to, call, { f => associate_user_match(f) }, { res, mode => distilled.json_body<AssociateUserResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -90,6 +91,7 @@ pub fn create_license_server_endpoint(req: CreateLicenseServerEndpointRequest) -
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "LicenseManagerUserSubscriptions.CreateLicenseServerEndpoint", method: "LicenseManagerUserSubscriptions/CreateLicenseServerEndpoint", system: "aws-api", attributes: [("url.template", .Str("/license-server/CreateLicenseServerEndpoint"))] })
+    if distilled.Telemetry.verbose() { op.tell([], ["Tags"], [], []) }
     match move distilled.execute(op, to, call, { f => create_license_server_endpoint_match(f) }, { res, mode => distilled.json_body<CreateLicenseServerEndpointResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -134,6 +136,7 @@ pub fn delete_license_server_endpoint(req: DeleteLicenseServerEndpointRequest) -
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "LicenseManagerUserSubscriptions.DeleteLicenseServerEndpoint", method: "LicenseManagerUserSubscriptions/DeleteLicenseServerEndpoint", system: "aws-api", attributes: [("url.template", .Str("/license-server/DeleteLicenseServerEndpoint"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_license_server_endpoint_match(f) }, { res, mode => distilled.json_body<DeleteLicenseServerEndpointResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -180,6 +183,7 @@ pub fn deregister_identity_provider(req: DeregisterIdentityProviderRequest) -> D
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "LicenseManagerUserSubscriptions.DeregisterIdentityProvider", method: "LicenseManagerUserSubscriptions/DeregisterIdentityProvider", system: "aws-api", attributes: [("url.template", .Str("/identity-provider/DeregisterIdentityProvider"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => deregister_identity_provider_match(f) }, { res, mode => distilled.json_body<DeregisterIdentityProviderResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -227,6 +231,7 @@ pub fn disassociate_user(req: DisassociateUserRequest) -> DisassociateUserRespon
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "LicenseManagerUserSubscriptions.DisassociateUser", method: "LicenseManagerUserSubscriptions/DisassociateUser", system: "aws-api", attributes: [("url.template", .Str("/user/DisassociateUser"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => disassociate_user_match(f) }, { res, mode => distilled.json_body<DisassociateUserResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -272,6 +277,7 @@ pub fn list_identity_providers(req: ListIdentityProvidersRequest) -> ListIdentit
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "LicenseManagerUserSubscriptions.ListIdentityProviders", method: "LicenseManagerUserSubscriptions/ListIdentityProviders", system: "aws-api", attributes: [("url.template", .Str("/identity-provider/ListIdentityProviders"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_identity_providers_match(f) }, { res, mode => distilled.json_body<ListIdentityProvidersResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -351,6 +357,7 @@ pub fn list_instances(req: ListInstancesRequest) -> ListInstancesResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "LicenseManagerUserSubscriptions.ListInstances", method: "LicenseManagerUserSubscriptions/ListInstances", system: "aws-api", attributes: [("url.template", .Str("/instance/ListInstances"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_instances_match(f) }, { res, mode => distilled.json_body<ListInstancesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -428,6 +435,7 @@ pub fn list_license_server_endpoints(req: ListLicenseServerEndpointsRequest) -> 
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "LicenseManagerUserSubscriptions.ListLicenseServerEndpoints", method: "LicenseManagerUserSubscriptions/ListLicenseServerEndpoints", system: "aws-api", attributes: [("url.template", .Str("/license-server/ListLicenseServerEndpoints"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_license_server_endpoints_match(f) }, { res, mode => distilled.json_body<ListLicenseServerEndpointsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -508,6 +516,7 @@ pub fn list_product_subscriptions(req: ListProductSubscriptionsRequest) -> ListP
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "LicenseManagerUserSubscriptions.ListProductSubscriptions", method: "LicenseManagerUserSubscriptions/ListProductSubscriptions", system: "aws-api", attributes: [("url.template", .Str("/user/ListProductSubscriptions"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_product_subscriptions_match(f) }, { res, mode => distilled.json_body<ListProductSubscriptionsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -576,6 +585,7 @@ pub fn list_tags_for_resource(req: ListTagsForResourceRequest) -> ListTagsForRes
     distilled.push_label(mut target, "ResourceArn", req.resource_arn)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "LicenseManagerUserSubscriptions.ListTagsForResource", method: "LicenseManagerUserSubscriptions/ListTagsForResource", system: "aws-api", attributes: [("url.template", .Str("/tags/{ResourceArn}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("ResourceArn", distilled.to_value(req.resource_arn))], [], ["Tags"], []) }
     match move distilled.execute(op, to, call, { f => list_tags_for_resource_match(f) }, { res, mode => distilled.json_body<ListTagsForResourceResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -619,6 +629,7 @@ pub fn list_user_associations(req: ListUserAssociationsRequest) -> ListUserAssoc
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "LicenseManagerUserSubscriptions.ListUserAssociations", method: "LicenseManagerUserSubscriptions/ListUserAssociations", system: "aws-api", attributes: [("url.template", .Str("/user/ListUserAssociations"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_user_associations_match(f) }, { res, mode => distilled.json_body<ListUserAssociationsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -699,6 +710,7 @@ pub fn register_identity_provider(req: RegisterIdentityProviderRequest) -> Regis
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "LicenseManagerUserSubscriptions.RegisterIdentityProvider", method: "LicenseManagerUserSubscriptions/RegisterIdentityProvider", system: "aws-api", attributes: [("url.template", .Str("/identity-provider/RegisterIdentityProvider"))] })
+    if distilled.Telemetry.verbose() { op.tell([], ["Tags"], [], []) }
     match move distilled.execute(op, to, call, { f => register_identity_provider_match(f) }, { res, mode => distilled.json_body<RegisterIdentityProviderResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -751,6 +763,7 @@ pub fn start_product_subscription(req: StartProductSubscriptionRequest) -> Start
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "LicenseManagerUserSubscriptions.StartProductSubscription", method: "LicenseManagerUserSubscriptions/StartProductSubscription", system: "aws-api", attributes: [("url.template", .Str("/user/StartProductSubscription"))] })
+    if distilled.Telemetry.verbose() { op.tell([], ["Tags"], [], []) }
     match move distilled.execute(op, to, call, { f => start_product_subscription_match(f) }, { res, mode => distilled.json_body<StartProductSubscriptionResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -798,6 +811,7 @@ pub fn stop_product_subscription(req: StopProductSubscriptionRequest) -> StopPro
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "LicenseManagerUserSubscriptions.StopProductSubscription", method: "LicenseManagerUserSubscriptions/StopProductSubscription", system: "aws-api", attributes: [("url.template", .Str("/user/StopProductSubscription"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => stop_product_subscription_match(f) }, { res, mode => distilled.json_body<StopProductSubscriptionResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -838,6 +852,7 @@ pub fn tag_resource(req: TagResourceRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "LicenseManagerUserSubscriptions.TagResource", method: "LicenseManagerUserSubscriptions/TagResource", system: "aws-api", attributes: [("url.template", .Str("/tags/{ResourceArn}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("ResourceArn", distilled.to_value(req.resource_arn))], ["Tags"], [], []) }
     match move distilled.execute(op, to, call, { f => tag_resource_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -868,6 +883,7 @@ pub fn untag_resource(req: UntagResourceRequest) -> ()
     for item in req.tag_keys { distilled.push_query(mut target, "tagKeys", item) }
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "LicenseManagerUserSubscriptions.UntagResource", method: "LicenseManagerUserSubscriptions/UntagResource", system: "aws-api", attributes: [("url.template", .Str("/tags/{ResourceArn}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("ResourceArn", distilled.to_value(req.resource_arn)), ("tagKeys", distilled.told_secret(true))], ["tagKeys"], [], []) }
     match move distilled.execute(op, to, call, { f => untag_resource_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -905,6 +921,7 @@ pub fn update_identity_provider_settings(req: UpdateIdentityProviderSettingsRequ
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "LicenseManagerUserSubscriptions.UpdateIdentityProviderSettings", method: "LicenseManagerUserSubscriptions/UpdateIdentityProviderSettings", system: "aws-api", attributes: [("url.template", .Str("/identity-provider/UpdateIdentityProviderSettings"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_identity_provider_settings_match(f) }, { res, mode => distilled.json_body<UpdateIdentityProviderSettingsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

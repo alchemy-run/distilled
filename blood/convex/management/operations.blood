@@ -30,6 +30,7 @@ pub fn cancel_team_member_invite(req: CancelTeamMemberInviteRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Convex.CancelTeamMemberInvite", method: "Convex/CancelTeamMemberInvite", system: "convex-api", attributes: [("url.template", .Str("/teams/{team_id}/cancel_team_member_invite")), ("convex.team_id", .Str(req.team_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("team_id", distilled.to_value(req.team_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cancel_team_member_invite_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -67,6 +68,7 @@ pub fn create_custom_domain(req: CreateCustomDomainRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Convex.CreateCustomDomain", method: "Convex/CreateCustomDomain", system: "convex-api", attributes: [("url.template", .Str("/deployments/{deployment_name}/create_custom_domain")), ("convex.deployment_name", .Str(req.deployment_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("deployment_name", distilled.to_value(req.deployment_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_custom_domain_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -108,6 +110,7 @@ pub fn create_custom_role(req: CreateCustomRoleRequest) -> CustomRoleResponse
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/teams/{team_id}/create_custom_role"))]
     distilled.set_fact(mut facts, "convex.team_id", .Int(req.team_id))
     let op = described(distilled.Operation { name: "Convex.CreateCustomRole", method: "Convex/CreateCustomRole", system: "convex-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("team_id", distilled.to_value(req.team_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_custom_role_match(f) }, { res, mode => distilled.json_body<CustomRoleResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -150,6 +153,7 @@ pub fn create_deploy_key(req: CreateDeployKeyRequest) -> PlatformCreateDeployKey
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Convex.CreateDeployKey", method: "Convex/CreateDeployKey", system: "convex-api", attributes: [("url.template", .Str("/deployments/{deployment_name}/create_deploy_key")), ("convex.deployment_name", .Str(req.deployment_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("deployment_name", distilled.to_value(req.deployment_name))], [], ["deployKey"], []) }
     match move distilled.execute(op, to, call, { f => create_deploy_key_match(f) }, { res, mode => distilled.json_body<PlatformCreateDeployKeyResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -197,6 +201,7 @@ pub fn create_deployment(req: CreateDeploymentRequest) -> PlatformDeploymentResp
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/projects/{project_id}/create_deployment"))]
     distilled.set_fact(mut facts, "convex.project_id", .Int(req.project_id))
     let op = described(distilled.Operation { name: "Convex.CreateDeployment", method: "Convex/CreateDeployment", system: "convex-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_deployment_match(f) }, { res, mode => distilled.json_body<PlatformDeploymentResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -234,6 +239,7 @@ pub fn create_personal_access_token(req: CreatePersonalAccessTokenRequest) -> Cr
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Convex.CreatePersonalAccessToken", method: "Convex/CreatePersonalAccessToken", system: "convex-api", attributes: [("url.template", .Str("/create_personal_access_token"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], ["accessToken"], []) }
     match move distilled.execute(op, to, call, { f => create_personal_access_token_match(f) }, { res, mode => distilled.json_body<CreatePersonalAccessTokenResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -277,6 +283,7 @@ pub fn create_preview_deploy_key(req: CreatePreviewDeployKeyRequest) -> Platform
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/projects/{project_id}/create_preview_deploy_key"))]
     distilled.set_fact(mut facts, "convex.project_id", .Int(req.project_id))
     let op = described(distilled.Operation { name: "Convex.CreatePreviewDeployKey", method: "Convex/CreatePreviewDeployKey", system: "convex-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id))], [], ["previewDeployKey"], []) }
     match move distilled.execute(op, to, call, { f => create_preview_deploy_key_match(f) }, { res, mode => distilled.json_body<PlatformCreatePreviewDeployKeyResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -319,6 +326,7 @@ pub fn create_project(req: CreateProjectRequest) -> PlatformCreateProjectRespons
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/teams/{team_id}/create_project"))]
     distilled.set_fact(mut facts, "convex.team_id", .Int(req.team_id))
     let op = described(distilled.Operation { name: "Convex.CreateProject", method: "Convex/CreateProject", system: "convex-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("team_id", distilled.to_value(req.team_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_project_match(f) }, { res, mode => distilled.json_body<PlatformCreateProjectResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -355,6 +363,7 @@ pub fn create_team(req: CreateTeamRequest) -> TeamResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Convex.CreateTeam", method: "Convex/CreateTeam", system: "convex-api", attributes: [("url.template", .Str("/teams/create_team"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_team_match(f) }, { res, mode => distilled.json_body<TeamResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -390,6 +399,7 @@ pub fn create_team_access_token(req: CreateTeamAccessTokenRequest) -> CreateTeam
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/teams/{team_id}/create_access_token"))]
     distilled.set_fact(mut facts, "convex.team_id", .Int(req.team_id))
     let op = described(distilled.Operation { name: "Convex.CreateTeamAccessToken", method: "Convex/CreateTeamAccessToken", system: "convex-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("team_id", distilled.to_value(req.team_id))], [], ["accessToken"], []) }
     match move distilled.execute(op, to, call, { f => create_team_access_token_match(f) }, { res, mode => distilled.json_body<CreateTeamAccessTokenResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -426,6 +436,7 @@ pub fn delete_custom_domain(req: DeleteCustomDomainRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Convex.DeleteCustomDomain", method: "Convex/DeleteCustomDomain", system: "convex-api", attributes: [("url.template", .Str("/deployments/{deployment_name}/delete_custom_domain")), ("convex.deployment_name", .Str(req.deployment_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("deployment_name", distilled.to_value(req.deployment_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_custom_domain_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -465,6 +476,7 @@ pub fn delete_custom_role(req: DeleteCustomRoleRequest) -> ()
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/teams/{team_id}/delete_custom_role"))]
     distilled.set_fact(mut facts, "convex.team_id", .Int(req.team_id))
     let op = described(distilled.Operation { name: "Convex.DeleteCustomRole", method: "Convex/DeleteCustomRole", system: "convex-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("team_id", distilled.to_value(req.team_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_custom_role_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -502,6 +514,7 @@ pub fn delete_deploy_key(req: DeleteDeployKeyRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Convex.DeleteDeployKey", method: "Convex/DeleteDeployKey", system: "convex-api", attributes: [("url.template", .Str("/deployments/{deployment_name}/delete_deploy_key")), ("convex.deployment_name", .Str(req.deployment_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("deployment_name", distilled.to_value(req.deployment_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_deploy_key_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -534,6 +547,7 @@ pub fn delete_deployment(req: DeleteDeploymentRequest) -> ()
     target.push("/delete")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Convex.DeleteDeployment", method: "Convex/DeleteDeployment", system: "convex-api", attributes: [("url.template", .Str("/deployments/{deployment_name}/delete")), ("convex.deployment_name", .Str(req.deployment_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("deployment_name", distilled.to_value(req.deployment_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_deployment_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -568,6 +582,7 @@ pub fn delete_personal_access_token(req: DeletePersonalAccessTokenRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Convex.DeletePersonalAccessToken", method: "Convex/DeletePersonalAccessToken", system: "convex-api", attributes: [("url.template", .Str("/delete_personal_access_token"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_personal_access_token_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -608,6 +623,7 @@ pub fn delete_preview_deploy_key(req: DeletePreviewDeployKeyRequest) -> ()
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/projects/{project_id}/delete_preview_deploy_key"))]
     distilled.set_fact(mut facts, "convex.project_id", .Int(req.project_id))
     let op = described(distilled.Operation { name: "Convex.DeletePreviewDeployKey", method: "Convex/DeletePreviewDeployKey", system: "convex-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_preview_deploy_key_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -641,6 +657,7 @@ pub fn delete_project(req: DeleteProjectRequest) -> ()
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/projects/{project_id}/delete"))]
     distilled.set_fact(mut facts, "convex.project_id", .Int(req.project_id))
     let op = described(distilled.Operation { name: "Convex.DeleteProject", method: "Convex/DeleteProject", system: "convex-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_project_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -678,6 +695,7 @@ pub fn delete_team_access_token(req: DeleteTeamAccessTokenRequest) -> ()
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/teams/{team_id}/delete_access_token"))]
     distilled.set_fact(mut facts, "convex.team_id", .Int(req.team_id))
     let op = described(distilled.Operation { name: "Convex.DeleteTeamAccessToken", method: "Convex/DeleteTeamAccessToken", system: "convex-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("team_id", distilled.to_value(req.team_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_team_access_token_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -706,6 +724,7 @@ pub fn get_deployment(req: GetDeploymentRequest) -> PlatformDeploymentResponse
     distilled.push_label(mut target, "deployment_name", req.deployment_name)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Convex.GetDeployment", method: "Convex/GetDeployment", system: "convex-api", attributes: [("url.template", .Str("/deployments/{deployment_name}")), ("convex.deployment_name", .Str(req.deployment_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("deployment_name", distilled.to_value(req.deployment_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_deployment_match(f) }, { res, mode => distilled.json_body<PlatformDeploymentResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -737,6 +756,7 @@ pub fn get_project(req: GetProjectRequest) -> ProjectResponse
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/projects/{project_id}"))]
     distilled.set_fact(mut facts, "convex.project_id", .Int(req.project_id))
     let op = described(distilled.Operation { name: "Convex.GetProject", method: "Convex/GetProject", system: "convex-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_project_match(f) }, { res, mode => distilled.json_body<ProjectResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -768,6 +788,7 @@ pub fn get_project_by_slug(req: GetProjectBySlugRequest) -> ProjectResponse
     distilled.push_label(mut target, "project_slug", req.project_slug)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Convex.GetProjectBySlug", method: "Convex/GetProjectBySlug", system: "convex-api", attributes: [("url.template", .Str("/teams/{team_id_or_slug}/projects/{project_slug}")), ("convex.team_id_or_slug", .Str(req.team_id_or_slug.clone())), ("convex.project_slug", .Str(req.project_slug.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("team_id_or_slug", distilled.to_value(req.team_id_or_slug)), ("project_slug", distilled.to_value(req.project_slug))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_project_by_slug_match(f) }, { res, mode => distilled.json_body<ProjectResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -811,6 +832,7 @@ pub fn get_project_deployment(req: GetProjectDeploymentRequest) -> PlatformDeplo
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/projects/{project_id}/deployment"))]
     distilled.set_fact(mut facts, "convex.project_id", .Int(req.project_id))
     let op = described(distilled.Operation { name: "Convex.GetProjectDeployment", method: "Convex/GetProjectDeployment", system: "convex-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("reference", distilled.told(req.reference)), ("defaultProd", distilled.told(req.default_prod)), ("defaultDev", distilled.told(req.default_dev))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_project_deployment_match(f) }, { res, mode => distilled.json_body<PlatformDeploymentResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -856,6 +878,7 @@ pub fn get_project_deployment_by_slug(req: GetProjectDeploymentBySlugRequest) ->
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Convex.GetProjectDeploymentBySlug", method: "Convex/GetProjectDeploymentBySlug", system: "convex-api", attributes: [("url.template", .Str("/teams/{team_id_or_slug}/projects/{project_slug}/deployment")), ("convex.team_id_or_slug", .Str(req.team_id_or_slug.clone())), ("convex.project_slug", .Str(req.project_slug.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("team_id_or_slug", distilled.to_value(req.team_id_or_slug)), ("project_slug", distilled.to_value(req.project_slug)), ("reference", distilled.told(req.reference)), ("defaultProd", distilled.told(req.default_prod)), ("defaultDev", distilled.told(req.default_dev))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_project_deployment_by_slug_match(f) }, { res, mode => distilled.json_body<PlatformDeploymentResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -885,6 +908,7 @@ pub fn get_token_details(req: GetTokenDetailsRequest) -> PlatformTokenDetailsRes
     let target: str = "/token_details"
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Convex.GetTokenDetails", method: "Convex/GetTokenDetails", system: "convex-api", attributes: [("url.template", .Str("/token_details"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_token_details_match(f) }, { res, mode => distilled.json_body<PlatformTokenDetailsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -924,6 +948,7 @@ pub fn invite_team_member(req: InviteTeamMemberRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Convex.InviteTeamMember", method: "Convex/InviteTeamMember", system: "convex-api", attributes: [("url.template", .Str("/teams/{team_id}/invite_team_member")), ("convex.team_id", .Str(req.team_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("team_id", distilled.to_value(req.team_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => invite_team_member_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -968,6 +993,7 @@ pub fn list_audit_log_events(req: ListAuditLogEventsRequest) -> ListAuditLogEven
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/teams/{team_id}/list_audit_log_events"))]
     distilled.set_fact(mut facts, "convex.team_id", .Int(req.team_id))
     let op = described(distilled.Operation { name: "Convex.ListAuditLogEvents", method: "Convex/ListAuditLogEvents", system: "convex-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("team_id", distilled.to_value(req.team_id)), ("from", distilled.to_value(req.r#from)), ("to", distilled.to_value(req.to)), ("memberId", distilled.told(req.member_id)), ("action", distilled.told(req.action)), ("limit", distilled.told(req.limit)), ("cursor", distilled.told(req.cursor))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_audit_log_events_match(f) }, { res, mode => distilled.json_body<ListAuditLogEventsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1032,6 +1058,7 @@ pub fn list_custom_domains(req: ListCustomDomainsRequest) -> PlatformListCustomD
     target.push("/custom_domains")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Convex.ListCustomDomains", method: "Convex/ListCustomDomains", system: "convex-api", attributes: [("url.template", .Str("/deployments/{deployment_name}/custom_domains")), ("convex.deployment_name", .Str(req.deployment_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("deployment_name", distilled.to_value(req.deployment_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_custom_domains_match(f) }, { res, mode => distilled.json_body<PlatformListCustomDomainsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1070,6 +1097,7 @@ pub fn list_custom_roles(req: ListCustomRolesRequest) -> ListCustomRolesResponse
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/teams/{team_id}/list_custom_roles"))]
     distilled.set_fact(mut facts, "convex.team_id", .Int(req.team_id))
     let op = described(distilled.Operation { name: "Convex.ListCustomRoles", method: "Convex/ListCustomRoles", system: "convex-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("team_id", distilled.to_value(req.team_id)), ("cursor", distilled.told(req.cursor)), ("limit", distilled.told(req.limit))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_custom_roles_match(f) }, { res, mode => distilled.json_body<ListCustomRolesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1142,6 +1170,7 @@ pub fn list_default_environment_variables(req: ListDefaultEnvironmentVariablesRe
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/projects/{project_id}/list_default_environment_variables"))]
     distilled.set_fact(mut facts, "convex.project_id", .Int(req.project_id))
     let op = described(distilled.Operation { name: "Convex.ListDefaultEnvironmentVariables", method: "Convex/ListDefaultEnvironmentVariables", system: "convex-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("name", distilled.told(req.name)), ("deploymentType", distilled.told(req.deployment_type))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_default_environment_variables_match(f) }, { res, mode => distilled.json_body<PaginatedDefaultEnvironmentVariablesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1173,6 +1202,7 @@ pub fn list_deleted_deployments(req: ListDeletedDeploymentsRequest) -> Paginated
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/projects/{project_id}/list_deleted_deployments"))]
     distilled.set_fact(mut facts, "convex.project_id", .Int(req.project_id))
     let op = described(distilled.Operation { name: "Convex.ListDeletedDeployments", method: "Convex/ListDeletedDeployments", system: "convex-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("cursor", distilled.told(req.cursor)), ("limit", distilled.told(req.limit))], [], [], []) }
     match move distilled.execute(op, to, call, { f => convex.api_match(f) }, { res, mode => distilled.json_body<PaginatedDeletedDeploymentsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail convex.api_error(found.id, failure)
@@ -1232,6 +1262,7 @@ pub fn list_deleted_projects(req: ListDeletedProjectsRequest) -> PaginatedDelete
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/teams/{team_id}/list_deleted_projects"))]
     distilled.set_fact(mut facts, "convex.team_id", .Int(req.team_id))
     let op = described(distilled.Operation { name: "Convex.ListDeletedProjects", method: "Convex/ListDeletedProjects", system: "convex-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("team_id", distilled.to_value(req.team_id)), ("cursor", distilled.told(req.cursor)), ("limit", distilled.told(req.limit))], [], [], []) }
     match move distilled.execute(op, to, call, { f => convex.api_match(f) }, { res, mode => distilled.json_body<PaginatedDeletedProjectsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail convex.api_error(found.id, failure)
@@ -1290,6 +1321,7 @@ pub fn list_deploy_keys(req: ListDeployKeysRequest) -> Vec<PlatformDeployKeyResp
     target.push("/list_deploy_keys")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Convex.ListDeployKeys", method: "Convex/ListDeployKeys", system: "convex-api", attributes: [("url.template", .Str("/deployments/{deployment_name}/list_deploy_keys")), ("convex.deployment_name", .Str(req.deployment_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("deployment_name", distilled.to_value(req.deployment_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_deploy_keys_match(f) }, { res, mode => distilled.json_body<Vec<PlatformDeployKeyResponse>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1319,6 +1351,7 @@ pub fn list_deployment_classes(req: ListDeploymentClassesRequest) -> ListDeploym
     target.push("/list_deployment_classes")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Convex.ListDeploymentClasses", method: "Convex/ListDeploymentClasses", system: "convex-api", attributes: [("url.template", .Str("/teams/{team_id}/list_deployment_classes")), ("convex.team_id", .Str(req.team_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("team_id", distilled.to_value(req.team_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_deployment_classes_match(f) }, { res, mode => distilled.json_body<ListDeploymentClassesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1347,6 +1380,7 @@ pub fn list_deployment_regions(req: ListDeploymentRegionsRequest) -> ListDeploym
     target.push("/list_deployment_regions")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Convex.ListDeploymentRegions", method: "Convex/ListDeploymentRegions", system: "convex-api", attributes: [("url.template", .Str("/teams/{team_id}/list_deployment_regions")), ("convex.team_id", .Str(req.team_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("team_id", distilled.to_value(req.team_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_deployment_regions_match(f) }, { res, mode => distilled.json_body<ListDeploymentRegionsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1387,6 +1421,7 @@ pub fn list_deployments(req: ListDeploymentsRequest) -> Vec<PlatformDeploymentRe
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/projects/{project_id}/list_deployments"))]
     distilled.set_fact(mut facts, "convex.project_id", .Int(req.project_id))
     let op = described(distilled.Operation { name: "Convex.ListDeployments", method: "Convex/ListDeployments", system: "convex-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("includeLocal", distilled.told(req.include_local)), ("isDefault", distilled.told(req.is_default)), ("deploymentType", distilled.told(req.deployment_type))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_deployments_match(f) }, { res, mode => distilled.json_body<Vec<PlatformDeploymentResponse>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1418,6 +1453,7 @@ pub fn list_local_deployments(req: ListLocalDeploymentsRequest) -> ListLocalDepl
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/teams/{team_id}/list_local_deployments"))]
     distilled.set_fact(mut facts, "convex.team_id", .Int(req.team_id))
     let op = described(distilled.Operation { name: "Convex.ListLocalDeployments", method: "Convex/ListLocalDeployments", system: "convex-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("team_id", distilled.to_value(req.team_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_local_deployments_match(f) }, { res, mode => distilled.json_body<ListLocalDeploymentsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1446,6 +1482,7 @@ pub fn list_pending_team_invites(req: ListPendingTeamInvitesRequest) -> Platform
     target.push("/list_pending_invites")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Convex.ListPendingTeamInvites", method: "Convex/ListPendingTeamInvites", system: "convex-api", attributes: [("url.template", .Str("/teams/{team_id}/list_pending_invites")), ("convex.team_id", .Str(req.team_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("team_id", distilled.to_value(req.team_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_pending_team_invites_match(f) }, { res, mode => distilled.json_body<PlatformListInvitationsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1478,6 +1515,7 @@ pub fn list_personal_access_tokens(req: ListPersonalAccessTokensRequest) -> Pagi
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Convex.ListPersonalAccessTokens", method: "Convex/ListPersonalAccessTokens", system: "convex-api", attributes: [("url.template", .Str("/list_personal_access_tokens"))] })
+    if distilled.Telemetry.verbose() { op.tell([("cursor", distilled.told(req.cursor)), ("limit", distilled.told(req.limit))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_personal_access_tokens_match(f) }, { res, mode => distilled.json_body<PaginatedPersonalAccessTokensResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1546,6 +1584,7 @@ pub fn list_preview_deploy_keys(req: ListPreviewDeployKeysRequest) -> PlatformLi
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/projects/{project_id}/list_preview_deploy_keys"))]
     distilled.set_fact(mut facts, "convex.project_id", .Int(req.project_id))
     let op = described(distilled.Operation { name: "Convex.ListPreviewDeployKeys", method: "Convex/ListPreviewDeployKeys", system: "convex-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("includeManaged", distilled.told(req.include_managed))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_preview_deploy_keys_match(f) }, { res, mode => distilled.json_body<PlatformListPreviewDeployKeysResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1591,6 +1630,7 @@ pub fn list_projects(req: ListProjectsRequest) -> PlatformPaginatedProjectsRespo
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/teams/{team_id}/projects"))]
     distilled.set_fact(mut facts, "convex.team_id", .Int(req.team_id))
     let op = described(distilled.Operation { name: "Convex.ListProjects", method: "Convex/ListProjects", system: "convex-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("team_id", distilled.to_value(req.team_id)), ("cursor", distilled.told(req.cursor)), ("limit", distilled.told(req.limit)), ("q", distilled.told(req.q)), ("tag", distilled.told(req.tag))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_projects_match(f) }, { res, mode => distilled.json_body<PlatformPaginatedProjectsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1662,6 +1702,7 @@ pub fn list_project_tags(req: ListProjectTagsRequest) -> ProjectTagsResponse
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/teams/{team_id}/list_project_tags"))]
     distilled.set_fact(mut facts, "convex.team_id", .Int(req.team_id))
     let op = described(distilled.Operation { name: "Convex.ListProjectTags", method: "Convex/ListProjectTags", system: "convex-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("team_id", distilled.to_value(req.team_id)), ("cursor", distilled.told(req.cursor)), ("limit", distilled.told(req.limit))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_project_tags_match(f) }, { res, mode => distilled.json_body<ProjectTagsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1733,6 +1774,7 @@ pub fn list_team_access_tokens(req: ListTeamAccessTokensRequest) -> ListTeamAcce
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/teams/{team_id}/list_access_tokens"))]
     distilled.set_fact(mut facts, "convex.team_id", .Int(req.team_id))
     let op = described(distilled.Operation { name: "Convex.ListTeamAccessTokens", method: "Convex/ListTeamAccessTokens", system: "convex-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("team_id", distilled.to_value(req.team_id)), ("cursor", distilled.told(req.cursor)), ("limit", distilled.told(req.limit))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_team_access_tokens_match(f) }, { res, mode => distilled.json_body<ListTeamAccessTokensResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1824,6 +1866,7 @@ pub fn list_team_deployments(req: ListTeamDeploymentsRequest) -> PaginatedDeploy
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/teams/{team_id}/list_deployments"))]
     distilled.set_fact(mut facts, "convex.team_id", .Int(req.team_id))
     let op = described(distilled.Operation { name: "Convex.ListTeamDeployments", method: "Convex/ListTeamDeployments", system: "convex-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("team_id", distilled.to_value(req.team_id)), ("cursor", distilled.told(req.cursor)), ("limit", distilled.told(req.limit)), ("sortBy", distilled.told(req.sort_by)), ("sortOrder", distilled.told(req.sort_order)), ("deploymentType", distilled.told(req.deployment_type)), ("q", distilled.told(req.q)), ("projectId", distilled.told(req.project_id)), ("creator", distilled.told(req.creator)), ("isDefault", distilled.told(req.is_default))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_team_deployments_match(f) }, { res, mode => distilled.json_body<PaginatedDeploymentsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1886,6 +1929,7 @@ pub fn list_team_members(req: ListTeamMembersRequest) -> PlatformListTeamMembers
     target.push("/list_members")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Convex.ListTeamMembers", method: "Convex/ListTeamMembers", system: "convex-api", attributes: [("url.template", .Str("/teams/{team_id}/list_members")), ("convex.team_id", .Str(req.team_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("team_id", distilled.to_value(req.team_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_team_members_match(f) }, { res, mode => distilled.json_body<PlatformListTeamMembersResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1921,6 +1965,7 @@ pub fn mint_ai_gateway_jwt(req: MintAiGatewayJwtRequest) -> MintLocalAiGatewayJw
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Convex.MintAiGatewayJwt", method: "Convex/MintAiGatewayJwt", system: "convex-api", attributes: [("url.template", .Str("/deployments/{deployment_name}/mint_ai_gateway_jwt")), ("convex.deployment_name", .Str(req.deployment_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("deployment_name", distilled.to_value(req.deployment_name))], [], ["token"], []) }
     match move distilled.execute(op, to, call, { f => mint_ai_gateway_jwt_match(f) }, { res, mode => distilled.json_body<MintLocalAiGatewayJwtResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1951,6 +1996,7 @@ pub fn recover_deployment(req: RecoverDeploymentRequest) -> ()
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/teams/{team_id}/deployments/{deployment_name}/recover")), ("convex.deployment_name", .Str(req.deployment_name.clone()))]
     distilled.set_fact(mut facts, "convex.team_id", .Int(req.team_id))
     let op = described(distilled.Operation { name: "Convex.RecoverDeployment", method: "Convex/RecoverDeployment", system: "convex-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("team_id", distilled.to_value(req.team_id)), ("deployment_name", distilled.to_value(req.deployment_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => convex.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail convex.api_error(found.id, failure)
@@ -1973,6 +2019,7 @@ pub fn recover_project(req: RecoverProjectRequest) -> ()
     distilled.set_fact(mut facts, "convex.team_id", .Int(req.team_id))
     distilled.set_fact(mut facts, "convex.project_id", .Int(req.project_id))
     let op = described(distilled.Operation { name: "Convex.RecoverProject", method: "Convex/RecoverProject", system: "convex-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("team_id", distilled.to_value(req.team_id)), ("project_id", distilled.to_value(req.project_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => convex.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail convex.api_error(found.id, failure)
@@ -2007,6 +2054,7 @@ pub fn transfer_deployment(req: TransferDeploymentRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Convex.TransferDeployment", method: "Convex/TransferDeployment", system: "convex-api", attributes: [("url.template", .Str("/deployments/{deployment_name}/transfer")), ("convex.deployment_name", .Str(req.deployment_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("deployment_name", distilled.to_value(req.deployment_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => transfer_deployment_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2049,6 +2097,7 @@ pub fn update_custom_role(req: UpdateCustomRoleRequest) -> CustomRoleResponse
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/teams/{team_id}/update_custom_role"))]
     distilled.set_fact(mut facts, "convex.team_id", .Int(req.team_id))
     let op = described(distilled.Operation { name: "Convex.UpdateCustomRole", method: "Convex/UpdateCustomRole", system: "convex-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("team_id", distilled.to_value(req.team_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_custom_role_match(f) }, { res, mode => distilled.json_body<CustomRoleResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2090,6 +2139,7 @@ pub fn update_default_environment_variables(req: UpdateDefaultEnvironmentVariabl
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/projects/{project_id}/update_default_environment_variables"))]
     distilled.set_fact(mut facts, "convex.project_id", .Int(req.project_id))
     let op = described(distilled.Operation { name: "Convex.UpdateDefaultEnvironmentVariables", method: "Convex/UpdateDefaultEnvironmentVariables", system: "convex-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_default_environment_variables_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2134,6 +2184,7 @@ pub fn update_deployment(req: UpdateDeploymentRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Convex.UpdateDeployment", method: "Convex/UpdateDeployment", system: "convex-api", attributes: [("url.template", .Str("/deployments/{deployment_name}")), ("convex.deployment_name", .Str(req.deployment_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("deployment_name", distilled.to_value(req.deployment_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_deployment_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2176,6 +2227,7 @@ pub fn update_project(req: UpdateProjectRequest) -> ProjectResponse
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/projects/{project_id}"))]
     distilled.set_fact(mut facts, "convex.project_id", .Int(req.project_id))
     let op = described(distilled.Operation { name: "Convex.UpdateProject", method: "Convex/UpdateProject", system: "convex-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_project_match(f) }, { res, mode => distilled.json_body<ProjectResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2218,6 +2270,7 @@ pub fn update_team_member_role(req: UpdateTeamMemberRoleRequest) -> ()
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/teams/{team_id}/update_team_member_role"))]
     distilled.set_fact(mut facts, "convex.team_id", .Int(req.team_id))
     let op = described(distilled.Operation { name: "Convex.UpdateTeamMemberRole", method: "Convex/UpdateTeamMemberRole", system: "convex-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("team_id", distilled.to_value(req.team_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_team_member_role_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2240,6 +2293,7 @@ pub fn validate_custom_domains(req: ValidateCustomDomainsRequest) -> ()
     target.push("/validate_custom_domains")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Convex.ValidateCustomDomains", method: "Convex/ValidateCustomDomains", system: "convex-api", attributes: [("url.template", .Str("/deployments/{deployment_name}/validate_custom_domains")), ("convex.deployment_name", .Str(req.deployment_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("deployment_name", distilled.to_value(req.deployment_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => convex.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail convex.api_error(found.id, failure)

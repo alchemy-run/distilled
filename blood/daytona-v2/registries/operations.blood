@@ -24,6 +24,7 @@ pub fn delete_registry(req: DeleteRegistryRequest) -> ()
     distilled.push_label(mut target, "host", req.host)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "DaytonaV2.DeleteRegistry", method: "Registries/DeleteRegistry", system: "daytona-v2-api", attributes: [("url.template", .Str("/registries/{host}")), ("daytona_v2.host", .Str(req.host.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("host", distilled.to_value(req.host))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_registry_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -53,6 +54,7 @@ pub fn get_registry(req: GetRegistryRequest) -> Registry
     distilled.push_label(mut target, "host", req.host)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "DaytonaV2.GetRegistry", method: "Registries/GetRegistry", system: "daytona-v2-api", attributes: [("url.template", .Str("/registries/{host}")), ("daytona_v2.host", .Str(req.host.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("host", distilled.to_value(req.host))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_registry_match(f) }, { res, mode => distilled.json_body<Registry>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -87,6 +89,7 @@ pub fn list_registries(req: ListRegistriesRequest) -> RegistryPage
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "DaytonaV2.ListRegistries", method: "Registries/ListRegistries", system: "daytona-v2-api", attributes: [("url.template", .Str("/registries"))] })
+    if distilled.Telemetry.verbose() { op.tell([("limit", distilled.told(req.limit)), ("cursor", distilled.told(req.cursor))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_registries_match(f) }, { res, mode => distilled.json_body<RegistryPage>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -162,6 +165,7 @@ pub fn set_registry(req: SetRegistryRequest) -> Registry
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "DaytonaV2.SetRegistry", method: "Registries/SetRegistry", system: "daytona-v2-api", attributes: [("url.template", .Str("/registries/{host}")), ("daytona_v2.host", .Str(req.host.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("host", distilled.to_value(req.host))], ["password"], [], []) }
     match move distilled.execute(op, to, call, { f => set_registry_match(f) }, { res, mode => distilled.json_body<Registry>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

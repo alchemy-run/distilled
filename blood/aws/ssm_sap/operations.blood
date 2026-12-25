@@ -35,6 +35,7 @@ pub fn delete_resource_permission(req: DeleteResourcePermissionInput) -> DeleteR
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "SsmSap.DeleteResourcePermission", method: "SsmSap/DeleteResourcePermission", system: "aws-api", attributes: [("url.template", .Str("/delete-resource-permission"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_resource_permission_match(f) }, { res, mode => distilled.json_body<DeleteResourcePermissionOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -72,6 +73,7 @@ pub fn deregister_application(req: DeregisterApplicationInput) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "SsmSap.DeregisterApplication", method: "SsmSap/DeregisterApplication", system: "aws-api", attributes: [("url.template", .Str("/deregister-application"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => deregister_application_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -109,6 +111,7 @@ pub fn get_application(req: GetApplicationInput) -> GetApplicationOutput
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "SsmSap.GetApplication", method: "SsmSap/GetApplication", system: "aws-api", attributes: [("url.template", .Str("/get-application"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_application_match(f) }, { res, mode => distilled.json_body<GetApplicationOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -145,6 +148,7 @@ pub fn get_component(req: GetComponentInput) -> GetComponentOutput
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "SsmSap.GetComponent", method: "SsmSap/GetComponent", system: "aws-api", attributes: [("url.template", .Str("/get-component"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_component_match(f) }, { res, mode => distilled.json_body<GetComponentOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -179,6 +183,7 @@ pub fn get_configuration_check_operation(req: GetConfigurationCheckOperationInpu
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "SsmSap.GetConfigurationCheckOperation", method: "SsmSap/GetConfigurationCheckOperation", system: "aws-api", attributes: [("url.template", .Str("/get-configuration-check-operation"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_configuration_check_operation_match(f) }, { res, mode => distilled.json_body<GetConfigurationCheckOperationOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -215,6 +220,7 @@ pub fn get_database(req: GetDatabaseInput) -> GetDatabaseOutput
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "SsmSap.GetDatabase", method: "SsmSap/GetDatabase", system: "aws-api", attributes: [("url.template", .Str("/get-database"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], ["SecretId"], []) }
     match move distilled.execute(op, to, call, { f => get_database_match(f) }, { res, mode => distilled.json_body<GetDatabaseOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -248,6 +254,7 @@ pub fn get_operation(req: GetOperationInput) -> GetOperationOutput
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "SsmSap.GetOperation", method: "SsmSap/GetOperation", system: "aws-api", attributes: [("url.template", .Str("/get-operation"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_operation_match(f) }, { res, mode => distilled.json_body<GetOperationOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -284,6 +291,7 @@ pub fn get_resource_permission(req: GetResourcePermissionInput) -> GetResourcePe
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "SsmSap.GetResourcePermission", method: "SsmSap/GetResourcePermission", system: "aws-api", attributes: [("url.template", .Str("/get-resource-permission"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_resource_permission_match(f) }, { res, mode => distilled.json_body<GetResourcePermissionOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -322,6 +330,7 @@ pub fn list_applications(req: ListApplicationsInput) -> ListApplicationsOutput
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "SsmSap.ListApplications", method: "SsmSap/ListApplications", system: "aws-api", attributes: [("url.template", .Str("/list-applications"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_applications_match(f) }, { res, mode => distilled.json_body<ListApplicationsOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -396,6 +405,7 @@ pub fn list_components(req: ListComponentsInput) -> ListComponentsOutput
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "SsmSap.ListComponents", method: "SsmSap/ListComponents", system: "aws-api", attributes: [("url.template", .Str("/list-components"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_components_match(f) }, { res, mode => distilled.json_body<ListComponentsOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -466,6 +476,7 @@ pub fn list_configuration_check_definitions(req: ListConfigurationCheckDefinitio
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "SsmSap.ListConfigurationCheckDefinitions", method: "SsmSap/ListConfigurationCheckDefinitions", system: "aws-api", attributes: [("url.template", .Str("/list-configuration-check-definitions"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_configuration_check_definitions_match(f) }, { res, mode => distilled.json_body<ListConfigurationCheckDefinitionsOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -539,6 +550,7 @@ pub fn list_configuration_check_operations(req: ListConfigurationCheckOperations
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "SsmSap.ListConfigurationCheckOperations", method: "SsmSap/ListConfigurationCheckOperations", system: "aws-api", attributes: [("url.template", .Str("/list-configuration-check-operations"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_configuration_check_operations_match(f) }, { res, mode => distilled.json_body<ListConfigurationCheckOperationsOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -613,6 +625,7 @@ pub fn list_databases(req: ListDatabasesInput) -> ListDatabasesOutput
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "SsmSap.ListDatabases", method: "SsmSap/ListDatabases", system: "aws-api", attributes: [("url.template", .Str("/list-databases"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_databases_match(f) }, { res, mode => distilled.json_body<ListDatabasesOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -686,6 +699,7 @@ pub fn list_operation_events(req: ListOperationEventsInput) -> ListOperationEven
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "SsmSap.ListOperationEvents", method: "SsmSap/ListOperationEvents", system: "aws-api", attributes: [("url.template", .Str("/list-operation-events"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_operation_events_match(f) }, { res, mode => distilled.json_body<ListOperationEventsOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -756,6 +770,7 @@ pub fn list_operations(req: ListOperationsInput) -> ListOperationsOutput
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "SsmSap.ListOperations", method: "SsmSap/ListOperations", system: "aws-api", attributes: [("url.template", .Str("/list-operations"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_operations_match(f) }, { res, mode => distilled.json_body<ListOperationsOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -825,6 +840,7 @@ pub fn list_sub_check_results(req: ListSubCheckResultsInput) -> ListSubCheckResu
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "SsmSap.ListSubCheckResults", method: "SsmSap/ListSubCheckResults", system: "aws-api", attributes: [("url.template", .Str("/list-sub-check-results"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_sub_check_results_match(f) }, { res, mode => distilled.json_body<ListSubCheckResultsOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -894,6 +910,7 @@ pub fn list_sub_check_rule_results(req: ListSubCheckRuleResultsInput) -> ListSub
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "SsmSap.ListSubCheckRuleResults", method: "SsmSap/ListSubCheckRuleResults", system: "aws-api", attributes: [("url.template", .Str("/list-sub-check-rule-results"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_sub_check_rule_results_match(f) }, { res, mode => distilled.json_body<ListSubCheckRuleResultsOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -959,6 +976,7 @@ pub fn list_tags_for_resource(req: ListTagsForResourceRequest) -> ListTagsForRes
     distilled.push_label(mut target, "resourceArn", req.resource_arn)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "SsmSap.ListTagsForResource", method: "SsmSap/ListTagsForResource", system: "aws-api", attributes: [("url.template", .Str("/tags/{resourceArn}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("resourceArn", distilled.to_value(req.resource_arn))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_tags_for_resource_match(f) }, { res, mode => distilled.json_body<ListTagsForResourceResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -997,6 +1015,7 @@ pub fn put_resource_permission(req: PutResourcePermissionInput) -> PutResourcePe
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "SsmSap.PutResourcePermission", method: "SsmSap/PutResourcePermission", system: "aws-api", attributes: [("url.template", .Str("/put-resource-permission"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => put_resource_permission_match(f) }, { res, mode => distilled.json_body<PutResourcePermissionOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1048,6 +1067,7 @@ pub fn register_application(req: RegisterApplicationInput) -> RegisterApplicatio
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "SsmSap.RegisterApplication", method: "SsmSap/RegisterApplication", system: "aws-api", attributes: [("url.template", .Str("/register-application"))] })
+    if distilled.Telemetry.verbose() { op.tell([], ["SecretId"], [], []) }
     match move distilled.execute(op, to, call, { f => register_application_match(f) }, { res, mode => distilled.json_body<RegisterApplicationOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1088,6 +1108,7 @@ pub fn start_application(req: StartApplicationInput) -> StartApplicationOutput
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "SsmSap.StartApplication", method: "SsmSap/StartApplication", system: "aws-api", attributes: [("url.template", .Str("/start-application"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => start_application_match(f) }, { res, mode => distilled.json_body<StartApplicationOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1129,6 +1150,7 @@ pub fn start_application_refresh(req: StartApplicationRefreshInput) -> StartAppl
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "SsmSap.StartApplicationRefresh", method: "SsmSap/StartApplicationRefresh", system: "aws-api", attributes: [("url.template", .Str("/start-application-refresh"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => start_application_refresh_match(f) }, { res, mode => distilled.json_body<StartApplicationRefreshOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1170,6 +1192,7 @@ pub fn start_configuration_checks(req: StartConfigurationChecksInput) -> StartCo
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "SsmSap.StartConfigurationChecks", method: "SsmSap/StartConfigurationChecks", system: "aws-api", attributes: [("url.template", .Str("/start-configuration-checks"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => start_configuration_checks_match(f) }, { res, mode => distilled.json_body<StartConfigurationChecksOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1213,6 +1236,7 @@ pub fn stop_application(req: StopApplicationInput) -> StopApplicationOutput
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "SsmSap.StopApplication", method: "SsmSap/StopApplication", system: "aws-api", attributes: [("url.template", .Str("/stop-application"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => stop_application_match(f) }, { res, mode => distilled.json_body<StopApplicationOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1251,6 +1275,7 @@ pub fn tag_resource(req: TagResourceRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "SsmSap.TagResource", method: "SsmSap/TagResource", system: "aws-api", attributes: [("url.template", .Str("/tags/{resourceArn}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("resourceArn", distilled.to_value(req.resource_arn))], [], [], []) }
     match move distilled.execute(op, to, call, { f => tag_resource_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1283,6 +1308,7 @@ pub fn untag_resource(req: UntagResourceRequest) -> ()
     for item in req.tag_keys { distilled.push_query(mut target, "tagKeys", item) }
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "SsmSap.UntagResource", method: "SsmSap/UntagResource", system: "aws-api", attributes: [("url.template", .Str("/tags/{resourceArn}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("resourceArn", distilled.to_value(req.resource_arn)), ("tagKeys", distilled.to_value(req.tag_keys))], [], [], []) }
     match move distilled.execute(op, to, call, { f => untag_resource_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1327,6 +1353,7 @@ pub fn update_application_settings(req: UpdateApplicationSettingsInput) -> Updat
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "SsmSap.UpdateApplicationSettings", method: "SsmSap/UpdateApplicationSettings", system: "aws-api", attributes: [("url.template", .Str("/update-application-settings"))] })
+    if distilled.Telemetry.verbose() { op.tell([], ["SecretId"], [], []) }
     match move distilled.execute(op, to, call, { f => update_application_settings_match(f) }, { res, mode => distilled.json_body<UpdateApplicationSettingsOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

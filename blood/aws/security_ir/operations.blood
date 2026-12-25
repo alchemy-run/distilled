@@ -49,6 +49,7 @@ pub fn batch_get_member_account_details(req: BatchGetMemberAccountDetailsRequest
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "SecurityIR.BatchGetMemberAccountDetails", method: "SecurityIR/BatchGetMemberAccountDetails", system: "aws-api", attributes: [("url.template", .Str("/v1/membership/{membershipId}/batch-member-details"))] })
+    if distilled.Telemetry.verbose() { op.tell([("membershipId", distilled.to_value(req.membership_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => batch_get_member_account_details_match(f) }, { res, mode => distilled.json_body<BatchGetMemberAccountDetailsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -98,6 +99,7 @@ pub fn cancel_membership(req: CancelMembershipRequest) -> CancelMembershipRespon
     distilled.push_label(mut target, "membershipId", req.membership_id)?
     let call = distilled.Call { method: http.Method.Put, target, accept: "" }
     let op = described(distilled.Operation { name: "SecurityIR.CancelMembership", method: "SecurityIR/CancelMembership", system: "aws-api", attributes: [("url.template", .Str("/v1/membership/{membershipId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("membershipId", distilled.to_value(req.membership_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cancel_membership_match(f) }, { res, mode => distilled.json_body<CancelMembershipResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -146,6 +148,7 @@ pub fn close_case(req: CloseCaseRequest) -> CloseCaseResponse
     target.push("/close-case")
     let call = distilled.Call { method: http.Method.Post, target, accept: "" }
     let op = described(distilled.Operation { name: "SecurityIR.CloseCase", method: "SecurityIR/CloseCase", system: "aws-api", attributes: [("url.template", .Str("/v1/cases/{caseId}/close-case"))] })
+    if distilled.Telemetry.verbose() { op.tell([("caseId", distilled.to_value(req.case_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => close_case_match(f) }, { res, mode => distilled.json_body<CloseCaseResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -210,6 +213,7 @@ pub fn create_case(req: CreateCaseRequest) -> CreateCaseResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "SecurityIR.CreateCase", method: "SecurityIR/CreateCase", system: "aws-api", attributes: [("url.template", .Str("/v1/create-case"))] })
+    if distilled.Telemetry.verbose() { op.tell([], ["description", "email", "ipAddress", "jobTitle", "name", "title"], [], []) }
     match move distilled.execute(op, to, call, { f => create_case_match(f) }, { res, mode => distilled.json_body<CreateCaseResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -266,6 +270,7 @@ pub fn create_case_comment(req: CreateCaseCommentRequest) -> CreateCaseCommentRe
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "SecurityIR.CreateCaseComment", method: "SecurityIR/CreateCaseComment", system: "aws-api", attributes: [("url.template", .Str("/v1/cases/{caseId}/create-comment"))] })
+    if distilled.Telemetry.verbose() { op.tell([("caseId", distilled.to_value(req.case_id))], ["body"], [], []) }
     match move distilled.execute(op, to, call, { f => create_case_comment_match(f) }, { res, mode => distilled.json_body<CreateCaseCommentResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -324,6 +329,7 @@ pub fn create_membership(req: CreateMembershipRequest) -> CreateMembershipRespon
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "SecurityIR.CreateMembership", method: "SecurityIR/CreateMembership", system: "aws-api", attributes: [("url.template", .Str("/v1/membership"))] })
+    if distilled.Telemetry.verbose() { op.tell([], ["email", "jobTitle", "membershipName", "name"], [], []) }
     match move distilled.execute(op, to, call, { f => create_membership_match(f) }, { res, mode => distilled.json_body<CreateMembershipResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -372,6 +378,7 @@ pub fn get_case(req: GetCaseRequest) -> GetCaseResponse
     target.push("/get-case")
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "SecurityIR.GetCase", method: "SecurityIR/GetCase", system: "aws-api", attributes: [("url.template", .Str("/v1/cases/{caseId}/get-case"))] })
+    if distilled.Telemetry.verbose() { op.tell([("caseId", distilled.to_value(req.case_id))], [], ["description", "email", "fileName", "ipAddress", "jobTitle", "name", "title"], []) }
     match move distilled.execute(op, to, call, { f => get_case_match(f) }, { res, mode => distilled.json_body<GetCaseResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -421,6 +428,7 @@ pub fn get_case_attachment_download_url(req: GetCaseAttachmentDownloadUrlRequest
     distilled.push_label(mut target, "attachmentId", req.attachment_id)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "SecurityIR.GetCaseAttachmentDownloadUrl", method: "SecurityIR/GetCaseAttachmentDownloadUrl", system: "aws-api", attributes: [("url.template", .Str("/v1/cases/{caseId}/get-presigned-url/{attachmentId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("caseId", distilled.to_value(req.case_id)), ("attachmentId", distilled.to_value(req.attachment_id))], [], ["attachmentPresignedUrl"], []) }
     match move distilled.execute(op, to, call, { f => get_case_attachment_download_url_match(f) }, { res, mode => distilled.json_body<GetCaseAttachmentDownloadUrlResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -478,6 +486,7 @@ pub fn get_case_attachment_upload_url(req: GetCaseAttachmentUploadUrlRequest) ->
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "SecurityIR.GetCaseAttachmentUploadUrl", method: "SecurityIR/GetCaseAttachmentUploadUrl", system: "aws-api", attributes: [("url.template", .Str("/v1/cases/{caseId}/get-presigned-url"))] })
+    if distilled.Telemetry.verbose() { op.tell([("caseId", distilled.to_value(req.case_id))], ["fileName"], ["attachmentPresignedUrl"], []) }
     match move distilled.execute(op, to, call, { f => get_case_attachment_upload_url_match(f) }, { res, mode => distilled.json_body<GetCaseAttachmentUploadUrlResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -532,6 +541,7 @@ pub fn get_finding_metrics(req: GetFindingMetricsRequest) -> GetFindingMetricsRe
     distilled.push_query(mut target, "endDate", req.end_date)
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "SecurityIR.GetFindingMetrics", method: "SecurityIR/GetFindingMetrics", system: "aws-api", attributes: [("url.template", .Str("/v1/membership/{membershipId}/finding-metrics"))] })
+    if distilled.Telemetry.verbose() { op.tell([("membershipId", distilled.to_value(req.membership_id)), ("startDate", distilled.to_value(req.start_date)), ("endDate", distilled.to_value(req.end_date))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_finding_metrics_match(f) }, { res, mode => distilled.json_body<GetFindingMetricsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -579,6 +589,7 @@ pub fn get_membership(req: GetMembershipRequest) -> GetMembershipResponse
     distilled.push_label(mut target, "membershipId", req.membership_id)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "SecurityIR.GetMembership", method: "SecurityIR/GetMembership", system: "aws-api", attributes: [("url.template", .Str("/v1/membership/{membershipId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("membershipId", distilled.to_value(req.membership_id))], [], ["email", "jobTitle", "membershipName", "name"], []) }
     match move distilled.execute(op, to, call, { f => get_membership_match(f) }, { res, mode => distilled.json_body<GetMembershipResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -634,6 +645,7 @@ pub fn list_case_edits(req: ListCaseEditsRequest) -> ListCaseEditsResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "SecurityIR.ListCaseEdits", method: "SecurityIR/ListCaseEdits", system: "aws-api", attributes: [("url.template", .Str("/v1/cases/{caseId}/list-case-edits"))] })
+    if distilled.Telemetry.verbose() { op.tell([("caseId", distilled.to_value(req.case_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_case_edits_match(f) }, { res, mode => distilled.json_body<ListCaseEditsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -721,6 +733,7 @@ pub fn list_cases(req: ListCasesRequest) -> ListCasesResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "SecurityIR.ListCases", method: "SecurityIR/ListCases", system: "aws-api", attributes: [("url.template", .Str("/v1/list-cases"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], ["title"], []) }
     match move distilled.execute(op, to, call, { f => list_cases_match(f) }, { res, mode => distilled.json_body<ListCasesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -810,6 +823,7 @@ pub fn list_comments(req: ListCommentsRequest) -> ListCommentsResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "SecurityIR.ListComments", method: "SecurityIR/ListComments", system: "aws-api", attributes: [("url.template", .Str("/v1/cases/{caseId}/list-comments"))] })
+    if distilled.Telemetry.verbose() { op.tell([("caseId", distilled.to_value(req.case_id))], [], ["body"], []) }
     match move distilled.execute(op, to, call, { f => list_comments_match(f) }, { res, mode => distilled.json_body<ListCommentsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -899,6 +913,7 @@ pub fn list_investigations(req: ListInvestigationsRequest) -> ListInvestigations
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "SecurityIR.ListInvestigations", method: "SecurityIR/ListInvestigations", system: "aws-api", attributes: [("url.template", .Str("/v1/cases/{caseId}/list-investigations"))] })
+    if distilled.Telemetry.verbose() { op.tell([("nextToken", distilled.told(req.next_token)), ("maxResults", distilled.told(req.max_results)), ("caseId", distilled.to_value(req.case_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_investigations_match(f) }, { res, mode => distilled.json_body<ListInvestigationsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -986,6 +1001,7 @@ pub fn list_memberships(req: ListMembershipsRequest) -> ListMembershipsResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "SecurityIR.ListMemberships", method: "SecurityIR/ListMemberships", system: "aws-api", attributes: [("url.template", .Str("/v1/memberships"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_memberships_match(f) }, { res, mode => distilled.json_body<ListMembershipsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1067,6 +1083,7 @@ pub fn list_tags_for_resource(req: ListTagsForResourceInput) -> ListTagsForResou
     distilled.push_label(mut target, "resourceArn", req.resource_arn)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "SecurityIR.ListTagsForResource", method: "SecurityIR/ListTagsForResource", system: "aws-api", attributes: [("url.template", .Str("/v1/tags/{resourceArn}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("resourceArn", distilled.to_value(req.resource_arn))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_tags_for_resource_match(f) }, { res, mode => distilled.json_body<ListTagsForResourceOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1126,6 +1143,7 @@ pub fn send_feedback(req: SendFeedbackRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "SecurityIR.SendFeedback", method: "SecurityIR/SendFeedback", system: "aws-api", attributes: [("url.template", .Str("/v1/cases/{caseId}/feedback/{resultId}/send-feedback"))] })
+    if distilled.Telemetry.verbose() { op.tell([("caseId", distilled.to_value(req.case_id)), ("resultId", distilled.to_value(req.result_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => send_feedback_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1179,6 +1197,7 @@ pub fn tag_resource(req: TagResourceInput) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "SecurityIR.TagResource", method: "SecurityIR/TagResource", system: "aws-api", attributes: [("url.template", .Str("/v1/tags/{resourceArn}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("resourceArn", distilled.to_value(req.resource_arn))], [], [], []) }
     match move distilled.execute(op, to, call, { f => tag_resource_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1227,6 +1246,7 @@ pub fn untag_resource(req: UntagResourceInput) -> ()
     for item in req.tag_keys { distilled.push_query(mut target, "tagKeys", item) }
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "SecurityIR.UntagResource", method: "SecurityIR/UntagResource", system: "aws-api", attributes: [("url.template", .Str("/v1/tags/{resourceArn}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("resourceArn", distilled.to_value(req.resource_arn)), ("tagKeys", distilled.to_value(req.tag_keys))], [], [], []) }
     match move distilled.execute(op, to, call, { f => untag_resource_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1296,6 +1316,7 @@ pub fn update_case(req: UpdateCaseRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "SecurityIR.UpdateCase", method: "SecurityIR/UpdateCase", system: "aws-api", attributes: [("url.template", .Str("/v1/cases/{caseId}/update-case"))] })
+    if distilled.Telemetry.verbose() { op.tell([("caseId", distilled.to_value(req.case_id))], ["description", "email", "ipAddress", "jobTitle", "name", "title"], [], []) }
     match move distilled.execute(op, to, call, { f => update_case_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1351,6 +1372,7 @@ pub fn update_case_comment(req: UpdateCaseCommentRequest) -> UpdateCaseCommentRe
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "SecurityIR.UpdateCaseComment", method: "SecurityIR/UpdateCaseComment", system: "aws-api", attributes: [("url.template", .Str("/v1/cases/{caseId}/update-case-comment/{commentId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("caseId", distilled.to_value(req.case_id)), ("commentId", distilled.to_value(req.comment_id))], ["body"], ["body"], []) }
     match move distilled.execute(op, to, call, { f => update_case_comment_match(f) }, { res, mode => distilled.json_body<UpdateCaseCommentResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1414,6 +1436,7 @@ pub fn update_case_status(req: UpdateCaseStatusRequest) -> UpdateCaseStatusRespo
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "SecurityIR.UpdateCaseStatus", method: "SecurityIR/UpdateCaseStatus", system: "aws-api", attributes: [("url.template", .Str("/v1/cases/{caseId}/update-case-status"))] })
+    if distilled.Telemetry.verbose() { op.tell([("caseId", distilled.to_value(req.case_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_case_status_match(f) }, { res, mode => distilled.json_body<UpdateCaseStatusResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1472,6 +1495,7 @@ pub fn update_membership(req: UpdateMembershipRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "SecurityIR.UpdateMembership", method: "SecurityIR/UpdateMembership", system: "aws-api", attributes: [("url.template", .Str("/v1/membership/{membershipId}/update-membership"))] })
+    if distilled.Telemetry.verbose() { op.tell([("membershipId", distilled.to_value(req.membership_id))], ["email", "jobTitle", "membershipName", "name"], [], []) }
     match move distilled.execute(op, to, call, { f => update_membership_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1528,6 +1552,7 @@ pub fn update_resolver_type(req: UpdateResolverTypeRequest) -> UpdateResolverTyp
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "SecurityIR.UpdateResolverType", method: "SecurityIR/UpdateResolverType", system: "aws-api", attributes: [("url.template", .Str("/v1/cases/{caseId}/update-resolver-type"))] })
+    if distilled.Telemetry.verbose() { op.tell([("caseId", distilled.to_value(req.case_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_resolver_type_match(f) }, { res, mode => distilled.json_body<UpdateResolverTypeResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

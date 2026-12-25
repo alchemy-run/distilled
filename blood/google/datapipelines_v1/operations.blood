@@ -46,6 +46,7 @@ pub fn create_projects_locations_pipelines(req: CreateProjectsLocationsPipelines
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Datapipelines.CreateProjectsLocationsPipelines", method: "datapipelines/CreateProjectsLocationsPipelines", system: "gcp-api", attributes: [("gcp.client.service", .Str("datapipelines")), ("url.template", .Str("v1/{+parent}/pipelines")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("parent", distilled.to_value(req.parent))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_projects_locations_pipelines_match(f) }, { res, mode => distilled.json_body<GoogleCloudDatapipelinesV1Pipeline>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -78,6 +79,7 @@ pub fn delete_projects_locations_pipelines(req: DeleteProjectsLocationsPipelines
     }
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Datapipelines.DeleteProjectsLocationsPipelines", method: "datapipelines/DeleteProjectsLocationsPipelines", system: "gcp-api", attributes: [("gcp.client.service", .Str("datapipelines")), ("url.template", .Str("v1/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_projects_locations_pipelines_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -109,6 +111,7 @@ pub fn get_projects_locations_pipelines(req: GetProjectsLocationsPipelinesReques
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Datapipelines.GetProjectsLocationsPipelines", method: "datapipelines/GetProjectsLocationsPipelines", system: "gcp-api", attributes: [("gcp.client.service", .Str("datapipelines")), ("url.template", .Str("v1/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_projects_locations_pipelines_match(f) }, { res, mode => distilled.json_body<GoogleCloudDatapipelinesV1Pipeline>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -147,6 +150,7 @@ pub fn list_projects_locations_pipelines(req: ListProjectsLocationsPipelinesRequ
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Datapipelines.ListProjectsLocationsPipelines", method: "datapipelines/ListProjectsLocationsPipelines", system: "gcp-api", attributes: [("gcp.client.service", .Str("datapipelines")), ("url.template", .Str("v1/{+parent}/pipelines")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("parent", distilled.to_value(req.parent)), ("pageToken", distilled.told(req.page_token)), ("filter", distilled.told(req.filter)), ("pageSize", distilled.told(req.page_size))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_projects_locations_pipelines_match(f) }, { res, mode => distilled.json_body<GoogleCloudDatapipelinesV1ListPipelinesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -199,6 +203,7 @@ pub fn list_projects_locations_pipelines_jobs(req: ListProjectsLocationsPipeline
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Datapipelines.ListProjectsLocationsPipelinesJobs", method: "datapipelines/ListProjectsLocationsPipelinesJobs", system: "gcp-api", attributes: [("gcp.client.service", .Str("datapipelines")), ("url.template", .Str("v1/{+parent}/jobs")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("parent", distilled.to_value(req.parent)), ("pageToken", distilled.told(req.page_token)), ("pageSize", distilled.told(req.page_size))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_projects_locations_pipelines_jobs_match(f) }, { res, mode => distilled.json_body<GoogleCloudDatapipelinesV1ListJobsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -265,6 +270,7 @@ pub fn patch_projects_locations_pipelines(req: PatchProjectsLocationsPipelinesRe
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Datapipelines.PatchProjectsLocationsPipelines", method: "datapipelines/PatchProjectsLocationsPipelines", system: "gcp-api", attributes: [("gcp.client.service", .Str("datapipelines")), ("url.template", .Str("v1/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("updateMask", distilled.told(req.update_mask)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => patch_projects_locations_pipelines_match(f) }, { res, mode => distilled.json_body<GoogleCloudDatapipelinesV1Pipeline>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -306,6 +312,7 @@ pub fn run_projects_locations_pipelines(req: RunProjectsLocationsPipelinesReques
     let content = if data.len() == 0 { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Datapipelines.RunProjectsLocationsPipelines", method: "datapipelines/RunProjectsLocationsPipelines", system: "gcp-api", attributes: [("gcp.client.service", .Str("datapipelines")), ("url.template", .Str("v1/{+name}:run")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => run_projects_locations_pipelines_match(f) }, { res, mode => distilled.json_body<GoogleCloudDatapipelinesV1RunPipelineResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -346,6 +353,7 @@ pub fn stop_projects_locations_pipelines(req: StopProjectsLocationsPipelinesRequ
     let content = if data.len() == 0 { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Datapipelines.StopProjectsLocationsPipelines", method: "datapipelines/StopProjectsLocationsPipelines", system: "gcp-api", attributes: [("gcp.client.service", .Str("datapipelines")), ("url.template", .Str("v1/{+name}:stop")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => stop_projects_locations_pipelines_match(f) }, { res, mode => distilled.json_body<GoogleCloudDatapipelinesV1Pipeline>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

@@ -22,6 +22,7 @@ pub fn get_refund(req: GetRefundRequest) -> Refund
     distilled.push_label(mut target, "id", req.id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Whop.GetRefund", method: "Refunds/GetRefund", system: "whop-api", attributes: [("url.template", .Str("/refunds/{id}")), ("whop.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_refund_match(f) }, { res, mode => distilled.json_body<Refund>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -80,6 +81,7 @@ pub fn list_refunds(req: ListRefundsRequest) -> ListRefundsResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Whop.ListRefunds", method: "Refunds/ListRefunds", system: "whop-api", attributes: [("url.template", .Str("/refunds"))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.told(req.account_id)), ("payment_id", distilled.told(req.payment_id)), ("user_id", distilled.told(req.user_id)), ("created_before", distilled.told(req.created_before)), ("created_after", distilled.told(req.created_after)), ("order", distilled.told(req.order)), ("direction", distilled.told(req.direction)), ("first", distilled.told(req.first)), ("after", distilled.told(req.after)), ("last", distilled.told(req.last)), ("before", distilled.told(req.before))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_refunds_match(f) }, { res, mode => distilled.json_body<ListRefundsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

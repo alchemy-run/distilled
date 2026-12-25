@@ -15,6 +15,7 @@ pub fn cancel_account_billing_purchase(req: CancelAccountBillingPurchaseRequest)
     distilled.push_label(mut target, "purchase_id", req.purchase_id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Entire.CancelAccountBillingPurchase", method: "Billing/CancelAccountBillingPurchase", system: "entire-api", attributes: [("url.template", .Str("/api/v1/me/billing/purchases/{purchase_id}")), ("entire.purchase_id", .Str(req.purchase_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("purchase_id", distilled.to_value(req.purchase_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => entire.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail entire.api_error(found.id, failure)
@@ -31,6 +32,7 @@ pub fn cancel_org_billing_purchase(req: CancelOrgBillingPurchaseRequest) -> ()
     distilled.push_label(mut target, "purchase_id", req.purchase_id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Entire.CancelOrgBillingPurchase", method: "Billing/CancelOrgBillingPurchase", system: "entire-api", attributes: [("url.template", .Str("/api/v1/orgs/{org_id}/billing/purchases/{purchase_id}")), ("entire.org_id", .Str(req.org_id.clone())), ("entire.purchase_id", .Str(req.purchase_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("org_id", distilled.to_value(req.org_id)), ("purchase_id", distilled.to_value(req.purchase_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => entire.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail entire.api_error(found.id, failure)
@@ -50,6 +52,7 @@ pub fn complete_account_billing_signup(req: CompleteAccountBillingSignupRequest)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Entire.CompleteAccountBillingSignup", method: "Billing/CompleteAccountBillingSignup", system: "entire-api", attributes: [("url.template", .Str("/api/v1/me/billing/complete"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => entire.api_match(f) }, { res, mode => distilled.json_body<BillingStatus>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail entire.api_error(found.id, failure)
@@ -71,6 +74,7 @@ pub fn complete_org_billing_signup(req: CompleteOrgBillingSignupRequest) -> Bill
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Entire.CompleteOrgBillingSignup", method: "Billing/CompleteOrgBillingSignup", system: "entire-api", attributes: [("url.template", .Str("/api/v1/orgs/{org_id}/billing/complete")), ("entire.org_id", .Str(req.org_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("org_id", distilled.to_value(req.org_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => entire.api_match(f) }, { res, mode => distilled.json_body<BillingStatus>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail entire.api_error(found.id, failure)
@@ -94,6 +98,7 @@ pub fn create_account_billing_checkout_purchase(req: CreateAccountBillingCheckou
     headers.push(("Idempotency-Key", req.idempotency_key.clone()))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "Entire.CreateAccountBillingCheckoutPurchase", method: "Billing/CreateAccountBillingCheckoutPurchase", system: "entire-api", attributes: [("url.template", .Str("/api/v1/me/billing/checkout-purchases"))] })
+    if distilled.Telemetry.verbose() { op.tell([("Idempotency-Key", distilled.to_value(req.idempotency_key))], [], [], []) }
     match move distilled.execute(op, to, call, { f => entire.api_match(f) }, { res, mode => distilled.json_body<BillingPurchase>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail entire.api_error(found.id, failure)
@@ -119,6 +124,7 @@ pub fn create_account_billing_promo_redemption(req: CreateAccountBillingPromoRed
     headers.push(("Idempotency-Key", distilled.idempotency_key(req.idempotency_key)?))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "Entire.CreateAccountBillingPromoRedemption", method: "Billing/CreateAccountBillingPromoRedemption", system: "entire-api", attributes: [("url.template", .Str("/api/v1/me/billing/promo-redemptions"))] })
+    if distilled.Telemetry.verbose() { op.tell([("Idempotency-Key", distilled.told(req.idempotency_key))], [], [], []) }
     match move distilled.execute(op, to, call, { f => entire.api_match(f) }, { res, mode => distilled.json_body<BillingPromoRedemption>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail entire.api_error(found.id, failure)
@@ -140,6 +146,7 @@ pub fn create_account_billing_purchase(req: CreateAccountBillingPurchaseRequest)
     headers.push(("Idempotency-Key", distilled.idempotency_key(req.idempotency_key)?))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "Entire.CreateAccountBillingPurchase", method: "Billing/CreateAccountBillingPurchase", system: "entire-api", attributes: [("url.template", .Str("/api/v1/me/billing/purchases"))] })
+    if distilled.Telemetry.verbose() { op.tell([("Idempotency-Key", distilled.told(req.idempotency_key))], [], [], []) }
     match move distilled.execute(op, to, call, { f => entire.api_match(f) }, { res, mode => distilled.json_body<BillingPurchase>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail entire.api_error(found.id, failure)
@@ -166,6 +173,7 @@ pub fn create_account_billing_settings_session(req: CreateAccountBillingSettings
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Entire.CreateAccountBillingSettingsSession", method: "Billing/CreateAccountBillingSettingsSession", system: "entire-api", attributes: [("url.template", .Str("/api/v1/me/billing/settings-sessions"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => entire.api_match(f) }, { res, mode => distilled.json_body<BillingSettingsSession>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail entire.api_error(found.id, failure)
@@ -191,6 +199,7 @@ pub fn create_org_billing_checkout_purchase(req: CreateOrgBillingCheckoutPurchas
     headers.push(("Idempotency-Key", req.idempotency_key.clone()))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "Entire.CreateOrgBillingCheckoutPurchase", method: "Billing/CreateOrgBillingCheckoutPurchase", system: "entire-api", attributes: [("url.template", .Str("/api/v1/orgs/{org_id}/billing/checkout-purchases")), ("entire.org_id", .Str(req.org_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("org_id", distilled.to_value(req.org_id)), ("Idempotency-Key", distilled.to_value(req.idempotency_key))], [], [], []) }
     match move distilled.execute(op, to, call, { f => entire.api_match(f) }, { res, mode => distilled.json_body<BillingPurchase>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail entire.api_error(found.id, failure)
@@ -219,6 +228,7 @@ pub fn create_org_billing_promo_redemption(req: CreateOrgBillingPromoRedemptionR
     headers.push(("Idempotency-Key", distilled.idempotency_key(req.idempotency_key)?))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "Entire.CreateOrgBillingPromoRedemption", method: "Billing/CreateOrgBillingPromoRedemption", system: "entire-api", attributes: [("url.template", .Str("/api/v1/orgs/{org_id}/billing/promo-redemptions")), ("entire.org_id", .Str(req.org_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("org_id", distilled.to_value(req.org_id)), ("Idempotency-Key", distilled.told(req.idempotency_key))], [], [], []) }
     match move distilled.execute(op, to, call, { f => entire.api_match(f) }, { res, mode => distilled.json_body<BillingPromoRedemption>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail entire.api_error(found.id, failure)
@@ -242,6 +252,7 @@ pub fn create_org_billing_purchase(req: CreateOrgBillingPurchaseRequest) -> Bill
     headers.push(("Idempotency-Key", distilled.idempotency_key(req.idempotency_key)?))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "Entire.CreateOrgBillingPurchase", method: "Billing/CreateOrgBillingPurchase", system: "entire-api", attributes: [("url.template", .Str("/api/v1/orgs/{org_id}/billing/purchases")), ("entire.org_id", .Str(req.org_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("org_id", distilled.to_value(req.org_id)), ("Idempotency-Key", distilled.told(req.idempotency_key))], [], [], []) }
     match move distilled.execute(op, to, call, { f => entire.api_match(f) }, { res, mode => distilled.json_body<BillingPurchase>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail entire.api_error(found.id, failure)
@@ -271,6 +282,7 @@ pub fn create_org_billing_settings_session(req: CreateOrgBillingSettingsSessionR
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Entire.CreateOrgBillingSettingsSession", method: "Billing/CreateOrgBillingSettingsSession", system: "entire-api", attributes: [("url.template", .Str("/api/v1/orgs/{org_id}/billing/settings-sessions")), ("entire.org_id", .Str(req.org_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("org_id", distilled.to_value(req.org_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => entire.api_match(f) }, { res, mode => distilled.json_body<BillingSettingsSession>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail entire.api_error(found.id, failure)
@@ -287,6 +299,7 @@ pub fn get_account_billing(req: GetAccountBillingRequest) -> BillingStatus
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Entire.GetAccountBilling", method: "Billing/GetAccountBilling", system: "entire-api", attributes: [("url.template", .Str("/api/v1/me/billing"))] })
+    if distilled.Telemetry.verbose() { op.tell([("refresh", distilled.told(req.refresh))], [], [], []) }
     match move distilled.execute(op, to, call, { f => entire.api_match(f) }, { res, mode => distilled.json_body<BillingStatus>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail entire.api_error(found.id, failure)
@@ -304,6 +317,7 @@ pub fn get_account_billing_charge_invoice(req: GetAccountBillingChargeInvoiceReq
     target.push("/invoice")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Entire.GetAccountBillingChargeInvoice", method: "Billing/GetAccountBillingChargeInvoice", system: "entire-api", attributes: [("url.template", .Str("/api/v1/me/billing/charges/{charge_id}/invoice")), ("entire.charge_id", .Str(req.charge_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("charge_id", distilled.to_value(req.charge_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => entire.api_match(f) }, { res, mode => distilled.json_body<BillingChargeInvoiceBody>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail entire.api_error(found.id, failure)
@@ -318,6 +332,7 @@ pub fn get_account_billing_purchase(req: GetAccountBillingPurchaseRequest) -> Bi
     distilled.push_label(mut target, "purchase_id", req.purchase_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Entire.GetAccountBillingPurchase", method: "Billing/GetAccountBillingPurchase", system: "entire-api", attributes: [("url.template", .Str("/api/v1/me/billing/purchases/{purchase_id}")), ("entire.purchase_id", .Str(req.purchase_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("purchase_id", distilled.to_value(req.purchase_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => entire.api_match(f) }, { res, mode => distilled.json_body<BillingPurchase>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail entire.api_error(found.id, failure)
@@ -334,6 +349,7 @@ pub fn get_account_billing_spend(req: GetAccountBillingSpendRequest) -> BillingS
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Entire.GetAccountBillingSpend", method: "Billing/GetAccountBillingSpend", system: "entire-api", attributes: [("url.template", .Str("/api/v1/me/billing/spend"))] })
+    if distilled.Telemetry.verbose() { op.tell([("period", distilled.told(req.period))], [], [], []) }
     match move distilled.execute(op, to, call, { f => entire.api_match(f) }, { res, mode => distilled.json_body<BillingSpend>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail entire.api_error(found.id, failure)
@@ -352,6 +368,7 @@ pub fn get_org_billing(req: GetOrgBillingRequest) -> BillingStatus
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Entire.GetOrgBilling", method: "Billing/GetOrgBilling", system: "entire-api", attributes: [("url.template", .Str("/api/v1/orgs/{org_id}/billing")), ("entire.org_id", .Str(req.org_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("org_id", distilled.to_value(req.org_id)), ("refresh", distilled.told(req.refresh))], [], [], []) }
     match move distilled.execute(op, to, call, { f => entire.api_match(f) }, { res, mode => distilled.json_body<BillingStatus>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail entire.api_error(found.id, failure)
@@ -371,6 +388,7 @@ pub fn get_org_billing_charge_invoice(req: GetOrgBillingChargeInvoiceRequest) ->
     target.push("/invoice")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Entire.GetOrgBillingChargeInvoice", method: "Billing/GetOrgBillingChargeInvoice", system: "entire-api", attributes: [("url.template", .Str("/api/v1/orgs/{org_id}/billing/charges/{charge_id}/invoice")), ("entire.org_id", .Str(req.org_id.clone())), ("entire.charge_id", .Str(req.charge_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("org_id", distilled.to_value(req.org_id)), ("charge_id", distilled.to_value(req.charge_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => entire.api_match(f) }, { res, mode => distilled.json_body<BillingChargeInvoiceBody>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail entire.api_error(found.id, failure)
@@ -387,6 +405,7 @@ pub fn get_org_billing_purchase(req: GetOrgBillingPurchaseRequest) -> BillingPur
     distilled.push_label(mut target, "purchase_id", req.purchase_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Entire.GetOrgBillingPurchase", method: "Billing/GetOrgBillingPurchase", system: "entire-api", attributes: [("url.template", .Str("/api/v1/orgs/{org_id}/billing/purchases/{purchase_id}")), ("entire.org_id", .Str(req.org_id.clone())), ("entire.purchase_id", .Str(req.purchase_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("org_id", distilled.to_value(req.org_id)), ("purchase_id", distilled.to_value(req.purchase_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => entire.api_match(f) }, { res, mode => distilled.json_body<BillingPurchase>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail entire.api_error(found.id, failure)
@@ -405,6 +424,7 @@ pub fn get_org_billing_spend(req: GetOrgBillingSpendRequest) -> BillingSpend
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Entire.GetOrgBillingSpend", method: "Billing/GetOrgBillingSpend", system: "entire-api", attributes: [("url.template", .Str("/api/v1/orgs/{org_id}/billing/spend")), ("entire.org_id", .Str(req.org_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("org_id", distilled.to_value(req.org_id)), ("period", distilled.told(req.period))], [], [], []) }
     match move distilled.execute(op, to, call, { f => entire.api_match(f) }, { res, mode => distilled.json_body<BillingSpend>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail entire.api_error(found.id, failure)
@@ -424,6 +444,7 @@ pub fn list_account_billing_charges(req: ListAccountBillingChargesRequest) -> Bi
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Entire.ListAccountBillingCharges", method: "Billing/ListAccountBillingCharges", system: "entire-api", attributes: [("url.template", .Str("/api/v1/me/billing/charges"))] })
+    if distilled.Telemetry.verbose() { op.tell([("cursor", distilled.told(req.cursor)), ("per_page", distilled.told(req.per_page))], [], [], []) }
     match move distilled.execute(op, to, call, { f => entire.api_match(f) }, { res, mode => distilled.json_body<BillingChargesBody>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail entire.api_error(found.id, failure)
@@ -479,6 +500,7 @@ pub fn list_org_billing_charges(req: ListOrgBillingChargesRequest) -> BillingCha
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Entire.ListOrgBillingCharges", method: "Billing/ListOrgBillingCharges", system: "entire-api", attributes: [("url.template", .Str("/api/v1/orgs/{org_id}/billing/charges")), ("entire.org_id", .Str(req.org_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("org_id", distilled.to_value(req.org_id)), ("cursor", distilled.told(req.cursor)), ("per_page", distilled.told(req.per_page))], [], [], []) }
     match move distilled.execute(op, to, call, { f => entire.api_match(f) }, { res, mode => distilled.json_body<BillingChargesBody>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail entire.api_error(found.id, failure)
@@ -533,6 +555,7 @@ pub fn setup_account_billing(req: SetupAccountBillingRequest) -> BillingSetup
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Entire.SetupAccountBilling", method: "Billing/SetupAccountBilling", system: "entire-api", attributes: [("url.template", .Str("/api/v1/me/billing/setup"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => entire.api_match(f) }, { res, mode => distilled.json_body<BillingSetup>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail entire.api_error(found.id, failure)
@@ -555,6 +578,7 @@ pub fn setup_org_billing(req: SetupOrgBillingRequest) -> BillingSetup
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Entire.SetupOrgBilling", method: "Billing/SetupOrgBilling", system: "entire-api", attributes: [("url.template", .Str("/api/v1/orgs/{org_id}/billing/setup")), ("entire.org_id", .Str(req.org_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("org_id", distilled.to_value(req.org_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => entire.api_match(f) }, { res, mode => distilled.json_body<BillingSetup>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail entire.api_error(found.id, failure)
@@ -579,6 +603,7 @@ pub fn update_account_billing(req: UpdateAccountBillingRequest) -> BillingStatus
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Entire.UpdateAccountBilling", method: "Billing/UpdateAccountBilling", system: "entire-api", attributes: [("url.template", .Str("/api/v1/me/billing"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => entire.api_match(f) }, { res, mode => distilled.json_body<BillingStatus>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail entire.api_error(found.id, failure)
@@ -605,6 +630,7 @@ pub fn update_org_billing(req: UpdateOrgBillingRequest) -> BillingStatus
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Entire.UpdateOrgBilling", method: "Billing/UpdateOrgBilling", system: "entire-api", attributes: [("url.template", .Str("/api/v1/orgs/{org_id}/billing")), ("entire.org_id", .Str(req.org_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("org_id", distilled.to_value(req.org_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => entire.api_match(f) }, { res, mode => distilled.json_body<BillingStatus>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail entire.api_error(found.id, failure)

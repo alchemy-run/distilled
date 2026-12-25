@@ -32,6 +32,7 @@ pub fn create_custom_nameserver(req: CreateCustomNameserverRequest) -> CreateCus
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Cloudflare.CreateCustomNameserver", method: "CustomNameservers/CreateCustomNameserver", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/custom_ns")), ("cloudflare.account_id", .Str(req.account_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_custom_nameserver_match(f) }, { res, mode => distilled.json_body<CreateCustomNameserverResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -61,6 +62,7 @@ pub fn delete_custom_nameserver(req: DeleteCustomNameserverRequest) -> Option<Ve
     distilled.push_label(mut target, "custom_ns_id", req.custom_ns_id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Cloudflare.DeleteCustomNameserver", method: "CustomNameservers/DeleteCustomNameserver", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/custom_ns/{custom_ns_id}")), ("cloudflare.account_id", .Str(req.account_id.clone())), ("cloudflare.custom_ns_id", .Str(req.custom_ns_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("custom_ns_id", distilled.to_value(req.custom_ns_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_custom_nameserver_match(f) }, { res, mode => distilled.json_body<Option<Vec<str>>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -90,6 +92,7 @@ pub fn get_zone_custom_nameserver_metadata(req: GetZoneCustomNameserverMetadataR
     target.push("/custom_ns")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudflare.GetZoneCustomNameserverMetadata", method: "CustomNameservers/GetZoneCustomNameserverMetadata", system: "cloudflare-api", attributes: [("url.template", .Str("/zones/{zone_id}/custom_ns")), ("cloudflare.zone_id", .Str(req.zone_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("zone_id", distilled.to_value(req.zone_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_zone_custom_nameserver_metadata_match(f) }, { res, mode => distilled.json_body<GetZoneCustomNameserverMetadataResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -116,6 +119,7 @@ pub fn list_custom_nameservers(req: ListCustomNameserversRequest) -> Option<Vec<
     target.push("/custom_ns")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudflare.ListCustomNameservers", method: "CustomNameservers/ListCustomNameservers", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/custom_ns")), ("cloudflare.account_id", .Str(req.account_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_custom_nameservers_match(f) }, { res, mode => distilled.json_body<Option<Vec<CustomNS>>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

@@ -39,6 +39,7 @@ pub fn create_accounts_labels(req: CreateAccountsLabelsRequest) -> AccountLabel
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Css.CreateAccountsLabels", method: "css/CreateAccountsLabels", system: "gcp-api", attributes: [("gcp.client.service", .Str("css")), ("url.template", .Str("v1/{+parent}/labels")), ("gcp.parent", .Str(req.parent.clone()))], retry: distilled.RetryOverride { max_attempts: .Some(1) } })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("parent", distilled.to_value(req.parent))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_accounts_labels_match(f) }, { res, mode => distilled.json_body<AccountLabel>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -75,6 +76,7 @@ pub fn delete_accounts_css_product_inputs(req: DeleteAccountsCssProductInputsReq
     }
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Css.DeleteAccountsCssProductInputs", method: "css/DeleteAccountsCssProductInputs", system: "gcp-api", attributes: [("gcp.client.service", .Str("css")), ("url.template", .Str("v1/{+name}")), ("gcp.name", .Str(req.name.clone()))], retry: distilled.RetryOverride { max_attempts: .Some(1) } })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name)), ("supplementalFeedId", distilled.told(req.supplemental_feed_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_accounts_css_product_inputs_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -107,6 +109,7 @@ pub fn delete_accounts_labels(req: DeleteAccountsLabelsRequest) -> ()
     }
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Css.DeleteAccountsLabels", method: "css/DeleteAccountsLabels", system: "gcp-api", attributes: [("gcp.client.service", .Str("css")), ("url.template", .Str("v1/{+name}")), ("gcp.name", .Str(req.name.clone()))], retry: distilled.RetryOverride { max_attempts: .Some(1) } })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_accounts_labels_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -140,6 +143,7 @@ pub fn get_accounts(req: GetAccountsRequest) -> Account
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Css.GetAccounts", method: "css/GetAccounts", system: "gcp-api", attributes: [("gcp.client.service", .Str("css")), ("url.template", .Str("v1/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name)), ("parent", distilled.told(req.parent))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_accounts_match(f) }, { res, mode => distilled.json_body<Account>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -170,6 +174,7 @@ pub fn get_accounts_css_products(req: GetAccountsCssProductsRequest) -> CssProdu
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Css.GetAccountsCssProducts", method: "css/GetAccountsCssProducts", system: "gcp-api", attributes: [("gcp.client.service", .Str("css")), ("url.template", .Str("v1/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_accounts_css_products_match(f) }, { res, mode => distilled.json_body<CssProduct>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -220,6 +225,7 @@ pub fn insert_accounts_css_product_inputs(req: InsertAccountsCssProductInputsReq
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Css.InsertAccountsCssProductInputs", method: "css/InsertAccountsCssProductInputs", system: "gcp-api", attributes: [("gcp.client.service", .Str("css")), ("url.template", .Str("v1/{+parent}/cssProductInputs:insert")), ("gcp.parent", .Str(req.parent.clone()))], retry: distilled.RetryOverride { max_attempts: .Some(1) } })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("feedId", distilled.told(req.feed_id)), ("parent", distilled.to_value(req.parent))], [], [], []) }
     match move distilled.execute(op, to, call, { f => insert_accounts_css_product_inputs_match(f) }, { res, mode => distilled.json_body<CssProductInput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -260,6 +266,7 @@ pub fn list_accounts_css_products(req: ListAccountsCssProductsRequest) -> ListCs
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Css.ListAccountsCssProducts", method: "css/ListAccountsCssProducts", system: "gcp-api", attributes: [("gcp.client.service", .Str("css")), ("url.template", .Str("v1/{+parent}/cssProducts")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("pageSize", distilled.told(req.page_size)), ("pageToken", distilled.told(req.page_token)), ("parent", distilled.to_value(req.parent))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_accounts_css_products_match(f) }, { res, mode => distilled.json_body<ListCssProductsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -311,6 +318,7 @@ pub fn list_accounts_labels(req: ListAccountsLabelsRequest) -> ListAccountLabels
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Css.ListAccountsLabels", method: "css/ListAccountsLabels", system: "gcp-api", attributes: [("gcp.client.service", .Str("css")), ("url.template", .Str("v1/{+parent}/labels")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("pageToken", distilled.told(req.page_token)), ("pageSize", distilled.told(req.page_size)), ("parent", distilled.to_value(req.parent))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_accounts_labels_match(f) }, { res, mode => distilled.json_body<ListAccountLabelsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -362,6 +370,7 @@ pub fn list_accounts_quotas(req: ListAccountsQuotasRequest) -> ListQuotaGroupsRe
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Css.ListAccountsQuotas", method: "css/ListAccountsQuotas", system: "gcp-api", attributes: [("gcp.client.service", .Str("css")), ("url.template", .Str("v1/{+parent}/quotas")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("pageSize", distilled.told(req.page_size)), ("pageToken", distilled.told(req.page_token)), ("parent", distilled.to_value(req.parent))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_accounts_quotas_match(f) }, { res, mode => distilled.json_body<ListQuotaGroupsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -420,6 +429,7 @@ pub fn list_child_accounts_accounts(req: ListChildAccountsAccountsRequest) -> Li
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Css.ListChildAccountsAccounts", method: "css/ListChildAccountsAccounts", system: "gcp-api", attributes: [("gcp.client.service", .Str("css")), ("url.template", .Str("v1/{+parent}:listChildAccounts")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("pageSize", distilled.told(req.page_size)), ("pageToken", distilled.told(req.page_token)), ("parent", distilled.to_value(req.parent)), ("labelId", distilled.told(req.label_id)), ("fullName", distilled.told(req.full_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_child_accounts_accounts_match(f) }, { res, mode => distilled.json_body<ListChildAccountsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -483,6 +493,7 @@ pub fn patch_accounts_css_product_inputs(req: PatchAccountsCssProductInputsReque
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Css.PatchAccountsCssProductInputs", method: "css/PatchAccountsCssProductInputs", system: "gcp-api", attributes: [("gcp.client.service", .Str("css")), ("url.template", .Str("v1/{+name}")), ("gcp.name", .Str(req.name.clone()))], retry: distilled.RetryOverride { max_attempts: .Some(1) } })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name)), ("updateMask", distilled.told(req.update_mask))], [], [], []) }
     match move distilled.execute(op, to, call, { f => patch_accounts_css_product_inputs_match(f) }, { res, mode => distilled.json_body<CssProductInput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -525,6 +536,7 @@ pub fn patch_accounts_labels(req: PatchAccountsLabelsRequest) -> AccountLabel
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Css.PatchAccountsLabels", method: "css/PatchAccountsLabels", system: "gcp-api", attributes: [("gcp.client.service", .Str("css")), ("url.template", .Str("v1/{+name}")), ("gcp.name", .Str(req.name.clone()))], retry: distilled.RetryOverride { max_attempts: .Some(1) } })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => patch_accounts_labels_match(f) }, { res, mode => distilled.json_body<AccountLabel>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -565,6 +577,7 @@ pub fn update_labels_accounts(req: UpdateLabelsAccountsRequest) -> Account
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Css.UpdateLabelsAccounts", method: "css/UpdateLabelsAccounts", system: "gcp-api", attributes: [("gcp.client.service", .Str("css")), ("url.template", .Str("v1/{+name}:updateLabels")), ("gcp.name", .Str(req.name.clone()))], retry: distilled.RetryOverride { max_attempts: .Some(1) } })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_labels_accounts_match(f) }, { res, mode => distilled.json_body<Account>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

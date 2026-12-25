@@ -31,6 +31,7 @@ pub fn begin_short_token_rotation(req: BeginShortTokenRotationRequest) -> BeginS
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "Slack.BeginShortTokenRotation", method: "Oauth/BeginShortTokenRotation", system: "slack-api", attributes: [("url.template", .Str("/oauth.v2.beginShortTokenRotation"))] })
+    if distilled.Telemetry.verbose() { op.tell([], ["client_secret"], ["new_token"], []) }
     match move distilled.execute(op, to, call, { f => slack.api_match(f) }, { res, mode => distilled.json_body<BeginShortTokenRotationResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail slack.api_error(found.id, failure)
@@ -64,6 +65,7 @@ pub fn complete_short_token_rotation(req: CompleteShortTokenRotationRequest) -> 
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "Slack.CompleteShortTokenRotation", method: "Oauth/CompleteShortTokenRotation", system: "slack-api", attributes: [("url.template", .Str("/oauth.v2.completeShortTokenRotation"))] })
+    if distilled.Telemetry.verbose() { op.tell([], ["client_secret", "new_token"], ["token"], []) }
     match move distilled.execute(op, to, call, { f => slack.api_match(f) }, { res, mode => distilled.json_body<CompleteShortTokenRotationResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail slack.api_error(found.id, failure)
@@ -101,6 +103,7 @@ pub fn oauth_access(req: OauthAccessRequest) -> OauthAccessResponse
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "Slack.OauthAccess", method: "Oauth/OauthAccess", system: "slack-api", attributes: [("url.template", .Str("/oauth.access"))] })
+    if distilled.Telemetry.verbose() { op.tell([], ["client_secret"], ["access_token", "bot_access_token", "refresh_token"], []) }
     match move distilled.execute(op, to, call, { f => slack.api_match(f) }, { res, mode => distilled.json_body<OauthAccessResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail slack.api_error(found.id, failure)
@@ -147,6 +150,7 @@ pub fn v2_access(req: V2AccessRequest) -> V2AccessResponse
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "Slack.V2Access", method: "Oauth/V2Access", system: "slack-api", attributes: [("url.template", .Str("/oauth.v2.access"))] })
+    if distilled.Telemetry.verbose() { op.tell([], ["client_secret", "refresh_token"], ["access_token", "refresh_token"], []) }
     match move distilled.execute(op, to, call, { f => slack.api_match(f) }, { res, mode => distilled.json_body<V2AccessResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail slack.api_error(found.id, failure)
@@ -178,6 +182,7 @@ pub fn v2_exchange(req: V2ExchangeRequest) -> V2ExchangeResponse
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "Slack.V2Exchange", method: "Oauth/V2Exchange", system: "slack-api", attributes: [("url.template", .Str("/oauth.v2.exchange"))] })
+    if distilled.Telemetry.verbose() { op.tell([], ["client_secret"], ["access_token", "refresh_token"], []) }
     match move distilled.execute(op, to, call, { f => slack.api_match(f) }, { res, mode => distilled.json_body<V2ExchangeResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail slack.api_error(found.id, failure)
@@ -309,6 +314,7 @@ pub fn v2_user_access(req: V2UserAccessRequest) -> V2UserAccessResponse
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "Slack.V2UserAccess", method: "Oauth/V2UserAccess", system: "slack-api", attributes: [("url.template", .Str("/oauth.v2.user.access"))] })
+    if distilled.Telemetry.verbose() { op.tell([], ["client_secret", "refresh_token"], ["access_token", "refresh_token"], []) }
     match move distilled.execute(op, to, call, { f => slack.api_match(f) }, { res, mode => distilled.json_body<V2UserAccessResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail slack.api_error(found.id, failure)

@@ -34,6 +34,7 @@ pub fn accept_resolution_center_case(req: AcceptResolutionCenterCaseRequest) -> 
     headers.push(("Idempotency-Key", distilled.idempotency_key(req.idempotency_key)?))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "Whop.AcceptResolutionCenterCase", method: "ResolutionCenterCases/AcceptResolutionCenterCase", system: "whop-api", attributes: [("url.template", .Str("/resolution_center_cases/{id}/accept")), ("whop.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("Idempotency-Key", distilled.told(req.idempotency_key))], [], [], []) }
     match move distilled.execute(op, to, call, { f => accept_resolution_center_case_match(f) }, { res, mode => distilled.json_body<ResolutionCenterCase>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -70,6 +71,7 @@ pub fn appeal_resolution_center_case(req: AppealResolutionCenterCaseRequest) -> 
     headers.push(("Idempotency-Key", distilled.idempotency_key(req.idempotency_key)?))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "Whop.AppealResolutionCenterCase", method: "ResolutionCenterCases/AppealResolutionCenterCase", system: "whop-api", attributes: [("url.template", .Str("/resolution_center_cases/{id}/appeal")), ("whop.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("Idempotency-Key", distilled.told(req.idempotency_key))], [], [], []) }
     match move distilled.execute(op, to, call, { f => appeal_resolution_center_case_match(f) }, { res, mode => distilled.json_body<ResolutionCenterCase>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -106,6 +108,7 @@ pub fn create_resolution_center_case(req: CreateResolutionCenterCaseRequest) -> 
     headers.push(("Idempotency-Key", distilled.idempotency_key(req.idempotency_key)?))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "Whop.CreateResolutionCenterCase", method: "ResolutionCenterCases/CreateResolutionCenterCase", system: "whop-api", attributes: [("url.template", .Str("/resolution_center_cases"))] })
+    if distilled.Telemetry.verbose() { op.tell([("Idempotency-Key", distilled.told(req.idempotency_key))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_resolution_center_case_match(f) }, { res, mode => distilled.json_body<ResolutionCenterCase>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -140,6 +143,7 @@ pub fn deny_resolution_center_case(req: DenyResolutionCenterCaseRequest) -> Reso
     headers.push(("Idempotency-Key", distilled.idempotency_key(req.idempotency_key)?))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "Whop.DenyResolutionCenterCase", method: "ResolutionCenterCases/DenyResolutionCenterCase", system: "whop-api", attributes: [("url.template", .Str("/resolution_center_cases/{id}/deny")), ("whop.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("Idempotency-Key", distilled.told(req.idempotency_key))], [], [], []) }
     match move distilled.execute(op, to, call, { f => deny_resolution_center_case_match(f) }, { res, mode => distilled.json_body<ResolutionCenterCase>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -164,6 +168,7 @@ pub fn get_resolution_center_case(req: GetResolutionCenterCaseRequest) -> Resolu
     distilled.push_label(mut target, "id", req.id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Whop.GetResolutionCenterCase", method: "ResolutionCenterCases/GetResolutionCenterCase", system: "whop-api", attributes: [("url.template", .Str("/resolution_center_cases/{id}")), ("whop.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_resolution_center_case_match(f) }, { res, mode => distilled.json_body<ResolutionCenterCase>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -224,6 +229,7 @@ pub fn get_resolution_center_case_summary(req: GetResolutionCenterCaseSummaryReq
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Whop.GetResolutionCenterCaseSummary", method: "ResolutionCenterCases/GetResolutionCenterCaseSummary", system: "whop-api", attributes: [("url.template", .Str("/resolution_center_cases/summary"))] })
+    if distilled.Telemetry.verbose() { op.tell([("groups", distilled.told(req.groups)), ("account_id", distilled.told(req.account_id)), ("user_id", distilled.told(req.user_id)), ("status", distilled.told(req.status)), ("reason", distilled.told(req.reason)), ("outcome", distilled.told(req.outcome)), ("created_before", distilled.told(req.created_before)), ("created_after", distilled.told(req.created_after)), ("product_ids", distilled.told(req.product_ids)), ("payment_id", distilled.told(req.payment_id)), ("payment_methods", distilled.told(req.payment_methods)), ("query", distilled.told(req.query))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_resolution_center_case_summary_match(f) }, { res, mode => distilled.json_body<GetResolutionCenterCaseSummaryResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -262,6 +268,7 @@ pub fn list_resolution_center_case_events(req: ListResolutionCenterCaseEventsReq
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Whop.ListResolutionCenterCaseEvents", method: "ResolutionCenterCases/ListResolutionCenterCaseEvents", system: "whop-api", attributes: [("url.template", .Str("/resolution_center_cases/{id}/events")), ("whop.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("first", distilled.told(req.first)), ("after", distilled.told(req.after)), ("last", distilled.told(req.last)), ("before", distilled.told(req.before))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_resolution_center_case_events_match(f) }, { res, mode => distilled.json_body<ListResolutionCenterCaseEventsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -372,6 +379,7 @@ pub fn list_resolution_center_cases(req: ListResolutionCenterCasesRequest) -> Li
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Whop.ListResolutionCenterCases", method: "ResolutionCenterCases/ListResolutionCenterCases", system: "whop-api", attributes: [("url.template", .Str("/resolution_center_cases"))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.told(req.account_id)), ("user_id", distilled.told(req.user_id)), ("first", distilled.told(req.first)), ("after", distilled.told(req.after)), ("last", distilled.told(req.last)), ("before", distilled.told(req.before)), ("order", distilled.told(req.order)), ("direction", distilled.told(req.direction)), ("status", distilled.told(req.status)), ("reason", distilled.told(req.reason)), ("outcome", distilled.told(req.outcome)), ("created_before", distilled.told(req.created_before)), ("created_after", distilled.told(req.created_after)), ("product_ids", distilled.told(req.product_ids)), ("payment_id", distilled.told(req.payment_id)), ("payment_methods", distilled.told(req.payment_methods)), ("query", distilled.told(req.query))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_resolution_center_cases_match(f) }, { res, mode => distilled.json_body<ListResolutionCenterCasesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -442,6 +450,7 @@ pub fn reply_to_resolution_center_case(req: ReplyToResolutionCenterCaseRequest) 
     headers.push(("Idempotency-Key", distilled.idempotency_key(req.idempotency_key)?))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "Whop.ReplyToResolutionCenterCase", method: "ResolutionCenterCases/ReplyToResolutionCenterCase", system: "whop-api", attributes: [("url.template", .Str("/resolution_center_cases/{id}/reply")), ("whop.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("Idempotency-Key", distilled.told(req.idempotency_key))], [], [], []) }
     match move distilled.execute(op, to, call, { f => reply_to_resolution_center_case_match(f) }, { res, mode => distilled.json_body<ResolutionCenterCase>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -476,6 +485,7 @@ pub fn request_resolution_center_case_info(req: RequestResolutionCenterCaseInfoR
     headers.push(("Idempotency-Key", distilled.idempotency_key(req.idempotency_key)?))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "Whop.RequestResolutionCenterCaseInfo", method: "ResolutionCenterCases/RequestResolutionCenterCaseInfo", system: "whop-api", attributes: [("url.template", .Str("/resolution_center_cases/{id}/request_info")), ("whop.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("Idempotency-Key", distilled.told(req.idempotency_key))], [], [], []) }
     match move distilled.execute(op, to, call, { f => request_resolution_center_case_info_match(f) }, { res, mode => distilled.json_body<ResolutionCenterCase>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -509,6 +519,7 @@ pub fn withdraw_resolution_center_case(req: WithdrawResolutionCenterCaseRequest)
     headers.push(("Idempotency-Key", distilled.idempotency_key(req.idempotency_key)?))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "Whop.WithdrawResolutionCenterCase", method: "ResolutionCenterCases/WithdrawResolutionCenterCase", system: "whop-api", attributes: [("url.template", .Str("/resolution_center_cases/{id}/withdraw")), ("whop.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("Idempotency-Key", distilled.told(req.idempotency_key))], [], [], []) }
     match move distilled.execute(op, to, call, { f => withdraw_resolution_center_case_match(f) }, { res, mode => distilled.json_body<ResolutionCenterCase>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

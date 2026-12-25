@@ -22,6 +22,7 @@ pub fn get_warehouse_column_statistics(req: GetWarehouseColumnStatisticsRequest)
     target.push("/")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "PostHog.GetWarehouseColumnStatistics", method: "WarehouseColumnStatistics/GetWarehouseColumnStatistics", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/warehouse_column_statistics/{id}/")), ("posthog.project_id", .Str(req.project_id.clone())), ("posthog.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { res, mode => distilled.json_body<WarehouseColumnStatistics2>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -50,6 +51,7 @@ pub fn list_warehouse_column_statistics(req: ListWarehouseColumnStatisticsReques
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "PostHog.ListWarehouseColumnStatistics", method: "WarehouseColumnStatistics/ListWarehouseColumnStatistics", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/warehouse_column_statistics/")), ("posthog.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("limit", distilled.told(req.limit)), ("offset", distilled.told(req.offset)), ("table_id", distilled.told(req.table_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { res, mode => distilled.json_body<PaginatedWarehouseColumnStatisticsList>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)

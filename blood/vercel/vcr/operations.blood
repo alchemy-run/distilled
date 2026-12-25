@@ -38,6 +38,7 @@ pub fn add_repository_permission(req: AddRepositoryPermissionRequest) -> AddRepo
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Vercel.AddRepositoryPermission", method: "Vcr/AddRepositoryPermission", system: "vercel-api", attributes: [("url.template", .Str("/v1/vcr/repository/{idOrName}/permissions")), ("vercel.id_or_name", .Str(req.id_or_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("idOrName", distilled.to_value(req.id_or_name)), ("projectId", distilled.to_value(req.project_id)), ("teamId", distilled.told(req.team_id)), ("slug", distilled.told(req.slug))], [], [], []) }
     match move distilled.execute(op, to, call, { f => add_repository_permission_match(f) }, { res, mode => distilled.json_body<AddRepositoryPermissionResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -74,6 +75,7 @@ pub fn clear_repository_permissions(req: ClearRepositoryPermissionsRequest) -> O
     }
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Vercel.ClearRepositoryPermissions", method: "Vcr/ClearRepositoryPermissions", system: "vercel-api", attributes: [("url.template", .Str("/v1/vcr/repository/{idOrName}/permissions/all")), ("vercel.id_or_name", .Str(req.id_or_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("idOrName", distilled.to_value(req.id_or_name)), ("projectId", distilled.to_value(req.project_id)), ("teamId", distilled.told(req.team_id)), ("slug", distilled.told(req.slug))], [], [], []) }
     match move distilled.execute(op, to, call, { f => clear_repository_permissions_match(f) }, { res, mode => distilled.json_body<Option<std.json.Value>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -116,6 +118,7 @@ pub fn create_by_team_slug_by_project_slug_by_repository_name_blobs_uploads(req:
     }
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Vercel.CreateByTeamSlugByProjectSlugByRepositoryNameBlobsUploads", method: "Vcr/CreateByTeamSlugByProjectSlugByRepositoryNameBlobsUploads", system: "vercel-api", attributes: [("url.template", .Str("/v2/{teamSlug}/{projectSlug}/{repositoryName}/blobs/uploads/")), ("vercel.team_slug", .Str(req.team_slug.clone())), ("vercel.project_slug", .Str(req.project_slug.clone())), ("vercel.repository_name", .Str(req.repository_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("teamSlug", distilled.to_value(req.team_slug)), ("projectSlug", distilled.to_value(req.project_slug)), ("repositoryName", distilled.to_value(req.repository_name)), ("mount", distilled.told(req.mount)), ("from", distilled.told(req.r#from))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_by_team_slug_by_project_slug_by_repository_name_blobs_uploads_match(f) }, { res, mode => distilled.json_body<Option<std.json.Value>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -158,6 +161,7 @@ pub fn create_repository(req: CreateRepositoryRequest) -> CreateRepositoryRespon
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Vercel.CreateRepository", method: "Vcr/CreateRepository", system: "vercel-api", attributes: [("url.template", .Str("/v1/vcr/repository"))] })
+    if distilled.Telemetry.verbose() { op.tell([("teamId", distilled.told(req.team_id)), ("slug", distilled.told(req.slug))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_repository_match(f) }, { res, mode => distilled.json_body<CreateRepositoryResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -195,6 +199,7 @@ pub fn delete_blob(req: DeleteBlobRequest) -> ()
     distilled.push_label(mut target, "digest", req.digest)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Vercel.DeleteBlob", method: "Vcr/DeleteBlob", system: "vercel-api", attributes: [("url.template", .Str("/v2/{teamSlug}/{projectSlug}/{repositoryName}/blobs/{digest}")), ("vercel.team_slug", .Str(req.team_slug.clone())), ("vercel.project_slug", .Str(req.project_slug.clone())), ("vercel.repository_name", .Str(req.repository_name.clone())), ("vercel.digest", .Str(req.digest.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("teamSlug", distilled.to_value(req.team_slug)), ("projectSlug", distilled.to_value(req.project_slug)), ("repositoryName", distilled.to_value(req.repository_name)), ("digest", distilled.to_value(req.digest))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_blob_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -232,6 +237,7 @@ pub fn delete_blobs_upload(req: DeleteBlobsUploadRequest) -> Option<std.json.Val
     distilled.push_label(mut target, "uuid", req.uuid)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Vercel.DeleteBlobsUpload", method: "Vcr/DeleteBlobsUpload", system: "vercel-api", attributes: [("url.template", .Str("/v2/{teamSlug}/{projectSlug}/{repositoryName}/blobs/uploads/{uuid}")), ("vercel.team_slug", .Str(req.team_slug.clone())), ("vercel.project_slug", .Str(req.project_slug.clone())), ("vercel.repository_name", .Str(req.repository_name.clone())), ("vercel.uuid", .Str(req.uuid.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("teamSlug", distilled.to_value(req.team_slug)), ("projectSlug", distilled.to_value(req.project_slug)), ("repositoryName", distilled.to_value(req.repository_name)), ("uuid", distilled.to_value(req.uuid))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_blobs_upload_match(f) }, { res, mode => distilled.json_body<Option<std.json.Value>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -268,6 +274,7 @@ pub fn delete_manifest(req: DeleteManifestRequest) -> Option<std.json.Value>
     distilled.push_label(mut target, "reference", req.reference)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Vercel.DeleteManifest", method: "Vcr/DeleteManifest", system: "vercel-api", attributes: [("url.template", .Str("/v2/{teamSlug}/{projectSlug}/{repositoryName}/manifests/{reference}")), ("vercel.team_slug", .Str(req.team_slug.clone())), ("vercel.project_slug", .Str(req.project_slug.clone())), ("vercel.repository_name", .Str(req.repository_name.clone())), ("vercel.reference", .Str(req.reference.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("teamSlug", distilled.to_value(req.team_slug)), ("projectSlug", distilled.to_value(req.project_slug)), ("repositoryName", distilled.to_value(req.repository_name)), ("reference", distilled.to_value(req.reference))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_manifest_match(f) }, { res, mode => distilled.json_body<Option<std.json.Value>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -306,6 +313,7 @@ pub fn delete_repository(req: DeleteRepositoryRequest) -> Option<std.json.Value>
     }
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Vercel.DeleteRepository", method: "Vcr/DeleteRepository", system: "vercel-api", attributes: [("url.template", .Str("/v1/vcr/repository/{idOrName}")), ("vercel.id_or_name", .Str(req.id_or_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("idOrName", distilled.to_value(req.id_or_name)), ("projectId", distilled.to_value(req.project_id)), ("teamId", distilled.told(req.team_id)), ("slug", distilled.told(req.slug))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_repository_match(f) }, { res, mode => distilled.json_body<Option<std.json.Value>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -344,6 +352,7 @@ pub fn delete_repository_image(req: DeleteRepositoryImageRequest) -> Option<std.
     }
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Vercel.DeleteRepositoryImage", method: "Vcr/DeleteRepositoryImage", system: "vercel-api", attributes: [("url.template", .Str("/v1/vcr/repository/{idOrName}/images/{imageId}")), ("vercel.id_or_name", .Str(req.id_or_name.clone())), ("vercel.image_id", .Str(req.image_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("idOrName", distilled.to_value(req.id_or_name)), ("imageId", distilled.to_value(req.image_id)), ("projectId", distilled.to_value(req.project_id)), ("teamId", distilled.told(req.team_id)), ("slug", distilled.told(req.slug))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_repository_image_match(f) }, { res, mode => distilled.json_body<Option<std.json.Value>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -379,6 +388,7 @@ pub fn get_blob(req: GetBlobRequest) -> ()
     distilled.push_label(mut target, "digest", req.digest)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Vercel.GetBlob", method: "Vcr/GetBlob", system: "vercel-api", attributes: [("url.template", .Str("/v2/{teamSlug}/{projectSlug}/{repositoryName}/blobs/{digest}")), ("vercel.team_slug", .Str(req.team_slug.clone())), ("vercel.project_slug", .Str(req.project_slug.clone())), ("vercel.repository_name", .Str(req.repository_name.clone())), ("vercel.digest", .Str(req.digest.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("teamSlug", distilled.to_value(req.team_slug)), ("projectSlug", distilled.to_value(req.project_slug)), ("repositoryName", distilled.to_value(req.repository_name)), ("digest", distilled.to_value(req.digest))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_blob_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -416,6 +426,7 @@ pub fn get_blobs_upload(req: GetBlobsUploadRequest) -> Option<std.json.Value>
     distilled.push_label(mut target, "uuid", req.uuid)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Vercel.GetBlobsUpload", method: "Vcr/GetBlobsUpload", system: "vercel-api", attributes: [("url.template", .Str("/v2/{teamSlug}/{projectSlug}/{repositoryName}/blobs/uploads/{uuid}")), ("vercel.team_slug", .Str(req.team_slug.clone())), ("vercel.project_slug", .Str(req.project_slug.clone())), ("vercel.repository_name", .Str(req.repository_name.clone())), ("vercel.uuid", .Str(req.uuid.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("teamSlug", distilled.to_value(req.team_slug)), ("projectSlug", distilled.to_value(req.project_slug)), ("repositoryName", distilled.to_value(req.repository_name)), ("uuid", distilled.to_value(req.uuid))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_blobs_upload_match(f) }, { res, mode => distilled.json_body<Option<std.json.Value>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -452,6 +463,7 @@ pub fn get_manifest(req: GetManifestRequest) -> ()
     distilled.push_label(mut target, "reference", req.reference)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Vercel.GetManifest", method: "Vcr/GetManifest", system: "vercel-api", attributes: [("url.template", .Str("/v2/{teamSlug}/{projectSlug}/{repositoryName}/manifests/{reference}")), ("vercel.team_slug", .Str(req.team_slug.clone())), ("vercel.project_slug", .Str(req.project_slug.clone())), ("vercel.repository_name", .Str(req.repository_name.clone())), ("vercel.reference", .Str(req.reference.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("teamSlug", distilled.to_value(req.team_slug)), ("projectSlug", distilled.to_value(req.project_slug)), ("repositoryName", distilled.to_value(req.repository_name)), ("reference", distilled.to_value(req.reference))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_manifest_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -487,6 +499,7 @@ pub fn get_repository(req: GetRepositoryRequest) -> GetRepositoryResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Vercel.GetRepository", method: "Vcr/GetRepository", system: "vercel-api", attributes: [("url.template", .Str("/v1/vcr/repository/{idOrName}")), ("vercel.id_or_name", .Str(req.id_or_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("idOrName", distilled.to_value(req.id_or_name)), ("projectId", distilled.to_value(req.project_id)), ("teamId", distilled.told(req.team_id)), ("slug", distilled.told(req.slug))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_repository_match(f) }, { res, mode => distilled.json_body<GetRepositoryResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -525,6 +538,7 @@ pub fn get_repository_image(req: GetRepositoryImageRequest) -> GetRepositoryImag
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Vercel.GetRepositoryImage", method: "Vcr/GetRepositoryImage", system: "vercel-api", attributes: [("url.template", .Str("/v1/vcr/repository/{idOrName}/images/{imageIdOrDigest}")), ("vercel.id_or_name", .Str(req.id_or_name.clone())), ("vercel.image_id_or_digest", .Str(req.image_id_or_digest.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("idOrName", distilled.to_value(req.id_or_name)), ("imageIdOrDigest", distilled.to_value(req.image_id_or_digest)), ("projectId", distilled.to_value(req.project_id)), ("teamId", distilled.told(req.team_id)), ("slug", distilled.told(req.slug))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_repository_image_match(f) }, { res, mode => distilled.json_body<GetRepositoryImageResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -562,6 +576,7 @@ pub fn get_repository_tag(req: GetRepositoryTagRequest) -> GetRepositoryTagRespo
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Vercel.GetRepositoryTag", method: "Vcr/GetRepositoryTag", system: "vercel-api", attributes: [("url.template", .Str("/v1/vcr/repository/{idOrName}/tags/{tag}")), ("vercel.id_or_name", .Str(req.id_or_name.clone())), ("vercel.tag", .Str(req.tag.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("idOrName", distilled.to_value(req.id_or_name)), ("tag", distilled.to_value(req.tag)), ("projectId", distilled.to_value(req.project_id)), ("teamId", distilled.told(req.team_id)), ("slug", distilled.told(req.slug))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_repository_tag_match(f) }, { res, mode => distilled.json_body<GetRepositoryTagResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -591,6 +606,7 @@ pub fn get_root(req: GetRootRequest) -> std.json.Value
     let target: str = "/v2/"
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Vercel.GetRoot", method: "Vcr/GetRoot", system: "vercel-api", attributes: [("url.template", .Str("/v2/"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_root_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -633,6 +649,7 @@ pub fn get_tags_list(req: GetTagsListRequest) -> GetTagsListResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Vercel.GetTagsList", method: "Vcr/GetTagsList", system: "vercel-api", attributes: [("url.template", .Str("/v2/{teamSlug}/{projectSlug}/{repositoryName}/tags/list")), ("vercel.team_slug", .Str(req.team_slug.clone())), ("vercel.project_slug", .Str(req.project_slug.clone())), ("vercel.repository_name", .Str(req.repository_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("teamSlug", distilled.to_value(req.team_slug)), ("projectSlug", distilled.to_value(req.project_slug)), ("repositoryName", distilled.to_value(req.repository_name)), ("n", distilled.told(req.n)), ("last", distilled.told(req.last))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_tags_list_match(f) }, { res, mode => distilled.json_body<GetTagsListResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -670,6 +687,7 @@ pub fn head_blob(req: HeadBlobRequest) -> ()
     distilled.push_label(mut target, "digest", req.digest)?
     let call = distilled.Call { method: http.Method.Head, target }
     let op = described(distilled.Operation { name: "Vercel.HeadBlob", method: "Vcr/HeadBlob", system: "vercel-api", attributes: [("url.template", .Str("/v2/{teamSlug}/{projectSlug}/{repositoryName}/blobs/{digest}")), ("vercel.team_slug", .Str(req.team_slug.clone())), ("vercel.project_slug", .Str(req.project_slug.clone())), ("vercel.repository_name", .Str(req.repository_name.clone())), ("vercel.digest", .Str(req.digest.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("teamSlug", distilled.to_value(req.team_slug)), ("projectSlug", distilled.to_value(req.project_slug)), ("repositoryName", distilled.to_value(req.repository_name)), ("digest", distilled.to_value(req.digest))], [], [], []) }
     match move distilled.execute(op, to, call, { f => head_blob_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -707,6 +725,7 @@ pub fn head_manifest(req: HeadManifestRequest) -> ()
     distilled.push_label(mut target, "reference", req.reference)?
     let call = distilled.Call { method: http.Method.Head, target }
     let op = described(distilled.Operation { name: "Vercel.HeadManifest", method: "Vcr/HeadManifest", system: "vercel-api", attributes: [("url.template", .Str("/v2/{teamSlug}/{projectSlug}/{repositoryName}/manifests/{reference}")), ("vercel.team_slug", .Str(req.team_slug.clone())), ("vercel.project_slug", .Str(req.project_slug.clone())), ("vercel.repository_name", .Str(req.repository_name.clone())), ("vercel.reference", .Str(req.reference.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("teamSlug", distilled.to_value(req.team_slug)), ("projectSlug", distilled.to_value(req.project_slug)), ("repositoryName", distilled.to_value(req.repository_name)), ("reference", distilled.to_value(req.reference))], [], [], []) }
     match move distilled.execute(op, to, call, { f => head_manifest_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -747,6 +766,7 @@ pub fn list_repositories(req: ListRepositoriesRequest) -> VcrRepositoryList
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Vercel.ListRepositories", method: "Vcr/ListRepositories", system: "vercel-api", attributes: [("url.template", .Str("/v1/vcr/repository"))] })
+    if distilled.Telemetry.verbose() { op.tell([("projectId", distilled.to_value(req.project_id)), ("limit", distilled.told(req.limit)), ("cursor", distilled.told(req.cursor)), ("teamId", distilled.told(req.team_id)), ("slug", distilled.told(req.slug))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_repositories_match(f) }, { res, mode => distilled.json_body<VcrRepositoryList>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -791,6 +811,7 @@ pub fn list_repository_images(req: ListRepositoryImagesRequest) -> VcrImageList
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Vercel.ListRepositoryImages", method: "Vcr/ListRepositoryImages", system: "vercel-api", attributes: [("url.template", .Str("/v1/vcr/repository/{idOrName}/images")), ("vercel.id_or_name", .Str(req.id_or_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("idOrName", distilled.to_value(req.id_or_name)), ("projectId", distilled.to_value(req.project_id)), ("limit", distilled.told(req.limit)), ("cursor", distilled.told(req.cursor)), ("untagged", distilled.told(req.untagged)), ("teamId", distilled.told(req.team_id)), ("slug", distilled.told(req.slug))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_repository_images_match(f) }, { res, mode => distilled.json_body<VcrImageList>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -832,6 +853,7 @@ pub fn list_repository_permissions(req: ListRepositoryPermissionsRequest) -> Vcr
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Vercel.ListRepositoryPermissions", method: "Vcr/ListRepositoryPermissions", system: "vercel-api", attributes: [("url.template", .Str("/v1/vcr/repository/{idOrName}/permissions")), ("vercel.id_or_name", .Str(req.id_or_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("idOrName", distilled.to_value(req.id_or_name)), ("projectId", distilled.to_value(req.project_id)), ("limit", distilled.told(req.limit)), ("cursor", distilled.told(req.cursor)), ("teamId", distilled.told(req.team_id)), ("slug", distilled.told(req.slug))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_repository_permissions_match(f) }, { res, mode => distilled.json_body<VcrRepositoryPermissionList>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -879,6 +901,7 @@ pub fn list_repository_tags(req: ListRepositoryTagsRequest) -> ListRepositoryTag
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Vercel.ListRepositoryTags", method: "Vcr/ListRepositoryTags", system: "vercel-api", attributes: [("url.template", .Str("/v1/vcr/repository/{idOrName}/tags")), ("vercel.id_or_name", .Str(req.id_or_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("idOrName", distilled.to_value(req.id_or_name)), ("projectId", distilled.to_value(req.project_id)), ("limit", distilled.told(req.limit)), ("cursor", distilled.told(req.cursor)), ("sortBy", distilled.told(req.sort_by)), ("sortOrder", distilled.told(req.sort_order)), ("teamId", distilled.told(req.team_id)), ("slug", distilled.told(req.slug))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_repository_tags_match(f) }, { res, mode => distilled.json_body<ListRepositoryTagsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -920,6 +943,7 @@ pub fn remove_repository_permission(req: RemoveRepositoryPermissionRequest) -> O
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Delete, target, body: content }
     let op = described(distilled.Operation { name: "Vercel.RemoveRepositoryPermission", method: "Vcr/RemoveRepositoryPermission", system: "vercel-api", attributes: [("url.template", .Str("/v1/vcr/repository/{idOrName}/permissions")), ("vercel.id_or_name", .Str(req.id_or_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("idOrName", distilled.to_value(req.id_or_name)), ("projectId", distilled.to_value(req.project_id)), ("teamId", distilled.told(req.team_id)), ("slug", distilled.told(req.slug))], [], [], []) }
     match move distilled.execute(op, to, call, { f => remove_repository_permission_match(f) }, { res, mode => distilled.json_body<Option<std.json.Value>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -958,6 +982,7 @@ pub fn replace_by_team_slug_by_project_slug_by_repository_name_blobs_uploads_by_
     distilled.push_query(mut target, "digest", req.digest)
     let call = distilled.Call { method: http.Method.Put, target }
     let op = described(distilled.Operation { name: "Vercel.ReplaceByTeamSlugByProjectSlugByRepositoryNameBlobsUploadsByUuid", method: "Vcr/ReplaceByTeamSlugByProjectSlugByRepositoryNameBlobsUploadsByUuid", system: "vercel-api", attributes: [("url.template", .Str("/v2/{teamSlug}/{projectSlug}/{repositoryName}/blobs/uploads/{uuid}")), ("vercel.team_slug", .Str(req.team_slug.clone())), ("vercel.project_slug", .Str(req.project_slug.clone())), ("vercel.repository_name", .Str(req.repository_name.clone())), ("vercel.uuid", .Str(req.uuid.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("teamSlug", distilled.to_value(req.team_slug)), ("projectSlug", distilled.to_value(req.project_slug)), ("repositoryName", distilled.to_value(req.repository_name)), ("uuid", distilled.to_value(req.uuid)), ("digest", distilled.to_value(req.digest))], [], [], []) }
     match move distilled.execute(op, to, call, { f => replace_by_team_slug_by_project_slug_by_repository_name_blobs_uploads_by_uuid_match(f) }, { res, mode => distilled.json_body<Option<std.json.Value>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -995,6 +1020,7 @@ pub fn replace_by_team_slug_by_project_slug_by_repository_name_manifests_by_refe
     distilled.push_label(mut target, "reference", req.reference)?
     let call = distilled.Call { method: http.Method.Put, target }
     let op = described(distilled.Operation { name: "Vercel.ReplaceByTeamSlugByProjectSlugByRepositoryNameManifestsByReference", method: "Vcr/ReplaceByTeamSlugByProjectSlugByRepositoryNameManifestsByReference", system: "vercel-api", attributes: [("url.template", .Str("/v2/{teamSlug}/{projectSlug}/{repositoryName}/manifests/{reference}")), ("vercel.team_slug", .Str(req.team_slug.clone())), ("vercel.project_slug", .Str(req.project_slug.clone())), ("vercel.repository_name", .Str(req.repository_name.clone())), ("vercel.reference", .Str(req.reference.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("teamSlug", distilled.to_value(req.team_slug)), ("projectSlug", distilled.to_value(req.project_slug)), ("repositoryName", distilled.to_value(req.repository_name)), ("reference", distilled.to_value(req.reference))], [], [], []) }
     match move distilled.execute(op, to, call, { f => replace_by_team_slug_by_project_slug_by_repository_name_manifests_by_reference_match(f) }, { res, mode => distilled.json_body<Option<std.json.Value>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1032,6 +1058,7 @@ pub fn update_by_team_slug_by_project_slug_by_repository_name_blobs_uploads_by_u
     distilled.push_label(mut target, "uuid", req.uuid)?
     let call = distilled.Call { method: http.Method.Patch, target }
     let op = described(distilled.Operation { name: "Vercel.UpdateByTeamSlugByProjectSlugByRepositoryNameBlobsUploadsByUuid", method: "Vcr/UpdateByTeamSlugByProjectSlugByRepositoryNameBlobsUploadsByUuid", system: "vercel-api", attributes: [("url.template", .Str("/v2/{teamSlug}/{projectSlug}/{repositoryName}/blobs/uploads/{uuid}")), ("vercel.team_slug", .Str(req.team_slug.clone())), ("vercel.project_slug", .Str(req.project_slug.clone())), ("vercel.repository_name", .Str(req.repository_name.clone())), ("vercel.uuid", .Str(req.uuid.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("teamSlug", distilled.to_value(req.team_slug)), ("projectSlug", distilled.to_value(req.project_slug)), ("repositoryName", distilled.to_value(req.repository_name)), ("uuid", distilled.to_value(req.uuid))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_by_team_slug_by_project_slug_by_repository_name_blobs_uploads_by_uuid_match(f) }, { res, mode => distilled.json_body<Option<std.json.Value>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

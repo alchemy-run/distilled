@@ -41,6 +41,7 @@ pub fn create_subscription(req: CreateSubscriptionRequest) -> SubscriptionRespon
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/v1beta/projects/{projectId}/regions/{regionId}/topics/{topicId}/subscriptions")), ("stackit.project_id", .Str(req.project_id.clone())), ("stackit.topic_id", .Str(req.topic_id.clone()))]
     distilled.set_fact(mut facts, "stackit.region_id", .Str(req.region_id.to_str()))
     let op = described(distilled.Operation { name: "STACKIT.CreateSubscription", method: "Pubsub/CreateSubscription", system: "stackit-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("projectId", distilled.to_value(req.project_id)), ("regionId", distilled.to_value(req.region_id)), ("topicId", distilled.to_value(req.topic_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_subscription_match(f) }, { res, mode => distilled.json_body<SubscriptionResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -85,6 +86,7 @@ pub fn create_topic(req: CreateTopicRequest) -> TopicResponse
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/v1beta/projects/{projectId}/regions/{regionId}/topics")), ("stackit.project_id", .Str(req.project_id.clone()))]
     distilled.set_fact(mut facts, "stackit.region_id", .Str(req.region_id.to_str()))
     let op = described(distilled.Operation { name: "STACKIT.CreateTopic", method: "Pubsub/CreateTopic", system: "stackit-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("projectId", distilled.to_value(req.project_id)), ("regionId", distilled.to_value(req.region_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_topic_match(f) }, { res, mode => distilled.json_body<TopicResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -125,6 +127,7 @@ pub fn delete_subscription(req: DeleteSubscriptionRequest) -> ()
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/v1beta/projects/{projectId}/regions/{regionId}/topics/{topicId}/subscriptions/{subscriptionId}")), ("stackit.project_id", .Str(req.project_id.clone())), ("stackit.topic_id", .Str(req.topic_id.clone())), ("stackit.subscription_id", .Str(req.subscription_id.clone()))]
     distilled.set_fact(mut facts, "stackit.region_id", .Str(req.region_id.to_str()))
     let op = described(distilled.Operation { name: "STACKIT.DeleteSubscription", method: "Pubsub/DeleteSubscription", system: "stackit-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("projectId", distilled.to_value(req.project_id)), ("regionId", distilled.to_value(req.region_id)), ("topicId", distilled.to_value(req.topic_id)), ("subscriptionId", distilled.to_value(req.subscription_id)), ("force", distilled.told(req.force))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_subscription_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -163,6 +166,7 @@ pub fn delete_topic(req: DeleteTopicRequest) -> ()
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/v1beta/projects/{projectId}/regions/{regionId}/topics/{topicId}")), ("stackit.project_id", .Str(req.project_id.clone())), ("stackit.topic_id", .Str(req.topic_id.clone()))]
     distilled.set_fact(mut facts, "stackit.region_id", .Str(req.region_id.to_str()))
     let op = described(distilled.Operation { name: "STACKIT.DeleteTopic", method: "Pubsub/DeleteTopic", system: "stackit-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("projectId", distilled.to_value(req.project_id)), ("regionId", distilled.to_value(req.region_id)), ("topicId", distilled.to_value(req.topic_id)), ("force", distilled.told(req.force))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_topic_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -199,6 +203,7 @@ pub fn get_subscription(req: GetSubscriptionRequest) -> SubscriptionResponse
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/v1beta/projects/{projectId}/regions/{regionId}/topics/{topicId}/subscriptions/{subscriptionId}")), ("stackit.project_id", .Str(req.project_id.clone())), ("stackit.topic_id", .Str(req.topic_id.clone())), ("stackit.subscription_id", .Str(req.subscription_id.clone()))]
     distilled.set_fact(mut facts, "stackit.region_id", .Str(req.region_id.to_str()))
     let op = described(distilled.Operation { name: "STACKIT.GetSubscription", method: "Pubsub/GetSubscription", system: "stackit-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("projectId", distilled.to_value(req.project_id)), ("regionId", distilled.to_value(req.region_id)), ("topicId", distilled.to_value(req.topic_id)), ("subscriptionId", distilled.to_value(req.subscription_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_subscription_match(f) }, { res, mode => distilled.json_body<SubscriptionResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -232,6 +237,7 @@ pub fn get_topic(req: GetTopicRequest) -> TopicResponse
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/v1beta/projects/{projectId}/regions/{regionId}/topics/{topicId}")), ("stackit.project_id", .Str(req.project_id.clone())), ("stackit.topic_id", .Str(req.topic_id.clone()))]
     distilled.set_fact(mut facts, "stackit.region_id", .Str(req.region_id.to_str()))
     let op = described(distilled.Operation { name: "STACKIT.GetTopic", method: "Pubsub/GetTopic", system: "stackit-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("projectId", distilled.to_value(req.project_id)), ("regionId", distilled.to_value(req.region_id)), ("topicId", distilled.to_value(req.topic_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_topic_match(f) }, { res, mode => distilled.json_body<TopicResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -275,6 +281,7 @@ pub fn grant_subscription_subscriber_access(req: GrantSubscriptionSubscriberAcce
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/v1beta/projects/{projectId}/regions/{regionId}/topics/{topicId}/subscriptions/{subscriptionId}/subscribers")), ("stackit.project_id", .Str(req.project_id.clone())), ("stackit.topic_id", .Str(req.topic_id.clone())), ("stackit.subscription_id", .Str(req.subscription_id.clone()))]
     distilled.set_fact(mut facts, "stackit.region_id", .Str(req.region_id.to_str()))
     let op = described(distilled.Operation { name: "STACKIT.GrantSubscriptionSubscriberAccess", method: "Pubsub/GrantSubscriptionSubscriberAccess", system: "stackit-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("projectId", distilled.to_value(req.project_id)), ("regionId", distilled.to_value(req.region_id)), ("topicId", distilled.to_value(req.topic_id)), ("subscriptionId", distilled.to_value(req.subscription_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => grant_subscription_subscriber_access_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -317,6 +324,7 @@ pub fn grant_topic_publisher_access(req: GrantTopicPublisherAccessRequest) -> ()
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/v1beta/projects/{projectId}/regions/{regionId}/topics/{topicId}/publishers")), ("stackit.project_id", .Str(req.project_id.clone())), ("stackit.topic_id", .Str(req.topic_id.clone()))]
     distilled.set_fact(mut facts, "stackit.region_id", .Str(req.region_id.to_str()))
     let op = described(distilled.Operation { name: "STACKIT.GrantTopicPublisherAccess", method: "Pubsub/GrantTopicPublisherAccess", system: "stackit-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("projectId", distilled.to_value(req.project_id)), ("regionId", distilled.to_value(req.region_id)), ("topicId", distilled.to_value(req.topic_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => grant_topic_publisher_access_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -361,6 +369,7 @@ pub fn list_subscriptions(req: ListSubscriptionsRequest) -> ListSubscriptionsRes
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/v1beta/projects/{projectId}/regions/{regionId}/topics/{topicId}/subscriptions")), ("stackit.project_id", .Str(req.project_id.clone())), ("stackit.topic_id", .Str(req.topic_id.clone()))]
     distilled.set_fact(mut facts, "stackit.region_id", .Str(req.region_id.to_str()))
     let op = described(distilled.Operation { name: "STACKIT.ListSubscriptions", method: "Pubsub/ListSubscriptions", system: "stackit-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("projectId", distilled.to_value(req.project_id)), ("regionId", distilled.to_value(req.region_id)), ("topicId", distilled.to_value(req.topic_id)), ("pageToken", distilled.told(req.page_token)), ("pageSize", distilled.told(req.page_size)), ("query", distilled.told(req.query))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_subscriptions_match(f) }, { res, mode => distilled.json_body<ListSubscriptionsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -397,6 +406,7 @@ pub fn list_subscription_subscribers(req: ListSubscriptionSubscribersRequest) ->
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/v1beta/projects/{projectId}/regions/{regionId}/topics/{topicId}/subscriptions/{subscriptionId}/subscribers")), ("stackit.project_id", .Str(req.project_id.clone())), ("stackit.topic_id", .Str(req.topic_id.clone())), ("stackit.subscription_id", .Str(req.subscription_id.clone()))]
     distilled.set_fact(mut facts, "stackit.region_id", .Str(req.region_id.to_str()))
     let op = described(distilled.Operation { name: "STACKIT.ListSubscriptionSubscribers", method: "Pubsub/ListSubscriptionSubscribers", system: "stackit-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("projectId", distilled.to_value(req.project_id)), ("regionId", distilled.to_value(req.region_id)), ("topicId", distilled.to_value(req.topic_id)), ("subscriptionId", distilled.to_value(req.subscription_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_subscription_subscribers_match(f) }, { res, mode => distilled.json_body<ListEmailAddressesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -431,6 +441,7 @@ pub fn list_topic_publishers(req: ListTopicPublishersRequest) -> ListEmailAddres
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/v1beta/projects/{projectId}/regions/{regionId}/topics/{topicId}/publishers")), ("stackit.project_id", .Str(req.project_id.clone())), ("stackit.topic_id", .Str(req.topic_id.clone()))]
     distilled.set_fact(mut facts, "stackit.region_id", .Str(req.region_id.to_str()))
     let op = described(distilled.Operation { name: "STACKIT.ListTopicPublishers", method: "Pubsub/ListTopicPublishers", system: "stackit-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("projectId", distilled.to_value(req.project_id)), ("regionId", distilled.to_value(req.region_id)), ("topicId", distilled.to_value(req.topic_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_topic_publishers_match(f) }, { res, mode => distilled.json_body<ListEmailAddressesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -472,6 +483,7 @@ pub fn list_topics(req: ListTopicsRequest) -> ListTopicsResponse
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/v1beta/projects/{projectId}/regions/{regionId}/topics")), ("stackit.project_id", .Str(req.project_id.clone()))]
     distilled.set_fact(mut facts, "stackit.region_id", .Str(req.region_id.to_str()))
     let op = described(distilled.Operation { name: "STACKIT.ListTopics", method: "Pubsub/ListTopics", system: "stackit-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("projectId", distilled.to_value(req.project_id)), ("regionId", distilled.to_value(req.region_id)), ("pageToken", distilled.told(req.page_token)), ("pageSize", distilled.told(req.page_size)), ("query", distilled.told(req.query))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_topics_match(f) }, { res, mode => distilled.json_body<ListTopicsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -509,6 +521,7 @@ pub fn revoke_subscription_subscriber_access(req: RevokeSubscriptionSubscriberAc
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/v1beta/projects/{projectId}/regions/{regionId}/topics/{topicId}/subscriptions/{subscriptionId}/subscribers")), ("stackit.project_id", .Str(req.project_id.clone())), ("stackit.topic_id", .Str(req.topic_id.clone())), ("stackit.subscription_id", .Str(req.subscription_id.clone()))]
     distilled.set_fact(mut facts, "stackit.region_id", .Str(req.region_id.to_str()))
     let op = described(distilled.Operation { name: "STACKIT.RevokeSubscriptionSubscriberAccess", method: "Pubsub/RevokeSubscriptionSubscriberAccess", system: "stackit-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("projectId", distilled.to_value(req.project_id)), ("regionId", distilled.to_value(req.region_id)), ("topicId", distilled.to_value(req.topic_id)), ("subscriptionId", distilled.to_value(req.subscription_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => revoke_subscription_subscriber_access_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -545,6 +558,7 @@ pub fn revoke_topic_publisher_access(req: RevokeTopicPublisherAccessRequest) -> 
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/v1beta/projects/{projectId}/regions/{regionId}/topics/{topicId}/publishers")), ("stackit.project_id", .Str(req.project_id.clone())), ("stackit.topic_id", .Str(req.topic_id.clone()))]
     distilled.set_fact(mut facts, "stackit.region_id", .Str(req.region_id.to_str()))
     let op = described(distilled.Operation { name: "STACKIT.RevokeTopicPublisherAccess", method: "Pubsub/RevokeTopicPublisherAccess", system: "stackit-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("projectId", distilled.to_value(req.project_id)), ("regionId", distilled.to_value(req.region_id)), ("topicId", distilled.to_value(req.topic_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => revoke_topic_publisher_access_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -587,6 +601,7 @@ pub fn update_publisher_access(req: UpdatePublisherAccessRequest) -> ()
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/v1beta/projects/{projectId}/regions/{regionId}/topics/{topicId}/publishers")), ("stackit.project_id", .Str(req.project_id.clone())), ("stackit.topic_id", .Str(req.topic_id.clone()))]
     distilled.set_fact(mut facts, "stackit.region_id", .Str(req.region_id.to_str()))
     let op = described(distilled.Operation { name: "STACKIT.UpdatePublisherAccess", method: "Pubsub/UpdatePublisherAccess", system: "stackit-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("projectId", distilled.to_value(req.project_id)), ("regionId", distilled.to_value(req.region_id)), ("topicId", distilled.to_value(req.topic_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_publisher_access_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -634,6 +649,7 @@ pub fn update_subscription(req: UpdateSubscriptionRequest) -> ()
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/v1beta/projects/{projectId}/regions/{regionId}/topics/{topicId}/subscriptions/{subscriptionId}")), ("stackit.project_id", .Str(req.project_id.clone())), ("stackit.topic_id", .Str(req.topic_id.clone())), ("stackit.subscription_id", .Str(req.subscription_id.clone()))]
     distilled.set_fact(mut facts, "stackit.region_id", .Str(req.region_id.to_str()))
     let op = described(distilled.Operation { name: "STACKIT.UpdateSubscription", method: "Pubsub/UpdateSubscription", system: "stackit-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("projectId", distilled.to_value(req.project_id)), ("regionId", distilled.to_value(req.region_id)), ("topicId", distilled.to_value(req.topic_id)), ("subscriptionId", distilled.to_value(req.subscription_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_subscription_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -679,6 +695,7 @@ pub fn update_subscription_subscriber_access(req: UpdateSubscriptionSubscriberAc
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/v1beta/projects/{projectId}/regions/{regionId}/topics/{topicId}/subscriptions/{subscriptionId}/subscribers")), ("stackit.project_id", .Str(req.project_id.clone())), ("stackit.topic_id", .Str(req.topic_id.clone())), ("stackit.subscription_id", .Str(req.subscription_id.clone()))]
     distilled.set_fact(mut facts, "stackit.region_id", .Str(req.region_id.to_str()))
     let op = described(distilled.Operation { name: "STACKIT.UpdateSubscriptionSubscriberAccess", method: "Pubsub/UpdateSubscriptionSubscriberAccess", system: "stackit-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("projectId", distilled.to_value(req.project_id)), ("regionId", distilled.to_value(req.region_id)), ("topicId", distilled.to_value(req.topic_id)), ("subscriptionId", distilled.to_value(req.subscription_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_subscription_subscriber_access_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -724,6 +741,7 @@ pub fn update_topic(req: UpdateTopicRequest) -> ()
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/v1beta/projects/{projectId}/regions/{regionId}/topics/{topicId}")), ("stackit.project_id", .Str(req.project_id.clone())), ("stackit.topic_id", .Str(req.topic_id.clone()))]
     distilled.set_fact(mut facts, "stackit.region_id", .Str(req.region_id.to_str()))
     let op = described(distilled.Operation { name: "STACKIT.UpdateTopic", method: "Pubsub/UpdateTopic", system: "stackit-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("projectId", distilled.to_value(req.project_id)), ("regionId", distilled.to_value(req.region_id)), ("topicId", distilled.to_value(req.topic_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_topic_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

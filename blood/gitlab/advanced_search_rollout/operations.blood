@@ -25,6 +25,7 @@ pub fn put_elasticsearch_indexed_namespaces_rollback(req: PutElasticsearchIndexe
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Gitlab.PutElasticsearchIndexedNamespacesRollback", method: "GitLabAdvancedSearchRollout/PutElasticsearchIndexedNamespacesRollback", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/elasticsearch_indexed_namespaces/rollback"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -49,6 +50,7 @@ pub fn put_elasticsearch_indexed_namespaces_rollout(req: PutElasticsearchIndexed
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Gitlab.PutElasticsearchIndexedNamespacesRollout", method: "GitLabAdvancedSearchRollout/PutElasticsearchIndexedNamespacesRollout", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/elasticsearch_indexed_namespaces/rollout"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)

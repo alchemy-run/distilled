@@ -56,6 +56,7 @@ pub fn accept_match(req: AcceptMatchInput) -> ()
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "GameLift.AcceptMatch", method: "GameLift/AcceptMatch", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], ["PlayerIds"], [], []) }
     match move distilled.execute(op, to, call, { f => accept_match_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -122,6 +123,7 @@ pub fn claim_game_server(req: ClaimGameServerInput) -> ClaimGameServerOutput
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "GameLift.ClaimGameServer", method: "GameLift/ClaimGameServer", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], ["GameServerData"], ["GameServerData"], []) }
     match move distilled.execute(op, to, call, { f => claim_game_server_match(f) }, { res, mode => distilled.json_body<ClaimGameServerOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -180,6 +182,7 @@ pub fn create_alias(req: CreateAliasInput) -> CreateAliasOutput
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "GameLift.CreateAlias", method: "GameLift/CreateAlias", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_alias_match(f) }, { res, mode => distilled.json_body<CreateAliasOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -253,6 +256,7 @@ pub fn create_build(req: CreateBuildInput) -> CreateBuildOutput
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "GameLift.CreateBuild", method: "GameLift/CreateBuild", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], ["UploadCredentials"], []) }
     match move distilled.execute(op, to, call, { f => create_build_match(f) }, { res, mode => distilled.json_body<CreateBuildOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -356,6 +360,7 @@ pub fn create_container_fleet(req: CreateContainerFleetInput) -> CreateContainer
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "GameLift.CreateContainerFleet", method: "GameLift/CreateContainerFleet", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], ["FromPort", "IpRange", "ToPort"], ["FromPort", "IpRange", "ToPort"], []) }
     match move distilled.execute(op, to, call, { f => create_container_fleet_match(f) }, { res, mode => distilled.json_body<CreateContainerFleetOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -456,6 +461,7 @@ pub fn create_container_group_definition(req: CreateContainerGroupDefinitionInpu
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "GameLift.CreateContainerGroupDefinition", method: "GameLift/CreateContainerGroupDefinition", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], ["FromPort", "ToPort"], ["FromPort", "ToPort"], []) }
     match move distilled.execute(op, to, call, { f => create_container_group_definition_match(f) }, { res, mode => distilled.json_body<CreateContainerGroupDefinitionOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -568,6 +574,7 @@ pub fn create_fleet(req: CreateFleetInput) -> CreateFleetOutput
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "GameLift.CreateFleet", method: "GameLift/CreateFleet", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], ["FromPort", "IpRange", "ToPort"], [], []) }
     match move distilled.execute(op, to, call, { f => create_fleet_match(f) }, { res, mode => distilled.json_body<CreateFleetOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -633,6 +640,7 @@ pub fn create_fleet_locations(req: CreateFleetLocationsInput) -> CreateFleetLoca
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "GameLift.CreateFleetLocations", method: "GameLift/CreateFleetLocations", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_fleet_locations_match(f) }, { res, mode => distilled.json_body<CreateFleetLocationsOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -714,6 +722,7 @@ pub fn create_game_server_group(req: CreateGameServerGroupInput) -> CreateGameSe
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "GameLift.CreateGameServerGroup", method: "GameLift/CreateGameServerGroup", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_game_server_group_match(f) }, { res, mode => distilled.json_body<CreateGameServerGroupOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -797,6 +806,7 @@ pub fn create_game_session(req: CreateGameSessionInput) -> CreateGameSessionOutp
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "GameLift.CreateGameSession", method: "GameLift/CreateGameSession", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], ["GameSessionData", "Value"], ["GameSessionData", "IpAddress", "MatchmakerData", "Port", "Value"], []) }
     match move distilled.execute(op, to, call, { f => create_game_session_match(f) }, { res, mode => distilled.json_body<CreateGameSessionOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -900,6 +910,7 @@ pub fn create_game_session_queue(req: CreateGameSessionQueueInput) -> CreateGame
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "GameLift.CreateGameSessionQueue", method: "GameLift/CreateGameSessionQueue", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], ["CustomEventData"], ["CustomEventData"], []) }
     match move distilled.execute(op, to, call, { f => create_game_session_queue_match(f) }, { res, mode => distilled.json_body<CreateGameSessionQueueOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -944,6 +955,7 @@ pub fn create_location(req: CreateLocationInput) -> CreateLocationOutput
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "GameLift.CreateLocation", method: "GameLift/CreateLocation", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_location_match(f) }, { res, mode => distilled.json_body<CreateLocationOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1018,6 +1030,7 @@ pub fn create_matchmaking_configuration(req: CreateMatchmakingConfigurationInput
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "GameLift.CreateMatchmakingConfiguration", method: "GameLift/CreateMatchmakingConfiguration", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], ["CustomEventData", "GameSessionData", "Value"], ["CustomEventData", "GameSessionData", "Value"], []) }
     match move distilled.execute(op, to, call, { f => create_matchmaking_configuration_match(f) }, { res, mode => distilled.json_body<CreateMatchmakingConfigurationOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1074,6 +1087,7 @@ pub fn create_matchmaking_rule_set(req: CreateMatchmakingRuleSetInput) -> Create
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "GameLift.CreateMatchmakingRuleSet", method: "GameLift/CreateMatchmakingRuleSet", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_matchmaking_rule_set_match(f) }, { res, mode => distilled.json_body<CreateMatchmakingRuleSetOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1131,6 +1145,7 @@ pub fn create_player_session(req: CreatePlayerSessionInput) -> CreatePlayerSessi
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "GameLift.CreatePlayerSession", method: "GameLift/CreatePlayerSession", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], ["PlayerData", "PlayerId"], ["IpAddress", "PlayerData", "PlayerId", "Port"], []) }
     match move distilled.execute(op, to, call, { f => create_player_session_match(f) }, { res, mode => distilled.json_body<CreatePlayerSessionOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1191,6 +1206,7 @@ pub fn create_player_sessions(req: CreatePlayerSessionsInput) -> CreatePlayerSes
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "GameLift.CreatePlayerSessions", method: "GameLift/CreatePlayerSessions", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], ["PlayerDataMap", "PlayerIds"], ["IpAddress", "PlayerData", "PlayerId", "Port"], []) }
     match move distilled.execute(op, to, call, { f => create_player_sessions_match(f) }, { res, mode => distilled.json_body<CreatePlayerSessionsOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1259,6 +1275,7 @@ pub fn create_script(req: CreateScriptInput) -> CreateScriptOutput
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "GameLift.CreateScript", method: "GameLift/CreateScript", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_script_match(f) }, { res, mode => distilled.json_body<CreateScriptOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1330,6 +1347,7 @@ pub fn create_vpc_peering_authorization(req: CreateVpcPeeringAuthorizationInput)
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "GameLift.CreateVpcPeeringAuthorization", method: "GameLift/CreateVpcPeeringAuthorization", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_vpc_peering_authorization_match(f) }, { res, mode => distilled.json_body<CreateVpcPeeringAuthorizationOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1401,6 +1419,7 @@ pub fn create_vpc_peering_connection(req: CreateVpcPeeringConnectionInput) -> ()
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "GameLift.CreateVpcPeeringConnection", method: "GameLift/CreateVpcPeeringConnection", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_vpc_peering_connection_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1444,6 +1463,7 @@ pub fn delete_alias(req: DeleteAliasInput) -> ()
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "GameLift.DeleteAlias", method: "GameLift/DeleteAlias", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_alias_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1491,6 +1511,7 @@ pub fn delete_build(req: DeleteBuildInput) -> ()
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "GameLift.DeleteBuild", method: "GameLift/DeleteBuild", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_build_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1538,6 +1559,7 @@ pub fn delete_container_fleet(req: DeleteContainerFleetInput) -> ()
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "GameLift.DeleteContainerFleet", method: "GameLift/DeleteContainerFleet", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_container_fleet_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1597,6 +1619,7 @@ pub fn delete_container_group_definition(req: DeleteContainerGroupDefinitionInpu
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "GameLift.DeleteContainerGroupDefinition", method: "GameLift/DeleteContainerGroupDefinition", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_container_group_definition_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1649,6 +1672,7 @@ pub fn delete_fleet(req: DeleteFleetInput) -> ()
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "GameLift.DeleteFleet", method: "GameLift/DeleteFleet", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_fleet_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1699,6 +1723,7 @@ pub fn delete_fleet_locations(req: DeleteFleetLocationsInput) -> DeleteFleetLoca
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "GameLift.DeleteFleetLocations", method: "GameLift/DeleteFleetLocations", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_fleet_locations_match(f) }, { res, mode => distilled.json_body<DeleteFleetLocationsOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1754,6 +1779,7 @@ pub fn delete_game_server_group(req: DeleteGameServerGroupInput) -> DeleteGameSe
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "GameLift.DeleteGameServerGroup", method: "GameLift/DeleteGameServerGroup", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_game_server_group_match(f) }, { res, mode => distilled.json_body<DeleteGameServerGroupOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1795,6 +1821,7 @@ pub fn delete_game_session_queue(req: DeleteGameSessionQueueInput) -> ()
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "GameLift.DeleteGameSessionQueue", method: "GameLift/DeleteGameSessionQueue", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_game_session_queue_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1837,6 +1864,7 @@ pub fn delete_location(req: DeleteLocationInput) -> ()
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "GameLift.DeleteLocation", method: "GameLift/DeleteLocation", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_location_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1879,6 +1907,7 @@ pub fn delete_matchmaking_configuration(req: DeleteMatchmakingConfigurationInput
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "GameLift.DeleteMatchmakingConfiguration", method: "GameLift/DeleteMatchmakingConfiguration", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_matchmaking_configuration_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1923,6 +1952,7 @@ pub fn delete_matchmaking_rule_set(req: DeleteMatchmakingRuleSetInput) -> ()
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "GameLift.DeleteMatchmakingRuleSet", method: "GameLift/DeleteMatchmakingRuleSet", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_matchmaking_rule_set_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1968,6 +1998,7 @@ pub fn delete_scaling_policy(req: DeleteScalingPolicyInput) -> ()
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "GameLift.DeleteScalingPolicy", method: "GameLift/DeleteScalingPolicy", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_scaling_policy_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2018,6 +2049,7 @@ pub fn delete_script(req: DeleteScriptInput) -> ()
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "GameLift.DeleteScript", method: "GameLift/DeleteScript", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_script_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2063,6 +2095,7 @@ pub fn delete_vpc_peering_authorization(req: DeleteVpcPeeringAuthorizationInput)
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "GameLift.DeleteVpcPeeringAuthorization", method: "GameLift/DeleteVpcPeeringAuthorization", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_vpc_peering_authorization_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2108,6 +2141,7 @@ pub fn delete_vpc_peering_connection(req: DeleteVpcPeeringConnectionInput) -> ()
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "GameLift.DeleteVpcPeeringConnection", method: "GameLift/DeleteVpcPeeringConnection", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_vpc_peering_connection_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2152,6 +2186,7 @@ pub fn deregister_compute(req: DeregisterComputeInput) -> ()
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "GameLift.DeregisterCompute", method: "GameLift/DeregisterCompute", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => deregister_compute_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2198,6 +2233,7 @@ pub fn deregister_game_server(req: DeregisterGameServerInput) -> ()
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "GameLift.DeregisterGameServer", method: "GameLift/DeregisterGameServer", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => deregister_game_server_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2241,6 +2277,7 @@ pub fn describe_alias(req: DescribeAliasInput) -> DescribeAliasOutput
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "GameLift.DescribeAlias", method: "GameLift/DescribeAlias", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_alias_match(f) }, { res, mode => distilled.json_body<DescribeAliasOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2284,6 +2321,7 @@ pub fn describe_build(req: DescribeBuildInput) -> DescribeBuildOutput
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "GameLift.DescribeBuild", method: "GameLift/DescribeBuild", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_build_match(f) }, { res, mode => distilled.json_body<DescribeBuildOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2339,6 +2377,7 @@ pub fn describe_compute(req: DescribeComputeInput) -> DescribeComputeOutput
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "GameLift.DescribeCompute", method: "GameLift/DescribeCompute", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], ["IpAddress"], []) }
     match move distilled.execute(op, to, call, { f => describe_compute_match(f) }, { res, mode => distilled.json_body<DescribeComputeOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2386,6 +2425,7 @@ pub fn describe_container_fleet(req: DescribeContainerFleetInput) -> DescribeCon
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "GameLift.DescribeContainerFleet", method: "GameLift/DescribeContainerFleet", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], ["FromPort", "IpRange", "ToPort"], []) }
     match move distilled.execute(op, to, call, { f => describe_container_fleet_match(f) }, { res, mode => distilled.json_body<DescribeContainerFleetOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2436,6 +2476,7 @@ pub fn describe_container_group_definition(req: DescribeContainerGroupDefinition
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "GameLift.DescribeContainerGroupDefinition", method: "GameLift/DescribeContainerGroupDefinition", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], ["FromPort", "ToPort"], []) }
     match move distilled.execute(op, to, call, { f => describe_container_group_definition_match(f) }, { res, mode => distilled.json_body<DescribeContainerGroupDefinitionOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2499,6 +2540,7 @@ pub fn describe_container_group_port_mappings(req: DescribeContainerGroupPortMap
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "GameLift.DescribeContainerGroupPortMappings", method: "GameLift/DescribeContainerGroupPortMappings", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], ["ConnectionPort", "ContainerPort"], []) }
     match move distilled.execute(op, to, call, { f => describe_container_group_port_mappings_match(f) }, { res, mode => distilled.json_body<DescribeContainerGroupPortMappingsOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2575,6 +2617,7 @@ pub fn describe_ec2_instance_limits(req: DescribeEC2InstanceLimitsInput) -> Desc
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "GameLift.DescribeEC2InstanceLimits", method: "GameLift/DescribeEC2InstanceLimits", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_ec2_instance_limits_match(f) }, { res, mode => distilled.json_body<DescribeEC2InstanceLimitsOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2627,6 +2670,7 @@ pub fn describe_fleet_attributes(req: DescribeFleetAttributesInput) -> DescribeF
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "GameLift.DescribeFleetAttributes", method: "GameLift/DescribeFleetAttributes", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_fleet_attributes_match(f) }, { res, mode => distilled.json_body<DescribeFleetAttributesOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2720,6 +2764,7 @@ pub fn describe_fleet_capacity(req: DescribeFleetCapacityInput) -> DescribeFleet
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "GameLift.DescribeFleetCapacity", method: "GameLift/DescribeFleetCapacity", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_fleet_capacity_match(f) }, { res, mode => distilled.json_body<DescribeFleetCapacityOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2799,6 +2844,7 @@ pub fn describe_fleet_deployment(req: DescribeFleetDeploymentInput) -> DescribeF
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "GameLift.DescribeFleetDeployment", method: "GameLift/DescribeFleetDeployment", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_fleet_deployment_match(f) }, { res, mode => distilled.json_body<DescribeFleetDeploymentOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2850,6 +2896,7 @@ pub fn describe_fleet_events(req: DescribeFleetEventsInput) -> DescribeFleetEven
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "GameLift.DescribeFleetEvents", method: "GameLift/DescribeFleetEvents", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], ["Events"], []) }
     match move distilled.execute(op, to, call, { f => describe_fleet_events_match(f) }, { res, mode => distilled.json_body<DescribeFleetEventsOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2940,6 +2987,7 @@ pub fn describe_fleet_location_attributes(req: DescribeFleetLocationAttributesIn
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "GameLift.DescribeFleetLocationAttributes", method: "GameLift/DescribeFleetLocationAttributes", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_fleet_location_attributes_match(f) }, { res, mode => distilled.json_body<DescribeFleetLocationAttributesOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3010,6 +3058,7 @@ pub fn describe_fleet_location_capacity(req: DescribeFleetLocationCapacityInput)
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "GameLift.DescribeFleetLocationCapacity", method: "GameLift/DescribeFleetLocationCapacity", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_fleet_location_capacity_match(f) }, { res, mode => distilled.json_body<DescribeFleetLocationCapacityOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3062,6 +3111,7 @@ pub fn describe_fleet_location_utilization(req: DescribeFleetLocationUtilization
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "GameLift.DescribeFleetLocationUtilization", method: "GameLift/DescribeFleetLocationUtilization", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_fleet_location_utilization_match(f) }, { res, mode => distilled.json_body<DescribeFleetLocationUtilizationOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3114,6 +3164,7 @@ pub fn describe_fleet_port_settings(req: DescribeFleetPortSettingsInput) -> Desc
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "GameLift.DescribeFleetPortSettings", method: "GameLift/DescribeFleetPortSettings", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], ["FromPort", "IpRange", "ToPort"], []) }
     match move distilled.execute(op, to, call, { f => describe_fleet_port_settings_match(f) }, { res, mode => distilled.json_body<DescribeFleetPortSettingsOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3174,6 +3225,7 @@ pub fn describe_fleet_utilization(req: DescribeFleetUtilizationInput) -> Describ
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "GameLift.DescribeFleetUtilization", method: "GameLift/DescribeFleetUtilization", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_fleet_utilization_match(f) }, { res, mode => distilled.json_body<DescribeFleetUtilizationOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3252,6 +3304,7 @@ pub fn describe_game_server(req: DescribeGameServerInput) -> DescribeGameServerO
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "GameLift.DescribeGameServer", method: "GameLift/DescribeGameServer", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], ["GameServerData"], []) }
     match move distilled.execute(op, to, call, { f => describe_game_server_match(f) }, { res, mode => distilled.json_body<DescribeGameServerOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3297,6 +3350,7 @@ pub fn describe_game_server_group(req: DescribeGameServerGroupInput) -> Describe
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "GameLift.DescribeGameServerGroup", method: "GameLift/DescribeGameServerGroup", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_game_server_group_match(f) }, { res, mode => distilled.json_body<DescribeGameServerGroupOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3349,6 +3403,7 @@ pub fn describe_game_server_instances(req: DescribeGameServerInstancesInput) -> 
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "GameLift.DescribeGameServerInstances", method: "GameLift/DescribeGameServerInstances", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_game_server_instances_match(f) }, { res, mode => distilled.json_body<DescribeGameServerInstancesOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3446,6 +3501,7 @@ pub fn describe_game_session_details(req: DescribeGameSessionDetailsInput) -> De
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "GameLift.DescribeGameSessionDetails", method: "GameLift/DescribeGameSessionDetails", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], ["GameSessionData", "IpAddress", "MatchmakerData", "Port", "Value"], []) }
     match move distilled.execute(op, to, call, { f => describe_game_session_details_match(f) }, { res, mode => distilled.json_body<DescribeGameSessionDetailsOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3529,6 +3585,7 @@ pub fn describe_game_session_placement(req: DescribeGameSessionPlacementInput) -
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "GameLift.DescribeGameSessionPlacement", method: "GameLift/DescribeGameSessionPlacement", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], ["GameSessionData", "IpAddress", "MatchmakerData", "PlayerId", "Port", "Value"], []) }
     match move distilled.execute(op, to, call, { f => describe_game_session_placement_match(f) }, { res, mode => distilled.json_body<DescribeGameSessionPlacementOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3574,6 +3631,7 @@ pub fn describe_game_session_queues(req: DescribeGameSessionQueuesInput) -> Desc
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "GameLift.DescribeGameSessionQueues", method: "GameLift/DescribeGameSessionQueues", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], ["CustomEventData"], []) }
     match move distilled.execute(op, to, call, { f => describe_game_session_queues_match(f) }, { res, mode => distilled.json_body<DescribeGameSessionQueuesOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3676,6 +3734,7 @@ pub fn describe_game_sessions(req: DescribeGameSessionsInput) -> DescribeGameSes
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "GameLift.DescribeGameSessions", method: "GameLift/DescribeGameSessions", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], ["GameSessionData", "IpAddress", "MatchmakerData", "Port", "Value"], []) }
     match move distilled.execute(op, to, call, { f => describe_game_sessions_match(f) }, { res, mode => distilled.json_body<DescribeGameSessionsOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3775,6 +3834,7 @@ pub fn describe_instances(req: DescribeInstancesInput) -> DescribeInstancesOutpu
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "GameLift.DescribeInstances", method: "GameLift/DescribeInstances", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], ["IpAddress"], []) }
     match move distilled.execute(op, to, call, { f => describe_instances_match(f) }, { res, mode => distilled.json_body<DescribeInstancesOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3859,6 +3919,7 @@ pub fn describe_matchmaking(req: DescribeMatchmakingInput) -> DescribeMatchmakin
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "GameLift.DescribeMatchmaking", method: "GameLift/DescribeMatchmaking", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], ["IpAddress", "PlayerId"], []) }
     match move distilled.execute(op, to, call, { f => describe_matchmaking_match(f) }, { res, mode => distilled.json_body<DescribeMatchmakingOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3906,6 +3967,7 @@ pub fn describe_matchmaking_configurations(req: DescribeMatchmakingConfiguration
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "GameLift.DescribeMatchmakingConfigurations", method: "GameLift/DescribeMatchmakingConfigurations", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], ["CustomEventData", "GameSessionData", "Value"], []) }
     match move distilled.execute(op, to, call, { f => describe_matchmaking_configurations_match(f) }, { res, mode => distilled.json_body<DescribeMatchmakingConfigurationsOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3985,6 +4047,7 @@ pub fn describe_matchmaking_rule_sets(req: DescribeMatchmakingRuleSetsInput) -> 
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "GameLift.DescribeMatchmakingRuleSets", method: "GameLift/DescribeMatchmakingRuleSets", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_matchmaking_rule_sets_match(f) }, { res, mode => distilled.json_body<DescribeMatchmakingRuleSetsOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4074,6 +4137,7 @@ pub fn describe_player_sessions(req: DescribePlayerSessionsInput) -> DescribePla
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "GameLift.DescribePlayerSessions", method: "GameLift/DescribePlayerSessions", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], ["PlayerId"], ["IpAddress", "PlayerData", "PlayerId", "Port"], []) }
     match move distilled.execute(op, to, call, { f => describe_player_sessions_match(f) }, { res, mode => distilled.json_body<DescribePlayerSessionsOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4158,6 +4222,7 @@ pub fn describe_runtime_configuration(req: DescribeRuntimeConfigurationInput) ->
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "GameLift.DescribeRuntimeConfiguration", method: "GameLift/DescribeRuntimeConfiguration", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_runtime_configuration_match(f) }, { res, mode => distilled.json_body<DescribeRuntimeConfigurationOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4206,6 +4271,7 @@ pub fn describe_scaling_policies(req: DescribeScalingPoliciesInput) -> DescribeS
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "GameLift.DescribeScalingPolicies", method: "GameLift/DescribeScalingPolicies", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_scaling_policies_match(f) }, { res, mode => distilled.json_body<DescribeScalingPoliciesOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4285,6 +4351,7 @@ pub fn describe_script(req: DescribeScriptInput) -> DescribeScriptOutput
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "GameLift.DescribeScript", method: "GameLift/DescribeScript", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_script_match(f) }, { res, mode => distilled.json_body<DescribeScriptOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4321,6 +4388,7 @@ pub fn describe_vpc_peering_authorizations(req: DescribeVpcPeeringAuthorizations
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "GameLift.DescribeVpcPeeringAuthorizations", method: "GameLift/DescribeVpcPeeringAuthorizations", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_vpc_peering_authorizations_match(f) }, { res, mode => distilled.json_body<DescribeVpcPeeringAuthorizationsOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4365,6 +4433,7 @@ pub fn describe_vpc_peering_connections(req: DescribeVpcPeeringConnectionsInput)
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "GameLift.DescribeVpcPeeringConnections", method: "GameLift/DescribeVpcPeeringConnections", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_vpc_peering_connections_match(f) }, { res, mode => distilled.json_body<DescribeVpcPeeringConnectionsOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4421,6 +4490,7 @@ pub fn get_compute_access(req: GetComputeAccessInput) -> GetComputeAccessOutput
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "GameLift.GetComputeAccess", method: "GameLift/GetComputeAccess", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], ["Credentials"], []) }
     match move distilled.execute(op, to, call, { f => get_compute_access_match(f) }, { res, mode => distilled.json_body<GetComputeAccessOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4483,6 +4553,7 @@ pub fn get_compute_auth_token(req: GetComputeAuthTokenInput) -> GetComputeAuthTo
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "GameLift.GetComputeAuthToken", method: "GameLift/GetComputeAuthToken", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_compute_auth_token_match(f) }, { res, mode => distilled.json_body<GetComputeAuthTokenOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4530,6 +4601,7 @@ pub fn get_game_session_log_url(req: GetGameSessionLogUrlInput) -> GetGameSessio
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "GameLift.GetGameSessionLogUrl", method: "GameLift/GetGameSessionLogUrl", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_game_session_log_url_match(f) }, { res, mode => distilled.json_body<GetGameSessionLogUrlOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4590,6 +4662,7 @@ pub fn get_instance_access(req: GetInstanceAccessInput) -> GetInstanceAccessOutp
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "GameLift.GetInstanceAccess", method: "GameLift/GetInstanceAccess", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], ["Credentials", "IpAddress"], []) }
     match move distilled.execute(op, to, call, { f => get_instance_access_match(f) }, { res, mode => distilled.json_body<GetInstanceAccessOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4647,6 +4720,7 @@ pub fn get_player_connection_details(req: GetPlayerConnectionDetailsInput) -> Ge
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "GameLift.GetPlayerConnectionDetails", method: "GameLift/GetPlayerConnectionDetails", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], ["PlayerIds"], ["IpAddress", "PlayerId", "Port"], []) }
     match move distilled.execute(op, to, call, { f => get_player_connection_details_match(f) }, { res, mode => distilled.json_body<GetPlayerConnectionDetailsOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4695,6 +4769,7 @@ pub fn list_aliases(req: ListAliasesInput) -> ListAliasesOutput
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "GameLift.ListAliases", method: "GameLift/ListAliases", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_aliases_match(f) }, { res, mode => distilled.json_body<ListAliasesOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4774,6 +4849,7 @@ pub fn list_builds(req: ListBuildsInput) -> ListBuildsOutput
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "GameLift.ListBuilds", method: "GameLift/ListBuilds", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_builds_match(f) }, { res, mode => distilled.json_body<ListBuildsOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4865,6 +4941,7 @@ pub fn list_compute(req: ListComputeInput) -> ListComputeOutput
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "GameLift.ListCompute", method: "GameLift/ListCompute", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], ["IpAddress"], []) }
     match move distilled.execute(op, to, call, { f => list_compute_match(f) }, { res, mode => distilled.json_body<ListComputeOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4949,6 +5026,7 @@ pub fn list_container_fleets(req: ListContainerFleetsInput) -> ListContainerFlee
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "GameLift.ListContainerFleets", method: "GameLift/ListContainerFleets", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], ["FromPort", "IpRange", "ToPort"], []) }
     match move distilled.execute(op, to, call, { f => list_container_fleets_match(f) }, { res, mode => distilled.json_body<ListContainerFleetsOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -5033,6 +5111,7 @@ pub fn list_container_group_definitions(req: ListContainerGroupDefinitionsInput)
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "GameLift.ListContainerGroupDefinitions", method: "GameLift/ListContainerGroupDefinitions", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], ["FromPort", "ToPort"], []) }
     match move distilled.execute(op, to, call, { f => list_container_group_definitions_match(f) }, { res, mode => distilled.json_body<ListContainerGroupDefinitionsOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -5117,6 +5196,7 @@ pub fn list_container_group_definition_versions(req: ListContainerGroupDefinitio
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "GameLift.ListContainerGroupDefinitionVersions", method: "GameLift/ListContainerGroupDefinitionVersions", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], ["FromPort", "ToPort"], []) }
     match move distilled.execute(op, to, call, { f => list_container_group_definition_versions_match(f) }, { res, mode => distilled.json_body<ListContainerGroupDefinitionVersionsOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -5200,6 +5280,7 @@ pub fn list_fleet_deployments(req: ListFleetDeploymentsInput) -> ListFleetDeploy
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "GameLift.ListFleetDeployments", method: "GameLift/ListFleetDeployments", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_fleet_deployments_match(f) }, { res, mode => distilled.json_body<ListFleetDeploymentsOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -5287,6 +5368,7 @@ pub fn list_fleets(req: ListFleetsInput) -> ListFleetsOutput
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "GameLift.ListFleets", method: "GameLift/ListFleets", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_fleets_match(f) }, { res, mode => distilled.json_body<ListFleetsOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -5359,6 +5441,7 @@ pub fn list_game_server_groups(req: ListGameServerGroupsInput) -> ListGameServer
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "GameLift.ListGameServerGroups", method: "GameLift/ListGameServerGroups", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_game_server_groups_match(f) }, { res, mode => distilled.json_body<ListGameServerGroupsOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -5436,6 +5519,7 @@ pub fn list_game_servers(req: ListGameServersInput) -> ListGameServersOutput
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "GameLift.ListGameServers", method: "GameLift/ListGameServers", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], ["GameServerData"], []) }
     match move distilled.execute(op, to, call, { f => list_game_servers_match(f) }, { res, mode => distilled.json_body<ListGameServersOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -5513,6 +5597,7 @@ pub fn list_locations(req: ListLocationsInput) -> ListLocationsOutput
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "GameLift.ListLocations", method: "GameLift/ListLocations", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_locations_match(f) }, { res, mode => distilled.json_body<ListLocationsOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -5590,6 +5675,7 @@ pub fn list_scripts(req: ListScriptsInput) -> ListScriptsOutput
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "GameLift.ListScripts", method: "GameLift/ListScripts", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_scripts_match(f) }, { res, mode => distilled.json_body<ListScriptsOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -5672,6 +5758,7 @@ pub fn list_tags_for_resource(req: ListTagsForResourceRequest) -> ListTagsForRes
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "GameLift.ListTagsForResource", method: "GameLift/ListTagsForResource", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_tags_for_resource_match(f) }, { res, mode => distilled.json_body<ListTagsForResourceResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -5765,6 +5852,7 @@ pub fn put_scaling_policy(req: PutScalingPolicyInput) -> PutScalingPolicyOutput
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "GameLift.PutScalingPolicy", method: "GameLift/PutScalingPolicy", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => put_scaling_policy_match(f) }, { res, mode => distilled.json_body<PutScalingPolicyOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -5831,6 +5919,7 @@ pub fn register_compute(req: RegisterComputeInput) -> RegisterComputeOutput
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "GameLift.RegisterCompute", method: "GameLift/RegisterCompute", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], ["IpAddress"], ["IpAddress"], []) }
     match move distilled.execute(op, to, call, { f => register_compute_match(f) }, { res, mode => distilled.json_body<RegisterComputeOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -5888,6 +5977,7 @@ pub fn register_game_server(req: RegisterGameServerInput) -> RegisterGameServerO
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "GameLift.RegisterGameServer", method: "GameLift/RegisterGameServer", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], ["GameServerData"], ["GameServerData"], []) }
     match move distilled.execute(op, to, call, { f => register_game_server_match(f) }, { res, mode => distilled.json_body<RegisterGameServerOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -5936,6 +6026,7 @@ pub fn request_upload_credentials(req: RequestUploadCredentialsInput) -> Request
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "GameLift.RequestUploadCredentials", method: "GameLift/RequestUploadCredentials", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], ["UploadCredentials"], []) }
     match move distilled.execute(op, to, call, { f => request_upload_credentials_match(f) }, { res, mode => distilled.json_body<RequestUploadCredentialsOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -5981,6 +6072,7 @@ pub fn resolve_alias(req: ResolveAliasInput) -> ResolveAliasOutput
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "GameLift.ResolveAlias", method: "GameLift/ResolveAlias", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => resolve_alias_match(f) }, { res, mode => distilled.json_body<ResolveAliasOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -6032,6 +6124,7 @@ pub fn resume_game_server_group(req: ResumeGameServerGroupInput) -> ResumeGameSe
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "GameLift.ResumeGameServerGroup", method: "GameLift/ResumeGameServerGroup", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => resume_game_server_group_match(f) }, { res, mode => distilled.json_body<ResumeGameServerGroupOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -6129,6 +6222,7 @@ pub fn search_game_sessions(req: SearchGameSessionsInput) -> SearchGameSessionsO
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "GameLift.SearchGameSessions", method: "GameLift/SearchGameSessions", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], ["GameSessionData", "IpAddress", "MatchmakerData", "Port", "Value"], []) }
     match move distilled.execute(op, to, call, { f => search_game_sessions_match(f) }, { res, mode => distilled.json_body<SearchGameSessionsOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -6218,6 +6312,7 @@ pub fn start_fleet_actions(req: StartFleetActionsInput) -> StartFleetActionsOutp
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "GameLift.StartFleetActions", method: "GameLift/StartFleetActions", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => start_fleet_actions_match(f) }, { res, mode => distilled.json_body<StartFleetActionsOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -6315,6 +6410,7 @@ pub fn start_game_session_placement(req: StartGameSessionPlacementInput) -> Star
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "GameLift.StartGameSessionPlacement", method: "GameLift/StartGameSessionPlacement", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], ["GameSessionData", "PlayerData", "PlayerId", "Value"], ["GameSessionData", "IpAddress", "MatchmakerData", "PlayerId", "Port", "Value"], []) }
     match move distilled.execute(op, to, call, { f => start_game_session_placement_match(f) }, { res, mode => distilled.json_body<StartGameSessionPlacementOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -6383,6 +6479,7 @@ pub fn start_match_backfill(req: StartMatchBackfillInput) -> StartMatchBackfillO
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "GameLift.StartMatchBackfill", method: "GameLift/StartMatchBackfill", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], ["PlayerId"], ["IpAddress", "PlayerId"], []) }
     match move distilled.execute(op, to, call, { f => start_match_backfill_match(f) }, { res, mode => distilled.json_body<StartMatchBackfillOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -6442,6 +6539,7 @@ pub fn start_matchmaking(req: StartMatchmakingInput) -> StartMatchmakingOutput
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "GameLift.StartMatchmaking", method: "GameLift/StartMatchmaking", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], ["PlayerId"], ["IpAddress", "PlayerId"], []) }
     match move distilled.execute(op, to, call, { f => start_matchmaking_match(f) }, { res, mode => distilled.json_body<StartMatchmakingOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -6499,6 +6597,7 @@ pub fn stop_fleet_actions(req: StopFleetActionsInput) -> StopFleetActionsOutput
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "GameLift.StopFleetActions", method: "GameLift/StopFleetActions", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => stop_fleet_actions_match(f) }, { res, mode => distilled.json_body<StopFleetActionsOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -6544,6 +6643,7 @@ pub fn stop_game_session_placement(req: StopGameSessionPlacementInput) -> StopGa
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "GameLift.StopGameSessionPlacement", method: "GameLift/StopGameSessionPlacement", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], ["GameSessionData", "IpAddress", "MatchmakerData", "PlayerId", "Port", "Value"], []) }
     match move distilled.execute(op, to, call, { f => stop_game_session_placement_match(f) }, { res, mode => distilled.json_body<StopGameSessionPlacementOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -6592,6 +6692,7 @@ pub fn stop_matchmaking(req: StopMatchmakingInput) -> ()
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "GameLift.StopMatchmaking", method: "GameLift/StopMatchmaking", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => stop_matchmaking_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -6645,6 +6746,7 @@ pub fn suspend_game_server_group(req: SuspendGameServerGroupInput) -> SuspendGam
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "GameLift.SuspendGameServerGroup", method: "GameLift/SuspendGameServerGroup", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => suspend_game_server_group_match(f) }, { res, mode => distilled.json_body<SuspendGameServerGroupOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -6697,6 +6799,7 @@ pub fn tag_resource(req: TagResourceRequest) -> ()
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "GameLift.TagResource", method: "GameLift/TagResource", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => tag_resource_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -6771,6 +6874,7 @@ pub fn terminate_game_session(req: TerminateGameSessionInput) -> TerminateGameSe
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "GameLift.TerminateGameSession", method: "GameLift/TerminateGameSession", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], ["GameSessionData", "IpAddress", "MatchmakerData", "Port", "Value"], []) }
     match move distilled.execute(op, to, call, { f => terminate_game_session_match(f) }, { res, mode => distilled.json_body<TerminateGameSessionOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -6824,6 +6928,7 @@ pub fn untag_resource(req: UntagResourceRequest) -> ()
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "GameLift.UntagResource", method: "GameLift/UntagResource", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => untag_resource_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -6871,6 +6976,7 @@ pub fn update_alias(req: UpdateAliasInput) -> UpdateAliasOutput
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "GameLift.UpdateAlias", method: "GameLift/UpdateAlias", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_alias_match(f) }, { res, mode => distilled.json_body<UpdateAliasOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -6917,6 +7023,7 @@ pub fn update_build(req: UpdateBuildInput) -> UpdateBuildOutput
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "GameLift.UpdateBuild", method: "GameLift/UpdateBuild", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_build_match(f) }, { res, mode => distilled.json_body<UpdateBuildOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -6998,6 +7105,7 @@ pub fn update_container_fleet(req: UpdateContainerFleetInput) -> UpdateContainer
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "GameLift.UpdateContainerFleet", method: "GameLift/UpdateContainerFleet", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], ["FromPort", "IpRange", "ToPort"], ["FromPort", "IpRange", "ToPort"], []) }
     match move distilled.execute(op, to, call, { f => update_container_fleet_match(f) }, { res, mode => distilled.json_body<UpdateContainerFleetOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -7074,6 +7182,7 @@ pub fn update_container_group_definition(req: UpdateContainerGroupDefinitionInpu
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "GameLift.UpdateContainerGroupDefinition", method: "GameLift/UpdateContainerGroupDefinition", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], ["FromPort", "ToPort"], ["FromPort", "ToPort"], []) }
     match move distilled.execute(op, to, call, { f => update_container_group_definition_match(f) }, { res, mode => distilled.json_body<UpdateContainerGroupDefinitionOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -7134,6 +7243,7 @@ pub fn update_fleet_attributes(req: UpdateFleetAttributesInput) -> UpdateFleetAt
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "GameLift.UpdateFleetAttributes", method: "GameLift/UpdateFleetAttributes", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_fleet_attributes_match(f) }, { res, mode => distilled.json_body<UpdateFleetAttributesOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -7224,6 +7334,7 @@ pub fn update_fleet_capacity(req: UpdateFleetCapacityInput) -> UpdateFleetCapaci
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "GameLift.UpdateFleetCapacity", method: "GameLift/UpdateFleetCapacity", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_fleet_capacity_match(f) }, { res, mode => distilled.json_body<UpdateFleetCapacityOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -7280,6 +7391,7 @@ pub fn update_fleet_port_settings(req: UpdateFleetPortSettingsInput) -> UpdateFl
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "GameLift.UpdateFleetPortSettings", method: "GameLift/UpdateFleetPortSettings", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], ["FromPort", "IpRange", "ToPort"], [], []) }
     match move distilled.execute(op, to, call, { f => update_fleet_port_settings_match(f) }, { res, mode => distilled.json_body<UpdateFleetPortSettingsOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -7342,6 +7454,7 @@ pub fn update_game_server(req: UpdateGameServerInput) -> UpdateGameServerOutput
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "GameLift.UpdateGameServer", method: "GameLift/UpdateGameServer", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], ["GameServerData"], ["GameServerData"], []) }
     match move distilled.execute(op, to, call, { f => update_game_server_match(f) }, { res, mode => distilled.json_body<UpdateGameServerOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -7397,6 +7510,7 @@ pub fn update_game_server_group(req: UpdateGameServerGroupInput) -> UpdateGameSe
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "GameLift.UpdateGameServerGroup", method: "GameLift/UpdateGameServerGroup", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_game_server_group_match(f) }, { res, mode => distilled.json_body<UpdateGameServerGroupOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -7447,6 +7561,7 @@ pub fn update_game_session(req: UpdateGameSessionInput) -> UpdateGameSessionOutp
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "GameLift.UpdateGameSession", method: "GameLift/UpdateGameSession", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], ["Value"], ["GameSessionData", "IpAddress", "MatchmakerData", "Port", "Value"], []) }
     match move distilled.execute(op, to, call, { f => update_game_session_match(f) }, { res, mode => distilled.json_body<UpdateGameSessionOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -7502,6 +7617,7 @@ pub fn update_game_session_queue(req: UpdateGameSessionQueueInput) -> UpdateGame
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "GameLift.UpdateGameSessionQueue", method: "GameLift/UpdateGameSessionQueue", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], ["CustomEventData"], ["CustomEventData"], []) }
     match move distilled.execute(op, to, call, { f => update_game_session_queue_match(f) }, { res, mode => distilled.json_body<UpdateGameSessionQueueOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -7558,6 +7674,7 @@ pub fn update_matchmaking_configuration(req: UpdateMatchmakingConfigurationInput
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "GameLift.UpdateMatchmakingConfiguration", method: "GameLift/UpdateMatchmakingConfiguration", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], ["CustomEventData", "GameSessionData", "Value"], ["CustomEventData", "GameSessionData", "Value"], []) }
     match move distilled.execute(op, to, call, { f => update_matchmaking_configuration_match(f) }, { res, mode => distilled.json_body<UpdateMatchmakingConfigurationOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -7611,6 +7728,7 @@ pub fn update_runtime_configuration(req: UpdateRuntimeConfigurationInput) -> Upd
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "GameLift.UpdateRuntimeConfiguration", method: "GameLift/UpdateRuntimeConfiguration", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_runtime_configuration_match(f) }, { res, mode => distilled.json_body<UpdateRuntimeConfigurationOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -7667,6 +7785,7 @@ pub fn update_script(req: UpdateScriptInput) -> UpdateScriptOutput
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "GameLift.UpdateScript", method: "GameLift/UpdateScript", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_script_match(f) }, { res, mode => distilled.json_body<UpdateScriptOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -7708,6 +7827,7 @@ pub fn validate_matchmaking_rule_set(req: ValidateMatchmakingRuleSetInput) -> Va
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "GameLift.ValidateMatchmakingRuleSet", method: "GameLift/ValidateMatchmakingRuleSet", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => validate_matchmaking_rule_set_match(f) }, { res, mode => distilled.json_body<ValidateMatchmakingRuleSetOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

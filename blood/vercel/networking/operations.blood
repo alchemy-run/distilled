@@ -39,6 +39,7 @@ pub fn create_network(req: CreateNetworkRequest) -> Network
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Vercel.CreateNetwork", method: "Networking/CreateNetwork", system: "vercel-api", attributes: [("url.template", .Str("/v1/connect/networks"))] })
+    if distilled.Telemetry.verbose() { op.tell([("teamId", distilled.told(req.team_id)), ("slug", distilled.told(req.slug))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_network_match(f) }, { res, mode => distilled.json_body<Network>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -87,6 +88,7 @@ pub fn create_private_link_endpoint(req: CreatePrivateLinkEndpointRequest) -> Pr
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Vercel.CreatePrivateLinkEndpoint", method: "Networking/CreatePrivateLinkEndpoint", system: "vercel-api", attributes: [("url.template", .Str("/v1/networking/privatelink/endpoints"))] })
+    if distilled.Telemetry.verbose() { op.tell([("teamId", distilled.told(req.team_id)), ("slug", distilled.told(req.slug))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_private_link_endpoint_match(f) }, { res, mode => distilled.json_body<PrivateLinkEndpoint>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -136,6 +138,7 @@ pub fn create_private_link_network_endpoint(req: CreatePrivateLinkNetworkEndpoin
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Vercel.CreatePrivateLinkNetworkEndpoint", method: "Networking/CreatePrivateLinkNetworkEndpoint", system: "vercel-api", attributes: [("url.template", .Str("/v1/networking/networks/{networkId}/privatelink/endpoints")), ("vercel.network_id", .Str(req.network_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("networkId", distilled.to_value(req.network_id)), ("teamId", distilled.told(req.team_id)), ("slug", distilled.told(req.slug))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_private_link_network_endpoint_match(f) }, { res, mode => distilled.json_body<PrivateLinkNetworkEndpoint>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -173,6 +176,7 @@ pub fn delete_network(req: DeleteNetworkRequest) -> ()
     }
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Vercel.DeleteNetwork", method: "Networking/DeleteNetwork", system: "vercel-api", attributes: [("url.template", .Str("/v1/connect/networks/{networkId}")), ("vercel.network_id", .Str(req.network_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("networkId", distilled.to_value(req.network_id)), ("teamId", distilled.told(req.team_id)), ("slug", distilled.told(req.slug))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_network_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -215,6 +219,7 @@ pub fn delete_private_link_endpoint(req: DeletePrivateLinkEndpointRequest) -> Op
     }
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Vercel.DeletePrivateLinkEndpoint", method: "Networking/DeletePrivateLinkEndpoint", system: "vercel-api", attributes: [("url.template", .Str("/v1/networking/privatelink/endpoints/{endpointId}")), ("vercel.endpoint_id", .Str(req.endpoint_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpointId", distilled.to_value(req.endpoint_id)), ("projectId", distilled.to_value(req.project_id)), ("teamId", distilled.told(req.team_id)), ("slug", distilled.told(req.slug))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_private_link_endpoint_match(f) }, { res, mode => distilled.json_body<Option<std.json.Value>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -258,6 +263,7 @@ pub fn delete_private_link_network_endpoint(req: DeletePrivateLinkNetworkEndpoin
     }
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Vercel.DeletePrivateLinkNetworkEndpoint", method: "Networking/DeletePrivateLinkNetworkEndpoint", system: "vercel-api", attributes: [("url.template", .Str("/v1/networking/networks/{networkId}/privatelink/endpoints/{endpointId}")), ("vercel.network_id", .Str(req.network_id.clone())), ("vercel.endpoint_id", .Str(req.endpoint_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("networkId", distilled.to_value(req.network_id)), ("endpointId", distilled.to_value(req.endpoint_id)), ("teamId", distilled.told(req.team_id)), ("slug", distilled.told(req.slug))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_private_link_network_endpoint_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -303,6 +309,7 @@ pub fn list_networks(req: ListNetworksRequest) -> Vec<Network>
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Vercel.ListNetworks", method: "Networking/ListNetworks", system: "vercel-api", attributes: [("url.template", .Str("/v1/connect/networks"))] })
+    if distilled.Telemetry.verbose() { op.tell([("includeHostedZones", distilled.told(req.include_hosted_zones)), ("includePeeringConnections", distilled.told(req.include_peering_connections)), ("includeProjects", distilled.told(req.include_projects)), ("search", distilled.told(req.search)), ("teamId", distilled.told(req.team_id)), ("slug", distilled.told(req.slug))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_networks_match(f) }, { res, mode => distilled.json_body<Vec<Network>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -336,6 +343,7 @@ pub fn list_private_link_endpoints(req: ListPrivateLinkEndpointsRequest) -> Vec<
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Vercel.ListPrivateLinkEndpoints", method: "Networking/ListPrivateLinkEndpoints", system: "vercel-api", attributes: [("url.template", .Str("/v1/networking/privatelink/endpoints"))] })
+    if distilled.Telemetry.verbose() { op.tell([("projectId", distilled.to_value(req.project_id)), ("teamId", distilled.told(req.team_id)), ("slug", distilled.told(req.slug))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_private_link_endpoints_match(f) }, { res, mode => distilled.json_body<Vec<PrivateLinkEndpoint>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -371,6 +379,7 @@ pub fn list_private_link_network_endpoints(req: ListPrivateLinkNetworkEndpointsR
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Vercel.ListPrivateLinkNetworkEndpoints", method: "Networking/ListPrivateLinkNetworkEndpoints", system: "vercel-api", attributes: [("url.template", .Str("/v1/networking/networks/{networkId}/privatelink/endpoints")), ("vercel.network_id", .Str(req.network_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("networkId", distilled.to_value(req.network_id)), ("teamId", distilled.told(req.team_id)), ("slug", distilled.told(req.slug))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_private_link_network_endpoints_match(f) }, { res, mode => distilled.json_body<Vec<PrivateLinkNetworkEndpoint>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -404,6 +413,7 @@ pub fn read_network(req: ReadNetworkRequest) -> Network
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Vercel.ReadNetwork", method: "Networking/ReadNetwork", system: "vercel-api", attributes: [("url.template", .Str("/v1/connect/networks/{networkId}")), ("vercel.network_id", .Str(req.network_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("networkId", distilled.to_value(req.network_id)), ("teamId", distilled.told(req.team_id)), ("slug", distilled.told(req.slug))], [], [], []) }
     match move distilled.execute(op, to, call, { f => read_network_match(f) }, { res, mode => distilled.json_body<Network>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -438,6 +448,7 @@ pub fn read_private_link_endpoint(req: ReadPrivateLinkEndpointRequest) -> Privat
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Vercel.ReadPrivateLinkEndpoint", method: "Networking/ReadPrivateLinkEndpoint", system: "vercel-api", attributes: [("url.template", .Str("/v1/networking/privatelink/endpoints/{endpointId}")), ("vercel.endpoint_id", .Str(req.endpoint_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpointId", distilled.to_value(req.endpoint_id)), ("projectId", distilled.to_value(req.project_id)), ("teamId", distilled.told(req.team_id)), ("slug", distilled.told(req.slug))], [], [], []) }
     match move distilled.execute(op, to, call, { f => read_private_link_endpoint_match(f) }, { res, mode => distilled.json_body<PrivateLinkEndpoint>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -474,6 +485,7 @@ pub fn read_private_link_network_endpoint(req: ReadPrivateLinkNetworkEndpointReq
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Vercel.ReadPrivateLinkNetworkEndpoint", method: "Networking/ReadPrivateLinkNetworkEndpoint", system: "vercel-api", attributes: [("url.template", .Str("/v1/networking/networks/{networkId}/privatelink/endpoints/{endpointId}")), ("vercel.network_id", .Str(req.network_id.clone())), ("vercel.endpoint_id", .Str(req.endpoint_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("networkId", distilled.to_value(req.network_id)), ("endpointId", distilled.to_value(req.endpoint_id)), ("teamId", distilled.told(req.team_id)), ("slug", distilled.told(req.slug))], [], [], []) }
     match move distilled.execute(op, to, call, { f => read_private_link_network_endpoint_match(f) }, { res, mode => distilled.json_body<PrivateLinkNetworkEndpoint>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -513,6 +525,7 @@ pub fn update_network(req: UpdateNetworkRequest) -> Network
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Vercel.UpdateNetwork", method: "Networking/UpdateNetwork", system: "vercel-api", attributes: [("url.template", .Str("/v1/connect/networks/{networkId}")), ("vercel.network_id", .Str(req.network_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("networkId", distilled.to_value(req.network_id)), ("teamId", distilled.told(req.team_id)), ("slug", distilled.told(req.slug))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_network_match(f) }, { res, mode => distilled.json_body<Network>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -559,6 +572,7 @@ pub fn update_private_link_endpoint(req: UpdatePrivateLinkEndpointRequest) -> Pr
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Vercel.UpdatePrivateLinkEndpoint", method: "Networking/UpdatePrivateLinkEndpoint", system: "vercel-api", attributes: [("url.template", .Str("/v1/networking/privatelink/endpoints/{endpointId}")), ("vercel.endpoint_id", .Str(req.endpoint_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpointId", distilled.to_value(req.endpoint_id)), ("projectId", distilled.to_value(req.project_id)), ("teamId", distilled.told(req.team_id)), ("slug", distilled.told(req.slug))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_private_link_endpoint_match(f) }, { res, mode => distilled.json_body<PrivateLinkEndpoint>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -609,6 +623,7 @@ pub fn update_private_link_network_endpoint(req: UpdatePrivateLinkNetworkEndpoin
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Vercel.UpdatePrivateLinkNetworkEndpoint", method: "Networking/UpdatePrivateLinkNetworkEndpoint", system: "vercel-api", attributes: [("url.template", .Str("/v1/networking/networks/{networkId}/privatelink/endpoints/{endpointId}")), ("vercel.network_id", .Str(req.network_id.clone())), ("vercel.endpoint_id", .Str(req.endpoint_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("networkId", distilled.to_value(req.network_id)), ("endpointId", distilled.to_value(req.endpoint_id)), ("teamId", distilled.told(req.team_id)), ("slug", distilled.told(req.slug))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_private_link_network_endpoint_match(f) }, { res, mode => distilled.json_body<PrivateLinkNetworkEndpoint>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -653,6 +668,7 @@ pub fn update_static_ips(req: UpdateStaticIpsRequest) -> Vec<UpdateStaticIpsResp
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Vercel.UpdateStaticIps", method: "Networking/UpdateStaticIps", system: "vercel-api", attributes: [("url.template", .Str("/v1/projects/{idOrName}/shared-connect-links")), ("vercel.id_or_name", .Str(req.id_or_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("idOrName", distilled.to_value(req.id_or_name)), ("teamId", distilled.told(req.team_id)), ("slug", distilled.told(req.slug))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_static_ips_match(f) }, { res, mode => distilled.json_body<Vec<UpdateStaticIpsResponseBodyItem>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

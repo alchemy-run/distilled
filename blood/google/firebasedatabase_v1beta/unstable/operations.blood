@@ -48,6 +48,7 @@ pub fn create_projects_locations_instances(req: CreateProjectsLocationsInstances
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Firebasedatabase.CreateProjectsLocationsInstances", method: "firebasedatabase/CreateProjectsLocationsInstances", system: "gcp-api", attributes: [("gcp.client.service", .Str("firebasedatabase")), ("url.template", .Str("v1beta/{+parent}/instances")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("validateOnly", distilled.told(req.validate_only)), ("databaseId", distilled.told(req.database_id)), ("parent", distilled.to_value(req.parent))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_projects_locations_instances_match(f) }, { res, mode => distilled.json_body<DatabaseInstance>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -83,6 +84,7 @@ pub fn delete_projects_locations_instances(req: DeleteProjectsLocationsInstances
     }
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Firebasedatabase.DeleteProjectsLocationsInstances", method: "firebasedatabase/DeleteProjectsLocationsInstances", system: "gcp-api", attributes: [("gcp.client.service", .Str("firebasedatabase")), ("url.template", .Str("v1beta/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_projects_locations_instances_match(f) }, { res, mode => distilled.json_body<DatabaseInstance>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -123,6 +125,7 @@ pub fn disable_projects_locations_instances(req: DisableProjectsLocationsInstanc
     let content = if data.len() == 0 { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Firebasedatabase.DisableProjectsLocationsInstances", method: "firebasedatabase/DisableProjectsLocationsInstances", system: "gcp-api", attributes: [("gcp.client.service", .Str("firebasedatabase")), ("url.template", .Str("v1beta/{+name}:disable")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => disable_projects_locations_instances_match(f) }, { res, mode => distilled.json_body<DatabaseInstance>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -153,6 +156,7 @@ pub fn get_projects_locations_instances(req: GetProjectsLocationsInstancesReques
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Firebasedatabase.GetProjectsLocationsInstances", method: "firebasedatabase/GetProjectsLocationsInstances", system: "gcp-api", attributes: [("gcp.client.service", .Str("firebasedatabase")), ("url.template", .Str("v1beta/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_projects_locations_instances_match(f) }, { res, mode => distilled.json_body<DatabaseInstance>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -195,6 +199,7 @@ pub fn list_projects_locations_instances(req: ListProjectsLocationsInstancesRequ
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Firebasedatabase.ListProjectsLocationsInstances", method: "firebasedatabase/ListProjectsLocationsInstances", system: "gcp-api", attributes: [("gcp.client.service", .Str("firebasedatabase")), ("url.template", .Str("v1beta/{+parent}/instances")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("parent", distilled.to_value(req.parent)), ("pageToken", distilled.told(req.page_token)), ("pageSize", distilled.told(req.page_size)), ("showDeleted", distilled.told(req.show_deleted))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_projects_locations_instances_match(f) }, { res, mode => distilled.json_body<ListDatabaseInstancesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -248,6 +253,7 @@ pub fn reenable_projects_locations_instances(req: ReenableProjectsLocationsInsta
     let content = if data.len() == 0 { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Firebasedatabase.ReenableProjectsLocationsInstances", method: "firebasedatabase/ReenableProjectsLocationsInstances", system: "gcp-api", attributes: [("gcp.client.service", .Str("firebasedatabase")), ("url.template", .Str("v1beta/{+name}:reenable")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => reenable_projects_locations_instances_match(f) }, { res, mode => distilled.json_body<DatabaseInstance>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -290,6 +296,7 @@ pub fn undelete_projects_locations_instances(req: UndeleteProjectsLocationsInsta
     let content = if data.len() == 0 { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Firebasedatabase.UndeleteProjectsLocationsInstances", method: "firebasedatabase/UndeleteProjectsLocationsInstances", system: "gcp-api", attributes: [("gcp.client.service", .Str("firebasedatabase")), ("url.template", .Str("v1beta/{+name}:undelete")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => undelete_projects_locations_instances_match(f) }, { res, mode => distilled.json_body<DatabaseInstance>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

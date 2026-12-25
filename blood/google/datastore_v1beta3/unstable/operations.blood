@@ -35,6 +35,7 @@ pub fn allocate_ids_projects(req: AllocateIdsProjectsRequest) -> AllocateIdsResp
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Datastore.AllocateIdsProjects", method: "datastore/AllocateIdsProjects", system: "gcp-api", attributes: [("gcp.client.service", .Str("datastore")), ("url.template", .Str("v1beta3/projects/{projectId}:allocateIds")), ("gcp.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("projectId", distilled.to_value(req.project_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => allocate_ids_projects_match(f) }, { res, mode => distilled.json_body<AllocateIdsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -74,6 +75,7 @@ pub fn begin_transaction_projects(req: BeginTransactionProjectsRequest) -> Begin
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Datastore.BeginTransactionProjects", method: "datastore/BeginTransactionProjects", system: "gcp-api", attributes: [("gcp.client.service", .Str("datastore")), ("url.template", .Str("v1beta3/projects/{projectId}:beginTransaction")), ("gcp.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("projectId", distilled.to_value(req.project_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => begin_transaction_projects_match(f) }, { res, mode => distilled.json_body<BeginTransactionResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -115,6 +117,7 @@ pub fn commit_projects(req: CommitProjectsRequest) -> CommitResponse
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Datastore.CommitProjects", method: "datastore/CommitProjects", system: "gcp-api", attributes: [("gcp.client.service", .Str("datastore")), ("url.template", .Str("v1beta3/projects/{projectId}:commit")), ("gcp.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("projectId", distilled.to_value(req.project_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => commit_projects_match(f) }, { res, mode => distilled.json_body<CommitResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -156,6 +159,7 @@ pub fn lookup_projects(req: LookupProjectsRequest) -> LookupResponse
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Datastore.LookupProjects", method: "datastore/LookupProjects", system: "gcp-api", attributes: [("gcp.client.service", .Str("datastore")), ("url.template", .Str("v1beta3/projects/{projectId}:lookup")), ("gcp.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("projectId", distilled.to_value(req.project_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => lookup_projects_match(f) }, { res, mode => distilled.json_body<LookupResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -196,6 +200,7 @@ pub fn reserve_ids_projects(req: ReserveIdsProjectsRequest) -> ()
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Datastore.ReserveIdsProjects", method: "datastore/ReserveIdsProjects", system: "gcp-api", attributes: [("gcp.client.service", .Str("datastore")), ("url.template", .Str("v1beta3/projects/{projectId}:reserveIds")), ("gcp.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("projectId", distilled.to_value(req.project_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => reserve_ids_projects_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -235,6 +240,7 @@ pub fn rollback_projects(req: RollbackProjectsRequest) -> ()
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Datastore.RollbackProjects", method: "datastore/RollbackProjects", system: "gcp-api", attributes: [("gcp.client.service", .Str("datastore")), ("url.template", .Str("v1beta3/projects/{projectId}:rollback")), ("gcp.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("projectId", distilled.to_value(req.project_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => rollback_projects_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -278,6 +284,7 @@ pub fn run_aggregation_query_projects(req: RunAggregationQueryProjectsRequest) -
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Datastore.RunAggregationQueryProjects", method: "datastore/RunAggregationQueryProjects", system: "gcp-api", attributes: [("gcp.client.service", .Str("datastore")), ("url.template", .Str("v1beta3/projects/{projectId}:runAggregationQuery")), ("gcp.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("projectId", distilled.to_value(req.project_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => run_aggregation_query_projects_match(f) }, { res, mode => distilled.json_body<RunAggregationQueryResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -322,6 +329,7 @@ pub fn run_query_projects(req: RunQueryProjectsRequest) -> RunQueryResponse
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Datastore.RunQueryProjects", method: "datastore/RunQueryProjects", system: "gcp-api", attributes: [("gcp.client.service", .Str("datastore")), ("url.template", .Str("v1beta3/projects/{projectId}:runQuery")), ("gcp.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("projectId", distilled.to_value(req.project_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => run_query_projects_match(f) }, { res, mode => distilled.json_body<RunQueryResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

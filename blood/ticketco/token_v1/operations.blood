@@ -16,6 +16,7 @@ pub fn get_account(req: GetAccountRequest) -> PublicAccount
     distilled.push_label(mut target, "account_uuid", req.account_uuid)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Ticketco.GetAccount", method: "TokenV1/GetAccount", system: "ticketco-api", attributes: [("url.template", .Str("/token/v1/accounts/{account_uuid}")), ("ticketco.account_uuid", .Str(req.account_uuid.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_uuid", distilled.to_value(req.account_uuid))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ticketco.api_match(f) }, { res, mode => distilled.json_body<PublicAccount>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ticketco.api_error(found.id, failure)
@@ -30,6 +31,7 @@ pub fn list_accounts(req: ListAccountsRequest) -> PublicAccounts
     let target: str = "/token/v1/accounts"
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Ticketco.ListAccounts", method: "TokenV1/ListAccounts", system: "ticketco-api", attributes: [("url.template", .Str("/token/v1/accounts"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => ticketco.api_match(f) }, { res, mode => distilled.json_body<PublicAccounts>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ticketco.api_error(found.id, failure)

@@ -37,6 +37,7 @@ pub fn create_gift_card_lock(req: CreateGiftCardLockRequest) -> GiftCardLock
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Ticketco.CreateGiftCardLock", method: "GiftCardsV1/CreateGiftCardLock", system: "ticketco-api", attributes: [("url.template", .Str("/gift_cards/v1/{account_id}/{id}/locks")), ("ticketco.account_id", .Str(req.account_id.clone())), ("ticketco.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("id", distilled.to_value(req.id)), ("include[]", distilled.told(req.include_))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_gift_card_lock_match(f) }, { res, mode => distilled.json_body<GiftCardLock>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -77,6 +78,7 @@ pub fn create_lock(req: CreateLockRequest) -> GiftCardLock
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Ticketco.CreateLock", method: "GiftCardsV1/CreateLock", system: "ticketco-api", attributes: [("url.template", .Str("/gift_cards/v1/{account_id}/locks")), ("ticketco.account_id", .Str(req.account_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("include[]", distilled.told(req.include_))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_lock_match(f) }, { res, mode => distilled.json_body<GiftCardLock>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -110,6 +112,7 @@ pub fn get_gift_card(req: GetGiftCardRequest) -> GiftCard
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Ticketco.GetGiftCard", method: "GiftCardsV1/GetGiftCard", system: "ticketco-api", attributes: [("url.template", .Str("/gift_cards/v1/{account_id}/{id}")), ("ticketco.account_id", .Str(req.account_id.clone())), ("ticketco.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("id", distilled.to_value(req.id)), ("include[]", distilled.told(req.include_))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_gift_card_match(f) }, { res, mode => distilled.json_body<GiftCard>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -149,6 +152,7 @@ pub fn list_balance_items(req: ListBalanceItemsRequest) -> ListBalanceItemsRespo
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Ticketco.ListBalanceItems", method: "GiftCardsV1/ListBalanceItems", system: "ticketco-api", attributes: [("url.template", .Str("/gift_cards/v1/{account_id}")), ("ticketco.account_id", .Str(req.account_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("profile_id", distilled.told(req.profile_id)), ("emails[]", distilled.told(req.emails_)), ("phones[]", distilled.told(req.phones_)), ("page", distilled.told(req.page)), ("per_page", distilled.told(req.per_page))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_balance_items_match(f) }, { res, mode => distilled.json_body<ListBalanceItemsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -185,6 +189,7 @@ pub fn look_up_gift_card(req: LookUpGiftCardRequest) -> GiftCard
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Ticketco.LookUpGiftCard", method: "GiftCardsV1/LookUpGiftCard", system: "ticketco-api", attributes: [("url.template", .Str("/gift_cards/v1/{account_id}/lookups")), ("ticketco.account_id", .Str(req.account_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("include[]", distilled.told(req.include_))], [], [], []) }
     match move distilled.execute(op, to, call, { f => look_up_gift_card_match(f) }, { res, mode => distilled.json_body<GiftCard>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -219,6 +224,7 @@ pub fn release_locks(req: ReleaseLocksRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Ticketco.ReleaseLocks", method: "GiftCardsV1/ReleaseLocks", system: "ticketco-api", attributes: [("url.template", .Str("/gift_cards/v1/{account_id}/locks/release")), ("ticketco.account_id", .Str(req.account_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => release_locks_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -259,6 +265,7 @@ pub fn update_lock(req: UpdateLockRequest) -> GiftCardLock
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Ticketco.UpdateLock", method: "GiftCardsV1/UpdateLock", system: "ticketco-api", attributes: [("url.template", .Str("/gift_cards/v1/{account_id}/locks/{lock_id}")), ("ticketco.account_id", .Str(req.account_id.clone())), ("ticketco.lock_id", .Str(req.lock_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("lock_id", distilled.to_value(req.lock_id)), ("include[]", distilled.told(req.include_))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_lock_match(f) }, { res, mode => distilled.json_body<GiftCardLock>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -295,6 +302,7 @@ pub fn update_locks(req: UpdateLocksRequest) -> UpdateLocksResponse
     let content = if data.len() == 0 { http.ClientBody.Json { data: "{}" } } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Ticketco.UpdateLocks", method: "GiftCardsV1/UpdateLocks", system: "ticketco-api", attributes: [("url.template", .Str("/gift_cards/v1/{account_id}/locks")), ("ticketco.account_id", .Str(req.account_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("include[]", distilled.told(req.include_))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_locks_match(f) }, { res, mode => distilled.json_body<UpdateLocksResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

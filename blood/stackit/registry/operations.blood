@@ -37,6 +37,7 @@ pub fn create_artifactory(req: CreateArtifactoryRequest) -> Artifactory
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "STACKIT.CreateArtifactory", method: "Registry/CreateArtifactory", system: "stackit-api", attributes: [("url.template", .Str("/v1/projects/{projectId}/regions/{regionId}/artifactories")), ("stackit.project_id", .Str(req.project_id.clone())), ("stackit.region_id", .Str(req.region_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("projectId", distilled.to_value(req.project_id)), ("regionId", distilled.to_value(req.region_id)), ("claim", distilled.told(req.claim))], ["access_secret"], [], []) }
     match move distilled.execute(op, to, call, { f => create_artifactory_match(f) }, { res, mode => distilled.json_body<Artifactory>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -70,6 +71,7 @@ pub fn delete_artifactory(req: DeleteArtifactoryRequest) -> ()
     distilled.push_label(mut target, "artifactoryId", req.artifactory_id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "STACKIT.DeleteArtifactory", method: "Registry/DeleteArtifactory", system: "stackit-api", attributes: [("url.template", .Str("/v1/projects/{projectId}/regions/{regionId}/artifactories/{artifactoryId}")), ("stackit.project_id", .Str(req.project_id.clone())), ("stackit.region_id", .Str(req.region_id.clone())), ("stackit.artifactory_id", .Str(req.artifactory_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("projectId", distilled.to_value(req.project_id)), ("regionId", distilled.to_value(req.region_id)), ("artifactoryId", distilled.to_value(req.artifactory_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_artifactory_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -102,6 +104,7 @@ pub fn get_artifactory(req: GetArtifactoryRequest) -> Artifactory
     distilled.push_label(mut target, "artifactoryId", req.artifactory_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "STACKIT.GetArtifactory", method: "Registry/GetArtifactory", system: "stackit-api", attributes: [("url.template", .Str("/v1/projects/{projectId}/regions/{regionId}/artifactories/{artifactoryId}")), ("stackit.project_id", .Str(req.project_id.clone())), ("stackit.region_id", .Str(req.region_id.clone())), ("stackit.artifactory_id", .Str(req.artifactory_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("projectId", distilled.to_value(req.project_id)), ("regionId", distilled.to_value(req.region_id)), ("artifactoryId", distilled.to_value(req.artifactory_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_artifactory_match(f) }, { res, mode => distilled.json_body<Artifactory>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -138,6 +141,7 @@ pub fn list_artifactories(req: ListArtifactoriesRequest) -> ArtifactoryList
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "STACKIT.ListArtifactories", method: "Registry/ListArtifactories", system: "stackit-api", attributes: [("url.template", .Str("/v1/projects/{projectId}/regions/{regionId}/artifactories")), ("stackit.project_id", .Str(req.project_id.clone())), ("stackit.region_id", .Str(req.region_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("projectId", distilled.to_value(req.project_id)), ("regionId", distilled.to_value(req.region_id)), ("page_size", distilled.told(req.page_size)), ("next_page_token", distilled.told(req.next_page_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_artifactories_match(f) }, { res, mode => distilled.json_body<ArtifactoryList>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -165,6 +169,7 @@ pub fn list_replication_adapters(req: ListReplicationAdaptersRequest) -> Replica
     target.push("/replication/adapters")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "STACKIT.ListReplicationAdapters", method: "Registry/ListReplicationAdapters", system: "stackit-api", attributes: [("url.template", .Str("/v1/projects/{projectId}/regions/{regionId}/replication/adapters")), ("stackit.project_id", .Str(req.project_id.clone())), ("stackit.region_id", .Str(req.region_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("projectId", distilled.to_value(req.project_id)), ("regionId", distilled.to_value(req.region_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_replication_adapters_match(f) }, { res, mode => distilled.json_body<ReplicationAdapterList>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -200,6 +205,7 @@ pub fn patch_artifactory(req: PatchArtifactoryRequest) -> Artifactory
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "STACKIT.PatchArtifactory", method: "Registry/PatchArtifactory", system: "stackit-api", attributes: [("url.template", .Str("/v1/projects/{projectId}/regions/{regionId}/artifactories/{artifactoryId}")), ("stackit.project_id", .Str(req.project_id.clone())), ("stackit.region_id", .Str(req.region_id.clone())), ("stackit.artifactory_id", .Str(req.artifactory_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("projectId", distilled.to_value(req.project_id)), ("regionId", distilled.to_value(req.region_id)), ("artifactoryId", distilled.to_value(req.artifactory_id))], ["access_secret"], [], []) }
     match move distilled.execute(op, to, call, { f => patch_artifactory_match(f) }, { res, mode => distilled.json_body<Artifactory>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

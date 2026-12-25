@@ -26,6 +26,7 @@ pub fn cancel_compose_deployment(req: CancelComposeDeploymentRequest) -> std.jso
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Dokploy.CancelComposeDeployment", method: "Compose/CancelComposeDeployment", system: "dokploy-api", attributes: [("url.template", .Str("/compose.cancelDeployment"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => cancel_compose_deployment_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -55,6 +56,7 @@ pub fn clean_compose_queues(req: CleanComposeQueuesRequest) -> std.json.Value
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Dokploy.CleanComposeQueues", method: "Compose/CleanComposeQueues", system: "dokploy-api", attributes: [("url.template", .Str("/compose.cleanQueues"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => clean_compose_queues_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -84,6 +86,7 @@ pub fn clear_compose_deployments(req: ClearComposeDeploymentsRequest) -> std.jso
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Dokploy.ClearComposeDeployments", method: "Compose/ClearComposeDeployments", system: "dokploy-api", attributes: [("url.template", .Str("/compose.clearDeployments"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => clear_compose_deployments_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -120,6 +123,7 @@ pub fn create_compose(req: CreateComposeRequest) -> std.json.Value
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Dokploy.CreateCompose", method: "Compose/CreateCompose", system: "dokploy-api", attributes: [("url.template", .Str("/compose.create"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_compose_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -150,6 +154,7 @@ pub fn delete_compose(req: DeleteComposeRequest) -> std.json.Value
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Dokploy.DeleteCompose", method: "Compose/DeleteCompose", system: "dokploy-api", attributes: [("url.template", .Str("/compose.delete"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_compose_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -182,6 +187,7 @@ pub fn deploy_compose(req: DeployComposeRequest) -> std.json.Value
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Dokploy.DeployCompose", method: "Compose/DeployCompose", system: "dokploy-api", attributes: [("url.template", .Str("/compose.deploy"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => deploy_compose_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -214,6 +220,7 @@ pub fn deploy_compose_template(req: DeployComposeTemplateRequest) -> std.json.Va
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Dokploy.DeployComposeTemplate", method: "Compose/DeployComposeTemplate", system: "dokploy-api", attributes: [("url.template", .Str("/compose.deployTemplate"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => deploy_compose_template_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -243,6 +250,7 @@ pub fn disconnect_compose_git_provider(req: DisconnectComposeGitProviderRequest)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Dokploy.DisconnectComposeGitProvider", method: "Compose/DisconnectComposeGitProvider", system: "dokploy-api", attributes: [("url.template", .Str("/compose.disconnectGitProvider"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => disconnect_compose_git_provider_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -272,6 +280,7 @@ pub fn fetch_compose_source_type(req: FetchComposeSourceTypeRequest) -> std.json
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Dokploy.FetchComposeSourceType", method: "Compose/FetchComposeSourceType", system: "dokploy-api", attributes: [("url.template", .Str("/compose.fetchSourceType"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => fetch_compose_source_type_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -297,6 +306,7 @@ pub fn get_compose(req: GetComposeRequest) -> std.json.Value
     distilled.push_query(mut target, "composeId", req.compose_id)
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Dokploy.GetCompose", method: "Compose/GetCompose", system: "dokploy-api", attributes: [("url.template", .Str("/compose.one"))] })
+    if distilled.Telemetry.verbose() { op.tell([("composeId", distilled.to_value(req.compose_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_compose_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -323,6 +333,7 @@ pub fn get_compose_default_command(req: GetComposeDefaultCommandRequest) -> std.
     distilled.push_query(mut target, "composeId", req.compose_id)
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Dokploy.GetComposeDefaultCommand", method: "Compose/GetComposeDefaultCommand", system: "dokploy-api", attributes: [("url.template", .Str("/compose.getDefaultCommand"))] })
+    if distilled.Telemetry.verbose() { op.tell([("composeId", distilled.to_value(req.compose_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_compose_default_command_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -351,6 +362,7 @@ pub fn get_compose_tags(req: GetComposeTagsRequest) -> std.json.Value
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Dokploy.GetComposeTags", method: "Compose/GetComposeTags", system: "dokploy-api", attributes: [("url.template", .Str("/compose.getTags"))] })
+    if distilled.Telemetry.verbose() { op.tell([("baseUrl", distilled.told(req.base_url))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_compose_tags_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -379,6 +391,7 @@ pub fn get_compose_templates(req: GetComposeTemplatesRequest) -> std.json.Value
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Dokploy.GetComposeTemplates", method: "Compose/GetComposeTemplates", system: "dokploy-api", attributes: [("url.template", .Str("/compose.templates"))] })
+    if distilled.Telemetry.verbose() { op.tell([("baseUrl", distilled.told(req.base_url))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_compose_templates_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -405,6 +418,7 @@ pub fn get_converted_compose(req: GetConvertedComposeRequest) -> std.json.Value
     distilled.push_query(mut target, "composeId", req.compose_id)
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Dokploy.GetConvertedCompose", method: "Compose/GetConvertedCompose", system: "dokploy-api", attributes: [("url.template", .Str("/compose.getConvertedCompose"))] })
+    if distilled.Telemetry.verbose() { op.tell([("composeId", distilled.to_value(req.compose_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_converted_compose_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -436,6 +450,7 @@ pub fn import_compose(req: ImportComposeRequest) -> std.json.Value
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Dokploy.ImportCompose", method: "Compose/ImportCompose", system: "dokploy-api", attributes: [("url.template", .Str("/compose.import"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => import_compose_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -466,6 +481,7 @@ pub fn isolated_compose_deployment(req: IsolatedComposeDeploymentRequest) -> std
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Dokploy.IsolatedComposeDeployment", method: "Compose/IsolatedComposeDeployment", system: "dokploy-api", attributes: [("url.template", .Str("/compose.isolatedDeployment"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => isolated_compose_deployment_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -495,6 +511,7 @@ pub fn kill_compose_build(req: KillComposeBuildRequest) -> std.json.Value
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Dokploy.KillComposeBuild", method: "Compose/KillComposeBuild", system: "dokploy-api", attributes: [("url.template", .Str("/compose.killBuild"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => kill_compose_build_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -521,6 +538,7 @@ pub fn load_compose_mounts_by_service(req: LoadComposeMountsByServiceRequest) ->
     distilled.push_query(mut target, "serviceName", req.service_name)
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Dokploy.LoadComposeMountsByService", method: "Compose/LoadComposeMountsByService", system: "dokploy-api", attributes: [("url.template", .Str("/compose.loadMountsByService"))] })
+    if distilled.Telemetry.verbose() { op.tell([("composeId", distilled.to_value(req.compose_id)), ("serviceName", distilled.to_value(req.service_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => load_compose_mounts_by_service_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -550,6 +568,7 @@ pub fn load_compose_services(req: LoadComposeServicesRequest) -> std.json.Value
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Dokploy.LoadComposeServices", method: "Compose/LoadComposeServices", system: "dokploy-api", attributes: [("url.template", .Str("/compose.loadServices"))] })
+    if distilled.Telemetry.verbose() { op.tell([("composeId", distilled.to_value(req.compose_id)), ("type", distilled.told(req.r#type))], [], [], []) }
     match move distilled.execute(op, to, call, { f => load_compose_services_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -581,6 +600,7 @@ pub fn move_compose(req: MoveComposeRequest) -> std.json.Value
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Dokploy.MoveCompose", method: "Compose/MoveCompose", system: "dokploy-api", attributes: [("url.template", .Str("/compose.move"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => move_compose_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -612,6 +632,7 @@ pub fn preview_compose_template(req: PreviewComposeTemplateRequest) -> std.json.
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Dokploy.PreviewComposeTemplate", method: "Compose/PreviewComposeTemplate", system: "dokploy-api", attributes: [("url.template", .Str("/compose.previewTemplate"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => preview_compose_template_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -642,6 +663,7 @@ pub fn process_compose_template(req: ProcessComposeTemplateRequest) -> std.json.
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Dokploy.ProcessComposeTemplate", method: "Compose/ProcessComposeTemplate", system: "dokploy-api", attributes: [("url.template", .Str("/compose.processTemplate"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => process_compose_template_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -672,6 +694,7 @@ pub fn randomize_compose(req: RandomizeComposeRequest) -> std.json.Value
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Dokploy.RandomizeCompose", method: "Compose/RandomizeCompose", system: "dokploy-api", attributes: [("url.template", .Str("/compose.randomizeCompose"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => randomize_compose_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -707,6 +730,7 @@ pub fn read_compose_logs(req: ReadComposeLogsRequest) -> std.json.Value
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Dokploy.ReadComposeLogs", method: "Compose/ReadComposeLogs", system: "dokploy-api", attributes: [("url.template", .Str("/compose.readLogs"))] })
+    if distilled.Telemetry.verbose() { op.tell([("composeId", distilled.to_value(req.compose_id)), ("containerId", distilled.to_value(req.container_id)), ("tail", distilled.told(req.tail)), ("since", distilled.told(req.since)), ("search", distilled.told(req.search))], [], [], []) }
     match move distilled.execute(op, to, call, { f => read_compose_logs_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -740,6 +764,7 @@ pub fn redeploy_compose(req: RedeployComposeRequest) -> std.json.Value
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Dokploy.RedeployCompose", method: "Compose/RedeployCompose", system: "dokploy-api", attributes: [("url.template", .Str("/compose.redeploy"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => redeploy_compose_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -769,6 +794,7 @@ pub fn refresh_compose_token(req: RefreshComposeTokenRequest) -> std.json.Value
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Dokploy.RefreshComposeToken", method: "Compose/RefreshComposeToken", system: "dokploy-api", attributes: [("url.template", .Str("/compose.refreshToken"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => refresh_compose_token_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -800,6 +826,7 @@ pub fn save_compose_environment(req: SaveComposeEnvironmentRequest) -> std.json.
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Dokploy.SaveComposeEnvironment", method: "Compose/SaveComposeEnvironment", system: "dokploy-api", attributes: [("url.template", .Str("/compose.saveEnvironment"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => save_compose_environment_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -848,6 +875,7 @@ pub fn search_compose(req: SearchComposeRequest) -> std.json.Value
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Dokploy.SearchCompose", method: "Compose/SearchCompose", system: "dokploy-api", attributes: [("url.template", .Str("/compose.search"))] })
+    if distilled.Telemetry.verbose() { op.tell([("q", distilled.told(req.q)), ("name", distilled.told(req.name)), ("appName", distilled.told(req.app_name)), ("description", distilled.told(req.description)), ("projectId", distilled.told(req.project_id)), ("environmentId", distilled.told(req.environment_id)), ("limit", distilled.told(req.limit)), ("offset", distilled.told(req.offset))], [], [], []) }
     match move distilled.execute(op, to, call, { f => search_compose_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -878,6 +906,7 @@ pub fn start_compose(req: StartComposeRequest) -> std.json.Value
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Dokploy.StartCompose", method: "Compose/StartCompose", system: "dokploy-api", attributes: [("url.template", .Str("/compose.start"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => start_compose_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -907,6 +936,7 @@ pub fn stop_compose(req: StopComposeRequest) -> std.json.Value
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Dokploy.StopCompose", method: "Compose/StopCompose", system: "dokploy-api", attributes: [("url.template", .Str("/compose.stop"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => stop_compose_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -986,6 +1016,7 @@ pub fn update_compose(req: UpdateComposeRequest) -> std.json.Value
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Dokploy.UpdateCompose", method: "Compose/UpdateCompose", system: "dokploy-api", attributes: [("url.template", .Str("/compose.update"))] })
+    if distilled.Telemetry.verbose() { op.tell([], ["refreshToken"], [], []) }
     match move distilled.execute(op, to, call, { f => update_compose_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

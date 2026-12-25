@@ -38,6 +38,7 @@ pub fn create_service(req: CreateServiceRequest) -> Option<ServiceConfig>
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Cloudflare.CreateService", method: "WorkersVpc/CreateService", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/connectivity/directory/services")), ("cloudflare.account_id", .Str(req.account_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_service_match(f) }, { res, mode => distilled.json_body<Option<ServiceConfig>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -67,6 +68,7 @@ pub fn delete_service(req: DeleteServiceRequest) -> ()
     distilled.push_label(mut target, "service_id", req.service_id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Cloudflare.DeleteService", method: "WorkersVpc/DeleteService", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/connectivity/directory/services/{service_id}")), ("cloudflare.account_id", .Str(req.account_id.clone())), ("cloudflare.service_id", .Str(req.service_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("service_id", distilled.to_value(req.service_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_service_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -95,6 +97,7 @@ pub fn get_service(req: GetServiceRequest) -> Option<ServiceConfig>
     distilled.push_label(mut target, "service_id", req.service_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudflare.GetService", method: "WorkersVpc/GetService", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/connectivity/directory/services/{service_id}")), ("cloudflare.account_id", .Str(req.account_id.clone())), ("cloudflare.service_id", .Str(req.service_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("service_id", distilled.to_value(req.service_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_service_match(f) }, { res, mode => distilled.json_body<Option<ServiceConfig>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -133,6 +136,7 @@ priv fn list_services_linked(req: ListServicesRequest) -> (Option<Vec<ServiceCon
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudflare.ListServices", method: "WorkersVpc/ListServices", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/connectivity/directory/services")), ("cloudflare.account_id", .Str(req.account_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("type", distilled.told(req.r#type)), ("page", distilled.told(req.page)), ("per_page", distilled.told(req.per_page))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_services_match(f) }, { res, mode => list_services_link(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -217,6 +221,7 @@ pub fn update_service(req: UpdateServiceRequest) -> Option<ServiceConfig>
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Cloudflare.UpdateService", method: "WorkersVpc/UpdateService", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/connectivity/directory/services/{service_id}")), ("cloudflare.account_id", .Str(req.account_id.clone())), ("cloudflare.service_id", .Str(req.service_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("service_id", distilled.to_value(req.service_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_service_match(f) }, { res, mode => distilled.json_body<Option<ServiceConfig>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

@@ -40,6 +40,7 @@ pub fn accounts_check_credentials(req: AccountsCheckCredentialsRequest) -> Optio
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Executor.AccountsCheckCredentials", method: "Executor/AccountsCheckCredentials", system: "executor-api", attributes: [("url.template", .Str("/api/organizations/{organization}/apps/{app}/credential-checks")), ("executor.organization", .Str(req.organization.clone())), ("executor.app", .Str(req.app.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("organization", distilled.to_value(req.organization)), ("app", distilled.to_value(req.app))], [], [], []) }
     match move distilled.execute(op, to, call, { f => accounts_check_credentials_match(f) }, { res, mode => distilled.json_body<Option<AccountsCheckCredentialsResponseBody>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -96,6 +97,7 @@ pub fn accounts_complete_o_auth(req: AccountsCompleteOAuthRequest) -> AccountsCo
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Executor.AccountsCompleteOAuth", method: "Executor/AccountsCompleteOAuth", system: "executor-api", attributes: [("url.template", .Str("/api/organizations/{organization}/connections/{connection}/oauth/complete")), ("executor.organization", .Str(req.organization.clone())), ("executor.connection", .Str(req.connection.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("organization", distilled.to_value(req.organization)), ("connection", distilled.to_value(req.connection))], [], [], []) }
     match move distilled.execute(op, to, call, { f => accounts_complete_o_auth_match(f) }, { res, mode => distilled.json_body<AccountsCompleteOAuthResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -153,6 +155,7 @@ pub fn accounts_connection(req: AccountsConnectionRequest) -> AccountsConnection
     distilled.push_label(mut target, "connection", req.connection)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Executor.AccountsConnection", method: "Executor/AccountsConnection", system: "executor-api", attributes: [("url.template", .Str("/api/organizations/{organization}/connections/{connection}")), ("executor.organization", .Str(req.organization.clone())), ("executor.connection", .Str(req.connection.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("organization", distilled.to_value(req.organization)), ("connection", distilled.to_value(req.connection))], [], [], []) }
     match move distilled.execute(op, to, call, { f => accounts_connection_match(f) }, { res, mode => distilled.json_body<AccountsConnectionResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -215,6 +218,7 @@ pub fn accounts_oauth_setup(req: AccountsOauthSetupRequest) -> AccountsOauthSetu
     target.push("/setup")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Executor.AccountsOauthSetup", method: "Executor/AccountsOauthSetup", system: "executor-api", attributes: [("url.template", .Str("/api/organizations/{organization}/providers/{provider}/oauth/{method}/setup")), ("executor.organization", .Str(req.organization.clone())), ("executor.provider", .Str(req.provider.clone())), ("executor.method", .Str(req.method.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("organization", distilled.to_value(req.organization)), ("provider", distilled.to_value(req.provider)), ("method", distilled.to_value(req.method))], [], [], []) }
     match move distilled.execute(op, to, call, { f => accounts_oauth_setup_match(f) }, { res, mode => distilled.json_body<AccountsOauthSetupResponseBody>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -281,6 +285,7 @@ pub fn accounts_start_o_auth(req: AccountsStartOAuthRequest) -> AccountsStartOAu
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Executor.AccountsStartOAuth", method: "Executor/AccountsStartOAuth", system: "executor-api", attributes: [("url.template", .Str("/api/organizations/{organization}/connections/{connection}/oauth/start")), ("executor.organization", .Str(req.organization.clone())), ("executor.connection", .Str(req.connection.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("organization", distilled.to_value(req.organization)), ("connection", distilled.to_value(req.connection))], ["clientSecret"], [], []) }
     match move distilled.execute(op, to, call, { f => accounts_start_o_auth_match(f) }, { res, mode => distilled.json_body<AccountsStartOAuthResponseBody>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -362,6 +367,7 @@ pub fn activate_app(req: ActivateAppRequest) -> ActivateAppResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Executor.ActivateApp", method: "Executor/ActivateApp", system: "executor-api", attributes: [("url.template", .Str("/api/organizations/{organization}/apps/{app}/activate")), ("executor.organization", .Str(req.organization.clone())), ("executor.app", .Str(req.app.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("organization", distilled.to_value(req.organization)), ("app", distilled.to_value(req.app))], [], [], []) }
     match move distilled.execute(op, to, call, { f => activate_app_match(f) }, { res, mode => distilled.json_body<ActivateAppResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -441,6 +447,7 @@ pub fn app_data_query(req: AppDataQueryRequest) -> std.json.Value
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Executor.AppDataQuery", method: "Executor/AppDataQuery", system: "executor-api", attributes: [("url.template", .Str("/api/organizations/{organization}/apps/{app}/data/query")), ("executor.organization", .Str(req.organization.clone())), ("executor.app", .Str(req.app.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("organization", distilled.to_value(req.organization)), ("app", distilled.to_value(req.app))], [], [], []) }
     match move distilled.execute(op, to, call, { f => app_data_query_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -527,6 +534,7 @@ pub fn app_management_claim_publisher_domain(req: AppManagementClaimPublisherDom
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Executor.AppManagementClaimPublisherDomain", method: "Executor/AppManagementClaimPublisherDomain", system: "executor-api", attributes: [("url.template", .Str("/api/organizations/{organization}/app-packages/publisher/domain")), ("executor.organization", .Str(req.organization.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("organization", distilled.to_value(req.organization))], [], [], []) }
     match move distilled.execute(op, to, call, { f => app_management_claim_publisher_domain_match(f) }, { res, mode => distilled.json_body<AppManagementClaimPublisherDomainResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -623,6 +631,7 @@ pub fn app_management_label_package_version(req: AppManagementLabelPackageVersio
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Executor.AppManagementLabelPackageVersion", method: "Executor/AppManagementLabelPackageVersion", system: "executor-api", attributes: [("url.template", .Str("/api/organizations/{organization}/app-packages/labels")), ("executor.organization", .Str(req.organization.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("organization", distilled.to_value(req.organization))], [], [], []) }
     match move distilled.execute(op, to, call, { f => app_management_label_package_version_match(f) }, { res, mode => distilled.json_body<AppManagementLabelPackageVersionResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -708,6 +717,7 @@ pub fn app_management_package_bundle(req: AppManagementPackageBundleRequest) -> 
     distilled.push_query(mut target, "cid", req.cid)
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Executor.AppManagementPackageBundle", method: "Executor/AppManagementPackageBundle", system: "executor-api", attributes: [("url.template", .Str("/api/organizations/{organization}/app-packages/bundle")), ("executor.organization", .Str(req.organization.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("organization", distilled.to_value(req.organization)), ("did", distilled.to_value(req.did)), ("cid", distilled.to_value(req.cid))], [], [], []) }
     match move distilled.execute(op, to, call, { f => app_management_package_bundle_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -791,6 +801,7 @@ pub fn app_management_packages(req: AppManagementPackagesRequest) -> Vec<AppMana
     target.push("/app-packages")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Executor.AppManagementPackages", method: "Executor/AppManagementPackages", system: "executor-api", attributes: [("url.template", .Str("/api/organizations/{organization}/app-packages")), ("executor.organization", .Str(req.organization.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("organization", distilled.to_value(req.organization))], [], [], []) }
     match move distilled.execute(op, to, call, { f => app_management_packages_match(f) }, { res, mode => distilled.json_body<Vec<AppManagementPackagesResponseBodyItem>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -876,6 +887,7 @@ pub fn app_management_publisher(req: AppManagementPublisherRequest) -> AppManage
     target.push("/app-packages/publisher")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Executor.AppManagementPublisher", method: "Executor/AppManagementPublisher", system: "executor-api", attributes: [("url.template", .Str("/api/organizations/{organization}/app-packages/publisher")), ("executor.organization", .Str(req.organization.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("organization", distilled.to_value(req.organization))], [], [], []) }
     match move distilled.execute(op, to, call, { f => app_management_publisher_match(f) }, { res, mode => distilled.json_body<AppManagementPublisherResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -971,6 +983,7 @@ pub fn app_management_publish_version(req: AppManagementPublishVersionRequest) -
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Executor.AppManagementPublishVersion", method: "Executor/AppManagementPublishVersion", system: "executor-api", attributes: [("url.template", .Str("/api/organizations/{organization}/apps/{app}/package-versions")), ("executor.organization", .Str(req.organization.clone())), ("executor.app", .Str(req.app.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("organization", distilled.to_value(req.organization)), ("app", distilled.to_value(req.app))], [], [], []) }
     match move distilled.execute(op, to, call, { f => app_management_publish_version_match(f) }, { res, mode => distilled.json_body<AppManagementPublishVersionResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1055,6 +1068,7 @@ pub fn app_management_remove_publisher_domain(req: AppManagementRemovePublisherD
     target.push("/app-packages/publisher/domain")
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Executor.AppManagementRemovePublisherDomain", method: "Executor/AppManagementRemovePublisherDomain", system: "executor-api", attributes: [("url.template", .Str("/api/organizations/{organization}/app-packages/publisher/domain")), ("executor.organization", .Str(req.organization.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("organization", distilled.to_value(req.organization))], [], [], []) }
     match move distilled.execute(op, to, call, { f => app_management_remove_publisher_domain_match(f) }, { res, mode => distilled.json_body<AppManagementRemovePublisherDomainResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1149,6 +1163,7 @@ pub fn app_management_resolve_package(req: AppManagementResolvePackageRequest) -
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Executor.AppManagementResolvePackage", method: "Executor/AppManagementResolvePackage", system: "executor-api", attributes: [("url.template", .Str("/api/organizations/{organization}/app-packages/resolve")), ("executor.organization", .Str(req.organization.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("organization", distilled.to_value(req.organization)), ("name", distilled.to_value(req.name)), ("version", distilled.told(req.version)), ("did", distilled.told(req.did)), ("integrity", distilled.told(req.integrity))], [], [], []) }
     match move distilled.execute(op, to, call, { f => app_management_resolve_package_match(f) }, { res, mode => distilled.json_body<AppManagementResolvePackageResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1249,6 +1264,7 @@ pub fn app_records_calls(req: AppRecordsCallsRequest) -> AppRecordsCallsResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Executor.AppRecordsCalls", method: "Executor/AppRecordsCalls", system: "executor-api", attributes: [("url.template", .Str("/api/organizations/{organization}/apps/{app}/records/calls")), ("executor.organization", .Str(req.organization.clone())), ("executor.app", .Str(req.app.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("organization", distilled.to_value(req.organization)), ("app", distilled.to_value(req.app)), ("since", distilled.told(req.since)), ("kind", distilled.told(req.kind)), ("outcome", distilled.told(req.outcome)), ("name", distilled.told(req.name)), ("caller", distilled.told(req.caller)), ("approval", distilled.told(req.approval)), ("reference", distilled.told(req.reference)), ("start", distilled.told(req.start)), ("limit", distilled.told(req.limit)), ("before", distilled.told(req.before))], [], [], []) }
     match move distilled.execute(op, to, call, { f => app_records_calls_match(f) }, { res, mode => distilled.json_body<AppRecordsCallsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1318,6 +1334,7 @@ pub fn app_records_database(req: AppRecordsDatabaseRequest) -> AppRecordsDatabas
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Executor.AppRecordsDatabase", method: "Executor/AppRecordsDatabase", system: "executor-api", attributes: [("url.template", .Str("/api/organizations/{organization}/apps/{app}/database/query")), ("executor.organization", .Str(req.organization.clone())), ("executor.app", .Str(req.app.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("organization", distilled.to_value(req.organization)), ("app", distilled.to_value(req.app))], [], [], []) }
     match move distilled.execute(op, to, call, { f => app_records_database_match(f) }, { res, mode => distilled.json_body<AppRecordsDatabaseResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1397,6 +1414,7 @@ pub fn app_records_query(req: AppRecordsQueryRequest) -> AppRecordsQueryResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Executor.AppRecordsQuery", method: "Executor/AppRecordsQuery", system: "executor-api", attributes: [("url.template", .Str("/api/organizations/{organization}/apps/{app}/records/query")), ("executor.organization", .Str(req.organization.clone())), ("executor.app", .Str(req.app.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("organization", distilled.to_value(req.organization)), ("app", distilled.to_value(req.app))], [], [], []) }
     match move distilled.execute(op, to, call, { f => app_records_query_match(f) }, { res, mode => distilled.json_body<AppRecordsQueryResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1466,6 +1484,7 @@ pub fn app_records_trace(req: AppRecordsTraceRequest) -> AppRecordsTraceResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Executor.AppRecordsTrace", method: "Executor/AppRecordsTrace", system: "executor-api", attributes: [("url.template", .Str("/api/organizations/{organization}/apps/{app}/records/traces/{trace}")), ("executor.organization", .Str(req.organization.clone())), ("executor.app", .Str(req.app.clone())), ("executor.trace", .Str(req.trace.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("organization", distilled.to_value(req.organization)), ("app", distilled.to_value(req.app)), ("trace", distilled.to_value(req.trace)), ("span", distilled.told(req.span)), ("full", distilled.told(req.full))], [], [], []) }
     match move distilled.execute(op, to, call, { f => app_records_trace_match(f) }, { res, mode => distilled.json_body<AppRecordsTraceResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1531,6 +1550,7 @@ pub fn app_runs_rerun(req: AppRunsRerunRequest) -> AppRunsRerunResponse
     target.push("/rerun")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Executor.AppRunsRerun", method: "Executor/AppRunsRerun", system: "executor-api", attributes: [("url.template", .Str("/api/organizations/{organization}/apps/{app}/runs/{run}/rerun")), ("executor.organization", .Str(req.organization.clone())), ("executor.app", .Str(req.app.clone())), ("executor.run", .Str(req.run.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("organization", distilled.to_value(req.organization)), ("app", distilled.to_value(req.app)), ("run", distilled.to_value(req.run))], [], [], []) }
     match move distilled.execute(op, to, call, { f => app_runs_rerun_match(f) }, { res, mode => distilled.json_body<AppRunsRerunResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1595,6 +1615,7 @@ pub fn app_runs_run_job(req: AppRunsRunJobRequest) -> AppRunsRunJobResponse
     target.push("/run")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Executor.AppRunsRunJob", method: "Executor/AppRunsRunJob", system: "executor-api", attributes: [("url.template", .Str("/api/organizations/{organization}/apps/{app}/jobs/{job}/run")), ("executor.organization", .Str(req.organization.clone())), ("executor.app", .Str(req.app.clone())), ("executor.job", .Str(req.job.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("organization", distilled.to_value(req.organization)), ("app", distilled.to_value(req.app)), ("job", distilled.to_value(req.job))], [], [], []) }
     match move distilled.execute(op, to, call, { f => app_runs_run_job_match(f) }, { res, mode => distilled.json_body<AppRunsRunJobResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1651,6 +1672,7 @@ pub fn app_ui_icon(req: AppUiIconRequest) -> ()
     target.push("/icon")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Executor.AppUiIcon", method: "Executor/AppUiIcon", system: "executor-api", attributes: [("url.template", .Str("/api/organizations/{organization}/apps/{app}/icon")), ("executor.organization", .Str(req.organization.clone())), ("executor.app", .Str(req.app.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("organization", distilled.to_value(req.organization)), ("app", distilled.to_value(req.app))], [], [], []) }
     match move distilled.execute(op, to, call, { f => app_ui_icon_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1702,6 +1724,7 @@ pub fn app_ui_location(req: AppUiLocationRequest) -> AppUiLocationResponseBody
     target.push("/ui")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Executor.AppUiLocation", method: "Executor/AppUiLocation", system: "executor-api", attributes: [("url.template", .Str("/api/organizations/{organization}/apps/{app}/ui")), ("executor.organization", .Str(req.organization.clone())), ("executor.app", .Str(req.app.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("organization", distilled.to_value(req.organization)), ("app", distilled.to_value(req.app))], [], [], []) }
     match move distilled.execute(op, to, call, { f => app_ui_location_match(f) }, { res, mode => distilled.json_body<AppUiLocationResponseBody>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1750,6 +1773,7 @@ pub fn app_ui_sign_in(req: AppUiSignInRequest) -> AppUiSignInResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Executor.AppUiSignIn", method: "Executor/AppUiSignIn", system: "executor-api", attributes: [("url.template", .Str("/api/organizations/{organization}/app-sign-ins")), ("executor.organization", .Str(req.organization.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("organization", distilled.to_value(req.organization))], [], [], []) }
     match move distilled.execute(op, to, call, { f => app_ui_sign_in_match(f) }, { res, mode => distilled.json_body<AppUiSignInResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1802,6 +1826,7 @@ pub fn cancel_app_run(req: CancelAppRunRequest) -> CancelAppRunResponse
     target.push("/cancel")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Executor.CancelAppRun", method: "Executor/CancelAppRun", system: "executor-api", attributes: [("url.template", .Str("/api/organizations/{organization}/apps/{app}/runs/{run}/cancel")), ("executor.organization", .Str(req.organization.clone())), ("executor.app", .Str(req.app.clone())), ("executor.run", .Str(req.run.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("organization", distilled.to_value(req.organization)), ("app", distilled.to_value(req.app)), ("run", distilled.to_value(req.run))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cancel_app_run_match(f) }, { res, mode => distilled.json_body<CancelAppRunResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1850,6 +1875,7 @@ pub fn check_account(req: CheckAccountRequest) -> CheckAccountResponse
     target.push("/health")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Executor.CheckAccount", method: "Executor/CheckAccount", system: "executor-api", attributes: [("url.template", .Str("/api/organizations/{organization}/accounts/{account}/health")), ("executor.organization", .Str(req.organization.clone())), ("executor.account", .Str(req.account.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("organization", distilled.to_value(req.organization)), ("account", distilled.to_value(req.account))], [], [], []) }
     match move distilled.execute(op, to, call, { f => check_account_match(f) }, { res, mode => distilled.json_body<CheckAccountResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1932,6 +1958,7 @@ pub fn commit_app(req: CommitAppRequest) -> CommitAppResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Executor.CommitApp", method: "Executor/CommitApp", system: "executor-api", attributes: [("url.template", .Str("/api/organizations/{organization}/apps/{app}/commits")), ("executor.organization", .Str(req.organization.clone())), ("executor.app", .Str(req.app.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("organization", distilled.to_value(req.organization)), ("app", distilled.to_value(req.app))], [], [], []) }
     match move distilled.execute(op, to, call, { f => commit_app_match(f) }, { res, mode => distilled.json_body<CommitAppResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2018,6 +2045,7 @@ pub fn complete_webhook_setup(req: CompleteWebhookSetupRequest) -> CompleteWebho
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Executor.CompleteWebhookSetup", method: "Executor/CompleteWebhookSetup", system: "executor-api", attributes: [("url.template", .Str("/api/organizations/{organization}/webhook-setup/{app}/{subscription}")), ("executor.organization", .Str(req.organization.clone())), ("executor.app", .Str(req.app.clone())), ("executor.subscription", .Str(req.subscription.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("organization", distilled.to_value(req.organization)), ("app", distilled.to_value(req.app)), ("subscription", distilled.to_value(req.subscription))], ["secret"], [], []) }
     match move distilled.execute(op, to, call, { f => complete_webhook_setup_match(f) }, { res, mode => distilled.json_body<CompleteWebhookSetupResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2092,6 +2120,7 @@ pub fn connect_app_account(req: ConnectAppAccountRequest) -> ConnectAppAccountRe
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Executor.ConnectAppAccount", method: "Executor/ConnectAppAccount", system: "executor-api", attributes: [("url.template", .Str("/api/organizations/{organization}/apps/{app}/accounts/app/{requirement}/connections")), ("executor.organization", .Str(req.organization.clone())), ("executor.app", .Str(req.app.clone())), ("executor.requirement", .Str(req.requirement.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("organization", distilled.to_value(req.organization)), ("app", distilled.to_value(req.app)), ("requirement", distilled.to_value(req.requirement))], [], [], []) }
     match move distilled.execute(op, to, call, { f => connect_app_account_match(f) }, { res, mode => distilled.json_body<ConnectAppAccountResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2158,6 +2187,7 @@ pub fn connect_user_account(req: ConnectUserAccountRequest) -> ConnectUserAccoun
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Executor.ConnectUserAccount", method: "Executor/ConnectUserAccount", system: "executor-api", attributes: [("url.template", .Str("/api/organizations/{organization}/apps/{app}/accounts/user/{requirement}/connections")), ("executor.organization", .Str(req.organization.clone())), ("executor.app", .Str(req.app.clone())), ("executor.requirement", .Str(req.requirement.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("organization", distilled.to_value(req.organization)), ("app", distilled.to_value(req.app)), ("requirement", distilled.to_value(req.requirement))], [], [], []) }
     match move distilled.execute(op, to, call, { f => connect_user_account_match(f) }, { res, mode => distilled.json_body<ConnectUserAccountResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2236,6 +2266,7 @@ pub fn copy_app(req: CopyAppRequest) -> CopyAppResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Executor.CopyApp", method: "Executor/CopyApp", system: "executor-api", attributes: [("url.template", .Str("/api/organizations/{organization}/apps/copies")), ("executor.organization", .Str(req.organization.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("organization", distilled.to_value(req.organization))], [], [], []) }
     match move distilled.execute(op, to, call, { f => copy_app_match(f) }, { res, mode => distilled.json_body<CopyAppResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2317,6 +2348,7 @@ pub fn copy_schedules_run(req: CopySchedulesRunRequest) -> CopySchedulesRunRespo
     target.push("/run")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Executor.CopySchedulesRun", method: "Executor/CopySchedulesRun", system: "executor-api", attributes: [("url.template", .Str("/api/organizations/{organization}/apps/{app}/schedules/{name}/copies/{copy}/run")), ("executor.organization", .Str(req.organization.clone())), ("executor.app", .Str(req.app.clone())), ("executor.name", .Str(req.name.clone())), ("executor.copy", .Str(req.r#copy.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("organization", distilled.to_value(req.organization)), ("app", distilled.to_value(req.app)), ("name", distilled.to_value(req.name)), ("copy", distilled.to_value(req.r#copy))], [], [], []) }
     match move distilled.execute(op, to, call, { f => copy_schedules_run_match(f) }, { res, mode => distilled.json_body<CopySchedulesRunResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2402,6 +2434,7 @@ pub fn create_app(req: CreateAppRequest) -> CreateAppResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Executor.CreateApp", method: "Executor/CreateApp", system: "executor-api", attributes: [("url.template", .Str("/api/organizations/{organization}/apps")), ("executor.organization", .Str(req.organization.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("organization", distilled.to_value(req.organization))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_app_match(f) }, { res, mode => distilled.json_body<CreateAppResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2463,6 +2496,7 @@ pub fn create_group(req: CreateGroupRequest) -> CreateGroupResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Executor.CreateGroup", method: "Executor/CreateGroup", system: "executor-api", attributes: [("url.template", .Str("/api/organizations/{organization}/groups")), ("executor.organization", .Str(req.organization.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("organization", distilled.to_value(req.organization))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_group_match(f) }, { res, mode => distilled.json_body<CreateGroupResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2516,6 +2550,7 @@ pub fn create_mcp_connection(req: CreateMcpConnectionRequest) -> CreateMcpConnec
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Executor.CreateMcpConnection", method: "Executor/CreateMcpConnection", system: "executor-api", attributes: [("url.template", .Str("/api/organizations/{organization}/mcp-connections")), ("executor.organization", .Str(req.organization.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("organization", distilled.to_value(req.organization))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_mcp_connection_match(f) }, { res, mode => distilled.json_body<CreateMcpConnectionResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2589,6 +2624,7 @@ pub fn create_webhook(req: CreateWebhookRequest) -> CreateWebhookResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Executor.CreateWebhook", method: "Executor/CreateWebhook", system: "executor-api", attributes: [("url.template", .Str("/api/organizations/{organization}/apps/{app}/webhooks")), ("executor.organization", .Str(req.organization.clone())), ("executor.app", .Str(req.app.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("organization", distilled.to_value(req.organization)), ("app", distilled.to_value(req.app))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_webhook_match(f) }, { res, mode => distilled.json_body<CreateWebhookResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2642,6 +2678,7 @@ pub fn delete_app(req: DeleteAppRequest) -> DeleteAppResponse
     distilled.push_label(mut target, "app", req.app)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Executor.DeleteApp", method: "Executor/DeleteApp", system: "executor-api", attributes: [("url.template", .Str("/api/organizations/{organization}/apps/{app}")), ("executor.organization", .Str(req.organization.clone())), ("executor.app", .Str(req.app.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("organization", distilled.to_value(req.organization)), ("app", distilled.to_value(req.app))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_app_match(f) }, { res, mode => distilled.json_body<DeleteAppResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2718,6 +2755,7 @@ pub fn deploy_app(req: DeployAppRequest) -> DeployAppResponse
     let content = if data.len() == 0 { http.ClientBody.Json { data: "{}" } } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Executor.DeployApp", method: "Executor/DeployApp", system: "executor-api", attributes: [("url.template", .Str("/api/organizations/{organization}/apps/{app}/deploy")), ("executor.organization", .Str(req.organization.clone())), ("executor.app", .Str(req.app.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("organization", distilled.to_value(req.organization)), ("app", distilled.to_value(req.app))], [], [], []) }
     match move distilled.execute(op, to, call, { f => deploy_app_match(f) }, { res, mode => distilled.json_body<DeployAppResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2802,6 +2840,7 @@ pub fn deploy_new_app(req: DeployNewAppRequest) -> DeployNewAppResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Executor.DeployNewApp", method: "Executor/DeployNewApp", system: "executor-api", attributes: [("url.template", .Str("/api/organizations/{organization}/apps/deploy")), ("executor.organization", .Str(req.organization.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("organization", distilled.to_value(req.organization))], [], [], []) }
     match move distilled.execute(op, to, call, { f => deploy_new_app_match(f) }, { res, mode => distilled.json_body<DeployNewAppResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2864,6 +2903,7 @@ pub fn describe_framework(req: DescribeFrameworkRequest) -> DescribeFrameworkRes
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Executor.DescribeFramework", method: "Executor/DescribeFramework", system: "executor-api", attributes: [("url.template", .Str("/api/organizations/{organization}/framework/describe")), ("executor.organization", .Str(req.organization.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("organization", distilled.to_value(req.organization)), ("symbol", distilled.to_value(req.symbol)), ("version", distilled.told(req.version)), ("digest", distilled.told(req.digest))], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_framework_match(f) }, { res, mode => distilled.json_body<DescribeFrameworkResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2903,6 +2943,7 @@ pub fn disconnect_account(req: DisconnectAccountRequest) -> DisconnectAccountRes
     distilled.push_label(mut target, "account", req.account)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Executor.DisconnectAccount", method: "Executor/DisconnectAccount", system: "executor-api", attributes: [("url.template", .Str("/api/organizations/{organization}/accounts/{account}")), ("executor.organization", .Str(req.organization.clone())), ("executor.account", .Str(req.account.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("organization", distilled.to_value(req.organization)), ("account", distilled.to_value(req.account))], [], [], []) }
     match move distilled.execute(op, to, call, { f => disconnect_account_match(f) }, { res, mode => distilled.json_body<DisconnectAccountResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2942,6 +2983,7 @@ pub fn framework_release(req: FrameworkReleaseRequest) -> FrameworkReleaseRespon
     target.push("/framework/release")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Executor.FrameworkRelease", method: "Executor/FrameworkRelease", system: "executor-api", attributes: [("url.template", .Str("/api/organizations/{organization}/framework/release")), ("executor.organization", .Str(req.organization.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("organization", distilled.to_value(req.organization))], [], [], []) }
     match move distilled.execute(op, to, call, { f => framework_release_match(f) }, { res, mode => distilled.json_body<FrameworkReleaseResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2978,6 +3020,7 @@ pub fn get_account(req: GetAccountRequest) -> GetAccountResponse
     distilled.push_label(mut target, "account", req.account)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Executor.GetAccount", method: "Executor/GetAccount", system: "executor-api", attributes: [("url.template", .Str("/api/organizations/{organization}/accounts/{account}")), ("executor.organization", .Str(req.organization.clone())), ("executor.account", .Str(req.account.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("organization", distilled.to_value(req.organization)), ("account", distilled.to_value(req.account))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_account_match(f) }, { res, mode => distilled.json_body<GetAccountResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3016,6 +3059,7 @@ pub fn get_app(req: GetAppRequest) -> GetAppResponse
     distilled.push_label(mut target, "app", req.app)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Executor.GetApp", method: "Executor/GetApp", system: "executor-api", attributes: [("url.template", .Str("/api/organizations/{organization}/apps/{app}")), ("executor.organization", .Str(req.organization.clone())), ("executor.app", .Str(req.app.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("organization", distilled.to_value(req.organization)), ("app", distilled.to_value(req.app))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_app_match(f) }, { res, mode => distilled.json_body<GetAppResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3061,6 +3105,7 @@ pub fn get_app_account_requirement(req: GetAppAccountRequirementRequest) -> GetA
     distilled.push_label(mut target, "requirement", req.requirement)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Executor.GetAppAccountRequirement", method: "Executor/GetAppAccountRequirement", system: "executor-api", attributes: [("url.template", .Str("/api/organizations/{organization}/apps/{app}/accounts/app/{requirement}")), ("executor.organization", .Str(req.organization.clone())), ("executor.app", .Str(req.app.clone())), ("executor.requirement", .Str(req.requirement.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("organization", distilled.to_value(req.organization)), ("app", distilled.to_value(req.app)), ("requirement", distilled.to_value(req.requirement))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_app_account_requirement_match(f) }, { res, mode => distilled.json_body<GetAppAccountRequirementResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3129,6 +3174,7 @@ pub fn get_app_authoring(req: GetAppAuthoringRequest) -> GetAppAuthoringResponse
     target.push("/authoring")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Executor.GetAppAuthoring", method: "Executor/GetAppAuthoring", system: "executor-api", attributes: [("url.template", .Str("/api/organizations/{organization}/apps/{app}/authoring")), ("executor.organization", .Str(req.organization.clone())), ("executor.app", .Str(req.app.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("organization", distilled.to_value(req.organization)), ("app", distilled.to_value(req.app))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_app_authoring_match(f) }, { res, mode => distilled.json_body<GetAppAuthoringResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3214,6 +3260,7 @@ pub fn get_app_commit_file_display(req: GetAppCommitFileDisplayRequest) -> GetAp
     distilled.push_query(mut target, "path", req.path)
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Executor.GetAppCommitFileDisplay", method: "Executor/GetAppCommitFileDisplay", system: "executor-api", attributes: [("url.template", .Str("/api/organizations/{organization}/apps/{app}/commits/{commit}/display/file")), ("executor.organization", .Str(req.organization.clone())), ("executor.app", .Str(req.app.clone())), ("executor.commit", .Str(req.commit.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("organization", distilled.to_value(req.organization)), ("app", distilled.to_value(req.app)), ("commit", distilled.to_value(req.commit)), ("path", distilled.to_value(req.path))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_app_commit_file_display_match(f) }, { res, mode => distilled.json_body<GetAppCommitFileDisplayResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3297,6 +3344,7 @@ pub fn get_app_git(req: GetAppGitRequest) -> GetAppGitResponse
     target.push("/git")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Executor.GetAppGit", method: "Executor/GetAppGit", system: "executor-api", attributes: [("url.template", .Str("/api/organizations/{organization}/apps/{app}/git")), ("executor.organization", .Str(req.organization.clone())), ("executor.app", .Str(req.app.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("organization", distilled.to_value(req.organization)), ("app", distilled.to_value(req.app))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_app_git_match(f) }, { res, mode => distilled.json_body<GetAppGitResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3367,6 +3415,7 @@ pub fn get_app_run(req: GetAppRunRequest) -> GetAppRunResponse
     distilled.push_label(mut target, "run", req.run)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Executor.GetAppRun", method: "Executor/GetAppRun", system: "executor-api", attributes: [("url.template", .Str("/api/organizations/{organization}/apps/{app}/runs/{run}")), ("executor.organization", .Str(req.organization.clone())), ("executor.app", .Str(req.app.clone())), ("executor.run", .Str(req.run.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("organization", distilled.to_value(req.organization)), ("app", distilled.to_value(req.app)), ("run", distilled.to_value(req.run))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_app_run_match(f) }, { res, mode => distilled.json_body<GetAppRunResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3425,6 +3474,7 @@ pub fn get_app_source(req: GetAppSourceRequest) -> GetAppSourceResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Executor.GetAppSource", method: "Executor/GetAppSource", system: "executor-api", attributes: [("url.template", .Str("/api/organizations/{organization}/apps/{app}/source")), ("executor.organization", .Str(req.organization.clone())), ("executor.app", .Str(req.app.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("organization", distilled.to_value(req.organization)), ("app", distilled.to_value(req.app)), ("version", distilled.told(req.version)), ("deployment", distilled.told(req.deployment))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_app_source_match(f) }, { res, mode => distilled.json_body<GetAppSourceResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3475,6 +3525,7 @@ pub fn get_app_source_display(req: GetAppSourceDisplayRequest) -> GetAppSourceDi
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Executor.GetAppSourceDisplay", method: "Executor/GetAppSourceDisplay", system: "executor-api", attributes: [("url.template", .Str("/api/organizations/{organization}/apps/{app}/source/display")), ("executor.organization", .Str(req.organization.clone())), ("executor.app", .Str(req.app.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("organization", distilled.to_value(req.organization)), ("app", distilled.to_value(req.app)), ("version", distilled.told(req.version)), ("deployment", distilled.told(req.deployment))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_app_source_display_match(f) }, { res, mode => distilled.json_body<GetAppSourceDisplayResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3530,6 +3581,7 @@ pub fn get_app_version_file_display(req: GetAppVersionFileDisplayRequest) -> Get
     distilled.push_query(mut target, "path", req.path)
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Executor.GetAppVersionFileDisplay", method: "Executor/GetAppVersionFileDisplay", system: "executor-api", attributes: [("url.template", .Str("/api/organizations/{organization}/apps/{app}/versions/{version}/display/file")), ("executor.organization", .Str(req.organization.clone())), ("executor.app", .Str(req.app.clone())), ("executor.version", .Str(req.version.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("organization", distilled.to_value(req.organization)), ("app", distilled.to_value(req.app)), ("version", distilled.to_value(req.version)), ("path", distilled.to_value(req.path))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_app_version_file_display_match(f) }, { res, mode => distilled.json_body<GetAppVersionFileDisplayResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3604,6 +3656,7 @@ pub fn get_app_workspace(req: GetAppWorkspaceRequest) -> GetAppWorkspaceResponse
     target.push("/workspace")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Executor.GetAppWorkspace", method: "Executor/GetAppWorkspace", system: "executor-api", attributes: [("url.template", .Str("/api/organizations/{organization}/apps/{app}/workspace")), ("executor.organization", .Str(req.organization.clone())), ("executor.app", .Str(req.app.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("organization", distilled.to_value(req.organization)), ("app", distilled.to_value(req.app))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_app_workspace_match(f) }, { res, mode => distilled.json_body<GetAppWorkspaceResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3687,6 +3740,7 @@ pub fn get_app_workspace_display(req: GetAppWorkspaceDisplayRequest) -> GetAppWo
     target.push("/workspace/display")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Executor.GetAppWorkspaceDisplay", method: "Executor/GetAppWorkspaceDisplay", system: "executor-api", attributes: [("url.template", .Str("/api/organizations/{organization}/apps/{app}/workspace/display")), ("executor.organization", .Str(req.organization.clone())), ("executor.app", .Str(req.app.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("organization", distilled.to_value(req.organization)), ("app", distilled.to_value(req.app))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_app_workspace_display_match(f) }, { res, mode => distilled.json_body<GetAppWorkspaceDisplayResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3734,6 +3788,7 @@ pub fn get_context(req: GetContextRequest) -> GetContextResponse
     let target: str = "/api/context"
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Executor.GetContext", method: "Executor/GetContext", system: "executor-api", attributes: [("url.template", .Str("/api/context"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_context_match(f) }, { res, mode => distilled.json_body<GetContextResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3768,6 +3823,7 @@ pub fn get_group(req: GetGroupRequest) -> GetGroupResponse
     distilled.push_label(mut target, "group", req.group)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Executor.GetGroup", method: "Executor/GetGroup", system: "executor-api", attributes: [("url.template", .Str("/api/organizations/{organization}/groups/{group}")), ("executor.organization", .Str(req.organization.clone())), ("executor.group", .Str(req.group.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("organization", distilled.to_value(req.organization)), ("group", distilled.to_value(req.group))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_group_match(f) }, { res, mode => distilled.json_body<GetGroupResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3796,6 +3852,7 @@ pub fn get_health(req: GetHealthRequest) -> GetHealthResponse
     let target: str = "/health"
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Executor.GetHealth", method: "Executor/GetHealth", system: "executor-api", attributes: [("url.template", .Str("/health"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_health_match(f) }, { res, mode => distilled.json_body<GetHealthResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3823,6 +3880,7 @@ pub fn get_organization_access(req: GetOrganizationAccessRequest) -> GetOrganiza
     target.push("/access")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Executor.GetOrganizationAccess", method: "Executor/GetOrganizationAccess", system: "executor-api", attributes: [("url.template", .Str("/api/organizations/{organization}/access")), ("executor.organization", .Str(req.organization.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("organization", distilled.to_value(req.organization))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_organization_access_match(f) }, { res, mode => distilled.json_body<GetOrganizationAccessResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3857,6 +3915,7 @@ pub fn get_organization_icon(req: GetOrganizationIconRequest) -> ()
     distilled.push_label(mut target, "key", req.key)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Executor.GetOrganizationIcon", method: "Executor/GetOrganizationIcon", system: "executor-api", attributes: [("url.template", .Str("/api/organizations/{organization}/icons/{key}")), ("executor.organization", .Str(req.organization.clone())), ("executor.key", .Str(req.key.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("organization", distilled.to_value(req.organization)), ("key", distilled.to_value(req.key))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_organization_icon_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3891,6 +3950,7 @@ pub fn get_organization_inventory(req: GetOrganizationInventoryRequest) -> GetOr
     target.push("/inventory")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Executor.GetOrganizationInventory", method: "Executor/GetOrganizationInventory", system: "executor-api", attributes: [("url.template", .Str("/api/organizations/{organization}/inventory")), ("executor.organization", .Str(req.organization.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("organization", distilled.to_value(req.organization))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_organization_inventory_match(f) }, { res, mode => distilled.json_body<GetOrganizationInventoryResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3956,6 +4016,7 @@ pub fn get_tool(req: GetToolRequest) -> GetToolResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Executor.GetTool", method: "Executor/GetTool", system: "executor-api", attributes: [("url.template", .Str("/api/organizations/{organization}/apps/{app}/tools/{tool}")), ("executor.organization", .Str(req.organization.clone())), ("executor.app", .Str(req.app.clone())), ("executor.tool", .Str(req.tool.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("organization", distilled.to_value(req.organization)), ("app", distilled.to_value(req.app)), ("tool", distilled.to_value(req.tool)), ("version", distilled.told(req.version)), ("deployment", distilled.told(req.deployment))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_tool_match(f) }, { res, mode => distilled.json_body<GetToolResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4014,6 +4075,7 @@ pub fn get_user_account_requirement(req: GetUserAccountRequirementRequest) -> Ge
     distilled.push_label(mut target, "requirement", req.requirement)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Executor.GetUserAccountRequirement", method: "Executor/GetUserAccountRequirement", system: "executor-api", attributes: [("url.template", .Str("/api/organizations/{organization}/apps/{app}/accounts/user/{requirement}")), ("executor.organization", .Str(req.organization.clone())), ("executor.app", .Str(req.app.clone())), ("executor.requirement", .Str(req.requirement.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("organization", distilled.to_value(req.organization)), ("app", distilled.to_value(req.app)), ("requirement", distilled.to_value(req.requirement))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_user_account_requirement_match(f) }, { res, mode => distilled.json_body<GetUserAccountRequirementResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4046,6 +4108,7 @@ pub fn get_viewer(req: GetViewerRequest) -> GetViewerResponse
     let target: str = "/api/viewer"
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Executor.GetViewer", method: "Executor/GetViewer", system: "executor-api", attributes: [("url.template", .Str("/api/viewer"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_viewer_match(f) }, { res, mode => distilled.json_body<GetViewerResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4103,6 +4166,7 @@ pub fn get_webhook(req: GetWebhookRequest) -> GetWebhookResponse
     distilled.push_label(mut target, "subscription", req.subscription)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Executor.GetWebhook", method: "Executor/GetWebhook", system: "executor-api", attributes: [("url.template", .Str("/api/organizations/{organization}/apps/{app}/webhooks/{subscription}")), ("executor.organization", .Str(req.organization.clone())), ("executor.app", .Str(req.app.clone())), ("executor.subscription", .Str(req.subscription.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("organization", distilled.to_value(req.organization)), ("app", distilled.to_value(req.app)), ("subscription", distilled.to_value(req.subscription))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_webhook_match(f) }, { res, mode => distilled.json_body<GetWebhookResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4173,6 +4237,7 @@ pub fn get_workflow(req: GetWorkflowRequest) -> GetWorkflowResponseBody
     distilled.push_label(mut target, "run", req.run)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Executor.GetWorkflow", method: "Executor/GetWorkflow", system: "executor-api", attributes: [("url.template", .Str("/api/organizations/{organization}/apps/{app}/workflow-runs/{run}")), ("executor.organization", .Str(req.organization.clone())), ("executor.app", .Str(req.app.clone())), ("executor.run", .Str(req.run.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("organization", distilled.to_value(req.organization)), ("app", distilled.to_value(req.app)), ("run", distilled.to_value(req.run))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_workflow_match(f) }, { res, mode => distilled.json_body<GetWorkflowResponseBody>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4252,6 +4317,7 @@ pub fn import_app(req: ImportAppRequest) -> ImportAppResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Executor.ImportApp", method: "Executor/ImportApp", system: "executor-api", attributes: [("url.template", .Str("/api/organizations/{organization}/apps/import")), ("executor.organization", .Str(req.organization.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("organization", distilled.to_value(req.organization))], [], [], []) }
     match move distilled.execute(op, to, call, { f => import_app_match(f) }, { res, mode => distilled.json_body<ImportAppResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4338,6 +4404,7 @@ pub fn install_app(req: InstallAppRequest) -> InstallAppResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Executor.InstallApp", method: "Executor/InstallApp", system: "executor-api", attributes: [("url.template", .Str("/api/organizations/{organization}/apps/install")), ("executor.organization", .Str(req.organization.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("organization", distilled.to_value(req.organization))], [], [], []) }
     match move distilled.execute(op, to, call, { f => install_app_match(f) }, { res, mode => distilled.json_body<InstallAppResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4404,6 +4471,7 @@ pub fn link_app_account(req: LinkAppAccountRequest) -> LinkAppAccountResponse
     distilled.push_label(mut target, "account", req.account)?
     let call = distilled.Call { method: http.Method.Put, target }
     let op = described(distilled.Operation { name: "Executor.LinkAppAccount", method: "Executor/LinkAppAccount", system: "executor-api", attributes: [("url.template", .Str("/api/organizations/{organization}/apps/{app}/accounts/app/{requirement}/{account}")), ("executor.organization", .Str(req.organization.clone())), ("executor.app", .Str(req.app.clone())), ("executor.requirement", .Str(req.requirement.clone())), ("executor.account", .Str(req.account.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("organization", distilled.to_value(req.organization)), ("app", distilled.to_value(req.app)), ("requirement", distilled.to_value(req.requirement)), ("account", distilled.to_value(req.account))], [], [], []) }
     match move distilled.execute(op, to, call, { f => link_app_account_match(f) }, { res, mode => distilled.json_body<LinkAppAccountResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4455,6 +4523,7 @@ pub fn link_user_account(req: LinkUserAccountRequest) -> LinkUserAccountResponse
     distilled.push_label(mut target, "account", req.account)?
     let call = distilled.Call { method: http.Method.Put, target }
     let op = described(distilled.Operation { name: "Executor.LinkUserAccount", method: "Executor/LinkUserAccount", system: "executor-api", attributes: [("url.template", .Str("/api/organizations/{organization}/apps/{app}/accounts/user/{requirement}/{account}")), ("executor.organization", .Str(req.organization.clone())), ("executor.app", .Str(req.app.clone())), ("executor.requirement", .Str(req.requirement.clone())), ("executor.account", .Str(req.account.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("organization", distilled.to_value(req.organization)), ("app", distilled.to_value(req.app)), ("requirement", distilled.to_value(req.requirement)), ("account", distilled.to_value(req.account))], [], [], []) }
     match move distilled.execute(op, to, call, { f => link_user_account_match(f) }, { res, mode => distilled.json_body<LinkUserAccountResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4503,6 +4572,7 @@ pub fn list_app_accounts(req: ListAppAccountsRequest) -> Vec<ListAppAccountsResp
     target.push("/accounts/app")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Executor.ListAppAccounts", method: "Executor/ListAppAccounts", system: "executor-api", attributes: [("url.template", .Str("/api/organizations/{organization}/apps/{app}/accounts/app")), ("executor.organization", .Str(req.organization.clone())), ("executor.app", .Str(req.app.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("organization", distilled.to_value(req.organization)), ("app", distilled.to_value(req.app))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_app_accounts_match(f) }, { res, mode => distilled.json_body<Vec<ListAppAccountsResponseBodyItem>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4570,6 +4640,7 @@ pub fn list_app_commits(req: ListAppCommitsRequest) -> Vec<ListAppCommitsRespons
     target.push("/history")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Executor.ListAppCommits", method: "Executor/ListAppCommits", system: "executor-api", attributes: [("url.template", .Str("/api/organizations/{organization}/apps/{app}/history")), ("executor.organization", .Str(req.organization.clone())), ("executor.app", .Str(req.app.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("organization", distilled.to_value(req.organization)), ("app", distilled.to_value(req.app))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_app_commits_match(f) }, { res, mode => distilled.json_body<Vec<ListAppCommitsResponseBodyItem>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4653,6 +4724,7 @@ pub fn list_app_publications(req: ListAppPublicationsRequest) -> Vec<ListAppPubl
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Executor.ListAppPublications", method: "Executor/ListAppPublications", system: "executor-api", attributes: [("url.template", .Str("/api/organizations/{organization}/app-publications")), ("executor.organization", .Str(req.organization.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("organization", distilled.to_value(req.organization)), ("name", distilled.told(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_app_publications_match(f) }, { res, mode => distilled.json_body<Vec<ListAppPublicationsResponseBodyItem>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4746,6 +4818,7 @@ pub fn list_app_runs(req: ListAppRunsRequest) -> ListAppRunsResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Executor.ListAppRuns", method: "Executor/ListAppRuns", system: "executor-api", attributes: [("url.template", .Str("/api/organizations/{organization}/apps/{app}/runs")), ("executor.organization", .Str(req.organization.clone())), ("executor.app", .Str(req.app.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("organization", distilled.to_value(req.organization)), ("app", distilled.to_value(req.app)), ("kind", distilled.told(req.kind)), ("name", distilled.told(req.name)), ("status", distilled.told(req.status)), ("since", distilled.told(req.since)), ("caller", distilled.told(req.caller)), ("forUser", distilled.told(req.for_user)), ("limit", distilled.told(req.limit)), ("before", distilled.told(req.before))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_app_runs_match(f) }, { res, mode => distilled.json_body<ListAppRunsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4818,6 +4891,7 @@ pub fn list_apps(req: ListAppsRequest) -> Vec<ListAppsResponseBodyItem>
     target.push("/apps")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Executor.ListApps", method: "Executor/ListApps", system: "executor-api", attributes: [("url.template", .Str("/api/organizations/{organization}/apps")), ("executor.organization", .Str(req.organization.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("organization", distilled.to_value(req.organization))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_apps_match(f) }, { res, mode => distilled.json_body<Vec<ListAppsResponseBodyItem>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4873,6 +4947,7 @@ pub fn list_app_versions(req: ListAppVersionsRequest) -> Vec<ListAppVersionsResp
     target.push("/versions")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Executor.ListAppVersions", method: "Executor/ListAppVersions", system: "executor-api", attributes: [("url.template", .Str("/api/organizations/{organization}/apps/{app}/versions")), ("executor.organization", .Str(req.organization.clone())), ("executor.app", .Str(req.app.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("organization", distilled.to_value(req.organization)), ("app", distilled.to_value(req.app))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_app_versions_match(f) }, { res, mode => distilled.json_body<Vec<ListAppVersionsResponseBodyItem>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4909,6 +4984,7 @@ pub fn list_catalog(req: ListCatalogRequest) -> ListCatalogResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Executor.ListCatalog", method: "Executor/ListCatalog", system: "executor-api", attributes: [("url.template", .Str("/api/catalog"))] })
+    if distilled.Telemetry.verbose() { op.tell([("search", distilled.told(req.search)), ("limit", distilled.told(req.limit))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_catalog_match(f) }, { res, mode => distilled.json_body<ListCatalogResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4942,6 +5018,7 @@ pub fn list_groups(req: ListGroupsRequest) -> ListGroupsResponse
     target.push("/groups")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Executor.ListGroups", method: "Executor/ListGroups", system: "executor-api", attributes: [("url.template", .Str("/api/organizations/{organization}/groups")), ("executor.organization", .Str(req.organization.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("organization", distilled.to_value(req.organization))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_groups_match(f) }, { res, mode => distilled.json_body<ListGroupsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4976,6 +5053,7 @@ pub fn list_mcp_connections(req: ListMcpConnectionsRequest) -> Vec<ListMcpConnec
     target.push("/mcp-connections")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Executor.ListMcpConnections", method: "Executor/ListMcpConnections", system: "executor-api", attributes: [("url.template", .Str("/api/organizations/{organization}/mcp-connections")), ("executor.organization", .Str(req.organization.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("organization", distilled.to_value(req.organization))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_mcp_connections_match(f) }, { res, mode => distilled.json_body<Vec<ListMcpConnectionsResponseBodyItem>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -5015,6 +5093,7 @@ pub fn list_oauth_clients(req: ListOauthClientsRequest) -> ListOauthClientsRespo
     target.push("/oauth-clients")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Executor.ListOauthClients", method: "Executor/ListOauthClients", system: "executor-api", attributes: [("url.template", .Str("/api/organizations/{organization}/oauth-clients")), ("executor.organization", .Str(req.organization.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("organization", distilled.to_value(req.organization))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_oauth_clients_match(f) }, { res, mode => distilled.json_body<ListOauthClientsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -5084,6 +5163,7 @@ pub fn list_published_apps(req: ListPublishedAppsRequest) -> Vec<ListPublishedAp
     target.push("/app-publications/published")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Executor.ListPublishedApps", method: "Executor/ListPublishedApps", system: "executor-api", attributes: [("url.template", .Str("/api/organizations/{organization}/app-publications/published")), ("executor.organization", .Str(req.organization.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("organization", distilled.to_value(req.organization))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_published_apps_match(f) }, { res, mode => distilled.json_body<Vec<ListPublishedAppsResponseBodyItem>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -5161,6 +5241,7 @@ pub fn list_schedules(req: ListSchedulesRequest) -> Vec<ListSchedulesResponseBod
     target.push("/schedules")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Executor.ListSchedules", method: "Executor/ListSchedules", system: "executor-api", attributes: [("url.template", .Str("/api/organizations/{organization}/apps/{app}/schedules")), ("executor.organization", .Str(req.organization.clone())), ("executor.app", .Str(req.app.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("organization", distilled.to_value(req.organization)), ("app", distilled.to_value(req.app))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_schedules_match(f) }, { res, mode => distilled.json_body<Vec<ListSchedulesResponseBodyItem>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -5243,6 +5324,7 @@ pub fn list_skills(req: ListSkillsRequest) -> ListSkillsResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Executor.ListSkills", method: "Executor/ListSkills", system: "executor-api", attributes: [("url.template", .Str("/api/organizations/{organization}/apps/{app}/skills")), ("executor.organization", .Str(req.organization.clone())), ("executor.app", .Str(req.app.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("organization", distilled.to_value(req.organization)), ("app", distilled.to_value(req.app)), ("version", distilled.told(req.version)), ("deployment", distilled.told(req.deployment)), ("revision", distilled.told(req.revision))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_skills_match(f) }, { res, mode => distilled.json_body<ListSkillsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -5334,6 +5416,7 @@ pub fn list_tool_calls(req: ListToolCallsRequest) -> ListToolCallsResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Executor.ListToolCalls", method: "Executor/ListToolCalls", system: "executor-api", attributes: [("url.template", .Str("/api/organizations/{organization}/tool-calls")), ("executor.organization", .Str(req.organization.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("organization", distilled.to_value(req.organization)), ("range", distilled.told(req.range)), ("member", distilled.told(req.member)), ("app", distilled.told(req.app)), ("tool", distilled.told(req.tool)), ("status", distilled.told(req.status)), ("source", distilled.told(req.source)), ("agent", distilled.told(req.agent)), ("connection", distilled.told(req.connection)), ("session", distilled.told(req.session)), ("run", distilled.told(req.run)), ("search", distilled.told(req.search)), ("cursor", distilled.told(req.cursor)), ("limit", distilled.told(req.limit))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_tool_calls_match(f) }, { res, mode => distilled.json_body<ListToolCallsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -5401,6 +5484,7 @@ pub fn list_tools(req: ListToolsRequest) -> ListToolsResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Executor.ListTools", method: "Executor/ListTools", system: "executor-api", attributes: [("url.template", .Str("/api/organizations/{organization}/apps/{app}/tools")), ("executor.organization", .Str(req.organization.clone())), ("executor.app", .Str(req.app.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("organization", distilled.to_value(req.organization)), ("app", distilled.to_value(req.app)), ("cursor", distilled.told(req.cursor)), ("version", distilled.told(req.version)), ("deployment", distilled.told(req.deployment))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_tools_match(f) }, { res, mode => distilled.json_body<ListToolsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -5457,6 +5541,7 @@ pub fn list_user_accounts(req: ListUserAccountsRequest) -> Vec<ListUserAccountsR
     target.push("/accounts/user")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Executor.ListUserAccounts", method: "Executor/ListUserAccounts", system: "executor-api", attributes: [("url.template", .Str("/api/organizations/{organization}/apps/{app}/accounts/user")), ("executor.organization", .Str(req.organization.clone())), ("executor.app", .Str(req.app.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("organization", distilled.to_value(req.organization)), ("app", distilled.to_value(req.app))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_user_accounts_match(f) }, { res, mode => distilled.json_body<Vec<ListUserAccountsResponseBodyItem>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -5518,6 +5603,7 @@ pub fn list_webhooks(req: ListWebhooksRequest) -> Vec<ListWebhooksResponseBodyIt
     target.push("/webhooks")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Executor.ListWebhooks", method: "Executor/ListWebhooks", system: "executor-api", attributes: [("url.template", .Str("/api/organizations/{organization}/apps/{app}/webhooks")), ("executor.organization", .Str(req.organization.clone())), ("executor.app", .Str(req.app.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("organization", distilled.to_value(req.organization)), ("app", distilled.to_value(req.app))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_webhooks_match(f) }, { res, mode => distilled.json_body<Vec<ListWebhooksResponseBodyItem>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -5599,6 +5685,7 @@ pub fn list_workflows(req: ListWorkflowsRequest) -> ListWorkflowsResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Executor.ListWorkflows", method: "Executor/ListWorkflows", system: "executor-api", attributes: [("url.template", .Str("/api/organizations/{organization}/apps/{app}/workflow-runs")), ("executor.organization", .Str(req.organization.clone())), ("executor.app", .Str(req.app.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("organization", distilled.to_value(req.organization)), ("app", distilled.to_value(req.app)), ("workflow", distilled.told(req.workflow)), ("key", distilled.told(req.key)), ("limit", distilled.told(req.limit)), ("cursor", distilled.told(req.cursor))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_workflows_match(f) }, { res, mode => distilled.json_body<ListWorkflowsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -5642,6 +5729,7 @@ pub fn mcp_connections_agents(req: McpConnectionsAgentsRequest) -> Vec<McpConnec
     target.push("/mcp-agents")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Executor.McpConnectionsAgents", method: "Executor/McpConnectionsAgents", system: "executor-api", attributes: [("url.template", .Str("/api/organizations/{organization}/mcp-agents")), ("executor.organization", .Str(req.organization.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("organization", distilled.to_value(req.organization))], [], [], []) }
     match move distilled.execute(op, to, call, { f => mcp_connections_agents_match(f) }, { res, mode => distilled.json_body<Vec<McpConnectionsAgentsResponseBodyItem>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -5676,6 +5764,7 @@ pub fn mcp_connections_revoke_agent(req: McpConnectionsRevokeAgentRequest) -> ()
     target.push("/revoke")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Executor.McpConnectionsRevokeAgent", method: "Executor/McpConnectionsRevokeAgent", system: "executor-api", attributes: [("url.template", .Str("/api/organizations/{organization}/mcp-agents/{agent}/revoke")), ("executor.organization", .Str(req.organization.clone())), ("executor.agent", .Str(req.agent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("organization", distilled.to_value(req.organization)), ("agent", distilled.to_value(req.agent))], [], [], []) }
     match move distilled.execute(op, to, call, { f => mcp_connections_revoke_agent_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -5741,6 +5830,7 @@ pub fn mutate_app_data(req: MutateAppDataRequest) -> std.json.Value
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Executor.MutateAppData", method: "Executor/MutateAppData", system: "executor-api", attributes: [("url.template", .Str("/api/organizations/{organization}/apps/{app}/data/mutate")), ("executor.organization", .Str(req.organization.clone())), ("executor.app", .Str(req.app.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("organization", distilled.to_value(req.organization)), ("app", distilled.to_value(req.app))], [], [], []) }
     match move distilled.execute(op, to, call, { f => mutate_app_data_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -5799,6 +5889,7 @@ pub fn oauth_callback_resolve(req: OauthCallbackResolveRequest) -> OauthCallback
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Executor.OauthCallbackResolve", method: "Executor/OauthCallbackResolve", system: "executor-api", attributes: [("url.template", .Str("/api/oauth/callback/resolve"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => oauth_callback_resolve_match(f) }, { res, mode => distilled.json_body<OauthCallbackResolveResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -5879,6 +5970,7 @@ pub fn publish_app(req: PublishAppRequest) -> PublishAppResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Executor.PublishApp", method: "Executor/PublishApp", system: "executor-api", attributes: [("url.template", .Str("/api/organizations/{organization}/apps/{app}/publication")), ("executor.organization", .Str(req.organization.clone())), ("executor.app", .Str(req.app.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("organization", distilled.to_value(req.organization)), ("app", distilled.to_value(req.app))], [], [], []) }
     match move distilled.execute(op, to, call, { f => publish_app_match(f) }, { res, mode => distilled.json_body<PublishAppResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -5969,6 +6061,7 @@ pub fn read_skill(req: ReadSkillRequest) -> ReadSkillResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Executor.ReadSkill", method: "Executor/ReadSkill", system: "executor-api", attributes: [("url.template", .Str("/api/organizations/{organization}/apps/{app}/skills/{name}")), ("executor.organization", .Str(req.organization.clone())), ("executor.app", .Str(req.app.clone())), ("executor.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("organization", distilled.to_value(req.organization)), ("app", distilled.to_value(req.app)), ("name", distilled.to_value(req.name)), ("version", distilled.told(req.version)), ("deployment", distilled.told(req.deployment)), ("revision", distilled.told(req.revision)), ("file", distilled.told(req.file))], [], [], []) }
     match move distilled.execute(op, to, call, { f => read_skill_match(f) }, { res, mode => distilled.json_body<ReadSkillResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -6043,6 +6136,7 @@ pub fn read_webhook_setup(req: ReadWebhookSetupRequest) -> ReadWebhookSetupRespo
     distilled.push_label(mut target, "subscription", req.subscription)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Executor.ReadWebhookSetup", method: "Executor/ReadWebhookSetup", system: "executor-api", attributes: [("url.template", .Str("/api/organizations/{organization}/webhook-setup/{app}/{subscription}")), ("executor.organization", .Str(req.organization.clone())), ("executor.app", .Str(req.app.clone())), ("executor.subscription", .Str(req.subscription.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("organization", distilled.to_value(req.organization)), ("app", distilled.to_value(req.app)), ("subscription", distilled.to_value(req.subscription))], [], [], []) }
     match move distilled.execute(op, to, call, { f => read_webhook_setup_match(f) }, { res, mode => distilled.json_body<ReadWebhookSetupResponseBody>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -6111,6 +6205,7 @@ pub fn register_oauth_client(req: RegisterOauthClientRequest) -> RegisterOauthCl
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Executor.RegisterOauthClient", method: "Executor/RegisterOauthClient", system: "executor-api", attributes: [("url.template", .Str("/api/organizations/{organization}/oauth-clients")), ("executor.organization", .Str(req.organization.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("organization", distilled.to_value(req.organization))], ["clientSecret"], [], []) }
     match move distilled.execute(op, to, call, { f => register_oauth_client_match(f) }, { res, mode => distilled.json_body<RegisterOauthClientResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -6160,6 +6255,7 @@ pub fn remove_group(req: RemoveGroupRequest) -> RemoveGroupResponse
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Delete, target, body: content }
     let op = described(distilled.Operation { name: "Executor.RemoveGroup", method: "Executor/RemoveGroup", system: "executor-api", attributes: [("url.template", .Str("/api/organizations/{organization}/groups/{group}")), ("executor.organization", .Str(req.organization.clone())), ("executor.group", .Str(req.group.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("organization", distilled.to_value(req.organization)), ("group", distilled.to_value(req.group))], [], [], []) }
     match move distilled.execute(op, to, call, { f => remove_group_match(f) }, { res, mode => distilled.json_body<RemoveGroupResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -6205,6 +6301,7 @@ pub fn remove_oauth_client(req: RemoveOauthClientRequest) -> RemoveOauthClientRe
     distilled.push_label(mut target, "client", req.client)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Executor.RemoveOauthClient", method: "Executor/RemoveOauthClient", system: "executor-api", attributes: [("url.template", .Str("/api/organizations/{organization}/oauth-clients/{client}")), ("executor.organization", .Str(req.organization.clone())), ("executor.client", .Str(req.client.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("organization", distilled.to_value(req.organization)), ("client", distilled.to_value(req.client))], [], [], []) }
     match move distilled.execute(op, to, call, { f => remove_oauth_client_match(f) }, { res, mode => distilled.json_body<RemoveOauthClientResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -6274,6 +6371,7 @@ pub fn remove_schedule(req: RemoveScheduleRequest) -> RemoveScheduleResponse
     distilled.push_label(mut target, "copy", req.r#copy)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Executor.RemoveSchedule", method: "Executor/RemoveSchedule", system: "executor-api", attributes: [("url.template", .Str("/api/organizations/{organization}/apps/{app}/schedules/{name}/copies/{copy}")), ("executor.organization", .Str(req.organization.clone())), ("executor.app", .Str(req.app.clone())), ("executor.name", .Str(req.name.clone())), ("executor.copy", .Str(req.r#copy.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("organization", distilled.to_value(req.organization)), ("app", distilled.to_value(req.app)), ("name", distilled.to_value(req.name)), ("copy", distilled.to_value(req.r#copy))], [], [], []) }
     match move distilled.execute(op, to, call, { f => remove_schedule_match(f) }, { res, mode => distilled.json_body<RemoveScheduleResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -6348,6 +6446,7 @@ pub fn remove_webhook(req: RemoveWebhookRequest) -> RemoveWebhookResponse
     distilled.push_label(mut target, "subscription", req.subscription)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Executor.RemoveWebhook", method: "Executor/RemoveWebhook", system: "executor-api", attributes: [("url.template", .Str("/api/organizations/{organization}/apps/{app}/webhooks/{subscription}")), ("executor.organization", .Str(req.organization.clone())), ("executor.app", .Str(req.app.clone())), ("executor.subscription", .Str(req.subscription.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("organization", distilled.to_value(req.organization)), ("app", distilled.to_value(req.app)), ("subscription", distilled.to_value(req.subscription))], [], [], []) }
     match move distilled.execute(op, to, call, { f => remove_webhook_match(f) }, { res, mode => distilled.json_body<RemoveWebhookResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -6421,6 +6520,7 @@ pub fn remove_webhook_setup(req: RemoveWebhookSetupRequest) -> RemoveWebhookSetu
     distilled.push_label(mut target, "subscription", req.subscription)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Executor.RemoveWebhookSetup", method: "Executor/RemoveWebhookSetup", system: "executor-api", attributes: [("url.template", .Str("/api/organizations/{organization}/webhook-setup/{app}/{subscription}")), ("executor.organization", .Str(req.organization.clone())), ("executor.app", .Str(req.app.clone())), ("executor.subscription", .Str(req.subscription.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("organization", distilled.to_value(req.organization)), ("app", distilled.to_value(req.app)), ("subscription", distilled.to_value(req.subscription))], [], [], []) }
     match move distilled.execute(op, to, call, { f => remove_webhook_setup_match(f) }, { res, mode => distilled.json_body<RemoveWebhookSetupResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -6484,6 +6584,7 @@ pub fn rename_app(req: RenameAppRequest) -> RenameAppResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Executor.RenameApp", method: "Executor/RenameApp", system: "executor-api", attributes: [("url.template", .Str("/api/organizations/{organization}/apps/{app}/name")), ("executor.organization", .Str(req.organization.clone())), ("executor.app", .Str(req.app.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("organization", distilled.to_value(req.organization)), ("app", distilled.to_value(req.app))], [], [], []) }
     match move distilled.execute(op, to, call, { f => rename_app_match(f) }, { res, mode => distilled.json_body<RenameAppResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -6530,6 +6631,7 @@ pub fn resource_access_app(req: ResourceAccessAppRequest) -> ResourceAccessAppRe
     target.push("/access")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Executor.ResourceAccessApp", method: "Executor/ResourceAccessApp", system: "executor-api", attributes: [("url.template", .Str("/api/organizations/{organization}/apps/{app}/access")), ("executor.organization", .Str(req.organization.clone())), ("executor.app", .Str(req.app.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("organization", distilled.to_value(req.organization)), ("app", distilled.to_value(req.app))], [], [], []) }
     match move distilled.execute(op, to, call, { f => resource_access_app_match(f) }, { res, mode => distilled.json_body<ResourceAccessAppResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -6579,6 +6681,7 @@ pub fn resource_access_directory(req: ResourceAccessDirectoryRequest) -> Resourc
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Executor.ResourceAccessDirectory", method: "Executor/ResourceAccessDirectory", system: "executor-api", attributes: [("url.template", .Str("/api/organizations/{organization}/resources")), ("executor.organization", .Str(req.organization.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("organization", distilled.to_value(req.organization)), ("view", distilled.told(req.r#view))], [], [], []) }
     match move distilled.execute(op, to, call, { f => resource_access_directory_match(f) }, { res, mode => distilled.json_body<ResourceAccessDirectoryResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -6634,6 +6737,7 @@ pub fn resource_access_share_app(req: ResourceAccessShareAppRequest) -> Resource
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Executor.ResourceAccessShareApp", method: "Executor/ResourceAccessShareApp", system: "executor-api", attributes: [("url.template", .Str("/api/organizations/{organization}/apps/{app}/access")), ("executor.organization", .Str(req.organization.clone())), ("executor.app", .Str(req.app.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("organization", distilled.to_value(req.organization)), ("app", distilled.to_value(req.app))], [], [], []) }
     match move distilled.execute(op, to, call, { f => resource_access_share_app_match(f) }, { res, mode => distilled.json_body<ResourceAccessShareAppResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -6671,6 +6775,7 @@ pub fn revoke_context(req: RevokeContextRequest) -> ()
     let target: str = "/api/context/revoke"
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Executor.RevokeContext", method: "Executor/RevokeContext", system: "executor-api", attributes: [("url.template", .Str("/api/context/revoke"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => revoke_context_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -6704,6 +6809,7 @@ pub fn revoke_mcp_connection(req: RevokeMcpConnectionRequest) -> ()
     target.push("/revoke")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Executor.RevokeMcpConnection", method: "Executor/RevokeMcpConnection", system: "executor-api", attributes: [("url.template", .Str("/api/organizations/{organization}/mcp-connections/{connection}/revoke")), ("executor.organization", .Str(req.organization.clone())), ("executor.connection", .Str(req.connection.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("organization", distilled.to_value(req.organization)), ("connection", distilled.to_value(req.connection))], [], [], []) }
     match move distilled.execute(op, to, call, { f => revoke_mcp_connection_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -6782,6 +6888,7 @@ pub fn run_tool(req: RunToolRequest) -> RunToolResponseBody
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Executor.RunTool", method: "Executor/RunTool", system: "executor-api", attributes: [("url.template", .Str("/api/organizations/{organization}/apps/{app}/tools/run")), ("executor.organization", .Str(req.organization.clone())), ("executor.app", .Str(req.app.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("organization", distilled.to_value(req.organization)), ("app", distilled.to_value(req.app))], [], [], []) }
     match move distilled.execute(op, to, call, { f => run_tool_match(f) }, { res, mode => distilled.json_body<RunToolResponseBody>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -6868,6 +6975,7 @@ pub fn schedules_answer(req: SchedulesAnswerRequest) -> SchedulesAnswerResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Executor.SchedulesAnswer", method: "Executor/SchedulesAnswer", system: "executor-api", attributes: [("url.template", .Str("/api/organizations/{organization}/scheduled-runs/{run}/approval")), ("executor.organization", .Str(req.organization.clone())), ("executor.run", .Str(req.run.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("organization", distilled.to_value(req.organization)), ("run", distilled.to_value(req.run))], [], [], []) }
     match move distilled.execute(op, to, call, { f => schedules_answer_match(f) }, { res, mode => distilled.json_body<SchedulesAnswerResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -6942,6 +7050,7 @@ pub fn schedules_approval(req: SchedulesApprovalRequest) -> SchedulesApprovalRes
     target.push("/approval")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Executor.SchedulesApproval", method: "Executor/SchedulesApproval", system: "executor-api", attributes: [("url.template", .Str("/api/organizations/{organization}/scheduled-runs/{run}/approval")), ("executor.organization", .Str(req.organization.clone())), ("executor.run", .Str(req.run.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("organization", distilled.to_value(req.organization)), ("run", distilled.to_value(req.run))], [], [], []) }
     match move distilled.execute(op, to, call, { f => schedules_approval_match(f) }, { res, mode => distilled.json_body<SchedulesApprovalResponseBody>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -7025,6 +7134,7 @@ pub fn schedules_configure(req: SchedulesConfigureRequest) -> SchedulesConfigure
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Executor.SchedulesConfigure", method: "Executor/SchedulesConfigure", system: "executor-api", attributes: [("url.template", .Str("/api/organizations/{organization}/apps/{app}/schedules/{name}")), ("executor.organization", .Str(req.organization.clone())), ("executor.app", .Str(req.app.clone())), ("executor.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("organization", distilled.to_value(req.organization)), ("app", distilled.to_value(req.app)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => schedules_configure_match(f) }, { res, mode => distilled.json_body<SchedulesConfigureResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -7099,6 +7209,7 @@ pub fn schedules_definitions(req: SchedulesDefinitionsRequest) -> Vec<SchedulesD
     target.push("/schedules/definitions")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Executor.SchedulesDefinitions", method: "Executor/SchedulesDefinitions", system: "executor-api", attributes: [("url.template", .Str("/api/organizations/{organization}/apps/{app}/schedules/definitions")), ("executor.organization", .Str(req.organization.clone())), ("executor.app", .Str(req.app.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("organization", distilled.to_value(req.organization)), ("app", distilled.to_value(req.app))], [], [], []) }
     match move distilled.execute(op, to, call, { f => schedules_definitions_match(f) }, { res, mode => distilled.json_body<Vec<SchedulesDefinitionsResponseBodyItem>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -7175,6 +7286,7 @@ pub fn schedules_run_now(req: SchedulesRunNowRequest) -> SchedulesRunNowResponse
     target.push("/run")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Executor.SchedulesRunNow", method: "Executor/SchedulesRunNow", system: "executor-api", attributes: [("url.template", .Str("/api/organizations/{organization}/apps/{app}/schedules/{name}/run")), ("executor.organization", .Str(req.organization.clone())), ("executor.app", .Str(req.app.clone())), ("executor.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("organization", distilled.to_value(req.organization)), ("app", distilled.to_value(req.app)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => schedules_run_now_match(f) }, { res, mode => distilled.json_body<SchedulesRunNowResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -7253,6 +7365,7 @@ pub fn schedules_runs(req: SchedulesRunsRequest) -> Vec<SchedulesRunsResponseBod
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Executor.SchedulesRuns", method: "Executor/SchedulesRuns", system: "executor-api", attributes: [("url.template", .Str("/api/organizations/{organization}/scheduled-runs")), ("executor.organization", .Str(req.organization.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("organization", distilled.to_value(req.organization)), ("app", distilled.told(req.app)), ("pending", distilled.told(req.pending))], [], [], []) }
     match move distilled.execute(op, to, call, { f => schedules_runs_match(f) }, { res, mode => distilled.json_body<Vec<SchedulesRunsResponseBodyItem>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -7313,6 +7426,7 @@ pub fn search_catalog(req: SearchCatalogRequest) -> Vec<SearchCatalogResponseBod
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Executor.SearchCatalog", method: "Executor/SearchCatalog", system: "executor-api", attributes: [("url.template", .Str("/api/organizations/{organization}/catalog")), ("executor.organization", .Str(req.organization.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("organization", distilled.to_value(req.organization)), ("search", distilled.told(req.search)), ("limit", distilled.told(req.limit))], [], [], []) }
     match move distilled.execute(op, to, call, { f => search_catalog_match(f) }, { res, mode => distilled.json_body<Vec<SearchCatalogResponseBodyItem>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -7362,6 +7476,7 @@ pub fn search_framework(req: SearchFrameworkRequest) -> SearchFrameworkResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Executor.SearchFramework", method: "Executor/SearchFramework", system: "executor-api", attributes: [("url.template", .Str("/api/organizations/{organization}/framework/search")), ("executor.organization", .Str(req.organization.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("organization", distilled.to_value(req.organization)), ("text", distilled.told(req.text)), ("offset", distilled.told(req.offset)), ("version", distilled.told(req.version)), ("digest", distilled.told(req.digest))], [], [], []) }
     match move distilled.execute(op, to, call, { f => search_framework_match(f) }, { res, mode => distilled.json_body<SearchFrameworkResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -7429,6 +7544,7 @@ pub fn skills_bundle(req: SkillsBundleRequest) -> SkillsBundleResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Executor.SkillsBundle", method: "Executor/SkillsBundle", system: "executor-api", attributes: [("url.template", .Str("/api/organizations/{organization}/apps/{app}/skill-bundle")), ("executor.organization", .Str(req.organization.clone())), ("executor.app", .Str(req.app.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("organization", distilled.to_value(req.organization)), ("app", distilled.to_value(req.app)), ("version", distilled.told(req.version)), ("deployment", distilled.told(req.deployment)), ("revision", distilled.told(req.revision))], [], [], []) }
     match move distilled.execute(op, to, call, { f => skills_bundle_match(f) }, { res, mode => distilled.json_body<SkillsBundleResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -7508,6 +7624,7 @@ pub fn start_workflow(req: StartWorkflowRequest) -> StartWorkflowResponseBody
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Executor.StartWorkflow", method: "Executor/StartWorkflow", system: "executor-api", attributes: [("url.template", .Str("/api/organizations/{organization}/apps/{app}/workflow-runs")), ("executor.organization", .Str(req.organization.clone())), ("executor.app", .Str(req.app.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("organization", distilled.to_value(req.organization)), ("app", distilled.to_value(req.app))], [], [], []) }
     match move distilled.execute(op, to, call, { f => start_workflow_match(f) }, { res, mode => distilled.json_body<StartWorkflowResponseBody>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -7576,6 +7693,7 @@ pub fn submit_account(req: SubmitAccountRequest) -> SubmitAccountResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Executor.SubmitAccount", method: "Executor/SubmitAccount", system: "executor-api", attributes: [("url.template", .Str("/api/organizations/{organization}/connections/{connection}/submit")), ("executor.organization", .Str(req.organization.clone())), ("executor.connection", .Str(req.connection.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("organization", distilled.to_value(req.organization)), ("connection", distilled.to_value(req.connection))], [], [], []) }
     match move distilled.execute(op, to, call, { f => submit_account_match(f) }, { res, mode => distilled.json_body<SubmitAccountResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -7631,6 +7749,7 @@ pub fn submit_feedback(req: SubmitFeedbackRequest) -> SubmitFeedbackResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Executor.SubmitFeedback", method: "Executor/SubmitFeedback", system: "executor-api", attributes: [("url.template", .Str("/api/organizations/{organization}/feedback")), ("executor.organization", .Str(req.organization.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("organization", distilled.to_value(req.organization))], [], [], []) }
     match move distilled.execute(op, to, call, { f => submit_feedback_match(f) }, { res, mode => distilled.json_body<SubmitFeedbackResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -7697,6 +7816,7 @@ pub fn subscribe_app_data(req: SubscribeAppDataRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Executor.SubscribeAppData", method: "Executor/SubscribeAppData", system: "executor-api", attributes: [("url.template", .Str("/api/organizations/{organization}/apps/{app}/data/subscribe")), ("executor.organization", .Str(req.organization.clone())), ("executor.app", .Str(req.app.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("organization", distilled.to_value(req.organization)), ("app", distilled.to_value(req.app))], [], [], []) }
     match move distilled.execute(op, to, call, { f => subscribe_app_data_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -7766,6 +7886,7 @@ pub fn terminate_workflow(req: TerminateWorkflowRequest) -> TerminateWorkflowRes
     target.push("/terminate")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Executor.TerminateWorkflow", method: "Executor/TerminateWorkflow", system: "executor-api", attributes: [("url.template", .Str("/api/organizations/{organization}/apps/{app}/workflow-runs/{run}/terminate")), ("executor.organization", .Str(req.organization.clone())), ("executor.app", .Str(req.app.clone())), ("executor.run", .Str(req.run.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("organization", distilled.to_value(req.organization)), ("app", distilled.to_value(req.app)), ("run", distilled.to_value(req.run))], [], [], []) }
     match move distilled.execute(op, to, call, { f => terminate_workflow_match(f) }, { res, mode => distilled.json_body<TerminateWorkflowResponseBody>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -7816,6 +7937,7 @@ pub fn tool_calls_filters(req: ToolCallsFiltersRequest) -> ToolCallsFiltersRespo
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Executor.ToolCallsFilters", method: "Executor/ToolCallsFilters", system: "executor-api", attributes: [("url.template", .Str("/api/organizations/{organization}/tool-calls/filters")), ("executor.organization", .Str(req.organization.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("organization", distilled.to_value(req.organization)), ("range", distilled.told(req.range))], [], [], []) }
     match move distilled.execute(op, to, call, { f => tool_calls_filters_match(f) }, { res, mode => distilled.json_body<ToolCallsFiltersResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -7885,6 +8007,7 @@ pub fn tools_answer(req: ToolsAnswerRequest) -> ToolsAnswerResponseBody
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Executor.ToolsAnswer", method: "Executor/ToolsAnswer", system: "executor-api", attributes: [("url.template", .Str("/api/organizations/{organization}/apps/{app}/tools/approvals/{requestId}")), ("executor.organization", .Str(req.organization.clone())), ("executor.app", .Str(req.app.clone())), ("executor.request_id", .Str(req.request_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("organization", distilled.to_value(req.organization)), ("app", distilled.to_value(req.app)), ("requestId", distilled.to_value(req.request_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => tools_answer_match(f) }, { res, mode => distilled.json_body<ToolsAnswerResponseBody>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -7962,6 +8085,7 @@ pub fn tools_approval(req: ToolsApprovalRequest) -> ToolsApprovalResponseBody
     distilled.push_label(mut target, "requestId", req.request_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Executor.ToolsApproval", method: "Executor/ToolsApproval", system: "executor-api", attributes: [("url.template", .Str("/api/organizations/{organization}/apps/{app}/tools/approvals/{requestId}")), ("executor.organization", .Str(req.organization.clone())), ("executor.app", .Str(req.app.clone())), ("executor.request_id", .Str(req.request_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("organization", distilled.to_value(req.organization)), ("app", distilled.to_value(req.app)), ("requestId", distilled.to_value(req.request_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => tools_approval_match(f) }, { res, mode => distilled.json_body<ToolsApprovalResponseBody>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -8054,6 +8178,7 @@ pub fn tools_call(req: ToolsCallRequest) -> std.json.Value
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Executor.ToolsCall", method: "Executor/ToolsCall", system: "executor-api", attributes: [("url.template", .Str("/api/organizations/{organization}/apps/{app}/tools/call")), ("executor.organization", .Str(req.organization.clone())), ("executor.app", .Str(req.app.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("organization", distilled.to_value(req.organization)), ("app", distilled.to_value(req.app))], [], [], []) }
     match move distilled.execute(op, to, call, { f => tools_call_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -8138,6 +8263,7 @@ pub fn tools_index(req: ToolsIndexRequest) -> ToolsIndexResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Executor.ToolsIndex", method: "Executor/ToolsIndex", system: "executor-api", attributes: [("url.template", .Str("/api/organizations/{organization}/apps/{app}/tools/index")), ("executor.organization", .Str(req.organization.clone())), ("executor.app", .Str(req.app.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("organization", distilled.to_value(req.organization)), ("app", distilled.to_value(req.app)), ("version", distilled.told(req.version)), ("deployment", distilled.told(req.deployment))], [], [], []) }
     match move distilled.execute(op, to, call, { f => tools_index_match(f) }, { res, mode => distilled.json_body<ToolsIndexResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -8198,6 +8324,7 @@ pub fn unlink_app_account(req: UnlinkAppAccountRequest) -> UnlinkAppAccountRespo
     distilled.push_label(mut target, "account", req.account)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Executor.UnlinkAppAccount", method: "Executor/UnlinkAppAccount", system: "executor-api", attributes: [("url.template", .Str("/api/organizations/{organization}/apps/{app}/accounts/app/{requirement}/{account}")), ("executor.organization", .Str(req.organization.clone())), ("executor.app", .Str(req.app.clone())), ("executor.requirement", .Str(req.requirement.clone())), ("executor.account", .Str(req.account.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("organization", distilled.to_value(req.organization)), ("app", distilled.to_value(req.app)), ("requirement", distilled.to_value(req.requirement)), ("account", distilled.to_value(req.account))], [], [], []) }
     match move distilled.execute(op, to, call, { f => unlink_app_account_match(f) }, { res, mode => distilled.json_body<UnlinkAppAccountResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -8246,6 +8373,7 @@ pub fn unlink_user_account(req: UnlinkUserAccountRequest) -> UnlinkUserAccountRe
     distilled.push_label(mut target, "account", req.account)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Executor.UnlinkUserAccount", method: "Executor/UnlinkUserAccount", system: "executor-api", attributes: [("url.template", .Str("/api/organizations/{organization}/apps/{app}/accounts/user/{requirement}/{account}")), ("executor.organization", .Str(req.organization.clone())), ("executor.app", .Str(req.app.clone())), ("executor.requirement", .Str(req.requirement.clone())), ("executor.account", .Str(req.account.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("organization", distilled.to_value(req.organization)), ("app", distilled.to_value(req.app)), ("requirement", distilled.to_value(req.requirement)), ("account", distilled.to_value(req.account))], [], [], []) }
     match move distilled.execute(op, to, call, { f => unlink_user_account_match(f) }, { res, mode => distilled.json_body<UnlinkUserAccountResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -8317,6 +8445,7 @@ pub fn unpublish_app(req: UnpublishAppRequest) -> UnpublishAppResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Executor.UnpublishApp", method: "Executor/UnpublishApp", system: "executor-api", attributes: [("url.template", .Str("/api/organizations/{organization}/app-publications/unpublish")), ("executor.organization", .Str(req.organization.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("organization", distilled.to_value(req.organization))], [], [], []) }
     match move distilled.execute(op, to, call, { f => unpublish_app_match(f) }, { res, mode => distilled.json_body<UnpublishAppResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -8378,6 +8507,7 @@ pub fn update_account(req: UpdateAccountRequest) -> UpdateAccountResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Executor.UpdateAccount", method: "Executor/UpdateAccount", system: "executor-api", attributes: [("url.template", .Str("/api/organizations/{organization}/accounts/{account}")), ("executor.organization", .Str(req.organization.clone())), ("executor.account", .Str(req.account.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("organization", distilled.to_value(req.organization)), ("account", distilled.to_value(req.account))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_account_match(f) }, { res, mode => distilled.json_body<UpdateAccountResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -8424,6 +8554,7 @@ pub fn update_group(req: UpdateGroupRequest) -> UpdateGroupResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Executor.UpdateGroup", method: "Executor/UpdateGroup", system: "executor-api", attributes: [("url.template", .Str("/api/organizations/{organization}/groups/{group}")), ("executor.organization", .Str(req.organization.clone())), ("executor.group", .Str(req.group.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("organization", distilled.to_value(req.organization)), ("group", distilled.to_value(req.group))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_group_match(f) }, { res, mode => distilled.json_body<UpdateGroupResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -8477,6 +8608,7 @@ pub fn update_mcp_connection(req: UpdateMcpConnectionRequest) -> UpdateMcpConnec
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Executor.UpdateMcpConnection", method: "Executor/UpdateMcpConnection", system: "executor-api", attributes: [("url.template", .Str("/api/organizations/{organization}/mcp-connections/{connection}")), ("executor.organization", .Str(req.organization.clone())), ("executor.connection", .Str(req.connection.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("organization", distilled.to_value(req.organization)), ("connection", distilled.to_value(req.connection))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_mcp_connection_match(f) }, { res, mode => distilled.json_body<UpdateMcpConnectionResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -8539,6 +8671,7 @@ pub fn update_oauth_client(req: UpdateOauthClientRequest) -> UpdateOauthClientRe
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Executor.UpdateOauthClient", method: "Executor/UpdateOauthClient", system: "executor-api", attributes: [("url.template", .Str("/api/organizations/{organization}/oauth-clients/{client}")), ("executor.organization", .Str(req.organization.clone())), ("executor.client", .Str(req.client.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("organization", distilled.to_value(req.organization)), ("client", distilled.to_value(req.client))], ["clientSecret"], [], []) }
     match move distilled.execute(op, to, call, { f => update_oauth_client_match(f) }, { res, mode => distilled.json_body<UpdateOauthClientResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -8615,6 +8748,7 @@ pub fn update_schedule(req: UpdateScheduleRequest) -> UpdateScheduleResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Executor.UpdateSchedule", method: "Executor/UpdateSchedule", system: "executor-api", attributes: [("url.template", .Str("/api/organizations/{organization}/apps/{app}/schedules/{name}/copies/{copy}")), ("executor.organization", .Str(req.organization.clone())), ("executor.app", .Str(req.app.clone())), ("executor.name", .Str(req.name.clone())), ("executor.copy", .Str(req.r#copy.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("organization", distilled.to_value(req.organization)), ("app", distilled.to_value(req.app)), ("name", distilled.to_value(req.name)), ("copy", distilled.to_value(req.r#copy))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_schedule_match(f) }, { res, mode => distilled.json_body<UpdateScheduleResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -8670,6 +8804,7 @@ pub fn upload_organization_icon(req: UploadOrganizationIconRequest) -> UploadOrg
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Executor.UploadOrganizationIcon", method: "Executor/UploadOrganizationIcon", system: "executor-api", attributes: [("url.template", .Str("/api/organizations/{organization}/icon")), ("executor.organization", .Str(req.organization.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("organization", distilled.to_value(req.organization))], [], [], []) }
     match move distilled.execute(op, to, call, { f => upload_organization_icon_match(f) }, { res, mode => distilled.json_body<UploadOrganizationIconResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -8737,6 +8872,7 @@ pub fn webhooks_configure_source(req: WebhooksConfigureSourceRequest) -> Webhook
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Executor.WebhooksConfigureSource", method: "Executor/WebhooksConfigureSource", system: "executor-api", attributes: [("url.template", .Str("/api/organizations/{organization}/apps/{app}/webhook-sources/{account}/config")), ("executor.organization", .Str(req.organization.clone())), ("executor.app", .Str(req.app.clone())), ("executor.account", .Str(req.account.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("organization", distilled.to_value(req.organization)), ("app", distilled.to_value(req.app)), ("account", distilled.to_value(req.account))], [], [], []) }
     match move distilled.execute(op, to, call, { f => webhooks_configure_source_match(f) }, { res, mode => distilled.json_body<WebhooksConfigureSourceResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -8811,6 +8947,7 @@ pub fn webhooks_confirm_removal(req: WebhooksConfirmRemovalRequest) -> WebhooksC
     target.push("/confirm-removal")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Executor.WebhooksConfirmRemoval", method: "Executor/WebhooksConfirmRemoval", system: "executor-api", attributes: [("url.template", .Str("/api/organizations/{organization}/apps/{app}/webhooks/{subscription}/confirm-removal")), ("executor.organization", .Str(req.organization.clone())), ("executor.app", .Str(req.app.clone())), ("executor.subscription", .Str(req.subscription.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("organization", distilled.to_value(req.organization)), ("app", distilled.to_value(req.app)), ("subscription", distilled.to_value(req.subscription))], [], [], []) }
     match move distilled.execute(op, to, call, { f => webhooks_confirm_removal_match(f) }, { res, mode => distilled.json_body<WebhooksConfirmRemovalResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -8883,6 +9020,7 @@ pub fn webhooks_definitions(req: WebhooksDefinitionsRequest) -> Vec<WebhooksDefi
     target.push("/webhook-definitions")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Executor.WebhooksDefinitions", method: "Executor/WebhooksDefinitions", system: "executor-api", attributes: [("url.template", .Str("/api/organizations/{organization}/apps/{app}/webhook-definitions")), ("executor.organization", .Str(req.organization.clone())), ("executor.app", .Str(req.app.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("organization", distilled.to_value(req.organization)), ("app", distilled.to_value(req.app))], [], [], []) }
     match move distilled.execute(op, to, call, { f => webhooks_definitions_match(f) }, { res, mode => distilled.json_body<Vec<WebhooksDefinitionsResponseBodyItem>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -8957,6 +9095,7 @@ pub fn webhook_setup_confirm_removal(req: WebhookSetupConfirmRemovalRequest) -> 
     target.push("/confirm-removal")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Executor.WebhookSetupConfirmRemoval", method: "Executor/WebhookSetupConfirmRemoval", system: "executor-api", attributes: [("url.template", .Str("/api/organizations/{organization}/webhook-setup/{app}/{subscription}/confirm-removal")), ("executor.organization", .Str(req.organization.clone())), ("executor.app", .Str(req.app.clone())), ("executor.subscription", .Str(req.subscription.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("organization", distilled.to_value(req.organization)), ("app", distilled.to_value(req.app)), ("subscription", distilled.to_value(req.subscription))], [], [], []) }
     match move distilled.execute(op, to, call, { f => webhook_setup_confirm_removal_match(f) }, { res, mode => distilled.json_body<WebhookSetupConfirmRemovalResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -9031,6 +9170,7 @@ pub fn webhooks_reconcile(req: WebhooksReconcileRequest) -> WebhooksReconcileRes
     target.push("/reconcile")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Executor.WebhooksReconcile", method: "Executor/WebhooksReconcile", system: "executor-api", attributes: [("url.template", .Str("/api/organizations/{organization}/apps/{app}/webhooks/{subscription}/reconcile")), ("executor.organization", .Str(req.organization.clone())), ("executor.app", .Str(req.app.clone())), ("executor.subscription", .Str(req.subscription.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("organization", distilled.to_value(req.organization)), ("app", distilled.to_value(req.app)), ("subscription", distilled.to_value(req.subscription))], [], [], []) }
     match move distilled.execute(op, to, call, { f => webhooks_reconcile_match(f) }, { res, mode => distilled.json_body<WebhooksReconcileResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -9105,6 +9245,7 @@ pub fn webhooks_setup_link(req: WebhooksSetupLinkRequest) -> WebhooksSetupLinkRe
     target.push("/setup-link")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Executor.WebhooksSetupLink", method: "Executor/WebhooksSetupLink", system: "executor-api", attributes: [("url.template", .Str("/api/organizations/{organization}/apps/{app}/webhooks/{subscription}/setup-link")), ("executor.organization", .Str(req.organization.clone())), ("executor.app", .Str(req.app.clone())), ("executor.subscription", .Str(req.subscription.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("organization", distilled.to_value(req.organization)), ("app", distilled.to_value(req.app)), ("subscription", distilled.to_value(req.subscription))], [], [], []) }
     match move distilled.execute(op, to, call, { f => webhooks_setup_link_match(f) }, { res, mode => distilled.json_body<WebhooksSetupLinkResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -9177,6 +9318,7 @@ pub fn webhooks_sources(req: WebhooksSourcesRequest) -> Vec<WebhooksSourcesRespo
     target.push("/webhook-sources")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Executor.WebhooksSources", method: "Executor/WebhooksSources", system: "executor-api", attributes: [("url.template", .Str("/api/organizations/{organization}/apps/{app}/webhook-sources")), ("executor.organization", .Str(req.organization.clone())), ("executor.app", .Str(req.app.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("organization", distilled.to_value(req.organization)), ("app", distilled.to_value(req.app))], [], [], []) }
     match move distilled.execute(op, to, call, { f => webhooks_sources_match(f) }, { res, mode => distilled.json_body<Vec<WebhooksSourcesResponseBodyItem>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -9254,6 +9396,7 @@ pub fn workflows_definitions(req: WorkflowsDefinitionsRequest) -> Vec<WorkflowsD
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Executor.WorkflowsDefinitions", method: "Executor/WorkflowsDefinitions", system: "executor-api", attributes: [("url.template", .Str("/api/organizations/{organization}/apps/{app}/workflows")), ("executor.organization", .Str(req.organization.clone())), ("executor.app", .Str(req.app.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("organization", distilled.to_value(req.organization)), ("app", distilled.to_value(req.app)), ("version", distilled.told(req.version)), ("deployment", distilled.told(req.deployment))], [], [], []) }
     match move distilled.execute(op, to, call, { f => workflows_definitions_match(f) }, { res, mode => distilled.json_body<Vec<WorkflowsDefinitionsResponseBodyItem>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

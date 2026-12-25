@@ -59,6 +59,7 @@ pub fn create_pipe_node_sink(req: CreatePipeNodeSinkRequest) -> Map<str, std.jso
     }
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Tinybird.CreatePipeNodeSink", method: "SinkPipes/CreatePipeNodeSink", system: "tinybird-api", attributes: [("url.template", .Str("/v0/pipes/{pipe_id}/nodes/{node_id}/sink")), ("tinybird.pipe_id", .Str(req.pipe_id.clone())), ("tinybird.node_id", .Str(req.node_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("pipe_id", distilled.to_value(req.pipe_id)), ("node_id", distilled.to_value(req.node_id)), ("connection", distilled.told(req.connection)), ("path", distilled.told(req.path)), ("file_template", distilled.told(req.file_template)), ("format", distilled.told(req.format)), ("compression", distilled.told(req.compression)), ("schedule_cron", distilled.told(req.schedule_cron)), ("service", distilled.told(req.r#service)), ("topic", distilled.told(req.topic)), ("ignore_sql_errors", distilled.told(req.ignore_sql_errors)), ("dry_run", distilled.told(req.dry_run)), ("write_strategy", distilled.told(req.write_strategy))], [], [], []) }
     match move distilled.execute(op, to, call, { f => tinybird.api_match(f) }, { res, mode => distilled.json_body<Map<str, std.json.Value>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail tinybird.api_error(found.id, failure)
@@ -79,6 +80,7 @@ pub fn delete_pipe_node_sink(req: DeletePipeNodeSinkRequest) -> Map<str, std.jso
     target.push("/sink")
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Tinybird.DeletePipeNodeSink", method: "SinkPipes/DeletePipeNodeSink", system: "tinybird-api", attributes: [("url.template", .Str("/v0/pipes/{pipe_id}/nodes/{node_id}/sink")), ("tinybird.pipe_id", .Str(req.pipe_id.clone())), ("tinybird.node_id", .Str(req.node_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("pipe_id", distilled.to_value(req.pipe_id)), ("node_id", distilled.to_value(req.node_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => tinybird.api_match(f) }, { res, mode => distilled.json_body<Map<str, std.json.Value>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail tinybird.api_error(found.id, failure)
@@ -96,6 +98,7 @@ pub fn get_s3_settings(req: GetS3SettingsRequest) -> Map<str, std.json.Value>
     let target: str = "/v0/integrations/s3/settings"
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Tinybird.GetS3Settings", method: "SinkPipes/GetS3Settings", system: "tinybird-api", attributes: [("url.template", .Str("/v0/integrations/s3/settings"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => tinybird.api_match(f) }, { res, mode => distilled.json_body<Map<str, std.json.Value>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail tinybird.api_error(found.id, failure)
@@ -113,6 +116,7 @@ pub fn get_s3_trust_policy(req: GetS3TrustPolicyRequest) -> Map<str, std.json.Va
     let target: str = "/v0/integrations/s3/policies/trust-policy"
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Tinybird.GetS3TrustPolicy", method: "SinkPipes/GetS3TrustPolicy", system: "tinybird-api", attributes: [("url.template", .Str("/v0/integrations/s3/policies/trust-policy"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => tinybird.api_match(f) }, { res, mode => distilled.json_body<Map<str, std.json.Value>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail tinybird.api_error(found.id, failure)
@@ -133,6 +137,7 @@ pub fn get_s3_write_access_policy(req: GetS3WriteAccessPolicyRequest) -> Map<str
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Tinybird.GetS3WriteAccessPolicy", method: "SinkPipes/GetS3WriteAccessPolicy", system: "tinybird-api", attributes: [("url.template", .Str("/v0/integrations/s3/policies/write-access-policy"))] })
+    if distilled.Telemetry.verbose() { op.tell([("bucket", distilled.told(req.bucket))], [], [], []) }
     match move distilled.execute(op, to, call, { f => tinybird.api_match(f) }, { res, mode => distilled.json_body<Map<str, std.json.Value>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail tinybird.api_error(found.id, failure)
@@ -162,6 +167,7 @@ pub fn trigger_pipe_sink(req: TriggerPipeSinkRequest) -> Map<str, std.json.Value
     }
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Tinybird.TriggerPipeSink", method: "SinkPipes/TriggerPipeSink", system: "tinybird-api", attributes: [("url.template", .Str("/v0/pipes/{pipe_id}/sink")), ("tinybird.pipe_id", .Str(req.pipe_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("pipe_id", distilled.to_value(req.pipe_id)), ("file_template", distilled.told(req.file_template)), ("format", distilled.told(req.format)), ("compression", distilled.told(req.compression)), ("write_strategy", distilled.told(req.write_strategy))], [], [], []) }
     match move distilled.execute(op, to, call, { f => tinybird.api_match(f) }, { res, mode => distilled.json_body<Map<str, std.json.Value>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail tinybird.api_error(found.id, failure)

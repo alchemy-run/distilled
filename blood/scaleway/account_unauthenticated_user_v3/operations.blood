@@ -27,6 +27,7 @@ pub fn create_account(req: CreateAccountRequest) -> Account
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Scaleway.CreateAccount", method: "AccountUnauthenticatedUserV3/CreateAccount", system: "scaleway-api", attributes: [("url.template", .Str("/account/v3/accounts"))] })
+    if distilled.Telemetry.verbose() { op.tell([], ["access_token"], ["token"], []) }
     match move distilled.execute(op, to, call, { f => scaleway.api_match(f) }, { res, mode => distilled.json_body<Account>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail scaleway.api_error(found.id, failure)
@@ -50,6 +51,7 @@ pub fn create_login_session(req: CreateLoginSessionRequest) -> LoginSession
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Scaleway.CreateLoginSession", method: "AccountUnauthenticatedUserV3/CreateLoginSession", system: "scaleway-api", attributes: [("url.template", .Str("/account/v3/login-session"))] })
+    if distilled.Telemetry.verbose() { op.tell([], ["password", "token"], [], []) }
     match move distilled.execute(op, to, call, { f => scaleway.api_match(f) }, { res, mode => distilled.json_body<LoginSession>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail scaleway.api_error(found.id, failure)
@@ -73,6 +75,7 @@ pub fn finish_web_authn_authentication(req: FinishWebAuthnAuthenticationRequest)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Scaleway.FinishWebAuthnAuthentication", method: "AccountUnauthenticatedUserV3/FinishWebAuthnAuthentication", system: "scaleway-api", attributes: [("url.template", .Str("/account/v3/finish-webauthn-authentication"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], ["renew_token", "token"], []) }
     match move distilled.execute(op, to, call, { f => scaleway.api_match(f) }, { res, mode => distilled.json_body<LogInOrganizationsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail scaleway.api_error(found.id, failure)
@@ -95,6 +98,7 @@ pub fn initiate_oidc_signup(req: InitiateOIDCSignupRequest) -> InitiateOIDCSignu
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Scaleway.InitiateOIDCSignup", method: "AccountUnauthenticatedUserV3/InitiateOIDCSignup", system: "scaleway-api", attributes: [("url.template", .Str("/account/v3/initiate-oidc-signup"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], ["security_token"], []) }
     match move distilled.execute(op, to, call, { f => scaleway.api_match(f) }, { res, mode => distilled.json_body<InitiateOIDCSignupResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail scaleway.api_error(found.id, failure)
@@ -118,6 +122,7 @@ pub fn log_in(req: LogInRequest) -> LogInResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Scaleway.LogIn", method: "AccountUnauthenticatedUserV3/LogIn", system: "scaleway-api", attributes: [("url.template", .Str("/account/v3/login"))] })
+    if distilled.Telemetry.verbose() { op.tell([], ["otp"], ["renew_token", "token"], []) }
     match move distilled.execute(op, to, call, { f => scaleway.api_match(f) }, { res, mode => distilled.json_body<LogInResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail scaleway.api_error(found.id, failure)
@@ -138,6 +143,7 @@ pub fn login_initiate_authentication_code(req: LoginInitiateAuthenticationCodeRe
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Scaleway.LoginInitiateAuthenticationCode", method: "AccountUnauthenticatedUserV3/LoginInitiateAuthenticationCode", system: "scaleway-api", attributes: [("url.template", .Str("/account/v3/initiate-authentication-code-login"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => scaleway.api_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail scaleway.api_error(found.id, failure)
@@ -160,6 +166,7 @@ pub fn login_initiate_oidc(req: LoginInitiateOIDCRequest) -> InitiateOIDCLoginRe
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Scaleway.LoginInitiateOIDC", method: "AccountUnauthenticatedUserV3/LoginInitiateOIDC", system: "scaleway-api", attributes: [("url.template", .Str("/account/v3/initiate-oidc-login"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], ["security_token"], []) }
     match move distilled.execute(op, to, call, { f => scaleway.api_match(f) }, { res, mode => distilled.json_body<InitiateOIDCLoginResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail scaleway.api_error(found.id, failure)
@@ -181,6 +188,7 @@ pub fn login_initiate_passwordless(req: LoginInitiatePasswordlessRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Scaleway.LoginInitiatePasswordless", method: "AccountUnauthenticatedUserV3/LoginInitiatePasswordless", system: "scaleway-api", attributes: [("url.template", .Str("/account/v3/initiate-passwordless-login"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => scaleway.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail scaleway.api_error(found.id, failure)
@@ -203,6 +211,7 @@ pub fn log_in_organizations(req: LogInOrganizationsRequest) -> LogInOrganization
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Scaleway.LogInOrganizations", method: "AccountUnauthenticatedUserV3/LogInOrganizations", system: "scaleway-api", attributes: [("url.template", .Str("/account/v3/login-organizations"))] })
+    if distilled.Telemetry.verbose() { op.tell([], ["otp"], ["renew_token", "token"], []) }
     match move distilled.execute(op, to, call, { f => scaleway.api_match(f) }, { res, mode => distilled.json_body<LogInOrganizationsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail scaleway.api_error(found.id, failure)
@@ -219,6 +228,7 @@ pub fn notify_account(req: NotifyAccountRequest) -> ()
     target.push("/notify")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Scaleway.NotifyAccount", method: "AccountUnauthenticatedUserV3/NotifyAccount", system: "scaleway-api", attributes: [("url.template", .Str("/account/v3/accounts/{email}/notify")), ("scaleway.email", .Str(req.email.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("email", distilled.to_value(req.email))], [], [], []) }
     match move distilled.execute(op, to, call, { f => scaleway.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail scaleway.api_error(found.id, failure)
@@ -241,6 +251,7 @@ pub fn reject_email_update(req: RejectEmailUpdateRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Scaleway.RejectEmailUpdate", method: "AccountUnauthenticatedUserV3/RejectEmailUpdate", system: "scaleway-api", attributes: [("url.template", .Str("/account/v3/users/{account_root_user_id}/reject-email-update")), ("scaleway.account_root_user_id", .Str(req.account_root_user_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_root_user_id", distilled.to_value(req.account_root_user_id))], ["token"], [], []) }
     match move distilled.execute(op, to, call, { f => scaleway.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail scaleway.api_error(found.id, failure)
@@ -262,6 +273,7 @@ pub fn resend_authentication_code(req: ResendAuthenticationCodeRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Scaleway.ResendAuthenticationCode", method: "AccountUnauthenticatedUserV3/ResendAuthenticationCode", system: "scaleway-api", attributes: [("url.template", .Str("/account/v3/resend-authentication-code"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => scaleway.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail scaleway.api_error(found.id, failure)
@@ -283,6 +295,7 @@ pub fn reset_password(req: ResetPasswordRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Scaleway.ResetPassword", method: "AccountUnauthenticatedUserV3/ResetPassword", system: "scaleway-api", attributes: [("url.template", .Str("/account/v3/reset-password"))] })
+    if distilled.Telemetry.verbose() { op.tell([], ["password", "token"], [], []) }
     match move distilled.execute(op, to, call, { f => scaleway.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail scaleway.api_error(found.id, failure)
@@ -304,6 +317,7 @@ pub fn send_reset_password_email(req: SendResetPasswordEmailRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Scaleway.SendResetPasswordEmail", method: "AccountUnauthenticatedUserV3/SendResetPasswordEmail", system: "scaleway-api", attributes: [("url.template", .Str("/account/v3/send-reset-password-email"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => scaleway.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail scaleway.api_error(found.id, failure)
@@ -325,6 +339,7 @@ pub fn start_web_authn_authentication(req: StartWebAuthnAuthenticationRequest) -
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Scaleway.StartWebAuthnAuthentication", method: "AccountUnauthenticatedUserV3/StartWebAuthnAuthentication", system: "scaleway-api", attributes: [("url.template", .Str("/account/v3/start-webauthn-authentication"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => scaleway.api_match(f) }, { res, mode => distilled.json_body<StartWebAuthnAuthenticationResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail scaleway.api_error(found.id, failure)
@@ -351,6 +366,7 @@ pub fn validate_account(req: ValidateAccountRequest) -> ValidateAccountResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Scaleway.ValidateAccount", method: "AccountUnauthenticatedUserV3/ValidateAccount", system: "scaleway-api", attributes: [("url.template", .Str("/account/v3/validate-account"))] })
+    if distilled.Telemetry.verbose() { op.tell([], ["token"], ["renew_token", "token"], []) }
     match move distilled.execute(op, to, call, { f => scaleway.api_match(f) }, { res, mode => distilled.json_body<ValidateAccountResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail scaleway.api_error(found.id, failure)
@@ -372,6 +388,7 @@ pub fn validate_authentication_code_sign_up(req: ValidateAuthenticationCodeSignU
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Scaleway.ValidateAuthenticationCodeSignUp", method: "AccountUnauthenticatedUserV3/ValidateAuthenticationCodeSignUp", system: "scaleway-api", attributes: [("url.template", .Str("/account/v3/validate-authentication-code-sign-up"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], ["secret"], []) }
     match move distilled.execute(op, to, call, { f => scaleway.api_match(f) }, { res, mode => distilled.json_body<ValidateAuthenticationCodeSignUpResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail scaleway.api_error(found.id, failure)
@@ -394,6 +411,7 @@ pub fn validate_email_update(req: ValidateEmailUpdateRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Scaleway.ValidateEmailUpdate", method: "AccountUnauthenticatedUserV3/ValidateEmailUpdate", system: "scaleway-api", attributes: [("url.template", .Str("/account/v3/users/{account_root_user_id}/validate-email-update")), ("scaleway.account_root_user_id", .Str(req.account_root_user_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_root_user_id", distilled.to_value(req.account_root_user_id))], ["token"], [], []) }
     match move distilled.execute(op, to, call, { f => scaleway.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail scaleway.api_error(found.id, failure)
@@ -416,6 +434,7 @@ pub fn validate_oidc_signup(req: ValidateOIDCSignupRequest) -> ValidateOIDCSignu
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Scaleway.ValidateOIDCSignup", method: "AccountUnauthenticatedUserV3/ValidateOIDCSignup", system: "scaleway-api", attributes: [("url.template", .Str("/account/v3/validate-oidc-signup"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], ["access_token"], []) }
     match move distilled.execute(op, to, call, { f => scaleway.api_match(f) }, { res, mode => distilled.json_body<ValidateOIDCSignupResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail scaleway.api_error(found.id, failure)

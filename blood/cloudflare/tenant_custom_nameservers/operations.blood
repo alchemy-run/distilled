@@ -24,6 +24,7 @@ pub fn create_tenant_custom_nameserver(req: CreateTenantCustomNameserverRequest)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Cloudflare.CreateTenantCustomNameserver", method: "TenantCustomNameservers/CreateTenantCustomNameserver", system: "cloudflare-api", attributes: [("url.template", .Str("/tenants/{tenant_id}/custom_ns")), ("cloudflare.tenant_id", .Str(req.tenant_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("tenant_id", distilled.to_value(req.tenant_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<CreateTenantCustomNameserverResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -41,6 +42,7 @@ pub fn delete_tenant_custom_nameserver(req: DeleteTenantCustomNameserverRequest)
     distilled.push_label(mut target, "custom_ns_id", req.custom_ns_id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Cloudflare.DeleteTenantCustomNameserver", method: "TenantCustomNameservers/DeleteTenantCustomNameserver", system: "cloudflare-api", attributes: [("url.template", .Str("/tenants/{tenant_id}/custom_ns/{custom_ns_id}")), ("cloudflare.tenant_id", .Str(req.tenant_id.clone())), ("cloudflare.custom_ns_id", .Str(req.custom_ns_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("tenant_id", distilled.to_value(req.tenant_id)), ("custom_ns_id", distilled.to_value(req.custom_ns_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<Option<Vec<str>>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -57,6 +59,7 @@ pub fn get_tenant_custom_nameserver(req: GetTenantCustomNameserverRequest) -> Op
     target.push("/custom_ns")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudflare.GetTenantCustomNameserver", method: "TenantCustomNameservers/GetTenantCustomNameserver", system: "cloudflare-api", attributes: [("url.template", .Str("/tenants/{tenant_id}/custom_ns")), ("cloudflare.tenant_id", .Str(req.tenant_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("tenant_id", distilled.to_value(req.tenant_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<Option<Vec<CustomNS>>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)

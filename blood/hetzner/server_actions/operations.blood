@@ -26,6 +26,7 @@ pub fn add_server_to_placement_group(req: AddServerToPlacementGroupRequest) -> A
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/servers/{id}/actions/add_to_placement_group"))]
     distilled.set_fact(mut facts, "hetzner.id", .Int(req.id))
     let op = described(distilled.Operation { name: "Hetzner.AddServerToPlacementGroup", method: "ServerActions/AddServerToPlacementGroup", system: "hetzner-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => hetzner.api_match(f) }, { res, mode => distilled.json_body<AddServerToPlacementGroupResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail hetzner.api_error(found.id, failure)
@@ -53,6 +54,7 @@ pub fn attach_server_iso(req: AttachServerIsoRequest) -> AttachServerIsoResponse
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/servers/{id}/actions/attach_iso"))]
     distilled.set_fact(mut facts, "hetzner.id", .Int(req.id))
     let op = described(distilled.Operation { name: "Hetzner.AttachServerIso", method: "ServerActions/AttachServerIso", system: "hetzner-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => hetzner.api_match(f) }, { res, mode => distilled.json_body<AttachServerIsoResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail hetzner.api_error(found.id, failure)
@@ -86,6 +88,7 @@ pub fn attach_server_to_network(req: AttachServerToNetworkRequest) -> AttachServ
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/servers/{id}/actions/attach_to_network"))]
     distilled.set_fact(mut facts, "hetzner.id", .Int(req.id))
     let op = described(distilled.Operation { name: "Hetzner.AttachServerToNetwork", method: "ServerActions/AttachServerToNetwork", system: "hetzner-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => hetzner.api_match(f) }, { res, mode => distilled.json_body<AttachServerToNetworkResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail hetzner.api_error(found.id, failure)
@@ -114,6 +117,7 @@ pub fn change_server_alias_ips(req: ChangeServerAliasIpsRequest) -> ChangeServer
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/servers/{id}/actions/change_alias_ips"))]
     distilled.set_fact(mut facts, "hetzner.id", .Int(req.id))
     let op = described(distilled.Operation { name: "Hetzner.ChangeServerAliasIps", method: "ServerActions/ChangeServerAliasIps", system: "hetzner-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => hetzner.api_match(f) }, { res, mode => distilled.json_body<ChangeServerAliasIpsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail hetzner.api_error(found.id, failure)
@@ -141,6 +145,7 @@ pub fn change_server_dns_ptr(req: ChangeServerDnsPtrRequest) -> ChangeServerDnsP
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/servers/{id}/actions/change_dns_ptr"))]
     distilled.set_fact(mut facts, "hetzner.id", .Int(req.id))
     let op = described(distilled.Operation { name: "Hetzner.ChangeServerDnsPtr", method: "ServerActions/ChangeServerDnsPtr", system: "hetzner-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => hetzner.api_match(f) }, { res, mode => distilled.json_body<ChangeServerDnsPtrResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail hetzner.api_error(found.id, failure)
@@ -166,6 +171,7 @@ pub fn change_server_protection(req: ChangeServerProtectionRequest) -> ChangeSer
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/servers/{id}/actions/change_protection"))]
     distilled.set_fact(mut facts, "hetzner.id", .Int(req.id))
     let op = described(distilled.Operation { name: "Hetzner.ChangeServerProtection", method: "ServerActions/ChangeServerProtection", system: "hetzner-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => hetzner.api_match(f) }, { res, mode => distilled.json_body<ChangeServerProtectionResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail hetzner.api_error(found.id, failure)
@@ -196,6 +202,7 @@ pub fn change_server_type(req: ChangeServerTypeRequest) -> ChangeServerTypeRespo
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/servers/{id}/actions/change_type"))]
     distilled.set_fact(mut facts, "hetzner.id", .Int(req.id))
     let op = described(distilled.Operation { name: "Hetzner.ChangeServerType", method: "ServerActions/ChangeServerType", system: "hetzner-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => hetzner.api_match(f) }, { res, mode => distilled.json_body<ChangeServerTypeResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail hetzner.api_error(found.id, failure)
@@ -230,6 +237,7 @@ pub fn create_server_image(req: CreateServerImageRequest) -> CreateServerImageRe
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/servers/{id}/actions/create_image"))]
     distilled.set_fact(mut facts, "hetzner.id", .Int(req.id))
     let op = described(distilled.Operation { name: "Hetzner.CreateServerImage", method: "ServerActions/CreateServerImage", system: "hetzner-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => hetzner.api_match(f) }, { res, mode => distilled.json_body<CreateServerImageResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail hetzner.api_error(found.id, failure)
@@ -255,6 +263,7 @@ pub fn detach_server_from_network(req: DetachServerFromNetworkRequest) -> Detach
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/servers/{id}/actions/detach_from_network"))]
     distilled.set_fact(mut facts, "hetzner.id", .Int(req.id))
     let op = described(distilled.Operation { name: "Hetzner.DetachServerFromNetwork", method: "ServerActions/DetachServerFromNetwork", system: "hetzner-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => hetzner.api_match(f) }, { res, mode => distilled.json_body<DetachServerFromNetworkResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail hetzner.api_error(found.id, failure)
@@ -274,6 +283,7 @@ pub fn detach_server_iso(req: DetachServerIsoRequest) -> DetachServerIsoResponse
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/servers/{id}/actions/detach_iso"))]
     distilled.set_fact(mut facts, "hetzner.id", .Int(req.id))
     let op = described(distilled.Operation { name: "Hetzner.DetachServerIso", method: "ServerActions/DetachServerIso", system: "hetzner-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => hetzner.api_match(f) }, { res, mode => distilled.json_body<DetachServerIsoResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail hetzner.api_error(found.id, failure)
@@ -294,6 +304,7 @@ pub fn disable_server_backup(req: DisableServerBackupRequest) -> DisableServerBa
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/servers/{id}/actions/disable_backup"))]
     distilled.set_fact(mut facts, "hetzner.id", .Int(req.id))
     let op = described(distilled.Operation { name: "Hetzner.DisableServerBackup", method: "ServerActions/DisableServerBackup", system: "hetzner-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => hetzner.api_match(f) }, { res, mode => distilled.json_body<DisableServerBackupResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail hetzner.api_error(found.id, failure)
@@ -315,6 +326,7 @@ pub fn disable_server_rescue(req: DisableServerRescueRequest) -> DisableServerRe
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/servers/{id}/actions/disable_rescue"))]
     distilled.set_fact(mut facts, "hetzner.id", .Int(req.id))
     let op = described(distilled.Operation { name: "Hetzner.DisableServerRescue", method: "ServerActions/DisableServerRescue", system: "hetzner-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => hetzner.api_match(f) }, { res, mode => distilled.json_body<DisableServerRescueResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail hetzner.api_error(found.id, failure)
@@ -336,6 +348,7 @@ pub fn enable_server_backup(req: EnableServerBackupRequest) -> EnableServerBacku
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/servers/{id}/actions/enable_backup"))]
     distilled.set_fact(mut facts, "hetzner.id", .Int(req.id))
     let op = described(distilled.Operation { name: "Hetzner.EnableServerBackup", method: "ServerActions/EnableServerBackup", system: "hetzner-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => hetzner.api_match(f) }, { res, mode => distilled.json_body<EnableServerBackupResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail hetzner.api_error(found.id, failure)
@@ -367,6 +380,7 @@ pub fn enable_server_rescue(req: EnableServerRescueRequest) -> EnableServerRescu
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/servers/{id}/actions/enable_rescue"))]
     distilled.set_fact(mut facts, "hetzner.id", .Int(req.id))
     let op = described(distilled.Operation { name: "Hetzner.EnableServerRescue", method: "ServerActions/EnableServerRescue", system: "hetzner-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], ["root_password"], []) }
     match move distilled.execute(op, to, call, { f => hetzner.api_match(f) }, { res, mode => distilled.json_body<EnableServerRescueResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail hetzner.api_error(found.id, failure)
@@ -384,6 +398,7 @@ pub fn get_servers_action(req: GetServersActionRequest) -> GetServersActionRespo
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/servers/actions/{id}"))]
     distilled.set_fact(mut facts, "hetzner.id", .Int(req.id))
     let op = described(distilled.Operation { name: "Hetzner.GetServersAction", method: "ServerActions/GetServersAction", system: "hetzner-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => hetzner.api_match(f) }, { res, mode => distilled.json_body<GetServersActionResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail hetzner.api_error(found.id, failure)
@@ -415,6 +430,7 @@ pub fn list_server_actions(req: ListServerActionsRequest) -> ListServerActionsRe
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/servers/{id}/actions"))]
     distilled.set_fact(mut facts, "hetzner.id", .Int(req.id))
     let op = described(distilled.Operation { name: "Hetzner.ListServerActions", method: "ServerActions/ListServerActions", system: "hetzner-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("sort", distilled.told(req.sort)), ("status", distilled.told(req.status)), ("page", distilled.told(req.page)), ("per_page", distilled.told(req.per_page))], [], [], []) }
     match move distilled.execute(op, to, call, { f => hetzner.api_match(f) }, { res, mode => distilled.json_body<ListServerActionsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail hetzner.api_error(found.id, failure)
@@ -479,6 +495,7 @@ pub fn list_servers_actions(req: ListServersActionsRequest) -> ListServersAction
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Hetzner.ListServersActions", method: "ServerActions/ListServersActions", system: "hetzner-api", attributes: [("url.template", .Str("/servers/actions"))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.told(req.id)), ("sort", distilled.told(req.sort)), ("status", distilled.told(req.status)), ("page", distilled.told(req.page)), ("per_page", distilled.told(req.per_page))], [], [], []) }
     match move distilled.execute(op, to, call, { f => hetzner.api_match(f) }, { res, mode => distilled.json_body<ListServersActionsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail hetzner.api_error(found.id, failure)
@@ -533,6 +550,7 @@ pub fn poweroff_server(req: PoweroffServerRequest) -> PoweroffServerResponse
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/servers/{id}/actions/poweroff"))]
     distilled.set_fact(mut facts, "hetzner.id", .Int(req.id))
     let op = described(distilled.Operation { name: "Hetzner.PoweroffServer", method: "ServerActions/PoweroffServer", system: "hetzner-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => hetzner.api_match(f) }, { res, mode => distilled.json_body<PoweroffServerResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail hetzner.api_error(found.id, failure)
@@ -551,6 +569,7 @@ pub fn poweron_server(req: PoweronServerRequest) -> PoweronServerResponse
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/servers/{id}/actions/poweron"))]
     distilled.set_fact(mut facts, "hetzner.id", .Int(req.id))
     let op = described(distilled.Operation { name: "Hetzner.PoweronServer", method: "ServerActions/PoweronServer", system: "hetzner-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => hetzner.api_match(f) }, { res, mode => distilled.json_body<PoweronServerResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail hetzner.api_error(found.id, failure)
@@ -571,6 +590,7 @@ pub fn reboot_server(req: RebootServerRequest) -> RebootServerResponse
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/servers/{id}/actions/reboot"))]
     distilled.set_fact(mut facts, "hetzner.id", .Int(req.id))
     let op = described(distilled.Operation { name: "Hetzner.RebootServer", method: "ServerActions/RebootServer", system: "hetzner-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => hetzner.api_match(f) }, { res, mode => distilled.json_body<RebootServerResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail hetzner.api_error(found.id, failure)
@@ -600,6 +620,7 @@ pub fn rebuild_server(req: RebuildServerRequest) -> RebuildServerResponse
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/servers/{id}/actions/rebuild"))]
     distilled.set_fact(mut facts, "hetzner.id", .Int(req.id))
     let op = described(distilled.Operation { name: "Hetzner.RebuildServer", method: "ServerActions/RebuildServer", system: "hetzner-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], ["root_password"], []) }
     match move distilled.execute(op, to, call, { f => hetzner.api_match(f) }, { res, mode => distilled.json_body<RebuildServerResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail hetzner.api_error(found.id, failure)
@@ -618,6 +639,7 @@ pub fn remove_server_from_placement_group(req: RemoveServerFromPlacementGroupReq
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/servers/{id}/actions/remove_from_placement_group"))]
     distilled.set_fact(mut facts, "hetzner.id", .Int(req.id))
     let op = described(distilled.Operation { name: "Hetzner.RemoveServerFromPlacementGroup", method: "ServerActions/RemoveServerFromPlacementGroup", system: "hetzner-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => hetzner.api_match(f) }, { res, mode => distilled.json_body<RemoveServerFromPlacementGroupResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail hetzner.api_error(found.id, failure)
@@ -639,6 +661,7 @@ pub fn request_server_console(req: RequestServerConsoleRequest) -> RequestServer
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/servers/{id}/actions/request_console"))]
     distilled.set_fact(mut facts, "hetzner.id", .Int(req.id))
     let op = described(distilled.Operation { name: "Hetzner.RequestServerConsole", method: "ServerActions/RequestServerConsole", system: "hetzner-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], ["password"], []) }
     match move distilled.execute(op, to, call, { f => hetzner.api_match(f) }, { res, mode => distilled.json_body<RequestServerConsoleResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail hetzner.api_error(found.id, failure)
@@ -660,6 +683,7 @@ pub fn reset_server(req: ResetServerRequest) -> ResetServerResponse
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/servers/{id}/actions/reset"))]
     distilled.set_fact(mut facts, "hetzner.id", .Int(req.id))
     let op = described(distilled.Operation { name: "Hetzner.ResetServer", method: "ServerActions/ResetServer", system: "hetzner-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => hetzner.api_match(f) }, { res, mode => distilled.json_body<ResetServerResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail hetzner.api_error(found.id, failure)
@@ -682,6 +706,7 @@ pub fn reset_server_password(req: ResetServerPasswordRequest) -> ResetServerPass
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/servers/{id}/actions/reset_password"))]
     distilled.set_fact(mut facts, "hetzner.id", .Int(req.id))
     let op = described(distilled.Operation { name: "Hetzner.ResetServerPassword", method: "ServerActions/ResetServerPassword", system: "hetzner-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], ["root_password"], []) }
     match move distilled.execute(op, to, call, { f => hetzner.api_match(f) }, { res, mode => distilled.json_body<ResetServerPasswordResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail hetzner.api_error(found.id, failure)
@@ -704,6 +729,7 @@ pub fn shutdown_server(req: ShutdownServerRequest) -> ShutdownServerResponse
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/servers/{id}/actions/shutdown"))]
     distilled.set_fact(mut facts, "hetzner.id", .Int(req.id))
     let op = described(distilled.Operation { name: "Hetzner.ShutdownServer", method: "ServerActions/ShutdownServer", system: "hetzner-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => hetzner.api_match(f) }, { res, mode => distilled.json_body<ShutdownServerResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail hetzner.api_error(found.id, failure)

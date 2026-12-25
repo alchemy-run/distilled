@@ -31,6 +31,7 @@ pub fn create_floating_ip(req: CreateFloatingIpRequest) -> CreateFloatingIpRespo
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Hetzner.CreateFloatingIp", method: "FloatingIps/CreateFloatingIp", system: "hetzner-api", attributes: [("url.template", .Str("/floating_ips"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => hetzner.api_match(f) }, { res, mode => distilled.json_body<CreateFloatingIpResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail hetzner.api_error(found.id, failure)
@@ -51,6 +52,7 @@ pub fn delete_floating_ip(req: DeleteFloatingIpRequest) -> ()
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/floating_ips/{id}"))]
     distilled.set_fact(mut facts, "hetzner.id", .Int(req.id))
     let op = described(distilled.Operation { name: "Hetzner.DeleteFloatingIp", method: "FloatingIps/DeleteFloatingIp", system: "hetzner-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => hetzner.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail hetzner.api_error(found.id, failure)
@@ -68,6 +70,7 @@ pub fn get_floating_ip(req: GetFloatingIpRequest) -> GetFloatingIpResponse
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/floating_ips/{id}"))]
     distilled.set_fact(mut facts, "hetzner.id", .Int(req.id))
     let op = described(distilled.Operation { name: "Hetzner.GetFloatingIp", method: "FloatingIps/GetFloatingIp", system: "hetzner-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => hetzner.api_match(f) }, { res, mode => distilled.json_body<GetFloatingIpResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail hetzner.api_error(found.id, failure)
@@ -101,6 +104,7 @@ pub fn list_floating_ips(req: ListFloatingIpsRequest) -> ListFloatingIpsResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Hetzner.ListFloatingIps", method: "FloatingIps/ListFloatingIps", system: "hetzner-api", attributes: [("url.template", .Str("/floating_ips"))] })
+    if distilled.Telemetry.verbose() { op.tell([("name", distilled.told(req.name)), ("label_selector", distilled.told(req.label_selector)), ("ip", distilled.told(req.ip)), ("sort", distilled.told(req.sort)), ("page", distilled.told(req.page)), ("per_page", distilled.told(req.per_page))], [], [], []) }
     match move distilled.execute(op, to, call, { f => hetzner.api_match(f) }, { res, mode => distilled.json_body<ListFloatingIpsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail hetzner.api_error(found.id, failure)
@@ -160,6 +164,7 @@ pub fn update_floating_ip(req: UpdateFloatingIpRequest) -> UpdateFloatingIpRespo
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/floating_ips/{id}"))]
     distilled.set_fact(mut facts, "hetzner.id", .Int(req.id))
     let op = described(distilled.Operation { name: "Hetzner.UpdateFloatingIp", method: "FloatingIps/UpdateFloatingIp", system: "hetzner-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => hetzner.api_match(f) }, { res, mode => distilled.json_body<UpdateFloatingIpResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail hetzner.api_error(found.id, failure)

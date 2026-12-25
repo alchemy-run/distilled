@@ -41,6 +41,7 @@ pub fn aggregate_priority_intelligence_match(req: AggregatePriorityIntelligenceM
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudflare.AggregatePriorityIntelligenceMatch", method: "CloudforceOne/AggregatePriorityIntelligenceMatch", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/cloudforce-one/v2/priority-intelligence/{priority_id}/matches/aggregate")), ("cloudflare.account_id", .Str(req.account_id.clone())), ("cloudflare.priority_id", .Str(req.priority_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("priority_id", distilled.to_value(req.priority_id)), ("aggregate_by", distilled.to_value(req.aggregate_by)), ("limit", distilled.told(req.limit)), ("since", distilled.told(req.since)), ("triage_state", distilled.told(req.triage_state)), ("include_backfill", distilled.told(req.include_backfill))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<AggregatePriorityIntelligenceMatchResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -75,6 +76,7 @@ pub fn aggregate_priority_intelligence_match_all(req: AggregatePriorityIntellige
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudflare.AggregatePriorityIntelligenceMatchAll", method: "CloudforceOne/AggregatePriorityIntelligenceMatchAll", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/cloudforce-one/v2/priority-intelligence/matches/aggregate")), ("cloudflare.account_id", .Str(req.account_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("aggregate_by", distilled.to_value(req.aggregate_by)), ("limit", distilled.told(req.limit)), ("since", distilled.told(req.since)), ("triage_state", distilled.told(req.triage_state)), ("include_backfill", distilled.told(req.include_backfill))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<AggregatePriorityIntelligenceMatchAllResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -106,6 +108,7 @@ pub fn aggregate_threat_signal_article_relevance(req: AggregateThreatSignalArtic
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudflare.AggregateThreatSignalArticleRelevance", method: "CloudforceOne/AggregateThreatSignalArticleRelevance", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/cloudforce-one/v2/threat-signals/articles/relevance/aggregate")), ("cloudflare.account_id", .Str(req.account_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("published_after", distilled.told(req.published_after)), ("published_before", distilled.told(req.published_before)), ("read", distilled.told(req.read))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<AggregateThreatSignalArticleRelevanceResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -146,6 +149,7 @@ pub fn aggregate_threat_signal_article_severity(req: AggregateThreatSignalArticl
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudflare.AggregateThreatSignalArticleSeverity", method: "CloudforceOne/AggregateThreatSignalArticleSeverity", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/cloudforce-one/v2/threat-signals/articles/severity/aggregate")), ("cloudflare.account_id", .Str(req.account_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("published_after", distilled.told(req.published_after)), ("published_before", distilled.told(req.published_before)), ("read", distilled.told(req.read)), ("pir_id", distilled.told(req.pir_id)), ("min_relevance", distilled.told(req.min_relevance))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<AggregateThreatSignalArticleSeverityResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -187,6 +191,7 @@ pub fn create_priority_intelligence(req: CreatePriorityIntelligenceRequest) -> (
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Cloudflare.CreatePriorityIntelligence", method: "CloudforceOne/CreatePriorityIntelligence", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/cloudforce-one/v2/priority-intelligence")), ("cloudflare.account_id", .Str(req.account_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -206,6 +211,7 @@ pub fn create_priority_intelligence_quota(req: CreatePriorityIntelligenceQuotaRe
     target.push("/cloudforce-one/v2/priority-intelligence/quota")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Cloudflare.CreatePriorityIntelligenceQuota", method: "CloudforceOne/CreatePriorityIntelligenceQuota", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/cloudforce-one/v2/priority-intelligence/quota")), ("cloudflare.account_id", .Str(req.account_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -238,6 +244,7 @@ pub fn create_request_asset_multipart(req: CreateRequestAssetMultipartRequest) -
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/accounts/{account_id}/cloudforce-one/v2/requests/{project_type}/{request_id}/assets/multipart")), ("cloudflare.account_id", .Str(req.account_id.clone())), ("cloudflare.request_id", .Str(req.request_id.clone()))]
     distilled.set_fact(mut facts, "cloudflare.project_type", .Str(req.project_type.to_str()))
     let op = described(distilled.Operation { name: "Cloudflare.CreateRequestAssetMultipart", method: "CloudforceOne/CreateRequestAssetMultipart", system: "cloudflare-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("project_type", distilled.to_value(req.project_type)), ("request_id", distilled.to_value(req.request_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<CreateRequestAssetMultipartResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -272,6 +279,7 @@ pub fn create_request_asset_multipart_complete(req: CreateRequestAssetMultipartC
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/accounts/{account_id}/cloudforce-one/v2/requests/{project_type}/{request_id}/assets/multipart/complete")), ("cloudflare.account_id", .Str(req.account_id.clone())), ("cloudflare.request_id", .Str(req.request_id.clone()))]
     distilled.set_fact(mut facts, "cloudflare.project_type", .Str(req.project_type.to_str()))
     let op = described(distilled.Operation { name: "Cloudflare.CreateRequestAssetMultipartComplete", method: "CloudforceOne/CreateRequestAssetMultipartComplete", system: "cloudflare-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("project_type", distilled.to_value(req.project_type)), ("request_id", distilled.to_value(req.request_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<CreateRequestAssetMultipartCompleteResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -290,6 +298,7 @@ pub fn delete_priority_intelligence(req: DeletePriorityIntelligenceRequest) -> (
     distilled.push_label(mut target, "priority_id", req.priority_id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Cloudflare.DeletePriorityIntelligence", method: "CloudforceOne/DeletePriorityIntelligence", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/cloudforce-one/v2/priority-intelligence/{priority_id}")), ("cloudflare.account_id", .Str(req.account_id.clone())), ("cloudflare.priority_id", .Str(req.priority_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("priority_id", distilled.to_value(req.priority_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -307,6 +316,7 @@ pub fn delete_priority_intelligence_profile(req: DeletePriorityIntelligenceProfi
     target.push("/cloudforce-one/v2/priority-intelligence/profile")
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Cloudflare.DeletePriorityIntelligenceProfile", method: "CloudforceOne/DeletePriorityIntelligenceProfile", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/cloudforce-one/v2/priority-intelligence/profile")), ("cloudflare.account_id", .Str(req.account_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -337,6 +347,7 @@ pub fn delete_request_asset_multipart(req: DeleteRequestAssetMultipartRequest) -
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/accounts/{account_id}/cloudforce-one/v2/requests/{project_type}/{request_id}/assets/multipart/abort")), ("cloudflare.account_id", .Str(req.account_id.clone())), ("cloudflare.request_id", .Str(req.request_id.clone()))]
     distilled.set_fact(mut facts, "cloudflare.project_type", .Str(req.project_type.to_str()))
     let op = described(distilled.Operation { name: "Cloudflare.DeleteRequestAssetMultipart", method: "CloudforceOne/DeleteRequestAssetMultipart", system: "cloudflare-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("project_type", distilled.to_value(req.project_type)), ("request_id", distilled.to_value(req.request_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<DeleteRequestAssetMultipartResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -356,6 +367,7 @@ pub fn delete_threat_intel_dataset_preference(req: DeleteThreatIntelDatasetPrefe
     distilled.push_query(mut target, "scope", req.r#scope.to_str())
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Cloudflare.DeleteThreatIntelDatasetPreference", method: "CloudforceOne/DeleteThreatIntelDatasetPreference", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/cloudforce-one/events/datasets/preferences")), ("cloudflare.account_id", .Str(req.account_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("scope", distilled.to_value(req.r#scope))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<DeleteThreatIntelDatasetPreferenceResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -380,6 +392,7 @@ pub fn generate_priority_intelligence_filter(req: GeneratePriorityIntelligenceFi
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Cloudflare.GeneratePriorityIntelligenceFilter", method: "CloudforceOne/GeneratePriorityIntelligenceFilter", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/cloudforce-one/v2/priority-intelligence/filters/generate")), ("cloudflare.account_id", .Str(req.account_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<GeneratePriorityIntelligenceFilterResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -399,6 +412,7 @@ pub fn get_priority_intelligence(req: GetPriorityIntelligenceRequest) -> ()
     distilled.push_label(mut target, "priority_id", req.priority_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudflare.GetPriorityIntelligence", method: "CloudforceOne/GetPriorityIntelligence", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/cloudforce-one/v2/priority-intelligence/{priority_id}")), ("cloudflare.account_id", .Str(req.account_id.clone())), ("cloudflare.priority_id", .Str(req.priority_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("priority_id", distilled.to_value(req.priority_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -417,6 +431,7 @@ pub fn get_priority_intelligence_constant(req: GetPriorityIntelligenceConstantRe
     target.push("/cloudforce-one/v2/priority-intelligence/constants")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudflare.GetPriorityIntelligenceConstant", method: "CloudforceOne/GetPriorityIntelligenceConstant", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/cloudforce-one/v2/priority-intelligence/constants")), ("cloudflare.account_id", .Str(req.account_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -452,6 +467,7 @@ pub fn get_priority_intelligence_match_series(req: GetPriorityIntelligenceMatchS
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudflare.GetPriorityIntelligenceMatchSeries", method: "CloudforceOne/GetPriorityIntelligenceMatchSeries", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/cloudforce-one/v2/priority-intelligence/{priority_id}/matches/series")), ("cloudflare.account_id", .Str(req.account_id.clone())), ("cloudflare.priority_id", .Str(req.priority_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("priority_id", distilled.to_value(req.priority_id)), ("since", distilled.told(req.since)), ("until", distilled.told(req.until)), ("triage_state", distilled.told(req.triage_state)), ("include_backfill", distilled.told(req.include_backfill))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<GetPriorityIntelligenceMatchSeriesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -470,6 +486,7 @@ pub fn get_priority_intelligence_profile(req: GetPriorityIntelligenceProfileRequ
     target.push("/cloudforce-one/v2/priority-intelligence/profile")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudflare.GetPriorityIntelligenceProfile", method: "CloudforceOne/GetPriorityIntelligenceProfile", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/cloudforce-one/v2/priority-intelligence/profile")), ("cloudflare.account_id", .Str(req.account_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -488,6 +505,7 @@ pub fn get_threat_intel_dataset_preference(req: GetThreatIntelDatasetPreferenceR
     target.push("/cloudforce-one/events/datasets/preferences")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudflare.GetThreatIntelDatasetPreference", method: "CloudforceOne/GetThreatIntelDatasetPreference", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/cloudforce-one/events/datasets/preferences")), ("cloudflare.account_id", .Str(req.account_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<GetThreatIntelDatasetPreferenceResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -508,6 +526,7 @@ pub fn get_threat_signal_article_processing(req: GetThreatSignalArticleProcessin
     target.push("/processing")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudflare.GetThreatSignalArticleProcessing", method: "CloudforceOne/GetThreatSignalArticleProcessing", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/cloudforce-one/v2/threat-signals/articles/{article_id}/processing")), ("cloudflare.account_id", .Str(req.account_id.clone())), ("cloudflare.article_id", .Str(req.article_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("article_id", distilled.to_value(req.article_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<GetThreatSignalArticleProcessingResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -531,6 +550,7 @@ pub fn list_priority_intelligence(req: ListPriorityIntelligenceRequest) -> ()
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudflare.ListPriorityIntelligence", method: "CloudforceOne/ListPriorityIntelligence", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/cloudforce-one/v2/priority-intelligence")), ("cloudflare.account_id", .Str(req.account_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("page", distilled.told(req.page)), ("per_page", distilled.told(req.per_page))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -565,6 +585,7 @@ pub fn list_priority_intelligence_matches(req: ListPriorityIntelligenceMatchesRe
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudflare.ListPriorityIntelligenceMatches", method: "CloudforceOne/ListPriorityIntelligenceMatches", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/cloudforce-one/v2/priority-intelligence/{priority_id}/matches")), ("cloudflare.account_id", .Str(req.account_id.clone())), ("cloudflare.priority_id", .Str(req.priority_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("priority_id", distilled.to_value(req.priority_id)), ("cursor", distilled.told(req.cursor)), ("per_page", distilled.told(req.per_page)), ("triage_state", distilled.told(req.triage_state))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -585,6 +606,7 @@ pub fn list_priority_intelligence_topics(req: ListPriorityIntelligenceTopicsRequ
     target.push("/cloudforce-one/v2/priority-intelligence/topics")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudflare.ListPriorityIntelligenceTopics", method: "CloudforceOne/ListPriorityIntelligenceTopics", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/cloudforce-one/v2/priority-intelligence/topics")), ("cloudflare.account_id", .Str(req.account_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<ListPriorityIntelligenceTopicsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -616,6 +638,7 @@ pub fn replace_priority_intelligence_profile(req: ReplacePriorityIntelligencePro
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Cloudflare.ReplacePriorityIntelligenceProfile", method: "CloudforceOne/ReplacePriorityIntelligenceProfile", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/cloudforce-one/v2/priority-intelligence/profile")), ("cloudflare.account_id", .Str(req.account_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -639,6 +662,7 @@ pub fn reprocess_threat_signal_article(req: ReprocessThreatSignalArticleRequest)
     target.push("/reprocess")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Cloudflare.ReprocessThreatSignalArticle", method: "CloudforceOne/ReprocessThreatSignalArticle", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/cloudforce-one/v2/threat-signals/articles/{article_id}/reprocess")), ("cloudflare.account_id", .Str(req.account_id.clone())), ("cloudflare.article_id", .Str(req.article_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("article_id", distilled.to_value(req.article_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<ReprocessThreatSignalArticleResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -670,6 +694,7 @@ pub fn resolve_priority_intelligence(req: ResolvePriorityIntelligenceRequest) ->
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Cloudflare.ResolvePriorityIntelligence", method: "CloudforceOne/ResolvePriorityIntelligence", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/cloudforce-one/v2/priority-intelligence/resolve")), ("cloudflare.account_id", .Str(req.account_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -697,6 +722,7 @@ pub fn search_threat_intel(req: SearchThreatIntelRequest) -> SearchThreatIntelRe
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Cloudflare.SearchThreatIntel", method: "CloudforceOne/SearchThreatIntel", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/cloudforce-one/v2/search")), ("cloudflare.account_id", .Str(req.account_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<SearchThreatIntelResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -725,6 +751,7 @@ pub fn triage_priority_intelligence_match(req: TriagePriorityIntelligenceMatchRe
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Cloudflare.TriagePriorityIntelligenceMatch", method: "CloudforceOne/TriagePriorityIntelligenceMatch", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/cloudforce-one/v2/priority-intelligence/{priority_id}/matches")), ("cloudflare.account_id", .Str(req.account_id.clone())), ("cloudflare.priority_id", .Str(req.priority_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("priority_id", distilled.to_value(req.priority_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -773,6 +800,7 @@ pub fn update_priority_intelligence(req: UpdatePriorityIntelligenceRequest) -> (
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Cloudflare.UpdatePriorityIntelligence", method: "CloudforceOne/UpdatePriorityIntelligence", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/cloudforce-one/v2/priority-intelligence/{priority_id}")), ("cloudflare.account_id", .Str(req.account_id.clone())), ("cloudflare.priority_id", .Str(req.priority_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("priority_id", distilled.to_value(req.priority_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -799,6 +827,7 @@ pub fn update_threat_intel_dataset_preference(req: UpdateThreatIntelDatasetPrefe
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Cloudflare.UpdateThreatIntelDatasetPreference", method: "CloudforceOne/UpdateThreatIntelDatasetPreference", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/cloudforce-one/events/datasets/preferences")), ("cloudflare.account_id", .Str(req.account_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<UpdateThreatIntelDatasetPreferenceResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -835,6 +864,7 @@ pub fn upload_request_asset_multipart(req: UploadRequestAssetMultipartRequest) -
     distilled.set_fact(mut facts, "cloudflare.project_type", .Str(req.project_type.to_str()))
     distilled.set_fact(mut facts, "cloudflare.part_number", .Int(req.part_number))
     let op = described(distilled.Operation { name: "Cloudflare.UploadRequestAssetMultipart", method: "CloudforceOne/UploadRequestAssetMultipart", system: "cloudflare-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("project_type", distilled.to_value(req.project_type)), ("request_id", distilled.to_value(req.request_id)), ("part_number", distilled.to_value(req.part_number)), ("key", distilled.to_value(req.key)), ("upload_id", distilled.to_value(req.upload_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<UploadRequestAssetMultipartResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)

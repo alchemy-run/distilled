@@ -42,6 +42,7 @@ pub fn create_issue(req: CreateIssueRequest) -> Issue
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Forgejo.CreateIssue", method: "ForgejoIssue/CreateIssue", system: "forgejo-api", attributes: [("url.template", .Str("/repos/{owner}/{repo}/issues")), ("forgejo.owner", .Str(req.owner.clone())), ("forgejo.repo", .Str(req.repo.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("owner", distilled.to_value(req.owner)), ("repo", distilled.to_value(req.repo))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_issue_match(f) }, { res, mode => distilled.json_body<Issue>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -84,6 +85,7 @@ pub fn create_issue_attachment(req: CreateIssueAttachmentRequest) -> Attachment
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/repos/{owner}/{repo}/issues/{index}/assets")), ("forgejo.owner", .Str(req.owner.clone())), ("forgejo.repo", .Str(req.repo.clone()))]
     distilled.set_fact(mut facts, "forgejo.index", .Int(req.index))
     let op = described(distilled.Operation { name: "Forgejo.CreateIssueAttachment", method: "ForgejoIssue/CreateIssueAttachment", system: "forgejo-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("owner", distilled.to_value(req.owner)), ("repo", distilled.to_value(req.repo)), ("index", distilled.to_value(req.index)), ("name", distilled.told(req.name)), ("updated_at", distilled.told(req.updated_at))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_issue_attachment_match(f) }, { res, mode => distilled.json_body<Attachment>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -117,6 +119,7 @@ pub fn create_issue_blocking(req: CreateIssueBlockingRequest) -> Issue
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/repos/{owner}/{repo}/issues/{index}/blocks")), ("forgejo.owner", .Str(req.owner.clone())), ("forgejo.repo", .Str(req.repo.clone()))]
     distilled.set_fact(mut facts, "forgejo.index", .Int(req.index))
     let op = described(distilled.Operation { name: "Forgejo.CreateIssueBlocking", method: "ForgejoIssue/CreateIssueBlocking", system: "forgejo-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("owner", distilled.to_value(req.owner)), ("repo", distilled.to_value(req.repo)), ("index", distilled.to_value(req.index))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_issue_blocking_match(f) }, { res, mode => distilled.json_body<Issue>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -156,6 +159,7 @@ pub fn create_issue_comment_attachment(req: CreateIssueCommentAttachmentRequest)
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/repos/{owner}/{repo}/issues/comments/{id}/assets")), ("forgejo.owner", .Str(req.owner.clone())), ("forgejo.repo", .Str(req.repo.clone()))]
     distilled.set_fact(mut facts, "forgejo.id", .Int(req.id))
     let op = described(distilled.Operation { name: "Forgejo.CreateIssueCommentAttachment", method: "ForgejoIssue/CreateIssueCommentAttachment", system: "forgejo-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("owner", distilled.to_value(req.owner)), ("repo", distilled.to_value(req.repo)), ("id", distilled.to_value(req.id)), ("name", distilled.told(req.name)), ("updated_at", distilled.told(req.updated_at))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_issue_comment_attachment_match(f) }, { res, mode => distilled.json_body<Attachment>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -190,6 +194,7 @@ pub fn create_issue_dependencies(req: CreateIssueDependenciesRequest) -> Issue
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/repos/{owner}/{repo}/issues/{index}/dependencies")), ("forgejo.owner", .Str(req.owner.clone())), ("forgejo.repo", .Str(req.repo.clone()))]
     distilled.set_fact(mut facts, "forgejo.index", .Int(req.index))
     let op = described(distilled.Operation { name: "Forgejo.CreateIssueDependencies", method: "ForgejoIssue/CreateIssueDependencies", system: "forgejo-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("owner", distilled.to_value(req.owner)), ("repo", distilled.to_value(req.repo)), ("index", distilled.to_value(req.index))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_issue_dependencies_match(f) }, { res, mode => distilled.json_body<Issue>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -221,6 +226,7 @@ pub fn delete_issue(req: DeleteIssueRequest) -> ()
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/repos/{owner}/{repo}/issues/{index}")), ("forgejo.owner", .Str(req.owner.clone())), ("forgejo.repo", .Str(req.repo.clone()))]
     distilled.set_fact(mut facts, "forgejo.index", .Int(req.index))
     let op = described(distilled.Operation { name: "Forgejo.DeleteIssue", method: "ForgejoIssue/DeleteIssue", system: "forgejo-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("owner", distilled.to_value(req.owner)), ("repo", distilled.to_value(req.repo)), ("index", distilled.to_value(req.index))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_issue_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -255,6 +261,7 @@ pub fn delete_issue_attachment(req: DeleteIssueAttachmentRequest) -> ()
     distilled.set_fact(mut facts, "forgejo.index", .Int(req.index))
     distilled.set_fact(mut facts, "forgejo.attachment_id", .Int(req.attachment_id))
     let op = described(distilled.Operation { name: "Forgejo.DeleteIssueAttachment", method: "ForgejoIssue/DeleteIssueAttachment", system: "forgejo-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("owner", distilled.to_value(req.owner)), ("repo", distilled.to_value(req.repo)), ("index", distilled.to_value(req.index)), ("attachment_id", distilled.to_value(req.attachment_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_issue_attachment_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -289,6 +296,7 @@ pub fn delete_issue_comment_attachment(req: DeleteIssueCommentAttachmentRequest)
     distilled.set_fact(mut facts, "forgejo.id", .Int(req.id))
     distilled.set_fact(mut facts, "forgejo.attachment_id", .Int(req.attachment_id))
     let op = described(distilled.Operation { name: "Forgejo.DeleteIssueCommentAttachment", method: "ForgejoIssue/DeleteIssueCommentAttachment", system: "forgejo-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("owner", distilled.to_value(req.owner)), ("repo", distilled.to_value(req.repo)), ("id", distilled.to_value(req.id)), ("attachment_id", distilled.to_value(req.attachment_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_issue_comment_attachment_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -327,6 +335,7 @@ pub fn delete_issue_reaction(req: DeleteIssueReactionRequest) -> ()
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/repos/{owner}/{repo}/issues/{index}/reactions")), ("forgejo.owner", .Str(req.owner.clone())), ("forgejo.repo", .Str(req.repo.clone()))]
     distilled.set_fact(mut facts, "forgejo.index", .Int(req.index))
     let op = described(distilled.Operation { name: "Forgejo.DeleteIssueReaction", method: "ForgejoIssue/DeleteIssueReaction", system: "forgejo-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("owner", distilled.to_value(req.owner)), ("repo", distilled.to_value(req.repo)), ("index", distilled.to_value(req.index))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_issue_reaction_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -374,6 +383,7 @@ pub fn edit_issue(req: EditIssueRequest) -> Issue
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/repos/{owner}/{repo}/issues/{index}")), ("forgejo.owner", .Str(req.owner.clone())), ("forgejo.repo", .Str(req.repo.clone()))]
     distilled.set_fact(mut facts, "forgejo.index", .Int(req.index))
     let op = described(distilled.Operation { name: "Forgejo.EditIssue", method: "ForgejoIssue/EditIssue", system: "forgejo-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("owner", distilled.to_value(req.owner)), ("repo", distilled.to_value(req.repo)), ("index", distilled.to_value(req.index))], [], [], []) }
     match move distilled.execute(op, to, call, { f => edit_issue_match(f) }, { res, mode => distilled.json_body<Issue>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -415,6 +425,7 @@ pub fn edit_issue_attachment(req: EditIssueAttachmentRequest) -> Attachment
     distilled.set_fact(mut facts, "forgejo.index", .Int(req.index))
     distilled.set_fact(mut facts, "forgejo.attachment_id", .Int(req.attachment_id))
     let op = described(distilled.Operation { name: "Forgejo.EditIssueAttachment", method: "ForgejoIssue/EditIssueAttachment", system: "forgejo-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("owner", distilled.to_value(req.owner)), ("repo", distilled.to_value(req.repo)), ("index", distilled.to_value(req.index)), ("attachment_id", distilled.to_value(req.attachment_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => edit_issue_attachment_match(f) }, { res, mode => distilled.json_body<Attachment>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -456,6 +467,7 @@ pub fn edit_issue_comment_attachment(req: EditIssueCommentAttachmentRequest) -> 
     distilled.set_fact(mut facts, "forgejo.id", .Int(req.id))
     distilled.set_fact(mut facts, "forgejo.attachment_id", .Int(req.attachment_id))
     let op = described(distilled.Operation { name: "Forgejo.EditIssueCommentAttachment", method: "ForgejoIssue/EditIssueCommentAttachment", system: "forgejo-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("owner", distilled.to_value(req.owner)), ("repo", distilled.to_value(req.repo)), ("id", distilled.to_value(req.id)), ("attachment_id", distilled.to_value(req.attachment_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => edit_issue_comment_attachment_match(f) }, { res, mode => distilled.json_body<Attachment>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -495,6 +507,7 @@ pub fn edit_issue_deadline(req: EditIssueDeadlineRequest) -> IssueDeadline
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/repos/{owner}/{repo}/issues/{index}/deadline")), ("forgejo.owner", .Str(req.owner.clone())), ("forgejo.repo", .Str(req.repo.clone()))]
     distilled.set_fact(mut facts, "forgejo.index", .Int(req.index))
     let op = described(distilled.Operation { name: "Forgejo.EditIssueDeadline", method: "ForgejoIssue/EditIssueDeadline", system: "forgejo-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("owner", distilled.to_value(req.owner)), ("repo", distilled.to_value(req.repo)), ("index", distilled.to_value(req.index))], [], [], []) }
     match move distilled.execute(op, to, call, { f => edit_issue_deadline_match(f) }, { res, mode => distilled.json_body<IssueDeadline>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -525,6 +538,7 @@ pub fn get_issue(req: GetIssueRequest) -> Issue
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/repos/{owner}/{repo}/issues/{index}")), ("forgejo.owner", .Str(req.owner.clone())), ("forgejo.repo", .Str(req.repo.clone()))]
     distilled.set_fact(mut facts, "forgejo.index", .Int(req.index))
     let op = described(distilled.Operation { name: "Forgejo.GetIssue", method: "ForgejoIssue/GetIssue", system: "forgejo-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("owner", distilled.to_value(req.owner)), ("repo", distilled.to_value(req.repo)), ("index", distilled.to_value(req.index))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_issue_match(f) }, { res, mode => distilled.json_body<Issue>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -557,6 +571,7 @@ pub fn get_issue_attachment(req: GetIssueAttachmentRequest) -> Attachment
     distilled.set_fact(mut facts, "forgejo.index", .Int(req.index))
     distilled.set_fact(mut facts, "forgejo.attachment_id", .Int(req.attachment_id))
     let op = described(distilled.Operation { name: "Forgejo.GetIssueAttachment", method: "ForgejoIssue/GetIssueAttachment", system: "forgejo-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("owner", distilled.to_value(req.owner)), ("repo", distilled.to_value(req.repo)), ("index", distilled.to_value(req.index)), ("attachment_id", distilled.to_value(req.attachment_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_issue_attachment_match(f) }, { res, mode => distilled.json_body<Attachment>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -589,6 +604,7 @@ pub fn get_issue_comment_attachment(req: GetIssueCommentAttachmentRequest) -> At
     distilled.set_fact(mut facts, "forgejo.id", .Int(req.id))
     distilled.set_fact(mut facts, "forgejo.attachment_id", .Int(req.attachment_id))
     let op = described(distilled.Operation { name: "Forgejo.GetIssueCommentAttachment", method: "ForgejoIssue/GetIssueCommentAttachment", system: "forgejo-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("owner", distilled.to_value(req.owner)), ("repo", distilled.to_value(req.repo)), ("id", distilled.to_value(req.id)), ("attachment_id", distilled.to_value(req.attachment_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_issue_comment_attachment_match(f) }, { res, mode => distilled.json_body<Attachment>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -626,6 +642,7 @@ pub fn get_issue_reactions(req: GetIssueReactionsRequest) -> Vec<Reaction>
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/repos/{owner}/{repo}/issues/{index}/reactions")), ("forgejo.owner", .Str(req.owner.clone())), ("forgejo.repo", .Str(req.repo.clone()))]
     distilled.set_fact(mut facts, "forgejo.index", .Int(req.index))
     let op = described(distilled.Operation { name: "Forgejo.GetIssueReactions", method: "ForgejoIssue/GetIssueReactions", system: "forgejo-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("owner", distilled.to_value(req.owner)), ("repo", distilled.to_value(req.repo)), ("index", distilled.to_value(req.index)), ("page", distilled.told(req.page)), ("limit", distilled.told(req.limit))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_issue_reactions_match(f) }, { res, mode => distilled.json_body<Vec<Reaction>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -665,6 +682,7 @@ pub fn issue_add_label(req: IssueAddLabelRequest) -> Vec<Label>
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/repos/{owner}/{repo}/issues/{index}/labels")), ("forgejo.owner", .Str(req.owner.clone())), ("forgejo.repo", .Str(req.repo.clone()))]
     distilled.set_fact(mut facts, "forgejo.index", .Int(req.index))
     let op = described(distilled.Operation { name: "Forgejo.IssueAddLabel", method: "ForgejoIssue/IssueAddLabel", system: "forgejo-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("owner", distilled.to_value(req.owner)), ("repo", distilled.to_value(req.repo)), ("index", distilled.to_value(req.index))], [], [], []) }
     match move distilled.execute(op, to, call, { f => issue_add_label_match(f) }, { res, mode => distilled.json_body<Vec<Label>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -697,6 +715,7 @@ pub fn issue_add_subscription(req: IssueAddSubscriptionRequest) -> ()
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/repos/{owner}/{repo}/issues/{index}/subscriptions/{user}")), ("forgejo.owner", .Str(req.owner.clone())), ("forgejo.repo", .Str(req.repo.clone())), ("forgejo.user", .Str(req.user.clone()))]
     distilled.set_fact(mut facts, "forgejo.index", .Int(req.index))
     let op = described(distilled.Operation { name: "Forgejo.IssueAddSubscription", method: "ForgejoIssue/IssueAddSubscription", system: "forgejo-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("owner", distilled.to_value(req.owner)), ("repo", distilled.to_value(req.repo)), ("index", distilled.to_value(req.index)), ("user", distilled.to_value(req.user))], [], [], []) }
     match move distilled.execute(op, to, call, { f => issue_add_subscription_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -737,6 +756,7 @@ pub fn issue_add_time(req: IssueAddTimeRequest) -> TrackedTime
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/repos/{owner}/{repo}/issues/{index}/times")), ("forgejo.owner", .Str(req.owner.clone())), ("forgejo.repo", .Str(req.repo.clone()))]
     distilled.set_fact(mut facts, "forgejo.index", .Int(req.index))
     let op = described(distilled.Operation { name: "Forgejo.IssueAddTime", method: "ForgejoIssue/IssueAddTime", system: "forgejo-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("owner", distilled.to_value(req.owner)), ("repo", distilled.to_value(req.repo)), ("index", distilled.to_value(req.index))], [], [], []) }
     match move distilled.execute(op, to, call, { f => issue_add_time_match(f) }, { res, mode => distilled.json_body<TrackedTime>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -769,6 +789,7 @@ pub fn issue_check_subscription(req: IssueCheckSubscriptionRequest) -> WatchInfo
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/repos/{owner}/{repo}/issues/{index}/subscriptions/check")), ("forgejo.owner", .Str(req.owner.clone())), ("forgejo.repo", .Str(req.repo.clone()))]
     distilled.set_fact(mut facts, "forgejo.index", .Int(req.index))
     let op = described(distilled.Operation { name: "Forgejo.IssueCheckSubscription", method: "ForgejoIssue/IssueCheckSubscription", system: "forgejo-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("owner", distilled.to_value(req.owner)), ("repo", distilled.to_value(req.repo)), ("index", distilled.to_value(req.index))], [], [], []) }
     match move distilled.execute(op, to, call, { f => issue_check_subscription_match(f) }, { res, mode => distilled.json_body<WatchInfo>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -806,6 +827,7 @@ pub fn issue_clear_labels(req: IssueClearLabelsRequest) -> ()
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/repos/{owner}/{repo}/issues/{index}/labels")), ("forgejo.owner", .Str(req.owner.clone())), ("forgejo.repo", .Str(req.repo.clone()))]
     distilled.set_fact(mut facts, "forgejo.index", .Int(req.index))
     let op = described(distilled.Operation { name: "Forgejo.IssueClearLabels", method: "ForgejoIssue/IssueClearLabels", system: "forgejo-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("owner", distilled.to_value(req.owner)), ("repo", distilled.to_value(req.repo)), ("index", distilled.to_value(req.index))], [], [], []) }
     match move distilled.execute(op, to, call, { f => issue_clear_labels_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -846,6 +868,7 @@ pub fn issue_create_comment(req: IssueCreateCommentRequest) -> Comment
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/repos/{owner}/{repo}/issues/{index}/comments")), ("forgejo.owner", .Str(req.owner.clone())), ("forgejo.repo", .Str(req.repo.clone()))]
     distilled.set_fact(mut facts, "forgejo.index", .Int(req.index))
     let op = described(distilled.Operation { name: "Forgejo.IssueCreateComment", method: "ForgejoIssue/IssueCreateComment", system: "forgejo-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("owner", distilled.to_value(req.owner)), ("repo", distilled.to_value(req.repo)), ("index", distilled.to_value(req.index))], [], [], []) }
     match move distilled.execute(op, to, call, { f => issue_create_comment_match(f) }, { res, mode => distilled.json_body<Comment>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -885,6 +908,7 @@ pub fn issue_create_label(req: IssueCreateLabelRequest) -> Label
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Forgejo.IssueCreateLabel", method: "ForgejoIssue/IssueCreateLabel", system: "forgejo-api", attributes: [("url.template", .Str("/repos/{owner}/{repo}/labels")), ("forgejo.owner", .Str(req.owner.clone())), ("forgejo.repo", .Str(req.repo.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("owner", distilled.to_value(req.owner)), ("repo", distilled.to_value(req.repo))], [], [], []) }
     match move distilled.execute(op, to, call, { f => issue_create_label_match(f) }, { res, mode => distilled.json_body<Label>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -921,6 +945,7 @@ pub fn issue_create_milestone(req: IssueCreateMilestoneRequest) -> Milestone
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Forgejo.IssueCreateMilestone", method: "ForgejoIssue/IssueCreateMilestone", system: "forgejo-api", attributes: [("url.template", .Str("/repos/{owner}/{repo}/milestones")), ("forgejo.owner", .Str(req.owner.clone())), ("forgejo.repo", .Str(req.repo.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("owner", distilled.to_value(req.owner)), ("repo", distilled.to_value(req.repo))], [], [], []) }
     match move distilled.execute(op, to, call, { f => issue_create_milestone_match(f) }, { res, mode => distilled.json_body<Milestone>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -950,6 +975,7 @@ pub fn issue_delete_comment(req: IssueDeleteCommentRequest) -> ()
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/repos/{owner}/{repo}/issues/comments/{id}")), ("forgejo.owner", .Str(req.owner.clone())), ("forgejo.repo", .Str(req.repo.clone()))]
     distilled.set_fact(mut facts, "forgejo.id", .Int(req.id))
     let op = described(distilled.Operation { name: "Forgejo.IssueDeleteComment", method: "ForgejoIssue/IssueDeleteComment", system: "forgejo-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("owner", distilled.to_value(req.owner)), ("repo", distilled.to_value(req.repo)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => issue_delete_comment_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -987,6 +1013,7 @@ pub fn issue_delete_comment_reaction(req: IssueDeleteCommentReactionRequest) -> 
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/repos/{owner}/{repo}/issues/comments/{id}/reactions")), ("forgejo.owner", .Str(req.owner.clone())), ("forgejo.repo", .Str(req.repo.clone()))]
     distilled.set_fact(mut facts, "forgejo.id", .Int(req.id))
     let op = described(distilled.Operation { name: "Forgejo.IssueDeleteCommentReaction", method: "ForgejoIssue/IssueDeleteCommentReaction", system: "forgejo-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("owner", distilled.to_value(req.owner)), ("repo", distilled.to_value(req.repo)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => issue_delete_comment_reaction_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1017,6 +1044,7 @@ pub fn issue_delete_label(req: IssueDeleteLabelRequest) -> ()
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/repos/{owner}/{repo}/labels/{id}")), ("forgejo.owner", .Str(req.owner.clone())), ("forgejo.repo", .Str(req.repo.clone()))]
     distilled.set_fact(mut facts, "forgejo.id", .Int(req.id))
     let op = described(distilled.Operation { name: "Forgejo.IssueDeleteLabel", method: "ForgejoIssue/IssueDeleteLabel", system: "forgejo-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("owner", distilled.to_value(req.owner)), ("repo", distilled.to_value(req.repo)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => issue_delete_label_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1046,6 +1074,7 @@ pub fn issue_delete_milestone(req: IssueDeleteMilestoneRequest) -> ()
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/repos/{owner}/{repo}/milestones/{id}")), ("forgejo.owner", .Str(req.owner.clone())), ("forgejo.repo", .Str(req.repo.clone()))]
     distilled.set_fact(mut facts, "forgejo.id", .Int(req.id))
     let op = described(distilled.Operation { name: "Forgejo.IssueDeleteMilestone", method: "ForgejoIssue/IssueDeleteMilestone", system: "forgejo-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("owner", distilled.to_value(req.owner)), ("repo", distilled.to_value(req.repo)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => issue_delete_milestone_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1078,6 +1107,7 @@ pub fn issue_delete_stop_watch(req: IssueDeleteStopWatchRequest) -> ()
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/repos/{owner}/{repo}/issues/{index}/stopwatch/delete")), ("forgejo.owner", .Str(req.owner.clone())), ("forgejo.repo", .Str(req.repo.clone()))]
     distilled.set_fact(mut facts, "forgejo.index", .Int(req.index))
     let op = described(distilled.Operation { name: "Forgejo.IssueDeleteStopWatch", method: "ForgejoIssue/IssueDeleteStopWatch", system: "forgejo-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("owner", distilled.to_value(req.owner)), ("repo", distilled.to_value(req.repo)), ("index", distilled.to_value(req.index))], [], [], []) }
     match move distilled.execute(op, to, call, { f => issue_delete_stop_watch_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1111,6 +1141,7 @@ pub fn issue_delete_subscription(req: IssueDeleteSubscriptionRequest) -> ()
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/repos/{owner}/{repo}/issues/{index}/subscriptions/{user}")), ("forgejo.owner", .Str(req.owner.clone())), ("forgejo.repo", .Str(req.repo.clone())), ("forgejo.user", .Str(req.user.clone()))]
     distilled.set_fact(mut facts, "forgejo.index", .Int(req.index))
     let op = described(distilled.Operation { name: "Forgejo.IssueDeleteSubscription", method: "ForgejoIssue/IssueDeleteSubscription", system: "forgejo-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("owner", distilled.to_value(req.owner)), ("repo", distilled.to_value(req.repo)), ("index", distilled.to_value(req.index)), ("user", distilled.to_value(req.user))], [], [], []) }
     match move distilled.execute(op, to, call, { f => issue_delete_subscription_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1145,6 +1176,7 @@ pub fn issue_delete_time(req: IssueDeleteTimeRequest) -> ()
     distilled.set_fact(mut facts, "forgejo.index", .Int(req.index))
     distilled.set_fact(mut facts, "forgejo.id", .Int(req.id))
     let op = described(distilled.Operation { name: "Forgejo.IssueDeleteTime", method: "ForgejoIssue/IssueDeleteTime", system: "forgejo-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("owner", distilled.to_value(req.owner)), ("repo", distilled.to_value(req.repo)), ("index", distilled.to_value(req.index)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => issue_delete_time_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1185,6 +1217,7 @@ pub fn issue_edit_comment(req: IssueEditCommentRequest) -> Comment
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/repos/{owner}/{repo}/issues/comments/{id}")), ("forgejo.owner", .Str(req.owner.clone())), ("forgejo.repo", .Str(req.repo.clone()))]
     distilled.set_fact(mut facts, "forgejo.id", .Int(req.id))
     let op = described(distilled.Operation { name: "Forgejo.IssueEditComment", method: "ForgejoIssue/IssueEditComment", system: "forgejo-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("owner", distilled.to_value(req.owner)), ("repo", distilled.to_value(req.repo)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => issue_edit_comment_match(f) }, { res, mode => distilled.json_body<Comment>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1227,6 +1260,7 @@ pub fn issue_edit_label(req: IssueEditLabelRequest) -> Label
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/repos/{owner}/{repo}/labels/{id}")), ("forgejo.owner", .Str(req.owner.clone())), ("forgejo.repo", .Str(req.repo.clone()))]
     distilled.set_fact(mut facts, "forgejo.id", .Int(req.id))
     let op = described(distilled.Operation { name: "Forgejo.IssueEditLabel", method: "ForgejoIssue/IssueEditLabel", system: "forgejo-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("owner", distilled.to_value(req.owner)), ("repo", distilled.to_value(req.repo)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => issue_edit_label_match(f) }, { res, mode => distilled.json_body<Label>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1266,6 +1300,7 @@ pub fn issue_edit_milestone(req: IssueEditMilestoneRequest) -> Milestone
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/repos/{owner}/{repo}/milestones/{id}")), ("forgejo.owner", .Str(req.owner.clone())), ("forgejo.repo", .Str(req.repo.clone()))]
     distilled.set_fact(mut facts, "forgejo.id", .Int(req.id))
     let op = described(distilled.Operation { name: "Forgejo.IssueEditMilestone", method: "ForgejoIssue/IssueEditMilestone", system: "forgejo-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("owner", distilled.to_value(req.owner)), ("repo", distilled.to_value(req.repo)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => issue_edit_milestone_match(f) }, { res, mode => distilled.json_body<Milestone>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1296,6 +1331,7 @@ pub fn issue_get_comment(req: IssueGetCommentRequest) -> Comment
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/repos/{owner}/{repo}/issues/comments/{id}")), ("forgejo.owner", .Str(req.owner.clone())), ("forgejo.repo", .Str(req.repo.clone()))]
     distilled.set_fact(mut facts, "forgejo.id", .Int(req.id))
     let op = described(distilled.Operation { name: "Forgejo.IssueGetComment", method: "ForgejoIssue/IssueGetComment", system: "forgejo-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("owner", distilled.to_value(req.owner)), ("repo", distilled.to_value(req.repo)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => issue_get_comment_match(f) }, { res, mode => distilled.json_body<Comment>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1328,6 +1364,7 @@ pub fn issue_get_comment_reactions(req: IssueGetCommentReactionsRequest) -> Vec<
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/repos/{owner}/{repo}/issues/comments/{id}/reactions")), ("forgejo.owner", .Str(req.owner.clone())), ("forgejo.repo", .Str(req.repo.clone()))]
     distilled.set_fact(mut facts, "forgejo.id", .Int(req.id))
     let op = described(distilled.Operation { name: "Forgejo.IssueGetCommentReactions", method: "ForgejoIssue/IssueGetCommentReactions", system: "forgejo-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("owner", distilled.to_value(req.owner)), ("repo", distilled.to_value(req.repo)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => issue_get_comment_reactions_match(f) }, { res, mode => distilled.json_body<Vec<Reaction>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1366,6 +1403,7 @@ pub fn issue_get_comments(req: IssueGetCommentsRequest) -> Vec<Comment>
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/repos/{owner}/{repo}/issues/{index}/comments")), ("forgejo.owner", .Str(req.owner.clone())), ("forgejo.repo", .Str(req.repo.clone()))]
     distilled.set_fact(mut facts, "forgejo.index", .Int(req.index))
     let op = described(distilled.Operation { name: "Forgejo.IssueGetComments", method: "ForgejoIssue/IssueGetComments", system: "forgejo-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("owner", distilled.to_value(req.owner)), ("repo", distilled.to_value(req.repo)), ("index", distilled.to_value(req.index)), ("since", distilled.told(req.since)), ("before", distilled.told(req.before))], [], [], []) }
     match move distilled.execute(op, to, call, { f => issue_get_comments_match(f) }, { res, mode => distilled.json_body<Vec<Comment>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1410,6 +1448,7 @@ pub fn issue_get_comments_and_timeline(req: IssueGetCommentsAndTimelineRequest) 
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/repos/{owner}/{repo}/issues/{index}/timeline")), ("forgejo.owner", .Str(req.owner.clone())), ("forgejo.repo", .Str(req.repo.clone()))]
     distilled.set_fact(mut facts, "forgejo.index", .Int(req.index))
     let op = described(distilled.Operation { name: "Forgejo.IssueGetCommentsAndTimeline", method: "ForgejoIssue/IssueGetCommentsAndTimeline", system: "forgejo-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("owner", distilled.to_value(req.owner)), ("repo", distilled.to_value(req.repo)), ("index", distilled.to_value(req.index)), ("since", distilled.told(req.since)), ("page", distilled.told(req.page)), ("limit", distilled.told(req.limit)), ("before", distilled.told(req.before))], [], [], []) }
     match move distilled.execute(op, to, call, { f => issue_get_comments_and_timeline_match(f) }, { res, mode => distilled.json_body<Vec<TimelineComment>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1440,6 +1479,7 @@ pub fn issue_get_label(req: IssueGetLabelRequest) -> Label
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/repos/{owner}/{repo}/labels/{id}")), ("forgejo.owner", .Str(req.owner.clone())), ("forgejo.repo", .Str(req.repo.clone()))]
     distilled.set_fact(mut facts, "forgejo.id", .Int(req.id))
     let op = described(distilled.Operation { name: "Forgejo.IssueGetLabel", method: "ForgejoIssue/IssueGetLabel", system: "forgejo-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("owner", distilled.to_value(req.owner)), ("repo", distilled.to_value(req.repo)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => issue_get_label_match(f) }, { res, mode => distilled.json_body<Label>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1470,6 +1510,7 @@ pub fn issue_get_labels(req: IssueGetLabelsRequest) -> Vec<Label>
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/repos/{owner}/{repo}/issues/{index}/labels")), ("forgejo.owner", .Str(req.owner.clone())), ("forgejo.repo", .Str(req.repo.clone()))]
     distilled.set_fact(mut facts, "forgejo.index", .Int(req.index))
     let op = described(distilled.Operation { name: "Forgejo.IssueGetLabels", method: "ForgejoIssue/IssueGetLabels", system: "forgejo-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("owner", distilled.to_value(req.owner)), ("repo", distilled.to_value(req.repo)), ("index", distilled.to_value(req.index))], [], [], []) }
     match move distilled.execute(op, to, call, { f => issue_get_labels_match(f) }, { res, mode => distilled.json_body<Vec<Label>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1499,6 +1540,7 @@ pub fn issue_get_milestone(req: IssueGetMilestoneRequest) -> Milestone
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/repos/{owner}/{repo}/milestones/{id}")), ("forgejo.owner", .Str(req.owner.clone())), ("forgejo.repo", .Str(req.repo.clone()))]
     distilled.set_fact(mut facts, "forgejo.id", .Int(req.id))
     let op = described(distilled.Operation { name: "Forgejo.IssueGetMilestone", method: "ForgejoIssue/IssueGetMilestone", system: "forgejo-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("owner", distilled.to_value(req.owner)), ("repo", distilled.to_value(req.repo)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => issue_get_milestone_match(f) }, { res, mode => distilled.json_body<Milestone>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1537,6 +1579,7 @@ pub fn issue_get_milestones_list(req: IssueGetMilestonesListRequest) -> Vec<Mile
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Forgejo.IssueGetMilestonesList", method: "ForgejoIssue/IssueGetMilestonesList", system: "forgejo-api", attributes: [("url.template", .Str("/repos/{owner}/{repo}/milestones")), ("forgejo.owner", .Str(req.owner.clone())), ("forgejo.repo", .Str(req.repo.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("owner", distilled.to_value(req.owner)), ("repo", distilled.to_value(req.repo)), ("state", distilled.told(req.state)), ("name", distilled.told(req.name)), ("page", distilled.told(req.page)), ("limit", distilled.told(req.limit))], [], [], []) }
     match move distilled.execute(op, to, call, { f => issue_get_milestones_list_match(f) }, { res, mode => distilled.json_body<Vec<Milestone>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1576,6 +1619,7 @@ pub fn issue_get_repo_comments(req: IssueGetRepoCommentsRequest) -> Vec<Comment>
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Forgejo.IssueGetRepoComments", method: "ForgejoIssue/IssueGetRepoComments", system: "forgejo-api", attributes: [("url.template", .Str("/repos/{owner}/{repo}/issues/comments")), ("forgejo.owner", .Str(req.owner.clone())), ("forgejo.repo", .Str(req.repo.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("owner", distilled.to_value(req.owner)), ("repo", distilled.to_value(req.repo)), ("since", distilled.told(req.since)), ("before", distilled.told(req.before)), ("page", distilled.told(req.page)), ("limit", distilled.told(req.limit))], [], [], []) }
     match move distilled.execute(op, to, call, { f => issue_get_repo_comments_match(f) }, { res, mode => distilled.json_body<Vec<Comment>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1613,6 +1657,7 @@ pub fn issue_list_blocks(req: IssueListBlocksRequest) -> Vec<Issue>
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/repos/{owner}/{repo}/issues/{index}/blocks")), ("forgejo.owner", .Str(req.owner.clone())), ("forgejo.repo", .Str(req.repo.clone()))]
     distilled.set_fact(mut facts, "forgejo.index", .Int(req.index))
     let op = described(distilled.Operation { name: "Forgejo.IssueListBlocks", method: "ForgejoIssue/IssueListBlocks", system: "forgejo-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("owner", distilled.to_value(req.owner)), ("repo", distilled.to_value(req.repo)), ("index", distilled.to_value(req.index)), ("page", distilled.told(req.page)), ("limit", distilled.told(req.limit))], [], [], []) }
     match move distilled.execute(op, to, call, { f => issue_list_blocks_match(f) }, { res, mode => distilled.json_body<Vec<Issue>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1649,6 +1694,7 @@ pub fn issue_list_labels(req: IssueListLabelsRequest) -> Vec<Label>
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Forgejo.IssueListLabels", method: "ForgejoIssue/IssueListLabels", system: "forgejo-api", attributes: [("url.template", .Str("/repos/{owner}/{repo}/labels")), ("forgejo.owner", .Str(req.owner.clone())), ("forgejo.repo", .Str(req.repo.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("owner", distilled.to_value(req.owner)), ("repo", distilled.to_value(req.repo)), ("sort", distilled.told(req.sort)), ("page", distilled.told(req.page)), ("limit", distilled.told(req.limit))], [], [], []) }
     match move distilled.execute(op, to, call, { f => issue_list_labels_match(f) }, { res, mode => distilled.json_body<Vec<Label>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1687,6 +1733,7 @@ pub fn issue_post_comment_reaction(req: IssuePostCommentReactionRequest) -> Reac
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/repos/{owner}/{repo}/issues/comments/{id}/reactions")), ("forgejo.owner", .Str(req.owner.clone())), ("forgejo.repo", .Str(req.repo.clone()))]
     distilled.set_fact(mut facts, "forgejo.id", .Int(req.id))
     let op = described(distilled.Operation { name: "Forgejo.IssuePostCommentReaction", method: "ForgejoIssue/IssuePostCommentReaction", system: "forgejo-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("owner", distilled.to_value(req.owner)), ("repo", distilled.to_value(req.repo)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => issue_post_comment_reaction_match(f) }, { res, mode => distilled.json_body<Reaction>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1727,6 +1774,7 @@ pub fn issue_remove_label(req: IssueRemoveLabelRequest) -> ()
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/repos/{owner}/{repo}/issues/{index}/labels/{identifier}")), ("forgejo.owner", .Str(req.owner.clone())), ("forgejo.repo", .Str(req.repo.clone())), ("forgejo.identifier", .Str(req.identifier.clone()))]
     distilled.set_fact(mut facts, "forgejo.index", .Int(req.index))
     let op = described(distilled.Operation { name: "Forgejo.IssueRemoveLabel", method: "ForgejoIssue/IssueRemoveLabel", system: "forgejo-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("owner", distilled.to_value(req.owner)), ("repo", distilled.to_value(req.repo)), ("index", distilled.to_value(req.index)), ("identifier", distilled.to_value(req.identifier))], [], [], []) }
     match move distilled.execute(op, to, call, { f => issue_remove_label_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1767,6 +1815,7 @@ pub fn issue_replace_labels(req: IssueReplaceLabelsRequest) -> Vec<Label>
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/repos/{owner}/{repo}/issues/{index}/labels")), ("forgejo.owner", .Str(req.owner.clone())), ("forgejo.repo", .Str(req.repo.clone()))]
     distilled.set_fact(mut facts, "forgejo.index", .Int(req.index))
     let op = described(distilled.Operation { name: "Forgejo.IssueReplaceLabels", method: "ForgejoIssue/IssueReplaceLabels", system: "forgejo-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("owner", distilled.to_value(req.owner)), ("repo", distilled.to_value(req.repo)), ("index", distilled.to_value(req.index))], [], [], []) }
     match move distilled.execute(op, to, call, { f => issue_replace_labels_match(f) }, { res, mode => distilled.json_body<Vec<Label>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1800,6 +1849,7 @@ pub fn issue_reset_time(req: IssueResetTimeRequest) -> ()
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/repos/{owner}/{repo}/issues/{index}/times")), ("forgejo.owner", .Str(req.owner.clone())), ("forgejo.repo", .Str(req.repo.clone()))]
     distilled.set_fact(mut facts, "forgejo.index", .Int(req.index))
     let op = described(distilled.Operation { name: "Forgejo.IssueResetTime", method: "ForgejoIssue/IssueResetTime", system: "forgejo-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("owner", distilled.to_value(req.owner)), ("repo", distilled.to_value(req.repo)), ("index", distilled.to_value(req.index))], [], [], []) }
     match move distilled.execute(op, to, call, { f => issue_reset_time_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1834,6 +1884,7 @@ pub fn issue_start_stop_watch(req: IssueStartStopWatchRequest) -> ()
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/repos/{owner}/{repo}/issues/{index}/stopwatch/start")), ("forgejo.owner", .Str(req.owner.clone())), ("forgejo.repo", .Str(req.repo.clone()))]
     distilled.set_fact(mut facts, "forgejo.index", .Int(req.index))
     let op = described(distilled.Operation { name: "Forgejo.IssueStartStopWatch", method: "ForgejoIssue/IssueStartStopWatch", system: "forgejo-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("owner", distilled.to_value(req.owner)), ("repo", distilled.to_value(req.repo)), ("index", distilled.to_value(req.index))], [], [], []) }
     match move distilled.execute(op, to, call, { f => issue_start_stop_watch_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1868,6 +1919,7 @@ pub fn issue_stop_stop_watch(req: IssueStopStopWatchRequest) -> ()
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/repos/{owner}/{repo}/issues/{index}/stopwatch/stop")), ("forgejo.owner", .Str(req.owner.clone())), ("forgejo.repo", .Str(req.repo.clone()))]
     distilled.set_fact(mut facts, "forgejo.index", .Int(req.index))
     let op = described(distilled.Operation { name: "Forgejo.IssueStopStopWatch", method: "ForgejoIssue/IssueStopStopWatch", system: "forgejo-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("owner", distilled.to_value(req.owner)), ("repo", distilled.to_value(req.repo)), ("index", distilled.to_value(req.index))], [], [], []) }
     match move distilled.execute(op, to, call, { f => issue_stop_stop_watch_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1906,6 +1958,7 @@ pub fn issue_subscriptions(req: IssueSubscriptionsRequest) -> Vec<User>
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/repos/{owner}/{repo}/issues/{index}/subscriptions")), ("forgejo.owner", .Str(req.owner.clone())), ("forgejo.repo", .Str(req.repo.clone()))]
     distilled.set_fact(mut facts, "forgejo.index", .Int(req.index))
     let op = described(distilled.Operation { name: "Forgejo.IssueSubscriptions", method: "ForgejoIssue/IssueSubscriptions", system: "forgejo-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("owner", distilled.to_value(req.owner)), ("repo", distilled.to_value(req.repo)), ("index", distilled.to_value(req.index)), ("page", distilled.told(req.page)), ("limit", distilled.told(req.limit))], [], [], []) }
     match move distilled.execute(op, to, call, { f => issue_subscriptions_match(f) }, { res, mode => distilled.json_body<Vec<User>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1953,6 +2006,7 @@ pub fn issue_tracked_times(req: IssueTrackedTimesRequest) -> Vec<TrackedTime>
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/repos/{owner}/{repo}/issues/{index}/times")), ("forgejo.owner", .Str(req.owner.clone())), ("forgejo.repo", .Str(req.repo.clone()))]
     distilled.set_fact(mut facts, "forgejo.index", .Int(req.index))
     let op = described(distilled.Operation { name: "Forgejo.IssueTrackedTimes", method: "ForgejoIssue/IssueTrackedTimes", system: "forgejo-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("owner", distilled.to_value(req.owner)), ("repo", distilled.to_value(req.repo)), ("index", distilled.to_value(req.index)), ("user", distilled.told(req.user)), ("since", distilled.told(req.since)), ("before", distilled.told(req.before)), ("page", distilled.told(req.page)), ("limit", distilled.told(req.limit))], [], [], []) }
     match move distilled.execute(op, to, call, { f => issue_tracked_times_match(f) }, { res, mode => distilled.json_body<Vec<TrackedTime>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1985,6 +2039,7 @@ pub fn list_issue_attachments(req: ListIssueAttachmentsRequest) -> Vec<Attachmen
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/repos/{owner}/{repo}/issues/{index}/assets")), ("forgejo.owner", .Str(req.owner.clone())), ("forgejo.repo", .Str(req.repo.clone()))]
     distilled.set_fact(mut facts, "forgejo.index", .Int(req.index))
     let op = described(distilled.Operation { name: "Forgejo.ListIssueAttachments", method: "ForgejoIssue/ListIssueAttachments", system: "forgejo-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("owner", distilled.to_value(req.owner)), ("repo", distilled.to_value(req.repo)), ("index", distilled.to_value(req.index))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_issue_attachments_match(f) }, { res, mode => distilled.json_body<Vec<Attachment>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2015,6 +2070,7 @@ pub fn list_issue_comment_attachments(req: ListIssueCommentAttachmentsRequest) -
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/repos/{owner}/{repo}/issues/comments/{id}/assets")), ("forgejo.owner", .Str(req.owner.clone())), ("forgejo.repo", .Str(req.repo.clone()))]
     distilled.set_fact(mut facts, "forgejo.id", .Int(req.id))
     let op = described(distilled.Operation { name: "Forgejo.ListIssueCommentAttachments", method: "ForgejoIssue/ListIssueCommentAttachments", system: "forgejo-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("owner", distilled.to_value(req.owner)), ("repo", distilled.to_value(req.repo)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_issue_comment_attachments_match(f) }, { res, mode => distilled.json_body<Vec<Attachment>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2051,6 +2107,7 @@ pub fn list_issue_dependencies(req: ListIssueDependenciesRequest) -> Vec<Issue>
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/repos/{owner}/{repo}/issues/{index}/dependencies")), ("forgejo.owner", .Str(req.owner.clone())), ("forgejo.repo", .Str(req.repo.clone()))]
     distilled.set_fact(mut facts, "forgejo.index", .Int(req.index))
     let op = described(distilled.Operation { name: "Forgejo.ListIssueDependencies", method: "ForgejoIssue/ListIssueDependencies", system: "forgejo-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("owner", distilled.to_value(req.owner)), ("repo", distilled.to_value(req.repo)), ("index", distilled.to_value(req.index)), ("page", distilled.told(req.page)), ("limit", distilled.told(req.limit))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_issue_dependencies_match(f) }, { res, mode => distilled.json_body<Vec<Issue>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2117,6 +2174,7 @@ pub fn list_issues(req: ListIssuesRequest) -> Vec<Issue>
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Forgejo.ListIssues", method: "ForgejoIssue/ListIssues", system: "forgejo-api", attributes: [("url.template", .Str("/repos/{owner}/{repo}/issues")), ("forgejo.owner", .Str(req.owner.clone())), ("forgejo.repo", .Str(req.repo.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("owner", distilled.to_value(req.owner)), ("repo", distilled.to_value(req.repo)), ("state", distilled.told(req.state)), ("labels", distilled.told(req.labels)), ("q", distilled.told(req.q)), ("type", distilled.told(req.r#type)), ("milestones", distilled.told(req.milestones)), ("since", distilled.told(req.since)), ("before", distilled.told(req.before)), ("created_by", distilled.told(req.created_by)), ("assigned_by", distilled.told(req.assigned_by)), ("mentioned_by", distilled.told(req.mentioned_by)), ("page", distilled.told(req.page)), ("limit", distilled.told(req.limit)), ("sort", distilled.told(req.sort))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_issues_match(f) }, { res, mode => distilled.json_body<Vec<Issue>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2151,6 +2209,7 @@ pub fn move_issue_pin(req: MoveIssuePinRequest) -> ()
     distilled.set_fact(mut facts, "forgejo.index", .Int(req.index))
     distilled.set_fact(mut facts, "forgejo.position", .Int(req.position))
     let op = described(distilled.Operation { name: "Forgejo.MoveIssuePin", method: "ForgejoIssue/MoveIssuePin", system: "forgejo-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("owner", distilled.to_value(req.owner)), ("repo", distilled.to_value(req.repo)), ("index", distilled.to_value(req.index)), ("position", distilled.to_value(req.position))], [], [], []) }
     match move distilled.execute(op, to, call, { f => move_issue_pin_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2183,6 +2242,7 @@ pub fn pin_issue(req: PinIssueRequest) -> ()
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/repos/{owner}/{repo}/issues/{index}/pin")), ("forgejo.owner", .Str(req.owner.clone())), ("forgejo.repo", .Str(req.repo.clone()))]
     distilled.set_fact(mut facts, "forgejo.index", .Int(req.index))
     let op = described(distilled.Operation { name: "Forgejo.PinIssue", method: "ForgejoIssue/PinIssue", system: "forgejo-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("owner", distilled.to_value(req.owner)), ("repo", distilled.to_value(req.repo)), ("index", distilled.to_value(req.index))], [], [], []) }
     match move distilled.execute(op, to, call, { f => pin_issue_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2221,6 +2281,7 @@ pub fn post_issue_reaction(req: PostIssueReactionRequest) -> Reaction
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/repos/{owner}/{repo}/issues/{index}/reactions")), ("forgejo.owner", .Str(req.owner.clone())), ("forgejo.repo", .Str(req.repo.clone()))]
     distilled.set_fact(mut facts, "forgejo.index", .Int(req.index))
     let op = described(distilled.Operation { name: "Forgejo.PostIssueReaction", method: "ForgejoIssue/PostIssueReaction", system: "forgejo-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("owner", distilled.to_value(req.owner)), ("repo", distilled.to_value(req.repo)), ("index", distilled.to_value(req.index))], [], [], []) }
     match move distilled.execute(op, to, call, { f => post_issue_reaction_match(f) }, { res, mode => distilled.json_body<Reaction>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2252,6 +2313,7 @@ pub fn remove_issue_blocking(req: RemoveIssueBlockingRequest) -> Issue
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/repos/{owner}/{repo}/issues/{index}/blocks")), ("forgejo.owner", .Str(req.owner.clone())), ("forgejo.repo", .Str(req.repo.clone()))]
     distilled.set_fact(mut facts, "forgejo.index", .Int(req.index))
     let op = described(distilled.Operation { name: "Forgejo.RemoveIssueBlocking", method: "ForgejoIssue/RemoveIssueBlocking", system: "forgejo-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("owner", distilled.to_value(req.owner)), ("repo", distilled.to_value(req.repo)), ("index", distilled.to_value(req.index))], [], [], []) }
     match move distilled.execute(op, to, call, { f => remove_issue_blocking_match(f) }, { res, mode => distilled.json_body<Issue>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2283,6 +2345,7 @@ pub fn remove_issue_dependencies(req: RemoveIssueDependenciesRequest) -> Issue
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/repos/{owner}/{repo}/issues/{index}/dependencies")), ("forgejo.owner", .Str(req.owner.clone())), ("forgejo.repo", .Str(req.repo.clone()))]
     distilled.set_fact(mut facts, "forgejo.index", .Int(req.index))
     let op = described(distilled.Operation { name: "Forgejo.RemoveIssueDependencies", method: "ForgejoIssue/RemoveIssueDependencies", system: "forgejo-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("owner", distilled.to_value(req.owner)), ("repo", distilled.to_value(req.repo)), ("index", distilled.to_value(req.index))], [], [], []) }
     match move distilled.execute(op, to, call, { f => remove_issue_dependencies_match(f) }, { res, mode => distilled.json_body<Issue>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2361,6 +2424,7 @@ pub fn search_issues(req: SearchIssuesRequest) -> Vec<Issue>
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Forgejo.SearchIssues", method: "ForgejoIssue/SearchIssues", system: "forgejo-api", attributes: [("url.template", .Str("/repos/issues/search"))] })
+    if distilled.Telemetry.verbose() { op.tell([("state", distilled.told(req.state)), ("labels", distilled.told(req.labels)), ("milestones", distilled.told(req.milestones)), ("q", distilled.told(req.q)), ("priority_repo_id", distilled.told(req.priority_repo_id)), ("type", distilled.told(req.r#type)), ("since", distilled.told(req.since)), ("before", distilled.told(req.before)), ("assigned", distilled.told(req.assigned)), ("created", distilled.told(req.created)), ("mentioned", distilled.told(req.mentioned)), ("review_requested", distilled.told(req.review_requested)), ("reviewed", distilled.told(req.reviewed)), ("owner", distilled.told(req.owner)), ("team", distilled.told(req.team)), ("page", distilled.told(req.page)), ("limit", distilled.told(req.limit)), ("sort", distilled.told(req.sort))], [], [], []) }
     match move distilled.execute(op, to, call, { f => search_issues_match(f) }, { res, mode => distilled.json_body<Vec<Issue>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2393,6 +2457,7 @@ pub fn unpin_issue(req: UnpinIssueRequest) -> ()
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/repos/{owner}/{repo}/issues/{index}/pin")), ("forgejo.owner", .Str(req.owner.clone())), ("forgejo.repo", .Str(req.repo.clone()))]
     distilled.set_fact(mut facts, "forgejo.index", .Int(req.index))
     let op = described(distilled.Operation { name: "Forgejo.UnpinIssue", method: "ForgejoIssue/UnpinIssue", system: "forgejo-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("owner", distilled.to_value(req.owner)), ("repo", distilled.to_value(req.repo)), ("index", distilled.to_value(req.index))], [], [], []) }
     match move distilled.execute(op, to, call, { f => unpin_issue_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

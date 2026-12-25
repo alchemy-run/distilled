@@ -42,6 +42,7 @@ pub fn delete_connection_recording_preferences(req: DeleteConnectionRecordingPre
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "SSMGuiConnect.DeleteConnectionRecordingPreferences", method: "SSMGuiConnect/DeleteConnectionRecordingPreferences", system: "aws-api", attributes: [("url.template", .Str("/DeleteConnectionRecordingPreferences"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_connection_recording_preferences_match(f) }, { res, mode => distilled.json_body<DeleteConnectionRecordingPreferencesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -85,6 +86,7 @@ pub fn get_connection_recording_preferences(req: GetConnectionRecordingPreferenc
     let target: str = "/GetConnectionRecordingPreferences"
     let call = distilled.Call { method: http.Method.Post, target, accept: "" }
     let op = described(distilled.Operation { name: "SSMGuiConnect.GetConnectionRecordingPreferences", method: "SSMGuiConnect/GetConnectionRecordingPreferences", system: "aws-api", attributes: [("url.template", .Str("/GetConnectionRecordingPreferences"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_connection_recording_preferences_match(f) }, { res, mode => distilled.json_body<GetConnectionRecordingPreferencesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -135,6 +137,7 @@ pub fn update_connection_recording_preferences(req: UpdateConnectionRecordingPre
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "SSMGuiConnect.UpdateConnectionRecordingPreferences", method: "SSMGuiConnect/UpdateConnectionRecordingPreferences", system: "aws-api", attributes: [("url.template", .Str("/UpdateConnectionRecordingPreferences"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_connection_recording_preferences_match(f) }, { res, mode => distilled.json_body<UpdateConnectionRecordingPreferencesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

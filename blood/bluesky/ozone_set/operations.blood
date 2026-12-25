@@ -27,6 +27,7 @@ pub fn add_values(req: AddValuesRequest) -> ()
     }
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "Bluesky.AddValues", method: "OzoneSet/AddValues", system: "bluesky-api", attributes: [("url.template", .Str("/xrpc/tools.ozone.set.addValues"))] })
+    if distilled.Telemetry.verbose() { op.tell([("atproto-proxy", distilled.told(req.atproto_proxy))], [], [], []) }
     match move distilled.execute(op, to, call, { f => bluesky.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail bluesky.api_error(found.id, failure)
@@ -56,6 +57,7 @@ pub fn delete_set(req: DeleteSetRequest) -> std.json.Value
     }
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "Bluesky.DeleteSet", method: "OzoneSet/DeleteSet", system: "bluesky-api", attributes: [("url.template", .Str("/xrpc/tools.ozone.set.deleteSet"))] })
+    if distilled.Telemetry.verbose() { op.tell([("atproto-proxy", distilled.told(req.atproto_proxy))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_set_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -90,6 +92,7 @@ pub fn delete_values(req: DeleteValuesRequest) -> ()
     }
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "Bluesky.DeleteValues", method: "OzoneSet/DeleteValues", system: "bluesky-api", attributes: [("url.template", .Str("/xrpc/tools.ozone.set.deleteValues"))] })
+    if distilled.Telemetry.verbose() { op.tell([("atproto-proxy", distilled.told(req.atproto_proxy))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_values_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -123,6 +126,7 @@ pub fn get_values(req: GetValuesRequest) -> GetValuesResponse
     }
     let call = distilled.Call { method: http.Method.Get, target, headers }
     let op = described(distilled.Operation { name: "Bluesky.GetValues", method: "OzoneSet/GetValues", system: "bluesky-api", attributes: [("url.template", .Str("/xrpc/tools.ozone.set.getValues"))] })
+    if distilled.Telemetry.verbose() { op.tell([("name", distilled.to_value(req.name)), ("limit", distilled.told(req.limit)), ("cursor", distilled.told(req.cursor)), ("atproto-proxy", distilled.told(req.atproto_proxy))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_values_match(f) }, { res, mode => distilled.json_body<GetValuesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -193,6 +197,7 @@ pub fn query_sets(req: QuerySetsRequest) -> QuerySetsResponse
     }
     let call = distilled.Call { method: http.Method.Get, target, headers }
     let op = described(distilled.Operation { name: "Bluesky.QuerySets", method: "OzoneSet/QuerySets", system: "bluesky-api", attributes: [("url.template", .Str("/xrpc/tools.ozone.set.querySets"))] })
+    if distilled.Telemetry.verbose() { op.tell([("limit", distilled.told(req.limit)), ("cursor", distilled.told(req.cursor)), ("namePrefix", distilled.told(req.name_prefix)), ("sortBy", distilled.told(req.sort_by)), ("sortDirection", distilled.told(req.sort_direction)), ("atproto-proxy", distilled.told(req.atproto_proxy))], [], [], []) }
     match move distilled.execute(op, to, call, { f => bluesky.api_match(f) }, { res, mode => distilled.json_body<QuerySetsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail bluesky.api_error(found.id, failure)
@@ -252,6 +257,7 @@ pub fn upsert_set(req: UpsertSetRequest) -> SetView
     }
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "Bluesky.UpsertSet", method: "OzoneSet/UpsertSet", system: "bluesky-api", attributes: [("url.template", .Str("/xrpc/tools.ozone.set.upsertSet"))] })
+    if distilled.Telemetry.verbose() { op.tell([("atproto-proxy", distilled.told(req.atproto_proxy))], [], [], []) }
     match move distilled.execute(op, to, call, { f => bluesky.api_match(f) }, { res, mode => distilled.json_body<SetView>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail bluesky.api_error(found.id, failure)

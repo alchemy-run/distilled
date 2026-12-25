@@ -24,6 +24,7 @@ pub fn cancel_direct_upload(req: CancelDirectUploadRequest) -> UploadResponse
     target.push("/cancel")
     let call = distilled.Call { method: http.Method.Put, target }
     let op = described(distilled.Operation { name: "Mux.CancelDirectUpload", method: "MuxVideo/CancelDirectUpload", system: "mux-api", attributes: [("url.template", .Str("/video/v1/uploads/{UPLOAD_ID}/cancel")), ("mux.upload_id", .Str(req.upload_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("UPLOAD_ID", distilled.to_value(req.upload_id))], [], ["url"], []) }
     match move distilled.execute(op, to, call, { f => cancel_direct_upload_match(f) }, { res, mode => distilled.json_body<UploadResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -64,6 +65,7 @@ pub fn create_asset(req: CreateAssetRequest) -> AssetResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Mux.CreateAsset", method: "MuxVideo/CreateAsset", system: "mux-api", attributes: [("url.template", .Str("/video/v1/assets"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], ["url"], []) }
     match move distilled.execute(op, to, call, { f => mux.api_match(f) }, { res, mode => distilled.json_body<AssetResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail mux.api_error(found.id, failure)
@@ -87,6 +89,7 @@ pub fn create_asset_playback_id(req: CreateAssetPlaybackIdRequest) -> CreatePlay
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Mux.CreateAssetPlaybackId", method: "MuxVideo/CreateAssetPlaybackId", system: "mux-api", attributes: [("url.template", .Str("/video/v1/assets/{ASSET_ID}/playback-ids")), ("mux.asset_id", .Str(req.asset_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("ASSET_ID", distilled.to_value(req.asset_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => mux.api_match(f) }, { res, mode => distilled.json_body<CreatePlaybackIDResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail mux.api_error(found.id, failure)
@@ -110,6 +113,7 @@ pub fn create_asset_static_rendition(req: CreateAssetStaticRenditionRequest) -> 
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Mux.CreateAssetStaticRendition", method: "MuxVideo/CreateAssetStaticRendition", system: "mux-api", attributes: [("url.template", .Str("/video/v1/assets/{ASSET_ID}/static-renditions")), ("mux.asset_id", .Str(req.asset_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("ASSET_ID", distilled.to_value(req.asset_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => mux.api_match(f) }, { res, mode => distilled.json_body<CreateStaticRenditionResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail mux.api_error(found.id, failure)
@@ -139,6 +143,7 @@ pub fn create_asset_track(req: CreateAssetTrackRequest) -> CreateTrackResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Mux.CreateAssetTrack", method: "MuxVideo/CreateAssetTrack", system: "mux-api", attributes: [("url.template", .Str("/video/v1/assets/{ASSET_ID}/tracks")), ("mux.asset_id", .Str(req.asset_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("ASSET_ID", distilled.to_value(req.asset_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => mux.api_match(f) }, { res, mode => distilled.json_body<CreateTrackResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail mux.api_error(found.id, failure)
@@ -163,6 +168,7 @@ pub fn create_direct_upload(req: CreateDirectUploadRequest) -> UploadResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Mux.CreateDirectUpload", method: "MuxVideo/CreateDirectUpload", system: "mux-api", attributes: [("url.template", .Str("/video/v1/uploads"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], ["url"], []) }
     match move distilled.execute(op, to, call, { f => mux.api_match(f) }, { res, mode => distilled.json_body<UploadResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail mux.api_error(found.id, failure)
@@ -201,6 +207,7 @@ pub fn create_live_stream(req: CreateLiveStreamRequest) -> LiveStreamResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Mux.CreateLiveStream", method: "MuxVideo/CreateLiveStream", system: "mux-api", attributes: [("url.template", .Str("/video/v1/live-streams"))] })
+    if distilled.Telemetry.verbose() { op.tell([], ["stream_key", "url"], ["srt_passphrase", "stream_key", "url"], []) }
     match move distilled.execute(op, to, call, { f => mux.api_match(f) }, { res, mode => distilled.json_body<LiveStreamResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail mux.api_error(found.id, failure)
@@ -225,6 +232,7 @@ pub fn create_live_stream_playback_id(req: CreateLiveStreamPlaybackIdRequest) ->
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Mux.CreateLiveStreamPlaybackId", method: "MuxVideo/CreateLiveStreamPlaybackId", system: "mux-api", attributes: [("url.template", .Str("/video/v1/live-streams/{LIVE_STREAM_ID}/playback-ids")), ("mux.live_stream_id", .Str(req.live_stream_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("LIVE_STREAM_ID", distilled.to_value(req.live_stream_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => mux.api_match(f) }, { res, mode => distilled.json_body<CreatePlaybackIDResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail mux.api_error(found.id, failure)
@@ -251,6 +259,7 @@ pub fn create_live_stream_simulcast_target(req: CreateLiveStreamSimulcastTargetR
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Mux.CreateLiveStreamSimulcastTarget", method: "MuxVideo/CreateLiveStreamSimulcastTarget", system: "mux-api", attributes: [("url.template", .Str("/video/v1/live-streams/{LIVE_STREAM_ID}/simulcast-targets")), ("mux.live_stream_id", .Str(req.live_stream_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("LIVE_STREAM_ID", distilled.to_value(req.live_stream_id))], ["stream_key", "url"], ["stream_key", "url"], []) }
     match move distilled.execute(op, to, call, { f => mux.api_match(f) }, { res, mode => distilled.json_body<SimulcastTargetResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail mux.api_error(found.id, failure)
@@ -272,6 +281,7 @@ pub fn create_playback_restriction(req: CreatePlaybackRestrictionRequest) -> Pla
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Mux.CreatePlaybackRestriction", method: "MuxVideo/CreatePlaybackRestriction", system: "mux-api", attributes: [("url.template", .Str("/video/v1/playback-restrictions"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => mux.api_match(f) }, { res, mode => distilled.json_body<PlaybackRestrictionResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail mux.api_error(found.id, failure)
@@ -294,6 +304,7 @@ pub fn create_transcription_vocabulary(req: CreateTranscriptionVocabularyRequest
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Mux.CreateTranscriptionVocabulary", method: "MuxVideo/CreateTranscriptionVocabulary", system: "mux-api", attributes: [("url.template", .Str("/video/v1/transcription-vocabularies"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => mux.api_match(f) }, { res, mode => distilled.json_body<TranscriptionVocabularyResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail mux.api_error(found.id, failure)
@@ -309,6 +320,7 @@ pub fn delete_asset(req: DeleteAssetRequest) -> ()
     distilled.push_label(mut target, "ASSET_ID", req.asset_id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Mux.DeleteAsset", method: "MuxVideo/DeleteAsset", system: "mux-api", attributes: [("url.template", .Str("/video/v1/assets/{ASSET_ID}")), ("mux.asset_id", .Str(req.asset_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("ASSET_ID", distilled.to_value(req.asset_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => mux.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail mux.api_error(found.id, failure)
@@ -329,6 +341,7 @@ pub fn delete_asset_playback_id(req: DeleteAssetPlaybackIdRequest) -> ()
     distilled.push_label(mut target, "PLAYBACK_ID", req.playback_id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Mux.DeleteAssetPlaybackId", method: "MuxVideo/DeleteAssetPlaybackId", system: "mux-api", attributes: [("url.template", .Str("/video/v1/assets/{ASSET_ID}/playback-ids/{PLAYBACK_ID}")), ("mux.asset_id", .Str(req.asset_id.clone())), ("mux.playback_id", .Str(req.playback_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("ASSET_ID", distilled.to_value(req.asset_id)), ("PLAYBACK_ID", distilled.to_value(req.playback_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => mux.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail mux.api_error(found.id, failure)
@@ -345,6 +358,7 @@ pub fn delete_asset_shots(req: DeleteAssetShotsRequest) -> ()
     target.push("/shots")
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Mux.DeleteAssetShots", method: "MuxVideo/DeleteAssetShots", system: "mux-api", attributes: [("url.template", .Str("/video/v1/assets/{ASSET_ID}/shots")), ("mux.asset_id", .Str(req.asset_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("ASSET_ID", distilled.to_value(req.asset_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => mux.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail mux.api_error(found.id, failure)
@@ -362,6 +376,7 @@ pub fn delete_asset_static_rendition(req: DeleteAssetStaticRenditionRequest) -> 
     distilled.push_label(mut target, "STATIC_RENDITION_ID", req.static_rendition_id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Mux.DeleteAssetStaticRendition", method: "MuxVideo/DeleteAssetStaticRendition", system: "mux-api", attributes: [("url.template", .Str("/video/v1/assets/{ASSET_ID}/static-renditions/{STATIC_RENDITION_ID}")), ("mux.asset_id", .Str(req.asset_id.clone())), ("mux.static_rendition_id", .Str(req.static_rendition_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("ASSET_ID", distilled.to_value(req.asset_id)), ("STATIC_RENDITION_ID", distilled.to_value(req.static_rendition_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => mux.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail mux.api_error(found.id, failure)
@@ -379,6 +394,7 @@ pub fn delete_asset_thumbnail_time(req: DeleteAssetThumbnailTimeRequest) -> ()
     target.push("/thumbnail-time")
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Mux.DeleteAssetThumbnailTime", method: "MuxVideo/DeleteAssetThumbnailTime", system: "mux-api", attributes: [("url.template", .Str("/video/v1/assets/{ASSET_ID}/thumbnail-time")), ("mux.asset_id", .Str(req.asset_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("ASSET_ID", distilled.to_value(req.asset_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => mux.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail mux.api_error(found.id, failure)
@@ -397,6 +413,7 @@ pub fn delete_asset_track(req: DeleteAssetTrackRequest) -> ()
     distilled.push_label(mut target, "TRACK_ID", req.track_id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Mux.DeleteAssetTrack", method: "MuxVideo/DeleteAssetTrack", system: "mux-api", attributes: [("url.template", .Str("/video/v1/assets/{ASSET_ID}/tracks/{TRACK_ID}")), ("mux.asset_id", .Str(req.asset_id.clone())), ("mux.track_id", .Str(req.track_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("ASSET_ID", distilled.to_value(req.asset_id)), ("TRACK_ID", distilled.to_value(req.track_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => mux.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail mux.api_error(found.id, failure)
@@ -414,6 +431,7 @@ pub fn delete_live_stream(req: DeleteLiveStreamRequest) -> ()
     distilled.push_label(mut target, "LIVE_STREAM_ID", req.live_stream_id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Mux.DeleteLiveStream", method: "MuxVideo/DeleteLiveStream", system: "mux-api", attributes: [("url.template", .Str("/video/v1/live-streams/{LIVE_STREAM_ID}")), ("mux.live_stream_id", .Str(req.live_stream_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("LIVE_STREAM_ID", distilled.to_value(req.live_stream_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => mux.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail mux.api_error(found.id, failure)
@@ -432,6 +450,7 @@ pub fn delete_live_stream_new_asset_settings_static_renditions(req: DeleteLiveSt
     target.push("/new-asset-settings/static-renditions")
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Mux.DeleteLiveStreamNewAssetSettingsStaticRenditions", method: "MuxVideo/DeleteLiveStreamNewAssetSettingsStaticRenditions", system: "mux-api", attributes: [("url.template", .Str("/video/v1/live-streams/{LIVE_STREAM_ID}/new-asset-settings/static-renditions")), ("mux.live_stream_id", .Str(req.live_stream_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("LIVE_STREAM_ID", distilled.to_value(req.live_stream_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => mux.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail mux.api_error(found.id, failure)
@@ -452,6 +471,7 @@ pub fn delete_live_stream_playback_id(req: DeleteLiveStreamPlaybackIdRequest) ->
     distilled.push_label(mut target, "PLAYBACK_ID", req.playback_id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Mux.DeleteLiveStreamPlaybackId", method: "MuxVideo/DeleteLiveStreamPlaybackId", system: "mux-api", attributes: [("url.template", .Str("/video/v1/live-streams/{LIVE_STREAM_ID}/playback-ids/{PLAYBACK_ID}")), ("mux.live_stream_id", .Str(req.live_stream_id.clone())), ("mux.playback_id", .Str(req.playback_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("LIVE_STREAM_ID", distilled.to_value(req.live_stream_id)), ("PLAYBACK_ID", distilled.to_value(req.playback_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => mux.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail mux.api_error(found.id, failure)
@@ -471,6 +491,7 @@ pub fn delete_live_stream_simulcast_target(req: DeleteLiveStreamSimulcastTargetR
     distilled.push_label(mut target, "SIMULCAST_TARGET_ID", req.simulcast_target_id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Mux.DeleteLiveStreamSimulcastTarget", method: "MuxVideo/DeleteLiveStreamSimulcastTarget", system: "mux-api", attributes: [("url.template", .Str("/video/v1/live-streams/{LIVE_STREAM_ID}/simulcast-targets/{SIMULCAST_TARGET_ID}")), ("mux.live_stream_id", .Str(req.live_stream_id.clone())), ("mux.simulcast_target_id", .Str(req.simulcast_target_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("LIVE_STREAM_ID", distilled.to_value(req.live_stream_id)), ("SIMULCAST_TARGET_ID", distilled.to_value(req.simulcast_target_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => mux.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail mux.api_error(found.id, failure)
@@ -486,6 +507,7 @@ pub fn delete_playback_restriction(req: DeletePlaybackRestrictionRequest) -> ()
     distilled.push_label(mut target, "PLAYBACK_RESTRICTION_ID", req.playback_restriction_id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Mux.DeletePlaybackRestriction", method: "MuxVideo/DeletePlaybackRestriction", system: "mux-api", attributes: [("url.template", .Str("/video/v1/playback-restrictions/{PLAYBACK_RESTRICTION_ID}")), ("mux.playback_restriction_id", .Str(req.playback_restriction_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("PLAYBACK_RESTRICTION_ID", distilled.to_value(req.playback_restriction_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => mux.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail mux.api_error(found.id, failure)
@@ -504,6 +526,7 @@ pub fn delete_transcription_vocabulary(req: DeleteTranscriptionVocabularyRequest
     distilled.push_label(mut target, "TRANSCRIPTION_VOCABULARY_ID", req.transcription_vocabulary_id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Mux.DeleteTranscriptionVocabulary", method: "MuxVideo/DeleteTranscriptionVocabulary", system: "mux-api", attributes: [("url.template", .Str("/video/v1/transcription-vocabularies/{TRANSCRIPTION_VOCABULARY_ID}")), ("mux.transcription_vocabulary_id", .Str(req.transcription_vocabulary_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("TRANSCRIPTION_VOCABULARY_ID", distilled.to_value(req.transcription_vocabulary_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => mux.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail mux.api_error(found.id, failure)
@@ -524,6 +547,7 @@ pub fn disable_live_stream(req: DisableLiveStreamRequest) -> DisableLiveStreamRe
     target.push("/disable")
     let call = distilled.Call { method: http.Method.Put, target }
     let op = described(distilled.Operation { name: "Mux.DisableLiveStream", method: "MuxVideo/DisableLiveStream", system: "mux-api", attributes: [("url.template", .Str("/video/v1/live-streams/{LIVE_STREAM_ID}/disable")), ("mux.live_stream_id", .Str(req.live_stream_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("LIVE_STREAM_ID", distilled.to_value(req.live_stream_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => mux.api_match(f) }, { res, mode => distilled.json_body<DisableLiveStreamResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail mux.api_error(found.id, failure)
@@ -540,6 +564,7 @@ pub fn enable_live_stream(req: EnableLiveStreamRequest) -> EnableLiveStreamRespo
     target.push("/enable")
     let call = distilled.Call { method: http.Method.Put, target }
     let op = described(distilled.Operation { name: "Mux.EnableLiveStream", method: "MuxVideo/EnableLiveStream", system: "mux-api", attributes: [("url.template", .Str("/video/v1/live-streams/{LIVE_STREAM_ID}/enable")), ("mux.live_stream_id", .Str(req.live_stream_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("LIVE_STREAM_ID", distilled.to_value(req.live_stream_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => mux.api_match(f) }, { res, mode => distilled.json_body<EnableLiveStreamResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail mux.api_error(found.id, failure)
@@ -556,6 +581,7 @@ pub fn generate_asset_shots(req: GenerateAssetShotsRequest2) -> GenerateAssetSho
     target.push("/shots")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Mux.GenerateAssetShots", method: "MuxVideo/GenerateAssetShots", system: "mux-api", attributes: [("url.template", .Str("/video/v1/assets/{ASSET_ID}/shots")), ("mux.asset_id", .Str(req.asset_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("ASSET_ID", distilled.to_value(req.asset_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => mux.api_match(f) }, { res, mode => distilled.json_body<GenerateAssetShotsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail mux.api_error(found.id, failure)
@@ -582,6 +608,7 @@ pub fn generate_asset_track_subtitles(req: GenerateAssetTrackSubtitlesRequest) -
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Mux.GenerateAssetTrackSubtitles", method: "MuxVideo/GenerateAssetTrackSubtitles", system: "mux-api", attributes: [("url.template", .Str("/video/v1/assets/{ASSET_ID}/tracks/{TRACK_ID}/generate-subtitles")), ("mux.asset_id", .Str(req.asset_id.clone())), ("mux.track_id", .Str(req.track_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("ASSET_ID", distilled.to_value(req.asset_id)), ("TRACK_ID", distilled.to_value(req.track_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => mux.api_match(f) }, { res, mode => distilled.json_body<GenerateTrackSubtitlesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail mux.api_error(found.id, failure)
@@ -599,6 +626,7 @@ pub fn get_asset(req: GetAssetRequest) -> AssetResponse
     distilled.push_label(mut target, "ASSET_ID", req.asset_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Mux.GetAsset", method: "MuxVideo/GetAsset", system: "mux-api", attributes: [("url.template", .Str("/video/v1/assets/{ASSET_ID}")), ("mux.asset_id", .Str(req.asset_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("ASSET_ID", distilled.to_value(req.asset_id))], [], ["url"], []) }
     match move distilled.execute(op, to, call, { f => mux.api_match(f) }, { res, mode => distilled.json_body<AssetResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail mux.api_error(found.id, failure)
@@ -616,6 +644,7 @@ pub fn get_asset_input_info(req: GetAssetInputInfoRequest) -> GetAssetInputInfoR
     target.push("/input-info")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Mux.GetAssetInputInfo", method: "MuxVideo/GetAssetInputInfo", system: "mux-api", attributes: [("url.template", .Str("/video/v1/assets/{ASSET_ID}/input-info")), ("mux.asset_id", .Str(req.asset_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("ASSET_ID", distilled.to_value(req.asset_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => mux.api_match(f) }, { res, mode => distilled.json_body<GetAssetInputInfoResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail mux.api_error(found.id, failure)
@@ -632,6 +661,7 @@ pub fn get_asset_or_livestream_id(req: GetAssetOrLivestreamIdRequest) -> GetAsse
     distilled.push_label(mut target, "PLAYBACK_ID", req.playback_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Mux.GetAssetOrLivestreamId", method: "MuxVideo/GetAssetOrLivestreamId", system: "mux-api", attributes: [("url.template", .Str("/video/v1/playback-ids/{PLAYBACK_ID}")), ("mux.playback_id", .Str(req.playback_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("PLAYBACK_ID", distilled.to_value(req.playback_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => mux.api_match(f) }, { res, mode => distilled.json_body<GetAssetOrLiveStreamIdResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail mux.api_error(found.id, failure)
@@ -649,6 +679,7 @@ pub fn get_asset_playback_id(req: GetAssetPlaybackIdRequest) -> GetAssetPlayback
     distilled.push_label(mut target, "PLAYBACK_ID", req.playback_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Mux.GetAssetPlaybackId", method: "MuxVideo/GetAssetPlaybackId", system: "mux-api", attributes: [("url.template", .Str("/video/v1/assets/{ASSET_ID}/playback-ids/{PLAYBACK_ID}")), ("mux.asset_id", .Str(req.asset_id.clone())), ("mux.playback_id", .Str(req.playback_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("ASSET_ID", distilled.to_value(req.asset_id)), ("PLAYBACK_ID", distilled.to_value(req.playback_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => mux.api_match(f) }, { res, mode => distilled.json_body<GetAssetPlaybackIDResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail mux.api_error(found.id, failure)
@@ -666,6 +697,7 @@ pub fn get_asset_shots(req: GetAssetShotsRequest) -> GetAssetShotsResponse
     target.push("/shots")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Mux.GetAssetShots", method: "MuxVideo/GetAssetShots", system: "mux-api", attributes: [("url.template", .Str("/video/v1/assets/{ASSET_ID}/shots")), ("mux.asset_id", .Str(req.asset_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("ASSET_ID", distilled.to_value(req.asset_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => mux.api_match(f) }, { res, mode => distilled.json_body<GetAssetShotsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail mux.api_error(found.id, failure)
@@ -682,6 +714,7 @@ pub fn get_direct_upload(req: GetDirectUploadRequest) -> UploadResponse
     distilled.push_label(mut target, "UPLOAD_ID", req.upload_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Mux.GetDirectUpload", method: "MuxVideo/GetDirectUpload", system: "mux-api", attributes: [("url.template", .Str("/video/v1/uploads/{UPLOAD_ID}")), ("mux.upload_id", .Str(req.upload_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("UPLOAD_ID", distilled.to_value(req.upload_id))], [], ["url"], []) }
     match move distilled.execute(op, to, call, { f => mux.api_match(f) }, { res, mode => distilled.json_body<UploadResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail mux.api_error(found.id, failure)
@@ -697,6 +730,7 @@ pub fn get_drm_configuration(req: GetDrmConfigurationRequest) -> DRMConfiguratio
     distilled.push_label(mut target, "DRM_CONFIGURATION_ID", req.drm_configuration_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Mux.GetDrmConfiguration", method: "MuxVideo/GetDrmConfiguration", system: "mux-api", attributes: [("url.template", .Str("/video/v1/drm-configurations/{DRM_CONFIGURATION_ID}")), ("mux.drm_configuration_id", .Str(req.drm_configuration_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("DRM_CONFIGURATION_ID", distilled.to_value(req.drm_configuration_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => mux.api_match(f) }, { res, mode => distilled.json_body<DRMConfigurationResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail mux.api_error(found.id, failure)
@@ -715,6 +749,7 @@ pub fn get_live_stream(req: GetLiveStreamRequest) -> LiveStreamResponse
     distilled.push_label(mut target, "LIVE_STREAM_ID", req.live_stream_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Mux.GetLiveStream", method: "MuxVideo/GetLiveStream", system: "mux-api", attributes: [("url.template", .Str("/video/v1/live-streams/{LIVE_STREAM_ID}")), ("mux.live_stream_id", .Str(req.live_stream_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("LIVE_STREAM_ID", distilled.to_value(req.live_stream_id))], [], ["srt_passphrase", "stream_key", "url"], []) }
     match move distilled.execute(op, to, call, { f => mux.api_match(f) }, { res, mode => distilled.json_body<LiveStreamResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail mux.api_error(found.id, failure)
@@ -733,6 +768,7 @@ pub fn get_live_stream_playback_id(req: GetLiveStreamPlaybackIdRequest) -> GetLi
     distilled.push_label(mut target, "PLAYBACK_ID", req.playback_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Mux.GetLiveStreamPlaybackId", method: "MuxVideo/GetLiveStreamPlaybackId", system: "mux-api", attributes: [("url.template", .Str("/video/v1/live-streams/{LIVE_STREAM_ID}/playback-ids/{PLAYBACK_ID}")), ("mux.live_stream_id", .Str(req.live_stream_id.clone())), ("mux.playback_id", .Str(req.playback_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("LIVE_STREAM_ID", distilled.to_value(req.live_stream_id)), ("PLAYBACK_ID", distilled.to_value(req.playback_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => mux.api_match(f) }, { res, mode => distilled.json_body<GetLiveStreamPlaybackIDResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail mux.api_error(found.id, failure)
@@ -753,6 +789,7 @@ pub fn get_live_stream_simulcast_target(req: GetLiveStreamSimulcastTargetRequest
     distilled.push_label(mut target, "SIMULCAST_TARGET_ID", req.simulcast_target_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Mux.GetLiveStreamSimulcastTarget", method: "MuxVideo/GetLiveStreamSimulcastTarget", system: "mux-api", attributes: [("url.template", .Str("/video/v1/live-streams/{LIVE_STREAM_ID}/simulcast-targets/{SIMULCAST_TARGET_ID}")), ("mux.live_stream_id", .Str(req.live_stream_id.clone())), ("mux.simulcast_target_id", .Str(req.simulcast_target_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("LIVE_STREAM_ID", distilled.to_value(req.live_stream_id)), ("SIMULCAST_TARGET_ID", distilled.to_value(req.simulcast_target_id))], [], ["stream_key", "url"], []) }
     match move distilled.execute(op, to, call, { f => mux.api_match(f) }, { res, mode => distilled.json_body<SimulcastTargetResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail mux.api_error(found.id, failure)
@@ -769,6 +806,7 @@ pub fn get_playback_restriction(req: GetPlaybackRestrictionRequest) -> PlaybackR
     distilled.push_label(mut target, "PLAYBACK_RESTRICTION_ID", req.playback_restriction_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Mux.GetPlaybackRestriction", method: "MuxVideo/GetPlaybackRestriction", system: "mux-api", attributes: [("url.template", .Str("/video/v1/playback-restrictions/{PLAYBACK_RESTRICTION_ID}")), ("mux.playback_restriction_id", .Str(req.playback_restriction_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("PLAYBACK_RESTRICTION_ID", distilled.to_value(req.playback_restriction_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => mux.api_match(f) }, { res, mode => distilled.json_body<PlaybackRestrictionResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail mux.api_error(found.id, failure)
@@ -787,6 +825,7 @@ pub fn get_transcription_vocabulary(req: GetTranscriptionVocabularyRequest) -> T
     distilled.push_label(mut target, "TRANSCRIPTION_VOCABULARY_ID", req.transcription_vocabulary_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Mux.GetTranscriptionVocabulary", method: "MuxVideo/GetTranscriptionVocabulary", system: "mux-api", attributes: [("url.template", .Str("/video/v1/transcription-vocabularies/{TRANSCRIPTION_VOCABULARY_ID}")), ("mux.transcription_vocabulary_id", .Str(req.transcription_vocabulary_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("TRANSCRIPTION_VOCABULARY_ID", distilled.to_value(req.transcription_vocabulary_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => mux.api_match(f) }, { res, mode => distilled.json_body<TranscriptionVocabularyResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail mux.api_error(found.id, failure)
@@ -816,6 +855,7 @@ pub fn list_assets(req: ListAssetsRequest) -> ListAssetsResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Mux.ListAssets", method: "MuxVideo/ListAssets", system: "mux-api", attributes: [("url.template", .Str("/video/v1/assets"))] })
+    if distilled.Telemetry.verbose() { op.tell([("limit", distilled.told(req.limit)), ("page", distilled.told(req.page)), ("cursor", distilled.told(req.cursor)), ("live_stream_id", distilled.told(req.live_stream_id)), ("upload_id", distilled.told(req.upload_id))], [], ["url"], []) }
     match move distilled.execute(op, to, call, { f => mux.api_match(f) }, { res, mode => distilled.json_body<ListAssetsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail mux.api_error(found.id, failure)
@@ -880,6 +920,7 @@ pub fn list_delivery_usage(req: ListDeliveryUsageRequest) -> ListDeliveryUsageRe
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Mux.ListDeliveryUsage", method: "MuxVideo/ListDeliveryUsage", system: "mux-api", attributes: [("url.template", .Str("/video/v1/delivery-usage"))] })
+    if distilled.Telemetry.verbose() { op.tell([("page", distilled.told(req.page)), ("limit", distilled.told(req.limit)), ("asset_id", distilled.told(req.asset_id)), ("live_stream_id", distilled.told(req.live_stream_id)), ("timeframe[]", distilled.told(req.timeframe_))], [], [], []) }
     match move distilled.execute(op, to, call, { f => mux.api_match(f) }, { res, mode => distilled.json_body<ListDeliveryUsageResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail mux.api_error(found.id, failure)
@@ -934,6 +975,7 @@ pub fn list_direct_uploads(req: ListDirectUploadsRequest) -> ListUploadsResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Mux.ListDirectUploads", method: "MuxVideo/ListDirectUploads", system: "mux-api", attributes: [("url.template", .Str("/video/v1/uploads"))] })
+    if distilled.Telemetry.verbose() { op.tell([("limit", distilled.told(req.limit)), ("page", distilled.told(req.page))], [], ["url"], []) }
     match move distilled.execute(op, to, call, { f => mux.api_match(f) }, { res, mode => distilled.json_body<ListUploadsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail mux.api_error(found.id, failure)
@@ -988,6 +1030,7 @@ pub fn list_drm_configurations(req: ListDrmConfigurationsRequest) -> ListDRMConf
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Mux.ListDrmConfigurations", method: "MuxVideo/ListDrmConfigurations", system: "mux-api", attributes: [("url.template", .Str("/video/v1/drm-configurations"))] })
+    if distilled.Telemetry.verbose() { op.tell([("page", distilled.told(req.page)), ("limit", distilled.told(req.limit))], [], [], []) }
     match move distilled.execute(op, to, call, { f => mux.api_match(f) }, { res, mode => distilled.json_body<ListDRMConfigurationsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail mux.api_error(found.id, failure)
@@ -1048,6 +1091,7 @@ pub fn list_live_streams(req: ListLiveStreamsRequest) -> ListLiveStreamsResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Mux.ListLiveStreams", method: "MuxVideo/ListLiveStreams", system: "mux-api", attributes: [("url.template", .Str("/video/v1/live-streams"))] })
+    if distilled.Telemetry.verbose() { op.tell([("limit", distilled.told(req.limit)), ("page", distilled.told(req.page)), ("stream_key", distilled.told_secret(req.stream_key is .Some(_))), ("status", distilled.told(req.status))], ["stream_key"], ["srt_passphrase", "stream_key", "url"], []) }
     match move distilled.execute(op, to, call, { f => mux.api_match(f) }, { res, mode => distilled.json_body<ListLiveStreamsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail mux.api_error(found.id, failure)
@@ -1102,6 +1146,7 @@ pub fn list_playback_restrictions(req: ListPlaybackRestrictionsRequest) -> ListP
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Mux.ListPlaybackRestrictions", method: "MuxVideo/ListPlaybackRestrictions", system: "mux-api", attributes: [("url.template", .Str("/video/v1/playback-restrictions"))] })
+    if distilled.Telemetry.verbose() { op.tell([("page", distilled.told(req.page)), ("limit", distilled.told(req.limit))], [], [], []) }
     match move distilled.execute(op, to, call, { f => mux.api_match(f) }, { res, mode => distilled.json_body<ListPlaybackRestrictionsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail mux.api_error(found.id, failure)
@@ -1156,6 +1201,7 @@ pub fn list_transcription_vocabularies(req: ListTranscriptionVocabulariesRequest
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Mux.ListTranscriptionVocabularies", method: "MuxVideo/ListTranscriptionVocabularies", system: "mux-api", attributes: [("url.template", .Str("/video/v1/transcription-vocabularies"))] })
+    if distilled.Telemetry.verbose() { op.tell([("limit", distilled.told(req.limit)), ("page", distilled.told(req.page))], [], [], []) }
     match move distilled.execute(op, to, call, { f => mux.api_match(f) }, { res, mode => distilled.json_body<ListTranscriptionVocabulariesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail mux.api_error(found.id, failure)
@@ -1208,6 +1254,7 @@ pub fn reset_stream_key(req: ResetStreamKeyRequest) -> LiveStreamResponse
     target.push("/reset-stream-key")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Mux.ResetStreamKey", method: "MuxVideo/ResetStreamKey", system: "mux-api", attributes: [("url.template", .Str("/video/v1/live-streams/{LIVE_STREAM_ID}/reset-stream-key")), ("mux.live_stream_id", .Str(req.live_stream_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("LIVE_STREAM_ID", distilled.to_value(req.live_stream_id))], [], ["srt_passphrase", "stream_key", "url"], []) }
     match move distilled.execute(op, to, call, { f => mux.api_match(f) }, { res, mode => distilled.json_body<LiveStreamResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail mux.api_error(found.id, failure)
@@ -1230,6 +1277,7 @@ pub fn signal_live_stream_complete(req: SignalLiveStreamCompleteRequest) -> Sign
     target.push("/complete")
     let call = distilled.Call { method: http.Method.Put, target }
     let op = described(distilled.Operation { name: "Mux.SignalLiveStreamComplete", method: "MuxVideo/SignalLiveStreamComplete", system: "mux-api", attributes: [("url.template", .Str("/video/v1/live-streams/{LIVE_STREAM_ID}/complete")), ("mux.live_stream_id", .Str(req.live_stream_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("LIVE_STREAM_ID", distilled.to_value(req.live_stream_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => mux.api_match(f) }, { res, mode => distilled.json_body<SignalLiveStreamCompleteResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail mux.api_error(found.id, failure)
@@ -1254,6 +1302,7 @@ pub fn update_asset(req: UpdateAssetRequest) -> AssetResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Mux.UpdateAsset", method: "MuxVideo/UpdateAsset", system: "mux-api", attributes: [("url.template", .Str("/video/v1/assets/{ASSET_ID}")), ("mux.asset_id", .Str(req.asset_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("ASSET_ID", distilled.to_value(req.asset_id))], [], ["url"], []) }
     match move distilled.execute(op, to, call, { f => mux.api_match(f) }, { res, mode => distilled.json_body<AssetResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail mux.api_error(found.id, failure)
@@ -1280,6 +1329,7 @@ pub fn update_asset_master_access(req: UpdateAssetMasterAccessRequest) -> AssetR
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Mux.UpdateAssetMasterAccess", method: "MuxVideo/UpdateAssetMasterAccess", system: "mux-api", attributes: [("url.template", .Str("/video/v1/assets/{ASSET_ID}/master-access")), ("mux.asset_id", .Str(req.asset_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("ASSET_ID", distilled.to_value(req.asset_id))], [], ["url"], []) }
     match move distilled.execute(op, to, call, { f => mux.api_match(f) }, { res, mode => distilled.json_body<AssetResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail mux.api_error(found.id, failure)
@@ -1307,6 +1357,7 @@ pub fn update_asset_track(req: UpdateAssetTrackRequest) -> UpdateAssetTrackRespo
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Mux.UpdateAssetTrack", method: "MuxVideo/UpdateAssetTrack", system: "mux-api", attributes: [("url.template", .Str("/video/v1/assets/{ASSET_ID}/tracks/{TRACK_ID}")), ("mux.asset_id", .Str(req.asset_id.clone())), ("mux.track_id", .Str(req.track_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("ASSET_ID", distilled.to_value(req.asset_id)), ("TRACK_ID", distilled.to_value(req.track_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => mux.api_match(f) }, { res, mode => distilled.json_body<UpdateAssetTrackResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail mux.api_error(found.id, failure)
@@ -1338,6 +1389,7 @@ pub fn update_live_stream(req: UpdateLiveStreamRequest) -> LiveStreamResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Mux.UpdateLiveStream", method: "MuxVideo/UpdateLiveStream", system: "mux-api", attributes: [("url.template", .Str("/video/v1/live-streams/{LIVE_STREAM_ID}")), ("mux.live_stream_id", .Str(req.live_stream_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("LIVE_STREAM_ID", distilled.to_value(req.live_stream_id))], [], ["srt_passphrase", "stream_key", "url"], []) }
     match move distilled.execute(op, to, call, { f => mux.api_match(f) }, { res, mode => distilled.json_body<LiveStreamResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail mux.api_error(found.id, failure)
@@ -1361,6 +1413,7 @@ pub fn update_live_stream_embedded_subtitles(req: UpdateLiveStreamEmbeddedSubtit
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Mux.UpdateLiveStreamEmbeddedSubtitles", method: "MuxVideo/UpdateLiveStreamEmbeddedSubtitles", system: "mux-api", attributes: [("url.template", .Str("/video/v1/live-streams/{LIVE_STREAM_ID}/embedded-subtitles")), ("mux.live_stream_id", .Str(req.live_stream_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("LIVE_STREAM_ID", distilled.to_value(req.live_stream_id))], [], ["srt_passphrase", "stream_key", "url"], []) }
     match move distilled.execute(op, to, call, { f => mux.api_match(f) }, { res, mode => distilled.json_body<LiveStreamResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail mux.api_error(found.id, failure)
@@ -1385,6 +1438,7 @@ pub fn update_live_stream_generated_subtitles(req: UpdateLiveStreamGeneratedSubt
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Mux.UpdateLiveStreamGeneratedSubtitles", method: "MuxVideo/UpdateLiveStreamGeneratedSubtitles", system: "mux-api", attributes: [("url.template", .Str("/video/v1/live-streams/{LIVE_STREAM_ID}/generated-subtitles")), ("mux.live_stream_id", .Str(req.live_stream_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("LIVE_STREAM_ID", distilled.to_value(req.live_stream_id))], [], ["srt_passphrase", "stream_key", "url"], []) }
     match move distilled.execute(op, to, call, { f => mux.api_match(f) }, { res, mode => distilled.json_body<LiveStreamResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail mux.api_error(found.id, failure)
@@ -1409,6 +1463,7 @@ pub fn update_live_stream_new_asset_settings_static_renditions(req: UpdateLiveSt
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Mux.UpdateLiveStreamNewAssetSettingsStaticRenditions", method: "MuxVideo/UpdateLiveStreamNewAssetSettingsStaticRenditions", system: "mux-api", attributes: [("url.template", .Str("/video/v1/live-streams/{LIVE_STREAM_ID}/new-asset-settings/static-renditions")), ("mux.live_stream_id", .Str(req.live_stream_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("LIVE_STREAM_ID", distilled.to_value(req.live_stream_id))], [], ["srt_passphrase", "stream_key", "url"], []) }
     match move distilled.execute(op, to, call, { f => mux.api_match(f) }, { res, mode => distilled.json_body<LiveStreamResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail mux.api_error(found.id, failure)
@@ -1434,6 +1489,7 @@ pub fn update_referrer_domain_restriction(req: UpdateReferrerDomainRestrictionRe
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Mux.UpdateReferrerDomainRestriction", method: "MuxVideo/UpdateReferrerDomainRestriction", system: "mux-api", attributes: [("url.template", .Str("/video/v1/playback-restrictions/{PLAYBACK_RESTRICTION_ID}/referrer")), ("mux.playback_restriction_id", .Str(req.playback_restriction_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("PLAYBACK_RESTRICTION_ID", distilled.to_value(req.playback_restriction_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => mux.api_match(f) }, { res, mode => distilled.json_body<PlaybackRestrictionResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail mux.api_error(found.id, failure)
@@ -1459,6 +1515,7 @@ pub fn update_transcription_vocabulary(req: UpdateTranscriptionVocabularyRequest
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Mux.UpdateTranscriptionVocabulary", method: "MuxVideo/UpdateTranscriptionVocabulary", system: "mux-api", attributes: [("url.template", .Str("/video/v1/transcription-vocabularies/{TRANSCRIPTION_VOCABULARY_ID}")), ("mux.transcription_vocabulary_id", .Str(req.transcription_vocabulary_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("TRANSCRIPTION_VOCABULARY_ID", distilled.to_value(req.transcription_vocabulary_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => mux.api_match(f) }, { res, mode => distilled.json_body<TranscriptionVocabularyResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail mux.api_error(found.id, failure)
@@ -1485,6 +1542,7 @@ pub fn update_user_agent_restriction(req: UpdateUserAgentRestrictionRequest) -> 
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Mux.UpdateUserAgentRestriction", method: "MuxVideo/UpdateUserAgentRestriction", system: "mux-api", attributes: [("url.template", .Str("/video/v1/playback-restrictions/{PLAYBACK_RESTRICTION_ID}/user_agent")), ("mux.playback_restriction_id", .Str(req.playback_restriction_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("PLAYBACK_RESTRICTION_ID", distilled.to_value(req.playback_restriction_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => mux.api_match(f) }, { res, mode => distilled.json_body<PlaybackRestrictionResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail mux.api_error(found.id, failure)

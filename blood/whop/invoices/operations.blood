@@ -38,6 +38,7 @@ pub fn cancel_invoice(req: CancelInvoiceRequest) -> Invoice
     headers.push(("Idempotency-Key", distilled.idempotency_key(req.idempotency_key)?))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "Whop.CancelInvoice", method: "Invoices/CancelInvoice", system: "whop-api", attributes: [("url.template", .Str("/invoices/{id}/cancel")), ("whop.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("Idempotency-Key", distilled.told(req.idempotency_key))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cancel_invoice_match(f) }, { res, mode => distilled.json_body<Invoice>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -79,6 +80,7 @@ pub fn charge_invoice(req: ChargeInvoiceRequest) -> Invoice
     headers.push(("Idempotency-Key", distilled.idempotency_key(req.idempotency_key)?))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "Whop.ChargeInvoice", method: "Invoices/ChargeInvoice", system: "whop-api", attributes: [("url.template", .Str("/invoices/{id}/charge")), ("whop.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("Idempotency-Key", distilled.told(req.idempotency_key))], [], [], []) }
     match move distilled.execute(op, to, call, { f => charge_invoice_match(f) }, { res, mode => distilled.json_body<Invoice>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -136,6 +138,7 @@ pub fn create_invoice(req: CreateInvoiceRequest) -> Invoice
     headers.push(("Idempotency-Key", distilled.idempotency_key(req.idempotency_key)?))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "Whop.CreateInvoice", method: "Invoices/CreateInvoice", system: "whop-api", attributes: [("url.template", .Str("/invoices"))] })
+    if distilled.Telemetry.verbose() { op.tell([("Idempotency-Key", distilled.told(req.idempotency_key))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_invoice_match(f) }, { res, mode => distilled.json_body<Invoice>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -169,6 +172,7 @@ pub fn delete_invoice(req: DeleteInvoiceRequest) -> DeleteInvoiceResponse
     distilled.push_label(mut target, "id", req.id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Whop.DeleteInvoice", method: "Invoices/DeleteInvoice", system: "whop-api", attributes: [("url.template", .Str("/invoices/{id}")), ("whop.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_invoice_match(f) }, { res, mode => distilled.json_body<DeleteInvoiceResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -209,6 +213,7 @@ pub fn generate_invoice_pdf(req: GenerateInvoicePdfRequest) -> InvoicePdf
     headers.push(("Idempotency-Key", distilled.idempotency_key(req.idempotency_key)?))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "Whop.GenerateInvoicePdf", method: "Invoices/GenerateInvoicePdf", system: "whop-api", attributes: [("url.template", .Str("/invoices/{id}/generate_pdf")), ("whop.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("Idempotency-Key", distilled.told(req.idempotency_key))], [], [], []) }
     match move distilled.execute(op, to, call, { f => generate_invoice_pdf_match(f) }, { res, mode => distilled.json_body<InvoicePdf>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -235,6 +240,7 @@ pub fn get_invoice(req: GetInvoiceRequest) -> Invoice
     distilled.push_label(mut target, "id", req.id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Whop.GetInvoice", method: "Invoices/GetInvoice", system: "whop-api", attributes: [("url.template", .Str("/invoices/{id}")), ("whop.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_invoice_match(f) }, { res, mode => distilled.json_body<Invoice>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -277,6 +283,7 @@ pub fn issue_invoice(req: IssueInvoiceRequest) -> Invoice
     headers.push(("Idempotency-Key", distilled.idempotency_key(req.idempotency_key)?))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "Whop.IssueInvoice", method: "Invoices/IssueInvoice", system: "whop-api", attributes: [("url.template", .Str("/invoices/{id}/issue")), ("whop.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("Idempotency-Key", distilled.told(req.idempotency_key))], [], [], []) }
     match move distilled.execute(op, to, call, { f => issue_invoice_match(f) }, { res, mode => distilled.json_body<Invoice>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -359,6 +366,7 @@ pub fn list_invoices(req: ListInvoicesRequest) -> ListInvoicesResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Whop.ListInvoices", method: "Invoices/ListInvoices", system: "whop-api", attributes: [("url.template", .Str("/invoices"))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.told(req.account_id)), ("status", distilled.told(req.status)), ("statuses", distilled.told(req.statuses)), ("overdue", distilled.told(req.overdue)), ("scheduled", distilled.told(req.scheduled)), ("member_id", distilled.told(req.member_id)), ("product_id", distilled.told(req.product_id)), ("variant_id", distilled.told(req.variant_id)), ("query", distilled.told(req.query)), ("created_after", distilled.told(req.created_after)), ("created_before", distilled.told(req.created_before)), ("order", distilled.told(req.order)), ("direction", distilled.told(req.direction)), ("first", distilled.told(req.first)), ("after", distilled.told(req.after)), ("last", distilled.told(req.last)), ("before", distilled.told(req.before)), ("include_total_count", distilled.told(req.include_total_count))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_invoices_match(f) }, { res, mode => distilled.json_body<ListInvoicesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -437,6 +445,7 @@ pub fn list_invoice_sends(req: ListInvoiceSendsRequest) -> ListInvoiceSendsRespo
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Whop.ListInvoiceSends", method: "Invoices/ListInvoiceSends", system: "whop-api", attributes: [("url.template", .Str("/invoices/{id}/sends")), ("whop.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("first", distilled.told(req.first)), ("after", distilled.told(req.after)), ("last", distilled.told(req.last)), ("before", distilled.told(req.before))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_invoice_sends_match(f) }, { res, mode => distilled.json_body<ListInvoiceSendsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -527,6 +536,7 @@ pub fn send_invoice(req: SendInvoiceRequest) -> Invoice
     headers.push(("Idempotency-Key", distilled.idempotency_key(req.idempotency_key)?))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "Whop.SendInvoice", method: "Invoices/SendInvoice", system: "whop-api", attributes: [("url.template", .Str("/invoices/{id}/send")), ("whop.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("Idempotency-Key", distilled.told(req.idempotency_key))], [], [], []) }
     match move distilled.execute(op, to, call, { f => send_invoice_match(f) }, { res, mode => distilled.json_body<Invoice>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -559,6 +569,7 @@ pub fn unschedule_invoice(req: UnscheduleInvoiceRequest) -> Invoice
     headers.push(("Idempotency-Key", distilled.idempotency_key(req.idempotency_key)?))
     let call = distilled.Call { method: http.Method.Post, target, headers }
     let op = described(distilled.Operation { name: "Whop.UnscheduleInvoice", method: "Invoices/UnscheduleInvoice", system: "whop-api", attributes: [("url.template", .Str("/invoices/{id}/unschedule")), ("whop.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("Idempotency-Key", distilled.told(req.idempotency_key))], [], [], []) }
     match move distilled.execute(op, to, call, { f => unschedule_invoice_match(f) }, { res, mode => distilled.json_body<Invoice>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -612,6 +623,7 @@ pub fn update_invoice(req: UpdateInvoiceRequest) -> Invoice
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Whop.UpdateInvoice", method: "Invoices/UpdateInvoice", system: "whop-api", attributes: [("url.template", .Str("/invoices/{id}")), ("whop.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_invoice_match(f) }, { res, mode => distilled.json_body<Invoice>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

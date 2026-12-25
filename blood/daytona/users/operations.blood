@@ -15,6 +15,7 @@ pub fn accept_privacy_policies(req: AcceptPrivacyPoliciesRequest) -> ()
     let target: str = "/users/privacy-policies/accept"
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Daytona.AcceptPrivacyPolicies", method: "Users/AcceptPrivacyPolicies", system: "daytona-api", attributes: [("url.template", .Str("/users/privacy-policies/accept"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => daytona.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail daytona.api_error(found.id, failure)
@@ -31,6 +32,7 @@ pub fn confirm_pending_sso_link(req: ConfirmPendingSsoLinkRequest) -> ()
     target.push("/confirm")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Daytona.ConfirmPendingSsoLink", method: "Users/ConfirmPendingSsoLink", system: "daytona-api", attributes: [("url.template", .Str("/users/me/pending-sso-links/{id}/confirm")), ("daytona.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => daytona.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail daytona.api_error(found.id, failure)
@@ -46,6 +48,7 @@ pub fn dismiss_pending_sso_link(req: DismissPendingSsoLinkRequest) -> ()
     distilled.push_label(mut target, "id", req.id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Daytona.DismissPendingSsoLink", method: "Users/DismissPendingSsoLink", system: "daytona-api", attributes: [("url.template", .Str("/users/me/pending-sso-links/{id}")), ("daytona.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => daytona.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail daytona.api_error(found.id, failure)
@@ -61,6 +64,7 @@ pub fn get_account_providers(req: GetAccountProvidersRequest) -> Vec<AccountProv
     let target: str = "/users/account-providers"
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Daytona.GetAccountProviders", method: "Users/GetAccountProviders", system: "daytona-api", attributes: [("url.template", .Str("/users/account-providers"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => daytona.api_match(f) }, { res, mode => distilled.json_body<Vec<AccountProvider>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail daytona.api_error(found.id, failure)
@@ -75,6 +79,7 @@ pub fn get_authenticated_user(req: GetAuthenticatedUserRequest) -> User
     let target: str = "/users/me"
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Daytona.GetAuthenticatedUser", method: "Users/GetAuthenticatedUser", system: "daytona-api", attributes: [("url.template", .Str("/users/me"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => daytona.api_match(f) }, { res, mode => distilled.json_body<User>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail daytona.api_error(found.id, failure)
@@ -89,6 +94,7 @@ pub fn list_pending_sso_links(req: ListPendingSsoLinksRequest) -> Vec<PendingSso
     let target: str = "/users/me/pending-sso-links"
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Daytona.ListPendingSsoLinks", method: "Users/ListPendingSsoLinks", system: "daytona-api", attributes: [("url.template", .Str("/users/me/pending-sso-links"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => daytona.api_match(f) }, { res, mode => distilled.json_body<Vec<PendingSsoLink>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail daytona.api_error(found.id, failure)
@@ -105,6 +111,7 @@ pub fn login_record(req: LoginRecordRequest) -> ()
     let target: str = "/users/me/logins"
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Daytona.LoginRecord", method: "Users/LoginRecord", system: "daytona-api", attributes: [("url.template", .Str("/users/me/logins"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => daytona.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail daytona.api_error(found.id, failure)
@@ -127,6 +134,7 @@ pub fn record_support_contact(req: RecordSupportContactRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Daytona.RecordSupportContact", method: "Users/RecordSupportContact", system: "daytona-api", attributes: [("url.template", .Str("/users/me/support-contacts"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => daytona.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail daytona.api_error(found.id, failure)

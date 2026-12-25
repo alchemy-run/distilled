@@ -27,6 +27,7 @@ pub fn autoresearch_archive_create(req: AutoresearchArchiveCreateRequest) -> Aut
     target.push("/archive/")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "PostHog.AutoresearchArchiveCreate", method: "Autoresearch/AutoresearchArchiveCreate", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/autoresearch/{id}/archive/")), ("posthog.project_id", .Str(req.project_id.clone())), ("posthog.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => autoresearch_archive_create_match(f) }, { res, mode => distilled.json_body<AutoresearchPipeline>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -57,6 +58,7 @@ pub fn autoresearch_destroy(req: AutoresearchDestroyRequest) -> ()
     target.push("/")
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "PostHog.AutoresearchDestroy", method: "Autoresearch/AutoresearchDestroy", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/autoresearch/{id}/")), ("posthog.project_id", .Str(req.project_id.clone())), ("posthog.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => autoresearch_destroy_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -87,6 +89,7 @@ pub fn autoresearch_resume_create(req: AutoresearchResumeCreateRequest) -> Autor
     target.push("/resume/")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "PostHog.AutoresearchResumeCreate", method: "Autoresearch/AutoresearchResumeCreate", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/autoresearch/{id}/resume/")), ("posthog.project_id", .Str(req.project_id.clone())), ("posthog.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => autoresearch_resume_create_match(f) }, { res, mode => distilled.json_body<AutoresearchPipeline>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -124,6 +127,7 @@ pub fn autoresearch_training_runs_artifacts_delete_create(req: AutoresearchTrain
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "PostHog.AutoresearchTrainingRunsArtifactsDeleteCreate", method: "Autoresearch/AutoresearchTrainingRunsArtifactsDeleteCreate", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/autoresearch/{pipeline_id}/training_runs/{id}/artifacts/delete/")), ("posthog.project_id", .Str(req.project_id.clone())), ("posthog.pipeline_id", .Str(req.pipeline_id.clone())), ("posthog.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("pipeline_id", distilled.to_value(req.pipeline_id)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => autoresearch_training_runs_artifacts_delete_create_match(f) }, { res, mode => distilled.json_body<ArtifactDeleteResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -159,6 +163,7 @@ pub fn autoresearch_training_runs_artifacts_get_create(req: AutoresearchTraining
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "PostHog.AutoresearchTrainingRunsArtifactsGetCreate", method: "Autoresearch/AutoresearchTrainingRunsArtifactsGetCreate", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/autoresearch/{pipeline_id}/training_runs/{id}/artifacts/get/")), ("posthog.project_id", .Str(req.project_id.clone())), ("posthog.pipeline_id", .Str(req.pipeline_id.clone())), ("posthog.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("pipeline_id", distilled.to_value(req.pipeline_id)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => autoresearch_training_runs_artifacts_get_create_match(f) }, { res, mode => distilled.json_body<ArtifactContent>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -197,6 +202,7 @@ pub fn autoresearch_training_runs_artifacts_upload_create(req: AutoresearchTrain
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "PostHog.AutoresearchTrainingRunsArtifactsUploadCreate", method: "Autoresearch/AutoresearchTrainingRunsArtifactsUploadCreate", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/autoresearch/{pipeline_id}/training_runs/{id}/artifacts/upload/")), ("posthog.project_id", .Str(req.project_id.clone())), ("posthog.pipeline_id", .Str(req.pipeline_id.clone())), ("posthog.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("pipeline_id", distilled.to_value(req.pipeline_id)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => autoresearch_training_runs_artifacts_upload_create_match(f) }, { res, mode => distilled.json_body<StoredArtifact>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -231,6 +237,7 @@ pub fn autoresearch_training_runs_stop_create(req: AutoresearchTrainingRunsStopC
     target.push("/stop/")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "PostHog.AutoresearchTrainingRunsStopCreate", method: "Autoresearch/AutoresearchTrainingRunsStopCreate", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/autoresearch/{pipeline_id}/training_runs/{id}/stop/")), ("posthog.project_id", .Str(req.project_id.clone())), ("posthog.pipeline_id", .Str(req.pipeline_id.clone())), ("posthog.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("pipeline_id", distilled.to_value(req.pipeline_id)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => autoresearch_training_runs_stop_create_match(f) }, { res, mode => distilled.json_body<AutoresearchTrainingRun>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -267,6 +274,7 @@ pub fn autoresearch_validate_create(req: AutoresearchValidateCreateRequest) -> V
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "PostHog.AutoresearchValidateCreate", method: "Autoresearch/AutoresearchValidateCreate", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/autoresearch/validate/")), ("posthog.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { res, mode => distilled.json_body<ValidatePipelineResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -296,6 +304,7 @@ pub fn autoresearch_validate_online_create(req: AutoresearchValidateOnlineCreate
     target.push("/validate_online/")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "PostHog.AutoresearchValidateOnlineCreate", method: "Autoresearch/AutoresearchValidateOnlineCreate", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/autoresearch/{id}/validate_online/")), ("posthog.project_id", .Str(req.project_id.clone())), ("posthog.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => autoresearch_validate_online_create_match(f) }, { res, mode => distilled.json_body<Vec<AutoresearchRun>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -342,6 +351,7 @@ pub fn create_autoresearch(req: CreateAutoresearchRequest) -> AutoresearchPipeli
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "PostHog.CreateAutoresearch", method: "Autoresearch/CreateAutoresearch", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/autoresearch/")), ("posthog.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { res, mode => distilled.json_body<AutoresearchPipeline>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -368,6 +378,7 @@ pub fn create_autoresearch_pause(req: CreateAutoresearchPauseRequest) -> Autores
     target.push("/pause/")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "PostHog.CreateAutoresearchPause", method: "Autoresearch/CreateAutoresearchPause", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/autoresearch/{id}/pause/")), ("posthog.project_id", .Str(req.project_id.clone())), ("posthog.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_autoresearch_pause_match(f) }, { res, mode => distilled.json_body<AutoresearchPipeline>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -407,6 +418,7 @@ pub fn create_autoresearch_resolve_template(req: CreateAutoresearchResolveTempla
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "PostHog.CreateAutoresearchResolveTemplate", method: "Autoresearch/CreateAutoresearchResolveTemplate", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/autoresearch/resolve-template/")), ("posthog.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_autoresearch_resolve_template_match(f) }, { res, mode => distilled.json_body<ResolvedTemplate>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -438,6 +450,7 @@ pub fn create_autoresearch_score(req: CreateAutoresearchScoreRequest) -> Autores
     target.push("/score/")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "PostHog.CreateAutoresearchScore", method: "Autoresearch/CreateAutoresearchScore", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/autoresearch/{id}/score/")), ("posthog.project_id", .Str(req.project_id.clone())), ("posthog.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_autoresearch_score_match(f) }, { res, mode => distilled.json_body<AutoresearchRun>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -472,6 +485,7 @@ pub fn create_autoresearch_suggestion(req: CreateAutoresearchSuggestionRequest) 
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "PostHog.CreateAutoresearchSuggestion", method: "Autoresearch/CreateAutoresearchSuggestion", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/autoresearch/{pipeline_id}/suggestions/")), ("posthog.project_id", .Str(req.project_id.clone())), ("posthog.pipeline_id", .Str(req.pipeline_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("pipeline_id", distilled.to_value(req.pipeline_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { res, mode => distilled.json_body<AutoresearchSuggestion>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -511,6 +525,7 @@ pub fn create_autoresearch_suggestions_respond(req: CreateAutoresearchSuggestion
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "PostHog.CreateAutoresearchSuggestionsRespond", method: "Autoresearch/CreateAutoresearchSuggestionsRespond", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/autoresearch/{pipeline_id}/suggestions/{id}/respond/")), ("posthog.project_id", .Str(req.project_id.clone())), ("posthog.pipeline_id", .Str(req.pipeline_id.clone())), ("posthog.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("pipeline_id", distilled.to_value(req.pipeline_id)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_autoresearch_suggestions_respond_match(f) }, { res, mode => distilled.json_body<AutoresearchSuggestion>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -550,6 +565,7 @@ pub fn create_autoresearch_train(req: CreateAutoresearchTrainRequest) -> Autores
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "PostHog.CreateAutoresearchTrain", method: "Autoresearch/CreateAutoresearchTrain", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/autoresearch/{id}/train/")), ("posthog.project_id", .Str(req.project_id.clone())), ("posthog.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_autoresearch_train_match(f) }, { res, mode => distilled.json_body<AutoresearchTrainingRun>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -586,6 +602,7 @@ pub fn create_autoresearch_training_run(req: CreateAutoresearchTrainingRunReques
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "PostHog.CreateAutoresearchTrainingRun", method: "Autoresearch/CreateAutoresearchTrainingRun", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/autoresearch/{pipeline_id}/training_runs/")), ("posthog.project_id", .Str(req.project_id.clone())), ("posthog.pipeline_id", .Str(req.pipeline_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("pipeline_id", distilled.to_value(req.pipeline_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_autoresearch_training_run_match(f) }, { res, mode => distilled.json_body<AutoresearchTrainingRun>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -635,6 +652,7 @@ pub fn create_autoresearch_training_runs_complete(req: CreateAutoresearchTrainin
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "PostHog.CreateAutoresearchTrainingRunsComplete", method: "Autoresearch/CreateAutoresearchTrainingRunsComplete", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/autoresearch/{pipeline_id}/training_runs/{id}/complete/")), ("posthog.project_id", .Str(req.project_id.clone())), ("posthog.pipeline_id", .Str(req.pipeline_id.clone())), ("posthog.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("pipeline_id", distilled.to_value(req.pipeline_id)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_autoresearch_training_runs_complete_match(f) }, { res, mode => distilled.json_body<AutoresearchTrainingRun>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -686,6 +704,7 @@ pub fn create_autoresearch_training_runs_iteration(req: CreateAutoresearchTraini
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "PostHog.CreateAutoresearchTrainingRunsIteration", method: "Autoresearch/CreateAutoresearchTrainingRunsIteration", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/autoresearch/{pipeline_id}/training_runs/{id}/iterations/")), ("posthog.project_id", .Str(req.project_id.clone())), ("posthog.pipeline_id", .Str(req.pipeline_id.clone())), ("posthog.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("pipeline_id", distilled.to_value(req.pipeline_id)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_autoresearch_training_runs_iteration_match(f) }, { res, mode => distilled.json_body<AutoresearchIteration>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -724,6 +743,7 @@ pub fn create_autoresearch_training_runs_materialize_feature(req: CreateAutorese
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "PostHog.CreateAutoresearchTrainingRunsMaterializeFeature", method: "Autoresearch/CreateAutoresearchTrainingRunsMaterializeFeature", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/autoresearch/{pipeline_id}/training_runs/{id}/materialize-features/")), ("posthog.project_id", .Str(req.project_id.clone())), ("posthog.pipeline_id", .Str(req.pipeline_id.clone())), ("posthog.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("pipeline_id", distilled.to_value(req.pipeline_id)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_autoresearch_training_runs_materialize_feature_match(f) }, { res, mode => distilled.json_body<MaterializeFeaturesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -747,6 +767,7 @@ pub fn get_autoresearch(req: GetAutoresearchRequest) -> AutoresearchPipeline
     target.push("/")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "PostHog.GetAutoresearch", method: "Autoresearch/GetAutoresearch", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/autoresearch/{id}/")), ("posthog.project_id", .Str(req.project_id.clone())), ("posthog.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { res, mode => distilled.json_body<AutoresearchPipeline>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -766,6 +787,7 @@ pub fn get_autoresearch_agent_model(req: GetAutoresearchAgentModelRequest) -> Ag
     target.push("/autoresearch/agent_models/")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "PostHog.GetAutoresearchAgentModel", method: "Autoresearch/GetAutoresearchAgentModel", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/autoresearch/agent_models/")), ("posthog.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { res, mode => distilled.json_body<AgentModelOptions>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -786,6 +808,7 @@ pub fn get_autoresearch_limit(req: GetAutoresearchLimitRequest) -> ProjectLimits
     target.push("/autoresearch/limits/")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "PostHog.GetAutoresearchLimit", method: "Autoresearch/GetAutoresearchLimit", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/autoresearch/limits/")), ("posthog.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { res, mode => distilled.json_body<ProjectLimits>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -808,6 +831,7 @@ pub fn get_autoresearch_model(req: GetAutoresearchModelRequest) -> AutoresearchM
     target.push("/")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "PostHog.GetAutoresearchModel", method: "Autoresearch/GetAutoresearchModel", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/autoresearch/{pipeline_id}/models/{id}/")), ("posthog.project_id", .Str(req.project_id.clone())), ("posthog.pipeline_id", .Str(req.pipeline_id.clone())), ("posthog.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("pipeline_id", distilled.to_value(req.pipeline_id)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { res, mode => distilled.json_body<AutoresearchModel>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -839,6 +863,7 @@ pub fn get_autoresearch_online_performance(req: GetAutoresearchOnlinePerformance
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "PostHog.GetAutoresearchOnlinePerformance", method: "Autoresearch/GetAutoresearchOnlinePerformance", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/autoresearch/{id}/online_performance/")), ("posthog.project_id", .Str(req.project_id.clone())), ("posthog.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("id", distilled.to_value(req.id)), ("limit", distilled.told(req.limit))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_autoresearch_online_performance_match(f) }, { res, mode => distilled.json_body<OnlinePerformance>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -862,6 +887,7 @@ pub fn get_autoresearch_run(req: GetAutoresearchRunRequest) -> AutoresearchRun
     target.push("/")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "PostHog.GetAutoresearchRun", method: "Autoresearch/GetAutoresearchRun", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/autoresearch/{pipeline_id}/runs/{id}/")), ("posthog.project_id", .Str(req.project_id.clone())), ("posthog.pipeline_id", .Str(req.pipeline_id.clone())), ("posthog.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("pipeline_id", distilled.to_value(req.pipeline_id)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { res, mode => distilled.json_body<AutoresearchRun>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -882,6 +908,7 @@ pub fn get_autoresearch_suggestion(req: GetAutoresearchSuggestionRequest) -> Aut
     target.push("/")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "PostHog.GetAutoresearchSuggestion", method: "Autoresearch/GetAutoresearchSuggestion", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/autoresearch/{pipeline_id}/suggestions/{id}/")), ("posthog.project_id", .Str(req.project_id.clone())), ("posthog.pipeline_id", .Str(req.pipeline_id.clone())), ("posthog.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("pipeline_id", distilled.to_value(req.pipeline_id)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { res, mode => distilled.json_body<AutoresearchSuggestion>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -903,6 +930,7 @@ pub fn get_autoresearch_training_run(req: GetAutoresearchTrainingRunRequest) -> 
     target.push("/")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "PostHog.GetAutoresearchTrainingRun", method: "Autoresearch/GetAutoresearchTrainingRun", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/autoresearch/{pipeline_id}/training_runs/{id}/")), ("posthog.project_id", .Str(req.project_id.clone())), ("posthog.pipeline_id", .Str(req.pipeline_id.clone())), ("posthog.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("pipeline_id", distilled.to_value(req.pipeline_id)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { res, mode => distilled.json_body<AutoresearchTrainingRun>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -924,6 +952,7 @@ pub fn get_autoresearch_training_runs_artifact(req: GetAutoresearchTrainingRunsA
     target.push("/artifacts/")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "PostHog.GetAutoresearchTrainingRunsArtifact", method: "Autoresearch/GetAutoresearchTrainingRunsArtifact", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/autoresearch/{pipeline_id}/training_runs/{id}/artifacts/")), ("posthog.project_id", .Str(req.project_id.clone())), ("posthog.pipeline_id", .Str(req.pipeline_id.clone())), ("posthog.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("pipeline_id", distilled.to_value(req.pipeline_id)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { res, mode => distilled.json_body<ArtifactList>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -948,6 +977,7 @@ pub fn get_autoresearch_training_runs_history(req: GetAutoresearchTrainingRunsHi
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "PostHog.GetAutoresearchTrainingRunsHistory", method: "Autoresearch/GetAutoresearchTrainingRunsHistory", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/autoresearch/{pipeline_id}/training_runs/history/")), ("posthog.project_id", .Str(req.project_id.clone())), ("posthog.pipeline_id", .Str(req.pipeline_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("pipeline_id", distilled.to_value(req.pipeline_id)), ("limit", distilled.told(req.limit))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { res, mode => distilled.json_body<TrainingRunHistory>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -972,6 +1002,7 @@ pub fn list_autoresearch(req: ListAutoresearchRequest) -> PaginatedAutoresearchP
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "PostHog.ListAutoresearch", method: "Autoresearch/ListAutoresearch", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/autoresearch/")), ("posthog.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("limit", distilled.told(req.limit)), ("offset", distilled.told(req.offset))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { res, mode => distilled.json_body<PaginatedAutoresearchPipelineList>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -998,6 +1029,7 @@ pub fn list_autoresearch_models(req: ListAutoresearchModelsRequest) -> Paginated
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "PostHog.ListAutoresearchModels", method: "Autoresearch/ListAutoresearchModels", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/autoresearch/{pipeline_id}/models/")), ("posthog.project_id", .Str(req.project_id.clone())), ("posthog.pipeline_id", .Str(req.pipeline_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("pipeline_id", distilled.to_value(req.pipeline_id)), ("limit", distilled.told(req.limit)), ("offset", distilled.told(req.offset))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { res, mode => distilled.json_body<PaginatedAutoresearchModelList>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -1022,6 +1054,7 @@ pub fn list_autoresearch_runs(req: ListAutoresearchRunsRequest) -> PaginatedAuto
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "PostHog.ListAutoresearchRuns", method: "Autoresearch/ListAutoresearchRuns", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/autoresearch/{pipeline_id}/runs/")), ("posthog.project_id", .Str(req.project_id.clone())), ("posthog.pipeline_id", .Str(req.pipeline_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("pipeline_id", distilled.to_value(req.pipeline_id)), ("limit", distilled.told(req.limit)), ("offset", distilled.told(req.offset))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { res, mode => distilled.json_body<PaginatedAutoresearchRunList>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -1047,6 +1080,7 @@ pub fn list_autoresearch_suggestions(req: ListAutoresearchSuggestionsRequest) ->
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "PostHog.ListAutoresearchSuggestions", method: "Autoresearch/ListAutoresearchSuggestions", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/autoresearch/{pipeline_id}/suggestions/")), ("posthog.project_id", .Str(req.project_id.clone())), ("posthog.pipeline_id", .Str(req.pipeline_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("pipeline_id", distilled.to_value(req.pipeline_id)), ("limit", distilled.told(req.limit)), ("offset", distilled.told(req.offset))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { res, mode => distilled.json_body<PaginatedAutoresearchSuggestionList>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -1067,6 +1101,7 @@ pub fn list_autoresearch_templates(req: ListAutoresearchTemplatesRequest) -> Vec
     target.push("/autoresearch/templates/")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "PostHog.ListAutoresearchTemplates", method: "Autoresearch/ListAutoresearchTemplates", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/autoresearch/templates/")), ("posthog.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { res, mode => distilled.json_body<Vec<TemplateInfo>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -1092,6 +1127,7 @@ pub fn list_autoresearch_training_runs(req: ListAutoresearchTrainingRunsRequest)
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "PostHog.ListAutoresearchTrainingRuns", method: "Autoresearch/ListAutoresearchTrainingRuns", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/autoresearch/{pipeline_id}/training_runs/")), ("posthog.project_id", .Str(req.project_id.clone())), ("posthog.pipeline_id", .Str(req.pipeline_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("pipeline_id", distilled.to_value(req.pipeline_id)), ("limit", distilled.told(req.limit)), ("offset", distilled.told(req.offset))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { res, mode => distilled.json_body<PaginatedAutoresearchTrainingRunList>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -1136,6 +1172,7 @@ pub fn update_autoresearch(req: UpdateAutoresearchRequest) -> AutoresearchPipeli
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "PostHog.UpdateAutoresearch", method: "Autoresearch/UpdateAutoresearch", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/autoresearch/{id}/")), ("posthog.project_id", .Str(req.project_id.clone())), ("posthog.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { res, mode => distilled.json_body<AutoresearchPipeline>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -1168,6 +1205,7 @@ pub fn update_autoresearch_limits_partial(req: UpdateAutoresearchLimitsPartialRe
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "PostHog.UpdateAutoresearchLimitsPartial", method: "Autoresearch/UpdateAutoresearchLimitsPartial", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/autoresearch/limits/")), ("posthog.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_autoresearch_limits_partial_match(f) }, { res, mode => distilled.json_body<ProjectLimits>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1216,6 +1254,7 @@ pub fn update_autoresearch_partial(req: UpdateAutoresearchPartialRequest) -> Aut
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "PostHog.UpdateAutoresearchPartial", method: "Autoresearch/UpdateAutoresearchPartial", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/autoresearch/{id}/")), ("posthog.project_id", .Str(req.project_id.clone())), ("posthog.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { res, mode => distilled.json_body<AutoresearchPipeline>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)

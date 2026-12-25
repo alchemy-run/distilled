@@ -42,6 +42,7 @@ pub fn delete_connection(req: DeleteConnectionRequest) -> ()
     }
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "IoTDataPlane.DeleteConnection", method: "IoTDataPlane/DeleteConnection", system: "aws-api", attributes: [("url.template", .Str("/connections/{clientId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("clientId", distilled.to_value(req.client_id)), ("cleanSession", distilled.told(req.clean_session)), ("preventWillMessage", distilled.told(req.prevent_will_message))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_connection_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -96,6 +97,7 @@ pub fn delete_thing_shadow(req: DeleteThingShadowRequest, f: ([u8]) -> () fails 
     }
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "IoTDataPlane.DeleteThingShadow", method: "IoTDataPlane/DeleteThingShadow", system: "aws-api", attributes: [("url.template", .Str("/things/{thingName}/shadow"))] })
+    if distilled.Telemetry.verbose() { op.tell([("thingName", distilled.to_value(req.thing_name)), ("name", distilled.told(req.shadow_name))], [], [], []) }
     match move distilled.download(op, to, call, { f => delete_thing_shadow_match(f) }, { chunk => f(chunk)? })? {
         .Done(headers) => headers
         .Failed { failure, found } => match found.id {
@@ -143,6 +145,7 @@ pub fn get_connection(req: GetConnectionRequest) -> GetConnectionResponse
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "IoTDataPlane.GetConnection", method: "IoTDataPlane/GetConnection", system: "aws-api", attributes: [("url.template", .Str("/connections/{clientId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("clientId", distilled.to_value(req.client_id)), ("includeSocketInformation", distilled.told(req.include_socket_information))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_connection_match(f) }, { res, mode => distilled.json_body<GetConnectionResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -194,6 +197,7 @@ pub fn get_retained_message(req: GetRetainedMessageRequest) -> GetRetainedMessag
     distilled.push_label(mut target, "topic", req.topic)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "IoTDataPlane.GetRetainedMessage", method: "IoTDataPlane/GetRetainedMessage", system: "aws-api", attributes: [("url.template", .Str("/retainedMessage/{topic}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("topic", distilled.to_value(req.topic))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_retained_message_match(f) }, { res, mode => distilled.json_body<GetRetainedMessageResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -251,6 +255,7 @@ pub fn get_thing_shadow(req: GetThingShadowRequest, f: ([u8]) -> () fails E) -> 
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "IoTDataPlane.GetThingShadow", method: "IoTDataPlane/GetThingShadow", system: "aws-api", attributes: [("url.template", .Str("/things/{thingName}/shadow"))] })
+    if distilled.Telemetry.verbose() { op.tell([("thingName", distilled.to_value(req.thing_name)), ("name", distilled.told(req.shadow_name))], [], [], []) }
     match move distilled.download(op, to, call, { f => get_thing_shadow_match(f) }, { chunk => f(chunk)? })? {
         .Done(headers) => headers
         .Failed { failure, found } => match found.id {
@@ -306,6 +311,7 @@ pub fn list_named_shadows_for_thing(req: ListNamedShadowsForThingRequest) -> Lis
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "IoTDataPlane.ListNamedShadowsForThing", method: "IoTDataPlane/ListNamedShadowsForThing", system: "aws-api", attributes: [("url.template", .Str("/api/things/shadow/ListNamedShadowsForThing/{thingName}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("thingName", distilled.to_value(req.thing_name)), ("nextToken", distilled.told(req.next_token)), ("pageSize", distilled.told(req.page_size))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_named_shadows_for_thing_match(f) }, { res, mode => distilled.json_body<ListNamedShadowsForThingResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -364,6 +370,7 @@ pub fn list_retained_messages(req: ListRetainedMessagesRequest) -> ListRetainedM
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "IoTDataPlane.ListRetainedMessages", method: "IoTDataPlane/ListRetainedMessages", system: "aws-api", attributes: [("url.template", .Str("/retainedMessage"))] })
+    if distilled.Telemetry.verbose() { op.tell([("nextToken", distilled.told(req.next_token)), ("maxResults", distilled.told(req.max_results))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_retained_messages_match(f) }, { res, mode => distilled.json_body<ListRetainedMessagesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -447,6 +454,7 @@ pub fn list_subscriptions(req: ListSubscriptionsRequest) -> ListSubscriptionsRes
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "IoTDataPlane.ListSubscriptions", method: "IoTDataPlane/ListSubscriptions", system: "aws-api", attributes: [("url.template", .Str("/connections/{clientId}/subscriptions"))] })
+    if distilled.Telemetry.verbose() { op.tell([("clientId", distilled.to_value(req.client_id)), ("nextToken", distilled.told(req.next_token)), ("maxResults", distilled.told(req.max_results))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_subscriptions_match(f) }, { res, mode => distilled.json_body<ListSubscriptionsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -556,6 +564,7 @@ pub fn publish(req: PublishRequest) -> ()
     }
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "IoTDataPlane.Publish", method: "IoTDataPlane/Publish", system: "aws-api", attributes: [("url.template", .Str("/topics/{topic}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("topic", distilled.to_value(req.topic)), ("qos", distilled.told(req.qos)), ("retain", distilled.told(req.retain)), ("x-amz-mqtt5-user-properties", distilled.told(req.user_properties)), ("x-amz-mqtt5-payload-format-indicator", distilled.told(req.payload_format_indicator)), ("contentType", distilled.told(req.content_type)), ("responseTopic", distilled.told(req.response_topic)), ("x-amz-mqtt5-correlation-data", distilled.told(req.correlation_data)), ("messageExpiry", distilled.told(req.message_expiry))], [], [], []) }
     match move distilled.execute(op, to, call, { f => publish_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -635,6 +644,7 @@ pub fn send_direct_message(req: SendDirectMessageRequest) -> SendDirectMessageRe
     }
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "IoTDataPlane.SendDirectMessage", method: "IoTDataPlane/SendDirectMessage", system: "aws-api", attributes: [("url.template", .Str("/connections/{clientId}/messages"))] })
+    if distilled.Telemetry.verbose() { op.tell([("clientId", distilled.to_value(req.client_id)), ("topic", distilled.to_value(req.topic)), ("contentType", distilled.told(req.content_type)), ("responseTopic", distilled.told(req.response_topic)), ("confirmation", distilled.told(req.confirmation)), ("timeout", distilled.told(req.timeout)), ("x-amz-mqtt5-user-properties", distilled.told(req.user_properties)), ("x-amz-mqtt5-payload-format-indicator", distilled.told(req.payload_format_indicator)), ("x-amz-mqtt5-correlation-data", distilled.told(req.correlation_data))], [], [], []) }
     match move distilled.execute(op, to, call, { f => send_direct_message_match(f) }, { res, mode => distilled.json_body<SendDirectMessageResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -697,6 +707,7 @@ pub fn update_thing_shadow(req: UpdateThingShadowRequest, f: ([u8]) -> () fails 
     let content = http.ClientBody.Bytes { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "IoTDataPlane.UpdateThingShadow", method: "IoTDataPlane/UpdateThingShadow", system: "aws-api", attributes: [("url.template", .Str("/things/{thingName}/shadow"))] })
+    if distilled.Telemetry.verbose() { op.tell([("thingName", distilled.to_value(req.thing_name)), ("name", distilled.told(req.shadow_name))], [], [], []) }
     match move distilled.download(op, to, call, { f => update_thing_shadow_match(f) }, { chunk => f(chunk)? })? {
         .Done(headers) => headers
         .Failed { failure, found } => match found.id {

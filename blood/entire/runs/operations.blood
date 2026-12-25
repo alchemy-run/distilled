@@ -27,6 +27,7 @@ pub fn cancel_project_run(req: CancelProjectRunRequest) -> Run
     target.push("/cancel")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Entire.CancelProjectRun", method: "Runs/CancelProjectRun", system: "entire-api", attributes: [("url.template", .Str("/api/v1/{host}/{project}/runs/{id}/cancel")), ("entire.host", .Str(req.host.clone())), ("entire.project", .Str(req.project.clone())), ("entire.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("host", distilled.to_value(req.host)), ("project", distilled.to_value(req.project)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => entire.api_match(f) }, { res, mode => distilled.json_body<Run>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail entire.api_error(found.id, failure)
@@ -52,6 +53,7 @@ pub fn cancel_repo_run(req: CancelRepoRunRequest) -> Run
     target.push("/cancel")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Entire.CancelRepoRun", method: "Runs/CancelRepoRun", system: "entire-api", attributes: [("url.template", .Str("/api/v1/repos/{repo_id}/runs/{id}/cancel")), ("entire.repo_id", .Str(req.repo_id.clone())), ("entire.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("repo_id", distilled.to_value(req.repo_id)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => entire.api_match(f) }, { res, mode => distilled.json_body<Run>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail entire.api_error(found.id, failure)
@@ -90,6 +92,7 @@ pub fn create_project_agent_run(req: CreateProjectAgentRunRequest) -> Run
     headers.push(("Idempotency-Key", req.idempotency_key.clone()))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "Entire.CreateProjectAgentRun", method: "Runs/CreateProjectAgentRun", system: "entire-api", attributes: [("url.template", .Str("/api/v1/{host}/{project}/agents/{id}/runs")), ("entire.host", .Str(req.host.clone())), ("entire.project", .Str(req.project.clone())), ("entire.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("host", distilled.to_value(req.host)), ("project", distilled.to_value(req.project)), ("id", distilled.to_value(req.id)), ("Idempotency-Key", distilled.to_value(req.idempotency_key))], [], [], []) }
     match move distilled.execute(op, to, call, { f => entire.api_match(f) }, { res, mode => distilled.json_body<Run>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail entire.api_error(found.id, failure)
@@ -130,6 +133,7 @@ pub fn create_repo_run(req: CreateRepoRunRequest) -> Run
     headers.push(("Idempotency-Key", req.idempotency_key.clone()))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "Entire.CreateRepoRun", method: "Runs/CreateRepoRun", system: "entire-api", attributes: [("url.template", .Str("/api/v1/repos/{repo_id}/runs")), ("entire.repo_id", .Str(req.repo_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("repo_id", distilled.to_value(req.repo_id)), ("Idempotency-Key", distilled.to_value(req.idempotency_key))], [], [], []) }
     match move distilled.execute(op, to, call, { f => entire.api_match(f) }, { res, mode => distilled.json_body<Run>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail entire.api_error(found.id, failure)
@@ -156,6 +160,7 @@ pub fn get_project_run(req: GetProjectRunRequest) -> Run
     distilled.push_label(mut target, "id", req.id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Entire.GetProjectRun", method: "Runs/GetProjectRun", system: "entire-api", attributes: [("url.template", .Str("/api/v1/{host}/{project}/runs/{id}")), ("entire.host", .Str(req.host.clone())), ("entire.project", .Str(req.project.clone())), ("entire.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("host", distilled.to_value(req.host)), ("project", distilled.to_value(req.project)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => entire.api_match(f) }, { res, mode => distilled.json_body<Run>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail entire.api_error(found.id, failure)
@@ -185,6 +190,7 @@ pub fn get_project_run_snapshot(req: GetProjectRunSnapshotRequest) -> std.json.V
     target.push("/snapshot")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Entire.GetProjectRunSnapshot", method: "Runs/GetProjectRunSnapshot", system: "entire-api", attributes: [("url.template", .Str("/api/v1/{host}/{project}/runs/{id}/snapshot")), ("entire.host", .Str(req.host.clone())), ("entire.project", .Str(req.project.clone())), ("entire.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("host", distilled.to_value(req.host)), ("project", distilled.to_value(req.project)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => entire.api_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail entire.api_error(found.id, failure)
@@ -209,6 +215,7 @@ pub fn get_repo_run(req: GetRepoRunRequest) -> Run
     distilled.push_label(mut target, "id", req.id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Entire.GetRepoRun", method: "Runs/GetRepoRun", system: "entire-api", attributes: [("url.template", .Str("/api/v1/repos/{repo_id}/runs/{id}")), ("entire.repo_id", .Str(req.repo_id.clone())), ("entire.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("repo_id", distilled.to_value(req.repo_id)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => entire.api_match(f) }, { res, mode => distilled.json_body<Run>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail entire.api_error(found.id, failure)
@@ -235,6 +242,7 @@ pub fn get_repo_run_snapshot(req: GetRepoRunSnapshotRequest) -> std.json.Value
     target.push("/snapshot")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Entire.GetRepoRunSnapshot", method: "Runs/GetRepoRunSnapshot", system: "entire-api", attributes: [("url.template", .Str("/api/v1/repos/{repo_id}/runs/{id}/snapshot")), ("entire.repo_id", .Str(req.repo_id.clone())), ("entire.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("repo_id", distilled.to_value(req.repo_id)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => entire.api_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail entire.api_error(found.id, failure)
@@ -285,6 +293,7 @@ pub fn list_project_runs(req: ListProjectRunsRequest) -> ConfigPageRunSummary
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Entire.ListProjectRuns", method: "Runs/ListProjectRuns", system: "entire-api", attributes: [("url.template", .Str("/api/v1/{host}/{project}/runs")), ("entire.host", .Str(req.host.clone())), ("entire.project", .Str(req.project.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("host", distilled.to_value(req.host)), ("project", distilled.to_value(req.project)), ("agent_id", distilled.told(req.agent_id)), ("workflow_id", distilled.told(req.workflow_id)), ("repository_id", distilled.told(req.repository_id)), ("trail_id", distilled.told(req.trail_id)), ("change_id", distilled.told(req.change_id)), ("branch", distilled.told(req.branch)), ("status", distilled.told(req.status)), ("per_page", distilled.told(req.per_page)), ("cursor", distilled.told(req.cursor))], [], [], []) }
     match move distilled.execute(op, to, call, { f => entire.api_match(f) }, { res, mode => distilled.json_body<ConfigPageRunSummary>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail entire.api_error(found.id, failure)
@@ -364,6 +373,7 @@ pub fn list_repo_runs(req: ListRepoRunsRequest) -> ConfigPageRepositoryRun
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Entire.ListRepoRuns", method: "Runs/ListRepoRuns", system: "entire-api", attributes: [("url.template", .Str("/api/v1/repos/{repo_id}/runs")), ("entire.repo_id", .Str(req.repo_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("repo_id", distilled.to_value(req.repo_id)), ("agent_id", distilled.told(req.agent_id)), ("workflow_id", distilled.told(req.workflow_id)), ("trail_id", distilled.told(req.trail_id)), ("change_id", distilled.told(req.change_id)), ("branch", distilled.told(req.branch)), ("status", distilled.told(req.status)), ("per_page", distilled.told(req.per_page)), ("cursor", distilled.told(req.cursor))], [], [], []) }
     match move distilled.execute(op, to, call, { f => entire.api_match(f) }, { res, mode => distilled.json_body<ConfigPageRepositoryRun>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail entire.api_error(found.id, failure)
@@ -428,6 +438,7 @@ pub fn retry_project_run(req: RetryProjectRunRequest) -> Run
     headers.push(("Idempotency-Key", distilled.idempotency_key(req.idempotency_key)?))
     let call = distilled.Call { method: http.Method.Post, target, headers }
     let op = described(distilled.Operation { name: "Entire.RetryProjectRun", method: "Runs/RetryProjectRun", system: "entire-api", attributes: [("url.template", .Str("/api/v1/{host}/{project}/runs/{id}/retry")), ("entire.host", .Str(req.host.clone())), ("entire.project", .Str(req.project.clone())), ("entire.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("host", distilled.to_value(req.host)), ("project", distilled.to_value(req.project)), ("id", distilled.to_value(req.id)), ("Idempotency-Key", distilled.told(req.idempotency_key))], [], [], []) }
     match move distilled.execute(op, to, call, { f => entire.api_match(f) }, { res, mode => distilled.json_body<Run>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail entire.api_error(found.id, failure)
@@ -455,6 +466,7 @@ pub fn retry_repo_run(req: RetryRepoRunRequest) -> Run
     headers.push(("Idempotency-Key", distilled.idempotency_key(req.idempotency_key)?))
     let call = distilled.Call { method: http.Method.Post, target, headers }
     let op = described(distilled.Operation { name: "Entire.RetryRepoRun", method: "Runs/RetryRepoRun", system: "entire-api", attributes: [("url.template", .Str("/api/v1/repos/{repo_id}/runs/{id}/retry")), ("entire.repo_id", .Str(req.repo_id.clone())), ("entire.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("repo_id", distilled.to_value(req.repo_id)), ("id", distilled.to_value(req.id)), ("Idempotency-Key", distilled.told(req.idempotency_key))], [], [], []) }
     match move distilled.execute(op, to, call, { f => entire.api_match(f) }, { res, mode => distilled.json_body<Run>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail entire.api_error(found.id, failure)

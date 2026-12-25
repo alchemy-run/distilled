@@ -17,6 +17,7 @@ pub fn get_nodes_by_node_version(req: GetNodesByNodeVersionRequest) -> GetNodesB
     target.push("/version")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Proxmox.GetNodesByNodeVersion", method: "NodesVersion/GetNodesByNodeVersion", system: "proxmox-api", attributes: [("url.template", .Str("/nodes/{node}/version")), ("proxmox.node", .Str(req.node.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("node", distilled.to_value(req.node))], [], [], []) }
     match move distilled.execute(op, to, call, { f => proxmox.api_match(f) }, { res, mode => distilled.json_body<GetNodesByNodeVersionResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail proxmox.api_error(found.id, failure)

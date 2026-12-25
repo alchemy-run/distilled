@@ -41,6 +41,7 @@ pub fn check_access_debug_datasources_items(req: CheckAccessDebugDatasourcesItem
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Cloudsearch.CheckAccessDebugDatasourcesItems", method: "cloudsearch/CheckAccessDebugDatasourcesItems", system: "gcp-api", attributes: [("gcp.client.service", .Str("cloudsearch")), ("url.template", .Str("v1/debug/{+name}:checkAccess")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name)), ("debugOptions.enableDebugging", distilled.told(req.debug_options_enable_debugging))], [], [], []) }
     match move distilled.execute(op, to, call, { f => check_access_debug_datasources_items_match(f) }, { res, mode => distilled.json_body<CheckAccessResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -88,6 +89,7 @@ pub fn create_settings_datasources(req: CreateSettingsDatasourcesRequest) -> Ope
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Cloudsearch.CreateSettingsDatasources", method: "cloudsearch/CreateSettingsDatasources", system: "gcp-api", attributes: [("gcp.client.service", .Str("cloudsearch")), ("url.template", .Str("v1/settings/datasources"))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_settings_datasources_match(f) }, { res, mode => distilled.json_body<Operation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -137,6 +139,7 @@ pub fn create_settings_searchapplications(req: CreateSettingsSearchapplicationsR
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Cloudsearch.CreateSettingsSearchapplications", method: "cloudsearch/CreateSettingsSearchapplications", system: "gcp-api", attributes: [("gcp.client.service", .Str("cloudsearch")), ("url.template", .Str("v1/settings/searchapplications"))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_settings_searchapplications_match(f) }, { res, mode => distilled.json_body<Operation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -185,6 +188,7 @@ pub fn delete_indexing_datasources_items(req: DeleteIndexingDatasourcesItemsRequ
     }
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Cloudsearch.DeleteIndexingDatasourcesItems", method: "cloudsearch/DeleteIndexingDatasourcesItems", system: "gcp-api", attributes: [("gcp.client.service", .Str("cloudsearch")), ("url.template", .Str("v1/indexing/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("connectorName", distilled.told(req.connector_name)), ("name", distilled.to_value(req.name)), ("mode", distilled.told(req.mode)), ("debugOptions.enableDebugging", distilled.told(req.debug_options_enable_debugging)), ("version", distilled.told(req.version))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_indexing_datasources_items_match(f) }, { res, mode => distilled.json_body<Operation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -230,6 +234,7 @@ pub fn delete_queue_items_indexing_datasources_items(req: DeleteQueueItemsIndexi
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Cloudsearch.DeleteQueueItemsIndexingDatasourcesItems", method: "cloudsearch/DeleteQueueItemsIndexingDatasourcesItems", system: "gcp-api", attributes: [("gcp.client.service", .Str("cloudsearch")), ("url.template", .Str("v1/indexing/{+name}/items:deleteQueueItems")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_queue_items_indexing_datasources_items_match(f) }, { res, mode => distilled.json_body<Operation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -269,6 +274,7 @@ pub fn delete_schema_indexing_datasources(req: DeleteSchemaIndexingDatasourcesRe
     }
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Cloudsearch.DeleteSchemaIndexingDatasources", method: "cloudsearch/DeleteSchemaIndexingDatasources", system: "gcp-api", attributes: [("gcp.client.service", .Str("cloudsearch")), ("url.template", .Str("v1/indexing/{+name}/schema")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name)), ("debugOptions.enableDebugging", distilled.told(req.debug_options_enable_debugging))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_schema_indexing_datasources_match(f) }, { res, mode => distilled.json_body<Operation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -306,6 +312,7 @@ pub fn delete_settings_datasources(req: DeleteSettingsDatasourcesRequest) -> Ope
     }
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Cloudsearch.DeleteSettingsDatasources", method: "cloudsearch/DeleteSettingsDatasources", system: "gcp-api", attributes: [("gcp.client.service", .Str("cloudsearch")), ("url.template", .Str("v1/settings/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("debugOptions.enableDebugging", distilled.told(req.debug_options_enable_debugging)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_settings_datasources_match(f) }, { res, mode => distilled.json_body<Operation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -343,6 +350,7 @@ pub fn delete_settings_searchapplications(req: DeleteSettingsSearchapplicationsR
     }
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Cloudsearch.DeleteSettingsSearchapplications", method: "cloudsearch/DeleteSettingsSearchapplications", system: "gcp-api", attributes: [("gcp.client.service", .Str("cloudsearch")), ("url.template", .Str("v1/settings/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name)), ("debugOptions.enableDebugging", distilled.told(req.debug_options_enable_debugging))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_settings_searchapplications_match(f) }, { res, mode => distilled.json_body<Operation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -374,6 +382,7 @@ pub fn get_customer_settings(req: GetCustomerSettingsRequest) -> CustomerSetting
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudsearch.GetCustomerSettings", method: "cloudsearch/GetCustomerSettings", system: "gcp-api", attributes: [("gcp.client.service", .Str("cloudsearch")), ("url.template", .Str("v1/settings/customer"))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_customer_settings_match(f) }, { res, mode => distilled.json_body<CustomerSettings>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -411,6 +420,7 @@ pub fn get_indexing_datasources_items(req: GetIndexingDatasourcesItemsRequest) -
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudsearch.GetIndexingDatasourcesItems", method: "cloudsearch/GetIndexingDatasourcesItems", system: "gcp-api", attributes: [("gcp.client.service", .Str("cloudsearch")), ("url.template", .Str("v1/indexing/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("debugOptions.enableDebugging", distilled.told(req.debug_options_enable_debugging)), ("name", distilled.to_value(req.name)), ("connectorName", distilled.told(req.connector_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_indexing_datasources_items_match(f) }, { res, mode => distilled.json_body<Item>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -460,6 +470,7 @@ pub fn get_index_stats(req: GetIndexStatsRequest) -> GetCustomerIndexStatsRespon
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudsearch.GetIndexStats", method: "cloudsearch/GetIndexStats", system: "gcp-api", attributes: [("gcp.client.service", .Str("cloudsearch")), ("url.template", .Str("v1/stats/index"))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("fromDate.year", distilled.told(req.from_date_year)), ("fromDate.day", distilled.told(req.from_date_day)), ("toDate.year", distilled.told(req.to_date_year)), ("fromDate.month", distilled.told(req.from_date_month)), ("toDate.day", distilled.told(req.to_date_day)), ("toDate.month", distilled.told(req.to_date_month))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_index_stats_match(f) }, { res, mode => distilled.json_body<GetCustomerIndexStatsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -491,6 +502,7 @@ pub fn get_operations(req: GetOperationsRequest) -> Operation
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudsearch.GetOperations", method: "cloudsearch/GetOperations", system: "gcp-api", attributes: [("gcp.client.service", .Str("cloudsearch")), ("url.template", .Str("v1/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_operations_match(f) }, { res, mode => distilled.json_body<Operation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -539,6 +551,7 @@ pub fn get_query_stats(req: GetQueryStatsRequest) -> GetCustomerQueryStatsRespon
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudsearch.GetQueryStats", method: "cloudsearch/GetQueryStats", system: "gcp-api", attributes: [("gcp.client.service", .Str("cloudsearch")), ("url.template", .Str("v1/stats/query"))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("toDate.year", distilled.told(req.to_date_year)), ("fromDate.day", distilled.told(req.from_date_day)), ("fromDate.year", distilled.told(req.from_date_year)), ("fromDate.month", distilled.told(req.from_date_month)), ("toDate.month", distilled.told(req.to_date_month)), ("toDate.day", distilled.told(req.to_date_day))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_query_stats_match(f) }, { res, mode => distilled.json_body<GetCustomerQueryStatsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -574,6 +587,7 @@ pub fn get_schema_indexing_datasources(req: GetSchemaIndexingDatasourcesRequest)
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudsearch.GetSchemaIndexingDatasources", method: "cloudsearch/GetSchemaIndexingDatasources", system: "gcp-api", attributes: [("gcp.client.service", .Str("cloudsearch")), ("url.template", .Str("v1/indexing/{+name}/schema")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name)), ("debugOptions.enableDebugging", distilled.told(req.debug_options_enable_debugging))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_schema_indexing_datasources_match(f) }, { res, mode => distilled.json_body<CloudsearchSchema>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -622,6 +636,7 @@ pub fn get_searchapplication_stats(req: GetSearchapplicationStatsRequest) -> Get
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudsearch.GetSearchapplicationStats", method: "cloudsearch/GetSearchapplicationStats", system: "gcp-api", attributes: [("gcp.client.service", .Str("cloudsearch")), ("url.template", .Str("v1/stats/searchapplication"))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("startDate.year", distilled.told(req.start_date_year)), ("endDate.day", distilled.told(req.end_date_day)), ("startDate.day", distilled.told(req.start_date_day)), ("endDate.month", distilled.told(req.end_date_month)), ("startDate.month", distilled.told(req.start_date_month)), ("endDate.year", distilled.told(req.end_date_year))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_searchapplication_stats_match(f) }, { res, mode => distilled.json_body<GetCustomerSearchApplicationStatsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -670,6 +685,7 @@ pub fn get_session_stats(req: GetSessionStatsRequest) -> GetCustomerSessionStats
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudsearch.GetSessionStats", method: "cloudsearch/GetSessionStats", system: "gcp-api", attributes: [("gcp.client.service", .Str("cloudsearch")), ("url.template", .Str("v1/stats/session"))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("toDate.year", distilled.told(req.to_date_year)), ("toDate.month", distilled.told(req.to_date_month)), ("fromDate.month", distilled.told(req.from_date_month)), ("toDate.day", distilled.told(req.to_date_day)), ("fromDate.day", distilled.told(req.from_date_day)), ("fromDate.year", distilled.told(req.from_date_year))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_session_stats_match(f) }, { res, mode => distilled.json_body<GetCustomerSessionStatsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -703,6 +719,7 @@ pub fn get_settings_datasources(req: GetSettingsDatasourcesRequest) -> DataSourc
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudsearch.GetSettingsDatasources", method: "cloudsearch/GetSettingsDatasources", system: "gcp-api", attributes: [("gcp.client.service", .Str("cloudsearch")), ("url.template", .Str("v1/settings/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name)), ("debugOptions.enableDebugging", distilled.told(req.debug_options_enable_debugging))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_settings_datasources_match(f) }, { res, mode => distilled.json_body<DataSource>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -736,6 +753,7 @@ pub fn get_settings_searchapplications(req: GetSettingsSearchapplicationsRequest
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudsearch.GetSettingsSearchapplications", method: "cloudsearch/GetSettingsSearchapplications", system: "gcp-api", attributes: [("gcp.client.service", .Str("cloudsearch")), ("url.template", .Str("v1/settings/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name)), ("debugOptions.enableDebugging", distilled.told(req.debug_options_enable_debugging))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_settings_searchapplications_match(f) }, { res, mode => distilled.json_body<SearchApplication>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -785,6 +803,7 @@ pub fn get_stats_index_datasources(req: GetStatsIndexDatasourcesRequest) -> GetD
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudsearch.GetStatsIndexDatasources", method: "cloudsearch/GetStatsIndexDatasources", system: "gcp-api", attributes: [("gcp.client.service", .Str("cloudsearch")), ("url.template", .Str("v1/stats/index/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("fromDate.day", distilled.told(req.from_date_day)), ("fromDate.month", distilled.told(req.from_date_month)), ("toDate.year", distilled.told(req.to_date_year)), ("toDate.month", distilled.told(req.to_date_month)), ("name", distilled.to_value(req.name)), ("toDate.day", distilled.told(req.to_date_day)), ("fromDate.year", distilled.told(req.from_date_year))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_stats_index_datasources_match(f) }, { res, mode => distilled.json_body<GetDataSourceIndexStatsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -834,6 +853,7 @@ pub fn get_stats_query_searchapplications(req: GetStatsQuerySearchapplicationsRe
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudsearch.GetStatsQuerySearchapplications", method: "cloudsearch/GetStatsQuerySearchapplications", system: "gcp-api", attributes: [("gcp.client.service", .Str("cloudsearch")), ("url.template", .Str("v1/stats/query/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("toDate.month", distilled.told(req.to_date_month)), ("fromDate.year", distilled.told(req.from_date_year)), ("toDate.day", distilled.told(req.to_date_day)), ("name", distilled.to_value(req.name)), ("fromDate.day", distilled.told(req.from_date_day)), ("toDate.year", distilled.told(req.to_date_year)), ("fromDate.month", distilled.told(req.from_date_month))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_stats_query_searchapplications_match(f) }, { res, mode => distilled.json_body<GetSearchApplicationQueryStatsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -883,6 +903,7 @@ pub fn get_stats_session_searchapplications(req: GetStatsSessionSearchapplicatio
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudsearch.GetStatsSessionSearchapplications", method: "cloudsearch/GetStatsSessionSearchapplications", system: "gcp-api", attributes: [("gcp.client.service", .Str("cloudsearch")), ("url.template", .Str("v1/stats/session/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("toDate.day", distilled.told(req.to_date_day)), ("name", distilled.to_value(req.name)), ("fromDate.day", distilled.told(req.from_date_day)), ("fromDate.year", distilled.told(req.from_date_year)), ("toDate.month", distilled.told(req.to_date_month)), ("fromDate.month", distilled.told(req.from_date_month)), ("toDate.year", distilled.told(req.to_date_year))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_stats_session_searchapplications_match(f) }, { res, mode => distilled.json_body<GetSearchApplicationSessionStatsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -932,6 +953,7 @@ pub fn get_stats_user_searchapplications(req: GetStatsUserSearchapplicationsRequ
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudsearch.GetStatsUserSearchapplications", method: "cloudsearch/GetStatsUserSearchapplications", system: "gcp-api", attributes: [("gcp.client.service", .Str("cloudsearch")), ("url.template", .Str("v1/stats/user/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("fromDate.day", distilled.told(req.from_date_day)), ("name", distilled.to_value(req.name)), ("fromDate.month", distilled.told(req.from_date_month)), ("toDate.month", distilled.told(req.to_date_month)), ("toDate.day", distilled.told(req.to_date_day)), ("fromDate.year", distilled.told(req.from_date_year)), ("toDate.year", distilled.told(req.to_date_year))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_stats_user_searchapplications_match(f) }, { res, mode => distilled.json_body<GetSearchApplicationUserStatsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -980,6 +1002,7 @@ pub fn get_user_stats(req: GetUserStatsRequest) -> GetCustomerUserStatsResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudsearch.GetUserStats", method: "cloudsearch/GetUserStats", system: "gcp-api", attributes: [("gcp.client.service", .Str("cloudsearch")), ("url.template", .Str("v1/stats/user"))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("toDate.day", distilled.told(req.to_date_day)), ("fromDate.day", distilled.told(req.from_date_day)), ("fromDate.month", distilled.told(req.from_date_month)), ("toDate.month", distilled.told(req.to_date_month)), ("fromDate.year", distilled.told(req.from_date_year)), ("toDate.year", distilled.told(req.to_date_year))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_user_stats_match(f) }, { res, mode => distilled.json_body<GetCustomerUserStatsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1026,6 +1049,7 @@ pub fn index_indexing_datasources_items(req: IndexIndexingDatasourcesItemsReques
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Cloudsearch.IndexIndexingDatasourcesItems", method: "cloudsearch/IndexIndexingDatasourcesItems", system: "gcp-api", attributes: [("gcp.client.service", .Str("cloudsearch")), ("url.template", .Str("v1/indexing/{+name}:index")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => index_indexing_datasources_items_match(f) }, { res, mode => distilled.json_body<Operation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1065,6 +1089,7 @@ pub fn initialize_customer_v1(req: InitializeCustomerV1Request) -> Operation
     let content = if data.len() == 0 { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Cloudsearch.InitializeCustomerV1", method: "cloudsearch/InitializeCustomerV1", system: "gcp-api", attributes: [("gcp.client.service", .Str("cloudsearch")), ("url.template", .Str("v1:initializeCustomer"))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields))], [], [], []) }
     match move distilled.execute(op, to, call, { f => initialize_customer_v1_match(f) }, { res, mode => distilled.json_body<Operation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1108,6 +1133,7 @@ pub fn list_debug_datasources_items_unmappedids(req: ListDebugDatasourcesItemsUn
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudsearch.ListDebugDatasourcesItemsUnmappedids", method: "cloudsearch/ListDebugDatasourcesItemsUnmappedids", system: "gcp-api", attributes: [("gcp.client.service", .Str("cloudsearch")), ("url.template", .Str("v1/debug/{+parent}/unmappedids")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("pageToken", distilled.told(req.page_token)), ("parent", distilled.to_value(req.parent)), ("debugOptions.enableDebugging", distilled.told(req.debug_options_enable_debugging)), ("pageSize", distilled.told(req.page_size))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_debug_datasources_items_unmappedids_match(f) }, { res, mode => distilled.json_body<ListUnmappedIdentitiesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1168,6 +1194,7 @@ pub fn list_debug_identitysources_unmappedids(req: ListDebugIdentitysourcesUnmap
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudsearch.ListDebugIdentitysourcesUnmappedids", method: "cloudsearch/ListDebugIdentitysourcesUnmappedids", system: "gcp-api", attributes: [("gcp.client.service", .Str("cloudsearch")), ("url.template", .Str("v1/debug/{+parent}/unmappedids")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("pageSize", distilled.told(req.page_size)), ("debugOptions.enableDebugging", distilled.told(req.debug_options_enable_debugging)), ("parent", distilled.to_value(req.parent)), ("resolutionStatusCode", distilled.told(req.resolution_status_code)), ("pageToken", distilled.told(req.page_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_debug_identitysources_unmappedids_match(f) }, { res, mode => distilled.json_body<ListUnmappedIdentitiesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1231,6 +1258,7 @@ pub fn list_forunmappedidentity_debug_identitysources_items(req: ListForunmapped
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudsearch.ListForunmappedidentityDebugIdentitysourcesItems", method: "cloudsearch/ListForunmappedidentityDebugIdentitysourcesItems", system: "gcp-api", attributes: [("gcp.client.service", .Str("cloudsearch")), ("url.template", .Str("v1/debug/{+parent}/items:forunmappedidentity")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("userResourceName", distilled.told(req.user_resource_name)), ("groupResourceName", distilled.told(req.group_resource_name)), ("pageSize", distilled.told(req.page_size)), ("parent", distilled.to_value(req.parent)), ("pageToken", distilled.told(req.page_token)), ("debugOptions.enableDebugging", distilled.told(req.debug_options_enable_debugging))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_forunmappedidentity_debug_identitysources_items_match(f) }, { res, mode => distilled.json_body<ListItemNamesForUnmappedIdentityResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1294,6 +1322,7 @@ pub fn list_indexing_datasources_items(req: ListIndexingDatasourcesItemsRequest)
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudsearch.ListIndexingDatasourcesItems", method: "cloudsearch/ListIndexingDatasourcesItems", system: "gcp-api", attributes: [("gcp.client.service", .Str("cloudsearch")), ("url.template", .Str("v1/indexing/{+name}/items")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("connectorName", distilled.told(req.connector_name)), ("pageSize", distilled.told(req.page_size)), ("debugOptions.enableDebugging", distilled.told(req.debug_options_enable_debugging)), ("name", distilled.to_value(req.name)), ("brief", distilled.told(req.brief)), ("pageToken", distilled.told(req.page_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_indexing_datasources_items_match(f) }, { res, mode => distilled.json_body<ListItemsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1372,6 +1401,7 @@ pub fn list_operations_lro(req: ListOperationsLroRequest) -> ListOperationsRespo
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudsearch.ListOperationsLro", method: "cloudsearch/ListOperationsLro", system: "gcp-api", attributes: [("gcp.client.service", .Str("cloudsearch")), ("url.template", .Str("v1/{+name}/lro")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("filter", distilled.told(req.filter)), ("pageSize", distilled.told(req.page_size)), ("pageToken", distilled.told(req.page_token)), ("name", distilled.to_value(req.name)), ("returnPartialSuccess", distilled.told(req.return_partial_success))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_operations_lro_match(f) }, { res, mode => distilled.json_body<ListOperationsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1445,6 +1475,7 @@ pub fn list_query_sources(req: ListQuerySourcesRequest) -> ListQuerySourcesRespo
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudsearch.ListQuerySources", method: "cloudsearch/ListQuerySources", system: "gcp-api", attributes: [("gcp.client.service", .Str("cloudsearch")), ("url.template", .Str("v1/query/sources"))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("requestOptions.countryCode", distilled.told(req.request_options_country_code)), ("requestOptions.searchApplicationId", distilled.told(req.request_options_search_application_id)), ("requestOptions.timeZone", distilled.told(req.request_options_time_zone)), ("requestOptions.languageCode", distilled.told(req.request_options_language_code)), ("requestOptions.debugOptions.enableDebugging", distilled.told(req.request_options_debug_options_enable_debugging)), ("pageToken", distilled.told(req.page_token)), ("requestOptions.clientDisplayLanguageCode", distilled.told(req.request_options_client_display_language_code)), ("requestOptions.queryLanguageCode", distilled.told(req.request_options_query_language_code))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_query_sources_match(f) }, { res, mode => distilled.json_body<ListQuerySourcesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1499,6 +1530,7 @@ pub fn list_settings_datasources(req: ListSettingsDatasourcesRequest) -> ListDat
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudsearch.ListSettingsDatasources", method: "cloudsearch/ListSettingsDatasources", system: "gcp-api", attributes: [("gcp.client.service", .Str("cloudsearch")), ("url.template", .Str("v1/settings/datasources"))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("pageToken", distilled.told(req.page_token)), ("debugOptions.enableDebugging", distilled.told(req.debug_options_enable_debugging)), ("pageSize", distilled.told(req.page_size))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_settings_datasources_match(f) }, { res, mode => distilled.json_body<ListDataSourceResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1553,6 +1585,7 @@ pub fn list_settings_searchapplications(req: ListSettingsSearchapplicationsReque
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudsearch.ListSettingsSearchapplications", method: "cloudsearch/ListSettingsSearchapplications", system: "gcp-api", attributes: [("gcp.client.service", .Str("cloudsearch")), ("url.template", .Str("v1/settings/searchapplications"))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("pageToken", distilled.told(req.page_token)), ("pageSize", distilled.told(req.page_size)), ("debugOptions.enableDebugging", distilled.told(req.debug_options_enable_debugging))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_settings_searchapplications_match(f) }, { res, mode => distilled.json_body<ListSearchApplicationsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1620,6 +1653,7 @@ pub fn patch_settings_datasources(req: PatchSettingsDatasourcesRequest) -> Opera
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Cloudsearch.PatchSettingsDatasources", method: "cloudsearch/PatchSettingsDatasources", system: "gcp-api", attributes: [("gcp.client.service", .Str("cloudsearch")), ("url.template", .Str("v1/settings/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("updateMask", distilled.told(req.update_mask)), ("debugOptions.enableDebugging", distilled.told(req.debug_options_enable_debugging)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => patch_settings_datasources_match(f) }, { res, mode => distilled.json_body<Operation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1672,6 +1706,7 @@ pub fn patch_settings_searchapplications(req: PatchSettingsSearchapplicationsReq
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Cloudsearch.PatchSettingsSearchapplications", method: "cloudsearch/PatchSettingsSearchapplications", system: "gcp-api", attributes: [("gcp.client.service", .Str("cloudsearch")), ("url.template", .Str("v1/settings/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("updateMask", distilled.told(req.update_mask)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => patch_settings_searchapplications_match(f) }, { res, mode => distilled.json_body<Operation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1724,6 +1759,7 @@ pub fn poll_indexing_datasources_items(req: PollIndexingDatasourcesItemsRequest)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Cloudsearch.PollIndexingDatasourcesItems", method: "cloudsearch/PollIndexingDatasourcesItems", system: "gcp-api", attributes: [("gcp.client.service", .Str("cloudsearch")), ("url.template", .Str("v1/indexing/{+name}/items:poll")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => poll_indexing_datasources_items_match(f) }, { res, mode => distilled.json_body<PollItemsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1769,6 +1805,7 @@ pub fn push_indexing_datasources_items(req: PushIndexingDatasourcesItemsRequest)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Cloudsearch.PushIndexingDatasourcesItems", method: "cloudsearch/PushIndexingDatasourcesItems", system: "gcp-api", attributes: [("gcp.client.service", .Str("cloudsearch")), ("url.template", .Str("v1/indexing/{+name}:push")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => push_indexing_datasources_items_match(f) }, { res, mode => distilled.json_body<Item>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1813,6 +1850,7 @@ pub fn remove_activity_query(req: RemoveActivityQueryRequest) -> ()
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Cloudsearch.RemoveActivityQuery", method: "cloudsearch/RemoveActivityQuery", system: "gcp-api", attributes: [("gcp.client.service", .Str("cloudsearch")), ("url.template", .Str("v1/query:removeActivity"))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields))], [], [], []) }
     match move distilled.execute(op, to, call, { f => remove_activity_query_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1855,6 +1893,7 @@ pub fn reset_settings_searchapplications(req: ResetSettingsSearchapplicationsReq
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Cloudsearch.ResetSettingsSearchapplications", method: "cloudsearch/ResetSettingsSearchapplications", system: "gcp-api", attributes: [("gcp.client.service", .Str("cloudsearch")), ("url.template", .Str("v1/settings/{+name}:reset")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => reset_settings_searchapplications_match(f) }, { res, mode => distilled.json_body<Operation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1899,6 +1938,7 @@ pub fn search_by_view_url_debug_datasources_items(req: SearchByViewUrlDebugDatas
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Cloudsearch.SearchByViewUrlDebugDatasourcesItems", method: "cloudsearch/SearchByViewUrlDebugDatasourcesItems", system: "gcp-api", attributes: [("gcp.client.service", .Str("cloudsearch")), ("url.template", .Str("v1/debug/{+name}/items:searchByViewUrl")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => search_by_view_url_debug_datasources_items_match(f) }, { res, mode => distilled.json_body<SearchItemsByViewUrlResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1952,6 +1992,7 @@ pub fn search_query(req: SearchQueryRequest) -> SearchResponse
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Cloudsearch.SearchQuery", method: "cloudsearch/SearchQuery", system: "gcp-api", attributes: [("gcp.client.service", .Str("cloudsearch")), ("url.template", .Str("v1/query/search"))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields))], [], [], []) }
     match move distilled.execute(op, to, call, { f => search_query_match(f) }, { res, mode => distilled.json_body<SearchResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1996,6 +2037,7 @@ pub fn suggest_query(req: SuggestQueryRequest) -> SuggestResponse
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Cloudsearch.SuggestQuery", method: "cloudsearch/SuggestQuery", system: "gcp-api", attributes: [("gcp.client.service", .Str("cloudsearch")), ("url.template", .Str("v1/query/suggest"))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields))], [], [], []) }
     match move distilled.execute(op, to, call, { f => suggest_query_match(f) }, { res, mode => distilled.json_body<SuggestResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2042,6 +2084,7 @@ pub fn unreserve_indexing_datasources_items(req: UnreserveIndexingDatasourcesIte
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Cloudsearch.UnreserveIndexingDatasourcesItems", method: "cloudsearch/UnreserveIndexingDatasourcesItems", system: "gcp-api", attributes: [("gcp.client.service", .Str("cloudsearch")), ("url.template", .Str("v1/indexing/{+name}/items:unreserve")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => unreserve_indexing_datasources_items_match(f) }, { res, mode => distilled.json_body<Operation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2085,6 +2128,7 @@ pub fn update_customer_settings(req: UpdateCustomerSettingsRequest) -> Operation
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Cloudsearch.UpdateCustomerSettings", method: "cloudsearch/UpdateCustomerSettings", system: "gcp-api", attributes: [("gcp.client.service", .Str("cloudsearch")), ("url.template", .Str("v1/settings/customer"))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("updateMask", distilled.told(req.update_mask))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_customer_settings_match(f) }, { res, mode => distilled.json_body<Operation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2130,6 +2174,7 @@ pub fn update_schema_indexing_datasources(req: UpdateSchemaIndexingDatasourcesRe
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Cloudsearch.UpdateSchemaIndexingDatasources", method: "cloudsearch/UpdateSchemaIndexingDatasources", system: "gcp-api", attributes: [("gcp.client.service", .Str("cloudsearch")), ("url.template", .Str("v1/indexing/{+name}/schema")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_schema_indexing_datasources_match(f) }, { res, mode => distilled.json_body<Operation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2172,6 +2217,7 @@ pub fn update_settings_datasources(req: UpdateSettingsDatasourcesRequest) -> Ope
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Cloudsearch.UpdateSettingsDatasources", method: "cloudsearch/UpdateSettingsDatasources", system: "gcp-api", attributes: [("gcp.client.service", .Str("cloudsearch")), ("url.template", .Str("v1/settings/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_settings_datasources_match(f) }, { res, mode => distilled.json_body<Operation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2224,6 +2270,7 @@ pub fn update_settings_searchapplications(req: UpdateSettingsSearchapplicationsR
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Cloudsearch.UpdateSettingsSearchapplications", method: "cloudsearch/UpdateSettingsSearchapplications", system: "gcp-api", attributes: [("gcp.client.service", .Str("cloudsearch")), ("url.template", .Str("v1/settings/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name)), ("updateMask", distilled.told(req.update_mask))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_settings_searchapplications_match(f) }, { res, mode => distilled.json_body<Operation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2269,6 +2316,7 @@ pub fn upload_indexing_datasources_items(req: UploadIndexingDatasourcesItemsRequ
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Cloudsearch.UploadIndexingDatasourcesItems", method: "cloudsearch/UploadIndexingDatasourcesItems", system: "gcp-api", attributes: [("gcp.client.service", .Str("cloudsearch")), ("url.template", .Str("v1/indexing/{+name}:upload")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => upload_indexing_datasources_items_match(f) }, { res, mode => distilled.json_body<UploadItemRef>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2319,6 +2367,7 @@ pub fn upload_media(req: UploadMediaRequest) -> Media
         call = distilled.media_call(mut to, call, media_target, distilled.Media { root: "https://cloudsearch.googleapis.com/", resumable: false, data: v.clone(), content_type: req.media_content_type.clone() })?
     }
     let op = described(distilled.Operation { name: "Cloudsearch.UploadMedia", method: "cloudsearch/UploadMedia", system: "gcp-api", attributes: [("gcp.client.service", .Str("cloudsearch")), ("url.template", .Str("v1/media/{+resourceName}")), ("gcp.resource_name", .Str(req.resource_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("resourceName", distilled.to_value(req.resource_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => upload_media_match(f) }, { res, mode => distilled.json_body<Media>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

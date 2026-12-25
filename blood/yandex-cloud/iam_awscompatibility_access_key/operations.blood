@@ -22,6 +22,7 @@ pub fn create_access_key(req: CreateAccessKeyRequest) -> CreateAccessKeyResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "YandexCloud.CreateAccessKey", method: "AccessKeyService/CreateAccessKey", system: "yandex-cloud-api", attributes: [("url.template", .Str("/iam/aws-compatibility/v1/accessKeys"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], ["secret"], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<CreateAccessKeyResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)
@@ -37,6 +38,7 @@ pub fn delete_access_key(req: DeleteAccessKeyRequest) -> DeleteAccessKeyResponse
     distilled.push_label(mut target, "accessKeyId", "${req.access_key_id.expose()}")?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "YandexCloud.DeleteAccessKey", method: "AccessKeyService/DeleteAccessKey", system: "yandex-cloud-api", attributes: [("url.template", .Str("/iam/aws-compatibility/v1/accessKeys/{accessKeyId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("accessKeyId", distilled.told_secret(true))], ["accessKeyId"], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<DeleteAccessKeyResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)
@@ -53,6 +55,7 @@ pub fn get_access_key(req: GetAccessKeyRequest) -> GetAccessKeyResponse
     distilled.push_label(mut target, "accessKeyId", "${req.access_key_id.expose()}")?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "YandexCloud.GetAccessKey", method: "AccessKeyService/GetAccessKey", system: "yandex-cloud-api", attributes: [("url.template", .Str("/iam/aws-compatibility/v1/accessKeys/{accessKeyId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("accessKeyId", distilled.told_secret(true))], ["accessKeyId"], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<GetAccessKeyResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)
@@ -76,6 +79,7 @@ pub fn list_access_keys(req: ListAccessKeysRequest) -> ListAccessKeysResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "YandexCloud.ListAccessKeys", method: "AccessKeyService/ListAccessKeys", system: "yandex-cloud-api", attributes: [("url.template", .Str("/iam/aws-compatibility/v1/accessKeys"))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceAccountId", distilled.told(req.service_account_id)), ("pageSize", distilled.told(req.page_size)), ("pageToken", distilled.told(req.page_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<ListAccessKeysResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)
@@ -132,6 +136,7 @@ pub fn list_operations(req: ListOperationsRequest) -> ListOperationsResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "YandexCloud.ListOperations", method: "AccessKeyService/ListOperations", system: "yandex-cloud-api", attributes: [("url.template", .Str("/iam/aws-compatibility/v1/accessKeys/{accessKeyId}/operations"))] })
+    if distilled.Telemetry.verbose() { op.tell([("accessKeyId", distilled.told_secret(true)), ("pageSize", distilled.told(req.page_size)), ("pageToken", distilled.told(req.page_token))], ["accessKeyId"], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<ListOperationsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)
@@ -188,6 +193,7 @@ pub fn update_access_key(req: UpdateAccessKeyRequest) -> UpdateAccessKeyResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "YandexCloud.UpdateAccessKey", method: "AccessKeyService/UpdateAccessKey", system: "yandex-cloud-api", attributes: [("url.template", .Str("/iam/aws-compatibility/v1/accessKeys/{accessKeyId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("accessKeyId", distilled.told_secret(true))], ["accessKeyId"], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<UpdateAccessKeyResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)

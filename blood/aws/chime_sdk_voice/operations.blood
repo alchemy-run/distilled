@@ -46,6 +46,7 @@ pub fn associate_phone_numbers_with_voice_connector(req: AssociatePhoneNumbersWi
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ChimeSDKVoice.AssociatePhoneNumbersWithVoiceConnector", method: "ChimeSDKVoice/AssociatePhoneNumbersWithVoiceConnector", system: "aws-api", attributes: [("url.template", .Str("/voice-connectors/{VoiceConnectorId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("VoiceConnectorId", distilled.to_value(req.voice_connector_id))], ["E164PhoneNumbers"], ["PhoneNumberId"], []) }
     match move distilled.execute(op, to, call, { f => associate_phone_numbers_with_voice_connector_match(f) }, { res, mode => distilled.json_body<AssociatePhoneNumbersWithVoiceConnectorResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -99,6 +100,7 @@ pub fn associate_phone_numbers_with_voice_connector_group(req: AssociatePhoneNum
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ChimeSDKVoice.AssociatePhoneNumbersWithVoiceConnectorGroup", method: "ChimeSDKVoice/AssociatePhoneNumbersWithVoiceConnectorGroup", system: "aws-api", attributes: [("url.template", .Str("/voice-connector-groups/{VoiceConnectorGroupId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("VoiceConnectorGroupId", distilled.to_value(req.voice_connector_group_id))], ["E164PhoneNumbers"], ["PhoneNumberId"], []) }
     match move distilled.execute(op, to, call, { f => associate_phone_numbers_with_voice_connector_group_match(f) }, { res, mode => distilled.json_body<AssociatePhoneNumbersWithVoiceConnectorGroupResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -151,6 +153,7 @@ pub fn batch_delete_phone_number(req: BatchDeletePhoneNumberRequest) -> BatchDel
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ChimeSDKVoice.BatchDeletePhoneNumber", method: "ChimeSDKVoice/BatchDeletePhoneNumber", system: "aws-api", attributes: [("url.template", .Str("/phone-numbers"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], ["PhoneNumberId"], []) }
     match move distilled.execute(op, to, call, { f => batch_delete_phone_number_match(f) }, { res, mode => distilled.json_body<BatchDeletePhoneNumberResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -203,6 +206,7 @@ pub fn batch_update_phone_number(req: BatchUpdatePhoneNumberRequest) -> BatchUpd
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ChimeSDKVoice.BatchUpdatePhoneNumber", method: "ChimeSDKVoice/BatchUpdatePhoneNumber", system: "aws-api", attributes: [("url.template", .Str("/phone-numbers"))] })
+    if distilled.Telemetry.verbose() { op.tell([], ["CallingName", "Name", "PhoneNumberId"], ["PhoneNumberId"], []) }
     match move distilled.execute(op, to, call, { f => batch_update_phone_number_match(f) }, { res, mode => distilled.json_body<BatchUpdatePhoneNumberResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -252,6 +256,7 @@ pub fn create_phone_number_order(req: CreatePhoneNumberOrderRequest) -> CreatePh
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ChimeSDKVoice.CreatePhoneNumberOrder", method: "ChimeSDKVoice/CreatePhoneNumberOrder", system: "aws-api", attributes: [("url.template", .Str("/phone-number-orders"))] })
+    if distilled.Telemetry.verbose() { op.tell([], ["E164PhoneNumbers", "Name"], ["E164PhoneNumber"], []) }
     match move distilled.execute(op, to, call, { f => create_phone_number_order_match(f) }, { res, mode => distilled.json_body<CreatePhoneNumberOrderResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -311,6 +316,7 @@ pub fn create_proxy_session(req: CreateProxySessionRequest) -> CreateProxySessio
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ChimeSDKVoice.CreateProxySession", method: "ChimeSDKVoice/CreateProxySession", system: "aws-api", attributes: [("url.template", .Str("/voice-connectors/{VoiceConnectorId}/proxy-sessions"))] })
+    if distilled.Telemetry.verbose() { op.tell([("VoiceConnectorId", distilled.to_value(req.voice_connector_id))], ["Name", "ParticipantPhoneNumbers"], ["PhoneNumber", "ProxyPhoneNumber"], []) }
     match move distilled.execute(op, to, call, { f => create_proxy_session_match(f) }, { res, mode => distilled.json_body<CreateProxySessionResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -364,6 +370,7 @@ pub fn create_sip_media_application(req: CreateSipMediaApplicationRequest) -> Cr
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ChimeSDKVoice.CreateSipMediaApplication", method: "ChimeSDKVoice/CreateSipMediaApplication", system: "aws-api", attributes: [("url.template", .Str("/sip-media-applications"))] })
+    if distilled.Telemetry.verbose() { op.tell([], ["Key", "LambdaArn", "Value"], ["LambdaArn"], []) }
     match move distilled.execute(op, to, call, { f => create_sip_media_application_match(f) }, { res, mode => distilled.json_body<CreateSipMediaApplicationResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -418,6 +425,7 @@ pub fn create_sip_media_application_call(req: CreateSipMediaApplicationCallReque
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ChimeSDKVoice.CreateSipMediaApplicationCall", method: "ChimeSDKVoice/CreateSipMediaApplicationCall", system: "aws-api", attributes: [("url.template", .Str("/sip-media-applications/{SipMediaApplicationId}/calls"))] })
+    if distilled.Telemetry.verbose() { op.tell([("SipMediaApplicationId", distilled.to_value(req.sip_media_application_id))], ["ArgumentsMap", "FromPhoneNumber", "SipHeaders", "ToPhoneNumber"], [], []) }
     match move distilled.execute(op, to, call, { f => create_sip_media_application_call_match(f) }, { res, mode => distilled.json_body<CreateSipMediaApplicationCallResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -474,6 +482,7 @@ pub fn create_sip_rule(req: CreateSipRuleRequest) -> CreateSipRuleResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ChimeSDKVoice.CreateSipRule", method: "ChimeSDKVoice/CreateSipRule", system: "aws-api", attributes: [("url.template", .Str("/sip-rules"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_sip_rule_match(f) }, { res, mode => distilled.json_body<CreateSipRuleResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -530,6 +539,7 @@ pub fn create_voice_connector(req: CreateVoiceConnectorRequest) -> CreateVoiceCo
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ChimeSDKVoice.CreateVoiceConnector", method: "ChimeSDKVoice/CreateVoiceConnector", system: "aws-api", attributes: [("url.template", .Str("/voice-connectors"))] })
+    if distilled.Telemetry.verbose() { op.tell([], ["Key", "Value"], [], []) }
     match move distilled.execute(op, to, call, { f => create_voice_connector_match(f) }, { res, mode => distilled.json_body<CreateVoiceConnectorResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -585,6 +595,7 @@ pub fn create_voice_connector_group(req: CreateVoiceConnectorGroupRequest) -> Cr
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ChimeSDKVoice.CreateVoiceConnectorGroup", method: "ChimeSDKVoice/CreateVoiceConnectorGroup", system: "aws-api", attributes: [("url.template", .Str("/voice-connector-groups"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_voice_connector_group_match(f) }, { res, mode => distilled.json_body<CreateVoiceConnectorGroupResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -646,6 +657,7 @@ pub fn create_voice_profile(req: CreateVoiceProfileRequest) -> CreateVoiceProfil
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ChimeSDKVoice.CreateVoiceProfile", method: "ChimeSDKVoice/CreateVoiceProfile", system: "aws-api", attributes: [("url.template", .Str("/voice-profiles"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], ["VoiceProfileArn"], []) }
     match move distilled.execute(op, to, call, { f => create_voice_profile_match(f) }, { res, mode => distilled.json_body<CreateVoiceProfileResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -709,6 +721,7 @@ pub fn create_voice_profile_domain(req: CreateVoiceProfileDomainRequest) -> Crea
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ChimeSDKVoice.CreateVoiceProfileDomain", method: "ChimeSDKVoice/CreateVoiceProfileDomain", system: "aws-api", attributes: [("url.template", .Str("/voice-profile-domains"))] })
+    if distilled.Telemetry.verbose() { op.tell([], ["Key", "KmsKeyArn", "Value"], ["KmsKeyArn", "VoiceProfileDomainArn"], []) }
     match move distilled.execute(op, to, call, { f => create_voice_profile_domain_match(f) }, { res, mode => distilled.json_body<CreateVoiceProfileDomainResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -757,6 +770,7 @@ pub fn delete_phone_number(req: DeletePhoneNumberRequest) -> ()
     distilled.push_label(mut target, "PhoneNumberId", "${req.phone_number_id.expose()}")?
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "ChimeSDKVoice.DeletePhoneNumber", method: "ChimeSDKVoice/DeletePhoneNumber", system: "aws-api", attributes: [("url.template", .Str("/phone-numbers/{PhoneNumberId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("PhoneNumberId", distilled.told_secret(true))], ["PhoneNumberId"], [], []) }
     match move distilled.execute(op, to, call, { f => delete_phone_number_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -804,6 +818,7 @@ pub fn delete_proxy_session(req: DeleteProxySessionRequest) -> ()
     distilled.push_label(mut target, "ProxySessionId", req.proxy_session_id)?
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "ChimeSDKVoice.DeleteProxySession", method: "ChimeSDKVoice/DeleteProxySession", system: "aws-api", attributes: [("url.template", .Str("/voice-connectors/{VoiceConnectorId}/proxy-sessions/{ProxySessionId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("VoiceConnectorId", distilled.to_value(req.voice_connector_id)), ("ProxySessionId", distilled.to_value(req.proxy_session_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_proxy_session_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -849,6 +864,7 @@ pub fn delete_sip_media_application(req: DeleteSipMediaApplicationRequest) -> ()
     distilled.push_label(mut target, "SipMediaApplicationId", req.sip_media_application_id)?
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "ChimeSDKVoice.DeleteSipMediaApplication", method: "ChimeSDKVoice/DeleteSipMediaApplication", system: "aws-api", attributes: [("url.template", .Str("/sip-media-applications/{SipMediaApplicationId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("SipMediaApplicationId", distilled.to_value(req.sip_media_application_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_sip_media_application_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -895,6 +911,7 @@ pub fn delete_sip_rule(req: DeleteSipRuleRequest) -> ()
     distilled.push_label(mut target, "SipRuleId", req.sip_rule_id)?
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "ChimeSDKVoice.DeleteSipRule", method: "ChimeSDKVoice/DeleteSipRule", system: "aws-api", attributes: [("url.template", .Str("/sip-rules/{SipRuleId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("SipRuleId", distilled.to_value(req.sip_rule_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_sip_rule_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -942,6 +959,7 @@ pub fn delete_voice_connector(req: DeleteVoiceConnectorRequest) -> ()
     distilled.push_label(mut target, "VoiceConnectorId", req.voice_connector_id)?
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "ChimeSDKVoice.DeleteVoiceConnector", method: "ChimeSDKVoice/DeleteVoiceConnector", system: "aws-api", attributes: [("url.template", .Str("/voice-connectors/{VoiceConnectorId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("VoiceConnectorId", distilled.to_value(req.voice_connector_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_voice_connector_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -990,6 +1008,7 @@ pub fn delete_voice_connector_emergency_calling_configuration(req: DeleteVoiceCo
     target.push("/emergency-calling-configuration")
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "ChimeSDKVoice.DeleteVoiceConnectorEmergencyCallingConfiguration", method: "ChimeSDKVoice/DeleteVoiceConnectorEmergencyCallingConfiguration", system: "aws-api", attributes: [("url.template", .Str("/voice-connectors/{VoiceConnectorId}/emergency-calling-configuration"))] })
+    if distilled.Telemetry.verbose() { op.tell([("VoiceConnectorId", distilled.to_value(req.voice_connector_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_voice_connector_emergency_calling_configuration_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1037,6 +1056,7 @@ pub fn delete_voice_connector_external_systems_configuration(req: DeleteVoiceCon
     target.push("/external-systems-configuration")
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "ChimeSDKVoice.DeleteVoiceConnectorExternalSystemsConfiguration", method: "ChimeSDKVoice/DeleteVoiceConnectorExternalSystemsConfiguration", system: "aws-api", attributes: [("url.template", .Str("/voice-connectors/{VoiceConnectorId}/external-systems-configuration"))] })
+    if distilled.Telemetry.verbose() { op.tell([("VoiceConnectorId", distilled.to_value(req.voice_connector_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_voice_connector_external_systems_configuration_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1084,6 +1104,7 @@ pub fn delete_voice_connector_group(req: DeleteVoiceConnectorGroupRequest) -> ()
     distilled.push_label(mut target, "VoiceConnectorGroupId", req.voice_connector_group_id)?
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "ChimeSDKVoice.DeleteVoiceConnectorGroup", method: "ChimeSDKVoice/DeleteVoiceConnectorGroup", system: "aws-api", attributes: [("url.template", .Str("/voice-connector-groups/{VoiceConnectorGroupId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("VoiceConnectorGroupId", distilled.to_value(req.voice_connector_group_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_voice_connector_group_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1133,6 +1154,7 @@ pub fn delete_voice_connector_origination(req: DeleteVoiceConnectorOriginationRe
     target.push("/origination")
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "ChimeSDKVoice.DeleteVoiceConnectorOrigination", method: "ChimeSDKVoice/DeleteVoiceConnectorOrigination", system: "aws-api", attributes: [("url.template", .Str("/voice-connectors/{VoiceConnectorId}/origination"))] })
+    if distilled.Telemetry.verbose() { op.tell([("VoiceConnectorId", distilled.to_value(req.voice_connector_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_voice_connector_origination_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1180,6 +1202,7 @@ pub fn delete_voice_connector_proxy(req: DeleteVoiceConnectorProxyRequest) -> ()
     target.push("/programmable-numbers/proxy")
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "ChimeSDKVoice.DeleteVoiceConnectorProxy", method: "ChimeSDKVoice/DeleteVoiceConnectorProxy", system: "aws-api", attributes: [("url.template", .Str("/voice-connectors/{VoiceConnectorId}/programmable-numbers/proxy"))] })
+    if distilled.Telemetry.verbose() { op.tell([("VoiceConnectorId", distilled.to_value(req.voice_connector_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_voice_connector_proxy_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1226,6 +1249,7 @@ pub fn delete_voice_connector_streaming_configuration(req: DeleteVoiceConnectorS
     target.push("/streaming-configuration")
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "ChimeSDKVoice.DeleteVoiceConnectorStreamingConfiguration", method: "ChimeSDKVoice/DeleteVoiceConnectorStreamingConfiguration", system: "aws-api", attributes: [("url.template", .Str("/voice-connectors/{VoiceConnectorId}/streaming-configuration"))] })
+    if distilled.Telemetry.verbose() { op.tell([("VoiceConnectorId", distilled.to_value(req.voice_connector_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_voice_connector_streaming_configuration_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1275,6 +1299,7 @@ pub fn delete_voice_connector_termination(req: DeleteVoiceConnectorTerminationRe
     target.push("/termination")
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "ChimeSDKVoice.DeleteVoiceConnectorTermination", method: "ChimeSDKVoice/DeleteVoiceConnectorTermination", system: "aws-api", attributes: [("url.template", .Str("/voice-connectors/{VoiceConnectorId}/termination"))] })
+    if distilled.Telemetry.verbose() { op.tell([("VoiceConnectorId", distilled.to_value(req.voice_connector_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_voice_connector_termination_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1330,6 +1355,7 @@ pub fn delete_voice_connector_termination_credentials(req: DeleteVoiceConnectorT
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ChimeSDKVoice.DeleteVoiceConnectorTerminationCredentials", method: "ChimeSDKVoice/DeleteVoiceConnectorTerminationCredentials", system: "aws-api", attributes: [("url.template", .Str("/voice-connectors/{VoiceConnectorId}/termination/credentials"))] })
+    if distilled.Telemetry.verbose() { op.tell([("VoiceConnectorId", distilled.to_value(req.voice_connector_id))], ["Usernames"], [], []) }
     match move distilled.execute(op, to, call, { f => delete_voice_connector_termination_credentials_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1377,6 +1403,7 @@ pub fn delete_voice_profile(req: DeleteVoiceProfileRequest) -> ()
     distilled.push_label(mut target, "VoiceProfileId", req.voice_profile_id)?
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "ChimeSDKVoice.DeleteVoiceProfile", method: "ChimeSDKVoice/DeleteVoiceProfile", system: "aws-api", attributes: [("url.template", .Str("/voice-profiles/{VoiceProfileId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("VoiceProfileId", distilled.to_value(req.voice_profile_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_voice_profile_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1424,6 +1451,7 @@ pub fn delete_voice_profile_domain(req: DeleteVoiceProfileDomainRequest) -> ()
     distilled.push_label(mut target, "VoiceProfileDomainId", req.voice_profile_domain_id)?
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "ChimeSDKVoice.DeleteVoiceProfileDomain", method: "ChimeSDKVoice/DeleteVoiceProfileDomain", system: "aws-api", attributes: [("url.template", .Str("/voice-profile-domains/{VoiceProfileDomainId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("VoiceProfileDomainId", distilled.to_value(req.voice_profile_domain_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_voice_profile_domain_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1479,6 +1507,7 @@ pub fn disassociate_phone_numbers_from_voice_connector(req: DisassociatePhoneNum
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ChimeSDKVoice.DisassociatePhoneNumbersFromVoiceConnector", method: "ChimeSDKVoice/DisassociatePhoneNumbersFromVoiceConnector", system: "aws-api", attributes: [("url.template", .Str("/voice-connectors/{VoiceConnectorId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("VoiceConnectorId", distilled.to_value(req.voice_connector_id))], ["E164PhoneNumbers"], ["PhoneNumberId"], []) }
     match move distilled.execute(op, to, call, { f => disassociate_phone_numbers_from_voice_connector_match(f) }, { res, mode => distilled.json_body<DisassociatePhoneNumbersFromVoiceConnectorResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1531,6 +1560,7 @@ pub fn disassociate_phone_numbers_from_voice_connector_group(req: DisassociatePh
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ChimeSDKVoice.DisassociatePhoneNumbersFromVoiceConnectorGroup", method: "ChimeSDKVoice/DisassociatePhoneNumbersFromVoiceConnectorGroup", system: "aws-api", attributes: [("url.template", .Str("/voice-connector-groups/{VoiceConnectorGroupId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("VoiceConnectorGroupId", distilled.to_value(req.voice_connector_group_id))], ["E164PhoneNumbers"], ["PhoneNumberId"], []) }
     match move distilled.execute(op, to, call, { f => disassociate_phone_numbers_from_voice_connector_group_match(f) }, { res, mode => distilled.json_body<DisassociatePhoneNumbersFromVoiceConnectorGroupResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1572,6 +1602,7 @@ pub fn get_global_settings(req: GetGlobalSettingsRequest) -> GetGlobalSettingsRe
     let target: str = "/settings"
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "ChimeSDKVoice.GetGlobalSettings", method: "ChimeSDKVoice/GetGlobalSettings", system: "aws-api", attributes: [("url.template", .Str("/settings"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_global_settings_match(f) }, { res, mode => distilled.json_body<GetGlobalSettingsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1615,6 +1646,7 @@ pub fn get_phone_number(req: GetPhoneNumberRequest) -> GetPhoneNumberResponse
     distilled.push_label(mut target, "PhoneNumberId", "${req.phone_number_id.expose()}")?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "ChimeSDKVoice.GetPhoneNumber", method: "ChimeSDKVoice/GetPhoneNumber", system: "aws-api", attributes: [("url.template", .Str("/phone-numbers/{PhoneNumberId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("PhoneNumberId", distilled.told_secret(true))], ["PhoneNumberId"], ["CallingName", "E164PhoneNumber", "Name", "PhoneNumberId"], []) }
     match move distilled.execute(op, to, call, { f => get_phone_number_match(f) }, { res, mode => distilled.json_body<GetPhoneNumberResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1659,6 +1691,7 @@ pub fn get_phone_number_order(req: GetPhoneNumberOrderRequest) -> GetPhoneNumber
     distilled.push_label(mut target, "PhoneNumberOrderId", req.phone_number_order_id)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "ChimeSDKVoice.GetPhoneNumberOrder", method: "ChimeSDKVoice/GetPhoneNumberOrder", system: "aws-api", attributes: [("url.template", .Str("/phone-number-orders/{PhoneNumberOrderId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("PhoneNumberOrderId", distilled.to_value(req.phone_number_order_id))], [], ["E164PhoneNumber"], []) }
     match move distilled.execute(op, to, call, { f => get_phone_number_order_match(f) }, { res, mode => distilled.json_body<GetPhoneNumberOrderResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1700,6 +1733,7 @@ pub fn get_phone_number_settings(req: GetPhoneNumberSettingsRequest) -> GetPhone
     let target: str = "/settings/phone-number"
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "ChimeSDKVoice.GetPhoneNumberSettings", method: "ChimeSDKVoice/GetPhoneNumberSettings", system: "aws-api", attributes: [("url.template", .Str("/settings/phone-number"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], ["CallingName"], []) }
     match move distilled.execute(op, to, call, { f => get_phone_number_settings_match(f) }, { res, mode => distilled.json_body<GetPhoneNumberSettingsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1746,6 +1780,7 @@ pub fn get_proxy_session(req: GetProxySessionRequest) -> GetProxySessionResponse
     distilled.push_label(mut target, "ProxySessionId", req.proxy_session_id)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "ChimeSDKVoice.GetProxySession", method: "ChimeSDKVoice/GetProxySession", system: "aws-api", attributes: [("url.template", .Str("/voice-connectors/{VoiceConnectorId}/proxy-sessions/{ProxySessionId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("VoiceConnectorId", distilled.to_value(req.voice_connector_id)), ("ProxySessionId", distilled.to_value(req.proxy_session_id))], [], ["PhoneNumber", "ProxyPhoneNumber"], []) }
     match move distilled.execute(op, to, call, { f => get_proxy_session_match(f) }, { res, mode => distilled.json_body<GetProxySessionResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1790,6 +1825,7 @@ pub fn get_sip_media_application(req: GetSipMediaApplicationRequest) -> GetSipMe
     distilled.push_label(mut target, "SipMediaApplicationId", req.sip_media_application_id)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "ChimeSDKVoice.GetSipMediaApplication", method: "ChimeSDKVoice/GetSipMediaApplication", system: "aws-api", attributes: [("url.template", .Str("/sip-media-applications/{SipMediaApplicationId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("SipMediaApplicationId", distilled.to_value(req.sip_media_application_id))], [], ["LambdaArn"], []) }
     match move distilled.execute(op, to, call, { f => get_sip_media_application_match(f) }, { res, mode => distilled.json_body<GetSipMediaApplicationResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1840,6 +1876,7 @@ pub fn get_sip_media_application_alexa_skill_configuration(req: GetSipMediaAppli
     target.push("/alexa-skill-configuration")
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "ChimeSDKVoice.GetSipMediaApplicationAlexaSkillConfiguration", method: "ChimeSDKVoice/GetSipMediaApplicationAlexaSkillConfiguration", system: "aws-api", attributes: [("url.template", .Str("/sip-media-applications/{SipMediaApplicationId}/alexa-skill-configuration"))] })
+    if distilled.Telemetry.verbose() { op.tell([("SipMediaApplicationId", distilled.to_value(req.sip_media_application_id))], [], ["AlexaSkillIds"], []) }
     match move distilled.execute(op, to, call, { f => get_sip_media_application_alexa_skill_configuration_match(f) }, { res, mode => distilled.json_body<GetSipMediaApplicationAlexaSkillConfigurationResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1885,6 +1922,7 @@ pub fn get_sip_media_application_logging_configuration(req: GetSipMediaApplicati
     target.push("/logging-configuration")
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "ChimeSDKVoice.GetSipMediaApplicationLoggingConfiguration", method: "ChimeSDKVoice/GetSipMediaApplicationLoggingConfiguration", system: "aws-api", attributes: [("url.template", .Str("/sip-media-applications/{SipMediaApplicationId}/logging-configuration"))] })
+    if distilled.Telemetry.verbose() { op.tell([("SipMediaApplicationId", distilled.to_value(req.sip_media_application_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_sip_media_application_logging_configuration_match(f) }, { res, mode => distilled.json_body<GetSipMediaApplicationLoggingConfigurationResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1929,6 +1967,7 @@ pub fn get_sip_rule(req: GetSipRuleRequest) -> GetSipRuleResponse
     distilled.push_label(mut target, "SipRuleId", req.sip_rule_id)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "ChimeSDKVoice.GetSipRule", method: "ChimeSDKVoice/GetSipRule", system: "aws-api", attributes: [("url.template", .Str("/sip-rules/{SipRuleId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("SipRuleId", distilled.to_value(req.sip_rule_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_sip_rule_match(f) }, { res, mode => distilled.json_body<GetSipRuleResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1976,6 +2015,7 @@ pub fn get_speaker_search_task(req: GetSpeakerSearchTaskRequest) -> GetSpeakerSe
     distilled.push_label(mut target, "SpeakerSearchTaskId", req.speaker_search_task_id)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "ChimeSDKVoice.GetSpeakerSearchTask", method: "ChimeSDKVoice/GetSpeakerSearchTask", system: "aws-api", attributes: [("url.template", .Str("/voice-connectors/{VoiceConnectorId}/speaker-search-tasks/{SpeakerSearchTaskId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("VoiceConnectorId", distilled.to_value(req.voice_connector_id)), ("SpeakerSearchTaskId", distilled.to_value(req.speaker_search_task_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_speaker_search_task_match(f) }, { res, mode => distilled.json_body<GetSpeakerSearchTaskResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2022,6 +2062,7 @@ pub fn get_voice_connector(req: GetVoiceConnectorRequest) -> GetVoiceConnectorRe
     distilled.push_label(mut target, "VoiceConnectorId", req.voice_connector_id)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "ChimeSDKVoice.GetVoiceConnector", method: "ChimeSDKVoice/GetVoiceConnector", system: "aws-api", attributes: [("url.template", .Str("/voice-connectors/{VoiceConnectorId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("VoiceConnectorId", distilled.to_value(req.voice_connector_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_voice_connector_match(f) }, { res, mode => distilled.json_body<GetVoiceConnectorResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2066,6 +2107,7 @@ pub fn get_voice_connector_emergency_calling_configuration(req: GetVoiceConnecto
     target.push("/emergency-calling-configuration")
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "ChimeSDKVoice.GetVoiceConnectorEmergencyCallingConfiguration", method: "ChimeSDKVoice/GetVoiceConnectorEmergencyCallingConfiguration", system: "aws-api", attributes: [("url.template", .Str("/voice-connectors/{VoiceConnectorId}/emergency-calling-configuration"))] })
+    if distilled.Telemetry.verbose() { op.tell([("VoiceConnectorId", distilled.to_value(req.voice_connector_id))], [], ["EmergencyPhoneNumber", "TestPhoneNumber"], []) }
     match move distilled.execute(op, to, call, { f => get_voice_connector_emergency_calling_configuration_match(f) }, { res, mode => distilled.json_body<GetVoiceConnectorEmergencyCallingConfigurationResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2110,6 +2152,7 @@ pub fn get_voice_connector_external_systems_configuration(req: GetVoiceConnector
     target.push("/external-systems-configuration")
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "ChimeSDKVoice.GetVoiceConnectorExternalSystemsConfiguration", method: "ChimeSDKVoice/GetVoiceConnectorExternalSystemsConfiguration", system: "aws-api", attributes: [("url.template", .Str("/voice-connectors/{VoiceConnectorId}/external-systems-configuration"))] })
+    if distilled.Telemetry.verbose() { op.tell([("VoiceConnectorId", distilled.to_value(req.voice_connector_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_voice_connector_external_systems_configuration_match(f) }, { res, mode => distilled.json_body<GetVoiceConnectorExternalSystemsConfigurationResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2154,6 +2197,7 @@ pub fn get_voice_connector_group(req: GetVoiceConnectorGroupRequest) -> GetVoice
     distilled.push_label(mut target, "VoiceConnectorGroupId", req.voice_connector_group_id)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "ChimeSDKVoice.GetVoiceConnectorGroup", method: "ChimeSDKVoice/GetVoiceConnectorGroup", system: "aws-api", attributes: [("url.template", .Str("/voice-connector-groups/{VoiceConnectorGroupId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("VoiceConnectorGroupId", distilled.to_value(req.voice_connector_group_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_voice_connector_group_match(f) }, { res, mode => distilled.json_body<GetVoiceConnectorGroupResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2199,6 +2243,7 @@ pub fn get_voice_connector_logging_configuration(req: GetVoiceConnectorLoggingCo
     target.push("/logging-configuration")
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "ChimeSDKVoice.GetVoiceConnectorLoggingConfiguration", method: "ChimeSDKVoice/GetVoiceConnectorLoggingConfiguration", system: "aws-api", attributes: [("url.template", .Str("/voice-connectors/{VoiceConnectorId}/logging-configuration"))] })
+    if distilled.Telemetry.verbose() { op.tell([("VoiceConnectorId", distilled.to_value(req.voice_connector_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_voice_connector_logging_configuration_match(f) }, { res, mode => distilled.json_body<GetVoiceConnectorLoggingConfigurationResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2243,6 +2288,7 @@ pub fn get_voice_connector_origination(req: GetVoiceConnectorOriginationRequest)
     target.push("/origination")
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "ChimeSDKVoice.GetVoiceConnectorOrigination", method: "ChimeSDKVoice/GetVoiceConnectorOrigination", system: "aws-api", attributes: [("url.template", .Str("/voice-connectors/{VoiceConnectorId}/origination"))] })
+    if distilled.Telemetry.verbose() { op.tell([("VoiceConnectorId", distilled.to_value(req.voice_connector_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_voice_connector_origination_match(f) }, { res, mode => distilled.json_body<GetVoiceConnectorOriginationResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2289,6 +2335,7 @@ pub fn get_voice_connector_proxy(req: GetVoiceConnectorProxyRequest) -> GetVoice
     target.push("/programmable-numbers/proxy")
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "ChimeSDKVoice.GetVoiceConnectorProxy", method: "ChimeSDKVoice/GetVoiceConnectorProxy", system: "aws-api", attributes: [("url.template", .Str("/voice-connectors/{VoiceConnectorId}/programmable-numbers/proxy"))] })
+    if distilled.Telemetry.verbose() { op.tell([("VoiceConnectorId", distilled.to_value(req.voice_connector_id))], [], ["FallBackPhoneNumber"], []) }
     match move distilled.execute(op, to, call, { f => get_voice_connector_proxy_match(f) }, { res, mode => distilled.json_body<GetVoiceConnectorProxyResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2335,6 +2382,7 @@ pub fn get_voice_connector_streaming_configuration(req: GetVoiceConnectorStreami
     target.push("/streaming-configuration")
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "ChimeSDKVoice.GetVoiceConnectorStreamingConfiguration", method: "ChimeSDKVoice/GetVoiceConnectorStreamingConfiguration", system: "aws-api", attributes: [("url.template", .Str("/voice-connectors/{VoiceConnectorId}/streaming-configuration"))] })
+    if distilled.Telemetry.verbose() { op.tell([("VoiceConnectorId", distilled.to_value(req.voice_connector_id))], [], ["ConfigurationArn"], []) }
     match move distilled.execute(op, to, call, { f => get_voice_connector_streaming_configuration_match(f) }, { res, mode => distilled.json_body<GetVoiceConnectorStreamingConfigurationResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2379,6 +2427,7 @@ pub fn get_voice_connector_termination(req: GetVoiceConnectorTerminationRequest)
     target.push("/termination")
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "ChimeSDKVoice.GetVoiceConnectorTermination", method: "ChimeSDKVoice/GetVoiceConnectorTermination", system: "aws-api", attributes: [("url.template", .Str("/voice-connectors/{VoiceConnectorId}/termination"))] })
+    if distilled.Telemetry.verbose() { op.tell([("VoiceConnectorId", distilled.to_value(req.voice_connector_id))], [], ["DefaultPhoneNumber"], []) }
     match move distilled.execute(op, to, call, { f => get_voice_connector_termination_match(f) }, { res, mode => distilled.json_body<GetVoiceConnectorTerminationResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2424,6 +2473,7 @@ pub fn get_voice_connector_termination_health(req: GetVoiceConnectorTerminationH
     target.push("/termination/health")
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "ChimeSDKVoice.GetVoiceConnectorTerminationHealth", method: "ChimeSDKVoice/GetVoiceConnectorTerminationHealth", system: "aws-api", attributes: [("url.template", .Str("/voice-connectors/{VoiceConnectorId}/termination/health"))] })
+    if distilled.Telemetry.verbose() { op.tell([("VoiceConnectorId", distilled.to_value(req.voice_connector_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_voice_connector_termination_health_match(f) }, { res, mode => distilled.json_body<GetVoiceConnectorTerminationHealthResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2467,6 +2517,7 @@ pub fn get_voice_profile(req: GetVoiceProfileRequest) -> GetVoiceProfileResponse
     distilled.push_label(mut target, "VoiceProfileId", req.voice_profile_id)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "ChimeSDKVoice.GetVoiceProfile", method: "ChimeSDKVoice/GetVoiceProfile", system: "aws-api", attributes: [("url.template", .Str("/voice-profiles/{VoiceProfileId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("VoiceProfileId", distilled.to_value(req.voice_profile_id))], [], ["VoiceProfileArn"], []) }
     match move distilled.execute(op, to, call, { f => get_voice_profile_match(f) }, { res, mode => distilled.json_body<GetVoiceProfileResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2511,6 +2562,7 @@ pub fn get_voice_profile_domain(req: GetVoiceProfileDomainRequest) -> GetVoicePr
     distilled.push_label(mut target, "VoiceProfileDomainId", req.voice_profile_domain_id)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "ChimeSDKVoice.GetVoiceProfileDomain", method: "ChimeSDKVoice/GetVoiceProfileDomain", system: "aws-api", attributes: [("url.template", .Str("/voice-profile-domains/{VoiceProfileDomainId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("VoiceProfileDomainId", distilled.to_value(req.voice_profile_domain_id))], [], ["KmsKeyArn", "VoiceProfileDomainArn"], []) }
     match move distilled.execute(op, to, call, { f => get_voice_profile_domain_match(f) }, { res, mode => distilled.json_body<GetVoiceProfileDomainResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2560,6 +2612,7 @@ pub fn get_voice_tone_analysis_task(req: GetVoiceToneAnalysisTaskRequest) -> Get
     distilled.push_query(mut target, "isCaller", "${req.is_caller}")
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "ChimeSDKVoice.GetVoiceToneAnalysisTask", method: "ChimeSDKVoice/GetVoiceToneAnalysisTask", system: "aws-api", attributes: [("url.template", .Str("/voice-connectors/{VoiceConnectorId}/voice-tone-analysis-tasks/{VoiceToneAnalysisTaskId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("VoiceConnectorId", distilled.to_value(req.voice_connector_id)), ("VoiceToneAnalysisTaskId", distilled.to_value(req.voice_tone_analysis_task_id)), ("isCaller", distilled.to_value(req.is_caller))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_voice_tone_analysis_task_match(f) }, { res, mode => distilled.json_body<GetVoiceToneAnalysisTaskResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2603,6 +2656,7 @@ pub fn list_available_voice_connector_regions(req: ListAvailableVoiceConnectorRe
     let target: str = "/voice-connector-regions"
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "ChimeSDKVoice.ListAvailableVoiceConnectorRegions", method: "ChimeSDKVoice/ListAvailableVoiceConnectorRegions", system: "aws-api", attributes: [("url.template", .Str("/voice-connector-regions"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_available_voice_connector_regions_match(f) }, { res, mode => distilled.json_body<ListAvailableVoiceConnectorRegionsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2648,6 +2702,7 @@ pub fn list_phone_number_orders(req: ListPhoneNumberOrdersRequest) -> ListPhoneN
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "ChimeSDKVoice.ListPhoneNumberOrders", method: "ChimeSDKVoice/ListPhoneNumberOrders", system: "aws-api", attributes: [("url.template", .Str("/phone-number-orders"))] })
+    if distilled.Telemetry.verbose() { op.tell([("next-token", distilled.told(req.next_token)), ("max-results", distilled.told(req.max_results))], [], ["E164PhoneNumber"], []) }
     match move distilled.execute(op, to, call, { f => list_phone_number_orders_match(f) }, { res, mode => distilled.json_body<ListPhoneNumberOrdersResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2724,6 +2779,7 @@ pub fn list_phone_numbers(req: ListPhoneNumbersRequest) -> ListPhoneNumbersRespo
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "ChimeSDKVoice.ListPhoneNumbers", method: "ChimeSDKVoice/ListPhoneNumbers", system: "aws-api", attributes: [("url.template", .Str("/phone-numbers"))] })
+    if distilled.Telemetry.verbose() { op.tell([("status", distilled.told(req.status)), ("product-type", distilled.told(req.product_type)), ("filter-name", distilled.told(req.filter_name)), ("filter-value", distilled.told(req.filter_value)), ("max-results", distilled.told(req.max_results)), ("next-token", distilled.told(req.next_token))], [], ["CallingName", "E164PhoneNumber", "Name", "PhoneNumberId"], []) }
     match move distilled.execute(op, to, call, { f => list_phone_numbers_match(f) }, { res, mode => distilled.json_body<ListPhoneNumbersResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2795,6 +2851,7 @@ pub fn list_proxy_sessions(req: ListProxySessionsRequest) -> ListProxySessionsRe
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "ChimeSDKVoice.ListProxySessions", method: "ChimeSDKVoice/ListProxySessions", system: "aws-api", attributes: [("url.template", .Str("/voice-connectors/{VoiceConnectorId}/proxy-sessions"))] })
+    if distilled.Telemetry.verbose() { op.tell([("VoiceConnectorId", distilled.to_value(req.voice_connector_id)), ("status", distilled.told(req.status)), ("next-token", distilled.told(req.next_token)), ("max-results", distilled.told(req.max_results))], [], ["PhoneNumber", "ProxyPhoneNumber"], []) }
     match move distilled.execute(op, to, call, { f => list_proxy_sessions_match(f) }, { res, mode => distilled.json_body<ListProxySessionsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2857,6 +2914,7 @@ pub fn list_sip_media_applications(req: ListSipMediaApplicationsRequest) -> List
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "ChimeSDKVoice.ListSipMediaApplications", method: "ChimeSDKVoice/ListSipMediaApplications", system: "aws-api", attributes: [("url.template", .Str("/sip-media-applications"))] })
+    if distilled.Telemetry.verbose() { op.tell([("max-results", distilled.told(req.max_results)), ("next-token", distilled.told(req.next_token))], [], ["LambdaArn"], []) }
     match move distilled.execute(op, to, call, { f => list_sip_media_applications_match(f) }, { res, mode => distilled.json_body<ListSipMediaApplicationsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2941,6 +2999,7 @@ pub fn list_sip_rules(req: ListSipRulesRequest) -> ListSipRulesResponse
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "ChimeSDKVoice.ListSipRules", method: "ChimeSDKVoice/ListSipRules", system: "aws-api", attributes: [("url.template", .Str("/sip-rules"))] })
+    if distilled.Telemetry.verbose() { op.tell([("sip-media-application", distilled.told(req.sip_media_application_id)), ("max-results", distilled.told(req.max_results)), ("next-token", distilled.told(req.next_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_sip_rules_match(f) }, { res, mode => distilled.json_body<ListSipRulesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3016,6 +3075,7 @@ pub fn list_supported_phone_number_countries(req: ListSupportedPhoneNumberCountr
     distilled.push_query(mut target, "product-type", req.product_type.to_str())
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "ChimeSDKVoice.ListSupportedPhoneNumberCountries", method: "ChimeSDKVoice/ListSupportedPhoneNumberCountries", system: "aws-api", attributes: [("url.template", .Str("/phone-number-countries"))] })
+    if distilled.Telemetry.verbose() { op.tell([("product-type", distilled.to_value(req.product_type))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_supported_phone_number_countries_match(f) }, { res, mode => distilled.json_body<ListSupportedPhoneNumberCountriesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3057,6 +3117,7 @@ pub fn list_tags_for_resource(req: ListTagsForResourceRequest) -> ListTagsForRes
     distilled.push_query(mut target, "arn", "${req.resource_arn.expose()}")
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "ChimeSDKVoice.ListTagsForResource", method: "ChimeSDKVoice/ListTagsForResource", system: "aws-api", attributes: [("url.template", .Str("/tags"))] })
+    if distilled.Telemetry.verbose() { op.tell([("arn", distilled.told_secret(true))], ["arn"], ["Key", "Value"], []) }
     match move distilled.execute(op, to, call, { f => list_tags_for_resource_match(f) }, { res, mode => distilled.json_body<ListTagsForResourceResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3102,6 +3163,7 @@ pub fn list_voice_connector_groups(req: ListVoiceConnectorGroupsRequest) -> List
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "ChimeSDKVoice.ListVoiceConnectorGroups", method: "ChimeSDKVoice/ListVoiceConnectorGroups", system: "aws-api", attributes: [("url.template", .Str("/voice-connector-groups"))] })
+    if distilled.Telemetry.verbose() { op.tell([("next-token", distilled.told(req.next_token)), ("max-results", distilled.told(req.max_results))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_voice_connector_groups_match(f) }, { res, mode => distilled.json_body<ListVoiceConnectorGroupsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3163,6 +3225,7 @@ pub fn list_voice_connectors(req: ListVoiceConnectorsRequest) -> ListVoiceConnec
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "ChimeSDKVoice.ListVoiceConnectors", method: "ChimeSDKVoice/ListVoiceConnectors", system: "aws-api", attributes: [("url.template", .Str("/voice-connectors"))] })
+    if distilled.Telemetry.verbose() { op.tell([("next-token", distilled.told(req.next_token)), ("max-results", distilled.told(req.max_results))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_voice_connectors_match(f) }, { res, mode => distilled.json_body<ListVoiceConnectorsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3222,6 +3285,7 @@ pub fn list_voice_connector_termination_credentials(req: ListVoiceConnectorTermi
     target.push("/termination/credentials")
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "ChimeSDKVoice.ListVoiceConnectorTerminationCredentials", method: "ChimeSDKVoice/ListVoiceConnectorTerminationCredentials", system: "aws-api", attributes: [("url.template", .Str("/voice-connectors/{VoiceConnectorId}/termination/credentials"))] })
+    if distilled.Telemetry.verbose() { op.tell([("VoiceConnectorId", distilled.to_value(req.voice_connector_id))], [], ["Usernames"], []) }
     match move distilled.execute(op, to, call, { f => list_voice_connector_termination_credentials_match(f) }, { res, mode => distilled.json_body<ListVoiceConnectorTerminationCredentialsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3270,6 +3334,7 @@ pub fn list_voice_profile_domains(req: ListVoiceProfileDomainsRequest) -> ListVo
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "ChimeSDKVoice.ListVoiceProfileDomains", method: "ChimeSDKVoice/ListVoiceProfileDomains", system: "aws-api", attributes: [("url.template", .Str("/voice-profile-domains"))] })
+    if distilled.Telemetry.verbose() { op.tell([("next-token", distilled.told(req.next_token)), ("max-results", distilled.told(req.max_results))], [], ["VoiceProfileDomainArn"], []) }
     match move distilled.execute(op, to, call, { f => list_voice_profile_domains_match(f) }, { res, mode => distilled.json_body<ListVoiceProfileDomainsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3335,6 +3400,7 @@ pub fn list_voice_profiles(req: ListVoiceProfilesRequest) -> ListVoiceProfilesRe
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "ChimeSDKVoice.ListVoiceProfiles", method: "ChimeSDKVoice/ListVoiceProfiles", system: "aws-api", attributes: [("url.template", .Str("/voice-profiles"))] })
+    if distilled.Telemetry.verbose() { op.tell([("voice-profile-domain-id", distilled.to_value(req.voice_profile_domain_id)), ("next-token", distilled.told(req.next_token)), ("max-results", distilled.told(req.max_results))], [], ["VoiceProfileArn"], []) }
     match move distilled.execute(op, to, call, { f => list_voice_profiles_match(f) }, { res, mode => distilled.json_body<ListVoiceProfilesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3407,6 +3473,7 @@ pub fn put_sip_media_application_alexa_skill_configuration(req: PutSipMediaAppli
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ChimeSDKVoice.PutSipMediaApplicationAlexaSkillConfiguration", method: "ChimeSDKVoice/PutSipMediaApplicationAlexaSkillConfiguration", system: "aws-api", attributes: [("url.template", .Str("/sip-media-applications/{SipMediaApplicationId}/alexa-skill-configuration"))] })
+    if distilled.Telemetry.verbose() { op.tell([("SipMediaApplicationId", distilled.to_value(req.sip_media_application_id))], ["AlexaSkillIds"], ["AlexaSkillIds"], []) }
     match move distilled.execute(op, to, call, { f => put_sip_media_application_alexa_skill_configuration_match(f) }, { res, mode => distilled.json_body<PutSipMediaApplicationAlexaSkillConfigurationResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3458,6 +3525,7 @@ pub fn put_sip_media_application_logging_configuration(req: PutSipMediaApplicati
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ChimeSDKVoice.PutSipMediaApplicationLoggingConfiguration", method: "ChimeSDKVoice/PutSipMediaApplicationLoggingConfiguration", system: "aws-api", attributes: [("url.template", .Str("/sip-media-applications/{SipMediaApplicationId}/logging-configuration"))] })
+    if distilled.Telemetry.verbose() { op.tell([("SipMediaApplicationId", distilled.to_value(req.sip_media_application_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => put_sip_media_application_logging_configuration_match(f) }, { res, mode => distilled.json_body<PutSipMediaApplicationLoggingConfigurationResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3510,6 +3578,7 @@ pub fn put_voice_connector_emergency_calling_configuration(req: PutVoiceConnecto
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ChimeSDKVoice.PutVoiceConnectorEmergencyCallingConfiguration", method: "ChimeSDKVoice/PutVoiceConnectorEmergencyCallingConfiguration", system: "aws-api", attributes: [("url.template", .Str("/voice-connectors/{VoiceConnectorId}/emergency-calling-configuration"))] })
+    if distilled.Telemetry.verbose() { op.tell([("VoiceConnectorId", distilled.to_value(req.voice_connector_id))], ["EmergencyPhoneNumber", "TestPhoneNumber"], ["EmergencyPhoneNumber", "TestPhoneNumber"], []) }
     match move distilled.execute(op, to, call, { f => put_voice_connector_emergency_calling_configuration_match(f) }, { res, mode => distilled.json_body<PutVoiceConnectorEmergencyCallingConfigurationResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3564,6 +3633,7 @@ pub fn put_voice_connector_external_systems_configuration(req: PutVoiceConnector
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ChimeSDKVoice.PutVoiceConnectorExternalSystemsConfiguration", method: "ChimeSDKVoice/PutVoiceConnectorExternalSystemsConfiguration", system: "aws-api", attributes: [("url.template", .Str("/voice-connectors/{VoiceConnectorId}/external-systems-configuration"))] })
+    if distilled.Telemetry.verbose() { op.tell([("VoiceConnectorId", distilled.to_value(req.voice_connector_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => put_voice_connector_external_systems_configuration_match(f) }, { res, mode => distilled.json_body<PutVoiceConnectorExternalSystemsConfigurationResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3617,6 +3687,7 @@ pub fn put_voice_connector_logging_configuration(req: PutVoiceConnectorLoggingCo
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ChimeSDKVoice.PutVoiceConnectorLoggingConfiguration", method: "ChimeSDKVoice/PutVoiceConnectorLoggingConfiguration", system: "aws-api", attributes: [("url.template", .Str("/voice-connectors/{VoiceConnectorId}/logging-configuration"))] })
+    if distilled.Telemetry.verbose() { op.tell([("VoiceConnectorId", distilled.to_value(req.voice_connector_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => put_voice_connector_logging_configuration_match(f) }, { res, mode => distilled.json_body<PutVoiceConnectorLoggingConfigurationResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3670,6 +3741,7 @@ pub fn put_voice_connector_origination(req: PutVoiceConnectorOriginationRequest)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ChimeSDKVoice.PutVoiceConnectorOrigination", method: "ChimeSDKVoice/PutVoiceConnectorOrigination", system: "aws-api", attributes: [("url.template", .Str("/voice-connectors/{VoiceConnectorId}/origination"))] })
+    if distilled.Telemetry.verbose() { op.tell([("VoiceConnectorId", distilled.to_value(req.voice_connector_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => put_voice_connector_origination_match(f) }, { res, mode => distilled.json_body<PutVoiceConnectorOriginationResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3727,6 +3799,7 @@ pub fn put_voice_connector_proxy(req: PutVoiceConnectorProxyRequest) -> PutVoice
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ChimeSDKVoice.PutVoiceConnectorProxy", method: "ChimeSDKVoice/PutVoiceConnectorProxy", system: "aws-api", attributes: [("url.template", .Str("/voice-connectors/{VoiceConnectorId}/programmable-numbers/proxy"))] })
+    if distilled.Telemetry.verbose() { op.tell([("VoiceConnectorId", distilled.to_value(req.voice_connector_id))], ["FallBackPhoneNumber"], ["FallBackPhoneNumber"], []) }
     match move distilled.execute(op, to, call, { f => put_voice_connector_proxy_match(f) }, { res, mode => distilled.json_body<PutVoiceConnectorProxyResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3780,6 +3853,7 @@ pub fn put_voice_connector_streaming_configuration(req: PutVoiceConnectorStreami
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ChimeSDKVoice.PutVoiceConnectorStreamingConfiguration", method: "ChimeSDKVoice/PutVoiceConnectorStreamingConfiguration", system: "aws-api", attributes: [("url.template", .Str("/voice-connectors/{VoiceConnectorId}/streaming-configuration"))] })
+    if distilled.Telemetry.verbose() { op.tell([("VoiceConnectorId", distilled.to_value(req.voice_connector_id))], ["ConfigurationArn"], ["ConfigurationArn"], []) }
     match move distilled.execute(op, to, call, { f => put_voice_connector_streaming_configuration_match(f) }, { res, mode => distilled.json_body<PutVoiceConnectorStreamingConfigurationResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3833,6 +3907,7 @@ pub fn put_voice_connector_termination(req: PutVoiceConnectorTerminationRequest)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ChimeSDKVoice.PutVoiceConnectorTermination", method: "ChimeSDKVoice/PutVoiceConnectorTermination", system: "aws-api", attributes: [("url.template", .Str("/voice-connectors/{VoiceConnectorId}/termination"))] })
+    if distilled.Telemetry.verbose() { op.tell([("VoiceConnectorId", distilled.to_value(req.voice_connector_id))], ["DefaultPhoneNumber"], ["DefaultPhoneNumber"], []) }
     match move distilled.execute(op, to, call, { f => put_voice_connector_termination_match(f) }, { res, mode => distilled.json_body<PutVoiceConnectorTerminationResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3888,6 +3963,7 @@ pub fn put_voice_connector_termination_credentials(req: PutVoiceConnectorTermina
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ChimeSDKVoice.PutVoiceConnectorTerminationCredentials", method: "ChimeSDKVoice/PutVoiceConnectorTerminationCredentials", system: "aws-api", attributes: [("url.template", .Str("/voice-connectors/{VoiceConnectorId}/termination/credentials"))] })
+    if distilled.Telemetry.verbose() { op.tell([("VoiceConnectorId", distilled.to_value(req.voice_connector_id))], ["Password", "Username"], [], []) }
     match move distilled.execute(op, to, call, { f => put_voice_connector_termination_credentials_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3933,6 +4009,7 @@ pub fn restore_phone_number(req: RestorePhoneNumberRequest) -> RestorePhoneNumbe
     target.push("?operation=restore")
     let call = distilled.Call { method: http.Method.Post, target, accept: "" }
     let op = described(distilled.Operation { name: "ChimeSDKVoice.RestorePhoneNumber", method: "ChimeSDKVoice/RestorePhoneNumber", system: "aws-api", attributes: [("url.template", .Str("/phone-numbers/{PhoneNumberId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("PhoneNumberId", distilled.told_secret(true))], ["PhoneNumberId"], ["CallingName", "E164PhoneNumber", "Name", "PhoneNumberId"], []) }
     match move distilled.execute(op, to, call, { f => restore_phone_number_match(f) }, { res, mode => distilled.json_body<RestorePhoneNumberResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3999,6 +4076,7 @@ pub fn search_available_phone_numbers(req: SearchAvailablePhoneNumbersRequest) -
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "ChimeSDKVoice.SearchAvailablePhoneNumbers", method: "ChimeSDKVoice/SearchAvailablePhoneNumbers", system: "aws-api", attributes: [("url.template", .Str("/search"))] })
+    if distilled.Telemetry.verbose() { op.tell([("area-code", distilled.told(req.area_code)), ("city", distilled.told(req.city)), ("country", distilled.told(req.country)), ("state", distilled.told(req.state)), ("toll-free-prefix", distilled.told(req.toll_free_prefix)), ("phone-number-type", distilled.told(req.phone_number_type)), ("max-results", distilled.told(req.max_results)), ("next-token", distilled.told(req.next_token))], [], ["E164PhoneNumbers"], []) }
     match move distilled.execute(op, to, call, { f => search_available_phone_numbers_match(f) }, { res, mode => distilled.json_body<SearchAvailablePhoneNumbersResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4078,6 +4156,7 @@ pub fn start_speaker_search_task(req: StartSpeakerSearchTaskRequest) -> StartSpe
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ChimeSDKVoice.StartSpeakerSearchTask", method: "ChimeSDKVoice/StartSpeakerSearchTask", system: "aws-api", attributes: [("url.template", .Str("/voice-connectors/{VoiceConnectorId}/speaker-search-tasks"))] })
+    if distilled.Telemetry.verbose() { op.tell([("VoiceConnectorId", distilled.to_value(req.voice_connector_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => start_speaker_search_task_match(f) }, { res, mode => distilled.json_body<StartSpeakerSearchTaskResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4147,6 +4226,7 @@ pub fn start_voice_tone_analysis_task(req: StartVoiceToneAnalysisTaskRequest) ->
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ChimeSDKVoice.StartVoiceToneAnalysisTask", method: "ChimeSDKVoice/StartVoiceToneAnalysisTask", system: "aws-api", attributes: [("url.template", .Str("/voice-connectors/{VoiceConnectorId}/voice-tone-analysis-tasks"))] })
+    if distilled.Telemetry.verbose() { op.tell([("VoiceConnectorId", distilled.to_value(req.voice_connector_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => start_voice_tone_analysis_task_match(f) }, { res, mode => distilled.json_body<StartVoiceToneAnalysisTaskResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4202,6 +4282,7 @@ pub fn stop_speaker_search_task(req: StopSpeakerSearchTaskRequest) -> ()
     target.push("?operation=stop")
     let call = distilled.Call { method: http.Method.Post, target, accept: "" }
     let op = described(distilled.Operation { name: "ChimeSDKVoice.StopSpeakerSearchTask", method: "ChimeSDKVoice/StopSpeakerSearchTask", system: "aws-api", attributes: [("url.template", .Str("/voice-connectors/{VoiceConnectorId}/speaker-search-tasks/{SpeakerSearchTaskId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("VoiceConnectorId", distilled.to_value(req.voice_connector_id)), ("SpeakerSearchTaskId", distilled.to_value(req.speaker_search_task_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => stop_speaker_search_task_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4255,6 +4336,7 @@ pub fn stop_voice_tone_analysis_task(req: StopVoiceToneAnalysisTaskRequest) -> (
     target.push("?operation=stop")
     let call = distilled.Call { method: http.Method.Post, target, accept: "" }
     let op = described(distilled.Operation { name: "ChimeSDKVoice.StopVoiceToneAnalysisTask", method: "ChimeSDKVoice/StopVoiceToneAnalysisTask", system: "aws-api", attributes: [("url.template", .Str("/voice-connectors/{VoiceConnectorId}/voice-tone-analysis-tasks/{VoiceToneAnalysisTaskId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("VoiceConnectorId", distilled.to_value(req.voice_connector_id)), ("VoiceToneAnalysisTaskId", distilled.to_value(req.voice_tone_analysis_task_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => stop_voice_tone_analysis_task_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4306,6 +4388,7 @@ pub fn tag_resource(req: TagResourceRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ChimeSDKVoice.TagResource", method: "ChimeSDKVoice/TagResource", system: "aws-api", attributes: [("url.template", .Str("/tags"))] })
+    if distilled.Telemetry.verbose() { op.tell([], ["Key", "ResourceARN", "Value"], [], []) }
     match move distilled.execute(op, to, call, { f => tag_resource_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4354,6 +4437,7 @@ pub fn untag_resource(req: UntagResourceRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ChimeSDKVoice.UntagResource", method: "ChimeSDKVoice/UntagResource", system: "aws-api", attributes: [("url.template", .Str("/tags"))] })
+    if distilled.Telemetry.verbose() { op.tell([], ["ResourceARN", "TagKeys"], [], []) }
     match move distilled.execute(op, to, call, { f => untag_resource_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4399,6 +4483,7 @@ pub fn update_global_settings(req: UpdateGlobalSettingsRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ChimeSDKVoice.UpdateGlobalSettings", method: "ChimeSDKVoice/UpdateGlobalSettings", system: "aws-api", attributes: [("url.template", .Str("/settings"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_global_settings_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4456,6 +4541,7 @@ pub fn update_phone_number(req: UpdatePhoneNumberRequest) -> UpdatePhoneNumberRe
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ChimeSDKVoice.UpdatePhoneNumber", method: "ChimeSDKVoice/UpdatePhoneNumber", system: "aws-api", attributes: [("url.template", .Str("/phone-numbers/{PhoneNumberId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("PhoneNumberId", distilled.told_secret(true))], ["CallingName", "Name", "PhoneNumberId"], ["CallingName", "E164PhoneNumber", "Name", "PhoneNumberId"], []) }
     match move distilled.execute(op, to, call, { f => update_phone_number_match(f) }, { res, mode => distilled.json_body<UpdatePhoneNumberResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4505,6 +4591,7 @@ pub fn update_phone_number_settings(req: UpdatePhoneNumberSettingsRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ChimeSDKVoice.UpdatePhoneNumberSettings", method: "ChimeSDKVoice/UpdatePhoneNumberSettings", system: "aws-api", attributes: [("url.template", .Str("/settings/phone-number"))] })
+    if distilled.Telemetry.verbose() { op.tell([], ["CallingName"], [], []) }
     match move distilled.execute(op, to, call, { f => update_phone_number_settings_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4558,6 +4645,7 @@ pub fn update_proxy_session(req: UpdateProxySessionRequest) -> UpdateProxySessio
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ChimeSDKVoice.UpdateProxySession", method: "ChimeSDKVoice/UpdateProxySession", system: "aws-api", attributes: [("url.template", .Str("/voice-connectors/{VoiceConnectorId}/proxy-sessions/{ProxySessionId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("VoiceConnectorId", distilled.to_value(req.voice_connector_id)), ("ProxySessionId", distilled.to_value(req.proxy_session_id))], [], ["PhoneNumber", "ProxyPhoneNumber"], []) }
     match move distilled.execute(op, to, call, { f => update_proxy_session_match(f) }, { res, mode => distilled.json_body<UpdateProxySessionResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4610,6 +4698,7 @@ pub fn update_sip_media_application(req: UpdateSipMediaApplicationRequest) -> Up
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ChimeSDKVoice.UpdateSipMediaApplication", method: "ChimeSDKVoice/UpdateSipMediaApplication", system: "aws-api", attributes: [("url.template", .Str("/sip-media-applications/{SipMediaApplicationId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("SipMediaApplicationId", distilled.to_value(req.sip_media_application_id))], ["LambdaArn"], ["LambdaArn"], []) }
     match move distilled.execute(op, to, call, { f => update_sip_media_application_match(f) }, { res, mode => distilled.json_body<UpdateSipMediaApplicationResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4663,6 +4752,7 @@ pub fn update_sip_media_application_call(req: UpdateSipMediaApplicationCallReque
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ChimeSDKVoice.UpdateSipMediaApplicationCall", method: "ChimeSDKVoice/UpdateSipMediaApplicationCall", system: "aws-api", attributes: [("url.template", .Str("/sip-media-applications/{SipMediaApplicationId}/calls/{TransactionId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("SipMediaApplicationId", distilled.to_value(req.sip_media_application_id)), ("TransactionId", distilled.to_value(req.transaction_id))], ["Arguments"], [], []) }
     match move distilled.execute(op, to, call, { f => update_sip_media_application_call_match(f) }, { res, mode => distilled.json_body<UpdateSipMediaApplicationCallResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4717,6 +4807,7 @@ pub fn update_sip_rule(req: UpdateSipRuleRequest) -> UpdateSipRuleResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ChimeSDKVoice.UpdateSipRule", method: "ChimeSDKVoice/UpdateSipRule", system: "aws-api", attributes: [("url.template", .Str("/sip-rules/{SipRuleId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("SipRuleId", distilled.to_value(req.sip_rule_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_sip_rule_match(f) }, { res, mode => distilled.json_body<UpdateSipRuleResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4771,6 +4862,7 @@ pub fn update_voice_connector(req: UpdateVoiceConnectorRequest) -> UpdateVoiceCo
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ChimeSDKVoice.UpdateVoiceConnector", method: "ChimeSDKVoice/UpdateVoiceConnector", system: "aws-api", attributes: [("url.template", .Str("/voice-connectors/{VoiceConnectorId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("VoiceConnectorId", distilled.to_value(req.voice_connector_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_voice_connector_match(f) }, { res, mode => distilled.json_body<UpdateVoiceConnectorResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4825,6 +4917,7 @@ pub fn update_voice_connector_group(req: UpdateVoiceConnectorGroupRequest) -> Up
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ChimeSDKVoice.UpdateVoiceConnectorGroup", method: "ChimeSDKVoice/UpdateVoiceConnectorGroup", system: "aws-api", attributes: [("url.template", .Str("/voice-connector-groups/{VoiceConnectorGroupId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("VoiceConnectorGroupId", distilled.to_value(req.voice_connector_group_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_voice_connector_group_match(f) }, { res, mode => distilled.json_body<UpdateVoiceConnectorGroupResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4887,6 +4980,7 @@ pub fn update_voice_profile(req: UpdateVoiceProfileRequest) -> UpdateVoiceProfil
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ChimeSDKVoice.UpdateVoiceProfile", method: "ChimeSDKVoice/UpdateVoiceProfile", system: "aws-api", attributes: [("url.template", .Str("/voice-profiles/{VoiceProfileId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("VoiceProfileId", distilled.to_value(req.voice_profile_id))], [], ["VoiceProfileArn"], []) }
     match move distilled.execute(op, to, call, { f => update_voice_profile_match(f) }, { res, mode => distilled.json_body<UpdateVoiceProfileResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4940,6 +5034,7 @@ pub fn update_voice_profile_domain(req: UpdateVoiceProfileDomainRequest) -> Upda
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ChimeSDKVoice.UpdateVoiceProfileDomain", method: "ChimeSDKVoice/UpdateVoiceProfileDomain", system: "aws-api", attributes: [("url.template", .Str("/voice-profile-domains/{VoiceProfileDomainId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("VoiceProfileDomainId", distilled.to_value(req.voice_profile_domain_id))], [], ["KmsKeyArn", "VoiceProfileDomainArn"], []) }
     match move distilled.execute(op, to, call, { f => update_voice_profile_domain_match(f) }, { res, mode => distilled.json_body<UpdateVoiceProfileDomainResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4998,6 +5093,7 @@ pub fn validate_e911_address(req: ValidateE911AddressRequest) -> ValidateE911Add
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ChimeSDKVoice.ValidateE911Address", method: "ChimeSDKVoice/ValidateE911Address", system: "aws-api", attributes: [("url.template", .Str("/emergency-calling/address"))] })
+    if distilled.Telemetry.verbose() { op.tell([], ["City", "Country", "PostalCode", "State", "StreetInfo", "StreetNumber"], ["city", "country", "postDirectional", "postalCode", "postalCodePlus4", "preDirectional", "state", "streetInfo", "streetName", "streetNumber", "streetSuffix"], []) }
     match move distilled.execute(op, to, call, { f => validate_e911_address_match(f) }, { res, mode => distilled.json_body<ValidateE911AddressResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

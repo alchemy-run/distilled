@@ -44,6 +44,7 @@ pub fn create_projects_locations_nfs_shares(req: CreateProjectsLocationsNfsShare
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Baremetalsolution.CreateProjectsLocationsNfsShares", method: "baremetalsolution/CreateProjectsLocationsNfsShares", system: "gcp-api", attributes: [("gcp.client.service", .Str("baremetalsolution")), ("url.template", .Str("v2/{+parent}/nfsShares")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("parent", distilled.to_value(req.parent))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_projects_locations_nfs_shares_match(f) }, { res, mode => distilled.json_body<Operation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -101,6 +102,7 @@ pub fn create_projects_locations_provisioning_configs(req: CreateProjectsLocatio
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Baremetalsolution.CreateProjectsLocationsProvisioningConfigs", method: "baremetalsolution/CreateProjectsLocationsProvisioningConfigs", system: "gcp-api", attributes: [("gcp.client.service", .Str("baremetalsolution")), ("url.template", .Str("v2/{+parent}/provisioningConfigs")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("email", distilled.told(req.email)), ("parent", distilled.to_value(req.parent))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_projects_locations_provisioning_configs_match(f) }, { res, mode => distilled.json_body<ProvisioningConfig>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -147,6 +149,7 @@ pub fn create_projects_locations_ssh_keys(req: CreateProjectsLocationsSshKeysReq
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Baremetalsolution.CreateProjectsLocationsSshKeys", method: "baremetalsolution/CreateProjectsLocationsSshKeys", system: "gcp-api", attributes: [("gcp.client.service", .Str("baremetalsolution")), ("url.template", .Str("v2/{+parent}/sshKeys")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("parent", distilled.to_value(req.parent)), ("sshKeyId", distilled.told(req.ssh_key_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_projects_locations_ssh_keys_match(f) }, { res, mode => distilled.json_body<SSHKey>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -193,6 +196,7 @@ pub fn create_projects_locations_volumes_snapshots(req: CreateProjectsLocationsV
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Baremetalsolution.CreateProjectsLocationsVolumesSnapshots", method: "baremetalsolution/CreateProjectsLocationsVolumesSnapshots", system: "gcp-api", attributes: [("gcp.client.service", .Str("baremetalsolution")), ("url.template", .Str("v2/{+parent}/snapshots")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("parent", distilled.to_value(req.parent))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_projects_locations_volumes_snapshots_match(f) }, { res, mode => distilled.json_body<VolumeSnapshot>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -227,6 +231,7 @@ pub fn delete_projects_locations_nfs_shares(req: DeleteProjectsLocationsNfsShare
     }
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Baremetalsolution.DeleteProjectsLocationsNfsShares", method: "baremetalsolution/DeleteProjectsLocationsNfsShares", system: "gcp-api", attributes: [("gcp.client.service", .Str("baremetalsolution")), ("url.template", .Str("v2/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_projects_locations_nfs_shares_match(f) }, { res, mode => distilled.json_body<Operation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -261,6 +266,7 @@ pub fn delete_projects_locations_ssh_keys(req: DeleteProjectsLocationsSshKeysReq
     }
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Baremetalsolution.DeleteProjectsLocationsSshKeys", method: "baremetalsolution/DeleteProjectsLocationsSshKeys", system: "gcp-api", attributes: [("gcp.client.service", .Str("baremetalsolution")), ("url.template", .Str("v2/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_projects_locations_ssh_keys_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -295,6 +301,7 @@ pub fn delete_projects_locations_volumes_snapshots(req: DeleteProjectsLocationsV
     }
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Baremetalsolution.DeleteProjectsLocationsVolumesSnapshots", method: "baremetalsolution/DeleteProjectsLocationsVolumesSnapshots", system: "gcp-api", attributes: [("gcp.client.service", .Str("baremetalsolution")), ("url.template", .Str("v2/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_projects_locations_volumes_snapshots_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -337,6 +344,7 @@ pub fn detach_lun_projects_locations_instances(req: DetachLunProjectsLocationsIn
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Baremetalsolution.DetachLunProjectsLocationsInstances", method: "baremetalsolution/DetachLunProjectsLocationsInstances", system: "gcp-api", attributes: [("gcp.client.service", .Str("baremetalsolution")), ("url.template", .Str("v2/{+instance}:detachLun")), ("gcp.instance", .Str(req.instance.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("instance", distilled.to_value(req.instance))], [], [], []) }
     match move distilled.execute(op, to, call, { f => detach_lun_projects_locations_instances_match(f) }, { res, mode => distilled.json_body<Operation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -377,6 +385,7 @@ pub fn disable_hyperthreading_projects_locations_instances(req: DisableHyperthre
     let content = if data.len() == 0 { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Baremetalsolution.DisableHyperthreadingProjectsLocationsInstances", method: "baremetalsolution/DisableHyperthreadingProjectsLocationsInstances", system: "gcp-api", attributes: [("gcp.client.service", .Str("baremetalsolution")), ("url.template", .Str("v2/{+name}:disableHyperthreading")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => disable_hyperthreading_projects_locations_instances_match(f) }, { res, mode => distilled.json_body<Operation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -417,6 +426,7 @@ pub fn disable_interactive_serial_console_projects_locations_instances(req: Disa
     let content = if data.len() == 0 { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Baremetalsolution.DisableInteractiveSerialConsoleProjectsLocationsInstances", method: "baremetalsolution/DisableInteractiveSerialConsoleProjectsLocationsInstances", system: "gcp-api", attributes: [("gcp.client.service", .Str("baremetalsolution")), ("url.template", .Str("v2/{+name}:disableInteractiveSerialConsole")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => disable_interactive_serial_console_projects_locations_instances_match(f) }, { res, mode => distilled.json_body<Operation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -457,6 +467,7 @@ pub fn enable_hyperthreading_projects_locations_instances(req: EnableHyperthread
     let content = if data.len() == 0 { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Baremetalsolution.EnableHyperthreadingProjectsLocationsInstances", method: "baremetalsolution/EnableHyperthreadingProjectsLocationsInstances", system: "gcp-api", attributes: [("gcp.client.service", .Str("baremetalsolution")), ("url.template", .Str("v2/{+name}:enableHyperthreading")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => enable_hyperthreading_projects_locations_instances_match(f) }, { res, mode => distilled.json_body<Operation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -497,6 +508,7 @@ pub fn enable_interactive_serial_console_projects_locations_instances(req: Enabl
     let content = if data.len() == 0 { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Baremetalsolution.EnableInteractiveSerialConsoleProjectsLocationsInstances", method: "baremetalsolution/EnableInteractiveSerialConsoleProjectsLocationsInstances", system: "gcp-api", attributes: [("gcp.client.service", .Str("baremetalsolution")), ("url.template", .Str("v2/{+name}:enableInteractiveSerialConsole")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => enable_interactive_serial_console_projects_locations_instances_match(f) }, { res, mode => distilled.json_body<Operation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -537,6 +549,7 @@ pub fn evict_projects_locations_volumes(req: EvictProjectsLocationsVolumesReques
     let content = if data.len() == 0 { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Baremetalsolution.EvictProjectsLocationsVolumes", method: "baremetalsolution/EvictProjectsLocationsVolumes", system: "gcp-api", attributes: [("gcp.client.service", .Str("baremetalsolution")), ("url.template", .Str("v2/{+name}:evict")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => evict_projects_locations_volumes_match(f) }, { res, mode => distilled.json_body<Operation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -577,6 +590,7 @@ pub fn evict_projects_locations_volumes_luns(req: EvictProjectsLocationsVolumesL
     let content = if data.len() == 0 { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Baremetalsolution.EvictProjectsLocationsVolumesLuns", method: "baremetalsolution/EvictProjectsLocationsVolumesLuns", system: "gcp-api", attributes: [("gcp.client.service", .Str("baremetalsolution")), ("url.template", .Str("v2/{+name}:evict")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => evict_projects_locations_volumes_luns_match(f) }, { res, mode => distilled.json_body<Operation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -609,6 +623,7 @@ pub fn get_projects_locations(req: GetProjectsLocationsRequest) -> Location
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Baremetalsolution.GetProjectsLocations", method: "baremetalsolution/GetProjectsLocations", system: "gcp-api", attributes: [("gcp.client.service", .Str("baremetalsolution")), ("url.template", .Str("v2/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_projects_locations_match(f) }, { res, mode => distilled.json_body<Location>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -639,6 +654,7 @@ pub fn get_projects_locations_instances(req: GetProjectsLocationsInstancesReques
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Baremetalsolution.GetProjectsLocationsInstances", method: "baremetalsolution/GetProjectsLocationsInstances", system: "gcp-api", attributes: [("gcp.client.service", .Str("baremetalsolution")), ("url.template", .Str("v2/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_projects_locations_instances_match(f) }, { res, mode => distilled.json_body<Instance>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -669,6 +685,7 @@ pub fn get_projects_locations_networks(req: GetProjectsLocationsNetworksRequest)
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Baremetalsolution.GetProjectsLocationsNetworks", method: "baremetalsolution/GetProjectsLocationsNetworks", system: "gcp-api", attributes: [("gcp.client.service", .Str("baremetalsolution")), ("url.template", .Str("v2/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_projects_locations_networks_match(f) }, { res, mode => distilled.json_body<Network>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -699,6 +716,7 @@ pub fn get_projects_locations_nfs_shares(req: GetProjectsLocationsNfsSharesReque
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Baremetalsolution.GetProjectsLocationsNfsShares", method: "baremetalsolution/GetProjectsLocationsNfsShares", system: "gcp-api", attributes: [("gcp.client.service", .Str("baremetalsolution")), ("url.template", .Str("v2/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_projects_locations_nfs_shares_match(f) }, { res, mode => distilled.json_body<NfsShare>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -729,6 +747,7 @@ pub fn get_projects_locations_operations(req: GetProjectsLocationsOperationsRequ
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Baremetalsolution.GetProjectsLocationsOperations", method: "baremetalsolution/GetProjectsLocationsOperations", system: "gcp-api", attributes: [("gcp.client.service", .Str("baremetalsolution")), ("url.template", .Str("v2/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_projects_locations_operations_match(f) }, { res, mode => distilled.json_body<Operation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -759,6 +778,7 @@ pub fn get_projects_locations_os_images(req: GetProjectsLocationsOsImagesRequest
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Baremetalsolution.GetProjectsLocationsOsImages", method: "baremetalsolution/GetProjectsLocationsOsImages", system: "gcp-api", attributes: [("gcp.client.service", .Str("baremetalsolution")), ("url.template", .Str("v2/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_projects_locations_os_images_match(f) }, { res, mode => distilled.json_body<OSImage>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -789,6 +809,7 @@ pub fn get_projects_locations_provisioning_configs(req: GetProjectsLocationsProv
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Baremetalsolution.GetProjectsLocationsProvisioningConfigs", method: "baremetalsolution/GetProjectsLocationsProvisioningConfigs", system: "gcp-api", attributes: [("gcp.client.service", .Str("baremetalsolution")), ("url.template", .Str("v2/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_projects_locations_provisioning_configs_match(f) }, { res, mode => distilled.json_body<ProvisioningConfig>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -819,6 +840,7 @@ pub fn get_projects_locations_volumes(req: GetProjectsLocationsVolumesRequest) -
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Baremetalsolution.GetProjectsLocationsVolumes", method: "baremetalsolution/GetProjectsLocationsVolumes", system: "gcp-api", attributes: [("gcp.client.service", .Str("baremetalsolution")), ("url.template", .Str("v2/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_projects_locations_volumes_match(f) }, { res, mode => distilled.json_body<Volume>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -849,6 +871,7 @@ pub fn get_projects_locations_volumes_luns(req: GetProjectsLocationsVolumesLunsR
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Baremetalsolution.GetProjectsLocationsVolumesLuns", method: "baremetalsolution/GetProjectsLocationsVolumesLuns", system: "gcp-api", attributes: [("gcp.client.service", .Str("baremetalsolution")), ("url.template", .Str("v2/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_projects_locations_volumes_luns_match(f) }, { res, mode => distilled.json_body<Lun>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -880,6 +903,7 @@ pub fn get_projects_locations_volumes_snapshots(req: GetProjectsLocationsVolumes
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Baremetalsolution.GetProjectsLocationsVolumesSnapshots", method: "baremetalsolution/GetProjectsLocationsVolumesSnapshots", system: "gcp-api", attributes: [("gcp.client.service", .Str("baremetalsolution")), ("url.template", .Str("v2/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_projects_locations_volumes_snapshots_match(f) }, { res, mode => distilled.json_body<VolumeSnapshot>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -912,6 +936,7 @@ pub fn list_network_usage_projects_locations_networks(req: ListNetworkUsageProje
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Baremetalsolution.ListNetworkUsageProjectsLocationsNetworks", method: "baremetalsolution/ListNetworkUsageProjectsLocationsNetworks", system: "gcp-api", attributes: [("gcp.client.service", .Str("baremetalsolution")), ("url.template", .Str("v2/{+location}/networks:listNetworkUsage")), ("gcp.location", .Str(req.location.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("location", distilled.to_value(req.location))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_network_usage_projects_locations_networks_match(f) }, { res, mode => distilled.json_body<ListNetworkUsageResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -963,6 +988,7 @@ pub fn list_projects_locations(req: ListProjectsLocationsRequest) -> ListLocatio
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Baremetalsolution.ListProjectsLocations", method: "baremetalsolution/ListProjectsLocations", system: "gcp-api", attributes: [("gcp.client.service", .Str("baremetalsolution")), ("url.template", .Str("v2/{+name}/locations")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("pageSize", distilled.told(req.page_size)), ("filter", distilled.told(req.filter)), ("name", distilled.to_value(req.name)), ("extraLocationTypes", distilled.told(req.extra_location_types)), ("pageToken", distilled.told(req.page_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_projects_locations_match(f) }, { res, mode => distilled.json_body<ListLocationsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1019,6 +1045,7 @@ pub fn list_projects_locations_instances(req: ListProjectsLocationsInstancesRequ
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Baremetalsolution.ListProjectsLocationsInstances", method: "baremetalsolution/ListProjectsLocationsInstances", system: "gcp-api", attributes: [("gcp.client.service", .Str("baremetalsolution")), ("url.template", .Str("v2/{+parent}/instances")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("pageSize", distilled.told(req.page_size)), ("filter", distilled.told(req.filter)), ("parent", distilled.to_value(req.parent)), ("pageToken", distilled.told(req.page_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_projects_locations_instances_match(f) }, { res, mode => distilled.json_body<ListInstancesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1075,6 +1102,7 @@ pub fn list_projects_locations_networks(req: ListProjectsLocationsNetworksReques
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Baremetalsolution.ListProjectsLocationsNetworks", method: "baremetalsolution/ListProjectsLocationsNetworks", system: "gcp-api", attributes: [("gcp.client.service", .Str("baremetalsolution")), ("url.template", .Str("v2/{+parent}/networks")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("filter", distilled.told(req.filter)), ("pageToken", distilled.told(req.page_token)), ("pageSize", distilled.told(req.page_size)), ("parent", distilled.to_value(req.parent))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_projects_locations_networks_match(f) }, { res, mode => distilled.json_body<ListNetworksResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1131,6 +1159,7 @@ pub fn list_projects_locations_nfs_shares(req: ListProjectsLocationsNfsSharesReq
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Baremetalsolution.ListProjectsLocationsNfsShares", method: "baremetalsolution/ListProjectsLocationsNfsShares", system: "gcp-api", attributes: [("gcp.client.service", .Str("baremetalsolution")), ("url.template", .Str("v2/{+parent}/nfsShares")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("pageSize", distilled.told(req.page_size)), ("pageToken", distilled.told(req.page_token)), ("parent", distilled.to_value(req.parent)), ("filter", distilled.told(req.filter))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_projects_locations_nfs_shares_match(f) }, { res, mode => distilled.json_body<ListNfsSharesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1184,6 +1213,7 @@ pub fn list_projects_locations_os_images(req: ListProjectsLocationsOsImagesReque
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Baremetalsolution.ListProjectsLocationsOsImages", method: "baremetalsolution/ListProjectsLocationsOsImages", system: "gcp-api", attributes: [("gcp.client.service", .Str("baremetalsolution")), ("url.template", .Str("v2/{+parent}/osImages")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("parent", distilled.to_value(req.parent)), ("pageSize", distilled.told(req.page_size)), ("pageToken", distilled.told(req.page_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_projects_locations_os_images_match(f) }, { res, mode => distilled.json_body<ListOSImagesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1237,6 +1267,7 @@ pub fn list_projects_locations_provisioning_quotas(req: ListProjectsLocationsPro
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Baremetalsolution.ListProjectsLocationsProvisioningQuotas", method: "baremetalsolution/ListProjectsLocationsProvisioningQuotas", system: "gcp-api", attributes: [("gcp.client.service", .Str("baremetalsolution")), ("url.template", .Str("v2/{+parent}/provisioningQuotas")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("pageSize", distilled.told(req.page_size)), ("parent", distilled.to_value(req.parent)), ("pageToken", distilled.told(req.page_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_projects_locations_provisioning_quotas_match(f) }, { res, mode => distilled.json_body<ListProvisioningQuotasResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1291,6 +1322,7 @@ pub fn list_projects_locations_ssh_keys(req: ListProjectsLocationsSshKeysRequest
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Baremetalsolution.ListProjectsLocationsSshKeys", method: "baremetalsolution/ListProjectsLocationsSshKeys", system: "gcp-api", attributes: [("gcp.client.service", .Str("baremetalsolution")), ("url.template", .Str("v2/{+parent}/sshKeys")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("pageToken", distilled.told(req.page_token)), ("pageSize", distilled.told(req.page_size)), ("parent", distilled.to_value(req.parent))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_projects_locations_ssh_keys_match(f) }, { res, mode => distilled.json_body<ListSSHKeysResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1347,6 +1379,7 @@ pub fn list_projects_locations_volumes(req: ListProjectsLocationsVolumesRequest)
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Baremetalsolution.ListProjectsLocationsVolumes", method: "baremetalsolution/ListProjectsLocationsVolumes", system: "gcp-api", attributes: [("gcp.client.service", .Str("baremetalsolution")), ("url.template", .Str("v2/{+parent}/volumes")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("pageSize", distilled.told(req.page_size)), ("pageToken", distilled.told(req.page_token)), ("filter", distilled.told(req.filter)), ("parent", distilled.to_value(req.parent))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_projects_locations_volumes_match(f) }, { res, mode => distilled.json_body<ListVolumesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1400,6 +1433,7 @@ pub fn list_projects_locations_volumes_luns(req: ListProjectsLocationsVolumesLun
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Baremetalsolution.ListProjectsLocationsVolumesLuns", method: "baremetalsolution/ListProjectsLocationsVolumesLuns", system: "gcp-api", attributes: [("gcp.client.service", .Str("baremetalsolution")), ("url.template", .Str("v2/{+parent}/luns")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("parent", distilled.to_value(req.parent)), ("pageSize", distilled.told(req.page_size)), ("pageToken", distilled.told(req.page_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_projects_locations_volumes_luns_match(f) }, { res, mode => distilled.json_body<ListLunsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1454,6 +1488,7 @@ pub fn list_projects_locations_volumes_snapshots(req: ListProjectsLocationsVolum
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Baremetalsolution.ListProjectsLocationsVolumesSnapshots", method: "baremetalsolution/ListProjectsLocationsVolumesSnapshots", system: "gcp-api", attributes: [("gcp.client.service", .Str("baremetalsolution")), ("url.template", .Str("v2/{+parent}/snapshots")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("pageSize", distilled.told(req.page_size)), ("pageToken", distilled.told(req.page_token)), ("parent", distilled.to_value(req.parent))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_projects_locations_volumes_snapshots_match(f) }, { res, mode => distilled.json_body<ListVolumeSnapshotsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1501,6 +1536,7 @@ pub fn load_auth_info_projects_locations_instances(req: LoadAuthInfoProjectsLoca
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Baremetalsolution.LoadAuthInfoProjectsLocationsInstances", method: "baremetalsolution/LoadAuthInfoProjectsLocationsInstances", system: "gcp-api", attributes: [("gcp.client.service", .Str("baremetalsolution")), ("url.template", .Str("v2/{+name}:loadAuthInfo")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], ["encryptedPassword"], []) }
     match move distilled.execute(op, to, call, { f => load_auth_info_projects_locations_instances_match(f) }, { res, mode => distilled.json_body<LoadInstanceAuthInfoResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1561,6 +1597,7 @@ pub fn patch_projects_locations_instances(req: PatchProjectsLocationsInstancesRe
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Baremetalsolution.PatchProjectsLocationsInstances", method: "baremetalsolution/PatchProjectsLocationsInstances", system: "gcp-api", attributes: [("gcp.client.service", .Str("baremetalsolution")), ("url.template", .Str("v2/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name)), ("updateMask", distilled.told(req.update_mask))], [], [], []) }
     match move distilled.execute(op, to, call, { f => patch_projects_locations_instances_match(f) }, { res, mode => distilled.json_body<Operation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1619,6 +1656,7 @@ pub fn patch_projects_locations_networks(req: PatchProjectsLocationsNetworksRequ
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Baremetalsolution.PatchProjectsLocationsNetworks", method: "baremetalsolution/PatchProjectsLocationsNetworks", system: "gcp-api", attributes: [("gcp.client.service", .Str("baremetalsolution")), ("url.template", .Str("v2/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name)), ("updateMask", distilled.told(req.update_mask))], [], [], []) }
     match move distilled.execute(op, to, call, { f => patch_projects_locations_networks_match(f) }, { res, mode => distilled.json_body<Operation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1670,6 +1708,7 @@ pub fn patch_projects_locations_nfs_shares(req: PatchProjectsLocationsNfsSharesR
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Baremetalsolution.PatchProjectsLocationsNfsShares", method: "baremetalsolution/PatchProjectsLocationsNfsShares", system: "gcp-api", attributes: [("gcp.client.service", .Str("baremetalsolution")), ("url.template", .Str("v2/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("updateMask", distilled.told(req.update_mask)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => patch_projects_locations_nfs_shares_match(f) }, { res, mode => distilled.json_body<Operation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1728,6 +1767,7 @@ pub fn patch_projects_locations_provisioning_configs(req: PatchProjectsLocations
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Baremetalsolution.PatchProjectsLocationsProvisioningConfigs", method: "baremetalsolution/PatchProjectsLocationsProvisioningConfigs", system: "gcp-api", attributes: [("gcp.client.service", .Str("baremetalsolution")), ("url.template", .Str("v2/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("updateMask", distilled.told(req.update_mask)), ("email", distilled.told(req.email)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => patch_projects_locations_provisioning_configs_match(f) }, { res, mode => distilled.json_body<ProvisioningConfig>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1793,6 +1833,7 @@ pub fn patch_projects_locations_volumes(req: PatchProjectsLocationsVolumesReques
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Baremetalsolution.PatchProjectsLocationsVolumes", method: "baremetalsolution/PatchProjectsLocationsVolumes", system: "gcp-api", attributes: [("gcp.client.service", .Str("baremetalsolution")), ("url.template", .Str("v2/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("updateMask", distilled.told(req.update_mask)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => patch_projects_locations_volumes_match(f) }, { res, mode => distilled.json_body<Operation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1836,6 +1877,7 @@ pub fn reimage_projects_locations_instances(req: ReimageProjectsLocationsInstanc
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Baremetalsolution.ReimageProjectsLocationsInstances", method: "baremetalsolution/ReimageProjectsLocationsInstances", system: "gcp-api", attributes: [("gcp.client.service", .Str("baremetalsolution")), ("url.template", .Str("v2/{+name}:reimage")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => reimage_projects_locations_instances_match(f) }, { res, mode => distilled.json_body<Operation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1878,6 +1920,7 @@ pub fn rename_projects_locations_instances(req: RenameProjectsLocationsInstances
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Baremetalsolution.RenameProjectsLocationsInstances", method: "baremetalsolution/RenameProjectsLocationsInstances", system: "gcp-api", attributes: [("gcp.client.service", .Str("baremetalsolution")), ("url.template", .Str("v2/{+name}:rename")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => rename_projects_locations_instances_match(f) }, { res, mode => distilled.json_body<Instance>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1920,6 +1963,7 @@ pub fn rename_projects_locations_networks(req: RenameProjectsLocationsNetworksRe
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Baremetalsolution.RenameProjectsLocationsNetworks", method: "baremetalsolution/RenameProjectsLocationsNetworks", system: "gcp-api", attributes: [("gcp.client.service", .Str("baremetalsolution")), ("url.template", .Str("v2/{+name}:rename")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => rename_projects_locations_networks_match(f) }, { res, mode => distilled.json_body<Network>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1962,6 +2006,7 @@ pub fn rename_projects_locations_nfs_shares(req: RenameProjectsLocationsNfsShare
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Baremetalsolution.RenameProjectsLocationsNfsShares", method: "baremetalsolution/RenameProjectsLocationsNfsShares", system: "gcp-api", attributes: [("gcp.client.service", .Str("baremetalsolution")), ("url.template", .Str("v2/{+name}:rename")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => rename_projects_locations_nfs_shares_match(f) }, { res, mode => distilled.json_body<NfsShare>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2004,6 +2049,7 @@ pub fn rename_projects_locations_volumes(req: RenameProjectsLocationsVolumesRequ
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Baremetalsolution.RenameProjectsLocationsVolumes", method: "baremetalsolution/RenameProjectsLocationsVolumes", system: "gcp-api", attributes: [("gcp.client.service", .Str("baremetalsolution")), ("url.template", .Str("v2/{+name}:rename")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => rename_projects_locations_volumes_match(f) }, { res, mode => distilled.json_body<Volume>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2045,6 +2091,7 @@ pub fn reset_projects_locations_instances(req: ResetProjectsLocationsInstancesRe
     let content = if data.len() == 0 { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Baremetalsolution.ResetProjectsLocationsInstances", method: "baremetalsolution/ResetProjectsLocationsInstances", system: "gcp-api", attributes: [("gcp.client.service", .Str("baremetalsolution")), ("url.template", .Str("v2/{+name}:reset")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => reset_projects_locations_instances_match(f) }, { res, mode => distilled.json_body<Operation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2086,6 +2133,7 @@ pub fn resize_projects_locations_volumes(req: ResizeProjectsLocationsVolumesRequ
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Baremetalsolution.ResizeProjectsLocationsVolumes", method: "baremetalsolution/ResizeProjectsLocationsVolumes", system: "gcp-api", attributes: [("gcp.client.service", .Str("baremetalsolution")), ("url.template", .Str("v2/{+volume}:resize")), ("gcp.volume", .Str(req.volume.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("volume", distilled.to_value(req.volume))], [], [], []) }
     match move distilled.execute(op, to, call, { f => resize_projects_locations_volumes_match(f) }, { res, mode => distilled.json_body<Operation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2127,6 +2175,7 @@ pub fn restore_volume_snapshot_projects_locations_volumes_snapshots(req: Restore
     let content = if data.len() == 0 { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Baremetalsolution.RestoreVolumeSnapshotProjectsLocationsVolumesSnapshots", method: "baremetalsolution/RestoreVolumeSnapshotProjectsLocationsVolumesSnapshots", system: "gcp-api", attributes: [("gcp.client.service", .Str("baremetalsolution")), ("url.template", .Str("v2/{+volumeSnapshot}:restoreVolumeSnapshot")), ("gcp.volume_snapshot", .Str(req.volume_snapshot.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("volumeSnapshot", distilled.to_value(req.volume_snapshot))], [], [], []) }
     match move distilled.execute(op, to, call, { f => restore_volume_snapshot_projects_locations_volumes_snapshots_match(f) }, { res, mode => distilled.json_body<Operation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2167,6 +2216,7 @@ pub fn start_projects_locations_instances(req: StartProjectsLocationsInstancesRe
     let content = if data.len() == 0 { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Baremetalsolution.StartProjectsLocationsInstances", method: "baremetalsolution/StartProjectsLocationsInstances", system: "gcp-api", attributes: [("gcp.client.service", .Str("baremetalsolution")), ("url.template", .Str("v2/{+name}:start")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => start_projects_locations_instances_match(f) }, { res, mode => distilled.json_body<Operation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2207,6 +2257,7 @@ pub fn stop_projects_locations_instances(req: StopProjectsLocationsInstancesRequ
     let content = if data.len() == 0 { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Baremetalsolution.StopProjectsLocationsInstances", method: "baremetalsolution/StopProjectsLocationsInstances", system: "gcp-api", attributes: [("gcp.client.service", .Str("baremetalsolution")), ("url.template", .Str("v2/{+name}:stop")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => stop_projects_locations_instances_match(f) }, { res, mode => distilled.json_body<Operation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2249,6 +2300,7 @@ pub fn submit_projects_locations_provisioning_configs(req: SubmitProjectsLocatio
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Baremetalsolution.SubmitProjectsLocationsProvisioningConfigs", method: "baremetalsolution/SubmitProjectsLocationsProvisioningConfigs", system: "gcp-api", attributes: [("gcp.client.service", .Str("baremetalsolution")), ("url.template", .Str("v2/{+parent}/provisioningConfigs:submit")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("parent", distilled.to_value(req.parent))], [], [], []) }
     match move distilled.execute(op, to, call, { f => submit_projects_locations_provisioning_configs_match(f) }, { res, mode => distilled.json_body<SubmitProvisioningConfigResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

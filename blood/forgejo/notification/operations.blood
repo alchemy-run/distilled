@@ -36,6 +36,7 @@ pub fn notify_get_list(req: NotifyGetListRequest) -> Vec<NotificationThread>
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Forgejo.NotifyGetList", method: "ForgejoNotification/NotifyGetList", system: "forgejo-api", attributes: [("url.template", .Str("/notifications"))] })
+    if distilled.Telemetry.verbose() { op.tell([("all", distilled.told(req.r#all)), ("status-types", distilled.told(req.status_types)), ("subject-type", distilled.told(req.subject_type)), ("since", distilled.told(req.since)), ("before", distilled.told(req.before)), ("page", distilled.told(req.page)), ("limit", distilled.told(req.limit))], [], [], []) }
     match move distilled.execute(op, to, call, { f => forgejo.api_match(f) }, { res, mode => distilled.json_body<Vec<NotificationThread>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail forgejo.api_error(found.id, failure)
@@ -75,6 +76,7 @@ pub fn notify_get_repo_list(req: NotifyGetRepoListRequest) -> Vec<NotificationTh
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Forgejo.NotifyGetRepoList", method: "ForgejoNotification/NotifyGetRepoList", system: "forgejo-api", attributes: [("url.template", .Str("/repos/{owner}/{repo}/notifications")), ("forgejo.owner", .Str(req.owner.clone())), ("forgejo.repo", .Str(req.repo.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("owner", distilled.to_value(req.owner)), ("repo", distilled.to_value(req.repo)), ("all", distilled.told(req.r#all)), ("status-types", distilled.told(req.status_types)), ("subject-type", distilled.told(req.subject_type)), ("since", distilled.told(req.since)), ("before", distilled.told(req.before)), ("page", distilled.told(req.page)), ("limit", distilled.told(req.limit))], [], [], []) }
     match move distilled.execute(op, to, call, { f => forgejo.api_match(f) }, { res, mode => distilled.json_body<Vec<NotificationThread>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail forgejo.api_error(found.id, failure)
@@ -98,6 +100,7 @@ pub fn notify_get_thread(req: NotifyGetThreadRequest) -> NotificationThread
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/notifications/threads/{id}"))]
     distilled.set_fact(mut facts, "forgejo.id", .Int(req.id))
     let op = described(distilled.Operation { name: "Forgejo.NotifyGetThread", method: "ForgejoNotification/NotifyGetThread", system: "forgejo-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => notify_get_thread_match(f) }, { res, mode => distilled.json_body<NotificationThread>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -116,6 +119,7 @@ pub fn notify_new_available(req: NotifyNewAvailableRequest) -> NotificationCount
     let target: str = "/notifications/new"
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Forgejo.NotifyNewAvailable", method: "ForgejoNotification/NotifyNewAvailable", system: "forgejo-api", attributes: [("url.template", .Str("/notifications/new"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => forgejo.api_match(f) }, { res, mode => distilled.json_body<NotificationCount>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail forgejo.api_error(found.id, failure)
@@ -142,6 +146,7 @@ pub fn notify_read_list(req: NotifyReadListRequest) -> ()
     }
     let call = distilled.Call { method: http.Method.Put, target }
     let op = described(distilled.Operation { name: "Forgejo.NotifyReadList", method: "ForgejoNotification/NotifyReadList", system: "forgejo-api", attributes: [("url.template", .Str("/notifications"))] })
+    if distilled.Telemetry.verbose() { op.tell([("last_read_at", distilled.told(req.last_read_at)), ("all", distilled.told(req.r#all)), ("status-types", distilled.told(req.status_types)), ("to-status", distilled.told(req.to_status))], [], [], []) }
     match move distilled.execute(op, to, call, { f => forgejo.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail forgejo.api_error(found.id, failure)
@@ -172,6 +177,7 @@ pub fn notify_read_repo_list(req: NotifyReadRepoListRequest) -> ()
     }
     let call = distilled.Call { method: http.Method.Put, target }
     let op = described(distilled.Operation { name: "Forgejo.NotifyReadRepoList", method: "ForgejoNotification/NotifyReadRepoList", system: "forgejo-api", attributes: [("url.template", .Str("/repos/{owner}/{repo}/notifications")), ("forgejo.owner", .Str(req.owner.clone())), ("forgejo.repo", .Str(req.repo.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("owner", distilled.to_value(req.owner)), ("repo", distilled.to_value(req.repo)), ("all", distilled.told(req.r#all)), ("status-types", distilled.told(req.status_types)), ("to-status", distilled.told(req.to_status)), ("last_read_at", distilled.told(req.last_read_at))], [], [], []) }
     match move distilled.execute(op, to, call, { f => forgejo.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail forgejo.api_error(found.id, failure)
@@ -198,6 +204,7 @@ pub fn notify_read_thread(req: NotifyReadThreadRequest) -> ()
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/notifications/threads/{id}"))]
     distilled.set_fact(mut facts, "forgejo.id", .Int(req.id))
     let op = described(distilled.Operation { name: "Forgejo.NotifyReadThread", method: "ForgejoNotification/NotifyReadThread", system: "forgejo-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("to-status", distilled.told(req.to_status))], [], [], []) }
     match move distilled.execute(op, to, call, { f => notify_read_thread_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

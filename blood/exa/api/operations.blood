@@ -36,6 +36,7 @@ pub fn answer(req: AnswerRequest) -> AnswerResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Exa.Answer", method: "Api/Answer", system: "exa-api", attributes: [("url.template", .Str("/answer"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => answer_match(f) }, { res, mode => distilled.json_body<AnswerResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -75,6 +76,7 @@ pub fn batch_monitors(req: BatchMonitorsRequest) -> BatchMonitorsResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Exa.BatchMonitors", method: "Api/BatchMonitors", system: "exa-api", attributes: [("url.template", .Str("/monitors/batch"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => batch_monitors_match(f) }, { res, mode => distilled.json_body<BatchMonitorsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -105,6 +107,7 @@ pub fn cancel_agent_run(req: CancelAgentRunRequest) -> AgentRun
     target.push("/cancel")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Exa.CancelAgentRun", method: "Api/CancelAgentRun", system: "exa-api", attributes: [("url.template", .Str("/agent/runs/{id}/cancel")), ("exa.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cancel_agent_run_match(f) }, { res, mode => distilled.json_body<AgentRun>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -128,6 +131,7 @@ pub fn cancel_webset(req: CancelWebsetRequest) -> Webset
     target.push("/cancel")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Exa.CancelWebset", method: "Api/CancelWebset", system: "exa-api", attributes: [("url.template", .Str("/websets/v0/websets/{id}/cancel")), ("exa.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => exa.api_match(f) }, { res, mode => distilled.json_body<Webset>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail exa.api_error(found.id, failure)
@@ -147,6 +151,7 @@ pub fn cancel_websets_enrichment(req: CancelWebsetsEnrichmentRequest) -> WebsetE
     target.push("/cancel")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Exa.CancelWebsetsEnrichment", method: "Api/CancelWebsetsEnrichment", system: "exa-api", attributes: [("url.template", .Str("/websets/v0/websets/{webset}/enrichments/{id}/cancel")), ("exa.webset", .Str(req.webset.clone())), ("exa.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("webset", distilled.to_value(req.webset)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => exa.api_match(f) }, { res, mode => distilled.json_body<WebsetEnrichment>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail exa.api_error(found.id, failure)
@@ -166,6 +171,7 @@ pub fn cancel_websets_search(req: CancelWebsetsSearchRequest) -> WebsetSearch
     target.push("/cancel")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Exa.CancelWebsetsSearch", method: "Api/CancelWebsetsSearch", system: "exa-api", attributes: [("url.template", .Str("/websets/v0/websets/{webset}/searches/{id}/cancel")), ("exa.webset", .Str(req.webset.clone())), ("exa.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("webset", distilled.to_value(req.webset)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => exa.api_match(f) }, { res, mode => distilled.json_body<WebsetSearch>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail exa.api_error(found.id, failure)
@@ -212,6 +218,7 @@ pub fn create_agent_run(req: CreateAgentRunRequest) -> AgentRun
     }
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "Exa.CreateAgentRun", method: "Api/CreateAgentRun", system: "exa-api", attributes: [("url.template", .Str("/agent/runs"))] })
+    if distilled.Telemetry.verbose() { op.tell([("Accept", distilled.told(req.accept)), ("Exa-Beta", distilled.told(req.exa_beta))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_agent_run_match(f) }, { res, mode => distilled.json_body<AgentRun>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -236,6 +243,7 @@ pub fn create_import(req: CreateImportRequest) -> CreateImportResponse
     let content = if data.len() == 0 { http.ClientBody.Json { data: "{}" } } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Exa.CreateImport", method: "Api/CreateImport", system: "exa-api", attributes: [("url.template", .Str("/websets/v0/imports"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => exa.api_match(f) }, { res, mode => distilled.json_body<CreateImportResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail exa.api_error(found.id, failure)
@@ -263,6 +271,7 @@ pub fn create_monitor(req: CreateMonitorRequest) -> CreateMonitorResponseBody
     let content = if data.len() == 0 { http.ClientBody.Json { data: "{}" } } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Exa.CreateMonitor", method: "Api/CreateMonitor", system: "exa-api", attributes: [("url.template", .Str("/monitors"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], ["webhookSecret"], []) }
     match move distilled.execute(op, to, call, { f => create_monitor_match(f) }, { res, mode => distilled.json_body<CreateMonitorResponseBody>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -291,6 +300,7 @@ pub fn create_webhook(req: CreateWebhookRequest) -> Webhook
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Exa.CreateWebhook", method: "Api/CreateWebhook", system: "exa-api", attributes: [("url.template", .Str("/websets/v0/webhooks"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], ["secret"], []) }
     match move distilled.execute(op, to, call, { f => exa.api_match(f) }, { res, mode => distilled.json_body<Webhook>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail exa.api_error(found.id, failure)
@@ -324,6 +334,7 @@ pub fn create_webset(req: CreateWebsetRequest) -> Webset
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Exa.CreateWebset", method: "Api/CreateWebset", system: "exa-api", attributes: [("url.template", .Str("/websets/v0/websets"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_webset_match(f) }, { res, mode => distilled.json_body<Webset>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -352,6 +363,7 @@ pub fn create_webset_monitor(req: CreateWebsetMonitorRequest) -> Monitor
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Exa.CreateWebsetMonitor", method: "Api/CreateWebsetMonitor", system: "exa-api", attributes: [("url.template", .Str("/websets/v0/monitors"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => exa.api_match(f) }, { res, mode => distilled.json_body<Monitor>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail exa.api_error(found.id, failure)
@@ -377,6 +389,7 @@ pub fn create_websets_enrichment(req: CreateWebsetsEnrichmentRequest) -> WebsetE
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Exa.CreateWebsetsEnrichment", method: "Api/CreateWebsetsEnrichment", system: "exa-api", attributes: [("url.template", .Str("/websets/v0/websets/{webset}/enrichments")), ("exa.webset", .Str(req.webset.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("webset", distilled.to_value(req.webset))], [], [], []) }
     match move distilled.execute(op, to, call, { f => exa.api_match(f) }, { res, mode => distilled.json_body<WebsetEnrichment>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail exa.api_error(found.id, failure)
@@ -409,6 +422,7 @@ pub fn create_websets_search(req: CreateWebsetsSearchRequest) -> WebsetSearch
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Exa.CreateWebsetsSearch", method: "Api/CreateWebsetsSearch", system: "exa-api", attributes: [("url.template", .Str("/websets/v0/websets/{webset}/searches")), ("exa.webset", .Str(req.webset.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("webset", distilled.to_value(req.webset))], [], [], []) }
     match move distilled.execute(op, to, call, { f => exa.api_match(f) }, { res, mode => distilled.json_body<WebsetSearch>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail exa.api_error(found.id, failure)
@@ -432,6 +446,7 @@ pub fn delete_agent_run(req: DeleteAgentRunRequest) -> DeleteAgentRunResponse
     distilled.push_label(mut target, "id", req.id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Exa.DeleteAgentRun", method: "Api/DeleteAgentRun", system: "exa-api", attributes: [("url.template", .Str("/agent/runs/{id}")), ("exa.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_agent_run_match(f) }, { res, mode => distilled.json_body<DeleteAgentRunResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -453,6 +468,7 @@ pub fn delete_import(req: DeleteImportRequest) -> Import
     distilled.push_label(mut target, "id", req.id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Exa.DeleteImport", method: "Api/DeleteImport", system: "exa-api", attributes: [("url.template", .Str("/websets/v0/imports/{id}")), ("exa.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => exa.api_match(f) }, { res, mode => distilled.json_body<Import>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail exa.api_error(found.id, failure)
@@ -475,6 +491,7 @@ pub fn delete_monitor(req: DeleteMonitorRequest) -> DeleteMonitorResponseBody
     distilled.push_label(mut target, "id", req.id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Exa.DeleteMonitor", method: "Api/DeleteMonitor", system: "exa-api", attributes: [("url.template", .Str("/monitors/{id}")), ("exa.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_monitor_match(f) }, { res, mode => distilled.json_body<DeleteMonitorResponseBody>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -501,6 +518,7 @@ pub fn delete_webhook(req: DeleteWebhookRequest) -> Webhook
     distilled.push_label(mut target, "id", req.id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Exa.DeleteWebhook", method: "Api/DeleteWebhook", system: "exa-api", attributes: [("url.template", .Str("/websets/v0/webhooks/{id}")), ("exa.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], ["secret"], []) }
     match move distilled.execute(op, to, call, { f => delete_webhook_match(f) }, { res, mode => distilled.json_body<Webhook>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -525,6 +543,7 @@ pub fn delete_webset(req: DeleteWebsetRequest) -> Webset
     distilled.push_label(mut target, "id", req.id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Exa.DeleteWebset", method: "Api/DeleteWebset", system: "exa-api", attributes: [("url.template", .Str("/websets/v0/websets/{id}")), ("exa.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_webset_match(f) }, { res, mode => distilled.json_body<Webset>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -543,6 +562,7 @@ pub fn delete_webset_monitor(req: DeleteWebsetMonitorRequest) -> Monitor
     distilled.push_label(mut target, "id", req.id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Exa.DeleteWebsetMonitor", method: "Api/DeleteWebsetMonitor", system: "exa-api", attributes: [("url.template", .Str("/websets/v0/monitors/{id}")), ("exa.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => exa.api_match(f) }, { res, mode => distilled.json_body<Monitor>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail exa.api_error(found.id, failure)
@@ -561,6 +581,7 @@ pub fn delete_websets_enrichment(req: DeleteWebsetsEnrichmentRequest) -> WebsetE
     distilled.push_label(mut target, "id", req.id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Exa.DeleteWebsetsEnrichment", method: "Api/DeleteWebsetsEnrichment", system: "exa-api", attributes: [("url.template", .Str("/websets/v0/websets/{webset}/enrichments/{id}")), ("exa.webset", .Str(req.webset.clone())), ("exa.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("webset", distilled.to_value(req.webset)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => exa.api_match(f) }, { res, mode => distilled.json_body<WebsetEnrichment>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail exa.api_error(found.id, failure)
@@ -578,6 +599,7 @@ pub fn delete_websets_item(req: DeleteWebsetsItemRequest) -> WebsetItem
     distilled.push_label(mut target, "id", req.id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Exa.DeleteWebsetsItem", method: "Api/DeleteWebsetsItem", system: "exa-api", attributes: [("url.template", .Str("/websets/v0/websets/{webset}/items/{id}")), ("exa.webset", .Str(req.webset.clone())), ("exa.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("webset", distilled.to_value(req.webset)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => exa.api_match(f) }, { res, mode => distilled.json_body<WebsetItem>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail exa.api_error(found.id, failure)
@@ -601,6 +623,7 @@ pub fn get_agent_run(req: GetAgentRunRequest) -> AgentRun
     distilled.push_label(mut target, "id", req.id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Exa.GetAgentRun", method: "Api/GetAgentRun", system: "exa-api", attributes: [("url.template", .Str("/agent/runs/{id}")), ("exa.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_agent_run_match(f) }, { res, mode => distilled.json_body<AgentRun>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -649,6 +672,7 @@ pub fn get_contents(req: GetContentsRequest) -> ContentsResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Exa.GetContents", method: "Api/GetContents", system: "exa-api", attributes: [("url.template", .Str("/contents"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_contents_match(f) }, { res, mode => distilled.json_body<ContentsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -674,6 +698,7 @@ pub fn get_event(req: GetEventRequest) -> Event
     distilled.push_label(mut target, "id", req.id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Exa.GetEvent", method: "Api/GetEvent", system: "exa-api", attributes: [("url.template", .Str("/websets/v0/events/{id}")), ("exa.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_event_match(f) }, { res, mode => distilled.json_body<Event>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -692,6 +717,7 @@ pub fn get_import(req: GetImportRequest) -> Import
     distilled.push_label(mut target, "id", req.id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Exa.GetImport", method: "Api/GetImport", system: "exa-api", attributes: [("url.template", .Str("/websets/v0/imports/{id}")), ("exa.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => exa.api_match(f) }, { res, mode => distilled.json_body<Import>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail exa.api_error(found.id, failure)
@@ -714,6 +740,7 @@ pub fn get_monitor(req: GetMonitorRequest) -> GetMonitorResponseBody
     distilled.push_label(mut target, "id", req.id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Exa.GetMonitor", method: "Api/GetMonitor", system: "exa-api", attributes: [("url.template", .Str("/monitors/{id}")), ("exa.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_monitor_match(f) }, { res, mode => distilled.json_body<GetMonitorResponseBody>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -753,6 +780,7 @@ pub fn get_run(req: GetRunRequest) -> GetRunResponseBody
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Exa.GetRun", method: "Api/GetRun", system: "exa-api", attributes: [("url.template", .Str("/monitors/{id}/runs/{runId}")), ("exa.id", .Str(req.id.clone())), ("exa.run_id", .Str(req.run_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("runId", distilled.to_value(req.run_id)), ("limit", distilled.told(req.limit)), ("cursor", distilled.told(req.cursor)), ("hasChange", distilled.told(req.has_change))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_run_match(f) }, { res, mode => distilled.json_body<GetRunResponseBody>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -773,6 +801,7 @@ pub fn get_teams_me(req: GetTeamsMeRequest) -> WebsetsTeamInfo
     let target: str = "/websets/v0/teams/me"
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Exa.GetTeamsMe", method: "Api/GetTeamsMe", system: "exa-api", attributes: [("url.template", .Str("/websets/v0/teams/me"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => exa.api_match(f) }, { res, mode => distilled.json_body<WebsetsTeamInfo>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail exa.api_error(found.id, failure)
@@ -794,6 +823,7 @@ pub fn get_webhook(req: GetWebhookRequest) -> Webhook
     distilled.push_label(mut target, "id", req.id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Exa.GetWebhook", method: "Api/GetWebhook", system: "exa-api", attributes: [("url.template", .Str("/websets/v0/webhooks/{id}")), ("exa.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], ["secret"], []) }
     match move distilled.execute(op, to, call, { f => get_webhook_match(f) }, { res, mode => distilled.json_body<Webhook>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -822,6 +852,7 @@ pub fn get_webset(req: GetWebsetRequest) -> GetWebsetResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Exa.GetWebset", method: "Api/GetWebset", system: "exa-api", attributes: [("url.template", .Str("/websets/v0/websets/{id}")), ("exa.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("expand", distilled.told(req.expand))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_webset_match(f) }, { res, mode => distilled.json_body<GetWebsetResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -840,6 +871,7 @@ pub fn get_webset_monitor(req: GetWebsetMonitorRequest) -> Monitor
     distilled.push_label(mut target, "id", req.id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Exa.GetWebsetMonitor", method: "Api/GetWebsetMonitor", system: "exa-api", attributes: [("url.template", .Str("/websets/v0/monitors/{id}")), ("exa.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => exa.api_match(f) }, { res, mode => distilled.json_body<Monitor>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail exa.api_error(found.id, failure)
@@ -857,6 +889,7 @@ pub fn get_webset_monitor_run(req: GetWebsetMonitorRunRequest) -> MonitorRun
     distilled.push_label(mut target, "id", req.id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Exa.GetWebsetMonitorRun", method: "Api/GetWebsetMonitorRun", system: "exa-api", attributes: [("url.template", .Str("/websets/v0/monitors/{monitor}/runs/{id}")), ("exa.monitor", .Str(req.monitor.clone())), ("exa.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("monitor", distilled.to_value(req.monitor)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => exa.api_match(f) }, { res, mode => distilled.json_body<MonitorRun>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail exa.api_error(found.id, failure)
@@ -875,6 +908,7 @@ pub fn get_websets_enrichment(req: GetWebsetsEnrichmentRequest) -> WebsetEnrichm
     distilled.push_label(mut target, "id", req.id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Exa.GetWebsetsEnrichment", method: "Api/GetWebsetsEnrichment", system: "exa-api", attributes: [("url.template", .Str("/websets/v0/websets/{webset}/enrichments/{id}")), ("exa.webset", .Str(req.webset.clone())), ("exa.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("webset", distilled.to_value(req.webset)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => exa.api_match(f) }, { res, mode => distilled.json_body<WebsetEnrichment>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail exa.api_error(found.id, failure)
@@ -892,6 +926,7 @@ pub fn get_websets_item(req: GetWebsetsItemRequest) -> WebsetItem
     distilled.push_label(mut target, "id", req.id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Exa.GetWebsetsItem", method: "Api/GetWebsetsItem", system: "exa-api", attributes: [("url.template", .Str("/websets/v0/websets/{webset}/items/{id}")), ("exa.webset", .Str(req.webset.clone())), ("exa.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("webset", distilled.to_value(req.webset)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => exa.api_match(f) }, { res, mode => distilled.json_body<WebsetItem>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail exa.api_error(found.id, failure)
@@ -909,6 +944,7 @@ pub fn get_websets_search(req: GetWebsetsSearchRequest) -> WebsetSearch
     distilled.push_label(mut target, "id", req.id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Exa.GetWebsetsSearch", method: "Api/GetWebsetsSearch", system: "exa-api", attributes: [("url.template", .Str("/websets/v0/websets/{webset}/searches/{id}")), ("exa.webset", .Str(req.webset.clone())), ("exa.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("webset", distilled.to_value(req.webset)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => exa.api_match(f) }, { res, mode => distilled.json_body<WebsetSearch>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail exa.api_error(found.id, failure)
@@ -948,6 +984,7 @@ pub fn list_agent_run_events(req: ListAgentRunEventsRequest) -> AgentRunEventLis
     }
     let call = distilled.Call { method: http.Method.Get, target, headers }
     let op = described(distilled.Operation { name: "Exa.ListAgentRunEvents", method: "Api/ListAgentRunEvents", system: "exa-api", attributes: [("url.template", .Str("/agent/runs/{id}/events")), ("exa.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("limit", distilled.told(req.limit)), ("cursor", distilled.told(req.cursor)), ("Accept", distilled.told(req.accept)), ("Last-Event-ID", distilled.told(req.last_event_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_agent_run_events_match(f) }, { res, mode => distilled.json_body<AgentRunEventList>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1015,6 +1052,7 @@ pub fn list_agent_runs(req: ListAgentRunsRequest) -> AgentRunList
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Exa.ListAgentRuns", method: "Api/ListAgentRuns", system: "exa-api", attributes: [("url.template", .Str("/agent/runs"))] })
+    if distilled.Telemetry.verbose() { op.tell([("limit", distilled.told(req.limit)), ("cursor", distilled.told(req.cursor))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_agent_runs_match(f) }, { res, mode => distilled.json_body<AgentRunList>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1084,6 +1122,7 @@ pub fn list_events(req: ListEventsRequest) -> ListEventsResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Exa.ListEvents", method: "Api/ListEvents", system: "exa-api", attributes: [("url.template", .Str("/websets/v0/events"))] })
+    if distilled.Telemetry.verbose() { op.tell([("cursor", distilled.told(req.cursor)), ("limit", distilled.told(req.limit)), ("types", distilled.told(req.types)), ("createdBefore", distilled.told(req.created_before)), ("createdAfter", distilled.told(req.created_after))], [], [], []) }
     match move distilled.execute(op, to, call, { f => exa.api_match(f) }, { res, mode => distilled.json_body<ListEventsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail exa.api_error(found.id, failure)
@@ -1138,6 +1177,7 @@ pub fn list_imports(req: ListImportsRequest) -> ListImportsResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Exa.ListImports", method: "Api/ListImports", system: "exa-api", attributes: [("url.template", .Str("/websets/v0/imports"))] })
+    if distilled.Telemetry.verbose() { op.tell([("cursor", distilled.told(req.cursor)), ("limit", distilled.told(req.limit))], [], [], []) }
     match move distilled.execute(op, to, call, { f => exa.api_match(f) }, { res, mode => distilled.json_body<ListImportsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail exa.api_error(found.id, failure)
@@ -1211,6 +1251,7 @@ pub fn list_monitors(req: ListMonitorsRequest) -> ListSearchMonitorsResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Exa.ListMonitors", method: "Api/ListMonitors", system: "exa-api", attributes: [("url.template", .Str("/monitors"))] })
+    if distilled.Telemetry.verbose() { op.tell([("type", distilled.told(req.r#type)), ("status", distilled.told(req.status)), ("cursor", distilled.told(req.cursor)), ("limit", distilled.told(req.limit)), ("name", distilled.told(req.name)), ("metadata", distilled.told(req.metadata))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_monitors_match(f) }, { res, mode => distilled.json_body<ListSearchMonitorsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1279,6 +1320,7 @@ pub fn list_runs(req: ListRunsRequest) -> ListSearchMonitorRunsResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Exa.ListRuns", method: "Api/ListRuns", system: "exa-api", attributes: [("url.template", .Str("/monitors/{id}/runs")), ("exa.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("cursor", distilled.told(req.cursor)), ("limit", distilled.told(req.limit))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_runs_match(f) }, { res, mode => distilled.json_body<ListSearchMonitorRunsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1339,6 +1381,7 @@ pub fn list_webhooks(req: ListWebhooksRequest) -> ListWebhooksResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Exa.ListWebhooks", method: "Api/ListWebhooks", system: "exa-api", attributes: [("url.template", .Str("/websets/v0/webhooks"))] })
+    if distilled.Telemetry.verbose() { op.tell([("cursor", distilled.told(req.cursor)), ("limit", distilled.told(req.limit))], [], ["secret"], []) }
     match move distilled.execute(op, to, call, { f => exa.api_match(f) }, { res, mode => distilled.json_body<ListWebhooksResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail exa.api_error(found.id, failure)
@@ -1401,6 +1444,7 @@ pub fn list_webhooks_attempts(req: ListWebhooksAttemptsRequest) -> ListWebhookAt
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Exa.ListWebhooksAttempts", method: "Api/ListWebhooksAttempts", system: "exa-api", attributes: [("url.template", .Str("/websets/v0/webhooks/{id}/attempts")), ("exa.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("cursor", distilled.told(req.cursor)), ("limit", distilled.told(req.limit)), ("eventType", distilled.told(req.event_type)), ("successful", distilled.told(req.successful))], [], [], []) }
     match move distilled.execute(op, to, call, { f => exa.api_match(f) }, { res, mode => distilled.json_body<ListWebhookAttemptsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail exa.api_error(found.id, failure)
@@ -1451,6 +1495,7 @@ pub fn list_webset_monitor_runs(req: ListWebsetMonitorRunsRequest) -> ListMonito
     target.push("/runs")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Exa.ListWebsetMonitorRuns", method: "Api/ListWebsetMonitorRuns", system: "exa-api", attributes: [("url.template", .Str("/websets/v0/monitors/{monitor}/runs")), ("exa.monitor", .Str(req.monitor.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("monitor", distilled.to_value(req.monitor))], [], [], []) }
     match move distilled.execute(op, to, call, { f => exa.api_match(f) }, { res, mode => distilled.json_body<ListMonitorRunsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail exa.api_error(found.id, failure)
@@ -1474,6 +1519,7 @@ pub fn list_webset_monitors(req: ListWebsetMonitorsRequest) -> ListMonitorsRespo
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Exa.ListWebsetMonitors", method: "Api/ListWebsetMonitors", system: "exa-api", attributes: [("url.template", .Str("/websets/v0/monitors"))] })
+    if distilled.Telemetry.verbose() { op.tell([("cursor", distilled.told(req.cursor)), ("limit", distilled.told(req.limit)), ("websetId", distilled.told(req.webset_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => exa.api_match(f) }, { res, mode => distilled.json_body<ListMonitorsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail exa.api_error(found.id, failure)
@@ -1533,6 +1579,7 @@ pub fn list_websets(req: ListWebsetsRequest) -> ListWebsetsResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Exa.ListWebsets", method: "Api/ListWebsets", system: "exa-api", attributes: [("url.template", .Str("/websets/v0/websets"))] })
+    if distilled.Telemetry.verbose() { op.tell([("cursor", distilled.told(req.cursor)), ("limit", distilled.told(req.limit)), ("search", distilled.told(req.search))], [], [], []) }
     match move distilled.execute(op, to, call, { f => exa.api_match(f) }, { res, mode => distilled.json_body<ListWebsetsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail exa.api_error(found.id, failure)
@@ -1593,6 +1640,7 @@ pub fn list_websets_items(req: ListWebsetsItemsRequest) -> ListWebsetItemRespons
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Exa.ListWebsetsItems", method: "Api/ListWebsetsItems", system: "exa-api", attributes: [("url.template", .Str("/websets/v0/websets/{webset}/items")), ("exa.webset", .Str(req.webset.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("webset", distilled.to_value(req.webset)), ("cursor", distilled.told(req.cursor)), ("limit", distilled.told(req.limit)), ("sourceId", distilled.told(req.source_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => exa.api_match(f) }, { res, mode => distilled.json_body<ListWebsetItemResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail exa.api_error(found.id, failure)
@@ -1650,6 +1698,7 @@ pub fn preview_webset(req: PreviewWebsetRequest) -> PreviewWebsetResponse
     }
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Exa.PreviewWebset", method: "Api/PreviewWebset", system: "exa-api", attributes: [("url.template", .Str("/websets/v0/websets/preview"))] })
+    if distilled.Telemetry.verbose() { op.tell([("search", distilled.told(req.search))], [], [], []) }
     match move distilled.execute(op, to, call, { f => preview_webset_match(f) }, { res, mode => distilled.json_body<PreviewWebsetResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1704,6 +1753,7 @@ pub fn search(req: SearchRequest) -> SearchResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Exa.Search", method: "Api/Search", system: "exa-api", attributes: [("url.template", .Str("/search"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => search_match(f) }, { res, mode => distilled.json_body<SearchResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1735,6 +1785,7 @@ pub fn stop_agent_run(req: StopAgentRunRequest) -> AgentRun
     target.push("/stop")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Exa.StopAgentRun", method: "Api/StopAgentRun", system: "exa-api", attributes: [("url.template", .Str("/agent/runs/{id}/stop")), ("exa.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => stop_agent_run_match(f) }, { res, mode => distilled.json_body<AgentRun>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1765,6 +1816,7 @@ pub fn trigger_monitor(req: TriggerMonitorRequest) -> TriggerSearchMonitorRespon
     target.push("/trigger")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Exa.TriggerMonitor", method: "Api/TriggerMonitor", system: "exa-api", attributes: [("url.template", .Str("/monitors/{id}/trigger")), ("exa.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => trigger_monitor_match(f) }, { res, mode => distilled.json_body<TriggerSearchMonitorResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1792,6 +1844,7 @@ pub fn update_import(req: UpdateImportRequest) -> Import
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Exa.UpdateImport", method: "Api/UpdateImport", system: "exa-api", attributes: [("url.template", .Str("/websets/v0/imports/{id}")), ("exa.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => exa.api_match(f) }, { res, mode => distilled.json_body<Import>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail exa.api_error(found.id, failure)
@@ -1819,6 +1872,7 @@ pub fn update_monitor(req: UpdateMonitorRequest) -> UpdateMonitorResponseBody
     let content = if data.len() == 0 { http.ClientBody.Json { data: "{}" } } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Exa.UpdateMonitor", method: "Api/UpdateMonitor", system: "exa-api", attributes: [("url.template", .Str("/monitors/{id}")), ("exa.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_monitor_match(f) }, { res, mode => distilled.json_body<UpdateMonitorResponseBody>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1853,6 +1907,7 @@ pub fn update_webhook(req: UpdateWebhookRequest) -> Webhook
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Exa.UpdateWebhook", method: "Api/UpdateWebhook", system: "exa-api", attributes: [("url.template", .Str("/websets/v0/webhooks/{id}")), ("exa.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], ["secret"], []) }
     match move distilled.execute(op, to, call, { f => update_webhook_match(f) }, { res, mode => distilled.json_body<Webhook>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1884,6 +1939,7 @@ pub fn update_webset(req: UpdateWebsetRequest) -> Webset
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Exa.UpdateWebset", method: "Api/UpdateWebset", system: "exa-api", attributes: [("url.template", .Str("/websets/v0/websets/{id}")), ("exa.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_webset_match(f) }, { res, mode => distilled.json_body<Webset>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1911,6 +1967,7 @@ pub fn update_webset_monitor(req: UpdateWebsetMonitorRequest) -> Monitor
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Exa.UpdateWebsetMonitor", method: "Api/UpdateWebsetMonitor", system: "exa-api", attributes: [("url.template", .Str("/websets/v0/monitors/{id}")), ("exa.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => exa.api_match(f) }, { res, mode => distilled.json_body<Monitor>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail exa.api_error(found.id, failure)
@@ -1937,6 +1994,7 @@ pub fn update_websets_enrichment(req: UpdateWebsetsEnrichmentRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Exa.UpdateWebsetsEnrichment", method: "Api/UpdateWebsetsEnrichment", system: "exa-api", attributes: [("url.template", .Str("/websets/v0/websets/{webset}/enrichments/{id}")), ("exa.webset", .Str(req.webset.clone())), ("exa.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("webset", distilled.to_value(req.webset)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => exa.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail exa.api_error(found.id, failure)

@@ -25,6 +25,7 @@ pub fn create_oidc_custom_property_inclusion_for_enterprise(req: CreateOidcCusto
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "GitHub.CreateOidcCustomPropertyInclusionForEnterprise", method: "Oidc/CreateOidcCustomPropertyInclusionForEnterprise", system: "github-api", attributes: [("url.template", .Str("/enterprises/{enterprise}/actions/oidc/customization/properties/repo")), ("github.enterprise", .Str(req.enterprise.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("enterprise", distilled.to_value(req.enterprise))], [], [], []) }
     match move distilled.execute(op, to, call, { f => github.api_match(f) }, { res, mode => distilled.json_body<OidcCustomPropertyInclusion>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail github.api_error(found.id, failure)
@@ -49,6 +50,7 @@ pub fn create_oidc_custom_property_inclusion_for_org(req: CreateOidcCustomProper
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "GitHub.CreateOidcCustomPropertyInclusionForOrg", method: "Oidc/CreateOidcCustomPropertyInclusionForOrg", system: "github-api", attributes: [("url.template", .Str("/orgs/{org}/actions/oidc/customization/properties/repo")), ("github.org", .Str(req.org.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("org", distilled.to_value(req.org))], [], [], []) }
     match move distilled.execute(op, to, call, { f => github.api_match(f) }, { res, mode => distilled.json_body<OidcCustomPropertyInclusion>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail github.api_error(found.id, failure)
@@ -68,6 +70,7 @@ pub fn delete_oidc_custom_property_inclusion_for_enterprise(req: DeleteOidcCusto
     distilled.push_label(mut target, "custom_property_name", req.custom_property_name)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "GitHub.DeleteOidcCustomPropertyInclusionForEnterprise", method: "Oidc/DeleteOidcCustomPropertyInclusionForEnterprise", system: "github-api", attributes: [("url.template", .Str("/enterprises/{enterprise}/actions/oidc/customization/properties/repo/{custom_property_name}")), ("github.enterprise", .Str(req.enterprise.clone())), ("github.custom_property_name", .Str(req.custom_property_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("enterprise", distilled.to_value(req.enterprise)), ("custom_property_name", distilled.to_value(req.custom_property_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => github.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail github.api_error(found.id, failure)
@@ -87,6 +90,7 @@ pub fn delete_oidc_custom_property_inclusion_for_org(req: DeleteOidcCustomProper
     distilled.push_label(mut target, "custom_property_name", req.custom_property_name)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "GitHub.DeleteOidcCustomPropertyInclusionForOrg", method: "Oidc/DeleteOidcCustomPropertyInclusionForOrg", system: "github-api", attributes: [("url.template", .Str("/orgs/{org}/actions/oidc/customization/properties/repo/{custom_property_name}")), ("github.org", .Str(req.org.clone())), ("github.custom_property_name", .Str(req.custom_property_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("org", distilled.to_value(req.org)), ("custom_property_name", distilled.to_value(req.custom_property_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => github.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail github.api_error(found.id, failure)
@@ -105,6 +109,7 @@ pub fn get_oidc_custom_sub_template_for_org(req: GetOidcCustomSubTemplateForOrgR
     target.push("/actions/oidc/customization/sub")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "GitHub.GetOidcCustomSubTemplateForOrg", method: "Oidc/GetOidcCustomSubTemplateForOrg", system: "github-api", attributes: [("url.template", .Str("/orgs/{org}/actions/oidc/customization/sub")), ("github.org", .Str(req.org.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("org", distilled.to_value(req.org))], [], [], []) }
     match move distilled.execute(op, to, call, { f => github.api_match(f) }, { res, mode => distilled.json_body<OidcCustomSub>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail github.api_error(found.id, failure)
@@ -123,6 +128,7 @@ pub fn list_oidc_custom_property_inclusions_for_enterprise(req: ListOidcCustomPr
     target.push("/actions/oidc/customization/properties/repo")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "GitHub.ListOidcCustomPropertyInclusionsForEnterprise", method: "Oidc/ListOidcCustomPropertyInclusionsForEnterprise", system: "github-api", attributes: [("url.template", .Str("/enterprises/{enterprise}/actions/oidc/customization/properties/repo")), ("github.enterprise", .Str(req.enterprise.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("enterprise", distilled.to_value(req.enterprise))], [], [], []) }
     match move distilled.execute(op, to, call, { f => github.api_match(f) }, { res, mode => distilled.json_body<Vec<OidcCustomPropertyInclusion>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail github.api_error(found.id, failure)
@@ -141,6 +147,7 @@ pub fn list_oidc_custom_property_inclusions_for_org(req: ListOidcCustomPropertyI
     target.push("/actions/oidc/customization/properties/repo")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "GitHub.ListOidcCustomPropertyInclusionsForOrg", method: "Oidc/ListOidcCustomPropertyInclusionsForOrg", system: "github-api", attributes: [("url.template", .Str("/orgs/{org}/actions/oidc/customization/properties/repo")), ("github.org", .Str(req.org.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("org", distilled.to_value(req.org))], [], [], []) }
     match move distilled.execute(op, to, call, { f => github.api_match(f) }, { res, mode => distilled.json_body<Vec<OidcCustomPropertyInclusion>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail github.api_error(found.id, failure)
@@ -166,6 +173,7 @@ pub fn update_oidc_custom_sub_template_for_org(req: UpdateOidcCustomSubTemplateF
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "GitHub.UpdateOidcCustomSubTemplateForOrg", method: "Oidc/UpdateOidcCustomSubTemplateForOrg", system: "github-api", attributes: [("url.template", .Str("/orgs/{org}/actions/oidc/customization/sub")), ("github.org", .Str(req.org.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("org", distilled.to_value(req.org))], [], [], []) }
     match move distilled.execute(op, to, call, { f => github.api_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail github.api_error(found.id, failure)

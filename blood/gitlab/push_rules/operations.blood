@@ -36,6 +36,7 @@ pub fn create_group_push_rule(req: CreateGroupPushRuleRequest) -> APIEntitiesGro
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Gitlab.CreateGroupPushRule", method: "GitLabPushRules/CreateGroupPushRule", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/groups/{id}/push_rule")), ("gitlab.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => distilled.json_body<APIEntitiesGroupPushRule>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -70,6 +71,7 @@ pub fn create_project_push_rule(req: CreateProjectPushRuleRequest) -> APIEntitie
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Gitlab.CreateProjectPushRule", method: "GitLabPushRules/CreateProjectPushRule", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/projects/{id}/push_rule")), ("gitlab.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => distilled.json_body<APIEntitiesProjectPushRule>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -86,6 +88,7 @@ pub fn delete_group_push_rule(req: DeleteGroupPushRuleRequest) -> ()
     target.push("/push_rule")
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Gitlab.DeleteGroupPushRule", method: "GitLabPushRules/DeleteGroupPushRule", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/groups/{id}/push_rule")), ("gitlab.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -102,6 +105,7 @@ pub fn delete_project_push_rule(req: DeleteProjectPushRuleRequest) -> ()
     target.push("/push_rule")
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Gitlab.DeleteProjectPushRule", method: "GitLabPushRules/DeleteProjectPushRule", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/projects/{id}/push_rule")), ("gitlab.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -120,6 +124,7 @@ pub fn get_group_push_rule(req: GetGroupPushRuleRequest) -> APIEntitiesGroupPush
     target.push("/push_rule")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Gitlab.GetGroupPushRule", method: "GitLabPushRules/GetGroupPushRule", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/groups/{id}/push_rule")), ("gitlab.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => distilled.json_body<APIEntitiesGroupPushRule>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -140,6 +145,7 @@ pub fn get_project_push_rule(req: GetProjectPushRuleRequest) -> APIEntitiesProje
     target.push("/push_rule")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Gitlab.GetProjectPushRule", method: "GitLabPushRules/GetProjectPushRule", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/projects/{id}/push_rule")), ("gitlab.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => distilled.json_body<APIEntitiesProjectPushRule>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -174,6 +180,7 @@ pub fn put_group_push_rule(req: PutGroupPushRuleRequest) -> APIEntitiesGroupPush
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Gitlab.PutGroupPushRule", method: "GitLabPushRules/PutGroupPushRule", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/groups/{id}/push_rule")), ("gitlab.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => distilled.json_body<APIEntitiesGroupPushRule>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -208,6 +215,7 @@ pub fn put_project_push_rule(req: PutProjectPushRuleRequest) -> APIEntitiesProje
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Gitlab.PutProjectPushRule", method: "GitLabPushRules/PutProjectPushRule", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/projects/{id}/push_rule")), ("gitlab.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => distilled.json_body<APIEntitiesProjectPushRule>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)

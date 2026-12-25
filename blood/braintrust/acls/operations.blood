@@ -59,6 +59,7 @@ pub fn acl_list_org(req: AclListOrgRequest) -> Vec<Acl>
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Braintrust.AclListOrg", method: "Acls/AclListOrg", system: "braintrust-api", attributes: [("url.template", .Str("/v1/acl/list_org"))] })
+    if distilled.Telemetry.verbose() { op.tell([("limit", distilled.told(req.limit)), ("ids", distilled.told(req.ids)), ("starting_after", distilled.told(req.starting_after)), ("ending_before", distilled.told(req.ending_before)), ("object_type", distilled.told(req.object_type)), ("object_id", distilled.told(req.object_id)), ("user_id", distilled.told(req.user_id)), ("group_id", distilled.told(req.group_id)), ("permission", distilled.told(req.permission)), ("restrict_object_type", distilled.told(req.restrict_object_type)), ("role_id", distilled.told(req.role_id)), ("org_name", distilled.told(req.org_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => acl_list_org_match(f) }, { res, mode => distilled.json_body<Vec<Acl>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -97,6 +98,7 @@ pub fn create_acl(req: CreateAclRequest) -> Acl
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Braintrust.CreateAcl", method: "Acls/CreateAcl", system: "braintrust-api", attributes: [("url.template", .Str("/v1/acl"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_acl_match(f) }, { res, mode => distilled.json_body<Acl>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -134,6 +136,7 @@ pub fn delete_acl(req: DeleteAclRequest) -> Acl
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Delete, target, body: content }
     let op = described(distilled.Operation { name: "Braintrust.DeleteAcl", method: "Acls/DeleteAcl", system: "braintrust-api", attributes: [("url.template", .Str("/v1/acl"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_acl_match(f) }, { res, mode => distilled.json_body<Acl>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -160,6 +163,7 @@ pub fn delete_acl_by_acl_id(req: DeleteAclByAclIdRequest) -> Acl
     distilled.push_label(mut target, "acl_id", req.acl_id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Braintrust.DeleteAclByAclId", method: "Acls/DeleteAclByAclId", system: "braintrust-api", attributes: [("url.template", .Str("/v1/acl/{acl_id}")), ("braintrust.acl_id", .Str(req.acl_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("acl_id", distilled.to_value(req.acl_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_acl_by_acl_id_match(f) }, { res, mode => distilled.json_body<Acl>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -215,6 +219,7 @@ pub fn get_acl(req: GetAclRequest) -> GetAclResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Braintrust.GetAcl", method: "Acls/GetAcl", system: "braintrust-api", attributes: [("url.template", .Str("/v1/acl"))] })
+    if distilled.Telemetry.verbose() { op.tell([("limit", distilled.told(req.limit)), ("starting_after", distilled.told(req.starting_after)), ("ending_before", distilled.told(req.ending_before)), ("ids", distilled.told(req.ids)), ("object_type", distilled.to_value(req.object_type)), ("object_id", distilled.to_value(req.object_id)), ("user_id", distilled.told(req.user_id)), ("group_id", distilled.told(req.group_id)), ("permission", distilled.told(req.permission)), ("restrict_object_type", distilled.told(req.restrict_object_type)), ("role_id", distilled.told(req.role_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_acl_match(f) }, { res, mode => distilled.json_body<GetAclResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -275,6 +280,7 @@ pub fn get_acl_by_acl_id(req: GetAclByAclIdRequest) -> Acl
     distilled.push_label(mut target, "acl_id", req.acl_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Braintrust.GetAclByAclId", method: "Acls/GetAclByAclId", system: "braintrust-api", attributes: [("url.template", .Str("/v1/acl/{acl_id}")), ("braintrust.acl_id", .Str(req.acl_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("acl_id", distilled.to_value(req.acl_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_acl_by_acl_id_match(f) }, { res, mode => distilled.json_body<Acl>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -308,6 +314,7 @@ pub fn update_acl_batch(req: UpdateAclBatchRequest) -> AclBatchUpdateResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Braintrust.UpdateAclBatch", method: "Acls/UpdateAclBatch", system: "braintrust-api", attributes: [("url.template", .Str("/v1/acl/batch_update"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_acl_batch_match(f) }, { res, mode => distilled.json_body<AclBatchUpdateResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

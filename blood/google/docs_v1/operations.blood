@@ -45,6 +45,7 @@ pub fn batch_update_documents(req: BatchUpdateDocumentsRequest) -> BatchUpdateDo
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Docs.BatchUpdateDocuments", method: "docs/BatchUpdateDocuments", system: "gcp-api", attributes: [("gcp.client.service", .Str("docs")), ("url.template", .Str("v1/documents/{documentId}:batchUpdate")), ("gcp.document_id", .Str(req.document_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("documentId", distilled.to_value(req.document_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => batch_update_documents_match(f) }, { res, mode => distilled.json_body<BatchUpdateDocumentResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -101,6 +102,7 @@ pub fn create_documents(req: CreateDocumentsRequest) -> Document
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Docs.CreateDocuments", method: "docs/CreateDocuments", system: "gcp-api", attributes: [("gcp.client.service", .Str("docs")), ("url.template", .Str("v1/documents"))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_documents_match(f) }, { res, mode => distilled.json_body<Document>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -140,6 +142,7 @@ pub fn get_documents(req: GetDocumentsRequest) -> Document
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Docs.GetDocuments", method: "docs/GetDocuments", system: "gcp-api", attributes: [("gcp.client.service", .Str("docs")), ("url.template", .Str("v1/documents/{documentId}")), ("gcp.document_id", .Str(req.document_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("suggestionsViewMode", distilled.told(req.suggestions_view_mode)), ("documentId", distilled.to_value(req.document_id)), ("includeTabsContent", distilled.told(req.include_tabs_content)), ("commentsViewMode", distilled.told(req.comments_view_mode))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_documents_match(f) }, { res, mode => distilled.json_body<Document>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

@@ -41,6 +41,7 @@ pub fn aggregate_events(req: AggregateEventsRequest) -> AggregateEventsResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Vercel.AggregateEvents", method: "WebAnalytics/AggregateEvents", system: "vercel-api", attributes: [("url.template", .Str("/v1/query/web-analytics/events/aggregate"))] })
+    if distilled.Telemetry.verbose() { op.tell([("projectId", distilled.to_value(req.project_id)), ("by", distilled.to_value(req.by)), ("since", distilled.to_value(req.since)), ("until", distilled.to_value(req.until)), ("limit", distilled.told(req.limit)), ("filter", distilled.told(req.filter)), ("teamId", distilled.told(req.team_id)), ("slug", distilled.told(req.slug))], [], [], []) }
     match move distilled.execute(op, to, call, { f => aggregate_events_match(f) }, { res, mode => distilled.json_body<AggregateEventsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -87,6 +88,7 @@ pub fn aggregate_pageviews(req: AggregatePageviewsRequest) -> AggregatePageviews
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Vercel.AggregatePageviews", method: "WebAnalytics/AggregatePageviews", system: "vercel-api", attributes: [("url.template", .Str("/v1/query/web-analytics/visits/aggregate"))] })
+    if distilled.Telemetry.verbose() { op.tell([("projectId", distilled.to_value(req.project_id)), ("by", distilled.to_value(req.by)), ("since", distilled.to_value(req.since)), ("until", distilled.to_value(req.until)), ("limit", distilled.told(req.limit)), ("filter", distilled.told(req.filter)), ("teamId", distilled.told(req.team_id)), ("slug", distilled.told(req.slug))], [], [], []) }
     match move distilled.execute(op, to, call, { f => aggregate_pageviews_match(f) }, { res, mode => distilled.json_body<AggregatePageviewsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -132,6 +134,7 @@ pub fn count_events(req: CountEventsRequest) -> CountEventsResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Vercel.CountEvents", method: "WebAnalytics/CountEvents", system: "vercel-api", attributes: [("url.template", .Str("/v1/query/web-analytics/events/count"))] })
+    if distilled.Telemetry.verbose() { op.tell([("projectId", distilled.to_value(req.project_id)), ("since", distilled.told(req.since)), ("until", distilled.told(req.until)), ("filter", distilled.told(req.filter)), ("teamId", distilled.told(req.team_id)), ("slug", distilled.told(req.slug))], [], [], []) }
     match move distilled.execute(op, to, call, { f => count_events_match(f) }, { res, mode => distilled.json_body<CountEventsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -177,6 +180,7 @@ pub fn count_pageviews(req: CountPageviewsRequest) -> CountPageviewsResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Vercel.CountPageviews", method: "WebAnalytics/CountPageviews", system: "vercel-api", attributes: [("url.template", .Str("/v1/query/web-analytics/visits/count"))] })
+    if distilled.Telemetry.verbose() { op.tell([("projectId", distilled.to_value(req.project_id)), ("since", distilled.told(req.since)), ("until", distilled.told(req.until)), ("filter", distilled.told(req.filter)), ("teamId", distilled.told(req.team_id)), ("slug", distilled.told(req.slug))], [], [], []) }
     match move distilled.execute(op, to, call, { f => count_pageviews_match(f) }, { res, mode => distilled.json_body<CountPageviewsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -211,6 +215,7 @@ pub fn create_speed_insights_toggle(req: CreateSpeedInsightsToggleRequest) -> Cr
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Vercel.CreateSpeedInsightsToggle", method: "WebAnalytics/CreateSpeedInsightsToggle", system: "vercel-api", attributes: [("url.template", .Str("/speed-insights/toggle"))] })
+    if distilled.Telemetry.verbose() { op.tell([("projectId", distilled.to_value(req.project_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_speed_insights_toggle_match(f) }, { res, mode => distilled.json_body<CreateSpeedInsightsToggleResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -244,6 +249,7 @@ pub fn create_web_insights_toggle(req: CreateWebInsightsToggleRequest) -> Create
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Vercel.CreateWebInsightsToggle", method: "WebAnalytics/CreateWebInsightsToggle", system: "vercel-api", attributes: [("url.template", .Str("/web/insights/toggle"))] })
+    if distilled.Telemetry.verbose() { op.tell([("projectId", distilled.to_value(req.project_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_web_insights_toggle_match(f) }, { res, mode => distilled.json_body<CreateWebInsightsToggleResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

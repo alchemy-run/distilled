@@ -17,6 +17,7 @@ pub fn get_user_info(req: GetUserInfoRequest) -> GetUserInfoResponse
     let target: str = "/oauth/userinfo"
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "HuggingFace.GetUserInfo", method: "Oauth/GetUserInfo", system: "huggingface-api", attributes: [("url.template", .Str("/oauth/userinfo"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => huggingface.api_match(f) }, { res, mode => distilled.json_body<GetUserInfoResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail huggingface.api_error(found.id, failure)
@@ -39,6 +40,7 @@ pub fn initiate_device_authorization(req: InitiateDeviceAuthorizationRequest) ->
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "HuggingFace.InitiateDeviceAuthorization", method: "Oauth/InitiateDeviceAuthorization", system: "huggingface-api", attributes: [("url.template", .Str("/oauth/device"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => huggingface.api_match(f) }, { res, mode => distilled.json_body<InitiateDeviceAuthorizationResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail huggingface.api_error(found.id, failure)
@@ -55,6 +57,7 @@ pub fn post_user_info(req: PostUserInfoRequest) -> PostUserInfoResponse
     let target: str = "/oauth/userinfo"
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "HuggingFace.PostUserInfo", method: "Oauth/PostUserInfo", system: "huggingface-api", attributes: [("url.template", .Str("/oauth/userinfo"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => huggingface.api_match(f) }, { res, mode => distilled.json_body<PostUserInfoResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail huggingface.api_error(found.id, failure)
@@ -83,6 +86,7 @@ pub fn register_o_auth_app(req: RegisterOAuthAppRequest) -> RegisterOAuthAppResp
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "HuggingFace.RegisterOAuthApp", method: "Oauth/RegisterOAuthApp", system: "huggingface-api", attributes: [("url.template", .Str("/oauth/register"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], ["client_secret"], []) }
     match move distilled.execute(op, to, call, { f => huggingface.api_match(f) }, { res, mode => distilled.json_body<RegisterOAuthAppResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail huggingface.api_error(found.id, failure)
@@ -111,6 +115,7 @@ pub fn revoke_o_auth_token(req: RevokeOAuthTokenRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "HuggingFace.RevokeOAuthToken", method: "Oauth/RevokeOAuthToken", system: "huggingface-api", attributes: [("url.template", .Str("/oauth/revoke"))] })
+    if distilled.Telemetry.verbose() { op.tell([], ["client_secret", "token"], [], []) }
     match move distilled.execute(op, to, call, { f => huggingface.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail huggingface.api_error(found.id, failure)

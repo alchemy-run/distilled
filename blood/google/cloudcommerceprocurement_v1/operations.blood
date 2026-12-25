@@ -36,6 +36,7 @@ pub fn approve_plan_change_providers_entitlements(req: ApprovePlanChangeProvider
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Cloudcommerceprocurement.ApprovePlanChangeProvidersEntitlements", method: "cloudcommerceprocurement/ApprovePlanChangeProvidersEntitlements", system: "gcp-api", attributes: [("gcp.client.service", .Str("cloudcommerceprocurement")), ("url.template", .Str("v1/{+name}:approvePlanChange")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => approve_plan_change_providers_entitlements_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -77,6 +78,7 @@ pub fn approve_providers_accounts(req: ApproveProvidersAccountsRequest) -> ()
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Cloudcommerceprocurement.ApproveProvidersAccounts", method: "cloudcommerceprocurement/ApproveProvidersAccounts", system: "gcp-api", attributes: [("gcp.client.service", .Str("cloudcommerceprocurement")), ("url.template", .Str("v1/{+name}:approve")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => approve_providers_accounts_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -118,6 +120,7 @@ pub fn approve_providers_entitlements(req: ApproveProvidersEntitlementsRequest) 
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Cloudcommerceprocurement.ApproveProvidersEntitlements", method: "cloudcommerceprocurement/ApproveProvidersEntitlements", system: "gcp-api", attributes: [("gcp.client.service", .Str("cloudcommerceprocurement")), ("url.template", .Str("v1/{+name}:approve")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => approve_providers_entitlements_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -151,6 +154,7 @@ pub fn get_providers_accounts(req: GetProvidersAccountsRequest) -> Account
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudcommerceprocurement.GetProvidersAccounts", method: "cloudcommerceprocurement/GetProvidersAccounts", system: "gcp-api", attributes: [("gcp.client.service", .Str("cloudcommerceprocurement")), ("url.template", .Str("v1/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("view", distilled.told(req.r#view)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_providers_accounts_match(f) }, { res, mode => distilled.json_body<Account>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -179,6 +183,7 @@ pub fn get_providers_entitlements(req: GetProvidersEntitlementsRequest) -> Entit
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudcommerceprocurement.GetProvidersEntitlements", method: "cloudcommerceprocurement/GetProvidersEntitlements", system: "gcp-api", attributes: [("gcp.client.service", .Str("cloudcommerceprocurement")), ("url.template", .Str("v1/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_providers_entitlements_match(f) }, { res, mode => distilled.json_body<Entitlement>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -214,6 +219,7 @@ pub fn list_providers_accounts(req: ListProvidersAccountsRequest) -> ListAccount
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudcommerceprocurement.ListProvidersAccounts", method: "cloudcommerceprocurement/ListProvidersAccounts", system: "gcp-api", attributes: [("gcp.client.service", .Str("cloudcommerceprocurement")), ("url.template", .Str("v1/{+parent}/accounts")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("pageToken", distilled.told(req.page_token)), ("parent", distilled.to_value(req.parent)), ("pageSize", distilled.told(req.page_size))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_providers_accounts_match(f) }, { res, mode => distilled.json_body<ListAccountsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -268,6 +274,7 @@ pub fn list_providers_entitlements(req: ListProvidersEntitlementsRequest) -> Lis
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudcommerceprocurement.ListProvidersEntitlements", method: "cloudcommerceprocurement/ListProvidersEntitlements", system: "gcp-api", attributes: [("gcp.client.service", .Str("cloudcommerceprocurement")), ("url.template", .Str("v1/{+parent}/entitlements")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("parent", distilled.to_value(req.parent)), ("filter", distilled.told(req.filter)), ("pageToken", distilled.told(req.page_token)), ("pageSize", distilled.told(req.page_size))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_providers_entitlements_match(f) }, { res, mode => distilled.json_body<ListEntitlementsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -347,6 +354,7 @@ pub fn patch_providers_entitlements(req: PatchProvidersEntitlementsRequest) -> E
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Cloudcommerceprocurement.PatchProvidersEntitlements", method: "cloudcommerceprocurement/PatchProvidersEntitlements", system: "gcp-api", attributes: [("gcp.client.service", .Str("cloudcommerceprocurement")), ("url.template", .Str("v1/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("updateMask", distilled.told(req.update_mask)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => patch_providers_entitlements_match(f) }, { res, mode => distilled.json_body<Entitlement>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -389,6 +397,7 @@ pub fn reject_plan_change_providers_entitlements(req: RejectPlanChangeProvidersE
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Cloudcommerceprocurement.RejectPlanChangeProvidersEntitlements", method: "cloudcommerceprocurement/RejectPlanChangeProvidersEntitlements", system: "gcp-api", attributes: [("gcp.client.service", .Str("cloudcommerceprocurement")), ("url.template", .Str("v1/{+name}:rejectPlanChange")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => reject_plan_change_providers_entitlements_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -429,6 +438,7 @@ pub fn reject_providers_accounts(req: RejectProvidersAccountsRequest) -> ()
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Cloudcommerceprocurement.RejectProvidersAccounts", method: "cloudcommerceprocurement/RejectProvidersAccounts", system: "gcp-api", attributes: [("gcp.client.service", .Str("cloudcommerceprocurement")), ("url.template", .Str("v1/{+name}:reject")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => reject_providers_accounts_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -469,6 +479,7 @@ pub fn reject_providers_entitlements(req: RejectProvidersEntitlementsRequest) ->
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Cloudcommerceprocurement.RejectProvidersEntitlements", method: "cloudcommerceprocurement/RejectProvidersEntitlements", system: "gcp-api", attributes: [("gcp.client.service", .Str("cloudcommerceprocurement")), ("url.template", .Str("v1/{+name}:reject")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => reject_providers_entitlements_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -508,6 +519,7 @@ pub fn reset_providers_accounts(req: ResetProvidersAccountsRequest) -> ()
     let content = if data.len() == 0 { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Cloudcommerceprocurement.ResetProvidersAccounts", method: "cloudcommerceprocurement/ResetProvidersAccounts", system: "gcp-api", attributes: [("gcp.client.service", .Str("cloudcommerceprocurement")), ("url.template", .Str("v1/{+name}:reset")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => reset_providers_accounts_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -547,6 +559,7 @@ pub fn suspend_providers_entitlements(req: SuspendProvidersEntitlementsRequest) 
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Cloudcommerceprocurement.SuspendProvidersEntitlements", method: "cloudcommerceprocurement/SuspendProvidersEntitlements", system: "gcp-api", attributes: [("gcp.client.service", .Str("cloudcommerceprocurement")), ("url.template", .Str("v1/{+name}:suspend")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => suspend_providers_entitlements_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

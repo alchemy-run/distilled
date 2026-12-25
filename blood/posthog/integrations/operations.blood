@@ -30,6 +30,7 @@ pub fn create_integration(req: CreateIntegrationRequest) -> IntegrationConfig
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "PostHog.CreateIntegration", method: "Integrations/CreateIntegration", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/integrations/")), ("posthog.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_integration_match(f) }, { res, mode => distilled.json_body<IntegrationConfig>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -59,6 +60,7 @@ pub fn create_integrations_github_link_existing(req: CreateIntegrationsGithubLin
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "PostHog.CreateIntegrationsGithubLinkExisting", method: "Integrations/CreateIntegrationsGithubLinkExisting", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/integrations/github/link_existing/")), ("posthog.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { res, mode => distilled.json_body<IntegrationConfig>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -84,6 +86,7 @@ pub fn create_integrations_github_prepare_callback(req: CreateIntegrationsGithub
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "PostHog.CreateIntegrationsGithubPrepareCallback", method: "Integrations/CreateIntegrationsGithubPrepareCallback", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/integrations/github/prepare_callback/")), ("posthog.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -122,6 +125,7 @@ pub fn create_integrations_push_token(req: CreateIntegrationsPushTokenRequest) -
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/api/projects/{project_id}/integrations/{id}/push_tokens/")), ("posthog.project_id", .Str(req.project_id.clone()))]
     distilled.set_fact(mut facts, "posthog.id", .Int(req.id))
     let op = described(distilled.Operation { name: "PostHog.CreateIntegrationsPushToken", method: "Integrations/CreateIntegrationsPushToken", system: "posthog-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("id", distilled.to_value(req.id))], ["device_token"], [], []) }
     match move distilled.execute(op, to, call, { f => create_integrations_push_token_match(f) }, { res, mode => distilled.json_body<PushTokenImportResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -148,6 +152,7 @@ pub fn create_integrations_request_access(req: CreateIntegrationsRequestAccessRe
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "PostHog.CreateIntegrationsRequestAccess", method: "Integrations/CreateIntegrationsRequestAccess", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/integrations/request_access/")), ("posthog.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { res, mode => distilled.json_body<IntegrationAccessRequestResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -173,6 +178,7 @@ pub fn get_integration(req: GetIntegrationRequest) -> IntegrationConfig
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/api/projects/{project_id}/integrations/{id}/")), ("posthog.project_id", .Str(req.project_id.clone()))]
     distilled.set_fact(mut facts, "posthog.id", .Int(req.id))
     let op = described(distilled.Operation { name: "PostHog.GetIntegration", method: "Integrations/GetIntegration", system: "posthog-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_integration_match(f) }, { res, mode => distilled.json_body<IntegrationConfig>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -196,6 +202,7 @@ pub fn get_integrations_anthropic_managed_agent(req: GetIntegrationsAnthropicMan
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/api/projects/{project_id}/integrations/{id}/anthropic_managed_agents/")), ("posthog.project_id", .Str(req.project_id.clone()))]
     distilled.set_fact(mut facts, "posthog.id", .Int(req.id))
     let op = described(distilled.Operation { name: "PostHog.GetIntegrationsAnthropicManagedAgent", method: "Integrations/GetIntegrationsAnthropicManagedAgent", system: "posthog-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -215,6 +222,7 @@ pub fn get_integrations_anthropic_managed_agent_env(req: GetIntegrationsAnthropi
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/api/projects/{project_id}/integrations/{id}/anthropic_managed_agent_environments/")), ("posthog.project_id", .Str(req.project_id.clone()))]
     distilled.set_fact(mut facts, "posthog.id", .Int(req.id))
     let op = described(distilled.Operation { name: "PostHog.GetIntegrationsAnthropicManagedAgentEnv", method: "Integrations/GetIntegrationsAnthropicManagedAgentEnv", system: "posthog-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -234,6 +242,7 @@ pub fn get_integrations_anthropic_managed_agent_vault(req: GetIntegrationsAnthro
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/api/projects/{project_id}/integrations/{id}/anthropic_managed_agent_vaults/")), ("posthog.project_id", .Str(req.project_id.clone()))]
     distilled.set_fact(mut facts, "posthog.id", .Int(req.id))
     let op = described(distilled.Operation { name: "PostHog.GetIntegrationsAnthropicManagedAgentVault", method: "Integrations/GetIntegrationsAnthropicManagedAgentVault", system: "posthog-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -274,6 +283,7 @@ pub fn get_integrations_channel(req: GetIntegrationsChannelRequest) -> SlackChan
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/api/projects/{project_id}/integrations/{id}/channels/")), ("posthog.project_id", .Str(req.project_id.clone()))]
     distilled.set_fact(mut facts, "posthog.id", .Int(req.id))
     let op = described(distilled.Operation { name: "PostHog.GetIntegrationsChannel", method: "Integrations/GetIntegrationsChannel", system: "posthog-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("id", distilled.to_value(req.id)), ("channel_id", distilled.told(req.channel_id)), ("force_refresh", distilled.told(req.force_refresh)), ("limit", distilled.told(req.limit)), ("offset", distilled.told(req.offset)), ("search", distilled.told(req.search))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_integrations_channel_match(f) }, { res, mode => distilled.json_body<SlackChannelsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -303,6 +313,7 @@ pub fn get_integrations_clickup_list(req: GetIntegrationsClickupListRequest) -> 
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/api/projects/{project_id}/integrations/{id}/clickup_lists/")), ("posthog.project_id", .Str(req.project_id.clone()))]
     distilled.set_fact(mut facts, "posthog.id", .Int(req.id))
     let op = described(distilled.Operation { name: "PostHog.GetIntegrationsClickupList", method: "Integrations/GetIntegrationsClickupList", system: "posthog-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_integrations_clickup_list_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -332,6 +343,7 @@ pub fn get_integrations_clickup_space(req: GetIntegrationsClickupSpaceRequest) -
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/api/projects/{project_id}/integrations/{id}/clickup_spaces/")), ("posthog.project_id", .Str(req.project_id.clone()))]
     distilled.set_fact(mut facts, "posthog.id", .Int(req.id))
     let op = described(distilled.Operation { name: "PostHog.GetIntegrationsClickupSpace", method: "Integrations/GetIntegrationsClickupSpace", system: "posthog-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_integrations_clickup_space_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -361,6 +373,7 @@ pub fn get_integrations_clickup_workspace(req: GetIntegrationsClickupWorkspaceRe
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/api/projects/{project_id}/integrations/{id}/clickup_workspaces/")), ("posthog.project_id", .Str(req.project_id.clone()))]
     distilled.set_fact(mut facts, "posthog.id", .Int(req.id))
     let op = described(distilled.Operation { name: "PostHog.GetIntegrationsClickupWorkspace", method: "Integrations/GetIntegrationsClickupWorkspace", system: "posthog-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_integrations_clickup_workspace_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -390,6 +403,7 @@ pub fn get_integrations_email_status(req: GetIntegrationsEmailStatusRequest) -> 
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/api/projects/{project_id}/integrations/{id}/email/status/")), ("posthog.project_id", .Str(req.project_id.clone()))]
     distilled.set_fact(mut facts, "posthog.id", .Int(req.id))
     let op = described(distilled.Operation { name: "PostHog.GetIntegrationsEmailStatus", method: "Integrations/GetIntegrationsEmailStatus", system: "posthog-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("id", distilled.to_value(req.id)), ("refresh", distilled.told(req.refresh))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { res, mode => distilled.json_body<EmailDomainStatus>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -413,6 +427,7 @@ pub fn get_integrations_github_assignee(req: GetIntegrationsGithubAssigneeReques
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/api/projects/{project_id}/integrations/{id}/github_assignees/")), ("posthog.project_id", .Str(req.project_id.clone()))]
     distilled.set_fact(mut facts, "posthog.id", .Int(req.id))
     let op = described(distilled.Operation { name: "PostHog.GetIntegrationsGithubAssignee", method: "Integrations/GetIntegrationsGithubAssignee", system: "posthog-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("id", distilled.to_value(req.id)), ("repository", distilled.to_value(req.repository)), ("search", distilled.told(req.search))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { res, mode => distilled.json_body<IntegrationAssigneesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -434,6 +449,7 @@ pub fn get_integrations_github_available_installation(req: GetIntegrationsGithub
     target.push("/integrations/github/available_installations/")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "PostHog.GetIntegrationsGithubAvailableInstallation", method: "Integrations/GetIntegrationsGithubAvailableInstallation", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/integrations/github/available_installations/")), ("posthog.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { res, mode => distilled.json_body<GitHubAvailableInstallationsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -470,6 +486,7 @@ pub fn get_integrations_github_branch(req: GetIntegrationsGithubBranchRequest) -
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/api/projects/{project_id}/integrations/{id}/github_branches/")), ("posthog.project_id", .Str(req.project_id.clone()))]
     distilled.set_fact(mut facts, "posthog.id", .Int(req.id))
     let op = described(distilled.Operation { name: "PostHog.GetIntegrationsGithubBranch", method: "Integrations/GetIntegrationsGithubBranch", system: "posthog-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("id", distilled.to_value(req.id)), ("limit", distilled.told(req.limit)), ("offset", distilled.told(req.offset)), ("repo", distilled.to_value(req.repo)), ("search", distilled.told(req.search))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_integrations_github_branch_match(f) }, { res, mode => distilled.json_body<GitHubBranchesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -513,6 +530,7 @@ pub fn get_integrations_github_repos(req: GetIntegrationsGithubReposRequest) -> 
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/api/projects/{project_id}/integrations/{id}/github_repos/")), ("posthog.project_id", .Str(req.project_id.clone()))]
     distilled.set_fact(mut facts, "posthog.id", .Int(req.id))
     let op = described(distilled.Operation { name: "PostHog.GetIntegrationsGithubRepos", method: "Integrations/GetIntegrationsGithubRepos", system: "posthog-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("id", distilled.to_value(req.id)), ("compact", distilled.told(req.compact)), ("limit", distilled.told(req.limit)), ("offset", distilled.told(req.offset)), ("search", distilled.told(req.search))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_integrations_github_repos_match(f) }, { res, mode => distilled.json_body<GitHubReposResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -540,6 +558,7 @@ pub fn get_integrations_github_repository_access(req: GetIntegrationsGithubRepos
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/api/projects/{project_id}/integrations/{id}/github_repository_access/")), ("posthog.project_id", .Str(req.project_id.clone()))]
     distilled.set_fact(mut facts, "posthog.id", .Int(req.id))
     let op = described(distilled.Operation { name: "PostHog.GetIntegrationsGithubRepositoryAccess", method: "Integrations/GetIntegrationsGithubRepositoryAccess", system: "posthog-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("id", distilled.to_value(req.id)), ("repository", distilled.told(req.repository))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { res, mode => distilled.json_body<GitHubRepositoryAccessResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -568,6 +587,7 @@ pub fn get_integrations_github_team(req: GetIntegrationsGithubTeamRequest) -> Gi
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/api/projects/{project_id}/integrations/{id}/github_teams/")), ("posthog.project_id", .Str(req.project_id.clone()))]
     distilled.set_fact(mut facts, "posthog.id", .Int(req.id))
     let op = described(distilled.Operation { name: "PostHog.GetIntegrationsGithubTeam", method: "Integrations/GetIntegrationsGithubTeam", system: "posthog-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("id", distilled.to_value(req.id)), ("limit", distilled.told(req.limit)), ("offset", distilled.told(req.offset)), ("search", distilled.told(req.search))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { res, mode => distilled.json_body<GitHubTeamsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -590,6 +610,7 @@ pub fn get_integrations_gitlab_member(req: GetIntegrationsGitlabMemberRequest) -
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/api/projects/{project_id}/integrations/{id}/gitlab_members/")), ("posthog.project_id", .Str(req.project_id.clone()))]
     distilled.set_fact(mut facts, "posthog.id", .Int(req.id))
     let op = described(distilled.Operation { name: "PostHog.GetIntegrationsGitlabMember", method: "Integrations/GetIntegrationsGitlabMember", system: "posthog-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("id", distilled.to_value(req.id)), ("search", distilled.told(req.search))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { res, mode => distilled.json_body<IntegrationAssigneesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -612,6 +633,7 @@ pub fn get_integrations_gitlab_project(req: GetIntegrationsGitlabProjectRequest)
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/api/projects/{project_id}/integrations/{id}/gitlab_projects/")), ("posthog.project_id", .Str(req.project_id.clone()))]
     distilled.set_fact(mut facts, "posthog.id", .Int(req.id))
     let op = described(distilled.Operation { name: "PostHog.GetIntegrationsGitlabProject", method: "Integrations/GetIntegrationsGitlabProject", system: "posthog-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("id", distilled.to_value(req.id)), ("search", distilled.told(req.search))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { res, mode => distilled.json_body<GitLabProjectsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -637,6 +659,7 @@ pub fn get_integrations_google_accessible_account(req: GetIntegrationsGoogleAcce
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/api/projects/{project_id}/integrations/{id}/google_accessible_accounts/")), ("posthog.project_id", .Str(req.project_id.clone()))]
     distilled.set_fact(mut facts, "posthog.id", .Int(req.id))
     let op = described(distilled.Operation { name: "PostHog.GetIntegrationsGoogleAccessibleAccount", method: "Integrations/GetIntegrationsGoogleAccessibleAccount", system: "posthog-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_integrations_google_accessible_account_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -666,6 +689,7 @@ pub fn get_integrations_google_conversion_action(req: GetIntegrationsGoogleConve
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/api/projects/{project_id}/integrations/{id}/google_conversion_actions/")), ("posthog.project_id", .Str(req.project_id.clone()))]
     distilled.set_fact(mut facts, "posthog.id", .Int(req.id))
     let op = described(distilled.Operation { name: "PostHog.GetIntegrationsGoogleConversionAction", method: "Integrations/GetIntegrationsGoogleConversionAction", system: "posthog-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_integrations_google_conversion_action_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -693,6 +717,7 @@ pub fn get_integrations_jira_assignable_user(req: GetIntegrationsJiraAssignableU
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/api/projects/{project_id}/integrations/{id}/jira_assignable_users/")), ("posthog.project_id", .Str(req.project_id.clone()))]
     distilled.set_fact(mut facts, "posthog.id", .Int(req.id))
     let op = described(distilled.Operation { name: "PostHog.GetIntegrationsJiraAssignableUser", method: "Integrations/GetIntegrationsJiraAssignableUser", system: "posthog-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("id", distilled.to_value(req.id)), ("project_key", distilled.to_value(req.project_key)), ("search", distilled.told(req.search))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { res, mode => distilled.json_body<IntegrationAssigneesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -718,6 +743,7 @@ pub fn get_integrations_jira_project(req: GetIntegrationsJiraProjectRequest) -> 
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/api/projects/{project_id}/integrations/{id}/jira_projects/")), ("posthog.project_id", .Str(req.project_id.clone()))]
     distilled.set_fact(mut facts, "posthog.id", .Int(req.id))
     let op = described(distilled.Operation { name: "PostHog.GetIntegrationsJiraProject", method: "Integrations/GetIntegrationsJiraProject", system: "posthog-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_integrations_jira_project_match(f) }, { res, mode => distilled.json_body<JiraProjectsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -747,6 +773,7 @@ pub fn get_integrations_linear_team(req: GetIntegrationsLinearTeamRequest) -> Li
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/api/projects/{project_id}/integrations/{id}/linear_teams/")), ("posthog.project_id", .Str(req.project_id.clone()))]
     distilled.set_fact(mut facts, "posthog.id", .Int(req.id))
     let op = described(distilled.Operation { name: "PostHog.GetIntegrationsLinearTeam", method: "Integrations/GetIntegrationsLinearTeam", system: "posthog-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_integrations_linear_team_match(f) }, { res, mode => distilled.json_body<LinearTeamsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -774,6 +801,7 @@ pub fn get_integrations_linear_team_member(req: GetIntegrationsLinearTeamMemberR
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/api/projects/{project_id}/integrations/{id}/linear_team_members/")), ("posthog.project_id", .Str(req.project_id.clone()))]
     distilled.set_fact(mut facts, "posthog.id", .Int(req.id))
     let op = described(distilled.Operation { name: "PostHog.GetIntegrationsLinearTeamMember", method: "Integrations/GetIntegrationsLinearTeamMember", system: "posthog-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("id", distilled.to_value(req.id)), ("search", distilled.told(req.search)), ("team_id", distilled.to_value(req.team_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { res, mode => distilled.json_body<IntegrationAssigneesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -799,6 +827,7 @@ pub fn get_integrations_linkedin_ads_account(req: GetIntegrationsLinkedinAdsAcco
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/api/projects/{project_id}/integrations/{id}/linkedin_ads_accounts/")), ("posthog.project_id", .Str(req.project_id.clone()))]
     distilled.set_fact(mut facts, "posthog.id", .Int(req.id))
     let op = described(distilled.Operation { name: "PostHog.GetIntegrationsLinkedinAdsAccount", method: "Integrations/GetIntegrationsLinkedinAdsAccount", system: "posthog-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_integrations_linkedin_ads_account_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -828,6 +857,7 @@ pub fn get_integrations_linkedin_ads_conversion_rule(req: GetIntegrationsLinkedi
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/api/projects/{project_id}/integrations/{id}/linkedin_ads_conversion_rules/")), ("posthog.project_id", .Str(req.project_id.clone()))]
     distilled.set_fact(mut facts, "posthog.id", .Int(req.id))
     let op = described(distilled.Operation { name: "PostHog.GetIntegrationsLinkedinAdsConversionRule", method: "Integrations/GetIntegrationsLinkedinAdsConversionRule", system: "posthog-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_integrations_linkedin_ads_conversion_rule_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -857,6 +887,7 @@ pub fn get_integrations_twilio_phone_number(req: GetIntegrationsTwilioPhoneNumbe
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/api/projects/{project_id}/integrations/{id}/twilio_phone_numbers/")), ("posthog.project_id", .Str(req.project_id.clone()))]
     distilled.set_fact(mut facts, "posthog.id", .Int(req.id))
     let op = described(distilled.Operation { name: "PostHog.GetIntegrationsTwilioPhoneNumber", method: "Integrations/GetIntegrationsTwilioPhoneNumber", system: "posthog-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_integrations_twilio_phone_number_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -895,6 +926,7 @@ pub fn get_integrations_user(req: GetIntegrationsUserRequest) -> SlackUsersRespo
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/api/projects/{project_id}/integrations/{id}/users/")), ("posthog.project_id", .Str(req.project_id.clone()))]
     distilled.set_fact(mut facts, "posthog.id", .Int(req.id))
     let op = described(distilled.Operation { name: "PostHog.GetIntegrationsUser", method: "Integrations/GetIntegrationsUser", system: "posthog-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("id", distilled.to_value(req.id)), ("force_refresh", distilled.told(req.force_refresh)), ("limit", distilled.told(req.limit)), ("offset", distilled.told(req.offset)), ("search", distilled.told(req.search)), ("user_id", distilled.told(req.user_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { res, mode => distilled.json_body<SlackUsersResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -916,6 +948,7 @@ pub fn integrations_authorize_retrieve(req: IntegrationsAuthorizeRetrieveRequest
     target.push("/integrations/authorize/")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "PostHog.IntegrationsAuthorizeRetrieve", method: "Integrations/IntegrationsAuthorizeRetrieve", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/integrations/authorize/")), ("posthog.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => integrations_authorize_retrieve_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -945,6 +978,7 @@ pub fn integrations_destroy(req: IntegrationsDestroyRequest) -> ()
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/api/projects/{project_id}/integrations/{id}/")), ("posthog.project_id", .Str(req.project_id.clone()))]
     distilled.set_fact(mut facts, "posthog.id", .Int(req.id))
     let op = described(distilled.Operation { name: "PostHog.IntegrationsDestroy", method: "Integrations/IntegrationsDestroy", system: "posthog-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => integrations_destroy_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -983,6 +1017,7 @@ pub fn integrations_domain_connect_apply_url_create(req: IntegrationsDomainConne
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "PostHog.IntegrationsDomainConnectApplyUrlCreate", method: "Integrations/IntegrationsDomainConnectApplyUrlCreate", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/integrations/domain-connect/apply-url/")), ("posthog.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => integrations_domain_connect_apply_url_create_match(f) }, { res, mode => distilled.json_body<DomainConnectApplyUrlResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1013,6 +1048,7 @@ pub fn integrations_domain_connect_check_retrieve(req: IntegrationsDomainConnect
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "PostHog.IntegrationsDomainConnectCheckRetrieve", method: "Integrations/IntegrationsDomainConnectCheckRetrieve", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/integrations/domain-connect/check/")), ("posthog.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("domain", distilled.to_value(req.domain)), ("include_email_setup", distilled.told(req.include_email_setup))], [], [], []) }
     match move distilled.execute(op, to, call, { f => integrations_domain_connect_check_retrieve_match(f) }, { res, mode => distilled.json_body<EmailDomainConnectCheck>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1046,6 +1082,7 @@ pub fn integrations_email_verify_create(req: IntegrationsEmailVerifyCreateReques
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/api/projects/{project_id}/integrations/{id}/email/verify/")), ("posthog.project_id", .Str(req.project_id.clone()))]
     distilled.set_fact(mut facts, "posthog.id", .Int(req.id))
     let op = described(distilled.Operation { name: "PostHog.IntegrationsEmailVerifyCreate", method: "Integrations/IntegrationsEmailVerifyCreate", system: "posthog-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => integrations_email_verify_create_match(f) }, { res, mode => distilled.json_body<EmailDomainVerification>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1075,6 +1112,7 @@ pub fn integrations_github_oauth_authorize_create(req: IntegrationsGithubOauthAu
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "PostHog.IntegrationsGithubOauthAuthorizeCreate", method: "Integrations/IntegrationsGithubOauthAuthorizeCreate", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/integrations/github/oauth_authorize/")), ("posthog.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { res, mode => distilled.json_body<GitHubOAuthAuthorizeResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -1100,6 +1138,7 @@ pub fn integrations_github_repos_refresh_create(req: IntegrationsGithubReposRefr
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/api/projects/{project_id}/integrations/{id}/github_repos/refresh/")), ("posthog.project_id", .Str(req.project_id.clone()))]
     distilled.set_fact(mut facts, "posthog.id", .Int(req.id))
     let op = described(distilled.Operation { name: "PostHog.IntegrationsGithubReposRefreshCreate", method: "Integrations/IntegrationsGithubReposRefreshCreate", system: "posthog-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => integrations_github_repos_refresh_create_match(f) }, { res, mode => distilled.json_body<GitHubReposRefreshResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1135,6 +1174,7 @@ pub fn list_integrations(req: ListIntegrationsRequest) -> PaginatedIntegrationCo
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "PostHog.ListIntegrations", method: "Integrations/ListIntegrations", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/integrations/")), ("posthog.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("kind", distilled.told(req.kind)), ("limit", distilled.told(req.limit)), ("offset", distilled.told(req.offset))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_integrations_match(f) }, { res, mode => distilled.json_body<PaginatedIntegrationConfigList>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1173,6 +1213,7 @@ pub fn update_integrations_email_partial(req: UpdateIntegrationsEmailPartialRequ
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/api/projects/{project_id}/integrations/{id}/email/")), ("posthog.project_id", .Str(req.project_id.clone()))]
     distilled.set_fact(mut facts, "posthog.id", .Int(req.id))
     let op = described(distilled.Operation { name: "PostHog.UpdateIntegrationsEmailPartial", method: "Integrations/UpdateIntegrationsEmailPartial", system: "posthog-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_integrations_email_partial_match(f) }, { res, mode => distilled.json_body<IntegrationConfig>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

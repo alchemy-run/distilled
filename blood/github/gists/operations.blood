@@ -17,6 +17,7 @@ pub fn check_is_starred(req: CheckIsStarredRequest) -> ()
     target.push("/star")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "GitHub.CheckIsStarred", method: "Gists/CheckIsStarred", system: "github-api", attributes: [("url.template", .Str("/gists/{gist_id}/star")), ("github.gist_id", .Str(req.gist_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("gist_id", distilled.to_value(req.gist_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => github.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail github.api_error(found.id, failure)
@@ -41,6 +42,7 @@ pub fn create(req: CreateRequest) -> GistSimple
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "GitHub.Create", method: "Gists/Create", system: "github-api", attributes: [("url.template", .Str("/gists"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => github.api_match(f) }, { res, mode => distilled.json_body<GistSimple>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail github.api_error(found.id, failure)
@@ -67,6 +69,7 @@ pub fn create_comment(req: CreateCommentRequest) -> GistComment
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "GitHub.CreateComment", method: "Gists/CreateComment", system: "github-api", attributes: [("url.template", .Str("/gists/{gist_id}/comments")), ("github.gist_id", .Str(req.gist_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("gist_id", distilled.to_value(req.gist_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => github.api_match(f) }, { res, mode => distilled.json_body<GistComment>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail github.api_error(found.id, failure)
@@ -82,6 +85,7 @@ pub fn delete(req: DeleteRequest) -> ()
     distilled.push_label(mut target, "gist_id", req.gist_id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "GitHub.Delete", method: "Gists/Delete", system: "github-api", attributes: [("url.template", .Str("/gists/{gist_id}")), ("github.gist_id", .Str(req.gist_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("gist_id", distilled.to_value(req.gist_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => github.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail github.api_error(found.id, failure)
@@ -101,6 +105,7 @@ pub fn delete_comment(req: DeleteCommentRequest) -> ()
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/gists/{gist_id}/comments/{comment_id}")), ("github.gist_id", .Str(req.gist_id.clone()))]
     distilled.set_fact(mut facts, "github.comment_id", .Int(req.comment_id))
     let op = described(distilled.Operation { name: "GitHub.DeleteComment", method: "Gists/DeleteComment", system: "github-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("gist_id", distilled.to_value(req.gist_id)), ("comment_id", distilled.to_value(req.comment_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => github.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail github.api_error(found.id, failure)
@@ -117,6 +122,7 @@ pub fn fork_op(req: ForkRequest) -> BaseGist
     target.push("/forks")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "GitHub.Fork", method: "Gists/Fork", system: "github-api", attributes: [("url.template", .Str("/gists/{gist_id}/forks")), ("github.gist_id", .Str(req.gist_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("gist_id", distilled.to_value(req.gist_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => github.api_match(f) }, { res, mode => distilled.json_body<BaseGist>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail github.api_error(found.id, failure)
@@ -136,6 +142,7 @@ pub fn get(req: GetRequest) -> GistSimple
     distilled.push_label(mut target, "gist_id", req.gist_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "GitHub.Get", method: "Gists/Get", system: "github-api", attributes: [("url.template", .Str("/gists/{gist_id}")), ("github.gist_id", .Str(req.gist_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("gist_id", distilled.to_value(req.gist_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => github.api_match(f) }, { res, mode => distilled.json_body<GistSimple>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail github.api_error(found.id, failure)
@@ -159,6 +166,7 @@ pub fn get_comment(req: GetCommentRequest) -> GistComment
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/gists/{gist_id}/comments/{comment_id}")), ("github.gist_id", .Str(req.gist_id.clone()))]
     distilled.set_fact(mut facts, "github.comment_id", .Int(req.comment_id))
     let op = described(distilled.Operation { name: "GitHub.GetComment", method: "Gists/GetComment", system: "github-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("gist_id", distilled.to_value(req.gist_id)), ("comment_id", distilled.to_value(req.comment_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => github.api_match(f) }, { res, mode => distilled.json_body<GistComment>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail github.api_error(found.id, failure)
@@ -180,6 +188,7 @@ pub fn get_revision(req: GetRevisionRequest) -> GistSimple
     distilled.push_label(mut target, "sha", req.sha)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "GitHub.GetRevision", method: "Gists/GetRevision", system: "github-api", attributes: [("url.template", .Str("/gists/{gist_id}/{sha}")), ("github.gist_id", .Str(req.gist_id.clone())), ("github.sha", .Str(req.sha.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("gist_id", distilled.to_value(req.gist_id)), ("sha", distilled.to_value(req.sha))], [], [], []) }
     match move distilled.execute(op, to, call, { f => github.api_match(f) }, { res, mode => distilled.json_body<GistSimple>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail github.api_error(found.id, failure)
@@ -207,6 +216,7 @@ priv fn list_linked(req: ListRequest) -> (Vec<BaseGist>, Option<str>)
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "GitHub.List", method: "Gists/List", system: "github-api", attributes: [("url.template", .Str("/gists"))] })
+    if distilled.Telemetry.verbose() { op.tell([("since", distilled.told(req.since)), ("per_page", distilled.told(req.per_page)), ("page", distilled.told(req.page))], [], [], []) }
     match move distilled.execute(op, to, call, { f => github.api_match(f) }, { res, mode => list_link(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail github.api_error(found.id, failure)
@@ -275,6 +285,7 @@ priv fn list_comments_linked(req: ListCommentsRequest) -> (Vec<GistComment>, Opt
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "GitHub.ListComments", method: "Gists/ListComments", system: "github-api", attributes: [("url.template", .Str("/gists/{gist_id}/comments")), ("github.gist_id", .Str(req.gist_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("gist_id", distilled.to_value(req.gist_id)), ("per_page", distilled.told(req.per_page)), ("page", distilled.told(req.page))], [], [], []) }
     match move distilled.execute(op, to, call, { f => github.api_match(f) }, { res, mode => list_comments_link(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail github.api_error(found.id, failure)
@@ -346,6 +357,7 @@ priv fn list_commits_linked(req: ListCommitsRequest) -> (Vec<GistCommit>, Option
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "GitHub.ListCommits", method: "Gists/ListCommits", system: "github-api", attributes: [("url.template", .Str("/gists/{gist_id}/commits")), ("github.gist_id", .Str(req.gist_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("gist_id", distilled.to_value(req.gist_id)), ("per_page", distilled.told(req.per_page)), ("page", distilled.told(req.page))], [], [], []) }
     match move distilled.execute(op, to, call, { f => github.api_match(f) }, { res, mode => list_commits_link(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail github.api_error(found.id, failure)
@@ -413,6 +425,7 @@ priv fn list_forks_linked(req: ListForksRequest) -> (Vec<GistSimple>, Option<str
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "GitHub.ListForks", method: "Gists/ListForks", system: "github-api", attributes: [("url.template", .Str("/gists/{gist_id}/forks")), ("github.gist_id", .Str(req.gist_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("gist_id", distilled.to_value(req.gist_id)), ("per_page", distilled.told(req.per_page)), ("page", distilled.told(req.page))], [], [], []) }
     match move distilled.execute(op, to, call, { f => github.api_match(f) }, { res, mode => list_forks_link(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail github.api_error(found.id, failure)
@@ -483,6 +496,7 @@ priv fn list_for_user_linked(req: ListForUserRequest) -> (Vec<BaseGist>, Option<
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "GitHub.ListForUser", method: "Gists/ListForUser", system: "github-api", attributes: [("url.template", .Str("/users/{username}/gists")), ("github.username", .Str(req.username.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("username", distilled.to_value(req.username)), ("since", distilled.told(req.since)), ("per_page", distilled.told(req.per_page)), ("page", distilled.told(req.page))], [], [], []) }
     match move distilled.execute(op, to, call, { f => github.api_match(f) }, { res, mode => list_for_user_link(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail github.api_error(found.id, failure)
@@ -551,6 +565,7 @@ priv fn list_public_linked(req: ListPublicRequest) -> (Vec<BaseGist>, Option<str
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "GitHub.ListPublic", method: "Gists/ListPublic", system: "github-api", attributes: [("url.template", .Str("/gists/public"))] })
+    if distilled.Telemetry.verbose() { op.tell([("since", distilled.told(req.since)), ("per_page", distilled.told(req.per_page)), ("page", distilled.told(req.page))], [], [], []) }
     match move distilled.execute(op, to, call, { f => github.api_match(f) }, { res, mode => list_public_link(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail github.api_error(found.id, failure)
@@ -622,6 +637,7 @@ priv fn list_starred_linked(req: ListStarredRequest) -> (Vec<BaseGist>, Option<s
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "GitHub.ListStarred", method: "Gists/ListStarred", system: "github-api", attributes: [("url.template", .Str("/gists/starred"))] })
+    if distilled.Telemetry.verbose() { op.tell([("since", distilled.told(req.since)), ("per_page", distilled.told(req.per_page)), ("page", distilled.told(req.page))], [], [], []) }
     match move distilled.execute(op, to, call, { f => github.api_match(f) }, { res, mode => list_starred_link(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail github.api_error(found.id, failure)
@@ -681,6 +697,7 @@ pub fn star(req: StarRequest) -> ()
     target.push("/star")
     let call = distilled.Call { method: http.Method.Put, target }
     let op = described(distilled.Operation { name: "GitHub.Star", method: "Gists/Star", system: "github-api", attributes: [("url.template", .Str("/gists/{gist_id}/star")), ("github.gist_id", .Str(req.gist_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("gist_id", distilled.to_value(req.gist_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => github.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail github.api_error(found.id, failure)
@@ -697,6 +714,7 @@ pub fn unstar(req: UnstarRequest) -> ()
     target.push("/star")
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "GitHub.Unstar", method: "Gists/Unstar", system: "github-api", attributes: [("url.template", .Str("/gists/{gist_id}/star")), ("github.gist_id", .Str(req.gist_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("gist_id", distilled.to_value(req.gist_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => github.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail github.api_error(found.id, failure)
@@ -725,6 +743,7 @@ pub fn update(req: UpdateRequest) -> GistSimple
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "GitHub.Update", method: "Gists/Update", system: "github-api", attributes: [("url.template", .Str("/gists/{gist_id}")), ("github.gist_id", .Str(req.gist_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("gist_id", distilled.to_value(req.gist_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => github.api_match(f) }, { res, mode => distilled.json_body<GistSimple>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail github.api_error(found.id, failure)
@@ -754,6 +773,7 @@ pub fn update_comment(req: UpdateCommentRequest) -> GistComment
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/gists/{gist_id}/comments/{comment_id}")), ("github.gist_id", .Str(req.gist_id.clone()))]
     distilled.set_fact(mut facts, "github.comment_id", .Int(req.comment_id))
     let op = described(distilled.Operation { name: "GitHub.UpdateComment", method: "Gists/UpdateComment", system: "github-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("gist_id", distilled.to_value(req.gist_id)), ("comment_id", distilled.to_value(req.comment_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => github.api_match(f) }, { res, mode => distilled.json_body<GistComment>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail github.api_error(found.id, failure)

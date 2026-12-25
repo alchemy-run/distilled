@@ -34,6 +34,7 @@ pub fn create_group_application(req: CreateGroupApplicationRequest) -> APIEntiti
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Gitlab.CreateGroupApplication", method: "GitLabGroupApplications/CreateGroupApplication", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/groups/{id}/applications")), ("gitlab.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], ["secret"], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => distilled.json_body<APIEntitiesApplicationWithSecret>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -53,6 +54,7 @@ pub fn delete_group_application(req: DeleteGroupApplicationRequest) -> ()
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/api/v4/groups/{id}/applications/{application_id}")), ("gitlab.id", .Str(req.id.clone()))]
     distilled.set_fact(mut facts, "gitlab.application_id", .Int(req.application_id))
     let op = described(distilled.Operation { name: "Gitlab.DeleteGroupApplication", method: "GitLabGroupApplications/DeleteGroupApplication", system: "gitlab-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("application_id", distilled.to_value(req.application_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -73,6 +75,7 @@ pub fn get_group_application(req: GetGroupApplicationRequest) -> APIEntitiesAppl
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/api/v4/groups/{id}/applications/{application_id}")), ("gitlab.id", .Str(req.id.clone()))]
     distilled.set_fact(mut facts, "gitlab.application_id", .Int(req.application_id))
     let op = described(distilled.Operation { name: "Gitlab.GetGroupApplication", method: "GitLabGroupApplications/GetGroupApplication", system: "gitlab-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("application_id", distilled.to_value(req.application_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => distilled.json_body<APIEntitiesApplication>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -99,6 +102,7 @@ priv fn get_group_applications_linked(req: GetGroupApplicationsRequest) -> (Vec<
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Gitlab.GetGroupApplications", method: "GitLabGroupApplications/GetGroupApplications", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/groups/{id}/applications")), ("gitlab.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("page", distilled.told(req.page)), ("per_page", distilled.told(req.per_page))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => get_group_applications_link(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -174,6 +178,7 @@ pub fn put_group_application(req: PutGroupApplicationRequest) -> APIEntitiesAppl
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/api/v4/groups/{id}/applications/{application_id}")), ("gitlab.id", .Str(req.id.clone()))]
     distilled.set_fact(mut facts, "gitlab.application_id", .Int(req.application_id))
     let op = described(distilled.Operation { name: "Gitlab.PutGroupApplication", method: "GitLabGroupApplications/PutGroupApplication", system: "gitlab-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("application_id", distilled.to_value(req.application_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => distilled.json_body<APIEntitiesApplication>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)

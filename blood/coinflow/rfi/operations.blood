@@ -34,6 +34,7 @@ pub fn list_rfis(req: ListRfisRequest) -> PublicRfiListResponse
     }
     let call = distilled.Call { method: http.Method.Get, target, headers }
     let op = described(distilled.Operation { name: "Coinflow.ListRfis", method: "Rfi/ListRfis", system: "coinflow-api", attributes: [("url.template", .Str("/rfi"))] })
+    if distilled.Telemetry.verbose() { op.tell([("status", distilled.told(req.status)), ("actionRequired", distilled.told(req.action_required)), ("page", distilled.told(req.page)), ("limit", distilled.told(req.limit)), ("x-coinflow-submerchant-id", distilled.told(req.x_coinflow_submerchant_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => coinflow.api_match(f) }, { res, mode => distilled.json_body<PublicRfiListResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail coinflow.api_error(found.id, failure)

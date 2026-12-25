@@ -27,6 +27,7 @@ pub fn create_project_packages_helm_chart(req: CreateProjectPackagesHelmChartReq
     headers.push(("Content-Type", content_type))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "Gitlab.CreateProjectPackagesHelmChart", method: "GitLabPackagesHelm/CreateProjectPackagesHelmChart", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/projects/{id}/packages/helm/api/{channel}/charts")), ("gitlab.id", .Str(req.id.clone())), ("gitlab.channel", .Str(req.channel.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("channel", distilled.to_value(req.channel))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -45,6 +46,7 @@ pub fn create_project_packages_helm_charts_authorize(req: CreateProjectPackagesH
     target.push("/charts/authorize")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Gitlab.CreateProjectPackagesHelmChartsAuthorize", method: "GitLabPackagesHelm/CreateProjectPackagesHelmChartsAuthorize", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/projects/{id}/packages/helm/api/{channel}/charts/authorize")), ("gitlab.id", .Str(req.id.clone())), ("gitlab.channel", .Str(req.channel.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("channel", distilled.to_value(req.channel))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -66,6 +68,7 @@ pub fn get_api_v4_projects_id_packages_helm_channel_charts_file_name_tgz(req: Ge
     target.push(".tgz")
     let call = distilled.Call { method: http.Method.Get, target, accept: "*/*" }
     let op = described(distilled.Operation { name: "Gitlab.GetApiV4ProjectsIdPackagesHelmChannelChartsFileNameTgz", method: "GitLabPackagesHelm/GetApiV4ProjectsIdPackagesHelmChannelChartsFileNameTgz", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/projects/{id}/packages/helm/{channel}/charts/{file_name}.tgz")), ("gitlab.id", .Str(req.id.clone())), ("gitlab.channel", .Str(req.channel.clone())), ("gitlab.file_name", .Str(req.file_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("channel", distilled.to_value(req.channel)), ("file_name", distilled.to_value(req.file_name))], [], [], [("Content-Type", "content-type")]) }
     match move distilled.download(op, to, call, { f => gitlab.api_match(f) }, { chunk => f(chunk)? })? {
         .Done(headers) => headers
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -84,6 +87,7 @@ pub fn get_project_packages_helm_index_yaml(req: GetProjectPackagesHelmIndexYaml
     target.push("/index.yaml")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Gitlab.GetProjectPackagesHelmIndexYaml", method: "GitLabPackagesHelm/GetProjectPackagesHelmIndexYaml", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/projects/{id}/packages/helm/{channel}/index.yaml")), ("gitlab.id", .Str(req.id.clone())), ("gitlab.channel", .Str(req.channel.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("channel", distilled.to_value(req.channel))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)

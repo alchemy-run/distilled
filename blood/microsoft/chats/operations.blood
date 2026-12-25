@@ -25,6 +25,7 @@ pub fn add(req: AddRequest) -> AddResponse
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "")? }
     let op = described(distilled.Operation { name: "MicrosoftGraph.Add", method: "Chats/Add", system: "microsoft-graph-api", attributes: [("url.template", .Str("/chats/{chatId}/members/add")), ("microsoft_graph.chat_id", .Str(req.chat_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("chatId", distilled.to_value(req.chat_id)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { res, mode => distilled.json_body<AddResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -85,6 +86,7 @@ pub fn chat_message_unset_reaction(req: ChatMessageUnsetReactionRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "MicrosoftGraph.ChatMessageUnsetReaction", method: "Chats/ChatMessageUnsetReaction", system: "microsoft-graph-api", attributes: [("url.template", .Str("/chats/{chatId}/messages/{chatMessageId}/replies/{chatMessageId1}/unsetReaction")), ("microsoft_graph.chat_id", .Str(req.chat_id.clone())), ("microsoft_graph.chat_message_id", .Str(req.chat_message_id.clone())), ("microsoft_graph.chat_message_id1", .Str(req.chat_message_id1.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("chatId", distilled.to_value(req.chat_id)), ("chatMessageId", distilled.to_value(req.chat_message_id)), ("chatMessageId1", distilled.to_value(req.chat_message_id1))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -107,6 +109,7 @@ pub fn complete_migration(req: CompleteMigrationRequest) -> ()
     target.push("/completeMigration")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "MicrosoftGraph.CompleteMigration", method: "Chats/CompleteMigration", system: "microsoft-graph-api", attributes: [("url.template", .Str("/chats/{chatId}/completeMigration")), ("microsoft_graph.chat_id", .Str(req.chat_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("chatId", distilled.to_value(req.chat_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -139,6 +142,7 @@ pub fn create_chat(req: CreateChatRequest) -> CreateChatResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "MicrosoftGraph.CreateChat", method: "Chats/CreateChat", system: "microsoft-graph-api", attributes: [("url.template", .Str("/chats"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { res, mode => distilled.json_body<CreateChatResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -166,6 +170,7 @@ pub fn create_hosted_contents(req: CreateHostedContentsRequest) -> CreateHostedC
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "MicrosoftGraph.CreateHostedContents", method: "Chats/CreateHostedContents", system: "microsoft-graph-api", attributes: [("url.template", .Str("/chats/{chatId}/messages/{chatMessageId}/hostedContents")), ("microsoft_graph.chat_id", .Str(req.chat_id.clone())), ("microsoft_graph.chat_message_id", .Str(req.chat_message_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("chatId", distilled.to_value(req.chat_id)), ("chatMessageId", distilled.to_value(req.chat_message_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { res, mode => distilled.json_body<CreateHostedContentsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -190,6 +195,7 @@ pub fn create_installed_apps(req: CreateInstalledAppsRequest) -> CreateInstalled
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "MicrosoftGraph.CreateInstalledApps", method: "Chats/CreateInstalledApps", system: "microsoft-graph-api", attributes: [("url.template", .Str("/chats/{chatId}/installedApps")), ("microsoft_graph.chat_id", .Str(req.chat_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("chatId", distilled.to_value(req.chat_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { res, mode => distilled.json_body<CreateInstalledAppsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -216,6 +222,7 @@ pub fn create_members(req: CreateMembersRequest) -> CreateMembersResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "MicrosoftGraph.CreateMembers", method: "Chats/CreateMembers", system: "microsoft-graph-api", attributes: [("url.template", .Str("/chats/{chatId}/members")), ("microsoft_graph.chat_id", .Str(req.chat_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("chatId", distilled.to_value(req.chat_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { res, mode => distilled.json_body<CreateMembersResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -263,6 +270,7 @@ pub fn create_messages(req: CreateMessagesRequest) -> CreateMessagesResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "MicrosoftGraph.CreateMessages", method: "Chats/CreateMessages", system: "microsoft-graph-api", attributes: [("url.template", .Str("/chats/{chat_id}/messages")), ("microsoft_graph.chat_id", .Str(req.chat_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("chat_id", distilled.to_value(req.chat_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { res, mode => distilled.json_body<CreateMessagesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -292,6 +300,7 @@ pub fn create_permission_grants(req: CreatePermissionGrantsRequest) -> CreatePer
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "MicrosoftGraph.CreatePermissionGrants", method: "Chats/CreatePermissionGrants", system: "microsoft-graph-api", attributes: [("url.template", .Str("/chats/{chatId}/permissionGrants")), ("microsoft_graph.chat_id", .Str(req.chat_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("chatId", distilled.to_value(req.chat_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { res, mode => distilled.json_body<CreatePermissionGrantsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -317,6 +326,7 @@ pub fn create_pinned_messages(req: CreatePinnedMessagesRequest) -> CreatePinnedM
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "MicrosoftGraph.CreatePinnedMessages", method: "Chats/CreatePinnedMessages", system: "microsoft-graph-api", attributes: [("url.template", .Str("/chats/{chatId}/pinnedMessages")), ("microsoft_graph.chat_id", .Str(req.chat_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("chatId", distilled.to_value(req.chat_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { res, mode => distilled.json_body<CreatePinnedMessagesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -364,6 +374,7 @@ pub fn create_replies(req: CreateRepliesRequest) -> CreateRepliesResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "MicrosoftGraph.CreateReplies", method: "Chats/CreateReplies", system: "microsoft-graph-api", attributes: [("url.template", .Str("/chats/{chat_id}/messages/{chatMessageId}/replies")), ("microsoft_graph.chat_id", .Str(req.chat_id.clone())), ("microsoft_graph.chat_message_id", .Str(req.chat_message_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("chat_id", distilled.to_value(req.chat_id)), ("chatMessageId", distilled.to_value(req.chat_message_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { res, mode => distilled.json_body<CreateRepliesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -393,6 +404,7 @@ pub fn create_replies_hosted_contents(req: CreateRepliesHostedContentsRequest) -
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "MicrosoftGraph.CreateRepliesHostedContents", method: "Chats/CreateRepliesHostedContents", system: "microsoft-graph-api", attributes: [("url.template", .Str("/chats/{chatId}/messages/{chatMessageId}/replies/{chatMessageId1}/hostedContents")), ("microsoft_graph.chat_id", .Str(req.chat_id.clone())), ("microsoft_graph.chat_message_id", .Str(req.chat_message_id.clone())), ("microsoft_graph.chat_message_id1", .Str(req.chat_message_id1.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("chatId", distilled.to_value(req.chat_id)), ("chatMessageId", distilled.to_value(req.chat_message_id)), ("chatMessageId1", distilled.to_value(req.chat_message_id1))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { res, mode => distilled.json_body<CreateRepliesHostedContentsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -420,6 +432,7 @@ pub fn create_tabs(req: CreateTabsRequest) -> CreateTabsResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "MicrosoftGraph.CreateTabs", method: "Chats/CreateTabs", system: "microsoft-graph-api", attributes: [("url.template", .Str("/chats/{chatId}/tabs")), ("microsoft_graph.chat_id", .Str(req.chat_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("chatId", distilled.to_value(req.chat_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { res, mode => distilled.json_body<CreateTabsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -466,6 +479,7 @@ pub fn create_targeted_messages(req: CreateTargetedMessagesRequest) -> CreateTar
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "MicrosoftGraph.CreateTargetedMessages", method: "Chats/CreateTargetedMessages", system: "microsoft-graph-api", attributes: [("url.template", .Str("/chats/{chat_id}/targetedMessages")), ("microsoft_graph.chat_id", .Str(req.chat_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("chat_id", distilled.to_value(req.chat_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { res, mode => distilled.json_body<CreateTargetedMessagesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -493,6 +507,7 @@ pub fn create_targeted_messages_hosted_contents(req: CreateTargetedMessagesHoste
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "MicrosoftGraph.CreateTargetedMessagesHostedContents", method: "Chats/CreateTargetedMessagesHostedContents", system: "microsoft-graph-api", attributes: [("url.template", .Str("/chats/{chatId}/targetedMessages/{targetedChatMessageId}/hostedContents")), ("microsoft_graph.chat_id", .Str(req.chat_id.clone())), ("microsoft_graph.targeted_chat_message_id", .Str(req.targeted_chat_message_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("chatId", distilled.to_value(req.chat_id)), ("targetedChatMessageId", distilled.to_value(req.targeted_chat_message_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { res, mode => distilled.json_body<CreateTargetedMessagesHostedContentsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -540,6 +555,7 @@ pub fn create_targeted_messages_replies(req: CreateTargetedMessagesRepliesReques
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "MicrosoftGraph.CreateTargetedMessagesReplies", method: "Chats/CreateTargetedMessagesReplies", system: "microsoft-graph-api", attributes: [("url.template", .Str("/chats/{chat_id}/targetedMessages/{targetedChatMessageId}/replies")), ("microsoft_graph.chat_id", .Str(req.chat_id.clone())), ("microsoft_graph.targeted_chat_message_id", .Str(req.targeted_chat_message_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("chat_id", distilled.to_value(req.chat_id)), ("targetedChatMessageId", distilled.to_value(req.targeted_chat_message_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { res, mode => distilled.json_body<CreateTargetedMessagesRepliesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -569,6 +585,7 @@ pub fn create_targeted_messages_replies_hosted_contents(req: CreateTargetedMessa
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "MicrosoftGraph.CreateTargetedMessagesRepliesHostedContents", method: "Chats/CreateTargetedMessagesRepliesHostedContents", system: "microsoft-graph-api", attributes: [("url.template", .Str("/chats/{chatId}/targetedMessages/{targetedChatMessageId}/replies/{chatMessageId}/hostedContents")), ("microsoft_graph.chat_id", .Str(req.chat_id.clone())), ("microsoft_graph.targeted_chat_message_id", .Str(req.targeted_chat_message_id.clone())), ("microsoft_graph.chat_message_id", .Str(req.chat_message_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("chatId", distilled.to_value(req.chat_id)), ("targetedChatMessageId", distilled.to_value(req.targeted_chat_message_id)), ("chatMessageId", distilled.to_value(req.chat_message_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { res, mode => distilled.json_body<CreateTargetedMessagesRepliesHostedContentsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -589,6 +606,7 @@ pub fn delete_chat(req: DeleteChatRequest) -> ()
     }
     let call = distilled.Call { method: http.Method.Delete, target, headers }
     let op = described(distilled.Operation { name: "MicrosoftGraph.DeleteChat", method: "Chats/DeleteChat", system: "microsoft-graph-api", attributes: [("url.template", .Str("/chats/{chatId}")), ("microsoft_graph.chat_id", .Str(req.chat_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("chatId", distilled.to_value(req.chat_id)), ("If-Match", distilled.told(req.if_match))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -610,6 +628,7 @@ pub fn delete_chat_message_soft(req: DeleteChatMessageSoftRequest) -> ()
     target.push("/softDelete")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "MicrosoftGraph.DeleteChatMessageSoft", method: "Chats/DeleteChatMessageSoft", system: "microsoft-graph-api", attributes: [("url.template", .Str("/chats/{chatId}/messages/{chatMessageId}/replies/{chatMessageId1}/softDelete")), ("microsoft_graph.chat_id", .Str(req.chat_id.clone())), ("microsoft_graph.chat_message_id", .Str(req.chat_message_id.clone())), ("microsoft_graph.chat_message_id1", .Str(req.chat_message_id1.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("chatId", distilled.to_value(req.chat_id)), ("chatMessageId", distilled.to_value(req.chat_message_id)), ("chatMessageId1", distilled.to_value(req.chat_message_id1))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -631,6 +650,7 @@ pub fn delete_chat_message_undo_soft(req: DeleteChatMessageUndoSoftRequest) -> (
     target.push("/undoSoftDelete")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "MicrosoftGraph.DeleteChatMessageUndoSoft", method: "Chats/DeleteChatMessageUndoSoft", system: "microsoft-graph-api", attributes: [("url.template", .Str("/chats/{chatId}/messages/{chatMessageId}/replies/{chatMessageId1}/undoSoftDelete")), ("microsoft_graph.chat_id", .Str(req.chat_id.clone())), ("microsoft_graph.chat_message_id", .Str(req.chat_message_id.clone())), ("microsoft_graph.chat_message_id1", .Str(req.chat_message_id1.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("chatId", distilled.to_value(req.chat_id)), ("chatMessageId", distilled.to_value(req.chat_message_id)), ("chatMessageId1", distilled.to_value(req.chat_message_id1))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -654,6 +674,7 @@ pub fn delete_hosted_contents(req: DeleteHostedContentsRequest) -> ()
     }
     let call = distilled.Call { method: http.Method.Delete, target, headers }
     let op = described(distilled.Operation { name: "MicrosoftGraph.DeleteHostedContents", method: "Chats/DeleteHostedContents", system: "microsoft-graph-api", attributes: [("url.template", .Str("/chats/{chatId}/messages/{chatMessageId}/hostedContents/{chatMessageHostedContentId}")), ("microsoft_graph.chat_id", .Str(req.chat_id.clone())), ("microsoft_graph.chat_message_id", .Str(req.chat_message_id.clone())), ("microsoft_graph.chat_message_hosted_content_id", .Str(req.chat_message_hosted_content_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("chatId", distilled.to_value(req.chat_id)), ("chatMessageId", distilled.to_value(req.chat_message_id)), ("chatMessageHostedContentId", distilled.to_value(req.chat_message_hosted_content_id)), ("If-Match", distilled.told(req.if_match))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -679,6 +700,7 @@ pub fn delete_hosted_contents_content(req: DeleteHostedContentsContentRequest) -
     }
     let call = distilled.Call { method: http.Method.Delete, target, headers }
     let op = described(distilled.Operation { name: "MicrosoftGraph.DeleteHostedContentsContent", method: "Chats/DeleteHostedContentsContent", system: "microsoft-graph-api", attributes: [("url.template", .Str("/chats/{chatId}/messages/{chatMessageId}/hostedContents/{chatMessageHostedContentId}/$$value")), ("microsoft_graph.chat_id", .Str(req.chat_id.clone())), ("microsoft_graph.chat_message_id", .Str(req.chat_message_id.clone())), ("microsoft_graph.chat_message_hosted_content_id", .Str(req.chat_message_hosted_content_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("chatId", distilled.to_value(req.chat_id)), ("chatMessageId", distilled.to_value(req.chat_message_id)), ("chatMessageHostedContentId", distilled.to_value(req.chat_message_hosted_content_id)), ("If-Match", distilled.told(req.if_match))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -700,6 +722,7 @@ pub fn delete_installed_apps(req: DeleteInstalledAppsRequest) -> ()
     }
     let call = distilled.Call { method: http.Method.Delete, target, headers }
     let op = described(distilled.Operation { name: "MicrosoftGraph.DeleteInstalledApps", method: "Chats/DeleteInstalledApps", system: "microsoft-graph-api", attributes: [("url.template", .Str("/chats/{chatId}/installedApps/{teamsAppInstallationId}")), ("microsoft_graph.chat_id", .Str(req.chat_id.clone())), ("microsoft_graph.teams_app_installation_id", .Str(req.teams_app_installation_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("chatId", distilled.to_value(req.chat_id)), ("teamsAppInstallationId", distilled.to_value(req.teams_app_installation_id)), ("If-Match", distilled.told(req.if_match))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -720,6 +743,7 @@ pub fn delete_last_message_preview(req: DeleteLastMessagePreviewRequest) -> ()
     }
     let call = distilled.Call { method: http.Method.Delete, target, headers }
     let op = described(distilled.Operation { name: "MicrosoftGraph.DeleteLastMessagePreview", method: "Chats/DeleteLastMessagePreview", system: "microsoft-graph-api", attributes: [("url.template", .Str("/chats/{chatId}/lastMessagePreview")), ("microsoft_graph.chat_id", .Str(req.chat_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("chatId", distilled.to_value(req.chat_id)), ("If-Match", distilled.told(req.if_match))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -741,6 +765,7 @@ pub fn delete_members(req: DeleteMembersRequest) -> ()
     }
     let call = distilled.Call { method: http.Method.Delete, target, headers }
     let op = described(distilled.Operation { name: "MicrosoftGraph.DeleteMembers", method: "Chats/DeleteMembers", system: "microsoft-graph-api", attributes: [("url.template", .Str("/chats/{chatId}/members/{conversationMemberId}")), ("microsoft_graph.chat_id", .Str(req.chat_id.clone())), ("microsoft_graph.conversation_member_id", .Str(req.conversation_member_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("chatId", distilled.to_value(req.chat_id)), ("conversationMemberId", distilled.to_value(req.conversation_member_id)), ("If-Match", distilled.told(req.if_match))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -762,6 +787,7 @@ pub fn delete_messages(req: DeleteMessagesRequest) -> ()
     }
     let call = distilled.Call { method: http.Method.Delete, target, headers }
     let op = described(distilled.Operation { name: "MicrosoftGraph.DeleteMessages", method: "Chats/DeleteMessages", system: "microsoft-graph-api", attributes: [("url.template", .Str("/chats/{chatId}/messages/{chatMessageId}")), ("microsoft_graph.chat_id", .Str(req.chat_id.clone())), ("microsoft_graph.chat_message_id", .Str(req.chat_message_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("chatId", distilled.to_value(req.chat_id)), ("chatMessageId", distilled.to_value(req.chat_message_id)), ("If-Match", distilled.told(req.if_match))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -783,6 +809,7 @@ pub fn delete_permission_grants(req: DeletePermissionGrantsRequest) -> ()
     }
     let call = distilled.Call { method: http.Method.Delete, target, headers }
     let op = described(distilled.Operation { name: "MicrosoftGraph.DeletePermissionGrants", method: "Chats/DeletePermissionGrants", system: "microsoft-graph-api", attributes: [("url.template", .Str("/chats/{chatId}/permissionGrants/{resourceSpecificPermissionGrantId}")), ("microsoft_graph.chat_id", .Str(req.chat_id.clone())), ("microsoft_graph.resource_specific_permission_grant_id", .Str(req.resource_specific_permission_grant_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("chatId", distilled.to_value(req.chat_id)), ("resourceSpecificPermissionGrantId", distilled.to_value(req.resource_specific_permission_grant_id)), ("If-Match", distilled.told(req.if_match))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -804,6 +831,7 @@ pub fn delete_pinned_messages(req: DeletePinnedMessagesRequest) -> ()
     }
     let call = distilled.Call { method: http.Method.Delete, target, headers }
     let op = described(distilled.Operation { name: "MicrosoftGraph.DeletePinnedMessages", method: "Chats/DeletePinnedMessages", system: "microsoft-graph-api", attributes: [("url.template", .Str("/chats/{chatId}/pinnedMessages/{pinnedChatMessageInfoId}")), ("microsoft_graph.chat_id", .Str(req.chat_id.clone())), ("microsoft_graph.pinned_chat_message_info_id", .Str(req.pinned_chat_message_info_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("chatId", distilled.to_value(req.chat_id)), ("pinnedChatMessageInfoId", distilled.to_value(req.pinned_chat_message_info_id)), ("If-Match", distilled.told(req.if_match))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -827,6 +855,7 @@ pub fn delete_replies(req: DeleteRepliesRequest) -> ()
     }
     let call = distilled.Call { method: http.Method.Delete, target, headers }
     let op = described(distilled.Operation { name: "MicrosoftGraph.DeleteReplies", method: "Chats/DeleteReplies", system: "microsoft-graph-api", attributes: [("url.template", .Str("/chats/{chatId}/messages/{chatMessageId}/replies/{chatMessageId1}")), ("microsoft_graph.chat_id", .Str(req.chat_id.clone())), ("microsoft_graph.chat_message_id", .Str(req.chat_message_id.clone())), ("microsoft_graph.chat_message_id1", .Str(req.chat_message_id1.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("chatId", distilled.to_value(req.chat_id)), ("chatMessageId", distilled.to_value(req.chat_message_id)), ("chatMessageId1", distilled.to_value(req.chat_message_id1)), ("If-Match", distilled.told(req.if_match))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -848,6 +877,7 @@ pub fn delete_replies_chat_message_soft(req: DeleteRepliesChatMessageSoftRequest
     target.push("/softDelete")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "MicrosoftGraph.DeleteRepliesChatMessageSoft", method: "Chats/DeleteRepliesChatMessageSoft", system: "microsoft-graph-api", attributes: [("url.template", .Str("/chats/{chatId}/targetedMessages/{targetedChatMessageId}/replies/{chatMessageId}/softDelete")), ("microsoft_graph.chat_id", .Str(req.chat_id.clone())), ("microsoft_graph.targeted_chat_message_id", .Str(req.targeted_chat_message_id.clone())), ("microsoft_graph.chat_message_id", .Str(req.chat_message_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("chatId", distilled.to_value(req.chat_id)), ("targetedChatMessageId", distilled.to_value(req.targeted_chat_message_id)), ("chatMessageId", distilled.to_value(req.chat_message_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -869,6 +899,7 @@ pub fn delete_replies_chat_message_undo_soft(req: DeleteRepliesChatMessageUndoSo
     target.push("/undoSoftDelete")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "MicrosoftGraph.DeleteRepliesChatMessageUndoSoft", method: "Chats/DeleteRepliesChatMessageUndoSoft", system: "microsoft-graph-api", attributes: [("url.template", .Str("/chats/{chatId}/targetedMessages/{targetedChatMessageId}/replies/{chatMessageId}/undoSoftDelete")), ("microsoft_graph.chat_id", .Str(req.chat_id.clone())), ("microsoft_graph.targeted_chat_message_id", .Str(req.targeted_chat_message_id.clone())), ("microsoft_graph.chat_message_id", .Str(req.chat_message_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("chatId", distilled.to_value(req.chat_id)), ("targetedChatMessageId", distilled.to_value(req.targeted_chat_message_id)), ("chatMessageId", distilled.to_value(req.chat_message_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -894,6 +925,7 @@ pub fn delete_replies_hosted_contents(req: DeleteRepliesHostedContentsRequest) -
     }
     let call = distilled.Call { method: http.Method.Delete, target, headers }
     let op = described(distilled.Operation { name: "MicrosoftGraph.DeleteRepliesHostedContents", method: "Chats/DeleteRepliesHostedContents", system: "microsoft-graph-api", attributes: [("url.template", .Str("/chats/{chatId}/messages/{chatMessageId}/replies/{chatMessageId1}/hostedContents/{chatMessageHostedContentId}")), ("microsoft_graph.chat_id", .Str(req.chat_id.clone())), ("microsoft_graph.chat_message_id", .Str(req.chat_message_id.clone())), ("microsoft_graph.chat_message_id1", .Str(req.chat_message_id1.clone())), ("microsoft_graph.chat_message_hosted_content_id", .Str(req.chat_message_hosted_content_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("chatId", distilled.to_value(req.chat_id)), ("chatMessageId", distilled.to_value(req.chat_message_id)), ("chatMessageId1", distilled.to_value(req.chat_message_id1)), ("chatMessageHostedContentId", distilled.to_value(req.chat_message_hosted_content_id)), ("If-Match", distilled.told(req.if_match))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -921,6 +953,7 @@ pub fn delete_replies_hosted_contents_content(req: DeleteRepliesHostedContentsCo
     }
     let call = distilled.Call { method: http.Method.Delete, target, headers }
     let op = described(distilled.Operation { name: "MicrosoftGraph.DeleteRepliesHostedContentsContent", method: "Chats/DeleteRepliesHostedContentsContent", system: "microsoft-graph-api", attributes: [("url.template", .Str("/chats/{chatId}/messages/{chatMessageId}/replies/{chatMessageId1}/hostedContents/{chatMessageHostedContentId}/$$value")), ("microsoft_graph.chat_id", .Str(req.chat_id.clone())), ("microsoft_graph.chat_message_id", .Str(req.chat_message_id.clone())), ("microsoft_graph.chat_message_id1", .Str(req.chat_message_id1.clone())), ("microsoft_graph.chat_message_hosted_content_id", .Str(req.chat_message_hosted_content_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("chatId", distilled.to_value(req.chat_id)), ("chatMessageId", distilled.to_value(req.chat_message_id)), ("chatMessageId1", distilled.to_value(req.chat_message_id1)), ("chatMessageHostedContentId", distilled.to_value(req.chat_message_hosted_content_id)), ("If-Match", distilled.told(req.if_match))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -940,6 +973,7 @@ pub fn delete_soft(req: DeleteSoftRequest) -> ()
     target.push("/softDelete")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "MicrosoftGraph.DeleteSoft", method: "Chats/DeleteSoft", system: "microsoft-graph-api", attributes: [("url.template", .Str("/chats/{chatId}/messages/{chatMessageId}/softDelete")), ("microsoft_graph.chat_id", .Str(req.chat_id.clone())), ("microsoft_graph.chat_message_id", .Str(req.chat_message_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("chatId", distilled.to_value(req.chat_id)), ("chatMessageId", distilled.to_value(req.chat_message_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -961,6 +995,7 @@ pub fn delete_tabs(req: DeleteTabsRequest) -> ()
     }
     let call = distilled.Call { method: http.Method.Delete, target, headers }
     let op = described(distilled.Operation { name: "MicrosoftGraph.DeleteTabs", method: "Chats/DeleteTabs", system: "microsoft-graph-api", attributes: [("url.template", .Str("/chats/{chatId}/tabs/{teamsTabId}")), ("microsoft_graph.chat_id", .Str(req.chat_id.clone())), ("microsoft_graph.teams_tab_id", .Str(req.teams_tab_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("chatId", distilled.to_value(req.chat_id)), ("teamsTabId", distilled.to_value(req.teams_tab_id)), ("If-Match", distilled.told(req.if_match))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -982,6 +1017,7 @@ pub fn delete_targeted_messages(req: DeleteTargetedMessagesRequest) -> ()
     }
     let call = distilled.Call { method: http.Method.Delete, target, headers }
     let op = described(distilled.Operation { name: "MicrosoftGraph.DeleteTargetedMessages", method: "Chats/DeleteTargetedMessages", system: "microsoft-graph-api", attributes: [("url.template", .Str("/chats/{chatId}/targetedMessages/{targetedChatMessageId}")), ("microsoft_graph.chat_id", .Str(req.chat_id.clone())), ("microsoft_graph.targeted_chat_message_id", .Str(req.targeted_chat_message_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("chatId", distilled.to_value(req.chat_id)), ("targetedChatMessageId", distilled.to_value(req.targeted_chat_message_id)), ("If-Match", distilled.told(req.if_match))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -1005,6 +1041,7 @@ pub fn delete_targeted_messages_hosted_contents(req: DeleteTargetedMessagesHoste
     }
     let call = distilled.Call { method: http.Method.Delete, target, headers }
     let op = described(distilled.Operation { name: "MicrosoftGraph.DeleteTargetedMessagesHostedContents", method: "Chats/DeleteTargetedMessagesHostedContents", system: "microsoft-graph-api", attributes: [("url.template", .Str("/chats/{chatId}/targetedMessages/{targetedChatMessageId}/hostedContents/{chatMessageHostedContentId}")), ("microsoft_graph.chat_id", .Str(req.chat_id.clone())), ("microsoft_graph.targeted_chat_message_id", .Str(req.targeted_chat_message_id.clone())), ("microsoft_graph.chat_message_hosted_content_id", .Str(req.chat_message_hosted_content_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("chatId", distilled.to_value(req.chat_id)), ("targetedChatMessageId", distilled.to_value(req.targeted_chat_message_id)), ("chatMessageHostedContentId", distilled.to_value(req.chat_message_hosted_content_id)), ("If-Match", distilled.told(req.if_match))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -1030,6 +1067,7 @@ pub fn delete_targeted_messages_hosted_contents_content(req: DeleteTargetedMessa
     }
     let call = distilled.Call { method: http.Method.Delete, target, headers }
     let op = described(distilled.Operation { name: "MicrosoftGraph.DeleteTargetedMessagesHostedContentsContent", method: "Chats/DeleteTargetedMessagesHostedContentsContent", system: "microsoft-graph-api", attributes: [("url.template", .Str("/chats/{chatId}/targetedMessages/{targetedChatMessageId}/hostedContents/{chatMessageHostedContentId}/$$value")), ("microsoft_graph.chat_id", .Str(req.chat_id.clone())), ("microsoft_graph.targeted_chat_message_id", .Str(req.targeted_chat_message_id.clone())), ("microsoft_graph.chat_message_hosted_content_id", .Str(req.chat_message_hosted_content_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("chatId", distilled.to_value(req.chat_id)), ("targetedChatMessageId", distilled.to_value(req.targeted_chat_message_id)), ("chatMessageHostedContentId", distilled.to_value(req.chat_message_hosted_content_id)), ("If-Match", distilled.told(req.if_match))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -1053,6 +1091,7 @@ pub fn delete_targeted_messages_replies(req: DeleteTargetedMessagesRepliesReques
     }
     let call = distilled.Call { method: http.Method.Delete, target, headers }
     let op = described(distilled.Operation { name: "MicrosoftGraph.DeleteTargetedMessagesReplies", method: "Chats/DeleteTargetedMessagesReplies", system: "microsoft-graph-api", attributes: [("url.template", .Str("/chats/{chatId}/targetedMessages/{targetedChatMessageId}/replies/{chatMessageId}")), ("microsoft_graph.chat_id", .Str(req.chat_id.clone())), ("microsoft_graph.targeted_chat_message_id", .Str(req.targeted_chat_message_id.clone())), ("microsoft_graph.chat_message_id", .Str(req.chat_message_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("chatId", distilled.to_value(req.chat_id)), ("targetedChatMessageId", distilled.to_value(req.targeted_chat_message_id)), ("chatMessageId", distilled.to_value(req.chat_message_id)), ("If-Match", distilled.told(req.if_match))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -1078,6 +1117,7 @@ pub fn delete_targeted_messages_replies_hosted_contents(req: DeleteTargetedMessa
     }
     let call = distilled.Call { method: http.Method.Delete, target, headers }
     let op = described(distilled.Operation { name: "MicrosoftGraph.DeleteTargetedMessagesRepliesHostedContents", method: "Chats/DeleteTargetedMessagesRepliesHostedContents", system: "microsoft-graph-api", attributes: [("url.template", .Str("/chats/{chatId}/targetedMessages/{targetedChatMessageId}/replies/{chatMessageId}/hostedContents/{chatMessageHostedContentId}")), ("microsoft_graph.chat_id", .Str(req.chat_id.clone())), ("microsoft_graph.targeted_chat_message_id", .Str(req.targeted_chat_message_id.clone())), ("microsoft_graph.chat_message_id", .Str(req.chat_message_id.clone())), ("microsoft_graph.chat_message_hosted_content_id", .Str(req.chat_message_hosted_content_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("chatId", distilled.to_value(req.chat_id)), ("targetedChatMessageId", distilled.to_value(req.targeted_chat_message_id)), ("chatMessageId", distilled.to_value(req.chat_message_id)), ("chatMessageHostedContentId", distilled.to_value(req.chat_message_hosted_content_id)), ("If-Match", distilled.told(req.if_match))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -1105,6 +1145,7 @@ pub fn delete_targeted_messages_replies_hosted_contents_content(req: DeleteTarge
     }
     let call = distilled.Call { method: http.Method.Delete, target, headers }
     let op = described(distilled.Operation { name: "MicrosoftGraph.DeleteTargetedMessagesRepliesHostedContentsContent", method: "Chats/DeleteTargetedMessagesRepliesHostedContentsContent", system: "microsoft-graph-api", attributes: [("url.template", .Str("/chats/{chatId}/targetedMessages/{targetedChatMessageId}/replies/{chatMessageId}/hostedContents/{chatMessageHostedContentId}/$$value")), ("microsoft_graph.chat_id", .Str(req.chat_id.clone())), ("microsoft_graph.targeted_chat_message_id", .Str(req.targeted_chat_message_id.clone())), ("microsoft_graph.chat_message_id", .Str(req.chat_message_id.clone())), ("microsoft_graph.chat_message_hosted_content_id", .Str(req.chat_message_hosted_content_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("chatId", distilled.to_value(req.chat_id)), ("targetedChatMessageId", distilled.to_value(req.targeted_chat_message_id)), ("chatMessageId", distilled.to_value(req.chat_message_id)), ("chatMessageHostedContentId", distilled.to_value(req.chat_message_hosted_content_id)), ("If-Match", distilled.told(req.if_match))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -1124,6 +1165,7 @@ pub fn delete_undo_soft(req: DeleteUndoSoftRequest) -> ()
     target.push("/undoSoftDelete")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "MicrosoftGraph.DeleteUndoSoft", method: "Chats/DeleteUndoSoft", system: "microsoft-graph-api", attributes: [("url.template", .Str("/chats/{chatId}/messages/{chatMessageId}/undoSoftDelete")), ("microsoft_graph.chat_id", .Str(req.chat_id.clone())), ("microsoft_graph.chat_message_id", .Str(req.chat_message_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("chatId", distilled.to_value(req.chat_id)), ("chatMessageId", distilled.to_value(req.chat_message_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -1180,6 +1222,7 @@ pub fn delta(req: DeltaRequest) -> DeltaResponse
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "")? }
     let op = described(distilled.Operation { name: "MicrosoftGraph.Delta", method: "Chats/Delta", system: "microsoft-graph-api", attributes: [("url.template", .Str("/chats/{chatId}/messages/delta()")), ("microsoft_graph.chat_id", .Str(req.chat_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("chatId", distilled.to_value(req.chat_id)), ("$$top", distilled.told(req.top)), ("$$skip", distilled.told(req.skip)), ("$$search", distilled.told(req.search)), ("$$filter", distilled.told(req.filter)), ("$$count", distilled.told(req.count)), ("$$select", distilled.told(req.select)), ("$$orderby", distilled.told(req.orderby)), ("$$expand", distilled.told(req.expand)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { res, mode => distilled.json_body<DeltaResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -1265,6 +1308,7 @@ pub fn get_all_messages(req: GetAllMessagesRequest) -> GetAllMessagesResponse
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "")? }
     let op = described(distilled.Operation { name: "MicrosoftGraph.GetAllMessages", method: "Chats/GetAllMessages", system: "microsoft-graph-api", attributes: [("url.template", .Str("/chats/getAllMessages()"))] })
+    if distilled.Telemetry.verbose() { op.tell([("model", distilled.told(req.model)), ("$$top", distilled.told(req.top)), ("$$skip", distilled.told(req.skip)), ("$$search", distilled.told(req.search)), ("$$filter", distilled.told(req.filter)), ("$$count", distilled.told(req.count)), ("$$select", distilled.told(req.select)), ("$$orderby", distilled.told(req.orderby)), ("$$expand", distilled.told(req.expand)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { res, mode => distilled.json_body<GetAllMessagesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -1347,6 +1391,7 @@ pub fn get_all_retained_messages(req: GetAllRetainedMessagesRequest) -> GetAllRe
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "")? }
     let op = described(distilled.Operation { name: "MicrosoftGraph.GetAllRetainedMessages", method: "Chats/GetAllRetainedMessages", system: "microsoft-graph-api", attributes: [("url.template", .Str("/chats/getAllRetainedMessages()"))] })
+    if distilled.Telemetry.verbose() { op.tell([("$$top", distilled.told(req.top)), ("$$skip", distilled.told(req.skip)), ("$$search", distilled.told(req.search)), ("$$filter", distilled.told(req.filter)), ("$$count", distilled.told(req.count)), ("$$select", distilled.told(req.select)), ("$$orderby", distilled.told(req.orderby)), ("$$expand", distilled.told(req.expand)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { res, mode => distilled.json_body<GetAllRetainedMessagesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -1407,6 +1452,7 @@ pub fn get_chat(req: GetChatRequest) -> GetChatResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "MicrosoftGraph.GetChat", method: "Chats/GetChat", system: "microsoft-graph-api", attributes: [("url.template", .Str("/chats/{chatId}")), ("microsoft_graph.chat_id", .Str(req.chat_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("chatId", distilled.to_value(req.chat_id)), ("$$select", distilled.told(req.select)), ("$$expand", distilled.told(req.expand))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { res, mode => distilled.json_body<GetChatResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -1427,6 +1473,7 @@ pub fn get_count(req: GetCountRequest) -> ()
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "MicrosoftGraph.GetCount", method: "Chats/GetCount", system: "microsoft-graph-api", attributes: [("url.template", .Str("/chats/$$count"))] })
+    if distilled.Telemetry.verbose() { op.tell([("$$search", distilled.told(req.search)), ("$$filter", distilled.told(req.filter))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -1457,6 +1504,7 @@ pub fn get_hosted_contents(req: GetHostedContentsRequest) -> GetHostedContentsRe
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "MicrosoftGraph.GetHostedContents", method: "Chats/GetHostedContents", system: "microsoft-graph-api", attributes: [("url.template", .Str("/chats/{chatId}/messages/{chatMessageId}/hostedContents/{chatMessageHostedContentId}")), ("microsoft_graph.chat_id", .Str(req.chat_id.clone())), ("microsoft_graph.chat_message_id", .Str(req.chat_message_id.clone())), ("microsoft_graph.chat_message_hosted_content_id", .Str(req.chat_message_hosted_content_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("chatId", distilled.to_value(req.chat_id)), ("chatMessageId", distilled.to_value(req.chat_message_id)), ("chatMessageHostedContentId", distilled.to_value(req.chat_message_hosted_content_id)), ("$$select", distilled.told(req.select)), ("$$expand", distilled.told(req.expand))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { res, mode => distilled.json_body<GetHostedContentsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -1479,6 +1527,7 @@ pub fn get_hosted_contents_content(req: GetHostedContentsContentRequest) -> ()
     target.push("/$$value")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "MicrosoftGraph.GetHostedContentsContent", method: "Chats/GetHostedContentsContent", system: "microsoft-graph-api", attributes: [("url.template", .Str("/chats/{chatId}/messages/{chatMessageId}/hostedContents/{chatMessageHostedContentId}/$$value")), ("microsoft_graph.chat_id", .Str(req.chat_id.clone())), ("microsoft_graph.chat_message_id", .Str(req.chat_message_id.clone())), ("microsoft_graph.chat_message_hosted_content_id", .Str(req.chat_message_hosted_content_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("chatId", distilled.to_value(req.chat_id)), ("chatMessageId", distilled.to_value(req.chat_message_id)), ("chatMessageHostedContentId", distilled.to_value(req.chat_message_hosted_content_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -1503,6 +1552,7 @@ pub fn get_hosted_contents_count(req: GetHostedContentsCountRequest) -> ()
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "MicrosoftGraph.GetHostedContentsCount", method: "Chats/GetHostedContentsCount", system: "microsoft-graph-api", attributes: [("url.template", .Str("/chats/{chatId}/messages/{chatMessageId}/hostedContents/$$count")), ("microsoft_graph.chat_id", .Str(req.chat_id.clone())), ("microsoft_graph.chat_message_id", .Str(req.chat_message_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("chatId", distilled.to_value(req.chat_id)), ("chatMessageId", distilled.to_value(req.chat_message_id)), ("$$search", distilled.told(req.search)), ("$$filter", distilled.told(req.filter))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -1530,6 +1580,7 @@ pub fn get_installed_apps(req: GetInstalledAppsRequest) -> GetInstalledAppsRespo
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "MicrosoftGraph.GetInstalledApps", method: "Chats/GetInstalledApps", system: "microsoft-graph-api", attributes: [("url.template", .Str("/chats/{chatId}/installedApps/{teamsAppInstallationId}")), ("microsoft_graph.chat_id", .Str(req.chat_id.clone())), ("microsoft_graph.teams_app_installation_id", .Str(req.teams_app_installation_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("chatId", distilled.to_value(req.chat_id)), ("teamsAppInstallationId", distilled.to_value(req.teams_app_installation_id)), ("$$select", distilled.told(req.select)), ("$$expand", distilled.told(req.expand))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { res, mode => distilled.json_body<GetInstalledAppsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -1552,6 +1603,7 @@ pub fn get_installed_apps_count(req: GetInstalledAppsCountRequest) -> ()
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "MicrosoftGraph.GetInstalledAppsCount", method: "Chats/GetInstalledAppsCount", system: "microsoft-graph-api", attributes: [("url.template", .Str("/chats/{chatId}/installedApps/$$count")), ("microsoft_graph.chat_id", .Str(req.chat_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("chatId", distilled.to_value(req.chat_id)), ("$$search", distilled.told(req.search)), ("$$filter", distilled.told(req.filter))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -1580,6 +1632,7 @@ pub fn get_installed_apps_teams_app(req: GetInstalledAppsTeamsAppRequest) -> Get
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "MicrosoftGraph.GetInstalledAppsTeamsApp", method: "Chats/GetInstalledAppsTeamsApp", system: "microsoft-graph-api", attributes: [("url.template", .Str("/chats/{chatId}/installedApps/{teamsAppInstallationId}/teamsApp")), ("microsoft_graph.chat_id", .Str(req.chat_id.clone())), ("microsoft_graph.teams_app_installation_id", .Str(req.teams_app_installation_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("chatId", distilled.to_value(req.chat_id)), ("teamsAppInstallationId", distilled.to_value(req.teams_app_installation_id)), ("$$select", distilled.told(req.select)), ("$$expand", distilled.told(req.expand))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { res, mode => distilled.json_body<GetInstalledAppsTeamsAppResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -1607,6 +1660,7 @@ pub fn get_last_message_preview(req: GetLastMessagePreviewRequest) -> GetLastMes
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "MicrosoftGraph.GetLastMessagePreview", method: "Chats/GetLastMessagePreview", system: "microsoft-graph-api", attributes: [("url.template", .Str("/chats/{chatId}/lastMessagePreview")), ("microsoft_graph.chat_id", .Str(req.chat_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("chatId", distilled.to_value(req.chat_id)), ("$$select", distilled.told(req.select)), ("$$expand", distilled.told(req.expand))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { res, mode => distilled.json_body<GetLastMessagePreviewResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -1634,6 +1688,7 @@ pub fn get_members(req: GetMembersRequest) -> GetMembersResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "MicrosoftGraph.GetMembers", method: "Chats/GetMembers", system: "microsoft-graph-api", attributes: [("url.template", .Str("/chats/{chatId}/members/{conversationMemberId}")), ("microsoft_graph.chat_id", .Str(req.chat_id.clone())), ("microsoft_graph.conversation_member_id", .Str(req.conversation_member_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("chatId", distilled.to_value(req.chat_id)), ("conversationMemberId", distilled.to_value(req.conversation_member_id)), ("$$select", distilled.told(req.select)), ("$$expand", distilled.told(req.expand))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { res, mode => distilled.json_body<GetMembersResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -1656,6 +1711,7 @@ pub fn get_members_count(req: GetMembersCountRequest) -> ()
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "MicrosoftGraph.GetMembersCount", method: "Chats/GetMembersCount", system: "microsoft-graph-api", attributes: [("url.template", .Str("/chats/{chatId}/members/$$count")), ("microsoft_graph.chat_id", .Str(req.chat_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("chatId", distilled.to_value(req.chat_id)), ("$$search", distilled.told(req.search)), ("$$filter", distilled.told(req.filter))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -1684,6 +1740,7 @@ pub fn get_message(req: GetMessageRequest) -> GetMessageResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "MicrosoftGraph.GetMessage", method: "Chats/GetMessage", system: "microsoft-graph-api", attributes: [("url.template", .Str("/chats/{chatId}/pinnedMessages/{pinnedChatMessageInfoId}/message")), ("microsoft_graph.chat_id", .Str(req.chat_id.clone())), ("microsoft_graph.pinned_chat_message_info_id", .Str(req.pinned_chat_message_info_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("chatId", distilled.to_value(req.chat_id)), ("pinnedChatMessageInfoId", distilled.to_value(req.pinned_chat_message_info_id)), ("$$select", distilled.told(req.select)), ("$$expand", distilled.told(req.expand))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { res, mode => distilled.json_body<GetMessageResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -1712,6 +1769,7 @@ pub fn get_messages(req: GetMessagesRequest) -> GetMessagesResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "MicrosoftGraph.GetMessages", method: "Chats/GetMessages", system: "microsoft-graph-api", attributes: [("url.template", .Str("/chats/{chatId}/messages/{chatMessageId}")), ("microsoft_graph.chat_id", .Str(req.chat_id.clone())), ("microsoft_graph.chat_message_id", .Str(req.chat_message_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("chatId", distilled.to_value(req.chat_id)), ("chatMessageId", distilled.to_value(req.chat_message_id)), ("$$select", distilled.told(req.select)), ("$$expand", distilled.told(req.expand))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { res, mode => distilled.json_body<GetMessagesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -1734,6 +1792,7 @@ pub fn get_messages_count(req: GetMessagesCountRequest) -> ()
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "MicrosoftGraph.GetMessagesCount", method: "Chats/GetMessagesCount", system: "microsoft-graph-api", attributes: [("url.template", .Str("/chats/{chatId}/messages/$$count")), ("microsoft_graph.chat_id", .Str(req.chat_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("chatId", distilled.to_value(req.chat_id)), ("$$search", distilled.told(req.search)), ("$$filter", distilled.told(req.filter))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -1761,6 +1820,7 @@ pub fn get_permission_grants(req: GetPermissionGrantsRequest) -> GetPermissionGr
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "MicrosoftGraph.GetPermissionGrants", method: "Chats/GetPermissionGrants", system: "microsoft-graph-api", attributes: [("url.template", .Str("/chats/{chatId}/permissionGrants/{resourceSpecificPermissionGrantId}")), ("microsoft_graph.chat_id", .Str(req.chat_id.clone())), ("microsoft_graph.resource_specific_permission_grant_id", .Str(req.resource_specific_permission_grant_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("chatId", distilled.to_value(req.chat_id)), ("resourceSpecificPermissionGrantId", distilled.to_value(req.resource_specific_permission_grant_id)), ("$$select", distilled.told(req.select)), ("$$expand", distilled.told(req.expand))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { res, mode => distilled.json_body<GetPermissionGrantsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -1783,6 +1843,7 @@ pub fn get_permission_grants_count(req: GetPermissionGrantsCountRequest) -> ()
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "MicrosoftGraph.GetPermissionGrantsCount", method: "Chats/GetPermissionGrantsCount", system: "microsoft-graph-api", attributes: [("url.template", .Str("/chats/{chatId}/permissionGrants/$$count")), ("microsoft_graph.chat_id", .Str(req.chat_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("chatId", distilled.to_value(req.chat_id)), ("$$search", distilled.told(req.search)), ("$$filter", distilled.told(req.filter))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -1810,6 +1871,7 @@ pub fn get_pinned_messages(req: GetPinnedMessagesRequest) -> GetPinnedMessagesRe
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "MicrosoftGraph.GetPinnedMessages", method: "Chats/GetPinnedMessages", system: "microsoft-graph-api", attributes: [("url.template", .Str("/chats/{chatId}/pinnedMessages/{pinnedChatMessageInfoId}")), ("microsoft_graph.chat_id", .Str(req.chat_id.clone())), ("microsoft_graph.pinned_chat_message_info_id", .Str(req.pinned_chat_message_info_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("chatId", distilled.to_value(req.chat_id)), ("pinnedChatMessageInfoId", distilled.to_value(req.pinned_chat_message_info_id)), ("$$select", distilled.told(req.select)), ("$$expand", distilled.told(req.expand))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { res, mode => distilled.json_body<GetPinnedMessagesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -1832,6 +1894,7 @@ pub fn get_pinned_messages_count(req: GetPinnedMessagesCountRequest) -> ()
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "MicrosoftGraph.GetPinnedMessagesCount", method: "Chats/GetPinnedMessagesCount", system: "microsoft-graph-api", attributes: [("url.template", .Str("/chats/{chatId}/pinnedMessages/$$count")), ("microsoft_graph.chat_id", .Str(req.chat_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("chatId", distilled.to_value(req.chat_id)), ("$$search", distilled.told(req.search)), ("$$filter", distilled.told(req.filter))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -1861,6 +1924,7 @@ pub fn get_replies(req: GetRepliesRequest) -> GetRepliesResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "MicrosoftGraph.GetReplies", method: "Chats/GetReplies", system: "microsoft-graph-api", attributes: [("url.template", .Str("/chats/{chatId}/messages/{chatMessageId}/replies/{chatMessageId1}")), ("microsoft_graph.chat_id", .Str(req.chat_id.clone())), ("microsoft_graph.chat_message_id", .Str(req.chat_message_id.clone())), ("microsoft_graph.chat_message_id1", .Str(req.chat_message_id1.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("chatId", distilled.to_value(req.chat_id)), ("chatMessageId", distilled.to_value(req.chat_message_id)), ("chatMessageId1", distilled.to_value(req.chat_message_id1)), ("$$select", distilled.told(req.select)), ("$$expand", distilled.told(req.expand))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { res, mode => distilled.json_body<GetRepliesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -1885,6 +1949,7 @@ pub fn get_replies_count(req: GetRepliesCountRequest) -> ()
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "MicrosoftGraph.GetRepliesCount", method: "Chats/GetRepliesCount", system: "microsoft-graph-api", attributes: [("url.template", .Str("/chats/{chatId}/messages/{chatMessageId}/replies/$$count")), ("microsoft_graph.chat_id", .Str(req.chat_id.clone())), ("microsoft_graph.chat_message_id", .Str(req.chat_message_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("chatId", distilled.to_value(req.chat_id)), ("chatMessageId", distilled.to_value(req.chat_message_id)), ("$$search", distilled.told(req.search)), ("$$filter", distilled.told(req.filter))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -1917,6 +1982,7 @@ pub fn get_replies_hosted_contents(req: GetRepliesHostedContentsRequest) -> GetR
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "MicrosoftGraph.GetRepliesHostedContents", method: "Chats/GetRepliesHostedContents", system: "microsoft-graph-api", attributes: [("url.template", .Str("/chats/{chatId}/messages/{chatMessageId}/replies/{chatMessageId1}/hostedContents/{chatMessageHostedContentId}")), ("microsoft_graph.chat_id", .Str(req.chat_id.clone())), ("microsoft_graph.chat_message_id", .Str(req.chat_message_id.clone())), ("microsoft_graph.chat_message_id1", .Str(req.chat_message_id1.clone())), ("microsoft_graph.chat_message_hosted_content_id", .Str(req.chat_message_hosted_content_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("chatId", distilled.to_value(req.chat_id)), ("chatMessageId", distilled.to_value(req.chat_message_id)), ("chatMessageId1", distilled.to_value(req.chat_message_id1)), ("chatMessageHostedContentId", distilled.to_value(req.chat_message_hosted_content_id)), ("$$select", distilled.told(req.select)), ("$$expand", distilled.told(req.expand))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { res, mode => distilled.json_body<GetRepliesHostedContentsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -1940,6 +2006,7 @@ pub fn get_replies_hosted_contents_content(req: GetRepliesHostedContentsContentR
     target.push("/$$value")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "MicrosoftGraph.GetRepliesHostedContentsContent", method: "Chats/GetRepliesHostedContentsContent", system: "microsoft-graph-api", attributes: [("url.template", .Str("/chats/{chatId}/messages/{chatMessageId}/replies/{chatMessageId1}/hostedContents/{chatMessageHostedContentId}/$$value")), ("microsoft_graph.chat_id", .Str(req.chat_id.clone())), ("microsoft_graph.chat_message_id", .Str(req.chat_message_id.clone())), ("microsoft_graph.chat_message_id1", .Str(req.chat_message_id1.clone())), ("microsoft_graph.chat_message_hosted_content_id", .Str(req.chat_message_hosted_content_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("chatId", distilled.to_value(req.chat_id)), ("chatMessageId", distilled.to_value(req.chat_message_id)), ("chatMessageId1", distilled.to_value(req.chat_message_id1)), ("chatMessageHostedContentId", distilled.to_value(req.chat_message_hosted_content_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -1966,6 +2033,7 @@ pub fn get_replies_hosted_contents_count(req: GetRepliesHostedContentsCountReque
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "MicrosoftGraph.GetRepliesHostedContentsCount", method: "Chats/GetRepliesHostedContentsCount", system: "microsoft-graph-api", attributes: [("url.template", .Str("/chats/{chatId}/messages/{chatMessageId}/replies/{chatMessageId1}/hostedContents/$$count")), ("microsoft_graph.chat_id", .Str(req.chat_id.clone())), ("microsoft_graph.chat_message_id", .Str(req.chat_message_id.clone())), ("microsoft_graph.chat_message_id1", .Str(req.chat_message_id1.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("chatId", distilled.to_value(req.chat_id)), ("chatMessageId", distilled.to_value(req.chat_message_id)), ("chatMessageId1", distilled.to_value(req.chat_message_id1)), ("$$search", distilled.told(req.search)), ("$$filter", distilled.told(req.filter))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -1993,6 +2061,7 @@ pub fn get_tabs(req: GetTabsRequest) -> GetTabsResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "MicrosoftGraph.GetTabs", method: "Chats/GetTabs", system: "microsoft-graph-api", attributes: [("url.template", .Str("/chats/{chatId}/tabs/{teamsTabId}")), ("microsoft_graph.chat_id", .Str(req.chat_id.clone())), ("microsoft_graph.teams_tab_id", .Str(req.teams_tab_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("chatId", distilled.to_value(req.chat_id)), ("teamsTabId", distilled.to_value(req.teams_tab_id)), ("$$select", distilled.told(req.select)), ("$$expand", distilled.told(req.expand))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { res, mode => distilled.json_body<GetTabsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -2015,6 +2084,7 @@ pub fn get_tabs_count(req: GetTabsCountRequest) -> ()
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "MicrosoftGraph.GetTabsCount", method: "Chats/GetTabsCount", system: "microsoft-graph-api", attributes: [("url.template", .Str("/chats/{chatId}/tabs/$$count")), ("microsoft_graph.chat_id", .Str(req.chat_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("chatId", distilled.to_value(req.chat_id)), ("$$search", distilled.told(req.search)), ("$$filter", distilled.told(req.filter))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -2044,6 +2114,7 @@ pub fn get_targeted_messages(req: GetTargetedMessagesRequest) -> GetTargetedMess
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "MicrosoftGraph.GetTargetedMessages", method: "Chats/GetTargetedMessages", system: "microsoft-graph-api", attributes: [("url.template", .Str("/chats/{chatId}/targetedMessages/{targetedChatMessageId}")), ("microsoft_graph.chat_id", .Str(req.chat_id.clone())), ("microsoft_graph.targeted_chat_message_id", .Str(req.targeted_chat_message_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("chatId", distilled.to_value(req.chat_id)), ("targetedChatMessageId", distilled.to_value(req.targeted_chat_message_id)), ("$$select", distilled.told(req.select)), ("$$expand", distilled.told(req.expand))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { res, mode => distilled.json_body<GetTargetedMessagesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -2066,6 +2137,7 @@ pub fn get_targeted_messages_count(req: GetTargetedMessagesCountRequest) -> ()
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "MicrosoftGraph.GetTargetedMessagesCount", method: "Chats/GetTargetedMessagesCount", system: "microsoft-graph-api", attributes: [("url.template", .Str("/chats/{chatId}/targetedMessages/$$count")), ("microsoft_graph.chat_id", .Str(req.chat_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("chatId", distilled.to_value(req.chat_id)), ("$$search", distilled.told(req.search)), ("$$filter", distilled.told(req.filter))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -2096,6 +2168,7 @@ pub fn get_targeted_messages_hosted_contents(req: GetTargetedMessagesHostedConte
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "MicrosoftGraph.GetTargetedMessagesHostedContents", method: "Chats/GetTargetedMessagesHostedContents", system: "microsoft-graph-api", attributes: [("url.template", .Str("/chats/{chatId}/targetedMessages/{targetedChatMessageId}/hostedContents/{chatMessageHostedContentId}")), ("microsoft_graph.chat_id", .Str(req.chat_id.clone())), ("microsoft_graph.targeted_chat_message_id", .Str(req.targeted_chat_message_id.clone())), ("microsoft_graph.chat_message_hosted_content_id", .Str(req.chat_message_hosted_content_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("chatId", distilled.to_value(req.chat_id)), ("targetedChatMessageId", distilled.to_value(req.targeted_chat_message_id)), ("chatMessageHostedContentId", distilled.to_value(req.chat_message_hosted_content_id)), ("$$select", distilled.told(req.select)), ("$$expand", distilled.told(req.expand))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { res, mode => distilled.json_body<GetTargetedMessagesHostedContentsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -2117,6 +2190,7 @@ pub fn get_targeted_messages_hosted_contents_content(req: GetTargetedMessagesHos
     target.push("/$$value")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "MicrosoftGraph.GetTargetedMessagesHostedContentsContent", method: "Chats/GetTargetedMessagesHostedContentsContent", system: "microsoft-graph-api", attributes: [("url.template", .Str("/chats/{chatId}/targetedMessages/{targetedChatMessageId}/hostedContents/{chatMessageHostedContentId}/$$value")), ("microsoft_graph.chat_id", .Str(req.chat_id.clone())), ("microsoft_graph.targeted_chat_message_id", .Str(req.targeted_chat_message_id.clone())), ("microsoft_graph.chat_message_hosted_content_id", .Str(req.chat_message_hosted_content_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("chatId", distilled.to_value(req.chat_id)), ("targetedChatMessageId", distilled.to_value(req.targeted_chat_message_id)), ("chatMessageHostedContentId", distilled.to_value(req.chat_message_hosted_content_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -2141,6 +2215,7 @@ pub fn get_targeted_messages_hosted_contents_count(req: GetTargetedMessagesHoste
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "MicrosoftGraph.GetTargetedMessagesHostedContentsCount", method: "Chats/GetTargetedMessagesHostedContentsCount", system: "microsoft-graph-api", attributes: [("url.template", .Str("/chats/{chatId}/targetedMessages/{targetedChatMessageId}/hostedContents/$$count")), ("microsoft_graph.chat_id", .Str(req.chat_id.clone())), ("microsoft_graph.targeted_chat_message_id", .Str(req.targeted_chat_message_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("chatId", distilled.to_value(req.chat_id)), ("targetedChatMessageId", distilled.to_value(req.targeted_chat_message_id)), ("$$search", distilled.told(req.search)), ("$$filter", distilled.told(req.filter))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -2170,6 +2245,7 @@ pub fn get_targeted_messages_replies(req: GetTargetedMessagesRepliesRequest) -> 
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "MicrosoftGraph.GetTargetedMessagesReplies", method: "Chats/GetTargetedMessagesReplies", system: "microsoft-graph-api", attributes: [("url.template", .Str("/chats/{chatId}/targetedMessages/{targetedChatMessageId}/replies/{chatMessageId}")), ("microsoft_graph.chat_id", .Str(req.chat_id.clone())), ("microsoft_graph.targeted_chat_message_id", .Str(req.targeted_chat_message_id.clone())), ("microsoft_graph.chat_message_id", .Str(req.chat_message_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("chatId", distilled.to_value(req.chat_id)), ("targetedChatMessageId", distilled.to_value(req.targeted_chat_message_id)), ("chatMessageId", distilled.to_value(req.chat_message_id)), ("$$select", distilled.told(req.select)), ("$$expand", distilled.told(req.expand))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { res, mode => distilled.json_body<GetTargetedMessagesRepliesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -2194,6 +2270,7 @@ pub fn get_targeted_messages_replies_count(req: GetTargetedMessagesRepliesCountR
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "MicrosoftGraph.GetTargetedMessagesRepliesCount", method: "Chats/GetTargetedMessagesRepliesCount", system: "microsoft-graph-api", attributes: [("url.template", .Str("/chats/{chatId}/targetedMessages/{targetedChatMessageId}/replies/$$count")), ("microsoft_graph.chat_id", .Str(req.chat_id.clone())), ("microsoft_graph.targeted_chat_message_id", .Str(req.targeted_chat_message_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("chatId", distilled.to_value(req.chat_id)), ("targetedChatMessageId", distilled.to_value(req.targeted_chat_message_id)), ("$$search", distilled.told(req.search)), ("$$filter", distilled.told(req.filter))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -2226,6 +2303,7 @@ pub fn get_targeted_messages_replies_hosted_contents(req: GetTargetedMessagesRep
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "MicrosoftGraph.GetTargetedMessagesRepliesHostedContents", method: "Chats/GetTargetedMessagesRepliesHostedContents", system: "microsoft-graph-api", attributes: [("url.template", .Str("/chats/{chatId}/targetedMessages/{targetedChatMessageId}/replies/{chatMessageId}/hostedContents/{chatMessageHostedContentId}")), ("microsoft_graph.chat_id", .Str(req.chat_id.clone())), ("microsoft_graph.targeted_chat_message_id", .Str(req.targeted_chat_message_id.clone())), ("microsoft_graph.chat_message_id", .Str(req.chat_message_id.clone())), ("microsoft_graph.chat_message_hosted_content_id", .Str(req.chat_message_hosted_content_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("chatId", distilled.to_value(req.chat_id)), ("targetedChatMessageId", distilled.to_value(req.targeted_chat_message_id)), ("chatMessageId", distilled.to_value(req.chat_message_id)), ("chatMessageHostedContentId", distilled.to_value(req.chat_message_hosted_content_id)), ("$$select", distilled.told(req.select)), ("$$expand", distilled.told(req.expand))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { res, mode => distilled.json_body<GetTargetedMessagesRepliesHostedContentsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -2249,6 +2327,7 @@ pub fn get_targeted_messages_replies_hosted_contents_content(req: GetTargetedMes
     target.push("/$$value")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "MicrosoftGraph.GetTargetedMessagesRepliesHostedContentsContent", method: "Chats/GetTargetedMessagesRepliesHostedContentsContent", system: "microsoft-graph-api", attributes: [("url.template", .Str("/chats/{chatId}/targetedMessages/{targetedChatMessageId}/replies/{chatMessageId}/hostedContents/{chatMessageHostedContentId}/$$value")), ("microsoft_graph.chat_id", .Str(req.chat_id.clone())), ("microsoft_graph.targeted_chat_message_id", .Str(req.targeted_chat_message_id.clone())), ("microsoft_graph.chat_message_id", .Str(req.chat_message_id.clone())), ("microsoft_graph.chat_message_hosted_content_id", .Str(req.chat_message_hosted_content_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("chatId", distilled.to_value(req.chat_id)), ("targetedChatMessageId", distilled.to_value(req.targeted_chat_message_id)), ("chatMessageId", distilled.to_value(req.chat_message_id)), ("chatMessageHostedContentId", distilled.to_value(req.chat_message_hosted_content_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -2275,6 +2354,7 @@ pub fn get_targeted_messages_replies_hosted_contents_count(req: GetTargetedMessa
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "MicrosoftGraph.GetTargetedMessagesRepliesHostedContentsCount", method: "Chats/GetTargetedMessagesRepliesHostedContentsCount", system: "microsoft-graph-api", attributes: [("url.template", .Str("/chats/{chatId}/targetedMessages/{targetedChatMessageId}/replies/{chatMessageId}/hostedContents/$$count")), ("microsoft_graph.chat_id", .Str(req.chat_id.clone())), ("microsoft_graph.targeted_chat_message_id", .Str(req.targeted_chat_message_id.clone())), ("microsoft_graph.chat_message_id", .Str(req.chat_message_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("chatId", distilled.to_value(req.chat_id)), ("targetedChatMessageId", distilled.to_value(req.targeted_chat_message_id)), ("chatMessageId", distilled.to_value(req.chat_message_id)), ("$$search", distilled.told(req.search)), ("$$filter", distilled.told(req.filter))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -2304,6 +2384,7 @@ pub fn get_teams_app(req: GetTeamsAppRequest) -> GetTeamsAppResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "MicrosoftGraph.GetTeamsApp", method: "Chats/GetTeamsApp", system: "microsoft-graph-api", attributes: [("url.template", .Str("/chats/{chatId}/tabs/{teamsTabId}/teamsApp")), ("microsoft_graph.chat_id", .Str(req.chat_id.clone())), ("microsoft_graph.teams_tab_id", .Str(req.teams_tab_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("chatId", distilled.to_value(req.chat_id)), ("teamsTabId", distilled.to_value(req.teams_tab_id)), ("$$select", distilled.told(req.select)), ("$$expand", distilled.told(req.expand))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { res, mode => distilled.json_body<GetTeamsAppResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -2332,6 +2413,7 @@ pub fn get_teams_app_definition(req: GetTeamsAppDefinitionRequest) -> GetTeamsAp
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "MicrosoftGraph.GetTeamsAppDefinition", method: "Chats/GetTeamsAppDefinition", system: "microsoft-graph-api", attributes: [("url.template", .Str("/chats/{chatId}/installedApps/{teamsAppInstallationId}/teamsAppDefinition")), ("microsoft_graph.chat_id", .Str(req.chat_id.clone())), ("microsoft_graph.teams_app_installation_id", .Str(req.teams_app_installation_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("chatId", distilled.to_value(req.chat_id)), ("teamsAppInstallationId", distilled.to_value(req.teams_app_installation_id)), ("$$select", distilled.told(req.select)), ("$$expand", distilled.told(req.expand))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { res, mode => distilled.json_body<GetTeamsAppDefinitionResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -2354,6 +2436,7 @@ pub fn hide_for_user(req: HideForUserRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "MicrosoftGraph.HideForUser", method: "Chats/HideForUser", system: "microsoft-graph-api", attributes: [("url.template", .Str("/chats/{chatId}/hideForUser")), ("microsoft_graph.chat_id", .Str(req.chat_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("chatId", distilled.to_value(req.chat_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -2401,6 +2484,7 @@ pub fn list_chat(req: ListChatRequest) -> ListChatResponse
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "")? }
     let op = described(distilled.Operation { name: "MicrosoftGraph.ListChat", method: "Chats/ListChat", system: "microsoft-graph-api", attributes: [("url.template", .Str("/chats"))] })
+    if distilled.Telemetry.verbose() { op.tell([("$$top", distilled.told(req.top)), ("$$skip", distilled.told(req.skip)), ("$$search", distilled.told(req.search)), ("$$filter", distilled.told(req.filter)), ("$$count", distilled.told(req.count)), ("$$orderby", distilled.told(req.orderby)), ("$$select", distilled.told(req.select)), ("$$expand", distilled.told(req.expand)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { res, mode => distilled.json_body<ListChatResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -2486,6 +2570,7 @@ pub fn list_hosted_contents(req: ListHostedContentsRequest) -> ListHostedContent
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "")? }
     let op = described(distilled.Operation { name: "MicrosoftGraph.ListHostedContents", method: "Chats/ListHostedContents", system: "microsoft-graph-api", attributes: [("url.template", .Str("/chats/{chatId}/messages/{chatMessageId}/hostedContents")), ("microsoft_graph.chat_id", .Str(req.chat_id.clone())), ("microsoft_graph.chat_message_id", .Str(req.chat_message_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("chatId", distilled.to_value(req.chat_id)), ("chatMessageId", distilled.to_value(req.chat_message_id)), ("$$top", distilled.told(req.top)), ("$$skip", distilled.told(req.skip)), ("$$search", distilled.told(req.search)), ("$$filter", distilled.told(req.filter)), ("$$count", distilled.told(req.count)), ("$$orderby", distilled.told(req.orderby)), ("$$select", distilled.told(req.select)), ("$$expand", distilled.told(req.expand)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { res, mode => distilled.json_body<ListHostedContentsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -2567,6 +2652,7 @@ pub fn list_installed_apps(req: ListInstalledAppsRequest) -> ListInstalledAppsRe
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "")? }
     let op = described(distilled.Operation { name: "MicrosoftGraph.ListInstalledApps", method: "Chats/ListInstalledApps", system: "microsoft-graph-api", attributes: [("url.template", .Str("/chats/{chatId}/installedApps")), ("microsoft_graph.chat_id", .Str(req.chat_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("chatId", distilled.to_value(req.chat_id)), ("$$top", distilled.told(req.top)), ("$$skip", distilled.told(req.skip)), ("$$search", distilled.told(req.search)), ("$$filter", distilled.told(req.filter)), ("$$count", distilled.told(req.count)), ("$$orderby", distilled.told(req.orderby)), ("$$select", distilled.told(req.select)), ("$$expand", distilled.told(req.expand)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { res, mode => distilled.json_body<ListInstalledAppsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -2648,6 +2734,7 @@ pub fn list_members(req: ListMembersRequest) -> ListMembersResponse
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "")? }
     let op = described(distilled.Operation { name: "MicrosoftGraph.ListMembers", method: "Chats/ListMembers", system: "microsoft-graph-api", attributes: [("url.template", .Str("/chats/{chatId}/members")), ("microsoft_graph.chat_id", .Str(req.chat_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("chatId", distilled.to_value(req.chat_id)), ("$$top", distilled.told(req.top)), ("$$skip", distilled.told(req.skip)), ("$$search", distilled.told(req.search)), ("$$filter", distilled.told(req.filter)), ("$$count", distilled.told(req.count)), ("$$orderby", distilled.told(req.orderby)), ("$$select", distilled.told(req.select)), ("$$expand", distilled.told(req.expand)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { res, mode => distilled.json_body<ListMembersResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -2731,6 +2818,7 @@ pub fn list_messages(req: ListMessagesRequest) -> ListMessagesResponse
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "")? }
     let op = described(distilled.Operation { name: "MicrosoftGraph.ListMessages", method: "Chats/ListMessages", system: "microsoft-graph-api", attributes: [("url.template", .Str("/chats/{chatId}/messages")), ("microsoft_graph.chat_id", .Str(req.chat_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("chatId", distilled.to_value(req.chat_id)), ("$$top", distilled.told(req.top)), ("$$skip", distilled.told(req.skip)), ("$$search", distilled.told(req.search)), ("$$filter", distilled.told(req.filter)), ("$$count", distilled.told(req.count)), ("$$orderby", distilled.told(req.orderby)), ("$$select", distilled.told(req.select)), ("$$expand", distilled.told(req.expand)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { res, mode => distilled.json_body<ListMessagesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -2814,6 +2902,7 @@ pub fn list_permission_grants(req: ListPermissionGrantsRequest) -> ListPermissio
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "")? }
     let op = described(distilled.Operation { name: "MicrosoftGraph.ListPermissionGrants", method: "Chats/ListPermissionGrants", system: "microsoft-graph-api", attributes: [("url.template", .Str("/chats/{chatId}/permissionGrants")), ("microsoft_graph.chat_id", .Str(req.chat_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("chatId", distilled.to_value(req.chat_id)), ("$$top", distilled.told(req.top)), ("$$skip", distilled.told(req.skip)), ("$$search", distilled.told(req.search)), ("$$filter", distilled.told(req.filter)), ("$$count", distilled.told(req.count)), ("$$orderby", distilled.told(req.orderby)), ("$$select", distilled.told(req.select)), ("$$expand", distilled.told(req.expand)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { res, mode => distilled.json_body<ListPermissionGrantsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -2895,6 +2984,7 @@ pub fn list_pinned_messages(req: ListPinnedMessagesRequest) -> ListPinnedMessage
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "")? }
     let op = described(distilled.Operation { name: "MicrosoftGraph.ListPinnedMessages", method: "Chats/ListPinnedMessages", system: "microsoft-graph-api", attributes: [("url.template", .Str("/chats/{chatId}/pinnedMessages")), ("microsoft_graph.chat_id", .Str(req.chat_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("chatId", distilled.to_value(req.chat_id)), ("$$top", distilled.told(req.top)), ("$$skip", distilled.told(req.skip)), ("$$search", distilled.told(req.search)), ("$$filter", distilled.told(req.filter)), ("$$count", distilled.told(req.count)), ("$$orderby", distilled.told(req.orderby)), ("$$select", distilled.told(req.select)), ("$$expand", distilled.told(req.expand)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { res, mode => distilled.json_body<ListPinnedMessagesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -2978,6 +3068,7 @@ pub fn list_replies(req: ListRepliesRequest) -> ListRepliesResponse
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "")? }
     let op = described(distilled.Operation { name: "MicrosoftGraph.ListReplies", method: "Chats/ListReplies", system: "microsoft-graph-api", attributes: [("url.template", .Str("/chats/{chatId}/messages/{chatMessageId}/replies")), ("microsoft_graph.chat_id", .Str(req.chat_id.clone())), ("microsoft_graph.chat_message_id", .Str(req.chat_message_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("chatId", distilled.to_value(req.chat_id)), ("chatMessageId", distilled.to_value(req.chat_message_id)), ("$$top", distilled.told(req.top)), ("$$skip", distilled.told(req.skip)), ("$$search", distilled.told(req.search)), ("$$filter", distilled.told(req.filter)), ("$$count", distilled.told(req.count)), ("$$orderby", distilled.told(req.orderby)), ("$$select", distilled.told(req.select)), ("$$expand", distilled.told(req.expand)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { res, mode => distilled.json_body<ListRepliesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -3064,6 +3155,7 @@ pub fn list_replies_hosted_contents(req: ListRepliesHostedContentsRequest) -> Li
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "")? }
     let op = described(distilled.Operation { name: "MicrosoftGraph.ListRepliesHostedContents", method: "Chats/ListRepliesHostedContents", system: "microsoft-graph-api", attributes: [("url.template", .Str("/chats/{chatId}/messages/{chatMessageId}/replies/{chatMessageId1}/hostedContents")), ("microsoft_graph.chat_id", .Str(req.chat_id.clone())), ("microsoft_graph.chat_message_id", .Str(req.chat_message_id.clone())), ("microsoft_graph.chat_message_id1", .Str(req.chat_message_id1.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("chatId", distilled.to_value(req.chat_id)), ("chatMessageId", distilled.to_value(req.chat_message_id)), ("chatMessageId1", distilled.to_value(req.chat_message_id1)), ("$$top", distilled.told(req.top)), ("$$skip", distilled.told(req.skip)), ("$$search", distilled.told(req.search)), ("$$filter", distilled.told(req.filter)), ("$$count", distilled.told(req.count)), ("$$orderby", distilled.told(req.orderby)), ("$$select", distilled.told(req.select)), ("$$expand", distilled.told(req.expand)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { res, mode => distilled.json_body<ListRepliesHostedContentsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -3145,6 +3237,7 @@ pub fn list_tabs(req: ListTabsRequest) -> ListTabsResponse
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "")? }
     let op = described(distilled.Operation { name: "MicrosoftGraph.ListTabs", method: "Chats/ListTabs", system: "microsoft-graph-api", attributes: [("url.template", .Str("/chats/{chatId}/tabs")), ("microsoft_graph.chat_id", .Str(req.chat_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("chatId", distilled.to_value(req.chat_id)), ("$$top", distilled.told(req.top)), ("$$skip", distilled.told(req.skip)), ("$$search", distilled.told(req.search)), ("$$filter", distilled.told(req.filter)), ("$$count", distilled.told(req.count)), ("$$orderby", distilled.told(req.orderby)), ("$$select", distilled.told(req.select)), ("$$expand", distilled.told(req.expand)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { res, mode => distilled.json_body<ListTabsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -3228,6 +3321,7 @@ pub fn list_targeted_messages(req: ListTargetedMessagesRequest) -> ListTargetedM
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "")? }
     let op = described(distilled.Operation { name: "MicrosoftGraph.ListTargetedMessages", method: "Chats/ListTargetedMessages", system: "microsoft-graph-api", attributes: [("url.template", .Str("/chats/{chatId}/targetedMessages")), ("microsoft_graph.chat_id", .Str(req.chat_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("chatId", distilled.to_value(req.chat_id)), ("$$top", distilled.told(req.top)), ("$$skip", distilled.told(req.skip)), ("$$search", distilled.told(req.search)), ("$$filter", distilled.told(req.filter)), ("$$count", distilled.told(req.count)), ("$$orderby", distilled.told(req.orderby)), ("$$select", distilled.told(req.select)), ("$$expand", distilled.told(req.expand)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { res, mode => distilled.json_body<ListTargetedMessagesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -3312,6 +3406,7 @@ pub fn list_targeted_messages_hosted_contents(req: ListTargetedMessagesHostedCon
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "")? }
     let op = described(distilled.Operation { name: "MicrosoftGraph.ListTargetedMessagesHostedContents", method: "Chats/ListTargetedMessagesHostedContents", system: "microsoft-graph-api", attributes: [("url.template", .Str("/chats/{chatId}/targetedMessages/{targetedChatMessageId}/hostedContents")), ("microsoft_graph.chat_id", .Str(req.chat_id.clone())), ("microsoft_graph.targeted_chat_message_id", .Str(req.targeted_chat_message_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("chatId", distilled.to_value(req.chat_id)), ("targetedChatMessageId", distilled.to_value(req.targeted_chat_message_id)), ("$$top", distilled.told(req.top)), ("$$skip", distilled.told(req.skip)), ("$$search", distilled.told(req.search)), ("$$filter", distilled.told(req.filter)), ("$$count", distilled.told(req.count)), ("$$orderby", distilled.told(req.orderby)), ("$$select", distilled.told(req.select)), ("$$expand", distilled.told(req.expand)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { res, mode => distilled.json_body<ListTargetedMessagesHostedContentsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -3395,6 +3490,7 @@ pub fn list_targeted_messages_replies(req: ListTargetedMessagesRepliesRequest) -
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "")? }
     let op = described(distilled.Operation { name: "MicrosoftGraph.ListTargetedMessagesReplies", method: "Chats/ListTargetedMessagesReplies", system: "microsoft-graph-api", attributes: [("url.template", .Str("/chats/{chatId}/targetedMessages/{targetedChatMessageId}/replies")), ("microsoft_graph.chat_id", .Str(req.chat_id.clone())), ("microsoft_graph.targeted_chat_message_id", .Str(req.targeted_chat_message_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("chatId", distilled.to_value(req.chat_id)), ("targetedChatMessageId", distilled.to_value(req.targeted_chat_message_id)), ("$$top", distilled.told(req.top)), ("$$skip", distilled.told(req.skip)), ("$$search", distilled.told(req.search)), ("$$filter", distilled.told(req.filter)), ("$$count", distilled.told(req.count)), ("$$orderby", distilled.told(req.orderby)), ("$$select", distilled.told(req.select)), ("$$expand", distilled.told(req.expand)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { res, mode => distilled.json_body<ListTargetedMessagesRepliesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -3481,6 +3577,7 @@ pub fn list_targeted_messages_replies_hosted_contents(req: ListTargetedMessagesR
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "")? }
     let op = described(distilled.Operation { name: "MicrosoftGraph.ListTargetedMessagesRepliesHostedContents", method: "Chats/ListTargetedMessagesRepliesHostedContents", system: "microsoft-graph-api", attributes: [("url.template", .Str("/chats/{chatId}/targetedMessages/{targetedChatMessageId}/replies/{chatMessageId}/hostedContents")), ("microsoft_graph.chat_id", .Str(req.chat_id.clone())), ("microsoft_graph.targeted_chat_message_id", .Str(req.targeted_chat_message_id.clone())), ("microsoft_graph.chat_message_id", .Str(req.chat_message_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("chatId", distilled.to_value(req.chat_id)), ("targetedChatMessageId", distilled.to_value(req.targeted_chat_message_id)), ("chatMessageId", distilled.to_value(req.chat_message_id)), ("$$top", distilled.told(req.top)), ("$$skip", distilled.told(req.skip)), ("$$search", distilled.told(req.search)), ("$$filter", distilled.told(req.filter)), ("$$count", distilled.told(req.count)), ("$$orderby", distilled.told(req.orderby)), ("$$select", distilled.told(req.select)), ("$$expand", distilled.told(req.expand)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { res, mode => distilled.json_body<ListTargetedMessagesRepliesHostedContentsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -3537,6 +3634,7 @@ pub fn mark_chat_read_for_user(req: MarkChatReadForUserRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "MicrosoftGraph.MarkChatReadForUser", method: "Chats/MarkChatReadForUser", system: "microsoft-graph-api", attributes: [("url.template", .Str("/chats/{chatId}/markChatReadForUser")), ("microsoft_graph.chat_id", .Str(req.chat_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("chatId", distilled.to_value(req.chat_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -3560,6 +3658,7 @@ pub fn mark_chat_unread_for_user(req: MarkChatUnreadForUserRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "MicrosoftGraph.MarkChatUnreadForUser", method: "Chats/MarkChatUnreadForUser", system: "microsoft-graph-api", attributes: [("url.template", .Str("/chats/{chatId}/markChatUnreadForUser")), ("microsoft_graph.chat_id", .Str(req.chat_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("chatId", distilled.to_value(req.chat_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -3584,6 +3683,7 @@ pub fn remove(req: RemoveRequest) -> RemoveResponse
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "")? }
     let op = described(distilled.Operation { name: "MicrosoftGraph.Remove", method: "Chats/Remove", system: "microsoft-graph-api", attributes: [("url.template", .Str("/chats/{chatId}/members/remove")), ("microsoft_graph.chat_id", .Str(req.chat_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("chatId", distilled.to_value(req.chat_id)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { res, mode => distilled.json_body<RemoveResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -3640,6 +3740,7 @@ pub fn remove_all_access_for_user(req: RemoveAllAccessForUserRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "MicrosoftGraph.RemoveAllAccessForUser", method: "Chats/RemoveAllAccessForUser", system: "microsoft-graph-api", attributes: [("url.template", .Str("/chats/{chatId}/removeAllAccessForUser")), ("microsoft_graph.chat_id", .Str(req.chat_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("chatId", distilled.to_value(req.chat_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -3666,6 +3767,7 @@ pub fn replies_chat_message_unset_reaction(req: RepliesChatMessageUnsetReactionR
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "MicrosoftGraph.RepliesChatMessageUnsetReaction", method: "Chats/RepliesChatMessageUnsetReaction", system: "microsoft-graph-api", attributes: [("url.template", .Str("/chats/{chatId}/targetedMessages/{targetedChatMessageId}/replies/{chatMessageId}/unsetReaction")), ("microsoft_graph.chat_id", .Str(req.chat_id.clone())), ("microsoft_graph.targeted_chat_message_id", .Str(req.targeted_chat_message_id.clone())), ("microsoft_graph.chat_message_id", .Str(req.chat_message_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("chatId", distilled.to_value(req.chat_id)), ("targetedChatMessageId", distilled.to_value(req.targeted_chat_message_id)), ("chatMessageId", distilled.to_value(req.chat_message_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -3724,6 +3826,7 @@ pub fn replies_delta(req: RepliesDeltaRequest) -> RepliesDeltaResponse
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "")? }
     let op = described(distilled.Operation { name: "MicrosoftGraph.RepliesDelta", method: "Chats/RepliesDelta", system: "microsoft-graph-api", attributes: [("url.template", .Str("/chats/{chatId}/messages/{chatMessageId}/replies/delta()")), ("microsoft_graph.chat_id", .Str(req.chat_id.clone())), ("microsoft_graph.chat_message_id", .Str(req.chat_message_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("chatId", distilled.to_value(req.chat_id)), ("chatMessageId", distilled.to_value(req.chat_message_id)), ("$$top", distilled.told(req.top)), ("$$skip", distilled.told(req.skip)), ("$$search", distilled.told(req.search)), ("$$filter", distilled.told(req.filter)), ("$$count", distilled.told(req.count)), ("$$select", distilled.told(req.select)), ("$$orderby", distilled.told(req.orderby)), ("$$expand", distilled.told(req.expand)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { res, mode => distilled.json_body<RepliesDeltaResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -3784,6 +3887,7 @@ pub fn replies_reply_with_quote(req: RepliesReplyWithQuoteRequest) -> Option<Cha
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "MicrosoftGraph.RepliesReplyWithQuote", method: "Chats/RepliesReplyWithQuote", system: "microsoft-graph-api", attributes: [("url.template", .Str("/chats/{chatId}/messages/{chatMessageId}/replies/replyWithQuote")), ("microsoft_graph.chat_id", .Str(req.chat_id.clone())), ("microsoft_graph.chat_message_id", .Str(req.chat_message_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("chatId", distilled.to_value(req.chat_id)), ("chatMessageId", distilled.to_value(req.chat_message_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { res, mode => distilled.json_body<Option<ChatMessage>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -3808,6 +3912,7 @@ pub fn reply_with_quote(req: ReplyWithQuoteRequest) -> Option<ChatMessage>
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "MicrosoftGraph.ReplyWithQuote", method: "Chats/ReplyWithQuote", system: "microsoft-graph-api", attributes: [("url.template", .Str("/chats/{chatId}/messages/replyWithQuote")), ("microsoft_graph.chat_id", .Str(req.chat_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("chatId", distilled.to_value(req.chat_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { res, mode => distilled.json_body<Option<ChatMessage>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -3839,6 +3944,7 @@ pub fn send_activity_notification(req: SendActivityNotificationRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "MicrosoftGraph.SendActivityNotification", method: "Chats/SendActivityNotification", system: "microsoft-graph-api", attributes: [("url.template", .Str("/chats/{chatId}/sendActivityNotification")), ("microsoft_graph.chat_id", .Str(req.chat_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("chatId", distilled.to_value(req.chat_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -3865,6 +3971,7 @@ pub fn set_chat_message_reaction(req: SetChatMessageReactionRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "MicrosoftGraph.SetChatMessageReaction", method: "Chats/SetChatMessageReaction", system: "microsoft-graph-api", attributes: [("url.template", .Str("/chats/{chatId}/messages/{chatMessageId}/replies/{chatMessageId1}/setReaction")), ("microsoft_graph.chat_id", .Str(req.chat_id.clone())), ("microsoft_graph.chat_message_id", .Str(req.chat_message_id.clone())), ("microsoft_graph.chat_message_id1", .Str(req.chat_message_id1.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("chatId", distilled.to_value(req.chat_id)), ("chatMessageId", distilled.to_value(req.chat_message_id)), ("chatMessageId1", distilled.to_value(req.chat_message_id1))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -3889,6 +3996,7 @@ pub fn set_reaction(req: SetReactionRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "MicrosoftGraph.SetReaction", method: "Chats/SetReaction", system: "microsoft-graph-api", attributes: [("url.template", .Str("/chats/{chatId}/messages/{chatMessageId}/setReaction")), ("microsoft_graph.chat_id", .Str(req.chat_id.clone())), ("microsoft_graph.chat_message_id", .Str(req.chat_message_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("chatId", distilled.to_value(req.chat_id)), ("chatMessageId", distilled.to_value(req.chat_message_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -3915,6 +4023,7 @@ pub fn set_replies_chat_message_reaction(req: SetRepliesChatMessageReactionReque
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "MicrosoftGraph.SetRepliesChatMessageReaction", method: "Chats/SetRepliesChatMessageReaction", system: "microsoft-graph-api", attributes: [("url.template", .Str("/chats/{chatId}/targetedMessages/{targetedChatMessageId}/replies/{chatMessageId}/setReaction")), ("microsoft_graph.chat_id", .Str(req.chat_id.clone())), ("microsoft_graph.targeted_chat_message_id", .Str(req.targeted_chat_message_id.clone())), ("microsoft_graph.chat_message_id", .Str(req.chat_message_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("chatId", distilled.to_value(req.chat_id)), ("targetedChatMessageId", distilled.to_value(req.targeted_chat_message_id)), ("chatMessageId", distilled.to_value(req.chat_message_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -3944,6 +4053,7 @@ pub fn start_migration(req: StartMigrationRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "MicrosoftGraph.StartMigration", method: "Chats/StartMigration", system: "microsoft-graph-api", attributes: [("url.template", .Str("/chats/{chatId}/startMigration")), ("microsoft_graph.chat_id", .Str(req.chat_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("chatId", distilled.to_value(req.chat_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -4002,6 +4112,7 @@ pub fn targeted_chat_message_replies_delta(req: TargetedChatMessageRepliesDeltaR
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "")? }
     let op = described(distilled.Operation { name: "MicrosoftGraph.TargetedChatMessageRepliesDelta", method: "Chats/TargetedChatMessageRepliesDelta", system: "microsoft-graph-api", attributes: [("url.template", .Str("/chats/{chatId}/targetedMessages/{targetedChatMessageId}/replies/delta()")), ("microsoft_graph.chat_id", .Str(req.chat_id.clone())), ("microsoft_graph.targeted_chat_message_id", .Str(req.targeted_chat_message_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("chatId", distilled.to_value(req.chat_id)), ("targetedChatMessageId", distilled.to_value(req.targeted_chat_message_id)), ("$$top", distilled.told(req.top)), ("$$skip", distilled.told(req.skip)), ("$$search", distilled.told(req.search)), ("$$filter", distilled.told(req.filter)), ("$$count", distilled.told(req.count)), ("$$select", distilled.told(req.select)), ("$$orderby", distilled.told(req.orderby)), ("$$expand", distilled.told(req.expand)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { res, mode => distilled.json_body<TargetedChatMessageRepliesDeltaResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -4062,6 +4173,7 @@ pub fn targeted_chat_message_replies_reply_with_quote(req: TargetedChatMessageRe
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "MicrosoftGraph.TargetedChatMessageRepliesReplyWithQuote", method: "Chats/TargetedChatMessageRepliesReplyWithQuote", system: "microsoft-graph-api", attributes: [("url.template", .Str("/chats/{chatId}/targetedMessages/{targetedChatMessageId}/replies/replyWithQuote")), ("microsoft_graph.chat_id", .Str(req.chat_id.clone())), ("microsoft_graph.targeted_chat_message_id", .Str(req.targeted_chat_message_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("chatId", distilled.to_value(req.chat_id)), ("targetedChatMessageId", distilled.to_value(req.targeted_chat_message_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { res, mode => distilled.json_body<Option<ChatMessage>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -4084,6 +4196,7 @@ pub fn unhide_for_user(req: UnhideForUserRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "MicrosoftGraph.UnhideForUser", method: "Chats/UnhideForUser", system: "microsoft-graph-api", attributes: [("url.template", .Str("/chats/{chatId}/unhideForUser")), ("microsoft_graph.chat_id", .Str(req.chat_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("chatId", distilled.to_value(req.chat_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -4108,6 +4221,7 @@ pub fn unset_reaction(req: UnsetReactionRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "MicrosoftGraph.UnsetReaction", method: "Chats/UnsetReaction", system: "microsoft-graph-api", attributes: [("url.template", .Str("/chats/{chatId}/messages/{chatMessageId}/unsetReaction")), ("microsoft_graph.chat_id", .Str(req.chat_id.clone())), ("microsoft_graph.chat_message_id", .Str(req.chat_message_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("chatId", distilled.to_value(req.chat_id)), ("chatMessageId", distilled.to_value(req.chat_message_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -4141,6 +4255,7 @@ pub fn update_chat(req: UpdateChatRequest) -> UpdateChatResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "MicrosoftGraph.UpdateChat", method: "Chats/UpdateChat", system: "microsoft-graph-api", attributes: [("url.template", .Str("/chats/{chatId}")), ("microsoft_graph.chat_id", .Str(req.chat_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("chatId", distilled.to_value(req.chat_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { res, mode => distilled.json_body<UpdateChatResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -4169,6 +4284,7 @@ pub fn update_hosted_contents(req: UpdateHostedContentsRequest) -> UpdateHostedC
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "MicrosoftGraph.UpdateHostedContents", method: "Chats/UpdateHostedContents", system: "microsoft-graph-api", attributes: [("url.template", .Str("/chats/{chatId}/messages/{chatMessageId}/hostedContents/{chatMessageHostedContentId}")), ("microsoft_graph.chat_id", .Str(req.chat_id.clone())), ("microsoft_graph.chat_message_id", .Str(req.chat_message_id.clone())), ("microsoft_graph.chat_message_hosted_content_id", .Str(req.chat_message_hosted_content_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("chatId", distilled.to_value(req.chat_id)), ("chatMessageId", distilled.to_value(req.chat_message_id)), ("chatMessageHostedContentId", distilled.to_value(req.chat_message_hosted_content_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { res, mode => distilled.json_body<UpdateHostedContentsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -4190,6 +4306,7 @@ pub fn update_hosted_contents_content(req: UpdateHostedContentsContentRequest) -
     target.push("/$$value")
     let call = distilled.Call { method: http.Method.Put, target }
     let op = described(distilled.Operation { name: "MicrosoftGraph.UpdateHostedContentsContent", method: "Chats/UpdateHostedContentsContent", system: "microsoft-graph-api", attributes: [("url.template", .Str("/chats/{chatId}/messages/{chatMessageId}/hostedContents/{chatMessageHostedContentId}/$$value")), ("microsoft_graph.chat_id", .Str(req.chat_id.clone())), ("microsoft_graph.chat_message_id", .Str(req.chat_message_id.clone())), ("microsoft_graph.chat_message_hosted_content_id", .Str(req.chat_message_hosted_content_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("chatId", distilled.to_value(req.chat_id)), ("chatMessageId", distilled.to_value(req.chat_message_id)), ("chatMessageHostedContentId", distilled.to_value(req.chat_message_hosted_content_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -4215,6 +4332,7 @@ pub fn update_installed_apps(req: UpdateInstalledAppsRequest) -> UpdateInstalled
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "MicrosoftGraph.UpdateInstalledApps", method: "Chats/UpdateInstalledApps", system: "microsoft-graph-api", attributes: [("url.template", .Str("/chats/{chatId}/installedApps/{teamsAppInstallationId}")), ("microsoft_graph.chat_id", .Str(req.chat_id.clone())), ("microsoft_graph.teams_app_installation_id", .Str(req.teams_app_installation_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("chatId", distilled.to_value(req.chat_id)), ("teamsAppInstallationId", distilled.to_value(req.teams_app_installation_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { res, mode => distilled.json_body<UpdateInstalledAppsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -4244,6 +4362,7 @@ pub fn update_last_message_preview(req: UpdateLastMessagePreviewRequest) -> Upda
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "MicrosoftGraph.UpdateLastMessagePreview", method: "Chats/UpdateLastMessagePreview", system: "microsoft-graph-api", attributes: [("url.template", .Str("/chats/{chatId}/lastMessagePreview")), ("microsoft_graph.chat_id", .Str(req.chat_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("chatId", distilled.to_value(req.chat_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { res, mode => distilled.json_body<UpdateLastMessagePreviewResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -4271,6 +4390,7 @@ pub fn update_members(req: UpdateMembersRequest) -> UpdateMembersResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "MicrosoftGraph.UpdateMembers", method: "Chats/UpdateMembers", system: "microsoft-graph-api", attributes: [("url.template", .Str("/chats/{chatId}/members/{conversationMemberId}")), ("microsoft_graph.chat_id", .Str(req.chat_id.clone())), ("microsoft_graph.conversation_member_id", .Str(req.conversation_member_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("chatId", distilled.to_value(req.chat_id)), ("conversationMemberId", distilled.to_value(req.conversation_member_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { res, mode => distilled.json_body<UpdateMembersResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -4317,6 +4437,7 @@ pub fn update_messages(req: UpdateMessagesRequest) -> UpdateMessagesResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "MicrosoftGraph.UpdateMessages", method: "Chats/UpdateMessages", system: "microsoft-graph-api", attributes: [("url.template", .Str("/chats/{chat_id}/messages/{chatMessageId}")), ("microsoft_graph.chat_id", .Str(req.chat_id.clone())), ("microsoft_graph.chat_message_id", .Str(req.chat_message_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("chat_id", distilled.to_value(req.chat_id)), ("chatMessageId", distilled.to_value(req.chat_message_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { res, mode => distilled.json_body<UpdateMessagesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -4347,6 +4468,7 @@ pub fn update_permission_grants(req: UpdatePermissionGrantsRequest) -> UpdatePer
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "MicrosoftGraph.UpdatePermissionGrants", method: "Chats/UpdatePermissionGrants", system: "microsoft-graph-api", attributes: [("url.template", .Str("/chats/{chatId}/permissionGrants/{resourceSpecificPermissionGrantId}")), ("microsoft_graph.chat_id", .Str(req.chat_id.clone())), ("microsoft_graph.resource_specific_permission_grant_id", .Str(req.resource_specific_permission_grant_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("chatId", distilled.to_value(req.chat_id)), ("resourceSpecificPermissionGrantId", distilled.to_value(req.resource_specific_permission_grant_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { res, mode => distilled.json_body<UpdatePermissionGrantsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -4371,6 +4493,7 @@ pub fn update_pinned_messages(req: UpdatePinnedMessagesRequest) -> UpdatePinnedM
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "MicrosoftGraph.UpdatePinnedMessages", method: "Chats/UpdatePinnedMessages", system: "microsoft-graph-api", attributes: [("url.template", .Str("/chats/{chatId}/pinnedMessages/{pinnedChatMessageInfoId}")), ("microsoft_graph.chat_id", .Str(req.chat_id.clone())), ("microsoft_graph.pinned_chat_message_info_id", .Str(req.pinned_chat_message_info_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("chatId", distilled.to_value(req.chat_id)), ("pinnedChatMessageInfoId", distilled.to_value(req.pinned_chat_message_info_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { res, mode => distilled.json_body<UpdatePinnedMessagesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -4419,6 +4542,7 @@ pub fn update_replies(req: UpdateRepliesRequest) -> UpdateRepliesResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "MicrosoftGraph.UpdateReplies", method: "Chats/UpdateReplies", system: "microsoft-graph-api", attributes: [("url.template", .Str("/chats/{chat_id}/messages/{chatMessageId}/replies/{chatMessageId1}")), ("microsoft_graph.chat_id", .Str(req.chat_id.clone())), ("microsoft_graph.chat_message_id", .Str(req.chat_message_id.clone())), ("microsoft_graph.chat_message_id1", .Str(req.chat_message_id1.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("chat_id", distilled.to_value(req.chat_id)), ("chatMessageId", distilled.to_value(req.chat_message_id)), ("chatMessageId1", distilled.to_value(req.chat_message_id1))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { res, mode => distilled.json_body<UpdateRepliesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -4449,6 +4573,7 @@ pub fn update_replies_hosted_contents(req: UpdateRepliesHostedContentsRequest) -
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "MicrosoftGraph.UpdateRepliesHostedContents", method: "Chats/UpdateRepliesHostedContents", system: "microsoft-graph-api", attributes: [("url.template", .Str("/chats/{chatId}/messages/{chatMessageId}/replies/{chatMessageId1}/hostedContents/{chatMessageHostedContentId}")), ("microsoft_graph.chat_id", .Str(req.chat_id.clone())), ("microsoft_graph.chat_message_id", .Str(req.chat_message_id.clone())), ("microsoft_graph.chat_message_id1", .Str(req.chat_message_id1.clone())), ("microsoft_graph.chat_message_hosted_content_id", .Str(req.chat_message_hosted_content_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("chatId", distilled.to_value(req.chat_id)), ("chatMessageId", distilled.to_value(req.chat_message_id)), ("chatMessageId1", distilled.to_value(req.chat_message_id1)), ("chatMessageHostedContentId", distilled.to_value(req.chat_message_hosted_content_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { res, mode => distilled.json_body<UpdateRepliesHostedContentsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -4472,6 +4597,7 @@ pub fn update_replies_hosted_contents_content(req: UpdateRepliesHostedContentsCo
     target.push("/$$value")
     let call = distilled.Call { method: http.Method.Put, target }
     let op = described(distilled.Operation { name: "MicrosoftGraph.UpdateRepliesHostedContentsContent", method: "Chats/UpdateRepliesHostedContentsContent", system: "microsoft-graph-api", attributes: [("url.template", .Str("/chats/{chatId}/messages/{chatMessageId}/replies/{chatMessageId1}/hostedContents/{chatMessageHostedContentId}/$$value")), ("microsoft_graph.chat_id", .Str(req.chat_id.clone())), ("microsoft_graph.chat_message_id", .Str(req.chat_message_id.clone())), ("microsoft_graph.chat_message_id1", .Str(req.chat_message_id1.clone())), ("microsoft_graph.chat_message_hosted_content_id", .Str(req.chat_message_hosted_content_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("chatId", distilled.to_value(req.chat_id)), ("chatMessageId", distilled.to_value(req.chat_message_id)), ("chatMessageId1", distilled.to_value(req.chat_message_id1)), ("chatMessageHostedContentId", distilled.to_value(req.chat_message_hosted_content_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -4500,6 +4626,7 @@ pub fn update_tabs(req: UpdateTabsRequest) -> UpdateTabsResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "MicrosoftGraph.UpdateTabs", method: "Chats/UpdateTabs", system: "microsoft-graph-api", attributes: [("url.template", .Str("/chats/{chatId}/tabs/{teamsTabId}")), ("microsoft_graph.chat_id", .Str(req.chat_id.clone())), ("microsoft_graph.teams_tab_id", .Str(req.teams_tab_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("chatId", distilled.to_value(req.chat_id)), ("teamsTabId", distilled.to_value(req.teams_tab_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { res, mode => distilled.json_body<UpdateTabsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -4547,6 +4674,7 @@ pub fn update_targeted_messages(req: UpdateTargetedMessagesRequest) -> UpdateTar
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "MicrosoftGraph.UpdateTargetedMessages", method: "Chats/UpdateTargetedMessages", system: "microsoft-graph-api", attributes: [("url.template", .Str("/chats/{chat_id}/targetedMessages/{targetedChatMessageId}")), ("microsoft_graph.chat_id", .Str(req.chat_id.clone())), ("microsoft_graph.targeted_chat_message_id", .Str(req.targeted_chat_message_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("chat_id", distilled.to_value(req.chat_id)), ("targetedChatMessageId", distilled.to_value(req.targeted_chat_message_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { res, mode => distilled.json_body<UpdateTargetedMessagesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -4575,6 +4703,7 @@ pub fn update_targeted_messages_hosted_contents(req: UpdateTargetedMessagesHoste
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "MicrosoftGraph.UpdateTargetedMessagesHostedContents", method: "Chats/UpdateTargetedMessagesHostedContents", system: "microsoft-graph-api", attributes: [("url.template", .Str("/chats/{chatId}/targetedMessages/{targetedChatMessageId}/hostedContents/{chatMessageHostedContentId}")), ("microsoft_graph.chat_id", .Str(req.chat_id.clone())), ("microsoft_graph.targeted_chat_message_id", .Str(req.targeted_chat_message_id.clone())), ("microsoft_graph.chat_message_hosted_content_id", .Str(req.chat_message_hosted_content_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("chatId", distilled.to_value(req.chat_id)), ("targetedChatMessageId", distilled.to_value(req.targeted_chat_message_id)), ("chatMessageHostedContentId", distilled.to_value(req.chat_message_hosted_content_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { res, mode => distilled.json_body<UpdateTargetedMessagesHostedContentsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -4596,6 +4725,7 @@ pub fn update_targeted_messages_hosted_contents_content(req: UpdateTargetedMessa
     target.push("/$$value")
     let call = distilled.Call { method: http.Method.Put, target }
     let op = described(distilled.Operation { name: "MicrosoftGraph.UpdateTargetedMessagesHostedContentsContent", method: "Chats/UpdateTargetedMessagesHostedContentsContent", system: "microsoft-graph-api", attributes: [("url.template", .Str("/chats/{chatId}/targetedMessages/{targetedChatMessageId}/hostedContents/{chatMessageHostedContentId}/$$value")), ("microsoft_graph.chat_id", .Str(req.chat_id.clone())), ("microsoft_graph.targeted_chat_message_id", .Str(req.targeted_chat_message_id.clone())), ("microsoft_graph.chat_message_hosted_content_id", .Str(req.chat_message_hosted_content_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("chatId", distilled.to_value(req.chat_id)), ("targetedChatMessageId", distilled.to_value(req.targeted_chat_message_id)), ("chatMessageHostedContentId", distilled.to_value(req.chat_message_hosted_content_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -4644,6 +4774,7 @@ pub fn update_targeted_messages_replies(req: UpdateTargetedMessagesRepliesReques
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "MicrosoftGraph.UpdateTargetedMessagesReplies", method: "Chats/UpdateTargetedMessagesReplies", system: "microsoft-graph-api", attributes: [("url.template", .Str("/chats/{chat_id}/targetedMessages/{targetedChatMessageId}/replies/{chatMessageId}")), ("microsoft_graph.chat_id", .Str(req.chat_id.clone())), ("microsoft_graph.targeted_chat_message_id", .Str(req.targeted_chat_message_id.clone())), ("microsoft_graph.chat_message_id", .Str(req.chat_message_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("chat_id", distilled.to_value(req.chat_id)), ("targetedChatMessageId", distilled.to_value(req.targeted_chat_message_id)), ("chatMessageId", distilled.to_value(req.chat_message_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { res, mode => distilled.json_body<UpdateTargetedMessagesRepliesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -4674,6 +4805,7 @@ pub fn update_targeted_messages_replies_hosted_contents(req: UpdateTargetedMessa
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "MicrosoftGraph.UpdateTargetedMessagesRepliesHostedContents", method: "Chats/UpdateTargetedMessagesRepliesHostedContents", system: "microsoft-graph-api", attributes: [("url.template", .Str("/chats/{chatId}/targetedMessages/{targetedChatMessageId}/replies/{chatMessageId}/hostedContents/{chatMessageHostedContentId}")), ("microsoft_graph.chat_id", .Str(req.chat_id.clone())), ("microsoft_graph.targeted_chat_message_id", .Str(req.targeted_chat_message_id.clone())), ("microsoft_graph.chat_message_id", .Str(req.chat_message_id.clone())), ("microsoft_graph.chat_message_hosted_content_id", .Str(req.chat_message_hosted_content_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("chatId", distilled.to_value(req.chat_id)), ("targetedChatMessageId", distilled.to_value(req.targeted_chat_message_id)), ("chatMessageId", distilled.to_value(req.chat_message_id)), ("chatMessageHostedContentId", distilled.to_value(req.chat_message_hosted_content_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { res, mode => distilled.json_body<UpdateTargetedMessagesRepliesHostedContentsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -4697,6 +4829,7 @@ pub fn update_targeted_messages_replies_hosted_contents_content(req: UpdateTarge
     target.push("/$$value")
     let call = distilled.Call { method: http.Method.Put, target }
     let op = described(distilled.Operation { name: "MicrosoftGraph.UpdateTargetedMessagesRepliesHostedContentsContent", method: "Chats/UpdateTargetedMessagesRepliesHostedContentsContent", system: "microsoft-graph-api", attributes: [("url.template", .Str("/chats/{chatId}/targetedMessages/{targetedChatMessageId}/replies/{chatMessageId}/hostedContents/{chatMessageHostedContentId}/$$value")), ("microsoft_graph.chat_id", .Str(req.chat_id.clone())), ("microsoft_graph.targeted_chat_message_id", .Str(req.targeted_chat_message_id.clone())), ("microsoft_graph.chat_message_id", .Str(req.chat_message_id.clone())), ("microsoft_graph.chat_message_hosted_content_id", .Str(req.chat_message_hosted_content_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("chatId", distilled.to_value(req.chat_id)), ("targetedChatMessageId", distilled.to_value(req.targeted_chat_message_id)), ("chatMessageId", distilled.to_value(req.chat_message_id)), ("chatMessageHostedContentId", distilled.to_value(req.chat_message_hosted_content_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -4721,6 +4854,7 @@ pub fn upgrade(req: UpgradeRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "MicrosoftGraph.Upgrade", method: "Chats/Upgrade", system: "microsoft-graph-api", attributes: [("url.template", .Str("/chats/{chatId}/installedApps/{teamsAppInstallationId}/upgrade")), ("microsoft_graph.chat_id", .Str(req.chat_id.clone())), ("microsoft_graph.teams_app_installation_id", .Str(req.teams_app_installation_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("chatId", distilled.to_value(req.chat_id)), ("teamsAppInstallationId", distilled.to_value(req.teams_app_installation_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
